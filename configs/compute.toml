@@ -28,6 +28,7 @@ startup_timeout_seconds = 120
 cpu_cores = 1.0
 memory_gib = 2.0
 startup_overhead_seconds = 30
+min_startup_overhead_seconds = 60
 scheduled_jobs = false
 public_endpoints = false
 persistent_deploy = false
@@ -37,6 +38,9 @@ create_remote_volumes = false
 default_authorized_usd = 0.0
 # Starter-plan included credits are not authorization.
 treat_free_credits_as_authorization = false
+allow_unbudgeted_storage = false
+allow_unbudgeted_network = false
+# Application safeguards do not replace Modal workspace billing controls.
 
 [volumes]
 # Intended names only. Do not create these during T003.

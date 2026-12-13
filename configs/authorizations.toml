@@ -1,0 +1,10 @@
+# Research-lead / user run approvals.
+# Production record is empty: T003-R1 authorizes $0 and local tests only.
+# Application-level safeguards do not replace Modal workspace billing controls.
+#
+# To authorize a later experiment, add an [[approvals]] table with task_id,
+# run_id, max_budget_usd, resource envelope, and expires_at. Larger budgets,
+# runtimes, memory, GPU types and related resources are allowed only when
+# explicitly recorded here.
+
+approvals = []

@@ -6,6 +6,7 @@ import math
 
 import pytest
 
+from routerinterp.execution.approvals import Ledger, load_approvals, write_approvals
 from routerinterp.execution.budget import (
     Authorization,
     PreflightError,
@@ -18,12 +19,13 @@ from routerinterp.execution.budget import (
     register_remote_contact_hook,
     validate_preflight,
 )
+from tests.helpers import default_approval_row
 
 
 def _auth(**overrides: object) -> Authorization:
     values: dict[str, object] = {
         "task_id": "T999",
-        "run_id": "run-1",
+        "run_id": "run-approved",
         "authorized_budget_usd": 0.0,
         "remaining_budget_usd": 0.0,
         "gpu_authorized": False,
@@ -39,9 +41,18 @@ def _spec(**overrides: object) -> ResourceSpec:
     return ResourceSpec(**data)
 
 
-def test_zero_authorization_blocks_remote_submission() -> None:
+def test_zero_authorization_blocks_remote_submission(isolated_auth: object) -> None:
+    write_approvals(
+        isolated_auth,  # type: ignore[arg-type]
+        [default_approval_row(max_budget_usd=0.0)],
+    )
     with pytest.raises(PreflightError, match="Zero authorization"):
-        validate_preflight(_auth(), default_resource_spec())
+        validate_preflight(
+            _auth(authorized_budget_usd=0.0, remaining_budget_usd=0.0),
+            default_resource_spec(),
+            approvals=load_approvals(),
+            ledger=Ledger.load(),
+        )
 
 
 def test_missing_authorization_blocks_submission() -> None:
@@ -59,9 +70,16 @@ def test_missing_authorization_blocks_submission() -> None:
         ("run_id", "   "),
     ],
 )
-def test_invalid_authorization_rejected(field: str, value: object) -> None:
+def test_invalid_authorization_rejected(
+    field: str, value: object, approved_default: object
+) -> None:
     with pytest.raises(PreflightError):
-        validate_preflight(_auth(**{field: value}), default_resource_spec())
+        validate_preflight(
+            _auth(**{field: value}),
+            default_resource_spec(),
+            approvals=load_approvals(),
+            ledger=Ledger.load(),
+        )
 
 
 @pytest.mark.parametrize("runtime", [0, -5, float("nan"), float("inf")])
@@ -72,7 +90,17 @@ def test_invalid_runtime_rejected(runtime: float) -> None:
         validate_preflight(auth, spec)
 
 
-def test_estimate_exceeding_budget_rejected() -> None:
+def test_estimate_exceeding_budget_rejected(isolated_auth: object) -> None:
+    write_approvals(
+        isolated_auth,  # type: ignore[arg-type]
+        [
+            default_approval_row(
+                gpu="L4",
+                max_budget_usd=0.01,
+                max_runtime_seconds=3600,
+            )
+        ],
+    )
     spec = _spec(gpu="L4", max_runtime_seconds=3600)
     auth = _auth(
         authorized_budget_usd=0.01,
@@ -82,7 +110,12 @@ def test_estimate_exceeding_budget_rejected() -> None:
     estimate = estimate_cost(spec)
     assert estimate.total_usd > 0.01
     with pytest.raises(PreflightError, match="exceeds"):
-        validate_preflight(auth, spec)
+        validate_preflight(
+            auth,
+            spec,
+            approvals=load_approvals(),
+            ledger=Ledger.load(),
+        )
 
 
 def test_dry_run_makes_no_remote_calls() -> None:
@@ -111,21 +144,32 @@ def test_guarded_remote_does_not_call_when_blocked() -> None:
         clear_remote_contact_hooks()
 
 
-def test_resource_limits_enforced() -> None:
-    auth = _auth(authorized_budget_usd=10.0, remaining_budget_usd=10.0)
+def test_resource_limits_enforced(approved_default: object) -> None:
+    auth = _auth(authorized_budget_usd=1.0, remaining_budget_usd=1.0)
+    approvals = load_approvals()
+    ledger = Ledger.load()
     with pytest.raises(PreflightError, match="max_containers"):
-        validate_preflight(auth, _spec(max_containers=2))
+        validate_preflight(
+            auth, _spec(max_containers=2), approvals=approvals, ledger=ledger
+        )
     with pytest.raises(PreflightError, match="min_containers"):
-        validate_preflight(auth, _spec(min_containers=1))
+        validate_preflight(
+            auth, _spec(min_containers=1), approvals=approvals, ledger=ledger
+        )
     with pytest.raises(PreflightError, match="retries"):
-        validate_preflight(auth, _spec(retries=3))
+        validate_preflight(auth, _spec(retries=3), approvals=approvals, ledger=ledger)
     with pytest.raises(PreflightError, match="GPU"):
-        validate_preflight(auth, _spec(gpu="L4"))
+        validate_preflight(auth, _spec(gpu="L4"), approvals=approvals, ledger=ledger)
 
 
 def test_cpu_estimate_positive_and_uses_published_pricing() -> None:
     estimate = estimate_cost(default_resource_spec())
     assert estimate.total_usd > 0
     assert estimate.gpu_usd == 0.0
+    assert estimate.network_usd == 0.0
     assert estimate.pricing_source_url == "https://modal.com/pricing"
     assert estimate.pricing_retrieved_date == "2026-12-13"
+    spec = default_resource_spec()
+    assert estimate.billable_seconds >= (
+        spec.max_runtime_seconds + 60 + spec.scaledown_window_seconds
+    )

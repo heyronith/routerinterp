@@ -51,7 +51,7 @@ python -m routerinterp.execution.dry_run
 | Path | Purpose |
 | --- | --- |
 | `src/routerinterp/` | Installable package (models, instrumentation, representations, interventions, analysis) |
-| `configs/` | Experiment configuration files (later tasks) |
+| `configs/` | Compute policy and empty production run approvals |
 | `data/` | Datasets (not committed; see `.gitignore`) |
 | `experiments/` | Experiment entry points (later tasks) |
 | `tests/` | Unit and smoke tests |
@@ -70,7 +70,8 @@ python -m routerinterp.execution.dry_run
 - **T001** — Repository initialization: approved (commit `eb7718b55dcd09b7477a51f6c69ce44c5ffd81f2`).
 - **T002** — Research protocol and roadmap: approved (commit `44b9183aae7aa99c7f173ff0951468133e5e4288`).
 - **T002-A** — Independent phase review governance: approved (commit `12eeeed134fd3b6981ff33441d693acc3e198450`).
-- **T003** — Modal infrastructure configuration: implemented; pending independent audit.
+- **T003** — Modal infrastructure configuration: not approved (`58e0f41235cd6574738667c61572e69560f5514d`).
+- **T003-R1** — Budget and provenance remediation: implemented; pending independent audit.
 - **T004–T026** — Not started. Do not implement until the research lead authorizes the next task.
 - **IPR-01–IPR-06** — Pending. No fabricated reports.
 

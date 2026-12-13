@@ -4,6 +4,12 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T003-R1 — Budget and provenance remediation (2026-12-13)
+
+- T003 at `58e0f41235cd6574738667c61572e69560f5514d` was not approved (F01–F03).
+- Added empty production approval records, a local reserved/consumed ledger, per-experiment resource envelopes, conservative cost estimates, and stage-specific provenance validation.
+- Application safeguards still do not replace Modal workspace billing controls. No remote execution.
+
 ### T003 — Modal infrastructure configuration (2026-12-13)
 
 - Recorded T002-A independent approval at commit `12eeeed134fd3b6981ff33441d693acc3e198450`.

@@ -40,9 +40,8 @@ def test_compute_toml_resource_limits() -> None:
 def test_app_source_has_limits_and_no_deploy_hooks() -> None:
     source = (_repo() / "modal_jobs" / "app.py").read_text()
     assert "APP_NAME = \"routerinterp\"" in source
-    assert '"max_containers": 1' in source
-    assert '"min_containers": 0' in source
-    assert '"retries": 0' in source
+    assert "function_kwargs_from_spec" in source
+    assert "default_resource_spec" in source
     assert "schedule" not in source
     assert "web_endpoint" not in source
     assert "fastapi_endpoint" not in source

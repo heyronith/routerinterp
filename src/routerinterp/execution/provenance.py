@@ -1,9 +1,23 @@
-"""Validated experimental run manifests. Unavailable fields must be pending or N/A."""
+"""Validated experimental run manifests.
+
+Status-specific rules:
+
+- pre_execution: identifiers required; git SHA, hashes, timestamps, model and
+  dataset fields, artifacts and logs may be pending/not_applicable. Configuration
+  hash, if a real hash, must match contents. Costs may be pending or finite.
+- completed: git SHA, timestamps (ordered), configuration hash, estimated cost,
+  artifact path/hash pairing, and execution logs are required. Measured cost may
+  remain pending for billing reconciliation.
+- analysis_ready: completed requirements plus measured cost, model/dataset
+  hashes, and no pending scientific fields. Pending billing is not analysis-ready.
+"""
 
 from __future__ import annotations
 
 import hashlib
 import json
+import math
+import re
 import subprocess
 import sys
 from dataclasses import asdict, dataclass, field
@@ -13,6 +27,13 @@ from typing import Any
 
 PENDING = "pending"
 NOT_APPLICABLE = "not_applicable"
+
+STAGE_PRE = "pre_execution"
+STAGE_COMPLETED = "completed"
+STAGE_ANALYSIS = "analysis_ready"
+
+GIT_SHA = re.compile(r"^[0-9a-f]{40}$")
+SHA256 = re.compile(r"^[0-9a-f]{64}$")
 
 _REQUIRED = (
     "run_id",
@@ -34,8 +55,11 @@ _REQUIRED = (
     "started_at",
     "completed_at",
     "execution_status",
+    "manifest_stage",
     "artifact_paths",
     "artifact_hashes",
+    "execution_log_path",
+    "execution_log_hash",
     "estimated_cost_usd",
     "measured_cost_usd",
 )
@@ -72,6 +96,9 @@ class RunManifest:
     artifact_hashes: dict[str, str] = field(default_factory=dict)
     estimated_cost_usd: float | str = PENDING
     measured_cost_usd: float | str = PENDING
+    execution_log_path: str = PENDING
+    execution_log_hash: str = PENDING
+    manifest_stage: str = STAGE_PRE
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -129,8 +156,61 @@ def local_python_and_dependencies() -> tuple[str, dict[str, str]]:
     return python_version, versions
 
 
+def _parse_time(value: str) -> datetime:
+    parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=UTC)
+    return parsed
+
+
+def _is_placeholder(value: Any) -> bool:
+    return isinstance(value, str) and value.strip().lower() in _PLACEHOLDERS
+
+
+def _validate_hash(name: str, value: str, pattern: re.Pattern[str]) -> None:
+    if not pattern.match(value):
+        raise ManifestError(f"Invalid {name} format: {value!r}")
+
+
+def _validate_cost(name: str, value: Any, *, allow_pending: bool) -> None:
+    if _is_placeholder(value):
+        if not allow_pending:
+            raise ManifestError(f"{name} cannot be pending for this manifest stage")
+        return
+    try:
+        number = float(value)
+    except (TypeError, ValueError) as exc:
+        raise ManifestError(f"Invalid {name}: {value!r}") from exc
+    if not math.isfinite(number) or number < 0:
+        raise ManifestError(f"Invalid {name}: {value!r}")
+
+
+def _validate_artifacts(data: dict[str, Any], *, required: bool) -> None:
+    paths = data["artifact_paths"]
+    hashes = data["artifact_hashes"]
+    if not isinstance(paths, list):
+        raise ManifestError("artifact_paths must be a list")
+    if not isinstance(hashes, dict):
+        raise ManifestError("artifact_hashes must be an object")
+    if not required and not paths and not hashes:
+        return
+    if set(paths) != set(hashes):
+        raise ManifestError("artifact_paths must match artifact_hashes keys")
+    for path, digest in hashes.items():
+        if not isinstance(path, str) or not path.strip():
+            raise ManifestError("artifact path is empty")
+        if not isinstance(digest, str) or not SHA256.match(digest):
+            raise ManifestError(f"Invalid artifact hash for {path}")
+
+
 def validate_manifest(manifest: RunManifest | dict[str, Any]) -> None:
     data = manifest.to_dict() if isinstance(manifest, RunManifest) else dict(manifest)
+    if "manifest_stage" not in data:
+        data["manifest_stage"] = STAGE_PRE
+    if "execution_log_path" not in data:
+        data["execution_log_path"] = PENDING
+    if "execution_log_hash" not in data:
+        data["execution_log_hash"] = PENDING
     missing = [key for key in _REQUIRED if key not in data]
     if missing:
         raise ManifestError(f"Missing manifest fields: {missing}")
@@ -140,21 +220,28 @@ def validate_manifest(manifest: RunManifest | dict[str, Any]) -> None:
             raise ManifestError(f"{key} must be a non-empty string")
         if value.strip().lower() in _PLACEHOLDERS:
             raise ManifestError(f"{key} cannot be {value!r}")
-    for key in (
-        "git_commit_sha",
-        "model_id",
-        "model_revision",
-        "dataset_id",
-        "dataset_hash",
-        "started_at",
-        "completed_at",
-        "measured_cost_usd",
-    ):
-        value = data[key]
-        if value in ("", None):
-            raise ManifestError(
-                f"{key} must be a value, '{PENDING}', or '{NOT_APPLICABLE}'"
-            )
+
+    stage = data["manifest_stage"]
+    if stage not in {STAGE_PRE, STAGE_COMPLETED, STAGE_ANALYSIS}:
+        raise ManifestError(f"Invalid manifest_stage: {stage!r}")
+
+    sha = data["git_commit_sha"]
+    if _is_placeholder(sha):
+        if stage != STAGE_PRE:
+            raise ManifestError("git_commit_sha cannot be pending after execution")
+    else:
+        _validate_hash("git_commit_sha", sha, GIT_SHA)
+
+    actual_hash = configuration_hash(data["configuration"])
+    reported = data["configuration_hash"]
+    if _is_placeholder(reported):
+        if stage != STAGE_PRE:
+            raise ManifestError("configuration_hash cannot be pending after execution")
+    else:
+        _validate_hash("configuration_hash", reported, SHA256)
+        if reported != actual_hash:
+            raise ManifestError("Incorrect configuration hash")
+
     status = data["execution_status"]
     allowed_status = {
         "not_started",
@@ -170,10 +257,64 @@ def validate_manifest(manifest: RunManifest | dict[str, Any]) -> None:
         raise ManifestError(f"Invalid execution_status: {status!r}")
     if not isinstance(data["random_seeds"], dict):
         raise ManifestError("random_seeds must be an object")
-    if not isinstance(data["artifact_paths"], list):
-        raise ManifestError("artifact_paths must be a list")
-    if not isinstance(data["artifact_hashes"], dict):
-        raise ManifestError("artifact_hashes must be an object")
+
+    allow_pending_measured = stage != STAGE_ANALYSIS
+    _validate_cost(
+        "estimated_cost_usd",
+        data["estimated_cost_usd"],
+        allow_pending=stage == STAGE_PRE,
+    )
+    _validate_cost(
+        "measured_cost_usd",
+        data["measured_cost_usd"],
+        allow_pending=allow_pending_measured,
+    )
+
+    artifacts_required = stage in {STAGE_COMPLETED, STAGE_ANALYSIS}
+    _validate_artifacts(data, required=artifacts_required)
+
+    log_path = data["execution_log_path"]
+    log_hash = data["execution_log_hash"]
+    if stage == STAGE_PRE:
+        pass
+    else:
+        if _is_placeholder(log_path) or not str(log_path).strip():
+            raise ManifestError("execution_log_path is required after execution")
+        if _is_placeholder(log_hash) or not SHA256.match(str(log_hash)):
+            raise ManifestError("Invalid execution_log_hash")
+
+    started = data["started_at"]
+    completed = data["completed_at"]
+    if stage == STAGE_PRE:
+        if not _is_placeholder(started):
+            _parse_time(str(started))
+        if not _is_placeholder(completed) and completed != NOT_APPLICABLE:
+            _parse_time(str(completed))
+    else:
+        if _is_placeholder(started):
+            raise ManifestError("started_at is required after execution")
+        if _is_placeholder(completed):
+            raise ManifestError("completed_at is required after execution")
+        start_dt = _parse_time(str(started))
+        end_dt = _parse_time(str(completed))
+        if end_dt < start_dt:
+            raise ManifestError("completed_at precedes started_at")
+
+    if stage == STAGE_ANALYSIS:
+        if status != "succeeded":
+            raise ManifestError("analysis-ready manifests require succeeded status")
+        for key in ("model_id", "model_revision", "dataset_id", "dataset_hash"):
+            value = data[key]
+            if _is_placeholder(value):
+                raise ManifestError(
+                    f"Incomplete analysis-ready manifest: {key} is pending"
+                )
+        if not SHA256.match(str(data["dataset_hash"])):
+            raise ManifestError("Invalid dataset_hash format")
+        if _is_placeholder(data["measured_cost_usd"]):
+            raise ManifestError(
+                "Pending billing reconciliation is not analysis-ready"
+            )
 
 
 def dump_manifest(manifest: RunManifest, path: Path) -> None:
@@ -184,6 +325,9 @@ def dump_manifest(manifest: RunManifest, path: Path) -> None:
 
 def load_manifest(path: Path) -> RunManifest:
     data = json.loads(path.read_text())
+    data.setdefault("manifest_stage", STAGE_PRE)
+    data.setdefault("execution_log_path", PENDING)
+    data.setdefault("execution_log_hash", PENDING)
     validate_manifest(data)
     return RunManifest(**data)
 
@@ -199,6 +343,8 @@ def pre_execution_manifest(
 ) -> RunManifest:
     sha, tree = local_git_state(repo)
     python_version, deps = local_python_and_dependencies()
+    if sha != PENDING and not GIT_SHA.match(sha):
+        sha = PENDING
     manifest = RunManifest(
         run_id=run_id,
         task_id=task_id,
@@ -223,6 +369,9 @@ def pre_execution_manifest(
         artifact_hashes={},
         estimated_cost_usd=estimated_cost_usd,
         measured_cost_usd=NOT_APPLICABLE,
+        execution_log_path=PENDING,
+        execution_log_hash=PENDING,
+        manifest_stage=STAGE_PRE,
     )
     validate_manifest(manifest)
     return manifest

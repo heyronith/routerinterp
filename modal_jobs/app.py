@@ -1,7 +1,12 @@
 """Minimal Modal app definition.
 
 Importing this module does not run jobs, deploy apps, or create volumes.
-Do not execute `modal run` or `modal deploy` for T003.
+Do not execute `modal run` or `modal deploy` for T003 / T003-R1.
+
+Function resources are derived from `configs/compute.toml` so they cannot
+drift from the local compute policy. Per-run increases require an explicit
+approval record and must be launched through `submit_smoke_test` /
+`guarded_remote`.
 """
 
 from __future__ import annotations
@@ -11,25 +16,15 @@ from typing import Any
 from routerinterp.execution.budget import (
     Authorization,
     ResourceSpec,
+    default_resource_spec,
+    function_kwargs_from_spec,
     guarded_remote,
-    load_compute_config,
 )
 
 APP_NAME = "routerinterp"
 PINNED_MODAL_SDK = "1.7.0"
 
-# Explicit resource limits applied to the inert smoke-test function.
-# GPU is omitted: CPU-only unless a later authorized task enables L4.
-FUNCTION_KWARGS: dict[str, Any] = {
-    "cpu": 1.0,
-    "memory": 2048,  # MiB; 2 GiB
-    "timeout": 300,
-    "startup_timeout": 120,
-    "retries": 0,
-    "max_containers": 1,
-    "min_containers": 0,
-    "scaledown_window": 10,
-}
+FUNCTION_KWARGS: dict[str, Any] = function_kwargs_from_spec(default_resource_spec())
 
 try:
     import modal
@@ -43,29 +38,27 @@ else:
 
     @app.function(**FUNCTION_KWARGS)
     def smoke_test() -> dict[str, str]:
-        """Inert function. Must not be invoked remotely during T003."""
+        """Inert function. Must not be invoked remotely during T003-R1."""
         return {"status": "ok", "note": "inert smoke test; no model load"}
 
 
 def resource_spec_from_app() -> ResourceSpec:
-    cfg = load_compute_config()
-    limits = cfg["limits"]
-    return ResourceSpec(
-        cpu_cores=float(FUNCTION_KWARGS["cpu"]),
-        memory_gib=float(FUNCTION_KWARGS["memory"]) / 1024.0,
-        gpu=None,
-        max_runtime_seconds=float(FUNCTION_KWARGS["timeout"]),
-        startup_overhead_seconds=float(limits["startup_overhead_seconds"]),
-        scaledown_window_seconds=float(FUNCTION_KWARGS["scaledown_window"]),
-        storage_gib_months=0.0,
-        max_containers=int(FUNCTION_KWARGS["max_containers"]),
-        min_containers=int(FUNCTION_KWARGS["min_containers"]),
-        retries=int(FUNCTION_KWARGS["retries"]),
-    )
+    return default_resource_spec()
 
 
-def submit_smoke_test(authorization: Authorization) -> Any:
-    """Project-controlled remote entrypoint. Preflight runs first."""
+def submit_smoke_test(
+    authorization: Authorization,
+    spec: ResourceSpec | None = None,
+    **kwargs: Any,
+) -> Any:
+    """Supported remote launch path. Preflight and ledger consume first."""
     if smoke_test is None:
         raise RuntimeError("modal SDK is not installed")
-    return guarded_remote(smoke_test.remote, authorization, resource_spec_from_app())
+    requested = spec or resource_spec_from_app()
+    return guarded_remote(
+        smoke_test.remote,
+        authorization,
+        requested,
+        application_spec=resource_spec_from_app(),
+        **kwargs,
+    )

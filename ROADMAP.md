@@ -1,6 +1,6 @@
 # Roadmap
 
-**Status:** T002-A approved (commit `12eeeed134fd3b6981ff33441d693acc3e198450`). T003 implemented; pending independent audit.
+**Status:** T002-A approved (commit `12eeeed134fd3b6981ff33441d693acc3e198450`). T003 not approved; T003-R1 implemented, pending independent audit.
 
 **Source:** Research-lead specifications for T002 and T002-A. Do not independently add, reorder, or expand implementation tasks T001–T026. Independent phase review gates (IPR-01–IPR-06) are mandatory governance, not additional scientific tasks.
 
@@ -28,7 +28,8 @@ No publication release occurs until IPR-06 is cleared.
 | T001 | Repository initialization | Approved (commit `eb7718b55dcd09b7477a51f6c69ce44c5ffd81f2`) |
 | T002 | Research protocol | Approved (commit `44b9183aae7aa99c7f173ff0951468133e5e4288`) |
 | T002-A | Independent phase review governance | Approved (commit `12eeeed134fd3b6981ff33441d693acc3e198450`) |
-| T003 | Modal configuration | Implemented; pending independent audit |
+| T003 | Modal configuration | Not approved (`58e0f41235cd6574738667c61572e69560f5514d`); see T003-R1 |
+| T003-R1 | Budget and provenance remediation | Implemented; pending independent audit |
 | T004 | Dataset specification | Not started |
 | IPR-01 | Phase 1 external review | Pending (after T004) |
 

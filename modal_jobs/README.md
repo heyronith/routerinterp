@@ -22,9 +22,17 @@ python -m modal setup
 
 Select an environment with `MODAL_ENVIRONMENT` if the workspace uses named environments. Keep tokens out of Git.
 
+## Approvals (F01)
+
+Remote submission requires a row in `configs/authorizations.toml` for the **task_id and run_id**. The production file is empty (T003-R1 budget remains $0). Caller-supplied budgets cannot exceed the recorded approval. Each run ID may be used once (local ledger under `results/budget_ledger.json`). Expired and unknown identifiers are rejected.
+
+Approvals are **per experiment**. Larger budgets, longer runtimes, more memory, different GPU types (from the published price list), and additional CPU/storage/network may be granted by adding a row. They are not hardcoded as a permanent ceiling.
+
+Application-level safeguards **do not replace** Modal workspace spend limits, invoices, or cancellation in the Modal dashboard.
+
 ## Resource configuration
 
-From `configs/compute.toml` and `FUNCTION_KWARGS` in `app.py`:
+Defaults come from `configs/compute.toml`. `modal_jobs/app.py` builds function kwargs from that spec so the application and policy cannot drift.
 
 | Setting | Value |
 | --- | --- |
@@ -44,7 +52,7 @@ From `configs/compute.toml` and `FUNCTION_KWARGS` in `app.py`:
 
 ## Preflight and dry-run
 
-All project-controlled remote entrypoints must call `guarded_remote` / `validate_preflight` before submission. Default authorized budget is **$0** (fail closed).
+Supported launch paths (`submit_smoke_test`, `guarded_remote`) call `validate_preflight` and consume the run authorization **before** entering a remote call. Default authorized budget is **$0** (fail closed). Unbudgeted storage and network usage are prohibited unless the approval envelope includes them. Startup overhead in estimates is `max(configured overhead, startup timeout, 60s)`.
 
 ```bash
 python -m routerinterp.execution.dry_run
@@ -79,7 +87,9 @@ Do not call `Volume.from_name(..., create_if_missing=True)` until an authorized 
 
 ## Provenance and independent review
 
-Each future run writes a `RunManifest` (see `src/routerinterp/execution/provenance.py`). Fields unknown before execution are `pending` or `not_applicable`.
+Each future run writes a `RunManifest` (`src/routerinterp/execution/provenance.py`).
+
+Stages: `pre_execution`, `completed`, `analysis_ready`. Git SHAs must be 40-character hex when present. Configuration hashes must match contents. Timestamps must be ISO-8601 and ordered. Artifact paths need matching SHA-256 hashes. Execution log path and hash are required after execution. Pending measured cost is allowed on `completed` manifests for billing reconciliation and is **not** analysis-ready. Incomplete experimental manifests cannot be classified as analysis-ready.
 
 For review:
 
