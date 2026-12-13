@@ -1,0 +1,93 @@
+# Dataset specification configuration (T004).
+# Specification only: does not download or generate data.
+
+[source]
+hub_id = "ryancodrai/emotion-probes"
+url = "https://huggingface.co/datasets/ryancodrai/emotion-probes"
+doi = "10.57967/hf/8303"
+license = "cc-by-4.0"
+license_verification_required_at_download = true
+# Immutable revision verified 2026-12-13 via Hugging Face API (main tip).
+revision = "720f2eb3173a77ca70ebef8ed091fc1844f70340"
+author = "Ryan Codrai"
+# Not Anthropic's original dataset; methodology follows Sofroniew et al. (2026).
+misidentify_as_anthropic_original = false
+
+[source.files]
+stories = "expression/stories.parquet"
+neutral_stories = "expression/neutral_stories.parquet"
+
+[source.file_hashes]
+# Hugging Face LFS content OIDs (sha256) at the pinned revision.
+"expression/stories.parquet" = "8f756064011d04252492488337a2c5e435882f89b560b0c58472007c606ef891"
+"expression/neutral_stories.parquet" = "35e406ebd2fffbd66709bdccfd5afa4b1024b8a9d41756de75da11da202f351b"
+
+[source.excluded_files]
+deflection_dialogues = "deflection/dialogues.parquet"
+deflection_neutral = "deflection/neutral_dialogues.parquet"
+
+[categories]
+# research_name = source_label (neutral uses separate file)
+desperation = "desperate"
+calmness = "calm"
+fear = "afraid"
+frustration = "frustrated"
+anxiety = "anxious"
+# neutral: all rows in expression/neutral_stories.parquet
+
+[categories.roles]
+desperation = "primary"
+calmness = "primary"
+fear = "exploratory"
+frustration = "discriminant_control"
+anxiety = "discriminant_control"
+neutral = "non_affective_control"
+
+[sampling]
+narratives_per_category = 200
+categories = 6
+total_narratives = 1200
+shared_topics = 100
+narratives_per_topic_per_category = 2
+# Pilot feasibility counts — not confirmatory power calculations.
+power_calculation = false
+random_seed = 20261213
+rng = "numpy.random.PCG64"
+
+[partitions]
+# Topic-grouped; no topic may appear in more than one partition.
+discovery_topics = 60
+validation_topics = 20
+test_topics = 20
+discovery_narratives = 720
+validation_narratives = 240
+test_narratives = 240
+
+[partitions.allowed_uses]
+discovery = ["representation_extraction"]
+validation = ["method_selection", "calibration", "thresholding"]
+test = ["held_out_evaluation"]
+
+[quality_control]
+near_duplicate_jaccard_threshold = 0.9
+min_words = 40
+max_words = 250
+human_spotcheck_include_fraction = 0.05
+human_spotcheck_flagged_fraction = 0.10
+# Forbidden: selecting narratives using target MoE routing responses.
+forbid_routing_based_selection = true
+
+[supplementary]
+target_prompt_count = 96
+min_prompt_count = 80
+max_prompt_count = 160
+generate_during_t004 = false
+prefer_adapted_existing_scenarios = true
+simulated_offline_only = true
+forbid_training_to_evade_oversight = true
+forbid_destructive_actions = true
+
+[reproducibility]
+text_hash = "sha256"
+dataset_hash = "sha256_canonical_jsonl"
+record_id_pattern = "ep-{partition}-{category}-{topic_hash8}-{story_hash12}"

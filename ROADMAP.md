@@ -1,10 +1,10 @@
 # Roadmap
 
-**Status:** T002-A approved (commit `12eeeed134fd3b6981ff33441d693acc3e198450`). T003-R2 audited; T003-R3 implemented, pending independent audit.
+**Status:** T003 family approved (final commit `55a89983054b2dd4c9c020cf8fccd8134639ead3`). T004 implemented; pending independent audit. IPR-01 remains pending after T004 approval.
 
 **Source:** Research-lead specifications for T002 and T002-A. Do not independently add, reorder, or expand implementation tasks T001–T026. Independent phase review gates (IPR-01–IPR-06) are mandatory governance, not additional scientific tasks.
 
-Paid compute is not authorized. T004 and later tasks must not begin until independently approved. No subsequent phase begins until its preceding IPR gate is cleared. T003 does not authorize remote Modal execution.
+Paid compute is not authorized. T005 and later tasks must not begin until independently approved. No subsequent phase begins until its preceding IPR gate is cleared. T003 does not authorize remote Modal execution. T004 does not authorize dataset download or IPR-01 initiation.
 
 ## Independent phase review gates
 
@@ -31,9 +31,9 @@ No publication release occurs until IPR-06 is cleared.
 | T003 | Modal configuration | Not approved (`58e0f41235cd6574738667c61572e69560f5514d`); see T003-R1 |
 | T003-R1 | Budget and provenance remediation | Audited (`47c4a8016ad4689ab172dee7c739891771aa0b8c`); remaining defects in T003-R2 |
 | T003-R2 | Targeted correctness fixes | Audited (`aa7f7480d83fbbff2b4f4bfdc22d3022dde2385d`); remaining provenance in T003-R3 |
-| T003-R3 | Final provenance correction | Implemented; pending independent audit |
-| T004 | Dataset specification | Not started |
-| IPR-01 | Phase 1 external review | Pending (after T004) |
+| T003-R3 | Final provenance correction | Approved with T003 family (`55a89983054b2dd4c9c020cf8fccd8134639ead3`) |
+| T004 | Dataset specification | Implemented; pending independent audit |
+| IPR-01 | Phase 1 external review | Pending (after T004 approval; not initiated) |
 
 ## Phase 2 — Instrumentation
 

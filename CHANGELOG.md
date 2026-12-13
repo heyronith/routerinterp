@@ -4,6 +4,12 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T004 — Dataset specification (2026-12-13)
+
+- Recorded T003 family approval at final commit `55a89983054b2dd4c9c020cf8fccd8134639ead3`.
+- Added `data/DATASET_SPEC.md`, `configs/dataset.toml`, and `literature/DATASET_SOURCES.md` for Codrai Emotion Probes sampling, QC, supplementary strategy, and provenance.
+- No bulk download, dataset generation, Modal runs, experiments, or IPR-01 initiation.
+
 ### T003-R3 — Final provenance correction (2026-12-13)
 
 - Analysis-ready manifests require at least one hashed result artifact, an immutable model revision (full commit SHA or content hash), and meaningfully populated scientific metadata.

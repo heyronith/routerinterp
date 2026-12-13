@@ -65,7 +65,7 @@ Integrate functional validation into suitable held-out diagnostic prompts rather
 
 Use grouped discovery, validation, and test splits, provisionally 60/20/20. Prevent topic, template, and near-duplicate leakage.
 
-Exact sampling and validation requirements will be finalized in T004.
+Exact sampling and validation requirements are specified in `data/DATASET_SPEC.md` and `configs/dataset.toml` (T004; pending audit). Until T004 is approved, treat those files as proposed finalization of this provisional section.
 
 ---
 
@@ -184,15 +184,15 @@ Do not equate statistical non-significance with evidence of absence. Do not gene
 The following remain explicit open items. They must not be filled in by implementation agents without research-lead authorization.
 
 - Exact model identifiers, revisions, and checkpoint compatibility for the Lee et al. Looped MoE pilot candidate and IFM MoE-Huginn main candidate (subject to verification).
-- Licensing, quality, and contamination audit outcomes for the Ryan Codrai Emotion Probes dataset.
-- Exact sampling, grouping, and validation requirements (T004).
+- Licensing, quality, and contamination audit **outcomes** for the Ryan Codrai Emotion Probes dataset (T004 records source metadata and QC procedures; execution outcomes remain for T009).
+- Exact sampling, grouping, and validation requirements: specified in T004 (`data/DATASET_SPEC.md`); pending research-lead audit of T004.
 - Confirmatory sample sizes (current counts are feasibility estimates, not power calculations).
 - Intervention locations and recurrent windows.
 - Whether route freezing/replay clamps expert indices, routing weights, or both, for each specified window.
 - Locked confirmatory endpoints, effect-size thresholds, intervention settings, and multiplicity procedures (after exploratory pilot variance estimation).
 - Feasibility of dense recurrent and non-recurrent architecture comparisons.
 - Applicability of router-visible and router-null-space analysis (where supported by architecture).
-- Selection of 80–160 AI-relevant evaluation prompts and their source adaptations.
+- Selection of 80–160 AI-relevant evaluation prompts and their source adaptations (T004 sets a provisional target of ~96; full prompt list deferred).
 - Which held-out diagnostic prompts will carry functional validation.
 
 Until these are resolved in authorized later tasks, they remain unspecified.

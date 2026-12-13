@@ -4,7 +4,7 @@ Research repository for investigating whether high-level affective representatio
 
 Primary candidates: desperation and calmness.
 
-Scientific methodology is documented in `RESEARCH_PROTOCOL.md` (T002 approved). Task sequencing and independent phase-review gates are in `ROADMAP.md` (T002-A approved). T003 added local Modal infrastructure; **remote execution is not authorized**. No paid compute is authorized. No subsequent phase begins until its preceding IPR gate is cleared.
+Scientific methodology is documented in `RESEARCH_PROTOCOL.md` (T002 approved). Task sequencing and independent phase-review gates are in `ROADMAP.md` (T002-A approved). T003 added local Modal infrastructure; **remote execution is not authorized**. T004 specifies the dataset plan in `data/DATASET_SPEC.md` without downloading data. No paid compute is authorized. No subsequent phase begins until its preceding IPR gate is cleared.
 
 ## Roles
 
@@ -51,8 +51,8 @@ python -m routerinterp.execution.dry_run
 | Path | Purpose |
 | --- | --- |
 | `src/routerinterp/` | Installable package (models, instrumentation, representations, interventions, analysis) |
-| `configs/` | Compute policy and empty production run approvals |
-| `data/` | Datasets (not committed; see `.gitignore`) |
+| `configs/` | Compute policy, empty production run approvals, dataset sampling config |
+| `data/` | Dataset specification; raw datasets gitignored |
 | `experiments/` | Experiment entry points (later tasks) |
 | `tests/` | Unit and smoke tests |
 | `modal_jobs/` | Modal app definition (inert; not executed in T003) |
@@ -73,8 +73,9 @@ python -m routerinterp.execution.dry_run
 - **T003** — Modal infrastructure configuration: not approved (`58e0f41235cd6574738667c61572e69560f5514d`).
 - **T003-R1** — Budget and provenance remediation: audited (`47c4a8016ad4689ab172dee7c739891771aa0b8c`).
 - **T003-R2** — Targeted correctness fixes: audited (`aa7f7480d83fbbff2b4f4bfdc22d3022dde2385d`).
-- **T003-R3** — Final provenance correction: implemented; pending independent audit.
-- **T004–T026** — Not started. Do not implement until the research lead authorizes the next task.
-- **IPR-01–IPR-06** — Pending. No fabricated reports.
+- **T003-R3** — Final provenance correction: approved with T003 family (`55a89983054b2dd4c9c020cf8fccd8134639ead3`).
+- **T004** — Dataset specification: implemented; pending independent audit.
+- **T005–T026** — Not started. Do not implement until the research lead authorizes the next task.
+- **IPR-01** — Pending after T004 approval (not initiated). **IPR-02–IPR-06** — Pending. No fabricated reports.
 
 See `ROADMAP.md` for the full task list and `reviews/` for gate procedure.

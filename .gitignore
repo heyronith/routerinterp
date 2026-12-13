@@ -85,6 +85,7 @@ figures/*
 data/*
 !data/.gitkeep
 !data/README.md
+!data/DATASET_SPEC.md
 
 # Logs
 *.log
