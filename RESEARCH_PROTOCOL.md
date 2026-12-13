@@ -1,10 +1,12 @@
 # Research Protocol
 
-**Status:** Implemented in T002; pending independent audit by the research lead.
+**Status:** T002 approved. T002-A governance amendment implemented; pending independent audit.
 
-**Source:** Research-lead specification for T002. Do not independently introduce scientific assumptions or modify the research direction.
+**Source:** Research-lead specifications for T002 (methodology) and T002-A (phase-review governance). Do not independently introduce scientific assumptions or modify the research direction.
 
 **T001 approval:** Independently audited and approved. Audited commit: `eb7718b55dcd09b7477a51f6c69ce44c5ffd81f2`.
+
+**T002 approval:** Independently audited and approved. Audited commit: `44b9183aae7aa99c7f173ff0951468133e5e4288`.
 
 Paid compute is not authorized by this protocol. Experimental execution begins only after later authorized tasks and explicit user approval.
 
@@ -194,3 +196,35 @@ The following remain explicit open items. They must not be filled in by implemen
 - Which held-out diagnostic prompts will carry functional validation.
 
 Until these are resolved in authorized later tasks, they remain unspecified.
+
+---
+
+## 13. Independent phase reviews
+
+This section is a T002-A governance amendment. It does not change hypotheses, experimental conditions, controls, or task numbering T001–T026.
+
+Research-lead audits remain mandatory after every implementation task. An external research agent conducts an independent review after every phase.
+
+| Gate | After | Focus |
+| --- | --- | --- |
+| IPR-01 | T004 | Novelty, methodology, dataset design, and feasibility |
+| IPR-02 | T008 | Architecture mapping, instrumentation, and measurement correctness |
+| IPR-03 | T012 | Representation validity and confounding variables |
+| IPR-04 | T017 | Causal evidence, statistical validity, and scaling justification |
+| IPR-05 | T022 | Replication, robustness, and alternative explanations |
+| IPR-06 | T026 | Manuscript claims and reproducibility |
+
+Rules:
+
+- The external reviewer must inspect the actual repository at a specified commit, including relevant code, configurations, tests, logs, artifacts, and primary literature.
+- The external reviewer operates in read-only mode.
+- Reviews must distinguish verified evidence from reported or inaccessible evidence.
+- Findings are classified as Critical, Major, Minor, or Advisory.
+- Critical and Major findings must be resolved and independently verified before progression.
+- Missing essential evidence blocks progression.
+- The research lead evaluates the external findings and documents responses.
+- The user retains final authority over research decisions and expenditure.
+- No subsequent phase begins until its preceding review gate is cleared.
+- No publication release occurs until IPR-06 is cleared.
+
+Procedure, brief, and template: `reviews/`. All six reviews are initially pending. Do not fabricate completed reports.

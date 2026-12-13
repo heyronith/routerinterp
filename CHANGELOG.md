@@ -4,6 +4,14 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T002-A — Independent phase review governance (2026-12-13)
+
+- Recorded T002 independent approval at commit `44b9183aae7aa99c7f173ff0951468133e5e4288`.
+- Added mandatory external review gates IPR-01 through IPR-06 after T004, T008, T012, T017, T022, and T026.
+- Documented review rules in `AGENTS.md` and `RESEARCH_PROTOCOL.md` §13 without changing scientific methodology or T001–T026 numbering.
+- Added `reviews/README.md`, `reviews/REVIEWER_BRIEF.md`, and `reviews/REVIEW_TEMPLATE.md`. No completed review reports.
+- Documentation only. No Modal, models, datasets, experiments, or paid services.
+
 ### T002 — Research protocol and roadmap (2026-12-13)
 
 - Recorded T001 independent approval at commit `eb7718b55dcd09b7477a51f6c69ce44c5ffd81f2`.

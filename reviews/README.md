@@ -1,0 +1,43 @@
+# Independent phase reviews
+
+Mandatory external scientific and technical review gates sit at the end of each research phase. This directory holds the reviewer brief, the report template, and (when they exist) completed reports.
+
+Do not create fictional completed reviews. Reports `reviews/IPR-01.md` through `reviews/IPR-06.md` are written only after an external reviewer inspects a specified commit.
+
+## Schedule
+
+| Gate | After task | Phase | Review focus | Status |
+| --- | --- | --- | --- | --- |
+| IPR-01 | T004 | 1 Foundation | Novelty, methodology, dataset design, and feasibility | Pending |
+| IPR-02 | T008 | 2 Instrumentation | Architecture mapping, instrumentation, and measurement correctness | Pending |
+| IPR-03 | T012 | 3 Representations | Representation validity and confounding variables | Pending |
+| IPR-04 | T017 | 4 Causal experiments | Causal evidence, statistical validity, and scaling justification | Pending |
+| IPR-05 | T022 | 5 Replication | Replication, robustness, and alternative explanations | Pending |
+| IPR-06 | T026 | 6 Publication | Manuscript claims and reproducibility | Pending |
+
+All six reviews are initially pending.
+
+## Submission procedure
+
+1. Complete every implementation task in the phase. Each task still requires a research-lead audit.
+2. Record the exact commit SHA to be reviewed.
+3. Provide the external reviewer with `reviews/REVIEWER_BRIEF.md`, this README, `reviews/REVIEW_TEMPLATE.md`, `AGENTS.md`, `RESEARCH_PROTOCOL.md`, `ROADMAP.md`, and the repository URL plus commit SHA.
+4. The external reviewer inspects the actual repository at that commit in **read-only** mode, including relevant code, configurations, tests, logs, artifacts, and primary literature.
+5. The reviewer files a report as `reviews/IPR-0N.md` using `REVIEW_TEMPLATE.md`. The original reviewer text remains distinguishable from later research-team responses.
+6. The research lead evaluates the findings and documents responses in the same file, without rewriting the original report.
+7. Critical and Major findings must be resolved and independently verified. Missing essential evidence blocks progression.
+8. The user retains final authority over research decisions and expenditure.
+9. Only after the gate is cleared may the next phase begin. Publication release requires a cleared IPR-06.
+
+## Progression rules
+
+- Research-lead audits remain mandatory after every implementation task.
+- An external research agent conducts an independent review after every phase.
+- No subsequent phase begins until its preceding review gate is cleared.
+- No publication release occurs until IPR-06 is cleared.
+- Findings are classified as Critical, Major, Minor, or Advisory.
+- Critical and Major findings must be resolved and independently verified before progression.
+- Missing essential evidence blocks progression.
+- Reviews must distinguish verified evidence from reported or inaccessible evidence.
+- The external reviewer operates in read-only mode and incurs **$0** expenditure unless the user separately authorizes otherwise.
+- T003 and later implementation work remain unauthorized until their own research-lead approvals; this governance file does not authorize them.
