@@ -1,6 +1,7 @@
 # Local compute policy for future Modal jobs.
 # Estimates are application-side safeguards, not Modal billing caps.
-# Pricing retrieved 2026-12-13 from https://modal.com/pricing
+# Pricing re-verified 2026-12-13 from https://modal.com/pricing (IPR-01-R3).
+# Adding H100/H200 does not authorize spend. Production authorizations remain empty.
 
 [pricing]
 retrieved_date = "2026-12-13"
@@ -11,14 +12,19 @@ volume_usd_per_gib_per_month = 0.09
 network_egress_usd_per_gib = 0.04
 
 [pricing.gpu_usd_per_sec]
+# Preferred scientific stack (IPR-01-R3): H100; H200 fallback.
+H100 = 0.001192
+H200 = 0.001386
+A100 = 0.000747
+L40S = 0.000553
+A10 = 0.000275
 L4 = 0.000206
 T4 = 0.000150
-A10 = 0.000275
-L40S = 0.000553
 
 [limits]
 cpu_only_default = true
-pilot_gpu_candidate = "L4"
+# Planning candidate only. Still requires explicit per-run approval and $ authorization.
+pilot_gpu_candidate = "H100"
 max_containers = 1
 min_containers = 0
 retries = 0
@@ -41,8 +47,9 @@ treat_free_credits_as_authorization = false
 allow_unbudgeted_storage = false
 allow_unbudgeted_network = false
 # Application safeguards do not replace Modal workspace billing controls.
+# Planning caps (not authorization): pilot $40; project $250–600.
 
 [volumes]
-# Intended names only. Do not create these during T003.
+# Intended names only. Do not create these during infrastructure-only tasks.
 models_cache = "routerinterp-models"
 artifacts = "routerinterp-artifacts"

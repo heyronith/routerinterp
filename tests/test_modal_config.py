@@ -25,7 +25,11 @@ def test_compute_toml_resource_limits() -> None:
     cfg = load_compute_config()
     limits = cfg["limits"]
     assert limits["cpu_only_default"] is True
-    assert limits["pilot_gpu_candidate"] == "L4"
+    # IPR-01-R3 planning candidate for Huginn FA3 stack; still not authorized to spend.
+    assert limits["pilot_gpu_candidate"] == "H100"
+    gpus = cfg["pricing"]["gpu_usd_per_sec"]
+    assert gpus["H100"] == pytest.approx(0.001192)
+    assert gpus["H200"] == pytest.approx(0.001386)
     assert limits["max_containers"] == 1
     assert limits["min_containers"] == 0
     assert limits["retries"] == 0

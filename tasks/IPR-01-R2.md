@@ -101,6 +101,8 @@ Architecture mapping of cross-iteration routers remains T006 (architecture porti
 
 ## Status
 
-Implemented (documentation only); pending research-lead audit of IPR-01-R2.
+Independently audited and approved.
 
-**IPR-01 remains NOT CLEARED.** F6 remains an open Major finding (IPR-01-R3).
+Approved commit: `09104ba71628929a172ef29cd52d6ecb5dfb82b9`
+
+**IPR-01 remains NOT CLEARED.** Subsequent model/compute remediation: IPR-01-R3.

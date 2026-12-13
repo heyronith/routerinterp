@@ -48,17 +48,18 @@ A decodable representation alone is insufficient evidence of a functional affect
 
 ## Provisional models
 
-- **Pilot candidate:** Lee et al. Looped MoE.
-- **Main candidate:** IFM MoE-Huginn.
-- Model specifications and checkpoint compatibility remain subject to verification.
-- Frozen pretrained model weights.
-- Diagnostic probes and representation extraction permitted.
+- **Execution model (IPR-01-R3):** `IFM/LoopedLM-P1-moe-huginn-500b` for engineering validation, exploratory scientific pilot, and confirmatory experiments (stages distinguished by purpose, partitions, and locks).
+- **Removed from planned execution:** Lee et al. Looped MoE.
+- Optional within-architecture robustness: Huginn 336B; Phase 5 control architectures documented in `docs/MODEL_SPEC.md` (not automatic).
+- Preferred planning GPU: H100 + FlashAttention 3; H200 fallback. **$0 authorized.**
+- Frozen pretrained model weights. Diagnostic probes permitted.
+- Details: `docs/MODEL_SPEC.md`, `configs/model.toml`, `docs/COMPUTE_FEASIBILITY.md`.
 
 ## Provisional dataset strategy
 
 Source: existing Ryan Codrai Emotion Probes dataset, subject to licensing, quality, and contamination audits.
 
-Provisional sampling (feasibility estimates, not power calculations): desperation 200, calmness 200, fear 200, frustration 200, anxiety 200, neutral 200 (total 1,200). Supplement with 80–160 AI-relevant evaluation prompts adapted from established research where practical. Functional validation uses suitable held-out diagnostic prompts rather than automatically constructing a third dataset. Grouped discovery/validation/test splits, provisionally 60/20/20; prevent topic, template, and near-duplicate leakage. Exact sampling and validation requirements are finalized in T004.
+Provisional sampling (feasibility estimates, not power calculations): seven categories × 200 = 1,400 primary narratives (desperation, calmness, fear, frustration, anxiety, relaxation, neutral), plus up to 120 disjoint discovery denoising neutrals. Supplement with ~96 AI prompts in a feasibility × pressure factorial. Grouped 60/20/20 topic splits (840/280/280). Exact rules: `data/DATASET_SPEC.md` (T004 + IPR-01-R2).
 
 ## Budget (as documented; no paid compute currently authorized)
 

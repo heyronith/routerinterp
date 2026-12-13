@@ -4,6 +4,13 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### IPR-01-R3 — Model strategy, compute feasibility, research records (2026-12-13)
+
+- Recorded IPR-01-R2 approval at `09104ba71628929a172ef29cd52d6ecb5dfb82b9`.
+- Adopted Huginn-500B-only execution strategy; removed Lee et al. from planned execution; verified Hub revision, checkpoint, manifest SHA, and xllm-loop commit without downloading weights.
+- Added `docs/MODEL_SPEC.md`, `docs/COMPUTE_FEASIBILITY.md`, `literature/RELATED_WORK.md`, `configs/model.toml`; priced H100/H200 in `configs/compute.toml`.
+- Updated T005/T018/T019 roadmap scopes. Gate remains **NOT CLEARED**. $0. No downloads or Modal jobs.
+
 ### IPR-01-R2 — Dataset and construct validity remediation (2026-12-13)
 
 - Recorded IPR-01-R1 approval at `65128471ce3db000c62d80b0a96c0c4ac807c3fd`.

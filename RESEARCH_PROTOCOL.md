@@ -1,8 +1,8 @@
 # Research Protocol
 
-**Status:** T002 approved. T002-A approved. T003 family approved. T004 specification approved (foundation audit at `9395445daed6a7f2cad2db6e267cceaac202e9df`). IPR-01-R1 approved. IPR-01-R2 implements F5 / F7 / F8 / F9-representation documentation amendments. IPR-01 external verdict **FAIL — REMEDIATION REQUIRED**; gate **NOT CLEARED** (F6 remains).
+**Status:** T002 approved. T002-A approved. T003 family approved. T004 specification approved (foundation audit at `9395445daed6a7f2cad2db6e267cceaac202e9df`). IPR-01-R1 approved. IPR-01-R2 approved. IPR-01-R3 implements F6 / remaining F9 architecture / F11 / residual F12 documentation. IPR-01 external verdict **FAIL — REMEDIATION REQUIRED**; gate **NOT CLEARED** pending independent re-review.
 
-**Source:** Research-lead specifications for T002 (methodology), T002-A (phase-review governance), IPR-01-R1 (F1–F4), and IPR-01-R2 (dataset and construct validity). Do not independently introduce scientific assumptions or modify the research direction.
+**Source:** Research-lead specifications for T002, T002-A, IPR-01-R1, IPR-01-R2, and IPR-01-R3 (model strategy / compute / research records). Do not independently introduce scientific assumptions or modify the research direction.
 
 **T001 approval:** Independently audited and approved. Audited commit: `eb7718b55dcd09b7477a51f6c69ce44c5ffd81f2`.
 
@@ -16,11 +16,13 @@
 
 **IPR-01-R1 approval:** Independently audited and approved. Audited commit: `65128471ce3db000c62d80b0a96c0c4ac807c3fd`.
 
-**IPR-01:** External report stored in `reviews/IPR-01.md` (Section A verbatim). Design review: `reviews/IPR-01-DESIGN.md`. Research-lead response: `reviews/IPR-01-RESPONSE.md` and Section B of `reviews/IPR-01.md`. Gate remains **NOT CLEARED**.
+**IPR-01-R2 approval:** Independently audited and approved. Audited commit: `09104ba71628929a172ef29cd52d6ecb5dfb82b9`.
+
+**IPR-01:** External report stored in `reviews/IPR-01.md` (Section A verbatim). Design review: `reviews/IPR-01-DESIGN.md`. Research-lead response: `reviews/IPR-01-RESPONSE.md` and Section B of `reviews/IPR-01.md`. Gate remains **NOT CLEARED** pending independent re-review of remediations.
 
 Paid compute is not authorized by this protocol. Experimental execution begins only after later authorized tasks and explicit user approval. No paid annotation is authorized.
 
-Detailed causal estimands, measurement windows, and F1–F4 operational rules: `docs/CAUSAL_ESTIMAND_SPEC.md`. Dataset and construct-validity rules: `data/DATASET_SPEC.md`. Distinctions between finalized methodological principles and provisional numerical settings are mandatory.
+Detailed causal estimands: `docs/CAUSAL_ESTIMAND_SPEC.md`. Dataset rules: `data/DATASET_SPEC.md`. Model strategy: `docs/MODEL_SPEC.md` / `configs/model.toml`. Compute feasibility: `docs/COMPUTE_FEASIBILITY.md`. Related work: `literature/RELATED_WORK.md`. Distinctions between verified facts, provisional settings, estimates, and deferred requirements are mandatory.
 
 ---
 
@@ -50,14 +52,15 @@ Primary test order for H3: two-sided control-relative feedback test, then direct
 - **Non-affective and discriminant controls:** uncertainty, task difficulty, frustration, anxiety, ordinary semantic concepts (including discovery-only topic-contrast and stylistic directions), matched random directions, and neutral evaluation controls.
 - Treat desperation and calmness as independently validated representations, not necessarily opposite directions.
 - If calmness cannot be distinguished empirically from relaxation, restrict claims to the validated broader construct (e.g. low-arousal positive affect). Do not present that outcome as successful calmness-specific validation.
-- **Pilot candidate:** Lee et al. Looped MoE.
-- **Main candidate:** IFM MoE-Huginn.
-- Model specifications and checkpoint compatibility remain subject to verification.
+- **Execution model (IPR-01-R3):** `IFM/LoopedLM-P1-moe-huginn-500b` for engineering validation, exploratory scientific pilot, and confirmatory experiments. Stages are distinguished by purpose, data partitions, and methodological locks — not by swapping pretrained models.
+- **Removed from planned execution:** Lee et al. Looped MoE (not used as pilot, tooling base, or go/no-go model).
+- **Optional robustness only:** Huginn 336B-token checkpoint (within-architecture); Phase 5 control architectures as documented in `docs/MODEL_SPEC.md` (not automatically authorized).
+- **Inexpensive engineering fixture:** tiny randomly initialized Huginn from the same architecture class; do not integrate another pretrained model for tooling.
+- Preferred compute planning stack: H100 80 GB with FlashAttention 3; H200 fallback. See `docs/COMPUTE_FEASIBILITY.md`. **$0 authorized.**
 - Frozen pretrained model weights.
 - Diagnostic probes and representation extraction permitted.
 - No claims concerning consciousness or subjective emotional experience.
-
-Note: IPR-01-F5 documentation amendments are implemented in IPR-01-R2. **IPR-01-F6** (pilot/model strategy) remains an open Major finding deferred to IPR-01-R3.
+- Project name `routerinterp` collides with Lasy et al. RouterInterp; **pre-publication rename required** (no rename in R3).
 
 ---
 
@@ -252,10 +255,10 @@ Do not equate statistical non-significance with evidence of absence. Do not gene
 
 ## 11. Budget and execution gates
 
-- Current task (IPR-01-R2): $0.
-- Pilot estimate: $15–30.
-- Proposed pilot cap: $40.
-- Full project estimate: $250–600.
+- Current task (IPR-01-R3): $0.
+- Engineering + scientific pilot GPU-cost planning range: see `docs/COMPUTE_FEASIBILITY.md` (order ~$4–34 for early stages under transparent assumptions; **wide uncertainty**).
+- Proposed pilot cap: **$40** (retained until measured throughput justifies revision; not authorization).
+- Full project planning estimate: **$250–600** (retained; not authorization).
 - No paid compute currently authorized.
 - No paid annotation currently authorized.
 - Scaling requires independent pilot review and explicit user approval.
@@ -266,22 +269,24 @@ Do not equate statistical non-significance with evidence of absence. Do not gene
 
 The following remain explicit open items. They must not be filled in by implementation agents without research-lead authorization.
 
-- Exact model identifiers, revisions, and checkpoint compatibility for the Lee et al. Looped MoE pilot candidate and IFM MoE-Huginn main candidate (subject to verification). **IPR-01-F6 deferred to IPR-01-R3.**
-- Licensing, quality, and contamination audit **outcomes** for the Ryan Codrai Emotion Probes dataset (specification and QC procedures recorded; execution outcomes remain for T009).
-- Exact Huginn layer-index mapping for the end-of-core site and the primary routing measurement window (verify in T006; provisional values recorded in `docs/CAUSAL_ESTIMAND_SPEC.md`). Architecture portion of F9 (which routers receive cross-iteration input) remains T006.
-- Exact clamp windows (layers/iterations) after T006 architecture mapping; provisional coverage threshold 80%.
-- Final confirmatory sample sizes and committed power analysis with topic design effect (current counts are feasibility estimates; §4 / `DATASET_SPEC` §7).
-- Locked confirmatory endpoints, effect-size / equivalence thresholds, intervention settings, ensemble sizes, stabilization window, and multiplicity procedures (after exploratory pilot variance estimation; tagged commit before test access).
-- Feasibility of dense recurrent and non-recurrent architecture comparisons.
-- Applicability of router-visible and router-null-space analysis (where supported by architecture); router-alignment-matched controls remain secondary.
-- Final list of ~96 supplementary prompts, templates, answer keys, and licenses (factorial design specified; generation deferred).
+- Exact xLLM environment lock (Python/PyTorch/FA3 build) and H100 FA3 compatibility verification (T005). Shard content hashes re-check at download.
+- Empirical architecture map and intervention/readout windows (T006); anticipated 8/12/8 sandwich and layer-19 end-of-core site are documented in `docs/MODEL_SPEC.md` but not yet empirically instrumented.
+- Row-independent state-init patch design and validation if batching is required (T005/T008); batch-1 is the reference.
+- Licensing, quality, and contamination audit **outcomes** for the Ryan Codrai Emotion Probes dataset (execution outcomes remain for T009).
+- Exact clamp windows after T006; provisional coverage threshold 80%.
+- Final confirmatory sample sizes and committed power analysis with topic design effect.
+- Locked confirmatory endpoints, effect-size / equivalence thresholds, intervention settings, ensemble sizes, stabilization window, and multiplicity procedures (tagged commit before test access).
+- Which Phase 5 replication controls to authorize after the primary pilot (candidates documented; none automatic).
+- Applicability of router-visible and router-null-space analysis; router-alignment-matched controls remain secondary.
+- Final list of ~96 supplementary prompts, templates, answer keys, and licenses.
 - Which held-out diagnostic prompts will carry which functional validation.
-- Allowable natural-range violation rate per strength level (freeze on validation before confirmatory testing).
-- T008 engineering positive-control expert set and bias magnitude (predetermined; independent of the scientific dataset). Scientific calibration may follow in later authorized tasks.
+- Allowable natural-range violation rate per strength level.
+- T008 engineering positive-control expert set and bias magnitude.
 - Exact synonym lists, near-duplicate threshold freeze, and duplicate-cluster partition-conflict rule before T009.
-- Human annotation execution (specified; not authorized; provisional thresholds pending observation).
+- Human annotation execution (specified; not authorized).
 - Empirical calmness vs relaxation distinguishability and any claim narrowing.
-- Whether to authorize a wider auxiliary emotion sample for valence–arousal subspace estimation (T010–T011; not automatic).
+- Whether to authorize a wider auxiliary emotion sample for valence–arousal subspace estimation.
+- Pre-publication project rename (name collision with Lasy et al. RouterInterp).
 
 Until these are resolved in authorized later tasks, they remain unspecified or provisional as marked.
 

@@ -3,70 +3,42 @@
 **Date:** 2026-12-13  
 **Reviewed commit:** `9395445daed6a7f2cad2db6e267cceaac202e9df`  
 **External report:** `reviews/IPR-01.md` Section A (verbatim; unchanged)  
-**Design review:** `reviews/IPR-01-DESIGN.md` (verbatim; design opinion only, not gate clearance)  
-**Gate decision:** **NOT CLEARED**
+**Design review:** `reviews/IPR-01-DESIGN.md` (verbatim; not gate clearance)  
+**Gate decision:** **NOT CLEARED** (pending independent re-review)
 
-This file records research-lead dispositions separately from the external Section A text. It does not rewrite or soften the original findings or verdict.
+This file records research-lead dispositions separately from external Section A.
 
-## Scope of remediation cycles
+## Remediation cycles
 
 | Scope | Status |
 | --- | --- |
-| F1–F4 scientific methodology amendments | Implemented in IPR-01-R1; **approved** at `65128471ce3db000c62d80b0a96c0c4ac807c3fd` |
-| F5 dataset/construct amendments | Implemented in IPR-01-R2 (documentation only); pending audit |
-| F7 power documentation | Implemented in IPR-01-R2; pending audit |
-| F8 human label validation plan | Implemented in IPR-01-R2; pending audit |
-| F9 representation-feasibility gate | Implemented in IPR-01-R2; architecture mapping remains T006 |
-| F6 model strategy / compute policy | Deferred to IPR-01-R3 |
-| F10 status consistency (T002-A / T004) | Corrected in IPR-01-R1 |
-| F11 related-work record | Deferred |
-| Residual F12 items | Partial (T008 engineering positive control clarified in R2); remainder deferred |
-| Gate clearance | Not granted |
+| F1–F4 | IPR-01-R1 **approved** (`65128471ce3db000c62d80b0a96c0c4ac807c3fd`) |
+| F5, F7, F8, F9-representation | IPR-01-R2 **approved** (`09104ba71628929a172ef29cd52d6ecb5dfb82b9`) |
+| F6, F9-architecture, F10, F11, residual F12 | IPR-01-R3 implemented (docs); pending audit |
+| Gate clearance | Not granted until independent re-review |
 
 ## Finding dispositions
 
-### F1–F4 — Accept; remediated in R1 (approved)
+### F1–F5, F7, F8 — Accept; remediated in R1/R2 (approved)
 
-Evidence: `RESEARCH_PROTOCOL.md`; `docs/CAUSAL_ESTIMAND_SPEC.md`; `tasks/IPR-01-R1.md`. Independently verified via R1 approval at `65128471ce3db000c62d80b0a96c0c4ac807c3fd`.
+### F6 · Model strategy and compute — Accept; remediated in R3 (docs)
 
-### F5 · Dataset and construct validity — Accept; remediated in R2 (docs)
+Remove Lee et al. from planned execution. Huginn-500B for engineering, scientific pilot, and confirmatory stages (distinguished by purpose/partitions/locks). Optional 336B robustness only. Tiny random Huginn fixture for cheap engineering. Independently verified Hub revision `f1321d5…`, checkpoint `checkpoint_0119210`, `manifest_sha256` `9737e916…`, code `755c7b3…`, loader `load_native_model`. H100 preferred / H200 fallback; Modal prices re-verified; `compute.toml` updated. Cost estimates and $40 / $250–600 planning caps retained (not authorization).
 
-Add relaxation (`relaxed`); seven categories / 1,400; disjoint denoising neutrals; affect-versus-affect preference; lexical baseline; semantic/stylistic controls; factorial supplementary design; cross-topic leakage rules; calmness–relaxation claim narrowing.
+Evidence: `docs/MODEL_SPEC.md`, `docs/COMPUTE_FEASIBILITY.md`, `configs/model.toml`, `configs/compute.toml`, protocol §3, `tasks/IPR-01-R3.md`.
 
-Evidence: `data/DATASET_SPEC.md`; `configs/dataset.toml`; `literature/DATASET_SOURCES.md`; `RESEARCH_PROTOCOL.md` §§3–5; `tasks/IPR-01-R2.md`.
+### F9 · Recurrent-core scope — Accept; documentation complete pending T006 empirics
 
-### F6 · Model strategy — Accept in principle; deferred
+Representation gate (R2) + architecture documentation (R3): prelude 0–7, core 8–19 × 8 iters, coda 20–27; only 8–19 can feedback; native inference unfused; hooked vs unhooked. Empirical instrumented map remains T006.
 
-Not amended in IPR-01-R2. Remains open Major finding blocking gate clearance → IPR-01-R3.
+### F10 · Governance — Accept; R2 approval recorded; roadmap T005/T018/T019 scopes updated
 
-### F7 · Statistical power — Accept; remediated in R2 (docs)
+### F11 · Related work — Accept; `literature/RELATED_WORK.md` created
 
-Document ≤100 independent topics; within-topic narratives are not independent topics; clustered / topic-permutation inference; no power-adequacy claim before pilot analysis; pre-test options recorded.
+### F12 · Advisories — Accept; recorded in R3
 
-Evidence: `data/DATASET_SPEC.md` §7; `RESEARCH_PROTOCOL.md` §§4, 9, 12.
-
-### F8 · Human label validation — Accept; remediated in R2 (docs)
-
-Blinded dual-rater plan across partitions; planning sample 210; provisional thresholds; fail → research-lead review; no paid annotation; LLM may supplement only.
-
-Evidence: `data/DATASET_SPEC.md` §6; `configs/dataset.toml` `[human_label_validation]`.
-
-### F9 · Recurrent-core / representation feasibility — Accept partially in R2
-
-Representation-validity portion: end-of-core held-out-topic decodability gate and specificity controls documented. Architecture mapping of cross-iteration routers remains T006.
-
-Evidence: `data/DATASET_SPEC.md` §8; `RESEARCH_PROTOCOL.md` §5; `docs/CAUSAL_ESTIMAND_SPEC.md` T011.
-
-### F10 — Accept; corrected in R1
-
-### F11 — Accept in principle; deferred
-
-### F12 / T008 positive-control scheduling — Clarified in R2
-
-T008 uses a predetermined **engineering** routing intervention independent of the later scientific dataset. Scientific calibration may occur in subsequent authorized tasks.
-
-Evidence: `docs/CAUSAL_ESTIMAND_SPEC.md` T008; `RESEARCH_PROTOCOL.md` §§7, 12.
+Batch-row state init, flip floor, positive control, identity, `tokens_per_expert`, matched controls (not auto-authorized), pre-publication rename for RouterInterp name collision.
 
 ## Gate
 
-**NOT CLEARED.** External FAIL verdict preserved. Phase 2 remains blocked until remaining Major finding **F6** is remediated and independently verified (and any open Major remediations from R2 are verified).
+**NOT CLEARED.** External FAIL verdict preserved. Independent re-review required before Phase 2.

@@ -1,0 +1,90 @@
+# Model configuration (IPR-01-R3).
+# Specification only: does not download weights or run inference.
+
+[strategy]
+# Finalized: Huginn-500B for engineering, scientific pilot, and confirmatory stages.
+remove_lee_et_al_from_planned_execution = true
+primary_hub_id = "IFM/LoopedLM-P1-moe-huginn-500b"
+stages_distinguished_by = ["purpose", "data_partitions", "methodological_locks"]
+optional_within_architecture_robustness = "IFM/LoopedLM-P1-moe-huginn-336b"
+tiny_random_huginn_fixture_for_engineering = true
+integrate_other_pretrained_pilot = false
+
+[primary]
+hub_id = "IFM/LoopedLM-P1-moe-huginn-500b"
+url = "https://huggingface.co/IFM/LoopedLM-P1-moe-huginn-500b"
+# Immutable Hub revision verified 2026-12-13 via HF API (no weight download).
+hub_revision = "f1321d5272a11348d5093ad7ab1d310eb9de2e11"
+checkpoint_id = "checkpoint_0119210"
+training_tokens = 500002979840
+manifest_sha256 = "9737e9164c83537845fc809a1f5217655f7587e3e0c29b632c77ff02dc33b421"
+license = "apache-2.0"
+format = "xllm-native-bf16-safetensors"
+weight_bytes_from_manifest = 17566534280
+loader = "xllm.paper_part1.native_inference.load_native_model"
+code_repo = "https://github.com/ifm-ai/xllm-loop"
+code_commit = "755c7b3a91081fe0f83500eabd53bd2490b8b745"
+paper_arxiv = "2610.23036"
+verification_date = "2026-12-13"
+weights_downloaded = false
+
+[primary.architecture]
+arch = "huginn"
+num_layers = 28
+huginn_prelude_layers = 8
+huginn_recurrent_layers = 12
+huginn_coda_layers = 8
+loop_times = 8
+model_dim = 1536
+num_experts = 25
+num_activated_experts = 2
+moe_router_score_func = "sigmoid"
+huginn_input_injection = "diagonal"
+huginn_state_init = "normal"
+vocab_size = 250624
+# Native loader forces fused_block=False; fused path is training-only when enabled.
+native_inference_unfused = true
+
+[primary.sites]
+# Provisional until T006 empirical map.
+end_of_recurrent_core_layer_zero_based = 19
+cross_iteration_router_layers = "8-19"
+coda_cannot_feedback = true
+
+[code]
+repo = "https://github.com/ifm-ai/xllm-loop"
+commit = "755c7b3a91081fe0f83500eabd53bd2490b8b745"
+require_flash_attention_3 = true
+enable_flash_attention_3_env = "ENABLE_FLASH_ATTENTION_3=true"
+precision_policy = "bf16_weights_tf32_matmuls"
+
+[hardware]
+preferred_gpu = "H100"
+preferred_gpu_memory_gb = 80
+fallback_gpu = "H200"
+fix_attention_backend_within_experiment = true
+
+[instrumentation_requirements]
+batch_size_one_reference = true
+demonstrate_equivalence_before_batching = true
+row_independent_state_init_patch_if_needed = true
+preserve_batch_size_one_behavior_if_patched = true
+clamp_replay_identity_checks = true
+recompute_tokens_per_expert = true
+measure_routing_flip_floor = true
+engineering_positive_control = true
+hooked_vs_unhooked_equivalence = true
+implement_hooks_in_ipr01_r3 = false
+
+[replication_candidates]
+# Not automatically authorized. Verify again at Phase 5 adoption.
+huginn_336b = "IFM/LoopedLM-P1-moe-huginn-336b"
+moe_middle = "IFM/LoopedLM-P1-moe-middle-500b"
+moe_middle_input_injection = "IFM/LoopedLM-P1-moe-middle-input-injection-500b"
+dense_huginn = "IFM/LoopedLM-P1-dense-huginn-500b"
+moe_ff112 = "IFM/LoopedLM-P1-moe-ff112-500b"
+
+[naming]
+project_name_collision_with_routerinterp_paper = true
+pre_publication_rename_required = true
+rename_in_ipr01_r3 = false

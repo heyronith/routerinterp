@@ -294,39 +294,39 @@ Detailed finding-by-finding responses: `reviews/IPR-01-RESPONSE.md`. Remediation
 
 | Finding | Disposition | Remediation task |
 | --- | --- | --- |
-| F1 (Major) | Accept; remediated | IPR-01-R1 (**approved** at `65128471ce3db000c62d80b0a96c0c4ac807c3fd`) |
+| F1 (Major) | Accept; remediated | IPR-01-R1 (**approved** `65128471ce3db000c62d80b0a96c0c4ac807c3fd`) |
 | F2 (Major) | Accept; remediated | IPR-01-R1 (approved) |
 | F3 (Major) | Accept; remediated | IPR-01-R1 (approved) |
 | F4 (Major) | Accept; remediated | IPR-01-R1 (approved) |
-| F5 (Major) | Accept; remediated in documentation | IPR-01-R2 (implemented; pending audit) |
-| F6 (Major) | Accept in principle; deferred | IPR-01-R3 (not started) |
-| F7 (Minor) | Accept; remediated in documentation | IPR-01-R2 |
-| F8 (Minor) | Accept; remediated in documentation | IPR-01-R2 |
-| F9 (Minor) | Accept; representation-feasibility gate in R2; architecture map remains T006 | IPR-01-R2 + T006 |
-| F10 (Minor) | Accept; corrected | IPR-01-R1 (approved) |
-| F11 (Minor) | Accept in principle; deferred | Later authorized task |
-| F12 (Advisory) | Partial; T008 engineering positive-control scheduling clarified in R2 | R1/R2 partial; remainder later |
+| F5 (Major) | Accept; remediated | IPR-01-R2 (**approved** `09104ba71628929a172ef29cd52d6ecb5dfb82b9`) |
+| F6 (Major) | Accept; remediated in documentation | IPR-01-R3 (implemented; pending audit) |
+| F7 (Minor) | Accept; remediated | IPR-01-R2 (approved) |
+| F8 (Minor) | Accept; remediated | IPR-01-R2 (approved) |
+| F9 (Minor) | Accept; representation gate (R2) + architecture docs (R3); T006 empirics remain | IPR-01-R2/R3 + T006 |
+| F10 (Minor) | Accept; status + roadmap scopes updated through R3 | R1–R3 |
+| F11 (Minor) | Accept; related-work record created | IPR-01-R3 |
+| F12 (Advisory) | Accept; instrumentation requirements + pre-publication rename recorded | IPR-01-R3 |
 
-External verdict **FAIL — REMEDIATION REQUIRED** is preserved. Remediation documentation does **not** clear the gate.
+External verdict **FAIL — REMEDIATION REQUIRED** is preserved. Remediation documentation does **not** clear the gate; independent re-review is required.
 
 ### B.2 Remediation evidence and verification status
 
 | Finding ID | Remediation commit / evidence | Independently verified? | Status |
 | --- | --- | --- | --- |
-| IPR-01-F1 | IPR-01-R1 at `6512847…` | yes (R1 approval) | resolved (pending any re-review at gate) |
-| IPR-01-F2 | IPR-01-R1 | yes (R1 approval) | resolved (pending any re-review at gate) |
-| IPR-01-F3 | IPR-01-R1 | yes (R1 approval) | resolved (pending any re-review at gate) |
-| IPR-01-F4 | IPR-01-R1 | yes (R1 approval) | resolved (pending any re-review at gate) |
-| IPR-01-F5 | IPR-01-R2: `data/DATASET_SPEC.md`, `configs/dataset.toml`, protocol §§3–5 | no | open (implemented; pending verification) |
-| IPR-01-F6 | Deferred to IPR-01-R3 | no | open |
-| IPR-01-F7 | IPR-01-R2: `DATASET_SPEC` §7; protocol §§4, 9, 12 | no | open (implemented; pending verification) |
-| IPR-01-F8 | IPR-01-R2: `DATASET_SPEC` §6 | no | open (implemented; pending verification) |
-| IPR-01-F9 | R2 decodability gate; T006 architecture map outstanding | no | open (partial) |
-| IPR-01-F10 | IPR-01-R1 status corrections | yes (R1 approval) | resolved |
-| IPR-01-F11 | Deferred | no | open |
-| IPR-01-F12 | T008 engineering positive control clarified in R2 | no | open (partial) |
+| IPR-01-F1 | IPR-01-R1 at `6512847…` | yes (R1 approval) | remediated (re-review pending) |
+| IPR-01-F2 | IPR-01-R1 | yes | remediated (re-review pending) |
+| IPR-01-F3 | IPR-01-R1 | yes | remediated (re-review pending) |
+| IPR-01-F4 | IPR-01-R1 | yes | remediated (re-review pending) |
+| IPR-01-F5 | IPR-01-R2 at `09104ba…` | yes (R2 approval) | remediated (re-review pending) |
+| IPR-01-F6 | IPR-01-R3: `docs/MODEL_SPEC.md`, `docs/COMPUTE_FEASIBILITY.md`, `configs/model.toml`, `configs/compute.toml` | no | open (implemented; pending verification) |
+| IPR-01-F7 | IPR-01-R2 | yes (R2 approval) | remediated (re-review pending) |
+| IPR-01-F8 | IPR-01-R2 | yes (R2 approval) | remediated (re-review pending) |
+| IPR-01-F9 | R2 gate + R3 architecture docs; T006 empirical map outstanding | no | open (docs complete; empirics deferred) |
+| IPR-01-F10 | R1–R3 status/roadmap alignment | partial | open (R3 pending audit) |
+| IPR-01-F11 | `literature/RELATED_WORK.md` | no | open (implemented; pending verification) |
+| IPR-01-F12 | R3 model/instrumentation/naming records | no | open (implemented; pending verification) |
 
-Critical and Major findings must be resolved and independently verified before progression. Missing essential evidence blocks progression. **F6 remains an unresolved Major finding.** F5 documentation awaits independent verification.
+Critical and Major findings must be resolved and independently verified before progression. Missing essential evidence blocks progression. Documentation remediations for F1–F6 are filed; **gate remains uncleared pending independent re-review**.
 
 ### B.3 Final gate decision
 
@@ -335,4 +335,4 @@ Critical and Major findings must be resolved and independently verified before p
 | Decision | **NOT CLEARED** |
 | Decision date | 2026-12-13 |
 | Decided by | Research lead recommendation; user retains final authority |
-| Notes | External Section A verdict unchanged. IPR-01-R1 approved. IPR-01-R2 addresses F5/F7/F8/F9-representation documentation only. Gate remains uncleared while F6 (and unverified R2 Majors) remain open. |
+| Notes | External Section A verdict unchanged. R1 and R2 approved. R3 addresses F6 and remaining records. Independent re-review required before Phase 2. |

@@ -286,7 +286,7 @@ These requirements bind later tasks when authorized. This document does **not** 
 ## Explicitly out of scope for this document
 
 - F5 / F7 / F8 dataset and construct amendments (documented in `data/DATASET_SPEC.md` under IPR-01-R2; not duplicated here except where instrumentation tasks bind).
-- F6 model strategy and compute-policy amendments (IPR-01-R3).
+- F6 model strategy and compute-policy amendments (documented under IPR-01-R3 in `docs/MODEL_SPEC.md` / `docs/COMPUTE_FEASIBILITY.md`).
 - Implementation of T005–T017.
 - Experiments, model downloads, dataset preparation, annotation execution, Modal execution.
 - Gate clearance.

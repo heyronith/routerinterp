@@ -37,7 +37,7 @@ Defaults come from `configs/compute.toml`. `modal_jobs/app.py` builds function k
 | Setting | Value |
 | --- | --- |
 | Default compute | CPU-only |
-| Pilot GPU candidate | 1× L4 (not enabled until explicitly authorized) |
+| Pilot GPU candidate | 1× H100 (planning only; not enabled until explicitly authorized; H200 fallback priced) |
 | max_containers | 1 |
 | min_containers | 0 |
 | retries | 0 (no application retries) |
@@ -73,7 +73,7 @@ Pricing used in estimates: https://modal.com/pricing retrieved **2026-12-13**.
 
 - CPU $0.0000131 / core / sec
 - Memory $0.00000222 / GiB / sec
-- L4 $0.000206 / sec
+- H100 $0.001192 / sec; H200 $0.001386 / sec; L4 $0.000206 / sec (see `configs/compute.toml`)
 - Volumes $0.09 / GiB / month (1 TiB/month free on the published page; unused here)
 
 ## Volumes (not created in T003)
