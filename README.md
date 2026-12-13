@@ -4,7 +4,7 @@ Research repository for investigating whether high-level affective representatio
 
 Primary candidates: desperation and calmness.
 
-This repository currently contains **infrastructure only** (task T001). Scientific methodology lives in `RESEARCH_PROTOCOL.md` and `ROADMAP.md` after research-lead finalization. Do not treat those files as operational until they are approved.
+Scientific methodology is documented in `RESEARCH_PROTOCOL.md`. Task sequencing is in `ROADMAP.md`. T002 transcribed the research-lead specification; both files are **pending independent audit**. Do not treat them as operational for experiments until audited. No paid compute is authorized.
 
 ## Roles
 
@@ -13,7 +13,7 @@ See `AGENTS.md`. Summary:
 - ChatGPT is the research lead and independent auditor.
 - The user controls research decisions and expenditure.
 - Cursor implements only the currently authorized task.
-- Modal is reserved for later computational work; none is configured in T001.
+- Modal is reserved for later computational work; none is configured in T001 or T002.
 - GitHub is the authoritative project record.
 
 ## Local installation
@@ -36,7 +36,7 @@ ruff check .
 pytest
 ```
 
-GitHub Actions runs the same CPU-only lint and test steps on push and pull request. No GPU jobs or paid services are part of T001.
+GitHub Actions runs the same CPU-only lint and test steps on push and pull request. No GPU jobs or paid services are part of T001 or T002.
 
 ## Layout
 
@@ -57,5 +57,8 @@ GitHub Actions runs the same CPU-only lint and test steps on push and pull reque
 
 ## Status
 
-- **T001** — Repository initialization: in progress / completed on this branch.
-- **T002+** — Not started. Do not implement until the research lead authorizes the next task.
+- **T001** — Repository initialization: approved (commit `eb7718b55dcd09b7477a51f6c69ce44c5ffd81f2`).
+- **T002** — Research protocol and roadmap: implemented; pending independent audit.
+- **T003–T026** — Not started. Do not implement until the research lead authorizes the next task.
+
+See `ROADMAP.md` for the full task list.

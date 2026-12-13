@@ -4,6 +4,13 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T002 — Research protocol and roadmap (2026-12-13)
+
+- Recorded T001 independent approval at commit `eb7718b55dcd09b7477a51f6c69ce44c5ffd81f2`.
+- Transcribed research-lead methodology into `RESEARCH_PROTOCOL.md` (hypotheses, scope, dataset strategy, validity, instrumentation, causal conditions, controls, analysis, falsification, budget gates, unresolved decisions).
+- Populated `ROADMAP.md` with tasks T001–T026.
+- Documentation only. No experiments, model or dataset downloads, Modal configuration, GPU jobs, or paid services.
+
 ### T001 — Repository initialization (2026-12-13)
 
 - Added src-layout Python package `routerinterp`, pytest, Ruff, and CPU-only GitHub Actions CI.
