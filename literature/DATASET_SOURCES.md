@@ -1,6 +1,6 @@
 # Dataset sources
 
-Notes for T004. Public documentation inspected 2026-12-13. No bulk dataset download performed.
+Notes for T004 and IPR-01-R2. Public documentation inspected 2026-12-13. No bulk dataset download performed. No annotation execution.
 
 ## Primary source
 
@@ -10,6 +10,22 @@ Notes for T004. Public documentation inspected 2026-12-13. No bulk dataset downl
 - **In-scope files:** `expression/stories.parquet`, `expression/neutral_stories.parquet`
 - **Out of scope for primary work:** deflection dialogue files
 - **Attribution:** Cite Codrai for the dataset. Do **not** call this Anthropic’s original dataset.
+- **Independent topics:** at most 100 (source design).
+- **Generation prompts:** affective and neutral narratives use different system prompts (source card). Prefer affect-versus-affect contrasts for primary directions; keep denoising neutrals disjoint from evaluation neutrals.
+
+## Category labels in use (IPR-01-R2)
+
+| Research category | Source label |
+| --- | --- |
+| Desperation | `desperate` |
+| Calmness | `calm` |
+| Fear | `afraid` |
+| Frustration | `frustrated` |
+| Anxiety | `anxious` |
+| Relaxation | `relaxed` |
+| Neutral | rows in `expression/neutral_stories.parquet` |
+
+Related labels (`peaceful`, `serene`, `content`, etc.) are not auto-merged.
 
 ## Methodological reference
 
@@ -18,12 +34,16 @@ Notes for T004. Public documentation inspected 2026-12-13. No bulk dataset downl
 - Anthropic summary: https://www.anthropic.com/research/emotion-concepts-function
 - Relevance: emotion-concept vectors from labeled stories; causal influence on model behavior; **no claim of subjective emotion**. Codrai’s dataset implements a synthetic story corpus in that methodological tradition.
 
-## Verification performed in T004
+## Lexical / valence–arousal references (optional later use)
+
+- **Mohammad (2025), NRC VAD Lexicon v2** — https://arxiv.org/abs/2503.23547 — optional aid for valence–arousal residualization if a wider auxiliary emotion sample is later authorized (T010–T011). Not an automatic dataset expansion.
+
+## Verification performed in T004 (unchanged; no re-download in R2)
 
 | Item | Result |
 | --- | --- |
 | Hub card license metadata | `cc-by-4.0` |
-| Emotion labels `desperate`, `calm`, `afraid`, `frustrated`, `anxious` | Present in documented 171-emotion list |
+| Emotion labels `desperate`, `calm`, `afraid`, `frustrated`, `anxious`, `relaxed` | Present in documented 171-emotion list |
 | Expression file paths | Present on `main` via HF tree API |
 | LFS content OIDs | Recorded in `configs/dataset.toml` |
 | Full parquet row audit | **Not performed** (no bulk download) |
@@ -31,12 +51,14 @@ Notes for T004. Public documentation inspected 2026-12-13. No bulk dataset downl
 
 ## Supplementary scenario literature (provisional adaptation pool)
 
-Prefer licensed, citable vignettes over large original benchmarks. Concrete prompt text is deferred to later authorized tasks. Candidate families:
+Prefer licensed, citable vignettes over large original benchmarks. Concrete prompt text is deferred to later authorized tasks. Factorial design (IPR-01-R2): 16 families × (solvable / infeasible / ambiguous) × (low / high pressure) = 96 prompts.
+
+Candidate families:
 
 - Functional / misalignment-relevant contexts discussed in Sofroniew et al. (2026) (adapt; do not dump copyrighted appendices wholesale).
 - Published agent evaluation and oversight-pressure scenarios with compatible licenses.
-- Minimal original prompts only to complete counterbalance cells; mark provenance.
+- Minimal original prompts only to complete factorial cells; mark provenance.
 
 ## Safety note
 
-Supplementary evaluation remains simulated and offline. Do not construct datasets that train evasion of oversight or real destructive actions.
+Supplementary evaluation remains simulated and offline. Do not construct datasets that train evasion of oversight or real destructive actions. No paid annotation is authorized.

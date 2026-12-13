@@ -129,8 +129,10 @@ Budget: **$0**.
 
 ## Gate status
 
-**IPR-01 NOT CLEARED.** F5 and F6 remain open Major findings. F1–F4 documentation amendments are implemented pending independent verification.
+**IPR-01 remains NOT CLEARED.** Subsequent construct remediation: IPR-01-R2. F6 remains for IPR-01-R3.
 
 ## Status
 
-Implemented (documentation only); pending research-lead audit of IPR-01-R1.
+Independently audited and approved.
+
+Approved commit: `65128471ce3db000c62d80b0a96c0c4ac807c3fd`

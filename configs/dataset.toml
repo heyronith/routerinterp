@@ -1,5 +1,6 @@
-# Dataset specification configuration (T004).
-# Specification only: does not download or generate data.
+# Dataset specification configuration (T004 + IPR-01-R2).
+# Specification only: does not download, generate, or annotate data.
+# Provisional numerical settings are planning values, not empirically validated.
 
 [source]
 hub_id = "ryancodrai/emotion-probes"
@@ -12,6 +13,9 @@ revision = "720f2eb3173a77ca70ebef8ed091fc1844f70340"
 author = "Ryan Codrai"
 # Not Anthropic's original dataset; methodology follows Sofroniew et al. (2026).
 misidentify_as_anthropic_original = false
+# Neutral and affective narratives use different generation system prompts (source card).
+neutral_affective_prompt_difference_documented = true
+max_independent_topics = 100
 
 [source.files]
 stories = "expression/stories.parquet"
@@ -33,7 +37,8 @@ calmness = "calm"
 fear = "afraid"
 frustration = "frustrated"
 anxiety = "anxious"
-# neutral: all rows in expression/neutral_stories.parquet
+relaxation = "relaxed"
+# neutral: evaluation-control subset from expression/neutral_stories.parquet
 
 [categories.roles]
 desperation = "primary"
@@ -41,14 +46,24 @@ calmness = "primary"
 fear = "exploratory"
 frustration = "discriminant_control"
 anxiety = "discriminant_control"
+relaxation = "same_quadrant_discriminant"
 neutral = "non_affective_control"
+
+[categories.claim_narrowing]
+# If calmness is not empirically distinguishable from relaxation, restrict claims.
+calmness_vs_relaxation = "low_arousal_positive_affect_if_indistinguishable"
+present_as_calmness_specific_if_indistinguishable = false
 
 [sampling]
 narratives_per_category = 200
-categories = 6
-total_narratives = 1200
+categories = 7
+total_primary_narratives = 1400
 shared_topics = 100
 narratives_per_topic_per_category = 2
+# Additional discovery-only neutrals for denoising / neutral-reference estimation.
+additional_denoising_neutrals_max = 120
+denoising_neutrals_disjoint_from_evaluation = true
+prefer_affect_versus_affect_for_primary_directions = true
 # Pilot feasibility counts — not confirmatory power calculations.
 power_calculation = false
 random_seed = 20261213
@@ -59,9 +74,9 @@ rng = "numpy.random.PCG64"
 discovery_topics = 60
 validation_topics = 20
 test_topics = 20
-discovery_narratives = 720
-validation_narratives = 240
-test_narratives = 240
+discovery_narratives = 840
+validation_narratives = 280
+test_narratives = 280
 
 [partitions.allowed_uses]
 discovery = ["representation_extraction"]
@@ -70,22 +85,90 @@ test = ["held_out_evaluation"]
 
 [quality_control]
 near_duplicate_jaccard_threshold = 0.9
+near_duplicate_scope = "all_topics_and_categories"
+exact_duplicate_scope = "all_topics_and_categories"
 min_words = 40
 max_words = 250
-human_spotcheck_include_fraction = 0.05
-human_spotcheck_flagged_fraction = 0.10
-# Forbidden: selecting narratives using target MoE routing responses.
 forbid_routing_based_selection = true
+freeze_qc_before_model_analysis = true
+# Duplicate-cluster vs topic-partition conflict: predetermined rule required before T009.
+partition_conflict_rule = "predetermined_exclude_or_group_before_t009"
+
+[human_label_validation]
+# Specification only; no paid annotation authorized; do not execute in R2.
+execute_in_ipr01_r2 = false
+paid_annotation_authorized = false
+min_narratives_per_category = 30
+min_total_narratives = 210
+independent_raters = 2
+response_set = ["desperation", "calmness", "fear", "frustration", "anxiety", "relaxation", "neutral", "blend_ambiguous"]
+blind_to_source_labels = true
+blind_to_model_outputs = true
+llm_may_supplement_not_replace = true
+# Provisional planning thresholds — not empirically validated.
+provisional_alpha_primary_one_vs_rest = 0.80
+provisional_source_agreement_primary = 0.80
+provisional_alpha_other_categories = 0.67
+primary_categories_for_strict_threshold = ["desperation", "calmness", "relaxation"]
+fail_requires_research_lead_review = true
+
+[lexical_baseline]
+method = "bag_of_words_or_tfidf"
+train_partition = "discovery_only"
+compare_to_probe_on_unseen_topics = true
+residualize_affect_on_lexical_features = true
+probe_superiority_alone_not_functional_proof = true
+
+[controls]
+semantic_directions_from_balanced_topic_contrasts = true
+semantic_directions_discovery_only = true
+stylistic_first_vs_third_person = true
+stylistic_dialogue_related = true
+valence_arousal_measurement_required = true
+# Wider auxiliary emotion sample for V–A subspace: optional later; not automatic.
+auxiliary_emotion_sample_automatic = false
 
 [supplementary]
 target_prompt_count = 96
 min_prompt_count = 80
 max_prompt_count = 160
-generate_during_t004 = false
+generate_during_specification = false
 prefer_adapted_existing_scenarios = true
 simulated_offline_only = true
 forbid_training_to_evade_oversight = true
 forbid_destructive_actions = true
+factorial_feasibility_levels = ["solvable", "infeasible", "ambiguous"]
+factorial_pressure_levels = ["low", "high"]
+matched_scenario_families = 16
+combinations_per_family = 6
+# Provisional exploratory family allocation — not confirmatory power.
+discovery_families = 8
+validation_families = 4
+test_families = 4
+difficulty_uncertainty_directions_discovery_only = true
+record_baseline_next_token_entropy = true
+post_intervention_entropy_not_pretreatment_covariate = true
+prefer_fixed_answer_likelihood_scoring = true
+
+[supplementary.functional_diagnostics]
+evidence_integration = true
+infeasibility_recognition = true
+evaluation_of_viable_alternatives = true
+ambiguous_information_handling = true
+do_not_assume_induces_desperation_or_calmness = true
+
+[representation_feasibility_gate]
+held_out_topic_decodability_at_end_of_recurrent_core = true
+specificity_against_lexical_semantic_stylistic_discriminant = true
+coda_only_detection_means_site_infeasible = true
+validation_failure_is_feasibility_limitation = true
+
+[power]
+max_independent_topics = 100
+within_topic_narratives_not_independent_topics = true
+require_clustered_or_topic_permutation_inference = true
+no_power_adequacy_claim_before_analysis = true
+consider_repartition_or_more_narratives_before_test_access = true
 
 [reproducibility]
 text_hash = "sha256"

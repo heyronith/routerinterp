@@ -233,13 +233,15 @@ These requirements bind later tasks when authorized. This document does **not** 
 ### T008 — Instrumentation validation
 
 - Validate hooked vs unhooked forward equality under the inference path.
-- Implement and demonstrate the **router-logit positive control** through B−C and D−A detection.
+- Implement and demonstrate a predetermined **engineering** router-logit positive control through B−C and D−A detection. The engineering intervention is **independent of the later scientific dataset** and must not wait on T009 data preparation. Scientific calibration of related magnitudes or expert sets may occur in subsequent authorized tasks and does not replace the T008 engineering demonstration.
 - Measure flip floor under the intended precision policy (later Phase 2 detail).
 
 ### T011 — Representation validation
 
 - Fit the independent readout probe on discovery data only, with a method distinct from intervention-direction estimation.
 - Support natural-range projection statistics at the intervention site/iteration/token policy.
+- Enforce the end-of-recurrent-core held-out-topic **decodability feasibility gate** (IPR-01-F9 representation portion), including specificity against lexical, semantic, stylistic, and discriminant controls.
+- Train and evaluate the discovery-only lexical (BoW/TF-IDF) baseline; residualize affective projections on lexical features as specified in `data/DATASET_SPEC.md`.
 - Do not use test data to select directions or strengths.
 
 ### T012 — Router visibility
@@ -283,8 +285,8 @@ These requirements bind later tasks when authorized. This document does **not** 
 
 ## Explicitly out of scope for this document
 
-- F5 dataset/construct amendments (IPR-01-R2).
+- F5 / F7 / F8 dataset and construct amendments (documented in `data/DATASET_SPEC.md` under IPR-01-R2; not duplicated here except where instrumentation tasks bind).
 - F6 model strategy and compute-policy amendments (IPR-01-R3).
 - Implementation of T005–T017.
-- Experiments, model downloads, dataset preparation, Modal execution.
+- Experiments, model downloads, dataset preparation, annotation execution, Modal execution.
 - Gate clearance.

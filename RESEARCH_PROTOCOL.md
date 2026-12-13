@@ -1,8 +1,8 @@
 # Research Protocol
 
-**Status:** T002 approved. T002-A approved. T003 family approved. T004 specification approved (foundation audit at `9395445daed6a7f2cad2db6e267cceaac202e9df`). IPR-01 external verdict **FAIL — REMEDIATION REQUIRED**; gate **NOT CLEARED**. IPR-01-R1 implements F1–F4 documentation amendments only.
+**Status:** T002 approved. T002-A approved. T003 family approved. T004 specification approved (foundation audit at `9395445daed6a7f2cad2db6e267cceaac202e9df`). IPR-01-R1 approved. IPR-01-R2 implements F5 / F7 / F8 / F9-representation documentation amendments. IPR-01 external verdict **FAIL — REMEDIATION REQUIRED**; gate **NOT CLEARED** (F6 remains).
 
-**Source:** Research-lead specifications for T002 (methodology), T002-A (phase-review governance), and IPR-01-R1 (F1–F4 scientific methodology remediation). Do not independently introduce scientific assumptions or modify the research direction.
+**Source:** Research-lead specifications for T002 (methodology), T002-A (phase-review governance), IPR-01-R1 (F1–F4), and IPR-01-R2 (dataset and construct validity). Do not independently introduce scientific assumptions or modify the research direction.
 
 **T001 approval:** Independently audited and approved. Audited commit: `eb7718b55dcd09b7477a51f6c69ce44c5ffd81f2`.
 
@@ -12,13 +12,15 @@
 
 **T003 family approval:** Independently audited and approved. Final commit: `55a89983054b2dd4c9c020cf8fccd8134639ead3`.
 
-**T004 approval:** Specification independently audited with the Phase 1 foundation review at commit `9395445daed6a7f2cad2db6e267cceaac202e9df`. Dataset construct amendments identified as IPR-01-F5 remain for IPR-01-R2.
+**T004 approval:** Specification independently audited with the Phase 1 foundation review at commit `9395445daed6a7f2cad2db6e267cceaac202e9df`. Construct amendments under IPR-01-R2 update `data/DATASET_SPEC.md` and `configs/dataset.toml`.
+
+**IPR-01-R1 approval:** Independently audited and approved. Audited commit: `65128471ce3db000c62d80b0a96c0c4ac807c3fd`.
 
 **IPR-01:** External report stored in `reviews/IPR-01.md` (Section A verbatim). Design review: `reviews/IPR-01-DESIGN.md`. Research-lead response: `reviews/IPR-01-RESPONSE.md` and Section B of `reviews/IPR-01.md`. Gate remains **NOT CLEARED**.
 
-Paid compute is not authorized by this protocol. Experimental execution begins only after later authorized tasks and explicit user approval.
+Paid compute is not authorized by this protocol. Experimental execution begins only after later authorized tasks and explicit user approval. No paid annotation is authorized.
 
-Detailed causal estimands, measurement windows, and F1–F4 operational rules: `docs/CAUSAL_ESTIMAND_SPEC.md`. Distinctions between finalized methodological principles and provisional numerical settings are mandatory and recorded there.
+Detailed causal estimands, measurement windows, and F1–F4 operational rules: `docs/CAUSAL_ESTIMAND_SPEC.md`. Dataset and construct-validity rules: `data/DATASET_SPEC.md`. Distinctions between finalized methodological principles and provisional numerical settings are mandatory.
 
 ---
 
@@ -44,8 +46,10 @@ Primary test order for H3: two-sided control-relative feedback test, then direct
 
 - **Primary representations:** desperation and calmness.
 - **Secondary exploratory representation:** fear.
-- **Non-affective and discriminant controls:** uncertainty, task difficulty, frustration, anxiety, ordinary semantic concepts, and matched random directions.
+- **Same-quadrant discriminant:** relaxation (`relaxed`).
+- **Non-affective and discriminant controls:** uncertainty, task difficulty, frustration, anxiety, ordinary semantic concepts (including discovery-only topic-contrast and stylistic directions), matched random directions, and neutral evaluation controls.
 - Treat desperation and calmness as independently validated representations, not necessarily opposite directions.
+- If calmness cannot be distinguished empirically from relaxation, restrict claims to the validated broader construct (e.g. low-arousal positive affect). Do not present that outcome as successful calmness-specific validation.
 - **Pilot candidate:** Lee et al. Looped MoE.
 - **Main candidate:** IFM MoE-Huginn.
 - Model specifications and checkpoint compatibility remain subject to verification.
@@ -53,7 +57,7 @@ Primary test order for H3: two-sided control-relative feedback test, then direct
 - Diagnostic probes and representation extraction permitted.
 - No claims concerning consciousness or subjective emotional experience.
 
-Note: IPR-01-F5 (construct coverage) and IPR-01-F6 (pilot/model strategy) remain open Major findings; amendments are deferred to IPR-01-R2 and IPR-01-R3.
+Note: IPR-01-F5 documentation amendments are implemented in IPR-01-R2. **IPR-01-F6** (pilot/model strategy) remains an open Major finding deferred to IPR-01-R3.
 
 ---
 
@@ -70,16 +74,19 @@ Use the existing Ryan Codrai Emotion Probes dataset as the provisional represent
 | Fear | 200 |
 | Frustration | 200 |
 | Anxiety | 200 |
+| Relaxation | 200 |
 | Neutral | 200 |
-| **Total** | **1,200** |
+| **Primary total** | **1,400** |
 
-Supplement with 80–160 AI-relevant evaluation prompts adapted from established research where practical.
+Additional provisional discovery-only neutrals (up to **120**) may be allocated for denoising and neutral-reference estimation, recorded separately from the 1,400 primary narratives and kept disjoint from neutral evaluation controls. Prefer affect-versus-affect contrasts when estimating primary directions. Neutral and affective narratives use different generation prompts (documented in `data/DATASET_SPEC.md`).
 
-Integrate functional validation into suitable held-out diagnostic prompts rather than automatically constructing a third dataset.
+Topic-grouped discovery / validation / test splits: **60 / 20 / 20** topics → **840 / 280 / 280** primary narratives. Recompute seven-category topic intersection in T009. Prevent exact and near-duplicate leakage across all topics and categories; freeze QC before model-based analysis.
 
-Use grouped discovery, validation, and test splits, provisionally 60/20/20. Prevent topic, template, and near-duplicate leakage.
+Supplement with approximately **96** AI-relevant evaluation prompts in a feasibility × pressure factorial design (16 matched families × 6 cells), within the approved 80–160 range. Define difficulty and uncertainty controls from discovery families only. Record baseline next-token entropy as a computational uncertainty diagnostic (not a post-intervention pretreatment covariate). Integrate functional validation into suitable held-out diagnostic prompts rather than automatically constructing a third dataset.
 
-Exact sampling and validation requirements are specified in `data/DATASET_SPEC.md` and `configs/dataset.toml` (T004 approved at foundation commit `9395445daed6a7f2cad2db6e267cceaac202e9df`). Construct amendments under IPR-01-F5 remain for IPR-01-R2.
+The source provides at most **100 independent topics**. Do not treat within-topic narratives as independent topics. Do not claim confirmatory power adequacy before a pilot-based power analysis. Require clustered or topic-level permutation inference for confirmatory tests.
+
+Exact sampling, QC, human-label validation, supplementary design, and leakage rules: `data/DATASET_SPEC.md` and `configs/dataset.toml` (T004 + IPR-01-R2).
 
 ---
 
@@ -88,15 +95,20 @@ Exact sampling and validation requirements are specified in `data/DATASET_SPEC.m
 Before causal routing experiments:
 
 - Establish generalization across unseen topics.
-- Distinguish affect-related representations from lexical cues, semantic topics, and related affective concepts.
+- Distinguish affect-related representations from lexical cues, semantic topics, stylistic factors, and related affective concepts (including relaxation vs calmness).
+- Establish a discovery-only bag-of-words or TF-IDF lexical baseline and compare it to probe performance on unseen topics; assess residual affective information after controlling for lexical features. Probe superiority alone is not proof of a functional state.
+- Specify valence–arousal measurement, discriminant comparisons, and residualized analyses. A wider auxiliary emotion sample for valence–arousal subspace estimation may be considered in T010–T011 and is **not** an automatic expansion.
 - Establish natural activation in relevant circumstances.
 - Validate functional consequences independently of routing measurements.
 - Calibrate representation measurements across recurrent iterations.
 - Establish the proposed representational hierarchy empirically.
+- **Feasibility gate (F9 representation portion):** require held-out-topic decodability of target constructs at the end-of-recurrent-core intervention site, with specificity against lexical, semantic, stylistic, and discriminant controls. If a representation is detectable only in non-recurrent output layers, the proposed cross-iteration intervention is not scientifically feasible at that site.
 
 A decodable representation alone is insufficient evidence of a functional affective state.
 
 For H3 and related trajectory readouts, use an independently fitted representation probe trained on discovery data and distinct from the intervention-direction estimation procedure. Representation-validation failure is a feasibility limitation, not a falsification of the feedback mechanism.
+
+Blinded dual-rater human label validation across partitions is specified in `data/DATASET_SPEC.md` §6 (provisional thresholds; no paid annotation authorized; execution deferred).
 
 ---
 
@@ -160,7 +172,7 @@ These are controlled intervention estimands, not automatically natural causal me
 - **Secondary:** indices only.
 - Record the proportion of intervention-induced routing-weight change covered by the clamp window (**provisional coverage threshold: 80%**). Inadequate coverage requires a wider validated window or appropriately restricted conclusions.
 - Require clamp-to-self and replay-to-self identity checks.
-- Require a mandatory positive control using a known router-logit intervention that the mediation and replay pipeline detects before scientific nulls are interpreted.
+- Require a mandatory positive control using a predetermined **engineering** router-logit intervention that is **independent of the later scientific dataset**. Demonstrate in T008 that the mediation and replay pipeline detects the deliberately induced effect before interpreting scientific null results. Scientific calibration of related settings may occur in subsequent authorized tasks and must not block the T008 engineering demonstration.
 
 Analyze direct representation effects separately from routing-mediated effects. Full operational detail: `docs/CAUSAL_ESTIMAND_SPEC.md`.
 
@@ -212,7 +224,7 @@ Do not select representation directions solely because they maximize routing cha
 - Odd/even decomposition of M(k)=B(k)−C(k) for H3.
 - Route-freezing coverage, identity checks, and positive-control detection.
 
-Use paired experimental comparisons. Account for clustering by prompt, topic, and scenario template. Do not treat individual tokens or random directions as independent experimental samples (prompts).
+Use paired experimental comparisons. Account for clustering by prompt, topic, and scenario template. Do not treat individual tokens or random directions as independent experimental samples (prompts). Do not treat additional narratives within one topic as equivalent to additional independent topics (source cap: 100 topics). Require small-sample-appropriate clustered inference or topic-level permutation methods for confirmatory tests.
 
 Report effect sizes, confidence intervals, uncertainty, and negative findings. Prefer difference-scale estimands; report mediated ratios only when denominators are sufficiently separated from zero.
 
@@ -240,11 +252,12 @@ Do not equate statistical non-significance with evidence of absence. Do not gene
 
 ## 11. Budget and execution gates
 
-- Current task (IPR-01-R1): $0.
+- Current task (IPR-01-R2): $0.
 - Pilot estimate: $15–30.
 - Proposed pilot cap: $40.
 - Full project estimate: $250–600.
 - No paid compute currently authorized.
+- No paid annotation currently authorized.
 - Scaling requires independent pilot review and explicit user approval.
 
 ---
@@ -254,17 +267,21 @@ Do not equate statistical non-significance with evidence of absence. Do not gene
 The following remain explicit open items. They must not be filled in by implementation agents without research-lead authorization.
 
 - Exact model identifiers, revisions, and checkpoint compatibility for the Lee et al. Looped MoE pilot candidate and IFM MoE-Huginn main candidate (subject to verification). **IPR-01-F6 deferred to IPR-01-R3.**
-- Licensing, quality, and contamination audit **outcomes** for the Ryan Codrai Emotion Probes dataset (T004 records source metadata and QC procedures; execution outcomes remain for T009). **IPR-01-F5 construct amendments deferred to IPR-01-R2.**
-- Exact Huginn layer-index mapping for the end-of-core site and the primary routing measurement window (verify in T006; provisional values recorded in `docs/CAUSAL_ESTIMAND_SPEC.md`).
+- Licensing, quality, and contamination audit **outcomes** for the Ryan Codrai Emotion Probes dataset (specification and QC procedures recorded; execution outcomes remain for T009).
+- Exact Huginn layer-index mapping for the end-of-core site and the primary routing measurement window (verify in T006; provisional values recorded in `docs/CAUSAL_ESTIMAND_SPEC.md`). Architecture portion of F9 (which routers receive cross-iteration input) remains T006.
 - Exact clamp windows (layers/iterations) after T006 architecture mapping; provisional coverage threshold 80%.
-- Final confirmatory sample sizes (current counts are feasibility estimates, not power calculations).
+- Final confirmatory sample sizes and committed power analysis with topic design effect (current counts are feasibility estimates; §4 / `DATASET_SPEC` §7).
 - Locked confirmatory endpoints, effect-size / equivalence thresholds, intervention settings, ensemble sizes, stabilization window, and multiplicity procedures (after exploratory pilot variance estimation; tagged commit before test access).
 - Feasibility of dense recurrent and non-recurrent architecture comparisons.
 - Applicability of router-visible and router-null-space analysis (where supported by architecture); router-alignment-matched controls remain secondary.
-- Selection of 80–160 AI-relevant evaluation prompts and their source adaptations (T004 sets a provisional target of ~96; full prompt list deferred).
-- Which held-out diagnostic prompts will carry functional validation.
+- Final list of ~96 supplementary prompts, templates, answer keys, and licenses (factorial design specified; generation deferred).
+- Which held-out diagnostic prompts will carry which functional validation.
 - Allowable natural-range violation rate per strength level (freeze on validation before confirmatory testing).
-- Positive-control expert set and bias magnitude (specify on validation; demonstrate in T008 before scientific null interpretation).
+- T008 engineering positive-control expert set and bias magnitude (predetermined; independent of the scientific dataset). Scientific calibration may follow in later authorized tasks.
+- Exact synonym lists, near-duplicate threshold freeze, and duplicate-cluster partition-conflict rule before T009.
+- Human annotation execution (specified; not authorized; provisional thresholds pending observation).
+- Empirical calmness vs relaxation distinguishability and any claim narrowing.
+- Whether to authorize a wider auxiliary emotion sample for valence–arousal subspace estimation (T010–T011; not automatic).
 
 Until these are resolved in authorized later tasks, they remain unspecified or provisional as marked.
 

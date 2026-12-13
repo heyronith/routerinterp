@@ -4,6 +4,13 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### IPR-01-R2 — Dataset and construct validity remediation (2026-12-13)
+
+- Recorded IPR-01-R1 approval at `65128471ce3db000c62d80b0a96c0c4ac807c3fd`.
+- Expanded `data/DATASET_SPEC.md` / `configs/dataset.toml` for seven categories (add `relaxed`), 1,400 primary narratives, disjoint denoising neutrals, lexical/stylistic controls, factorial 96-prompt design, cross-topic leakage, human-label plan (F8), topic-power constraints (F7), and end-of-core decodability gate (F9 representation).
+- Clarified T008 engineering positive control as independent of the scientific dataset.
+- Gate remains **NOT CLEARED** (F6 open). Documentation only. $0. No downloads, generation, annotation, or Modal.
+
 ### IPR-01-R1 — Scientific methodology remediation F1–F4 (2026-12-13)
 
 - Stored external IPR-01 report verbatim (`reviews/IPR-01.md` Section A) and remediation design review (`reviews/IPR-01-DESIGN.md`); research-lead responses in Section B and `reviews/IPR-01-RESPONSE.md`.
