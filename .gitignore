@@ -1,0 +1,96 @@
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets/
+.secret
+*.token
+
+# Virtual environments and Python
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.python-version
+
+# Tooling caches
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Model weights and checkpoints
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.gguf
+*.onnx
+*.pkl
+*.pickle
+checkpoints/
+weights/
+pretrained/
+
+# Cached datasets and Hugging Face / Modal caches
+.cache/
+huggingface/
+~/.cache/
+*.arrow
+*.parquet
+*.csv
+*.jsonl
+*.tsv
+*.tar
+*.tar.gz
+*.zip
+*.zst
+
+# Large activation tensors and dumps
+*.npy
+*.npz
+*.h5
+*.hdf5
+*.pt.gz
+activations/
+tensors/
+dumps/
+
+# Generated artifacts (keep directory placeholders)
+results/*
+!results/.gitkeep
+figures/*
+!figures/.gitkeep
+data/*
+!data/.gitkeep
+!data/README.md
+
+# Logs
+*.log
+logs/
+wandb/
+mlruns/
+
+# Jupyter
+.ipynb_checkpoints/
