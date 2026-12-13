@@ -4,6 +4,14 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### IPR-01 — Formal gate clearance (2026-12-13)
+
+- Stored final external re-review verbatim in `reviews/IPR-01-FINAL.md` (PASS WITH NON-BLOCKING RECOMMENDATIONS at `308b13f`).
+- Preserved original FAIL Section A; updated Section B to **CLEARED**; recorded R3 approval.
+- Corrected Haj Ahmed & Bandarkar attribution (F-N1); fixed T017 lock / IPR-04 / T020 test-open sequencing (F-N4); aligned status records (F-N5).
+- Recorded F-N2/F-N3/F-N6 deadlines; named provisional NRC VAD source; tightened Ye et al. and H200 attributions.
+- Phase 1 complete. T005 not started. $0.
+
 ### IPR-01-R3 — Model strategy, compute feasibility, research records (2026-12-13)
 
 - Recorded IPR-01-R2 approval at `09104ba71628929a172ef29cd52d6ecb5dfb82b9`.

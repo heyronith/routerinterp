@@ -4,7 +4,7 @@ Research repository for investigating whether high-level affective representatio
 
 Primary candidates: desperation and calmness.
 
-Scientific methodology is documented in `RESEARCH_PROTOCOL.md`. Causal estimands: `docs/CAUSAL_ESTIMAND_SPEC.md`. Dataset plan: `data/DATASET_SPEC.md` (no download). Model strategy: `docs/MODEL_SPEC.md` (Huginn-500B; no weight download). Compute feasibility: `docs/COMPUTE_FEASIBILITY.md`. Related work: `literature/RELATED_WORK.md`. Task sequencing and IPR gates: `ROADMAP.md`. T003 local Modal infrastructure; **remote execution is not authorized**. IPR-01 is filed and **NOT CLEARED** (R1–R3 remediations pending re-review). No paid compute or paid annotation is authorized.
+Scientific methodology is documented in `RESEARCH_PROTOCOL.md`. Causal estimands: `docs/CAUSAL_ESTIMAND_SPEC.md`. Dataset plan: `data/DATASET_SPEC.md` (no download). Model strategy: `docs/MODEL_SPEC.md` (Huginn-500B; no weight download). Compute feasibility: `docs/COMPUTE_FEASIBILITY.md`. Related work: `literature/RELATED_WORK.md`. Task sequencing and IPR gates: `ROADMAP.md`. T003 local Modal infrastructure; **remote execution is not authorized**. Phase 1 is complete; IPR-01 is **CLEARED**. T005 requires separate authorization. No paid compute or paid annotation is authorized.
 
 ## Roles
 
@@ -76,11 +76,12 @@ python -m routerinterp.execution.dry_run
 - **T003-R2** — Targeted correctness fixes: audited (`aa7f7480d83fbbff2b4f4bfdc22d3022dde2385d`).
 - **T003-R3** — Final provenance correction: approved with T003 family (`55a89983054b2dd4c9c020cf8fccd8134639ead3`).
 - **T004** — Dataset specification: approved (foundation audit `9395445daed6a7f2cad2db6e267cceaac202e9df`); construct amendments in IPR-01-R2.
-- **IPR-01** — Filed at `9395445`; FAIL — REMEDIATION REQUIRED; gate **NOT CLEARED** (pending re-review).
+- **IPR-01** — **CLEARED** (final PASS at `308b13fd0039367561d3b571fc5e0687851dec4c`; original FAIL preserved in `reviews/IPR-01.md` Section A).
 - **IPR-01-R1** — F1–F4: approved (`65128471ce3db000c62d80b0a96c0c4ac807c3fd`).
 - **IPR-01-R2** — F5/F7/F8/F9-representation: approved (`09104ba71628929a172ef29cd52d6ecb5dfb82b9`).
-- **IPR-01-R3** — F6/F9-architecture/F11/F12: implemented (docs only); pending research-lead audit.
-- **T005–T026** — Not started (T005 = Huginn-500B integration). Do not implement until authorized.
+- **IPR-01-R3** — F6/F9-architecture/F11/F12: approved (`308b13fd0039367561d3b571fc5e0687851dec4c`).
+- **Phase 1** — Complete. Non-blocking F-N2/F-N3/F-N6 remain with deadlines before T013/T016/T010.
+- **T005–T026** — Not started (T005 = Huginn-500B integration). Do not implement until separately authorized.
 - **IPR-02–IPR-06** — Pending.
 
 See `ROADMAP.md` for the full task list and `reviews/` for gate procedure.

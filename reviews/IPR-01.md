@@ -290,49 +290,51 @@ Re-review checklist:
 
 ### B.1 Research-lead response
 
-Detailed finding-by-finding responses: `reviews/IPR-01-RESPONSE.md`. Remediation design review (external): `reviews/IPR-01-DESIGN.md` (stored verbatim; not gate clearance).
+Detailed responses: `reviews/IPR-01-RESPONSE.md`. Design review (verbatim): `reviews/IPR-01-DESIGN.md`. Final gate re-review (verbatim): `reviews/IPR-01-FINAL.md`.
 
-| Finding | Disposition | Remediation task |
+External re-review at `308b13fd0039367561d3b571fc5e0687851dec4c`: **PASS WITH NON-BLOCKING RECOMMENDATIONS.** Research lead accepts that verdict and clears IPR-01.
+
+| Finding | Disposition | Remediation |
 | --- | --- | --- |
-| F1 (Major) | Accept; remediated | IPR-01-R1 (**approved** `65128471ce3db000c62d80b0a96c0c4ac807c3fd`) |
-| F2 (Major) | Accept; remediated | IPR-01-R1 (approved) |
-| F3 (Major) | Accept; remediated | IPR-01-R1 (approved) |
-| F4 (Major) | Accept; remediated | IPR-01-R1 (approved) |
-| F5 (Major) | Accept; remediated | IPR-01-R2 (**approved** `09104ba71628929a172ef29cd52d6ecb5dfb82b9`) |
-| F6 (Major) | Accept; remediated in documentation | IPR-01-R3 (implemented; pending audit) |
-| F7 (Minor) | Accept; remediated | IPR-01-R2 (approved) |
-| F8 (Minor) | Accept; remediated | IPR-01-R2 (approved) |
-| F9 (Minor) | Accept; representation gate (R2) + architecture docs (R3); T006 empirics remain | IPR-01-R2/R3 + T006 |
-| F10 (Minor) | Accept; status + roadmap scopes updated through R3 | R1–R3 |
-| F11 (Minor) | Accept; related-work record created | IPR-01-R3 |
-| F12 (Advisory) | Accept; instrumentation requirements + pre-publication rename recorded | IPR-01-R3 |
+| F1–F4 (Major) | Accept; remediated | IPR-01-R1 **approved** `65128471ce3db000c62d80b0a96c0c4ac807c3fd` |
+| F5, F7, F8 (Major/Minor) | Accept; remediated | IPR-01-R2 **approved** `09104ba71628929a172ef29cd52d6ecb5dfb82b9` |
+| F6, F9-docs, F11, F12 (Major/Minor/Adv.) | Accept; remediated | IPR-01-R3 **approved** `308b13fd0039367561d3b571fc5e0687851dec4c` |
+| F9 empirics | Accept; deferred appropriately | T006 map; T011 decodability gate |
+| F-N1 (Minor) | Accept; corrected | `literature/RELATED_WORK.md` §3; note below |
+| F-N2 (Minor) | Accept; recorded with deadline | Before **T013** |
+| F-N3 (Minor) | Accept; recorded with deadline | Before **T016** and T017 lock |
+| F-N4 (Minor) | Accept; resolved now | T017 locks; IPR-04 reviews lock; test opens only in **T020** |
+| F-N5 (Advisory) | Accept; resolved now | Status records aligned; Phase 1 complete |
+| F-N6 (Advisory) | Accept; partial now + deadline | V–A source / Ye / H200 improved; remainder before **T010** |
 
-External verdict **FAIL — REMEDIATION REQUIRED** is preserved. Remediation documentation does **not** clear the gate; independent re-review is required.
+**F-N1 citation correction.** Haj Ahmed & Bandarkar (arXiv:2612.12529) study **standard non-recurrent** MoEs (OLMoE, Qwen1.5-MoE, DeepSeek-V2-Lite). The 47–97% router-change figure is for size-matched **random noise**; the 31–44% attenuation figure is for freezing after early random **misroutes**. Extension to Huginn’s looped / coarse routing is a **project inference**, not a finding of that paper. Original Section A wording that suggested loop results is **preserved unchanged**; the correction lives here and in `RELATED_WORK.md`.
+
+Original Section A verdict **FAIL — REMEDIATION REQUIRED** remains on record for the foundation review at `9395445`.
 
 ### B.2 Remediation evidence and verification status
 
 | Finding ID | Remediation commit / evidence | Independently verified? | Status |
 | --- | --- | --- | --- |
-| IPR-01-F1 | IPR-01-R1 at `6512847…` | yes (R1 approval) | remediated (re-review pending) |
-| IPR-01-F2 | IPR-01-R1 | yes | remediated (re-review pending) |
-| IPR-01-F3 | IPR-01-R1 | yes | remediated (re-review pending) |
-| IPR-01-F4 | IPR-01-R1 | yes | remediated (re-review pending) |
-| IPR-01-F5 | IPR-01-R2 at `09104ba…` | yes (R2 approval) | remediated (re-review pending) |
-| IPR-01-F6 | IPR-01-R3: `docs/MODEL_SPEC.md`, `docs/COMPUTE_FEASIBILITY.md`, `configs/model.toml`, `configs/compute.toml` | no | open (implemented; pending verification) |
-| IPR-01-F7 | IPR-01-R2 | yes (R2 approval) | remediated (re-review pending) |
-| IPR-01-F8 | IPR-01-R2 | yes (R2 approval) | remediated (re-review pending) |
-| IPR-01-F9 | R2 gate + R3 architecture docs; T006 empirical map outstanding | no | open (docs complete; empirics deferred) |
-| IPR-01-F10 | R1–R3 status/roadmap alignment | partial | open (R3 pending audit) |
-| IPR-01-F11 | `literature/RELATED_WORK.md` | no | open (implemented; pending verification) |
-| IPR-01-F12 | R3 model/instrumentation/naming records | no | open (implemented; pending verification) |
-
-Critical and Major findings must be resolved and independently verified before progression. Missing essential evidence blocks progression. Documentation remediations for F1–F6 are filed; **gate remains uncleared pending independent re-review**.
+| IPR-01-F1–F4 | R1 `6512847…` | yes (R1 approval + final re-review) | resolved |
+| IPR-01-F5, F7, F8 | R2 `09104ba…` | yes (R2 approval + final re-review) | resolved |
+| IPR-01-F6, F9-docs, F11, F12 | R3 `308b13f…` | yes (R3 approval + final re-review) | resolved |
+| IPR-01-F9 empirics | T006 / T011 | not required at this gate | deferred (non-blocking) |
+| IPR-01-F-N1 | Gate-clearance commit; `RELATED_WORK.md` | yes (this record) | resolved |
+| IPR-01-F-N2 | Recorded; due before T013 | no | open (non-blocking) |
+| IPR-01-F-N3 | Recorded; due before T016 / T017 lock | no | open (non-blocking) |
+| IPR-01-F-N4 | ROADMAP / protocol sequencing | yes (this record) | resolved |
+| IPR-01-F-N5 | Status alignment this commit | yes (this record) | resolved |
+| IPR-01-F-N6 | Partial (NRC VAD named; Ye/H200 improved); due before T010 | partial | open (non-blocking) |
 
 ### B.3 Final gate decision
 
 | Field | Value |
 | --- | --- |
-| Decision | **NOT CLEARED** |
+| Decision | **CLEARED** |
 | Decision date | 2026-12-13 |
+| Reviewed commit | `308b13fd0039367561d3b571fc5e0687851dec4c` |
+| External verdict | PASS WITH NON-BLOCKING RECOMMENDATIONS (`reviews/IPR-01-FINAL.md`) |
 | Decided by | Research lead recommendation; user retains final authority |
-| Notes | External Section A verdict unchanged. R1 and R2 approved. R3 addresses F6 and remaining records. Independent re-review required before Phase 2. |
+| Phase 1 | **Complete** |
+| Phase 2 | May begin only when the research lead separately authorizes T005 (and any spend). Production authorizations remain empty; authorized budget remains $0 until then. |
+| Notes | Non-blocking F-N2, F-N3, F-N6 remain with task deadlines. Do not begin T005 in this clearance commit. |

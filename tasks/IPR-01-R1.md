@@ -129,7 +129,7 @@ Budget: **$0**.
 
 ## Gate status
 
-**IPR-01 remains NOT CLEARED.** Subsequent construct remediation: IPR-01-R2. F6 remains for IPR-01-R3.
+**IPR-01 subsequently CLEARED** after R2/R3 and final re-review (`reviews/IPR-01-FINAL.md`).
 
 ## Status
 

@@ -105,4 +105,4 @@ Independently audited and approved.
 
 Approved commit: `09104ba71628929a172ef29cd52d6ecb5dfb82b9`
 
-**IPR-01 remains NOT CLEARED.** Subsequent model/compute remediation: IPR-01-R3.
+**IPR-01 subsequently CLEARED** after R3 and final re-review (`reviews/IPR-01-FINAL.md`).

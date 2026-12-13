@@ -1,8 +1,8 @@
 # Research Protocol
 
-**Status:** T002 approved. T002-A approved. T003 family approved. T004 specification approved (foundation audit at `9395445daed6a7f2cad2db6e267cceaac202e9df`). IPR-01-R1 approved. IPR-01-R2 approved. IPR-01-R3 implements F6 / remaining F9 architecture / F11 / residual F12 documentation. IPR-01 external verdict **FAIL — REMEDIATION REQUIRED**; gate **NOT CLEARED** pending independent re-review.
+**Status:** Phase 1 complete. T001–T004 and IPR-01-R1–R3 approved. IPR-01 **CLEARED** (final re-review PASS WITH NON-BLOCKING RECOMMENDATIONS at `308b13fd0039367561d3b571fc5e0687851dec4c`). Original FAIL at `9395445` preserved in `reviews/IPR-01.md` Section A. T005 not authorized by this clearance.
 
-**Source:** Research-lead specifications for T002, T002-A, IPR-01-R1, IPR-01-R2, and IPR-01-R3 (model strategy / compute / research records). Do not independently introduce scientific assumptions or modify the research direction.
+**Source:** Research-lead specifications through IPR-01 gate clearance. Do not independently introduce scientific assumptions or modify the research direction.
 
 **T001 approval:** Independently audited and approved. Audited commit: `eb7718b55dcd09b7477a51f6c69ce44c5ffd81f2`.
 
@@ -18,9 +18,11 @@
 
 **IPR-01-R2 approval:** Independently audited and approved. Audited commit: `09104ba71628929a172ef29cd52d6ecb5dfb82b9`.
 
-**IPR-01:** External report stored in `reviews/IPR-01.md` (Section A verbatim). Design review: `reviews/IPR-01-DESIGN.md`. Research-lead response: `reviews/IPR-01-RESPONSE.md` and Section B of `reviews/IPR-01.md`. Gate remains **NOT CLEARED** pending independent re-review of remediations.
+**IPR-01-R3 approval:** Independently audited and approved. Audited commit: `308b13fd0039367561d3b571fc5e0687851dec4c`.
 
-Paid compute is not authorized by this protocol. Experimental execution begins only after later authorized tasks and explicit user approval. No paid annotation is authorized.
+**IPR-01:** Original external FAIL preserved in `reviews/IPR-01.md` Section A. Design review: `reviews/IPR-01-DESIGN.md`. Final re-review: `reviews/IPR-01-FINAL.md` (**PASS WITH NON-BLOCKING RECOMMENDATIONS**). Research-lead response: `reviews/IPR-01-RESPONSE.md` and Section B of `reviews/IPR-01.md`. Gate **CLEARED**.
+
+Paid compute is not authorized by this protocol. Experimental execution begins only after later authorized tasks and explicit user approval. No paid annotation is authorized. Clearing IPR-01 does **not** authorize T005 or any spend.
 
 Detailed causal estimands: `docs/CAUSAL_ESTIMAND_SPEC.md`. Dataset rules: `data/DATASET_SPEC.md`. Model strategy: `docs/MODEL_SPEC.md` / `configs/model.toml`. Compute feasibility: `docs/COMPUTE_FEASIBILITY.md`. Related work: `literature/RELATED_WORK.md`. Distinctions between verified facts, provisional settings, estimates, and deferred requirements are mandatory.
 
@@ -36,7 +38,7 @@ Can high-level affective representations formed in later layers of a recurrent M
 
 Evaluate each hypothesis separately. The complete feedback mechanism requires evidence supporting all three. Decision rules below incorporate IPR-01-R1 (F1–F4). Affect-specific claims require evidence beyond generic perturbation magnitude.
 
-- **H1 (routing specificity):** Affective representation interventions causally alter subsequent earlier-layer expert routing **more specifically than** matched control interventions (isotropic random directions; covariance-shaped random directions estimated from discovery activations; non-affective semantic directions; discriminant affective directions), under primary equal-L2 scaling at the intervention site, and with **natural correspondence** between intervention-induced expert-weight shifts and topic-matched natural routing contrasts. Generic routing sensitivity alone is insufficient for H1 support.
+- **H1 (routing specificity):** Affective representation interventions causally alter subsequent earlier-layer expert routing under primary equal-L2 scaling at the intervention site. **Magnitude superiority** is judged against isotropic random, covariance-shaped random (discovery-only), and non-affective semantic controls. **Discriminant-pattern specificity** is judged via natural correspondence and pattern distinctness relative to discriminant affective directions (discriminants need not be beaten on magnitude alone; IPR-01-F-N2, finalize before T013). Natural contrasts use the same router window, iteration, and token policy as the intervention. Generic routing sensitivity alone is insufficient for H1 support.
 - **H2 (controlled routing mediation):** Changes in expert routing mediate subsequent computational effects under the controlled contrasts of conditions A–D. Support requires meaningful evidence from **both** the routing-mediated contrast **B−C** and the routing replay contrast **D−A**, each relative to matched control interventions, with replay reproducing relevant aspects of the original downstream change. These are controlled intervention estimands, not automatically natural causal mediation estimates.
 - **H3 (directional feedback):** Routing-mediated computation produces a **signed** effect on an independently measured affective representation readout. Let M(k)=B(k)−C(k). The **odd** component [M(+k)−M(−k)]/2 classifies reinforcement (positive), suppression (negative), or evidence against meaningful directional feedback (practically equivalent to zero) within tested conditions. The **even** component is a sign-independent bias and must not be classified as reinforcement or suppression. **Stabilization** (reduced iteration-to-iteration volatility while preserving magnitude relative to baseline and matched controls) is a **separate secondary hypothesis**, not an automatic H3 success mode.
 
@@ -255,7 +257,7 @@ Do not equate statistical non-significance with evidence of absence. Do not gene
 
 ## 11. Budget and execution gates
 
-- Current task (IPR-01-R3): $0.
+- Current task (IPR-01 gate clearance): $0.
 - Engineering + scientific pilot GPU-cost planning range: see `docs/COMPUTE_FEASIBILITY.md` (order ~$4–34 for early stages under transparent assumptions; **wide uncertainty**).
 - Proposed pilot cap: **$40** (retained until measured throughput justifies revision; not authorization).
 - Full project planning estimate: **$250–600** (retained; not authorization).
@@ -287,6 +289,10 @@ The following remain explicit open items. They must not be filled in by implemen
 - Empirical calmness vs relaxation distinguishability and any claim narrowing.
 - Whether to authorize a wider auxiliary emotion sample for valence–arousal subspace estimation.
 - Pre-publication project rename (name collision with Lasy et al. RouterInterp).
+- **IPR-01-F-N2 (before T013):** lock residual magnitude-versus-discriminant operational details and matched natural-contrast recipe if any ambiguity remains after instrumentation.
+- **IPR-01-F-N3 (before T016 and T017 lock):** define replay fidelity metrics; state H3 readout orientation (positive toward target affect) and +k = amplification.
+- **IPR-01-F-N6 (before T010):** finalize valence–arousal rating-source use (provisional: NRC VAD v2); keep Ye et al. and H200 attributions accurate.
+- **Confirmatory sequencing (IPR-01-F-N4):** T017 produces scientific pilot conclusions and a **tagged confirmatory protocol lock** with the test partition still sealed. **IPR-04** independently reviews that lock. The confirmatory test partition opens only in **T020**, after IPR-04 clearance.
 
 Until these are resolved in authorized later tasks, they remain unspecified or provisional as marked.
 
@@ -320,4 +326,4 @@ Rules:
 - No subsequent phase begins until its preceding review gate is cleared.
 - No publication release occurs until IPR-06 is cleared.
 
-Procedure, brief, and template: `reviews/`. Do not fabricate completed reports. Preserve external Section A text verbatim when filing. IPR-01 is filed and **NOT CLEARED**.
+Procedure, brief, and template: `reviews/`. Do not fabricate completed reports. Preserve external Section A text verbatim when filing. IPR-01 is **CLEARED**; original FAIL Section A and final PASS re-review are both preserved.

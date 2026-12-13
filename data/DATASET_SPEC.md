@@ -1,6 +1,6 @@
 # Dataset specification (T004 + IPR-01-R2)
 
-**Status:** T004 foundation approved at `9395445daed6a7f2cad2db6e267cceaac202e9df`. IPR-01-R1 approved at `65128471ce3db000c62d80b0a96c0c4ac807c3fd`. IPR-01-R2 amends construct coverage (F5), power documentation (F7), human label validation (F8), and the representation-feasibility portion of F9. IPR-01 gate **NOT CLEARED**.
+**Status:** T004 foundation approved at `9395445daed6a7f2cad2db6e267cceaac202e9df`. IPR-01-R1/R2/R3 approved. IPR-01 **CLEARED** at `308b13fd0039367561d3b571fc5e0687851dec4c`. Phase 1 complete.
 
 **Scope:** Specification only. This document does **not** authorize bulk download, final dataset generation, human annotation execution, model downloads, Modal runs, or experiments. No paid annotation is authorized.
 
@@ -327,6 +327,7 @@ Architecture mapping of which routers can receive cross-iteration input remains 
 - Assess whether affective projections retain explanatory information after controlling for lexical features.
 - Do **not** interpret probe superiority alone as proof of a functional state.
 - Specify valence–arousal measurement, discriminant comparisons, and residualized representation analyses.
+- **Provisional valence–arousal rating source (IPR-01-F-N6; finalize before T010):** [NRC VAD Lexicon v2](https://arxiv.org/abs/2503.23547) (Mohammad 2025). Alternative sources require a written amendment before use.
 - A wider auxiliary emotion sample for estimating the valence–arousal subspace **may be considered** during T010–T011. Do **not** automatically expand the dataset.
 - If affect-specific information cannot be distinguished from lexical content or generic affect dimensions, **narrow the resulting claims** accordingly (including calmness vs relaxation narrowing in §2).
 
@@ -398,7 +399,8 @@ Implementation: T010–T012; not authorized here.
 | Download / prepare subset | T009 | No |
 | Human annotation execution | T009+ | No (and no paid annotation authorized) |
 | Representation extraction / lexical baselines | T010–T011 | No |
-| External phase review | IPR-01 | Filed; **NOT CLEARED** (F6 remains; R3 not started) |
+| External phase review | IPR-01 | **CLEARED** (final re-review at `308b13f`; see `reviews/IPR-01-FINAL.md`) |
+| Confirmatory test partition open | T020 | No — only after T017 tagged lock and IPR-04 clearance |
 
 ---
 

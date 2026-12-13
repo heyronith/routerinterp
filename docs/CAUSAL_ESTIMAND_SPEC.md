@@ -72,10 +72,13 @@ This document operationalizes F1–F4. It does **not** change the primary resear
 
 H1 support for an affect direction requires that, at matched natural-range strengths under the primary scaling scheme:
 
-1. The affect-induced routing change (primary: TVD) exceeds the corresponding effects of the required control ensembles under the pre-specified control-relative criterion; **and**
-2. Natural correspondence holds as specified above.
+1. **Magnitude superiority (IPR-01-F-N2):** the affect-induced routing change (primary: TVD) exceeds the corresponding effects of the **isotropic random**, **covariance-shaped random**, and **non-affective semantic** control ensembles under the pre-specified control-relative criterion; **and**
+2. **Discriminant / pattern specificity (IPR-01-F-N2):** natural correspondence and discriminant-pattern distinctness hold as specified above (discriminant affective directions are **not** required to be beaten on magnitude alone); **and**
+3. Natural routing contrasts used for correspondence are measured at the **same router window, iteration, and token-selection policy** as the intervention (finalize operational match before **T013**).
 
 If the affect effect lies within a pre-set equivalence bound of the matched random-direction null at every strength in the natural range, H1 is **contradicted** (or **inconclusive** if intervals span both the equivalence bound and the minimum meaningful effect). Exact equivalence bounds and multiplicity handling are locked after the scientific pilot (see Statistical safeguards).
+
+**Open before T013 (F-N2):** lock the exact magnitude-versus-discriminant wording and the matched natural-contrast measurement recipe in the tagged confirmatory preparation materials if any residual ambiguity remains after instrumentation.
 
 ---
 
@@ -137,6 +140,8 @@ These are **controlled intervention estimands**, not automatically natural causa
 
 H2 requires meaningful evidence from **both** B−C and D−A, relative to matched control interventions. Replay effects must reproduce **relevant aspects** of the original downstream change, not merely produce arbitrary divergence.
 
+**Open before T016 and the T017 lock (IPR-01-F-N3):** define operational replay-fidelity metrics (e.g. projection or correlation of D−A onto B−A for state and readout, compared against matched controls). Also state the H3 readout orientation (positive toward the target affect) and the meaning of +k (amplification) explicitly in the confirmatory lock.
+
 #### Outcomes
 
 | Role | Outcome |
@@ -177,7 +182,7 @@ H2 requires meaningful evidence from **both** B−C and D−A, relative to match
 2. Let **M(k) = B(k) − C(k)** on the independent target representation readout.
 3. **Odd component:** [M(+k) − M(−k)] / 2.
 4. **Even component:** [M(+k) + M(−k)] / 2.
-5. Interpret the **odd** component only for directional feedback:
+5. Interpret the **odd** component only for directional feedback, under the convention that the independent readout is oriented **positive toward the target affect** and that **+k means amplification** of that affect (IPR-01-F-N3; state explicitly in the T017 lock):
    - **Positive:** routing-mediated reinforcement.
    - **Negative:** routing-mediated suppression.
    - **Practically equivalent to zero:** evidence against meaningful directional feedback within tested conditions.

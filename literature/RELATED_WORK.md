@@ -41,19 +41,23 @@ Do **not** claim novelty beyond the verified literature. No paper found in this 
 
 ---
 
-## 3. Haj Ahmed & Bandarkar (2026) — Router sensitivity in loops
+## 3. Haj Ahmed & Bandarkar (2026) — Routing errors in standard (non-recurrent) MoEs
 
 | Field | Value |
 | --- | --- |
-| Citation | Haj Ahmed & Bandarkar, arXiv:2612.12529 |
+| Citation | Haj Ahmed & Bandarkar, *Do Mixture-of-Experts Transformers Repair Routing Errors?*, arXiv:2612.12529 |
 | URL | https://arxiv.org/abs/2612.12529 |
-| Verification | **Verified** (arXiv abs HTTP 200). |
+| Verification | **Verified** (full text cited in IPR-01-FINAL; abstract/page previously checked). |
 
-**Established findings (as used in IPR-01):** In weight-shared loops, size-matched perturbations frequently move downstream routers; motivates specificity controls beyond generic sensitivity.
+**Established findings (standard non-recurrent MoEs):** The paper studies three **standard, non-looped**, fine-grained MoE LLMs (OLMoE-1B-7B, Qwen1.5-MoE, DeepSeek-V2-Lite; typically 60–64 experts, top-4 to top-8) on short WikiText-2 contexts. Reported results include: size-matched **random noise** changing at least one downstream router in **47–97%** of instances; freezing downstream routers removing **31–44%** of the damage from early random **misroutes** (not from noise); and a recommendation to report gate mass moved against a size-matched null.
 
-**Relevance:** Primary competing explanation for H1; calibrates random/control baselines.
+**Project inference (not a finding of that paper):** Transfer of those magnitudes or mechanisms to **Huginn** (looped / weight-shared recurrence, 25 experts, top-2) is **this project’s extrapolation**, not an established result about recurrent MoEs. That extrapolation motivates measuring control ensembles **in Huginn itself** and not citing Haj Ahmed & Bandarkar as prior evidence about loops.
 
-**Limitations / untested here:** Does not evaluate affective concept interventions or natural-correspondence to affect-category routing contrasts.
+**Relevance:** Motivates control-relative H1 and size-matched nulls; supplies useful methodological cautions for MoE routing interventions.
+
+**Limitations / untested here:** Not a looped-MoE study; does not evaluate affective concept interventions or natural-correspondence to affect-category routing contrasts.
+
+**Correction note (IPR-01-F-N1):** Earlier project wording (including parts of the original IPR-01 Section A and a prior RELATED_WORK draft) incorrectly framed these results as loop / weight-shared-loop findings. Section A of `reviews/IPR-01.md` is preserved unchanged; this entry and Section B of that file record the correction.
 
 ---
 
@@ -73,17 +77,19 @@ Do **not** claim novelty beyond the verified literature. No paper found in this 
 
 ---
 
-## 5. Ye et al. (2026)
+## 5. Ye et al. (2026) — Control vs content channels in MoE layers
 
 | Field | Value |
 | --- | --- |
 | Citation | Ye et al., arXiv:2604.17837 |
 | URL | https://arxiv.org/abs/2604.17837 |
-| Verification | **Verified** (arXiv abs HTTP 200). Full text not deep-read in this task. |
+| Verification | **Verified** (arXiv abs HTTP 200; abstract-level characterization also in IPR-01-FINAL). |
 
-**Relevance:** Prior work in the broader MoE / routing / interpretability neighborhood cited by IPR-01 novelty review.
+**Established findings (abstract-level):** Splits each MoE layer’s state into a **control signal** that drives routing and an orthogonal **content channel** the router cannot see.
 
-**Limitations / untested here:** Does not, on the project’s reading of the IPR-01 record, close the affect → cross-iteration routing → affect loop question. Exact delta should be tightened when the manuscript cites it.
+**Relevance to this project:** Directly bears on H1. A valid affect representation could sit in the content channel and leave routing untouched. Under that alternative, end-of-core decodability with a control-relative H1 null is informative about **where affect is carried**, not automatically a pipeline failure (once the T008 positive control has passed).
+
+**Limitations / untested here:** Does not close the affect → cross-iteration routing → affect loop question in looped MoEs.
 
 ---
 
@@ -152,6 +158,6 @@ See `literature/DATASET_SOURCES.md`. Codrai Emotion Probes implements Sofroniew-
 
 ## Novelty statement (conservative)
 
-Within the sources verified above, **no work was found that tests whether validated affective representations causally modulate earlier-layer expert routing across recurrent iterations and whether routing-mediated computation alters subsequent affective trajectories** under control-relative, natural-correspondence, and odd/even feedback rules as specified in this repository’s protocol. Closest works address looped MoE design (IFM), emotion concepts (Sofroniew/Sun), generic router sensitivity (Haj Ahmed & Bandarkar), or routing interventions/interpretability (Athmaram, Lasy, Marbut & Wheeler) **without** closing that joint loop.
+Within the sources verified above, **no work was found that tests whether validated affective representations causally modulate earlier-layer expert routing across recurrent iterations and whether routing-mediated computation alters subsequent affective trajectories** under control-relative, natural-correspondence, and odd/even feedback rules as specified in this repository’s protocol. Closest works address looped MoE design (IFM), emotion concepts (Sofroniew/Sun), routing-error dynamics in **standard non-recurrent** MoEs (Haj Ahmed & Bandarkar — not loop studies), control/content channel structure (Ye et al.), or routing interventions/interpretability (Athmaram, Lasy, Marbut & Wheeler) **without** closing that joint loop.
 
 This statement must be updated if later literature search finds a direct predecessor.

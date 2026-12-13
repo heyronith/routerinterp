@@ -75,6 +75,8 @@ Public source and metadata inspection only. No model-weight downloads, dataset p
 
 ## Status
 
-Implemented (specification only); pending research-lead audit of IPR-01-R3.
+Independently audited and approved.
 
-**IPR-01 remains NOT CLEARED** pending independent re-review.
+Approved commit: `308b13fd0039367561d3b571fc5e0687851dec4c`
+
+**IPR-01 subsequently CLEARED** (final re-review PASS; see `reviews/IPR-01-FINAL.md`).

@@ -1,25 +1,35 @@
 # Roadmap
 
-**Status:** T003 family approved (`55a89983054b2dd4c9c020cf8fccd8134639ead3`). T004 approved (`9395445daed6a7f2cad2db6e267cceaac202e9df`). IPR-01-R1 approved (`65128471ce3db000c62d80b0a96c0c4ac807c3fd`). IPR-01-R2 approved (`09104ba71628929a172ef29cd52d6ecb5dfb82b9`). IPR-01-R3 implements F6/F9-architecture/F11/F12 documentation. IPR-01 gate **NOT CLEARED** pending independent re-review.
+**Status:** Phase 1 **complete**. IPR-01 **CLEARED** (external PASS WITH NON-BLOCKING RECOMMENDATIONS at `308b13fd0039367561d3b571fc5e0687851dec4c`; research-lead acceptance). IPR-01-R3 approved at the same commit. T005 not started; requires separate authorization. Authorized spend remains **$0**.
 
-**Source:** Research-lead specifications through IPR-01-R3. Do not independently add, reorder, or expand implementation tasks T001–T026. Independent phase review gates (IPR-01–IPR-06) are mandatory governance, not additional scientific tasks.
+**Source:** Research-lead specifications through IPR-01 clearance. Do not independently add, reorder, or expand implementation tasks T001–T026. Independent phase review gates (IPR-01–IPR-06) are mandatory governance, not additional scientific tasks.
 
-Paid compute is not authorized. No paid annotation is authorized. T005 and later tasks must not begin until independently approved. No subsequent phase begins until its preceding IPR gate is cleared. Model strategy is Huginn-500B-only for engineering/pilot/confirmatory stages (`docs/MODEL_SPEC.md`).
+Paid compute is not authorized until a later task and explicit user approval. No paid annotation is authorized. No subsequent phase begins until its preceding IPR gate is cleared. Model strategy: Huginn-500B (`docs/MODEL_SPEC.md`).
 
 ## Independent phase review gates
 
 | Gate | After | Focus | Status |
 | --- | --- | --- | --- |
-| IPR-01 | T004 | Novelty, methodology, dataset design, and feasibility | **NOT CLEARED** (FAIL at `9395445`; R1–R3 remediations filed; pending re-review) |
+| IPR-01 | T004 | Novelty, methodology, dataset design, and feasibility | **CLEARED** (final re-review `reviews/IPR-01-FINAL.md`; original FAIL preserved in `reviews/IPR-01.md` Section A) |
 | IPR-02 | T008 | Architecture mapping, instrumentation, and measurement correctness | Pending |
 | IPR-03 | T012 | Representation validity and confounding variables | Pending |
-| IPR-04 | T017 | Causal evidence, statistical validity, and scaling justification | Pending |
+| IPR-04 | T017 | Causal evidence, statistical validity, confirmatory protocol lock, and scaling justification | Pending |
 | IPR-05 | T022 | Replication, robustness, and alternative explanations | Pending |
 | IPR-06 | T026 | Manuscript claims and reproducibility | Pending |
 
 No publication release occurs until IPR-06 is cleared.
 
-## Phase 1 — Foundation
+### Non-blocking IPR-01 recommendations (deadlines)
+
+| ID | Requirement | Deadline |
+| --- | --- | --- |
+| F-N2 | Distinguish routing **magnitude** superiority (vs random + semantic) from **discriminant-pattern** specificity; match natural contrasts to intervention window/iteration/token policy | Before **T013** |
+| F-N3 | Specify replay fidelity metrics; state H3 readout orientation and +k = amplification | Before **T016** and the **T017** lock |
+| F-N6 | Finalize valence–arousal rating source use; keep Ye et al. / H200 attributions accurate | Before **T010** |
+
+F-N1, F-N4, and F-N5 are resolved in the clearance record.
+
+## Phase 1 — Foundation (complete)
 
 | ID | Task | Status |
 | --- | --- | --- |
@@ -31,18 +41,18 @@ No publication release occurs until IPR-06 is cleared.
 | T003-R2 | Targeted correctness fixes | Audited (`aa7f7480d83fbbff2b4f4bfdc22d3022dde2385d`) |
 | T003-R3 | Final provenance correction | Approved with T003 family (`55a89983054b2dd4c9c020cf8fccd8134639ead3`) |
 | T004 | Dataset specification | Approved (`9395445daed6a7f2cad2db6e267cceaac202e9df`); R2 amendments |
-| IPR-01 | Phase 1 external review | Filed; **NOT CLEARED** |
+| IPR-01 | Phase 1 external review | **CLEARED** (FAIL at `9395445` preserved; final PASS at `308b13f`) |
 | IPR-01-R1 | F1–F4 methodology remediation | Approved (`65128471ce3db000c62d80b0a96c0c4ac807c3fd`) |
 | IPR-01-R2 | F5/F7/F8/F9-representation remediation | Approved (`09104ba71628929a172ef29cd52d6ecb5dfb82b9`) |
-| IPR-01-R3 | F6/F9-architecture/F11/F12 model–compute–records | Implemented (docs only); pending research-lead audit |
+| IPR-01-R3 | F6/F9-architecture/F11/F12 model–compute–records | Approved (`308b13fd0039367561d3b571fc5e0687851dec4c`) |
 
 ## Phase 2 — Instrumentation
 
-Does not begin until IPR-01 is cleared.
+May proceed after IPR-01 clearance, **only when T005 is separately authorized**.
 
 | ID | Task | Status |
 | --- | --- | --- |
-| T005 | Huginn-500B integration (native xLLM load; integrity; smoke; optional tiny random fixture) | Not started — **replaces Lee et al. pilot integration** |
+| T005 | Huginn-500B integration (native xLLM load; integrity; smoke; optional tiny random fixture) | Not started — **requires separate authorization** |
 | T006 | Architecture mapping (empirical 8/12/8 map; cross-iteration routers; site verification) | Not started |
 | T007 | Instrumentation (hooks; injection records; clamp/replay; `tokens_per_expert`) | Not started |
 | T008 | Instrumentation validation (hooked=unhooked; flip floor; identity; engineering positive control; throughput) | Not started |
@@ -55,7 +65,7 @@ Does not begin until IPR-02 is cleared.
 | ID | Task | Status |
 | --- | --- | --- |
 | T009 | Dataset preparation | Not started |
-| T010 | Representation extraction | Not started |
+| T010 | Representation extraction (F-N6 due before start) | Not started |
 | T011 | Representation validation (end-of-core decodability gate) | Not started |
 | T012 | Router visibility | Not started |
 | IPR-03 | Phase 3 external review | Pending (after T012) |
@@ -66,22 +76,22 @@ Does not begin until IPR-03 is cleared.
 
 | ID | Task | Status |
 | --- | --- | --- |
-| T013 | Activation interventions | Not started |
+| T013 | Activation interventions (F-N2 due before start) | Not started |
 | T014 | Cross-loop routing effects | Not started |
 | T015 | Route freezing | Not started |
-| T016 | Route replay | Not started |
-| T017 | Pilot analysis and go/no-go (same Huginn-500B; sealed test locked) | Not started |
-| IPR-04 | Phase 4 external review | Pending (after T017) |
+| T016 | Route replay (F-N3 due before start) | Not started |
+| T017 | Scientific pilot conclusions, go/no-go, and **tagged confirmatory protocol lock** (test partition remains sealed) | Not started |
+| IPR-04 | Phase 4 external review of pilot evidence **and the confirmatory lock** | Pending (after T017) |
 
-## Phase 5 — Replication
+## Phase 5 — Replication / confirmatory execution
 
 Does not begin until IPR-04 is cleared.
 
 | ID | Task | Status |
 | --- | --- | --- |
-| T018 | Pilot replication / robustness on Huginn-500B (seeds, subsets; not a second pretrained “main” model) | Not started — **scope updated under R3** |
-| T019 | Optional within-architecture robustness (e.g. Huginn 336B) if authorized — not duplicate main-model integration | Not started — **scope updated under R3** |
-| T020 | Main confirmatory causal experiments on Huginn-500B (if not completed under T017 locks) | Not started |
+| T018 | Pilot replication / robustness on Huginn-500B (seeds, subsets) | Not started |
+| T019 | Optional within-architecture robustness (e.g. Huginn 336B) if authorized | Not started |
+| T020 | **Confirmatory** causal experiments on Huginn-500B — **first opening of the sealed test partition** (only after tagged T017 lock and IPR-04 clearance) | Not started |
 | T021 | Control architectures (middle±injection, dense Huginn, MoE-FF112; prioritize after pilot) | Not started |
 | T022 | Robustness analysis | Not started |
 | IPR-05 | Phase 5 external review | Pending (after T022) |

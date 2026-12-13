@@ -66,7 +66,7 @@ Configuration mirror: `configs/model.toml`.
 | Hub tip vs manifest | Hub `sha` `f1321d5…` is the immutable revision to record at download. Manifest integrity is enforced by `manifest_sha256` over listed files. |
 | Shard content hashes | Listed in manifest; **not re-hashed locally** (no weight download). Integrity check deferred to T005 download+verify. |
 | Trained `A_log` / `dt_bias` values | Not read (would require weight load). Per-dimension decay rates deferred to instrumentation. |
-| FA3 / GPU claim | Card requires CUDA + FlashAttention 3 for native inference (`ENABLE_FLASH_ATTENTION_3=true`). Explicit “validated on H200” phrasing was **not** found in the card excerpt inspected here; external IPR-01 text reported H200. Treat H200 as scientifically/technically motivated fallback; preferred GPU per research-lead instruction is H100 80 GB with FA3, subject to compatibility verification. |
+| FA3 / GPU claim | Card requires CUDA + FlashAttention 3 (`ENABLE_FLASH_ATTENTION_3=true`). The **xllm-loop README** (pinned commit family) documents that the Part I paper experiments ran on **H200** and that the release was checked with Python 3.12, PyTorch 2.11.0+cu128, and FlashAttention 3.0.0 — that is the attribution for the H200 fallback (IPR-01-F-N6). Preferred GPU per research-lead instruction remains **H100 80 GB with FA3**, subject to compatibility verification in T005. |
 
 ### 2.3 Dependencies (from public docs / source; not installed here)
 
