@@ -15,7 +15,9 @@ from typing import Any
 from routerinterp.execution.approvals import (
     ApprovalRecord,
     Ledger,
+    exclusive_ledger,
     is_expired,
+    ledger_path,
     load_approvals,
     lookup_approval,
 )
@@ -174,7 +176,11 @@ def estimate_cost(
     pricing = cfg["pricing"]
     validate_pricing(pricing)
     overhead = conservative_startup_overhead(spec, cfg)
-    billable = spec.max_runtime_seconds + overhead + spec.scaledown_window_seconds
+    attempts = 1 + max(int(spec.retries), 0)
+    containers = max(int(spec.max_containers), 1)
+    billable = (
+        spec.max_runtime_seconds + overhead + spec.scaledown_window_seconds
+    ) * attempts * containers
     _require_finite_non_negative("billable_seconds", billable)
     cpu_usd = billable * spec.cpu_cores * float(pricing["cpu_usd_per_core_per_sec"])
     memory_usd = (
@@ -212,7 +218,8 @@ def estimate_cost(
         notes=(
             "Application-side estimate only; not a Modal billing cap. "
             "Includes requested runtime, conservative startup overhead, "
-            "and scaledown window. Plan credits are not authorization."
+            "scaledown window, max_containers, and retries. "
+            "Plan credits are not authorization."
         ),
     )
 
@@ -449,17 +456,21 @@ def guarded_remote(
     """
     cfg = dict(config or load_compute_config())
     records = approvals if approvals is not None else load_approvals()
-    active_ledger = ledger if ledger is not None else Ledger.load()
-    estimate = validate_preflight(
-        authorization,
-        spec,
-        cfg,
-        application_spec=application_spec if application_spec is not None else spec,
-        approvals=records,
-        ledger=active_ledger,
-    )
-    record = lookup_approval(authorization.task_id, authorization.run_id, records)
-    active_ledger.consume(record, estimate.total_usd)
+    path = ledger_path()
+    with exclusive_ledger(path):
+        active_ledger = Ledger.load(path)
+        estimate = validate_preflight(
+            authorization,
+            spec,
+            cfg,
+            application_spec=(
+                application_spec if application_spec is not None else spec
+            ),
+            approvals=records,
+            ledger=active_ledger,
+        )
+        record = lookup_approval(authorization.task_id, authorization.run_id, records)
+        active_ledger.consume(record, estimate.total_usd)
     _mark_remote_contact()
     return remote_call(*args, **kwargs)
 

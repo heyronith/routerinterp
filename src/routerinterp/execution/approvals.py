@@ -5,9 +5,13 @@ Production `configs/authorizations.toml` is empty. Tests inject synthetic files.
 
 from __future__ import annotations
 
+import fcntl
 import json
+import math
 import os
 import tomllib
+from collections.abc import Iterator
+from contextlib import contextmanager
 from dataclasses import asdict, dataclass
 from datetime import UTC, datetime
 from pathlib import Path
@@ -73,32 +77,131 @@ def _parse_gpu(value: Any) -> str | None:
     return str(value)
 
 
+def _finite_non_negative(name: str, value: Any, *, positive: bool = False) -> float:
+    try:
+        number = float(value)
+    except (TypeError, ValueError) as exc:
+        raise PreflightError(f"Invalid approval field {name}: {value!r}") from exc
+    if not math.isfinite(number):
+        raise PreflightError(f"Non-finite approval field {name}: {value!r}")
+    if number < 0:
+        raise PreflightError(f"Negative approval field {name}: {number}")
+    if positive and number <= 0:
+        raise PreflightError(f"Approval field {name} must be positive")
+    return number
+
+
+def _whole_number(name: str, value: Any, *, minimum: int) -> int:
+    number = _finite_non_negative(name, value)
+    if float(number) != int(number):
+        raise PreflightError(f"Approval field {name} must be an integer")
+    integer = int(number)
+    if integer < minimum:
+        raise PreflightError(f"Approval field {name} must be >= {minimum}")
+    return integer
+
+
+def _required_identity(name: str, value: Any) -> str:
+    if value is None:
+        raise PreflightError(f"Missing approver identity: {name}")
+    text = str(value).strip()
+    if not text:
+        raise PreflightError(f"Missing approver identity: {name}")
+    return text
+
+
+def parse_expiry(value: Any) -> str | None:
+    if value in (None, ""):
+        return None
+    text = str(value).strip()
+    try:
+        parsed = datetime.fromisoformat(text.replace("Z", "+00:00"))
+    except ValueError as exc:
+        raise PreflightError(f"Invalid expiry timestamp: {value!r}") from exc
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=UTC)
+    return parsed.isoformat()
+
+
+@contextmanager
+def exclusive_ledger(path: Path | None = None) -> Iterator[None]:
+    """Simple exclusive local lock. Not a distributed authorization system."""
+    target = path or ledger_path()
+    target.parent.mkdir(parents=True, exist_ok=True)
+    lock_path = target.with_name(target.name + ".lock")
+    with lock_path.open("a+") as handle:
+        fcntl.flock(handle.fileno(), fcntl.LOCK_EX)
+        try:
+            yield
+        finally:
+            fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
+
+
 def load_approvals(path: Path | None = None) -> list[ApprovalRecord]:
     target = path or approvals_path()
     with target.open("rb") as handle:
         data = tomllib.load(handle)
     rows = data.get("approvals") or []
     records: list[ApprovalRecord] = []
+    seen: set[tuple[str, str]] = set()
     for row in rows:
+        if not isinstance(row, dict):
+            raise PreflightError("Malformed approval record")
+        task_id = str(row.get("task_id", "")).strip()
+        run_id = str(row.get("run_id", "")).strip()
+        if not task_id or not run_id:
+            raise PreflightError("Approval record missing task_id or run_id")
+        key = (task_id, run_id)
+        if key in seen:
+            raise PreflightError(f"Duplicate approval identifier: {task_id}/{run_id}")
+        seen.add(key)
+        max_containers = _whole_number(
+            "max_containers", row["max_containers"], minimum=1
+        )
+        min_containers = _whole_number(
+            "min_containers", row["min_containers"], minimum=0
+        )
+        if min_containers > max_containers:
+            raise PreflightError("min_containers exceeds max_containers")
         records.append(
             ApprovalRecord(
-                task_id=str(row["task_id"]),
-                run_id=str(row["run_id"]),
-                approved_by=str(row["approved_by"]),
-                max_budget_usd=float(row["max_budget_usd"]),
-                max_runtime_seconds=float(row["max_runtime_seconds"]),
-                max_cpu_cores=float(row["max_cpu_cores"]),
-                max_memory_gib=float(row["max_memory_gib"]),
+                task_id=task_id,
+                run_id=run_id,
+                approved_by=_required_identity("approved_by", row.get("approved_by")),
+                max_budget_usd=_finite_non_negative(
+                    "max_budget_usd", row["max_budget_usd"]
+                ),
+                max_runtime_seconds=_finite_non_negative(
+                    "max_runtime_seconds", row["max_runtime_seconds"], positive=True
+                ),
+                max_cpu_cores=_finite_non_negative(
+                    "max_cpu_cores", row["max_cpu_cores"], positive=True
+                ),
+                max_memory_gib=_finite_non_negative(
+                    "max_memory_gib", row["max_memory_gib"], positive=True
+                ),
                 gpu=_parse_gpu(row.get("gpu")),
-                max_containers=int(row["max_containers"]),
-                min_containers=int(row["min_containers"]),
-                retries=int(row.get("retries", 0)),
-                scaledown_window_seconds=float(row["scaledown_window_seconds"]),
-                startup_timeout_seconds=float(row["startup_timeout_seconds"]),
-                startup_overhead_seconds=float(row["startup_overhead_seconds"]),
-                storage_gib_months=float(row.get("storage_gib_months", 0.0)),
-                network_egress_gib=float(row.get("network_egress_gib", 0.0)),
-                expires_at=row.get("expires_at"),
+                max_containers=max_containers,
+                min_containers=min_containers,
+                retries=_whole_number("retries", row.get("retries", 0), minimum=0),
+                scaledown_window_seconds=_finite_non_negative(
+                    "scaledown_window_seconds", row["scaledown_window_seconds"]
+                ),
+                startup_timeout_seconds=_finite_non_negative(
+                    "startup_timeout_seconds",
+                    row["startup_timeout_seconds"],
+                    positive=True,
+                ),
+                startup_overhead_seconds=_finite_non_negative(
+                    "startup_overhead_seconds", row["startup_overhead_seconds"]
+                ),
+                storage_gib_months=_finite_non_negative(
+                    "storage_gib_months", row.get("storage_gib_months", 0.0)
+                ),
+                network_egress_gib=_finite_non_negative(
+                    "network_egress_gib", row.get("network_egress_gib", 0.0)
+                ),
+                expires_at=parse_expiry(row.get("expires_at")),
             )
         )
     return records
@@ -177,6 +280,16 @@ class Ledger:
         self.reserved.pop(record.run_id, None)
         self.consumed[record.run_id] = amount_usd
         self.save()
+
+    @classmethod
+    def consume_locked(
+        cls, record: ApprovalRecord, amount_usd: float, path: Path | None = None
+    ) -> Ledger:
+        target = path or ledger_path()
+        with exclusive_ledger(target):
+            ledger = cls.load(target)
+            ledger.consume(record, amount_usd)
+            return ledger
 
 
 def write_approvals(path: Path, records: list[dict[str, Any]]) -> None:

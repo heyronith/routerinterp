@@ -8,8 +8,11 @@ Status-specific rules:
 - completed: git SHA, timestamps (ordered), configuration hash, estimated cost,
   artifact path/hash pairing, and execution logs are required. Measured cost may
   remain pending for billing reconciliation.
-- analysis_ready: completed requirements plus measured cost, model/dataset
-  hashes, and no pending scientific fields. Pending billing is not analysis-ready.
+- analysis_ready: scientific completeness (immutable model revision, dataset
+  hash, seeds or deterministic justification, hardware, precision, Python and
+  dependency versions, resource and intervention configuration, artifacts,
+  logs, clean or preserved git, reconciled measured cost). Pending billing is
+  not analysis-ready. Execution status must match the stage.
 """
 
 from __future__ import annotations
@@ -62,7 +65,23 @@ _REQUIRED = (
     "execution_log_hash",
     "estimated_cost_usd",
     "measured_cost_usd",
+    "deterministic_execution_justification",
+    "code_preservation",
 )
+
+_MUTABLE_REVISIONS = {"latest", "main", "master", "head", "unverified", "tip"}
+_STAGE_STATUS = {
+    STAGE_PRE: {
+        "not_started",
+        "preflight_blocked",
+        "dry_run",
+        "running",
+        PENDING,
+        NOT_APPLICABLE,
+    },
+    STAGE_COMPLETED: {"succeeded", "failed"},
+    STAGE_ANALYSIS: {"succeeded"},
+}
 
 _PLACEHOLDERS = {PENDING, NOT_APPLICABLE}
 
@@ -99,6 +118,8 @@ class RunManifest:
     execution_log_path: str = PENDING
     execution_log_hash: str = PENDING
     manifest_stage: str = STAGE_PRE
+    deterministic_execution_justification: str = NOT_APPLICABLE
+    code_preservation: str = NOT_APPLICABLE
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -211,6 +232,8 @@ def validate_manifest(manifest: RunManifest | dict[str, Any]) -> None:
         data["execution_log_path"] = PENDING
     if "execution_log_hash" not in data:
         data["execution_log_hash"] = PENDING
+    data.setdefault("deterministic_execution_justification", NOT_APPLICABLE)
+    data.setdefault("code_preservation", NOT_APPLICABLE)
     missing = [key for key in _REQUIRED if key not in data]
     if missing:
         raise ManifestError(f"Missing manifest fields: {missing}")
@@ -255,6 +278,10 @@ def validate_manifest(manifest: RunManifest | dict[str, Any]) -> None:
     }
     if status not in allowed_status:
         raise ManifestError(f"Invalid execution_status: {status!r}")
+    if status not in _STAGE_STATUS[stage]:
+        raise ManifestError(
+            f"execution_status {status!r} is inconsistent with stage {stage!r}"
+        )
     if not isinstance(data["random_seeds"], dict):
         raise ManifestError("random_seeds must be an object")
 
@@ -301,20 +328,80 @@ def validate_manifest(manifest: RunManifest | dict[str, Any]) -> None:
             raise ManifestError("completed_at precedes started_at")
 
     if stage == STAGE_ANALYSIS:
-        if status != "succeeded":
-            raise ManifestError("analysis-ready manifests require succeeded status")
-        for key in ("model_id", "model_revision", "dataset_id", "dataset_hash"):
+        for key in (
+            "model_id",
+            "model_revision",
+            "dataset_id",
+            "dataset_hash",
+            "hardware",
+            "precision",
+            "python_version",
+        ):
             value = data[key]
-            if _is_placeholder(value):
+            if _is_placeholder(value) or not str(value).strip():
                 raise ManifestError(
                     f"Incomplete analysis-ready manifest: {key} is pending"
                 )
+        revision = str(data["model_revision"]).strip()
+        if revision.lower() in _MUTABLE_REVISIONS:
+            raise ManifestError("model_revision must be an immutable reference")
         if not SHA256.match(str(data["dataset_hash"])):
             raise ManifestError("Invalid dataset_hash format")
+        deps = data["dependency_versions"]
+        if not isinstance(deps, dict) or not deps:
+            raise ManifestError("dependency_versions required for analysis-ready")
+        real_deps = [
+            name
+            for name, version in deps.items()
+            if not _is_placeholder(version) and str(version).strip()
+        ]
+        if not real_deps:
+            raise ManifestError("dependency_versions have no recorded versions")
+        seeds = data["random_seeds"]
+        justification = data.get("deterministic_execution_justification")
+        has_seeds = isinstance(seeds, dict) and any(
+            not _is_placeholder(v) for v in seeds.values()
+        )
+        has_justification = (
+            isinstance(justification, str)
+            and justification.strip()
+            and not _is_placeholder(justification)
+        )
+        if not has_seeds and not has_justification:
+            raise ManifestError(
+                "analysis-ready manifests require random seeds or a "
+                "deterministic-execution justification"
+            )
+        resources = data["resource_settings"]
+        if not isinstance(resources, dict) or not resources:
+            raise ManifestError("resource_settings required for analysis-ready")
+        config = data["configuration"]
+        if not isinstance(config, dict) or "intervention" not in config:
+            raise ManifestError(
+                "analysis-ready configuration must include intervention settings"
+            )
+        git_state = str(data["working_tree_status"]).strip().lower()
+        if git_state == "clean":
+            pass
+        elif git_state == "preserved":
+            preservation = data.get("code_preservation")
+            if _is_placeholder(preservation) or not str(preservation).strip():
+                raise ManifestError("preserved git state requires code_preservation")
+        else:
+            raise ManifestError(
+                "analysis-ready manifests require a clean git state or "
+                "independently preserved code changes"
+            )
         if _is_placeholder(data["measured_cost_usd"]):
             raise ManifestError(
                 "Pending billing reconciliation is not analysis-ready"
             )
+        _validate_cost(
+            "measured_cost_usd", data["measured_cost_usd"], allow_pending=False
+        )
+        _validate_cost(
+            "estimated_cost_usd", data["estimated_cost_usd"], allow_pending=False
+        )
 
 
 def dump_manifest(manifest: RunManifest, path: Path) -> None:
@@ -328,6 +415,8 @@ def load_manifest(path: Path) -> RunManifest:
     data.setdefault("manifest_stage", STAGE_PRE)
     data.setdefault("execution_log_path", PENDING)
     data.setdefault("execution_log_hash", PENDING)
+    data.setdefault("deterministic_execution_justification", NOT_APPLICABLE)
+    data.setdefault("code_preservation", NOT_APPLICABLE)
     validate_manifest(data)
     return RunManifest(**data)
 

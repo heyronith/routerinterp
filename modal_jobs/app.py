@@ -1,7 +1,7 @@
 """Minimal Modal app definition.
 
 Importing this module does not run jobs, deploy apps, or create volumes.
-Do not execute `modal run` or `modal deploy` for T003 / T003-R1.
+Do not execute `modal run` or `modal deploy` for T003 / T003-R1 / T003-R2.
 
 Function resources are derived from `configs/compute.toml` so they cannot
 drift from the local compute policy. Per-run increases require an explicit
@@ -24,7 +24,9 @@ from routerinterp.execution.budget import (
 APP_NAME = "routerinterp"
 PINNED_MODAL_SDK = "1.7.0"
 
-FUNCTION_KWARGS: dict[str, Any] = function_kwargs_from_spec(default_resource_spec())
+# Captured at construction. Do not reload compute.toml for application_spec checks.
+CONSTRUCTED_SPEC: ResourceSpec = default_resource_spec()
+FUNCTION_KWARGS: dict[str, Any] = function_kwargs_from_spec(CONSTRUCTED_SPEC)
 
 try:
     import modal
@@ -43,7 +45,7 @@ else:
 
 
 def resource_spec_from_app() -> ResourceSpec:
-    return default_resource_spec()
+    return CONSTRUCTED_SPEC
 
 
 def submit_smoke_test(
@@ -54,11 +56,11 @@ def submit_smoke_test(
     """Supported remote launch path. Preflight and ledger consume first."""
     if smoke_test is None:
         raise RuntimeError("modal SDK is not installed")
-    requested = spec or resource_spec_from_app()
+    requested = spec or CONSTRUCTED_SPEC
     return guarded_remote(
         smoke_test.remote,
         authorization,
         requested,
-        application_spec=resource_spec_from_app(),
+        application_spec=CONSTRUCTED_SPEC,
         **kwargs,
     )

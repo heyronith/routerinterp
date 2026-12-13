@@ -4,6 +4,12 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T003-R2 — Targeted correctness fixes (2026-12-13)
+
+- Validated approval-record fields, rejected duplicates and missing approvers, locked local ledger consumes, and multiplied cost estimates by containers and retries.
+- Application resource checks use the spec captured at app construction. Analysis-ready manifests require complete scientific provenance.
+- Production approvals remain empty. No remote execution.
+
 ### T003-R1 — Budget and provenance remediation (2026-12-13)
 
 - T003 at `58e0f41235cd6574738667c61572e69560f5514d` was not approved (F01–F03).

@@ -161,13 +161,20 @@ def test_incomplete_analysis_ready_rejected() -> None:
 
 def test_completed_allows_pending_billing_but_not_analysis() -> None:
     validate_manifest(_completed(measured_cost_usd=PENDING))
+    cfg = {"cpu_only": True, "intervention": "none"}
     ready = _completed(
         manifest_stage=STAGE_ANALYSIS,
         measured_cost_usd=0.02,
         model_id="lee-looped-moe",
-        model_revision="unverified",
+        model_revision="abc1234def",
         hardware="cpu",
         precision="fp32",
+        working_tree_status="clean",
+        configuration=cfg,
+        configuration_hash=configuration_hash(cfg),
+        resource_settings={"gpu": None, "cpu_cores": 1.0, "max_runtime_seconds": 300},
+        python_version="3.12.0",
+        dependency_versions={"routerinterp": "0.1.0", "modal": "1.7.0"},
     )
     validate_manifest(ready)
 

@@ -102,3 +102,7 @@ For review:
 - Container crash rescheduling is a platform behavior and may not be fully disabled by `retries=0`.
 - Importing `modal_jobs.app` constructs an `App` object locally; that is not a deploy.
 - Region multipliers and non-preemptible (3×) rates are not applied unless later authorized and added to `compute.toml`.
+- Estimates multiply billable time by `max_containers * (1 + retries)`.
+- Application resource checks use `CONSTRUCTED_SPEC` captured at import, not a later reload of `compute.toml`.
+- Local ledger locking uses `fcntl` on one machine; it is not a distributed lock.
+- Modal application lifecycle (image build, registration, scale-to-zero, crash reschedule) is **deferred** until the first authorized remote execution.

@@ -71,7 +71,8 @@ python -m routerinterp.execution.dry_run
 - **T002** — Research protocol and roadmap: approved (commit `44b9183aae7aa99c7f173ff0951468133e5e4288`).
 - **T002-A** — Independent phase review governance: approved (commit `12eeeed134fd3b6981ff33441d693acc3e198450`).
 - **T003** — Modal infrastructure configuration: not approved (`58e0f41235cd6574738667c61572e69560f5514d`).
-- **T003-R1** — Budget and provenance remediation: implemented; pending independent audit.
+- **T003-R1** — Budget and provenance remediation: audited (`47c4a8016ad4689ab172dee7c739891771aa0b8c`).
+- **T003-R2** — Targeted correctness fixes: implemented; pending independent audit.
 - **T004–T026** — Not started. Do not implement until the research lead authorizes the next task.
 - **IPR-01–IPR-06** — Pending. No fabricated reports.
 
