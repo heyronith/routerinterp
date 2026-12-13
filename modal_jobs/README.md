@@ -89,7 +89,7 @@ Do not call `Volume.from_name(..., create_if_missing=True)` until an authorized 
 
 Each future run writes a `RunManifest` (`src/routerinterp/execution/provenance.py`).
 
-Stages: `pre_execution`, `completed`, `analysis_ready`. Git SHAs must be 40-character hex when present. Configuration hashes must match contents. Timestamps must be ISO-8601 and ordered. Artifact paths need matching SHA-256 hashes. Execution log path and hash are required after execution. Pending measured cost is allowed on `completed` manifests for billing reconciliation and is **not** analysis-ready. Incomplete experimental manifests cannot be classified as analysis-ready.
+Stages: `pre_execution`, `completed`, `analysis_ready`. Git SHAs must be 40-character hex when present. Configuration hashes must match contents. Timestamps must be ISO-8601 and ordered. Artifact paths need matching SHA-256 hashes. Analysis-ready requires at least one result artifact, an immutable model revision (full commit SHA or cryptographic content hash), and meaningfully populated seeds/dependencies/intervention metadata. Execution log path and hash are required after execution. Pending measured cost is allowed on `completed` manifests for billing reconciliation and is **not** analysis-ready. Incomplete experimental manifests cannot be classified as analysis-ready.
 
 For review:
 

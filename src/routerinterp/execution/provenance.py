@@ -8,11 +8,14 @@ Status-specific rules:
 - completed: git SHA, timestamps (ordered), configuration hash, estimated cost,
   artifact path/hash pairing, and execution logs are required. Measured cost may
   remain pending for billing reconciliation.
-- analysis_ready: scientific completeness (immutable model revision, dataset
-  hash, seeds or deterministic justification, hardware, precision, Python and
-  dependency versions, resource and intervention configuration, artifacts,
-  logs, clean or preserved git, reconciled measured cost). Pending billing is
-  not analysis-ready. Execution status must match the stage.
+- analysis_ready: scientific completeness including at least one result artifact
+  with a matching SHA-256 hash; immutable model revision (full 40-character
+  commit SHA or 64-character cryptographic content hash); meaningfully populated
+  seeds or deterministic justification, dependency versions, and intervention
+  configuration; hardware, precision, Python versions; logs; clean or preserved
+  git; reconciled measured cost. None, empty, invalid-type, and placeholder
+  values are rejected. Pending billing is not analysis-ready. Execution status
+  must match the stage.
 """
 
 from __future__ import annotations
@@ -206,7 +209,9 @@ def _validate_cost(name: str, value: Any, *, allow_pending: bool) -> None:
         raise ManifestError(f"Invalid {name}: {value!r}")
 
 
-def _validate_artifacts(data: dict[str, Any], *, required: bool) -> None:
+def _validate_artifacts(
+    data: dict[str, Any], *, required: bool, require_nonempty: bool = False
+) -> None:
     paths = data["artifact_paths"]
     hashes = data["artifact_hashes"]
     if not isinstance(paths, list):
@@ -215,6 +220,11 @@ def _validate_artifacts(data: dict[str, Any], *, required: bool) -> None:
         raise ManifestError("artifact_hashes must be an object")
     if not required and not paths and not hashes:
         return
+    if require_nonempty and (not paths or not hashes):
+        raise ManifestError(
+            "analysis-ready manifests require at least one result artifact "
+            "with a matching SHA-256 hash"
+        )
     if set(paths) != set(hashes):
         raise ManifestError("artifact_paths must match artifact_hashes keys")
     for path, digest in hashes.items():
@@ -222,6 +232,89 @@ def _validate_artifacts(data: dict[str, Any], *, required: bool) -> None:
             raise ManifestError("artifact path is empty")
         if not isinstance(digest, str) or not SHA256.match(digest):
             raise ManifestError(f"Invalid artifact hash for {path}")
+
+
+def _require_populated(name: str, value: Any) -> str:
+    if value is None:
+        raise ManifestError(f"Invalid {name}: None")
+    if not isinstance(value, str):
+        raise ManifestError(f"Invalid {name} type: {type(value).__name__}")
+    text = value.strip()
+    if not text or _is_placeholder(text):
+        raise ManifestError(f"Incomplete analysis-ready manifest: {name} is pending")
+    return text
+
+
+def _is_immutable_revision(revision: str) -> bool:
+    text = revision.strip().lower()
+    if text in _MUTABLE_REVISIONS:
+        return False
+    return bool(GIT_SHA.match(text) or SHA256.match(text))
+
+
+def _validate_seed_values(seeds: Any) -> bool:
+    if not isinstance(seeds, dict):
+        raise ManifestError("random_seeds must be an object")
+    meaningful = False
+    for key, value in seeds.items():
+        if not isinstance(key, str) or not key.strip() or _is_placeholder(key):
+            raise ManifestError(f"Invalid random_seeds key: {key!r}")
+        if value is None or value == "":
+            raise ManifestError(f"Invalid random_seeds value for {key}: {value!r}")
+        if isinstance(value, str) and _is_placeholder(value):
+            raise ManifestError(f"Invalid random_seeds value for {key}: {value!r}")
+        if isinstance(value, bool) or not isinstance(value, (int, float, str)):
+            raise ManifestError(f"Invalid random_seeds type for {key}")
+        if isinstance(value, float) and not math.isfinite(value):
+            raise ManifestError(f"Invalid random_seeds value for {key}: {value!r}")
+        meaningful = True
+    return meaningful
+
+
+def _validate_dependency_versions(deps: Any) -> None:
+    if not isinstance(deps, dict) or not deps:
+        raise ManifestError("dependency_versions required for analysis-ready")
+    real_deps = 0
+    for name, version in deps.items():
+        if not isinstance(name, str) or not name.strip() or _is_placeholder(name):
+            raise ManifestError(f"Invalid dependency name: {name!r}")
+        if version is None or not isinstance(version, str):
+            raise ManifestError(f"Invalid dependency version for {name}: {version!r}")
+        text = version.strip()
+        if not text or _is_placeholder(text):
+            raise ManifestError(f"Invalid dependency version for {name}: {version!r}")
+        real_deps += 1
+    if real_deps == 0:
+        raise ManifestError("dependency_versions have no recorded versions")
+
+
+def _validate_intervention(config: Any) -> None:
+    if not isinstance(config, dict):
+        raise ManifestError("configuration must be an object for analysis-ready")
+    if "intervention" not in config:
+        raise ManifestError(
+            "analysis-ready configuration must include intervention settings"
+        )
+    intervention = config["intervention"]
+    if intervention is None:
+        raise ManifestError("Invalid intervention configuration: None")
+    if isinstance(intervention, str):
+        text = intervention.strip()
+        if not text or _is_placeholder(text):
+            raise ManifestError("Invalid intervention configuration")
+        return
+    if isinstance(intervention, dict):
+        if not intervention:
+            raise ManifestError("Invalid intervention configuration")
+        for key, value in intervention.items():
+            if not isinstance(key, str) or not key.strip():
+                raise ManifestError("Invalid intervention configuration key")
+            if value is None or value == "":
+                raise ManifestError(f"Invalid intervention value for {key}")
+            if isinstance(value, str) and _is_placeholder(value):
+                raise ManifestError(f"Invalid intervention value for {key}")
+        return
+    raise ManifestError("Invalid intervention configuration type")
 
 
 def validate_manifest(manifest: RunManifest | dict[str, Any]) -> None:
@@ -298,7 +391,11 @@ def validate_manifest(manifest: RunManifest | dict[str, Any]) -> None:
     )
 
     artifacts_required = stage in {STAGE_COMPLETED, STAGE_ANALYSIS}
-    _validate_artifacts(data, required=artifacts_required)
+    _validate_artifacts(
+        data,
+        required=artifacts_required,
+        require_nonempty=stage == STAGE_ANALYSIS,
+    )
 
     log_path = data["execution_log_path"]
     log_hash = data["execution_log_hash"]
@@ -337,36 +434,24 @@ def validate_manifest(manifest: RunManifest | dict[str, Any]) -> None:
             "precision",
             "python_version",
         ):
-            value = data[key]
-            if _is_placeholder(value) or not str(value).strip():
-                raise ManifestError(
-                    f"Incomplete analysis-ready manifest: {key} is pending"
-                )
-        revision = str(data["model_revision"]).strip()
-        if revision.lower() in _MUTABLE_REVISIONS:
-            raise ManifestError("model_revision must be an immutable reference")
+            _require_populated(key, data[key])
+        revision = _require_populated("model_revision", data["model_revision"])
+        if not _is_immutable_revision(revision):
+            raise ManifestError(
+                "model_revision must be a full commit SHA or cryptographic "
+                "content hash"
+            )
         if not SHA256.match(str(data["dataset_hash"])):
             raise ManifestError("Invalid dataset_hash format")
-        deps = data["dependency_versions"]
-        if not isinstance(deps, dict) or not deps:
-            raise ManifestError("dependency_versions required for analysis-ready")
-        real_deps = [
-            name
-            for name, version in deps.items()
-            if not _is_placeholder(version) and str(version).strip()
-        ]
-        if not real_deps:
-            raise ManifestError("dependency_versions have no recorded versions")
-        seeds = data["random_seeds"]
+        _validate_dependency_versions(data["dependency_versions"])
+        has_seeds = _validate_seed_values(data["random_seeds"])
         justification = data.get("deterministic_execution_justification")
-        has_seeds = isinstance(seeds, dict) and any(
-            not _is_placeholder(v) for v in seeds.values()
-        )
-        has_justification = (
-            isinstance(justification, str)
-            and justification.strip()
-            and not _is_placeholder(justification)
-        )
+        has_justification = False
+        if justification is not None and justification != NOT_APPLICABLE:
+            text = _require_populated(
+                "deterministic_execution_justification", justification
+            )
+            has_justification = bool(text)
         if not has_seeds and not has_justification:
             raise ManifestError(
                 "analysis-ready manifests require random seeds or a "
@@ -375,18 +460,22 @@ def validate_manifest(manifest: RunManifest | dict[str, Any]) -> None:
         resources = data["resource_settings"]
         if not isinstance(resources, dict) or not resources:
             raise ManifestError("resource_settings required for analysis-ready")
-        config = data["configuration"]
-        if not isinstance(config, dict) or "intervention" not in config:
-            raise ManifestError(
-                "analysis-ready configuration must include intervention settings"
-            )
-        git_state = str(data["working_tree_status"]).strip().lower()
+        for key, value in resources.items():
+            if not isinstance(key, str) or not key.strip():
+                raise ManifestError("Invalid resource_settings key")
+            if value == "":
+                raise ManifestError(f"Invalid resource_settings value for {key}")
+            if isinstance(value, str) and _is_placeholder(value):
+                raise ManifestError(f"Invalid resource_settings value for {key}")
+            # Explicit None is allowed for optional resources such as gpu.
+        _validate_intervention(data["configuration"])
+        git_state = _require_populated(
+            "working_tree_status", data["working_tree_status"]
+        ).lower()
         if git_state == "clean":
             pass
         elif git_state == "preserved":
-            preservation = data.get("code_preservation")
-            if _is_placeholder(preservation) or not str(preservation).strip():
-                raise ManifestError("preserved git state requires code_preservation")
+            _require_populated("code_preservation", data.get("code_preservation"))
         else:
             raise ManifestError(
                 "analysis-ready manifests require a clean git state or "

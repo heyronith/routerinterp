@@ -4,6 +4,11 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T003-R3 — Final provenance correction (2026-12-13)
+
+- Analysis-ready manifests require at least one hashed result artifact, an immutable model revision (full commit SHA or content hash), and meaningfully populated scientific metadata.
+- Budget and resource components unchanged. No remote execution.
+
 ### T003-R2 — Targeted correctness fixes (2026-12-13)
 
 - Validated approval-record fields, rejected duplicates and missing approvers, locked local ledger consumes, and multiplied cost estimates by containers and retries.

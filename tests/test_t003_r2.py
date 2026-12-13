@@ -121,8 +121,8 @@ def test_application_spec_uses_constructed_snapshot() -> None:
 
 
 def test_analysis_ready_rejects_mutable_revision() -> None:
-    cfg = {"intervention": "none"}
-    with pytest.raises(ManifestError, match="immutable"):
+    cfg = {"intervention": {"condition": "A"}}
+    with pytest.raises(ManifestError, match="commit SHA or cryptographic"):
         validate_manifest(
             _completed(
                 manifest_stage=STAGE_ANALYSIS,
@@ -137,19 +137,20 @@ def test_analysis_ready_rejects_mutable_revision() -> None:
                 resource_settings={"cpu_cores": 1.0},
                 python_version="3.12.0",
                 dependency_versions={"routerinterp": "0.1.0"},
+                random_seeds={"numpy": 0},
             )
         )
 
 
 def test_analysis_ready_requires_seeds_or_justification() -> None:
-    cfg = {"intervention": "none"}
+    cfg = {"intervention": {"condition": "A"}}
     with pytest.raises(ManifestError, match="random seeds"):
         validate_manifest(
             _completed(
                 manifest_stage=STAGE_ANALYSIS,
                 measured_cost_usd=0.02,
                 model_id="lee-looped-moe",
-                model_revision="abc1234def",
+                model_revision="b" * 40,
                 hardware="cpu",
                 precision="fp32",
                 working_tree_status="clean",
