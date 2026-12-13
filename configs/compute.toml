@@ -1,0 +1,44 @@
+# Local compute policy for future Modal jobs.
+# Estimates are application-side safeguards, not Modal billing caps.
+# Pricing retrieved 2026-12-13 from https://modal.com/pricing
+
+[pricing]
+retrieved_date = "2026-12-13"
+source_url = "https://modal.com/pricing"
+cpu_usd_per_core_per_sec = 0.0000131
+memory_usd_per_gib_per_sec = 0.00000222
+volume_usd_per_gib_per_month = 0.09
+network_egress_usd_per_gib = 0.04
+
+[pricing.gpu_usd_per_sec]
+L4 = 0.000206
+T4 = 0.000150
+A10 = 0.000275
+L40S = 0.000553
+
+[limits]
+cpu_only_default = true
+pilot_gpu_candidate = "L4"
+max_containers = 1
+min_containers = 0
+retries = 0
+scaledown_window_seconds = 10
+timeout_seconds = 300
+startup_timeout_seconds = 120
+cpu_cores = 1.0
+memory_gib = 2.0
+startup_overhead_seconds = 30
+scheduled_jobs = false
+public_endpoints = false
+persistent_deploy = false
+create_remote_volumes = false
+
+[budget]
+default_authorized_usd = 0.0
+# Starter-plan included credits are not authorization.
+treat_free_credits_as_authorization = false
+
+[volumes]
+# Intended names only. Do not create these during T003.
+models_cache = "routerinterp-models"
+artifacts = "routerinterp-artifacts"

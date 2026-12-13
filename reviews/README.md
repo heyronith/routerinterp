@@ -23,7 +23,7 @@ All six reviews are initially pending.
 2. Record the exact commit SHA to be reviewed.
 3. Provide the external reviewer with `reviews/REVIEWER_BRIEF.md`, this README, `reviews/REVIEW_TEMPLATE.md`, `AGENTS.md`, `RESEARCH_PROTOCOL.md`, `ROADMAP.md`, and the repository URL plus commit SHA.
 4. The external reviewer inspects the actual repository at that commit in **read-only** mode, including relevant code, configurations, tests, logs, artifacts, and primary literature.
-5. The reviewer files a report as `reviews/IPR-0N.md` using `REVIEW_TEMPLATE.md`. The original reviewer text remains distinguishable from later research-team responses.
+5. The external reviewer returns the report to the research team. Cursor subsequently records the original report **verbatim** in GitHub as `reviews/IPR-0N.md` using `REVIEW_TEMPLATE.md`. The original reviewer text remains distinguishable from later research-team responses. External reviewers retain **read-only** repository access and must not push or edit the repository.
 6. The research lead evaluates the findings and documents responses in the same file, without rewriting the original report.
 7. Critical and Major findings must be resolved and independently verified. Missing essential evidence blocks progression.
 8. The user retains final authority over research decisions and expenditure.
@@ -40,4 +40,4 @@ All six reviews are initially pending.
 - Missing essential evidence blocks progression.
 - Reviews must distinguish verified evidence from reported or inaccessible evidence.
 - The external reviewer operates in read-only mode and incurs **$0** expenditure unless the user separately authorizes otherwise.
-- T003 and later implementation work remain unauthorized until their own research-lead approvals; this governance file does not authorize them.
+- Later implementation work remains unauthorized until its own research-lead approval; this governance file does not authorize T004 or subsequent tasks.

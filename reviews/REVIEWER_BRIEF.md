@@ -101,8 +101,8 @@ See `RESEARCH_PROTOCOL.md` §12. They remain unspecified until authorized later 
 4. Identify the **strongest competing explanation** for any claimed or planned effect (including attention-mediated pathways, input reinjection, lexical confounders, and measurement artifacts).
 5. Distinguish **verified evidence** (inspected in the repository or primary literature) from **reported** or **inaccessible** evidence.
 6. Classify findings as **Critical**, **Major**, **Minor**, or **Advisory**.
-7. Use `reviews/REVIEW_TEMPLATE.md`. File the report as `reviews/IPR-0N.md` only when conducting an authorized review. This brief is not itself a completed review.
-8. Remain **read-only**. Incur **$0** cost. Do not begin T003 or any implementation task.
+7. Use `reviews/REVIEW_TEMPLATE.md`. Return the completed report to the research team. Cursor records the original report verbatim in GitHub as `reviews/IPR-0N.md`. Do not push, commit, or otherwise modify the repository.
+8. Remain **read-only**. Incur **$0** cost. Do not begin implementation tasks. This brief is not itself a completed review.
 
 ## Phase gates (for scope)
 

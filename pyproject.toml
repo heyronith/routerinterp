@@ -11,9 +11,13 @@ requires-python = ">=3.11"
 authors = [{ name = "Ronith Sharmila" }]
 
 [project.optional-dependencies]
+modal = [
+    "modal==1.7.0",
+]
 dev = [
     "pytest>=8.0",
     "ruff>=0.8",
+    "modal==1.7.0",
 ]
 
 [tool.setuptools.packages.find]
@@ -22,6 +26,7 @@ where = ["src"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
+pythonpath = ["."]
 
 [tool.ruff]
 line-length = 88

@@ -4,6 +4,13 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T003 — Modal infrastructure configuration (2026-12-13)
+
+- Recorded T002-A independent approval at commit `12eeeed134fd3b6981ff33441d693acc3e198450`.
+- Pinned Modal SDK `modal==1.7.0`. Added fail-closed local preflight, dry-run, run manifests, and an inert CPU-only Modal app definition.
+- No `modal run`, deploy, volumes, model downloads, or paid execution.
+- Clarified that external reviewers return reports; Cursor records them verbatim on GitHub.
+
 ### T002-A — Independent phase review governance (2026-12-13)
 
 - Recorded T002 independent approval at commit `44b9183aae7aa99c7f173ff0951468133e5e4288`.

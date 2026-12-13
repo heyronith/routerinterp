@@ -4,7 +4,7 @@ Research repository for investigating whether high-level affective representatio
 
 Primary candidates: desperation and calmness.
 
-Scientific methodology is documented in `RESEARCH_PROTOCOL.md` (T002 approved). Task sequencing and independent phase-review gates are in `ROADMAP.md`. T002-A added mandatory external reviews after each phase; that amendment is **pending independent audit**. No paid compute is authorized. No subsequent phase begins until its preceding IPR gate is cleared.
+Scientific methodology is documented in `RESEARCH_PROTOCOL.md` (T002 approved). Task sequencing and independent phase-review gates are in `ROADMAP.md` (T002-A approved). T003 added local Modal infrastructure; **remote execution is not authorized**. No paid compute is authorized. No subsequent phase begins until its preceding IPR gate is cleared.
 
 ## Roles
 
@@ -14,7 +14,7 @@ See `AGENTS.md`. Summary:
 - The user controls research decisions and expenditure.
 - Cursor implements only the currently authorized task.
 - An external research agent conducts read-only independent reviews after each phase (IPR-01–IPR-06).
-- Modal is reserved for later computational work; none is configured in T001, T002, or T002-A.
+- Modal definitions exist locally (T003); do not run or deploy them until a later authorized task.
 - GitHub is the authoritative project record.
 
 ## Local installation
@@ -37,7 +37,14 @@ ruff check .
 pytest
 ```
 
-GitHub Actions runs the same CPU-only lint and test steps on push and pull request. No GPU jobs or paid services are part of T001, T002, or T002-A.
+GitHub Actions runs the same CPU-only lint and test steps on push and pull request. CI installs the pinned Modal SDK for import tests and does not use Modal credentials.
+
+Optional Modal extra (still no remote jobs):
+
+```bash
+pip install -e ".[modal]"
+python -m routerinterp.execution.dry_run
+```
 
 ## Layout
 
@@ -48,7 +55,8 @@ GitHub Actions runs the same CPU-only lint and test steps on push and pull reque
 | `data/` | Datasets (not committed; see `.gitignore`) |
 | `experiments/` | Experiment entry points (later tasks) |
 | `tests/` | Unit and smoke tests |
-| `modal_jobs/` | Modal job definitions (later tasks; none executed in T001) |
+| `modal_jobs/` | Modal app definition (inert; not executed in T003) |
+| `src/routerinterp/execution/` | Budget preflight, dry-run, and run provenance |
 | `results/` | Run artifacts (not committed) |
 | `figures/` | Generated figures (not committed) |
 | `literature/` | Notes on related work |
@@ -61,8 +69,9 @@ GitHub Actions runs the same CPU-only lint and test steps on push and pull reque
 
 - **T001** — Repository initialization: approved (commit `eb7718b55dcd09b7477a51f6c69ce44c5ffd81f2`).
 - **T002** — Research protocol and roadmap: approved (commit `44b9183aae7aa99c7f173ff0951468133e5e4288`).
-- **T002-A** — Independent phase review governance: implemented; pending independent audit.
-- **T003–T026** — Not started. Do not implement until the research lead authorizes the next task.
+- **T002-A** — Independent phase review governance: approved (commit `12eeeed134fd3b6981ff33441d693acc3e198450`).
+- **T003** — Modal infrastructure configuration: implemented; pending independent audit.
+- **T004–T026** — Not started. Do not implement until the research lead authorizes the next task.
 - **IPR-01–IPR-06** — Pending. No fabricated reports.
 
 See `ROADMAP.md` for the full task list and `reviews/` for gate procedure.

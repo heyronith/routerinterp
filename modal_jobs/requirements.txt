@@ -1,0 +1,2 @@
+# Reproducible Modal execution extra. Install with: pip install -e ".[modal]"
+modal==1.7.0
