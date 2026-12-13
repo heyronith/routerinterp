@@ -4,6 +4,13 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T005-A — MoE-Huginn integration preparation (2026-12-13)
+
+- Implemented Huginn pins, upstream-aligned manifest verification, checkpoint fetch plan (no download), native loader adapter, smoke acceptance criteria, and T005-B cost envelopes.
+- Added `configs/xllm_dependencies.toml` (Python 3.12 / PyTorch 2.11.0+cu128 / FA3 3.0.0 / xllm-loop `755c7b3…`) without building a remote image.
+- Prepared guarded Modal download (CPU-first) + H100 smoke job stubs; production authorizations remain empty; proposed T005-B budget $10 subject to user approval.
+- CPU tests in `tests/test_t005a.py`. T005 remains incomplete. Expenditure: **$0**.
+
 ### IPR-01 — Formal gate clearance (2026-12-13)
 
 - Stored final external re-review verbatim in `reviews/IPR-01-FINAL.md` (PASS WITH NON-BLOCKING RECOMMENDATIONS at `308b13f`).

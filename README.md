@@ -4,7 +4,7 @@ Research repository for investigating whether high-level affective representatio
 
 Primary candidates: desperation and calmness.
 
-Scientific methodology is documented in `RESEARCH_PROTOCOL.md`. Causal estimands: `docs/CAUSAL_ESTIMAND_SPEC.md`. Dataset plan: `data/DATASET_SPEC.md` (no download). Model strategy: `docs/MODEL_SPEC.md` (Huginn-500B; no weight download). Compute feasibility: `docs/COMPUTE_FEASIBILITY.md`. Related work: `literature/RELATED_WORK.md`. Task sequencing and IPR gates: `ROADMAP.md`. T003 local Modal infrastructure; **remote execution is not authorized**. Phase 1 is complete; IPR-01 is **CLEARED**. T005 requires separate authorization. No paid compute or paid annotation is authorized.
+Scientific methodology is documented in `RESEARCH_PROTOCOL.md`. Causal estimands: `docs/CAUSAL_ESTIMAND_SPEC.md`. Dataset plan: `data/DATASET_SPEC.md` (no download). Model strategy: `docs/MODEL_SPEC.md` (Huginn-500B; no weight download). Compute feasibility: `docs/COMPUTE_FEASIBILITY.md`. Related work: `literature/RELATED_WORK.md`. Task sequencing and IPR gates: `ROADMAP.md`. T003 local Modal infrastructure; **remote execution is not authorized**. Phase 1 is complete; IPR-01 is **CLEARED**. **T005-A** (local Huginn integration prep) is implemented pending research-lead audit; **T005** remains incomplete until authorized T005-B smoke succeeds. No paid compute or paid annotation is authorized.
 
 ## Roles
 
@@ -44,6 +44,13 @@ Optional Modal extra (still no remote jobs):
 ```bash
 pip install -e ".[modal]"
 python -m routerinterp.execution.dry_run
+python -m routerinterp.execution.t005_dry_run   # T005-B cost plan; still no remote contact
+```
+
+Optional planning helpers (still no torch/xllm/FA3; those stay in the Modal image):
+
+```bash
+pip install -e ".[huginn-planning]"
 ```
 
 ## Layout
@@ -55,8 +62,10 @@ python -m routerinterp.execution.dry_run
 | `data/` | Dataset specification; raw datasets gitignored |
 | `experiments/` | Experiment entry points (later tasks) |
 | `tests/` | Unit and smoke tests |
-| `modal_jobs/` | Modal app definition (inert; not executed in T003) |
+| `modal_jobs/` | Modal app definitions (CPU smoke + Huginn prep; not executed in T005-A) |
+| `src/routerinterp/models/` | Huginn pins, manifest integrity, native adapter (no weight download) |
 | `src/routerinterp/execution/` | Budget preflight, dry-run, and run provenance |
+| `configs/xllm_dependencies.toml` | Pinned xLLM/PyTorch/FA3 env specification (image not built) |
 | `results/` | Run artifacts (not committed) |
 | `figures/` | Generated figures (not committed) |
 | `literature/` | Notes on related work |
@@ -81,7 +90,9 @@ python -m routerinterp.execution.dry_run
 - **IPR-01-R2** — F5/F7/F8/F9-representation: approved (`09104ba71628929a172ef29cd52d6ecb5dfb82b9`).
 - **IPR-01-R3** — F6/F9-architecture/F11/F12: approved (`308b13fd0039367561d3b571fc5e0687851dec4c`).
 - **Phase 1** — Complete. Non-blocking F-N2/F-N3/F-N6 remain with deadlines before T013/T016/T010.
-- **T005–T026** — Not started (T005 = Huginn-500B integration). Do not implement until separately authorized.
+- **T005-A** — MoE-Huginn integration preparation: implemented, pending research-lead audit ($0; no downloads / Modal runs).
+- **T005-B** — Authorized remote smoke: not started (proposed $10; requires user approval).
+- **T005** — Incomplete until T005-B succeeds. T006–T026 not started.
 - **IPR-02–IPR-06** — Pending.
 
 See `ROADMAP.md` for the full task list and `reviews/` for gate procedure.

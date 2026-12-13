@@ -1,0 +1,97 @@
+# Reproducible Huginn / xLLM environment pins for T005-B Modal image construction.
+# T005-A records the specification only. Do not build the remote image or install
+# GPU stacks in CPU CI. Heavyweight packages remain optional extras.
+
+[meta]
+task = "T005-A"
+status = "specification_only"
+verified_date = "2026-12-13"
+image_built = false
+weights_downloaded = false
+notes = """
+Verified against upstream xllm-loop README + Dockerfile at commit
+755c7b3a91081fe0f83500eabd53bd2490b8b745 and public PyTorch wheel indexes.
+FlashAttention 3 must be installed from the Dao-AILab hopper tree; there is no
+stable PyPI wheel that replaces that path for Hopper H100.
+"""
+
+[python]
+version = "3.12"
+requires_python = ">=3.12,<3.13"
+
+[cuda]
+base_image_reference = "nvidia/cuda:12.8.1-cudnn-devel-ubuntu24.04"
+cuda_version = "12.8"
+arch_list = "9.0"
+source = "xllm-loop Dockerfile at pinned commit"
+
+[pytorch]
+version = "2.11.0"
+cuda_tag = "cu128"
+index_url = "https://download.pytorch.org/whl/cu128"
+install_command = "pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128"
+availability_verified = true
+availability_notes = "Official previous-versions page lists torch==2.11.0 cu128 wheels for Linux; H100 (sm_90) is included in the cu128 arch list."
+
+[flash_attention]
+version = "3.0.0"
+require_env = "ENABLE_FLASH_ATTENTION_3=true"
+install_notes = """
+Follow Dao-AILab flash-attention FlashAttention-3 hopper instructions after
+PyTorch+CUDA are present. Prefer building against TORCH_CUDA_ARCH_LIST=9.0 for
+H100. Do not silently fall back to FA2 / SDPA for scientific runs.
+"""
+pypi_wheel_guaranteed = false
+compatibility_risk = "FA3 install/build on Modal is the largest image-construction risk."
+
+[xllm_loop]
+repo = "https://github.com/ifm-ai/xllm-loop"
+commit = "755c7b3a91081fe0f83500eabd53bd2490b8b745"
+native_loader = "xllm.paper_part1.native_inference.load_native_model"
+install_steps = [
+  "git clone https://github.com/ifm-ai/xllm-loop.git && cd xllm-loop && git checkout 755c7b3a91081fe0f83500eabd53bd2490b8b745",
+  "python -m pip install -r requirements.txt",
+  "python -m pip install -e . --no-build-isolation --config-settings editable_mode=compat",
+  "python -m pip install \"transformers[torch]\" pyarrow",
+]
+builds_cuda_extension = true
+extension_module = "xllm_extension"
+
+[python_packages]
+# From xllm-loop requirements.txt at the pinned commit (exact pins where upstream pins).
+fire = "*"
+nltk = "*"
+nvidia-ml-py = "*"
+rouge_score = "*"
+sentencepiece = "*"
+submitit = "*"
+tqdm = "*"
+tensorboard = "*"
+"typeguard" = ">=4.5.0"
+wandb = "*"
+tiktoken = "==0.8.0"
+blobfile = "*"
+einops = "*"
+"transformers[torch]" = "*"
+pyarrow = "*"
+safetensors = "*"
+huggingface_hub = ">=0.24"
+hf_transfer = "*"
+
+[modal_image]
+# Recipe only — do not build during T005-A.
+python_version = "3.12"
+preferred_gpu = "H100"
+host_memory_gib_recommended = 64
+env = { ENABLE_FLASH_ATTENTION_3 = "true", HF_HUB_ENABLE_HF_TRANSFER = "1" }
+secrets = ["huggingface"]
+volumes = ["routerinterp-models", "routerinterp-artifacts"]
+create_volumes_requires_authorization = true
+build_requires_authorization = true
+
+[compatibility_risks]
+pytorch_cu128 = "Verified available; install must use download.pytorch.org cu128 index (PyPI default is CUDA 13.0 as of 2.11)."
+fa3 = "Hopper FA3 build may fail or take long; budget separately from the smoke envelope."
+xllm_extension = "setup.py compiles many CUDA kernels; needs devel CUDA image and ninja/cmake."
+modal_secret = "Confirm Modal Secret 'huggingface' exposes HF_TOKEN before authorized download."
+h100_fa3 = "Preferred stack; if FA3 fails on H100, do not silently switch backends — escalate."

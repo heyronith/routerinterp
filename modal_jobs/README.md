@@ -1,6 +1,6 @@
 # Modal execution infrastructure
 
-T003 defines a local, cost-controlled Modal layout. **Remote execution is not authorized.** Do not run `modal run`, `modal deploy`, or create volumes.
+T003 defines a local, cost-controlled Modal layout. **T005-A** adds Huginn integration job stubs in `huginn_integration.py` (CPU-first download+verify, then H100 smoke). **Remote execution is not authorized in T005-A.** Do not run `modal run`, `modal deploy`, build the heavyweight image, or create volumes until a later authorized task (T005-B + separate image/volume approvals).
 
 Pinned SDK: **modal==1.7.0** (verified 2026-12-13 against [Modal docs](https://modal.com/docs), [App SDK](https://modal.com/docs/sdk/py/latest/App), and [pricing](https://modal.com/pricing)).
 
@@ -56,9 +56,10 @@ Supported launch paths (`submit_smoke_test`, `guarded_remote`) call `validate_pr
 
 ```bash
 python -m routerinterp.execution.dry_run
+python -m routerinterp.execution.t005_dry_run
 ```
 
-Dry-run prints estimated CPU, memory, GPU (if any), startup overhead, scaledown window, and storage. It does not import a live Modal client session or create resources.
+Dry-run prints estimated CPU, memory, GPU (if any), startup overhead, scaledown window, and storage. It does not import a live Modal client session or create resources. The T005 dry-run prints the proposed download + H100 envelopes and remains blocked while `configs/authorizations.toml` is empty.
 
 Application estimates are **safeguards**, not billing caps. Modal bills actual usage (including load time and scaledown). Plan included credits (Starter ~$30/month compute) are **not** authorization.
 

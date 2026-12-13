@@ -1,6 +1,6 @@
 # Roadmap
 
-**Status:** Phase 1 **complete**. IPR-01 **CLEARED** (external PASS WITH NON-BLOCKING RECOMMENDATIONS at `308b13fd0039367561d3b571fc5e0687851dec4c`; research-lead acceptance). IPR-01-R3 approved at the same commit. T005 not started; requires separate authorization. Authorized spend remains **$0**.
+**Status:** Phase 1 **complete**. IPR-01 **CLEARED** (external PASS WITH NON-BLOCKING RECOMMENDATIONS at `308b13fd0039367561d3b571fc5e0687851dec4c`; research-lead acceptance). IPR-01-R3 approved at the same commit. Gate-clearance commit `f1eedf91e357e8107a09d7c8e3a9c08fb36131a1`. **T005-A** implemented pending research-lead audit; **T005** incomplete until T005-B. Authorized spend remains **$0**.
 
 **Source:** Research-lead specifications through IPR-01 clearance. Do not independently add, reorder, or expand implementation tasks T001–T026. Independent phase review gates (IPR-01–IPR-06) are mandatory governance, not additional scientific tasks.
 
@@ -48,11 +48,13 @@ F-N1, F-N4, and F-N5 are resolved in the clearance record.
 
 ## Phase 2 — Instrumentation
 
-May proceed after IPR-01 clearance, **only when T005 is separately authorized**.
+May proceed after IPR-01 clearance. T005-A is the authorized local preparation; T005-B requires separate user spend approval.
 
 | ID | Task | Status |
 | --- | --- | --- |
-| T005 | Huginn-500B integration (native xLLM load; integrity; smoke; optional tiny random fixture) | Not started — **requires separate authorization** |
+| T005-A | Huginn integration preparation (adapter; integrity; deps; guarded Modal prep; dry-run) | Implemented — **pending research-lead audit** ($0) |
+| T005-B | Authorized download + H100 FA3 smoke | Not started — proposed **$10** (user approval) |
+| T005 | Huginn-500B integration (complete only after T005-B) | **Incomplete** |
 | T006 | Architecture mapping (empirical 8/12/8 map; cross-iteration routers; site verification) | Not started |
 | T007 | Instrumentation (hooks; injection records; clamp/replay; `tokens_per_expert`) | Not started |
 | T008 | Instrumentation validation (hooked=unhooked; flip floor; identity; engineering positive control; throughput) | Not started |

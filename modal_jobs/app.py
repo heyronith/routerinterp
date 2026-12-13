@@ -1,12 +1,15 @@
-"""Minimal Modal app definition.
+"""Minimal Modal app definition (CPU inert smoke).
 
 Importing this module does not run jobs, deploy apps, or create volumes.
-Do not execute `modal run` or `modal deploy` for T003 / T003-R1 / T003-R2.
+Do not execute `modal run` or `modal deploy` during T003 / T005-A.
 
 Function resources are derived from `configs/compute.toml` so they cannot
 drift from the local compute policy. Per-run increases require an explicit
 approval record and must be launched through `submit_smoke_test` /
 `guarded_remote`.
+
+Huginn download + H100 smoke preparation lives in
+`modal_jobs/huginn_integration.py` (T005-A; remote execution is T005-B only).
 """
 
 from __future__ import annotations
