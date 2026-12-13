@@ -4,6 +4,15 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### IPR-01-R1 — Scientific methodology remediation F1–F4 (2026-12-13)
+
+- Stored external IPR-01 report verbatim (`reviews/IPR-01.md` Section A) and remediation design review (`reviews/IPR-01-DESIGN.md`); research-lead responses in Section B and `reviews/IPR-01-RESPONSE.md`.
+- Gate remains **NOT CLEARED** (FAIL — REMEDIATION REQUIRED at `9395445`).
+- Amended `RESEARCH_PROTOCOL.md` for routing specificity, reinjection site, controlled estimands A–D, and H3 odd/even falsifiability; added `docs/CAUSAL_ESTIMAND_SPEC.md`.
+- Recorded F1–F4 mapping and T006–T008 / T011–T017 requirements in `tasks/IPR-01-R1.md`.
+- Corrected T002-A and T004 approval status consistency; did not implement R2, R3, or T005.
+- Documentation only. $0. No experiments, downloads, or Modal execution.
+
 ### T004 — Dataset specification (2026-12-13)
 
 - Recorded T003 family approval at final commit `55a89983054b2dd4c9c020cf8fccd8134639ead3`.

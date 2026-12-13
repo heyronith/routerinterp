@@ -1,6 +1,6 @@
 # Dataset specification (T004)
 
-**Status:** Implemented in T004; pending independent research-lead audit.
+**Status:** T004 specification approved (foundation audit at `9395445daed6a7f2cad2db6e267cceaac202e9df`). IPR-01-F5 construct amendments remain for IPR-01-R2. IPR-01 gate **NOT CLEARED**.
 
 **Scope:** Specification only. This document does **not** authorize bulk download, final dataset generation, model downloads, Modal runs, or experiments.
 
@@ -237,7 +237,7 @@ Evaluation criteria (proposed): pre-registered rubrics for the three diagnostics
 | This specification | T004 | Yes (docs only) |
 | Download / prepare subset | T009 | No |
 | Representation extraction | T010+ | No |
-| External phase review | IPR-01 | Pending after T004 approval; **do not initiate in T004** |
+| External phase review | IPR-01 | Filed; **NOT CLEARED** (FAIL at `9395445`; F5 dataset amendments deferred to IPR-01-R2) |
 
 ---
 

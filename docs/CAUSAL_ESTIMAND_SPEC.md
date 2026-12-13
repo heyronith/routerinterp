@@ -1,0 +1,290 @@
+# Causal estimand and measurement specification
+
+**Status:** Authorized methodological amendment under IPR-01-R1 (documentation only).  
+**Reviewed foundation commit:** `9395445daed6a7f2cad2db6e267cceaac202e9df`  
+**Authority:** Research-lead instruction for IPR-01-R1, incorporating essential modifications from `reviews/IPR-01-DESIGN.md`.  
+**Does not clear IPR-01.**
+
+This document operationalizes F1–F4. It does **not** change the primary research question. It does **not** introduce scientific assumptions beyond the authorized remediation text.
+
+## Notation: finalized principles vs provisional settings
+
+| Class | Meaning |
+| --- | --- |
+| **Finalized principle** | Binding methodological rule for confirmatory design. May not be silently altered. |
+| **Provisional numerical setting** | Planning value subject to pilot / validation lock before confirmatory test access. Must be frozen in a tagged commit before the test partition is opened. |
+
+---
+
+## Conditions A–D (retained)
+
+| Condition | Definition |
+| --- | --- |
+| **A** | Baseline: unmodified representation, natural routing. |
+| **B** | Representation intervention: amplify or suppress the target representation; allow natural routing. |
+| **C** | Route freezing: same representation intervention as B; clamp specified subsequent routes to baseline (A) assignments. |
+| **D** | Route replay: no direct representation intervention; replay altered routing assignments obtained from B. |
+
+**Finalized principle:** Use single-shot interventions for primary feedback experiments. Keep the original input encoding identical across primary causal conditions A–D. Do not repeatedly inject the representation and interpret forced persistence as natural feedback.
+
+---
+
+## F1 — Routing specificity
+
+### Finalized principles
+
+1. Distinguish **generic causal routing sensitivity** from **affect-specific routing effects**.
+2. Affect-specific claims require evidence **beyond** matched perturbation magnitude.
+3. Required comparison ensembles / directions:
+   - Isotropic random directions.
+   - Random directions sampled using the **empirical activation covariance** estimated **exclusively from discovery data** at the intervention site.
+   - Non-affective semantic directions.
+   - Discriminant affective directions.
+4. **Primary scaling:** equal L2 perturbation norm at the intervention site.
+5. **Secondary scaling:** each concept’s natural projection standard deviation.
+6. Measure natural variation at the **same layer, token-selection policy, and recurrent iteration** as the intervention.
+7. Apply the validation-derived natural-range bound to **whole strength levels**, not individual treatment outcomes. Preserve paired positive and negative comparisons. Freeze the allowable violation rate before confirmatory testing.
+8. Do **not** select intervention directions or settings using test results.
+9. **Primary routing metric:** total variation distance (TVD) between baseline and intervention expert-weight distributions, including zero weights for unselected experts.
+10. **Secondary routing metrics:** expert identities, assignment flips, logits, and selection margins.
+11. **Natural correspondence (required for affect-specific claims):**
+    - Estimate natural routing contrasts between affect categories using topic-matched observations.
+    - Compare the signed intervention-induced expert-weight shift with the relevant natural routing contrast.
+    - Compare random and discriminant interventions against the same target contrast.
+    - Evaluate held-out topic generalization.
+12. Router-alignment-matched controls remain a **secondary geometric analysis** (not the primary null).
+
+### Provisional numerical settings
+
+| Setting | Provisional value | Lock before confirmatory? |
+| --- | --- | --- |
+| Intervention strength grid | ±0.5, ±1, ±2 natural SDs, plus zero | Yes (validation) |
+| Natural-range bound | 1st–99th percentile projection range on validation | Yes |
+| Allowable out-of-range rate per strength level | Freeze before confirmatory testing (value TBD on validation) | Yes |
+| Random draws per ensemble (planning) | 32 | Initial planning target |
+| H1-only sweep ensemble size | Consider 100 after pilot benchmarking | Recommended; lock after pilot |
+| Token positions (primary) | All story tokens (design-review guidance) | Confirm in T006/T013 |
+| Token positions (secondary) | Single position | Confirm in T006/T013 |
+
+**Finalized principle:** Do not claim reliable per-prompt tail percentiles from 32 draws.
+
+### H1 decision rule (finalized principle)
+
+H1 support for an affect direction requires that, at matched natural-range strengths under the primary scaling scheme:
+
+1. The affect-induced routing change (primary: TVD) exceeds the corresponding effects of the required control ensembles under the pre-specified control-relative criterion; **and**
+2. Natural correspondence holds as specified above.
+
+If the affect effect lies within a pre-set equivalence bound of the matched random-direction null at every strength in the natural range, H1 is **contradicted** (or **inconclusive** if intervals span both the equivalence bound and the minimum meaningful effect). Exact equivalence bounds and multiplicity handling are locked after the scientific pilot (see Statistical safeguards).
+
+---
+
+## F2 — Recurrent state and input reinjection
+
+### Finalized principles
+
+1. **Primary intervention site:** carried state at the **end of the recurrent core**, before the next iteration’s input injection.
+2. For Huginn, the reported site is the output of **layer 19** under zero-based indexing. **Exact mapping must be verified in T006.**
+3. Select the intervention iteration using **validation data**, requiring **at least two subsequent iterations**.
+4. Use **single-shot** interventions.
+5. Keep original input encoding identical across primary causal conditions.
+6. **Primary routing measurement window:** early recurrent-core layers of the **immediately following** iteration.
+7. Record, at minimum:
+   - Carried state before injection.
+   - Diagonal state-retention factor.
+   - Injected input contribution.
+   - State after injection.
+   - Subsequent router decisions and state trajectories.
+8. **Injection retention diagnostic:** ‖Dδ‖ / ‖δ‖, where D is the architectural decay operator.
+9. Do **not** interpret this linear diagnostic as a prediction of the complete nonlinear trajectory.
+10. **Input-dependence diagnostics:**
+    - Estimate the affect direction in the actual **injected-input contribution** space.
+    - Replace the target projection with its **neutral-discovery mean**.
+    - Compare against **norm-matched random ablations**.
+    - Measure distribution shift via next-token KL and loss.
+    - Check residual affect decodability.
+    - Consider LEACE only if simple projection removal is inadequate.
+11. Interpret **repeated input ablation** as a **bottom-up dependence diagnostic**, not spontaneous feedback.
+12. Keep the matched input-injection / no-injection checkpoint comparison as a **later replication option** (Phase 5), not a primary Phase 4 requirement.
+
+### Provisional numerical settings
+
+| Setting | Provisional value | Lock / verify |
+| --- | --- | --- |
+| Huginn intervention layer | 19 (zero-based), end of recurrent core | Verify exact mapping in T006 |
+| Primary routing measurement window | First three recurrent-core layers of the next iteration | Subject to architecture verification in T006 |
+| Intervention iteration *t* | Chosen on validation; ≥2 iterations remaining | Lock on validation |
+
+---
+
+## F3 — Controlled causal contrasts
+
+### Finalized principles
+
+#### Estimands
+
+| Estimand | Definition | Interpretation |
+| --- | --- | --- |
+| **B−A** | Total intervention effect | |
+| **C−A** | Controlled direct-effect contrast | |
+| **B−C** | Routing-mediated intervention contrast | |
+| **D−A** | Routing replay contrast | |
+| **(B−C)−(D−A)** | Interaction contrast | |
+
+These are **controlled intervention estimands**, not automatically natural causal mediation estimates.
+
+#### H2 rule
+
+H2 requires meaningful evidence from **both** B−C and D−A, relative to matched control interventions. Replay effects must reproduce **relevant aspects** of the original downstream change, not merely produce arbitrary divergence.
+
+#### Outcomes
+
+| Role | Outcome |
+| --- | --- |
+| Primary (H2) | State divergence at the end of the measurement window |
+| Primary (H2) | Next-token distribution KL at the output |
+| Primary (H3) | Signed representation readout trajectories |
+
+#### Clamp modes
+
+- **Primary:** clamp expert indices and weights together.
+- **Secondary:** indices only.
+
+#### Coverage and consistency
+
+- Record the proportion of intervention-induced routing-weight change covered by the clamp window.
+- **Provisional coverage threshold: 80%.** Inadequate coverage requires a wider validated window or appropriately restricted conclusions.
+- Require recomputation of `tokens_per_expert` after clamping or replay.
+- Use **difference-scale** estimands as primary. Report mediated ratios only when denominators are sufficiently separated from zero.
+- Require baseline **clamp-to-self** and **replay-to-self** identity checks.
+- **Mandatory positive control:** known router-logit intervention. Demonstrate that the mediation and replay pipeline detects the deliberately induced effect **before** interpreting scientific null results.
+
+### Provisional numerical settings
+
+| Setting | Provisional value |
+| --- | --- |
+| Clamp-window coverage threshold | 80% |
+| Exact clamp window (layers / iterations) | Open until T006 architecture map; primary scope = early recurrent-core routers after intervention in the following iteration |
+| Positive-control expert set / bias magnitude | Specify and lock on validation before confirmatory testing |
+
+---
+
+## F4 — Falsifiability and feedback direction
+
+### Finalized principles
+
+1. Use an **independently fitted** representation probe, trained on **discovery data**, **distinct** from the intervention-direction estimation procedure.
+2. Let **M(k) = B(k) − C(k)** on the independent target representation readout.
+3. **Odd component:** [M(+k) − M(−k)] / 2.
+4. **Even component:** [M(+k) + M(−k)] / 2.
+5. Interpret the **odd** component only for directional feedback:
+   - **Positive:** routing-mediated reinforcement.
+   - **Negative:** routing-mediated suppression.
+   - **Practically equivalent to zero:** evidence against meaningful directional feedback within tested conditions.
+6. The **even** component is a sign-independent bias. Do **not** classify it as reinforcement or suppression.
+7. Compare affect interventions with matched control interventions measured using the **same** target readout.
+8. **Primary test order:** two-sided test of meaningful control-relative feedback, then directional classification.
+9. **Stabilization** is a **separate secondary hypothesis:** reduced iteration-to-iteration volatility while preserving representation magnitude relative to baseline and matched controls. Define its window and thresholds **before** confirmatory testing.
+10. Use equivalence testing. Distinguish **supported**, **contradicted**, and **inconclusive**.
+11. Do **not** interpret a nonsignificant result alone as evidence of absence.
+12. Representation-validation failure remains a **feasibility limitation**, not a falsification of the mechanism.
+
+### Provisional numerical settings
+
+| Setting | Provisional value | Lock |
+| --- | --- | --- |
+| Equivalence bounds | 0.1–0.2 natural readout SD | Finalize using validation data and scientific justification before opening the test partition |
+| Stabilization window / volatility thresholds | TBD | Define before confirmatory testing |
+| Secondary α for stabilization | TBD | Lock with multiplicity plan |
+
+---
+
+## Statistical safeguards (finalized principles)
+
+- Use paired comparisons.
+- Account for prompt, topic, and scenario-family dependence.
+- Do not treat tokens or random directions as independent prompts.
+- Record random seeds and Monte Carlo uncertainty.
+- Prespecify primary endpoints and multiplicity handling.
+- Lock confirmatory settings in a **tagged commit** before test access.
+- Leave final power calculations to the scientific pilot.
+
+---
+
+## Associated instrumentation and analysis requirements
+
+These requirements bind later tasks when authorized. This document does **not** authorize those tasks.
+
+### T006 — Architecture mapping
+
+- Verify Huginn end-of-core intervention site (reported layer 19) and recurrent-core layer index mapping.
+- List routers that can receive cross-iteration input.
+- Confirm provisional “first three recurrent-core layers” measurement window or revise with written justification.
+- Record injection operator parameters needed for ‖Dδ‖/‖δ‖.
+
+### T007 — Instrumentation
+
+- Record carried state before/after injection, diagonal retention factors, injected contribution, router decisions, and state trajectories.
+- Implement clamp/replay hooks that recompute `tokens_per_expert`.
+- Support primary (indices+weights) and secondary (indices-only) clamp modes.
+- Record window coverage of intervention-induced routing-weight change.
+- Support identity checks (clamp-to-self, replay-to-self).
+
+### T008 — Instrumentation validation
+
+- Validate hooked vs unhooked forward equality under the inference path.
+- Implement and demonstrate the **router-logit positive control** through B−C and D−A detection.
+- Measure flip floor under the intended precision policy (later Phase 2 detail).
+
+### T011 — Representation validation
+
+- Fit the independent readout probe on discovery data only, with a method distinct from intervention-direction estimation.
+- Support natural-range projection statistics at the intervention site/iteration/token policy.
+- Do not use test data to select directions or strengths.
+
+### T012 — Router visibility
+
+- Support secondary router-alignment / geometric analyses without making them the primary H1 null.
+- Support natural routing-contrast estimation on topic-matched observations.
+
+### T013 — Activation interventions
+
+- Implement single-shot end-of-core interventions with primary L2 and secondary natural-SD scaling.
+- Sample isotropic and covariance-shaped random ensembles (planning: 32; consider 100 for H1-only sweep after pilot).
+- Apply strength grid and whole-level natural-range bound.
+- Compute primary TVD and secondary routing metrics.
+- Evaluate natural correspondence and held-out topic generalization without test-based selection.
+
+### T014 — Cross-loop routing effects
+
+- Measure routing in the primary next-iteration early-core window.
+- Track signed readout trajectories for H3 across subsequent iterations.
+
+### T015 — Route freezing
+
+- Implement condition C with primary/secondary clamp modes.
+- Enforce coverage reporting and restricted conclusions if coverage is inadequate.
+- Support input-contribution mean-replacement ablation diagnostics (bottom-up dependence).
+
+### T016 — Route replay
+
+- Implement condition D with `tokens_per_expert` recomputation.
+- Require replay-to-self identity checks.
+- Assess whether replay reproduces relevant aspects of B’s downstream change.
+
+### T017 — Pilot analysis and go/no-go
+
+- Estimate variance; leave final power to the scientific pilot.
+- Lock confirmatory endpoints, equivalence bounds, multiplicity, ensemble sizes, and windows in a tagged commit before test access.
+- Apply H1/H2/H3 decision rules with control-relative criteria and odd/even decomposition.
+- Do not clear go/no-go solely on generic perturbation magnitude.
+
+---
+
+## Explicitly out of scope for this document
+
+- F5 dataset/construct amendments (IPR-01-R2).
+- F6 model strategy and compute-policy amendments (IPR-01-R3).
+- Implementation of T005–T017.
+- Experiments, model downloads, dataset preparation, Modal execution.
+- Gate clearance.

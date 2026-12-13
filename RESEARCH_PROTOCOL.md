@@ -1,14 +1,24 @@
 # Research Protocol
 
-**Status:** T002 approved. T002-A governance amendment implemented; pending independent audit.
+**Status:** T002 approved. T002-A approved. T003 family approved. T004 specification approved (foundation audit at `9395445daed6a7f2cad2db6e267cceaac202e9df`). IPR-01 external verdict **FAIL — REMEDIATION REQUIRED**; gate **NOT CLEARED**. IPR-01-R1 implements F1–F4 documentation amendments only.
 
-**Source:** Research-lead specifications for T002 (methodology) and T002-A (phase-review governance). Do not independently introduce scientific assumptions or modify the research direction.
+**Source:** Research-lead specifications for T002 (methodology), T002-A (phase-review governance), and IPR-01-R1 (F1–F4 scientific methodology remediation). Do not independently introduce scientific assumptions or modify the research direction.
 
 **T001 approval:** Independently audited and approved. Audited commit: `eb7718b55dcd09b7477a51f6c69ce44c5ffd81f2`.
 
 **T002 approval:** Independently audited and approved. Audited commit: `44b9183aae7aa99c7f173ff0951468133e5e4288`.
 
+**T002-A approval:** Independently audited and approved. Audited commit: `12eeeed134fd3b6981ff33441d693acc3e198450`.
+
+**T003 family approval:** Independently audited and approved. Final commit: `55a89983054b2dd4c9c020cf8fccd8134639ead3`.
+
+**T004 approval:** Specification independently audited with the Phase 1 foundation review at commit `9395445daed6a7f2cad2db6e267cceaac202e9df`. Dataset construct amendments identified as IPR-01-F5 remain for IPR-01-R2.
+
+**IPR-01:** External report stored in `reviews/IPR-01.md` (Section A verbatim). Design review: `reviews/IPR-01-DESIGN.md`. Research-lead response: `reviews/IPR-01-RESPONSE.md` and Section B of `reviews/IPR-01.md`. Gate remains **NOT CLEARED**.
+
 Paid compute is not authorized by this protocol. Experimental execution begins only after later authorized tasks and explicit user approval.
+
+Detailed causal estimands, measurement windows, and F1–F4 operational rules: `docs/CAUSAL_ESTIMAND_SPEC.md`. Distinctions between finalized methodological principles and provisional numerical settings are mandatory and recorded there.
 
 ---
 
@@ -20,11 +30,13 @@ Can high-level affective representations formed in later layers of a recurrent M
 
 ## 2. Hypotheses
 
-Evaluate each hypothesis separately. The complete feedback mechanism requires evidence supporting all three.
+Evaluate each hypothesis separately. The complete feedback mechanism requires evidence supporting all three. Decision rules below incorporate IPR-01-R1 (F1–F4). Affect-specific claims require evidence beyond generic perturbation magnitude.
 
-- **H1:** Affective representation interventions causally alter subsequent earlier-layer expert routing.
-- **H2:** Changes in expert routing mediate subsequent computational effects.
-- **H3:** Routing-mediated computation reinforces, suppresses, or stabilizes the original affective representation.
+- **H1 (routing specificity):** Affective representation interventions causally alter subsequent earlier-layer expert routing **more specifically than** matched control interventions (isotropic random directions; covariance-shaped random directions estimated from discovery activations; non-affective semantic directions; discriminant affective directions), under primary equal-L2 scaling at the intervention site, and with **natural correspondence** between intervention-induced expert-weight shifts and topic-matched natural routing contrasts. Generic routing sensitivity alone is insufficient for H1 support.
+- **H2 (controlled routing mediation):** Changes in expert routing mediate subsequent computational effects under the controlled contrasts of conditions A–D. Support requires meaningful evidence from **both** the routing-mediated contrast **B−C** and the routing replay contrast **D−A**, each relative to matched control interventions, with replay reproducing relevant aspects of the original downstream change. These are controlled intervention estimands, not automatically natural causal mediation estimates.
+- **H3 (directional feedback):** Routing-mediated computation produces a **signed** effect on an independently measured affective representation readout. Let M(k)=B(k)−C(k). The **odd** component [M(+k)−M(−k)]/2 classifies reinforcement (positive), suppression (negative), or evidence against meaningful directional feedback (practically equivalent to zero) within tested conditions. The **even** component is a sign-independent bias and must not be classified as reinforcement or suppression. **Stabilization** (reduced iteration-to-iteration volatility while preserving magnitude relative to baseline and matched controls) is a **separate secondary hypothesis**, not an automatic H3 success mode.
+
+Primary test order for H3: two-sided control-relative feedback test, then directional classification. Distinguish supported, contradicted, and inconclusive outcomes. Do not interpret nonsignificance alone as evidence of absence.
 
 ---
 
@@ -40,6 +52,8 @@ Evaluate each hypothesis separately. The complete feedback mechanism requires ev
 - Frozen pretrained model weights.
 - Diagnostic probes and representation extraction permitted.
 - No claims concerning consciousness or subjective emotional experience.
+
+Note: IPR-01-F5 (construct coverage) and IPR-01-F6 (pilot/model strategy) remain open Major findings; amendments are deferred to IPR-01-R2 and IPR-01-R3.
 
 ---
 
@@ -65,7 +79,7 @@ Integrate functional validation into suitable held-out diagnostic prompts rather
 
 Use grouped discovery, validation, and test splits, provisionally 60/20/20. Prevent topic, template, and near-duplicate leakage.
 
-Exact sampling and validation requirements are specified in `data/DATASET_SPEC.md` and `configs/dataset.toml` (T004; pending audit). Until T004 is approved, treat those files as proposed finalization of this provisional section.
+Exact sampling and validation requirements are specified in `data/DATASET_SPEC.md` and `configs/dataset.toml` (T004 approved at foundation commit `9395445daed6a7f2cad2db6e267cceaac202e9df`). Construct amendments under IPR-01-F5 remain for IPR-01-R2.
 
 ---
 
@@ -82,6 +96,8 @@ Before causal routing experiments:
 
 A decodable representation alone is insufficient evidence of a functional affective state.
 
+For H3 and related trajectory readouts, use an independently fitted representation probe trained on discovery data and distinct from the intervention-direction estimation procedure. Representation-validation failure is a feasibility limitation, not a falsification of the feedback mechanism.
+
 ---
 
 ## 6. Router instrumentation
@@ -95,8 +111,12 @@ Record, where supported:
 - Expert outputs and weighted computational contributions.
 - Residual-stream activations.
 - Subsequent affective representation measurements.
+- Carried state before input injection; diagonal state-retention factor; injected input contribution; state after injection.
+- Subsequent router decisions and state trajectories after single-shot interventions.
 
-Validate instrumentation against unmodified inference.
+Validate instrumentation against unmodified inference. After clamping or replaying routes, recompute `tokens_per_expert` so MoE grouping remains consistent.
+
+Associated binding requirements for T006–T008 and T011–T017 are listed in `docs/CAUSAL_ESTIMAND_SPEC.md`.
 
 ---
 
@@ -109,11 +129,40 @@ For identical input tokens, compare four experimental conditions:
 - **C. Route freezing:** apply the same representation intervention while clamping specified subsequent routes to baseline assignments.
 - **D. Route replay:** do not intervene directly on the representation; replay the altered routing assignments obtained from condition B.
 
-Specify the intervention locations and recurrent windows. Distinguish clamping expert indices from clamping routing weights.
+### Intervention site and timing (F2)
 
-Use single-shot interventions for primary feedback experiments. Do not repeatedly inject the representation and interpret forced persistence as natural feedback.
+- **Primary intervention site:** carried state at the end of the recurrent core, before the next iteration’s input injection.
+- For Huginn, the reported site is the output of layer 19 (zero-based indexing). Verify exact mapping in T006.
+- Select the intervention iteration on validation data, requiring at least two subsequent iterations.
+- Use **single-shot** interventions. Keep original input encoding identical across primary causal conditions A–D.
+- Do not repeatedly inject the representation and interpret forced persistence as natural feedback.
 
-Analyze direct representation effects separately from routing-mediated effects.
+### Routing measurement window (F2)
+
+- **Primary window:** early recurrent-core layers of the immediately following iteration.
+- **Provisional:** first three recurrent-core layers, subject to architecture verification in T006.
+
+### Controlled estimands (F3)
+
+| Estimand | Definition |
+| --- | --- |
+| B−A | Total intervention effect |
+| C−A | Controlled direct-effect contrast |
+| B−C | Routing-mediated intervention contrast |
+| D−A | Routing replay contrast |
+| (B−C)−(D−A) | Interaction contrast |
+
+These are controlled intervention estimands, not automatically natural causal mediation estimates.
+
+### Clamp modes (F3)
+
+- **Primary:** expert indices and weights together.
+- **Secondary:** indices only.
+- Record the proportion of intervention-induced routing-weight change covered by the clamp window (**provisional coverage threshold: 80%**). Inadequate coverage requires a wider validated window or appropriately restricted conclusions.
+- Require clamp-to-self and replay-to-self identity checks.
+- Require a mandatory positive control using a known router-logit intervention that the mediation and replay pipeline detects before scientific nulls are interpreted.
+
+Analyze direct representation effects separately from routing-mediated effects. Full operational detail: `docs/CAUSAL_ESTIMAND_SPEC.md`.
 
 ---
 
@@ -122,16 +171,29 @@ Analyze direct representation effects separately from routing-mediated effects.
 Include:
 
 - No-op intervention.
-- Norm-matched random activation directions.
+- Isotropic random activation directions.
+- Random directions sampled from the empirical activation covariance at the intervention site, estimated exclusively from discovery data.
 - Non-affective semantic directions.
+- Discriminant affective directions.
 - Router-logit perturbation-matched controls.
-- Router-visible and router-null-space analysis where applicable.
-- Multiple intervention strengths.
+- Router-alignment-matched controls as a **secondary geometric analysis** (not the primary H1 null).
+- Multiple intervention strengths under primary equal-L2 scaling; report secondary natural-SD scaling.
 - Identical token sequences across causal conditions.
-- Input reinjection and attention-mediated alternative mechanisms.
+- Input reinjection diagnostics (injected-contribution mean replacement; residual decodability; LEACE only if needed), interpreted as bottom-up dependence tests rather than spontaneous feedback.
+- Attention-mediated alternative mechanisms.
 - Dense recurrent and non-recurrent architecture comparisons where feasible.
+- Matched input-injection / no-injection checkpoint comparison as a later replication option.
 
-Do not select representation directions solely because they maximize routing changes.
+### Scaling and natural range (F1)
+
+- **Primary scaling:** equal L2 perturbation norm at the intervention site.
+- **Secondary scaling:** each concept’s natural projection standard deviation.
+- Measure natural variation at the same layer, token-selection policy, and recurrent iteration as the intervention.
+- **Provisional strength grid:** ±0.5, ±1, ±2 natural SDs, plus zero.
+- Define a validation-derived natural-range bound using the 1st–99th percentile projection range. Apply it to **whole strength levels**, not individual treatment outcomes. Freeze the allowable violation rate before confirmatory testing; preserve paired positive and negative comparisons.
+- **Planning target:** 32 independently sampled directions per random ensemble. Consider increasing the H1-only sweep to 100 per ensemble after pilot benchmarking. Do not claim reliable per-prompt tail percentiles from 32 draws.
+
+Do not select representation directions solely because they maximize routing changes. Do not select intervention directions or settings using test results.
 
 ---
 
@@ -139,38 +201,46 @@ Do not select representation directions solely because they maximize routing cha
 
 **Primary measurements:**
 
-- Router logit and selection-margin changes.
-- Expert assignment changes.
-- Routing weight divergence.
-- Expert computational contributions.
-- Changes in independently measured representation trajectories.
-- Route-freezing attenuation and route-replay effects.
+- **Routing (H1):** total variation distance between baseline and intervention expert-weight distributions, including zero weights for unselected experts.
+- Expert identities, assignment flips, logits, and selection margins (secondary).
+- Natural correspondence: signed intervention-induced expert-weight shifts vs topic-matched natural routing contrasts; held-out topic generalization.
+- Controlled estimands B−A, C−A, B−C, D−A, and (B−C)−(D−A) on primary outcomes:
+  - State divergence at the end of the measurement window.
+  - Next-token distribution KL at the output.
+  - Signed representation readout trajectories (H3).
+- Injection retention diagnostic ‖Dδ‖/‖δ‖ (linear diagnostic only; not a nonlinear trajectory predictor).
+- Odd/even decomposition of M(k)=B(k)−C(k) for H3.
+- Route-freezing coverage, identity checks, and positive-control detection.
 
-Use paired experimental comparisons. Account for clustering by prompt, topic, and scenario template. Do not treat individual tokens as independent experimental samples.
+Use paired experimental comparisons. Account for clustering by prompt, topic, and scenario template. Do not treat individual tokens or random directions as independent experimental samples (prompts).
 
-Report effect sizes, confidence intervals, uncertainty, and negative findings.
+Report effect sizes, confidence intervals, uncertainty, and negative findings. Prefer difference-scale estimands; report mediated ratios only when denominators are sufficiently separated from zero.
 
-Estimate variance and feasible sample sizes during exploratory pilot work. Lock confirmatory endpoints, effect-size thresholds, intervention settings, and multiplicity procedures before held-out confirmatory evaluation.
+Use equivalence testing for practically-zero claims. **Provisional equivalence bounds for H3 readout effects: 0.1–0.2 natural readout SD**; finalize using validation data and scientific justification before opening the test partition.
 
-Record all deviations from the protocol.
+Estimate variance and feasible sample sizes during exploratory pilot work. Lock confirmatory endpoints, effect-size thresholds, intervention settings, ensemble sizes, windows, and multiplicity procedures in a **tagged commit** before held-out confirmatory evaluation. Leave final power calculations to the scientific pilot.
+
+Record random seeds and Monte Carlo uncertainty. Record all deviations from the protocol.
 
 ---
 
 ## 10. Interpretation and falsification
 
-- **Representation validation failure:** model or measurement feasibility limitation.
-- **Validated representation without routing effects:** evidence against H1 under the tested conditions.
-- **Routing changes without mediation:** insufficient support for H2.
-- **Routing mediation without affective feedback:** insufficient support for H3.
-- **Evidence supporting all three:** support for the proposed mechanism within the tested architecture and experimental conditions.
+- **Representation validation failure:** model or measurement feasibility limitation (not mechanism falsification).
+- **H1 contradicted / inconclusive:** affect routing effects fail the control-relative specificity rule and/or natural correspondence under tested conditions; or intervals span both equivalence and minimum meaningful effect.
+- **Validated representation without affect-specific routing effects:** evidence against H1 under the tested conditions.
+- **Routing changes without control-relative mediation on both B−C and D−A:** insufficient support for H2.
+- **Replay that diverges arbitrarily without reproducing relevant aspects of the original downstream change:** insufficient support for H2.
+- **H3:** classify using the odd component relative to matched controls after the two-sided gatekeeper test. Even-component bias is not reinforcement or suppression. Stabilization is evaluated only as a pre-specified secondary hypothesis. Outcomes: supported, contradicted, or inconclusive.
+- **Evidence supporting all three under the rules above:** support for the proposed mechanism within the tested architecture and experimental conditions.
 
-Do not equate statistical non-significance with evidence of absence. Do not generalize beyond tested models.
+Do not equate statistical non-significance with evidence of absence. Do not generalize beyond tested models. Do not claim affect-specific routing from generic perturbation magnitude alone.
 
 ---
 
 ## 11. Budget and execution gates
 
-- Current task (T002): $0.
+- Current task (IPR-01-R1): $0.
 - Pilot estimate: $15–30.
 - Proposed pilot cap: $40.
 - Full project estimate: $250–600.
@@ -183,25 +253,26 @@ Do not equate statistical non-significance with evidence of absence. Do not gene
 
 The following remain explicit open items. They must not be filled in by implementation agents without research-lead authorization.
 
-- Exact model identifiers, revisions, and checkpoint compatibility for the Lee et al. Looped MoE pilot candidate and IFM MoE-Huginn main candidate (subject to verification).
-- Licensing, quality, and contamination audit **outcomes** for the Ryan Codrai Emotion Probes dataset (T004 records source metadata and QC procedures; execution outcomes remain for T009).
-- Exact sampling, grouping, and validation requirements: specified in T004 (`data/DATASET_SPEC.md`); pending research-lead audit of T004.
-- Confirmatory sample sizes (current counts are feasibility estimates, not power calculations).
-- Intervention locations and recurrent windows.
-- Whether route freezing/replay clamps expert indices, routing weights, or both, for each specified window.
-- Locked confirmatory endpoints, effect-size thresholds, intervention settings, and multiplicity procedures (after exploratory pilot variance estimation).
+- Exact model identifiers, revisions, and checkpoint compatibility for the Lee et al. Looped MoE pilot candidate and IFM MoE-Huginn main candidate (subject to verification). **IPR-01-F6 deferred to IPR-01-R3.**
+- Licensing, quality, and contamination audit **outcomes** for the Ryan Codrai Emotion Probes dataset (T004 records source metadata and QC procedures; execution outcomes remain for T009). **IPR-01-F5 construct amendments deferred to IPR-01-R2.**
+- Exact Huginn layer-index mapping for the end-of-core site and the primary routing measurement window (verify in T006; provisional values recorded in `docs/CAUSAL_ESTIMAND_SPEC.md`).
+- Exact clamp windows (layers/iterations) after T006 architecture mapping; provisional coverage threshold 80%.
+- Final confirmatory sample sizes (current counts are feasibility estimates, not power calculations).
+- Locked confirmatory endpoints, effect-size / equivalence thresholds, intervention settings, ensemble sizes, stabilization window, and multiplicity procedures (after exploratory pilot variance estimation; tagged commit before test access).
 - Feasibility of dense recurrent and non-recurrent architecture comparisons.
-- Applicability of router-visible and router-null-space analysis (where supported by architecture).
+- Applicability of router-visible and router-null-space analysis (where supported by architecture); router-alignment-matched controls remain secondary.
 - Selection of 80–160 AI-relevant evaluation prompts and their source adaptations (T004 sets a provisional target of ~96; full prompt list deferred).
 - Which held-out diagnostic prompts will carry functional validation.
+- Allowable natural-range violation rate per strength level (freeze on validation before confirmatory testing).
+- Positive-control expert set and bias magnitude (specify on validation; demonstrate in T008 before scientific null interpretation).
 
-Until these are resolved in authorized later tasks, they remain unspecified.
+Until these are resolved in authorized later tasks, they remain unspecified or provisional as marked.
 
 ---
 
 ## 13. Independent phase reviews
 
-This section is a T002-A governance amendment. It does not change hypotheses, experimental conditions, controls, or task numbering T001–T026.
+This section is a T002-A governance amendment. IPR-01-R1 does not change task numbering T001–T026.
 
 Research-lead audits remain mandatory after every implementation task. An external research agent conducts an independent review after every phase.
 
@@ -227,4 +298,4 @@ Rules:
 - No subsequent phase begins until its preceding review gate is cleared.
 - No publication release occurs until IPR-06 is cleared.
 
-Procedure, brief, and template: `reviews/`. All six reviews are initially pending. Do not fabricate completed reports.
+Procedure, brief, and template: `reviews/`. Do not fabricate completed reports. Preserve external Section A text verbatim when filing. IPR-01 is filed and **NOT CLEARED**.
