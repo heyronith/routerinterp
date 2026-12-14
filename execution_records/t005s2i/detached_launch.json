@@ -1,0 +1,59 @@
+{
+  "app_id": "ap-sthTQrFdov34oVJBZx9fdA",
+  "app_name": "routerinterp-pytorch-l40s-full-behavioral-s2i",
+  "consumed": {
+    "arc_easy_run_id": "T005-S2-H-l40s-arc-easy-paired-full",
+    "consumed_usd": {
+      "T005-S2-H-l40s-arc-easy-paired-full": 3.556056,
+      "T005-S2-H-l40s-hellaswag-full": 6.3765444
+    },
+    "hellaswag_run_id": "T005-S2-H-l40s-hellaswag-full",
+    "total_usd": 9.9326004
+  },
+  "dataset_hash_verification": {
+    "arc_easy": {
+      "acquisition_normalized_sha256": "76484354ec2e5e63cb4536113ed31d054111be8631578aea1d0009e26413dcb5",
+      "live_normalized_sha256": "76484354ec2e5e63cb4536113ed31d054111be8631578aea1d0009e26413dcb5",
+      "match": true,
+      "n_rows": 2376,
+      "parquet_sha256": "4160597d618ae851c7eb04e281574f3f654776216ac6b6641588d64527b47177"
+    },
+    "archived": {
+      "arc_easy_normalized_sha256": "76484354ec2e5e63cb4536113ed31d054111be8631578aea1d0009e26413dcb5",
+      "arc_easy_parquet_sha256": "4160597d618ae851c7eb04e281574f3f654776216ac6b6641588d64527b47177",
+      "hellaswag_normalized_sha256": "10ffe00e9792ec01d6f9528374ea92e77fc5fe50eee21f2b4464db9db9cd6696",
+      "hellaswag_parquet_sha256": "899813071e1e95efafec90f856e1987d2150fa4d020fc005df6962c259f660cd",
+      "path": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t005s2d_r1/datasets.json",
+      "source": "archived_file"
+    },
+    "hellaswag": {
+      "acquisition_normalized_sha256": "10ffe00e9792ec01d6f9528374ea92e77fc5fe50eee21f2b4464db9db9cd6696",
+      "live_normalized_sha256": "10ffe00e9792ec01d6f9528374ea92e77fc5fe50eee21f2b4464db9db9cd6696",
+      "match": true,
+      "n_rows": 10042,
+      "parquet_sha256": "899813071e1e95efafec90f856e1987d2150fa4d020fc005df6962c259f660cd"
+    },
+    "ok": true,
+    "source_of_truth": "execution_records/t005s2d_r1/datasets.json"
+  },
+  "detached": true,
+  "function_call_id": "fc-01M9VADW0Y8MXZW5ZG7HMFC506",
+  "git_commit_sha": "f5a76a2ec746dd5f9422c66ee85f2b305eef5501",
+  "git_sha_transmitted": true,
+  "launched_at_utc": "2026-12-14T22:23:01.689167+00:00",
+  "no_T006": true,
+  "no_automatic_retries": true,
+  "orchestrator_qualname": "sequential_full_behavioral_orchestrator",
+  "reconnect": {
+    "function_call_get": "python -c \"from modal.functions import FunctionCall; r=FunctionCall.from_id('fc-01M9VADW0Y8MXZW5ZG7HMFC506').get(timeout=0); print(r if r is not None else 'pending')\"",
+    "function_call_wait": "python -c \"from modal.functions import FunctionCall; print(FunctionCall.from_id('fc-01M9VADW0Y8MXZW5ZG7HMFC506').get())\"",
+    "modal_app_list": "modal app list",
+    "modal_app_logs": "modal app logs ap-sthTQrFdov34oVJBZx9fdA",
+    "volume_status_hint": "Status JSON under volume routerinterp-models:/eval_checkpoints/t005s2h/s2i_status/"
+  },
+  "sequential": true,
+  "status": "detached_running",
+  "task_id": "T005-S2-I",
+  "unattended": true,
+  "volume_status_dir": "routerinterp-models:/eval_checkpoints/t005s2h/s2i_status"
+}

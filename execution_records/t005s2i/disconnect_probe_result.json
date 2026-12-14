@@ -1,0 +1,54 @@
+{
+  "launch": {
+    "app_id": "ap-2rvVXvWE467KTsCak4Qu4W",
+    "detached": true,
+    "function_call_id": "fc-01M9VAB7HSXQH490S02XC5F5T3",
+    "git_commit_sha": "f5a76a2ec746dd5f9422c66ee85f2b305eef5501",
+    "launched_at_utc": "2026-12-14T22:21:35.300914+00:00",
+    "reconnect": {
+      "function_call_get": "python -c \"from modal.functions import FunctionCall; r=FunctionCall.from_id('fc-01M9VAB7HSXQH490S02XC5F5T3').get(timeout=0); print(r if r is not None else 'pending')\"",
+      "function_call_wait": "python -c \"from modal.functions import FunctionCall; print(FunctionCall.from_id('fc-01M9VAB7HSXQH490S02XC5F5T3').get())\"",
+      "modal_app_list": "modal app list",
+      "modal_app_logs": "modal app logs ap-2rvVXvWE467KTsCak4Qu4W",
+      "volume_status_hint": "Status JSON under volume routerinterp-models:/eval_checkpoints/t005s2h/s2i_status/"
+    }
+  },
+  "ok": true,
+  "probe_app_stop": {
+    "app_id": "ap-2rvVXvWE467KTsCak4Qu4W",
+    "app_id_matched": true,
+    "evidence_app_id": "ap-2rvVXvWE467KTsCak4Qu4W",
+    "method": "app.stop+info",
+    "ok": true,
+    "state": "STOPPED",
+    "stopped_at": "2026-12-14 22:22:07.898685+00:00",
+    "stopped_by": "ronithworks",
+    "verified": true,
+    "version": null
+  },
+  "reconnect_verified": true,
+  "result": {
+    "git_commit_sha": "f5a76a2ec746dd5f9422c66ee85f2b305eef5501",
+    "marker": {
+      "commit_after_sleep": {
+        "elapsed_seconds": 2.3846328258514404,
+        "ok": true,
+        "volume": "routerinterp-models"
+      },
+      "commit_before_sleep": {
+        "elapsed_seconds": 1.815582513809204,
+        "ok": true,
+        "volume": "routerinterp-models"
+      },
+      "finished_at_utc": "2026-12-14T22:21:58.464645+00:00",
+      "git_commit_sha": "f5a76a2ec746dd5f9422c66ee85f2b305eef5501",
+      "pid": 2,
+      "started_at_utc": "2026-12-14T22:21:41.645412+00:00",
+      "status": "probe_ok"
+    },
+    "ok": true,
+    "unattended_capable": true,
+    "volume_commits_ok": true
+  },
+  "unattended_capable": true
+}
