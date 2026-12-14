@@ -509,8 +509,8 @@ def test_authorized_lifecycle_consumes_before_callable(
 
 def test_budget_revision_fifteen() -> None:
     plan = t005b_cost_plan()
-    assert plan["proposed_cumulative_budget_usd"] == 15.0
-    assert PROPOSED_T005B_BUDGET_USD == 15.0
+    assert plan["proposed_cumulative_budget_usd"] == 18.0
+    assert PROPOSED_T005B_BUDGET_USD == 18.0
     assert "image_build" in plan["operations"]
     assert "checkpoint_download" in plan["operations"]
     assert "gpu_smoke" in plan["operations"]

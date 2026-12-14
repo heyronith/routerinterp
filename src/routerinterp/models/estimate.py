@@ -52,7 +52,8 @@ VOLUME_STARTUP_TIMEOUT = 60.0
 VOLUME_STARTUP_OVERHEAD = 60.0
 VOLUME_SCALEDOWN = 10.0
 
-PROPOSED_T005B_BUDGET_USD = 15.0
+# Revised campaign ceiling prepared in T005-B-R4-A-R1 final preflight.
+PROPOSED_T005B_BUDGET_USD = 18.0
 
 IMAGE_BUILD_NOTE = (
     "Remote image build (CUDA extensions + FlashAttention 3 hopper + xLLM "

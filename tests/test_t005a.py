@@ -458,7 +458,7 @@ def test_dry_run_t005b_blocked_and_local() -> None:
         report = dry_run_t005b()
         plan = report["plan"]
         assert plan["proposed_budget_usd"] == PROPOSED_T005B_BUDGET_USD
-        assert plan["proposed_cumulative_budget_usd"] == 15.0
+        assert plan["proposed_cumulative_budget_usd"] == 18.0
         assert plan["combined_run_estimate_usd"] < PROPOSED_T005B_BUDGET_USD
         assert report["download_dry_run"]["would_contact_modal"] is False
         assert report["smoke_dry_run"]["would_contact_modal"] is False
@@ -493,7 +493,9 @@ def test_authorizations_t005b_campaign_present() -> None:
     text = (_repo() / "configs" / "authorizations.toml").read_text()
     assert "T005-B-total" in text
     assert "T005-B-gpu-smoke" in text
-    assert "max_budget_usd = 15.0" in text
+    assert "max_budget_usd = 18.0" in text
+    assert "T005-B-image-build-R4" in text
+    assert "4.25055" in text
     assert "HF_TOKEN" not in text
     assert "sk-" not in text
 

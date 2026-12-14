@@ -1,14 +1,15 @@
-# T005-B user expenditure authorization (2026-12-13/14).
-# Cumulative campaign ceiling: $15.00 for T005-B only.
+# T005-B user expenditure authorization.
+# Revised campaign ceiling: $18.00 (T005-B-R4-A-R1 final preflight).
 # Application estimates are not Modal billing caps — monitor platform usage.
 # Workspace HF secret: ROUTERINTERP_HF_SECRET_NAME=hf-token (never commit credentials).
-# T005-B-image-build-R1: wheel/setuptools retry (consumed; failed on clang).
-# T005-B-image-build-R2: gcc-13/g++-13 CUDA compiler correction (consumed; Dockerfile parse).
-# T005-B-image-build-R3: staged script pipeline + exact version gates (one-shot).
-# R3 build allocation capped at $3.65 so >=$4 remains for T005-B-gpu-smoke.
+# Prior image-build retries R1–R3 are consumed in the ledger (do not re-use).
+# T005-B-image-build-R4: bounded FA3/xLLM recovery at agreed $4.25055 (prepared;
+#   not consumed until explicit execution clearance).
+# Preserve $4.00 for T005-B-gpu-smoke (unconsumed).
+# R3 platform-overage holdback $0.4766896 remains enforced in campaign guards.
 
 approvals = [
-    { task_id = "T005-B", run_id = "T005-B-total", approved_by = "user+research-lead", max_budget_usd = 15.0, max_runtime_seconds = 7200.0, max_cpu_cores = 8.0, max_memory_gib = 64.0, max_containers = 1, min_containers = 0, retries = 0, scaledown_window_seconds = 10.0, startup_timeout_seconds = 600.0, startup_overhead_seconds = 600.0, storage_gib_months = 20.0, network_egress_gib = 20.0, expires_at = "2026-12-20T23:59:59+00:00" },
+    { task_id = "T005-B", run_id = "T005-B-total", approved_by = "user+research-lead", max_budget_usd = 18.0, max_runtime_seconds = 7200.0, max_cpu_cores = 8.0, max_memory_gib = 64.0, max_containers = 1, min_containers = 0, retries = 0, scaledown_window_seconds = 10.0, startup_timeout_seconds = 600.0, startup_overhead_seconds = 600.0, storage_gib_months = 20.0, network_egress_gib = 20.0, expires_at = "2026-12-20T23:59:59+00:00" },
     { task_id = "T005-B", run_id = "T005-B-volume-create", approved_by = "user+research-lead", max_budget_usd = 2.0, max_runtime_seconds = 120.0, max_cpu_cores = 1.0, max_memory_gib = 2.0, max_containers = 1, min_containers = 0, retries = 0, scaledown_window_seconds = 10.0, startup_timeout_seconds = 60.0, startup_overhead_seconds = 60.0, storage_gib_months = 20.0, network_egress_gib = 0.0, expires_at = "2026-12-20T23:59:59+00:00" },
     { task_id = "T005-B", run_id = "T005-B-checkpoint-download", approved_by = "user+research-lead", max_budget_usd = 2.5, max_runtime_seconds = 2400.0, max_cpu_cores = 8.0, max_memory_gib = 16.0, max_containers = 1, min_containers = 0, retries = 0, scaledown_window_seconds = 10.0, startup_timeout_seconds = 300.0, startup_overhead_seconds = 120.0, storage_gib_months = 0.0, network_egress_gib = 20.0, expires_at = "2026-12-20T23:59:59+00:00" },
     { task_id = "T005-B", run_id = "T005-B-image-build", approved_by = "user+research-lead", max_budget_usd = 6.0, max_runtime_seconds = 7200.0, max_cpu_cores = 8.0, max_memory_gib = 32.0, max_containers = 1, min_containers = 0, retries = 0, scaledown_window_seconds = 10.0, startup_timeout_seconds = 600.0, startup_overhead_seconds = 600.0, storage_gib_months = 0.0, network_egress_gib = 2.0, expires_at = "2026-12-20T23:59:59+00:00" },
@@ -16,4 +17,5 @@ approvals = [
     { task_id = "T005-B", run_id = "T005-B-image-build-R1", approved_by = "user+research-lead", max_budget_usd = 6.0, max_runtime_seconds = 7200.0, max_cpu_cores = 8.0, max_memory_gib = 32.0, max_containers = 1, min_containers = 0, retries = 0, scaledown_window_seconds = 10.0, startup_timeout_seconds = 600.0, startup_overhead_seconds = 600.0, storage_gib_months = 0.0, network_egress_gib = 2.0, expires_at = "2026-12-20T23:59:59+00:00" },
     { task_id = "T005-B", run_id = "T005-B-image-build-R2", approved_by = "user+research-lead", max_budget_usd = 6.0, max_runtime_seconds = 7200.0, max_cpu_cores = 8.0, max_memory_gib = 32.0, max_containers = 1, min_containers = 0, retries = 0, scaledown_window_seconds = 10.0, startup_timeout_seconds = 600.0, startup_overhead_seconds = 600.0, storage_gib_months = 0.0, network_egress_gib = 2.0, expires_at = "2026-12-20T23:59:59+00:00" },
     { task_id = "T005-B", run_id = "T005-B-image-build-R3", approved_by = "user+research-lead", max_budget_usd = 3.65, max_runtime_seconds = 7200.0, max_cpu_cores = 8.0, max_memory_gib = 32.0, max_containers = 1, min_containers = 0, retries = 0, scaledown_window_seconds = 10.0, startup_timeout_seconds = 600.0, startup_overhead_seconds = 600.0, storage_gib_months = 0.0, network_egress_gib = 2.0, expires_at = "2026-12-20T23:59:59+00:00" },
+    { task_id = "T005-B", run_id = "T005-B-image-build-R4", approved_by = "user+research-lead", max_budget_usd = 4.25055, max_runtime_seconds = 7200.0, max_cpu_cores = 8.0, max_memory_gib = 32.0, max_containers = 1, min_containers = 0, retries = 0, scaledown_window_seconds = 10.0, startup_timeout_seconds = 600.0, startup_overhead_seconds = 600.0, storage_gib_months = 0.0, network_egress_gib = 2.0, expires_at = "2026-12-20T23:59:59+00:00" },
 ]

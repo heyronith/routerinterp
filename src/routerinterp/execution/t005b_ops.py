@@ -14,11 +14,18 @@ Exact invocations (from the repository root, with the project venv active):
   python -m routerinterp.execution.t005b_ops image-build --which gpu
   python -m routerinterp.execution.t005b_ops image-build --which gpu \\
       --run-id T005-B-image-build-R1
+  # Proposed recovery execution (after explicit clearance only):
+  python -m routerinterp.execution.t005b_ops image-build --which gpu \\
+      --run-id T005-B-image-build-R4
   python -m routerinterp.execution.t005b_ops checkpoint-download
   python -m routerinterp.execution.t005b_ops gpu-smoke
 
+  # Independent CLI cancellation fallback (exact app id; contacts Modal):
+  python -m routerinterp.execution.t005b_ops cancel-app --app-id ap-...
+
   # Planning / dry-run (never contacts Modal):
   python -m routerinterp.execution.t005b_ops plan
+  python -m routerinterp.execution.t005b_ops preflight-r4
 """
 
 from __future__ import annotations
@@ -104,13 +111,83 @@ def cmd_plan() -> dict[str, Any]:
                 "python -m routerinterp.execution.t005b_ops "
                 "image-build --which gpu --run-id T005-B-image-build-R3"
             ),
+            "image-build-R4-recovery": (
+                "python -m routerinterp.execution.t005b_ops "
+                "image-build --which gpu --run-id T005-B-image-build-R4"
+            ),
+            "cancel-app": (
+                "python -m routerinterp.execution.t005b_ops "
+                "cancel-app --app-id <ap-...>"
+            ),
+            "preflight-r4": (
+                "python -m routerinterp.execution.t005b_ops preflight-r4"
+            ),
             "checkpoint-download": (
                 "python -m routerinterp.execution.t005b_ops checkpoint-download"
             ),
             "gpu-smoke": "python -m routerinterp.execution.t005b_ops gpu-smoke",
         },
+        "proposed_execution_command": (
+            "python -m routerinterp.execution.t005b_ops "
+            "image-build --which gpu --run-id T005-B-image-build-R4"
+        ),
         "would_contact_modal": False,
     }
+
+
+def cmd_preflight_r4() -> dict[str, Any]:
+    """Final local preflight evidence (no auth consume, no remote compile)."""
+    import modal
+
+    from routerinterp.execution.modal_cancel import (
+        MODAL_SDK_CANCEL_INTERFACES,
+        cli_info_command,
+        cli_stop_command,
+        verify_modal_sdk_cancel_interfaces,
+    )
+    from routerinterp.models.billing_reconciliation import billing_reconciliation
+    from routerinterp.models.bounded_compile import (
+        AGREED_RECOVERY_AUTHORIZATION_USD,
+        recovery_cost_plan,
+    )
+
+    sdk = verify_modal_sdk_cancel_interfaces(modal)
+    example_id = "ap-PREFLIGHTExampleId0001"
+    return {
+        "ok": True,
+        "remote_compile_executed": False,
+        "authorization_consumed": False,
+        "modal_sdk_cancel_interfaces": sdk,
+        "modal_sdk_cancel_interface_catalog": MODAL_SDK_CANCEL_INTERFACES,
+        "cli_fallback_example": {
+            "stop": " ".join(cli_stop_command(example_id)),
+            "info": " ".join(cli_info_command(example_id)),
+            "note": "Replace with the live ephemeral app id; verify exact id match",
+        },
+        "billing_reconciliation": billing_reconciliation(),
+        "recovery_cost_plan": recovery_cost_plan().to_dict(),
+        "agreed_recovery_authorization_usd": AGREED_RECOVERY_AUTHORIZATION_USD,
+        "proposed_execution_command": (
+            "python -m routerinterp.execution.t005b_ops "
+            "image-build --which gpu --run-id T005-B-image-build-R4"
+        ),
+        "prepared_authorizations": {
+            "campaign_run_id": CAMPAIGN_RUN_ID,
+            "campaign_max_budget_usd": 18.0,
+            "recovery_run_id": "T005-B-image-build-R4",
+            "recovery_max_budget_usd": 4.25055,
+            "smoke_run_id": OPERATION_RUN_IDS["gpu_smoke"],
+            "smoke_max_budget_usd": 4.0,
+            "consumed": False,
+        },
+    }
+
+
+def cmd_cancel_app(app_id: str, *, prefer_cli: bool = True) -> dict[str, Any]:
+    """Cancel a Modal app by exact ID (SDK and/or CLI). Contacts Modal."""
+    from routerinterp.execution.modal_cancel import cancel_with_sdk_or_cli
+
+    return cancel_with_sdk_or_cli(app_id, prefer_cli=prefer_cli)
 
 
 def cmd_volume_create() -> dict[str, Any]:
@@ -166,6 +243,20 @@ def build_parser() -> argparse.ArgumentParser:
     )
     sub.add_parser("checkpoint-download", help="Authorized CPU checkpoint download")
     sub.add_parser("gpu-smoke", help="Authorized H100 FA3 smoke")
+    sub.add_parser(
+        "preflight-r4",
+        help="Final R4 recovery preflight (local only; no consume/compile)",
+    )
+    cancel = sub.add_parser(
+        "cancel-app",
+        help="Cancel Modal app by exact app id (SDK/CLI; contacts Modal)",
+    )
+    cancel.add_argument("--app-id", required=True, help="Modal app id (ap-...)")
+    cancel.add_argument(
+        "--prefer-sdk",
+        action="store_true",
+        help="Try App.lookup+stop+info before CLI fallback (default: CLI first)",
+    )
     return parser
 
 
@@ -177,6 +268,11 @@ def main(argv: list[str] | None = None) -> int:
             result = cmd_construct_local()
         elif args.command == "plan":
             result = cmd_plan()
+        elif args.command == "preflight-r4":
+            result = cmd_preflight_r4()
+        elif args.command == "cancel-app":
+            prefer_cli = not bool(getattr(args, "prefer_sdk", False))
+            result = cmd_cancel_app(args.app_id, prefer_cli=prefer_cli)
         elif args.command == "volume-create":
             result = cmd_volume_create()
         elif args.command == "image-build":

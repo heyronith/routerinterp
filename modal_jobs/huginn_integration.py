@@ -1165,18 +1165,30 @@ def execute_volume_create(
 def _image_build_stop_fn(
     app: Any | None, *, app_id: str | None = None
 ) -> dict[str, Any]:
-    """Remote Modal cancellation with app-id capture and termination verification."""
-    from routerinterp.execution.modal_cancel import stop_and_verify_app
+    """Remote Modal cancellation with app-id capture and termination verification.
 
+    Uses Modal 1.7.0 ``App.stop`` / ``App.info`` / ``App.lookup``. When the
+    aggregate timeout fires before ``app_id`` capture, returns a fail-closed
+    pre-app_id result (never claims success). When ``app_id`` is known but the
+    live handle is missing, looks up that exact App by ID.
+    """
+    from routerinterp.execution.modal_cancel import (
+        is_modal_app_id,
+        pre_app_id_timeout_result,
+        stop_and_verify_app,
+        stop_and_verify_by_app_id,
+    )
+
+    if not is_modal_app_id(app_id if isinstance(app_id, str) else None):
+        if app is not None:
+            return stop_and_verify_app(app, app_id=None)
+        return pre_app_id_timeout_result(
+            detail="image_build stop_fn before app_id capture"
+        )
+    assert app_id is not None
     if app is None:
-        return {
-            "ok": False,
-            "verified": False,
-            "app_id": app_id,
-            "method": "app.stop+info",
-            "error": "Modal app handle unavailable for cancellation",
-        }
-    return stop_and_verify_app(app, app_id=app_id)
+        return stop_and_verify_by_app_id(str(app_id))
+    return stop_and_verify_app(app, app_id=str(app_id))
 
 
 def execute_image_build(
