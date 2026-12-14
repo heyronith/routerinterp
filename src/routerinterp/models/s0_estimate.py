@@ -13,6 +13,11 @@ CAMPAIGN_CAP_USD = 5.0
 SMOKE_GPU = "L40S"
 
 
+def watchdog_seconds_for_spec(spec: ResourceSpec) -> float:
+    """Aggregate watchdog limit — must equal estimate billable seconds."""
+    return float(estimate_cost(spec).billable_seconds)
+
+
 def volume_create_spec() -> ResourceSpec:
     return ResourceSpec(
         cpu_cores=1.0,
@@ -84,9 +89,13 @@ def l40s_smoke_spec() -> ResourceSpec:
 
 def _estimate_dict(spec: ResourceSpec) -> dict[str, Any]:
     estimate = estimate_cost(spec)
+    watchdog = watchdog_seconds_for_spec(spec)
     return {
         "resource": spec.__dict__,
         "billable_seconds": estimate.billable_seconds,
+        "aggregate_watchdog_seconds": watchdog,
+        "watchdog_matches_billable": abs(watchdog - estimate.billable_seconds)
+        < 1e-9,
         "breakdown_usd": {
             "gpu": estimate.gpu_usd,
             "cpu": estimate.cpu_usd,
@@ -112,11 +121,15 @@ def t005s0_cost_plan() -> dict[str, Any]:
     combined = sum(float(ops[k]["total_usd"]) for k in ops)
     pins = load_huginn_pins()
     plan = build_fetch_plan(pins)
+    watchdog_reconciled = all(
+        bool(ops[k]["watchdog_matches_billable"]) for k in ops
+    )
     return {
         "workspace_id": WORKSPACE_ID,
         "campaign_cap_usd": CAMPAIGN_CAP_USD,
         "combined_maximum_estimated_usd": combined,
         "within_campaign_cap": combined <= CAMPAIGN_CAP_USD,
+        "watchdog_reconciled_with_estimates": watchdog_reconciled,
         "operations": ops,
         "checkpoint_plan": plan_as_dict(plan),
         "smoke_enforceable_limits": {
@@ -132,7 +145,9 @@ def t005s0_cost_plan() -> dict[str, Any]:
             "Full authorized max_runtime_seconds + conservative startup "
             "(max of overhead, startup_timeout, floor) + scaledown_window; "
             "includes CPU, memory, GPU, storage GiB-months, network egress, "
-            "and standard PyTorch image creation (no FA3 compile)."
+            "and standard PyTorch image creation (no FA3 compile). "
+            "Aggregate watchdog wall-clock equals billable_seconds "
+            "(no unpaid buffer)."
         ),
         "activated": False,
         "launched": False,

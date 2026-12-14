@@ -22,11 +22,12 @@
     },
     "combined_maximum_estimated_usd": 4.0593281999999995,
     "custom_cuda": false,
-    "estimation_basis": "Full authorized max_runtime_seconds + conservative startup (max of overhead, startup_timeout, floor) + scaledown_window; includes CPU, memory, GPU, storage GiB-months, network egress, and standard PyTorch image creation (no FA3 compile).",
+    "estimation_basis": "Full authorized max_runtime_seconds + conservative startup (max of overhead, startup_timeout, floor) + scaledown_window; includes CPU, memory, GPU, storage GiB-months, network egress, and standard PyTorch image creation (no FA3 compile). Aggregate watchdog wall-clock equals billable_seconds (no unpaid buffer).",
     "fa3": false,
     "launched": false,
     "operations": {
       "checkpoint_download": {
+        "aggregate_watchdog_seconds": 2710.0,
         "billable_seconds": 2710.0,
         "breakdown_usd": {
           "cpu": 0.284008,
@@ -52,9 +53,11 @@
           "startup_timeout_seconds": 300.0,
           "storage_gib_months": 0.0
         },
-        "total_usd": 1.1802672
+        "total_usd": 1.1802672,
+        "watchdog_matches_billable": true
       },
       "image_create": {
+        "aggregate_watchdog_seconds": 790.0,
         "billable_seconds": 790.0,
         "breakdown_usd": {
           "cpu": 0.082792,
@@ -80,9 +83,11 @@
           "startup_timeout_seconds": 180.0,
           "storage_gib_months": 0.0
         },
-        "total_usd": 0.1308528
+        "total_usd": 0.1308528,
+        "watchdog_matches_billable": true
       },
       "l40s_smoke": {
+        "aggregate_watchdog_seconds": 1210.0,
         "billable_seconds": 1210.0,
         "breakdown_usd": {
           "cpu": 0.126808,
@@ -108,9 +113,11 @@
           "startup_timeout_seconds": 300.0,
           "storage_gib_months": 0.0
         },
-        "total_usd": 0.9448756
+        "total_usd": 0.9448756,
+        "watchdog_matches_billable": true
       },
       "volume_create": {
+        "aggregate_watchdog_seconds": 190.0,
         "billable_seconds": 190.0,
         "breakdown_usd": {
           "cpu": 0.002489,
@@ -136,7 +143,8 @@
           "startup_timeout_seconds": 60.0,
           "storage_gib_months": 20.0
         },
-        "total_usd": 1.8033325999999998
+        "total_usd": 1.8033325999999998,
+        "watchdog_matches_billable": true
       }
     },
     "smoke_enforceable_limits": {
@@ -146,6 +154,7 @@
       "startup_timeout_seconds": 300,
       "timeout_seconds": 900
     },
+    "watchdog_reconciled_with_estimates": true,
     "within_campaign_cap": true,
     "workspace_id": "ronithworks"
   },
@@ -202,12 +211,14 @@
     "inventory": "python -m routerinterp.execution.t005s0_ops inventory",
     "l40s-smoke": "python -m routerinterp.execution.t005s0_ops l40s-smoke",
     "plan": "python -m routerinterp.execution.t005s0_ops plan",
+    "readiness": "python -m routerinterp.execution.t005s0_ops readiness",
     "volume-create": "python -m routerinterp.execution.t005s0_ops volume-create"
   },
   "notes": [
-    "T005-S0 prepares pipeline + proposed authorizations only.",
+    "T005-S0/R2 prepares pipeline + proposed authorizations only.",
     "Do not flip status=active until independent audit clears launch.",
-    "No remote execution, weight downloads, volume creation, or T006."
+    "No remote execution, weight downloads, volume creation, or T006.",
+    "Launch order is independently monitored: image \u2192 volume \u2192 checkpoint \u2192 L40S smoke."
   ],
   "operation_run_ids": {
     "checkpoint_download": "T005-S0-checkpoint-download",
@@ -334,11 +345,40 @@
     }
   ],
   "proposed_launch_sequence": [
-    "python -m routerinterp.execution.t005s0_ops volume-create",
     "python -m routerinterp.execution.t005s0_ops image-create",
+    "python -m routerinterp.execution.t005s0_ops volume-create",
     "python -m routerinterp.execution.t005s0_ops checkpoint-download",
     "python -m routerinterp.execution.t005s0_ops l40s-smoke"
   ],
+  "sequential_launch": {
+    "activated": false,
+    "apps": {
+      "checkpoint_download": "routerinterp-pytorch-download",
+      "image_create": "routerinterp-pytorch-image",
+      "l40s_smoke": "routerinterp-pytorch-l40s-smoke",
+      "volume_create": "(Volume.objects.create; no long-lived app)"
+    },
+    "authorizations_status": "proposed",
+    "commands": [
+      "python -m routerinterp.execution.t005s0_ops image-create",
+      "python -m routerinterp.execution.t005s0_ops volume-create",
+      "python -m routerinterp.execution.t005s0_ops checkpoint-download",
+      "python -m routerinterp.execution.t005s0_ops l40s-smoke"
+    ],
+    "independently_monitored": true,
+    "monitoring": {
+      "exact_app_id_cancellation": true,
+      "intermediate_records": "ROUTERINTERP_S0_RUNTIME_DIR /tmp staging",
+      "per_operation_watchdog": true,
+      "promote_on_conclusion": "execution_records/migration/"
+    },
+    "order": [
+      "image_create",
+      "volume_create",
+      "checkpoint_download",
+      "l40s_smoke"
+    ]
+  },
   "stop_for_independent_audit": true,
   "task_id": "T005-S0",
   "workspace_id": "ronithworks",

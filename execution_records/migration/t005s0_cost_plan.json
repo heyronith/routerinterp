@@ -18,11 +18,12 @@
   },
   "combined_maximum_estimated_usd": 4.0593281999999995,
   "custom_cuda": false,
-  "estimation_basis": "Full authorized max_runtime_seconds + conservative startup (max of overhead, startup_timeout, floor) + scaledown_window; includes CPU, memory, GPU, storage GiB-months, network egress, and standard PyTorch image creation (no FA3 compile).",
+  "estimation_basis": "Full authorized max_runtime_seconds + conservative startup (max of overhead, startup_timeout, floor) + scaledown_window; includes CPU, memory, GPU, storage GiB-months, network egress, and standard PyTorch image creation (no FA3 compile). Aggregate watchdog wall-clock equals billable_seconds (no unpaid buffer).",
   "fa3": false,
   "launched": false,
   "operations": {
     "checkpoint_download": {
+      "aggregate_watchdog_seconds": 2710.0,
       "billable_seconds": 2710.0,
       "breakdown_usd": {
         "cpu": 0.284008,
@@ -48,9 +49,11 @@
         "startup_timeout_seconds": 300.0,
         "storage_gib_months": 0.0
       },
-      "total_usd": 1.1802672
+      "total_usd": 1.1802672,
+      "watchdog_matches_billable": true
     },
     "image_create": {
+      "aggregate_watchdog_seconds": 790.0,
       "billable_seconds": 790.0,
       "breakdown_usd": {
         "cpu": 0.082792,
@@ -76,9 +79,11 @@
         "startup_timeout_seconds": 180.0,
         "storage_gib_months": 0.0
       },
-      "total_usd": 0.1308528
+      "total_usd": 0.1308528,
+      "watchdog_matches_billable": true
     },
     "l40s_smoke": {
+      "aggregate_watchdog_seconds": 1210.0,
       "billable_seconds": 1210.0,
       "breakdown_usd": {
         "cpu": 0.126808,
@@ -104,9 +109,11 @@
         "startup_timeout_seconds": 300.0,
         "storage_gib_months": 0.0
       },
-      "total_usd": 0.9448756
+      "total_usd": 0.9448756,
+      "watchdog_matches_billable": true
     },
     "volume_create": {
+      "aggregate_watchdog_seconds": 190.0,
       "billable_seconds": 190.0,
       "breakdown_usd": {
         "cpu": 0.002489,
@@ -132,7 +139,8 @@
         "startup_timeout_seconds": 60.0,
         "storage_gib_months": 20.0
       },
-      "total_usd": 1.8033325999999998
+      "total_usd": 1.8033325999999998,
+      "watchdog_matches_billable": true
     }
   },
   "smoke_enforceable_limits": {
@@ -142,6 +150,7 @@
     "startup_timeout_seconds": 300,
     "timeout_seconds": 900
   },
+  "watchdog_reconciled_with_estimates": true,
   "within_campaign_cap": true,
   "workspace_id": "ronithworks"
 }

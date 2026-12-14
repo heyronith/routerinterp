@@ -11,7 +11,6 @@ authorization is activated (status=active).
 from __future__ import annotations
 
 import inspect
-import json
 import os
 from pathlib import Path
 from typing import Any
@@ -44,6 +43,12 @@ from routerinterp.execution.s0_lifecycle import (
     aggregate_watchdog_seconds,
     assert_checkpoint_acquired,
     consume_authorization,
+    credential_profile_overrides,
+)
+from routerinterp.execution.s0_records import (
+    promote_execution_record,
+    write_checkpoint_success_record,
+    write_runtime_record,
 )
 from routerinterp.execution.watchdog import AggregateWatchdog
 from routerinterp.models.checkpoint import (
@@ -107,8 +112,6 @@ IMAGE_KWARGS = function_kwargs_from_spec(IMAGE_CREATE_SPEC)
 
 OPERATION_RUN_IDS = dict(S0_OPERATION_RUN_IDS)
 OPERATION_RUN_IDS["total"] = "T005-S0-total"
-
-EXECUTION_RECORDS_DIR = "execution_records/migration"
 
 _cpu_runtime: dict[str, Any] | None = None
 _smoke_runtime: dict[str, Any] | None = None
@@ -195,15 +198,49 @@ def _models_volume(modal_module: Any) -> Any:
 
 
 def write_execution_record(name: str, payload: dict[str, Any]) -> Path:
-    """Write an independent S0 execution record (does not touch T005-B paths)."""
-    root = repo_root() / EXECUTION_RECORDS_DIR
-    root.mkdir(parents=True, exist_ok=True)
-    path = root / name
-    path.write_text(
-        json.dumps(payload, indent=2, sort_keys=True, default=str) + "\n",
-        encoding="utf-8",
-    )
-    return path
+    """Promote a concluded record (runtime staging + execution_records)."""
+    return promote_execution_record(name, payload)
+
+
+def _failure_payload(
+    *,
+    operation: str,
+    authorization: Authorization | None,
+    git_sha: str | None,
+    live_workspace: str | None,
+    app_holder: dict[str, Any],
+    watchdog: AggregateWatchdog | None,
+    error: BaseException,
+) -> dict[str, Any]:
+    stop_result = getattr(watchdog, "stop_result", None) if watchdog else None
+    app_id = app_holder.get("app_id")
+    if not app_id:
+        app_obj = app_holder.get("app")
+        captured = getattr(app_obj, "app_id", None) if app_obj is not None else None
+        if captured:
+            app_id = str(captured)
+    return {
+        "status": "failed",
+        "operation": operation,
+        "run_id": authorization.run_id if authorization else None,
+        "git_commit_sha": git_sha,
+        "workspace_id": live_workspace,
+        "app_id": app_id,
+        "error_type": type(error).__name__,
+        "error": str(error),
+        "watchdog_stages": list(watchdog.stages) if watchdog else [],
+        "cancellation_evidence": stop_result,
+        "credential_overrides": credential_profile_overrides(),
+    }
+
+
+def _persist_failure_evidence(
+    name: str,
+    payload: dict[str, Any],
+) -> Path:
+    """Always keep failure/app-id evidence outside the tree, then promote."""
+    write_runtime_record(name, payload)
+    return promote_execution_record(name, payload)
 
 
 def _stop_fn(app: Any | None, *, app_id: str | None = None) -> dict[str, Any]:
@@ -635,6 +672,18 @@ def _guarded_app_remote(
             poller = active_watchdog.start_background_poller(interval_seconds=5.0)
             active_watchdog.mark_stage("watchdog_armed_pre_remote")
     try:
+        # Stage progress outside the working tree during execution.
+        write_runtime_record(
+            f"t005s0_{operation}_inflight.json",
+            {
+                "status": "inflight",
+                "operation": operation,
+                "run_id": authorization.run_id,
+                "git_commit_sha": git_sha,
+                "workspace_id": live_workspace,
+                "app_id": holder.get("app_id"),
+            },
+        )
         active_watchdog.raise_if_failed()
         if hydrate_volumes:
             volume = runtime.get("models_volume")
@@ -648,6 +697,17 @@ def _guarded_app_remote(
             captured_id = getattr(app, "app_id", None)
             if captured_id:
                 holder["app_id"] = str(captured_id)
+                write_runtime_record(
+                    f"t005s0_{operation}_inflight.json",
+                    {
+                        "status": "inflight",
+                        "operation": operation,
+                        "run_id": authorization.run_id,
+                        "git_commit_sha": git_sha,
+                        "workspace_id": live_workspace,
+                        "app_id": holder.get("app_id"),
+                    },
+                )
             active_watchdog.mark_stage(
                 "app_started", detail=str(holder.get("app_id"))
             )
@@ -666,10 +726,40 @@ def _guarded_app_remote(
                 "watchdog_stages": list(active_watchdog.stages),
                 "result": remote_result,
             }
+            if operation == "checkpoint_download":
+                result = remote_result if isinstance(remote_result, dict) else {}
+                write_checkpoint_success_record(
+                    {
+                        "status": result.get("status", "verified"),
+                        "manifest_verified": bool(
+                            result.get("manifest_verified", True)
+                        ),
+                        "manifest_sha256": result.get("manifest_sha256"),
+                        "run_id": authorization.run_id,
+                        "git_commit_sha": git_sha,
+                        "workspace_id": live_workspace,
+                        "app_id": holder.get("app_id"),
+                        "artifact_dir": result.get("artifact_dir"),
+                    }
+                )
             write_execution_record(
                 f"t005s0_{operation}_result.json", payload
             )
             return payload
+    except BaseException as exc:
+        _persist_failure_evidence(
+            f"t005s0_{operation}_failure.json",
+            _failure_payload(
+                operation=operation,
+                authorization=authorization,
+                git_sha=git_sha,
+                live_workspace=live_workspace,
+                app_holder=holder,
+                watchdog=active_watchdog,
+                error=exc,
+            ),
+        )
+        raise
     finally:
         if manage_watchdog and poller is not None:
             active_watchdog.stop_background_poller(poller)
@@ -685,7 +775,9 @@ def execute_volume_create(
 ) -> dict[str, Any]:
     """Consume authorization, then create+verify the models volume."""
     require_active_or_explain(authorization.run_id)
+    git_sha = _git_sha()  # Clean provenance before ledger consumption.
     app_holder: dict[str, Any] = {"app": None, "app_id": None}
+    live_ws: str | None = None
     spec = VOLUME_CREATE_SPEC
     watchdog = AggregateWatchdog(
         limit_seconds=aggregate_watchdog_seconds(spec),
@@ -697,6 +789,15 @@ def execute_volume_create(
     poller = watchdog.start_background_poller(interval_seconds=5.0)
     try:
         watchdog.mark_stage("watchdog_armed_pre_remote")
+        write_runtime_record(
+            "t005s0_volume_create_inflight.json",
+            {
+                "status": "inflight",
+                "operation": "volume_create",
+                "run_id": authorization.run_id,
+                "git_commit_sha": git_sha,
+            },
+        )
         spec, estimated, live_ws = consume_authorization(
             "volume_create",
             authorization,
@@ -704,7 +805,6 @@ def execute_volume_create(
             identity_fn=identity_fn,
         )
         watchdog.mark_stage("authorization_consumed", detail=str(estimated))
-        git_sha = _git_sha()
         watchdog.raise_if_failed()
         result = create_volumes_verified(modal_module)
         result.update(
@@ -716,10 +816,25 @@ def execute_volume_create(
                 "workspace_id": live_ws,
                 "watchdog_stages": list(watchdog.stages),
                 "aggregate_watchdog_seconds": aggregate_watchdog_seconds(spec),
+                "credential_overrides": credential_profile_overrides(),
             }
         )
         write_execution_record("t005s0_volume_create_result.json", result)
         return result
+    except BaseException as exc:
+        _persist_failure_evidence(
+            "t005s0_volume_create_failure.json",
+            _failure_payload(
+                operation="volume_create",
+                authorization=authorization,
+                git_sha=git_sha,
+                live_workspace=live_ws,
+                app_holder=app_holder,
+                watchdog=watchdog,
+                error=exc,
+            ),
+        )
+        raise
     finally:
         watchdog.stop_background_poller(poller)
         watchdog.raise_if_failed()
@@ -733,8 +848,9 @@ def execute_image_create(
 ) -> dict[str, Any]:
     """Consume authorization, then build/probe the standard PyTorch image."""
     require_active_or_explain(authorization.run_id)
+    git_sha = _git_sha()  # Clean provenance before ledger consumption.
     app_holder: dict[str, Any] = {"app": None, "app_id": None}
-    # Arm before consume + app.run.
+    live_ws: str | None = None
     watchdog = AggregateWatchdog(
         limit_seconds=aggregate_watchdog_seconds(IMAGE_CREATE_SPEC),
         stop_fn=lambda: _stop_fn(
@@ -745,6 +861,15 @@ def execute_image_create(
     poller = watchdog.start_background_poller(interval_seconds=5.0)
     try:
         watchdog.mark_stage("watchdog_armed_pre_remote")
+        write_runtime_record(
+            "t005s0_image_create_inflight.json",
+            {
+                "status": "inflight",
+                "operation": "image_create",
+                "run_id": authorization.run_id,
+                "git_commit_sha": git_sha,
+            },
+        )
         spec, estimated, live_ws = consume_authorization(
             "image_create",
             authorization,
@@ -752,7 +877,6 @@ def execute_image_create(
             identity_fn=identity_fn,
         )
         watchdog.mark_stage("authorization_consumed", detail=str(estimated))
-        git_sha = _git_sha()
         runtime = get_image_runtime()
         app = runtime["app"]
         app_holder["app"] = app
@@ -763,10 +887,20 @@ def execute_image_create(
             captured_id = getattr(app, "app_id", None)
             if captured_id:
                 app_holder["app_id"] = str(captured_id)
+                write_runtime_record(
+                    "t005s0_image_create_inflight.json",
+                    {
+                        "status": "inflight",
+                        "operation": "image_create",
+                        "run_id": authorization.run_id,
+                        "git_commit_sha": git_sha,
+                        "app_id": app_holder.get("app_id"),
+                        "workspace_id": live_ws,
+                    },
+                )
             watchdog.mark_stage(
                 "app_started", detail=str(app_holder.get("app_id"))
             )
-            # Materialize image (first-time build) then probe deps/config.
             built = image.build(app)
             image_id = getattr(built, "object_id", None) or getattr(
                 built, "image_id", None
@@ -790,9 +924,24 @@ def execute_image_create(
                 "approved_config_files": list(APPROVED_CONFIG_FILES),
                 "watchdog_stages": list(watchdog.stages),
                 "aggregate_watchdog_seconds": aggregate_watchdog_seconds(spec),
+                "credential_overrides": credential_profile_overrides(),
             }
             write_execution_record("t005s0_image_create_result.json", payload)
             return payload
+    except BaseException as exc:
+        _persist_failure_evidence(
+            "t005s0_image_create_failure.json",
+            _failure_payload(
+                operation="image_create",
+                authorization=authorization,
+                git_sha=git_sha,
+                live_workspace=live_ws,
+                app_holder=app_holder,
+                watchdog=watchdog,
+                error=exc,
+            ),
+        )
+        raise
     finally:
         watchdog.stop_background_poller(poller)
         watchdog.raise_if_failed()
@@ -806,7 +955,9 @@ def execute_checkpoint_download(
 ) -> dict[str, Any]:
     """Consume authorization, then run pinned checkpoint download+verify."""
     require_active_or_explain(authorization.run_id)
+    git_sha = _git_sha()  # Clean provenance before ledger consumption.
     app_holder: dict[str, Any] = {"app": None, "app_id": None}
+    live_ws: str | None = None
     watchdog = AggregateWatchdog(
         limit_seconds=aggregate_watchdog_seconds(DOWNLOAD_SPEC),
         stop_fn=lambda: _stop_fn(
@@ -817,6 +968,15 @@ def execute_checkpoint_download(
     poller = watchdog.start_background_poller(interval_seconds=5.0)
     try:
         watchdog.mark_stage("watchdog_armed_pre_remote")
+        write_runtime_record(
+            "t005s0_checkpoint_download_inflight.json",
+            {
+                "status": "inflight",
+                "operation": "checkpoint_download",
+                "run_id": authorization.run_id,
+                "git_commit_sha": git_sha,
+            },
+        )
         spec, estimated, live_ws = consume_authorization(
             "checkpoint_download",
             authorization,
@@ -824,7 +984,6 @@ def execute_checkpoint_download(
             identity_fn=identity_fn,
         )
         watchdog.mark_stage("authorization_consumed", detail=str(estimated))
-        git_sha = _git_sha()
         runtime = get_download_runtime()
         app_holder["app"] = runtime["app"]
         return _guarded_app_remote(
@@ -841,6 +1000,20 @@ def execute_checkpoint_download(
             app_holder=app_holder,
             manage_watchdog=False,
         )
+    except BaseException as exc:
+        _persist_failure_evidence(
+            "t005s0_checkpoint_download_failure.json",
+            _failure_payload(
+                operation="checkpoint_download",
+                authorization=authorization,
+                git_sha=git_sha,
+                live_workspace=live_ws,
+                app_holder=app_holder,
+                watchdog=watchdog,
+                error=exc,
+            ),
+        )
+        raise
     finally:
         watchdog.stop_background_poller(poller)
         watchdog.raise_if_failed()
@@ -852,10 +1025,12 @@ def execute_l40s_smoke(
     requested_spec: ResourceSpec | None = None,
     identity_fn: Any | None = None,
 ) -> dict[str, Any]:
-    """Consume authorization only after checkpoint acquisition; run L40S smoke."""
+    """Consume authorization only after verified checkpoint success record."""
     require_active_or_explain(authorization.run_id)
     assert_checkpoint_acquired()
+    git_sha = _git_sha()  # Clean provenance before ledger consumption.
     app_holder: dict[str, Any] = {"app": None, "app_id": None}
+    live_ws: str | None = None
     watchdog = AggregateWatchdog(
         limit_seconds=aggregate_watchdog_seconds(SMOKE_SPEC),
         stop_fn=lambda: _stop_fn(
@@ -866,6 +1041,15 @@ def execute_l40s_smoke(
     poller = watchdog.start_background_poller(interval_seconds=5.0)
     try:
         watchdog.mark_stage("watchdog_armed_pre_remote")
+        write_runtime_record(
+            "t005s0_l40s_smoke_inflight.json",
+            {
+                "status": "inflight",
+                "operation": "l40s_smoke",
+                "run_id": authorization.run_id,
+                "git_commit_sha": git_sha,
+            },
+        )
         spec, estimated, live_ws = consume_authorization(
             "l40s_smoke",
             authorization,
@@ -873,7 +1057,6 @@ def execute_l40s_smoke(
             identity_fn=identity_fn,
         )
         watchdog.mark_stage("authorization_consumed", detail=str(estimated))
-        git_sha = _git_sha()
         runtime = get_smoke_runtime()
         app_holder["app"] = runtime["app"]
         return _guarded_app_remote(
@@ -890,6 +1073,20 @@ def execute_l40s_smoke(
             app_holder=app_holder,
             manage_watchdog=False,
         )
+    except BaseException as exc:
+        _persist_failure_evidence(
+            "t005s0_l40s_smoke_failure.json",
+            _failure_payload(
+                operation="l40s_smoke",
+                authorization=authorization,
+                git_sha=git_sha,
+                live_workspace=live_ws,
+                app_holder=app_holder,
+                watchdog=watchdog,
+                error=exc,
+            ),
+        )
+        raise
     finally:
         watchdog.stop_background_poller(poller)
         watchdog.raise_if_failed()

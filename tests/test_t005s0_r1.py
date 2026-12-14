@@ -179,12 +179,19 @@ def test_smoke_requires_checkpoint_acquisition(
 ) -> None:
     auth_path = tmp_path / "auth.toml"
     ledger_path = tmp_path / "ledger.json"
+    runtime = tmp_path / "runtime"
+    runtime.mkdir()
     _write_s0_auths(auth_path, "l40s_smoke", "checkpoint_download")
     monkeypatch.setenv("ROUTERINTERP_APPROVALS", str(auth_path))
     monkeypatch.setenv("ROUTERINTERP_LEDGER", str(ledger_path))
-    Ledger(reserved={}, consumed={}).save(ledger_path)
+    monkeypatch.setenv("ROUTERINTERP_S0_RUNTIME_DIR", str(runtime))
+    # Consumed auth alone is not enough.
+    Ledger(
+        reserved={},
+        consumed={OPERATION_RUN_IDS["checkpoint_download"]: 1.18},
+    ).save(ledger_path)
 
-    with pytest.raises(PreflightError, match="checkpoint acquisition"):
+    with pytest.raises(PreflightError, match="checkpoint acquisition record"):
         assert_checkpoint_acquired()
 
 
@@ -225,10 +232,15 @@ def test_execute_volume_create_mocked_path(
     auth_path = tmp_path / "auth.toml"
     ledger_path = tmp_path / "ledger.json"
     records_dir = tmp_path / "records"
+    runtime = tmp_path / "runtime"
     records_dir.mkdir()
+    runtime.mkdir()
     _write_s0_auths(auth_path, "volume_create")
     monkeypatch.setenv("ROUTERINTERP_APPROVALS", str(auth_path))
     monkeypatch.setenv("ROUTERINTERP_LEDGER", str(ledger_path))
+    monkeypatch.setenv("ROUTERINTERP_S0_RUNTIME_DIR", str(runtime))
+    final_dir = tmp_path / "execution_records" / "migration"
+    monkeypatch.setenv("ROUTERINTERP_S0_FINAL_RECORDS_DIR", str(final_dir))
     Ledger(reserved={}, consumed={}).save(ledger_path)
 
     monkeypatch.setattr(pipeline, "_git_sha", lambda: "a" * 40)
@@ -237,6 +249,11 @@ def test_execute_volume_create_mocked_path(
         "write_execution_record",
         lambda name, payload: (records_dir / name).write_text("ok")
         or (records_dir / name),
+    )
+    monkeypatch.setattr(
+        pipeline,
+        "write_runtime_record",
+        lambda name, payload: runtime / name,
     )
     monkeypatch.setattr(
         pipeline,
@@ -267,9 +284,14 @@ def test_execute_image_create_mocked_path(
 
     auth_path = tmp_path / "auth.toml"
     ledger_path = tmp_path / "ledger.json"
+    runtime = tmp_path / "runtime"
+    runtime.mkdir()
     _write_s0_auths(auth_path, "image_create")
     monkeypatch.setenv("ROUTERINTERP_APPROVALS", str(auth_path))
     monkeypatch.setenv("ROUTERINTERP_LEDGER", str(ledger_path))
+    monkeypatch.setenv("ROUTERINTERP_S0_RUNTIME_DIR", str(runtime))
+    final_dir = tmp_path / "execution_records" / "migration"
+    monkeypatch.setenv("ROUTERINTERP_S0_FINAL_RECORDS_DIR", str(final_dir))
     Ledger(reserved={}, consumed={}).save(ledger_path)
 
     events: list[str] = []
@@ -323,6 +345,11 @@ def test_execute_image_create_mocked_path(
     )
     monkeypatch.setattr(
         pipeline,
+        "write_runtime_record",
+        lambda name, payload: runtime / name,
+    )
+    monkeypatch.setattr(
+        pipeline,
         "get_image_runtime",
         lambda: {
             "app": _App(),
@@ -349,16 +376,33 @@ def test_execute_smoke_mocked_success_and_failure_propagation(
 ) -> None:
     import modal_jobs.pytorch_runtime as pipeline
 
+    from routerinterp.execution.s0_records import write_checkpoint_success_record
+
     auth_path = tmp_path / "auth.toml"
     ledger_path = tmp_path / "ledger.json"
+    runtime = tmp_path / "runtime"
+    runtime.mkdir()
     _write_s0_auths(auth_path, "l40s_smoke", "checkpoint_download")
     monkeypatch.setenv("ROUTERINTERP_APPROVALS", str(auth_path))
     monkeypatch.setenv("ROUTERINTERP_LEDGER", str(ledger_path))
+    monkeypatch.setenv("ROUTERINTERP_S0_RUNTIME_DIR", str(runtime))
+    final_dir = tmp_path / "execution_records" / "migration"
+    monkeypatch.setenv("ROUTERINTERP_S0_FINAL_RECORDS_DIR", str(final_dir))
     download_id = OPERATION_RUN_IDS["checkpoint_download"]
     Ledger(
         reserved={},
         consumed={download_id: 1.18},
     ).save(ledger_path)
+    # Verified success record required (not merely ledger consume).
+    (tmp_path / "execution_records" / "migration").mkdir(parents=True)
+    write_checkpoint_success_record(
+        {
+            "status": "verified",
+            "manifest_verified": True,
+            "manifest_sha256": "abc123",
+            "run_id": download_id,
+        }
+    )
 
     class _App:
         app_id = "ap-s0smoke00000001"
@@ -394,6 +438,16 @@ def test_execute_smoke_mocked_success_and_failure_propagation(
     )
     monkeypatch.setattr(
         pipeline,
+        "write_runtime_record",
+        lambda name, payload: runtime / name,
+    )
+    monkeypatch.setattr(
+        pipeline,
+        "_persist_failure_evidence",
+        lambda name, payload: runtime / name,
+    )
+    monkeypatch.setattr(
+        pipeline,
         "get_smoke_runtime",
         lambda: {
             "app": _App(),
@@ -416,6 +470,14 @@ def test_execute_smoke_mocked_success_and_failure_propagation(
         reserved={},
         consumed={download_id: 1.18},
     ).save(ledger_path)
+    write_checkpoint_success_record(
+        {
+            "status": "verified",
+            "manifest_verified": True,
+            "manifest_sha256": "abc123",
+            "run_id": download_id,
+        }
+    )
     monkeypatch.setattr(
         pipeline,
         "get_smoke_runtime",

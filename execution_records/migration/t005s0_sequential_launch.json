@@ -1,0 +1,29 @@
+{
+  "activated": false,
+  "apps": {
+    "checkpoint_download": "routerinterp-pytorch-download",
+    "image_create": "routerinterp-pytorch-image",
+    "l40s_smoke": "routerinterp-pytorch-l40s-smoke",
+    "volume_create": "(Volume.objects.create; no long-lived app)"
+  },
+  "authorizations_status": "proposed",
+  "commands": [
+    "python -m routerinterp.execution.t005s0_ops image-create",
+    "python -m routerinterp.execution.t005s0_ops volume-create",
+    "python -m routerinterp.execution.t005s0_ops checkpoint-download",
+    "python -m routerinterp.execution.t005s0_ops l40s-smoke"
+  ],
+  "independently_monitored": true,
+  "monitoring": {
+    "exact_app_id_cancellation": true,
+    "intermediate_records": "ROUTERINTERP_S0_RUNTIME_DIR /tmp staging",
+    "per_operation_watchdog": true,
+    "promote_on_conclusion": "execution_records/migration/"
+  },
+  "order": [
+    "image_create",
+    "volume_create",
+    "checkpoint_download",
+    "l40s_smoke"
+  ]
+}

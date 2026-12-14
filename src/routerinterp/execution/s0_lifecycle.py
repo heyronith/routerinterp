@@ -7,6 +7,7 @@ Authorization is validated and the run reservation consumed **before** entering
 
 from __future__ import annotations
 
+import os
 import subprocess
 from collections.abc import Callable
 from typing import Any, Literal
@@ -28,6 +29,7 @@ from routerinterp.execution.budget import (
     estimate_cost,
     validate_preflight,
 )
+from routerinterp.execution.s0_records import assert_verified_checkpoint_record
 from routerinterp.models.s0_estimate import (
     CAMPAIGN_CAP_USD,
     checkpoint_download_spec,
@@ -102,17 +104,45 @@ def constructed_spec_or_reject(
 
 
 def aggregate_watchdog_seconds(spec: ResourceSpec) -> float:
-    """Cover startup + authorized runtime + scaledown with a small buffer."""
-    return float(
-        spec.max_runtime_seconds
-        + spec.startup_timeout_seconds
-        + spec.scaledown_window_seconds
-        + 60.0
-    )
+    """Watchdog wall-clock equals estimate_cost billable seconds (reconciled).
+
+    No unpaid +60s buffer: the aggregate limit must not exceed the maximum
+    cost estimate that authorizations are checked against.
+    """
+    return float(estimate_cost(spec).billable_seconds)
+
+
+def credential_profile_overrides() -> dict[str, Any]:
+    """Inspect credential/profile overrides without logging secret values."""
+    profile_env = os.environ.get("MODAL_PROFILE")
+    token_id = os.environ.get("MODAL_TOKEN_ID")
+    token_secret = os.environ.get("MODAL_TOKEN_SECRET")
+    return {
+        "MODAL_PROFILE": profile_env,
+        "MODAL_TOKEN_ID_present": bool(token_id and str(token_id).strip()),
+        "MODAL_TOKEN_SECRET_present": bool(
+            token_secret and str(token_secret).strip()
+        ),
+        # Never include token values.
+    }
 
 
 def read_live_workspace_identity() -> str:
-    """Return the live Modal profile name (billable contact of profile only)."""
+    """Return the authenticated Modal profile name (profile CLI only)."""
+    overrides = credential_profile_overrides()
+    profile_env = overrides.get("MODAL_PROFILE")
+    if isinstance(profile_env, str) and profile_env.strip():
+        if profile_env.strip() != REQUIRED_WORKSPACE_ID:
+            raise PreflightError(
+                f"MODAL_PROFILE override {profile_env.strip()!r} does not match "
+                f"required workspace {REQUIRED_WORKSPACE_ID!r}"
+            )
+    if not overrides["MODAL_TOKEN_ID_present"] and not overrides[
+        "MODAL_TOKEN_SECRET_present"
+    ]:
+        # Tokens may live in ~/.modal config; CLI still authenticates. Record
+        # absence of env overrides without failing solely on that.
+        pass
     try:
         out = subprocess.check_output(
             ["modal", "profile", "current"],
@@ -134,6 +164,15 @@ def assert_live_workspace(
     expected: str = REQUIRED_WORKSPACE_ID,
     identity_fn: Callable[[], str] | None = None,
 ) -> str:
+    """Verify live identity, including MODAL_PROFILE / token env overrides."""
+    overrides = credential_profile_overrides()
+    profile_env = overrides.get("MODAL_PROFILE")
+    if isinstance(profile_env, str) and profile_env.strip():
+        if profile_env.strip() != expected:
+            raise PreflightError(
+                f"MODAL_PROFILE override {profile_env.strip()!r} does not match "
+                f"required workspace {expected!r}"
+            )
     reader = identity_fn or read_live_workspace_identity
     identity = reader()
     if identity != expected:
@@ -224,15 +263,17 @@ def assert_within_campaign_total(
 def assert_checkpoint_acquired(
     *,
     ledger: Ledger | None = None,
-) -> None:
-    """Refuse smoke unless checkpoint-download authorization was consumed."""
+) -> dict[str, Any]:
+    """Refuse smoke unless a verified checkpoint success record exists.
+
+    Consumed authorization alone is insufficient — the durable success
+    record must show manifest verification.
+    """
     active = ledger if ledger is not None else Ledger.load()
     run_id = OPERATION_RUN_IDS["checkpoint_download"]
-    if run_id not in active.consumed:
-        raise PreflightError(
-            "successful checkpoint acquisition required before L40S smoke "
-            f"(missing consumed run_id={run_id})"
-        )
+    # Ledger consume is still expected after a real download, but is not enough.
+    _ = active.consumed.get(run_id)
+    return assert_verified_checkpoint_record()
 
 
 def consume_authorization(

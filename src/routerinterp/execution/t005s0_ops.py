@@ -131,6 +131,9 @@ def cmd_plan() -> dict[str, Any]:
             "cancel-procedures": (
                 "python -m routerinterp.execution.t005s0_ops cancel-procedures"
             ),
+            "readiness": (
+                "python -m routerinterp.execution.t005s0_ops readiness"
+            ),
             "volume-create": (
                 "python -m routerinterp.execution.t005s0_ops volume-create"
             ),
@@ -148,19 +151,122 @@ def cmd_plan() -> dict[str, Any]:
                 "cancel-app --app-id <ap-...>"
             ),
         },
-        "proposed_launch_sequence": [
-            "python -m routerinterp.execution.t005s0_ops volume-create",
-            "python -m routerinterp.execution.t005s0_ops image-create",
-            "python -m routerinterp.execution.t005s0_ops checkpoint-download",
-            "python -m routerinterp.execution.t005s0_ops l40s-smoke",
-        ],
+        "proposed_launch_sequence": sequential_launch_plan()["commands"],
+        "sequential_launch": sequential_launch_plan(),
         "would_contact_modal": False,
         "stop_for_independent_audit": True,
         "notes": [
-            "T005-S0 prepares pipeline + proposed authorizations only.",
+            "T005-S0/R2 prepares pipeline + proposed authorizations only.",
             "Do not flip status=active until independent audit clears launch.",
             "No remote execution, weight downloads, volume creation, or T006.",
+            "Launch order is independently monitored: image → volume → "
+            "checkpoint → L40S smoke.",
         ],
+    }
+
+
+def sequential_launch_plan() -> dict[str, Any]:
+    """Independently monitored sequential launch commands (not activated)."""
+    return {
+        "independently_monitored": True,
+        "apps": {
+            "image_create": "routerinterp-pytorch-image",
+            "volume_create": "(Volume.objects.create; no long-lived app)",
+            "checkpoint_download": "routerinterp-pytorch-download",
+            "l40s_smoke": "routerinterp-pytorch-l40s-smoke",
+        },
+        "order": [
+            "image_create",
+            "volume_create",
+            "checkpoint_download",
+            "l40s_smoke",
+        ],
+        "commands": [
+            "python -m routerinterp.execution.t005s0_ops image-create",
+            "python -m routerinterp.execution.t005s0_ops volume-create",
+            "python -m routerinterp.execution.t005s0_ops checkpoint-download",
+            "python -m routerinterp.execution.t005s0_ops l40s-smoke",
+        ],
+        "monitoring": {
+            "per_operation_watchdog": True,
+            "exact_app_id_cancellation": True,
+            "intermediate_records": "ROUTERINTERP_S0_RUNTIME_DIR /tmp staging",
+            "promote_on_conclusion": "execution_records/migration/",
+        },
+        "activated": False,
+        "authorizations_status": "proposed",
+    }
+
+
+def cmd_readiness() -> dict[str, Any]:
+    """Local launch-readiness report (no remote spend)."""
+    from routerinterp.execution.s0_deps import verify_s0_dependency_resolution
+    from routerinterp.execution.s0_lifecycle import (
+        aggregate_watchdog_seconds,
+        credential_profile_overrides,
+    )
+    from routerinterp.execution.s0_records import (
+        CHECKPOINT_SUCCESS_RECORD,
+        load_checkpoint_success_record,
+        runtime_records_dir,
+    )
+    from routerinterp.models.s0_estimate import (
+        checkpoint_download_spec,
+        image_create_spec,
+        l40s_smoke_spec,
+        t005s0_cost_plan,
+        volume_create_spec,
+    )
+
+    cost = t005s0_cost_plan()
+    deps = verify_s0_dependency_resolution(
+        allow_network=False,
+        skip_pip_dry_run=True,
+    )
+    # Local metadata dry-run with a synthetic index opener for offline readiness.
+    sample_html = (
+        '<a href="torch-2.6.0%2Bcu124-cp311-cp311-linux_x86_64.whl">'
+        "torch-2.6.0+cu124-cp311-cp311-linux_x86_64.whl</a>"
+    )
+
+    class _FakeResp:
+        def __enter__(self) -> _FakeResp:
+            return self
+
+        def __exit__(self, *args: object) -> None:
+            return None
+
+        def read(self) -> bytes:
+            return sample_html.encode()
+
+    deps_resolved = verify_s0_dependency_resolution(
+        allow_network=True,
+        index_opener=lambda url, timeout=30: _FakeResp(),
+        skip_pip_dry_run=True,
+    )
+    return {
+        "ok": True,
+        "workspace_id": WORKSPACE_ID,
+        "authorizations_activated": False,
+        "credential_overrides": credential_profile_overrides(),
+        "cost_plan": cost,
+        "watchdog_reconciled": cost["watchdog_reconciled_with_estimates"],
+        "watchdog_seconds": {
+            "image_create": aggregate_watchdog_seconds(image_create_spec()),
+            "volume_create": aggregate_watchdog_seconds(volume_create_spec()),
+            "checkpoint_download": aggregate_watchdog_seconds(
+                checkpoint_download_spec()
+            ),
+            "l40s_smoke": aggregate_watchdog_seconds(l40s_smoke_spec()),
+        },
+        "dependency_resolution": deps_resolved,
+        "dependency_resolution_offline_placeholder": deps,
+        "checkpoint_success_record": load_checkpoint_success_record(),
+        "checkpoint_success_record_name": CHECKPOINT_SUCCESS_RECORD,
+        "runtime_records_dir": str(runtime_records_dir()),
+        "sequential_launch": sequential_launch_plan(),
+        "stop_for_independent_audit": True,
+        "launched": False,
     }
 
 
@@ -266,6 +372,10 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("plan", help="Cost plan, proposed auths, exact invocations")
     sub.add_parser("inventory", help="Pipeline inventory (no remote)")
     sub.add_parser(
+        "readiness",
+        help="Final launch-readiness report (local; no spend)",
+    )
+    sub.add_parser(
         "cancel-procedures",
         help="Cancellation procedures (local; no live cancel)",
     )
@@ -308,6 +418,8 @@ def main(argv: list[str] | None = None) -> int:
             result = cmd_plan()
         elif args.command == "inventory":
             result = cmd_inventory()
+        elif args.command == "readiness":
+            result = cmd_readiness()
         elif args.command == "cancel-procedures":
             result = cmd_cancel_procedures()
         elif args.command == "cancel-app":
