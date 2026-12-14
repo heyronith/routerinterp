@@ -1,23 +1,42 @@
-"""Pretrained fidelity preparation (T005-S2-A).
+"""Pretrained fidelity evaluation pipeline (T005-S2-B).
 
-Preparation only: protocols, thresholds, plans, and independent reference
-paths. Does not download datasets, contact sealed tests, or spend GPU budget.
+Executable HellaSwag / ARC-Easy frozen-expert scoring, locked targets,
+independent reference path, throughput measurement, and calibration plans.
+Does not download datasets or spend GPU budget without separate authorization.
 """
 
 from __future__ import annotations
 
-from routerinterp.fidelity.frozen_expert import frozen_expert_arc_easy_protocol
-from routerinterp.fidelity.hellaswag import hellaswag_native_protocol
-from routerinterp.fidelity.l40s_plan import staged_l40s_fidelity_plan
+from routerinterp.fidelity.frozen_expert import (
+    evaluate_arc_easy_frozen_delta,
+    frozen_expert_arc_easy_protocol,
+)
+from routerinterp.fidelity.hellaswag import (
+    evaluate_hellaswag,
+    hellaswag_native_protocol,
+)
+from routerinterp.fidelity.l40s_plan import (
+    calibration_only_l40s_plan,
+    staged_l40s_fidelity_plan,
+)
+from routerinterp.fidelity.targets import locked_behavioral_targets
 from routerinterp.fidelity.thresholds import fidelity_acceptance_thresholds
-from routerinterp.fidelity.throughput import throughput_benchmark_protocol
+from routerinterp.fidelity.throughput import (
+    measure_throughput_matrix,
+    throughput_benchmark_protocol,
+)
 from routerinterp.fidelity.xllm_reference import independent_xllm_reference_path
 
 __all__ = [
+    "calibration_only_l40s_plan",
+    "evaluate_arc_easy_frozen_delta",
+    "evaluate_hellaswag",
     "fidelity_acceptance_thresholds",
     "frozen_expert_arc_easy_protocol",
     "hellaswag_native_protocol",
     "independent_xllm_reference_path",
+    "locked_behavioral_targets",
+    "measure_throughput_matrix",
     "staged_l40s_fidelity_plan",
     "throughput_benchmark_protocol",
 ]

@@ -4,6 +4,12 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T005-S2-B — Executable fidelity validation (2026-12-14)
+
+- Implemented HellaSwag / ARC-Easy frozen-expert evaluation pipelines; locked published targets (55.10% / −9.6 pp).
+- Independent reference site capture; synchronized full/H1/H2 throughput; cost correction without timing caps; ≤$2 calibration-only plan (not authorized).
+- Monitor heartbeats, deadlines, cancellation verification. Evidence: `execution_records/t005s2b/`. Report: `tasks/T005-S2-B.md`.
+
 ### T005-S2-A — Pretrained fidelity preparation (2026-12-14)
 
 - Restored CI (Ruff excludes `execution_records/`); preserved T005-S1 artifact hashes.

@@ -76,7 +76,7 @@ def test_throughput_matrix_includes_full_and_cached() -> None:
     assert proto["sequence_lengths"] == list(SEQUENCE_LENGTHS) == [32, 128, 256]
     for cell in proto["matrix"]:
         modes = {m["mode"] for m in cell["modes"]}
-        assert modes == {"full_forward", "cached_continuation"}
+        assert modes == {"full_forward", "h1_continuation", "h2_continuation"}
     assert proto["executed"] is False
 
 
@@ -87,6 +87,7 @@ def test_thresholds_locked_before_execution() -> None:
     assert thr["numerical"]["F7_schedule_length"]["pass_if_eq"] == 112
     b1 = thr["behavioral"]["B1_hellaswag_val_0shot_acc"]
     assert b1["absolute_tolerance_pp"] == 1.0
+    assert b1["published_target_pp"] == 55.10
     assert thr["behavioral"]["B2_arc_easy_frozen_expert"]["benchmark"] == "arc_easy"
 
 
@@ -99,8 +100,10 @@ def test_staged_l40s_plan_conservative() -> None:
     assert plan["within_phase2_ceiling"] is True
     names = [s["name"] for s in plan["stages"]]
     assert "throughput_calibration" in names
-    assert any(n.startswith("hellaswag_") for n in names)
-    assert any(n.startswith("arc_easy_") for n in names)
+    deferred_src = plan.get("deferred_stages") or plan.get("optional_stages") or []
+    deferred = [s["name"] for s in deferred_src]
+    assert any(n.startswith("hellaswag_") for n in deferred)
+    assert any(n.startswith("arc_easy_") for n in deferred)
 
 
 def test_preparation_report_ok(tmp_path: Path) -> None:

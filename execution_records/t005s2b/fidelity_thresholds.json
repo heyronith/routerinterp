@@ -1,0 +1,109 @@
+{
+  "behavioral": {
+    "B1_hellaswag_val_0shot_acc": {
+      "absolute_tolerance_pp": 1.0,
+      "max_text_len": 256,
+      "metric": "accuracy",
+      "n_full": 10042,
+      "pass_rule": "abs(measured_acc_pp - 55.1) <= 1.0",
+      "published_target_pp": 55.1,
+      "published_target_status": "locked_from_primary_source",
+      "source": "arXiv 2610.23036 Table 5 \u2014 Huginn MoE HSwag = 55.10 (Part I native protocol: val, 0-shot, metric=acc, max_text_len=256, N=10042)",
+      "split": "validation"
+    },
+    "B2_arc_easy_frozen_expert": {
+      "absolute_tolerance_pp": 1.5,
+      "benchmark": "arc_easy",
+      "metric": "accuracy_delta_vs_baseline",
+      "pass_rule": "abs(measured_delta_pp - (-9.6)) <= 1.5",
+      "published_delta_pp": -9.6,
+      "published_delta_status": "locked_from_primary_source",
+      "sign_must_match_published": true,
+      "source": "arXiv 2610.23036 Appendix C \u2014 freezing route identities lowers ARC-Easy by 9.6 percentage points (original minus frozen-route)"
+    }
+  },
+  "custom_cuda_forbidden": true,
+  "gpu_substitutions_forbidden": true,
+  "independent_reference_required": true,
+  "locked_before_execution": true,
+  "locked_targets": {
+    "B1_hellaswag_val_0shot_acc": {
+      "absolute_tolerance_pp": 1.0,
+      "metric": "acc",
+      "pass_rule": "abs(measured_acc_pp - 55.1) <= 1.0",
+      "published_target_pp": 55.1,
+      "source": "arXiv 2610.23036 Table 5 \u2014 Huginn MoE HSwag = 55.10 (Part I native protocol: val, 0-shot, metric=acc, max_text_len=256, N=10042)",
+      "unit": "percentage_points",
+      "value_status": "locked_from_primary_source"
+    },
+    "B2_arc_easy_frozen_expert": {
+      "absolute_tolerance_pp": 1.5,
+      "metric": "accuracy_delta_vs_baseline_pp",
+      "note": "Delta is frozen_acc_pp - baseline_acc_pp (negative = accuracy drop under frozen identities)",
+      "pass_rule": "abs(measured_delta_pp - (-9.6)) <= 1.5 and sign(measured_delta_pp) == sign(published)",
+      "published_delta_pp": -9.6,
+      "sign_must_match_published": true,
+      "source": "arXiv 2610.23036 Appendix C \u2014 freezing route identities lowers ARC-Easy by 9.6 percentage points (original minus frozen-route)",
+      "unit": "percentage_points",
+      "value_status": "locked_from_primary_source"
+    },
+    "locked": true,
+    "paper": {
+      "arxiv_id": "2610.23036",
+      "title": "Towards Looped Models Done Right",
+      "xllm_commit_pin": "755c7b3a91081fe0f83500eabd53bd2490b8b745"
+    },
+    "task_id": "T005-S2-B-TARGETS"
+  },
+  "numerical": {
+    "BF16_rmsnorm_max_abs": {
+      "dtype": "bfloat16",
+      "metric": "max_abs_err",
+      "note": "Provisional BF16 bound pending flip-floor lock",
+      "pass_if_le": 0.02
+    },
+    "F1_rmsnorm_fp32_max_abs": {
+      "dtype": "float32",
+      "metric": "max_abs_err",
+      "pass_if_le": 1e-05
+    },
+    "F2_rope_fp32_bit_exact_before_cast": {
+      "dtype": "float32",
+      "metric": "bit_exact",
+      "pass_if": true
+    },
+    "F3_router_indices_exact": {
+      "metric": "indices_equal",
+      "pass_if": true
+    },
+    "F3_router_scores_fp32_max_abs": {
+      "dtype": "float32",
+      "metric": "max_abs_err",
+      "pass_if_le": 1e-06
+    },
+    "F4_swiglu_synthetic_max_abs": {
+      "metric": "max_abs_err",
+      "pass_if_le": 1e-05
+    },
+    "F5_diagonal_injection_max_abs": {
+      "metric": "max_abs_err",
+      "pass_if_le": 1e-05
+    },
+    "F6_hashed_state_b1_max_abs": {
+      "metric": "max_abs_err",
+      "pass_if_le": 1e-05
+    },
+    "F7_schedule_length": {
+      "metric": "logical_layer_executions",
+      "pass_if_eq": 112
+    },
+    "F8_self_consistency_short_prompt": {
+      "independent_validation": false,
+      "metric": "repeated_run_identity",
+      "note": "Required engineering check; does NOT count as independent xLLM/reference validation",
+      "pass_if": true
+    }
+  },
+  "self_consistency_is_independent": false,
+  "task_id": "T005-S2-B-THRESH"
+}

@@ -1,16 +1,25 @@
 """Quantitative numerical and behavioral fidelity acceptance thresholds.
 
-Locked **before** paid fidelity execution (T005-S2-A). Self-consistency is
-recorded but is not independent numerical validation.
+Behavioral targets locked from arXiv 2610.23036 (T005-S2-B).
+Self-consistency is recorded but is not independent numerical validation.
 """
 
 from __future__ import annotations
 
 from typing import Any
 
+from routerinterp.fidelity.targets import (
+    ARC_EASY_FROZEN_DELTA_PP,
+    ARC_EASY_FROZEN_SOURCE,
+    HELLASWAG_PUBLISHED_ACC_PP,
+    HELLASWAG_SOURCE,
+    locked_behavioral_targets,
+)
+
 
 def fidelity_acceptance_thresholds() -> dict[str, Any]:
-    """Return pre-execution acceptance thresholds for numerical + behavioral gates."""
+    """Return acceptance thresholds for numerical + behavioral gates."""
+    targets = locked_behavioral_targets()
     numerical = {
         "F1_rmsnorm_fp32_max_abs": {
             "metric": "max_abs_err",
@@ -69,32 +78,33 @@ def fidelity_acceptance_thresholds() -> dict[str, Any]:
             "split": "validation",
             "n_full": 10042,
             "max_text_len": 256,
+            "published_target_pp": HELLASWAG_PUBLISHED_ACC_PP,
             "absolute_tolerance_pp": 1.0,
-            "published_target_status": (
-                "must_lock_from_pinned_citation_before_execution"
-            ),
+            "published_target_status": "locked_from_primary_source",
+            "source": HELLASWAG_SOURCE,
             "pass_rule": (
-                "abs(measured_acc_pp - locked_target_pp) <= 1.0"
+                f"abs(measured_acc_pp - {HELLASWAG_PUBLISHED_ACC_PP}) <= 1.0"
             ),
         },
         "B2_arc_easy_frozen_expert": {
             "metric": "accuracy_delta_vs_baseline",
             "benchmark": "arc_easy",
+            "published_delta_pp": ARC_EASY_FROZEN_DELTA_PP,
             "absolute_tolerance_pp": 1.5,
-            "published_delta_status": (
-                "must_lock_from_appendix_c_before_execution"
-            ),
+            "published_delta_status": "locked_from_primary_source",
+            "source": ARC_EASY_FROZEN_SOURCE,
             "pass_rule": (
-                "abs(measured_delta_pp - locked_delta_pp) <= 1.5"
+                f"abs(measured_delta_pp - ({ARC_EASY_FROZEN_DELTA_PP})) <= 1.5"
             ),
             "sign_must_match_published": True,
         },
     }
     return {
-        "task_id": "T005-S2-A-THRESH",
+        "task_id": "T005-S2-B-THRESH",
         "locked_before_execution": True,
         "numerical": numerical,
         "behavioral": behavioral,
+        "locked_targets": targets,
         "independent_reference_required": True,
         "self_consistency_is_independent": False,
         "gpu_substitutions_forbidden": True,

@@ -1,0 +1,29 @@
+{
+  "B1_hellaswag_val_0shot_acc": {
+    "absolute_tolerance_pp": 1.0,
+    "metric": "acc",
+    "pass_rule": "abs(measured_acc_pp - 55.1) <= 1.0",
+    "published_target_pp": 55.1,
+    "source": "arXiv 2610.23036 Table 5 \u2014 Huginn MoE HSwag = 55.10 (Part I native protocol: val, 0-shot, metric=acc, max_text_len=256, N=10042)",
+    "unit": "percentage_points",
+    "value_status": "locked_from_primary_source"
+  },
+  "B2_arc_easy_frozen_expert": {
+    "absolute_tolerance_pp": 1.5,
+    "metric": "accuracy_delta_vs_baseline_pp",
+    "note": "Delta is frozen_acc_pp - baseline_acc_pp (negative = accuracy drop under frozen identities)",
+    "pass_rule": "abs(measured_delta_pp - (-9.6)) <= 1.5 and sign(measured_delta_pp) == sign(published)",
+    "published_delta_pp": -9.6,
+    "sign_must_match_published": true,
+    "source": "arXiv 2610.23036 Appendix C \u2014 freezing route identities lowers ARC-Easy by 9.6 percentage points (original minus frozen-route)",
+    "unit": "percentage_points",
+    "value_status": "locked_from_primary_source"
+  },
+  "locked": true,
+  "paper": {
+    "arxiv_id": "2610.23036",
+    "title": "Towards Looped Models Done Right",
+    "xllm_commit_pin": "755c7b3a91081fe0f83500eabd53bd2490b8b745"
+  },
+  "task_id": "T005-S2-B-TARGETS"
+}

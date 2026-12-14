@@ -1,0 +1,51 @@
+{
+  "batch_size": 1,
+  "benchmark": "HellaSwag",
+  "chat_template": null,
+  "dataset_downloaded": false,
+  "dataset_revision": "6774d74db0a963013d28bd9323c32de8dd506038",
+  "dtype": "bfloat16",
+  "executable_api": {
+    "preprocess": "routerinterp.fidelity.hellaswag.hellaswag_preprocess",
+    "score": "routerinterp.fidelity.hellaswag.evaluate_hellaswag",
+    "tokenize": "routerinterp.fidelity.hellaswag.render_hellaswag_example"
+  },
+  "executed": false,
+  "gpu": "L40S",
+  "max_text_len": 256,
+  "metric": "acc",
+  "model_pins": {
+    "hub_id": "IFM/LoopedLM-P1-moe-huginn-500b",
+    "hub_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+    "manifest_sha256": "9737e9164c83537845fc809a1f5217655f7587e3e0c29b632c77ff02dc33b421"
+  },
+  "n_choices": 4,
+  "n_full": 10042,
+  "prohibitions": [
+    "Do not use a different tokenizer or chat template",
+    "Do not silently truncate below max_text_len protocol",
+    "Do not treat published score alone as numerical fidelity",
+    "Do not download the dataset under $0 authorization"
+  ],
+  "published_target": {
+    "absolute_tolerance_pp": 1.0,
+    "source": "arXiv 2610.23036 Table 5 \u2014 Huginn MoE HSwag = 55.10 (Part I native protocol: val, 0-shot, metric=acc, max_text_len=256, N=10042)",
+    "value": 55.1,
+    "value_status": "locked_from_primary_source"
+  },
+  "scoring": "part1_native_continuation_likelihood",
+  "shots": 0,
+  "split": "validation",
+  "stages": [
+    100,
+    1000,
+    10042
+  ],
+  "task_id": "T005-S2-B-B1",
+  "tokenizer": "checkpoint_native",
+  "xllm_pin": {
+    "code_commit": "755c7b3a91081fe0f83500eabd53bd2490b8b745",
+    "eval_protocol": "paper_part1/eval_protocol.py",
+    "task_module": "paper_part1/tasks/hellaswag.py"
+  }
+}

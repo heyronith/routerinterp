@@ -1,0 +1,60 @@
+{
+  "cells": [
+    {
+      "device": "cpu",
+      "mode": "full_forward",
+      "peak_gpu_memory_bytes": null,
+      "repeats": 1,
+      "sequence_length": 32,
+      "tokens_per_s": 16967.8725839363,
+      "wall_seconds_mean": 0.0018859170377254486,
+      "wall_seconds_samples": [
+        0.0018859170377254486
+      ],
+      "wall_seconds_std": 0.0,
+      "warmup": 0
+    },
+    {
+      "continuation_cost_factor_vs_full": 0.5370066699160686,
+      "device": "cpu",
+      "mode": "h1_continuation",
+      "peak_gpu_memory_bytes": null,
+      "repeats": 1,
+      "sequence_length": 32,
+      "tokens_per_s": 31597.1356307144,
+      "wall_seconds_mean": 0.00101275002816692,
+      "wall_seconds_samples": [
+        0.00101275002816692
+      ],
+      "wall_seconds_std": 0.0,
+      "warmup": 0
+    },
+    {
+      "continuation_cost_factor_vs_full": 1.015112003132858,
+      "device": "cpu",
+      "mode": "h2_continuation",
+      "peak_gpu_memory_bytes": null,
+      "repeats": 1,
+      "sequence_length": 32,
+      "tokens_per_s": 16715.271350914703,
+      "wall_seconds_mean": 0.001914417021907866,
+      "wall_seconds_samples": [
+        0.001914417021907866
+      ],
+      "wall_seconds_std": 0.0,
+      "warmup": 0
+    }
+  ],
+  "device": "cpu",
+  "executed": true,
+  "modes": [
+    "full_forward",
+    "h1_continuation",
+    "h2_continuation"
+  ],
+  "sequence_lengths": [
+    32
+  ],
+  "synchronized": true,
+  "task_id": "T005-S2-B-THR-MEASURE"
+}

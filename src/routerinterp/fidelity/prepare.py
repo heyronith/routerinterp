@@ -38,9 +38,7 @@ def verify_t005s1_artifact_hashes() -> dict[str, Any]:
             continue
         actual = _sha256_file(path)
         if actual != digest:
-            mismatches.append(
-                {"name": name, "recorded": digest, "actual": actual}
-            )
+            mismatches.append({"name": name, "recorded": digest, "actual": actual})
     return {
         "ok": not mismatches and not missing,
         "n_recorded": len(recorded),

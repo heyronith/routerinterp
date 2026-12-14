@@ -1,0 +1,158 @@
+{
+  "claim": "Formula-level agreement plus fixture site capture is necessary but not sufficient for pretrained fidelity; IFM golden dumps remain inaccessible; self-consistency is excluded as independent evidence.",
+  "differential_module": "routerinterp.runtime.differential",
+  "fidelity_limitations": [
+    "Synthetic and formula-level checks do not establish pretrained fidelity.",
+    "Stock xLLM GroupRMSNorm / mgmm require xllm_extension CUDA ops.",
+    "Eager causal softmax is not proven bit-equal to FA3 without an EQ study.",
+    "BF16 CPU coverage is best-effort; some ops promote to FP32 internally."
+  ],
+  "forbidden_as_independent_validation": [
+    "run_twice_same_runtime",
+    "hooked_equals_unhooked_alone",
+    "published_benchmark_score_alone"
+  ],
+  "inaccessible_upstream_components": [
+    {
+      "component": "IFM Hub golden logit / activation dumps",
+      "evidence": "Pinned Hub artifact ships weights+tokenizer+config+manifest; no published golden tensor dumps located (docs/MINIMAL_PYTORCH_RUNTIME.md \u00a74.1)",
+      "status": "inaccessible"
+    },
+    {
+      "component": "xLLM Part I eval tensor sidecars",
+      "evidence": "eval_native.py / HellaSwag task reproduce metrics, not activation dumps",
+      "status": "inaccessible"
+    },
+    {
+      "component": "Paper Appendix C probe tensor files",
+      "evidence": "Appendix C describes protocol only; no tensor files shipped",
+      "status": "inaccessible"
+    },
+    {
+      "component": "Stock xLLM GroupRMSNorm / mgmm without xllm_extension",
+      "evidence": "Requires CUDA xllm_extension; listed in UNSUPPORTED_WITHOUT_XLLM_EXTENSION",
+      "status": "inaccessible_on_cpu_ci"
+    }
+  ],
+  "independent_of_runtime_self_consistency": true,
+  "ok": true,
+  "paths": {
+    "formula_level": {
+      "checks": {
+        "bf16_rmsnorm": {
+          "dtype": "bfloat16",
+          "max_abs_err": 0.0,
+          "ok": true,
+          "supported": true
+        },
+        "hashed_state": {
+          "max_abs_err": 0.0,
+          "note": "independent closed-form reference; not xLLM module differential",
+          "ok": true
+        },
+        "injection": {
+          "max_abs_err": 0.0,
+          "ok": true
+        },
+        "rmsnorm": {
+          "dtype": "torch.float32",
+          "max_abs_err": 0.0,
+          "ok": true
+        },
+        "rope": {
+          "freqs_err": 0.0,
+          "max_abs": 0.0,
+          "ok": true
+        },
+        "router": {
+          "indices_equal": true,
+          "logits_max_abs": 0.0,
+          "ok": true,
+          "scores_max_abs": 0.0
+        }
+      },
+      "description": "Compare runtime kernels against independently re-derived formulas in references.py (must not import runtime kernels)",
+      "ok": true,
+      "status": "executed_local"
+    },
+    "routing_activations_logits": {
+      "description": "Source-derived routing vs reference + end-to-end capture of activations, routing traces, and logits on a tiny fixture",
+      "ok": true,
+      "routing_vs_reference": {
+        "indices_exact": true,
+        "logits_max_abs_err": 0.0,
+        "ok": true,
+        "scores_max_abs_err": 0.0
+      },
+      "site_capture": {
+        "independent_of_ifm_golden_dumps": true,
+        "note": "Fixture capture exercises the reference-locked kernels end-to-end; it is not a substitute for IFM pretrained golden tensors",
+        "sites": {
+          "hidden_shape": [
+            1,
+            4,
+            64
+          ],
+          "input_embeds_shape": [
+            1,
+            4,
+            64
+          ],
+          "layer_calls": 10,
+          "logits_finite": true,
+          "logits_shape": [
+            1,
+            4,
+            128
+          ],
+          "n_injection_boundaries": 2,
+          "n_routing_traces": 10,
+          "sample_routing_key": {
+            "indices_shape": [
+              1,
+              4,
+              2
+            ],
+            "iteration": 0,
+            "layer_id": 2,
+            "scores_shape": [
+              1,
+              4,
+              2
+            ],
+            "stage": "recurrent"
+          }
+        }
+      },
+      "status": "executed_local"
+    },
+    "upstream_xllm_modules": {
+      "attempt": {
+        "comparisons": {
+          "reason": "xllm import failed: No module named 'xllm'",
+          "status": "inaccessible"
+        },
+        "substitutions": {
+          "GroupRMSNorm": "ref_rmsnorm_affine / runtime.GroupRMSNorm",
+          "flash_attn": "eager causal softmax",
+          "mgmm": "sequential ExpertSwiGLU F.linear"
+        },
+        "xllm_differential_available": false,
+        "xllm_status": "xllm import failed: No module named 'xllm'"
+      },
+      "description": "Execute stock xLLM modules when importable, with explicit substitutions for GroupRMSNorm/mgmm/FA3",
+      "executed": false,
+      "status": "inaccessible_without_xllm_extension",
+      "xllm_importable": false,
+      "xllm_status": "xllm import failed: No module named 'xllm'"
+    }
+  },
+  "reference_module": "routerinterp.runtime.references",
+  "task_id": "T005-S2-B-REF",
+  "unsupported_without_extension": [
+    "xllm.modules.rms_norm.GroupRMSNorm (CUDA xllm_extension)",
+    "xllm.modules.fused_ops.mgmm",
+    "flash attention backend"
+  ],
+  "xllm_commit": "755c7b3a91081fe0f83500eabd53bd2490b8b745"
+}

@@ -25,11 +25,25 @@ def topk_sigmoid_route(
     *,
     n_experts: int,
     topk: int,
+    fixed_indices: Tensor | None = None,
 ) -> RoutingTrace:
-    """Match xLLM TopKRouting forward (TP=1, no bias, no scaling)."""
+    """Match xLLM TopKRouting forward (TP=1, no bias, no scaling).
+
+    When ``fixed_indices`` is provided (Appendix C frozen-identity path), reuse
+    those expert identities and **recompute + renormalize** sigmoid scores from
+    the *current* hidden state — do not reuse frozen scores.
+    """
     logits = F.linear(x, weight).to(torch.float32)
     scores = torch.sigmoid(logits)
-    indices = torch.topk(scores, topk, dim=-1).indices
+    if fixed_indices is None:
+        indices = torch.topk(scores, topk, dim=-1).indices
+    else:
+        if fixed_indices.shape != (*x.shape[:-1], topk):
+            raise ValueError(
+                "fixed_indices must have shape "
+                f"{(*x.shape[:-1], topk)}, got {tuple(fixed_indices.shape)}"
+            )
+        indices = fixed_indices.to(device=x.device, dtype=torch.long)
     gathered = torch.gather(scores, dim=-1, index=indices)
     if topk > 1:
         gathered = gathered / gathered.sum(dim=-1, keepdim=True)
@@ -107,7 +121,11 @@ class NormalizedMoE(nn.Module):
         self.experts = ExpertSwiGLU(model_dim, expert_inter_dim, num_experts)
 
     def forward(
-        self, x: Tensor, *, return_trace: bool = False
+        self,
+        x: Tensor,
+        *,
+        return_trace: bool = False,
+        fixed_indices: Tensor | None = None,
     ) -> Tensor | tuple[Tensor, RoutingTrace]:
         residual = x
         x = self.norm(x)
@@ -117,6 +135,7 @@ class NormalizedMoE(nn.Module):
             self.router.weight,
             n_experts=self.n_experts,
             topk=self.topk,
+            fixed_indices=fixed_indices,
         )
         flat = x.reshape(bsz * slen, dim)
         indices_flat = trace.indices.reshape(-1)
@@ -128,9 +147,7 @@ class NormalizedMoE(nn.Module):
         # Inverse permute + score-weighted reduce (torch backend).
         inverse = torch.argsort(sorted_indices, stable=True)
         y = y.index_select(0, inverse)
-        y = (
-            y.view(bsz, slen, self.topk, dim) * trace.scores.unsqueeze(-1)
-        ).sum(dim=2)
+        y = (y.view(bsz, slen, self.topk, dim) * trace.scores.unsqueeze(-1)).sum(dim=2)
         out = y + residual
         if return_trace:
             return out, trace

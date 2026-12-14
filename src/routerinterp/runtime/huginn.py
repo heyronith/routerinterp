@@ -78,9 +78,7 @@ def hashed_normal_state(
         raise ValueError("hidden_dim must equal model_dim at TP=1")
     device = input_embeds.device
     if identical_batch_init:
-        batch_term = torch.zeros(
-            batch_size, 1, 1, device=device, dtype=torch.float32
-        )
+        batch_term = torch.zeros(batch_size, 1, 1, device=device, dtype=torch.float32)
     else:
         batch = torch.arange(batch_size, device=device, dtype=torch.float32)
         batch_term = batch.view(-1, 1, 1) * 0.037719
@@ -114,9 +112,7 @@ class HuginnMinimal(nn.Module):
         cfg.validate()
         self.cfg = cfg
         self.embed = nn.Embedding(cfg.vocab_size, cfg.model_dim)
-        self.rope = RotaryEmbedding(
-            cfg.rope_head_dim, cfg.max_positions, cfg.rope_base
-        )
+        self.rope = RotaryEmbedding(cfg.rope_head_dim, cfg.max_positions, cfg.rope_base)
         self.layers = nn.ModuleList(
             [
                 TransformerMoEBlock(
@@ -157,20 +153,42 @@ class HuginnMinimal(nn.Module):
         stage: StageName | None = None,
         iteration: int = 0,
         routing: dict[RoutingIndex, RoutingTrace] | None = None,
+        fixed_indices_by_layer: dict[int, Tensor] | None = None,
+        capture_indices_by_layer: dict[int, Tensor] | None = None,
     ) -> Tensor:
         for layer_id in layer_ids:
             layer = self.layers[layer_id]
-            if routing is not None:
-                if stage is None:
+            lid = int(layer_id)
+            fixed = (
+                fixed_indices_by_layer.get(lid)
+                if fixed_indices_by_layer is not None
+                else None
+            )
+            need_trace = (
+                routing is not None
+                or capture_indices_by_layer is not None
+                or fixed is not None
+            )
+            if need_trace:
+                if routing is not None and stage is None:
                     raise ValueError("stage required when collecting routing")
-                key = (stage, iteration, int(layer_id))
-                if key in routing:
-                    raise RuntimeError(
-                        f"routing key overwritten: stage={stage} "
-                        f"iteration={iteration} layer={layer_id}"
-                    )
-                hidden, trace = layer(hidden, freqs_cis, return_routing=True)
-                routing[key] = trace
+                hidden, trace = layer(
+                    hidden,
+                    freqs_cis,
+                    return_routing=True,
+                    fixed_indices=fixed,
+                )
+                if routing is not None:
+                    assert stage is not None
+                    key = (stage, iteration, lid)
+                    if key in routing:
+                        raise RuntimeError(
+                            f"routing key overwritten: stage={stage} "
+                            f"iteration={iteration} layer={lid}"
+                        )
+                    routing[key] = trace
+                if capture_indices_by_layer is not None:
+                    capture_indices_by_layer[lid] = trace.indices.detach().clone()
             else:
                 hidden = layer(hidden, freqs_cis)
         return hidden
@@ -186,6 +204,8 @@ class HuginnMinimal(nn.Module):
         end: int | None = None,
         routing: dict[RoutingIndex, RoutingTrace] | None = None,
         record_boundaries: list[InjectionBoundary] | None = None,
+        fixed_indices_by_layer: dict[int, Tensor] | None = None,
+        capture_indices_by_layer: dict[int, Tensor] | None = None,
     ) -> Tensor:
         start = self.cfg.loop_start_layer if start is None else start
         end = self.cfg.loop_end_layer if end is None else end
@@ -206,6 +226,8 @@ class HuginnMinimal(nn.Module):
             stage="recurrent",
             iteration=iteration,
             routing=routing,
+            fixed_indices_by_layer=fixed_indices_by_layer,
+            capture_indices_by_layer=capture_indices_by_layer,
         )
 
     def forward(
@@ -213,7 +235,16 @@ class HuginnMinimal(nn.Module):
         tokens: Tensor,
         *,
         return_intermediates: bool = False,
+        freeze_expert_identities_after_first_iteration: bool = False,
     ) -> Tensor | dict[str, Any]:
+        """Forward pass.
+
+        When ``freeze_expert_identities_after_first_iteration`` is True (Appendix
+        C), recurrence iteration 0 runs natural top-2 routing and stores expert
+        identities; iterations 1..T-1 reuse those identities while recomputing
+        and renormalizing scores from the current hidden state. Prelude/coda
+        always use natural routing.
+        """
         if tokens.ndim != 2:
             raise ValueError("tokens must be B×L")
         seq_len = tokens.shape[1]
@@ -224,6 +255,7 @@ class HuginnMinimal(nn.Module):
         boundaries: list[InjectionBoundary] = []
         collect = routing if return_intermediates else None
         bound = boundaries if return_intermediates else None
+        frozen_store: dict[int, Tensor] = {}
 
         hidden = self._run_layers(
             range(self.cfg.loop_start_layer),
@@ -238,6 +270,16 @@ class HuginnMinimal(nn.Module):
         state = hashed_normal_state(input_embeds, model_dim=self.cfg.model_dim)
 
         for it in range(self.cfg.loop_times):
+            capture = (
+                frozen_store
+                if freeze_expert_identities_after_first_iteration and it == 0
+                else None
+            )
+            fixed = (
+                frozen_store
+                if freeze_expert_identities_after_first_iteration and it > 0
+                else None
+            )
             state = self._recur(
                 state,
                 input_embeds,
@@ -245,6 +287,8 @@ class HuginnMinimal(nn.Module):
                 iteration=it,
                 routing=collect,
                 record_boundaries=bound,
+                fixed_indices_by_layer=fixed,
+                capture_indices_by_layer=capture,
             )
             layer_calls += self.cfg.huginn_recurrent_layers
 
@@ -276,6 +320,11 @@ class HuginnMinimal(nn.Module):
             "layer_calls": layer_calls,
             "freqs_cis": freqs_cis,
             "state_after_recurrences": state,
+            "frozen_expert_identities": (
+                {k: v.detach().cpu() for k, v in frozen_store.items()}
+                if freeze_expert_identities_after_first_iteration
+                else None
+            ),
         }
 
     def build_prefix_cache(
@@ -296,9 +345,7 @@ class HuginnMinimal(nn.Module):
         hidden = self.embed(tokens)
         seq_len = tokens.shape[1]
         freqs_cis = self.rope.get_freqs_cis(0, seq_len, hidden.device)
-        hidden = self._run_layers(
-            range(self.cfg.loop_start_layer), hidden, freqs_cis
-        )
+        hidden = self._run_layers(range(self.cfg.loop_start_layer), hidden, freqs_cis)
         input_embeds = hidden
         state = hashed_normal_state(input_embeds, model_dim=self.cfg.model_dim)
         n = (

@@ -1,10 +1,13 @@
-"""Independent campaign monitor (T005-S2-A remediation).
+"""Independent campaign monitor (T005-S2-B).
 
-Diagnoses the empty T005-S1 monitor event records and provides a corrected
-monitor that:
-1. Resolves record directories (macOS ``/tmp`` → ``/private/tmp``).
-2. Appends structured events (not only log lines).
-3. Survives as a detached process when launched via ``start_detached``.
+Diagnoses empty T005-S1 monitor event records and provides a corrected monitor
+with:
+1. Resolved record directories (macOS ``/tmp`` → ``/private/tmp``).
+2. Structured events (not only log lines).
+3. Detached process survival via ``start_detached``.
+4. Deadline enforcement per operation.
+5. Cancellation verification records.
+6. Heartbeat records.
 
 Does not rewrite historical ``execution_records/t005s1/`` artifacts.
 """
@@ -15,6 +18,7 @@ import json
 import os
 import subprocess
 import time
+from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -88,6 +92,7 @@ def diagnose_t005s1_monitor(
             "Launch with start_detached so the monitor outlives the agent shell",
             "Append structured events on every inflight/app_id/termination sighting",
             "Resolve record directories before globbing",
+            "Emit heartbeats; enforce deadlines; verify cancellations",
             "Do not rewrite historical t005s1 artifact bytes (preserve hashes)",
         ],
         "historical_artifacts_preserved": True,
@@ -106,6 +111,56 @@ def _append_event(state: dict[str, Any], event: dict[str, Any]) -> None:
     events.append(body)
 
 
+def default_operation_limits() -> dict[str, float]:
+    return {
+        "image_create": 780.0,
+        "volume_create": 180.0,
+        "checkpoint_download": 2520.0,
+        "l40s_smoke": 1200.0,
+        "throughput_calibration": 1800.0,
+        "hellaswag": 7200.0,
+        "arc_easy": 7200.0,
+    }
+
+
+def verify_cancellation(
+    *,
+    app_id: str,
+    operation: str,
+    lookup: Callable[[str], dict[str, Any]] | None = None,
+) -> dict[str, Any]:
+    """Verify an app cancellation (or record lookup failure without inventing success).
+
+    ``lookup`` should return a dict with at least ``status``. When omitted, the
+    monitor records that CLI verification was attempted via a stub that marks
+    verification as ``pending_external_lookup`` (no fabricated cancelled status).
+    """
+    if lookup is None:
+
+        def _pending(_app_id: str) -> dict[str, Any]:
+            return {
+                "status": "pending_external_lookup",
+                "app_id": _app_id,
+                "note": (
+                    "Provide App.lookup(...).info()-compatible lookup; "
+                    "do not use invalid `modal app info --json`"
+                ),
+            }
+
+        lookup = _pending
+    info = lookup(app_id)
+    status = str(info.get("status") or "unknown").lower()
+    cancelled = status in {"cancelled", "canceled", "stopped", "stopped_by_user"}
+    return {
+        "operation": operation,
+        "app_id": app_id,
+        "status": status,
+        "cancelled": cancelled,
+        "verified_at_utc": _utc_now(),
+        "raw": info,
+    }
+
+
 def run_monitor_loop(
     *,
     runtime_dir: Path,
@@ -114,28 +169,30 @@ def run_monitor_loop(
     state_path: Path,
     log_path: Path,
     poll_seconds: float = 5.0,
+    heartbeat_seconds: float = 30.0,
     limits: dict[str, float] | None = None,
+    cancel_lookup: Callable[[str], dict[str, Any]] | None = None,
+    inflight_glob: str = "t005*_inflight.json",
 ) -> None:
-    """Foreground monitor loop with structured events."""
+    """Foreground monitor loop with heartbeats, deadlines, and cancel records."""
     runtime_dir = runtime_dir.expanduser().resolve()
     final_dir = final_dir.expanduser().resolve()
     stop_path = stop_path.expanduser().resolve()
     state_path = state_path.expanduser().resolve()
     log_path = log_path.expanduser().resolve()
-    limits = limits or {
-        "image_create": 780.0,
-        "volume_create": 180.0,
-        "checkpoint_download": 2520.0,
-        "l40s_smoke": 1200.0,
-    }
+    limits = limits or default_operation_limits()
     state: dict[str, Any] = {
         "seen_app_ids": {},
         "cancellations": [],
+        "deadline_breaches": [],
+        "heartbeats": [],
         "events": [],
         "runtime_dir": str(runtime_dir),
         "final_dir": str(final_dir),
+        "limits": dict(limits),
     }
     started: dict[str, float] = {}
+    last_heartbeat = 0.0
 
     def log(msg: str) -> None:
         line = f"{_utc_now()} {msg}"
@@ -152,7 +209,20 @@ def run_monitor_loop(
     _append_event(state, {"type": "monitor_start"})
     write_state()
     while not stop_path.exists():
-        for path in sorted(runtime_dir.glob("t005s0_*_inflight.json")):
+        now = time.time()
+        if now - last_heartbeat >= heartbeat_seconds:
+            beat = {
+                "type": "heartbeat",
+                "at_utc": _utc_now(),
+                "inflight_ops": sorted(started.keys()),
+                "seen_app_ids": dict(state["seen_app_ids"]),
+            }
+            state["heartbeats"].append(beat)
+            _append_event(state, beat)
+            log(f"heartbeat inflight={sorted(started.keys())}")
+            last_heartbeat = now
+
+        for path in sorted(runtime_dir.glob(inflight_glob)):
             try:
                 data = json.loads(path.read_text(encoding="utf-8"))
             except (OSError, json.JSONDecodeError):
@@ -183,6 +253,51 @@ def run_monitor_loop(
                     },
                 )
                 log(f"app_id_captured op={op} app_id={app_id}")
+
+            limit = limits.get(op)
+            if limit is None:
+                # Allow prefix match (e.g. hellaswag_n100 → hellaswag).
+                for key, value in limits.items():
+                    if op.startswith(key):
+                        limit = value
+                        break
+            if limit is not None and op in started:
+                elapsed = time.time() - started[op]
+                if elapsed > float(limit):
+                    breach = {
+                        "type": "deadline_breach",
+                        "operation": op,
+                        "app_id": app_id,
+                        "elapsed_seconds": elapsed,
+                        "limit_seconds": float(limit),
+                    }
+                    if not any(
+                        b.get("operation") == op and b.get("type") == "deadline_breach"
+                        for b in state["deadline_breaches"]
+                    ):
+                        state["deadline_breaches"].append(breach)
+                        _append_event(state, breach)
+                        log(
+                            f"deadline_breach op={op} elapsed={elapsed:.1f} "
+                            f"limit={limit}"
+                        )
+                        if isinstance(app_id, str) and app_id.startswith("ap-"):
+                            cancel = verify_cancellation(
+                                app_id=app_id,
+                                operation=op,
+                                lookup=cancel_lookup,
+                            )
+                            state["cancellations"].append(cancel)
+                            _append_event(
+                                state,
+                                {"type": "cancellation_verification", **cancel},
+                            )
+                            log(
+                                f"cancellation_verification op={op} "
+                                f"cancelled={cancel['cancelled']} "
+                                f"status={cancel['status']}"
+                            )
+
         write_state()
         time.sleep(poll_seconds)
     _append_event(state, {"type": "monitor_stop"})
@@ -194,6 +309,8 @@ def start_detached(
     *,
     runtime_dir: Path,
     final_dir: Path,
+    poll_seconds: float = 5.0,
+    heartbeat_seconds: float = 30.0,
 ) -> dict[str, Any]:
     """Start the monitor in a new session so agent shells cannot reap it."""
     runtime_dir = runtime_dir.expanduser().resolve()
@@ -218,7 +335,9 @@ def start_detached(
             f"final_dir=Path({str(final_dir)!r}), "
             f"stop_path=Path({str(stop_path)!r}), "
             f"state_path=Path({str(final_dir / 'monitor_state.json')!r}), "
-            f"log_path=Path({str(final_dir / 'monitor.log')!r})"
+            f"log_path=Path({str(final_dir / 'monitor.log')!r}), "
+            f"poll_seconds={poll_seconds!r}, "
+            f"heartbeat_seconds={heartbeat_seconds!r}"
             ")"
         ),
     ]
@@ -235,6 +354,8 @@ def start_detached(
         "final_dir": str(final_dir),
         "stop_path": str(stop_path),
         "detached": True,
+        "heartbeat_seconds": heartbeat_seconds,
+        "poll_seconds": poll_seconds,
     }
     (final_dir / "monitor_launch.json").write_text(
         json.dumps(meta, indent=2) + "\n", encoding="utf-8"

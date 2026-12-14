@@ -1,0 +1,136 @@
+{
+  "batch_size": 1,
+  "calibration_from_s1_smoke": {
+    "forward_seconds": 0.7572302450000024,
+    "note": "Planning scales from the measured S1 smoke forward with explicit assumptions; no unsupported per-seq timing caps. Replace with measured cells after authorized calibration.",
+    "tokens": 8
+  },
+  "dtype": "bfloat16",
+  "executed": false,
+  "gpu": "L40S",
+  "h1_h2_measured_separately": true,
+  "matrix": [
+    {
+      "modes": [
+        {
+          "description": "Full Huginn forward (112 logical layers) B=1 BF16",
+          "measure": [
+            "wall_seconds",
+            "tokens_per_s",
+            "peak_gpu_memory_bytes"
+          ],
+          "mode": "full_forward"
+        },
+        {
+          "description": "H1 three-layer measurement window from prefix cache (kind=h1_three_layer); separate from H2",
+          "measure": [
+            "wall_seconds",
+            "tokens_per_s",
+            "peak_gpu_memory_bytes",
+            "continuation_cost_factor_vs_full"
+          ],
+          "mode": "h1_continuation"
+        },
+        {
+          "description": "H2 full-tail continuation from prefix cache (kind=h2_full_tail); separate from H1",
+          "measure": [
+            "wall_seconds",
+            "tokens_per_s",
+            "peak_gpu_memory_bytes",
+            "continuation_cost_factor_vs_full"
+          ],
+          "mode": "h2_continuation"
+        }
+      ],
+      "sequence_length": 32
+    },
+    {
+      "modes": [
+        {
+          "description": "Full Huginn forward (112 logical layers) B=1 BF16",
+          "measure": [
+            "wall_seconds",
+            "tokens_per_s",
+            "peak_gpu_memory_bytes"
+          ],
+          "mode": "full_forward"
+        },
+        {
+          "description": "H1 three-layer measurement window from prefix cache (kind=h1_three_layer); separate from H2",
+          "measure": [
+            "wall_seconds",
+            "tokens_per_s",
+            "peak_gpu_memory_bytes",
+            "continuation_cost_factor_vs_full"
+          ],
+          "mode": "h1_continuation"
+        },
+        {
+          "description": "H2 full-tail continuation from prefix cache (kind=h2_full_tail); separate from H1",
+          "measure": [
+            "wall_seconds",
+            "tokens_per_s",
+            "peak_gpu_memory_bytes",
+            "continuation_cost_factor_vs_full"
+          ],
+          "mode": "h2_continuation"
+        }
+      ],
+      "sequence_length": 128
+    },
+    {
+      "modes": [
+        {
+          "description": "Full Huginn forward (112 logical layers) B=1 BF16",
+          "measure": [
+            "wall_seconds",
+            "tokens_per_s",
+            "peak_gpu_memory_bytes"
+          ],
+          "mode": "full_forward"
+        },
+        {
+          "description": "H1 three-layer measurement window from prefix cache (kind=h1_three_layer); separate from H2",
+          "measure": [
+            "wall_seconds",
+            "tokens_per_s",
+            "peak_gpu_memory_bytes",
+            "continuation_cost_factor_vs_full"
+          ],
+          "mode": "h1_continuation"
+        },
+        {
+          "description": "H2 full-tail continuation from prefix cache (kind=h2_full_tail); separate from H1",
+          "measure": [
+            "wall_seconds",
+            "tokens_per_s",
+            "peak_gpu_memory_bytes",
+            "continuation_cost_factor_vs_full"
+          ],
+          "mode": "h2_continuation"
+        }
+      ],
+      "sequence_length": 256
+    }
+  ],
+  "modes": [
+    "full_forward",
+    "h1_continuation",
+    "h2_continuation"
+  ],
+  "outputs_required": [
+    "per_cell mean/std wall seconds for full / H1 / H2",
+    "tokens_per_s",
+    "peak_gpu_memory_bytes when CUDA available",
+    "H1 and H2 continuation_cost_factor vs full at each seq length"
+  ],
+  "repeats_per_cell": 3,
+  "sequence_lengths": [
+    32,
+    128,
+    256
+  ],
+  "synchronized": true,
+  "task_id": "T005-S2-B-THR",
+  "warmup_runs": 1
+}

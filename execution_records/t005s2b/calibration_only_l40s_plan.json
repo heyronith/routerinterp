@@ -1,0 +1,137 @@
+{
+  "abort_rule": "Do not exceed $2.0; stop on failure; do not open benchmark sweeps until measured throughput is recorded",
+  "authorized": false,
+  "ceiling_usd": 2.0,
+  "components": {
+    "full_forward": {
+      "cpu_usd": 0.02218985512224006,
+      "estimate_usd_subtotal": 0.28645239692534474,
+      "estimate_usd_with_debug": 0.38671073584921545,
+      "gpu_seconds": 423.47051760000113,
+      "gpu_usd": 0.23417919623280062,
+      "inputs": {
+        "continuation_cost_factor": null,
+        "continuation_kind": "none",
+        "cpu_core_seconds": 1693.8820704000045,
+        "cpu_cores": 4.0,
+        "debug_multiplier": 1.35,
+        "memory_gib": 32.0,
+        "memory_gib_seconds": 13551.056563200036,
+        "n_cached_continuations": 0.0,
+        "n_full_forwards": 12.0,
+        "sec_per_full_forward_b1_conservative": 30.289209800000094,
+        "sec_per_full_forward_b1_smoke_linear": 24.231367840000075,
+        "seq_len": 256,
+        "startup_seconds": 60.0,
+        "storage_gib_months": 0.0,
+        "timing_assumptions": [
+          "smoke_linear_from_s1_8tok_forward",
+          "conservative_factor_1.25",
+          "no_per_sequence_timing_caps",
+          "cpu_memory_billed_for_gpu_active_wall"
+        ]
+      },
+      "label": "calib_full_forwards",
+      "memory_usd": 0.03008334557030408,
+      "startup_usd": 0.03318,
+      "storage_usd": 0.0
+    },
+    "h1_continuation": {
+      "cpu_usd": 0.005429502614668807,
+      "estimate_usd_subtotal": 0.07009031963104138,
+      "estimate_usd_with_debug": 0.09462193150190587,
+      "gpu_seconds": 103.61646211200014,
+      "gpu_usd": 0.05729990354793608,
+      "inputs": {
+        "continuation_cost_factor": 0.12,
+        "continuation_kind": "h1_three_layer",
+        "cpu_core_seconds": 414.46584844800054,
+        "cpu_cores": 4.0,
+        "debug_multiplier": 1.35,
+        "memory_gib": 32.0,
+        "memory_gib_seconds": 3315.7267875840043,
+        "n_cached_continuations": 12.0,
+        "n_full_forwards": 0.0,
+        "sec_per_full_forward_b1_conservative": 30.289209800000094,
+        "sec_per_full_forward_b1_smoke_linear": 24.231367840000075,
+        "seq_len": 256,
+        "startup_seconds": 60.0,
+        "storage_gib_months": 0.0,
+        "timing_assumptions": [
+          "smoke_linear_from_s1_8tok_forward",
+          "conservative_factor_1.25",
+          "no_per_sequence_timing_caps",
+          "cpu_memory_billed_for_gpu_active_wall"
+        ]
+      },
+      "label": "calib_h1_continuations",
+      "memory_usd": 0.007360913468436489,
+      "startup_usd": 0.03318,
+      "storage_usd": 0.0
+    },
+    "h2_continuation": {
+      "cpu_usd": 0.013619220317232032,
+      "estimate_usd_subtotal": 0.1758126983089396,
+      "estimate_usd_with_debug": 0.2373471427170685,
+      "gpu_seconds": 259.9087846800006,
+      "gpu_usd": 0.14372955792804035,
+      "inputs": {
+        "continuation_cost_factor": 0.55,
+        "continuation_kind": "h2_full_tail",
+        "cpu_core_seconds": 1039.6351387200025,
+        "cpu_cores": 4.0,
+        "debug_multiplier": 1.35,
+        "memory_gib": 32.0,
+        "memory_gib_seconds": 8317.08110976002,
+        "n_cached_continuations": 12.0,
+        "n_full_forwards": 0.0,
+        "sec_per_full_forward_b1_conservative": 30.289209800000094,
+        "sec_per_full_forward_b1_smoke_linear": 24.231367840000075,
+        "seq_len": 256,
+        "startup_seconds": 60.0,
+        "storage_gib_months": 0.0,
+        "timing_assumptions": [
+          "smoke_linear_from_s1_8tok_forward",
+          "conservative_factor_1.25",
+          "no_per_sequence_timing_caps",
+          "cpu_memory_billed_for_gpu_active_wall"
+        ]
+      },
+      "label": "calib_h2_continuations",
+      "memory_usd": 0.018463920063667243,
+      "startup_usd": 0.03318,
+      "storage_usd": 0.0
+    }
+  },
+  "conservative_total_usd_with_debug": 0.7186798100681898,
+  "deferred": [
+    "hellaswag_n100",
+    "hellaswag_n1000",
+    "hellaswag_full",
+    "arc_easy_frozen_expert_subset",
+    "arc_easy_frozen_expert_full"
+  ],
+  "executed": false,
+  "gpu": "L40S",
+  "l40s_usd_per_sec": 0.000553,
+  "modes": [
+    "full_forward",
+    "h1_continuation",
+    "h2_continuation"
+  ],
+  "n_cells": 9,
+  "notes": [
+    "Calibration only \u2014 no HellaSwag / ARC-Easy paid execution",
+    "Uses uncapped smoke-linear\u00d71.25 timing (no unsupported caps)",
+    "Requires separate explicit user authorization before launch"
+  ],
+  "repeats_per_cell": 3,
+  "sequence_lengths": [
+    32,
+    128,
+    256
+  ],
+  "task_id": "T005-S2-B-CALIB",
+  "warmup_runs": 1,
+  "within_ceiling": true
+}

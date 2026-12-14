@@ -1,0 +1,1697 @@
+{
+  "authorization_usd": 0,
+  "baseline": "c858528d2b3c1f7a1816d15409585f67cb7994e5",
+  "calibration_only_l40s_plan": {
+    "abort_rule": "Do not exceed $2.0; stop on failure; do not open benchmark sweeps until measured throughput is recorded",
+    "authorized": false,
+    "ceiling_usd": 2.0,
+    "components": {
+      "full_forward": {
+        "cpu_usd": 0.02218985512224006,
+        "estimate_usd_subtotal": 0.28645239692534474,
+        "estimate_usd_with_debug": 0.38671073584921545,
+        "gpu_seconds": 423.47051760000113,
+        "gpu_usd": 0.23417919623280062,
+        "inputs": {
+          "continuation_cost_factor": null,
+          "continuation_kind": "none",
+          "cpu_core_seconds": 1693.8820704000045,
+          "cpu_cores": 4.0,
+          "debug_multiplier": 1.35,
+          "memory_gib": 32.0,
+          "memory_gib_seconds": 13551.056563200036,
+          "n_cached_continuations": 0.0,
+          "n_full_forwards": 12.0,
+          "sec_per_full_forward_b1_conservative": 30.289209800000094,
+          "sec_per_full_forward_b1_smoke_linear": 24.231367840000075,
+          "seq_len": 256,
+          "startup_seconds": 60.0,
+          "storage_gib_months": 0.0,
+          "timing_assumptions": [
+            "smoke_linear_from_s1_8tok_forward",
+            "conservative_factor_1.25",
+            "no_per_sequence_timing_caps",
+            "cpu_memory_billed_for_gpu_active_wall"
+          ]
+        },
+        "label": "calib_full_forwards",
+        "memory_usd": 0.03008334557030408,
+        "startup_usd": 0.03318,
+        "storage_usd": 0.0
+      },
+      "h1_continuation": {
+        "cpu_usd": 0.005429502614668807,
+        "estimate_usd_subtotal": 0.07009031963104138,
+        "estimate_usd_with_debug": 0.09462193150190587,
+        "gpu_seconds": 103.61646211200014,
+        "gpu_usd": 0.05729990354793608,
+        "inputs": {
+          "continuation_cost_factor": 0.12,
+          "continuation_kind": "h1_three_layer",
+          "cpu_core_seconds": 414.46584844800054,
+          "cpu_cores": 4.0,
+          "debug_multiplier": 1.35,
+          "memory_gib": 32.0,
+          "memory_gib_seconds": 3315.7267875840043,
+          "n_cached_continuations": 12.0,
+          "n_full_forwards": 0.0,
+          "sec_per_full_forward_b1_conservative": 30.289209800000094,
+          "sec_per_full_forward_b1_smoke_linear": 24.231367840000075,
+          "seq_len": 256,
+          "startup_seconds": 60.0,
+          "storage_gib_months": 0.0,
+          "timing_assumptions": [
+            "smoke_linear_from_s1_8tok_forward",
+            "conservative_factor_1.25",
+            "no_per_sequence_timing_caps",
+            "cpu_memory_billed_for_gpu_active_wall"
+          ]
+        },
+        "label": "calib_h1_continuations",
+        "memory_usd": 0.007360913468436489,
+        "startup_usd": 0.03318,
+        "storage_usd": 0.0
+      },
+      "h2_continuation": {
+        "cpu_usd": 0.013619220317232032,
+        "estimate_usd_subtotal": 0.1758126983089396,
+        "estimate_usd_with_debug": 0.2373471427170685,
+        "gpu_seconds": 259.9087846800006,
+        "gpu_usd": 0.14372955792804035,
+        "inputs": {
+          "continuation_cost_factor": 0.55,
+          "continuation_kind": "h2_full_tail",
+          "cpu_core_seconds": 1039.6351387200025,
+          "cpu_cores": 4.0,
+          "debug_multiplier": 1.35,
+          "memory_gib": 32.0,
+          "memory_gib_seconds": 8317.08110976002,
+          "n_cached_continuations": 12.0,
+          "n_full_forwards": 0.0,
+          "sec_per_full_forward_b1_conservative": 30.289209800000094,
+          "sec_per_full_forward_b1_smoke_linear": 24.231367840000075,
+          "seq_len": 256,
+          "startup_seconds": 60.0,
+          "storage_gib_months": 0.0,
+          "timing_assumptions": [
+            "smoke_linear_from_s1_8tok_forward",
+            "conservative_factor_1.25",
+            "no_per_sequence_timing_caps",
+            "cpu_memory_billed_for_gpu_active_wall"
+          ]
+        },
+        "label": "calib_h2_continuations",
+        "memory_usd": 0.018463920063667243,
+        "startup_usd": 0.03318,
+        "storage_usd": 0.0
+      }
+    },
+    "conservative_total_usd_with_debug": 0.7186798100681898,
+    "deferred": [
+      "hellaswag_n100",
+      "hellaswag_n1000",
+      "hellaswag_full",
+      "arc_easy_frozen_expert_subset",
+      "arc_easy_frozen_expert_full"
+    ],
+    "executed": false,
+    "gpu": "L40S",
+    "l40s_usd_per_sec": 0.000553,
+    "modes": [
+      "full_forward",
+      "h1_continuation",
+      "h2_continuation"
+    ],
+    "n_cells": 9,
+    "notes": [
+      "Calibration only \u2014 no HellaSwag / ARC-Easy paid execution",
+      "Uses uncapped smoke-linear\u00d71.25 timing (no unsupported caps)",
+      "Requires separate explicit user authorization before launch"
+    ],
+    "repeats_per_cell": 3,
+    "sequence_lengths": [
+      32,
+      128,
+      256
+    ],
+    "task_id": "T005-S2-B-CALIB",
+    "warmup_runs": 1,
+    "within_ceiling": true
+  },
+  "ci": {
+    "t005s1_artifact_hashes_preserved": {
+      "hash_manifest": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t005s1/ARTIFACT_HASHES.json",
+      "mismatches": [],
+      "missing": [],
+      "n_recorded": 56,
+      "ok": true
+    }
+  },
+  "frozen_expert_arc_easy": {
+    "batch_size": 1,
+    "comparison": {
+      "absolute_tolerance_pp": 1.5,
+      "acceptance": "Reproduce published Appendix C ARC-Easy delta within \u00b11.5 pp absolute with matching sign",
+      "baseline": "natural top-2 each iteration (no freeze)",
+      "delta_definition": "frozen_acc_pp - baseline_acc_pp",
+      "metric": "accuracy",
+      "published_delta_pp": -9.6,
+      "published_source": "arXiv 2610.23036 Appendix C \u2014 freezing route identities lowers ARC-Easy by 9.6 percentage points (original minus frozen-route)",
+      "treatment": "frozen identities + recomputed/renormalized scores"
+    },
+    "dataset_downloaded": false,
+    "dtype": "bfloat16",
+    "executable_api": {
+      "baseline_and_frozen": "routerinterp.fidelity.frozen_expert.evaluate_arc_easy_frozen_delta"
+    },
+    "executed": false,
+    "gpu": "L40S",
+    "intervention": {
+      "do_not": [
+        "Freeze scores from iteration 1",
+        "Resample identities each iteration",
+        "Change tokenizer / template"
+      ],
+      "iteration_1": "Run natural top-2 routing; record expert *identities* (indices) per recurrent layer application",
+      "iterations_2_through_8": "Reuse iteration-1 expert identities; recompute sigmoid scores from the *current* hidden state for those fixed indices; renormalize the top-2 scores",
+      "runtime_flag": "freeze_expert_identities_after_first_iteration"
+    },
+    "loop_times": 8,
+    "max_text_len": 512,
+    "mc_suite": [
+      "arc_easy",
+      "arc_challenge",
+      "boolq",
+      "copa",
+      "piqa",
+      "mmlu"
+    ],
+    "model_pins": {
+      "hub_id": "IFM/LoopedLM-P1-moe-huginn-500b",
+      "hub_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+      "manifest_sha256": "9737e9164c83537845fc809a1f5217655f7587e3e0c29b632c77ff02dc33b421"
+    },
+    "paper_reference": "Appendix C (arXiv 2610.23036)",
+    "primary_benchmark": "arc_easy",
+    "probe_diagnostics": {
+      "n_inputs": 48,
+      "note": "Probe set optional; primary gate is ARC-Easy accuracy delta",
+      "optional": true
+    },
+    "protocol": "appendix_c_frozen_expert_identities",
+    "recurrent_physical_layers": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "schedule_length": 112,
+    "sealed_test_access": false,
+    "stages": [
+      "protocol_lock",
+      "subset_smoke",
+      "full_arc_easy"
+    ],
+    "task_id": "T005-S2-B-B2",
+    "xllm_commit": "755c7b3a91081fe0f83500eabd53bd2490b8b745"
+  },
+  "hellaswag": {
+    "batch_size": 1,
+    "benchmark": "HellaSwag",
+    "chat_template": null,
+    "dataset_downloaded": false,
+    "dataset_revision": "6774d74db0a963013d28bd9323c32de8dd506038",
+    "dtype": "bfloat16",
+    "executable_api": {
+      "preprocess": "routerinterp.fidelity.hellaswag.hellaswag_preprocess",
+      "score": "routerinterp.fidelity.hellaswag.evaluate_hellaswag",
+      "tokenize": "routerinterp.fidelity.hellaswag.render_hellaswag_example"
+    },
+    "executed": false,
+    "gpu": "L40S",
+    "max_text_len": 256,
+    "metric": "acc",
+    "model_pins": {
+      "hub_id": "IFM/LoopedLM-P1-moe-huginn-500b",
+      "hub_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+      "manifest_sha256": "9737e9164c83537845fc809a1f5217655f7587e3e0c29b632c77ff02dc33b421"
+    },
+    "n_choices": 4,
+    "n_full": 10042,
+    "prohibitions": [
+      "Do not use a different tokenizer or chat template",
+      "Do not silently truncate below max_text_len protocol",
+      "Do not treat published score alone as numerical fidelity",
+      "Do not download the dataset under $0 authorization"
+    ],
+    "published_target": {
+      "absolute_tolerance_pp": 1.0,
+      "source": "arXiv 2610.23036 Table 5 \u2014 Huginn MoE HSwag = 55.10 (Part I native protocol: val, 0-shot, metric=acc, max_text_len=256, N=10042)",
+      "value": 55.1,
+      "value_status": "locked_from_primary_source"
+    },
+    "scoring": "part1_native_continuation_likelihood",
+    "shots": 0,
+    "split": "validation",
+    "stages": [
+      100,
+      1000,
+      10042
+    ],
+    "task_id": "T005-S2-B-B1",
+    "tokenizer": "checkpoint_native",
+    "xllm_pin": {
+      "code_commit": "755c7b3a91081fe0f83500eabd53bd2490b8b745",
+      "eval_protocol": "paper_part1/eval_protocol.py",
+      "task_module": "paper_part1/tasks/hellaswag.py"
+    }
+  },
+  "independent_xllm_reference": {
+    "claim": "Formula-level agreement plus fixture site capture is necessary but not sufficient for pretrained fidelity; IFM golden dumps remain inaccessible; self-consistency is excluded as independent evidence.",
+    "differential_module": "routerinterp.runtime.differential",
+    "fidelity_limitations": [
+      "Synthetic and formula-level checks do not establish pretrained fidelity.",
+      "Stock xLLM GroupRMSNorm / mgmm require xllm_extension CUDA ops.",
+      "Eager causal softmax is not proven bit-equal to FA3 without an EQ study.",
+      "BF16 CPU coverage is best-effort; some ops promote to FP32 internally."
+    ],
+    "forbidden_as_independent_validation": [
+      "run_twice_same_runtime",
+      "hooked_equals_unhooked_alone",
+      "published_benchmark_score_alone"
+    ],
+    "inaccessible_upstream_components": [
+      {
+        "component": "IFM Hub golden logit / activation dumps",
+        "evidence": "Pinned Hub artifact ships weights+tokenizer+config+manifest; no published golden tensor dumps located (docs/MINIMAL_PYTORCH_RUNTIME.md \u00a74.1)",
+        "status": "inaccessible"
+      },
+      {
+        "component": "xLLM Part I eval tensor sidecars",
+        "evidence": "eval_native.py / HellaSwag task reproduce metrics, not activation dumps",
+        "status": "inaccessible"
+      },
+      {
+        "component": "Paper Appendix C probe tensor files",
+        "evidence": "Appendix C describes protocol only; no tensor files shipped",
+        "status": "inaccessible"
+      },
+      {
+        "component": "Stock xLLM GroupRMSNorm / mgmm without xllm_extension",
+        "evidence": "Requires CUDA xllm_extension; listed in UNSUPPORTED_WITHOUT_XLLM_EXTENSION",
+        "status": "inaccessible_on_cpu_ci"
+      }
+    ],
+    "independent_of_runtime_self_consistency": true,
+    "ok": true,
+    "paths": {
+      "formula_level": {
+        "checks": {
+          "bf16_rmsnorm": {
+            "dtype": "bfloat16",
+            "max_abs_err": 0.0,
+            "ok": true,
+            "supported": true
+          },
+          "hashed_state": {
+            "max_abs_err": 0.0,
+            "note": "independent closed-form reference; not xLLM module differential",
+            "ok": true
+          },
+          "injection": {
+            "max_abs_err": 0.0,
+            "ok": true
+          },
+          "rmsnorm": {
+            "dtype": "torch.float32",
+            "max_abs_err": 0.0,
+            "ok": true
+          },
+          "rope": {
+            "freqs_err": 0.0,
+            "max_abs": 0.0,
+            "ok": true
+          },
+          "router": {
+            "indices_equal": true,
+            "logits_max_abs": 0.0,
+            "ok": true,
+            "scores_max_abs": 0.0
+          }
+        },
+        "description": "Compare runtime kernels against independently re-derived formulas in references.py (must not import runtime kernels)",
+        "ok": true,
+        "status": "executed_local"
+      },
+      "routing_activations_logits": {
+        "description": "Source-derived routing vs reference + end-to-end capture of activations, routing traces, and logits on a tiny fixture",
+        "ok": true,
+        "routing_vs_reference": {
+          "indices_exact": true,
+          "logits_max_abs_err": 0.0,
+          "ok": true,
+          "scores_max_abs_err": 0.0
+        },
+        "site_capture": {
+          "independent_of_ifm_golden_dumps": true,
+          "note": "Fixture capture exercises the reference-locked kernels end-to-end; it is not a substitute for IFM pretrained golden tensors",
+          "sites": {
+            "hidden_shape": [
+              1,
+              4,
+              64
+            ],
+            "input_embeds_shape": [
+              1,
+              4,
+              64
+            ],
+            "layer_calls": 10,
+            "logits_finite": true,
+            "logits_shape": [
+              1,
+              4,
+              128
+            ],
+            "n_injection_boundaries": 2,
+            "n_routing_traces": 10,
+            "sample_routing_key": {
+              "indices_shape": [
+                1,
+                4,
+                2
+              ],
+              "iteration": 0,
+              "layer_id": 2,
+              "scores_shape": [
+                1,
+                4,
+                2
+              ],
+              "stage": "recurrent"
+            }
+          }
+        },
+        "status": "executed_local"
+      },
+      "upstream_xllm_modules": {
+        "attempt": {
+          "comparisons": {
+            "reason": "xllm import failed: No module named 'xllm'",
+            "status": "inaccessible"
+          },
+          "substitutions": {
+            "GroupRMSNorm": "ref_rmsnorm_affine / runtime.GroupRMSNorm",
+            "flash_attn": "eager causal softmax",
+            "mgmm": "sequential ExpertSwiGLU F.linear"
+          },
+          "xllm_differential_available": false,
+          "xllm_status": "xllm import failed: No module named 'xllm'"
+        },
+        "description": "Execute stock xLLM modules when importable, with explicit substitutions for GroupRMSNorm/mgmm/FA3",
+        "executed": false,
+        "status": "inaccessible_without_xllm_extension",
+        "xllm_importable": false,
+        "xllm_status": "xllm import failed: No module named 'xllm'"
+      }
+    },
+    "reference_module": "routerinterp.runtime.references",
+    "task_id": "T005-S2-B-REF",
+    "unsupported_without_extension": [
+      "xllm.modules.rms_norm.GroupRMSNorm (CUDA xllm_extension)",
+      "xllm.modules.fused_ops.mgmm",
+      "flash attention backend"
+    ],
+    "xllm_commit": "755c7b3a91081fe0f83500eabd53bd2490b8b745"
+  },
+  "locked_targets": {
+    "B1_hellaswag_val_0shot_acc": {
+      "absolute_tolerance_pp": 1.0,
+      "metric": "acc",
+      "pass_rule": "abs(measured_acc_pp - 55.1) <= 1.0",
+      "published_target_pp": 55.1,
+      "source": "arXiv 2610.23036 Table 5 \u2014 Huginn MoE HSwag = 55.10 (Part I native protocol: val, 0-shot, metric=acc, max_text_len=256, N=10042)",
+      "unit": "percentage_points",
+      "value_status": "locked_from_primary_source"
+    },
+    "B2_arc_easy_frozen_expert": {
+      "absolute_tolerance_pp": 1.5,
+      "metric": "accuracy_delta_vs_baseline_pp",
+      "note": "Delta is frozen_acc_pp - baseline_acc_pp (negative = accuracy drop under frozen identities)",
+      "pass_rule": "abs(measured_delta_pp - (-9.6)) <= 1.5 and sign(measured_delta_pp) == sign(published)",
+      "published_delta_pp": -9.6,
+      "sign_must_match_published": true,
+      "source": "arXiv 2610.23036 Appendix C \u2014 freezing route identities lowers ARC-Easy by 9.6 percentage points (original minus frozen-route)",
+      "unit": "percentage_points",
+      "value_status": "locked_from_primary_source"
+    },
+    "locked": true,
+    "paper": {
+      "arxiv_id": "2610.23036",
+      "title": "Towards Looped Models Done Right",
+      "xllm_commit_pin": "755c7b3a91081fe0f83500eabd53bd2490b8b745"
+    },
+    "task_id": "T005-S2-B-TARGETS"
+  },
+  "monitor": {
+    "cancellation_verification_example": {
+      "app_id": "ap-synthetic-deadline",
+      "cancelled": true,
+      "operation": "throughput_calibration",
+      "raw": {
+        "app_id": "ap-synthetic-deadline",
+        "source": "synthetic_unit_verification",
+        "status": "cancelled"
+      },
+      "status": "cancelled",
+      "verified_at_utc": "2026-12-14T17:17:49.789974+00:00"
+    },
+    "deadline_enforcement_supported": true,
+    "diagnosis": {
+      "events_empty": true,
+      "evidence_dir": "execution_records/t005s1",
+      "findings": [
+        {
+          "detail": "monitor_state.json initializes events=[] but the S1 script never appended to state['events']; only print/log lines were used",
+          "id": "events_never_appended",
+          "severity": "critical"
+        },
+        {
+          "detail": "monitor.log / monitor.stdout contain only monitor_start and never monitor_stop or inflight_seen, indicating the background monitor process exited (or was reaped by the parent agent shell) before observing runtime inflight records",
+          "id": "process_died_after_start",
+          "severity": "critical"
+        },
+        {
+          "detail": "S1 monitor called `modal app info --json`, which is not a valid Modal CLI command in the installed CLI; cancellation verification must use App.lookup(...).info() or app list",
+          "id": "cli_app_info_unavailable",
+          "severity": "major"
+        },
+        {
+          "detail": "Record dirs were set under /tmp/...; macOS resolves to /private/tmp/.... Glob usually still works via symlink, but monitors must Path.resolve() both runtime and final dirs",
+          "id": "path_resolve_risk",
+          "severity": "advisory"
+        }
+      ],
+      "historical_artifacts_preserved": true,
+      "log_lines": [
+        "2026-12-14T16:52:52.772004+00:00 monitor_start"
+      ],
+      "remediation": [
+        "Use routerinterp.execution.campaign_monitor for future campaigns",
+        "Launch with start_detached so the monitor outlives the agent shell",
+        "Append structured events on every inflight/app_id/termination sighting",
+        "Resolve record directories before globbing",
+        "Emit heartbeats; enforce deadlines; verify cancellations",
+        "Do not rewrite historical t005s1 artifact bytes (preserve hashes)"
+      ],
+      "seen_app_ids_empty": true,
+      "state": {
+        "cancellations": [],
+        "events": [],
+        "seen_app_ids": {}
+      },
+      "stdout_lines": [
+        "2026-12-14T16:52:52.772004+00:00 monitor_start"
+      ],
+      "task": "T005-S1-monitor-diagnosis"
+    },
+    "heartbeat_supported": true,
+    "limits": {
+      "arc_easy": 7200.0,
+      "checkpoint_download": 2520.0,
+      "hellaswag": 7200.0,
+      "image_create": 780.0,
+      "l40s_smoke": 1200.0,
+      "throughput_calibration": 1800.0,
+      "volume_create": 180.0
+    }
+  },
+  "ok": true,
+  "prohibitions": [
+    "no_paid_execution",
+    "no_custom_cuda",
+    "no_new_checkpoint_download",
+    "no_sealed_test_access",
+    "no_T006"
+  ],
+  "recorded_at_utc": "2026-12-14T17:17:49.812113+00:00",
+  "staged_l40s_plan": {
+    "abort_rule": "Authorize calibration only (\u2264$2). Stop on failure. Do not open deferred HellaSwag/ARC stages until measured throughput recalibrates costs within an explicitly authorized envelope (phase-2 ceiling $15.0)",
+    "authorized": false,
+    "calibration_ceiling_usd": 2.0,
+    "conservative_default_envelope_usd": 0.7186798100681898,
+    "conservative_total_usd_with_debug": 0.7186798100681898,
+    "default_stages": [
+      {
+        "calibration_only": true,
+        "cost": {
+          "estimate_usd_subtotal": 0.5323554148653258,
+          "estimate_usd_with_debug": 0.7186798100681898,
+          "label": "throughput_32_128_256_full_h1_h2"
+        },
+        "cost_ceiling_usd": 2.0,
+        "in_default_envelope": true,
+        "name": "throughput_calibration",
+        "order": 1,
+        "plan": {
+          "abort_rule": "Do not exceed $2.0; stop on failure; do not open benchmark sweeps until measured throughput is recorded",
+          "authorized": false,
+          "ceiling_usd": 2.0,
+          "components": {
+            "full_forward": {
+              "cpu_usd": 0.02218985512224006,
+              "estimate_usd_subtotal": 0.28645239692534474,
+              "estimate_usd_with_debug": 0.38671073584921545,
+              "gpu_seconds": 423.47051760000113,
+              "gpu_usd": 0.23417919623280062,
+              "inputs": {
+                "continuation_cost_factor": null,
+                "continuation_kind": "none",
+                "cpu_core_seconds": 1693.8820704000045,
+                "cpu_cores": 4.0,
+                "debug_multiplier": 1.35,
+                "memory_gib": 32.0,
+                "memory_gib_seconds": 13551.056563200036,
+                "n_cached_continuations": 0.0,
+                "n_full_forwards": 12.0,
+                "sec_per_full_forward_b1_conservative": 30.289209800000094,
+                "sec_per_full_forward_b1_smoke_linear": 24.231367840000075,
+                "seq_len": 256,
+                "startup_seconds": 60.0,
+                "storage_gib_months": 0.0,
+                "timing_assumptions": [
+                  "smoke_linear_from_s1_8tok_forward",
+                  "conservative_factor_1.25",
+                  "no_per_sequence_timing_caps",
+                  "cpu_memory_billed_for_gpu_active_wall"
+                ]
+              },
+              "label": "calib_full_forwards",
+              "memory_usd": 0.03008334557030408,
+              "startup_usd": 0.03318,
+              "storage_usd": 0.0
+            },
+            "h1_continuation": {
+              "cpu_usd": 0.005429502614668807,
+              "estimate_usd_subtotal": 0.07009031963104138,
+              "estimate_usd_with_debug": 0.09462193150190587,
+              "gpu_seconds": 103.61646211200014,
+              "gpu_usd": 0.05729990354793608,
+              "inputs": {
+                "continuation_cost_factor": 0.12,
+                "continuation_kind": "h1_three_layer",
+                "cpu_core_seconds": 414.46584844800054,
+                "cpu_cores": 4.0,
+                "debug_multiplier": 1.35,
+                "memory_gib": 32.0,
+                "memory_gib_seconds": 3315.7267875840043,
+                "n_cached_continuations": 12.0,
+                "n_full_forwards": 0.0,
+                "sec_per_full_forward_b1_conservative": 30.289209800000094,
+                "sec_per_full_forward_b1_smoke_linear": 24.231367840000075,
+                "seq_len": 256,
+                "startup_seconds": 60.0,
+                "storage_gib_months": 0.0,
+                "timing_assumptions": [
+                  "smoke_linear_from_s1_8tok_forward",
+                  "conservative_factor_1.25",
+                  "no_per_sequence_timing_caps",
+                  "cpu_memory_billed_for_gpu_active_wall"
+                ]
+              },
+              "label": "calib_h1_continuations",
+              "memory_usd": 0.007360913468436489,
+              "startup_usd": 0.03318,
+              "storage_usd": 0.0
+            },
+            "h2_continuation": {
+              "cpu_usd": 0.013619220317232032,
+              "estimate_usd_subtotal": 0.1758126983089396,
+              "estimate_usd_with_debug": 0.2373471427170685,
+              "gpu_seconds": 259.9087846800006,
+              "gpu_usd": 0.14372955792804035,
+              "inputs": {
+                "continuation_cost_factor": 0.55,
+                "continuation_kind": "h2_full_tail",
+                "cpu_core_seconds": 1039.6351387200025,
+                "cpu_cores": 4.0,
+                "debug_multiplier": 1.35,
+                "memory_gib": 32.0,
+                "memory_gib_seconds": 8317.08110976002,
+                "n_cached_continuations": 12.0,
+                "n_full_forwards": 0.0,
+                "sec_per_full_forward_b1_conservative": 30.289209800000094,
+                "sec_per_full_forward_b1_smoke_linear": 24.231367840000075,
+                "seq_len": 256,
+                "startup_seconds": 60.0,
+                "storage_gib_months": 0.0,
+                "timing_assumptions": [
+                  "smoke_linear_from_s1_8tok_forward",
+                  "conservative_factor_1.25",
+                  "no_per_sequence_timing_caps",
+                  "cpu_memory_billed_for_gpu_active_wall"
+                ]
+              },
+              "label": "calib_h2_continuations",
+              "memory_usd": 0.018463920063667243,
+              "startup_usd": 0.03318,
+              "storage_usd": 0.0
+            }
+          },
+          "conservative_total_usd_with_debug": 0.7186798100681898,
+          "deferred": [
+            "hellaswag_n100",
+            "hellaswag_n1000",
+            "hellaswag_full",
+            "arc_easy_frozen_expert_subset",
+            "arc_easy_frozen_expert_full"
+          ],
+          "executed": false,
+          "gpu": "L40S",
+          "l40s_usd_per_sec": 0.000553,
+          "modes": [
+            "full_forward",
+            "h1_continuation",
+            "h2_continuation"
+          ],
+          "n_cells": 9,
+          "notes": [
+            "Calibration only \u2014 no HellaSwag / ARC-Easy paid execution",
+            "Uses uncapped smoke-linear\u00d71.25 timing (no unsupported caps)",
+            "Requires separate explicit user authorization before launch"
+          ],
+          "repeats_per_cell": 3,
+          "sequence_lengths": [
+            32,
+            128,
+            256
+          ],
+          "task_id": "T005-S2-B-CALIB",
+          "warmup_runs": 1,
+          "within_ceiling": true
+        },
+        "requires_prior_success": [],
+        "stop_on_failure": true
+      },
+      {
+        "gpu_usd": 0.0,
+        "in_default_envelope": true,
+        "name": "independent_numerical_reference",
+        "note": "CPU formula / fixture site capture; no GPU",
+        "order": 1.5,
+        "requires_prior_success": [],
+        "stop_on_failure": true
+      }
+    ],
+    "deferred_additional_usd": 1814.649093717346,
+    "deferred_stages": [
+      {
+        "choice_accounting": {
+          "n_choices": 4,
+          "n_examples": 100,
+          "n_full_forwards": 400
+        },
+        "cost": {
+          "cpu_usd": 0.644293837408002,
+          "estimate_usd_subtotal": 8.317292430844825,
+          "estimate_usd_with_debug": 11.228344781640514,
+          "gpu_seconds": 12295.683920000038,
+          "gpu_usd": 6.799513207760021,
+          "inputs": {
+            "continuation_cost_factor": null,
+            "continuation_kind": "none",
+            "cpu_core_seconds": 49182.73568000015,
+            "cpu_cores": 4.0,
+            "debug_multiplier": 1.35,
+            "memory_gib": 32.0,
+            "memory_gib_seconds": 393461.8854400012,
+            "n_cached_continuations": 0.0,
+            "n_full_forwards": 400.0,
+            "sec_per_full_forward_b1_conservative": 30.289209800000094,
+            "sec_per_full_forward_b1_smoke_linear": 24.231367840000075,
+            "seq_len": 256,
+            "startup_seconds": 180.0,
+            "storage_gib_months": 0.0,
+            "timing_assumptions": [
+              "smoke_linear_from_s1_8tok_forward",
+              "conservative_factor_1.25",
+              "no_per_sequence_timing_caps",
+              "cpu_memory_billed_for_gpu_active_wall"
+            ]
+          },
+          "label": "hellaswag_100",
+          "memory_usd": 0.8734853856768027,
+          "startup_usd": 0.09954,
+          "storage_usd": 0.0
+        },
+        "deferred_until_measured_throughput": true,
+        "in_default_envelope": false,
+        "name": "hellaswag_n100",
+        "order": 2,
+        "requires_prior_success": [
+          "throughput_calibration"
+        ],
+        "stop_on_failure": true
+      },
+      {
+        "choice_accounting": {
+          "n_choices": 4,
+          "n_examples": 1000,
+          "n_full_forwards": 4000
+        },
+        "cost": {
+          "cpu_usd": 6.35805037408002,
+          "estimate_usd_subtotal": 82.07709150844825,
+          "estimate_usd_with_debug": 110.80407353640514,
+          "gpu_seconds": 121336.83920000038,
+          "gpu_usd": 67.0992720776002,
+          "inputs": {
+            "continuation_cost_factor": null,
+            "continuation_kind": "none",
+            "cpu_core_seconds": 485347.3568000015,
+            "cpu_cores": 4.0,
+            "debug_multiplier": 1.35,
+            "memory_gib": 32.0,
+            "memory_gib_seconds": 3882778.854400012,
+            "n_cached_continuations": 0.0,
+            "n_full_forwards": 4000.0,
+            "sec_per_full_forward_b1_conservative": 30.289209800000094,
+            "sec_per_full_forward_b1_smoke_linear": 24.231367840000075,
+            "seq_len": 256,
+            "startup_seconds": 180.0,
+            "storage_gib_months": 0.0,
+            "timing_assumptions": [
+              "smoke_linear_from_s1_8tok_forward",
+              "conservative_factor_1.25",
+              "no_per_sequence_timing_caps",
+              "cpu_memory_billed_for_gpu_active_wall"
+            ]
+          },
+          "label": "hellaswag_1000",
+          "memory_usd": 8.619769056768027,
+          "startup_usd": 0.09954,
+          "storage_usd": 0.0
+        },
+        "deferred_until_measured_throughput": true,
+        "in_default_envelope": false,
+        "name": "hellaswag_n1000",
+        "order": 3,
+        "requires_prior_success": [
+          "hellaswag_n100"
+        ],
+        "stop_on_failure": true
+      },
+      {
+        "choice_accounting": {
+          "baseline_plus_frozen": true,
+          "mean_choices": 4.0,
+          "n_examples": 250,
+          "n_full_forwards": 2000.0
+        },
+        "cost": {
+          "cpu_usd": 3.18374118704001,
+          "estimate_usd_subtotal": 41.09942535422413,
+          "estimate_usd_with_debug": 55.48422422820258,
+          "gpu_seconds": 60758.41960000019,
+          "gpu_usd": 33.599406038800105,
+          "inputs": {
+            "continuation_cost_factor": null,
+            "continuation_kind": "none",
+            "cpu_core_seconds": 243033.67840000076,
+            "cpu_cores": 4.0,
+            "debug_multiplier": 1.35,
+            "memory_gib": 32.0,
+            "memory_gib_seconds": 1944269.427200006,
+            "n_cached_continuations": 0.0,
+            "n_full_forwards": 2000.0,
+            "sec_per_full_forward_b1_conservative": 30.289209800000094,
+            "sec_per_full_forward_b1_smoke_linear": 24.231367840000075,
+            "seq_len": 256,
+            "startup_seconds": 180.0,
+            "storage_gib_months": 0.0,
+            "timing_assumptions": [
+              "smoke_linear_from_s1_8tok_forward",
+              "conservative_factor_1.25",
+              "no_per_sequence_timing_caps",
+              "cpu_memory_billed_for_gpu_active_wall"
+            ]
+          },
+          "label": "arc_easy_subset",
+          "memory_usd": 4.316278128384013,
+          "startup_usd": 0.09954,
+          "storage_usd": 0.0
+        },
+        "deferred_until_measured_throughput": true,
+        "in_default_envelope": false,
+        "name": "arc_easy_frozen_expert_subset",
+        "order": 4,
+        "requires_prior_success": [
+          "hellaswag_n1000"
+        ],
+        "stop_on_failure": true
+      },
+      {
+        "choice_accounting": {
+          "n_choices": 4,
+          "n_examples": 10042,
+          "n_full_forwards": 40168
+        },
+        "cost": {
+          "cpu_usd": 63.762257712511555,
+          "estimate_usd_subtotal": 823.1172062414373,
+          "estimate_usd_with_debug": 1111.2082284259404,
+          "gpu_seconds": 1216836.9792464038,
+          "gpu_usd": 672.9108495232613,
+          "inputs": {
+            "continuation_cost_factor": null,
+            "continuation_kind": "none",
+            "cpu_core_seconds": 4867347.916985615,
+            "cpu_cores": 4.0,
+            "debug_multiplier": 1.35,
+            "memory_gib": 32.0,
+            "memory_gib_seconds": 38938783.33588492,
+            "n_cached_continuations": 0.0,
+            "n_full_forwards": 40168.0,
+            "sec_per_full_forward_b1_conservative": 30.289209800000094,
+            "sec_per_full_forward_b1_smoke_linear": 24.231367840000075,
+            "seq_len": 256,
+            "startup_seconds": 180.0,
+            "storage_gib_months": 0.0,
+            "timing_assumptions": [
+              "smoke_linear_from_s1_8tok_forward",
+              "conservative_factor_1.25",
+              "no_per_sequence_timing_caps",
+              "cpu_memory_billed_for_gpu_active_wall"
+            ]
+          },
+          "label": "hellaswag_full",
+          "memory_usd": 86.44409900566453,
+          "startup_usd": 0.09954,
+          "storage_usd": 0.0
+        },
+        "deferred_until_measured_throughput": true,
+        "in_default_envelope": false,
+        "name": "hellaswag_n10042",
+        "order": 5,
+        "requires_explicit_authorization": true,
+        "requires_prior_success": [
+          "hellaswag_n1000"
+        ],
+        "stop_on_failure": true
+      },
+      {
+        "choice_accounting": {
+          "baseline_plus_frozen": true,
+          "mean_choices": 4.0,
+          "n_examples_assumed": 2376,
+          "n_full_forwards": 19008.0,
+          "note": "Lock exact N from ARC-Easy JSONL at execution"
+        },
+        "cost": {
+          "cpu_usd": 30.178066513628256,
+          "estimate_usd_subtotal": 389.5734983297461,
+          "estimate_usd_with_debug": 525.9242227451573,
+          "gpu_seconds": 575917.2998784018,
+          "gpu_usd": 318.4822668327562,
+          "inputs": {
+            "continuation_cost_factor": null,
+            "continuation_kind": "none",
+            "cpu_core_seconds": 2303669.199513607,
+            "cpu_cores": 4.0,
+            "debug_multiplier": 1.35,
+            "memory_gib": 32.0,
+            "memory_gib_seconds": 18429353.596108858,
+            "n_cached_continuations": 0.0,
+            "n_full_forwards": 19008.0,
+            "sec_per_full_forward_b1_conservative": 30.289209800000094,
+            "sec_per_full_forward_b1_smoke_linear": 24.231367840000075,
+            "seq_len": 256,
+            "startup_seconds": 180.0,
+            "storage_gib_months": 0.0,
+            "timing_assumptions": [
+              "smoke_linear_from_s1_8tok_forward",
+              "conservative_factor_1.25",
+              "no_per_sequence_timing_caps",
+              "cpu_memory_billed_for_gpu_active_wall"
+            ]
+          },
+          "label": "arc_easy_full",
+          "memory_usd": 40.91316498336166,
+          "startup_usd": 0.09954,
+          "storage_usd": 0.0
+        },
+        "deferred_until_measured_throughput": true,
+        "in_default_envelope": false,
+        "name": "arc_easy_frozen_expert_full",
+        "order": 6,
+        "requires_explicit_authorization": true,
+        "requires_prior_success": [
+          "arc_easy_frozen_expert_subset"
+        ],
+        "stop_on_failure": true
+      }
+    ],
+    "executed": false,
+    "gpu": "L40S",
+    "l40s_usd_per_sec": 0.000553,
+    "no_custom_cuda": true,
+    "no_gpu_substitution": true,
+    "no_retries": true,
+    "notes": [
+      "Default envelope: \u2264$2 calibration-only (full/H1/H2 @ 32/128/256)",
+      "HellaSwag costs use 4 forwards per example (choice count)",
+      "ARC-Easy costs use mean_choices\u00d72 (baseline+frozen)",
+      "Unsupported per-seq timing caps removed; smoke-linear\u00d71.25 explicit",
+      "CPU/memory/startup/storage included in package estimates"
+    ],
+    "optional_additional_usd": 1814.649093717346,
+    "optional_stages": [
+      {
+        "choice_accounting": {
+          "n_choices": 4,
+          "n_examples": 100,
+          "n_full_forwards": 400
+        },
+        "cost": {
+          "cpu_usd": 0.644293837408002,
+          "estimate_usd_subtotal": 8.317292430844825,
+          "estimate_usd_with_debug": 11.228344781640514,
+          "gpu_seconds": 12295.683920000038,
+          "gpu_usd": 6.799513207760021,
+          "inputs": {
+            "continuation_cost_factor": null,
+            "continuation_kind": "none",
+            "cpu_core_seconds": 49182.73568000015,
+            "cpu_cores": 4.0,
+            "debug_multiplier": 1.35,
+            "memory_gib": 32.0,
+            "memory_gib_seconds": 393461.8854400012,
+            "n_cached_continuations": 0.0,
+            "n_full_forwards": 400.0,
+            "sec_per_full_forward_b1_conservative": 30.289209800000094,
+            "sec_per_full_forward_b1_smoke_linear": 24.231367840000075,
+            "seq_len": 256,
+            "startup_seconds": 180.0,
+            "storage_gib_months": 0.0,
+            "timing_assumptions": [
+              "smoke_linear_from_s1_8tok_forward",
+              "conservative_factor_1.25",
+              "no_per_sequence_timing_caps",
+              "cpu_memory_billed_for_gpu_active_wall"
+            ]
+          },
+          "label": "hellaswag_100",
+          "memory_usd": 0.8734853856768027,
+          "startup_usd": 0.09954,
+          "storage_usd": 0.0
+        },
+        "deferred_until_measured_throughput": true,
+        "in_default_envelope": false,
+        "name": "hellaswag_n100",
+        "order": 2,
+        "requires_prior_success": [
+          "throughput_calibration"
+        ],
+        "stop_on_failure": true
+      },
+      {
+        "choice_accounting": {
+          "n_choices": 4,
+          "n_examples": 1000,
+          "n_full_forwards": 4000
+        },
+        "cost": {
+          "cpu_usd": 6.35805037408002,
+          "estimate_usd_subtotal": 82.07709150844825,
+          "estimate_usd_with_debug": 110.80407353640514,
+          "gpu_seconds": 121336.83920000038,
+          "gpu_usd": 67.0992720776002,
+          "inputs": {
+            "continuation_cost_factor": null,
+            "continuation_kind": "none",
+            "cpu_core_seconds": 485347.3568000015,
+            "cpu_cores": 4.0,
+            "debug_multiplier": 1.35,
+            "memory_gib": 32.0,
+            "memory_gib_seconds": 3882778.854400012,
+            "n_cached_continuations": 0.0,
+            "n_full_forwards": 4000.0,
+            "sec_per_full_forward_b1_conservative": 30.289209800000094,
+            "sec_per_full_forward_b1_smoke_linear": 24.231367840000075,
+            "seq_len": 256,
+            "startup_seconds": 180.0,
+            "storage_gib_months": 0.0,
+            "timing_assumptions": [
+              "smoke_linear_from_s1_8tok_forward",
+              "conservative_factor_1.25",
+              "no_per_sequence_timing_caps",
+              "cpu_memory_billed_for_gpu_active_wall"
+            ]
+          },
+          "label": "hellaswag_1000",
+          "memory_usd": 8.619769056768027,
+          "startup_usd": 0.09954,
+          "storage_usd": 0.0
+        },
+        "deferred_until_measured_throughput": true,
+        "in_default_envelope": false,
+        "name": "hellaswag_n1000",
+        "order": 3,
+        "requires_prior_success": [
+          "hellaswag_n100"
+        ],
+        "stop_on_failure": true
+      },
+      {
+        "choice_accounting": {
+          "baseline_plus_frozen": true,
+          "mean_choices": 4.0,
+          "n_examples": 250,
+          "n_full_forwards": 2000.0
+        },
+        "cost": {
+          "cpu_usd": 3.18374118704001,
+          "estimate_usd_subtotal": 41.09942535422413,
+          "estimate_usd_with_debug": 55.48422422820258,
+          "gpu_seconds": 60758.41960000019,
+          "gpu_usd": 33.599406038800105,
+          "inputs": {
+            "continuation_cost_factor": null,
+            "continuation_kind": "none",
+            "cpu_core_seconds": 243033.67840000076,
+            "cpu_cores": 4.0,
+            "debug_multiplier": 1.35,
+            "memory_gib": 32.0,
+            "memory_gib_seconds": 1944269.427200006,
+            "n_cached_continuations": 0.0,
+            "n_full_forwards": 2000.0,
+            "sec_per_full_forward_b1_conservative": 30.289209800000094,
+            "sec_per_full_forward_b1_smoke_linear": 24.231367840000075,
+            "seq_len": 256,
+            "startup_seconds": 180.0,
+            "storage_gib_months": 0.0,
+            "timing_assumptions": [
+              "smoke_linear_from_s1_8tok_forward",
+              "conservative_factor_1.25",
+              "no_per_sequence_timing_caps",
+              "cpu_memory_billed_for_gpu_active_wall"
+            ]
+          },
+          "label": "arc_easy_subset",
+          "memory_usd": 4.316278128384013,
+          "startup_usd": 0.09954,
+          "storage_usd": 0.0
+        },
+        "deferred_until_measured_throughput": true,
+        "in_default_envelope": false,
+        "name": "arc_easy_frozen_expert_subset",
+        "order": 4,
+        "requires_prior_success": [
+          "hellaswag_n1000"
+        ],
+        "stop_on_failure": true
+      },
+      {
+        "choice_accounting": {
+          "n_choices": 4,
+          "n_examples": 10042,
+          "n_full_forwards": 40168
+        },
+        "cost": {
+          "cpu_usd": 63.762257712511555,
+          "estimate_usd_subtotal": 823.1172062414373,
+          "estimate_usd_with_debug": 1111.2082284259404,
+          "gpu_seconds": 1216836.9792464038,
+          "gpu_usd": 672.9108495232613,
+          "inputs": {
+            "continuation_cost_factor": null,
+            "continuation_kind": "none",
+            "cpu_core_seconds": 4867347.916985615,
+            "cpu_cores": 4.0,
+            "debug_multiplier": 1.35,
+            "memory_gib": 32.0,
+            "memory_gib_seconds": 38938783.33588492,
+            "n_cached_continuations": 0.0,
+            "n_full_forwards": 40168.0,
+            "sec_per_full_forward_b1_conservative": 30.289209800000094,
+            "sec_per_full_forward_b1_smoke_linear": 24.231367840000075,
+            "seq_len": 256,
+            "startup_seconds": 180.0,
+            "storage_gib_months": 0.0,
+            "timing_assumptions": [
+              "smoke_linear_from_s1_8tok_forward",
+              "conservative_factor_1.25",
+              "no_per_sequence_timing_caps",
+              "cpu_memory_billed_for_gpu_active_wall"
+            ]
+          },
+          "label": "hellaswag_full",
+          "memory_usd": 86.44409900566453,
+          "startup_usd": 0.09954,
+          "storage_usd": 0.0
+        },
+        "deferred_until_measured_throughput": true,
+        "in_default_envelope": false,
+        "name": "hellaswag_n10042",
+        "order": 5,
+        "requires_explicit_authorization": true,
+        "requires_prior_success": [
+          "hellaswag_n1000"
+        ],
+        "stop_on_failure": true
+      },
+      {
+        "choice_accounting": {
+          "baseline_plus_frozen": true,
+          "mean_choices": 4.0,
+          "n_examples_assumed": 2376,
+          "n_full_forwards": 19008.0,
+          "note": "Lock exact N from ARC-Easy JSONL at execution"
+        },
+        "cost": {
+          "cpu_usd": 30.178066513628256,
+          "estimate_usd_subtotal": 389.5734983297461,
+          "estimate_usd_with_debug": 525.9242227451573,
+          "gpu_seconds": 575917.2998784018,
+          "gpu_usd": 318.4822668327562,
+          "inputs": {
+            "continuation_cost_factor": null,
+            "continuation_kind": "none",
+            "cpu_core_seconds": 2303669.199513607,
+            "cpu_cores": 4.0,
+            "debug_multiplier": 1.35,
+            "memory_gib": 32.0,
+            "memory_gib_seconds": 18429353.596108858,
+            "n_cached_continuations": 0.0,
+            "n_full_forwards": 19008.0,
+            "sec_per_full_forward_b1_conservative": 30.289209800000094,
+            "sec_per_full_forward_b1_smoke_linear": 24.231367840000075,
+            "seq_len": 256,
+            "startup_seconds": 180.0,
+            "storage_gib_months": 0.0,
+            "timing_assumptions": [
+              "smoke_linear_from_s1_8tok_forward",
+              "conservative_factor_1.25",
+              "no_per_sequence_timing_caps",
+              "cpu_memory_billed_for_gpu_active_wall"
+            ]
+          },
+          "label": "arc_easy_full",
+          "memory_usd": 40.91316498336166,
+          "startup_usd": 0.09954,
+          "storage_usd": 0.0
+        },
+        "deferred_until_measured_throughput": true,
+        "in_default_envelope": false,
+        "name": "arc_easy_frozen_expert_full",
+        "order": 6,
+        "requires_explicit_authorization": true,
+        "requires_prior_success": [
+          "arc_easy_frozen_expert_subset"
+        ],
+        "stop_on_failure": true
+      }
+    ],
+    "phase2_instrumentation_ceiling_usd": 15.0,
+    "stages": [
+      {
+        "calibration_only": true,
+        "cost": {
+          "estimate_usd_subtotal": 0.5323554148653258,
+          "estimate_usd_with_debug": 0.7186798100681898,
+          "label": "throughput_32_128_256_full_h1_h2"
+        },
+        "cost_ceiling_usd": 2.0,
+        "in_default_envelope": true,
+        "name": "throughput_calibration",
+        "order": 1,
+        "plan": {
+          "abort_rule": "Do not exceed $2.0; stop on failure; do not open benchmark sweeps until measured throughput is recorded",
+          "authorized": false,
+          "ceiling_usd": 2.0,
+          "components": {
+            "full_forward": {
+              "cpu_usd": 0.02218985512224006,
+              "estimate_usd_subtotal": 0.28645239692534474,
+              "estimate_usd_with_debug": 0.38671073584921545,
+              "gpu_seconds": 423.47051760000113,
+              "gpu_usd": 0.23417919623280062,
+              "inputs": {
+                "continuation_cost_factor": null,
+                "continuation_kind": "none",
+                "cpu_core_seconds": 1693.8820704000045,
+                "cpu_cores": 4.0,
+                "debug_multiplier": 1.35,
+                "memory_gib": 32.0,
+                "memory_gib_seconds": 13551.056563200036,
+                "n_cached_continuations": 0.0,
+                "n_full_forwards": 12.0,
+                "sec_per_full_forward_b1_conservative": 30.289209800000094,
+                "sec_per_full_forward_b1_smoke_linear": 24.231367840000075,
+                "seq_len": 256,
+                "startup_seconds": 60.0,
+                "storage_gib_months": 0.0,
+                "timing_assumptions": [
+                  "smoke_linear_from_s1_8tok_forward",
+                  "conservative_factor_1.25",
+                  "no_per_sequence_timing_caps",
+                  "cpu_memory_billed_for_gpu_active_wall"
+                ]
+              },
+              "label": "calib_full_forwards",
+              "memory_usd": 0.03008334557030408,
+              "startup_usd": 0.03318,
+              "storage_usd": 0.0
+            },
+            "h1_continuation": {
+              "cpu_usd": 0.005429502614668807,
+              "estimate_usd_subtotal": 0.07009031963104138,
+              "estimate_usd_with_debug": 0.09462193150190587,
+              "gpu_seconds": 103.61646211200014,
+              "gpu_usd": 0.05729990354793608,
+              "inputs": {
+                "continuation_cost_factor": 0.12,
+                "continuation_kind": "h1_three_layer",
+                "cpu_core_seconds": 414.46584844800054,
+                "cpu_cores": 4.0,
+                "debug_multiplier": 1.35,
+                "memory_gib": 32.0,
+                "memory_gib_seconds": 3315.7267875840043,
+                "n_cached_continuations": 12.0,
+                "n_full_forwards": 0.0,
+                "sec_per_full_forward_b1_conservative": 30.289209800000094,
+                "sec_per_full_forward_b1_smoke_linear": 24.231367840000075,
+                "seq_len": 256,
+                "startup_seconds": 60.0,
+                "storage_gib_months": 0.0,
+                "timing_assumptions": [
+                  "smoke_linear_from_s1_8tok_forward",
+                  "conservative_factor_1.25",
+                  "no_per_sequence_timing_caps",
+                  "cpu_memory_billed_for_gpu_active_wall"
+                ]
+              },
+              "label": "calib_h1_continuations",
+              "memory_usd": 0.007360913468436489,
+              "startup_usd": 0.03318,
+              "storage_usd": 0.0
+            },
+            "h2_continuation": {
+              "cpu_usd": 0.013619220317232032,
+              "estimate_usd_subtotal": 0.1758126983089396,
+              "estimate_usd_with_debug": 0.2373471427170685,
+              "gpu_seconds": 259.9087846800006,
+              "gpu_usd": 0.14372955792804035,
+              "inputs": {
+                "continuation_cost_factor": 0.55,
+                "continuation_kind": "h2_full_tail",
+                "cpu_core_seconds": 1039.6351387200025,
+                "cpu_cores": 4.0,
+                "debug_multiplier": 1.35,
+                "memory_gib": 32.0,
+                "memory_gib_seconds": 8317.08110976002,
+                "n_cached_continuations": 12.0,
+                "n_full_forwards": 0.0,
+                "sec_per_full_forward_b1_conservative": 30.289209800000094,
+                "sec_per_full_forward_b1_smoke_linear": 24.231367840000075,
+                "seq_len": 256,
+                "startup_seconds": 60.0,
+                "storage_gib_months": 0.0,
+                "timing_assumptions": [
+                  "smoke_linear_from_s1_8tok_forward",
+                  "conservative_factor_1.25",
+                  "no_per_sequence_timing_caps",
+                  "cpu_memory_billed_for_gpu_active_wall"
+                ]
+              },
+              "label": "calib_h2_continuations",
+              "memory_usd": 0.018463920063667243,
+              "startup_usd": 0.03318,
+              "storage_usd": 0.0
+            }
+          },
+          "conservative_total_usd_with_debug": 0.7186798100681898,
+          "deferred": [
+            "hellaswag_n100",
+            "hellaswag_n1000",
+            "hellaswag_full",
+            "arc_easy_frozen_expert_subset",
+            "arc_easy_frozen_expert_full"
+          ],
+          "executed": false,
+          "gpu": "L40S",
+          "l40s_usd_per_sec": 0.000553,
+          "modes": [
+            "full_forward",
+            "h1_continuation",
+            "h2_continuation"
+          ],
+          "n_cells": 9,
+          "notes": [
+            "Calibration only \u2014 no HellaSwag / ARC-Easy paid execution",
+            "Uses uncapped smoke-linear\u00d71.25 timing (no unsupported caps)",
+            "Requires separate explicit user authorization before launch"
+          ],
+          "repeats_per_cell": 3,
+          "sequence_lengths": [
+            32,
+            128,
+            256
+          ],
+          "task_id": "T005-S2-B-CALIB",
+          "warmup_runs": 1,
+          "within_ceiling": true
+        },
+        "requires_prior_success": [],
+        "stop_on_failure": true
+      },
+      {
+        "gpu_usd": 0.0,
+        "in_default_envelope": true,
+        "name": "independent_numerical_reference",
+        "note": "CPU formula / fixture site capture; no GPU",
+        "order": 1.5,
+        "requires_prior_success": [],
+        "stop_on_failure": true
+      }
+    ],
+    "task_id": "T005-S2-B-PLAN",
+    "timing_caps_removed": true,
+    "within_calibration_ceiling": true,
+    "within_phase2_ceiling": true
+  },
+  "task": "T005-S2-B",
+  "thresholds": {
+    "behavioral": {
+      "B1_hellaswag_val_0shot_acc": {
+        "absolute_tolerance_pp": 1.0,
+        "max_text_len": 256,
+        "metric": "accuracy",
+        "n_full": 10042,
+        "pass_rule": "abs(measured_acc_pp - 55.1) <= 1.0",
+        "published_target_pp": 55.1,
+        "published_target_status": "locked_from_primary_source",
+        "source": "arXiv 2610.23036 Table 5 \u2014 Huginn MoE HSwag = 55.10 (Part I native protocol: val, 0-shot, metric=acc, max_text_len=256, N=10042)",
+        "split": "validation"
+      },
+      "B2_arc_easy_frozen_expert": {
+        "absolute_tolerance_pp": 1.5,
+        "benchmark": "arc_easy",
+        "metric": "accuracy_delta_vs_baseline",
+        "pass_rule": "abs(measured_delta_pp - (-9.6)) <= 1.5",
+        "published_delta_pp": -9.6,
+        "published_delta_status": "locked_from_primary_source",
+        "sign_must_match_published": true,
+        "source": "arXiv 2610.23036 Appendix C \u2014 freezing route identities lowers ARC-Easy by 9.6 percentage points (original minus frozen-route)"
+      }
+    },
+    "custom_cuda_forbidden": true,
+    "gpu_substitutions_forbidden": true,
+    "independent_reference_required": true,
+    "locked_before_execution": true,
+    "locked_targets": {
+      "B1_hellaswag_val_0shot_acc": {
+        "absolute_tolerance_pp": 1.0,
+        "metric": "acc",
+        "pass_rule": "abs(measured_acc_pp - 55.1) <= 1.0",
+        "published_target_pp": 55.1,
+        "source": "arXiv 2610.23036 Table 5 \u2014 Huginn MoE HSwag = 55.10 (Part I native protocol: val, 0-shot, metric=acc, max_text_len=256, N=10042)",
+        "unit": "percentage_points",
+        "value_status": "locked_from_primary_source"
+      },
+      "B2_arc_easy_frozen_expert": {
+        "absolute_tolerance_pp": 1.5,
+        "metric": "accuracy_delta_vs_baseline_pp",
+        "note": "Delta is frozen_acc_pp - baseline_acc_pp (negative = accuracy drop under frozen identities)",
+        "pass_rule": "abs(measured_delta_pp - (-9.6)) <= 1.5 and sign(measured_delta_pp) == sign(published)",
+        "published_delta_pp": -9.6,
+        "sign_must_match_published": true,
+        "source": "arXiv 2610.23036 Appendix C \u2014 freezing route identities lowers ARC-Easy by 9.6 percentage points (original minus frozen-route)",
+        "unit": "percentage_points",
+        "value_status": "locked_from_primary_source"
+      },
+      "locked": true,
+      "paper": {
+        "arxiv_id": "2610.23036",
+        "title": "Towards Looped Models Done Right",
+        "xllm_commit_pin": "755c7b3a91081fe0f83500eabd53bd2490b8b745"
+      },
+      "task_id": "T005-S2-B-TARGETS"
+    },
+    "numerical": {
+      "BF16_rmsnorm_max_abs": {
+        "dtype": "bfloat16",
+        "metric": "max_abs_err",
+        "note": "Provisional BF16 bound pending flip-floor lock",
+        "pass_if_le": 0.02
+      },
+      "F1_rmsnorm_fp32_max_abs": {
+        "dtype": "float32",
+        "metric": "max_abs_err",
+        "pass_if_le": 1e-05
+      },
+      "F2_rope_fp32_bit_exact_before_cast": {
+        "dtype": "float32",
+        "metric": "bit_exact",
+        "pass_if": true
+      },
+      "F3_router_indices_exact": {
+        "metric": "indices_equal",
+        "pass_if": true
+      },
+      "F3_router_scores_fp32_max_abs": {
+        "dtype": "float32",
+        "metric": "max_abs_err",
+        "pass_if_le": 1e-06
+      },
+      "F4_swiglu_synthetic_max_abs": {
+        "metric": "max_abs_err",
+        "pass_if_le": 1e-05
+      },
+      "F5_diagonal_injection_max_abs": {
+        "metric": "max_abs_err",
+        "pass_if_le": 1e-05
+      },
+      "F6_hashed_state_b1_max_abs": {
+        "metric": "max_abs_err",
+        "pass_if_le": 1e-05
+      },
+      "F7_schedule_length": {
+        "metric": "logical_layer_executions",
+        "pass_if_eq": 112
+      },
+      "F8_self_consistency_short_prompt": {
+        "independent_validation": false,
+        "metric": "repeated_run_identity",
+        "note": "Required engineering check; does NOT count as independent xLLM/reference validation",
+        "pass_if": true
+      }
+    },
+    "self_consistency_is_independent": false,
+    "task_id": "T005-S2-B-THRESH"
+  },
+  "throughput_local_smoke": {
+    "cells": [
+      {
+        "device": "cpu",
+        "mode": "full_forward",
+        "peak_gpu_memory_bytes": null,
+        "repeats": 1,
+        "sequence_length": 32,
+        "tokens_per_s": 16967.8725839363,
+        "wall_seconds_mean": 0.0018859170377254486,
+        "wall_seconds_samples": [
+          0.0018859170377254486
+        ],
+        "wall_seconds_std": 0.0,
+        "warmup": 0
+      },
+      {
+        "continuation_cost_factor_vs_full": 0.5370066699160686,
+        "device": "cpu",
+        "mode": "h1_continuation",
+        "peak_gpu_memory_bytes": null,
+        "repeats": 1,
+        "sequence_length": 32,
+        "tokens_per_s": 31597.1356307144,
+        "wall_seconds_mean": 0.00101275002816692,
+        "wall_seconds_samples": [
+          0.00101275002816692
+        ],
+        "wall_seconds_std": 0.0,
+        "warmup": 0
+      },
+      {
+        "continuation_cost_factor_vs_full": 1.015112003132858,
+        "device": "cpu",
+        "mode": "h2_continuation",
+        "peak_gpu_memory_bytes": null,
+        "repeats": 1,
+        "sequence_length": 32,
+        "tokens_per_s": 16715.271350914703,
+        "wall_seconds_mean": 0.001914417021907866,
+        "wall_seconds_samples": [
+          0.001914417021907866
+        ],
+        "wall_seconds_std": 0.0,
+        "warmup": 0
+      }
+    ],
+    "device": "cpu",
+    "executed": true,
+    "modes": [
+      "full_forward",
+      "h1_continuation",
+      "h2_continuation"
+    ],
+    "sequence_lengths": [
+      32
+    ],
+    "synchronized": true,
+    "task_id": "T005-S2-B-THR-MEASURE"
+  },
+  "throughput_protocol": {
+    "batch_size": 1,
+    "calibration_from_s1_smoke": {
+      "forward_seconds": 0.7572302450000024,
+      "note": "Planning scales from the measured S1 smoke forward with explicit assumptions; no unsupported per-seq timing caps. Replace with measured cells after authorized calibration.",
+      "tokens": 8
+    },
+    "dtype": "bfloat16",
+    "executed": false,
+    "gpu": "L40S",
+    "h1_h2_measured_separately": true,
+    "matrix": [
+      {
+        "modes": [
+          {
+            "description": "Full Huginn forward (112 logical layers) B=1 BF16",
+            "measure": [
+              "wall_seconds",
+              "tokens_per_s",
+              "peak_gpu_memory_bytes"
+            ],
+            "mode": "full_forward"
+          },
+          {
+            "description": "H1 three-layer measurement window from prefix cache (kind=h1_three_layer); separate from H2",
+            "measure": [
+              "wall_seconds",
+              "tokens_per_s",
+              "peak_gpu_memory_bytes",
+              "continuation_cost_factor_vs_full"
+            ],
+            "mode": "h1_continuation"
+          },
+          {
+            "description": "H2 full-tail continuation from prefix cache (kind=h2_full_tail); separate from H1",
+            "measure": [
+              "wall_seconds",
+              "tokens_per_s",
+              "peak_gpu_memory_bytes",
+              "continuation_cost_factor_vs_full"
+            ],
+            "mode": "h2_continuation"
+          }
+        ],
+        "sequence_length": 32
+      },
+      {
+        "modes": [
+          {
+            "description": "Full Huginn forward (112 logical layers) B=1 BF16",
+            "measure": [
+              "wall_seconds",
+              "tokens_per_s",
+              "peak_gpu_memory_bytes"
+            ],
+            "mode": "full_forward"
+          },
+          {
+            "description": "H1 three-layer measurement window from prefix cache (kind=h1_three_layer); separate from H2",
+            "measure": [
+              "wall_seconds",
+              "tokens_per_s",
+              "peak_gpu_memory_bytes",
+              "continuation_cost_factor_vs_full"
+            ],
+            "mode": "h1_continuation"
+          },
+          {
+            "description": "H2 full-tail continuation from prefix cache (kind=h2_full_tail); separate from H1",
+            "measure": [
+              "wall_seconds",
+              "tokens_per_s",
+              "peak_gpu_memory_bytes",
+              "continuation_cost_factor_vs_full"
+            ],
+            "mode": "h2_continuation"
+          }
+        ],
+        "sequence_length": 128
+      },
+      {
+        "modes": [
+          {
+            "description": "Full Huginn forward (112 logical layers) B=1 BF16",
+            "measure": [
+              "wall_seconds",
+              "tokens_per_s",
+              "peak_gpu_memory_bytes"
+            ],
+            "mode": "full_forward"
+          },
+          {
+            "description": "H1 three-layer measurement window from prefix cache (kind=h1_three_layer); separate from H2",
+            "measure": [
+              "wall_seconds",
+              "tokens_per_s",
+              "peak_gpu_memory_bytes",
+              "continuation_cost_factor_vs_full"
+            ],
+            "mode": "h1_continuation"
+          },
+          {
+            "description": "H2 full-tail continuation from prefix cache (kind=h2_full_tail); separate from H1",
+            "measure": [
+              "wall_seconds",
+              "tokens_per_s",
+              "peak_gpu_memory_bytes",
+              "continuation_cost_factor_vs_full"
+            ],
+            "mode": "h2_continuation"
+          }
+        ],
+        "sequence_length": 256
+      }
+    ],
+    "modes": [
+      "full_forward",
+      "h1_continuation",
+      "h2_continuation"
+    ],
+    "outputs_required": [
+      "per_cell mean/std wall seconds for full / H1 / H2",
+      "tokens_per_s",
+      "peak_gpu_memory_bytes when CUDA available",
+      "H1 and H2 continuation_cost_factor vs full at each seq length"
+    ],
+    "repeats_per_cell": 3,
+    "sequence_lengths": [
+      32,
+      128,
+      256
+    ],
+    "synchronized": true,
+    "task_id": "T005-S2-B-THR",
+    "warmup_runs": 1
+  }
+}
