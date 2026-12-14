@@ -1,0 +1,26 @@
+{
+  "campaign_cap_usd": 15.0,
+  "campaign_consumed_usd": 5.8902206,
+  "execution_commit": "c7e2b5f8f34e37502e65d7a6031dca50375737a4",
+  "image_r1": {
+    "image_id": "im-dyZyQpw99pvWCZNicIXH5Y",
+    "root_cause": "FA3 hopper: precompiled wheel 404 (cu122 guess); source build then failed because clang++ 0.0.0 is below CUDA 12.8 minimum and PyTorch expects g++ on Linux. wheel/setuptools metadata issue from prior attempt is resolved."
+  },
+  "ledger_consumed": {
+    "T005-B-checkpoint-download": 1.1802672,
+    "T005-B-image-build": 1.4533104,
+    "T005-B-image-build-R1": 1.4533104,
+    "T005-B-volume-create": 1.8033325999999998
+  },
+  "operations": {
+    "checkpoint_download": "succeeded_prior_preserved",
+    "gpu_smoke": "not_started",
+    "image_build": "failed_prior",
+    "image_build_R1": "failed",
+    "volume_create": "succeeded_prior"
+  },
+  "proposed_next_fix_not_executed": "Force g++/CXX for FA3 CUDA extension build on Modal image builders; do not rely on missing precompiled cu122 wheels for cu128+torch2.11.",
+  "remaining_authorized_usd": 9.1097794,
+  "status": "stopped_after_image_build_r1_failure",
+  "task": "T005-B-R1"
+}

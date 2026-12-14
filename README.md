@@ -96,7 +96,7 @@ pip install -e ".[huginn-planning]"
 - **T005-A-R1** — Executable jobs / Xet / lifecycle: audited at `45d24e8…`, partially accepted.
 - **T005-A-R2** — Execution correctness: audited at `d34c651…`, remediations required.
 - **T005-A-R3** — Final SDK execution corrections: approved at `9c953f8…`.
-- **T005-B** — Authorized remote integration ($15): volumes + checkpoint verified; GPU image-build failed; smoke not started.
+- **T005-B / R1** — Authorized remote integration ($15): checkpoint preserved; image-build and R1 rebuild failed (FA3 toolchain); smoke not started.
 - **T005** — Incomplete; not independently approved. T006–T026 not started.
 - **IPR-02–IPR-06** — Pending.
 

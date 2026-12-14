@@ -1,6 +1,6 @@
 # Roadmap
 
-**Status:** Phase 1 **complete**. IPR-01 **CLEARED**. **T005-A** approved at `9c953f8…`. **T005-B** authorized at $15 and **stopped** after GPU image-build failure (checkpoint verified; smoke not run). **T005** incomplete and not independently approved. App ledger consumed ~$4.44 of $15; platform billing may lag.
+**Status:** Phase 1 **complete**. IPR-01 **CLEARED**. **T005-A** approved at `9c953f8…`. **T005-B/R1** under $15 campaign: checkpoint verified; GPU image-build and R1 rebuild both failed; smoke not run. **T005** incomplete and not independently approved. App ledger ~$5.89 of $15; platform billing may lag.
 
 **Source:** Research-lead specifications through IPR-01 clearance. Do not independently add, reorder, or expand implementation tasks T001–T026. Independent phase review gates (IPR-01–IPR-06) are mandatory governance, not additional scientific tasks.
 
@@ -56,7 +56,8 @@ May proceed after IPR-01 clearance. T005-A is the authorized local preparation; 
 | T005-A-R1 | Executable jobs / Xet / guarded lifecycle | Audited `45d24e8…` — **partially accepted** |
 | T005-A-R2 | Lifecycle, resource, FA3, provenance correctness | Audited `d34c651…` — remediations required |
 | T005-A-R3 | Final SDK execution corrections | **Approved** at `9c953f8…` |
-| T005-B | Authorized volume/download/image/smoke ($15) | **Stopped** — image-build failed; smoke not started |
+| T005-B | Authorized volume/download/image/smoke ($15) | Checkpoint OK; image-build failed |
+| T005-B-R1 | Controlled image rebuild (`T005-B-image-build-R1`) | **Stopped** — FA3 g++/wheel-URL failure; smoke not started |
 | T005 | Huginn-500B integration (complete only after T005-B) | **Incomplete — not independently approved** |
 | T006 | Architecture mapping (empirical 8/12/8 map; cross-iteration routers; site verification) | Not started |
 | T007 | Instrumentation (hooks; injection records; clamp/replay; `tokens_per_expert`) | Not started |

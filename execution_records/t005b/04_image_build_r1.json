@@ -1,0 +1,22 @@
+{
+  "campaign_cap_usd": 15.0,
+  "checkpoint_preserved": true,
+  "error_type": "ImageBuildError",
+  "estimated_cost_usd": 1.4533104,
+  "git_commit_sha": "c7e2b5f8f34e37502e65d7a6031dca50375737a4",
+  "gpu_smoke_not_started": true,
+  "ledger_consumed_usd_campaign": 5.8902206,
+  "logs_command": "modal image logs im-dyZyQpw99pvWCZNicIXH5Y",
+  "logs_path": "results/t005b/04_image_build_r1_logs.txt",
+  "measured_cost_usd": "pending_platform_billing",
+  "modal_image_id_attempted": "im-dyZyQpw99pvWCZNicIXH5Y",
+  "no_further_retry_authorized": true,
+  "operation": "image_build",
+  "recorded_at": "2026-12-14T00:48:02.200328+00:00",
+  "remaining_authorized_usd": 9.1097794,
+  "root_cause": "FA3 hopper: precompiled wheel 404 (cu122 guess); source build then failed because clang++ 0.0.0 is below CUDA 12.8 minimum and PyTorch expects g++ on Linux. wheel/setuptools metadata issue from prior attempt is resolved.",
+  "run_id": "T005-B-image-build-R1",
+  "status": "failed",
+  "volumes_preserved": true,
+  "which": "gpu"
+}

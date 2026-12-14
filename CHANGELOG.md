@@ -4,6 +4,13 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T005-B-R1 — Controlled GPU environment rebuild (2026-12-14)
+
+- Authorized one-shot `T005-B-image-build-R1` under existing $15 campaign; preserved volumes/checkpoint/ledger.
+- Recipe hash now includes wheel/setuptools/packaging/ninja; metadata failure resolved.
+- Rebuild failed (`im-dyZyQpw99pvWCZNicIXH5Y`): FA3 source build needs g++ (clang++ rejected); precompiled wheel 404.
+- GPU smoke not started; no further retry. App ledger ~$5.89 of $15.
+
 ### T005-B — Authorized remote integration attempt (2026-12-14)
 
 - Authorized $15 campaign; created volumes; downloaded and verified Huginn-500B checkpoint (manifest `9737e916…`, 12 files).
