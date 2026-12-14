@@ -112,12 +112,27 @@ def _append_event(state: dict[str, Any], event: dict[str, Any]) -> None:
 
 
 def default_operation_limits() -> dict[str, float]:
+    """Per-operation monitor deadlines (seconds).
+
+    Behavioral-pilot deadlines align with the aggregate watchdog for the
+    T005-S2-D L40S ResourceSpec (billable_seconds = max_runtime + overhead +
+    scaledown). Full HellaSwag/ARC sweeps remain separately gated and longer.
+    """
+    from routerinterp.models.pilot_estimate import l40s_pilot_spec
+    from routerinterp.models.s0_estimate import watchdog_seconds_for_spec
+
+    pilot_watchdog = float(watchdog_seconds_for_spec(l40s_pilot_spec()))
     return {
         "image_create": 780.0,
         "volume_create": 180.0,
         "checkpoint_download": 2520.0,
         "l40s_smoke": 1200.0,
         "throughput_calibration": 1800.0,
+        # T005-S2-D diagnostic pilots — aligned to aggregate watchdog.
+        "behavioral_pilot": pilot_watchdog,
+        "hellaswag_n100": pilot_watchdog,
+        "arc_easy_n100": pilot_watchdog,
+        # Deferred full sweeps (not authorized under the $2 pilot).
         "hellaswag": 7200.0,
         "arc_easy": 7200.0,
     }

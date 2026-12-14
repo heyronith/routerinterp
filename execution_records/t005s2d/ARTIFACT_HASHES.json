@@ -1,0 +1,15 @@
+{
+  "SUMMARY.json": "33382b51c10ab8581c75250164b8c12208ac7a189d152f766cf68d747f1c2019",
+  "appendix_c_verification.json": "7b1734607a66522e15e657466eb3a73b200ef6644066585340dd75f6fae067ce",
+  "arc_easy_n100_protocol.json": "cc6f76af2645ad7183e12113241272e7839510ef71ace534264cc4880973eda3",
+  "cost_plan.json": "8cfec39ae47daa69e3e90506efdfd6c998f579f8cd0980702246e1a11adff148",
+  "datasets.json": "e0bea6e44913358236e16e116d042a3c6e79dbd157b5d1693cc6b41d6218ad2a",
+  "hellaswag_n100_protocol.json": "c07ebc3020cf623492cf735540548f130967dcfa761d4e5af6ff09de146c9b29",
+  "local_smoke.json": "b6a75ed72abb0a17482570b9fbdc3d8e6bed0ebc8d8013386b77e04394ebea92",
+  "modal_pipeline_local.json": "928467526bb2fc74da26b6422018e5c4208f13ecfbd731b00e60a9955788c12e",
+  "monitor_deadlines.json": "cde5cba15a70ba746db9acf05154f9c9eea8671a1eb228308059e5c21fc13949",
+  "proposed_authorization.json": "33853f35b7378c16473cdd0aa4950fc0d2dec9bf773954c5c3cd6d8152c3f16b",
+  "readiness.json": "39b0ef3960bea93cd9953c8adafbe352ee1dd3bd636288e77545bee09193e1ed",
+  "t005s1_artifact_hash_check.json": "a351534f2ff49f2dae753e37ac0dc2a7c92a07d57e2fa21044d5ec33d803b2a1",
+  "t005s2c_artifact_hash_check.json": "74180729e6bd8f5f1050d114db3030464b1f10581ef3237b7979e6806780c87f"
+}

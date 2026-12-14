@@ -1,0 +1,1300 @@
+{
+  "authorization_usd": 0,
+  "baseline": "f1007fad534ef1e7bc505b99a3ba37f71ed1482d",
+  "ci": {
+    "t005s1_artifact_hashes_preserved": {
+      "hash_manifest": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t005s1/ARTIFACT_HASHES.json",
+      "mismatches": [],
+      "missing": [],
+      "n_recorded": 56,
+      "ok": true
+    },
+    "t005s2b_artifact_hashes_preserved": {
+      "hash_manifest": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t005s2b/ARTIFACT_HASHES.json",
+      "mismatches": [],
+      "missing": [],
+      "n_recorded": 12,
+      "ok": true
+    },
+    "t005s2b_r1_artifact_hashes_preserved": {
+      "hash_manifest": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t005s2b_r1/ARTIFACT_HASHES.json",
+      "mismatches": [],
+      "missing": [],
+      "n_recorded": 7,
+      "ok": true
+    },
+    "t005s2c_artifact_hashes_preserved": {
+      "hash_manifest": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t005s2c/ARTIFACT_HASHES.json",
+      "mismatches": [],
+      "missing": [],
+      "n_recorded": 22,
+      "ok": true
+    }
+  },
+  "modal_pipeline_error": null,
+  "modal_pipeline_local": {
+    "aggregate_watchdog_seconds": 1210.0,
+    "app_name": "routerinterp-pytorch-l40s-behavioral-pilot",
+    "artifact_subdir": "moe_huginn/500b",
+    "authorized": false,
+    "cost_plan": {
+      "aggregate_watchdog_seconds": 1210.0,
+      "authorized": false,
+      "billable_seconds": 1210.0,
+      "breakdown_usd": {
+        "cpu": 0.126808,
+        "gpu": 0.66913,
+        "memory": 0.12893759999999999,
+        "network": 0.02,
+        "storage": 0.0,
+        "total": 0.9448756
+      },
+      "ceiling_usd": 2.0,
+      "diagnostic_pilot_only": true,
+      "existing_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+      "measured_stage_costs_usd": {
+        "arc_easy_n100_paired_usd_with_debug": 0.28424211499304686,
+        "hellaswag_n100_usd_with_debug": 0.22430851749652342,
+        "source": "execution_records/t005s2c/cost_projections_recalibrated.json"
+      },
+      "measured_stages_sum_usd": 0.5085506324895703,
+      "measured_stages_within_ceiling": true,
+      "no_T006": true,
+      "no_checkpoint_redownload": true,
+      "no_full_benchmark_sweeps": true,
+      "resource": {
+        "cpu_cores": 8.0,
+        "gpu": "L40S",
+        "max_containers": 1,
+        "max_runtime_seconds": 900.0,
+        "memory_gib": 48.0,
+        "min_containers": 0,
+        "network_egress_gib": 0.5,
+        "retries": 0,
+        "scaledown_window_seconds": 10.0,
+        "startup_overhead_seconds": 300.0,
+        "startup_timeout_seconds": 300.0,
+        "storage_gib_months": 0.0
+      },
+      "reuse_checkpoint_volume": true,
+      "run_id": "T005-S2-D-l40s-behavioral-pilot",
+      "status": "proposed",
+      "task_id": "T005-S2-D",
+      "watchdog_matches_billable": true,
+      "within_ceiling": true,
+      "workspace_id": "ronithworks"
+    },
+    "diagnostic_pilot_only": true,
+    "existing_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+    "function_qualname": "l40s_behavioral_pilot_job",
+    "kwargs": {
+      "cpu": 8.0,
+      "gpu": "L40S",
+      "max_containers": 1,
+      "memory": 49152,
+      "min_containers": 0,
+      "retries": 0,
+      "scaledown_window": 10,
+      "startup_timeout": 300,
+      "timeout": 900
+    },
+    "monitor_deadlines": {
+      "aligned_with_aggregate_watchdog": true,
+      "arc_easy_n100": 1210.0,
+      "behavioral_pilot": 1210.0,
+      "hellaswag_n100": 1210.0
+    },
+    "no_T006": true,
+    "no_full_benchmark_sweeps": true,
+    "rebuild_dependencies": false,
+    "remote_execution": false,
+    "resource_equality_enforced": true,
+    "resource_spec": {
+      "cpu_cores": 8.0,
+      "gpu": "L40S",
+      "max_containers": 1,
+      "max_runtime_seconds": 900.0,
+      "memory_gib": 48.0,
+      "min_containers": 0,
+      "network_egress_gib": 0.5,
+      "retries": 0,
+      "scaledown_window_seconds": 10.0,
+      "startup_overhead_seconds": 300.0,
+      "startup_timeout_seconds": 300.0,
+      "storage_gib_months": 0.0
+    },
+    "run_id": "T005-S2-D-l40s-behavioral-pilot",
+    "status": "proposed",
+    "task_id": "T005-S2-D",
+    "volume_mount": "/models",
+    "volume_name": "routerinterp-models",
+    "within_ceiling": true
+  },
+  "monitor_deadlines": {
+    "arc_easy": 7200.0,
+    "arc_easy_n100": 1210.0,
+    "behavioral_pilot": 1210.0,
+    "checkpoint_download": 2520.0,
+    "hellaswag": 7200.0,
+    "hellaswag_n100": 1210.0,
+    "image_create": 780.0,
+    "l40s_smoke": 1200.0,
+    "throughput_calibration": 1800.0,
+    "volume_create": 180.0
+  },
+  "ok": true,
+  "prohibitions": [
+    "no_paid_execution",
+    "no_full_benchmark_sweeps",
+    "no_checkpoint_redownload",
+    "no_T006",
+    "authorization_remains_proposed"
+  ],
+  "proposed_authorization": {
+    "approved_by": "user+research-lead",
+    "expires_at": "2026-12-31T23:59:59+00:00",
+    "gpu": "L40S",
+    "max_budget_usd": 2.0,
+    "max_containers": 1,
+    "max_cpu_cores": 8.0,
+    "max_memory_gib": 48.0,
+    "max_runtime_seconds": 900.0,
+    "min_containers": 0,
+    "network_egress_gib": 0.5,
+    "retries": 0,
+    "run_id": "T005-S2-D-l40s-behavioral-pilot",
+    "scaledown_window_seconds": 10.0,
+    "startup_overhead_seconds": 300.0,
+    "startup_timeout_seconds": 300.0,
+    "status": "proposed",
+    "storage_gib_months": 0.0,
+    "task_id": "T005-S2-D",
+    "workspace_id": "ronithworks"
+  },
+  "readiness": {
+    "appendix_c_verification": {
+      "checks": [
+        {
+          "detail": "Run natural top-2 routing; record expert *identities* (indices) per recurrent layer application",
+          "id": "iteration_0_natural_top2",
+          "ok": true
+        },
+        {
+          "detail": "Reuse iteration-1 expert identities; recompute sigmoid scores from the *current* hidden state for those fixed indices; renormalize the top-2 scores",
+          "id": "iterations_2_8_frozen_identities_recomputed_scores",
+          "ok": true
+        },
+        {
+          "detail": [
+            "Freeze scores from iteration 1",
+            "Resample identities each iteration",
+            "Change tokenizer / template"
+          ],
+          "id": "do_not_freeze_scores",
+          "ok": true
+        },
+        {
+          "detail": "freeze_expert_identities_after_first_iteration",
+          "id": "runtime_flag_wired",
+          "ok": true
+        },
+        {
+          "detail": "frozen_acc_pp - baseline_acc_pp",
+          "id": "delta_definition",
+          "ok": true
+        },
+        {
+          "detail": -9.6,
+          "id": "published_delta_locked",
+          "ok": true
+        },
+        {
+          "detail": {
+            "baseline_and_frozen": "routerinterp.fidelity.frozen_expert.evaluate_arc_easy_frozen_delta"
+          },
+          "id": "executable_api",
+          "ok": true
+        }
+      ],
+      "note": "Verification is protocol/wiring agreement with Appendix C; N=100 pilots are diagnostic and do not claim full ARC-Easy equivalence to the published \u22129.6 pp delta.",
+      "ok": true,
+      "paper_reference": "Appendix C (arXiv 2610.23036)",
+      "protocol": "appendix_c_frozen_expert_identities",
+      "task_id": "T005-S2-D-APPENDIX-C"
+    },
+    "arc_easy_n100": {
+      "appendix_c_verification": {
+        "checks": [
+          {
+            "detail": "Run natural top-2 routing; record expert *identities* (indices) per recurrent layer application",
+            "id": "iteration_0_natural_top2",
+            "ok": true
+          },
+          {
+            "detail": "Reuse iteration-1 expert identities; recompute sigmoid scores from the *current* hidden state for those fixed indices; renormalize the top-2 scores",
+            "id": "iterations_2_8_frozen_identities_recomputed_scores",
+            "ok": true
+          },
+          {
+            "detail": [
+              "Freeze scores from iteration 1",
+              "Resample identities each iteration",
+              "Change tokenizer / template"
+            ],
+            "id": "do_not_freeze_scores",
+            "ok": true
+          },
+          {
+            "detail": "freeze_expert_identities_after_first_iteration",
+            "id": "runtime_flag_wired",
+            "ok": true
+          },
+          {
+            "detail": "frozen_acc_pp - baseline_acc_pp",
+            "id": "delta_definition",
+            "ok": true
+          },
+          {
+            "detail": -9.6,
+            "id": "published_delta_locked",
+            "ok": true
+          },
+          {
+            "detail": {
+              "baseline_and_frozen": "routerinterp.fidelity.frozen_expert.evaluate_arc_easy_frozen_delta"
+            },
+            "id": "executable_api",
+            "ok": true
+          }
+        ],
+        "note": "Verification is protocol/wiring agreement with Appendix C; N=100 pilots are diagnostic and do not claim full ARC-Easy equivalence to the published \u22129.6 pp delta.",
+        "ok": true,
+        "paper_reference": "Appendix C (arXiv 2610.23036)",
+        "protocol": "appendix_c_frozen_expert_identities",
+        "task_id": "T005-S2-D-APPENDIX-C"
+      },
+      "batch_size": 1,
+      "comparison": {
+        "absolute_tolerance_pp": 1.5,
+        "acceptance": "Reproduce published Appendix C ARC-Easy delta within \u00b11.5 pp absolute with matching sign",
+        "baseline": "natural top-2 each iteration (no freeze)",
+        "delta_definition": "frozen_acc_pp - baseline_acc_pp",
+        "metric": "accuracy",
+        "published_delta_pp": -9.6,
+        "published_source": "arXiv 2610.23036 Appendix C \u2014 freezing route identities lowers ARC-Easy by 9.6 percentage points (original minus frozen-route)",
+        "treatment": "frozen identities + recomputed/renormalized scores"
+      },
+      "dataset_downloaded": false,
+      "diagnostic_pilot_only": true,
+      "dtype": "bfloat16",
+      "executable_api": {
+        "baseline_and_frozen": "routerinterp.fidelity.frozen_expert.evaluate_arc_easy_frozen_delta"
+      },
+      "executed": false,
+      "gpu": "L40S",
+      "intervention": {
+        "do_not": [
+          "Freeze scores from iteration 1",
+          "Resample identities each iteration",
+          "Change tokenizer / template"
+        ],
+        "iteration_1": "Run natural top-2 routing; record expert *identities* (indices) per recurrent layer application",
+        "iterations_2_through_8": "Reuse iteration-1 expert identities; recompute sigmoid scores from the *current* hidden state for those fixed indices; renormalize the top-2 scores",
+        "runtime_flag": "freeze_expert_identities_after_first_iteration"
+      },
+      "loop_times": 8,
+      "max_text_len": 512,
+      "mc_suite": [
+        "arc_easy",
+        "arc_challenge",
+        "boolq",
+        "copa",
+        "piqa",
+        "mmlu"
+      ],
+      "model_pins": {
+        "hub_id": "IFM/LoopedLM-P1-moe-huginn-500b",
+        "hub_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+        "manifest_sha256": "9737e9164c83537845fc809a1f5217655f7587e3e0c29b632c77ff02dc33b421"
+      },
+      "not_full_benchmark_equivalence": true,
+      "paired_baseline_and_frozen": true,
+      "paper_reference": "Appendix C (arXiv 2610.23036)",
+      "pilot_n": 100,
+      "primary_benchmark": "arc_easy",
+      "probe_diagnostics": {
+        "n_inputs": 48,
+        "note": "Probe set optional; primary gate is ARC-Easy accuracy delta",
+        "optional": true
+      },
+      "protocol": "appendix_c_frozen_expert_identities",
+      "recurrent_physical_layers": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "schedule_length": 112,
+      "sealed_test_access": false,
+      "selection": {
+        "algorithm": "sha256_rank_v1",
+        "benchmark": "ARC-Easy",
+        "dataset_bytes_hash_status": "deferred_until_download",
+        "hf_config": "ARC-Easy",
+        "hf_id": "allenai/ai2_arc",
+        "hf_revision": "210d026faf9955653af961948712990814ba8880",
+        "indices": [
+          0,
+          4,
+          37,
+          57,
+          64,
+          78,
+          127,
+          155,
+          172,
+          173,
+          183,
+          188,
+          221,
+          278,
+          365,
+          378,
+          474,
+          478,
+          492,
+          494,
+          516,
+          548,
+          582,
+          594,
+          651,
+          669,
+          673,
+          678,
+          689,
+          726,
+          762,
+          788,
+          790,
+          808,
+          831,
+          885,
+          960,
+          981,
+          982,
+          989,
+          990,
+          992,
+          993,
+          1038,
+          1044,
+          1086,
+          1125,
+          1126,
+          1127,
+          1149,
+          1165,
+          1173,
+          1202,
+          1245,
+          1291,
+          1292,
+          1296,
+          1317,
+          1319,
+          1357,
+          1387,
+          1416,
+          1450,
+          1461,
+          1495,
+          1497,
+          1500,
+          1552,
+          1636,
+          1649,
+          1688,
+          1735,
+          1742,
+          1745,
+          1773,
+          1798,
+          1801,
+          1835,
+          1836,
+          1849,
+          1885,
+          1908,
+          1946,
+          1947,
+          1949,
+          1972,
+          2065,
+          2106,
+          2125,
+          2138,
+          2165,
+          2185,
+          2239,
+          2262,
+          2266,
+          2285,
+          2329,
+          2340,
+          2342,
+          2365
+        ],
+        "n_full": 2376,
+        "n_select": 100,
+        "note": "Content SHA-256 of the downloaded ARC-Easy test shard is verified at activated launch; prepare-only does not download.",
+        "seed": 20251214,
+        "selection_plan_sha256": "480f3d7dd4399e75c1d4e625b09c02bb3cb3c93a9bacd8aaf5eecf931f4d2866",
+        "split": "test"
+      },
+      "stages": [
+        "protocol_lock",
+        "subset_smoke",
+        "full_arc_easy"
+      ],
+      "task_id": "T005-S2-D-ARC100",
+      "xllm_commit": "755c7b3a91081fe0f83500eabd53bd2490b8b745"
+    },
+    "authorization_usd": 0,
+    "boundary_completed_recurrences": 4,
+    "ceiling_usd": 2.0,
+    "cost_plan": {
+      "aggregate_watchdog_seconds": 1210.0,
+      "authorized": false,
+      "billable_seconds": 1210.0,
+      "breakdown_usd": {
+        "cpu": 0.126808,
+        "gpu": 0.66913,
+        "memory": 0.12893759999999999,
+        "network": 0.02,
+        "storage": 0.0,
+        "total": 0.9448756
+      },
+      "ceiling_usd": 2.0,
+      "diagnostic_pilot_only": true,
+      "existing_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+      "measured_stage_costs_usd": {
+        "arc_easy_n100_paired_usd_with_debug": 0.28424211499304686,
+        "hellaswag_n100_usd_with_debug": 0.22430851749652342,
+        "source": "execution_records/t005s2c/cost_projections_recalibrated.json"
+      },
+      "measured_stages_sum_usd": 0.5085506324895703,
+      "measured_stages_within_ceiling": true,
+      "no_T006": true,
+      "no_checkpoint_redownload": true,
+      "no_full_benchmark_sweeps": true,
+      "resource": {
+        "cpu_cores": 8.0,
+        "gpu": "L40S",
+        "max_containers": 1,
+        "max_runtime_seconds": 900.0,
+        "memory_gib": 48.0,
+        "min_containers": 0,
+        "network_egress_gib": 0.5,
+        "retries": 0,
+        "scaledown_window_seconds": 10.0,
+        "startup_overhead_seconds": 300.0,
+        "startup_timeout_seconds": 300.0,
+        "storage_gib_months": 0.0
+      },
+      "reuse_checkpoint_volume": true,
+      "run_id": "T005-S2-D-l40s-behavioral-pilot",
+      "status": "proposed",
+      "task_id": "T005-S2-D",
+      "watchdog_matches_billable": true,
+      "within_ceiling": true,
+      "workspace_id": "ronithworks"
+    },
+    "datasets": {
+      "arc_easy": {
+        "algorithm": "sha256_rank_v1",
+        "benchmark": "ARC-Easy",
+        "dataset_bytes_hash_status": "deferred_until_download",
+        "hf_config": "ARC-Easy",
+        "hf_id": "allenai/ai2_arc",
+        "hf_revision": "210d026faf9955653af961948712990814ba8880",
+        "indices": [
+          0,
+          4,
+          37,
+          57,
+          64,
+          78,
+          127,
+          155,
+          172,
+          173,
+          183,
+          188,
+          221,
+          278,
+          365,
+          378,
+          474,
+          478,
+          492,
+          494,
+          516,
+          548,
+          582,
+          594,
+          651,
+          669,
+          673,
+          678,
+          689,
+          726,
+          762,
+          788,
+          790,
+          808,
+          831,
+          885,
+          960,
+          981,
+          982,
+          989,
+          990,
+          992,
+          993,
+          1038,
+          1044,
+          1086,
+          1125,
+          1126,
+          1127,
+          1149,
+          1165,
+          1173,
+          1202,
+          1245,
+          1291,
+          1292,
+          1296,
+          1317,
+          1319,
+          1357,
+          1387,
+          1416,
+          1450,
+          1461,
+          1495,
+          1497,
+          1500,
+          1552,
+          1636,
+          1649,
+          1688,
+          1735,
+          1742,
+          1745,
+          1773,
+          1798,
+          1801,
+          1835,
+          1836,
+          1849,
+          1885,
+          1908,
+          1946,
+          1947,
+          1949,
+          1972,
+          2065,
+          2106,
+          2125,
+          2138,
+          2165,
+          2185,
+          2239,
+          2262,
+          2266,
+          2285,
+          2329,
+          2340,
+          2342,
+          2365
+        ],
+        "n_full": 2376,
+        "n_select": 100,
+        "note": "Content SHA-256 of the downloaded ARC-Easy test shard is verified at activated launch; prepare-only does not download.",
+        "seed": 20251214,
+        "selection_plan_sha256": "480f3d7dd4399e75c1d4e625b09c02bb3cb3c93a9bacd8aaf5eecf931f4d2866",
+        "split": "test"
+      },
+      "diagnostic_only": true,
+      "downloaded": false,
+      "hellaswag": {
+        "algorithm": "sha256_rank_v1",
+        "benchmark": "HellaSwag",
+        "dataset_bytes_hash_status": "deferred_until_download",
+        "hf_id": "Rowan/hellaswag",
+        "hf_revision": "6774d74db0a963013d28bd9323c32de8dd506038",
+        "indices": [
+          4,
+          478,
+          494,
+          516,
+          548,
+          582,
+          651,
+          669,
+          673,
+          678,
+          762,
+          960,
+          981,
+          1038,
+          1149,
+          1165,
+          1202,
+          1450,
+          1801,
+          1849,
+          1908,
+          1946,
+          1972,
+          2106,
+          2165,
+          2185,
+          2342,
+          2420,
+          2425,
+          2537,
+          2589,
+          2590,
+          2597,
+          2741,
+          2756,
+          2826,
+          2839,
+          2924,
+          3140,
+          3233,
+          3309,
+          3570,
+          3621,
+          3625,
+          3677,
+          3712,
+          3771,
+          3827,
+          3840,
+          3910,
+          3918,
+          3925,
+          3995,
+          4142,
+          4203,
+          4217,
+          4232,
+          4581,
+          4596,
+          4632,
+          4689,
+          4794,
+          4860,
+          5083,
+          5202,
+          5483,
+          5587,
+          5742,
+          5962,
+          5973,
+          6012,
+          6564,
+          6913,
+          6988,
+          7130,
+          7172,
+          7312,
+          7525,
+          7581,
+          7781,
+          7814,
+          7952,
+          8130,
+          8276,
+          8821,
+          8899,
+          9079,
+          9156,
+          9163,
+          9185,
+          9198,
+          9205,
+          9331,
+          9355,
+          9483,
+          9514,
+          9546,
+          9759,
+          9769,
+          10034
+        ],
+        "n_full": 10042,
+        "n_select": 100,
+        "note": "Content SHA-256 of the downloaded validation shard is verified at activated launch; prepare-only does not download.",
+        "seed": 20251214,
+        "selection_plan_sha256": "25c91368017920509031184bb97d2c97d5a01414c3aebe94409d9a2b231297f3",
+        "split": "validation"
+      },
+      "not_full_benchmark_equivalence": true,
+      "pilot_n": 100,
+      "prohibitions": [
+        "do_not_download_under_prepare_only",
+        "do_not_alter_selection_seed_or_algorithm",
+        "do_not_treat_N100_as_full_benchmark_equivalence"
+      ],
+      "task_id": "T005-S2-D-DATA"
+    },
+    "diagnostic_pilot_only": true,
+    "hellaswag_n100": {
+      "batch_size": 1,
+      "benchmark": "HellaSwag",
+      "chat_template": null,
+      "dataset_downloaded": false,
+      "dataset_revision": "6774d74db0a963013d28bd9323c32de8dd506038",
+      "diagnostic_pilot_only": true,
+      "dtype": "bfloat16",
+      "executable_api": {
+        "preprocess": "routerinterp.fidelity.hellaswag.hellaswag_preprocess",
+        "score": "routerinterp.fidelity.hellaswag.evaluate_hellaswag",
+        "tokenize": "routerinterp.fidelity.hellaswag.render_hellaswag_example"
+      },
+      "executed": false,
+      "full_n": 10042,
+      "gpu": "L40S",
+      "max_text_len": 256,
+      "metric": "acc",
+      "model_pins": {
+        "hub_id": "IFM/LoopedLM-P1-moe-huginn-500b",
+        "hub_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+        "manifest_sha256": "9737e9164c83537845fc809a1f5217655f7587e3e0c29b632c77ff02dc33b421"
+      },
+      "n_choices": 4,
+      "n_full": 10042,
+      "not_full_benchmark_equivalence": true,
+      "pilot_n": 100,
+      "prohibitions": [
+        "Do not use a different tokenizer or chat template",
+        "Do not silently truncate below max_text_len protocol",
+        "Do not treat published score alone as numerical fidelity",
+        "Do not download the dataset under $0 authorization"
+      ],
+      "published_target": {
+        "absolute_tolerance_pp": 1.0,
+        "source": "arXiv 2610.23036 Table 5 \u2014 Huginn MoE HSwag = 55.10 (Part I native protocol: val, 0-shot, metric=acc, max_text_len=256, N=10042)",
+        "value": 55.1,
+        "value_status": "locked_from_primary_source"
+      },
+      "published_target_applies_to_full_n_only": true,
+      "scoring": "part1_native_continuation_likelihood",
+      "selection": {
+        "algorithm": "sha256_rank_v1",
+        "benchmark": "HellaSwag",
+        "dataset_bytes_hash_status": "deferred_until_download",
+        "hf_id": "Rowan/hellaswag",
+        "hf_revision": "6774d74db0a963013d28bd9323c32de8dd506038",
+        "indices": [
+          4,
+          478,
+          494,
+          516,
+          548,
+          582,
+          651,
+          669,
+          673,
+          678,
+          762,
+          960,
+          981,
+          1038,
+          1149,
+          1165,
+          1202,
+          1450,
+          1801,
+          1849,
+          1908,
+          1946,
+          1972,
+          2106,
+          2165,
+          2185,
+          2342,
+          2420,
+          2425,
+          2537,
+          2589,
+          2590,
+          2597,
+          2741,
+          2756,
+          2826,
+          2839,
+          2924,
+          3140,
+          3233,
+          3309,
+          3570,
+          3621,
+          3625,
+          3677,
+          3712,
+          3771,
+          3827,
+          3840,
+          3910,
+          3918,
+          3925,
+          3995,
+          4142,
+          4203,
+          4217,
+          4232,
+          4581,
+          4596,
+          4632,
+          4689,
+          4794,
+          4860,
+          5083,
+          5202,
+          5483,
+          5587,
+          5742,
+          5962,
+          5973,
+          6012,
+          6564,
+          6913,
+          6988,
+          7130,
+          7172,
+          7312,
+          7525,
+          7581,
+          7781,
+          7814,
+          7952,
+          8130,
+          8276,
+          8821,
+          8899,
+          9079,
+          9156,
+          9163,
+          9185,
+          9198,
+          9205,
+          9331,
+          9355,
+          9483,
+          9514,
+          9546,
+          9759,
+          9769,
+          10034
+        ],
+        "n_full": 10042,
+        "n_select": 100,
+        "note": "Content SHA-256 of the downloaded validation shard is verified at activated launch; prepare-only does not download.",
+        "seed": 20251214,
+        "selection_plan_sha256": "25c91368017920509031184bb97d2c97d5a01414c3aebe94409d9a2b231297f3",
+        "split": "validation"
+      },
+      "shots": 0,
+      "split": "validation",
+      "stages": [
+        100,
+        1000,
+        10042
+      ],
+      "task_id": "T005-S2-D-HS100",
+      "tokenizer": "checkpoint_native",
+      "xllm_pin": {
+        "code_commit": "755c7b3a91081fe0f83500eabd53bd2490b8b745",
+        "eval_protocol": "paper_part1/eval_protocol.py",
+        "task_module": "paper_part1/tasks/hellaswag.py"
+      }
+    },
+    "local_smoke": {
+      "arc_easy_smoke": {
+        "delta_pp": 0.0,
+        "n_full_forwards": 24,
+        "target_check": {
+          "abs_delta_pp": 9.6,
+          "measured_delta_pp": 0.0,
+          "pass": false,
+          "sign_matches": false,
+          "target_delta_pp": -9.6,
+          "tolerance_pp": 1.5
+        }
+      },
+      "cache_boundary": {
+        "boundary_completed_recurrences": 4,
+        "cache_boundary": {
+          "atol": 1e-05,
+          "cache_seq_len_preserved": true,
+          "completed_recurrences": 4,
+          "hidden_max_abs_err": 0.0,
+          "indices_exact": true,
+          "logits_max_abs_err": 0.0,
+          "ok": true,
+          "prefix_kind": "h1_three_layer",
+          "routing_keys_compared": [
+            {
+              "indices_exact": true,
+              "iteration": 4,
+              "layer_id": 2,
+              "scores_max_abs_err": 0.0
+            },
+            {
+              "indices_exact": true,
+              "iteration": 4,
+              "layer_id": 3,
+              "scores_max_abs_err": 0.0
+            },
+            {
+              "indices_exact": true,
+              "iteration": 4,
+              "layer_id": 4,
+              "scores_max_abs_err": 0.0
+            }
+          ],
+          "scores_max_abs_err": 0.0
+        },
+        "ok": true,
+        "paid_execution": false,
+        "routing_vs_reference": {
+          "claims_pretrained_fidelity": false,
+          "independent_module": "routerinterp.runtime.references",
+          "n_layers_checked": 3,
+          "ok": true,
+          "reports": [
+            {
+              "device_aligned": true,
+              "dtype_aligned": true,
+              "indices_exact": true,
+              "layer_id": 0,
+              "ok": true,
+              "scores_max_abs_err": 0.0
+            },
+            {
+              "device_aligned": true,
+              "dtype_aligned": true,
+              "indices_exact": true,
+              "layer_id": 1,
+              "ok": true,
+              "scores_max_abs_err": 0.0
+            },
+            {
+              "device_aligned": true,
+              "dtype_aligned": true,
+              "indices_exact": true,
+              "layer_id": 2,
+              "ok": true,
+              "scores_max_abs_err": 0.0
+            }
+          ]
+        }
+      },
+      "diagnostic_pilot_only": true,
+      "hellaswag_smoke": {
+        "acc": 0.0,
+        "n": 3,
+        "n_full_forwards": 12
+      },
+      "independent_reference": {
+        "claims_pretrained_fidelity": false,
+        "ok": true
+      },
+      "ok": true,
+      "paid_execution": false,
+      "report": {
+        "arc_easy": {
+          "baseline": {
+            "acc_pp": 0.0,
+            "confidence": {
+              "acc_pp": 0.0,
+              "method": "wilson",
+              "n": 3,
+              "n_correct": 0,
+              "wilson_ci_95_pp": {
+                "high": 56.15060804490177,
+                "low": 0.0
+              }
+            },
+            "items": [
+              {
+                "acc_pp": 0.0,
+                "correct": false,
+                "frozen": false,
+                "index": 0,
+                "label": 1,
+                "nll": [
+                  21.392271041870117,
+                  32.62760543823242,
+                  30.51360511779785,
+                  23.483612060546875
+                ],
+                "pred": 0
+              },
+              {
+                "acc_pp": 0.0,
+                "correct": false,
+                "frozen": false,
+                "index": 1,
+                "label": 1,
+                "nll": [
+                  21.392271041870117,
+                  32.62760543823242,
+                  30.51360511779785,
+                  23.483612060546875
+                ],
+                "pred": 0
+              },
+              {
+                "acc_pp": 0.0,
+                "correct": false,
+                "frozen": false,
+                "index": 2,
+                "label": 1,
+                "nll": [
+                  21.392271041870117,
+                  32.62760543823242,
+                  30.51360511779785,
+                  23.483612060546875
+                ],
+                "pred": 0
+              }
+            ],
+            "n": 3
+          },
+          "delta_pp": 0.0,
+          "frozen": {
+            "acc_pp": 0.0,
+            "confidence": {
+              "acc_pp": 0.0,
+              "method": "wilson",
+              "n": 3,
+              "n_correct": 0,
+              "wilson_ci_95_pp": {
+                "high": 56.15060804490177,
+                "low": 0.0
+              }
+            },
+            "items": [
+              {
+                "acc_pp": 0.0,
+                "correct": false,
+                "frozen": true,
+                "index": 0,
+                "label": 1,
+                "nll": [
+                  21.39227294921875,
+                  32.62760925292969,
+                  30.51447105407715,
+                  23.483613967895508
+                ],
+                "pred": 0
+              },
+              {
+                "acc_pp": 0.0,
+                "correct": false,
+                "frozen": true,
+                "index": 1,
+                "label": 1,
+                "nll": [
+                  21.39227294921875,
+                  32.62760925292969,
+                  30.51447105407715,
+                  23.483613967895508
+                ],
+                "pred": 0
+              },
+              {
+                "acc_pp": 0.0,
+                "correct": false,
+                "frozen": true,
+                "index": 2,
+                "label": 1,
+                "nll": [
+                  21.39227294921875,
+                  32.62760925292969,
+                  30.51447105407715,
+                  23.483613967895508
+                ],
+                "pred": 0
+              }
+            ],
+            "n": 3
+          },
+          "paired_intervention": {
+            "baseline_acc_pp": 0.0,
+            "delta_ci_95_pp": {
+              "high": 0.0,
+              "low": 0.0,
+              "method": "normal_approx_paired_item_deltas"
+            },
+            "delta_pp": 0.0,
+            "item_deltas_pp": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mcnemar": {
+              "baseline_only": 0,
+              "both_correct": 0,
+              "neither_correct": 3,
+              "treatment_only": 0
+            },
+            "n": 3,
+            "treatment_acc_pp": 0.0
+          },
+          "published_delta_pp": -9.6
+        },
+        "diagnostic_pilot_only": true,
+        "hellaswag": {
+          "aggregate": {
+            "acc_pp": 0.0,
+            "n": 3
+          },
+          "confidence": {
+            "acc_pp": 0.0,
+            "method": "wilson",
+            "n": 3,
+            "n_correct": 0,
+            "wilson_ci_95_pp": {
+              "high": 56.15060804490177,
+              "low": 0.0
+            }
+          },
+          "items": [
+            {
+              "acc_pp": 0.0,
+              "correct": false,
+              "frozen": null,
+              "index": 0,
+              "label": 0,
+              "nll": [
+                109.96775817871094,
+                86.83778381347656,
+                98.5242919921875,
+                104.49842834472656
+              ],
+              "pred": 1
+            },
+            {
+              "acc_pp": 0.0,
+              "correct": false,
+              "frozen": null,
+              "index": 1,
+              "label": 0,
+              "nll": [
+                109.96775817871094,
+                86.83778381347656,
+                98.5242919921875,
+                104.49842834472656
+              ],
+              "pred": 1
+            },
+            {
+              "acc_pp": 0.0,
+              "correct": false,
+              "frozen": null,
+              "index": 2,
+              "label": 0,
+              "nll": [
+                109.96775817871094,
+                86.83778381347656,
+                98.5242919921875,
+                104.49842834472656
+              ],
+              "pred": 1
+            }
+          ]
+        },
+        "not_full_benchmark_equivalence": true,
+        "task_id": "T005-S2-D-REPORT"
+      }
+    },
+    "locked_targets": {
+      "B1_hellaswag_val_0shot_acc": {
+        "absolute_tolerance_pp": 1.0,
+        "metric": "acc",
+        "pass_rule": "abs(measured_acc_pp - 55.1) <= 1.0",
+        "published_target_pp": 55.1,
+        "source": "arXiv 2610.23036 Table 5 \u2014 Huginn MoE HSwag = 55.10 (Part I native protocol: val, 0-shot, metric=acc, max_text_len=256, N=10042)",
+        "unit": "percentage_points",
+        "value_status": "locked_from_primary_source"
+      },
+      "B2_arc_easy_frozen_expert": {
+        "absolute_tolerance_pp": 1.5,
+        "metric": "accuracy_delta_vs_baseline_pp",
+        "note": "Delta is frozen_acc_pp - baseline_acc_pp (negative = accuracy drop under frozen identities)",
+        "pass_rule": "abs(measured_delta_pp - (-9.6)) <= 1.5 and sign(measured_delta_pp) == sign(published)",
+        "published_delta_pp": -9.6,
+        "sign_must_match_published": true,
+        "source": "arXiv 2610.23036 Appendix C \u2014 freezing route identities lowers ARC-Easy by 9.6 percentage points (original minus frozen-route)",
+        "unit": "percentage_points",
+        "value_status": "locked_from_primary_source"
+      },
+      "locked": true,
+      "paper": {
+        "arxiv_id": "2610.23036",
+        "title": "Towards Looped Models Done Right",
+        "xllm_commit_pin": "755c7b3a91081fe0f83500eabd53bd2490b8b745"
+      },
+      "task_id": "T005-S2-B-TARGETS"
+    },
+    "not_full_benchmark_equivalence": true,
+    "ok": true,
+    "prohibitions": [
+      "no_paid_execution_until_activated",
+      "no_full_benchmark_sweeps",
+      "no_checkpoint_redownload",
+      "no_T006"
+    ],
+    "proposed_authorization": {
+      "approved_by": "user+research-lead",
+      "expires_at": "2026-12-31T23:59:59+00:00",
+      "gpu": "L40S",
+      "max_budget_usd": 2.0,
+      "max_containers": 1,
+      "max_cpu_cores": 8.0,
+      "max_memory_gib": 48.0,
+      "max_runtime_seconds": 900.0,
+      "min_containers": 0,
+      "network_egress_gib": 0.5,
+      "retries": 0,
+      "run_id": "T005-S2-D-l40s-behavioral-pilot",
+      "scaledown_window_seconds": 10.0,
+      "startup_overhead_seconds": 300.0,
+      "startup_timeout_seconds": 300.0,
+      "status": "proposed",
+      "storage_gib_months": 0.0,
+      "task_id": "T005-S2-D",
+      "workspace_id": "ronithworks"
+    },
+    "run_id": "T005-S2-D-l40s-behavioral-pilot",
+    "task": "T005-S2-D"
+  },
+  "recorded_at_utc": "2026-12-14T19:24:04.064240+00:00",
+  "task": "T005-S2-D"
+}

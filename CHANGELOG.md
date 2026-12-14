@@ -4,6 +4,12 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T005-S2-D — Behavioral fidelity pilot preparation (2026-12-14)
+
+- Guarded L40S pilot entrypoint; pinned Hub datasets + deterministic N=100 selection; Appendix C scoring verification.
+- Boundary-4 cache EQ; independent routing reference checks; item-level CI reporting; proposed ≤$2 auth; monitor deadlines aligned.
+- Evidence: `execution_records/t005s2d/`. Report: `tasks/T005-S2-D.md`. No launch / sweeps / T006.
+
 ### T005-S2-C — Pretrained throughput calibration (2026-12-14)
 
 - Activate ≤$2 L40S calibration envelope; H1 after four completed recurrences; remote failures propagate.

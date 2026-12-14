@@ -1,0 +1,12 @@
+{
+  "arc_easy": 7200.0,
+  "arc_easy_n100": 1210.0,
+  "behavioral_pilot": 1210.0,
+  "checkpoint_download": 2520.0,
+  "hellaswag": 7200.0,
+  "hellaswag_n100": 1210.0,
+  "image_create": 780.0,
+  "l40s_smoke": 1200.0,
+  "throughput_calibration": 1800.0,
+  "volume_create": 180.0
+}
