@@ -1,0 +1,22 @@
+# Exact pins for the authorized Huginn GPU Modal image (T005-B).
+# Image build must install against these constraints where applicable.
+# Record actual installed versions in the build provenance artifact.
+
+torch==2.11.0
+huggingface_hub==2.7.0
+tiktoken==0.8.0
+typeguard>=4.5.0
+safetensors
+einops
+sentencepiece
+tqdm
+fire
+blobfile
+pyarrow
+transformers
+nvidia-ml-py
+hf_xet
+
+# Source pins (not PyPI wheels):
+# flash_attn_3 @ git+https://github.com/Dao-AILab/flash-attention.git@e2743ab5b3803bb672b16437ba98a3b1d4576c50#subdirectory=hopper
+# xllm @ git+https://github.com/ifm-ai/xllm-loop.git@755c7b3a91081fe0f83500eabd53bd2490b8b745

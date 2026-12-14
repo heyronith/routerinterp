@@ -58,8 +58,9 @@ IMAGE_BUILD_NOTE = (
     "Remote image build (CUDA extensions + FlashAttention 3 hopper + xLLM "
     "xllm_extension) cannot be bounded reliably before execution. Compile time "
     "depends on cold caches, FA3 hopper build, and Modal builder scheduling. "
-    "The 2h CPU envelope below is a planning ceiling, not a guarantee. "
-    "Authorize image construction as its own run_id; escalate if overrun."
+    "The 2h CPU envelope below is a planning estimate only — not an enforceable "
+    "Modal billing limit. Authorize image construction as its own run_id; "
+    "escalate if overrun. Record exact installed dependency versions at build."
 )
 
 
@@ -72,7 +73,8 @@ def download_resource_spec() -> ResourceSpec:
         startup_overhead_seconds=DOWNLOAD_STARTUP_OVERHEAD,
         scaledown_window_seconds=DOWNLOAD_SCALEDOWN,
         startup_timeout_seconds=DOWNLOAD_STARTUP_TIMEOUT,
-        storage_gib_months=VOLUME_STORAGE_GIB_MONTHS,
+        # Persistent storage is charged once under volume_create — do not double-count.
+        storage_gib_months=0.0,
         network_egress_gib=DOWNLOAD_NETWORK_EGRESS_GIB,
         max_containers=1,
         min_containers=0,

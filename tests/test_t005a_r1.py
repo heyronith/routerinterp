@@ -374,6 +374,7 @@ def test_mocked_smoke_suite_returns_measurements(tmp_path: Path) -> None:
         results_dir=tmp_path / "results",
         run_id="unit-smoke",
         git_commit_sha="a" * 40,
+        require_fa3=False,
     )
     assert result.checks["native_loader_initialization"] is True
     assert result.checks["finite_next_token_logits"] is True
@@ -394,12 +395,12 @@ def test_job_bodies_are_not_placeholders() -> None:
     assert "execute_smoke_suite" in source
     assert "models_volume.commit()" in source
     assert huginn_job.integration_plan()["placeholder_bodies"] is False
+    assert huginn_job.integration_plan()["cpu_gpu_apps_isolated"] is True
     recipe = huginn_job.image_recipe()
     assert "cuda" in recipe["cuda_base"]
     assert recipe["flash_attention"]["commit"] == huginn_job.FA3_COMMIT
-    assert "debian_slim" not in source.split("def build_gpu_image")[1].split(
-        "def build_download_image"
-    )[0]
+    gpu_fn = source.split("def build_gpu_image")[1].split("def _volume_handles")[0]
+    assert "debian_slim" not in gpu_fn
 
 
 def test_resource_specs_match_function_kwargs() -> None:
@@ -495,8 +496,7 @@ def test_authorized_lifecycle_consumes_before_callable(
             gpu_authorized=True,
         )
         assert run_authorized("gpu_smoke", auth, remote) == "ok"
-        assert order[0] == "contact"
-        assert order[1] == "remote"
+        assert order == ["remote"]
         # Second use of same run_id must fail.
         with pytest.raises(PreflightError):
             run_authorized("gpu_smoke", auth, remote)

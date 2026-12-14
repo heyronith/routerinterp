@@ -417,8 +417,8 @@ def test_resource_spec_consistency_with_modal_module() -> None:
     assert huginn_job.SMOKE_KWARGS["retries"] == 0
     assert huginn_job.SMOKE_KWARGS["max_containers"] == 1
     source = (_repo() / "modal_jobs" / "huginn_integration.py").read_text()
-    assert "create_if_missing" in source
-    assert "create_if_missing\": False" in source or "create_if_missing=False" in source
+    assert "create_if_missing=False" in source
+    assert "Volume.objects.create" in source
     assert "web_endpoint" not in source
     assert "schedule" not in source
 
@@ -429,26 +429,23 @@ def test_missing_authorization_rejected() -> None:
     contacts: list[str] = []
     register_remote_contact_hook(lambda: contacts.append("remote"))
     try:
-
-        def boom(*_a: object, **_k: object) -> None:
-            raise AssertionError("remote must not be called")
-
-        huginn_job.download_and_verify_checkpoint = type(  # type: ignore[assignment]
-            "F", (), {"remote": staticmethod(boom)}
-        )
-        huginn_job.huginn_smoke_test = type(  # type: ignore[assignment]
-            "F", (), {"remote": staticmethod(boom)}
-        )
         auth = Authorization(
             task_id="T005-B",
-            run_id="no-auth",
+            run_id="T005-B-checkpoint-download",
             authorized_budget_usd=0.0,
             remaining_budget_usd=0.0,
         )
         with pytest.raises(PreflightError):
             huginn_job.submit_download(auth)
         with pytest.raises(PreflightError):
-            huginn_job.submit_smoke(auth)
+            huginn_job.submit_smoke(
+                Authorization(
+                    task_id="T005-B",
+                    run_id="T005-B-gpu-smoke",
+                    authorized_budget_usd=0.0,
+                    remaining_budget_usd=0.0,
+                )
+            )
         assert contacts == []
     finally:
         clear_remote_contact_hooks()

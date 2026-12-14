@@ -90,8 +90,9 @@ pip install -e ".[huginn-planning]"
 - **IPR-01-R2** — F5/F7/F8/F9-representation: approved (`09104ba71628929a172ef29cd52d6ecb5dfb82b9`).
 - **IPR-01-R3** — F6/F9-architecture/F11/F12: approved (`308b13fd0039367561d3b571fc5e0687851dec4c`).
 - **Phase 1** — Complete. Non-blocking F-N2/F-N3/F-N6 remain with deadlines before T013/T016/T010.
-- **T005-A** — MoE-Huginn integration preparation: audited at `598d4c7…`, not approved (integration blockers).
-- **T005-A-R1** — Executable jobs / Xet retrieval / guarded lifecycle: implemented, pending research-lead audit ($0).
+- **T005-A** — MoE-Huginn integration preparation: audited at `598d4c7…`, not approved.
+- **T005-A-R1** — Executable jobs / Xet / lifecycle: audited at `45d24e8…`, partially accepted.
+- **T005-A-R2** — Execution correctness (lifecycle/resources/FA3/provenance): implemented, pending research-lead audit ($0).
 - **T005-B** — Authorized remote image/volume/download/smoke: not started (proposed cumulative $15; requires user approval).
 - **T005** — Incomplete until T005-B succeeds. T006–T026 not started.
 - **IPR-02–IPR-06** — Pending.

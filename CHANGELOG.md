@@ -4,6 +4,13 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T005-A-R2 — Targeted execution correctness fixes (2026-12-13)
+
+- Isolated CPU vs GPU Modal apps; authorize-before-`app.run()` entrypoints; verified `Volume.objects.create` + hydrate.
+- Reject cheaper caller resource specs; bind run IDs; optional `T005-B-total` campaign cap; storage charged once.
+- Package approved configs with `ROUTERINTERP_ROOT`; FA3 CUDA-op verification; failed smoke provenance; HF token download-only.
+- Expenditure: **$0**.
+
 ### T005-A-R1 — Executable integration preparation (2026-12-13)
 
 - Replaced placeholder Modal jobs with real CPU download (manifest-first Xet retrieval, integrity, volume commit) and H100 smoke (measured checks + provenance).
