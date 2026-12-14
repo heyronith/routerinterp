@@ -623,14 +623,15 @@ def execute_volume_create(
     requested_spec: ResourceSpec | None = None,
     modal_module: Any | None = None,
 ) -> dict[str, Any]:
-    """Authorize, then create+verify both required volumes."""
+    """Verify Git provenance, authorize, then create+verify both volumes."""
+    git_sha = _git_sha()
     _spec, estimated = consume_authorization(
         "volume_create", authorization, requested_spec=requested_spec
     )
     result = create_volumes_verified(modal_module)
     result["estimated_cost_usd"] = estimated
     result["run_id"] = authorization.run_id
-    result["git_commit_sha"] = _git_sha()
+    result["git_commit_sha"] = git_sha
     return result
 
 
@@ -640,12 +641,12 @@ def execute_image_build(
     which: str = "gpu",
     requested_spec: ResourceSpec | None = None,
 ) -> dict[str, Any]:
-    """Authorize, then build the selected image inside ``app.run()``."""
+    """Verify Git provenance, authorize, then build image inside ``app.run()``."""
+    git_sha = _git_sha()
     spec, estimated = consume_authorization(
         "image_build", authorization, requested_spec=requested_spec
     )
     _ = spec
-    git_sha = _git_sha()
     if which == "gpu":
         runtime = get_gpu_runtime(allow_rebuild=True)
     elif which == "download":
@@ -694,7 +695,8 @@ def execute_download(
     *,
     requested_spec: ResourceSpec | None = None,
 ) -> dict[str, Any]:
-    """Authorize first, then verify volumes and run CPU download in app.run()."""
+    """Verify Git, authorize, then verify volumes and run CPU download."""
+    git_sha = _git_sha()
     # Consume before any Modal hydrate / app.run / remote call.
     spec, estimated = consume_authorization(
         "checkpoint_download", authorization, requested_spec=requested_spec
@@ -702,7 +704,6 @@ def execute_download(
     runtime = get_cpu_runtime()
     runtime["models_volume"].hydrate()
     runtime["models_volume"].info()
-    git_sha = _git_sha()
     with runtime["app"].run():
         try:
             return runtime["download_and_verify_checkpoint_job"].remote(
@@ -720,7 +721,8 @@ def execute_smoke(
     *,
     requested_spec: ResourceSpec | None = None,
 ) -> dict[str, Any]:
-    """Authorize first, then verify volumes and run H100 smoke in app.run()."""
+    """Verify Git, authorize, then verify volumes and run H100 smoke."""
+    git_sha = _git_sha()
     spec, estimated = consume_authorization(
         "gpu_smoke", authorization, requested_spec=requested_spec
     )
@@ -730,7 +732,6 @@ def execute_smoke(
     runtime["models_volume"].info()
     runtime["artifacts_volume"].hydrate()
     runtime["artifacts_volume"].info()
-    git_sha = _git_sha()
     with runtime["app"].run():
         try:
             return runtime["huginn_smoke_test"].remote(
