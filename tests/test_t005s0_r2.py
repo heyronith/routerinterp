@@ -11,7 +11,7 @@ from routerinterp.execution.approvals import Ledger, load_approvals, write_appro
 from routerinterp.execution.budget import Authorization, PreflightError, estimate_cost
 from routerinterp.execution.s0_deps import (
     PINNED_PYTHON,
-    PINNED_TORCH_BASE,
+    PINNED_TORCH,
     resolve_torch_cuda_wheel_from_index,
     verify_s0_dependency_resolution,
 )
@@ -34,6 +34,7 @@ from routerinterp.execution.t005s0_ops import (
     cmd_readiness,
     sequential_launch_plan,
 )
+from routerinterp.models.pins import load_huginn_pins
 from routerinterp.models.s0_estimate import (
     checkpoint_download_spec,
     image_create_spec,
@@ -62,16 +63,18 @@ def test_checkpoint_record_required_not_just_ledger(
     ).save(tmp_path / "ledger.json")
     with pytest.raises(PreflightError, match="record"):
         assert_checkpoint_acquired()
+    pins = load_huginn_pins()
     write_checkpoint_success_record(
         {
             "status": "verified",
             "manifest_verified": True,
-            "manifest_sha256": "deadbeef",
+            "manifest_sha256": pins.manifest_sha256,
+            "workspace_id": "ronithworks",
             "run_id": OPERATION_RUN_IDS["checkpoint_download"],
         }
     )
     record = assert_checkpoint_acquired()
-    assert record["manifest_sha256"] == "deadbeef"
+    assert record["manifest_sha256"] == pins.manifest_sha256
 
 
 def test_runtime_records_outside_working_tree(
@@ -200,7 +203,7 @@ def test_dependency_resolution_python311_cuda_torch() -> None:
     )
     assert result["ok"] is True
     assert result["python"] == PINNED_PYTHON == "3.11"
-    assert result["torch_base"] == PINNED_TORCH_BASE
+    assert result["torch_exact"] == PINNED_TORCH
     assert result["cuda_enabled_wheel_present"] is True
 
     full = verify_s0_dependency_resolution(
@@ -210,6 +213,7 @@ def test_dependency_resolution_python311_cuda_torch() -> None:
     )
     assert full["ok"] is True
     assert full["python_target"] == "3.11"
+    assert full["mocked"] is True  # synthetic opener for unit test only
 
 
 def test_watchdog_reconciled_with_cost_estimate() -> None:
@@ -310,10 +314,14 @@ def test_failure_evidence_preserved(
 
 def test_readiness_command_local() -> None:
     report = cmd_readiness()
-    assert report["ok"] is True
     assert report["launched"] is False
     assert report["authorizations_activated"] is False
     assert report["watchdog_reconciled"] is True
     assert report["sequential_launch"]["order"][0] == "image_create"
     assert report["checkpoint_success_record_name"] == CHECKPOINT_SUCCESS_RECORD
-    assert report["dependency_resolution"]["ok"] is True
+    assert report["dependency_resolution_mocked"] is False
+    assert report["dependency_resolution"]["mocked"] is False
+    # Genuine resolution may fail offline; structure must still be present.
+    assert "pip_dry_run" in report["dependency_resolution"]
+    assert "pytorch_index" in report["dependency_resolution"]
+    assert report["record_dirs"]["outside_working_tree"] is True

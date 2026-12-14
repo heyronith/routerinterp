@@ -4,6 +4,14 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T005-S0-R3 — Dependency compatibility correction (2026-12-14)
+
+- NumPy pin **2.5.5 → 2.4.5**; exact CUDA torch wheel **`2.6.0+cu124`**; Python 3.11 retained.
+- Readiness uses genuine PyTorch index + pip dry-run for the complete image set (no mocked metadata).
+- Reject conflicting Modal credential overrides; checkpoint success records must match pinned manifest/workspace/run ID.
+- Runtime and final-record directories default outside the working tree for the campaign.
+- Prepare-only; not launched. Report: `tasks/T005-S0-R3.md`.
+
 ### T005-B-R4 — Environment recovery investigation (2026-12-14)
 
 - $0 local investigation: IFM/xLLM containers, Dao/third-party FA3 wheels (incl. aw920h), FA3 setup.py arch scope, Modal 1.7.0 `run_function` bounds.

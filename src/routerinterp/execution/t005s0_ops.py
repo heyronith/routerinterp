@@ -187,11 +187,15 @@ def sequential_launch_plan() -> dict[str, Any]:
             "python -m routerinterp.execution.t005s0_ops checkpoint-download",
             "python -m routerinterp.execution.t005s0_ops l40s-smoke",
         ],
-        "monitoring": {
+            "monitoring": {
             "per_operation_watchdog": True,
             "exact_app_id_cancellation": True,
-            "intermediate_records": "ROUTERINTERP_S0_RUNTIME_DIR /tmp staging",
-            "promote_on_conclusion": "execution_records/migration/",
+            "intermediate_records": (
+                "ROUTERINTERP_S0_RUNTIME_DIR (outside working tree)"
+            ),
+            "promote_on_conclusion": (
+                "ROUTERINTERP_S0_FINAL_RECORDS_DIR (outside working tree)"
+            ),
         },
         "activated": False,
         "authorizations_status": "proposed",
@@ -199,16 +203,21 @@ def sequential_launch_plan() -> dict[str, Any]:
 
 
 def cmd_readiness() -> dict[str, Any]:
-    """Local launch-readiness report (no remote spend)."""
+    """Local launch-readiness report (no remote spend).
+
+    Dependency resolution uses genuine network index + pip dry-run for the
+    complete image package set. Mocked metadata is not substituted.
+    """
     from routerinterp.execution.s0_deps import verify_s0_dependency_resolution
     from routerinterp.execution.s0_lifecycle import (
         aggregate_watchdog_seconds,
+        assert_no_conflicting_credential_overrides,
         credential_profile_overrides,
     )
     from routerinterp.execution.s0_records import (
         CHECKPOINT_SUCCESS_RECORD,
+        campaign_record_dirs,
         load_checkpoint_success_record,
-        runtime_records_dir,
     )
     from routerinterp.models.s0_estimate import (
         checkpoint_download_spec,
@@ -219,36 +228,31 @@ def cmd_readiness() -> dict[str, Any]:
     )
 
     cost = t005s0_cost_plan()
-    deps = verify_s0_dependency_resolution(
-        allow_network=False,
-        skip_pip_dry_run=True,
-    )
-    # Local metadata dry-run with a synthetic index opener for offline readiness.
-    sample_html = (
-        '<a href="torch-2.6.0%2Bcu124-cp311-cp311-linux_x86_64.whl">'
-        "torch-2.6.0+cu124-cp311-cp311-linux_x86_64.whl</a>"
-    )
-
-    class _FakeResp:
-        def __enter__(self) -> _FakeResp:
-            return self
-
-        def __exit__(self, *args: object) -> None:
-            return None
-
-        def read(self) -> bytes:
-            return sample_html.encode()
-
+    # Reject incomplete/conflicting credential overrides even for readiness.
+    try:
+        assert_no_conflicting_credential_overrides()
+        credential_ok = True
+        credential_error = None
+    except PreflightError as exc:
+        credential_ok = False
+        credential_error = str(exc)
     deps_resolved = verify_s0_dependency_resolution(
         allow_network=True,
-        index_opener=lambda url, timeout=30: _FakeResp(),
-        skip_pip_dry_run=True,
+        index_opener=None,
+        skip_pip_dry_run=False,
     )
+    if deps_resolved.get("mocked"):
+        raise PreflightError(
+            "readiness dependency resolution must not use mocked metadata"
+        )
+    record_dirs = campaign_record_dirs()
     return {
-        "ok": True,
+        "ok": bool(deps_resolved.get("ok")) and credential_ok,
         "workspace_id": WORKSPACE_ID,
         "authorizations_activated": False,
         "credential_overrides": credential_profile_overrides(),
+        "credential_overrides_ok": credential_ok,
+        "credential_overrides_error": credential_error,
         "cost_plan": cost,
         "watchdog_reconciled": cost["watchdog_reconciled_with_estimates"],
         "watchdog_seconds": {
@@ -260,10 +264,12 @@ def cmd_readiness() -> dict[str, Any]:
             "l40s_smoke": aggregate_watchdog_seconds(l40s_smoke_spec()),
         },
         "dependency_resolution": deps_resolved,
-        "dependency_resolution_offline_placeholder": deps,
+        "dependency_resolution_mocked": False,
         "checkpoint_success_record": load_checkpoint_success_record(),
         "checkpoint_success_record_name": CHECKPOINT_SUCCESS_RECORD,
-        "runtime_records_dir": str(runtime_records_dir()),
+        "record_dirs": record_dirs,
+        "runtime_records_dir": record_dirs["runtime_records_dir"],
+        "final_records_dir": record_dirs["final_records_dir"],
         "sequential_launch": sequential_launch_plan(),
         "stop_for_independent_audit": True,
         "launched": False,

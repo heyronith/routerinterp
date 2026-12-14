@@ -71,7 +71,8 @@ May proceed after IPR-01 clearance. T005-A is the authorized local preparation; 
 | T005-M-R3 | Final loader placement + workspace RO preflight / smoke plan | Audited baseline for T005-S0 (`317bf45…`) |
 | T005-S0 | Pretrained execution preparation (PyTorch Modal pipeline, proposed ≤$5 auths, L40S smoke prep) | Prepare-only at `4b11c33…` |
 | T005-S0-R1 | Connect guarded execution path (watchdog, workspace, ledger, pinned image; still not launched) | Guard wiring at `1b6c05e…` |
-| T005-S0-R2 | Final launch readiness (checkpoint records, provenance, deps, failure evidence, sequential cmds) | **Readiness — audit before launch** (`tasks/T005-S0-R2.md`) |
+| T005-S0-R2 | Final launch readiness (checkpoint records, provenance, deps, failure evidence, sequential cmds) | Audited baseline for T005-S0-R3 (`5e9b712…`) |
+| T005-S0-R3 | Dependency compatibility (NumPy 2.4.5, torch 2.6.0+cu124, genuine resolve, credential/record gates) | **Readiness — audit before launch** (`tasks/T005-S0-R3.md`) |
 | T005 | Huginn-500B integration (complete only after runtime + fidelity gate) | **Incomplete — not independently approved** |
 | T006 | Architecture mapping (empirical 8/12/8 map; cross-iteration routers; site verification) | Not started — blocked until T005 fidelity path |
 | T007 | Instrumentation (hooks; injection records; clamp/replay; `tokens_per_expert`) | Not started |

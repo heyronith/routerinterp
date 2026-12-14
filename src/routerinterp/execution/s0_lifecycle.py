@@ -127,22 +127,51 @@ def credential_profile_overrides() -> dict[str, Any]:
     }
 
 
+def assert_no_conflicting_credential_overrides(
+    *,
+    expected: str = REQUIRED_WORKSPACE_ID,
+    live_identity: str | None = None,
+) -> dict[str, Any]:
+    """Reject incomplete or conflicting Modal credential/profile overrides."""
+    overrides = credential_profile_overrides()
+    tid = bool(overrides["MODAL_TOKEN_ID_present"])
+    tsec = bool(overrides["MODAL_TOKEN_SECRET_present"])
+    if tid != tsec:
+        raise PreflightError(
+            "conflicting Modal credential overrides: MODAL_TOKEN_ID and "
+            "MODAL_TOKEN_SECRET must both be set or both unset"
+        )
+    profile_env = overrides.get("MODAL_PROFILE")
+    profile = (
+        str(profile_env).strip()
+        if isinstance(profile_env, str) and str(profile_env).strip()
+        else None
+    )
+    if profile is not None and profile != expected:
+        raise PreflightError(
+            f"conflicting MODAL_PROFILE override {profile!r} does not match "
+            f"required workspace {expected!r}"
+        )
+    if (
+        live_identity is not None
+        and profile is not None
+        and profile != live_identity
+    ):
+        raise PreflightError(
+            f"conflicting Modal credential overrides: MODAL_PROFILE "
+            f"{profile!r} disagrees with live identity {live_identity!r}"
+        )
+    if live_identity is not None and live_identity != expected:
+        raise PreflightError(
+            f"live workspace identity {live_identity!r} does not match "
+            f"required {expected!r}"
+        )
+    return overrides
+
+
 def read_live_workspace_identity() -> str:
     """Return the authenticated Modal profile name (profile CLI only)."""
-    overrides = credential_profile_overrides()
-    profile_env = overrides.get("MODAL_PROFILE")
-    if isinstance(profile_env, str) and profile_env.strip():
-        if profile_env.strip() != REQUIRED_WORKSPACE_ID:
-            raise PreflightError(
-                f"MODAL_PROFILE override {profile_env.strip()!r} does not match "
-                f"required workspace {REQUIRED_WORKSPACE_ID!r}"
-            )
-    if not overrides["MODAL_TOKEN_ID_present"] and not overrides[
-        "MODAL_TOKEN_SECRET_present"
-    ]:
-        # Tokens may live in ~/.modal config; CLI still authenticates. Record
-        # absence of env overrides without failing solely on that.
-        pass
+    assert_no_conflicting_credential_overrides()
     try:
         out = subprocess.check_output(
             ["modal", "profile", "current"],
@@ -156,6 +185,7 @@ def read_live_workspace_identity() -> str:
     identity = out.strip().splitlines()[-1].strip() if out.strip() else ""
     if not identity:
         raise PreflightError("empty Modal workspace identity from profile current")
+    assert_no_conflicting_credential_overrides(live_identity=identity)
     return identity
 
 
@@ -164,17 +194,13 @@ def assert_live_workspace(
     expected: str = REQUIRED_WORKSPACE_ID,
     identity_fn: Callable[[], str] | None = None,
 ) -> str:
-    """Verify live identity, including MODAL_PROFILE / token env overrides."""
-    overrides = credential_profile_overrides()
-    profile_env = overrides.get("MODAL_PROFILE")
-    if isinstance(profile_env, str) and profile_env.strip():
-        if profile_env.strip() != expected:
-            raise PreflightError(
-                f"MODAL_PROFILE override {profile_env.strip()!r} does not match "
-                f"required workspace {expected!r}"
-            )
+    """Verify live identity and reject conflicting credential overrides."""
+    assert_no_conflicting_credential_overrides(expected=expected)
     reader = identity_fn or read_live_workspace_identity
     identity = reader()
+    assert_no_conflicting_credential_overrides(
+        expected=expected, live_identity=identity
+    )
     if identity != expected:
         raise PreflightError(
             f"live workspace identity {identity!r} does not match "

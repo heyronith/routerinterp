@@ -395,11 +395,15 @@ def test_execute_smoke_mocked_success_and_failure_propagation(
     ).save(ledger_path)
     # Verified success record required (not merely ledger consume).
     (tmp_path / "execution_records" / "migration").mkdir(parents=True)
+    from routerinterp.models.pins import load_huginn_pins
+
+    pins = load_huginn_pins()
     write_checkpoint_success_record(
         {
             "status": "verified",
             "manifest_verified": True,
-            "manifest_sha256": "abc123",
+            "manifest_sha256": pins.manifest_sha256,
+            "workspace_id": "ronithworks",
             "run_id": download_id,
         }
     )
@@ -474,7 +478,8 @@ def test_execute_smoke_mocked_success_and_failure_propagation(
         {
             "status": "verified",
             "manifest_verified": True,
-            "manifest_sha256": "abc123",
+            "manifest_sha256": pins.manifest_sha256,
+            "workspace_id": "ronithworks",
             "run_id": download_id,
         }
     )

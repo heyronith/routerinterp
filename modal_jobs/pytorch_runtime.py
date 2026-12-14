@@ -34,6 +34,14 @@ from routerinterp.execution.modal_cancel import (
     stop_and_verify_by_app_id,
 )
 from routerinterp.execution.provenance import require_verified_git_sha
+from routerinterp.execution.s0_deps import (
+    PINNED_NUMPY,
+    PINNED_SAFETENSORS,
+    PINNED_TOKENIZERS,
+    PINNED_TORCH,
+    PINNED_TORCH_BASE,
+    TORCH_CUDA_INDEX,
+)
 from routerinterp.execution.s0_lifecycle import (
     OPERATION_RUN_IDS as S0_OPERATION_RUN_IDS,
 )
@@ -72,11 +80,6 @@ except ImportError:  # pragma: no cover - local without modal
     modal = None  # type: ignore[assignment]
 
 PINNED_MODAL_SDK = "1.7.0"
-PINNED_SAFETENSORS = "0.8.0"
-PINNED_TOKENIZERS = "0.23.3"
-PINNED_NUMPY = "2.5.5"
-# Torch comes from the CUDA wheel index; pin base identity for image verify.
-PINNED_TORCH_BASE = "2.6.0"
 
 DOWNLOAD_APP_NAME = "routerinterp-pytorch-download"
 SMOKE_APP_NAME = "routerinterp-pytorch-l40s-smoke"
@@ -143,7 +146,9 @@ def pinned_dependency_manifest() -> dict[str, str]:
         "safetensors": PINNED_SAFETENSORS,
         "tokenizers": PINNED_TOKENIZERS,
         "numpy": PINNED_NUMPY,
+        "torch": PINNED_TORCH,
         "torch_base": PINNED_TORCH_BASE,
+        "cuda_index": TORCH_CUDA_INDEX,
     }
 
 
@@ -185,9 +190,9 @@ def _build_image(modal_module: Any) -> Any:
     image = (
         modal_module.Image.debian_slim(python_version="3.11")
         .pip_install(
-            f"torch=={PINNED_TORCH_BASE}",
+            f"torch=={PINNED_TORCH}",
             *packages,
-            extra_index_url="https://download.pytorch.org/whl/cu124",
+            extra_index_url=TORCH_CUDA_INDEX,
         )
     )
     return attach_approved_configs(image)
@@ -384,15 +389,21 @@ def image_probe_job() -> dict[str, Any]:
         tokenizers.__version__, PINNED_TOKENIZERS, label="tokenizers"
     )
     require_approved_version(numpy.__version__, PINNED_NUMPY, label="numpy")
-    torch_base = torch.__version__.split("+", 1)[0]
+    torch_ver = torch.__version__
+    torch_base = torch_ver.split("+", 1)[0]
     if torch_base != PINNED_TORCH_BASE:
         raise RuntimeError(
             f"torch base {torch_base!r} != pinned {PINNED_TORCH_BASE!r}"
         )
+    if "+cu124" not in torch_ver and torch_ver != PINNED_TORCH:
+        raise RuntimeError(
+            f"torch {torch_ver!r} is not the pinned CUDA wheel {PINNED_TORCH!r}"
+        )
 
     return {
         "ok": True,
-        "torch": torch.__version__,
+        "torch": torch_ver,
+        "torch_exact": PINNED_TORCH,
         "safetensors": safetensors.__version__,
         "tokenizers": tokenizers.__version__,
         "numpy": numpy.__version__,
