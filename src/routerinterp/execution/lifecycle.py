@@ -222,6 +222,19 @@ def assert_within_campaign_total(
         )
 
 
+def _ledger_amount_for_operation(
+    operation: OperationName, estimate_total_usd: float
+) -> float:
+    """Bind recovery image builds to the agreed recovery authorization amount."""
+    if operation != "image_build":
+        return float(estimate_total_usd)
+    from routerinterp.models.bounded_compile import recovery_authorization_usd
+
+    # Ledger/authorization boundary uses the agreed recovery cost plan amount,
+    # never a lower legacy image-build estimate that understates recovery.
+    return float(recovery_authorization_usd())
+
+
 def require_authorization(
     operation: OperationName,
     authorization: Authorization,
@@ -241,13 +254,14 @@ def require_authorization(
         **kwargs,
     )
     ledger = kwargs.get("ledger") or Ledger.load()
+    amount = _ledger_amount_for_operation(operation, float(estimate.total_usd))
     assert_within_campaign_total(
         ledger,
-        float(estimate.total_usd),
+        amount,
         approvals=kwargs.get("approvals"),
         protect_smoke_reserve=operation != "gpu_smoke",
     )
-    return float(estimate.total_usd)
+    return amount
 
 
 def consume_authorization(
@@ -273,17 +287,18 @@ def consume_authorization(
             approvals=records,
             ledger=active,
         )
+        amount = _ledger_amount_for_operation(operation, float(estimate.total_usd))
         assert_within_campaign_total(
             active,
-            float(estimate.total_usd),
+            amount,
             approvals=records,
             protect_smoke_reserve=operation != "gpu_smoke",
         )
         record = lookup_approval(authorization.task_id, authorization.run_id, records)
-        # Image-build estimates are not enforceable Modal billing limits; still
-        # consume the planning estimate against the local ledger for accounting.
-        active.consume(record, float(estimate.total_usd))
-    return spec, float(estimate.total_usd)
+        # Image-build / recovery amounts are planning figures, not Modal billing
+        # caps; still consume against the local ledger for accounting.
+        active.consume(record, amount)
+    return spec, amount
 
 
 @contextmanager

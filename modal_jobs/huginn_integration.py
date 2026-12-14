@@ -28,6 +28,9 @@ from routerinterp.execution.budget import (
     function_kwargs_from_spec,
 )
 from routerinterp.execution.budget_types import repo_root
+from routerinterp.execution.campaign_guards import (
+    PROPOSED_REVISED_CAMPAIGN_CAP_USD,
+)
 from routerinterp.execution.lifecycle import (
     OPERATION_RUN_IDS,
     consume_authorization,
@@ -261,6 +264,10 @@ def image_recipe() -> dict[str, Any]:
             "wheel_artifacts_volume": ARTIFACTS_VOLUME,
             "wheel_artifacts_mount": ARTIFACTS_MOUNT,
             "recovery_cost_plan_usd": recovery_cost_plan().total_usd,
+            "recovery_authorization_usd": recovery_cost_plan().authorization_usd,
+            "proposed_revised_campaign_cap_usd": (
+                PROPOSED_REVISED_CAMPAIGN_CAP_USD
+            ),
         },
         "installed_versions_path": INSTALLED_DEPS_PATH,
         "flash_attention": {
@@ -1155,15 +1162,21 @@ def execute_volume_create(
     return result
 
 
-def _image_build_stop_fn(app: Any) -> dict[str, Any]:
-    """Attempt remote Modal application termination for the aggregate watchdog."""
-    stopper = getattr(app, "stop", None)
-    if callable(stopper):
-        result = stopper()
-        return {"ok": True, "method": "app.stop", "result": result}
-    # Modal App.run context managers exit on exception; signal success so the
-    # watchdog raises WatchdogTimeoutError after recording the stop attempt.
-    return {"ok": True, "method": "exception_propagation"}
+def _image_build_stop_fn(
+    app: Any | None, *, app_id: str | None = None
+) -> dict[str, Any]:
+    """Remote Modal cancellation with app-id capture and termination verification."""
+    from routerinterp.execution.modal_cancel import stop_and_verify_app
+
+    if app is None:
+        return {
+            "ok": False,
+            "verified": False,
+            "app_id": app_id,
+            "method": "app.stop+info",
+            "error": "Modal app handle unavailable for cancellation",
+        }
+    return stop_and_verify_app(app, app_id=app_id)
 
 
 def execute_image_build(
@@ -1174,37 +1187,68 @@ def execute_image_build(
 ) -> dict[str, Any]:
     """Verify Git provenance, authorize, then build image inside ``app.run()``.
 
-    An aggregate wall-clock watchdog covers startup, image construction,
-    compilation, and cancellation. Remote builds are not executed under the
-    T005-B-R4-A $0 authorization.
+    Aggregate watchdog monitoring starts before any potentially blocking Modal
+    lifecycle operation (including ``app.run()``). Recovery cost is bound to the
+    authorization/ledger boundary before remote contact. Remote builds are not
+    executed under the T005-B-R4-A-R1 $0 authorization.
     """
     from routerinterp.execution.watchdog import AggregateWatchdog
+    from routerinterp.models.bounded_compile import (
+        AGREED_RECOVERY_AUTHORIZATION_USD,
+        recovery_cost_plan,
+    )
 
     git_sha = _git_sha()
-    spec, estimated = consume_authorization(
-        "image_build", authorization, requested_spec=requested_spec
-    )
-    _ = spec
-    if which == "gpu":
-        runtime = get_gpu_runtime(allow_rebuild=True)
-    elif which == "download":
-        runtime = get_cpu_runtime()
-    else:
-        raise PreflightError(f"unknown image target: {which}")
-    app = runtime["app"]
-    image = runtime["image"]
+    app_holder: dict[str, Any] = {"app": None, "app_id": None}
     watchdog = AggregateWatchdog(
         limit_seconds=float(AGGREGATE_WATCHDOG_SECONDS),
-        stop_fn=lambda: _image_build_stop_fn(app),
+        stop_fn=lambda: _image_build_stop_fn(
+            app_holder["app"], app_id=app_holder.get("app_id")
+        ),
     )
-    watchdog.mark_stage("authorization_consumed")
-    poller = None
-    with app.run():
-        try:
-            watchdog.mark_stage("app_started")
-            poller = watchdog.start_background_poller(interval_seconds=5.0)
+    # Start monitoring before authorization I/O completes and before app.run().
+    watchdog.start()
+    poller = watchdog.start_background_poller(interval_seconds=5.0)
+    try:
+        watchdog.mark_stage("watchdog_armed_pre_remote")
+        # Recovery plan bound to ledger consumption (rejects under $15 campaign).
+        plan = recovery_cost_plan()
+        if abs(plan.authorization_usd - AGREED_RECOVERY_AUTHORIZATION_USD) > 1e-9:
+            raise PreflightError("recovery authorization amount drift")
+        watchdog.mark_stage("recovery_cost_bound")
+        watchdog.raise_if_failed()
+        spec, estimated = consume_authorization(
+            "image_build", authorization, requested_spec=requested_spec
+        )
+        _ = spec
+        if estimated + 1e-9 < AGREED_RECOVERY_AUTHORIZATION_USD:
+            raise PreflightError(
+                "image_build ledger amount below agreed recovery authorization"
+            )
+        watchdog.mark_stage("authorization_consumed", detail=str(estimated))
+        watchdog.raise_if_failed()
+        if which == "gpu":
+            runtime = get_gpu_runtime(allow_rebuild=True)
+        elif which == "download":
+            runtime = get_cpu_runtime()
+        else:
+            raise PreflightError(f"unknown image target: {which}")
+        app = runtime["app"]
+        image = runtime["image"]
+        app_holder["app"] = app
+        watchdog.mark_stage("pre_app_run")
+        watchdog.raise_if_failed()
+        with app.run():
+            captured_id = getattr(app, "app_id", None)
+            if captured_id:
+                app_holder["app_id"] = str(captured_id)
+            watchdog.mark_stage(
+                "app_started", detail=str(app_holder.get("app_id"))
+            )
+            watchdog.raise_if_failed()
             watchdog.mark_stage("image_build_start")
             built = image.build(app)
+            watchdog.raise_if_failed()
             watchdog.mark_stage("image_build_complete")
             image_id = getattr(built, "object_id", None) or getattr(
                 built, "image_id", None
@@ -1217,6 +1261,8 @@ def execute_image_build(
                 "config_hashes": approved_config_hashes(),
                 "git_commit_sha": git_sha,
                 "constraints_sha256": parse_gpu_constraints()["sha256"],
+                "app_id": app_holder.get("app_id"),
+                "recovery_authorization_usd": estimated,
             }
             save_image_record(which, record)
             reset_runtimes()
@@ -1225,9 +1271,11 @@ def execute_image_build(
                 "which": which,
                 "operation": "image_build",
                 "image_id": str(image_id),
+                "app_id": app_holder.get("app_id"),
                 "recipe": image_recipe(),
                 "image_record": record,
                 "estimated_cost_usd": estimated,
+                "recovery_cost_plan": plan.to_dict(),
                 "run_id": authorization.run_id,
                 "git_commit_sha": git_sha,
                 "image_build_estimate_only": True,
@@ -1236,8 +1284,9 @@ def execute_image_build(
                 "aggregate_watchdog_seconds": AGGREGATE_WATCHDOG_SECONDS,
                 "watchdog_stages": list(watchdog.stages),
             }
-        finally:
-            watchdog.stop_background_poller(poller)
+    finally:
+        watchdog.stop_background_poller(poller)
+        watchdog.raise_if_failed()
 
 
 def execute_download(

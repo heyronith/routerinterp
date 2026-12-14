@@ -1,4 +1,4 @@
-"""Campaign budget guards: R3 holdback and smoke-reserve protection."""
+"""Campaign budget guards: R3 holdback, smoke reserve, recovery binding."""
 
 from __future__ import annotations
 
@@ -13,7 +13,12 @@ R3_PLATFORM_OVERAGE_HOLDBACK_USD = 0.4766896
 # Untouched smoke reserve required by the campaign ledger policy.
 SMOKE_RESERVE_USD = 4.0
 
+# Historical authorized campaign ceiling (preserved ledger / prior auths).
 DEFAULT_CAMPAIGN_CAP_USD = 15.0
+
+# Proposed revised campaign ceiling for recovery planning (user-agreed).
+# Does not authorize spend; production authorizations remain explicit.
+PROPOSED_REVISED_CAMPAIGN_CAP_USD = 18.0
 
 
 @dataclass(frozen=True)
@@ -76,7 +81,8 @@ def assert_recovery_budget(
             f"{label} budget ${requested_usd:.6f} rejected: available for recovery "
             f"${decision.available_for_recovery_usd:.6f} after campaign consumed "
             f"${campaign_consumed_usd:.6f}, holdback ${holdback_usd:.6f}, and "
-            f"smoke reserve ${smoke_reserve_usd:.6f} under cap ${campaign_cap_usd:.6f}"
+            f"smoke reserve ${smoke_reserve_usd:.6f} under cap "
+            f"${campaign_cap_usd:.6f}"
         )
     return decision
 
@@ -98,3 +104,22 @@ def assert_smoke_reserve_intact(
             f"smoke reserve ${smoke_reserve_usd:.6f} would be invaded "
             f"(remaining after spend/holdback ${remaining_after:.6f})"
         )
+
+
+def assert_recovery_authorization_bound(
+    *,
+    campaign_consumed_usd: float,
+    recovery_usd: float,
+    campaign_cap_usd: float,
+    holdback_usd: float = R3_PLATFORM_OVERAGE_HOLDBACK_USD,
+    smoke_reserve_usd: float = SMOKE_RESERVE_USD,
+) -> BudgetDecision:
+    """Bind the recovery cost plan to the campaign ledger boundary (pre-remote)."""
+    return assert_recovery_budget(
+        campaign_consumed_usd=campaign_consumed_usd,
+        requested_usd=recovery_usd,
+        campaign_cap_usd=campaign_cap_usd,
+        holdback_usd=holdback_usd,
+        smoke_reserve_usd=smoke_reserve_usd,
+        label="environment recovery",
+    )

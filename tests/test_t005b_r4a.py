@@ -75,9 +75,15 @@ def test_disable_backward_not_adopted_pending_interventions() -> None:
 def test_watchdog_timeout_invokes_remote_stop() -> None:
     calls: list[str] = []
 
-    def stop_fn() -> dict[str, bool]:
+    def stop_fn() -> dict[str, object]:
         calls.append("stop")
-        return {"ok": True}
+        return {
+            "ok": True,
+            "verified": True,
+            "app_id": "ap-test",
+            "state": "STOPPED",
+            "stopped_at": "2026-12-13T00:00:00+00:00",
+        }
 
     clock = {"t": 0.0}
 
@@ -87,7 +93,7 @@ def test_watchdog_timeout_invokes_remote_stop() -> None:
     watchdog = AggregateWatchdog(limit_seconds=10.0, stop_fn=stop_fn, clock=now)
     watchdog.start()
     clock["t"] = 11.0
-    with pytest.raises(WatchdogTimeoutError, match="remote stop invoked"):
+    with pytest.raises(WatchdogTimeoutError, match="remote stop verified"):
         watchdog.check(stage="image_construction")
     assert calls == ["stop"]
     assert watchdog.stopped is True
@@ -193,15 +199,27 @@ def test_wheel_integrity_provenance_and_reuse(tmp_path: Path) -> None:
     wheel.write_bytes(b"fake-wheel-bytes")
     digest = sha256_file(wheel)
     env = {"MAX_JOBS": "2", "FLASH_ATTENTION_DISABLE_SM80": "TRUE"}
+    revision = "e2743ab5b3803bb672b16437ba98a3b1d4576c50"
+    fingerprints = {
+        "python": "3.12.0",
+        "pytorch": "2.11.0+cu128",
+        "cuda": "12.8",
+        "compiler_cc": "/usr/bin/gcc-13",
+        "compiler_cxx": "/usr/bin/g++-13",
+        "abi": "ok",
+        "source_revision": revision,
+        "build_configuration": "abc123",
+    }
     manifest = WheelManifest(
         stage="fa3",
         filename=wheel.name,
         sha256=digest,
-        source_revision="e2743ab5b3803bb672b16437ba98a3b1d4576c50",
+        source_revision=revision,
         package_name="flash_attn_3",
         package_version="3.0.0",
         env=env,
         volume_committed=True,
+        fingerprints=fingerprints,
     )
     manifest_path = tmp_path / "manifest.json"
     write_manifest(manifest_path, manifest)
@@ -209,15 +227,17 @@ def test_wheel_integrity_provenance_and_reuse(tmp_path: Path) -> None:
         wheel,
         manifest,
         expected_stage="fa3",
-        expected_revision="e2743ab5b3803bb672b16437ba98a3b1d4576c50",
+        expected_revision=revision,
         expected_env=env,
+        expected_fingerprints=fingerprints,
     )
     assert can_reuse_wheel(
         wheel,
         manifest_path,
         expected_stage="fa3",
-        expected_revision="e2743ab5b3803bb672b16437ba98a3b1d4576c50",
+        expected_revision=revision,
         expected_env=env,
+        expected_fingerprints=fingerprints,
     )
     # Tamper → reuse rejected.
     wheel.write_bytes(b"tampered")
@@ -225,8 +245,9 @@ def test_wheel_integrity_provenance_and_reuse(tmp_path: Path) -> None:
         wheel,
         manifest_path,
         expected_stage="fa3",
-        expected_revision="e2743ab5b3803bb672b16437ba98a3b1d4576c50",
+        expected_revision=revision,
         expected_env=env,
+        expected_fingerprints=fingerprints,
     )
 
 
@@ -270,6 +291,10 @@ def test_local_modal_sdk_bounded_definition() -> None:
 
 
 def test_recovery_cost_plan_complete() -> None:
+    from routerinterp.models.bounded_compile import (
+        AGREED_RECOVERY_AUTHORIZATION_USD,
+    )
+
     plan = recovery_cost_plan()
     labels = {line.label for line in plan.lines}
     assert labels == {
@@ -279,13 +304,16 @@ def test_recovery_cost_plan_complete() -> None:
         "startup_cancel_overhead",
         "volume_storage_hold",
     }
-    assert plan.total_usd == pytest.approx(4.25055)
+    # Rate-corrected plan uses compute.toml; authorization binds to agreed amount.
+    assert plan.authorization_usd == AGREED_RECOVERY_AUTHORIZATION_USD
+    assert plan.authorization_usd == pytest.approx(4.25055)
+    assert plan.total_usd < plan.authorization_usd
     assert plan.assumptions["planning_only"] is True
     assert plan.assumptions["no_remote_execution"] is True
-    # Full dual-stage timeout utilization exceeds conservative recovery headroom.
+    # Agreed recovery exceeds conservative headroom under the $15 campaign.
     available = evaluate_recovery_budget(
         campaign_consumed_usd=8.7968414,
-        requested_usd=plan.total_usd,
+        requested_usd=plan.authorization_usd,
     )
     assert available.allowed is False
     assert AGGREGATE_WATCHDOG_SECONDS == 7200
@@ -305,3 +333,13 @@ def test_r4a_task_document_exists() -> None:
     assert json.loads(
         Path("execution_records/t005b/ledger_after_r3.json").read_text(encoding="utf-8")
     )["consumed_usd"] == pytest.approx(8.7968414)
+
+
+def test_r4a_r1_task_document_exists() -> None:
+    path = Path("tasks/T005-B-R4-A-R1.md")
+    assert path.is_file()
+    text = path.read_text(encoding="utf-8")
+    assert "4.25055" in text
+    assert "18" in text
+    assert "0.82" in text
+    assert "1.89792" in text

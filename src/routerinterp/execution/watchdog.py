@@ -27,10 +27,9 @@ StopFn = Callable[[], Any]
 class AggregateWatchdog:
     """Cover startup, image construction, compilation, and cancellation.
 
-    ``stop_fn`` must attempt remote termination (e.g. Modal app stop). When
-    ``stop_fn`` raises or returns a falsy ``ok``/``success`` payload, the
-    watchdog raises :class:`WatchdogCancellationError` after recording the
-    failure so operators can verify remote state manually.
+    ``stop_fn`` must attempt remote termination and return verified evidence.
+    Background poller failures are stored on ``background_error`` and re-raised
+    in the controlling process via :meth:`raise_if_failed`.
     """
 
     limit_seconds: float
@@ -40,6 +39,7 @@ class AggregateWatchdog:
     stopped: bool = False
     stop_result: Any = None
     stop_error: BaseException | None = None
+    background_error: BaseException | None = None
     stages: list[dict[str, Any]] = field(default_factory=list)
     _lock: threading.Lock = field(default_factory=threading.Lock, repr=False)
 
@@ -76,18 +76,31 @@ class AggregateWatchdog:
             entry["remaining_seconds"],
             detail,
         )
+        self.raise_if_failed()
         self.check(stage=name)
 
     def check(self, *, stage: str | None = None) -> None:
         self.start()
+        self.raise_if_failed()
         if self.elapsed() <= self.limit_seconds:
             return
         self._trigger_stop(stage=stage or "check")
 
+    def raise_if_failed(self) -> None:
+        """Propagate a background watchdog failure into the controlling process."""
+        err = self.background_error
+        if err is not None:
+            raise err
+
     def start_background_poller(
         self, *, interval_seconds: float = 5.0
     ) -> threading.Thread:
-        """Poll the aggregate limit while a blocking remote operation runs."""
+        """Poll the aggregate limit while a blocking remote operation runs.
+
+        Must be started before any potentially blocking Modal lifecycle call
+        (including ``app.run()`` entry). Failures are recorded on
+        ``background_error`` for the controlling process to re-raise.
+        """
         self.start()
         stop_event = threading.Event()
 
@@ -96,8 +109,17 @@ class AggregateWatchdog:
                 if self.stopped:
                     return
                 try:
-                    self.check(stage="background_poll")
-                except (WatchdogTimeoutError, WatchdogCancellationError):
+                    if self.elapsed() > self.limit_seconds:
+                        self._trigger_stop(stage="background_poll")
+                except (WatchdogTimeoutError, WatchdogCancellationError) as exc:
+                    with self._lock:
+                        if self.background_error is None:
+                            self.background_error = exc
+                    return
+                except BaseException as exc:  # noqa: BLE001 — surface unexpected
+                    with self._lock:
+                        if self.background_error is None:
+                            self.background_error = exc
                     return
 
         thread = threading.Thread(
@@ -131,30 +153,46 @@ class AggregateWatchdog:
                 except BaseException as exc:  # noqa: BLE001 — surface cancel failure
                     self.stop_error = exc
                     self.stopped = True
-                    raise WatchdogCancellationError(
+                    err = WatchdogCancellationError(
                         f"watchdog timeout at stage={stage!r}; "
                         f"remote stop failed: {exc}"
-                    ) from exc
+                    )
+                    self.background_error = err
+                    raise err from exc
                 self.stopped = True
                 if self._stop_failed(self.stop_result):
-                    raise WatchdogCancellationError(
+                    err = WatchdogCancellationError(
                         f"watchdog timeout at stage={stage!r}; "
                         f"remote stop reported failure: {self.stop_result!r}"
                     )
-        raise WatchdogTimeoutError(
+                    self.background_error = err
+                    raise err
+                if not self._stop_verified(self.stop_result):
+                    err = WatchdogCancellationError(
+                        f"watchdog timeout at stage={stage!r}; "
+                        f"remote stop lacked verification evidence: "
+                        f"{self.stop_result!r}"
+                    )
+                    self.background_error = err
+                    raise err
+        timeout = WatchdogTimeoutError(
             f"aggregate wall-clock limit {self.limit_seconds}s exceeded "
             f"at stage={stage!r} (elapsed={self.elapsed():.3f}s); "
-            "remote stop invoked"
+            "remote stop verified"
         )
+        self.background_error = timeout
+        raise timeout
 
     @staticmethod
     def _stop_failed(result: Any) -> bool:
         if result is None:
-            return False
+            return True
         if result is False:
             return True
         if isinstance(result, dict):
             if result.get("ok") is False or result.get("success") is False:
+                return True
+            if result.get("verified") is False:
                 return True
             if str(result.get("status", "")).lower() in {"failed", "error"}:
                 return True
@@ -163,6 +201,24 @@ class AggregateWatchdog:
         if callable(getter):
             if getter("ok") is False or getter("success") is False:
                 return True
+            if getter("verified") is False:
+                return True
             if str(getter("status", "") or "").lower() in {"failed", "error"}:
                 return True
         return False
+
+    @staticmethod
+    def _stop_verified(result: Any) -> bool:
+        """Require explicit verification evidence; never infer success."""
+        if not isinstance(result, dict):
+            return False
+        if result.get("ok") is not True:
+            return False
+        if result.get("verified") is not True:
+            return False
+        if not result.get("app_id"):
+            return False
+        state = str(result.get("state", "")).upper()
+        if state not in {"STOPPED", "DISABLED"}:
+            return False
+        return True
