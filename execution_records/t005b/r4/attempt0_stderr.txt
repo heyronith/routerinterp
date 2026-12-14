@@ -1,0 +1,4 @@
+{
+  "ok": false,
+  "error": "working tree is not clean (dirty); refusing provenance binding"
+}
