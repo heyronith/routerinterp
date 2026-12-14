@@ -1,0 +1,20 @@
+{
+  "SUMMARY.json": "426d2b90222e0420ae2b2bbae6d70e9321ab34221e954d6cf930b9398750c78d",
+  "appendix_c_verification.json": "6f053c8dcab9b31f9d68a120d51700662681f53d8d48b2e70bff55f25ae42a2b",
+  "arc_easy_paired_full_plan.json": "7259a57f565e133f485776177b49ca1797b05708377eec3923b31d8891d66e13",
+  "authorization_bundle.json": "b94638067218d26f352eb23ccb08a0de3031c4908dadd6349ba8684f371e8226",
+  "authorization_status.json": "6f27f5aafd3fe00de4895b9b714136bead4461dcf81e1db3ff557c47796f3518",
+  "dataset_coverage.json": "eebe8f325cfdba91555142d81474e337abfb401ff7f17512e9c0c25f86b772a5",
+  "distributions.json": "4143450695c5c005b5b824de18d733d299be14b8c105a6ca82f6d52faf575ee4",
+  "eval_plans.json": "6c2d9300102bc20122da10cea7a97654202ba91ae4672d6dff0857f70f1c7855",
+  "hellaswag_full_plan.json": "319a23f0d4f229a4fac516fb01850de198056744862af217db684e06c0a15c33",
+  "integration.json": "b7b67316a998e28eee077ad71fe5352de6ede300385718cc92d05141296e1c7a",
+  "item_checkpointing.json": "9d7a09eb147d0d9ee31fb50a12e6f1d01f5e77bcd1b765a54b8fede6cf2d116b",
+  "locked_behavioral_thresholds.json": "c0d35037d8b3a21b714ba7ee26a15ece9b36d7d2695c9b510f8741e196021ea6",
+  "monitor_protocol.json": "9dc8b0f595a4a52f52e695aabc4879f8d4577f05447c143b4dcaa9f9834d615a",
+  "proposed_arc_easy_authorization.json": "7a19eb3976ab6b1e5a419f4359f3b44dc8284a45583c2e152b475fc8fdf4a859",
+  "proposed_hellaswag_authorization.json": "5e228adba3bd9933b27634903c650009da7440f06e621949eb56fbc3f4bc58fa",
+  "t005s2e_artifact_hash_check.json": "baebadcab607ccdf8a483967e0b26605f2400b1a63b048708e82888a6973c210",
+  "t005s2g_artifact_hash_check.json": "11751ca955e554b819e0b9ea126b74f2779bfab1b658dbd5bd3f1b070e0a6bd3",
+  "upstream_scoring_verification.json": "526916d61aabc1f9ab815c228161b1287790b8a91d98dc45c39a295719ccb357"
+}

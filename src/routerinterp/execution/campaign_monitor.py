@@ -119,12 +119,18 @@ def default_operation_limits() -> dict[str, float]:
     scaledown). Full HellaSwag/ARC sweeps remain separately gated and longer.
     Numerical-fidelity (T005-S2-F) uses the same envelope shape as the pilot.
     """
+    from routerinterp.models.full_sweep_estimate import (
+        l40s_arc_easy_full_spec,
+        l40s_hellaswag_full_spec,
+    )
     from routerinterp.models.numerical_estimate import l40s_numerical_spec
     from routerinterp.models.pilot_estimate import l40s_pilot_spec
     from routerinterp.models.s0_estimate import watchdog_seconds_for_spec
 
     pilot_watchdog = float(watchdog_seconds_for_spec(l40s_pilot_spec()))
     numerical_watchdog = float(watchdog_seconds_for_spec(l40s_numerical_spec()))
+    hs_full_watchdog = float(watchdog_seconds_for_spec(l40s_hellaswag_full_spec()))
+    arc_full_watchdog = float(watchdog_seconds_for_spec(l40s_arc_easy_full_spec()))
     return {
         "image_create": 780.0,
         "volume_create": 180.0,
@@ -138,9 +144,11 @@ def default_operation_limits() -> dict[str, float]:
         # T005-S2-F independent numerical fidelity (detached monitor restored).
         "numerical_fidelity": numerical_watchdog,
         "independent_numerical_fidelity": numerical_watchdog,
-        # Deferred full sweeps (not authorized under the $2 pilot).
-        "hellaswag": 7200.0,
-        "arc_easy": 7200.0,
+        # T005-S2-H full behavioral sweeps (proposed; separate authorizations).
+        "hellaswag": hs_full_watchdog,
+        "hellaswag_full": hs_full_watchdog,
+        "arc_easy": arc_full_watchdog,
+        "arc_easy_paired_full": arc_full_watchdog,
     }
 
 

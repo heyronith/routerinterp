@@ -1,0 +1,83 @@
+{
+  "costs": {
+    "debug_multiplier": 1.35,
+    "estimate_usd_subtotal": 2.230755903016552,
+    "estimate_usd_with_debug": 3.0115204690723454,
+    "fixed_startup": {
+      "cpu_usd": 0.009432,
+      "gpu_seconds": 180.0,
+      "gpu_usd": 0.09954,
+      "memory_usd": 0.0127872,
+      "subtotal_usd": 0.1217592,
+      "with_debug_usd": 0.16437492
+    },
+    "gpu_seconds_total": 3297.7882783640116,
+    "gpu_usd_per_sec": 0.000553,
+    "label": "arc_easy_paired_full_actual_choices",
+    "marginal_inference": {
+      "cpu_usd": 0.1633721057862742,
+      "gpu_seconds": 3117.7882783640116,
+      "gpu_usd": 1.7241369179352983,
+      "memory_usd": 0.22148767929497937,
+      "subtotal_usd": 2.108996703016552,
+      "usd_per_forward_with_debug": 0.00014983399374130855,
+      "with_debug_usd": 2.847145549072345
+    },
+    "n_full_forwards": 19002.0,
+    "sec_per_full_forward_b1_measured": 0.16407684866666727,
+    "seq_len": 256,
+    "startup_seconds": 180.0,
+    "timing_source": "execution_records/t005s2c/cost_projections_recalibrated.json"
+  },
+  "mean_choices_actual": 3.9987373737373737,
+  "mean_choices_pilot": 4.0,
+  "mean_choices_source": "full_dataset_distributions",
+  "metric": "acc_delta_vs_baseline",
+  "n_examples": 2376,
+  "n_full_forwards": 19002.0,
+  "pilot_stage_for_reference": {
+    "authorized": false,
+    "costs": {
+      "debug_multiplier": 1.35,
+      "estimate_usd_subtotal": 2.231421831877624,
+      "estimate_usd_with_debug": 3.012419473034793,
+      "fixed_startup": {
+        "cpu_usd": 0.009432,
+        "gpu_seconds": 180.0,
+        "gpu_usd": 0.09954,
+        "memory_usd": 0.0127872,
+        "subtotal_usd": 0.1217592,
+        "with_debug_usd": 0.16437492
+      },
+      "gpu_seconds_total": 3298.7727394560115,
+      "gpu_usd_per_sec": 0.000553,
+      "label": "arc_easy_paired_full",
+      "marginal_inference": {
+        "cpu_usd": 0.163423691547495,
+        "gpu_seconds": 3118.7727394560115,
+        "gpu_usd": 1.7246813249191744,
+        "memory_usd": 0.22155761541095506,
+        "subtotal_usd": 2.109662631877624,
+        "usd_per_forward_with_debug": 0.00014983399374130855,
+        "with_debug_usd": 2.848044553034793
+      },
+      "n_full_forwards": 19008.0,
+      "sec_per_full_forward_b1_measured": 0.16407684866666727,
+      "seq_len": 256,
+      "startup_seconds": 180.0,
+      "timing_source": "execution_records/t005s2c/cost_projections_recalibrated.json"
+    },
+    "kind": "full",
+    "n_examples": 2376,
+    "n_full_forwards": 19008.0,
+    "name": "arc_easy_paired_full",
+    "projected_ledger_usd": 3.012419473034793,
+    "projected_marginal_usd": 2.848044553034793,
+    "projected_startup_usd": 0.16437492,
+    "within_phase2_ceiling_usd": true
+  },
+  "projected_ledger_usd": 3.0115204690723454,
+  "projected_marginal_usd": 2.847145549072345,
+  "projected_startup_usd": 0.16437492,
+  "split": "test"
+}

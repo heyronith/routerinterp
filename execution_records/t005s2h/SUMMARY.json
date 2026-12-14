@@ -1,0 +1,1147 @@
+{
+  "appendix_c_verification": {
+    "checks": [
+      {
+        "detail": "Run natural top-2 routing; record expert *identities* (indices) per recurrent layer application",
+        "id": "iteration_0_natural_top2",
+        "ok": true
+      },
+      {
+        "detail": "Reuse iteration-1 expert identities; recompute sigmoid scores from the *current* hidden state for those fixed indices; renormalize the top-2 scores",
+        "id": "iterations_2_8_frozen_identities_recomputed_scores",
+        "ok": true
+      },
+      {
+        "detail": [
+          "Freeze scores from iteration 1",
+          "Resample identities each iteration",
+          "Change tokenizer / template"
+        ],
+        "id": "do_not_freeze_scores",
+        "ok": true
+      },
+      {
+        "detail": {
+          "forward_signature_has_flag": true,
+          "protocol_flag": "freeze_expert_identities_after_first_iteration"
+        },
+        "id": "runtime_flag_wired",
+        "ok": true
+      },
+      {
+        "detail": "frozen_acc_pp - baseline_acc_pp",
+        "id": "delta_definition",
+        "ok": true
+      },
+      {
+        "detail": -9.6,
+        "id": "published_delta_locked",
+        "ok": true
+      },
+      {
+        "detail": {
+          "baseline_and_frozen": "routerinterp.fidelity.frozen_expert.evaluate_arc_easy_frozen_delta"
+        },
+        "id": "executable_api",
+        "ok": true
+      },
+      {
+        "detail": {
+          "mentions_identities_recompute_renormalize": true,
+          "path": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/docs/MINIMAL_PYTORCH_RUNTIME.md"
+        },
+        "id": "primary_doc_appendix_c",
+        "ok": true
+      }
+    ],
+    "note": "Verification is protocol/wiring agreement with Appendix C; N=100 pilots are diagnostic and do not claim full ARC-Easy equivalence to the published \u22129.6 pp delta.",
+    "ok": true,
+    "paper_reference": "Appendix C (arXiv 2610.23036)",
+    "primary_sources": [
+      "docs/MINIMAL_PYTORCH_RUNTIME.md (B2 Appendix C)",
+      "Appendix C (arXiv 2610.23036)"
+    ],
+    "protocol": "appendix_c_frozen_expert_identities",
+    "task_id": "T005-S2-E-APPENDIX-C"
+  },
+  "arc_easy_paired_full_plan": {
+    "costs": {
+      "debug_multiplier": 1.35,
+      "estimate_usd_subtotal": 2.230755903016552,
+      "estimate_usd_with_debug": 3.0115204690723454,
+      "fixed_startup": {
+        "cpu_usd": 0.009432,
+        "gpu_seconds": 180.0,
+        "gpu_usd": 0.09954,
+        "memory_usd": 0.0127872,
+        "subtotal_usd": 0.1217592,
+        "with_debug_usd": 0.16437492
+      },
+      "gpu_seconds_total": 3297.7882783640116,
+      "gpu_usd_per_sec": 0.000553,
+      "label": "arc_easy_paired_full_actual_choices",
+      "marginal_inference": {
+        "cpu_usd": 0.1633721057862742,
+        "gpu_seconds": 3117.7882783640116,
+        "gpu_usd": 1.7241369179352983,
+        "memory_usd": 0.22148767929497937,
+        "subtotal_usd": 2.108996703016552,
+        "usd_per_forward_with_debug": 0.00014983399374130855,
+        "with_debug_usd": 2.847145549072345
+      },
+      "n_full_forwards": 19002.0,
+      "sec_per_full_forward_b1_measured": 0.16407684866666727,
+      "seq_len": 256,
+      "startup_seconds": 180.0,
+      "timing_source": "execution_records/t005s2c/cost_projections_recalibrated.json"
+    },
+    "mean_choices_actual": 3.9987373737373737,
+    "mean_choices_pilot": 4.0,
+    "mean_choices_source": "full_dataset_distributions",
+    "metric": "acc_delta_vs_baseline",
+    "n_examples": 2376,
+    "n_full_forwards": 19002.0,
+    "pilot_stage_for_reference": {
+      "authorized": false,
+      "costs": {
+        "debug_multiplier": 1.35,
+        "estimate_usd_subtotal": 2.231421831877624,
+        "estimate_usd_with_debug": 3.012419473034793,
+        "fixed_startup": {
+          "cpu_usd": 0.009432,
+          "gpu_seconds": 180.0,
+          "gpu_usd": 0.09954,
+          "memory_usd": 0.0127872,
+          "subtotal_usd": 0.1217592,
+          "with_debug_usd": 0.16437492
+        },
+        "gpu_seconds_total": 3298.7727394560115,
+        "gpu_usd_per_sec": 0.000553,
+        "label": "arc_easy_paired_full",
+        "marginal_inference": {
+          "cpu_usd": 0.163423691547495,
+          "gpu_seconds": 3118.7727394560115,
+          "gpu_usd": 1.7246813249191744,
+          "memory_usd": 0.22155761541095506,
+          "subtotal_usd": 2.109662631877624,
+          "usd_per_forward_with_debug": 0.00014983399374130855,
+          "with_debug_usd": 2.848044553034793
+        },
+        "n_full_forwards": 19008.0,
+        "sec_per_full_forward_b1_measured": 0.16407684866666727,
+        "seq_len": 256,
+        "startup_seconds": 180.0,
+        "timing_source": "execution_records/t005s2c/cost_projections_recalibrated.json"
+      },
+      "kind": "full",
+      "n_examples": 2376,
+      "n_full_forwards": 19008.0,
+      "name": "arc_easy_paired_full",
+      "projected_ledger_usd": 3.012419473034793,
+      "projected_marginal_usd": 2.848044553034793,
+      "projected_startup_usd": 0.16437492,
+      "within_phase2_ceiling_usd": true
+    },
+    "projected_ledger_usd": 3.0115204690723454,
+    "projected_marginal_usd": 2.847145549072345,
+    "projected_startup_usd": 0.16437492,
+    "split": "test"
+  },
+  "authorization_bundle": {
+    "arc_easy_paired": {
+      "authorization": {
+        "approved_by": "user+research-lead",
+        "expires_at": "2026-12-31T23:59:59+00:00",
+        "gpu": "L40S",
+        "max_budget_usd": 5.0,
+        "max_containers": 1,
+        "max_cpu_cores": 8.0,
+        "max_memory_gib": 48.0,
+        "max_runtime_seconds": 4200.0,
+        "min_containers": 0,
+        "network_egress_gib": 1.0,
+        "retries": 0,
+        "run_id": "T005-S2-H-l40s-arc-easy-paired-full",
+        "scaledown_window_seconds": 10.0,
+        "startup_overhead_seconds": 300.0,
+        "startup_timeout_seconds": 300.0,
+        "status": "proposed",
+        "storage_gib_months": 0.0,
+        "task_id": "T005-S2-H",
+        "workspace_id": "ronithworks"
+      },
+      "cost_plan": {
+        "aggregate_watchdog_seconds": 4510.0,
+        "authorized": false,
+        "benchmark": "arc_easy_paired_frozen_full",
+        "billable_seconds": 4510.0,
+        "breakdown_usd": {
+          "cpu": 0.472648,
+          "gpu": 2.49403,
+          "memory": 0.4805856,
+          "network": 0.04,
+          "storage": 0.0,
+          "total": 3.4872636
+        },
+        "ceiling_usd": 5.0,
+        "envelope_covers_measured_projection": true,
+        "existing_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+        "measured_projection": {
+          "gpu_seconds_total": 3298.7727394560115,
+          "n_examples": 2376,
+          "n_full_forwards": 19008.0,
+          "projected_ledger_usd": 3.012419473034793,
+          "projected_marginal_usd": 2.848044553034793,
+          "projected_startup_usd": 0.16437492,
+          "sec_per_full_forward_measured": 0.16407684866666727,
+          "source": "eval_plans.full_benchmark_evaluation_plans"
+        },
+        "no_T006": true,
+        "no_checkpoint_redownload": true,
+        "requires_complete_dataset_coverage": true,
+        "requires_detached_campaign_monitor": true,
+        "requires_item_level_checkpointing": true,
+        "requires_monitor_heartbeats": true,
+        "requires_verified_termination": true,
+        "resource": {
+          "cpu_cores": 8.0,
+          "gpu": "L40S",
+          "max_containers": 1,
+          "max_runtime_seconds": 4200.0,
+          "memory_gib": 48.0,
+          "min_containers": 0,
+          "network_egress_gib": 1.0,
+          "retries": 0,
+          "scaledown_window_seconds": 10.0,
+          "startup_overhead_seconds": 300.0,
+          "startup_timeout_seconds": 300.0,
+          "storage_gib_months": 0.0
+        },
+        "reuse_checkpoint_volume": true,
+        "run_id": "T005-S2-H-l40s-arc-easy-paired-full",
+        "status": "proposed",
+        "subject_to_independent_launch_audit": true,
+        "task_id": "T005-S2-H",
+        "watchdog_matches_billable": true,
+        "within_ceiling": true,
+        "workspace_id": "ronithworks"
+      }
+    },
+    "authorized": false,
+    "combined_ceiling_usd": 13.0,
+    "combined_envelope_usd": 9.7262232,
+    "combined_measured_projection_usd": 9.195326253635676,
+    "hellaswag": {
+      "authorization": {
+        "approved_by": "user+research-lead",
+        "expires_at": "2026-12-31T23:59:59+00:00",
+        "gpu": "L40S",
+        "max_budget_usd": 8.0,
+        "max_containers": 1,
+        "max_cpu_cores": 8.0,
+        "max_memory_gib": 48.0,
+        "max_runtime_seconds": 7800.0,
+        "min_containers": 0,
+        "network_egress_gib": 1.0,
+        "retries": 0,
+        "run_id": "T005-S2-H-l40s-hellaswag-full",
+        "scaledown_window_seconds": 10.0,
+        "startup_overhead_seconds": 300.0,
+        "startup_timeout_seconds": 300.0,
+        "status": "proposed",
+        "storage_gib_months": 0.0,
+        "task_id": "T005-S2-H",
+        "workspace_id": "ronithworks"
+      },
+      "cost_plan": {
+        "aggregate_watchdog_seconds": 8110.0,
+        "authorized": false,
+        "benchmark": "hellaswag_validation_full",
+        "billable_seconds": 8110.0,
+        "breakdown_usd": {
+          "cpu": 0.849928,
+          "gpu": 4.48483,
+          "memory": 0.8642016,
+          "network": 0.04,
+          "storage": 0.0,
+          "total": 6.238959599999999
+        },
+        "ceiling_usd": 8.0,
+        "envelope_covers_measured_projection": true,
+        "existing_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+        "measured_projection": {
+          "gpu_seconds_total": 6770.638857242691,
+          "n_examples": 10042,
+          "n_full_forwards": 40168.0,
+          "projected_ledger_usd": 6.182906780600883,
+          "projected_marginal_usd": 6.018531860600882,
+          "projected_startup_usd": 0.16437492,
+          "sec_per_full_forward_measured": 0.16407684866666727,
+          "source": "eval_plans.full_benchmark_evaluation_plans"
+        },
+        "no_T006": true,
+        "no_checkpoint_redownload": true,
+        "requires_complete_dataset_coverage": true,
+        "requires_detached_campaign_monitor": true,
+        "requires_item_level_checkpointing": true,
+        "requires_monitor_heartbeats": true,
+        "requires_verified_termination": true,
+        "resource": {
+          "cpu_cores": 8.0,
+          "gpu": "L40S",
+          "max_containers": 1,
+          "max_runtime_seconds": 7800.0,
+          "memory_gib": 48.0,
+          "min_containers": 0,
+          "network_egress_gib": 1.0,
+          "retries": 0,
+          "scaledown_window_seconds": 10.0,
+          "startup_overhead_seconds": 300.0,
+          "startup_timeout_seconds": 300.0,
+          "storage_gib_months": 0.0
+        },
+        "reuse_checkpoint_volume": true,
+        "run_id": "T005-S2-H-l40s-hellaswag-full",
+        "status": "proposed",
+        "subject_to_independent_launch_audit": true,
+        "task_id": "T005-S2-H",
+        "watchdog_matches_billable": true,
+        "within_ceiling": true,
+        "workspace_id": "ronithworks"
+      }
+    },
+    "ok": true,
+    "paid_execution": false,
+    "separate_authorizations": true,
+    "status": "proposed",
+    "task_id": "T005-S2-H"
+  },
+  "authorization_status": {
+    "arc_easy_activatable": false,
+    "arc_easy_row_present": true,
+    "arc_easy_status": "proposed",
+    "both_proposed": true,
+    "hellaswag_activatable": false,
+    "hellaswag_row_present": true,
+    "hellaswag_status": "proposed",
+    "proposed_arc_easy": {
+      "approved_by": "user+research-lead",
+      "expires_at": "2026-12-31T23:59:59+00:00",
+      "gpu": "L40S",
+      "max_budget_usd": 5.0,
+      "max_containers": 1,
+      "max_cpu_cores": 8.0,
+      "max_memory_gib": 48.0,
+      "max_runtime_seconds": 4200.0,
+      "min_containers": 0,
+      "network_egress_gib": 1.0,
+      "retries": 0,
+      "run_id": "T005-S2-H-l40s-arc-easy-paired-full",
+      "scaledown_window_seconds": 10.0,
+      "startup_overhead_seconds": 300.0,
+      "startup_timeout_seconds": 300.0,
+      "status": "proposed",
+      "storage_gib_months": 0.0,
+      "task_id": "T005-S2-H",
+      "workspace_id": "ronithworks"
+    },
+    "proposed_hellaswag": {
+      "approved_by": "user+research-lead",
+      "expires_at": "2026-12-31T23:59:59+00:00",
+      "gpu": "L40S",
+      "max_budget_usd": 8.0,
+      "max_containers": 1,
+      "max_cpu_cores": 8.0,
+      "max_memory_gib": 48.0,
+      "max_runtime_seconds": 7800.0,
+      "min_containers": 0,
+      "network_egress_gib": 1.0,
+      "retries": 0,
+      "run_id": "T005-S2-H-l40s-hellaswag-full",
+      "scaledown_window_seconds": 10.0,
+      "startup_overhead_seconds": 300.0,
+      "startup_timeout_seconds": 300.0,
+      "status": "proposed",
+      "storage_gib_months": 0.0,
+      "task_id": "T005-S2-H",
+      "workspace_id": "ronithworks"
+    }
+  },
+  "authorization_usd": 0,
+  "baseline": "d5e7bb8dc2e321c629e1d5f4006ab010a9a00b7d",
+  "ci": {
+    "t005s2e_artifact_hashes_preserved": {
+      "hash_manifest": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t005s2e/ARTIFACT_HASHES.json",
+      "mismatches": [],
+      "missing": [],
+      "n_recorded": 37,
+      "ok": true
+    },
+    "t005s2g_artifact_hashes_preserved": {
+      "hash_manifest": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t005s2g/ARTIFACT_HASHES.json",
+      "mismatches": [],
+      "missing": [],
+      "n_recorded": 27,
+      "ok": true,
+      "preserved_historical_evidence": true
+    }
+  },
+  "dataset_coverage": {
+    "arc_easy": {
+      "complete": true,
+      "hf_revision": "210d026faf9955653af8916fad021475a3f00453",
+      "n_expected": 2376,
+      "n_rows": 2376,
+      "normalized_sha256": "76484354ec2e5e63cb4536113ed31d054111be8631578aea1d0009e26413dcb5",
+      "parquet_sha256": "4160597d618ae851c7eb04e281574f3f654776216ac6b6641588d64527b47177",
+      "resume_key": "item_id",
+      "unique_item_ids": true
+    },
+    "hellaswag": {
+      "complete": true,
+      "hf_revision": "218ec52e09a7e7462a5400043bb9a69a41d06b76",
+      "n_expected": 10042,
+      "n_rows": 10042,
+      "normalized_sha256": "10ffe00e9792ec01d6f9528374ea92e77fc5fe50eee21f2b4464db9db9cd6696",
+      "parquet_sha256": "899813071e1e95efafec90f856e1987d2150fa4d020fc005df6962c259f660cd",
+      "preserves_original_hub_ind_as_item_id": true,
+      "resume_key": "index",
+      "unique_dataset_indices": true,
+      "unique_hub_inds": false
+    },
+    "ok": true
+  },
+  "distributions": {
+    "arc_easy": {
+      "answer_choice_counts": {
+        "mean_choices_per_example": 3.9987373737373737,
+        "per_example": {
+          "max": 5,
+          "mean": 3.9987373737373737,
+          "median": 4.0,
+          "min": 3,
+          "n": 2376,
+          "p50": 4.0,
+          "p90": 4.0,
+          "p95": 4.0,
+          "p99": 4.0,
+          "stdev": 0.06802966562133432
+        },
+        "value_counts": {
+          "3": 7,
+          "4": 2365,
+          "5": 4
+        }
+      },
+      "benchmark": "arc_easy",
+      "coverage_ok": true,
+      "n_examples": 2376,
+      "n_expected": 2376,
+      "ok": true,
+      "split": "test",
+      "token_lengths": {
+        "context_histogram": {
+          "gt_768": 0,
+          "le_128": 50,
+          "le_256": 2,
+          "le_384": 0,
+          "le_512": 0,
+          "le_64": 2324,
+          "le_768": 0
+        },
+        "context_with_bos": {
+          "max": 150,
+          "mean": 26.292929292929294,
+          "median": 22.0,
+          "min": 5,
+          "n": 2376,
+          "p50": 22.0,
+          "p90": 45.0,
+          "p95": 55.0,
+          "p99": 74.0,
+          "stdev": 14.753988806263113
+        },
+        "fraction_full_choice_gt_512": 0.0,
+        "full_choice_histogram": {
+          "gt_768": 0,
+          "le_128": 328,
+          "le_256": 12,
+          "le_384": 0,
+          "le_512": 0,
+          "le_64": 9161,
+          "le_768": 0
+        },
+        "full_choice_with_bos": {
+          "max": 153,
+          "mean": 30.614251131459845,
+          "median": 26.0,
+          "min": 7,
+          "n": 9501,
+          "p50": 26.0,
+          "p90": 51.0,
+          "p95": 61.0,
+          "p99": 81.0,
+          "stdev": 15.431584482541194
+        },
+        "max_text_len_protocol": 512
+      },
+      "tokenizer": {
+        "hub_id": "IFM/LoopedLM-P1-moe-huginn-500b",
+        "hub_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+        "source": "huggingface_hub tokenizer/tokenizer.json only",
+        "tokenizer_path": "/Users/ronny/.cache/routerinterp/tokenizer/f1321d5272a11348d5093ad7ab1d310eb9de2e11/tokenizer/tokenizer.json",
+        "weight_download": false
+      },
+      "unique_item_ids": true
+    },
+    "hellaswag": {
+      "answer_choice_counts": {
+        "all_equal_four": true,
+        "expected_fixed": 4,
+        "per_example": {
+          "max": 4,
+          "mean": 4.0,
+          "median": 4.0,
+          "min": 4,
+          "n": 10042,
+          "p50": 4.0,
+          "p90": 4.0,
+          "p95": 4.0,
+          "p99": 4.0,
+          "stdev": 0.0
+        },
+        "value_counts": {
+          "4": 10042
+        }
+      },
+      "benchmark": "hellaswag",
+      "coverage_ok": true,
+      "dataset_index_unique": true,
+      "hub_ind_unique": false,
+      "n_examples": 10042,
+      "n_expected": 10042,
+      "n_unique_dataset_indices": 10042,
+      "n_unique_hub_inds": 9609,
+      "ok": true,
+      "preserves_original_hub_ind_as_item_id": true,
+      "resume_key": "index",
+      "split": "validation",
+      "token_lengths": {
+        "context_histogram": {
+          "gt_512": 0,
+          "le_128": 1988,
+          "le_192": 0,
+          "le_256": 0,
+          "le_384": 0,
+          "le_512": 0,
+          "le_64": 8054
+        },
+        "context_with_bos": {
+          "max": 95,
+          "mean": 49.1229834694284,
+          "median": 51.0,
+          "min": 13,
+          "n": 10042,
+          "p50": 51.0,
+          "p90": 70.0,
+          "p95": 75.0,
+          "p99": 83.0,
+          "stdev": 17.179683267435813
+        },
+        "fraction_full_choice_gt_256": 0.0,
+        "full_choice_histogram": {
+          "gt_512": 0,
+          "le_128": 27473,
+          "le_192": 25,
+          "le_256": 0,
+          "le_384": 0,
+          "le_512": 0,
+          "le_64": 12670
+        },
+        "full_choice_with_bos": {
+          "max": 136,
+          "mean": 77.99556861183031,
+          "median": 85.0,
+          "min": 18,
+          "n": 40168,
+          "p50": 85.0,
+          "p90": 111.0,
+          "p95": 116.0,
+          "p99": 123.0,
+          "stdev": 27.935842618552368
+        },
+        "max_text_len_protocol": 256
+      },
+      "tokenizer": {
+        "hub_id": "IFM/LoopedLM-P1-moe-huginn-500b",
+        "hub_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+        "source": "huggingface_hub tokenizer/tokenizer.json only",
+        "tokenizer_path": "/Users/ronny/.cache/routerinterp/tokenizer/f1321d5272a11348d5093ad7ab1d310eb9de2e11/tokenizer/tokenizer.json",
+        "weight_download": false
+      }
+    },
+    "ok": true,
+    "task_id": "T005-S2-H-DISTRIBUTIONS",
+    "tokenizer": {
+      "hub_id": "IFM/LoopedLM-P1-moe-huginn-500b",
+      "hub_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+      "source": "huggingface_hub tokenizer/tokenizer.json only",
+      "tokenizer_path": "/Users/ronny/.cache/routerinterp/tokenizer/f1321d5272a11348d5093ad7ab1d310eb9de2e11/tokenizer/tokenizer.json",
+      "weight_download": false
+    }
+  },
+  "eval_plans": {
+    "arc_easy_paired": {
+      "max_text_len": 512,
+      "mean_choices_per_example_pilot": 4.0,
+      "metric": "acc_delta_vs_baseline",
+      "n_full": 2376,
+      "split": "test",
+      "stages": [
+        {
+          "authorized": false,
+          "costs": {
+            "debug_multiplier": 1.35,
+            "estimate_usd_subtotal": 0.21054971480966433,
+            "estimate_usd_with_debug": 0.28424211499304686,
+            "fixed_startup": {
+              "cpu_usd": 0.009432,
+              "gpu_seconds": 180.0,
+              "gpu_usd": 0.09954,
+              "memory_usd": 0.0127872,
+              "subtotal_usd": 0.1217592,
+              "with_debug_usd": 0.16437492
+            },
+            "gpu_seconds_total": 311.2614789333338,
+            "gpu_usd_per_sec": 0.000553,
+            "label": "arc_easy_paired_n100_reference",
+            "marginal_inference": {
+              "cpu_usd": 0.006878101496106692,
+              "gpu_seconds": 131.26147893333382,
+              "gpu_usd": 0.0725875978501336,
+              "memory_usd": 0.009324815463424034,
+              "subtotal_usd": 0.08879051480966434,
+              "usd_per_forward_with_debug": 0.00014983399374130857,
+              "with_debug_usd": 0.11986719499304686
+            },
+            "n_full_forwards": 800.0,
+            "sec_per_full_forward_b1_measured": 0.16407684866666727,
+            "seq_len": 256,
+            "startup_seconds": 180.0,
+            "timing_source": "execution_records/t005s2c/cost_projections_recalibrated.json"
+          },
+          "kind": "subset_reference",
+          "n_examples": 100,
+          "n_full_forwards": 800.0,
+          "name": "arc_easy_paired_n100_reference",
+          "projected_ledger_usd": 0.28424211499304686,
+          "projected_marginal_usd": 0.11986719499304686,
+          "projected_startup_usd": 0.16437492,
+          "within_phase2_ceiling_usd": true
+        },
+        {
+          "authorized": false,
+          "costs": {
+            "debug_multiplier": 1.35,
+            "estimate_usd_subtotal": 2.231421831877624,
+            "estimate_usd_with_debug": 3.012419473034793,
+            "fixed_startup": {
+              "cpu_usd": 0.009432,
+              "gpu_seconds": 180.0,
+              "gpu_usd": 0.09954,
+              "memory_usd": 0.0127872,
+              "subtotal_usd": 0.1217592,
+              "with_debug_usd": 0.16437492
+            },
+            "gpu_seconds_total": 3298.7727394560115,
+            "gpu_usd_per_sec": 0.000553,
+            "label": "arc_easy_paired_full",
+            "marginal_inference": {
+              "cpu_usd": 0.163423691547495,
+              "gpu_seconds": 3118.7727394560115,
+              "gpu_usd": 1.7246813249191744,
+              "memory_usd": 0.22155761541095506,
+              "subtotal_usd": 2.109662631877624,
+              "usd_per_forward_with_debug": 0.00014983399374130855,
+              "with_debug_usd": 2.848044553034793
+            },
+            "n_full_forwards": 19008.0,
+            "sec_per_full_forward_b1_measured": 0.16407684866666727,
+            "seq_len": 256,
+            "startup_seconds": 180.0,
+            "timing_source": "execution_records/t005s2c/cost_projections_recalibrated.json"
+          },
+          "kind": "full",
+          "n_examples": 2376,
+          "n_full_forwards": 19008.0,
+          "name": "arc_easy_paired_full",
+          "projected_ledger_usd": 3.012419473034793,
+          "projected_marginal_usd": 2.848044553034793,
+          "projected_startup_usd": 0.16437492,
+          "within_phase2_ceiling_usd": true
+        }
+      ],
+      "task": "arc_easy_paired_frozen"
+    },
+    "authorized_for_sweeps": false,
+    "combined_full_marginal_usd": 8.866576413635675,
+    "combined_full_projected_usd": 9.195326253635676,
+    "combined_full_startup_usd": 0.32874984,
+    "hellaswag": {
+      "max_text_len": 256,
+      "metric": "acc",
+      "n_full": 10042,
+      "split": "validation",
+      "stages": [
+        {
+          "authorized": false,
+          "costs": {
+            "debug_multiplier": 1.35,
+            "estimate_usd_subtotal": 0.16615445740483217,
+            "estimate_usd_with_debug": 0.22430851749652345,
+            "fixed_startup": {
+              "cpu_usd": 0.009432,
+              "gpu_seconds": 180.0,
+              "gpu_usd": 0.09954,
+              "memory_usd": 0.0127872,
+              "subtotal_usd": 0.1217592,
+              "with_debug_usd": 0.16437492
+            },
+            "gpu_seconds_total": 245.6307394666669,
+            "gpu_usd_per_sec": 0.000553,
+            "label": "hellaswag_n100_reference",
+            "marginal_inference": {
+              "cpu_usd": 0.003439050748053346,
+              "gpu_seconds": 65.63073946666691,
+              "gpu_usd": 0.0362937989250668,
+              "memory_usd": 0.004662407731712017,
+              "subtotal_usd": 0.04439525740483217,
+              "usd_per_forward_with_debug": 0.00014983399374130857,
+              "with_debug_usd": 0.05993359749652343
+            },
+            "n_full_forwards": 400.0,
+            "sec_per_full_forward_b1_measured": 0.16407684866666727,
+            "seq_len": 256,
+            "startup_seconds": 180.0,
+            "timing_source": "execution_records/t005s2c/cost_projections_recalibrated.json"
+          },
+          "kind": "subset_reference",
+          "n_examples": 100,
+          "n_full_forwards": 400.0,
+          "name": "hellaswag_n100_reference",
+          "projected_ledger_usd": 0.22430851749652345,
+          "projected_marginal_usd": 0.05993359749652343,
+          "projected_startup_usd": 0.16437492,
+          "within_phase2_ceiling_usd": true
+        },
+        {
+          "authorized": false,
+          "costs": {
+            "debug_multiplier": 1.35,
+            "estimate_usd_subtotal": 0.5657117740483216,
+            "estimate_usd_with_debug": 0.7637108949652343,
+            "fixed_startup": {
+              "cpu_usd": 0.009432,
+              "gpu_seconds": 180.0,
+              "gpu_usd": 0.09954,
+              "memory_usd": 0.0127872,
+              "subtotal_usd": 0.1217592,
+              "with_debug_usd": 0.16437492
+            },
+            "gpu_seconds_total": 836.3073946666691,
+            "gpu_usd_per_sec": 0.000553,
+            "label": "hellaswag_n1000",
+            "marginal_inference": {
+              "cpu_usd": 0.03439050748053346,
+              "gpu_seconds": 656.3073946666691,
+              "gpu_usd": 0.362937989250668,
+              "memory_usd": 0.04662407731712017,
+              "subtotal_usd": 0.4439525740483216,
+              "usd_per_forward_with_debug": 0.00014983399374130855,
+              "with_debug_usd": 0.5993359749652342
+            },
+            "n_full_forwards": 4000.0,
+            "sec_per_full_forward_b1_measured": 0.16407684866666727,
+            "seq_len": 256,
+            "startup_seconds": 180.0,
+            "timing_source": "execution_records/t005s2c/cost_projections_recalibrated.json"
+          },
+          "kind": "subset",
+          "n_examples": 1000,
+          "n_full_forwards": 4000.0,
+          "name": "hellaswag_n1000",
+          "projected_ledger_usd": 0.7637108949652343,
+          "projected_marginal_usd": 0.5993359749652342,
+          "projected_startup_usd": 0.16437492,
+          "within_phase2_ceiling_usd": true
+        },
+        {
+          "authorized": false,
+          "costs": {
+            "debug_multiplier": 1.35,
+            "estimate_usd_subtotal": 4.579930948593246,
+            "estimate_usd_with_debug": 6.182906780600883,
+            "fixed_startup": {
+              "cpu_usd": 0.009432,
+              "gpu_seconds": 180.0,
+              "gpu_usd": 0.09954,
+              "memory_usd": 0.0127872,
+              "subtotal_usd": 0.1217592,
+              "with_debug_usd": 0.16437492
+            },
+            "gpu_seconds_total": 6770.638857242691,
+            "gpu_usd_per_sec": 0.000553,
+            "label": "hellaswag_full",
+            "marginal_inference": {
+              "cpu_usd": 0.345349476119517,
+              "gpu_seconds": 6590.638857242691,
+              "gpu_usd": 3.6446232880552083,
+              "memory_usd": 0.46819898441852076,
+              "subtotal_usd": 4.458171748593246,
+              "usd_per_forward_with_debug": 0.00014983399374130857,
+              "with_debug_usd": 6.018531860600882
+            },
+            "n_full_forwards": 40168.0,
+            "sec_per_full_forward_b1_measured": 0.16407684866666727,
+            "seq_len": 256,
+            "startup_seconds": 180.0,
+            "timing_source": "execution_records/t005s2c/cost_projections_recalibrated.json"
+          },
+          "kind": "full",
+          "n_examples": 10042,
+          "n_full_forwards": 40168.0,
+          "name": "hellaswag_full",
+          "projected_ledger_usd": 6.182906780600883,
+          "projected_marginal_usd": 6.018531860600882,
+          "projected_startup_usd": 0.16437492,
+          "within_phase2_ceiling_usd": true
+        }
+      ],
+      "task": "hellaswag"
+    },
+    "method": {
+      "debug_multiplier": 1.35,
+      "measured_full_forward_seconds": 0.16407684866666727,
+      "pricing_source": "configs/compute.toml",
+      "rejected_method": "Do not amortize pilot remote_complete wall across forwards (mixes startup/load/cache EQ into per-forward unit cost)",
+      "seq_len": 256,
+      "startup_seconds": 180.0,
+      "startup_separated_from_marginal": true,
+      "timing_source": "execution_records/t005s2c/cost_projections_recalibrated.json"
+    },
+    "ok": true,
+    "phase2_instrumentation_ceiling_usd": 15.0,
+    "prohibitions": [
+      "no_full_benchmark_sweeps_in_t005_s2_f_r1",
+      "no_checkpoint_redownload",
+      "no_T006"
+    ],
+    "task_id": "T005-S2-F-R1-EVAL-PLANS"
+  },
+  "hellaswag_full_plan": {
+    "metric": "acc",
+    "n_examples": 10042,
+    "split": "validation",
+    "stage": {
+      "authorized": false,
+      "costs": {
+        "debug_multiplier": 1.35,
+        "estimate_usd_subtotal": 4.579930948593246,
+        "estimate_usd_with_debug": 6.182906780600883,
+        "fixed_startup": {
+          "cpu_usd": 0.009432,
+          "gpu_seconds": 180.0,
+          "gpu_usd": 0.09954,
+          "memory_usd": 0.0127872,
+          "subtotal_usd": 0.1217592,
+          "with_debug_usd": 0.16437492
+        },
+        "gpu_seconds_total": 6770.638857242691,
+        "gpu_usd_per_sec": 0.000553,
+        "label": "hellaswag_full",
+        "marginal_inference": {
+          "cpu_usd": 0.345349476119517,
+          "gpu_seconds": 6590.638857242691,
+          "gpu_usd": 3.6446232880552083,
+          "memory_usd": 0.46819898441852076,
+          "subtotal_usd": 4.458171748593246,
+          "usd_per_forward_with_debug": 0.00014983399374130857,
+          "with_debug_usd": 6.018531860600882
+        },
+        "n_full_forwards": 40168.0,
+        "sec_per_full_forward_b1_measured": 0.16407684866666727,
+        "seq_len": 256,
+        "startup_seconds": 180.0,
+        "timing_source": "execution_records/t005s2c/cost_projections_recalibrated.json"
+      },
+      "kind": "full",
+      "n_examples": 10042,
+      "n_full_forwards": 40168.0,
+      "name": "hellaswag_full",
+      "projected_ledger_usd": 6.182906780600883,
+      "projected_marginal_usd": 6.018531860600882,
+      "projected_startup_usd": 0.16437492,
+      "within_phase2_ceiling_usd": true
+    }
+  },
+  "integration": {
+    "T006": false,
+    "complete_dataset_coverage": true,
+    "full_arc_easy_paired_2376": true,
+    "full_hellaswag_10042": true,
+    "measured_runtime_cost_estimates": true,
+    "monitor_heartbeats_and_termination": true,
+    "paid_launch": false,
+    "resumable_item_checkpointing": true,
+    "separate_resource_authorizations": true,
+    "thresholds_preserved": true,
+    "token_and_choice_distributions": true,
+    "upstream_and_appendix_c": true
+  },
+  "item_checkpointing": {
+    "arc_easy_paired": {
+      "fresh_store_pending_equals_full": true,
+      "manifest": {
+        "benchmark": "arc_easy_paired_frozen",
+        "dataset_sha256": "76484354ec2e5e63cb4536113ed31d054111be8631578aea1d0009e26413dcb5",
+        "deterministic_order": "dataset_index_ascending",
+        "freeze_expert_identities": true,
+        "item_id_field": "item_id",
+        "n_expected": 2376,
+        "protocol_id": "appendix_c_paired_baseline_vs_frozen",
+        "seed": 0,
+        "split": "test"
+      },
+      "n_expected": 2376,
+      "n_pending_fresh": 2376
+    },
+    "hellaswag": {
+      "fresh_store_pending_equals_full": true,
+      "manifest": {
+        "benchmark": "hellaswag",
+        "dataset_sha256": "10ffe00e9792ec01d6f9528374ea92e77fc5fe50eee21f2b4464db9db9cd6696",
+        "deterministic_order": "dataset_index_ascending",
+        "freeze_expert_identities": null,
+        "item_id_field": "index",
+        "n_expected": 10042,
+        "protocol_id": "hellaswag_native_acc_max_text_len_256",
+        "seed": 0,
+        "split": "validation"
+      },
+      "n_expected": 10042,
+      "n_pending_fresh": 10042
+    },
+    "ok": true,
+    "smoke": {
+      "coverage": {
+        "benchmark": "smoke",
+        "complete_dataset_coverage": true,
+        "manifest": {
+          "benchmark": "smoke",
+          "dataset_sha256": "04d588cb41b8022d1233924f0fe8280d9e2bb92cdc81658eb102ef9c42fc9452",
+          "deterministic_order": "dataset_index_ascending",
+          "freeze_expert_identities": false,
+          "item_id_field": "item_id",
+          "n_expected": 5,
+          "protocol_id": "smoke",
+          "seed": 0,
+          "split": "test"
+        },
+        "missing_item_ids_sample": [],
+        "n_completed": 5,
+        "n_expected": 5,
+        "n_missing": 0,
+        "n_unexpected": 0,
+        "ok": true,
+        "results_sha256": "e7f8038e7024b9096e668ad8fae0156201e779d5f485c4f5364e0cd30686da82",
+        "unexpected_item_ids_sample": []
+      },
+      "deterministic_order": true,
+      "n_pending_after_partial": 3,
+      "ok": true,
+      "resumable": true
+    }
+  },
+  "locked_behavioral_thresholds": {
+    "behavioral": {
+      "B1_hellaswag_val_0shot_acc": {
+        "absolute_tolerance_pp": 1.0,
+        "max_text_len": 256,
+        "metric": "accuracy",
+        "n_full": 10042,
+        "pass_rule": "abs(measured_acc_pp - 55.1) <= 1.0",
+        "published_target_pp": 55.1,
+        "published_target_status": "locked_from_primary_source",
+        "source": "arXiv 2610.23036 Table 5 \u2014 Huginn MoE HSwag = 55.10 (Part I native protocol: val, 0-shot, metric=acc, max_text_len=256, N=10042)",
+        "split": "validation"
+      },
+      "B2_arc_easy_frozen_expert": {
+        "absolute_tolerance_pp": 1.5,
+        "benchmark": "arc_easy",
+        "metric": "accuracy_delta_vs_baseline",
+        "pass_rule": "abs(measured_delta_pp - (-9.6)) <= 1.5",
+        "published_delta_pp": -9.6,
+        "published_delta_status": "locked_from_primary_source",
+        "sign_must_match_published": true,
+        "source": "arXiv 2610.23036 Appendix C \u2014 freezing route identities lowers ARC-Easy by 9.6 percentage points (original minus frozen-route)"
+      }
+    },
+    "locked_before_execution": true,
+    "preserved_unchanged": true,
+    "task_id": "T005-S2-B-THRESH"
+  },
+  "monitor_protocol": {
+    "acceptance_gates": {
+      "app_id_matched": true,
+      "complete_dataset_coverage": true,
+      "heartbeat_events_min": 1,
+      "termination_states": [
+        "STOPPED",
+        "DISABLED"
+      ],
+      "termination_verified": true
+    },
+    "ok": true,
+    "operation_limits_seconds": {
+      "arc_easy": 4510.0,
+      "arc_easy_paired_full": 4510.0,
+      "hellaswag": 8110.0,
+      "hellaswag_full": 8110.0
+    },
+    "operations": {
+      "arc_easy_paired_full": {
+        "aligned_with_aggregate_watchdog": true,
+        "deadline_seconds": 4510.0,
+        "run_id": "T005-S2-H-l40s-arc-easy-paired-full"
+      },
+      "hellaswag_full": {
+        "aligned_with_aggregate_watchdog": true,
+        "deadline_seconds": 8110.0,
+        "run_id": "T005-S2-H-l40s-hellaswag-full"
+      }
+    },
+    "require_complete_dataset_coverage": true,
+    "require_heartbeats": true,
+    "require_verified_termination": true,
+    "restored_independent_monitor": true,
+    "start_detached_api": "routerinterp.execution.campaign_monitor.start_detached",
+    "task_id": "T005-S2-H-MONITOR"
+  },
+  "ok": true,
+  "phase": "full_behavioral_prepare_launch_audit",
+  "prohibitions": [
+    "no_paid_execution",
+    "no_threshold_relaxation",
+    "no_checkpoint_redownload",
+    "no_T006"
+  ],
+  "recorded_at_utc": "2026-12-14T21:53:51.399790+00:00",
+  "task": "T005-S2-H",
+  "upstream_scoring_verification": {
+    "all_digests_match": true,
+    "all_fetched": true,
+    "fetches": {
+      "arc.py": {
+        "digest_match": true,
+        "fetched": true,
+        "n_bytes": 1645,
+        "ok": true,
+        "pinned_sha256": "568f594a6dadf21f9cabe364ba7f6ece30e9074ba6e16ed3a1a2e246288f879d",
+        "sha256": "568f594a6dadf21f9cabe364ba7f6ece30e9074ba6e16ed3a1a2e246288f879d",
+        "url": "https://raw.githubusercontent.com/ifm-ai/xllm-loop/755c7b3a91081fe0f83500eabd53bd2490b8b745/xllm/paper_part1/tasks/arc.py"
+      },
+      "base.py": {
+        "digest_match": true,
+        "fetched": true,
+        "n_bytes": 8447,
+        "ok": true,
+        "pinned_sha256": "beb3babf56beff5a2ba3106d265bfc643a7465253f65278dccd52856fd16e241",
+        "sha256": "beb3babf56beff5a2ba3106d265bfc643a7465253f65278dccd52856fd16e241",
+        "url": "https://raw.githubusercontent.com/ifm-ai/xllm-loop/755c7b3a91081fe0f83500eabd53bd2490b8b745/xllm/paper_part1/tasks/base.py"
+      },
+      "eval_protocol.py": {
+        "digest_match": true,
+        "fetched": true,
+        "n_bytes": 8209,
+        "ok": true,
+        "pinned_sha256": "4d4447e27e5cebffee2b22c15ee08d45636d60dd542167dd00799c2b6ddf0082",
+        "sha256": "4d4447e27e5cebffee2b22c15ee08d45636d60dd542167dd00799c2b6ddf0082",
+        "url": "https://raw.githubusercontent.com/ifm-ai/xllm-loop/755c7b3a91081fe0f83500eabd53bd2490b8b745/xllm/paper_part1/eval_protocol.py"
+      },
+      "hellaswag.py": {
+        "digest_match": true,
+        "fetched": true,
+        "n_bytes": 3413,
+        "ok": true,
+        "pinned_sha256": "36e8f44e8aba539210c2e04e5b627337bba4e65821deb113575478068c782fdf",
+        "sha256": "36e8f44e8aba539210c2e04e5b627337bba4e65821deb113575478068c782fdf",
+        "url": "https://raw.githubusercontent.com/ifm-ai/xllm-loop/755c7b3a91081fe0f83500eabd53bd2490b8b745/xllm/paper_part1/tasks/hellaswag.py"
+      }
+    },
+    "note": "R1 requires actual upstream bytes at the pinned commit with exact SHA-256 match; string-presence-only checks are insufficient.",
+    "ok": true,
+    "pinned_sha256": {
+      "arc.py": "568f594a6dadf21f9cabe364ba7f6ece30e9074ba6e16ed3a1a2e246288f879d",
+      "base.py": "beb3babf56beff5a2ba3106d265bfc643a7465253f65278dccd52856fd16e241",
+      "eval_protocol.py": "4d4447e27e5cebffee2b22c15ee08d45636d60dd542167dd00799c2b6ddf0082",
+      "hellaswag.py": "36e8f44e8aba539210c2e04e5b627337bba4e65821deb113575478068c782fdf"
+    },
+    "semantic_checks": [
+      {
+        "id": "upstream_hellaswag_preprocess_present",
+        "ok": true,
+        "requires_digest_match": true
+      },
+      {
+        "id": "hellaswag_preprocess_matches_upstream_algorithm",
+        "local": "Foo. bar  baz",
+        "ok": true,
+        "upstream_algorithm": "Foo. bar  baz"
+      },
+      {
+        "id": "upstream_hellaswag_max_text_len_256",
+        "ok": true,
+        "requires_digest_match": true
+      },
+      {
+        "id": "upstream_eval_protocol_hellaswag_acc_10042",
+        "ok": true,
+        "requires_digest_match": true
+      },
+      {
+        "id": "upstream_choice_task_acc_uses_nll_min",
+        "ok": true,
+        "requires_digest_match": true
+      },
+      {
+        "id": "local_scoring_uses_argmin_nll",
+        "ok": true
+      },
+      {
+        "id": "upstream_arc_get_context",
+        "ok": true,
+        "requires_digest_match": true
+      },
+      {
+        "id": "arc_context_matches_upstream_get_context",
+        "ok": true
+      },
+      {
+        "id": "hellaswag_metric_and_cardinality",
+        "ok": true
+      },
+      {
+        "id": "published_targets_locked",
+        "ok": true
+      }
+    ],
+    "task_id": "T005-S2-F-R1-UPSTREAM-SCORE",
+    "upstream_urls": {
+      "arc.py": "https://raw.githubusercontent.com/ifm-ai/xllm-loop/755c7b3a91081fe0f83500eabd53bd2490b8b745/xllm/paper_part1/tasks/arc.py",
+      "base.py": "https://raw.githubusercontent.com/ifm-ai/xllm-loop/755c7b3a91081fe0f83500eabd53bd2490b8b745/xllm/paper_part1/tasks/base.py",
+      "eval_protocol.py": "https://raw.githubusercontent.com/ifm-ai/xllm-loop/755c7b3a91081fe0f83500eabd53bd2490b8b745/xllm/paper_part1/eval_protocol.py",
+      "hellaswag.py": "https://raw.githubusercontent.com/ifm-ai/xllm-loop/755c7b3a91081fe0f83500eabd53bd2490b8b745/xllm/paper_part1/tasks/hellaswag.py"
+    },
+    "xllm_commit": "755c7b3a91081fe0f83500eabd53bd2490b8b745"
+  }
+}

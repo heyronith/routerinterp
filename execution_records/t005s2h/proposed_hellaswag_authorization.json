@@ -1,0 +1,21 @@
+{
+  "approved_by": "user+research-lead",
+  "expires_at": "2026-12-31T23:59:59+00:00",
+  "gpu": "L40S",
+  "max_budget_usd": 8.0,
+  "max_containers": 1,
+  "max_cpu_cores": 8.0,
+  "max_memory_gib": 48.0,
+  "max_runtime_seconds": 7800.0,
+  "min_containers": 0,
+  "network_egress_gib": 1.0,
+  "retries": 0,
+  "run_id": "T005-S2-H-l40s-hellaswag-full",
+  "scaledown_window_seconds": 10.0,
+  "startup_overhead_seconds": 300.0,
+  "startup_timeout_seconds": 300.0,
+  "status": "proposed",
+  "storage_gib_months": 0.0,
+  "task_id": "T005-S2-H",
+  "workspace_id": "ronithworks"
+}

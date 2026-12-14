@@ -1,0 +1,14 @@
+{
+  "T006": false,
+  "complete_dataset_coverage": true,
+  "full_arc_easy_paired_2376": true,
+  "full_hellaswag_10042": true,
+  "measured_runtime_cost_estimates": true,
+  "monitor_heartbeats_and_termination": true,
+  "paid_launch": false,
+  "resumable_item_checkpointing": true,
+  "separate_resource_authorizations": true,
+  "thresholds_preserved": true,
+  "token_and_choice_distributions": true,
+  "upstream_and_appendix_c": true
+}

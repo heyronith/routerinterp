@@ -1,0 +1,179 @@
+{
+  "arc_easy": {
+    "answer_choice_counts": {
+      "mean_choices_per_example": 3.9987373737373737,
+      "per_example": {
+        "max": 5,
+        "mean": 3.9987373737373737,
+        "median": 4.0,
+        "min": 3,
+        "n": 2376,
+        "p50": 4.0,
+        "p90": 4.0,
+        "p95": 4.0,
+        "p99": 4.0,
+        "stdev": 0.06802966562133432
+      },
+      "value_counts": {
+        "3": 7,
+        "4": 2365,
+        "5": 4
+      }
+    },
+    "benchmark": "arc_easy",
+    "coverage_ok": true,
+    "n_examples": 2376,
+    "n_expected": 2376,
+    "ok": true,
+    "split": "test",
+    "token_lengths": {
+      "context_histogram": {
+        "gt_768": 0,
+        "le_128": 50,
+        "le_256": 2,
+        "le_384": 0,
+        "le_512": 0,
+        "le_64": 2324,
+        "le_768": 0
+      },
+      "context_with_bos": {
+        "max": 150,
+        "mean": 26.292929292929294,
+        "median": 22.0,
+        "min": 5,
+        "n": 2376,
+        "p50": 22.0,
+        "p90": 45.0,
+        "p95": 55.0,
+        "p99": 74.0,
+        "stdev": 14.753988806263113
+      },
+      "fraction_full_choice_gt_512": 0.0,
+      "full_choice_histogram": {
+        "gt_768": 0,
+        "le_128": 328,
+        "le_256": 12,
+        "le_384": 0,
+        "le_512": 0,
+        "le_64": 9161,
+        "le_768": 0
+      },
+      "full_choice_with_bos": {
+        "max": 153,
+        "mean": 30.614251131459845,
+        "median": 26.0,
+        "min": 7,
+        "n": 9501,
+        "p50": 26.0,
+        "p90": 51.0,
+        "p95": 61.0,
+        "p99": 81.0,
+        "stdev": 15.431584482541194
+      },
+      "max_text_len_protocol": 512
+    },
+    "tokenizer": {
+      "hub_id": "IFM/LoopedLM-P1-moe-huginn-500b",
+      "hub_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+      "source": "huggingface_hub tokenizer/tokenizer.json only",
+      "tokenizer_path": "/Users/ronny/.cache/routerinterp/tokenizer/f1321d5272a11348d5093ad7ab1d310eb9de2e11/tokenizer/tokenizer.json",
+      "weight_download": false
+    },
+    "unique_item_ids": true
+  },
+  "hellaswag": {
+    "answer_choice_counts": {
+      "all_equal_four": true,
+      "expected_fixed": 4,
+      "per_example": {
+        "max": 4,
+        "mean": 4.0,
+        "median": 4.0,
+        "min": 4,
+        "n": 10042,
+        "p50": 4.0,
+        "p90": 4.0,
+        "p95": 4.0,
+        "p99": 4.0,
+        "stdev": 0.0
+      },
+      "value_counts": {
+        "4": 10042
+      }
+    },
+    "benchmark": "hellaswag",
+    "coverage_ok": true,
+    "dataset_index_unique": true,
+    "hub_ind_unique": false,
+    "n_examples": 10042,
+    "n_expected": 10042,
+    "n_unique_dataset_indices": 10042,
+    "n_unique_hub_inds": 9609,
+    "ok": true,
+    "preserves_original_hub_ind_as_item_id": true,
+    "resume_key": "index",
+    "split": "validation",
+    "token_lengths": {
+      "context_histogram": {
+        "gt_512": 0,
+        "le_128": 1988,
+        "le_192": 0,
+        "le_256": 0,
+        "le_384": 0,
+        "le_512": 0,
+        "le_64": 8054
+      },
+      "context_with_bos": {
+        "max": 95,
+        "mean": 49.1229834694284,
+        "median": 51.0,
+        "min": 13,
+        "n": 10042,
+        "p50": 51.0,
+        "p90": 70.0,
+        "p95": 75.0,
+        "p99": 83.0,
+        "stdev": 17.179683267435813
+      },
+      "fraction_full_choice_gt_256": 0.0,
+      "full_choice_histogram": {
+        "gt_512": 0,
+        "le_128": 27473,
+        "le_192": 25,
+        "le_256": 0,
+        "le_384": 0,
+        "le_512": 0,
+        "le_64": 12670
+      },
+      "full_choice_with_bos": {
+        "max": 136,
+        "mean": 77.99556861183031,
+        "median": 85.0,
+        "min": 18,
+        "n": 40168,
+        "p50": 85.0,
+        "p90": 111.0,
+        "p95": 116.0,
+        "p99": 123.0,
+        "stdev": 27.935842618552368
+      },
+      "max_text_len_protocol": 256
+    },
+    "tokenizer": {
+      "hub_id": "IFM/LoopedLM-P1-moe-huginn-500b",
+      "hub_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+      "source": "huggingface_hub tokenizer/tokenizer.json only",
+      "tokenizer_path": "/Users/ronny/.cache/routerinterp/tokenizer/f1321d5272a11348d5093ad7ab1d310eb9de2e11/tokenizer/tokenizer.json",
+      "weight_download": false
+    }
+  },
+  "ok": true,
+  "task_id": "T005-S2-H-DISTRIBUTIONS",
+  "tokenizer": {
+    "hub_id": "IFM/LoopedLM-P1-moe-huginn-500b",
+    "hub_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+    "source": "huggingface_hub tokenizer/tokenizer.json only",
+    "tokenizer_path": "/Users/ronny/.cache/routerinterp/tokenizer/f1321d5272a11348d5093ad7ab1d310eb9de2e11/tokenizer/tokenizer.json",
+    "weight_download": false
+  }
+}

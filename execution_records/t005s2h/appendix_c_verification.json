@@ -1,0 +1,65 @@
+{
+  "checks": [
+    {
+      "detail": "Run natural top-2 routing; record expert *identities* (indices) per recurrent layer application",
+      "id": "iteration_0_natural_top2",
+      "ok": true
+    },
+    {
+      "detail": "Reuse iteration-1 expert identities; recompute sigmoid scores from the *current* hidden state for those fixed indices; renormalize the top-2 scores",
+      "id": "iterations_2_8_frozen_identities_recomputed_scores",
+      "ok": true
+    },
+    {
+      "detail": [
+        "Freeze scores from iteration 1",
+        "Resample identities each iteration",
+        "Change tokenizer / template"
+      ],
+      "id": "do_not_freeze_scores",
+      "ok": true
+    },
+    {
+      "detail": {
+        "forward_signature_has_flag": true,
+        "protocol_flag": "freeze_expert_identities_after_first_iteration"
+      },
+      "id": "runtime_flag_wired",
+      "ok": true
+    },
+    {
+      "detail": "frozen_acc_pp - baseline_acc_pp",
+      "id": "delta_definition",
+      "ok": true
+    },
+    {
+      "detail": -9.6,
+      "id": "published_delta_locked",
+      "ok": true
+    },
+    {
+      "detail": {
+        "baseline_and_frozen": "routerinterp.fidelity.frozen_expert.evaluate_arc_easy_frozen_delta"
+      },
+      "id": "executable_api",
+      "ok": true
+    },
+    {
+      "detail": {
+        "mentions_identities_recompute_renormalize": true,
+        "path": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/docs/MINIMAL_PYTORCH_RUNTIME.md"
+      },
+      "id": "primary_doc_appendix_c",
+      "ok": true
+    }
+  ],
+  "note": "Verification is protocol/wiring agreement with Appendix C; N=100 pilots are diagnostic and do not claim full ARC-Easy equivalence to the published \u22129.6 pp delta.",
+  "ok": true,
+  "paper_reference": "Appendix C (arXiv 2610.23036)",
+  "primary_sources": [
+    "docs/MINIMAL_PYTORCH_RUNTIME.md (B2 Appendix C)",
+    "Appendix C (arXiv 2610.23036)"
+  ],
+  "protocol": "appendix_c_frozen_expert_identities",
+  "task_id": "T005-S2-E-APPENDIX-C"
+}

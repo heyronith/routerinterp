@@ -4,6 +4,12 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T005-S2-H — Full behavioral fidelity validation preparation (2026-12-14)
+
+- Full HellaSwag (10,042) and paired ARC-Easy (2,376) plans; Appendix C + upstream scoring verified; locked behavioral thresholds preserved.
+- Actual token-length/choice distributions; measured-runtime cost estimates; resumable item checkpointing; separate proposed HS ($8) / ARC ($5) authorizations.
+- Monitor heartbeat/termination/coverage gates. Evidence: `execution_records/t005s2h/`. No paid execution / threshold relaxation / redownloads / T006.
+
 ### T005-S2-G — Pretrained numerical fidelity execution (2026-12-14)
 
 - Post-block activations via temporary forward hooks; F4 = primary ExpertSwiGLU vs reference; negative detection tests.
