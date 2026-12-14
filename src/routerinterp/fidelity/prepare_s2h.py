@@ -156,8 +156,9 @@ def _checkpoint_readiness(coverage: dict[str, Any], *, tmp: Path) -> dict[str, A
         {"item_id": i, "index": idx}
         for idx, i in enumerate(coverage["arc_easy"]["resume_ids"])
     ]
-    hs_pending = hs_store.pending_items(hs_items, item_id_field="index")
-    arc_pending = arc_store.pending_items(arc_items, item_id_field="item_id")
+    # Resume keys come from each store's manifest.item_id_field (not hardcoded).
+    hs_pending = hs_store.pending_items(hs_items)
+    arc_pending = arc_store.pending_items(arc_items)
     return {
         "smoke": smoke,
         "hellaswag": {

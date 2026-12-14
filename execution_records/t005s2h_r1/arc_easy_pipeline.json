@@ -1,0 +1,155 @@
+{
+  "aggregate_watchdog_seconds": 4510.0,
+  "app_name": "routerinterp-pytorch-l40s-arc-easy-paired-full",
+  "appendix_c_paired": true,
+  "artifact_subdir": "moe_huginn/500b",
+  "authorized": false,
+  "benchmark": "arc_easy_paired_full",
+  "cost_plan": {
+    "aggregate_watchdog_seconds": 4510.0,
+    "authorized": false,
+    "benchmark": "arc_easy_paired_frozen_full",
+    "billable_seconds": 4510.0,
+    "breakdown_usd": {
+      "cpu": 0.472648,
+      "gpu": 2.49403,
+      "memory": 0.4805856,
+      "network": 0.04,
+      "storage": 0.0,
+      "total": 3.4872636
+    },
+    "ceiling_usd": 5.0,
+    "envelope_covers_measured_projection": true,
+    "existing_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+    "measured_projection": {
+      "gpu_seconds_total": 3298.7727394560115,
+      "n_examples": 2376,
+      "n_full_forwards": 19008.0,
+      "projected_ledger_usd": 3.012419473034793,
+      "projected_marginal_usd": 2.848044553034793,
+      "projected_startup_usd": 0.16437492,
+      "sec_per_full_forward_measured": 0.16407684866666727,
+      "source": "eval_plans.full_benchmark_evaluation_plans"
+    },
+    "no_T006": true,
+    "no_checkpoint_redownload": true,
+    "requires_complete_dataset_coverage": true,
+    "requires_detached_campaign_monitor": true,
+    "requires_item_level_checkpointing": true,
+    "requires_monitor_heartbeats": true,
+    "requires_verified_termination": true,
+    "resource": {
+      "cpu_cores": 8.0,
+      "gpu": "L40S",
+      "max_containers": 1,
+      "max_runtime_seconds": 4200.0,
+      "memory_gib": 48.0,
+      "min_containers": 0,
+      "network_egress_gib": 1.0,
+      "retries": 0,
+      "scaledown_window_seconds": 10.0,
+      "startup_overhead_seconds": 300.0,
+      "startup_timeout_seconds": 300.0,
+      "storage_gib_months": 0.0
+    },
+    "reuse_checkpoint_volume": true,
+    "run_id": "T005-S2-H-l40s-arc-easy-paired-full",
+    "status": "proposed",
+    "subject_to_independent_launch_audit": true,
+    "task_id": "T005-S2-H",
+    "watchdog_matches_billable": true,
+    "within_ceiling": true,
+    "workspace_id": "ronithworks"
+  },
+  "durable_volume_checkpoints": true,
+  "existing_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+  "function_qualname": "l40s_arc_easy_paired_full_job",
+  "guarded_lifecycle": true,
+  "kwargs": {
+    "cpu": 8.0,
+    "gpu": "L40S",
+    "max_containers": 1,
+    "memory": 49152,
+    "min_containers": 0,
+    "retries": 0,
+    "scaledown_window": 10,
+    "startup_timeout": 300,
+    "timeout": 4200
+  },
+  "monitor_deadlines": {
+    "aligned_with_aggregate_watchdog": true,
+    "arc_easy_paired_full": 4510.0
+  },
+  "monitor_protocol": {
+    "acceptance_gates": {
+      "app_id_matched": true,
+      "complete_dataset_coverage": true,
+      "finite_scores": true,
+      "heartbeat_events_min": 1,
+      "paired_arc_alignment": true,
+      "termination_states": [
+        "STOPPED",
+        "DISABLED"
+      ],
+      "termination_verified": true
+    },
+    "ok": true,
+    "operation_limits_seconds": {
+      "arc_easy": 4510.0,
+      "arc_easy_paired_full": 4510.0,
+      "hellaswag": 8110.0,
+      "hellaswag_full": 8110.0
+    },
+    "operations": {
+      "arc_easy_paired_full": {
+        "aligned_with_aggregate_watchdog": true,
+        "deadline_seconds": 4510.0,
+        "run_id": "T005-S2-H-l40s-arc-easy-paired-full"
+      },
+      "hellaswag_full": {
+        "aligned_with_aggregate_watchdog": true,
+        "deadline_seconds": 8110.0,
+        "run_id": "T005-S2-H-l40s-hellaswag-full"
+      }
+    },
+    "require_complete_dataset_coverage": true,
+    "require_heartbeats": true,
+    "require_verified_termination": true,
+    "restored_independent_monitor": true,
+    "s2g_lifecycle_mirrored": true,
+    "start_detached_api": "routerinterp.execution.campaign_monitor.start_detached",
+    "task_id": "T005-S2-H-MONITOR"
+  },
+  "no_T006": true,
+  "no_checkpoint_redownload": true,
+  "rebuild_dependencies": false,
+  "remote_execution": false,
+  "requires_complete_dataset_coverage": true,
+  "requires_detached_monitor_heartbeats": true,
+  "requires_item_level_checkpointing": true,
+  "requires_paired_arc_alignment": true,
+  "requires_verified_termination": true,
+  "resource_equality_enforced": true,
+  "resource_spec": {
+    "cpu_cores": 8.0,
+    "gpu": "L40S",
+    "max_containers": 1,
+    "max_runtime_seconds": 4200.0,
+    "memory_gib": 48.0,
+    "min_containers": 0,
+    "network_egress_gib": 1.0,
+    "retries": 0,
+    "scaledown_window_seconds": 10.0,
+    "startup_overhead_seconds": 300.0,
+    "startup_timeout_seconds": 300.0,
+    "storage_gib_months": 0.0
+  },
+  "run_id": "T005-S2-H-l40s-arc-easy-paired-full",
+  "s2g_lifecycle_mirrored": true,
+  "s2g_monitor_gates_enforced": true,
+  "status": "proposed",
+  "task_id": "T005-S2-H",
+  "volume_mount": "/models",
+  "volume_name": "routerinterp-models",
+  "within_ceiling": true
+}

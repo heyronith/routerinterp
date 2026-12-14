@@ -1,0 +1,8 @@
+{
+  "app_id": "ap-LOCALFULLSWEEPTERMIN01",
+  "app_id_matched": true,
+  "ok": true,
+  "require_verified_termination": true,
+  "state": "STOPPED",
+  "verified": true
+}

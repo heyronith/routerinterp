@@ -4,6 +4,13 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T005-S2-H-R1 — Full benchmark execution integration (2026-12-14)
+
+- Force-add S2-G `monitor.log` so CI hash verification passes without relaxing criteria.
+- Guarded Modal HellaSwag / paired ARC-Easy entrypoints mirroring S2-G monitor + termination gates.
+- Item checkpoint store uses manifest resume key; O(1) cached appends; interrupted-recovery tests; provenance-bound manifests; durable volume checkpoint path.
+- Both authorizations remain proposed. Evidence: `execution_records/t005s2h_r1/`. No paid launch / T006.
+
 ### T005-S2-H — Full behavioral fidelity validation preparation (2026-12-14)
 
 - Full HellaSwag (10,042) and paired ARC-Easy (2,376) plans; Appendix C + upstream scoring verified; locked behavioral thresholds preserved.

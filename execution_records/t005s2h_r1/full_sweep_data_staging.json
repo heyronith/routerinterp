@@ -1,0 +1,7 @@
+{
+  "arc_easy_n": 2376,
+  "hellaswag_n": 10042,
+  "manifest_sha256": "1f3141273b5eb17027e939c4407d5a5d26f6d6d3727a4e58287e6033cab54e4c",
+  "no_remote_parquet_download": true,
+  "ok": true
+}

@@ -1,0 +1,22 @@
+{
+  "T006": false,
+  "appendix_c_verified": true,
+  "authorizations_remain_proposed": true,
+  "complete_coverage_gate": true,
+  "durable_volume_checkpoints": true,
+  "execute_blocked_while_proposed": true,
+  "finite_scores_gate": true,
+  "guarded_modal_entrypoints": true,
+  "independent_monitoring": true,
+  "interrupted_execution_recovery": true,
+  "item_checkpoint_index_key_fixed": true,
+  "paid_launch": false,
+  "paired_arc_alignment_gate": true,
+  "pipeline_error": null,
+  "provenance_bound_checkpoints": true,
+  "quadratic_checkpoint_reads_eliminated": true,
+  "s2g_lifecycle_mirrored": true,
+  "thresholds_preserved": true,
+  "upstream_scoring_verified": true,
+  "verified_termination_gate": true
+}

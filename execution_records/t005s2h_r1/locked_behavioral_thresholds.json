@@ -1,0 +1,26 @@
+{
+  "behavioral": {
+    "B1_hellaswag_val_0shot_acc": {
+      "absolute_tolerance_pp": 1.0,
+      "max_text_len": 256,
+      "metric": "accuracy",
+      "n_full": 10042,
+      "pass_rule": "abs(measured_acc_pp - 55.1) <= 1.0",
+      "published_target_pp": 55.1,
+      "published_target_status": "locked_from_primary_source",
+      "source": "arXiv 2610.23036 Table 5 \u2014 Huginn MoE HSwag = 55.10 (Part I native protocol: val, 0-shot, metric=acc, max_text_len=256, N=10042)",
+      "split": "validation"
+    },
+    "B2_arc_easy_frozen_expert": {
+      "absolute_tolerance_pp": 1.5,
+      "benchmark": "arc_easy",
+      "metric": "accuracy_delta_vs_baseline",
+      "pass_rule": "abs(measured_delta_pp - (-9.6)) <= 1.5",
+      "published_delta_pp": -9.6,
+      "published_delta_status": "locked_from_primary_source",
+      "sign_must_match_published": true,
+      "source": "arXiv 2610.23036 Appendix C \u2014 freezing route identities lowers ARC-Easy by 9.6 percentage points (original minus frozen-route)"
+    }
+  },
+  "preserved_unchanged": true
+}

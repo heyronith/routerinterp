@@ -1,0 +1,136 @@
+{
+  "arc_easy_bindings": {
+    "binding_fingerprint": "8bdb4676d79056e44f7c8581b311d1bd53b29697ab50496612b0fe1fb0c93a0d",
+    "manifest": {
+      "benchmark": "arc_easy_paired_frozen",
+      "dataset_sha256": "76484354ec2e5e63cb4536113ed31d054111be8631578aea1d0009e26413dcb5",
+      "deterministic_order": "dataset_index_ascending",
+      "execution_provenance": {
+        "phase": "prepare_r1"
+      },
+      "freeze_expert_identities": true,
+      "git_commit_sha": "f8d4a30c8f0f27f9cd649217bed3a1b60360ebb3",
+      "item_id_field": "item_id",
+      "model_checkpoint_id": "checkpoint_0119210",
+      "model_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+      "n_expected": 2376,
+      "protocol_id": "appendix_c_paired_baseline_vs_frozen",
+      "run_id": "T005-S2-H-l40s-arc-easy-paired-full",
+      "scoring_protocol": "appendix_c_paired_baseline_vs_frozen",
+      "seed": 0,
+      "split": "test"
+    },
+    "missing": [],
+    "ok": true
+  },
+  "hellaswag_bindings": {
+    "binding_fingerprint": "588b975bfe8620412267466357c349709ebd46809e6d5d7a8f2435b8a019e5a6",
+    "manifest": {
+      "benchmark": "hellaswag",
+      "dataset_sha256": "10ffe00e9792ec01d6f9528374ea92e77fc5fe50eee21f2b4464db9db9cd6696",
+      "deterministic_order": "dataset_index_ascending",
+      "execution_provenance": {
+        "phase": "prepare_r1"
+      },
+      "freeze_expert_identities": null,
+      "git_commit_sha": "f8d4a30c8f0f27f9cd649217bed3a1b60360ebb3",
+      "item_id_field": "index",
+      "model_checkpoint_id": "checkpoint_0119210",
+      "model_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+      "n_expected": 10042,
+      "protocol_id": "hellaswag_native_acc_max_text_len_256",
+      "run_id": "T005-S2-H-l40s-hellaswag-full",
+      "scoring_protocol": "hellaswag_native_acc_max_text_len_256",
+      "seed": 0,
+      "split": "validation"
+    },
+    "missing": [],
+    "ok": true
+  },
+  "interrupted_recovery": {
+    "binding_fingerprint": "7e6b321b7635f520ad83dd6b068532672211a3979532956a8c42ab00774d0032",
+    "cache_identity_stable": true,
+    "final_coverage": {
+      "benchmark": "hellaswag",
+      "binding_fingerprint": "7e6b321b7635f520ad83dd6b068532672211a3979532956a8c42ab00774d0032",
+      "complete_dataset_coverage": true,
+      "finite_scores": true,
+      "index_key": "index",
+      "manifest": {
+        "benchmark": "hellaswag",
+        "dataset_sha256": "a108b2525abe9467fcd355e9ea656037dc442d5e9ac66185595f0bf34eed1d77",
+        "deterministic_order": "dataset_index_ascending",
+        "execution_provenance": {
+          "demo": true
+        },
+        "freeze_expert_identities": null,
+        "git_commit_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "item_id_field": "index",
+        "model_checkpoint_id": "demo-ckpt",
+        "model_revision": "demo-rev",
+        "n_expected": 20,
+        "protocol_id": "hellaswag_native_acc_max_text_len_256",
+        "run_id": "demo-interrupt",
+        "scoring_protocol": "hellaswag_native_acc_max_text_len_256",
+        "seed": 0,
+        "split": "validation"
+      },
+      "missing_item_ids_sample": [],
+      "n_completed": 20,
+      "n_expected": 20,
+      "n_missing": 0,
+      "n_unexpected": 0,
+      "ok": true,
+      "results_sha256": "590ff729ffcdf12afd5fa7e51c826bb3c9c84564aaf9d2276a08d7e144559fbc",
+      "unexpected_item_ids_sample": []
+    },
+    "hub_inds_not_unique": true,
+    "index_key": "index",
+    "interrupted_completed": 7,
+    "ok": true,
+    "resumed_pending": 13
+  },
+  "ok": true,
+  "smoke": {
+    "binding_fingerprint": "99b16717571ef1c2009380816748ec1f243a06da90195e0c2a6ec74ec1f3d974",
+    "coverage": {
+      "benchmark": "smoke",
+      "binding_fingerprint": "99b16717571ef1c2009380816748ec1f243a06da90195e0c2a6ec74ec1f3d974",
+      "complete_dataset_coverage": true,
+      "finite_scores": true,
+      "index_key": "item_id",
+      "manifest": {
+        "benchmark": "smoke",
+        "dataset_sha256": "04d588cb41b8022d1233924f0fe8280d9e2bb92cdc81658eb102ef9c42fc9452",
+        "deterministic_order": "dataset_index_ascending",
+        "execution_provenance": {
+          "kind": "local_smoke"
+        },
+        "freeze_expert_identities": false,
+        "git_commit_sha": "0000000000000000000000000000000000000000",
+        "item_id_field": "item_id",
+        "model_checkpoint_id": "smoke-ckpt",
+        "model_revision": "smoke-rev",
+        "n_expected": 5,
+        "protocol_id": "smoke",
+        "run_id": "smoke-run",
+        "scoring_protocol": "smoke",
+        "seed": 0,
+        "split": "test"
+      },
+      "missing_item_ids_sample": [],
+      "n_completed": 5,
+      "n_expected": 5,
+      "n_missing": 0,
+      "n_unexpected": 0,
+      "ok": true,
+      "results_sha256": "3efdf8b27f3ff965f856149327633754f37c610dff899db24e41ea913677a7ab",
+      "unexpected_item_ids_sample": []
+    },
+    "deterministic_order": true,
+    "n_pending_after_partial": 3,
+    "ok": true,
+    "resumable": true,
+    "uses_manifest_index_key": true
+  }
+}

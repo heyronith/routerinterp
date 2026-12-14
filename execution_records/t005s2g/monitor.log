@@ -1,0 +1,8 @@
+2026-12-14T21:46:25.168570+00:00 monitor_start
+2026-12-14T21:46:25.168912+00:00 heartbeat inflight=[]
+2026-12-14T21:46:25.169071+00:00 inflight_seen op=numerical_fidelity app_id=None
+2026-12-14T21:46:40.182566+00:00 heartbeat inflight=['numerical_fidelity']
+2026-12-14T21:46:40.183345+00:00 app_id_captured op=numerical_fidelity app_id=ap-Sqb7TO8pvnPmrpiuVyHTam
+2026-12-14T21:46:55.195608+00:00 heartbeat inflight=['numerical_fidelity']
+2026-12-14T21:47:10.205363+00:00 heartbeat inflight=['numerical_fidelity']
+2026-12-14T21:47:25.218944+00:00 heartbeat inflight=['numerical_fidelity']
