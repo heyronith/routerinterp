@@ -1,0 +1,17 @@
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┓
+┃ Name                           ┃ Created at           ┃ Created by ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━┩
+│ routerinterp-artifacts         │ 2026-12-13 18:31 CST │ heyronith  │
+│ routerinterp-models            │ 2026-12-13 18:31 CST │ heyronith  │
+│ grainofsalt-vol                │ 2026-11-18 23:26 CST │ heyronith  │
+│ traces-q1-stage-b-runtime-lock │ 2026-11-17 09:16 CST │ heyronith  │
+│ traces-q1-b3-checkpoint-bytes  │ 2026-11-16 14:15 CST │ heyronith  │
+│ traces-results                 │ 2026-11-13 13:51 CST │ heyronith  │
+│ traces-hf-cache                │ 2026-11-13 13:51 CST │ heyronith  │
+│ habitual-checkpoints           │ 2026-11-03 22:32 CST │ heyronith  │
+│ sfo-models                     │ 2026-10-30 07:24 CST │ heyronith  │
+│ saedm-artifacts                │ 2026-10-21 21:28 CST │ heyronith  │
+│ saedm-hf-cache                 │ 2026-10-21 21:28 CST │ heyronith  │
+│ rc-runs                        │ 2026-10-04 09:58 CST │ heyronith  │
+│ rc-hf-cache                    │ 2026-10-04 09:50 CST │ heyronith  │
+└────────────────────────────────┴──────────────────────┴────────────┘

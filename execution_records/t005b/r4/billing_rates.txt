@@ -1,0 +1,88 @@
+                                                                                
+  CPU:                                             $0.0473 / core / hour        
+  CPU (Sandbox):                                   $0.1419 / core / hour        
+  CPU (Windows Sandbox):                          $0.21285 / vCPU / hour        
+  Memory:                                            $0.008 / GiB / hour        
+  Memory (Sandbox):                                  $0.024 / GiB / hour        
+  Memory (Windows Sandbox):                          $0.024 / GiB / hour        
+  GPUs:                                                                         
+    Nvidia A100 (40 GB):                                    $2.19 / hour        
+    Nvidia A100 (80 GB):                                    $2.69 / hour        
+    Nvidia A10G:                                            $0.99 / hour        
+    Nvidia B200:                                            $7.49 / hour        
+    Nvidia B300:                                            $8.99 / hour        
+    Nvidia H100:                                            $4.29 / hour        
+    Nvidia H200:                                            $4.99 / hour        
+    Nvidia L4:                                              $0.74 / hour        
+    Nvidia L40S:                                            $1.99 / hour        
+    Nvidia RTX PRO 6000:                                    $3.39 / hour        
+    Nvidia T4:                                              $0.54 / hour        
+  Volumes:                                           $0.09 / GiB / month        
+  Network Egress:                                            $0.04 / GiB        
+  LLM Tokens:                                                                   
+    deepseek-ai/DeepSeek-V4.1-Flash-1017:                                       
+      Prompt:                                               $0.25 / MTok        
+      Prompt (Cached):                                     $0.005 / MTok        
+      Completion:                                           $1.00 / MTok        
+      Reasoning:                                            $1.00 / MTok        
+    deepseek-ai/DeepSeek-V4.1-Flash-1017-EU:                                    
+      Prompt:                                              $0.375 / MTok        
+      Prompt (Cached):                                    $0.0075 / MTok        
+      Completion:                                           $1.50 / MTok        
+      Reasoning:                                            $1.50 / MTok        
+    deepseek-ai/DeepSeek-V4.1-Flash-1017-Fast:                                  
+      Prompt:                                               $0.50 / MTok        
+      Prompt (Cached):                                      $0.01 / MTok        
+      Completion:                                           $2.00 / MTok        
+      Reasoning:                                            $2.00 / MTok        
+    moonshotai/Kimi-K3:                                                         
+      Prompt:                                               $3.00 / MTok        
+      Prompt (Cached):                                      $0.30 / MTok        
+      Completion:                                          $15.00 / MTok        
+      Reasoning:                                           $15.00 / MTok        
+    moonshotai/Kimi-K3.1-Pro:                                                   
+      Prompt:                                               $2.00 / MTok        
+      Prompt (Cached):                                      $0.20 / MTok        
+      Completion:                                          $10.00 / MTok        
+      Reasoning:                                           $10.00 / MTok        
+    nvidia/GLM-5.2-NVFP4:                                                       
+      Prompt:                                               $1.00 / MTok        
+      Prompt (Cached):                                      $1.00 / MTok        
+      Completion:                                           $1.00 / MTok        
+      Reasoning:                                            $1.00 / MTok        
+    Qwen/Qwen3.8-2.4T-A95B:                                                     
+      Prompt:                                               $2.00 / MTok        
+      Prompt (Cached):                                      $0.25 / MTok        
+      Completion:                                           $6.00 / MTok        
+      Reasoning:                                            $6.00 / MTok        
+    Qwen/Qwen4-35B-A3B:                                                         
+      Prompt:                                               $0.06 / MTok        
+      Prompt (Cached):                                     $0.003 / MTok        
+      Completion:                                           $0.36 / MTok        
+      Reasoning:                                            $0.36 / MTok        
+    thinkingmachines/inkling-2-small:                                           
+      Prompt:                                               $0.30 / MTok        
+      Prompt (Cached):                                      $0.03 / MTok        
+      Completion:                                           $1.00 / MTok        
+      Reasoning:                                            $1.00 / MTok        
+    thinkingmachines/Inkling-NVFP4:                                             
+      Prompt:                                               $1.20 / MTok        
+      Prompt (Cached):                                      $0.27 / MTok        
+      Completion:                                           $5.00 / MTok        
+      Reasoning:                                            $5.00 / MTok        
+    zai-org/GLM-5.3:                                                            
+      Prompt:                                               $1.40 / MTok        
+      Prompt (Cached):                                      $0.26 / MTok        
+      Completion:                                           $4.40 / MTok        
+      Reasoning:                                            $4.40 / MTok        
+    zai-org/GLM-5.3-Flash:                                                      
+      Prompt:                                               $0.45 / MTok        
+      Prompt (Cached):                                      $0.09 / MTok        
+      Completion:                                           $1.50 / MTok        
+      Reasoning:                                            $1.50 / MTok        
+    zai-org/GLM-5.4:                                                            
+      Prompt:                                               $1.40 / MTok        
+      Prompt (Cached):                                      $0.26 / MTok        
+      Completion:                                           $4.40 / MTok        
+      Reasoning:                                            $4.40 / MTok        
+                                                                                

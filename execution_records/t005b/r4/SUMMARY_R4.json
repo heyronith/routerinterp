@@ -1,0 +1,70 @@
+{
+  "task": "T005-B-R4",
+  "status": "failed_local_client_disconnect",
+  "authorization_consumed": true,
+  "authorization_run_id": "T005-B-image-build-R4",
+  "authorization_usd": 4.25055,
+  "approved_commit": "daa7f3ee6a3fa7e5918f4e9010c1be009f38d806",
+  "command": "python -m routerinterp.execution.t005b_ops image-build --which gpu --run-id T005-B-image-build-R4",
+  "executions": {
+    "attempt0_dirty_tree": {
+      "consumed": false,
+      "outcome": "require_verified_git_sha rejected dirty tree",
+      "exit_code": 1,
+      "note": "execution_records/t005b/r4/ created before launch; moved runtime to /tmp and relaunched once."
+    },
+    "attempt1_authorized": {
+      "consumed": true,
+      "app_id": "ap-w2kdvI0QCi3Xwq19B5XIwH",
+      "app_name": "routerinterp-huginn-gpu",
+      "created_at_local": "2026-12-13 22:46:17-06:00",
+      "stopped_at_local": "2026-12-13 22:49:17-06:00",
+      "stop_reason": "Stopping app - local client disconnected. Use `modal run --detach` to keep apps running even if your local client disconnects.",
+      "aggregate_ceiling_seconds": 7200,
+      "elapsed_wall_seconds_approx": 180,
+      "ceiling_hit": false,
+      "cancel_invoked": false,
+      "cancel_needed": false
+    }
+  },
+  "image_id": null,
+  "partial_image_ids_observed": [
+    "im-e6X9x4wVMKCDl18lsA9X05"
+  ],
+  "partial_image_note": "Only early COPY/. layer completed; FA3/xLLM bounded compile stages did not start. No named Modal image published.",
+  "compiler_logs": "absent (compile never reached)",
+  "wheel_artifacts": "absent",
+  "checksums": "absent",
+  "installed_dependency_versions": "absent",
+  "volumes": "preserved",
+  "checkpoint": "preserved",
+  "checkpoint_path": "routerinterp-models/moe_huginn/500b",
+  "gpu_smoke": "not_started",
+  "t006": "not_started",
+  "retries": "none",
+  "dependency_substitutions": "none",
+  "additional_paid_operations": "none",
+  "campaign_cap_usd": 18.0,
+  "campaign_consumed_usd": 13.047391399999999,
+  "remaining_authorized_usd": 4.952608600000001,
+  "smoke_reserve_usd": 4.0,
+  "r3_holdback_usd": 0.4766896,
+  "available_after_holdback_smoke_usd": 0.4759190000000011,
+  "platform_billing": {
+    "before_baseline_source": "execution_records/t005b/billing_after_r3.txt (last committed platform snapshot prior to R4)",
+    "platform_billed_before_usd": 5.14,
+    "platform_ephemeral_before": 1.97,
+    "platform_billed_after_usd": 5.06,
+    "platform_ephemeral_after": 1.89,
+    "platform_billed_delta_usd": -0.08,
+    "r4_app_metered_cost_usd": 1.152e-05,
+    "r4_app_id": "ap-w2kdvI0QCi3Xwq19B5XIwH",
+    "note": "Modal workspace billed total decreased slightly vs R3-after (likely ephemeral charge adjustment). R4 app-attributed metered cost from hourly report is $0.00001152. Application-side ledger consumed full $4.25055 authorization at launch."
+  },
+  "failure_analysis": {
+    "root_cause": "Local python client for ephemeral Modal app was killed when the Cursor shell background job was torn down (~seconds after launch). Modal stopped the ephemeral app on client disconnect before FA3 compile stages ran.",
+    "watchdog": "AggregateWatchdog started with client; independent Modal-side monitor captured app_id and state until stop. 7200s ceiling not reached.",
+    "safeguard_gap": "Ephemeral app.run() requires local client persistence; shell-tool backgrounding is unsafe for multi-hour builds without detach/deploy."
+  },
+  "recorded_at_utc": "2026-12-14T04:51:54.034107+00:00"
+}

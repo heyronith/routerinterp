@@ -1,0 +1,11 @@
+Building image im-e6X9x4wVMKCDl18lsA9X05
+
+=> Step 0: FROM base
+
+=> Step 1: COPY . /
+Saving image...
+Image saved, took 809.45ms
+
+Built image im-e6X9x4wVMKCDl18lsA9X05 in 3.27s
+
+

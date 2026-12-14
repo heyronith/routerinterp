@@ -1,0 +1,4 @@
+Attempt 0 (not a consumed authorization): command rejected by require_verified_git_sha
+because execution_records/t005b/r4/ was created before launch (dirty tree).
+Ledger unchanged; no Modal image build started. Captured ap-XYEkX2uPHV4BlQGX7H2MMG
+was a previously stopped routerinterp-huginn-gpu app, not from attempt 0.

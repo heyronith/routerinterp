@@ -1,0 +1,180 @@
+{
+  "agreed_recovery_authorization_usd": 4.25055,
+  "authorization_consumed": false,
+  "billing_reconciliation": {
+    "campaign": {
+      "available_under_15_after_holdback_smoke_usd": 1.7264689999999998,
+      "available_under_18_after_holdback_smoke_usd": 4.726469,
+      "prepared_revised_cap_usd": 18.0,
+      "prior_cap_usd": 15.0,
+      "recovery_fits_under_15": false,
+      "recovery_fits_under_18": true
+    },
+    "ledger": {
+      "consumed_usd": 8.7968414,
+      "r3_holdback_usd": 0.4766896,
+      "smoke_reserve_usd": 4.0,
+      "smoke_untouched": true
+    },
+    "no_remote_contact": true,
+    "ongoing_storage": {
+      "artifacts_gib_planning": 5.0,
+      "artifacts_usd_per_month": 0.44999999999999996,
+      "authorized_volume_create_storage_gib_months": 20.0,
+      "authorized_volume_create_usd_per_month_envelope": 1.7999999999999998,
+      "checkpoint_gib_approx": 17.0,
+      "checkpoint_usd_per_month": 1.53,
+      "combined_usd_per_day": 0.066,
+      "combined_usd_per_month": 1.98,
+      "note": "Checkpoint (~17 GiB) and artifacts remain on Modal volumes and accrue storage charges continuously until deleted. Recovery authorization does not include deleting volumes.",
+      "volume_usd_per_gib_per_month": 0.09
+    },
+    "pricing": {
+      "cpu_usd_per_core_per_sec": 1.31e-05,
+      "gpu_h100_usd_per_sec": 0.001192,
+      "memory_usd_per_gib_per_sec": 2.22e-06,
+      "network_egress_usd_per_gib": 0.04,
+      "note": "Application-side rates from configs/compute.toml (re-verified 2026-12-13 against https://modal.com/pricing). Not Modal billing caps.",
+      "retrieved_date": "2026-12-13",
+      "source_url": "https://modal.com/pricing",
+      "volume_usd_per_gib_per_month": 0.09
+    },
+    "recovery": {
+      "agreed_authorization_usd": 4.25055,
+      "authorization_binds_to_agreed": true,
+      "rate_corrected_plan_total_usd": 1.4844540000000002
+    }
+  },
+  "cli_fallback_example": {
+    "info": "modal app info --json ap-PREFLIGHTExampleId0001",
+    "note": "Replace with the live ephemeral app id; verify exact id match",
+    "stop": "modal app stop -y ap-PREFLIGHTExampleId0001"
+  },
+  "modal_sdk_cancel_interface_catalog": {
+    "App.info": "App.info(refresh: bool = False) -> AppInfo",
+    "App.lookup": "App.lookup(name: str, *, client=None, environment_name=None, create_if_missing=False) -> App",
+    "App.stop": "App.stop(*, client: Client | None = None) -> None",
+    "cli_info": "modal app info --json <app_id>",
+    "cli_stop": "modal app stop -y <app_id>",
+    "sdk_version_required": "1.7.0"
+  },
+  "modal_sdk_cancel_interfaces": {
+    "App.info": "(self, refresh: bool = False) -> modal.types.AppInfo",
+    "App.lookup": "(name: str, *, client: modal.client._Client | None = None, environment_name: str | None = None, create_if_missing: bool = False) -> '_App'",
+    "App.stop": "(self, *, client: modal.client._Client | None = None) -> None",
+    "cli_info": "modal app info --json <app_id>",
+    "cli_stop": "modal app stop -y <app_id>",
+    "interfaces": {
+      "App.info": "App.info(refresh: bool = False) -> AppInfo",
+      "App.lookup": "App.lookup(name: str, *, client=None, environment_name=None, create_if_missing=False) -> App",
+      "App.stop": "App.stop(*, client: Client | None = None) -> None",
+      "cli_info": "modal app info --json <app_id>",
+      "cli_stop": "modal app stop -y <app_id>",
+      "sdk_version_required": "1.7.0"
+    },
+    "ok": true,
+    "sdk_version": "1.7.0"
+  },
+  "ok": true,
+  "prepared_authorizations": {
+    "campaign_max_budget_usd": 18.0,
+    "campaign_run_id": "T005-B-total",
+    "consumed": false,
+    "recovery_max_budget_usd": 4.25055,
+    "recovery_run_id": "T005-B-image-build-R4",
+    "smoke_max_budget_usd": 4.0,
+    "smoke_run_id": "T005-B-gpu-smoke"
+  },
+  "proposed_execution_command": "python -m routerinterp.execution.t005b_ops image-build --which gpu --run-id T005-B-image-build-R4",
+  "recovery_cost_plan": {
+    "assumptions": {
+      "aggregate_watchdog_seconds": 7200,
+      "agreed_recovery_authorization_usd": 4.25055,
+      "cpu_usd_per_core_per_sec": 1.31e-05,
+      "fa3_envelope": {
+        "cpu": 8.0,
+        "max_jobs": 2,
+        "memory_mib": 32768,
+        "name": "fa3",
+        "nvcc_threads": 2,
+        "timeout_seconds": 3600
+      },
+      "flash_attention_disable_backward_proposed": false,
+      "flash_attention_disable_sm80": "TRUE",
+      "memory_usd_per_gib_per_sec": 2.22e-06,
+      "no_remote_execution": true,
+      "planning_only": true,
+      "pricing_source": "configs/compute.toml",
+      "volume_usd_per_gib_per_hour": 0.000125,
+      "xllm_envelope": {
+        "cpu": 8.0,
+        "max_jobs": 2,
+        "memory_mib": 32768,
+        "name": "xllm",
+        "nvcc_threads": 2,
+        "timeout_seconds": 3600
+      }
+    },
+    "authorization_usd": 4.25055,
+    "lines": [
+      {
+        "cpu": 4.0,
+        "label": "base_image_construction",
+        "memory_mib": 8192,
+        "notes": "CPU builder for non-compile image layers",
+        "seconds": 900.0,
+        "usd": 0.063144
+      },
+      {
+        "cpu": 8.0,
+        "label": "fa3_compile_stage",
+        "memory_mib": 32768,
+        "notes": "bounded Image.run_function; full timeout; compute.toml rates",
+        "seconds": 3600.0,
+        "usd": 0.633024
+      },
+      {
+        "cpu": 8.0,
+        "label": "xllm_compile_stage",
+        "memory_mib": 32768,
+        "notes": "bounded Image.run_function; full timeout; compute.toml rates",
+        "seconds": 3600.0,
+        "usd": 0.633024
+      },
+      {
+        "cpu": 1.0,
+        "label": "startup_cancel_overhead",
+        "memory_mib": 2048,
+        "notes": "application startup, scheduling, watchdog cancellation slack",
+        "seconds": 300.0,
+        "usd": 0.005262
+      },
+      {
+        "cpu": 0.0,
+        "label": "volume_storage_hold",
+        "memory_mib": 0,
+        "notes": "50.0 GiB for 24.0h at $0.000125/GiB/h from compute.toml monthly rate",
+        "seconds": 86400.0,
+        "usd": 0.15000000000000002
+      }
+    ],
+    "pricing_reconciliation": {
+      "authoritative_cpu_usd_per_core_per_sec": 1.31e-05,
+      "authoritative_memory_usd_per_gib_per_sec": 2.22e-06,
+      "cpu_rate_inflation_factor": 2.984732824427481,
+      "explanation": "R4 $0.82 used configs/compute.toml rates via estimate_cost with image-build overheads. R4-A $1.89792 used unverified ~3\u00d7 rates (0.0000391 / 0.0000067). Recovery planning now uses compute.toml; authorization still binds to agreed $4.25055.",
+      "inflated_cpu_usd_per_core_per_sec": 3.91e-05,
+      "inflated_memory_usd_per_gib_per_sec": 6.7e-06,
+      "memory_rate_inflation_factor": 3.0180180180180183,
+      "pricing_retrieved_date": "2026-12-13",
+      "pricing_source_url": "https://modal.com/pricing",
+      "pure_3600s_compute_toml_usd": 0.633024,
+      "r4_fa3_only_recomputed_with_image_overheads_usd": 0.8202864,
+      "r4_fa3_only_table_usd": 0.82,
+      "r4a_inflated_recomputed_usd": 1.89792,
+      "r4a_inflated_stage_usd": 1.89792
+    },
+    "total_usd": 1.4844540000000002
+  },
+  "remote_compile_executed": false
+}
