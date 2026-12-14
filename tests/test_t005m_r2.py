@@ -105,6 +105,8 @@ def test_tokenizer_bos_eos_from_native_metadata() -> None:
     assert meta["eos_token"] == PINNED_EOS_TOKEN
     assert meta["bos_token_id"] == PINNED_BOS_TOKEN_ID
     assert meta["eos_token_id"] == PINNED_EOS_TOKEN_ID
+    assert meta["matches_pinned_bos"] is True
+    assert meta["matches_pinned_eos"] is True
 
 
 def test_h1_rejects_beyond_final_recurrence() -> None:

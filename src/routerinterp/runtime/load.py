@@ -325,19 +325,67 @@ def _load_shards_memory_conscious(
     return state
 
 
-def _construct_model_bf16_meta(
-    cfg: HuginnRuntimeConfig,
-    *,
-    device: str | torch.device,
-    dtype: torch.dtype,
-) -> HuginnMinimal:
-    """Build parameters on meta device, materialize empty storage, avoid FP32 init."""
+def _construct_model_meta(cfg: HuginnRuntimeConfig) -> HuginnMinimal:
+    """Instantiate on the meta device — no real parameter storage / no FP32 fill."""
     with torch.device("meta"):
-        model = HuginnMinimal(cfg)
-    # Materialize empty storage on the target device without running FP32 init fills.
-    model = model.to_empty(device=device)
-    model = model.to(dtype=dtype)
-    return model
+        return HuginnMinimal(cfg)
+
+
+def _place_state_dict(
+    state: dict[str, torch.Tensor],
+    *,
+    device: torch.device,
+    dtype: torch.dtype,
+) -> dict[str, torch.Tensor]:
+    """Move checkpoint tensors to the requested device/dtype before assign."""
+    out: dict[str, torch.Tensor] = {}
+    for key, tensor in state.items():
+        if tensor.device != device or tensor.dtype != dtype:
+            out[key] = tensor.to(device=device, dtype=dtype)
+        else:
+            out[key] = tensor
+    return out
+
+
+def assert_loaded_placement(
+    model: nn.Module,
+    *,
+    device: torch.device,
+    dtype: torch.dtype,
+) -> dict[str, Any]:
+    """Assert actual parameter/buffer device and dtype; return counts."""
+    target_type = device.type
+    n_params = 0
+    n_param_tensors = 0
+    for name, param in model.named_parameters():
+        if param.device.type != target_type:
+            raise CheckpointLoadError(
+                f"parameter {name} on {param.device}, expected type {target_type}"
+            )
+        if param.dtype != dtype:
+            raise CheckpointLoadError(
+                f"parameter {name} dtype {param.dtype}, expected {dtype}"
+            )
+        n_params += int(param.numel())
+        n_param_tensors += 1
+    n_buffers = 0
+    for name, buf in model.named_buffers():
+        if buf.numel() == 0:
+            continue
+        if buf.device.type != target_type:
+            raise CheckpointLoadError(
+                f"buffer {name} on {buf.device}, expected type {target_type}"
+            )
+        n_buffers += int(buf.numel())
+    if n_param_tensors == 0:
+        raise CheckpointLoadError("model has no parameters after load")
+    return {
+        "parameter_count": n_params,
+        "parameter_tensors": n_param_tensors,
+        "buffer_numel": n_buffers,
+        "actual_device_type": target_type,
+        "actual_dtype": str(dtype),
+    }
 
 
 def load_huginn_from_artifact(
@@ -350,10 +398,21 @@ def load_huginn_from_artifact(
     require_license: bool = True,
     skip_pin_arch_check: bool = False,
 ) -> tuple[HuginnMinimal, dict[str, Any]]:
-    """Verify + load Huginn weights. Does not download."""
+    """Verify + load Huginn weights. Does not download.
+
+    Construction: meta-device module skeleton + ``load_state_dict(..., assign=True)``
+    with tensors already on ``device``/``dtype``. Never materializes a full FP32
+    parameter set. ``assign=True`` replaces meta params with the placed tensors,
+    so checkpoint tensors must be moved to the target device *before* assign.
+    """
     root = Path(artifact_dir)
     resolved = pins or load_huginn_pins()
-    meta: dict[str, Any] = {"artifact_dir": str(root)}
+    target_device = torch.device(device)
+    meta: dict[str, Any] = {
+        "artifact_dir": str(root),
+        "requested_device": str(target_device),
+        "requested_dtype": str(dtype),
+    }
 
     if verify_manifest:
         manifest = verify_artifact_directory(
@@ -401,6 +460,7 @@ def load_huginn_from_artifact(
             weight_map, cfg, index_metadata=index_meta
         )
     expected_shapes = expected_tensor_shapes(cfg) if weight_map else None
+    # Load shards as dtype on CPU first (safetensors host path), then place.
     state = _load_shards_memory_conscious(
         root,
         weight_map,
@@ -408,7 +468,6 @@ def load_huginn_from_artifact(
         expected_shapes=expected_shapes,
     )
     mapped = remap_output_keys(state)
-    # Shape check after remap for module keys.
     module_shapes = expected_module_key_shapes(cfg)
     for key, tensor in mapped.items():
         if key in module_shapes and tuple(tensor.shape) != module_shapes[key]:
@@ -417,17 +476,19 @@ def load_huginn_from_artifact(
                 f"{tuple(tensor.shape)} != {module_shapes[key]}"
             )
 
-    model = _construct_model_bf16_meta(cfg, device=device, dtype=dtype)
-    # assign=True avoids copying into pre-allocated (possibly wrong-dtype) storage.
-    result = model.load_state_dict(mapped, strict=True, assign=True)
+    placed = _place_state_dict(mapped, device=target_device, dtype=dtype)
+    model = _construct_model_meta(cfg)
+    result = model.load_state_dict(placed, strict=True, assign=True)
     if result.missing_keys or result.unexpected_keys:
         raise CheckpointLoadError(
             f"strict load failed: missing={result.missing_keys} "
             f"unexpected={result.unexpected_keys}"
         )
     model.eval()
-    meta["dtype"] = str(dtype)
-    meta["device"] = str(device)
-    meta["num_tensors"] = len(mapped)
-    meta["construction"] = "meta_to_empty_bf16"
+    placement = assert_loaded_placement(model, device=target_device, dtype=dtype)
+    meta.update(placement)
+    meta["num_tensors"] = len(placed)
+    meta["construction"] = "meta_assign_placed_tensors"
+    # Do not report requested settings alone as proof of placement.
+    meta["placement_asserted"] = True
     return model, meta

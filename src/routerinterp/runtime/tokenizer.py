@@ -11,6 +11,7 @@ from routerinterp.runtime.native_metadata import (
     PINNED_BOS_TOKEN_ID,
     PINNED_EOS_TOKEN,
     PINNED_EOS_TOKEN_ID,
+    PINNED_MODEL_ARCHITECTURE,
 )
 
 
@@ -28,12 +29,35 @@ def _token_string(value: Any) -> str | None:
     return str(value)
 
 
+def _require_special_id(
+    token: str,
+    *,
+    config: dict[str, Any],
+    tokenizer: Any | None = None,
+) -> int:
+    """Resolve special-token id; never silently substitute a default."""
+    dec = config.get("added_tokens_decoder")
+    if isinstance(dec, dict):
+        for tid, info in dec.items():
+            if isinstance(info, dict) and info.get("content") == token:
+                return int(tid)
+    if tokenizer is not None:
+        tid = tokenizer.token_to_id(token)
+        if tid is not None:
+            return int(tid)
+    raise TokenizerError(
+        f"special token {token!r} has no resolvable id "
+        "(refusing silent default substitution)"
+    )
+
+
 class CheckpointTokenizer:
     """Load the Hugging Face ``tokenizers`` model from an artifact ``tokenizer/``.
 
     Matches Part I checkpoint layout and upstream BOS/EOS semantics:
     ``bos_token='<|begin_of_text|>'`` (id 0), ``eos_token='<|endoftext|>'`` (id 1).
-    Does not download remote files.
+    Does not download remote files. Missing special-token IDs raise — no silent
+    defaults.
     """
 
     def __init__(self, tokenizer_dir: str | Path) -> None:
@@ -47,43 +71,31 @@ class CheckpointTokenizer:
             raise TokenizerError(f"missing tokenizer.json under {root}")
         self.tokenizer_dir = root
         self._tok = Tokenizer.from_file(str(tok_path))
-        self.config = self._load_json_optional(root / "tokenizer_config.json")
-        self.special_tokens_map = self._load_json_optional(
+        self.config = self._load_json_required(root / "tokenizer_config.json")
+        self.special_tokens_map = self._load_json_required(
             root / "special_tokens_map.json"
         )
-        self.bos_token = (
-            _token_string(self.special_tokens_map.get("bos_token"))
-            or _token_string(self.config.get("bos_token"))
-            or PINNED_BOS_TOKEN
+        bos = _token_string(self.special_tokens_map.get("bos_token")) or _token_string(
+            self.config.get("bos_token")
         )
-        self.eos_token = (
-            _token_string(self.special_tokens_map.get("eos_token"))
-            or _token_string(self.config.get("eos_token"))
-            or PINNED_EOS_TOKEN
+        eos = _token_string(self.special_tokens_map.get("eos_token")) or _token_string(
+            self.config.get("eos_token")
         )
-        self.bos_token_id = self._resolve_special_id(
-            self.bos_token, default=PINNED_BOS_TOKEN_ID
+        if bos is None or eos is None:
+            raise TokenizerError("bos_token/eos_token missing from tokenizer metadata")
+        self.bos_token = bos
+        self.eos_token = eos
+        self.bos_token_id = _require_special_id(
+            bos, config=self.config, tokenizer=self._tok
         )
-        self.eos_token_id = self._resolve_special_id(
-            self.eos_token, default=PINNED_EOS_TOKEN_ID
+        self.eos_token_id = _require_special_id(
+            eos, config=self.config, tokenizer=self._tok
         )
-
-    def _resolve_special_id(self, token: str, *, default: int) -> int:
-        dec = self.config.get("added_tokens_decoder")
-        if isinstance(dec, dict):
-            for tid, info in dec.items():
-                if isinstance(info, dict) and info.get("content") == token:
-                    return int(tid)
-        # Fall back to tokenizer model id lookup.
-        tid = self._tok.token_to_id(token)
-        if tid is not None:
-            return int(tid)
-        return default
 
     @staticmethod
-    def _load_json_optional(path: Path) -> dict[str, Any]:
+    def _load_json_required(path: Path) -> dict[str, Any]:
         if not path.is_file():
-            return {}
+            raise TokenizerError(f"missing required tokenizer file: {path.name}")
         data = json.loads(path.read_text(encoding="utf-8"))
         if not isinstance(data, dict):
             raise TokenizerError(f"{path.name} must be a JSON object")
@@ -101,19 +113,16 @@ class CheckpointTokenizer:
         add_bos: bool | None = None,
         add_eos: bool | None = None,
     ) -> list[int]:
-        """Encode text.
+        """Encode text with optional explicit BOS/EOS.
 
-        When ``add_special_tokens`` is true, defer to the tokenizer post-processor.
-        ``add_bos`` / ``add_eos`` force explicit prepending/appending of the pinned
-        special ids when set (upstream BOS/EOS semantics).
+        ``add_bos`` / ``add_eos`` force prepending/appending the resolved special
+        ids (upstream semantics). They do not invent IDs.
         """
         encoding = self._tok.encode(text, add_special_tokens=add_special_tokens)
         ids = list(encoding.ids)
-        force_bos = add_bos if add_bos is not None else False
-        force_eos = add_eos if add_eos is not None else False
-        if force_bos and (not ids or ids[0] != self.bos_token_id):
+        if add_bos is True and (not ids or ids[0] != self.bos_token_id):
             ids = [self.bos_token_id] + ids
-        if force_eos and (not ids or ids[-1] != self.eos_token_id):
+        if add_eos is True and (not ids or ids[-1] != self.eos_token_id):
             ids = ids + [self.eos_token_id]
         return ids
 
@@ -158,6 +167,16 @@ class CheckpointTokenizer:
                 f"!= {PINNED_EOS_TOKEN!r}/{PINNED_EOS_TOKEN_ID}"
             )
 
+    def assert_vocab_matches_pinned(self, *, expected: int | None = None) -> None:
+        exp = (
+            expected
+            if expected is not None
+            else int(PINNED_MODEL_ARCHITECTURE["vocab_size"])
+        )
+        got = self.vocab_size
+        if got != exp:
+            raise TokenizerError(f"vocab_size {got} != pinned/expected {exp}")
+
 
 def load_checkpoint_tokenizer(artifact_dir: str | Path) -> CheckpointTokenizer:
     """Load tokenizer from ``<artifact>/tokenizer``."""
@@ -166,30 +185,35 @@ def load_checkpoint_tokenizer(artifact_dir: str | Path) -> CheckpointTokenizer:
 
 
 def load_special_token_metadata(tokenizer_dir: str | Path) -> dict[str, Any]:
-    """Read BOS/EOS metadata without loading the full ``tokenizer.json`` model."""
+    """Read BOS/EOS metadata without loading the full ``tokenizer.json`` model.
+
+    Requires resolvable IDs in ``added_tokens_decoder`` — no silent defaults.
+    """
     root = Path(tokenizer_dir)
     if root.name != "tokenizer" and (root / "tokenizer").is_dir():
         root = root / "tokenizer"
     cfg_path = root / "tokenizer_config.json"
     stm_path = root / "special_tokens_map.json"
-    cfg = json.loads(cfg_path.read_text(encoding="utf-8")) if cfg_path.is_file() else {}
-    stm = json.loads(stm_path.read_text(encoding="utf-8")) if stm_path.is_file() else {}
+    if not cfg_path.is_file() or not stm_path.is_file():
+        raise TokenizerError(
+            "tokenizer_config.json and special_tokens_map.json required"
+        )
+    cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
+    stm = json.loads(stm_path.read_text(encoding="utf-8"))
+    if not isinstance(cfg, dict) or not isinstance(stm, dict):
+        raise TokenizerError("tokenizer metadata must be JSON objects")
     bos = _token_string(stm.get("bos_token")) or _token_string(cfg.get("bos_token"))
     eos = _token_string(stm.get("eos_token")) or _token_string(cfg.get("eos_token"))
-    bos_id = PINNED_BOS_TOKEN_ID
-    eos_id = PINNED_EOS_TOKEN_ID
-    dec = cfg.get("added_tokens_decoder")
-    if isinstance(dec, dict):
-        for tid, info in dec.items():
-            if isinstance(info, dict) and info.get("content") == bos:
-                bos_id = int(tid)
-            if isinstance(info, dict) and info.get("content") == eos:
-                eos_id = int(tid)
+    if bos is None or eos is None:
+        raise TokenizerError("bos_token/eos_token missing from tokenizer metadata")
+    bos_id = _require_special_id(bos, config=cfg, tokenizer=None)
+    eos_id = _require_special_id(eos, config=cfg, tokenizer=None)
     return {
         "bos_token": bos,
         "eos_token": eos,
         "bos_token_id": bos_id,
         "eos_token_id": eos_id,
-        "pinned_bos_token": PINNED_BOS_TOKEN,
-        "pinned_eos_token": PINNED_EOS_TOKEN,
+        "matches_pinned_bos": bos == PINNED_BOS_TOKEN and bos_id == PINNED_BOS_TOKEN_ID,
+        "matches_pinned_eos": eos == PINNED_EOS_TOKEN and eos_id == PINNED_EOS_TOKEN_ID,
+        "pinned_vocab_size": int(PINNED_MODEL_ARCHITECTURE["vocab_size"]),
     }

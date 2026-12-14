@@ -284,12 +284,33 @@ def test_tokenizer_interface_with_fixture(tmp_path: Path) -> None:
 
     tok_dir = tmp_path / "tokenizer"
     tok_dir.mkdir()
-    tokenizer = Tokenizer(WordLevel(unk_token="[UNK]"))
+    tokenizer = Tokenizer(WordLevel(unk_token="<|endoftext|>"))
     tokenizer.pre_tokenizer = Whitespace()
-    tokenizer.add_tokens(["hello", "world", "[UNK]"])
+    tokenizer.add_special_tokens(["<|begin_of_text|>", "<|endoftext|>"])
+    tokenizer.add_tokens(["hello", "world"])
     tokenizer.save(str(tok_dir / "tokenizer.json"))
+    (tok_dir / "special_tokens_map.json").write_text(
+        json.dumps(
+            {
+                "bos_token": "<|begin_of_text|>",
+                "eos_token": "<|endoftext|>",
+            }
+        ),
+        encoding="utf-8",
+    )
     (tok_dir / "tokenizer_config.json").write_text(
-        json.dumps({"model_max_length": 128}), encoding="utf-8"
+        json.dumps(
+            {
+                "model_max_length": 128,
+                "bos_token": "<|begin_of_text|>",
+                "eos_token": "<|endoftext|>",
+                "added_tokens_decoder": {
+                    "0": {"content": "<|begin_of_text|>", "special": True},
+                    "1": {"content": "<|endoftext|>", "special": True},
+                },
+            }
+        ),
+        encoding="utf-8",
     )
     loaded = CheckpointTokenizer(tok_dir)
     ids = loaded.encode("hello world")
@@ -393,7 +414,9 @@ def test_integrated_loader_tiny_artifact(tmp_path: Path) -> None:
     with torch.no_grad():
         assert torch.allclose(loaded(tokens), model(tokens), atol=1e-5)
     assert meta["num_tensors"] > 0
-    assert meta["construction"] == "meta_to_empty_bf16"
+    assert meta["construction"] == "meta_assign_placed_tensors"
+    assert meta["placement_asserted"] is True
+    assert meta["parameter_count"] > 0
 
 
 def test_full_size_config_schedule_property() -> None:

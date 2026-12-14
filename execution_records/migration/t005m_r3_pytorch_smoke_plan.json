@@ -1,0 +1,43 @@
+{
+  "status": "plan_only_not_launched",
+  "runtime": "minimal_pytorch_safetensors_tokenizers",
+  "gpu": "L40S",
+  "hub_id": "IFM/LoopedLM-P1-moe-huginn-500b",
+  "hub_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+  "manifest_sha256": "9737e9164c83537845fc809a1f5217655f7587e3e0c29b632c77ff02dc33b421",
+  "stages": [
+    {
+      "name": "checkpoint_acquisition",
+      "description": "CPU job: snapshot_download restricted to manifest files; verify hashes; write to volume (volume create requires separate authorization \u2014 not in this plan execution).",
+      "timeout_seconds": 2400.0,
+      "gpu": null,
+      "estimated_usd_with_debug": 2.852576
+    },
+    {
+      "name": "l40s_bounded_smoke",
+      "description": "L40S: load BF16 via meta-assign loader; B=1 short prompt forward; record logits hash + routing sample; exit.",
+      "timeout_seconds": 900.0,
+      "startup_timeout_seconds": 300.0,
+      "gpu": "L40S",
+      "estimated_usd_with_debug": 0.1673514,
+      "enforceable_limits": {
+        "timeout_seconds": 900.0,
+        "max_containers": 1,
+        "retries": 0,
+        "scaledown_window_seconds": 10
+      }
+    }
+  ],
+  "estimated_maximum_usd": 3.5,
+  "planning_cap_usd": 3.5,
+  "within_planning_cap": true,
+  "combined_estimate_usd": 3.0199274,
+  "pricing_gpu_usd_per_sec_l40s": 0.000553,
+  "launched": false,
+  "authorization_required": true,
+  "notes": [
+    "T005-M-R3 prepares this plan only \u2014 smoke must not be launched here.",
+    "Credits are not authorization (treat_credits_as_authorization=false).",
+    "Fail closed without a valid run authorization."
+  ]
+}

@@ -3,7 +3,9 @@
 **Status:** Specification / runbook + **read-only verification prep** (`routerinterp.execution.workspace_verify`). **$0**.  
 **Goal:** Move scientific compute to a new Modal workspace under the lifetime budget, without losing provenance of historical T005-B spend.
 
-**T005-M-R2:** `prepare_workspace_verification_plan()` / `verify_workspace_readonly(execute=False|True)` records identity, credit, and billing **read-only** checks. Default `execute=False` for CI. Never launches jobs.
+**T005-M-R2 / T005-M-R3:** `verify_workspace_readonly(execute=True)` records identity, billing, credits/billed cost, and resource inventory with **credential redaction**. Default `execute=False` for CI. Never launches jobs.  
+Evidence: `execution_records/migration/t005m_r3_workspace_verify.json`.  
+Smoke plan (not launched): `execution_records/migration/t005m_r3_pytorch_smoke_plan.json` via `build_minimal_pytorch_modal_plan()`.
 
 ## 1. Pre-migration inventory (non-billable where possible)
 
