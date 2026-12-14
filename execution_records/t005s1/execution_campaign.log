@@ -1,0 +1,16 @@
+=== STAGE 1: image-create ===
+Mon Dec 14 16:53:04 UTC 2026
+image_create_exit=0
+STAGE1_DONE
+=== STAGE 2: volume-create ===
+Mon Dec 14 16:55:33 UTC 2026
+volume_create_exit=0
+STAGE2_DONE
+=== STAGE 3: checkpoint-download ===
+Mon Dec 14 16:55:41 UTC 2026
+checkpoint_download_exit=0
+STAGE3_DONE
+=== STAGE 4: l40s-smoke ===
+Mon Dec 14 16:58:06 UTC 2026
+l40s_smoke_exit=0
+STAGE4_DONE
