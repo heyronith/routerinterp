@@ -1,6 +1,6 @@
 # Roadmap
 
-**Status:** Phase 1 **complete**. IPR-01 **CLEARED**. **T005-A** approved. **T005-B/R1/R2** under $15 campaign: checkpoint verified; all GPU image-build attempts failed; smoke not run. **T005** incomplete and not independently approved. App ledger ~$7.34 of $15; platform billing may lag.
+**Status:** Phase 1 **complete**. IPR-01 **CLEARED**. **T005-A** approved. **T005-B/R1–R3** under $15 campaign: checkpoint verified; all GPU image-build attempts failed or terminated; smoke not run. **T005** incomplete and not independently approved. App ledger ~$8.80 of $15.
 
 **Source:** Research-lead specifications through IPR-01 clearance. Do not independently add, reorder, or expand implementation tasks T001–T026. Independent phase review gates (IPR-01–IPR-06) are mandatory governance, not additional scientific tasks.
 
@@ -59,7 +59,7 @@ May proceed after IPR-01 clearance. T005-A is the authorized local preparation; 
 | T005-B | Authorized volume/download/image/smoke ($15) | Checkpoint OK; image-build failed |
 | T005-B-R1 | Controlled image rebuild (`T005-B-image-build-R1`) | Failed — FA3 clang++/wheel-URL |
 | T005-B-R2 | gcc-13 CUDA compiler correction (`T005-B-image-build-R2`) | **Stopped** — Modal multiline run_commands parse; smoke not started |
-| T005-B-R3 | Staged pipeline + exact version gates; remote image-build-R3 | **In progress** — authorized under existing $15 campaign |
+| T005-B-R3 | Staged pipeline + remote image-build-R3 | **Terminated** — runtime ceiling exceeded; no image ID |
 | T005 | Huginn-500B integration (complete only after T005-B) | **Incomplete — not independently approved** |
 | T006 | Architecture mapping (empirical 8/12/8 map; cross-iteration routers; site verification) | Not started |
 | T007 | Instrumentation (hooks; injection records; clamp/replay; `tokens_per_expert`) | Not started |

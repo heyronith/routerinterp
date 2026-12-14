@@ -4,12 +4,12 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
-### T005-B-R3 — Build pipeline correction + remote attempt (2026-12-14)
+### T005-B-R3 — Build pipeline correction + remote termination (2026-12-14)
 
-- Local-only stages then controlled remote: standalone preflight/post-validate scripts via `add_local_file(copy=True)`.
-- Exact version gates: torch `2.11.0+cu128`, CUDA `12.8`, FA3 `3.0.0`, huggingface_hub `2.7.0`.
-- Authorized one-shot `T005-B-image-build-R3` at ≤$3.65 under existing $15 campaign; preserve $4 smoke auth.
-- Volumes, checkpoint, and prior ledger entries preserved.
+- Local stages + exact version gates; authorized `T005-B-image-build-R3` (≤$3.65) under $15 campaign.
+- Remote build terminated after >7200 s (FA3 hopper wheel still compiling); no image ID; smoke not started.
+- Root cause: `Image.build()` lacks enforceable runtime watchdog (7200 s planning-only).
+- App ledger ~$8.80/$15; platform billed +~$1.93 ephemeral. Volumes/checkpoint/smoke auth preserved.
 
 ### T005-B-R2 — CUDA compiler correction attempt (2026-12-14)
 

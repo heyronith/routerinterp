@@ -1,0 +1,10 @@
+                                      
+  Metered Cost:                73.80  
+    Volumes:                   71.82  
+    Ephemeral Apps:             1.97  
+    Network Egress:             0.01  
+  Credits:                    -30.00  
+  Network Egress Allowance:    -0.01  
+  Free Storage:               -38.65  
+  Billed Cost:                 $5.14  
+                                      

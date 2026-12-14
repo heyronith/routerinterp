@@ -1,0 +1,108 @@
+{
+  "app_id": "ap-XYEkX2uPHV4BlQGX7H2MMG",
+  "app_name": "routerinterp-huginn-gpu",
+  "authorization_commit": "08323d424a6e05a034809070e6f8989e7c01f4dd",
+  "campaign_cap_usd": 15.0,
+  "checkpoint_preserved": true,
+  "evidence_files": [
+    "06_image_build_r3.json",
+    "06_image_build_r3_modal_logs.txt",
+    "06_image_build_r3_modal_partial.txt",
+    "06_image_build_r3_apps_after_stop.txt",
+    "billing_before_r3.txt",
+    "billing_at_r3_termination.txt",
+    "billing_after_r3.txt",
+    "ledger_after_r3.json",
+    "volumes_after_r3.txt",
+    "r3_preflight.json"
+  ],
+  "fa3_compile_configuration": {
+    "CC": "/usr/bin/gcc-13",
+    "CUDA_HOME": "/usr/local/cuda",
+    "CXX": "/usr/bin/g++-13",
+    "FLASH_ATTENTION_FORCE_BUILD": "TRUE",
+    "MAX_JOBS": "4",
+    "NVCC_THREADS": "4",
+    "TORCH_CUDA_ARCH_LIST": "9.0",
+    "architecture_target": "sm_90 (Hopper 9.0) only",
+    "commit": "e2743ab5b3803bb672b16437ba98a3b1d4576c50",
+    "memory_constraint_notes": "No explicit builder memory cap is set in the image recipe. Concurrent nvcc with MAX_JOBS=4 and NVCC_THREADS=4 can be memory-heavy; without builder resource binding, OOM vs slow-compile cannot be distinguished from truncated Modal log heartbeats alone.",
+    "package": "flash_attn_3",
+    "resource_spec_planning": {
+      "applied_to_image_builder": false,
+      "cpu_cores": 8.0,
+      "max_runtime_seconds": 7200.0,
+      "memory_gib": 32.0,
+      "note": "CPU/memory/timeout from image_build_resource_spec are consumed for ledger/authorization estimates only; Modal Image build workers are not configured via function_kwargs_from_spec."
+    },
+    "subdirectory": "hopper"
+  },
+  "gpu_smoke_started": false,
+  "image_id": null,
+  "last_log_signal": "Building wheel for flash_attn_3 (setup.py): still running...",
+  "last_observed_stage": "fa3_hopper_wheel_compile",
+  "ledger_consumed": {
+    "T005-B-checkpoint-download": 1.1802672,
+    "T005-B-image-build": 1.4533104,
+    "T005-B-image-build-R1": 1.4533104,
+    "T005-B-image-build-R2": 1.4533104,
+    "T005-B-image-build-R3": 1.4533104,
+    "T005-B-volume-create": 1.8033325999999998
+  },
+  "ledger_consumed_usd_campaign": 8.7968414,
+  "platform_billing_after_termination": {
+    "billed": 5.14,
+    "ephemeral": 1.97,
+    "metered": 73.8,
+    "volumes": 71.82
+  },
+  "platform_billing_before_r3": {
+    "billed": 3.21,
+    "ephemeral": 0.04,
+    "metered": 71.87,
+    "volumes": 71.82
+  },
+  "platform_delta_usd": {
+    "billed": 1.93,
+    "ephemeral_apps": 1.93,
+    "metered": 1.93,
+    "volumes": 0.0
+  },
+  "post_install_started": false,
+  "prerequisite_commit": "40f6d035e9165d7a8220e58af8ceacb0fe2f1fea",
+  "recorded_at_utc": "2026-12-14T04:14:32.590557+00:00",
+  "remaining_authorized_usd": 6.203159,
+  "run_id": "T005-B-image-build-R3",
+  "runtime_safeguard_failure": {
+    "client_watchdog_present": false,
+    "code_paths": [
+      "modal_jobs/huginn_integration.py:execute_image_build -> image.build(app)",
+      "src/routerinterp/execution/budget.py:function_kwargs_from_spec (unused by image build)",
+      "src/routerinterp/models/estimate.py:IMAGE_RUNTIME_SECONDS=7200 planning envelope",
+      "src/routerinterp/execution/lifecycle.py:IMAGE_BUILD_ESTIMATE_ONLY=True"
+    ],
+    "enforceable_on_platform": false,
+    "root_cause": "Image construction uses modal.Image.build() inside app.run() and does not attach ResourceSpec.max_runtime_seconds as a Modal Function timeout or local watchdog. function_kwargs_from_spec() maps timeout only for @app.function jobs (download/smoke). IMAGE_BUILD_ESTIMATE_ONLY documents that the 7200s envelope is a planning estimate, not an enforceable platform or client kill switch. Authorization max_runtime_seconds gates preflight acceptance only; once consume_authorization succeeds, nothing enforces wall-clock termination of image.build()."
+  },
+  "smoke_authorization_untouched": true,
+  "status": "terminated_runtime_limit_violation",
+  "task": "T005-B-R3",
+  "termination": {
+    "app_state_after_stop": "stopped",
+    "authorized_max_runtime_seconds": 7200,
+    "elapsed_wall_seconds_approx": 7975,
+    "local_pids_killed": [
+      48901,
+      48888
+    ],
+    "modal_app_stop": "modal app stop -y ap-XYEkX2uPHV4BlQGX7H2MMG",
+    "reason": "authorized_max_runtime_seconds_7200_exceeded",
+    "remote_termination_verified": true,
+    "stopped_at_local_observation": "2026-12-13 22:14 CST"
+  },
+  "volumes_preserved": [
+    "routerinterp-models",
+    "routerinterp-artifacts"
+  ],
+  "xllm_started": false
+}

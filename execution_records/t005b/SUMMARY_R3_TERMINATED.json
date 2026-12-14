@@ -1,0 +1,18 @@
+{
+  "app_id": "ap-XYEkX2uPHV4BlQGX7H2MMG",
+  "app_stopped": true,
+  "authorization_consumed": true,
+  "authorization_run_id": "T005-B-image-build-R3",
+  "campaign_cap_usd": 15.0,
+  "campaign_consumed_usd": 8.7968414,
+  "checkpoint": "preserved",
+  "gpu_smoke": "not_started",
+  "image_id": null,
+  "platform_billed_after_usd": 5.14,
+  "platform_billed_before_usd": 3.21,
+  "platform_billed_delta_usd": 1.93,
+  "remaining_authorized_usd": 6.203159,
+  "status": "terminated_runtime_limit_violation",
+  "task": "T005-B-R3",
+  "volumes": "preserved"
+}

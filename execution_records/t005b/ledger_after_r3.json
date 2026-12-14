@@ -1,0 +1,13 @@
+{
+  "consumed": {
+    "T005-B-checkpoint-download": 1.1802672,
+    "T005-B-image-build": 1.4533104,
+    "T005-B-image-build-R1": 1.4533104,
+    "T005-B-image-build-R2": 1.4533104,
+    "T005-B-image-build-R3": 1.4533104,
+    "T005-B-volume-create": 1.8033325999999998
+  },
+  "consumed_usd": 8.7968414,
+  "reserved": {},
+  "reserved_usd": 0
+}
