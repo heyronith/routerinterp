@@ -1,0 +1,124 @@
+{
+  "acceptance": {
+    "app_id": "ap-3LogVOFQv33jURwbYWWwio",
+    "application_termination_verified": true,
+    "bf16": true,
+    "claims_pretrained_fidelity": false,
+    "complete_timing_matrix": true,
+    "device_name": "NVIDIA L40S",
+    "dtype": "torch.bfloat16",
+    "h1_prefix_completed_recurrences": 4,
+    "h2_prefix_completed_recurrences": 4,
+    "image_id": "im-9L567yuhHDNcr53kiOtBEC",
+    "l40s": true,
+    "manifest_sha256": "9737e9164c83537845fc809a1f5217655f7587e3e0c29b632c77ff02dc33b421",
+    "modes": [
+      "full_forward",
+      "h1_continuation",
+      "h1_prefix_construction",
+      "h2_continuation",
+      "h2_prefix_construction"
+    ],
+    "rebuild_dependencies": false,
+    "routing_equivalence_ok": true,
+    "sequence_lengths": [
+      32,
+      128,
+      256
+    ],
+    "tuple_unpacked": true,
+    "verified_pretrained_checkpoint": true
+  },
+  "activation_commit": "9b88d43d4e5715cc3574a6557fac66c5e6124557",
+  "authorization": {
+    "estimated_cost_usd": 1.1741836,
+    "ledger_consumed_usd": 1.1741836,
+    "max_budget_usd": 2.0,
+    "run_id": "T005-S2-B-R1-l40s-calibration",
+    "status": "active",
+    "task_id": "T005-S2-B-R1"
+  },
+  "baseline": "e982758d4896f5040fc037152896d4b5f240def0",
+  "billing_reconciliation": {
+    "application_ledger_after_usd": 18.280903199999997,
+    "application_ledger_before_usd": 17.106719599999998,
+    "calibration_authorization_consumed_usd": 1.1741836,
+    "notes": [
+      "Application ledger estimates are not Modal billing caps.",
+      "Platform billed cost reported $0.00 with credits covering ephemeral apps.",
+      "Ephemeral apps metered rose from ~0.03 to 0.11 during this campaign window."
+    ],
+    "platform_billing_summary_after_text": "                                      \n  Metered Cost:                19.77  \n    Volumes:                   19.64  \n    Ephemeral Apps:             0.11  \n    Network Egress:             0.02  \n  Network Egress Allowance:    -0.02  \n  Free Storage:               -19.64  \n  Credits:                     -0.11  \n  Billed Cost:                 $0.00  \n                                      \n",
+    "platform_billing_summary_before_text": "                                      \n  Metered Cost:                19.72  \n    Volumes:                   19.64  \n    Ephemeral Apps:             0.06  \n    Network Egress:             0.02  \n  Network Egress Allowance:    -0.02  \n  Credits:                     -0.06  \n  Free Storage:               -19.64  \n  Billed Cost:                 $0.00  \n                                      \n"
+  },
+  "cost_projections_recalibrated": {
+    "arc_easy_full_usd": 3.012419473034793,
+    "arc_easy_subset_n100_usd": 0.28424211499304686,
+    "authorized_for_sweeps": false,
+    "hellaswag_full_usd": 6.1829067806008835,
+    "hellaswag_n1000_usd": 0.7637108949652343,
+    "hellaswag_n100_usd": 0.22430851749652342,
+    "measured_h1_continuation_factor": 0.03944019458366563,
+    "measured_h2_continuation_factor": 0.5005249094941259,
+    "primary_full_forward_seconds": 0.16407684866666727
+  },
+  "execution_git_sha": "9b88d43d4e5715cc3574a6557fac66c5e6124557",
+  "measured_continuation_cost_ratios": {
+    "128": {
+      "h1": 0.03781808517283996,
+      "h2": 0.4772229749712256
+    },
+    "256": {
+      "h1": 0.04141511567225862,
+      "h2": 0.4906926844804177
+    },
+    "32": {
+      "h1": 0.0390873829058983,
+      "h2": 0.5336590690307341
+    }
+  },
+  "monitor": {
+    "cancellations": [],
+    "events": 11,
+    "heartbeats": 7,
+    "seen_app_ids": {
+      "throughput_calibration": "ap-3LogVOFQv33jURwbYWWwio"
+    }
+  },
+  "ok": true,
+  "peak_memory_sample": [
+    {
+      "mode": "full_forward",
+      "peak_gpu_memory_bytes": 18006776832,
+      "sequence_length": 256
+    },
+    {
+      "mode": "h1_prefix_construction",
+      "peak_gpu_memory_bytes": 17641610240,
+      "sequence_length": 256
+    },
+    {
+      "mode": "h2_prefix_construction",
+      "peak_gpu_memory_bytes": 17641610240,
+      "sequence_length": 256
+    },
+    {
+      "mode": "h1_continuation",
+      "peak_gpu_memory_bytes": 18007563264,
+      "sequence_length": 256
+    },
+    {
+      "mode": "h2_continuation",
+      "peak_gpu_memory_bytes": 18007563264,
+      "sequence_length": 256
+    }
+  ],
+  "prohibitions": [
+    "no_automatic_retries",
+    "no_benchmark_sweeps",
+    "no_checkpoint_redownload",
+    "no_T006"
+  ],
+  "recorded_at_utc": "2026-12-14T17:59:43.299058+00:00",
+  "task": "T005-S2-C"
+}

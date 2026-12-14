@@ -1,0 +1,117 @@
+{
+  "authorized_for_sweeps": false,
+  "gpu": "L40S",
+  "h1_prefix_completed_recurrences": 4,
+  "h2_prefix_completed_recurrences": 4,
+  "l40s_usd_per_sec": 0.000553,
+  "measured_full_forward_seconds": {
+    "128": 0.15438892899999956,
+    "256": 0.16407684866666727,
+    "32": 0.12396614899999985
+  },
+  "measured_h1_continuation_factor": 0.03944019458366563,
+  "measured_h2_continuation_factor": 0.5005249094941259,
+  "notes": [
+    "Projections updated from T005-S2-C measured throughput",
+    "Benchmark sweeps remain unauthorized until explicitly approved",
+    "No T006"
+  ],
+  "phase2_instrumentation_ceiling_usd": 15.0,
+  "primary_full_forward_seconds": 0.16407684866666727,
+  "primary_seq_len": 256,
+  "prior_assumed_h1_factor": 0.12,
+  "prior_assumed_h2_factor": 0.55,
+  "recalibrated_stages": {
+    "arc_easy_frozen_expert_full": {
+      "estimate_usd_subtotal": 2.231421831877624,
+      "estimate_usd_with_debug": 3.012419473034793,
+      "gpu_seconds": 3298.7727394560115,
+      "gpu_usd": 1.8242213249191743,
+      "inputs": {
+        "continuation_cost_factor": null,
+        "continuation_kind": "none",
+        "debug_multiplier": 1.35,
+        "n_cached_continuations": 0.0,
+        "n_full_forwards": 19008.0,
+        "sec_per_full_forward_b1_measured": 0.16407684866666727,
+        "seq_len": 256,
+        "startup_seconds": 180.0,
+        "timing_source": "t005s2c_measured_throughput"
+      },
+      "label": "arc_easy_full_measured"
+    },
+    "arc_easy_frozen_expert_subset_n100": {
+      "estimate_usd_subtotal": 0.2105497148096643,
+      "estimate_usd_with_debug": 0.28424211499304686,
+      "gpu_seconds": 311.2614789333338,
+      "gpu_usd": 0.1721275978501336,
+      "inputs": {
+        "continuation_cost_factor": null,
+        "continuation_kind": "none",
+        "debug_multiplier": 1.35,
+        "n_cached_continuations": 0.0,
+        "n_full_forwards": 800.0,
+        "sec_per_full_forward_b1_measured": 0.16407684866666727,
+        "seq_len": 256,
+        "startup_seconds": 180.0,
+        "timing_source": "t005s2c_measured_throughput"
+      },
+      "label": "arc_easy_subset_n100_measured"
+    },
+    "hellaswag_full": {
+      "estimate_usd_subtotal": 4.579930948593247,
+      "estimate_usd_with_debug": 6.1829067806008835,
+      "gpu_seconds": 6770.638857242691,
+      "gpu_usd": 3.7441632880552085,
+      "inputs": {
+        "continuation_cost_factor": null,
+        "continuation_kind": "none",
+        "debug_multiplier": 1.35,
+        "n_cached_continuations": 0.0,
+        "n_full_forwards": 40168.0,
+        "sec_per_full_forward_b1_measured": 0.16407684866666727,
+        "seq_len": 256,
+        "startup_seconds": 180.0,
+        "timing_source": "t005s2c_measured_throughput"
+      },
+      "label": "hellaswag_full_measured"
+    },
+    "hellaswag_n100": {
+      "estimate_usd_subtotal": 0.16615445740483215,
+      "estimate_usd_with_debug": 0.22430851749652342,
+      "gpu_seconds": 245.6307394666669,
+      "gpu_usd": 0.1358337989250668,
+      "inputs": {
+        "continuation_cost_factor": null,
+        "continuation_kind": "none",
+        "debug_multiplier": 1.35,
+        "n_cached_continuations": 0.0,
+        "n_full_forwards": 400.0,
+        "sec_per_full_forward_b1_measured": 0.16407684866666727,
+        "seq_len": 256,
+        "startup_seconds": 180.0,
+        "timing_source": "t005s2c_measured_throughput"
+      },
+      "label": "hellaswag_n100_measured"
+    },
+    "hellaswag_n1000": {
+      "estimate_usd_subtotal": 0.5657117740483216,
+      "estimate_usd_with_debug": 0.7637108949652343,
+      "gpu_seconds": 836.3073946666691,
+      "gpu_usd": 0.462477989250668,
+      "inputs": {
+        "continuation_cost_factor": null,
+        "continuation_kind": "none",
+        "debug_multiplier": 1.35,
+        "n_cached_continuations": 0.0,
+        "n_full_forwards": 4000.0,
+        "sec_per_full_forward_b1_measured": 0.16407684866666727,
+        "seq_len": 256,
+        "startup_seconds": 180.0,
+        "timing_source": "t005s2c_measured_throughput"
+      },
+      "label": "hellaswag_n1000_measured"
+    }
+  },
+  "task_id": "T005-S2-C-RECAL"
+}

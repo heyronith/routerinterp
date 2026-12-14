@@ -1,0 +1,9 @@
+{
+  "pid": 61212,
+  "runtime_dir": "/private/tmp/routerinterp_t005s2c_runtime_20261214T175625Z",
+  "final_dir": "/private/tmp/routerinterp_t005s2c_final_20261214T175625Z",
+  "stop_path": "/private/tmp/routerinterp_t005s2c_final_20261214T175625Z/monitor_stop",
+  "detached": true,
+  "heartbeat_seconds": 15.0,
+  "poll_seconds": 5.0
+}

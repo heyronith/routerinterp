@@ -1,0 +1,81 @@
+{
+  "authorization": {
+    "activatable": true,
+    "max_budget_usd": 2.0,
+    "run_id": "T005-S2-B-R1-l40s-calibration",
+    "status": "active",
+    "task_id": "T005-S2-B-R1"
+  },
+  "checkpoint": {
+    "manifest_sha256": "9737e9164c83537845fc809a1f5217655f7587e3e0c29b632c77ff02dc33b421",
+    "run_id": "T005-S0-checkpoint-download",
+    "status": "verified",
+    "workspace_id": "ronithworks"
+  },
+  "ci_activation_commit": "9b88d43d4e5715cc3574a6557fac66c5e6124557",
+  "ci_conclusion": "success",
+  "ci_required": true,
+  "ci_url": "https://github.com/heyronith/routerinterp/actions/runs/49353729501",
+  "cost_plan": {
+    "aggregate_watchdog_seconds": 1510.0,
+    "authorized": true,
+    "billable_seconds": 1510.0,
+    "breakdown_usd": {
+      "cpu": 0.158248,
+      "gpu": 0.83503,
+      "memory": 0.16090559999999998,
+      "network": 0.02,
+      "storage": 0.0,
+      "total": 1.1741836
+    },
+    "ceiling_usd": 2.0,
+    "existing_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+    "no_checkpoint_redownload": true,
+    "resource": {
+      "cpu_cores": 8.0,
+      "gpu": "L40S",
+      "max_containers": 1,
+      "max_runtime_seconds": 1200.0,
+      "memory_gib": 48.0,
+      "min_containers": 0,
+      "network_egress_gib": 0.5,
+      "retries": 0,
+      "scaledown_window_seconds": 10.0,
+      "startup_overhead_seconds": 300.0,
+      "startup_timeout_seconds": 300.0,
+      "storage_gib_months": 0.0
+    },
+    "reuse_checkpoint_volume": true,
+    "run_id": "T005-S2-B-R1-l40s-calibration",
+    "status": "active",
+    "task_id": "T005-S2-B-R1",
+    "watchdog_matches_billable": true,
+    "within_ceiling": true,
+    "workspace_id": "ronithworks"
+  },
+  "git_sha": "9b88d43d4e5715cc3574a6557fac66c5e6124557",
+  "h1_completed_recurrences": 4,
+  "image_id": "im-9L567yuhHDNcr53kiOtBEC",
+  "ledger_consumed_before_usd": 17.106719599999998,
+  "monitor_limits": {
+    "arc_easy": 7200.0,
+    "checkpoint_download": 2520.0,
+    "hellaswag": 7200.0,
+    "image_create": 780.0,
+    "l40s_smoke": 1200.0,
+    "throughput_calibration": 1800.0,
+    "volume_create": 180.0
+  },
+  "no_T006": true,
+  "no_benchmark_sweeps": true,
+  "no_checkpoint_redownload": true,
+  "no_retries": true,
+  "record_dirs": {
+    "final_records_dir": "/private/tmp/routerinterp_t005s2c_final_20261214T175625Z",
+    "outside_working_tree": true,
+    "repo_root": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp",
+    "runtime_records_dir": "/private/tmp/routerinterp_t005s2c_runtime_20261214T175625Z"
+  },
+  "task": "T005-S2-C",
+  "volume": "routerinterp-models"
+}

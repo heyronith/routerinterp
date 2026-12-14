@@ -1,0 +1,170 @@
+{
+  "cancellations": [],
+  "deadline_breaches": [],
+  "events": [
+    {
+      "at_utc": "2026-12-14T17:57:38.770584+00:00",
+      "type": "monitor_start"
+    },
+    {
+      "at_utc": "2026-12-14T17:57:38.770678+00:00",
+      "inflight_ops": [],
+      "seen_app_ids": {},
+      "type": "heartbeat"
+    },
+    {
+      "app_id": null,
+      "at_utc": "2026-12-14T17:57:48.779847+00:00",
+      "operation": "throughput_calibration",
+      "type": "inflight_seen"
+    },
+    {
+      "at_utc": "2026-12-14T17:57:53.783287+00:00",
+      "inflight_ops": [
+        "throughput_calibration"
+      ],
+      "seen_app_ids": {},
+      "type": "heartbeat"
+    },
+    {
+      "app_id": "ap-3LogVOFQv33jURwbYWWwio",
+      "at_utc": "2026-12-14T17:57:53.784378+00:00",
+      "operation": "throughput_calibration",
+      "type": "app_id_captured"
+    },
+    {
+      "at_utc": "2026-12-14T17:58:08.799432+00:00",
+      "inflight_ops": [
+        "throughput_calibration"
+      ],
+      "seen_app_ids": {
+        "throughput_calibration": "ap-3LogVOFQv33jURwbYWWwio"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-14T17:58:23.821324+00:00",
+      "inflight_ops": [
+        "throughput_calibration"
+      ],
+      "seen_app_ids": {
+        "throughput_calibration": "ap-3LogVOFQv33jURwbYWWwio"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-14T17:58:38.845325+00:00",
+      "inflight_ops": [
+        "throughput_calibration"
+      ],
+      "seen_app_ids": {
+        "throughput_calibration": "ap-3LogVOFQv33jURwbYWWwio"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-14T17:58:53.875571+00:00",
+      "inflight_ops": [
+        "throughput_calibration"
+      ],
+      "seen_app_ids": {
+        "throughput_calibration": "ap-3LogVOFQv33jURwbYWWwio"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-14T17:59:08.891548+00:00",
+      "inflight_ops": [
+        "throughput_calibration"
+      ],
+      "seen_app_ids": {
+        "throughput_calibration": "ap-3LogVOFQv33jURwbYWWwio"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-14T17:59:18.903316+00:00",
+      "type": "monitor_stop"
+    }
+  ],
+  "final_dir": "/private/tmp/routerinterp_t005s2c_final_20261214T175625Z",
+  "heartbeats": [
+    {
+      "at_utc": "2026-12-14T17:57:38.770678+00:00",
+      "inflight_ops": [],
+      "seen_app_ids": {},
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-14T17:57:53.783287+00:00",
+      "inflight_ops": [
+        "throughput_calibration"
+      ],
+      "seen_app_ids": {},
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-14T17:58:08.799432+00:00",
+      "inflight_ops": [
+        "throughput_calibration"
+      ],
+      "seen_app_ids": {
+        "throughput_calibration": "ap-3LogVOFQv33jURwbYWWwio"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-14T17:58:23.821324+00:00",
+      "inflight_ops": [
+        "throughput_calibration"
+      ],
+      "seen_app_ids": {
+        "throughput_calibration": "ap-3LogVOFQv33jURwbYWWwio"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-14T17:58:38.845325+00:00",
+      "inflight_ops": [
+        "throughput_calibration"
+      ],
+      "seen_app_ids": {
+        "throughput_calibration": "ap-3LogVOFQv33jURwbYWWwio"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-14T17:58:53.875571+00:00",
+      "inflight_ops": [
+        "throughput_calibration"
+      ],
+      "seen_app_ids": {
+        "throughput_calibration": "ap-3LogVOFQv33jURwbYWWwio"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-14T17:59:08.891548+00:00",
+      "inflight_ops": [
+        "throughput_calibration"
+      ],
+      "seen_app_ids": {
+        "throughput_calibration": "ap-3LogVOFQv33jURwbYWWwio"
+      },
+      "type": "heartbeat"
+    }
+  ],
+  "limits": {
+    "arc_easy": 7200.0,
+    "checkpoint_download": 2520.0,
+    "hellaswag": 7200.0,
+    "image_create": 780.0,
+    "l40s_smoke": 1200.0,
+    "throughput_calibration": 1800.0,
+    "volume_create": 180.0
+  },
+  "runtime_dir": "/private/tmp/routerinterp_t005s2c_runtime_20261214T175625Z",
+  "seen_app_ids": {
+    "throughput_calibration": "ap-3LogVOFQv33jURwbYWWwio"
+  }
+}

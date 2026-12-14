@@ -1,0 +1,3323 @@
+{
+  "aggregate_watchdog_seconds": 1510.0,
+  "app_id": "ap-3LogVOFQv33jURwbYWWwio",
+  "estimated_cost_usd": 1.1741836,
+  "git_commit_sha": "9b88d43d4e5715cc3574a6557fac66c5e6124557",
+  "image_id": "im-9L567yuhHDNcr53kiOtBEC",
+  "operation": "throughput_calibration",
+  "rebuild_dependencies": false,
+  "resource_equality_enforced": true,
+  "result": {
+    "artifact_dir": "/models/moe_huginn/500b",
+    "benchmark_sweeps": false,
+    "calibration_record": {
+      "executed": true,
+      "h1_prefix_completed_recurrences": 4,
+      "h2_prefix_completed_recurrences": 4,
+      "load_meta": {
+        "actual_device_type": "cuda",
+        "actual_dtype": "torch.bfloat16",
+        "architecture_validation": {
+          "checked": [
+            "arch",
+            "num_layers",
+            "huginn_prelude_layers",
+            "huginn_recurrent_layers",
+            "huginn_coda_layers",
+            "loop_times",
+            "model_dim",
+            "vocab_size",
+            "num_experts",
+            "num_activated_experts",
+            "num_heads",
+            "num_kv_heads",
+            "head_dim",
+            "rope_head_dim",
+            "rope_base",
+            "expert_inter_dim",
+            "rmsnorm_eps",
+            "huginn_input_injection",
+            "huginn_state_init",
+            "moe_router_score_func",
+            "num_shared_experts",
+            "swiglu",
+            "norm_affine",
+            "layernorm_num_groups"
+          ],
+          "mismatches": []
+        },
+        "artifact_dir": "/models/moe_huginn/500b",
+        "buffer_numel": 0,
+        "construction": "meta_assign_placed_tensors",
+        "loader": "load_huginn_from_artifact",
+        "manifest_sha256": "9737e9164c83537845fc809a1f5217655f7587e3e0c29b632c77ff02dc33b421",
+        "num_tensors": 286,
+        "parameter_count": 8783251968,
+        "parameter_tensors": 286,
+        "placement_asserted": true,
+        "requested_device": "cuda",
+        "requested_dtype": "torch.bfloat16",
+        "tensor_catalog": {
+          "expected_shapes": {
+            "embed.weight": [
+              250624,
+              1536
+            ],
+            "input_injection.A_log": [
+              1536
+            ],
+            "input_injection.dt_bias": [
+              1536
+            ],
+            "input_injection.input_adapter.weight": [
+              1536,
+              1536
+            ],
+            "layers.0.attention.norm.weight": [
+              1536
+            ],
+            "layers.0.attention.wk.weight": [
+              384,
+              1536
+            ],
+            "layers.0.attention.wo.weight": [
+              1536,
+              1536
+            ],
+            "layers.0.attention.wq.weight": [
+              1536,
+              1536
+            ],
+            "layers.0.attention.wv.weight": [
+              384,
+              1536
+            ],
+            "layers.0.moe.experts.weight1": [
+              60800,
+              1536
+            ],
+            "layers.0.moe.experts.weight2": [
+              38400,
+              2432
+            ],
+            "layers.0.moe.experts.weight3": [
+              60800,
+              1536
+            ],
+            "layers.0.moe.norm.weight": [
+              1536
+            ],
+            "layers.0.moe.router.weight": [
+              25,
+              1536
+            ],
+            "layers.1.attention.norm.weight": [
+              1536
+            ],
+            "layers.1.attention.wk.weight": [
+              384,
+              1536
+            ],
+            "layers.1.attention.wo.weight": [
+              1536,
+              1536
+            ],
+            "layers.1.attention.wq.weight": [
+              1536,
+              1536
+            ],
+            "layers.1.attention.wv.weight": [
+              384,
+              1536
+            ],
+            "layers.1.moe.experts.weight1": [
+              60800,
+              1536
+            ],
+            "layers.1.moe.experts.weight2": [
+              38400,
+              2432
+            ],
+            "layers.1.moe.experts.weight3": [
+              60800,
+              1536
+            ],
+            "layers.1.moe.norm.weight": [
+              1536
+            ],
+            "layers.1.moe.router.weight": [
+              25,
+              1536
+            ],
+            "layers.10.attention.norm.weight": [
+              1536
+            ],
+            "layers.10.attention.wk.weight": [
+              384,
+              1536
+            ],
+            "layers.10.attention.wo.weight": [
+              1536,
+              1536
+            ],
+            "layers.10.attention.wq.weight": [
+              1536,
+              1536
+            ],
+            "layers.10.attention.wv.weight": [
+              384,
+              1536
+            ],
+            "layers.10.moe.experts.weight1": [
+              60800,
+              1536
+            ],
+            "layers.10.moe.experts.weight2": [
+              38400,
+              2432
+            ],
+            "layers.10.moe.experts.weight3": [
+              60800,
+              1536
+            ],
+            "layers.10.moe.norm.weight": [
+              1536
+            ],
+            "layers.10.moe.router.weight": [
+              25,
+              1536
+            ],
+            "layers.11.attention.norm.weight": [
+              1536
+            ],
+            "layers.11.attention.wk.weight": [
+              384,
+              1536
+            ],
+            "layers.11.attention.wo.weight": [
+              1536,
+              1536
+            ],
+            "layers.11.attention.wq.weight": [
+              1536,
+              1536
+            ],
+            "layers.11.attention.wv.weight": [
+              384,
+              1536
+            ],
+            "layers.11.moe.experts.weight1": [
+              60800,
+              1536
+            ],
+            "layers.11.moe.experts.weight2": [
+              38400,
+              2432
+            ],
+            "layers.11.moe.experts.weight3": [
+              60800,
+              1536
+            ],
+            "layers.11.moe.norm.weight": [
+              1536
+            ],
+            "layers.11.moe.router.weight": [
+              25,
+              1536
+            ],
+            "layers.12.attention.norm.weight": [
+              1536
+            ],
+            "layers.12.attention.wk.weight": [
+              384,
+              1536
+            ],
+            "layers.12.attention.wo.weight": [
+              1536,
+              1536
+            ],
+            "layers.12.attention.wq.weight": [
+              1536,
+              1536
+            ],
+            "layers.12.attention.wv.weight": [
+              384,
+              1536
+            ],
+            "layers.12.moe.experts.weight1": [
+              60800,
+              1536
+            ],
+            "layers.12.moe.experts.weight2": [
+              38400,
+              2432
+            ],
+            "layers.12.moe.experts.weight3": [
+              60800,
+              1536
+            ],
+            "layers.12.moe.norm.weight": [
+              1536
+            ],
+            "layers.12.moe.router.weight": [
+              25,
+              1536
+            ],
+            "layers.13.attention.norm.weight": [
+              1536
+            ],
+            "layers.13.attention.wk.weight": [
+              384,
+              1536
+            ],
+            "layers.13.attention.wo.weight": [
+              1536,
+              1536
+            ],
+            "layers.13.attention.wq.weight": [
+              1536,
+              1536
+            ],
+            "layers.13.attention.wv.weight": [
+              384,
+              1536
+            ],
+            "layers.13.moe.experts.weight1": [
+              60800,
+              1536
+            ],
+            "layers.13.moe.experts.weight2": [
+              38400,
+              2432
+            ],
+            "layers.13.moe.experts.weight3": [
+              60800,
+              1536
+            ],
+            "layers.13.moe.norm.weight": [
+              1536
+            ],
+            "layers.13.moe.router.weight": [
+              25,
+              1536
+            ],
+            "layers.14.attention.norm.weight": [
+              1536
+            ],
+            "layers.14.attention.wk.weight": [
+              384,
+              1536
+            ],
+            "layers.14.attention.wo.weight": [
+              1536,
+              1536
+            ],
+            "layers.14.attention.wq.weight": [
+              1536,
+              1536
+            ],
+            "layers.14.attention.wv.weight": [
+              384,
+              1536
+            ],
+            "layers.14.moe.experts.weight1": [
+              60800,
+              1536
+            ],
+            "layers.14.moe.experts.weight2": [
+              38400,
+              2432
+            ],
+            "layers.14.moe.experts.weight3": [
+              60800,
+              1536
+            ],
+            "layers.14.moe.norm.weight": [
+              1536
+            ],
+            "layers.14.moe.router.weight": [
+              25,
+              1536
+            ],
+            "layers.15.attention.norm.weight": [
+              1536
+            ],
+            "layers.15.attention.wk.weight": [
+              384,
+              1536
+            ],
+            "layers.15.attention.wo.weight": [
+              1536,
+              1536
+            ],
+            "layers.15.attention.wq.weight": [
+              1536,
+              1536
+            ],
+            "layers.15.attention.wv.weight": [
+              384,
+              1536
+            ],
+            "layers.15.moe.experts.weight1": [
+              60800,
+              1536
+            ],
+            "layers.15.moe.experts.weight2": [
+              38400,
+              2432
+            ],
+            "layers.15.moe.experts.weight3": [
+              60800,
+              1536
+            ],
+            "layers.15.moe.norm.weight": [
+              1536
+            ],
+            "layers.15.moe.router.weight": [
+              25,
+              1536
+            ],
+            "layers.16.attention.norm.weight": [
+              1536
+            ],
+            "layers.16.attention.wk.weight": [
+              384,
+              1536
+            ],
+            "layers.16.attention.wo.weight": [
+              1536,
+              1536
+            ],
+            "layers.16.attention.wq.weight": [
+              1536,
+              1536
+            ],
+            "layers.16.attention.wv.weight": [
+              384,
+              1536
+            ],
+            "layers.16.moe.experts.weight1": [
+              60800,
+              1536
+            ],
+            "layers.16.moe.experts.weight2": [
+              38400,
+              2432
+            ],
+            "layers.16.moe.experts.weight3": [
+              60800,
+              1536
+            ],
+            "layers.16.moe.norm.weight": [
+              1536
+            ],
+            "layers.16.moe.router.weight": [
+              25,
+              1536
+            ],
+            "layers.17.attention.norm.weight": [
+              1536
+            ],
+            "layers.17.attention.wk.weight": [
+              384,
+              1536
+            ],
+            "layers.17.attention.wo.weight": [
+              1536,
+              1536
+            ],
+            "layers.17.attention.wq.weight": [
+              1536,
+              1536
+            ],
+            "layers.17.attention.wv.weight": [
+              384,
+              1536
+            ],
+            "layers.17.moe.experts.weight1": [
+              60800,
+              1536
+            ],
+            "layers.17.moe.experts.weight2": [
+              38400,
+              2432
+            ],
+            "layers.17.moe.experts.weight3": [
+              60800,
+              1536
+            ],
+            "layers.17.moe.norm.weight": [
+              1536
+            ],
+            "layers.17.moe.router.weight": [
+              25,
+              1536
+            ],
+            "layers.18.attention.norm.weight": [
+              1536
+            ],
+            "layers.18.attention.wk.weight": [
+              384,
+              1536
+            ],
+            "layers.18.attention.wo.weight": [
+              1536,
+              1536
+            ],
+            "layers.18.attention.wq.weight": [
+              1536,
+              1536
+            ],
+            "layers.18.attention.wv.weight": [
+              384,
+              1536
+            ],
+            "layers.18.moe.experts.weight1": [
+              60800,
+              1536
+            ],
+            "layers.18.moe.experts.weight2": [
+              38400,
+              2432
+            ],
+            "layers.18.moe.experts.weight3": [
+              60800,
+              1536
+            ],
+            "layers.18.moe.norm.weight": [
+              1536
+            ],
+            "layers.18.moe.router.weight": [
+              25,
+              1536
+            ],
+            "layers.19.attention.norm.weight": [
+              1536
+            ],
+            "layers.19.attention.wk.weight": [
+              384,
+              1536
+            ],
+            "layers.19.attention.wo.weight": [
+              1536,
+              1536
+            ],
+            "layers.19.attention.wq.weight": [
+              1536,
+              1536
+            ],
+            "layers.19.attention.wv.weight": [
+              384,
+              1536
+            ],
+            "layers.19.moe.experts.weight1": [
+              60800,
+              1536
+            ],
+            "layers.19.moe.experts.weight2": [
+              38400,
+              2432
+            ],
+            "layers.19.moe.experts.weight3": [
+              60800,
+              1536
+            ],
+            "layers.19.moe.norm.weight": [
+              1536
+            ],
+            "layers.19.moe.router.weight": [
+              25,
+              1536
+            ],
+            "layers.2.attention.norm.weight": [
+              1536
+            ],
+            "layers.2.attention.wk.weight": [
+              384,
+              1536
+            ],
+            "layers.2.attention.wo.weight": [
+              1536,
+              1536
+            ],
+            "layers.2.attention.wq.weight": [
+              1536,
+              1536
+            ],
+            "layers.2.attention.wv.weight": [
+              384,
+              1536
+            ],
+            "layers.2.moe.experts.weight1": [
+              60800,
+              1536
+            ],
+            "layers.2.moe.experts.weight2": [
+              38400,
+              2432
+            ],
+            "layers.2.moe.experts.weight3": [
+              60800,
+              1536
+            ],
+            "layers.2.moe.norm.weight": [
+              1536
+            ],
+            "layers.2.moe.router.weight": [
+              25,
+              1536
+            ],
+            "layers.20.attention.norm.weight": [
+              1536
+            ],
+            "layers.20.attention.wk.weight": [
+              384,
+              1536
+            ],
+            "layers.20.attention.wo.weight": [
+              1536,
+              1536
+            ],
+            "layers.20.attention.wq.weight": [
+              1536,
+              1536
+            ],
+            "layers.20.attention.wv.weight": [
+              384,
+              1536
+            ],
+            "layers.20.moe.experts.weight1": [
+              60800,
+              1536
+            ],
+            "layers.20.moe.experts.weight2": [
+              38400,
+              2432
+            ],
+            "layers.20.moe.experts.weight3": [
+              60800,
+              1536
+            ],
+            "layers.20.moe.norm.weight": [
+              1536
+            ],
+            "layers.20.moe.router.weight": [
+              25,
+              1536
+            ],
+            "layers.21.attention.norm.weight": [
+              1536
+            ],
+            "layers.21.attention.wk.weight": [
+              384,
+              1536
+            ],
+            "layers.21.attention.wo.weight": [
+              1536,
+              1536
+            ],
+            "layers.21.attention.wq.weight": [
+              1536,
+              1536
+            ],
+            "layers.21.attention.wv.weight": [
+              384,
+              1536
+            ],
+            "layers.21.moe.experts.weight1": [
+              60800,
+              1536
+            ],
+            "layers.21.moe.experts.weight2": [
+              38400,
+              2432
+            ],
+            "layers.21.moe.experts.weight3": [
+              60800,
+              1536
+            ],
+            "layers.21.moe.norm.weight": [
+              1536
+            ],
+            "layers.21.moe.router.weight": [
+              25,
+              1536
+            ],
+            "layers.22.attention.norm.weight": [
+              1536
+            ],
+            "layers.22.attention.wk.weight": [
+              384,
+              1536
+            ],
+            "layers.22.attention.wo.weight": [
+              1536,
+              1536
+            ],
+            "layers.22.attention.wq.weight": [
+              1536,
+              1536
+            ],
+            "layers.22.attention.wv.weight": [
+              384,
+              1536
+            ],
+            "layers.22.moe.experts.weight1": [
+              60800,
+              1536
+            ],
+            "layers.22.moe.experts.weight2": [
+              38400,
+              2432
+            ],
+            "layers.22.moe.experts.weight3": [
+              60800,
+              1536
+            ],
+            "layers.22.moe.norm.weight": [
+              1536
+            ],
+            "layers.22.moe.router.weight": [
+              25,
+              1536
+            ],
+            "layers.23.attention.norm.weight": [
+              1536
+            ],
+            "layers.23.attention.wk.weight": [
+              384,
+              1536
+            ],
+            "layers.23.attention.wo.weight": [
+              1536,
+              1536
+            ],
+            "layers.23.attention.wq.weight": [
+              1536,
+              1536
+            ],
+            "layers.23.attention.wv.weight": [
+              384,
+              1536
+            ],
+            "layers.23.moe.experts.weight1": [
+              60800,
+              1536
+            ],
+            "layers.23.moe.experts.weight2": [
+              38400,
+              2432
+            ],
+            "layers.23.moe.experts.weight3": [
+              60800,
+              1536
+            ],
+            "layers.23.moe.norm.weight": [
+              1536
+            ],
+            "layers.23.moe.router.weight": [
+              25,
+              1536
+            ],
+            "layers.24.attention.norm.weight": [
+              1536
+            ],
+            "layers.24.attention.wk.weight": [
+              384,
+              1536
+            ],
+            "layers.24.attention.wo.weight": [
+              1536,
+              1536
+            ],
+            "layers.24.attention.wq.weight": [
+              1536,
+              1536
+            ],
+            "layers.24.attention.wv.weight": [
+              384,
+              1536
+            ],
+            "layers.24.moe.experts.weight1": [
+              60800,
+              1536
+            ],
+            "layers.24.moe.experts.weight2": [
+              38400,
+              2432
+            ],
+            "layers.24.moe.experts.weight3": [
+              60800,
+              1536
+            ],
+            "layers.24.moe.norm.weight": [
+              1536
+            ],
+            "layers.24.moe.router.weight": [
+              25,
+              1536
+            ],
+            "layers.25.attention.norm.weight": [
+              1536
+            ],
+            "layers.25.attention.wk.weight": [
+              384,
+              1536
+            ],
+            "layers.25.attention.wo.weight": [
+              1536,
+              1536
+            ],
+            "layers.25.attention.wq.weight": [
+              1536,
+              1536
+            ],
+            "layers.25.attention.wv.weight": [
+              384,
+              1536
+            ],
+            "layers.25.moe.experts.weight1": [
+              60800,
+              1536
+            ],
+            "layers.25.moe.experts.weight2": [
+              38400,
+              2432
+            ],
+            "layers.25.moe.experts.weight3": [
+              60800,
+              1536
+            ],
+            "layers.25.moe.norm.weight": [
+              1536
+            ],
+            "layers.25.moe.router.weight": [
+              25,
+              1536
+            ],
+            "layers.26.attention.norm.weight": [
+              1536
+            ],
+            "layers.26.attention.wk.weight": [
+              384,
+              1536
+            ],
+            "layers.26.attention.wo.weight": [
+              1536,
+              1536
+            ],
+            "layers.26.attention.wq.weight": [
+              1536,
+              1536
+            ],
+            "layers.26.attention.wv.weight": [
+              384,
+              1536
+            ],
+            "layers.26.moe.experts.weight1": [
+              60800,
+              1536
+            ],
+            "layers.26.moe.experts.weight2": [
+              38400,
+              2432
+            ],
+            "layers.26.moe.experts.weight3": [
+              60800,
+              1536
+            ],
+            "layers.26.moe.norm.weight": [
+              1536
+            ],
+            "layers.26.moe.router.weight": [
+              25,
+              1536
+            ],
+            "layers.27.attention.norm.weight": [
+              1536
+            ],
+            "layers.27.attention.wk.weight": [
+              384,
+              1536
+            ],
+            "layers.27.attention.wo.weight": [
+              1536,
+              1536
+            ],
+            "layers.27.attention.wq.weight": [
+              1536,
+              1536
+            ],
+            "layers.27.attention.wv.weight": [
+              384,
+              1536
+            ],
+            "layers.27.moe.experts.weight1": [
+              60800,
+              1536
+            ],
+            "layers.27.moe.experts.weight2": [
+              38400,
+              2432
+            ],
+            "layers.27.moe.experts.weight3": [
+              60800,
+              1536
+            ],
+            "layers.27.moe.norm.weight": [
+              1536
+            ],
+            "layers.27.moe.router.weight": [
+              25,
+              1536
+            ],
+            "layers.3.attention.norm.weight": [
+              1536
+            ],
+            "layers.3.attention.wk.weight": [
+              384,
+              1536
+            ],
+            "layers.3.attention.wo.weight": [
+              1536,
+              1536
+            ],
+            "layers.3.attention.wq.weight": [
+              1536,
+              1536
+            ],
+            "layers.3.attention.wv.weight": [
+              384,
+              1536
+            ],
+            "layers.3.moe.experts.weight1": [
+              60800,
+              1536
+            ],
+            "layers.3.moe.experts.weight2": [
+              38400,
+              2432
+            ],
+            "layers.3.moe.experts.weight3": [
+              60800,
+              1536
+            ],
+            "layers.3.moe.norm.weight": [
+              1536
+            ],
+            "layers.3.moe.router.weight": [
+              25,
+              1536
+            ],
+            "layers.4.attention.norm.weight": [
+              1536
+            ],
+            "layers.4.attention.wk.weight": [
+              384,
+              1536
+            ],
+            "layers.4.attention.wo.weight": [
+              1536,
+              1536
+            ],
+            "layers.4.attention.wq.weight": [
+              1536,
+              1536
+            ],
+            "layers.4.attention.wv.weight": [
+              384,
+              1536
+            ],
+            "layers.4.moe.experts.weight1": [
+              60800,
+              1536
+            ],
+            "layers.4.moe.experts.weight2": [
+              38400,
+              2432
+            ],
+            "layers.4.moe.experts.weight3": [
+              60800,
+              1536
+            ],
+            "layers.4.moe.norm.weight": [
+              1536
+            ],
+            "layers.4.moe.router.weight": [
+              25,
+              1536
+            ],
+            "layers.5.attention.norm.weight": [
+              1536
+            ],
+            "layers.5.attention.wk.weight": [
+              384,
+              1536
+            ],
+            "layers.5.attention.wo.weight": [
+              1536,
+              1536
+            ],
+            "layers.5.attention.wq.weight": [
+              1536,
+              1536
+            ],
+            "layers.5.attention.wv.weight": [
+              384,
+              1536
+            ],
+            "layers.5.moe.experts.weight1": [
+              60800,
+              1536
+            ],
+            "layers.5.moe.experts.weight2": [
+              38400,
+              2432
+            ],
+            "layers.5.moe.experts.weight3": [
+              60800,
+              1536
+            ],
+            "layers.5.moe.norm.weight": [
+              1536
+            ],
+            "layers.5.moe.router.weight": [
+              25,
+              1536
+            ],
+            "layers.6.attention.norm.weight": [
+              1536
+            ],
+            "layers.6.attention.wk.weight": [
+              384,
+              1536
+            ],
+            "layers.6.attention.wo.weight": [
+              1536,
+              1536
+            ],
+            "layers.6.attention.wq.weight": [
+              1536,
+              1536
+            ],
+            "layers.6.attention.wv.weight": [
+              384,
+              1536
+            ],
+            "layers.6.moe.experts.weight1": [
+              60800,
+              1536
+            ],
+            "layers.6.moe.experts.weight2": [
+              38400,
+              2432
+            ],
+            "layers.6.moe.experts.weight3": [
+              60800,
+              1536
+            ],
+            "layers.6.moe.norm.weight": [
+              1536
+            ],
+            "layers.6.moe.router.weight": [
+              25,
+              1536
+            ],
+            "layers.7.attention.norm.weight": [
+              1536
+            ],
+            "layers.7.attention.wk.weight": [
+              384,
+              1536
+            ],
+            "layers.7.attention.wo.weight": [
+              1536,
+              1536
+            ],
+            "layers.7.attention.wq.weight": [
+              1536,
+              1536
+            ],
+            "layers.7.attention.wv.weight": [
+              384,
+              1536
+            ],
+            "layers.7.moe.experts.weight1": [
+              60800,
+              1536
+            ],
+            "layers.7.moe.experts.weight2": [
+              38400,
+              2432
+            ],
+            "layers.7.moe.experts.weight3": [
+              60800,
+              1536
+            ],
+            "layers.7.moe.norm.weight": [
+              1536
+            ],
+            "layers.7.moe.router.weight": [
+              25,
+              1536
+            ],
+            "layers.8.attention.norm.weight": [
+              1536
+            ],
+            "layers.8.attention.wk.weight": [
+              384,
+              1536
+            ],
+            "layers.8.attention.wo.weight": [
+              1536,
+              1536
+            ],
+            "layers.8.attention.wq.weight": [
+              1536,
+              1536
+            ],
+            "layers.8.attention.wv.weight": [
+              384,
+              1536
+            ],
+            "layers.8.moe.experts.weight1": [
+              60800,
+              1536
+            ],
+            "layers.8.moe.experts.weight2": [
+              38400,
+              2432
+            ],
+            "layers.8.moe.experts.weight3": [
+              60800,
+              1536
+            ],
+            "layers.8.moe.norm.weight": [
+              1536
+            ],
+            "layers.8.moe.router.weight": [
+              25,
+              1536
+            ],
+            "layers.9.attention.norm.weight": [
+              1536
+            ],
+            "layers.9.attention.wk.weight": [
+              384,
+              1536
+            ],
+            "layers.9.attention.wo.weight": [
+              1536,
+              1536
+            ],
+            "layers.9.attention.wq.weight": [
+              1536,
+              1536
+            ],
+            "layers.9.attention.wv.weight": [
+              384,
+              1536
+            ],
+            "layers.9.moe.experts.weight1": [
+              60800,
+              1536
+            ],
+            "layers.9.moe.experts.weight2": [
+              38400,
+              2432
+            ],
+            "layers.9.moe.experts.weight3": [
+              60800,
+              1536
+            ],
+            "layers.9.moe.norm.weight": [
+              1536
+            ],
+            "layers.9.moe.router.weight": [
+              25,
+              1536
+            ],
+            "output.final_norm.weight": [
+              1536
+            ],
+            "output.output.weight": [
+              250624,
+              1536
+            ]
+          },
+          "index_total_size": 17566503936,
+          "shapes_source": "Shapes are architecture-derived; per-tensor shapes are not present in model.safetensors.index.json metadata (only total_size). Actual dtype/shape equality is enforced at weight load.",
+          "shards": [
+            "model-00001-of-00004.safetensors",
+            "model-00002-of-00004.safetensors",
+            "model-00003-of-00004.safetensors",
+            "model-00004-of-00004.safetensors"
+          ],
+          "tensor_count": 286
+        },
+        "tuple_unpacked": true
+      },
+      "measured_continuation_cost_ratios": {
+        "128": {
+          "h1": 0.03781808517283996,
+          "h2": 0.4772229749712256
+        },
+        "256": {
+          "h1": 0.04141511567225862,
+          "h2": 0.4906926844804177
+        },
+        "32": {
+          "h1": 0.0390873829058983,
+          "h2": 0.5336590690307341
+        }
+      },
+      "model_source": "pretrained:IFM/LoopedLM-P1-moe-huginn-500b@f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+      "modes": [
+        "full_forward",
+        "h1_prefix_construction",
+        "h2_prefix_construction",
+        "h1_continuation",
+        "h2_continuation"
+      ],
+      "peak_memory": [
+        {
+          "mode": "full_forward",
+          "peak_gpu_memory_bytes": 17668609536,
+          "sequence_length": 32
+        },
+        {
+          "mode": "h1_prefix_construction",
+          "peak_gpu_memory_bytes": 17620846080,
+          "sequence_length": 32
+        },
+        {
+          "mode": "h2_prefix_construction",
+          "peak_gpu_memory_bytes": 17620846080,
+          "sequence_length": 32
+        },
+        {
+          "mode": "h1_continuation",
+          "peak_gpu_memory_bytes": 17668707840,
+          "sequence_length": 32
+        },
+        {
+          "mode": "h2_continuation",
+          "peak_gpu_memory_bytes": 17668707840,
+          "sequence_length": 32
+        },
+        {
+          "mode": "full_forward",
+          "peak_gpu_memory_bytes": 17813968896,
+          "sequence_length": 128
+        },
+        {
+          "mode": "h1_prefix_construction",
+          "peak_gpu_memory_bytes": 17627224064,
+          "sequence_length": 128
+        },
+        {
+          "mode": "h2_prefix_construction",
+          "peak_gpu_memory_bytes": 17627224064,
+          "sequence_length": 128
+        },
+        {
+          "mode": "h1_continuation",
+          "peak_gpu_memory_bytes": 17814362112,
+          "sequence_length": 128
+        },
+        {
+          "mode": "h2_continuation",
+          "peak_gpu_memory_bytes": 17814362112,
+          "sequence_length": 128
+        },
+        {
+          "mode": "full_forward",
+          "peak_gpu_memory_bytes": 18006776832,
+          "sequence_length": 256
+        },
+        {
+          "mode": "h1_prefix_construction",
+          "peak_gpu_memory_bytes": 17641610240,
+          "sequence_length": 256
+        },
+        {
+          "mode": "h2_prefix_construction",
+          "peak_gpu_memory_bytes": 17641610240,
+          "sequence_length": 256
+        },
+        {
+          "mode": "h1_continuation",
+          "peak_gpu_memory_bytes": 18007563264,
+          "sequence_length": 256
+        },
+        {
+          "mode": "h2_continuation",
+          "peak_gpu_memory_bytes": 18007563264,
+          "sequence_length": 256
+        }
+      ],
+      "prefix_h1_h2_separated": true,
+      "raw_timing_samples": [
+        {
+          "completed_recurrences": null,
+          "mode": "full_forward",
+          "prefix_kind": null,
+          "sequence_length": 32,
+          "wall_seconds_mean": 0.12396614899999985,
+          "wall_seconds_samples": [
+            0.12457116299999882,
+            0.12391108599999967,
+            0.12341619800000103
+          ],
+          "wall_seconds_std": 0.00047311731334609197
+        },
+        {
+          "completed_recurrences": 4,
+          "mode": "h1_prefix_construction",
+          "prefix_kind": "h1_three_layer",
+          "sequence_length": 32,
+          "wall_seconds_mean": 0.06496890300000047,
+          "wall_seconds_samples": [
+            0.06526739200000264,
+            0.06495710200000104,
+            0.06468221499999771
+          ],
+          "wall_seconds_std": 0.00023904320116446603
+        },
+        {
+          "completed_recurrences": 4,
+          "mode": "h2_prefix_construction",
+          "prefix_kind": "h2_full_tail",
+          "sequence_length": 32,
+          "wall_seconds_mean": 0.06501822100000017,
+          "wall_seconds_samples": [
+            0.06495478499999763,
+            0.06505763300000211,
+            0.06504224500000078
+          ],
+          "wall_seconds_std": 4.529379801733265e-05
+        },
+        {
+          "completed_recurrences": 4,
+          "mode": "h1_continuation",
+          "prefix_kind": "h1_three_layer",
+          "sequence_length": 32,
+          "wall_seconds_mean": 0.0048455123333326355,
+          "wall_seconds_samples": [
+            0.004867322000002616,
+            0.004840159999993432,
+            0.004829055000001858
+          ],
+          "wall_seconds_std": 1.6074336199772268e-05
+        },
+        {
+          "completed_recurrences": 4,
+          "mode": "h2_continuation",
+          "prefix_kind": "h2_full_tail",
+          "sequence_length": 32,
+          "wall_seconds_mean": 0.06615565966666519,
+          "wall_seconds_samples": [
+            0.06908675900000105,
+            0.06466479099999844,
+            0.06471542899999605
+          ],
+          "wall_seconds_std": 0.002072703311808426
+        },
+        {
+          "completed_recurrences": null,
+          "mode": "full_forward",
+          "prefix_kind": null,
+          "sequence_length": 128,
+          "wall_seconds_mean": 0.15438892899999956,
+          "wall_seconds_samples": [
+            0.1552058700000032,
+            0.15377648500000163,
+            0.15418443199999388
+          ],
+          "wall_seconds_std": 0.0006011930565222564
+        },
+        {
+          "completed_recurrences": 4,
+          "mode": "h1_prefix_construction",
+          "prefix_kind": "h1_three_layer",
+          "sequence_length": 128,
+          "wall_seconds_mean": 0.0805037403333344,
+          "wall_seconds_samples": [
+            0.08022206599999748,
+            0.08035507200000325,
+            0.08093408300000249
+          ],
+          "wall_seconds_std": 0.00030910489813398335
+        },
+        {
+          "completed_recurrences": 4,
+          "mode": "h2_prefix_construction",
+          "prefix_kind": "h2_full_tail",
+          "sequence_length": 128,
+          "wall_seconds_mean": 0.08061119333333029,
+          "wall_seconds_samples": [
+            0.08078450699999706,
+            0.08020761999999593,
+            0.0808414529999979
+          ],
+          "wall_seconds_std": 0.0002863148479826408
+        },
+        {
+          "completed_recurrences": 4,
+          "mode": "h1_continuation",
+          "prefix_kind": "h1_three_layer",
+          "sequence_length": 128,
+          "wall_seconds_mean": 0.005838693666665525,
+          "wall_seconds_samples": [
+            0.005872412999998744,
+            0.0058297120000005975,
+            0.0058139559999972334
+          ],
+          "wall_seconds_std": 2.4695586169111988e-05
+        },
+        {
+          "completed_recurrences": 4,
+          "mode": "h2_continuation",
+          "prefix_kind": "h2_full_tail",
+          "sequence_length": 128,
+          "wall_seconds_mean": 0.07367794400000112,
+          "wall_seconds_samples": [
+            0.07341931299999516,
+            0.07390061400000292,
+            0.0737139050000053
+          ],
+          "wall_seconds_std": 0.00019812884409409423
+        },
+        {
+          "completed_recurrences": null,
+          "mode": "full_forward",
+          "prefix_kind": null,
+          "sequence_length": 256,
+          "wall_seconds_mean": 0.16407684866666727,
+          "wall_seconds_samples": [
+            0.16803227200000492,
+            0.16700736700000363,
+            0.15719090699999327
+          ],
+          "wall_seconds_std": 0.004887040825311008
+        },
+        {
+          "completed_recurrences": 4,
+          "mode": "h1_prefix_construction",
+          "prefix_kind": "h1_three_layer",
+          "sequence_length": 256,
+          "wall_seconds_mean": 0.08694926166666761,
+          "wall_seconds_samples": [
+            0.08683379800000068,
+            0.08652600499999608,
+            0.08748798200000607
+          ],
+          "wall_seconds_std": 0.00040112245086106865
+        },
+        {
+          "completed_recurrences": 4,
+          "mode": "h2_prefix_construction",
+          "prefix_kind": "h2_full_tail",
+          "sequence_length": 256,
+          "wall_seconds_mean": 0.08711526266666425,
+          "wall_seconds_samples": [
+            0.08717726099999368,
+            0.08666706999999718,
+            0.08750145700000189
+          ],
+          "wall_seconds_std": 0.00034344651349318354
+        },
+        {
+          "completed_recurrences": 4,
+          "mode": "h1_continuation",
+          "prefix_kind": "h1_three_layer",
+          "sequence_length": 256,
+          "wall_seconds_mean": 0.006795261666669698,
+          "wall_seconds_samples": [
+            0.006775698000005548,
+            0.006748250000001121,
+            0.006861837000002424
+          ],
+          "wall_seconds_std": 4.839114541823724e-05
+        },
+        {
+          "completed_recurrences": 4,
+          "mode": "h2_continuation",
+          "prefix_kind": "h2_full_tail",
+          "sequence_length": 256,
+          "wall_seconds_mean": 0.08051130933333421,
+          "wall_seconds_samples": [
+            0.08038893599999852,
+            0.08045947400000131,
+            0.08068551800000279
+          ],
+          "wall_seconds_std": 0.0001265053279982885
+        }
+      ],
+      "routing_equivalence": {
+        "bundle_source": "module_state_dict",
+        "claims_pretrained_fidelity": false,
+        "device": "cuda:0",
+        "dtype": "torch.bfloat16",
+        "independent_reference": {
+          "allowed": [
+            "safetensors load / state_dict clone",
+            "routerinterp.runtime.references.*",
+            "explicit device/dtype alignment of cloned weights"
+          ],
+          "checkpoint_path": "bundle_from_artifact(volume/artifact)",
+          "claims_pretrained_fidelity": false,
+          "fixture_path": "bundle_from_module_state(tiny)",
+          "forbidden_call_sites": [
+            "routerinterp.runtime.moe",
+            "routerinterp.runtime.norms",
+            "routerinterp.runtime.rope",
+            "routerinterp.runtime.injection",
+            "routerinterp.runtime.huginn",
+            "routerinterp.runtime.layers",
+            "routerinterp.runtime.attention",
+            "HuginnMinimal.forward",
+            "HuginnMinimal.build_prefix_cache",
+            "HuginnMinimal.continue_from_cache"
+          ],
+          "independent_of_primary_forward": true,
+          "limitations": [
+            {
+              "detail": "Reference covers selected sites (router/rmsnorm/injection/hashed-state), not a full pretrained forward or logits dump",
+              "id": "site_not_full_forward",
+              "severity": "critical"
+            },
+            {
+              "detail": "IFM Hub golden activation/logit dumps remain inaccessible; agreement with references.py is not pretrained IFM parity",
+              "id": "not_ifm_golden_tensors",
+              "severity": "critical"
+            },
+            {
+              "detail": "Formula-level / fixture agreement is necessary but not sufficient for pretrained fidelity acceptance",
+              "id": "formula_not_sufficient",
+              "severity": "major"
+            },
+            {
+              "detail": "BF16 comparisons use absolute tolerances; bit-exact FP32 agreement is not claimed for BF16 activations",
+              "id": "bf16_tolerance",
+              "severity": "major"
+            },
+            {
+              "detail": "Eager attention path is not proven equivalent to FA3 without a dedicated EQ study",
+              "id": "no_fa3_equivalence",
+              "severity": "advisory"
+            }
+          ],
+          "sites": [
+            "router_indices_scores",
+            "rmsnorm",
+            "hashed_state",
+            "diagonal_injection"
+          ],
+          "task_id": "T005-S2-B-R2-REF"
+        },
+        "limitations": [
+          {
+            "detail": "Reference covers selected sites (router/rmsnorm/injection/hashed-state), not a full pretrained forward or logits dump",
+            "id": "site_not_full_forward",
+            "severity": "critical"
+          },
+          {
+            "detail": "IFM Hub golden activation/logit dumps remain inaccessible; agreement with references.py is not pretrained IFM parity",
+            "id": "not_ifm_golden_tensors",
+            "severity": "critical"
+          },
+          {
+            "detail": "Formula-level / fixture agreement is necessary but not sufficient for pretrained fidelity acceptance",
+            "id": "formula_not_sufficient",
+            "severity": "major"
+          },
+          {
+            "detail": "BF16 comparisons use absolute tolerances; bit-exact FP32 agreement is not claimed for BF16 activations",
+            "id": "bf16_tolerance",
+            "severity": "major"
+          },
+          {
+            "detail": "Eager attention path is not proven equivalent to FA3 without a dedicated EQ study",
+            "id": "no_fa3_equivalence",
+            "severity": "advisory"
+          }
+        ],
+        "n_layers_checked": 3,
+        "ok": true,
+        "reports": [
+          {
+            "device_aligned": true,
+            "dtype_aligned": true,
+            "independent_of_primary_forward": true,
+            "indices_exact": true,
+            "layer_id": 0,
+            "ok": true,
+            "reference_module": "routerinterp.runtime.references",
+            "score_atol": 1e-05,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "device_aligned": true,
+            "dtype_aligned": true,
+            "independent_of_primary_forward": true,
+            "indices_exact": true,
+            "layer_id": 1,
+            "ok": true,
+            "reference_module": "routerinterp.runtime.references",
+            "score_atol": 1e-05,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "device_aligned": true,
+            "dtype_aligned": true,
+            "independent_of_primary_forward": true,
+            "indices_exact": true,
+            "layer_id": 2,
+            "ok": true,
+            "reference_module": "routerinterp.runtime.references",
+            "score_atol": 1e-05,
+            "scores_max_abs_err": 0.0
+          }
+        ]
+      },
+      "run_id": "T005-S2-B-R1-l40s-calibration",
+      "sequence_lengths": [
+        32,
+        128,
+        256
+      ],
+      "task_id": "T005-S2-B-R1"
+    },
+    "checkpoint_redownload": false,
+    "claims_pretrained_fidelity": false,
+    "device_name": "NVIDIA L40S",
+    "dtype": "torch.bfloat16",
+    "image_id_expected": "im-9L567yuhHDNcr53kiOtBEC",
+    "import_report": {
+      "attach_plan": {
+        "attach_method": "Image.from_id + add_local_python_source",
+        "image_id": "im-9L567yuhHDNcr53kiOtBEC",
+        "imports_to_verify": [
+          "routerinterp.fidelity.calibration",
+          "routerinterp.fidelity.calibration_runtime",
+          "routerinterp.fidelity.throughput",
+          "routerinterp.fidelity.functional_reference",
+          "routerinterp.runtime.load",
+          "routerinterp.runtime.references",
+          "routerinterp.models.calib_estimate"
+        ],
+        "modules": [
+          "routerinterp"
+        ],
+        "note": "Remote import verification runs inside the activated calibration job after source attach; local verify_local_imports is the $0 proxy.",
+        "paid_execution": false,
+        "rebuild_dependencies": false
+      },
+      "errors": {},
+      "ok": true,
+      "rebuild_dependencies": false,
+      "results": {
+        "routerinterp.fidelity.calibration": true,
+        "routerinterp.fidelity.calibration_runtime": true,
+        "routerinterp.fidelity.functional_reference": true,
+        "routerinterp.fidelity.throughput": true,
+        "routerinterp.models.calib_estimate": true,
+        "routerinterp.runtime.load": true,
+        "routerinterp.runtime.references": true
+      }
+    },
+    "load_meta": {
+      "actual_device_type": "cuda",
+      "actual_dtype": "torch.bfloat16",
+      "architecture_validation": {
+        "checked": [
+          "arch",
+          "num_layers",
+          "huginn_prelude_layers",
+          "huginn_recurrent_layers",
+          "huginn_coda_layers",
+          "loop_times",
+          "model_dim",
+          "vocab_size",
+          "num_experts",
+          "num_activated_experts",
+          "num_heads",
+          "num_kv_heads",
+          "head_dim",
+          "rope_head_dim",
+          "rope_base",
+          "expert_inter_dim",
+          "rmsnorm_eps",
+          "huginn_input_injection",
+          "huginn_state_init",
+          "moe_router_score_func",
+          "num_shared_experts",
+          "swiglu",
+          "norm_affine",
+          "layernorm_num_groups"
+        ],
+        "mismatches": []
+      },
+      "artifact_dir": "/models/moe_huginn/500b",
+      "buffer_numel": 0,
+      "construction": "meta_assign_placed_tensors",
+      "loader": "load_huginn_from_artifact",
+      "manifest_sha256": "9737e9164c83537845fc809a1f5217655f7587e3e0c29b632c77ff02dc33b421",
+      "num_tensors": 286,
+      "parameter_count": 8783251968,
+      "parameter_tensors": 286,
+      "placement_asserted": true,
+      "requested_device": "cuda",
+      "requested_dtype": "torch.bfloat16",
+      "tensor_catalog": {
+        "expected_shapes": {
+          "embed.weight": [
+            250624,
+            1536
+          ],
+          "input_injection.A_log": [
+            1536
+          ],
+          "input_injection.dt_bias": [
+            1536
+          ],
+          "input_injection.input_adapter.weight": [
+            1536,
+            1536
+          ],
+          "layers.0.attention.norm.weight": [
+            1536
+          ],
+          "layers.0.attention.wk.weight": [
+            384,
+            1536
+          ],
+          "layers.0.attention.wo.weight": [
+            1536,
+            1536
+          ],
+          "layers.0.attention.wq.weight": [
+            1536,
+            1536
+          ],
+          "layers.0.attention.wv.weight": [
+            384,
+            1536
+          ],
+          "layers.0.moe.experts.weight1": [
+            60800,
+            1536
+          ],
+          "layers.0.moe.experts.weight2": [
+            38400,
+            2432
+          ],
+          "layers.0.moe.experts.weight3": [
+            60800,
+            1536
+          ],
+          "layers.0.moe.norm.weight": [
+            1536
+          ],
+          "layers.0.moe.router.weight": [
+            25,
+            1536
+          ],
+          "layers.1.attention.norm.weight": [
+            1536
+          ],
+          "layers.1.attention.wk.weight": [
+            384,
+            1536
+          ],
+          "layers.1.attention.wo.weight": [
+            1536,
+            1536
+          ],
+          "layers.1.attention.wq.weight": [
+            1536,
+            1536
+          ],
+          "layers.1.attention.wv.weight": [
+            384,
+            1536
+          ],
+          "layers.1.moe.experts.weight1": [
+            60800,
+            1536
+          ],
+          "layers.1.moe.experts.weight2": [
+            38400,
+            2432
+          ],
+          "layers.1.moe.experts.weight3": [
+            60800,
+            1536
+          ],
+          "layers.1.moe.norm.weight": [
+            1536
+          ],
+          "layers.1.moe.router.weight": [
+            25,
+            1536
+          ],
+          "layers.10.attention.norm.weight": [
+            1536
+          ],
+          "layers.10.attention.wk.weight": [
+            384,
+            1536
+          ],
+          "layers.10.attention.wo.weight": [
+            1536,
+            1536
+          ],
+          "layers.10.attention.wq.weight": [
+            1536,
+            1536
+          ],
+          "layers.10.attention.wv.weight": [
+            384,
+            1536
+          ],
+          "layers.10.moe.experts.weight1": [
+            60800,
+            1536
+          ],
+          "layers.10.moe.experts.weight2": [
+            38400,
+            2432
+          ],
+          "layers.10.moe.experts.weight3": [
+            60800,
+            1536
+          ],
+          "layers.10.moe.norm.weight": [
+            1536
+          ],
+          "layers.10.moe.router.weight": [
+            25,
+            1536
+          ],
+          "layers.11.attention.norm.weight": [
+            1536
+          ],
+          "layers.11.attention.wk.weight": [
+            384,
+            1536
+          ],
+          "layers.11.attention.wo.weight": [
+            1536,
+            1536
+          ],
+          "layers.11.attention.wq.weight": [
+            1536,
+            1536
+          ],
+          "layers.11.attention.wv.weight": [
+            384,
+            1536
+          ],
+          "layers.11.moe.experts.weight1": [
+            60800,
+            1536
+          ],
+          "layers.11.moe.experts.weight2": [
+            38400,
+            2432
+          ],
+          "layers.11.moe.experts.weight3": [
+            60800,
+            1536
+          ],
+          "layers.11.moe.norm.weight": [
+            1536
+          ],
+          "layers.11.moe.router.weight": [
+            25,
+            1536
+          ],
+          "layers.12.attention.norm.weight": [
+            1536
+          ],
+          "layers.12.attention.wk.weight": [
+            384,
+            1536
+          ],
+          "layers.12.attention.wo.weight": [
+            1536,
+            1536
+          ],
+          "layers.12.attention.wq.weight": [
+            1536,
+            1536
+          ],
+          "layers.12.attention.wv.weight": [
+            384,
+            1536
+          ],
+          "layers.12.moe.experts.weight1": [
+            60800,
+            1536
+          ],
+          "layers.12.moe.experts.weight2": [
+            38400,
+            2432
+          ],
+          "layers.12.moe.experts.weight3": [
+            60800,
+            1536
+          ],
+          "layers.12.moe.norm.weight": [
+            1536
+          ],
+          "layers.12.moe.router.weight": [
+            25,
+            1536
+          ],
+          "layers.13.attention.norm.weight": [
+            1536
+          ],
+          "layers.13.attention.wk.weight": [
+            384,
+            1536
+          ],
+          "layers.13.attention.wo.weight": [
+            1536,
+            1536
+          ],
+          "layers.13.attention.wq.weight": [
+            1536,
+            1536
+          ],
+          "layers.13.attention.wv.weight": [
+            384,
+            1536
+          ],
+          "layers.13.moe.experts.weight1": [
+            60800,
+            1536
+          ],
+          "layers.13.moe.experts.weight2": [
+            38400,
+            2432
+          ],
+          "layers.13.moe.experts.weight3": [
+            60800,
+            1536
+          ],
+          "layers.13.moe.norm.weight": [
+            1536
+          ],
+          "layers.13.moe.router.weight": [
+            25,
+            1536
+          ],
+          "layers.14.attention.norm.weight": [
+            1536
+          ],
+          "layers.14.attention.wk.weight": [
+            384,
+            1536
+          ],
+          "layers.14.attention.wo.weight": [
+            1536,
+            1536
+          ],
+          "layers.14.attention.wq.weight": [
+            1536,
+            1536
+          ],
+          "layers.14.attention.wv.weight": [
+            384,
+            1536
+          ],
+          "layers.14.moe.experts.weight1": [
+            60800,
+            1536
+          ],
+          "layers.14.moe.experts.weight2": [
+            38400,
+            2432
+          ],
+          "layers.14.moe.experts.weight3": [
+            60800,
+            1536
+          ],
+          "layers.14.moe.norm.weight": [
+            1536
+          ],
+          "layers.14.moe.router.weight": [
+            25,
+            1536
+          ],
+          "layers.15.attention.norm.weight": [
+            1536
+          ],
+          "layers.15.attention.wk.weight": [
+            384,
+            1536
+          ],
+          "layers.15.attention.wo.weight": [
+            1536,
+            1536
+          ],
+          "layers.15.attention.wq.weight": [
+            1536,
+            1536
+          ],
+          "layers.15.attention.wv.weight": [
+            384,
+            1536
+          ],
+          "layers.15.moe.experts.weight1": [
+            60800,
+            1536
+          ],
+          "layers.15.moe.experts.weight2": [
+            38400,
+            2432
+          ],
+          "layers.15.moe.experts.weight3": [
+            60800,
+            1536
+          ],
+          "layers.15.moe.norm.weight": [
+            1536
+          ],
+          "layers.15.moe.router.weight": [
+            25,
+            1536
+          ],
+          "layers.16.attention.norm.weight": [
+            1536
+          ],
+          "layers.16.attention.wk.weight": [
+            384,
+            1536
+          ],
+          "layers.16.attention.wo.weight": [
+            1536,
+            1536
+          ],
+          "layers.16.attention.wq.weight": [
+            1536,
+            1536
+          ],
+          "layers.16.attention.wv.weight": [
+            384,
+            1536
+          ],
+          "layers.16.moe.experts.weight1": [
+            60800,
+            1536
+          ],
+          "layers.16.moe.experts.weight2": [
+            38400,
+            2432
+          ],
+          "layers.16.moe.experts.weight3": [
+            60800,
+            1536
+          ],
+          "layers.16.moe.norm.weight": [
+            1536
+          ],
+          "layers.16.moe.router.weight": [
+            25,
+            1536
+          ],
+          "layers.17.attention.norm.weight": [
+            1536
+          ],
+          "layers.17.attention.wk.weight": [
+            384,
+            1536
+          ],
+          "layers.17.attention.wo.weight": [
+            1536,
+            1536
+          ],
+          "layers.17.attention.wq.weight": [
+            1536,
+            1536
+          ],
+          "layers.17.attention.wv.weight": [
+            384,
+            1536
+          ],
+          "layers.17.moe.experts.weight1": [
+            60800,
+            1536
+          ],
+          "layers.17.moe.experts.weight2": [
+            38400,
+            2432
+          ],
+          "layers.17.moe.experts.weight3": [
+            60800,
+            1536
+          ],
+          "layers.17.moe.norm.weight": [
+            1536
+          ],
+          "layers.17.moe.router.weight": [
+            25,
+            1536
+          ],
+          "layers.18.attention.norm.weight": [
+            1536
+          ],
+          "layers.18.attention.wk.weight": [
+            384,
+            1536
+          ],
+          "layers.18.attention.wo.weight": [
+            1536,
+            1536
+          ],
+          "layers.18.attention.wq.weight": [
+            1536,
+            1536
+          ],
+          "layers.18.attention.wv.weight": [
+            384,
+            1536
+          ],
+          "layers.18.moe.experts.weight1": [
+            60800,
+            1536
+          ],
+          "layers.18.moe.experts.weight2": [
+            38400,
+            2432
+          ],
+          "layers.18.moe.experts.weight3": [
+            60800,
+            1536
+          ],
+          "layers.18.moe.norm.weight": [
+            1536
+          ],
+          "layers.18.moe.router.weight": [
+            25,
+            1536
+          ],
+          "layers.19.attention.norm.weight": [
+            1536
+          ],
+          "layers.19.attention.wk.weight": [
+            384,
+            1536
+          ],
+          "layers.19.attention.wo.weight": [
+            1536,
+            1536
+          ],
+          "layers.19.attention.wq.weight": [
+            1536,
+            1536
+          ],
+          "layers.19.attention.wv.weight": [
+            384,
+            1536
+          ],
+          "layers.19.moe.experts.weight1": [
+            60800,
+            1536
+          ],
+          "layers.19.moe.experts.weight2": [
+            38400,
+            2432
+          ],
+          "layers.19.moe.experts.weight3": [
+            60800,
+            1536
+          ],
+          "layers.19.moe.norm.weight": [
+            1536
+          ],
+          "layers.19.moe.router.weight": [
+            25,
+            1536
+          ],
+          "layers.2.attention.norm.weight": [
+            1536
+          ],
+          "layers.2.attention.wk.weight": [
+            384,
+            1536
+          ],
+          "layers.2.attention.wo.weight": [
+            1536,
+            1536
+          ],
+          "layers.2.attention.wq.weight": [
+            1536,
+            1536
+          ],
+          "layers.2.attention.wv.weight": [
+            384,
+            1536
+          ],
+          "layers.2.moe.experts.weight1": [
+            60800,
+            1536
+          ],
+          "layers.2.moe.experts.weight2": [
+            38400,
+            2432
+          ],
+          "layers.2.moe.experts.weight3": [
+            60800,
+            1536
+          ],
+          "layers.2.moe.norm.weight": [
+            1536
+          ],
+          "layers.2.moe.router.weight": [
+            25,
+            1536
+          ],
+          "layers.20.attention.norm.weight": [
+            1536
+          ],
+          "layers.20.attention.wk.weight": [
+            384,
+            1536
+          ],
+          "layers.20.attention.wo.weight": [
+            1536,
+            1536
+          ],
+          "layers.20.attention.wq.weight": [
+            1536,
+            1536
+          ],
+          "layers.20.attention.wv.weight": [
+            384,
+            1536
+          ],
+          "layers.20.moe.experts.weight1": [
+            60800,
+            1536
+          ],
+          "layers.20.moe.experts.weight2": [
+            38400,
+            2432
+          ],
+          "layers.20.moe.experts.weight3": [
+            60800,
+            1536
+          ],
+          "layers.20.moe.norm.weight": [
+            1536
+          ],
+          "layers.20.moe.router.weight": [
+            25,
+            1536
+          ],
+          "layers.21.attention.norm.weight": [
+            1536
+          ],
+          "layers.21.attention.wk.weight": [
+            384,
+            1536
+          ],
+          "layers.21.attention.wo.weight": [
+            1536,
+            1536
+          ],
+          "layers.21.attention.wq.weight": [
+            1536,
+            1536
+          ],
+          "layers.21.attention.wv.weight": [
+            384,
+            1536
+          ],
+          "layers.21.moe.experts.weight1": [
+            60800,
+            1536
+          ],
+          "layers.21.moe.experts.weight2": [
+            38400,
+            2432
+          ],
+          "layers.21.moe.experts.weight3": [
+            60800,
+            1536
+          ],
+          "layers.21.moe.norm.weight": [
+            1536
+          ],
+          "layers.21.moe.router.weight": [
+            25,
+            1536
+          ],
+          "layers.22.attention.norm.weight": [
+            1536
+          ],
+          "layers.22.attention.wk.weight": [
+            384,
+            1536
+          ],
+          "layers.22.attention.wo.weight": [
+            1536,
+            1536
+          ],
+          "layers.22.attention.wq.weight": [
+            1536,
+            1536
+          ],
+          "layers.22.attention.wv.weight": [
+            384,
+            1536
+          ],
+          "layers.22.moe.experts.weight1": [
+            60800,
+            1536
+          ],
+          "layers.22.moe.experts.weight2": [
+            38400,
+            2432
+          ],
+          "layers.22.moe.experts.weight3": [
+            60800,
+            1536
+          ],
+          "layers.22.moe.norm.weight": [
+            1536
+          ],
+          "layers.22.moe.router.weight": [
+            25,
+            1536
+          ],
+          "layers.23.attention.norm.weight": [
+            1536
+          ],
+          "layers.23.attention.wk.weight": [
+            384,
+            1536
+          ],
+          "layers.23.attention.wo.weight": [
+            1536,
+            1536
+          ],
+          "layers.23.attention.wq.weight": [
+            1536,
+            1536
+          ],
+          "layers.23.attention.wv.weight": [
+            384,
+            1536
+          ],
+          "layers.23.moe.experts.weight1": [
+            60800,
+            1536
+          ],
+          "layers.23.moe.experts.weight2": [
+            38400,
+            2432
+          ],
+          "layers.23.moe.experts.weight3": [
+            60800,
+            1536
+          ],
+          "layers.23.moe.norm.weight": [
+            1536
+          ],
+          "layers.23.moe.router.weight": [
+            25,
+            1536
+          ],
+          "layers.24.attention.norm.weight": [
+            1536
+          ],
+          "layers.24.attention.wk.weight": [
+            384,
+            1536
+          ],
+          "layers.24.attention.wo.weight": [
+            1536,
+            1536
+          ],
+          "layers.24.attention.wq.weight": [
+            1536,
+            1536
+          ],
+          "layers.24.attention.wv.weight": [
+            384,
+            1536
+          ],
+          "layers.24.moe.experts.weight1": [
+            60800,
+            1536
+          ],
+          "layers.24.moe.experts.weight2": [
+            38400,
+            2432
+          ],
+          "layers.24.moe.experts.weight3": [
+            60800,
+            1536
+          ],
+          "layers.24.moe.norm.weight": [
+            1536
+          ],
+          "layers.24.moe.router.weight": [
+            25,
+            1536
+          ],
+          "layers.25.attention.norm.weight": [
+            1536
+          ],
+          "layers.25.attention.wk.weight": [
+            384,
+            1536
+          ],
+          "layers.25.attention.wo.weight": [
+            1536,
+            1536
+          ],
+          "layers.25.attention.wq.weight": [
+            1536,
+            1536
+          ],
+          "layers.25.attention.wv.weight": [
+            384,
+            1536
+          ],
+          "layers.25.moe.experts.weight1": [
+            60800,
+            1536
+          ],
+          "layers.25.moe.experts.weight2": [
+            38400,
+            2432
+          ],
+          "layers.25.moe.experts.weight3": [
+            60800,
+            1536
+          ],
+          "layers.25.moe.norm.weight": [
+            1536
+          ],
+          "layers.25.moe.router.weight": [
+            25,
+            1536
+          ],
+          "layers.26.attention.norm.weight": [
+            1536
+          ],
+          "layers.26.attention.wk.weight": [
+            384,
+            1536
+          ],
+          "layers.26.attention.wo.weight": [
+            1536,
+            1536
+          ],
+          "layers.26.attention.wq.weight": [
+            1536,
+            1536
+          ],
+          "layers.26.attention.wv.weight": [
+            384,
+            1536
+          ],
+          "layers.26.moe.experts.weight1": [
+            60800,
+            1536
+          ],
+          "layers.26.moe.experts.weight2": [
+            38400,
+            2432
+          ],
+          "layers.26.moe.experts.weight3": [
+            60800,
+            1536
+          ],
+          "layers.26.moe.norm.weight": [
+            1536
+          ],
+          "layers.26.moe.router.weight": [
+            25,
+            1536
+          ],
+          "layers.27.attention.norm.weight": [
+            1536
+          ],
+          "layers.27.attention.wk.weight": [
+            384,
+            1536
+          ],
+          "layers.27.attention.wo.weight": [
+            1536,
+            1536
+          ],
+          "layers.27.attention.wq.weight": [
+            1536,
+            1536
+          ],
+          "layers.27.attention.wv.weight": [
+            384,
+            1536
+          ],
+          "layers.27.moe.experts.weight1": [
+            60800,
+            1536
+          ],
+          "layers.27.moe.experts.weight2": [
+            38400,
+            2432
+          ],
+          "layers.27.moe.experts.weight3": [
+            60800,
+            1536
+          ],
+          "layers.27.moe.norm.weight": [
+            1536
+          ],
+          "layers.27.moe.router.weight": [
+            25,
+            1536
+          ],
+          "layers.3.attention.norm.weight": [
+            1536
+          ],
+          "layers.3.attention.wk.weight": [
+            384,
+            1536
+          ],
+          "layers.3.attention.wo.weight": [
+            1536,
+            1536
+          ],
+          "layers.3.attention.wq.weight": [
+            1536,
+            1536
+          ],
+          "layers.3.attention.wv.weight": [
+            384,
+            1536
+          ],
+          "layers.3.moe.experts.weight1": [
+            60800,
+            1536
+          ],
+          "layers.3.moe.experts.weight2": [
+            38400,
+            2432
+          ],
+          "layers.3.moe.experts.weight3": [
+            60800,
+            1536
+          ],
+          "layers.3.moe.norm.weight": [
+            1536
+          ],
+          "layers.3.moe.router.weight": [
+            25,
+            1536
+          ],
+          "layers.4.attention.norm.weight": [
+            1536
+          ],
+          "layers.4.attention.wk.weight": [
+            384,
+            1536
+          ],
+          "layers.4.attention.wo.weight": [
+            1536,
+            1536
+          ],
+          "layers.4.attention.wq.weight": [
+            1536,
+            1536
+          ],
+          "layers.4.attention.wv.weight": [
+            384,
+            1536
+          ],
+          "layers.4.moe.experts.weight1": [
+            60800,
+            1536
+          ],
+          "layers.4.moe.experts.weight2": [
+            38400,
+            2432
+          ],
+          "layers.4.moe.experts.weight3": [
+            60800,
+            1536
+          ],
+          "layers.4.moe.norm.weight": [
+            1536
+          ],
+          "layers.4.moe.router.weight": [
+            25,
+            1536
+          ],
+          "layers.5.attention.norm.weight": [
+            1536
+          ],
+          "layers.5.attention.wk.weight": [
+            384,
+            1536
+          ],
+          "layers.5.attention.wo.weight": [
+            1536,
+            1536
+          ],
+          "layers.5.attention.wq.weight": [
+            1536,
+            1536
+          ],
+          "layers.5.attention.wv.weight": [
+            384,
+            1536
+          ],
+          "layers.5.moe.experts.weight1": [
+            60800,
+            1536
+          ],
+          "layers.5.moe.experts.weight2": [
+            38400,
+            2432
+          ],
+          "layers.5.moe.experts.weight3": [
+            60800,
+            1536
+          ],
+          "layers.5.moe.norm.weight": [
+            1536
+          ],
+          "layers.5.moe.router.weight": [
+            25,
+            1536
+          ],
+          "layers.6.attention.norm.weight": [
+            1536
+          ],
+          "layers.6.attention.wk.weight": [
+            384,
+            1536
+          ],
+          "layers.6.attention.wo.weight": [
+            1536,
+            1536
+          ],
+          "layers.6.attention.wq.weight": [
+            1536,
+            1536
+          ],
+          "layers.6.attention.wv.weight": [
+            384,
+            1536
+          ],
+          "layers.6.moe.experts.weight1": [
+            60800,
+            1536
+          ],
+          "layers.6.moe.experts.weight2": [
+            38400,
+            2432
+          ],
+          "layers.6.moe.experts.weight3": [
+            60800,
+            1536
+          ],
+          "layers.6.moe.norm.weight": [
+            1536
+          ],
+          "layers.6.moe.router.weight": [
+            25,
+            1536
+          ],
+          "layers.7.attention.norm.weight": [
+            1536
+          ],
+          "layers.7.attention.wk.weight": [
+            384,
+            1536
+          ],
+          "layers.7.attention.wo.weight": [
+            1536,
+            1536
+          ],
+          "layers.7.attention.wq.weight": [
+            1536,
+            1536
+          ],
+          "layers.7.attention.wv.weight": [
+            384,
+            1536
+          ],
+          "layers.7.moe.experts.weight1": [
+            60800,
+            1536
+          ],
+          "layers.7.moe.experts.weight2": [
+            38400,
+            2432
+          ],
+          "layers.7.moe.experts.weight3": [
+            60800,
+            1536
+          ],
+          "layers.7.moe.norm.weight": [
+            1536
+          ],
+          "layers.7.moe.router.weight": [
+            25,
+            1536
+          ],
+          "layers.8.attention.norm.weight": [
+            1536
+          ],
+          "layers.8.attention.wk.weight": [
+            384,
+            1536
+          ],
+          "layers.8.attention.wo.weight": [
+            1536,
+            1536
+          ],
+          "layers.8.attention.wq.weight": [
+            1536,
+            1536
+          ],
+          "layers.8.attention.wv.weight": [
+            384,
+            1536
+          ],
+          "layers.8.moe.experts.weight1": [
+            60800,
+            1536
+          ],
+          "layers.8.moe.experts.weight2": [
+            38400,
+            2432
+          ],
+          "layers.8.moe.experts.weight3": [
+            60800,
+            1536
+          ],
+          "layers.8.moe.norm.weight": [
+            1536
+          ],
+          "layers.8.moe.router.weight": [
+            25,
+            1536
+          ],
+          "layers.9.attention.norm.weight": [
+            1536
+          ],
+          "layers.9.attention.wk.weight": [
+            384,
+            1536
+          ],
+          "layers.9.attention.wo.weight": [
+            1536,
+            1536
+          ],
+          "layers.9.attention.wq.weight": [
+            1536,
+            1536
+          ],
+          "layers.9.attention.wv.weight": [
+            384,
+            1536
+          ],
+          "layers.9.moe.experts.weight1": [
+            60800,
+            1536
+          ],
+          "layers.9.moe.experts.weight2": [
+            38400,
+            2432
+          ],
+          "layers.9.moe.experts.weight3": [
+            60800,
+            1536
+          ],
+          "layers.9.moe.norm.weight": [
+            1536
+          ],
+          "layers.9.moe.router.weight": [
+            25,
+            1536
+          ],
+          "output.final_norm.weight": [
+            1536
+          ],
+          "output.output.weight": [
+            250624,
+            1536
+          ]
+        },
+        "index_total_size": 17566503936,
+        "shapes_source": "Shapes are architecture-derived; per-tensor shapes are not present in model.safetensors.index.json metadata (only total_size). Actual dtype/shape equality is enforced at weight load.",
+        "shards": [
+          "model-00001-of-00004.safetensors",
+          "model-00002-of-00004.safetensors",
+          "model-00003-of-00004.safetensors",
+          "model-00004-of-00004.safetensors"
+        ],
+        "tensor_count": 286
+      },
+      "tuple_unpacked": true
+    },
+    "loader_contract": {
+      "function": "routerinterp.runtime.load.load_huginn_from_artifact",
+      "returns": "(HuginnMinimal, meta)",
+      "unpacking": "model, meta = load_huginn_from_artifact(...)"
+    },
+    "loader_return_type": "tuple",
+    "numerical_reference_limitations": [
+      {
+        "detail": "Reference covers selected sites (router/rmsnorm/injection/hashed-state), not a full pretrained forward or logits dump",
+        "id": "site_not_full_forward",
+        "severity": "critical"
+      },
+      {
+        "detail": "IFM Hub golden activation/logit dumps remain inaccessible; agreement with references.py is not pretrained IFM parity",
+        "id": "not_ifm_golden_tensors",
+        "severity": "critical"
+      },
+      {
+        "detail": "Formula-level / fixture agreement is necessary but not sufficient for pretrained fidelity acceptance",
+        "id": "formula_not_sufficient",
+        "severity": "major"
+      },
+      {
+        "detail": "BF16 comparisons use absolute tolerances; bit-exact FP32 agreement is not claimed for BF16 activations",
+        "id": "bf16_tolerance",
+        "severity": "major"
+      },
+      {
+        "detail": "Eager attention path is not proven equivalent to FA3 without a dedicated EQ study",
+        "id": "no_fa3_equivalence",
+        "severity": "advisory"
+      }
+    ],
+    "rebuild_dependencies": false,
+    "resource_equality_enforced": true,
+    "routing_equivalence": {
+      "bundle_source": "module_state_dict",
+      "claims_pretrained_fidelity": false,
+      "device": "cuda:0",
+      "dtype": "torch.bfloat16",
+      "independent_reference": {
+        "allowed": [
+          "safetensors load / state_dict clone",
+          "routerinterp.runtime.references.*",
+          "explicit device/dtype alignment of cloned weights"
+        ],
+        "checkpoint_path": "bundle_from_artifact(volume/artifact)",
+        "claims_pretrained_fidelity": false,
+        "fixture_path": "bundle_from_module_state(tiny)",
+        "forbidden_call_sites": [
+          "routerinterp.runtime.moe",
+          "routerinterp.runtime.norms",
+          "routerinterp.runtime.rope",
+          "routerinterp.runtime.injection",
+          "routerinterp.runtime.huginn",
+          "routerinterp.runtime.layers",
+          "routerinterp.runtime.attention",
+          "HuginnMinimal.forward",
+          "HuginnMinimal.build_prefix_cache",
+          "HuginnMinimal.continue_from_cache"
+        ],
+        "independent_of_primary_forward": true,
+        "limitations": [
+          {
+            "detail": "Reference covers selected sites (router/rmsnorm/injection/hashed-state), not a full pretrained forward or logits dump",
+            "id": "site_not_full_forward",
+            "severity": "critical"
+          },
+          {
+            "detail": "IFM Hub golden activation/logit dumps remain inaccessible; agreement with references.py is not pretrained IFM parity",
+            "id": "not_ifm_golden_tensors",
+            "severity": "critical"
+          },
+          {
+            "detail": "Formula-level / fixture agreement is necessary but not sufficient for pretrained fidelity acceptance",
+            "id": "formula_not_sufficient",
+            "severity": "major"
+          },
+          {
+            "detail": "BF16 comparisons use absolute tolerances; bit-exact FP32 agreement is not claimed for BF16 activations",
+            "id": "bf16_tolerance",
+            "severity": "major"
+          },
+          {
+            "detail": "Eager attention path is not proven equivalent to FA3 without a dedicated EQ study",
+            "id": "no_fa3_equivalence",
+            "severity": "advisory"
+          }
+        ],
+        "sites": [
+          "router_indices_scores",
+          "rmsnorm",
+          "hashed_state",
+          "diagonal_injection"
+        ],
+        "task_id": "T005-S2-B-R2-REF"
+      },
+      "limitations": [
+        {
+          "detail": "Reference covers selected sites (router/rmsnorm/injection/hashed-state), not a full pretrained forward or logits dump",
+          "id": "site_not_full_forward",
+          "severity": "critical"
+        },
+        {
+          "detail": "IFM Hub golden activation/logit dumps remain inaccessible; agreement with references.py is not pretrained IFM parity",
+          "id": "not_ifm_golden_tensors",
+          "severity": "critical"
+        },
+        {
+          "detail": "Formula-level / fixture agreement is necessary but not sufficient for pretrained fidelity acceptance",
+          "id": "formula_not_sufficient",
+          "severity": "major"
+        },
+        {
+          "detail": "BF16 comparisons use absolute tolerances; bit-exact FP32 agreement is not claimed for BF16 activations",
+          "id": "bf16_tolerance",
+          "severity": "major"
+        },
+        {
+          "detail": "Eager attention path is not proven equivalent to FA3 without a dedicated EQ study",
+          "id": "no_fa3_equivalence",
+          "severity": "advisory"
+        }
+      ],
+      "n_layers_checked": 3,
+      "ok": true,
+      "reports": [
+        {
+          "device_aligned": true,
+          "dtype_aligned": true,
+          "independent_of_primary_forward": true,
+          "indices_exact": true,
+          "layer_id": 0,
+          "ok": true,
+          "reference_module": "routerinterp.runtime.references",
+          "score_atol": 1e-05,
+          "scores_max_abs_err": 0.0
+        },
+        {
+          "device_aligned": true,
+          "dtype_aligned": true,
+          "independent_of_primary_forward": true,
+          "indices_exact": true,
+          "layer_id": 1,
+          "ok": true,
+          "reference_module": "routerinterp.runtime.references",
+          "score_atol": 1e-05,
+          "scores_max_abs_err": 0.0
+        },
+        {
+          "device_aligned": true,
+          "dtype_aligned": true,
+          "independent_of_primary_forward": true,
+          "indices_exact": true,
+          "layer_id": 2,
+          "ok": true,
+          "reference_module": "routerinterp.runtime.references",
+          "score_atol": 1e-05,
+          "scores_max_abs_err": 0.0
+        }
+      ]
+    },
+    "source_attach": [
+      "routerinterp"
+    ],
+    "status": "ok",
+    "throughput": {
+      "cells": [
+        {
+          "device": "cuda:0",
+          "external_model": true,
+          "mode": "full_forward",
+          "peak_gpu_memory_bytes": 17668609536,
+          "repeats": 3,
+          "sequence_length": 32,
+          "tokens_per_s": 258.134984898176,
+          "used_tiny_fixture": false,
+          "wall_seconds_mean": 0.12396614899999985,
+          "wall_seconds_samples": [
+            0.12457116299999882,
+            0.12391108599999967,
+            0.12341619800000103
+          ],
+          "wall_seconds_std": 0.00047311731334609197,
+          "warmup": 1
+        },
+        {
+          "completed_recurrences": 4,
+          "device": "cuda:0",
+          "external_model": true,
+          "mode": "h1_prefix_construction",
+          "peak_gpu_memory_bytes": 17620846080,
+          "prefix_kind": "h1_three_layer",
+          "repeats": 3,
+          "sequence_length": 32,
+          "tokens_per_s": 492.5433326156018,
+          "used_tiny_fixture": false,
+          "wall_seconds_mean": 0.06496890300000047,
+          "wall_seconds_samples": [
+            0.06526739200000264,
+            0.06495710200000104,
+            0.06468221499999771
+          ],
+          "wall_seconds_std": 0.00023904320116446603,
+          "warmup": 1
+        },
+        {
+          "completed_recurrences": 4,
+          "device": "cuda:0",
+          "external_model": true,
+          "mode": "h2_prefix_construction",
+          "peak_gpu_memory_bytes": 17620846080,
+          "prefix_kind": "h2_full_tail",
+          "repeats": 3,
+          "sequence_length": 32,
+          "tokens_per_s": 492.16972577579315,
+          "used_tiny_fixture": false,
+          "wall_seconds_mean": 0.06501822100000017,
+          "wall_seconds_samples": [
+            0.06495478499999763,
+            0.06505763300000211,
+            0.06504224500000078
+          ],
+          "wall_seconds_std": 4.529379801733265e-05,
+          "warmup": 1
+        },
+        {
+          "completed_recurrences": 4,
+          "continuation_cost_factor_vs_full": 0.0390873829058983,
+          "device": "cuda:0",
+          "external_model": true,
+          "mode": "h1_continuation",
+          "peak_gpu_memory_bytes": 17668707840,
+          "prefix_excluded_from_continuation": true,
+          "prefix_kind": "h1_three_layer",
+          "repeats": 3,
+          "sequence_length": 32,
+          "tokens_per_s": 6604.048818505661,
+          "used_tiny_fixture": false,
+          "wall_seconds_mean": 0.0048455123333326355,
+          "wall_seconds_samples": [
+            0.004867322000002616,
+            0.004840159999993432,
+            0.004829055000001858
+          ],
+          "wall_seconds_std": 1.6074336199772268e-05,
+          "warmup": 1
+        },
+        {
+          "completed_recurrences": 4,
+          "continuation_cost_factor_vs_full": 0.5336590690307341,
+          "device": "cuda:0",
+          "external_model": true,
+          "mode": "h2_continuation",
+          "peak_gpu_memory_bytes": 17668707840,
+          "prefix_excluded_from_continuation": true,
+          "prefix_kind": "h2_full_tail",
+          "repeats": 3,
+          "sequence_length": 32,
+          "tokens_per_s": 483.707670080483,
+          "used_tiny_fixture": false,
+          "wall_seconds_mean": 0.06615565966666519,
+          "wall_seconds_samples": [
+            0.06908675900000105,
+            0.06466479099999844,
+            0.06471542899999605
+          ],
+          "wall_seconds_std": 0.002072703311808426,
+          "warmup": 1
+        },
+        {
+          "device": "cuda:0",
+          "external_model": true,
+          "mode": "full_forward",
+          "peak_gpu_memory_bytes": 17813968896,
+          "repeats": 3,
+          "sequence_length": 128,
+          "tokens_per_s": 829.074991510566,
+          "used_tiny_fixture": false,
+          "wall_seconds_mean": 0.15438892899999956,
+          "wall_seconds_samples": [
+            0.1552058700000032,
+            0.15377648500000163,
+            0.15418443199999388
+          ],
+          "wall_seconds_std": 0.0006011930565222564,
+          "warmup": 1
+        },
+        {
+          "completed_recurrences": 4,
+          "device": "cuda:0",
+          "external_model": true,
+          "mode": "h1_prefix_construction",
+          "peak_gpu_memory_bytes": 17627224064,
+          "prefix_kind": "h1_three_layer",
+          "repeats": 3,
+          "sequence_length": 128,
+          "tokens_per_s": 1589.988234956565,
+          "used_tiny_fixture": false,
+          "wall_seconds_mean": 0.0805037403333344,
+          "wall_seconds_samples": [
+            0.08022206599999748,
+            0.08035507200000325,
+            0.08093408300000249
+          ],
+          "wall_seconds_std": 0.00030910489813398335,
+          "warmup": 1
+        },
+        {
+          "completed_recurrences": 4,
+          "device": "cuda:0",
+          "external_model": true,
+          "mode": "h2_prefix_construction",
+          "peak_gpu_memory_bytes": 17627224064,
+          "prefix_kind": "h2_full_tail",
+          "repeats": 3,
+          "sequence_length": 128,
+          "tokens_per_s": 1587.8688145790775,
+          "used_tiny_fixture": false,
+          "wall_seconds_mean": 0.08061119333333029,
+          "wall_seconds_samples": [
+            0.08078450699999706,
+            0.08020761999999593,
+            0.0808414529999979
+          ],
+          "wall_seconds_std": 0.0002863148479826408,
+          "warmup": 1
+        },
+        {
+          "completed_recurrences": 4,
+          "continuation_cost_factor_vs_full": 0.03781808517283996,
+          "device": "cuda:0",
+          "external_model": true,
+          "mode": "h1_continuation",
+          "peak_gpu_memory_bytes": 17814362112,
+          "prefix_excluded_from_continuation": true,
+          "prefix_kind": "h1_three_layer",
+          "repeats": 3,
+          "sequence_length": 128,
+          "tokens_per_s": 21922.712049577476,
+          "used_tiny_fixture": false,
+          "wall_seconds_mean": 0.005838693666665525,
+          "wall_seconds_samples": [
+            0.005872412999998744,
+            0.0058297120000005975,
+            0.0058139559999972334
+          ],
+          "wall_seconds_std": 2.4695586169111988e-05,
+          "warmup": 1
+        },
+        {
+          "completed_recurrences": 4,
+          "continuation_cost_factor_vs_full": 0.4772229749712256,
+          "device": "cuda:0",
+          "external_model": true,
+          "mode": "h2_continuation",
+          "peak_gpu_memory_bytes": 17814362112,
+          "prefix_excluded_from_continuation": true,
+          "prefix_kind": "h2_full_tail",
+          "repeats": 3,
+          "sequence_length": 128,
+          "tokens_per_s": 1737.2906062633622,
+          "used_tiny_fixture": false,
+          "wall_seconds_mean": 0.07367794400000112,
+          "wall_seconds_samples": [
+            0.07341931299999516,
+            0.07390061400000292,
+            0.0737139050000053
+          ],
+          "wall_seconds_std": 0.00019812884409409423,
+          "warmup": 1
+        },
+        {
+          "device": "cuda:0",
+          "external_model": true,
+          "mode": "full_forward",
+          "peak_gpu_memory_bytes": 18006776832,
+          "repeats": 3,
+          "sequence_length": 256,
+          "tokens_per_s": 1560.244495675807,
+          "used_tiny_fixture": false,
+          "wall_seconds_mean": 0.16407684866666727,
+          "wall_seconds_samples": [
+            0.16803227200000492,
+            0.16700736700000363,
+            0.15719090699999327
+          ],
+          "wall_seconds_std": 0.004887040825311008,
+          "warmup": 1
+        },
+        {
+          "completed_recurrences": 4,
+          "device": "cuda:0",
+          "external_model": true,
+          "mode": "h1_prefix_construction",
+          "peak_gpu_memory_bytes": 17641610240,
+          "prefix_kind": "h1_three_layer",
+          "repeats": 3,
+          "sequence_length": 256,
+          "tokens_per_s": 2944.2458175368124,
+          "used_tiny_fixture": false,
+          "wall_seconds_mean": 0.08694926166666761,
+          "wall_seconds_samples": [
+            0.08683379800000068,
+            0.08652600499999608,
+            0.08748798200000607
+          ],
+          "wall_seconds_std": 0.00040112245086106865,
+          "warmup": 1
+        },
+        {
+          "completed_recurrences": 4,
+          "device": "cuda:0",
+          "external_model": true,
+          "mode": "h2_prefix_construction",
+          "peak_gpu_memory_bytes": 17641610240,
+          "prefix_kind": "h2_full_tail",
+          "repeats": 3,
+          "sequence_length": 256,
+          "tokens_per_s": 2938.635460235622,
+          "used_tiny_fixture": false,
+          "wall_seconds_mean": 0.08711526266666425,
+          "wall_seconds_samples": [
+            0.08717726099999368,
+            0.08666706999999718,
+            0.08750145700000189
+          ],
+          "wall_seconds_std": 0.00034344651349318354,
+          "warmup": 1
+        },
+        {
+          "completed_recurrences": 4,
+          "continuation_cost_factor_vs_full": 0.04141511567225862,
+          "device": "cuda:0",
+          "external_model": true,
+          "mode": "h1_continuation",
+          "peak_gpu_memory_bytes": 18007563264,
+          "prefix_excluded_from_continuation": true,
+          "prefix_kind": "h1_three_layer",
+          "repeats": 3,
+          "sequence_length": 256,
+          "tokens_per_s": 37673.31010307709,
+          "used_tiny_fixture": false,
+          "wall_seconds_mean": 0.006795261666669698,
+          "wall_seconds_samples": [
+            0.006775698000005548,
+            0.006748250000001121,
+            0.006861837000002424
+          ],
+          "wall_seconds_std": 4.839114541823724e-05,
+          "warmup": 1
+        },
+        {
+          "completed_recurrences": 4,
+          "continuation_cost_factor_vs_full": 0.4906926844804177,
+          "device": "cuda:0",
+          "external_model": true,
+          "mode": "h2_continuation",
+          "peak_gpu_memory_bytes": 18007563264,
+          "prefix_excluded_from_continuation": true,
+          "prefix_kind": "h2_full_tail",
+          "repeats": 3,
+          "sequence_length": 256,
+          "tokens_per_s": 3179.6775151190836,
+          "used_tiny_fixture": false,
+          "wall_seconds_mean": 0.08051130933333421,
+          "wall_seconds_samples": [
+            0.08038893599999852,
+            0.08045947400000131,
+            0.08068551800000279
+          ],
+          "wall_seconds_std": 0.0001265053279982885,
+          "warmup": 1
+        }
+      ],
+      "device": "cuda:0",
+      "executed": true,
+      "external_model": true,
+      "h1_prefix_completed_recurrences": 4,
+      "h2_prefix_completed_recurrences": 4,
+      "measured_continuation_cost_ratios": {
+        "128": {
+          "h1": 0.03781808517283996,
+          "h2": 0.4772229749712256
+        },
+        "256": {
+          "h1": 0.04141511567225862,
+          "h2": 0.4906926844804177
+        },
+        "32": {
+          "h1": 0.0390873829058983,
+          "h2": 0.5336590690307341
+        }
+      },
+      "modes": [
+        "full_forward",
+        "h1_prefix_construction",
+        "h2_prefix_construction",
+        "h1_continuation",
+        "h2_continuation"
+      ],
+      "sequence_lengths": [
+        32,
+        128,
+        256
+      ],
+      "synchronized": true,
+      "task_id": "T005-S2-B-R2-THR-MEASURE",
+      "used_tiny_fixture": false
+    },
+    "tuple_unpacked": true
+  },
+  "run_id": "T005-S2-B-R1-l40s-calibration",
+  "source_attach": [
+    "routerinterp"
+  ],
+  "status": "ok",
+  "watchdog_stages": [
+    {
+      "detail": null,
+      "elapsed_seconds": 0.00013820797903463244,
+      "remaining_seconds": 1509.9998594580102,
+      "stage": "watchdog_armed_pre_remote"
+    },
+    {
+      "detail": "1.1741836",
+      "elapsed_seconds": 0.3296579170273617,
+      "remaining_seconds": 1509.6703400830156,
+      "stage": "authorization_consumed"
+    },
+    {
+      "detail": null,
+      "elapsed_seconds": 0.546642041997984,
+      "remaining_seconds": 1509.4533575419919,
+      "stage": "volumes_hydrated"
+    },
+    {
+      "detail": "ap-3LogVOFQv33jURwbYWWwio",
+      "elapsed_seconds": 5.694746542023495,
+      "remaining_seconds": 1504.3052505829837,
+      "stage": "app_started"
+    },
+    {
+      "detail": null,
+      "elapsed_seconds": 71.9911892079981,
+      "remaining_seconds": 1438.0087981250254,
+      "stage": "remote_complete"
+    }
+  ],
+  "workspace_id": "ronithworks"
+}

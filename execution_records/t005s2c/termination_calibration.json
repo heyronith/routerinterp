@@ -1,0 +1,12 @@
+{
+  "app_id": "ap-3LogVOFQv33jURwbYWWwio",
+  "app_id_matched": true,
+  "evidence_app_id": "ap-3LogVOFQv33jURwbYWWwio",
+  "method": "app.stop+info",
+  "ok": true,
+  "state": "STOPPED",
+  "stopped_at": "2026-12-14 17:59:14.969912+00:00",
+  "stopped_by": null,
+  "verified": true,
+  "version": null
+}

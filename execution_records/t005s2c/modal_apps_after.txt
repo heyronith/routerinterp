@@ -1,0 +1,13 @@
+                                            Apps                                
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━┳━━━━━━━━━━━━━━┳━━━
+┃ App ID                    ┃ Description  ┃ State   ┃ Tasks ┃ Created at   ┃ St
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━━━━╇━━━
+│ ap-3LogVOFQv33jURwbYWWwio │ routerinter… │ stopped │ 0     │ 2026-12-14   │ 20
+│                           │              │         │       │ 11:57 CST    │ 11
+│ ap-G8Jx8AkZuvr0v12xgXNbjk │ routerinter… │ stopped │ 0     │ 2026-12-14   │ 20
+│                           │              │         │       │ 10:58 CST    │ 10
+│ ap-ZU2XOgvWOtqeryd4fADGGE │ routerinter… │ stopped │ 0     │ 2026-12-14   │ 20
+│                           │              │         │       │ 10:55 CST    │ 10
+│ ap-PM4MN6jmaU3fxpIdL1zBqs │ routerinter… │ stopped │ 0     │ 2026-12-14   │ 20
+│                           │              │         │       │ 10:53 CST    │ 10
+└───────────────────────────┴──────────────┴─────────┴───────┴──────────────┴───
