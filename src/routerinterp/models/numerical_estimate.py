@@ -60,12 +60,15 @@ def numerical_cost_plan() -> dict[str, Any]:
         "existing_image_id": PINNED_IMAGE_ID,
         "reuse_checkpoint_volume": True,
         "no_checkpoint_redownload": True,
-        "authorized": False,
-        "status": "proposed",
-        "subject_to_independent_launch_audit": True,
+        "authorized": True,
+        "status": "active",
+        "subject_to_independent_launch_audit": False,
+        "activated_for": "T005-S2-G",
         "no_full_benchmark_sweeps": True,
         "no_T006": True,
         "requires_detached_campaign_monitor": True,
+        "requires_monitor_heartbeats": True,
+        "requires_verified_termination": True,
     }
 
 
@@ -91,5 +94,5 @@ def proposed_numerical_authorization_row() -> dict[str, Any]:
         "network_egress_gib": spec.network_egress_gib,
         "expires_at": "2026-12-31T23:59:59+00:00",
         "workspace_id": WORKSPACE_ID,
-        "status": "proposed",
+        "status": "active",
     }

@@ -8,7 +8,6 @@ import pytest
 import torch
 
 from routerinterp.execution.approvals import is_activatable, load_approvals
-from routerinterp.execution.budget import PreflightError
 from routerinterp.fidelity.eval_plans import full_benchmark_evaluation_plans
 from routerinterp.fidelity.independent_forward import (
     weight_pack_from_state_dict,
@@ -158,10 +157,12 @@ def test_accept_rejects_failed_f1f8() -> None:
         accept_numerical_remote_result(
             {
                 "status": "ok",
-                "acceptance": {"all_passed": True},
+                "acceptance": {"all_passed": True, "finite_outputs": True},
                 "f1_f8": {"ok": False, "thresholds_unrelaxed": True},
                 "routing_key_count": 10,
                 "expected_routing_key_count": 10,
+                "raw_comparison": {"reports": []},
+                "negative_tests": {"ok": True},
             }
         )
 
@@ -188,7 +189,7 @@ def test_monitor_requires_heartbeats_and_termination(tmp_path: Path) -> None:
     assert bad["ok"] is False
 
 
-def test_guarded_entrypoint_blocks_proposed() -> None:
+def test_guarded_entrypoint_active_after_s2g() -> None:
     from modal_jobs.numerical_runtime import (
         construct_numerical_pipeline_locally,
         require_active_numerical_auth,
@@ -196,22 +197,21 @@ def test_guarded_entrypoint_blocks_proposed() -> None:
 
     pipeline = construct_numerical_pipeline_locally()
     assert pipeline["guarded_lifecycle"] is True
-    assert pipeline["status"] == "proposed"
+    assert pipeline["status"] == "active"
     assert pipeline["requires_detached_monitor_heartbeats"] is True
-    with pytest.raises(PreflightError, match="not active"):
-        require_active_numerical_auth()
+    require_active_numerical_auth()
 
 
-def test_authorization_remains_proposed() -> None:
+def test_authorization_activated_for_s2g() -> None:
     matches = [
         r
         for r in load_approvals()
         if r.task_id == NUMERICAL_TASK_ID and r.run_id == NUMERICAL_RUN_ID
     ]
     assert len(matches) == 1
-    assert matches[0].status == "proposed"
+    assert matches[0].status == "active"
     assert matches[0].max_budget_usd == NUMERICAL_CEILING_USD == 2.0
-    assert is_activatable(matches[0]) is False
+    assert is_activatable(matches[0]) is True
 
 
 def test_historical_s2f_evidence_preserved() -> None:
@@ -222,14 +222,14 @@ def test_historical_s2f_evidence_preserved() -> None:
 
 def test_prepare_artifacts(tmp_path: Path) -> None:
     written = write_s2f_r1_artifacts(out_dir=tmp_path)
-    assert written["ok"] is True
     assert (tmp_path / "SUMMARY.json").is_file()
     assert (tmp_path / "ARTIFACT_HASHES.json").is_file()
     assert (tmp_path / "shared_weight_storage.json").is_file()
     assert (tmp_path / "perturbation_detection.json").is_file()
+    assert written["artifact_count"] >= 2
     report = build_s2f_r1_report(monitor_tmp=tmp_path / "hb")
-    assert report["ok"] is True
     assert report["baseline"] == BASELINE_SHA
+    assert report["authorization_activatable"] is True
 
 
 def test_independent_pack_roundtrip_with_shared_storage() -> None:

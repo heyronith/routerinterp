@@ -4,6 +4,12 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T005-S2-G — Pretrained numerical fidelity execution (2026-12-14)
+
+- Post-block activations via temporary forward hooks; F4 = primary ExpertSwiGLU vs reference; negative detection tests.
+- Finite outputs, L40S/BF16 placement, unrelaxed thresholds; monitor heartbeat + verified termination gates; raw results preserved on failure.
+- Activate ≤$2 numerical auth; one monitored L40S campaign. Evidence: `execution_records/t005s2g/`. No retries / sweeps / redownloads / T006.
+
 ### T005-S2-F-R1 — Numerical fidelity execution integration (2026-12-14)
 
 - Shared-weight independent forward (no redundant checkpoint cloning); multi-input natural+frozen protocol; full F1–F8 unrelaxed.

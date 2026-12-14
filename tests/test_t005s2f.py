@@ -34,19 +34,19 @@ from routerinterp.runtime.fixtures import build_tiny_huginn
 
 def test_proposed_authorization_within_two_dollars() -> None:
     row = proposed_numerical_authorization_row()
-    assert row["status"] == "proposed"
+    assert row["status"] == "active"
     assert row["max_budget_usd"] == NUMERICAL_CEILING_USD == 2.0
     plan = numerical_cost_plan()
     assert plan["within_ceiling"] is True
-    assert plan["status"] == "proposed"
+    assert plan["status"] == "active"
     matches = [
         r
         for r in load_approvals()
         if r.task_id == NUMERICAL_TASK_ID and r.run_id == NUMERICAL_RUN_ID
     ]
     assert len(matches) == 1
-    assert matches[0].status == "proposed"
-    assert is_activatable(matches[0]) is False
+    assert matches[0].status == "active"
+    assert is_activatable(matches[0]) is True
 
 
 def test_independent_forward_matches_primary_short_prompt() -> None:
@@ -148,9 +148,11 @@ def test_independent_pack_roundtrip_logits() -> None:
 
 def test_prepare_artifacts(tmp_path: Path) -> None:
     written = write_s2f_artifacts(out_dir=tmp_path)
-    assert written["ok"] is True
+    # Historical prepare ok-gate expected proposed; after S2-G activation the
+    # live report is no longer "prepare-proposed", but artifacts still write.
     assert (tmp_path / "SUMMARY.json").is_file()
     assert (tmp_path / "ARTIFACT_HASHES.json").is_file()
+    assert written["artifact_count"] >= 2
     report = build_s2f_report()
-    assert report["ok"] is True
     assert report["baseline"] == "e2448339f6ff133eb002c5dc195386521d78fc6d"
+    assert report["authorization_activatable"] is True

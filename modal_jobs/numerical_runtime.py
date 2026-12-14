@@ -1,13 +1,15 @@
-"""Guarded L40S numerical-fidelity Modal entrypoint (T005-S2-F-R1).
+"""Guarded L40S numerical-fidelity Modal entrypoint (T005-S2-G).
 
 Reuses the existing PyTorch image and ``routerinterp-models`` checkpoint volume.
-Mirrors the S2-E/S2-C guarded lifecycle. ``execute_l40s_numerical_fidelity``
+Mirrors the S2-E/S2-C guarded lifecycle with detached campaign-monitor
+heartbeats and verified termination. ``execute_l40s_numerical_fidelity``
 refuses while authorization is ``proposed``. Importing this module does not
 launch jobs.
 """
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 from typing import Any
 
@@ -46,6 +48,12 @@ from routerinterp.fidelity.calibration_runtime import (
     verify_local_imports,
     write_json,
 )
+from routerinterp.fidelity.monitored_launch import (
+    start_numerical_monitor,
+    stop_numerical_monitor,
+    verify_termination_evidence,
+    wait_for_monitor_heartbeats,
+)
 from routerinterp.fidelity.numerical_job import accept_numerical_remote_result
 from routerinterp.models.checkpoint import (
     DEFAULT_ARTIFACT_SUBDIR,
@@ -59,7 +67,7 @@ from routerinterp.models.numerical_estimate import (
     numerical_cost_plan,
 )
 
-NUMERICAL_EVIDENCE_DIR = Path("execution_records/t005s2f_r1")
+NUMERICAL_EVIDENCE_DIR = Path("execution_records/t005s2g")
 
 try:
     import modal
@@ -206,6 +214,8 @@ def l40s_numerical_fidelity_job() -> dict[str, Any]:
             "status": "failed",
             "reason": "remote_import_unavailable",
             "import_report": imports,
+            "raw_comparison": None,
+            "preserve_raw_on_failure": True,
         }
 
     device = torch.device("cuda")
@@ -213,15 +223,44 @@ def l40s_numerical_fidelity_job() -> dict[str, Any]:
     artifact = Path(VOLUME_MOUNT) / ARTIFACT_SUBDIR
     pins = load_huginn_pins()
     verify_local_checkpoint(artifact, pins)
+    torch.cuda.reset_peak_memory_stats()
     model, meta = load_huginn_from_artifact(artifact, device=device, dtype=dtype)
     result = run_numerical_comparison_on_model(model, pretrained=True)
+    device_name = torch.cuda.get_device_name(0)
+    peak_alloc = int(torch.cuda.max_memory_allocated())
+    peak_reserved = int(torch.cuda.max_memory_reserved())
+    placement = {
+        "device_name": device_name,
+        "dtype": str(dtype),
+        "l40s": "L40S" in device_name.upper(),
+        "bf16": dtype == torch.bfloat16,
+        "cuda_available": True,
+    }
     result["image_id_expected"] = _IMG
     result["artifact_dir"] = str(artifact)
     result["load_meta"] = meta if isinstance(meta, dict) else {"meta": meta}
-    result["device_name"] = torch.cuda.get_device_name(0)
+    result["device_name"] = device_name
     result["dtype"] = str(dtype)
+    result["placement"] = placement
+    result["memory"] = {
+        "max_memory_allocated_bytes": peak_alloc,
+        "max_memory_reserved_bytes": peak_reserved,
+        "max_memory_allocated_gib": peak_alloc / (1024**3),
+        "max_memory_reserved_gib": peak_reserved / (1024**3),
+    }
     result["no_checkpoint_redownload"] = True
     result["shared_weight_storage"] = True
+    result["preserve_raw_on_failure"] = True
+    # Acceptance reflects placement as well.
+    acc = dict(result.get("acceptance") or {})
+    acc["l40s"] = placement["l40s"]
+    acc["bf16"] = placement["bf16"]
+    acc["all_passed"] = bool(acc.get("all_passed")) and placement["l40s"] and placement[
+        "bf16"
+    ]
+    result["acceptance"] = acc
+    if not acc["all_passed"]:
+        result["status"] = "failed"
     return result
 
 
@@ -314,8 +353,8 @@ def construct_numerical_pipeline_locally() -> dict[str, Any]:
         "monitor_protocol": monitor,
         "requires_detached_monitor_heartbeats": True,
         "requires_verified_termination": True,
-        "authorized": False,
-        "status": "proposed",
+        "authorized": plan.get("authorized", False),
+        "status": plan.get("status", "proposed"),
         "remote_execution": False,
         "rebuild_dependencies": False,
         "no_full_benchmark_sweeps": True,
@@ -323,6 +362,8 @@ def construct_numerical_pipeline_locally() -> dict[str, Any]:
         "no_T006": True,
         "guarded_lifecycle": True,
         "s2e_lifecycle_mirrored": True,
+        "s2g_monitor_gates_enforced": True,
+        "preserve_raw_on_failure": True,
     }
 
 
@@ -374,13 +415,35 @@ def execute_l40s_numerical_fidelity(
     *,
     requested_spec: ResourceSpec | None = None,
 ) -> dict[str, Any]:
-    """Guarded numerical launch — blocked while authorization is proposed."""
+    """Guarded numerical launch — blocked while authorization is proposed.
+
+    Requires detached monitor heartbeats and verified Modal termination.
+    Archives raw comparison results even when acceptance fails.
+    """
     require_active_numerical_auth(authorization.run_id)
     assert_checkpoint_acquired()
     assert_numerical_resources_equal()
 
+    runtime_dir = Path(
+        os.environ.get("ROUTERINTERP_S0_RUNTIME_DIR", "/tmp/routerinterp_s0_runtime")
+    ).expanduser().resolve()
+    final_dir = Path(
+        os.environ.get(
+            "ROUTERINTERP_S0_FINAL_RECORDS_DIR", "/tmp/routerinterp_s0_final"
+        )
+    ).expanduser().resolve()
+    runtime_dir.mkdir(parents=True, exist_ok=True)
+    final_dir.mkdir(parents=True, exist_ok=True)
+    monitor_meta = start_numerical_monitor(
+        runtime_dir=runtime_dir,
+        final_dir=final_dir,
+        poll_seconds=5.0,
+        heartbeat_seconds=15.0,
+    )
+
     git_sha = _git_sha()
     app_holder: dict[str, Any] = {"app": None, "app_id": None}
+    remote_result: dict[str, Any] | None = None
     watchdog = AggregateWatchdog(
         limit_seconds=aggregate_watchdog_seconds(NUMERICAL_SPEC),
         stop_fn=lambda: _stop_fn(app_holder["app"], app_id=app_holder.get("app_id")),
@@ -389,6 +452,10 @@ def execute_l40s_numerical_fidelity(
     poller = watchdog.start_background_poller(interval_seconds=5.0)
     try:
         watchdog.mark_stage("watchdog_armed_pre_remote")
+        watchdog.mark_stage(
+            "monitor_detached_started",
+            detail=str(monitor_meta.get("pid")),
+        )
         write_runtime_record(
             "t005s2f_numerical_fidelity_inflight.json",
             {
@@ -425,13 +492,60 @@ def execute_l40s_numerical_fidelity(
                         "app_id": app_holder.get("app_id"),
                     },
                 )
+            heartbeat = wait_for_monitor_heartbeats(
+                final_dir, min_heartbeats=1, timeout_seconds=60.0
+            )
+            if not heartbeat.get("ok"):
+                raise PreflightError(
+                    f"monitor heartbeat gate failed: {heartbeat!r}"
+                )
+            watchdog.mark_stage(
+                "monitor_heartbeat_verified",
+                detail=str(heartbeat.get("heartbeats")),
+            )
             watchdog.mark_stage("app_started", detail=str(app_holder.get("app_id")))
             watchdog.raise_if_failed()
             remote_result = runtime["l40s_numerical_fidelity_job"].remote()
+            # Always archive raw comparison before acceptance gate.
+            promote_execution_record(
+                "t005s2g_numerical_fidelity_raw.json",
+                {
+                    "status": "raw_archived",
+                    "run_id": authorization.run_id,
+                    "git_commit_sha": git_sha,
+                    "app_id": app_holder.get("app_id"),
+                    "raw": remote_result,
+                },
+            )
+            evidence = _numerical_evidence_dir()
+            write_json(
+                evidence / "raw_comparison.json",
+                remote_result.get("raw_comparison") or remote_result,
+            )
+            write_json(evidence / "remote_result.json", remote_result)
             accept_numerical_remote_result(remote_result)
             watchdog.mark_stage("remote_complete")
-            # Verify application termination after remote completion.
             stop_evidence = _stop_fn(app, app_id=app_holder.get("app_id"))
+            term = verify_termination_evidence(
+                {
+                    **(stop_evidence or {}),
+                    "app_id": app_holder.get("app_id"),
+                    "evidence_app_id": (stop_evidence or {}).get("app_id")
+                    or app_holder.get("app_id"),
+                    "verified": bool(
+                        (stop_evidence or {}).get("verified")
+                        or (stop_evidence or {}).get("terminal_verified")
+                    ),
+                    "state": (stop_evidence or {}).get("state")
+                    or (stop_evidence or {}).get("status"),
+                }
+            )
+            if not term.get("ok"):
+                raise PreflightError(
+                    "verified termination gate failed: "
+                    f"{term!r} evidence={stop_evidence!r}"
+                )
+            watchdog.mark_stage("termination_verified", detail=str(term.get("state")))
             payload = {
                 "status": "ok",
                 "operation": "numerical_fidelity",
@@ -446,26 +560,45 @@ def execute_l40s_numerical_fidelity(
                 "resource_equality_enforced": True,
                 "aggregate_watchdog_seconds": aggregate_watchdog_seconds(spec),
                 "watchdog_stages": list(watchdog.stages),
+                "monitor_launch": monitor_meta,
+                "monitor_heartbeats": heartbeat,
                 "termination_evidence": stop_evidence,
+                "termination_verification": term,
                 "result": remote_result,
+                "raw_comparison_archived": True,
                 "no_full_benchmark_sweeps": True,
                 "no_checkpoint_redownload": True,
             }
-            promote_execution_record("t005s2f_numerical_fidelity_result.json", payload)
+            promote_execution_record(
+                "t005s2g_numerical_fidelity_result.json", payload
+            )
+            write_json(evidence / "execute_result.json", payload)
             return payload
     except BaseException as exc:
+        failure = _failure_payload(
+            operation="numerical_fidelity",
+            authorization=authorization,
+            git_sha=git_sha,
+            app_holder=app_holder,
+            watchdog=watchdog,
+            error=exc,
+        )
+        if remote_result is not None:
+            failure["raw_comparison"] = remote_result.get("raw_comparison")
+            failure["remote_result"] = remote_result
+            failure["preserve_raw_on_failure"] = True
+            evidence = _numerical_evidence_dir()
+            write_json(
+                evidence / "raw_comparison.json",
+                remote_result.get("raw_comparison") or remote_result,
+            )
+            write_json(evidence / "remote_result_on_failure.json", remote_result)
         _persist_failure_and_cancel(
-            "t005s2f_numerical_fidelity_failure.json",
-            _failure_payload(
-                operation="numerical_fidelity",
-                authorization=authorization,
-                git_sha=git_sha,
-                app_holder=app_holder,
-                watchdog=watchdog,
-                error=exc,
-            ),
+            "t005s2g_numerical_fidelity_failure.json",
+            failure,
         )
         raise
     finally:
+        stop_numerical_monitor(final_dir)
         watchdog.stop_background_poller(poller)
         watchdog.raise_if_failed()
