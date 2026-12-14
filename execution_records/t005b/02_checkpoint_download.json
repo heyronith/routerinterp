@@ -1,0 +1,51 @@
+{
+  "allow_patterns": [
+    "artifact_manifest.json",
+    "LICENSE",
+    "NOTICE",
+    "README.md",
+    "config.json",
+    "model-00001-of-00004.safetensors",
+    "model-00002-of-00004.safetensors",
+    "model-00003-of-00004.safetensors",
+    "model-00004-of-00004.safetensors",
+    "model.safetensors.index.json",
+    "tokenizer/special_tokens_map.json",
+    "tokenizer/tokenizer.json",
+    "tokenizer/tokenizer_config.json"
+  ],
+  "artifact_dir": "/models/moe_huginn/500b",
+  "checkpoint_id": "checkpoint_0119210",
+  "estimated_cost_usd": 1.1802672,
+  "files_verified": 12,
+  "git_commit_sha": "9348e932504f785fa5382801eccd13cf0e90f46d",
+  "hub_id": "IFM/LoopedLM-P1-moe-huginn-500b",
+  "hub_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+  "huggingface_hub_pin": "2.7.0",
+  "manifest_sha256": "9737e9164c83537845fc809a1f5217655f7587e3e0c29b632c77ff02dc33b421",
+  "operation": "checkpoint_download",
+  "redownloaded": true,
+  "resource_spec": {
+    "cpu_cores": 8.0,
+    "gpu": null,
+    "max_containers": 1,
+    "max_runtime_seconds": 2400.0,
+    "memory_gib": 16.0,
+    "min_containers": 0,
+    "network_egress_gib": 20.0,
+    "retries": 0,
+    "scaledown_window_seconds": 10.0,
+    "startup_overhead_seconds": 120.0,
+    "startup_timeout_seconds": 300.0,
+    "storage_gib_months": 0.0
+  },
+  "routerinterp_root": "/opt/routerinterp",
+  "run_id": "T005-B-checkpoint-download",
+  "status": "downloaded_verified",
+  "token_present": true,
+  "volume_committed": true,
+  "volume_name": "routerinterp-models",
+  "xet_env": {
+    "HF_XET_HIGH_PERFORMANCE": "1"
+  }
+}

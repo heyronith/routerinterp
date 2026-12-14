@@ -149,6 +149,19 @@ def main(argv: list[str] | None = None) -> int:
     except PreflightError as exc:
         print(json.dumps({"ok": False, "error": str(exc)}, indent=2), file=sys.stderr)
         return 1
+    except Exception as exc:  # noqa: BLE001 — surface remote/build failures as JSON
+        print(
+            json.dumps(
+                {
+                    "ok": False,
+                    "error_type": type(exc).__name__,
+                    "error": str(exc),
+                },
+                indent=2,
+            ),
+            file=sys.stderr,
+        )
+        return 2
     print(json.dumps(result, indent=2, sort_keys=True, default=str))
     return 0
 

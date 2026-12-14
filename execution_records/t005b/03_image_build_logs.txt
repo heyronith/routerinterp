@@ -1,0 +1,52 @@
+Building image im-QYIiyqQFaVf2Mh02W29O0v
+
+=> Step 0: FROM base
+
+=> Step 1: RUN python -m pip install --no-build-isolation "git+https://github.com/Dao-AILab/flash-attention.git@e2743ab5b3803bb672b16437ba98a3b1d4576c50#subdirectory=hopper"
+Looking in indexes: http://pypi-mirror.modal.local:5555/simple
+Collecting git+https://github.com/Dao-AILab/flash-attention.git@e2743ab5b3803bb672b16437ba98a3b1d4576c50#subdirectory=hopper
+  Cloning https://github.com/Dao-AILab/flash-attention.git (to revision e2743ab5b3803bb672b16437ba98a3b1d4576c50) to /tmp/pip-req-build-lfcyyhrs
+  Running command git clone --filter=blob:none --quiet https://github.com/Dao-AILab/flash-attention.git /tmp/pip-req-build-lfcyyhrs
+  Running command git rev-parse -q --verify 'sha^e2743ab5b3803bb672b16437ba98a3b1d4576c50'
+  Running command git fetch -q https://github.com/Dao-AILab/flash-attention.git e2743ab5b3803bb672b16437ba98a3b1d4576c50
+  Running command git checkout -q e2743ab5b3803bb672b16437ba98a3b1d4576c50
+  Resolved https://github.com/Dao-AILab/flash-attention.git to commit e2743ab5b3803bb672b16437ba98a3b1d4576c50
+  Running command git submodule update --init --recursive -q
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'error'
+  error: subprocess-exited-with-error
+  
+  × Preparing metadata (pyproject.toml) did not run successfully.
+  │ exit code: 1
+  ╰─> [17 lines of output]
+      Traceback (most recent call last):
+        File "/usr/local/lib/python3.12/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 353, in <module>
+          main()
+        File "/usr/local/lib/python3.12/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 335, in main
+          json_out['return_val'] = hook(**hook_input['kwargs'])
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/usr/local/lib/python3.12/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 149, in prepare_metadata_for_build_wheel
+          return hook(metadata_directory, config_settings)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/usr/local/lib/python3.12/site-packages/setuptools/build_meta.py", line 366, in prepare_metadata_for_build_wheel
+          self.run_setup()
+        File "/usr/local/lib/python3.12/site-packages/setuptools/build_meta.py", line 480, in run_setup
+          super(_BuildMetaLegacyBackend, self).run_setup(setup_script=setup_script)
+        File "/usr/local/lib/python3.12/site-packages/setuptools/build_meta.py", line 311, in run_setup
+          exec(code, locals())
+        File "<string>", line 22, in <module>
+      ModuleNotFoundError: No module named 'wheel'
+      [end of output]
+  
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+error: metadata-generation-failed
+
+× Encountered error while generating package metadata.
+╰─> See above for output.
+
+note: This is an issue with the package mentioned above, not pip.
+hint: See above for details.
+
+[notice] A new release of pip is available: 23.3.2 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+Terminating task due to error: failed to run builder command "python -m pip install --no-build-isolation \"git+https://github.com/Dao-AILab/flash-attention.git@e2743ab5b3803bb672b16437ba98a3b1d4576c50#subdirectory=hopper\"": container exit status: 1

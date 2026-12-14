@@ -55,9 +55,9 @@ May proceed after IPR-01 clearance. T005-A is the authorized local preparation; 
 | T005-A | Huginn integration preparation | Audited `598d4c7…` — **not approved** |
 | T005-A-R1 | Executable jobs / Xet / guarded lifecycle | Audited `45d24e8…` — **partially accepted** |
 | T005-A-R2 | Lifecycle, resource, FA3, provenance correctness | Audited `d34c651…` — remediations required |
-| T005-A-R3 | Final SDK execution corrections | Implemented — **pending research-lead audit** ($0) |
-| T005-B | Authorized image/volume/download + H100 FA3 smoke | Not started — proposed cumulative **$15** (user approval) |
-| T005 | Huginn-500B integration (complete only after T005-B) | **Incomplete** |
+| T005-A-R3 | Final SDK execution corrections | **Approved** at `9c953f8…` |
+| T005-B | Authorized volume/download/image/smoke ($15) | **Stopped** — image-build failed; smoke not started |
+| T005 | Huginn-500B integration (complete only after T005-B) | **Incomplete — not independently approved** |
 | T006 | Architecture mapping (empirical 8/12/8 map; cross-iteration routers; site verification) | Not started |
 | T007 | Instrumentation (hooks; injection records; clamp/replay; `tokens_per_expert`) | Not started |
 | T008 | Instrumentation validation (hooked=unhooked; flip floor; identity; engineering positive control; throughput) | Not started |

@@ -1,0 +1,25 @@
+{
+  "billing_summary_after": {
+    "billed_cost_usd": 3.2,
+    "metered_cost_usd": 71.86,
+    "note": "Platform summary shows ~$0.04 ephemeral increase since preflight; delayed charges possible"
+  },
+  "campaign_cap_usd": 15.0,
+  "error": "Image build for im-QYIiyqQFaVf2Mh02W29O0v failed",
+  "error_type": "modal.exception.ImageBuildError",
+  "estimated_cost_usd": 1.4533104,
+  "git_commit_sha": "9348e932504f785fa5382801eccd13cf0e90f46d",
+  "gpu_smoke_not_started": true,
+  "ledger_consumed_usd_campaign": 4.4369102,
+  "logs_command": "modal image logs im-QYIiyqQFaVf2Mh02W29O0v",
+  "logs_path": "results/t005b/03_image_build_logs.txt",
+  "measured_cost_usd": "pending_platform_billing",
+  "modal_image_id_attempted": "im-QYIiyqQFaVf2Mh02W29O0v",
+  "operation": "image_build",
+  "reason_stopped": "image_build failed; no automatic retries; smoke requires reusable GPU image",
+  "recorded_at": "2026-12-14T00:41:55.843668+00:00",
+  "remaining_authorized_usd": 10.5630898,
+  "run_id": "T005-B-image-build",
+  "status": "failed",
+  "which": "gpu"
+}

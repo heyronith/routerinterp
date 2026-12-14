@@ -1,0 +1,25 @@
+{
+  "billing_delta_observed": "none_visible_in_modal_billing_summary_yet",
+  "estimated_cost_usd": 1.8033325999999998,
+  "git_commit_sha_at_creation": "5f7113391712e09f8aea15961b4fefacb73c9a9e",
+  "measured_cost_usd": "pending_platform_billing",
+  "note": "Volumes were created on the first authorized attempt; local provenance binding failed because untracked evidence paths dirtied the tree after consume. Volumes verified by hydrate+info. Authorization remains consumed. Entrypoints corrected to require Git provenance before consume.",
+  "operation": "volume_create",
+  "recorded_at": "2026-12-14T00:32:06.798168+00:00",
+  "run_id": "T005-B-volume-create",
+  "status": "succeeded",
+  "volumes": [
+    {
+      "created_at": "2026-12-13 18:31:14.448169-06:00",
+      "hydrated": true,
+      "name": "routerinterp-models",
+      "object_id": "vo-wVf4N4iU1RZ1cS69jczVF9"
+    },
+    {
+      "created_at": "2026-12-13 18:31:14.609207-06:00",
+      "hydrated": true,
+      "name": "routerinterp-artifacts",
+      "object_id": "vo-WHnt6WfTyopmN8UjrB1ogw"
+    }
+  ]
+}

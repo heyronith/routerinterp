@@ -241,6 +241,8 @@ def build_gpu_image(modal_module: Any) -> Any:
             *req_lines,
             extra_options=f"-c {CONSTRAINTS_REMOTE}",
         )
+        # FA3 hopper metadata/build requires wheel under --no-build-isolation.
+        .pip_install("wheel", "setuptools", "packaging", "ninja")
         .run_commands(
             "python -m pip install --no-build-isolation "
             f'"{fa3_url}"',

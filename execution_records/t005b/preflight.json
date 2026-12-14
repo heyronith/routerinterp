@@ -1,0 +1,36 @@
+{
+  "task": "T005-B",
+  "prerequisite_commit": "9c953f8530bc91535690518530996849903c4ee5",
+  "t005a_status": "approved_with_remediations",
+  "user_authorization_usd": 15.0,
+  "campaign_run_id": "T005-B-total",
+  "hf_secret_name": "hf-token",
+  "hf_secret_verified_has_HF_TOKEN": true,
+  "hf_token_never_logged": true,
+  "modal_profile": "heyronith",
+  "modal_sdk": "1.7.0",
+  "billing_summary_before": {
+    "metered_cost_usd": 71.82,
+    "volumes_usd": 71.82,
+    "credits_usd": -30.0,
+    "free_storage_usd": -38.65,
+    "billed_cost_usd": 3.17,
+    "note": "Pre-existing workspace usage; not charged to T005-B yet"
+  },
+  "operation_budget_allocations_usd": {
+    "T005-B-volume-create": 2.0,
+    "T005-B-checkpoint-download": 2.5,
+    "T005-B-image-build": 6.0,
+    "T005-B-gpu-smoke": 4.0,
+    "sum_of_operation_caps": 14.5,
+    "T005-B-total": 15.0
+  },
+  "operation_estimates_usd": {
+    "volume_create": 1.803333,
+    "checkpoint_download": 1.180267,
+    "image_build": 1.45331,
+    "gpu_smoke": 3.487701,
+    "sum": 7.924611,
+    "image_build_note": "estimate-only; compile wall-clock unbounded"
+  }
+}

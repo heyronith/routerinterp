@@ -4,6 +4,13 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T005-B — Authorized remote integration attempt (2026-12-14)
+
+- Authorized $15 campaign; created volumes; downloaded and verified Huginn-500B checkpoint (manifest `9737e916…`, 12 files).
+- GPU image build failed (`im-QYIiyqQFaVf2Mh02W29O0v`): FA3 metadata missing `wheel` under `--no-build-isolation`.
+- H100 smoke not started. No automatic retry. App ledger ~$4.44 of $15; platform billed delta ~$0.03 (pending charges possible).
+- T005 not independently approved. Evidence: `execution_records/t005b/`.
+
 ### T005-A-R3 — Final SDK execution corrections (2026-12-13)
 
 - Module-level Modal job registration; real-SDK local CPU/GPU construction tests.

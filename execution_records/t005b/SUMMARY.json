@@ -1,0 +1,42 @@
+{
+  "campaign_cap_usd": 15.0,
+  "campaign_consumed_usd": 4.4369102,
+  "checkpoint": {
+    "checkpoint_id": "checkpoint_0119210",
+    "files_verified": 12,
+    "hub_id": "IFM/LoopedLM-P1-moe-huginn-500b",
+    "hub_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+    "manifest_sha256": "9737e9164c83537845fc809a1f5217655f7587e3e0c29b632c77ff02dc33b421",
+    "volume": "routerinterp-models"
+  },
+  "execution_commits": {
+    "authorization": "5f7113391712e09f8aea15961b4fefacb73c9a9e",
+    "provenance_fix_and_ops": "9348e932504f785fa5382801eccd13cf0e90f46d"
+  },
+  "image_build_failure": {
+    "image_id": "im-QYIiyqQFaVf2Mh02W29O0v",
+    "no_automatic_retry": true,
+    "proposed_fix": "pip install wheel setuptools packaging ninja before FA3 (applied in tree; not re-executed)",
+    "root_cause": "ModuleNotFoundError: No module named 'wheel' during FA3 hopper metadata prep under --no-build-isolation"
+  },
+  "ledger_consumed": {
+    "T005-B-checkpoint-download": 1.1802672,
+    "T005-B-image-build": 1.4533104,
+    "T005-B-volume-create": 1.8033325999999998
+  },
+  "operations": {
+    "checkpoint_download": "succeeded",
+    "gpu_smoke": "not_started",
+    "image_build": "failed",
+    "volume_create": "succeeded"
+  },
+  "platform_billing": {
+    "after_image_attempt_billed_usd": 3.2,
+    "before_billed_usd": 3.17,
+    "delta_billed_usd_observed": 0.03,
+    "note": "Modal billing summary may lag; image-build charges may still be pending"
+  },
+  "remaining_authorized_usd": 10.5630898,
+  "status": "stopped_after_image_build_failure",
+  "task": "T005-B"
+}
