@@ -1,0 +1,30 @@
+{
+  "campaign_cap_usd": 15.0,
+  "campaign_consumed_usd": 7.343531,
+  "execution_commit": "a1562c675a1775a1756e7b7e26685977eff000cc",
+  "image_r2": {
+    "image_id": "im-203aZ5Qo0pvblOYzUlgbgI",
+    "root_cause": "Modal Image.run_commands rejected the multiline compiler-preflight script: could not parse Dockerfile at '/usr/bin/gcc-13 --version' (newlines not wrapped in a single bash -lc invocation). Authorization consumed; no further retry."
+  },
+  "ledger_consumed": {
+    "T005-B-checkpoint-download": 1.1802672,
+    "T005-B-image-build": 1.4533104,
+    "T005-B-image-build-R1": 1.4533104,
+    "T005-B-image-build-R2": 1.4533104,
+    "T005-B-volume-create": 1.8033325999999998
+  },
+  "operations": {
+    "checkpoint_download": "succeeded_prior_preserved",
+    "gpu_smoke": "not_started",
+    "image_build": "failed_prior",
+    "image_build_R1": "failed_prior",
+    "image_build_R2": "failed",
+    "volume_create": "succeeded_prior"
+  },
+  "platform_billing_after": {
+    "raw": "Metered Cost:                71.87  \n    Volumes:                   71.82  \n    Ephemeral Apps:             0.04  \n    Network Egress:             0.01  \n  Network Egress Allowance:    -0.01  \n  Credits:                    -30.00  \n  Free Storage:               -38.65  \n  Billed Cost:                 $3.21"
+  },
+  "remaining_authorized_usd": 7.656469,
+  "status": "stopped_after_image_build_r2_failure",
+  "task": "T005-B-R2"
+}

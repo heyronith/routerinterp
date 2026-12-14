@@ -260,11 +260,15 @@ def build_download_image(modal_module: Any) -> Any:
 
 
 def _gpu_compiler_preflight_command() -> str:
-    """Shell + Python checks that must pass before FA3/xLLM compilation."""
-    # Single quoted heredoc keeps the script intact inside Modal run_commands.
-    return r"""
+    """Shell + Python checks that must pass before FA3/xLLM compilation.
+
+    Modal ``run_commands`` must receive a single shell string (one Dockerfile RUN).
+    Multiline scripts are wrapped in ``bash -lc`` so newlines are not parsed as
+    Dockerfile instructions (T005-B-R2 failure mode).
+    """
+    inner = r"""
 set -euo pipefail
-echo '=== T005-B-R2 compiler preflight (fail early) ==='
+echo '=== T005-B compiler preflight (fail early) ==='
 test -x /usr/bin/gcc-13
 test -x /usr/bin/g++-13
 test -x /usr/local/cuda/bin/nvcc
@@ -318,7 +322,6 @@ if torch.version.cuda is None:
 cxx = cpp_extension.get_cxx_compiler()
 print(f"torch_cpp_extension_cxx={cxx!r}")
 if "g++" not in os.path.basename(cxx) and "g++" not in cxx:
-    # get_cxx_compiler should honor $CXX; reject clang defaults.
     raise SystemExit(f"PyTorch cxx compiler is not g++: {cxx!r}")
 
 for mod in ("wheel", "setuptools", "packaging", "ninja"):
@@ -328,6 +331,9 @@ for mod in ("wheel", "setuptools", "packaging", "ninja"):
 print("compiler_preflight_ok")
 PY
 """.strip()
+    # Escape for embedding inside bash -lc '...'
+    escaped = inner.replace("'", "'\"'\"'")
+    return f"bash -lc '{escaped}'"
 
 
 def build_gpu_image(modal_module: Any) -> Any:

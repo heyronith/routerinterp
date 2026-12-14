@@ -1,0 +1,12 @@
+Building image im-203aZ5Qo0pvblOYzUlgbgI
+Terminating task due to error: could not parse Dockerfile:   --> 14:1
+   |
+14 | /usr/bin/gcc-13 --version
+   | ^---
+   |
+   = expected EOI, comment, from, arg, label, run, entrypoint, cmd, copy, env, add, or misc_instruction:   --> 14:1
+   |
+14 | /usr/bin/gcc-13 --version
+   | ^---
+   |
+   = expected EOI, comment, from, arg, label, run, entrypoint, cmd, copy, env, add, or misc_instruction

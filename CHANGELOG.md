@@ -4,6 +4,12 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T005-B-R2 — CUDA compiler correction attempt (2026-12-14)
+
+- Authorized `T005-B-image-build-R2`; added gcc-13/g++-13, compile env, and fail-early preflight to recipe hash.
+- Rebuild failed (`im-203aZ5Qo0pvblOYzUlgbgI`): multiline Modal `run_commands` Dockerfile parse error.
+- Smoke not started; no further retry. App ledger ~$7.34 of $15. Preflight now wrapped in `bash -lc` (not re-run).
+
 ### T005-B-R1 — Controlled GPU environment rebuild (2026-12-14)
 
 - Authorized one-shot `T005-B-image-build-R1` under existing $15 campaign; preserved volumes/checkpoint/ledger.

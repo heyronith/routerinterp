@@ -1,0 +1,23 @@
+{
+  "campaign_cap_usd": 15.0,
+  "checkpoint_preserved": true,
+  "error_type": "ImageBuildError",
+  "estimated_cost_usd": 1.4533104,
+  "git_commit_sha": "a1562c675a1775a1756e7b7e26685977eff000cc",
+  "gpu_smoke_not_started": true,
+  "ledger_consumed_usd_campaign": 7.343531,
+  "logs_command": "modal image logs im-203aZ5Qo0pvblOYzUlgbgI",
+  "logs_path": "results/t005b/05_image_build_r2_logs.txt",
+  "measured_cost_usd": "pending_platform_billing",
+  "modal_image_id_attempted": "im-203aZ5Qo0pvblOYzUlgbgI",
+  "no_further_retry_authorized": true,
+  "operation": "image_build",
+  "proposed_fix_not_executed": "Wrap compiler preflight as one `bash -lc '...'` (or semicolon-joined) run_commands string so Modal emits a single RUN layer.",
+  "recorded_at": "2026-12-14T00:55:53.905807+00:00",
+  "remaining_authorized_usd": 7.656469,
+  "root_cause": "Modal Image.run_commands rejected the multiline compiler-preflight script: could not parse Dockerfile at '/usr/bin/gcc-13 --version' (newlines not wrapped in a single bash -lc invocation). Authorization consumed; no further retry.",
+  "run_id": "T005-B-image-build-R2",
+  "status": "failed",
+  "volumes_preserved": true,
+  "which": "gpu"
+}
