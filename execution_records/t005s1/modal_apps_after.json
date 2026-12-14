@@ -1,0 +1,26 @@
+[
+  {
+    "app_id": "ap-G8Jx8AkZuvr0v12xgXNbjk",
+    "description": "routerinterp-pytorch-l40s-smoke",
+    "state": "stopped",
+    "tasks": "0",
+    "created_at": "2026-12-14 10:58:07-06:00",
+    "stopped_at": "2026-12-14 10:59:03-06:00"
+  },
+  {
+    "app_id": "ap-ZU2XOgvWOtqeryd4fADGGE",
+    "description": "routerinterp-pytorch-download",
+    "state": "stopped",
+    "tasks": "0",
+    "created_at": "2026-12-14 10:55:42-06:00",
+    "stopped_at": "2026-12-14 10:58:00-06:00"
+  },
+  {
+    "app_id": "ap-PM4MN6jmaU3fxpIdL1zBqs",
+    "description": "routerinterp-pytorch-image",
+    "state": "stopped",
+    "tasks": "0",
+    "created_at": "2026-12-14 10:53:05-06:00",
+    "stopped_at": "2026-12-14 10:55:44-06:00"
+  }
+]

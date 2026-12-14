@@ -1,0 +1,32 @@
+{
+  "task": "T005-S1",
+  "recorded_at_utc": "2026-12-14T16:59:27.902803+00:00",
+  "workspace_id": "ronithworks",
+  "campaign_cap_usd": 5.0,
+  "application_ledger": {
+    "before_consumed_usd": 13.047391399999999,
+    "after_consumed_usd": 17.106719599999998,
+    "historical_t005b_consumed_usd": 13.047391399999999,
+    "t005s0_operation_consumed_usd": 4.0593281999999995,
+    "t005s0_operations": {
+      "T005-S0-checkpoint-download": 1.1802672,
+      "T005-S0-image-create": 0.1308528,
+      "T005-S0-l40s-smoke": 0.9448756,
+      "T005-S0-volume-create": 1.8033325999999998
+    },
+    "within_campaign_cap": true
+  },
+  "platform_billing_summary_after_text": "                                      \n  Metered Cost:                19.69  \n    Volumes:                   19.64  \n    Ephemeral Apps:             0.03  \n    Network Egress:             0.02  \n  Free Storage:               -19.64  \n  Credits:                     -0.03  \n  Network Egress Allowance:    -0.02  \n  Billed Cost:                 $0.00  \n                                      \n",
+  "platform_billing_summary_before_text": "                          \n  Metered Cost:    19.64  \n    Volumes:       19.64  \n  Free Storage:   -19.64  \n  Billed Cost:     $0.00  \n                          \n",
+  "notes": [
+    "Application ledger estimates are not Modal billing caps.",
+    "Historical T005-B ledger rows preserved.",
+    "Platform billed cost after campaign reported $0.00 with credits covering ephemeral/egress."
+  ],
+  "app_ids": {
+    "image_create": "ap-PM4MN6jmaU3fxpIdL1zBqs",
+    "checkpoint_download": "ap-ZU2XOgvWOtqeryd4fADGGE",
+    "l40s_smoke": "ap-G8Jx8AkZuvr0v12xgXNbjk"
+  },
+  "image_id": "im-9L567yuhHDNcr53kiOtBEC"
+}

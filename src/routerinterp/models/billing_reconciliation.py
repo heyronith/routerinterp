@@ -137,14 +137,14 @@ def billing_reconciliation() -> dict[str, Any]:
             "ronithworks": {
                 "workspace_id": "ronithworks",
                 "account_role": "primary",
-                "campaign": "T005-S0",
-                "ledger_consumed_usd": 0.0,
+                "campaign": "T005-S0 / T005-S1",
+                "ledger_consumed_usd": 4.0593282,
                 "campaign_ceiling_usd": 5.0,
-                "execution_records_root": "execution_records/migration",
-                "authorizations_status": "proposed",
+                "execution_records_root": "execution_records/t005s1",
+                "authorizations_status": "active",
                 "note": (
-                    "Primary workspace for PyTorch/L40S path; S0 auths not "
-                    "activated in prepare/guard-wiring tasks"
+                    "Primary workspace for PyTorch/L40S path; T005-S1 executed "
+                    "under user-approved $5 campaign (application ledger)"
                 ),
             },
         },

@@ -110,6 +110,8 @@ def _disabled_fa3_authorizations() -> list[dict[str, Any]]:
 
 def cmd_plan() -> dict[str, Any]:
     cost = t005s0_cost_plan()
+    s0_rows = [r for r in load_approvals() if r.task_id == TASK_ID]
+    activated = bool(s0_rows) and all(is_activatable(r) for r in s0_rows)
     return {
         "task_id": TASK_ID,
         "workspace_id": WORKSPACE_ID,
@@ -118,10 +120,8 @@ def cmd_plan() -> dict[str, Any]:
         "cost_plan": cost,
         "proposed_authorizations": _proposed_authorizations(),
         "disabled_fa3_authorizations": _disabled_fa3_authorizations(),
-        "authorizations_activated": False,
-        "any_s0_activatable": any(
-            is_activatable(r) for r in load_approvals() if r.task_id == TASK_ID
-        ),
+        "authorizations_activated": activated,
+        "any_s0_activatable": any(is_activatable(r) for r in s0_rows),
         "invocations": {
             "construct-local": (
                 "python -m routerinterp.execution.t005s0_ops construct-local"
@@ -156,9 +156,11 @@ def cmd_plan() -> dict[str, Any]:
         "would_contact_modal": False,
         "stop_for_independent_audit": True,
         "notes": [
-            "T005-S0/R2 prepares pipeline + proposed authorizations only.",
-            "Do not flip status=active until independent audit clears launch.",
-            "No remote execution, weight downloads, volume creation, or T006.",
+            "T005-S1 executed the sequential pretrained campaign under the "
+            "user-approved $5 ronithworks authorization.",
+            "No automatic retries; no custom CUDA / FA3 compilation.",
+            "Do not begin pretrained fidelity experiments or T006 without a "
+            "new authorized task.",
             "Launch order is independently monitored: image → volume → "
             "checkpoint → L40S smoke.",
         ],
@@ -166,7 +168,9 @@ def cmd_plan() -> dict[str, Any]:
 
 
 def sequential_launch_plan() -> dict[str, Any]:
-    """Independently monitored sequential launch commands (not activated)."""
+    """Independently monitored sequential launch commands."""
+    s0_rows = [r for r in load_approvals() if r.task_id == TASK_ID]
+    activated = bool(s0_rows) and all(is_activatable(r) for r in s0_rows)
     return {
         "independently_monitored": True,
         "apps": {
@@ -187,7 +191,7 @@ def sequential_launch_plan() -> dict[str, Any]:
             "python -m routerinterp.execution.t005s0_ops checkpoint-download",
             "python -m routerinterp.execution.t005s0_ops l40s-smoke",
         ],
-            "monitoring": {
+        "monitoring": {
             "per_operation_watchdog": True,
             "exact_app_id_cancellation": True,
             "intermediate_records": (
@@ -197,8 +201,8 @@ def sequential_launch_plan() -> dict[str, Any]:
                 "ROUTERINTERP_S0_FINAL_RECORDS_DIR (outside working tree)"
             ),
         },
-        "activated": False,
-        "authorizations_status": "proposed",
+        "activated": activated,
+        "authorizations_status": "active" if activated else "proposed",
     }
 
 
@@ -246,10 +250,12 @@ def cmd_readiness() -> dict[str, Any]:
             "readiness dependency resolution must not use mocked metadata"
         )
     record_dirs = campaign_record_dirs()
+    s0_rows = [r for r in load_approvals() if r.task_id == TASK_ID]
+    activated = bool(s0_rows) and all(is_activatable(r) for r in s0_rows)
     return {
         "ok": bool(deps_resolved.get("ok")) and credential_ok,
         "workspace_id": WORKSPACE_ID,
-        "authorizations_activated": False,
+        "authorizations_activated": activated,
         "credential_overrides": credential_profile_overrides(),
         "credential_overrides_ok": credential_ok,
         "credential_overrides_error": credential_error,

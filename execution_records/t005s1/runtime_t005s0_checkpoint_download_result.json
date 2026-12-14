@@ -1,0 +1,86 @@
+{
+  "aggregate_watchdog_seconds": 2710.0,
+  "app_id": "ap-ZU2XOgvWOtqeryd4fADGGE",
+  "estimated_cost_usd": 1.1802672,
+  "git_commit_sha": "13a1f88af247d44048f3921aa40da7cdbe7c0832",
+  "operation": "checkpoint_download",
+  "result": {
+    "artifact_dir": "/models/moe_huginn/500b",
+    "download": {
+      "allow_patterns": [
+        "artifact_manifest.json",
+        "LICENSE",
+        "NOTICE",
+        "README.md",
+        "config.json",
+        "model-00001-of-00004.safetensors",
+        "model-00002-of-00004.safetensors",
+        "model-00003-of-00004.safetensors",
+        "model-00004-of-00004.safetensors",
+        "model.safetensors.index.json",
+        "tokenizer/special_tokens_map.json",
+        "tokenizer/tokenizer.json",
+        "tokenizer/tokenizer_config.json"
+      ],
+      "artifact_dir": "/models/moe_huginn/500b",
+      "checkpoint_id": "checkpoint_0119210",
+      "files_verified": 12,
+      "hub_id": "IFM/LoopedLM-P1-moe-huginn-500b",
+      "hub_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+      "huggingface_hub_pin": "2.7.0",
+      "manifest_sha256": "9737e9164c83537845fc809a1f5217655f7587e3e0c29b632c77ff02dc33b421",
+      "redownloaded": true,
+      "status": "downloaded_verified",
+      "token_present": true,
+      "xet_env": {
+        "HF_XET_HIGH_PERFORMANCE": "1"
+      }
+    },
+    "manifest_sha256": "9737e9164c83537845fc809a1f5217655f7587e3e0c29b632c77ff02dc33b421",
+    "manifest_verified": true,
+    "status": "verified",
+    "volume_committed": true,
+    "workspace_id": "ronithworks"
+  },
+  "run_id": "T005-S0-checkpoint-download",
+  "status": "ok",
+  "watchdog_stages": [
+    {
+      "detail": null,
+      "elapsed_seconds": 9.275000775232911e-05,
+      "remaining_seconds": 2709.9999064999865,
+      "stage": "watchdog_armed_pre_remote"
+    },
+    {
+      "detail": "1.1802672",
+      "elapsed_seconds": 0.2162552920053713,
+      "remaining_seconds": 2709.783743332955,
+      "stage": "authorization_consumed"
+    },
+    {
+      "detail": null,
+      "elapsed_seconds": 0.39012379199266434,
+      "remaining_seconds": 2709.609875791997,
+      "stage": "volumes_hydrated"
+    },
+    {
+      "detail": null,
+      "elapsed_seconds": 0.39012625004397705,
+      "remaining_seconds": 2709.609873624984,
+      "stage": "pre_app_run"
+    },
+    {
+      "detail": "ap-ZU2XOgvWOtqeryd4fADGGE",
+      "elapsed_seconds": 1.9513475830317475,
+      "remaining_seconds": 2708.0486507079913,
+      "stage": "app_started"
+    },
+    {
+      "detail": null,
+      "elapsed_seconds": 129.84570595802506,
+      "remaining_seconds": 2580.15428662498,
+      "stage": "remote_complete"
+    }
+  ],
+  "workspace_id": "ronithworks"
+}

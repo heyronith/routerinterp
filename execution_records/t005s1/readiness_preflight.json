@@ -1,0 +1,340 @@
+{
+  "authorizations_activated": false,
+  "checkpoint_success_record": null,
+  "checkpoint_success_record_name": "t005s0_checkpoint_download_success.json",
+  "cost_plan": {
+    "activated": false,
+    "campaign_cap_usd": 5.0,
+    "checkpoint_plan": {
+      "artifact_subdir": "moe_huginn/500b",
+      "checkpoint_id": "checkpoint_0119210",
+      "create_volume_requires_authorization": true,
+      "download_on_cpu_first": true,
+      "hf_secret_name": "huggingface",
+      "hf_token_env": "HF_TOKEN",
+      "hub_id": "IFM/LoopedLM-P1-moe-huginn-500b",
+      "hub_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+      "manifest_sha256": "9737e9164c83537845fc809a1f5217655f7587e3e0c29b632c77ff02dc33b421",
+      "note": "Reuse Modal Secret via HF_TOKEN; never log the token. Download with huggingface_hub snapshot_download (Xet / HF_XET_HIGH_PERFORMANCE) into the volume. Restrict to manifest-listed files. Verify all sizes/hashes before GPU load. No silent revision/checkpoint fallback.",
+      "prefer_hf_hub_snapshot": true,
+      "volume_artifact_path": "/models/moe_huginn/500b",
+      "volume_name": "routerinterp-models"
+    },
+    "combined_maximum_estimated_usd": 4.0593281999999995,
+    "custom_cuda": false,
+    "estimation_basis": "Full authorized max_runtime_seconds + conservative startup (max of overhead, startup_timeout, floor) + scaledown_window; includes CPU, memory, GPU, storage GiB-months, network egress, and standard PyTorch image creation (no FA3 compile). Aggregate watchdog wall-clock equals billable_seconds (no unpaid buffer).",
+    "fa3": false,
+    "launched": false,
+    "operations": {
+      "checkpoint_download": {
+        "aggregate_watchdog_seconds": 2710.0,
+        "billable_seconds": 2710.0,
+        "breakdown_usd": {
+          "cpu": 0.284008,
+          "gpu": 0.0,
+          "memory": 0.0962592,
+          "network": 0.8,
+          "storage": 0.0
+        },
+        "notes": "Application-side estimate only; not a Modal billing cap. Includes requested runtime, conservative startup overhead, scaledown window, max_containers, and retries. Plan credits are not authorization.",
+        "pricing_retrieved_date": "2026-12-13",
+        "pricing_source_url": "https://modal.com/pricing",
+        "resource": {
+          "cpu_cores": 8.0,
+          "gpu": null,
+          "max_containers": 1,
+          "max_runtime_seconds": 2400.0,
+          "memory_gib": 16.0,
+          "min_containers": 0,
+          "network_egress_gib": 20.0,
+          "retries": 0,
+          "scaledown_window_seconds": 10.0,
+          "startup_overhead_seconds": 120.0,
+          "startup_timeout_seconds": 300.0,
+          "storage_gib_months": 0.0
+        },
+        "total_usd": 1.1802672,
+        "watchdog_matches_billable": true
+      },
+      "image_create": {
+        "aggregate_watchdog_seconds": 790.0,
+        "billable_seconds": 790.0,
+        "breakdown_usd": {
+          "cpu": 0.082792,
+          "gpu": 0.0,
+          "memory": 0.0280608,
+          "network": 0.02,
+          "storage": 0.0
+        },
+        "notes": "Application-side estimate only; not a Modal billing cap. Includes requested runtime, conservative startup overhead, scaledown window, max_containers, and retries. Plan credits are not authorization.",
+        "pricing_retrieved_date": "2026-12-13",
+        "pricing_source_url": "https://modal.com/pricing",
+        "resource": {
+          "cpu_cores": 8.0,
+          "gpu": null,
+          "max_containers": 1,
+          "max_runtime_seconds": 600.0,
+          "memory_gib": 16.0,
+          "min_containers": 0,
+          "network_egress_gib": 0.5,
+          "retries": 0,
+          "scaledown_window_seconds": 10.0,
+          "startup_overhead_seconds": 180.0,
+          "startup_timeout_seconds": 180.0,
+          "storage_gib_months": 0.0
+        },
+        "total_usd": 0.1308528,
+        "watchdog_matches_billable": true
+      },
+      "l40s_smoke": {
+        "aggregate_watchdog_seconds": 1210.0,
+        "billable_seconds": 1210.0,
+        "breakdown_usd": {
+          "cpu": 0.126808,
+          "gpu": 0.66913,
+          "memory": 0.12893759999999999,
+          "network": 0.02,
+          "storage": 0.0
+        },
+        "notes": "Application-side estimate only; not a Modal billing cap. Includes requested runtime, conservative startup overhead, scaledown window, max_containers, and retries. Plan credits are not authorization.",
+        "pricing_retrieved_date": "2026-12-13",
+        "pricing_source_url": "https://modal.com/pricing",
+        "resource": {
+          "cpu_cores": 8.0,
+          "gpu": "L40S",
+          "max_containers": 1,
+          "max_runtime_seconds": 900.0,
+          "memory_gib": 48.0,
+          "min_containers": 0,
+          "network_egress_gib": 0.5,
+          "retries": 0,
+          "scaledown_window_seconds": 10.0,
+          "startup_overhead_seconds": 300.0,
+          "startup_timeout_seconds": 300.0,
+          "storage_gib_months": 0.0
+        },
+        "total_usd": 0.9448756,
+        "watchdog_matches_billable": true
+      },
+      "volume_create": {
+        "aggregate_watchdog_seconds": 190.0,
+        "billable_seconds": 190.0,
+        "breakdown_usd": {
+          "cpu": 0.002489,
+          "gpu": 0.0,
+          "memory": 0.0008436,
+          "network": 0.0,
+          "storage": 1.7999999999999998
+        },
+        "notes": "Application-side estimate only; not a Modal billing cap. Includes requested runtime, conservative startup overhead, scaledown window, max_containers, and retries. Plan credits are not authorization.",
+        "pricing_retrieved_date": "2026-12-13",
+        "pricing_source_url": "https://modal.com/pricing",
+        "resource": {
+          "cpu_cores": 1.0,
+          "gpu": null,
+          "max_containers": 1,
+          "max_runtime_seconds": 120.0,
+          "memory_gib": 2.0,
+          "min_containers": 0,
+          "network_egress_gib": 0.0,
+          "retries": 0,
+          "scaledown_window_seconds": 10.0,
+          "startup_overhead_seconds": 60.0,
+          "startup_timeout_seconds": 60.0,
+          "storage_gib_months": 20.0
+        },
+        "total_usd": 1.8033325999999998,
+        "watchdog_matches_billable": true
+      }
+    },
+    "smoke_enforceable_limits": {
+      "gpu": "L40S",
+      "max_containers": 1,
+      "retries": 0,
+      "startup_timeout_seconds": 300,
+      "timeout_seconds": 900
+    },
+    "watchdog_reconciled_with_estimates": true,
+    "within_campaign_cap": true,
+    "workspace_id": "ronithworks"
+  },
+  "credential_overrides": {
+    "MODAL_PROFILE": null,
+    "MODAL_TOKEN_ID_present": false,
+    "MODAL_TOKEN_SECRET_present": false
+  },
+  "credential_overrides_error": null,
+  "credential_overrides_ok": true,
+  "dependency_resolution": {
+    "mocked": false,
+    "note": "Genuine resolution of the complete S0 image package set for CPython 3.11, including exact torch==2.6.0+cu124 from the official cu124 index; does not build Modal images or spend GPU.",
+    "ok": true,
+    "pinned": {
+      "cuda_index": "https://download.pytorch.org/whl/cu124",
+      "huggingface_hub": "2.7.0",
+      "numpy": "2.4.5",
+      "python": "3.11",
+      "safetensors": "0.8.0",
+      "tokenizers": "0.23.3",
+      "torch": "2.6.0+cu124",
+      "torch_base": "2.6.0"
+    },
+    "pip_dry_run": {
+      "command": [
+        "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/.venv/bin/python",
+        "-m",
+        "pip",
+        "install",
+        "--dry-run",
+        "--report",
+        "/var/folders/8g/l5nm356n3kz0qlghrlwq_9yh0000gn/T/routerinterp_s0_pip_4f3xvo8t/pip_report.json",
+        "--python-version",
+        "3.11",
+        "--implementation",
+        "cp",
+        "--abi",
+        "cp311",
+        "--platform",
+        "linux_x86_64",
+        "--platform",
+        "manylinux_2_28_x86_64",
+        "--platform",
+        "manylinux2014_x86_64",
+        "--platform",
+        "manylinux_2_17_x86_64",
+        "--only-binary=:all:",
+        "--ignore-installed",
+        "torch==2.6.0+cu124",
+        "huggingface_hub==2.7.0",
+        "hf_xet",
+        "safetensors==0.8.0",
+        "tokenizers==0.23.3",
+        "numpy==2.4.5",
+        "--index-url",
+        "https://download.pytorch.org/whl/cu124",
+        "--extra-index-url",
+        "https://pypi.org/simple"
+      ],
+      "method": "pip_dry_run_complete_image",
+      "missing_required_names": [],
+      "mocked": false,
+      "numpy_exact": "2.4.5",
+      "ok": true,
+      "python_version": "3.11",
+      "report_present": true,
+      "requirements": [
+        "torch==2.6.0+cu124",
+        "huggingface_hub==2.7.0",
+        "hf_xet",
+        "safetensors==0.8.0",
+        "tokenizers==0.23.3",
+        "numpy==2.4.5"
+      ],
+      "resolved_names": [
+        "anyio",
+        "click",
+        "filelock",
+        "fsspec",
+        "h11",
+        "hf_xet",
+        "httpcore2",
+        "httpx2",
+        "huggingface_hub",
+        "idna",
+        "jinja2",
+        "markupsafe",
+        "mpmath",
+        "networkx",
+        "numpy",
+        "packaging",
+        "pyyaml",
+        "safetensors",
+        "setuptools",
+        "sympy",
+        "tokenizers",
+        "torch",
+        "tqdm",
+        "truststore",
+        "typing_extensions"
+      ],
+      "resolved_versions": {
+        "numpy": "2.4.5",
+        "torch": "2.6.0+cu124"
+      },
+      "returncode": 0,
+      "stderr_tail": "",
+      "stdout_tail": " kB)\nWould install Jinja2-3.1.6 MarkupSafe-3.0.4 PyYAML-6.0.4 anyio-4.16.0 click-8.5.1 filelock-4.6.0 fsspec-2026.9.0 h11-0.16.0 hf-xet-1.8.2 httpcore2-2.18.1 httpx2-2.18.1 huggingface_hub-2.7.0 idna-3.22 mpmath-1.3.0 networkx-3.6.1 numpy-2.4.5 packaging-26.4 safetensors-0.8.0 setuptools-84.2.1 sympy-1.13.1 tokenizers-0.23.3 torch-2.6.0+cu124 tqdm-4.70.1 truststore-0.10.5 typing_extensions-4.16.0\n",
+      "torch_exact": "2.6.0+cu124"
+    },
+    "python_target": "3.11",
+    "pytorch_index": {
+      "abi": "cp311",
+      "cuda_enabled_wheel_present": true,
+      "index_url": "https://download.pytorch.org/whl/cu124/torch/",
+      "matching_versions": [
+        "2.6.0+cu124"
+      ],
+      "method": "pytorch_simple_index",
+      "ok": true,
+      "python": "3.11",
+      "torch_exact": "2.6.0+cu124"
+    },
+    "requirements": [
+      "torch==2.6.0+cu124",
+      "huggingface_hub==2.7.0",
+      "hf_xet",
+      "safetensors==0.8.0",
+      "tokenizers==0.23.3",
+      "numpy==2.4.5"
+    ]
+  },
+  "dependency_resolution_mocked": false,
+  "final_records_dir": "/private/tmp/routerinterp_t005s1_final_20261214T165142Z",
+  "launched": false,
+  "ok": true,
+  "record_dirs": {
+    "final_records_dir": "/private/tmp/routerinterp_t005s1_final_20261214T165142Z",
+    "outside_working_tree": true,
+    "repo_root": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp",
+    "runtime_records_dir": "/private/tmp/routerinterp_t005s1_runtime_20261214T165142Z"
+  },
+  "runtime_records_dir": "/private/tmp/routerinterp_t005s1_runtime_20261214T165142Z",
+  "sequential_launch": {
+    "activated": false,
+    "apps": {
+      "checkpoint_download": "routerinterp-pytorch-download",
+      "image_create": "routerinterp-pytorch-image",
+      "l40s_smoke": "routerinterp-pytorch-l40s-smoke",
+      "volume_create": "(Volume.objects.create; no long-lived app)"
+    },
+    "authorizations_status": "proposed",
+    "commands": [
+      "python -m routerinterp.execution.t005s0_ops image-create",
+      "python -m routerinterp.execution.t005s0_ops volume-create",
+      "python -m routerinterp.execution.t005s0_ops checkpoint-download",
+      "python -m routerinterp.execution.t005s0_ops l40s-smoke"
+    ],
+    "independently_monitored": true,
+    "monitoring": {
+      "exact_app_id_cancellation": true,
+      "intermediate_records": "ROUTERINTERP_S0_RUNTIME_DIR (outside working tree)",
+      "per_operation_watchdog": true,
+      "promote_on_conclusion": "ROUTERINTERP_S0_FINAL_RECORDS_DIR (outside working tree)"
+    },
+    "order": [
+      "image_create",
+      "volume_create",
+      "checkpoint_download",
+      "l40s_smoke"
+    ]
+  },
+  "stop_for_independent_audit": true,
+  "watchdog_reconciled": true,
+  "watchdog_seconds": {
+    "checkpoint_download": 2710.0,
+    "image_create": 790.0,
+    "l40s_smoke": 1210.0,
+    "volume_create": 190.0
+  },
+  "workspace_id": "ronithworks"
+}

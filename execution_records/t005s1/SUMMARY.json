@@ -1,0 +1,157 @@
+{
+  "task": "T005-S1",
+  "status": "complete",
+  "recorded_at_utc": "2026-12-14T16:59:20.689896+00:00",
+  "audited_baseline": "78dd0595bdb0ff63adbf5bfefe244222e41c9cc9",
+  "auth_activation_commit": "13a1f88af247d44048f3921aa40da7cdbe7c0832",
+  "git_commit_sha_execution": "13a1f88af247d44048f3921aa40da7cdbe7c0832",
+  "workspace_id": "ronithworks",
+  "campaign_cap_usd": 5.0,
+  "no_retries": true,
+  "no_custom_cuda": true,
+  "hf_secret_name": "huggingface-secret",
+  "record_dirs": {
+    "runtime": "/tmp/routerinterp_t005s1_runtime_20261214T165142Z",
+    "final": "/tmp/routerinterp_t005s1_final_20261214T165142Z",
+    "outside_working_tree": true
+  },
+  "operations": {
+    "image_create": {
+      "status": "ok",
+      "app_id": "ap-PM4MN6jmaU3fxpIdL1zBqs",
+      "image_id": "im-9L567yuhHDNcr53kiOtBEC",
+      "estimated_cost_usd": 0.1308528,
+      "pinned": {
+        "cuda_index": "https://download.pytorch.org/whl/cu124",
+        "huggingface_hub": "2.7.0",
+        "modal": "1.7.0",
+        "numpy": "2.4.5",
+        "safetensors": "0.8.0",
+        "tokenizers": "0.23.3",
+        "torch": "2.6.0+cu124",
+        "torch_base": "2.6.0"
+      },
+      "probe_ok": true,
+      "torch": "2.6.0+cu124",
+      "numpy": "2.4.5",
+      "termination": {
+        "app_id": "ap-PM4MN6jmaU3fxpIdL1zBqs",
+        "state": "STOPPED",
+        "stopped_at": "2026-12-14 16:55:44.751108+00:00",
+        "stopped_by": null,
+        "description": "routerinterp-pytorch-image"
+      }
+    },
+    "volume_create": {
+      "status": "ok",
+      "volumes": [
+        {
+          "created_at": "2026-12-14 10:55:34.085310-06:00",
+          "hydrated": true,
+          "name": "routerinterp-models"
+        }
+      ],
+      "estimated_cost_usd": 1.8033325999999998
+    },
+    "checkpoint_download": {
+      "status": "ok",
+      "app_id": "ap-ZU2XOgvWOtqeryd4fADGGE",
+      "estimated_cost_usd": 1.1802672,
+      "manifest_sha256": "9737e9164c83537845fc809a1f5217655f7587e3e0c29b632c77ff02dc33b421",
+      "manifest_verified": true,
+      "termination": {
+        "app_id": "ap-ZU2XOgvWOtqeryd4fADGGE",
+        "state": "STOPPED",
+        "stopped_at": "2026-12-14 16:58:00.261154+00:00",
+        "stopped_by": null,
+        "description": "routerinterp-pytorch-download"
+      }
+    },
+    "l40s_smoke": {
+      "status": "ok",
+      "app_id": "ap-G8Jx8AkZuvr0v12xgXNbjk",
+      "estimated_cost_usd": 0.9448756,
+      "device_name": "NVIDIA L40S",
+      "dtype": "torch.bfloat16",
+      "smoke_passed": true,
+      "checks": {
+        "b1_repeatability": true,
+        "cached_continuation_equivalence": true,
+        "finite_logits": true,
+        "huginn_112": true,
+        "logical_layer_executions": true,
+        "peak_gpu_memory_recorded": true,
+        "placement": true,
+        "precision": true,
+        "routing_traces_present": true
+      },
+      "measurements": {
+        "actual_device_type": "cuda",
+        "actual_dtype": "torch.bfloat16",
+        "expected_logical_layers": 112,
+        "forward_seconds": 0.7572302450000024,
+        "logical_layer_executions": 112,
+        "logits_sha256": "46dd97bed9b3087de6b7ed8b78db29b33b63d5a4c89a594d71251cee7a79ff6d",
+        "parameter_count": 8783251968,
+        "peak_gpu_memory_bytes": 17676248576,
+        "precision": "torch.bfloat16",
+        "routing_sample": {
+          "indices_shape": [
+            1,
+            8,
+            2
+          ],
+          "key": [
+            "prelude",
+            0,
+            0
+          ],
+          "scores_sum_mean": 1.0
+        },
+        "routing_trace_count": 112,
+        "throughput_tokens_per_s": 10.56481836644015,
+        "tokens": 8
+      },
+      "termination": {
+        "app_id": "ap-G8Jx8AkZuvr0v12xgXNbjk",
+        "state": "STOPPED",
+        "stopped_at": "2026-12-14 16:59:03.268267+00:00",
+        "description": "routerinterp-pytorch-l40s-smoke"
+      }
+    }
+  },
+  "acceptance": {
+    "exact_pretrained_manifest_verified": true,
+    "nvidia_l40s_confirmed": true,
+    "bf16_confirmed": true,
+    "strict_parameter_loading": true,
+    "logical_layers_112": true,
+    "finite_logits": true,
+    "complete_iteration_specific_routing_traces": true,
+    "b1_repeatability": true,
+    "cached_continuation_equivalence": true,
+    "peak_gpu_memory_recorded": true,
+    "inference_throughput_recorded": true
+  },
+  "acceptance_all_passed": true,
+  "ledger_before_sha256": "01894257cdaeccacd2a1966106a568d65c976c63f6b0d8ff25f12d48c072c8a5",
+  "ledger_after_sha256": "cf38cd89e4d80c5f6f21a01d713ea75ea7307de47cdd7f660863d2696221e5e4",
+  "ledger_after": {
+    "consumed": {
+      "T005-B-checkpoint-download": 1.1802672,
+      "T005-B-image-build": 1.4533104,
+      "T005-B-image-build-R1": 1.4533104,
+      "T005-B-image-build-R2": 1.4533104,
+      "T005-B-image-build-R3": 1.4533104,
+      "T005-B-image-build-R4": 4.25055,
+      "T005-B-volume-create": 1.8033325999999998,
+      "T005-S0-checkpoint-download": 1.1802672,
+      "T005-S0-image-create": 0.1308528,
+      "T005-S0-l40s-smoke": 0.9448756,
+      "T005-S0-volume-create": 1.8033325999999998
+    },
+    "consumed_usd": 17.106719599999998,
+    "reserved": {},
+    "reserved_usd": 0
+  }
+}

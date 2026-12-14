@@ -1,0 +1,95 @@
+{
+  "aggregate_watchdog_seconds": 790.0,
+  "app_id": "ap-PM4MN6jmaU3fxpIdL1zBqs",
+  "approved_config_files": [
+    "configs/model.toml",
+    "configs/compute.toml"
+  ],
+  "credential_overrides": {
+    "MODAL_PROFILE": null,
+    "MODAL_TOKEN_ID_present": false,
+    "MODAL_TOKEN_SECRET_present": false
+  },
+  "estimated_cost_usd": 0.1308528,
+  "git_commit_sha": "13a1f88af247d44048f3921aa40da7cdbe7c0832",
+  "image_id": "im-9L567yuhHDNcr53kiOtBEC",
+  "operation": "image_create",
+  "pinned": {
+    "cuda_index": "https://download.pytorch.org/whl/cu124",
+    "huggingface_hub": "2.7.0",
+    "modal": "1.7.0",
+    "numpy": "2.4.5",
+    "safetensors": "0.8.0",
+    "tokenizers": "0.23.3",
+    "torch": "2.6.0+cu124",
+    "torch_base": "2.6.0"
+  },
+  "probe": {
+    "configs_present": [
+      "/opt/routerinterp/configs/model.toml",
+      "/opt/routerinterp/configs/compute.toml"
+    ],
+    "cuda_available": false,
+    "custom_cuda": false,
+    "huggingface_hub": "2.7.0",
+    "model_hub_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+    "model_manifest_sha256": "9737e9164c83537845fc809a1f5217655f7587e3e0c29b632c77ff02dc33b421",
+    "numpy": "2.4.5",
+    "ok": true,
+    "pinned": {
+      "cuda_index": "https://download.pytorch.org/whl/cu124",
+      "huggingface_hub": "2.7.0",
+      "modal": "1.7.0",
+      "numpy": "2.4.5",
+      "safetensors": "0.8.0",
+      "tokenizers": "0.23.3",
+      "torch": "2.6.0+cu124",
+      "torch_base": "2.6.0"
+    },
+    "safetensors": "0.8.0",
+    "tokenizers": "0.23.3",
+    "torch": "2.6.0+cu124",
+    "torch_exact": "2.6.0+cu124"
+  },
+  "run_id": "T005-S0-image-create",
+  "status": "ok",
+  "watchdog_stages": [
+    {
+      "detail": null,
+      "elapsed_seconds": 8.824997348710895e-05,
+      "remaining_seconds": 789.9999109170167,
+      "stage": "watchdog_armed_pre_remote"
+    },
+    {
+      "detail": "0.1308528",
+      "elapsed_seconds": 0.3396550409961492,
+      "remaining_seconds": 789.6603430840187,
+      "stage": "authorization_consumed"
+    },
+    {
+      "detail": null,
+      "elapsed_seconds": 0.3405428749974817,
+      "remaining_seconds": 789.6594566670246,
+      "stage": "pre_app_run"
+    },
+    {
+      "detail": "ap-PM4MN6jmaU3fxpIdL1zBqs",
+      "elapsed_seconds": 125.73929995798972,
+      "remaining_seconds": 664.2606937090168,
+      "stage": "app_started"
+    },
+    {
+      "detail": "im-9L567yuhHDNcr53kiOtBEC",
+      "elapsed_seconds": 126.96728883299511,
+      "remaining_seconds": 663.0327102500014,
+      "stage": "image_build_complete"
+    },
+    {
+      "detail": null,
+      "elapsed_seconds": 141.33159437496215,
+      "remaining_seconds": 648.6684048750321,
+      "stage": "image_probe_complete"
+    }
+  ],
+  "workspace_id": "ronithworks"
+}

@@ -1,0 +1,11 @@
+{
+  "app_id": "ap-ZU2XOgvWOtqeryd4fADGGE",
+  "artifact_dir": "/models/moe_huginn/500b",
+  "git_commit_sha": "13a1f88af247d44048f3921aa40da7cdbe7c0832",
+  "manifest_sha256": "9737e9164c83537845fc809a1f5217655f7587e3e0c29b632c77ff02dc33b421",
+  "manifest_verified": true,
+  "operation": "checkpoint_download",
+  "run_id": "T005-S0-checkpoint-download",
+  "status": "verified",
+  "workspace_id": "ronithworks"
+}

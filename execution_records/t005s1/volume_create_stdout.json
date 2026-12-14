@@ -1,0 +1,35 @@
+{
+  "aggregate_watchdog_seconds": 190.0,
+  "credential_overrides": {
+    "MODAL_PROFILE": null,
+    "MODAL_TOKEN_ID_present": false,
+    "MODAL_TOKEN_SECRET_present": false
+  },
+  "estimated_cost_usd": 1.8033325999999998,
+  "git_commit_sha": "13a1f88af247d44048f3921aa40da7cdbe7c0832",
+  "operation": "volume_create",
+  "run_id": "T005-S0-volume-create",
+  "status": "ok",
+  "volumes": [
+    {
+      "created_at": "2026-12-14 10:55:34.085310-06:00",
+      "hydrated": true,
+      "name": "routerinterp-models"
+    }
+  ],
+  "watchdog_stages": [
+    {
+      "detail": null,
+      "elapsed_seconds": 9.62500344030559e-05,
+      "remaining_seconds": 189.9999027500162,
+      "stage": "watchdog_armed_pre_remote"
+    },
+    {
+      "detail": "1.8033325999999998",
+      "elapsed_seconds": 0.2062790829804726,
+      "remaining_seconds": 189.79371795797488,
+      "stage": "authorization_consumed"
+    }
+  ],
+  "workspace_id": "ronithworks"
+}

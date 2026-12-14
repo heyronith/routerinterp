@@ -50,10 +50,10 @@ def _write_s0_auths(
     write_approvals(path, rows)
 
 
-def test_production_authorizations_remain_proposed() -> None:
+def test_production_authorizations_active_after_s1() -> None:
     rows = [r for r in load_approvals() if r.task_id == "T005-S0"]
     assert rows
-    assert all(r.status == "proposed" for r in rows)
+    assert all(r.status == "active" for r in rows)
     assert all(r.workspace_id == "ronithworks" for r in rows)
 
 
@@ -66,9 +66,11 @@ def test_billing_reconciliation_preserves_both_workspaces() -> None:
     assert ws["historical"]["execution_records_root"] == "execution_records/t005b"
     assert ws["ronithworks"]["workspace_id"] == "ronithworks"
     assert ws["ronithworks"]["campaign_ceiling_usd"] == 5.0
-    assert ws["ronithworks"]["authorizations_status"] == "proposed"
+    assert ws["ronithworks"]["authorizations_status"] == "active"
+    assert ws["ronithworks"]["execution_records_root"] == "execution_records/t005s1"
     assert Path("execution_records/t005b").is_dir()
     assert Path("execution_records/migration").is_dir()
+    assert Path("execution_records/t005s1").is_dir()
 
 
 def test_consume_active_authorization_once(
@@ -181,10 +183,13 @@ def test_smoke_requires_checkpoint_acquisition(
     ledger_path = tmp_path / "ledger.json"
     runtime = tmp_path / "runtime"
     runtime.mkdir()
+    final = tmp_path / "final"
+    final.mkdir()
     _write_s0_auths(auth_path, "l40s_smoke", "checkpoint_download")
     monkeypatch.setenv("ROUTERINTERP_APPROVALS", str(auth_path))
     monkeypatch.setenv("ROUTERINTERP_LEDGER", str(ledger_path))
     monkeypatch.setenv("ROUTERINTERP_S0_RUNTIME_DIR", str(runtime))
+    monkeypatch.setenv("ROUTERINTERP_S0_FINAL_RECORDS_DIR", str(final))
     # Consumed auth alone is not enough.
     Ledger(
         reserved={},

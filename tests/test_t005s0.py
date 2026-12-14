@@ -5,7 +5,6 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-import pytest
 import torch
 
 from routerinterp.execution.approvals import (
@@ -13,13 +12,12 @@ from routerinterp.execution.approvals import (
     load_approvals,
     lookup_approval,
 )
-from routerinterp.execution.budget import PreflightError, estimate_cost
+from routerinterp.execution.budget import estimate_cost
 from routerinterp.execution.t005s0_ops import (
     OPERATION_RUN_IDS,
     cmd_inventory,
     cmd_plan,
 )
-from routerinterp.execution.t005s0_ops import main as s0_main
 from routerinterp.models.pytorch_smoke import run_pytorch_smoke
 from routerinterp.models.s0_estimate import (
     CAMPAIGN_CAP_USD,
@@ -36,15 +34,14 @@ def _repo() -> Path:
     return Path(__file__).resolve().parents[1]
 
 
-def test_authorizations_s0_proposed_not_activatable() -> None:
+def test_authorizations_s0_active_after_t005s1() -> None:
     rows = [r for r in load_approvals() if r.task_id == "T005-S0"]
     assert rows
     assert all(r.workspace_id == "ronithworks" for r in rows)
-    assert all(r.status == "proposed" for r in rows)
-    assert all(not is_activatable(r) for r in rows)
+    assert all(r.status == "active" for r in rows)
+    assert all(is_activatable(r) for r in rows)
     for run_id in OPERATION_RUN_IDS.values():
-        with pytest.raises(PreflightError, match="not active"):
-            lookup_approval("T005-S0", run_id)
+        lookup_approval("T005-S0", run_id)
 
 
 def test_fa3_authorizations_disabled_history_preserved() -> None:
@@ -141,7 +138,7 @@ def test_construct_local_registers_module_level_jobs() -> None:
 def test_pipeline_inventory_no_launch() -> None:
     inv = cmd_inventory()
     assert inv["launched"] is False
-    assert inv["authorizations_activated"] is False
+    assert inv["authorizations_activated"] is True
     assert inv["workspace_id"] == "ronithworks"
     assert inv["custom_cuda"] is False
     assert inv["fa3"] is False
@@ -153,28 +150,18 @@ def test_pipeline_inventory_no_launch() -> None:
     assert inv["cost_plan"]["within_campaign_cap"] is True
 
 
-def test_plan_command_and_blocked_launches(capsys: pytest.CaptureFixture[str]) -> None:
+def test_plan_command_reflects_activated_authorizations() -> None:
     plan = cmd_plan()
     assert plan["stop_for_independent_audit"] is True
-    assert plan["any_s0_activatable"] is False
-    assert plan["authorizations_activated"] is False
+    assert plan["any_s0_activatable"] is True
+    assert plan["authorizations_activated"] is True
     assert plan["workspace_id"] == "ronithworks"
-    assert all(not row["is_activatable"] for row in plan["proposed_authorizations"])
+    assert all(row["is_activatable"] for row in plan["proposed_authorizations"])
     assert all(
         not row["is_activatable"] for row in plan["disabled_fa3_authorizations"]
     )
     assert len(plan["proposed_launch_sequence"]) == 4
-
-    for cmd in (
-        "volume-create",
-        "image-create",
-        "checkpoint-download",
-        "l40s-smoke",
-    ):
-        rc = s0_main([cmd])
-        assert rc == 1
-        err = capsys.readouterr().err
-        assert "not active" in err or "prepare-only" in err
+    # Do not invoke live launch commands from unit tests (no retries / no spend).
 
 
 def test_pytorch_smoke_on_tiny_fixture_records_metrics() -> None:

@@ -1,0 +1,25 @@
+{
+  "task": "T005-S1",
+  "audited_baseline": "78dd0595bdb0ff63adbf5bfefe244222e41c9cc9",
+  "auth_activation_commit": "13a1f88af247d44048f3921aa40da7cdbe7c0832",
+  "recorded_at_utc": "2026-12-14T16:52:52.366683+00:00",
+  "workspace_profile": "ronithworks",
+  "token_env_overrides_unset": {
+    "MODAL_TOKEN_ID": null,
+    "MODAL_TOKEN_SECRET": null,
+    "MODAL_PROFILE": null
+  },
+  "hf_secret_name": "huggingface-secret",
+  "runtime_records_dir": "/tmp/routerinterp_t005s1_runtime_20261214T165142Z",
+  "final_records_dir": "/tmp/routerinterp_t005s1_final_20261214T165142Z",
+  "ledger_before_sha256": "01894257cdaeccacd2a1966106a568d65c976c63f6b0d8ff25f12d48c072c8a5",
+  "readiness_ok": true,
+  "campaign_cap_usd": 5.0,
+  "sequence": [
+    "image_create",
+    "volume_create",
+    "checkpoint_download",
+    "l40s_smoke"
+  ],
+  "no_retries": true
+}

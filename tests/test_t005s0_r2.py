@@ -45,9 +45,9 @@ from routerinterp.models.s0_estimate import (
 from tests.helpers import s0_campaign_approval_row, s0_operation_approval_row
 
 
-def test_production_auths_still_proposed() -> None:
+def test_production_auths_active_after_s1() -> None:
     rows = [r for r in load_approvals() if r.task_id == "T005-S0"]
-    assert rows and all(r.status == "proposed" for r in rows)
+    assert rows and all(r.status == "active" for r in rows)
 
 
 def test_checkpoint_record_required_not_just_ledger(
@@ -246,7 +246,7 @@ def test_sequential_launch_order_independently_monitored() -> None:
     assert plan["commands"][1].endswith("volume-create")
     assert plan["commands"][2].endswith("checkpoint-download")
     assert plan["commands"][3].endswith("l40s-smoke")
-    assert plan["activated"] is False
+    assert plan["activated"] is True
     cmd = cmd_plan()
     assert cmd["proposed_launch_sequence"] == plan["commands"]
 
@@ -315,7 +315,7 @@ def test_failure_evidence_preserved(
 def test_readiness_command_local() -> None:
     report = cmd_readiness()
     assert report["launched"] is False
-    assert report["authorizations_activated"] is False
+    assert report["authorizations_activated"] is True
     assert report["watchdog_reconciled"] is True
     assert report["sequential_launch"]["order"][0] == "image_create"
     assert report["checkpoint_success_record_name"] == CHECKPOINT_SUCCESS_RECORD

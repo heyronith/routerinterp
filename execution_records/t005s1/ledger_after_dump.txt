@@ -1,0 +1,19 @@
+cf38cd89e4d80c5f6f21a01d713ea75ea7307de47cdd7f660863d2696221e5e4
+{
+  "consumed": {
+    "T005-B-checkpoint-download": 1.1802672,
+    "T005-B-image-build": 1.4533104,
+    "T005-B-image-build-R1": 1.4533104,
+    "T005-B-image-build-R2": 1.4533104,
+    "T005-B-image-build-R3": 1.4533104,
+    "T005-B-image-build-R4": 4.25055,
+    "T005-B-volume-create": 1.8033325999999998,
+    "T005-S0-checkpoint-download": 1.1802672,
+    "T005-S0-image-create": 0.1308528,
+    "T005-S0-l40s-smoke": 0.9448756,
+    "T005-S0-volume-create": 1.8033325999999998
+  },
+  "consumed_usd": 17.106719599999998,
+  "reserved": {},
+  "reserved_usd": 0
+}

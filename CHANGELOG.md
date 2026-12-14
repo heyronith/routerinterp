@@ -4,6 +4,13 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T005-S1 — Authorized pretrained execution (2026-12-14)
+
+- Activated five T005-S0 `ronithworks` authorizations ($5 campaign); historical T005-B ledger preserved.
+- Sequential success: PyTorch image, `routerinterp-models` volume, pinned checkpoint verify, L40S BF16 smoke (112 layers; all acceptance checks).
+- Evidence: `execution_records/t005s1/`; application S0 spend ≈ $4.06. No retries / no custom CUDA / no T006.
+- Report: `tasks/T005-S1.md`.
+
 ### T005-S0-R3 — Dependency compatibility correction (2026-12-14)
 
 - NumPy pin **2.5.5 → 2.4.5**; exact CUDA torch wheel **`2.6.0+cu124`**; Python 3.11 retained.

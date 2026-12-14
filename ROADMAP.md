@@ -1,6 +1,6 @@
 # Roadmap
 
-**Status:** Phase 1 **complete**. IPR-01 **CLEARED**. **T005-A** family approved through R3. **T005-B** volume/download OK; image-builds R1–R4 failed/terminated (FA3/xLLM compile path). **T005-P** / **T005-P-R1** specs; **T005-M** family runtime ($0); **T005-S0** pretrained execution preparation ($0, not launched) — pending independent audit before any launch. Smoke not run. **T005** incomplete.  
+**Status:** Phase 1 **complete**. IPR-01 **CLEARED**. **T005-A** family approved through R3. **T005-B** volume/download OK; image-builds R1–R4 failed/terminated (FA3/xLLM compile path). **T005-P** / **T005-P-R1** specs; **T005-M** family runtime ($0); **T005-S0** prepare/guard/readiness; **T005-S1** authorized pretrained execution complete (L40S smoke passed) — pending independent audit. **T005** incomplete (fidelity gate not started).  
 
 **Budget (T005-P-R1 / T005-M):** project target **$100** (≤$30 credits; overrun needs explicit user approval, not auto-abandon); personal max **$70**; conservative planning **$55** (historical platform ≈**$5.06** + phase ceilings). Ledger auth ≈**$13.05** ≠ platform billed. Fail-closed authorizations preserved. Huginn-500B only; replication deferred. H1 confirmatory (power-gated); H2 confirmatory gated on H1; H3 pre-registered exploratory.
 
@@ -72,7 +72,8 @@ May proceed after IPR-01 clearance. T005-A is the authorized local preparation; 
 | T005-S0 | Pretrained execution preparation (PyTorch Modal pipeline, proposed ≤$5 auths, L40S smoke prep) | Prepare-only at `4b11c33…` |
 | T005-S0-R1 | Connect guarded execution path (watchdog, workspace, ledger, pinned image; still not launched) | Guard wiring at `1b6c05e…` |
 | T005-S0-R2 | Final launch readiness (checkpoint records, provenance, deps, failure evidence, sequential cmds) | Audited baseline for T005-S0-R3 (`5e9b712…`) |
-| T005-S0-R3 | Dependency compatibility (NumPy 2.4.5, torch 2.6.0+cu124, genuine resolve, credential/record gates) | **Readiness — audit before launch** (`tasks/T005-S0-R3.md`) |
+| T005-S0-R3 | Dependency compatibility (NumPy 2.4.5, torch 2.6.0+cu124, genuine resolve, credential/record gates) | Audited baseline for T005-S1 (`78dd059…`) |
+| T005-S1 | Authorized pretrained execution ($5; image/volume/checkpoint/L40S smoke) | **Complete — audit** (`tasks/T005-S1.md`, `execution_records/t005s1/`) |
 | T005 | Huginn-500B integration (complete only after runtime + fidelity gate) | **Incomplete — not independently approved** |
 | T006 | Architecture mapping (empirical 8/12/8 map; cross-iteration routers; site verification) | Not started — blocked until T005 fidelity path |
 | T007 | Instrumentation (hooks; injection records; clamp/replay; `tokens_per_expert`) | Not started |
