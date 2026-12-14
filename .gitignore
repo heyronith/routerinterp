@@ -55,6 +55,7 @@ pretrained/
 
 # Cached datasets and Hugging Face / Modal caches
 .cache/
+**/fixtures/**/.cache/
 huggingface/
 ~/.cache/
 *.arrow

@@ -215,16 +215,38 @@ def differential_report() -> dict[str, Any]:
         "injection": check_injection_vs_reference(),
         "bf16_rmsnorm": check_bf16_rmsnorm_vs_reference(),
     }
+    xllm_attempt = attempt_xllm_differential()
+    cmp_status = xllm_attempt.get("comparisons", {}).get("status")
+    upstream_executed = bool(available and cmp_status != "inaccessible")
     return {
+        "comparison_kinds": {
+            "formula_level": (
+                "Runtime kernels vs independently implemented "
+                "routerinterp.runtime.references (source-derived formulas). "
+                "Not upstream module execution."
+            ),
+            "upstream_xllm_differential": (
+                "Actual stock xLLM module execution when importable, with "
+                "explicit fused-op substitutions. Distinct from formula_level."
+            ),
+        },
+        "formula_level_checks": formula,
+        # Back-compat alias used by older tests.
+        "independent_reference_checks": formula,
+        "upstream_xllm_differential": {
+            "executed": upstream_executed,
+            "available": available,
+            "status_message": msg,
+            "attempt": xllm_attempt,
+        },
         "xllm_differential_available": available,
         "xllm_status": msg,
         "unsupported_without_extension": list(UNSUPPORTED_WITHOUT_XLLM_EXTENSION),
         "fidelity_limitations": list(FIDELITY_LIMITATIONS),
-        "independent_reference_checks": formula,
-        "xllm_attempt": attempt_xllm_differential(),
+        "xllm_attempt": xllm_attempt,
         "claim": (
-            "Independent reference + attempted xLLM differential. "
-            "Synthetic checks do not establish pretrained-model fidelity."
+            "Formula-level checks ≠ upstream differential execution. "
+            "Neither establishes pretrained-model fidelity alone."
         ),
     }
 

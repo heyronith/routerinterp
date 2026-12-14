@@ -1,8 +1,9 @@
-"""Integrated Huginn checkpoint loader (T005-M-R1).
+"""Integrated Huginn checkpoint loader (T005-M-R1 / T005-M-R2).
 
-Manifest verification, config validation, strict tensor mapping, duplicate-key
-rejection, and memory-conscious BF16 shard loading. No silent remapping beyond
-the documented ``output.*`` → module-name table.
+Native nested ``config.json`` (``model`` + ``tokenizer``), manifest verification,
+architecture-field validation, tensor-name/shape catalog checks, strict mapping,
+duplicate-key rejection after remap, exact shard↔index membership, and
+meta-device / BF16 construction (no unnecessary FP32 parameter allocation).
 """
 
 from __future__ import annotations
@@ -18,6 +19,16 @@ from routerinterp.models.manifest import verify_artifact_directory
 from routerinterp.models.pins import HuginnPins, load_huginn_pins
 from routerinterp.runtime.config import HuginnRuntimeConfig
 from routerinterp.runtime.huginn import HuginnMinimal
+from routerinterp.runtime.native_metadata import (
+    ARCHITECTURE_FIELDS,
+    PINNED_MANIFEST_MODEL,
+    PINNED_MODEL_ARCHITECTURE,
+    PINNED_SHARD_NAMES,
+    PINNED_TOKENIZER_META,
+    expected_module_key_shapes,
+    expected_tensor_shapes,
+    unwrap_native_config,
+)
 
 # Artifact key → module key (only documented exceptions).
 OUTPUT_KEY_MAP = {
@@ -25,34 +36,32 @@ OUTPUT_KEY_MAP = {
     "output.output.weight": "output.weight",
 }
 
-EXPECTED_CONFIG_FIELDS = (
-    "arch",
-    "num_layers",
-    "huginn_prelude_layers",
-    "huginn_recurrent_layers",
-    "huginn_coda_layers",
-    "loop_times",
-    "model_dim",
-    "vocab_size",
-    "num_experts",
-    "num_activated_experts",
-)
-
 
 class CheckpointLoadError(ValueError):
     """Checkpoint load failed closed."""
 
 
 def remap_output_keys(state: dict[str, Any]) -> dict[str, Any]:
-    """Map artifact ``output.*`` names onto ``HuginnMinimal`` module names."""
+    """Map artifact ``output.*`` names onto ``HuginnMinimal`` module names.
+
+    Rejects collisions where two artifact keys map to the same module key.
+    """
     out: dict[str, Any] = {}
+    sources: dict[str, str] = {}
     for key, value in state.items():
         if key in OUTPUT_KEY_MAP:
-            out[OUTPUT_KEY_MAP[key]] = value
+            new_key = OUTPUT_KEY_MAP[key]
         elif key.startswith("output."):
             raise CheckpointLoadError(f"unexpected output key: {key}")
         else:
-            out[key] = value
+            new_key = key
+        if new_key in out:
+            raise CheckpointLoadError(
+                f"duplicate key after remap: {new_key!r} "
+                f"(from {sources[new_key]!r} and {key!r})"
+            )
+        out[new_key] = value
+        sources[new_key] = key
     return out
 
 
@@ -83,14 +92,15 @@ def _object_pairs_hook_reject_dupes(
     return out
 
 
-def read_weight_index(artifact_dir: Path) -> dict[str, str]:
-    """Parse ``model.safetensors.index.json`` weight map; reject duplicates."""
+def read_weight_index(
+    artifact_dir: Path,
+) -> tuple[dict[str, str], dict[str, Any]]:
+    """Parse weight map + index metadata; reject duplicate JSON/map keys."""
     index_path = artifact_dir / "model.safetensors.index.json"
     if not index_path.is_file():
-        # Single-file layout.
         single = artifact_dir / "model.safetensors"
         if single.is_file():
-            return {}
+            return {}, {}
         raise CheckpointLoadError("missing model.safetensors.index.json")
     try:
         data = json.loads(
@@ -111,52 +121,153 @@ def read_weight_index(artifact_dir: Path) -> dict[str, str]:
         if key in seen:
             raise CheckpointLoadError(f"duplicate weight map key: {key}")
         seen[key] = shard
-    return seen
+    meta = data.get("metadata") if isinstance(data.get("metadata"), dict) else {}
+    return seen, meta
 
 
 def config_from_artifact(config: dict[str, Any]) -> HuginnRuntimeConfig:
-    """Build runtime config from checkpoint ``config.json`` with validation."""
-    missing = [f for f in EXPECTED_CONFIG_FIELDS if f not in config]
+    """Build runtime config from nested or flat checkpoint ``config.json``."""
+    model, _tokenizer = unwrap_native_config(config)
+    missing = [f for f in (
+        "arch",
+        "num_layers",
+        "huginn_prelude_layers",
+        "huginn_recurrent_layers",
+        "huginn_coda_layers",
+        "loop_times",
+        "model_dim",
+        "vocab_size",
+        "num_experts",
+        "num_activated_experts",
+    ) if f not in model]
     if missing:
-        raise CheckpointLoadError(f"config.json missing fields: {missing}")
-    if config.get("arch") not in {"huginn", "Huginn", "HUGINN"}:
-        raise CheckpointLoadError(f"unsupported arch: {config.get('arch')!r}")
-    num_heads = int(config.get("num_heads", 24))
-    num_kv_heads = int(config.get("num_kv_heads", 6))
-    model_dim = int(config["model_dim"])
-    head_dim = int(config.get("head_dim", model_dim // num_heads))
+        raise CheckpointLoadError(f"config model block missing fields: {missing}")
+    if model.get("arch") not in {"huginn", "Huginn", "HUGINN"}:
+        raise CheckpointLoadError(f"unsupported arch: {model.get('arch')!r}")
+    num_heads = int(model.get("num_heads", 24))
+    num_kv_heads = int(model.get("num_kv_heads", 6))
+    model_dim = int(model["model_dim"])
+    head_dim = int(model.get("head_dim", model_dim // num_heads))
     return HuginnRuntimeConfig(
-        vocab_size=int(config["vocab_size"]),
+        vocab_size=int(model["vocab_size"]),
         model_dim=model_dim,
-        num_layers=int(config["num_layers"]),
-        huginn_prelude_layers=int(config["huginn_prelude_layers"]),
-        huginn_recurrent_layers=int(config["huginn_recurrent_layers"]),
-        huginn_coda_layers=int(config["huginn_coda_layers"]),
-        loop_times=int(config["loop_times"]),
+        num_layers=int(model["num_layers"]),
+        huginn_prelude_layers=int(model["huginn_prelude_layers"]),
+        huginn_recurrent_layers=int(model["huginn_recurrent_layers"]),
+        huginn_coda_layers=int(model["huginn_coda_layers"]),
+        loop_times=int(model["loop_times"]),
         num_heads=num_heads,
         num_kv_heads=num_kv_heads,
         head_dim=head_dim,
-        rope_head_dim=int(config.get("rope_head_dim", head_dim)),
-        rope_base=float(config.get("rope_theta", config.get("rope_base", 1_000_000.0))),
-        max_positions=int(config.get("max_positions", 8192)),
-        num_experts=int(config["num_experts"]),
-        num_activated_experts=int(config["num_activated_experts"]),
-        expert_inter_dim=int(config.get("expert_inter_dim", 2432)),
-        rmsnorm_eps=float(config.get("rmsnorm_eps", 1e-6)),
+        rope_head_dim=int(model.get("rope_head_dim", head_dim)),
+        rope_base=float(model.get("rope_theta", model.get("rope_base", 1_000_000.0))),
+        max_positions=int(model.get("max_positions", 8192)),
+        num_experts=int(model["num_experts"]),
+        num_activated_experts=int(model["num_activated_experts"]),
+        expert_inter_dim=int(model.get("expert_inter_dim", 2432)),
+        rmsnorm_eps=float(model.get("rmsnorm_eps", 1e-6)),
     )
 
 
-def validate_config_against_pins(
-    cfg: HuginnRuntimeConfig,
-    pins: HuginnPins,
-) -> None:
-    if cfg.loop_times != pins.loop_times:
+def validate_architecture_against_pinned(
+    model_block: dict[str, Any],
+    *,
+    strict_pinned: bool = True,
+) -> dict[str, Any]:
+    """Validate every architecture-defining field against the pinned checkpoint."""
+    report: dict[str, Any] = {"checked": [], "mismatches": []}
+    for field in ARCHITECTURE_FIELDS:
+        if field not in model_block:
+            report["mismatches"].append({"field": field, "error": "missing"})
+            continue
+        got = model_block[field]
+        expected = PINNED_MODEL_ARCHITECTURE.get(field)
+        report["checked"].append(field)
+        if expected is None:
+            continue
+        if isinstance(expected, float):
+            ok = abs(float(got) - float(expected)) < 1e-12
+        else:
+            ok = got == expected
+        if not ok:
+            report["mismatches"].append(
+                {"field": field, "got": got, "expected": expected}
+            )
+    if strict_pinned and report["mismatches"]:
         raise CheckpointLoadError(
-            f"loop_times {cfg.loop_times} != pin {pins.loop_times}"
+            f"architecture mismatch vs pinned checkpoint: {report['mismatches']}"
         )
-    if cfg.num_layers != 28 or cfg.model_dim != 1536:
-        # Full Huginn-500B pins; tiny fixtures skip this via skip_pin_arch.
-        pass
+    return report
+
+
+def validate_tokenizer_block(tokenizer_block: dict[str, Any]) -> None:
+    if not tokenizer_block:
+        return
+    for key, expected in PINNED_TOKENIZER_META.items():
+        if key in tokenizer_block and tokenizer_block[key] != expected:
+            raise CheckpointLoadError(
+                f"tokenizer.{key}={tokenizer_block[key]!r} != pinned {expected!r}"
+            )
+
+
+def verify_tensor_catalog_against_index(
+    weight_map: dict[str, str],
+    cfg: HuginnRuntimeConfig,
+    *,
+    index_metadata: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Verify expected tensor names (and architecture-derived shapes) vs index."""
+    expected = expected_tensor_shapes(cfg)
+    expected_keys = set(expected)
+    index_keys = set(weight_map)
+    missing = sorted(expected_keys - index_keys)
+    unexpected = sorted(index_keys - expected_keys)
+    if missing or unexpected:
+        raise CheckpointLoadError(
+            f"tensor name mismatch vs architecture catalog: "
+            f"missing={missing[:5]} unexpected={unexpected[:5]}"
+        )
+    shards = sorted(set(weight_map.values()))
+    if len(weight_map) != PINNED_MANIFEST_MODEL["tensor_count"]:
+        # Allow tiny fixtures with different counts when not full Huginn.
+        if cfg.num_layers == 28 and cfg.model_dim == 1536:
+            raise CheckpointLoadError(
+                f"tensor_count {len(weight_map)} != "
+                f"pinned {PINNED_MANIFEST_MODEL['tensor_count']}"
+            )
+    if cfg.num_layers == 28 and shards != list(PINNED_SHARD_NAMES):
+        raise CheckpointLoadError(f"shard set mismatch: {shards}")
+    shapes_note = (
+        "Shapes are architecture-derived; per-tensor shapes are not present in "
+        "model.safetensors.index.json metadata (only total_size). "
+        "Actual dtype/shape equality is enforced at weight load."
+    )
+    total = None
+    if index_metadata:
+        total = index_metadata.get("total_size")
+    return {
+        "tensor_count": len(weight_map),
+        "shards": shards,
+        "expected_shapes": {k: list(v) for k, v in expected.items()},
+        "index_total_size": total,
+        "shapes_source": shapes_note,
+    }
+
+
+def _assert_shard_index_membership(
+    shard_name: str,
+    shard_keys: set[str],
+    weight_map: dict[str, str],
+) -> None:
+    """Every shard key must be indexed to this shard; no extras or omissions."""
+    indexed = {k for k, s in weight_map.items() if s == shard_name}
+    extra = sorted(shard_keys - indexed)
+    missing = sorted(indexed - shard_keys)
+    if extra or missing:
+        raise CheckpointLoadError(
+            f"shard {shard_name} membership mismatch: "
+            f"extra={extra[:5]} missing={missing[:5]}"
+        )
 
 
 def _load_shards_memory_conscious(
@@ -164,18 +275,26 @@ def _load_shards_memory_conscious(
     weight_map: dict[str, str],
     *,
     dtype: torch.dtype,
+    expected_shapes: dict[str, tuple[int, ...]] | None = None,
 ) -> dict[str, torch.Tensor]:
-    """Load BF16 tensors shard-by-shard to limit peak host memory."""
+    """Load BF16 tensors shard-by-shard; enforce exact index membership."""
     from safetensors import safe_open
 
     state: dict[str, torch.Tensor] = {}
     if not weight_map:
         path = artifact_dir / "model.safetensors"
         with safe_open(str(path), framework="pt", device="cpu") as handle:
-            for key in handle.keys():
+            keys = set(handle.keys())
+            for key in keys:
                 if key in state:
                     raise CheckpointLoadError(f"duplicate tensor key: {key}")
                 tensor = handle.get_tensor(key)
+                if expected_shapes and key in expected_shapes:
+                    if tuple(tensor.shape) != expected_shapes[key]:
+                        raise CheckpointLoadError(
+                            f"shape mismatch for {key}: "
+                            f"{tuple(tensor.shape)} != {expected_shapes[key]}"
+                        )
                 state[key] = tensor.to(dtype=dtype) if tensor.dtype != dtype else tensor
         return state
 
@@ -185,23 +304,40 @@ def _load_shards_memory_conscious(
         if not path.is_file():
             raise CheckpointLoadError(f"missing shard: {shard_name}")
         with safe_open(str(path), framework="pt", device="cpu") as handle:
-            for key in handle.keys():
+            shard_keys = set(handle.keys())
+            _assert_shard_index_membership(shard_name, shard_keys, weight_map)
+            for key in shard_keys:
                 if key in state:
                     raise CheckpointLoadError(f"duplicate tensor key: {key}")
-                expected_shard = weight_map.get(key)
-                if expected_shard is not None and expected_shard != shard_name:
-                    raise CheckpointLoadError(
-                        f"key {key} found in {shard_name}, index says {expected_shard}"
-                    )
                 tensor = handle.get_tensor(key)
+                if expected_shapes and key in expected_shapes:
+                    if tuple(tensor.shape) != expected_shapes[key]:
+                        raise CheckpointLoadError(
+                            f"shape mismatch for {key}: "
+                            f"{tuple(tensor.shape)} != {expected_shapes[key]}"
+                        )
                 state[key] = (
                     tensor.to(dtype=dtype) if tensor.dtype != dtype else tensor
                 )
-    # Ensure every indexed key was loaded.
     missing = [k for k in weight_map if k not in state]
     if missing:
         raise CheckpointLoadError(f"missing tensors for keys: {missing[:5]}...")
     return state
+
+
+def _construct_model_bf16_meta(
+    cfg: HuginnRuntimeConfig,
+    *,
+    device: str | torch.device,
+    dtype: torch.dtype,
+) -> HuginnMinimal:
+    """Build parameters on meta device, materialize empty storage, avoid FP32 init."""
+    with torch.device("meta"):
+        model = HuginnMinimal(cfg)
+    # Materialize empty storage on the target device without running FP32 init fills.
+    model = model.to_empty(device=device)
+    model = model.to(dtype=dtype)
+    return model
 
 
 def load_huginn_from_artifact(
@@ -214,10 +350,7 @@ def load_huginn_from_artifact(
     require_license: bool = True,
     skip_pin_arch_check: bool = False,
 ) -> tuple[HuginnMinimal, dict[str, Any]]:
-    """Verify manifest, validate config, load weights strictly into HuginnMinimal.
-
-    Does not download. Memory-conscious: opens one safetensors shard at a time.
-    """
+    """Verify + load Huginn weights. Does not download."""
     root = Path(artifact_dir)
     resolved = pins or load_huginn_pins()
     meta: dict[str, Any] = {"artifact_dir": str(root)}
@@ -230,6 +363,14 @@ def load_huginn_from_artifact(
             require_license=require_license,
         )
         meta["manifest_sha256"] = manifest.get("manifest_sha256")
+        m_model = manifest.get("model")
+        if isinstance(m_model, dict) and not skip_pin_arch_check:
+            for key, expected in PINNED_MANIFEST_MODEL.items():
+                if m_model.get(key) != expected:
+                    raise CheckpointLoadError(
+                        f"manifest.model.{key}={m_model.get(key)!r} "
+                        f"!= pinned {expected!r}"
+                    )
     else:
         meta["manifest_verified"] = False
 
@@ -239,31 +380,54 @@ def load_huginn_from_artifact(
     config = json.loads(config_path.read_text(encoding="utf-8"))
     if not isinstance(config, dict):
         raise CheckpointLoadError("config.json must be an object")
+    model_block, tokenizer_block = unwrap_native_config(config)
     cfg = config_from_artifact(config)
     cfg.validate()
     if not skip_pin_arch_check:
+        meta["architecture_validation"] = validate_architecture_against_pinned(
+            model_block, strict_pinned=True
+        )
+        validate_tokenizer_block(tokenizer_block)
         if cfg.loop_times != resolved.loop_times:
             raise CheckpointLoadError("loop_times does not match pins")
-        if cfg.vocab_size <= 0 or cfg.model_dim <= 0:
-            raise CheckpointLoadError("invalid architecture dims")
+    else:
+        meta["architecture_validation"] = validate_architecture_against_pinned(
+            model_block, strict_pinned=False
+        )
 
-    weight_map = read_weight_index(root)
-    state = _load_shards_memory_conscious(root, weight_map, dtype=dtype)
-    # Reject duplicate keys after remap as well.
+    weight_map, index_meta = read_weight_index(root)
+    if weight_map:
+        meta["tensor_catalog"] = verify_tensor_catalog_against_index(
+            weight_map, cfg, index_metadata=index_meta
+        )
+    expected_shapes = expected_tensor_shapes(cfg) if weight_map else None
+    state = _load_shards_memory_conscious(
+        root,
+        weight_map,
+        dtype=dtype,
+        expected_shapes=expected_shapes,
+    )
     mapped = remap_output_keys(state)
-    if len(mapped) != len(set(mapped)):
-        raise CheckpointLoadError("duplicate keys after remap")
+    # Shape check after remap for module keys.
+    module_shapes = expected_module_key_shapes(cfg)
+    for key, tensor in mapped.items():
+        if key in module_shapes and tuple(tensor.shape) != module_shapes[key]:
+            raise CheckpointLoadError(
+                f"remapped shape mismatch for {key}: "
+                f"{tuple(tensor.shape)} != {module_shapes[key]}"
+            )
 
-    model = HuginnMinimal(cfg)
-    result = model.load_state_dict(mapped, strict=True)
+    model = _construct_model_bf16_meta(cfg, device=device, dtype=dtype)
+    # assign=True avoids copying into pre-allocated (possibly wrong-dtype) storage.
+    result = model.load_state_dict(mapped, strict=True, assign=True)
     if result.missing_keys or result.unexpected_keys:
         raise CheckpointLoadError(
             f"strict load failed: missing={result.missing_keys} "
             f"unexpected={result.unexpected_keys}"
         )
-    model.to(device=device, dtype=dtype)
     model.eval()
     meta["dtype"] = str(dtype)
     meta["device"] = str(device)
     meta["num_tensors"] = len(mapped)
+    meta["construction"] = "meta_to_empty_bf16"
     return model, meta

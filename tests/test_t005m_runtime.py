@@ -315,7 +315,7 @@ def test_loader_rejects_duplicate_weight_map_keys(tmp_path: Path) -> None:
         ),
         encoding="utf-8",
     )
-    wm = read_weight_index(tmp_path)
+    wm, _meta = read_weight_index(tmp_path)
     assert "embed.weight" in wm
 
     dup = tmp_path / "dup"
@@ -356,23 +356,29 @@ def test_integrated_loader_tiny_artifact(tmp_path: Path) -> None:
     artifact_state["output.final_norm.weight"] = state["final_norm.weight"].contiguous()
     artifact_state["output.output.weight"] = state["output.weight"].contiguous()
     save_file(artifact_state, str(tmp_path / "model.safetensors"))
+    # Native nested config format (model + tokenizer).
     config = {
-        "arch": "huginn",
-        "num_layers": cfg.num_layers,
-        "huginn_prelude_layers": cfg.huginn_prelude_layers,
-        "huginn_recurrent_layers": cfg.huginn_recurrent_layers,
-        "huginn_coda_layers": cfg.huginn_coda_layers,
-        "loop_times": cfg.loop_times,
-        "model_dim": cfg.model_dim,
-        "vocab_size": cfg.vocab_size,
-        "num_experts": cfg.num_experts,
-        "num_activated_experts": cfg.num_activated_experts,
-        "num_heads": cfg.num_heads,
-        "num_kv_heads": cfg.num_kv_heads,
-        "head_dim": cfg.head_dim,
-        "expert_inter_dim": cfg.expert_inter_dim,
-        "rope_base": cfg.rope_base,
-        "max_positions": cfg.max_positions,
+        "model": {
+            "arch": "huginn",
+            "num_layers": cfg.num_layers,
+            "huginn_prelude_layers": cfg.huginn_prelude_layers,
+            "huginn_recurrent_layers": cfg.huginn_recurrent_layers,
+            "huginn_coda_layers": cfg.huginn_coda_layers,
+            "loop_times": cfg.loop_times,
+            "model_dim": cfg.model_dim,
+            "vocab_size": cfg.vocab_size,
+            "num_experts": cfg.num_experts,
+            "num_activated_experts": cfg.num_activated_experts,
+            "num_heads": cfg.num_heads,
+            "num_kv_heads": cfg.num_kv_heads,
+            "head_dim": cfg.head_dim,
+            "expert_inter_dim": cfg.expert_inter_dim,
+            "rope_base": cfg.rope_base,
+            "max_positions": cfg.max_positions,
+            "rmsnorm_eps": cfg.rmsnorm_eps,
+            "rope_head_dim": cfg.rope_head_dim,
+        },
+        "tokenizer": {"type": "huggingface", "path": "tokenizer"},
     }
     (tmp_path / "config.json").write_text(json.dumps(config), encoding="utf-8")
     parsed = config_from_artifact(config)
@@ -387,6 +393,7 @@ def test_integrated_loader_tiny_artifact(tmp_path: Path) -> None:
     with torch.no_grad():
         assert torch.allclose(loaded(tokens), model(tokens), atol=1e-5)
     assert meta["num_tensors"] > 0
+    assert meta["construction"] == "meta_to_empty_bf16"
 
 
 def test_full_size_config_schedule_property() -> None:

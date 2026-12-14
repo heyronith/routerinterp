@@ -65,17 +65,25 @@ def hashed_normal_state(
     *,
     model_dim: int,
     cache_len: int = 0,
+    identical_batch_init: bool = False,
 ) -> Tensor:
     """Deterministic eval init — xLLM Huginn._hashed_normal_state.
 
-    batch_term = batch_index * 0.037719 (B=1 ⇒ 0).
+    Default: batch_term = batch_index * 0.037719 (B=1 ⇒ 0).
+    Intervention batching may set ``identical_batch_init=True`` so every row
+    uses batch_term 0 (identical initial states; validated vs B=1 references).
     """
     batch_size, seq_len, hidden_dim = input_embeds.shape
     if hidden_dim != model_dim:
         raise ValueError("hidden_dim must equal model_dim at TP=1")
     device = input_embeds.device
-    batch = torch.arange(batch_size, device=device, dtype=torch.float32)
-    batch_term = batch.view(-1, 1, 1) * 0.037719
+    if identical_batch_init:
+        batch_term = torch.zeros(
+            batch_size, 1, 1, device=device, dtype=torch.float32
+        )
+    else:
+        batch = torch.arange(batch_size, device=device, dtype=torch.float32)
+        batch_term = batch.view(-1, 1, 1) * 0.037719
     scale = math.sqrt(2.0 / model_dim)
     dimension = torch.arange(hidden_dim, device=device, dtype=torch.float32).view(
         1, 1, -1
@@ -300,6 +308,13 @@ class HuginnMinimal(nn.Module):
         )
         if n < 0 or n > self.cfg.loop_times:
             raise ValueError("completed_recurrences out of range")
+        # H1 measurement is the *next* recurrence window; not defined after the
+        # final completed recurrence (== loop_times).
+        if kind == "h1_three_layer" and n >= self.cfg.loop_times:
+            raise ValueError(
+                "H1 continuation beyond final recurrence "
+                f"(completed_recurrences={n}, loop_times={self.cfg.loop_times})"
+            )
         for it in range(n):
             state = self._recur(state, input_embeds, freqs_cis, iteration=it)
         return PrefixCache(
@@ -309,6 +324,23 @@ class HuginnMinimal(nn.Module):
             completed_recurrences=n,
             seq_len=seq_len,
             kind=kind,
+        )
+
+    def replicate_prefix_cache(
+        self, cache: PrefixCache, batch_size: int
+    ) -> PrefixCache:
+        """Expand a B=1 cache to ``batch_size`` rows with identical states."""
+        if batch_size < 1:
+            raise ValueError("batch_size must be >= 1")
+        if cache.hidden.shape[0] != 1:
+            raise ValueError("replicate_prefix_cache requires a B=1 source cache")
+        return PrefixCache(
+            hidden=cache.hidden.expand(batch_size, -1, -1).contiguous(),
+            input_embeds=cache.input_embeds.expand(batch_size, -1, -1).contiguous(),
+            freqs_cis=cache.freqs_cis,
+            completed_recurrences=cache.completed_recurrences,
+            seq_len=cache.seq_len,
+            kind=cache.kind,
         )
 
     def continue_from_cache(
@@ -334,6 +366,12 @@ class HuginnMinimal(nn.Module):
         boundaries: list[InjectionBoundary] = []
 
         if cache.kind == "h1_three_layer":
+            if cache.completed_recurrences >= self.cfg.loop_times:
+                raise ValueError(
+                    "H1 continuation beyond final recurrence "
+                    f"(completed_recurrences={cache.completed_recurrences}, "
+                    f"loop_times={self.cfg.loop_times})"
+                )
             start = self.cfg.loop_start_layer
             end = start + h1_measurement_layers
             if end > self.cfg.loop_end_layer:
@@ -419,11 +457,14 @@ class HuginnMinimal(nn.Module):
         end = start + h1_measurement_layers
         if end > self.cfg.loop_end_layer:
             raise ValueError("h1_measurement_layers exceeds recurrent span")
-        if (
-            completed_recurrences < 0
-            or completed_recurrences > self.cfg.loop_times
-        ):
+        if completed_recurrences < 0:
             raise ValueError("completed_recurrences out of range")
+        if completed_recurrences >= self.cfg.loop_times:
+            raise ValueError(
+                "H1 continuation beyond final recurrence "
+                f"(completed_recurrences={completed_recurrences}, "
+                f"loop_times={self.cfg.loop_times})"
+            )
         hidden = self.embed(tokens)
         seq_len = tokens.shape[1]
         freqs_cis = self.rope.get_freqs_cis(0, seq_len, hidden.device)

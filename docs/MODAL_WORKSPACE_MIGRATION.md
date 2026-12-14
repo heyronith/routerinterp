@@ -1,7 +1,9 @@
-# Modal workspace migration runbook (T005-P-R1)
+# Modal workspace migration runbook (T005-P-R1; prep T005-M-R2)
 
-**Status:** Specification / runbook only. **$0** in this task.  
+**Status:** Specification / runbook + **read-only verification prep** (`routerinterp.execution.workspace_verify`). **$0**.  
 **Goal:** Move scientific compute to a new Modal workspace under the lifetime budget, without losing provenance of historical T005-B spend.
+
+**T005-M-R2:** `prepare_workspace_verification_plan()` / `verify_workspace_readonly(execute=False|True)` records identity, credit, and billing **read-only** checks. Default `execute=False` for CI. Never launches jobs.
 
 ## 1. Pre-migration inventory (non-billable where possible)
 
