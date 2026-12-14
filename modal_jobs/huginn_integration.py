@@ -117,6 +117,22 @@ GPU_BUILD_PYTHON_PACKAGES: tuple[str, ...] = (
     "ninja",
 )
 
+# Explicit host compilers for CUDA 12.8 / PyTorch Linux extensions (T005-B-R2).
+GPU_CC = "/usr/bin/gcc-13"
+GPU_CXX = "/usr/bin/g++-13"
+GPU_CUDA_HOME = "/usr/local/cuda"
+
+GPU_COMPILE_ENV: dict[str, str] = {
+    "CC": GPU_CC,
+    "CXX": GPU_CXX,
+    "CUDA_HOME": GPU_CUDA_HOME,
+    "TORCH_CUDA_ARCH_LIST": "9.0",
+    "FLASH_ATTENTION_FORCE_BUILD": "TRUE",
+    "MAX_JOBS": "4",
+    "NVCC_THREADS": "4",
+    "ENABLE_FLASH_ATTENTION_3": "true",
+}
+
 
 def image_recipe() -> dict[str, Any]:
     pins = load_huginn_pins()
@@ -139,6 +155,25 @@ def image_recipe() -> dict[str, Any]:
             )
             for name in GPU_BUILD_PYTHON_PACKAGES
         },
+        "compiler": {
+            "apt_packages": ["gcc-13", "g++-13"],
+            "CC": GPU_CC,
+            "CXX": GPU_CXX,
+            "CUDA_HOME": GPU_CUDA_HOME,
+            "TORCH_CUDA_ARCH_LIST": "9.0",
+            "FLASH_ATTENTION_FORCE_BUILD": "TRUE",
+            "preflight_before_expensive_compile": True,
+            "source_notes": {
+                "fa3": (
+                    "hopper/setup.py uses FLASH_ATTENTION_FORCE_BUILD, CUDA_HOME, "
+                    "and torch cpp_extension (expects g++ on Linux)"
+                ),
+                "xllm": (
+                    "Dockerfile sets CUDA_HOME + TORCH_CUDA_ARCH_LIST=9.0; "
+                    "setup.py builds CUDAExtension with CXX/NVCC flags"
+                ),
+            },
+        },
         "installed_versions_path": INSTALLED_DEPS_PATH,
         "flash_attention": {
             "package": "flash_attn_3",
@@ -146,6 +181,7 @@ def image_recipe() -> dict[str, Any]:
             "commit": FA3_COMMIT,
             "subdirectory": "hopper",
             "requires_build_python_packages": list(GPU_BUILD_PYTHON_PACKAGES),
+            "force_build": True,
         },
         "xllm_loop": {
             "repo": "https://github.com/ifm-ai/xllm-loop",
@@ -160,6 +196,9 @@ def image_recipe() -> dict[str, Any]:
             "ENABLE_FLASH_ATTENTION_3": "true",
             "HF_XET_HIGH_PERFORMANCE": "1",
             "TORCH_CUDA_ARCH_LIST": "9.0",
+            "CUDA_HOME": GPU_CUDA_HOME,
+            "CC": GPU_CC,
+            "CXX": GPU_CXX,
             "ROUTERINTERP_ROOT": REMOTE_ROOT,
         },
         "build_authorized": False,
@@ -220,6 +259,77 @@ def build_download_image(modal_module: Any) -> Any:
     return img
 
 
+def _gpu_compiler_preflight_command() -> str:
+    """Shell + Python checks that must pass before FA3/xLLM compilation."""
+    # Single quoted heredoc keeps the script intact inside Modal run_commands.
+    return r"""
+set -euo pipefail
+echo '=== T005-B-R2 compiler preflight (fail early) ==='
+test -x /usr/bin/gcc-13
+test -x /usr/bin/g++-13
+test -x /usr/local/cuda/bin/nvcc
+export PATH="/usr/local/cuda/bin:${PATH}"
+export CC=/usr/bin/gcc-13
+export CXX=/usr/bin/g++-13
+export CUDA_HOME=/usr/local/cuda
+export TORCH_CUDA_ARCH_LIST=9.0
+export FLASH_ATTENTION_FORCE_BUILD=TRUE
+echo "-- gcc-13 --"
+/usr/bin/gcc-13 --version
+echo "-- g++-13 --"
+/usr/bin/g++-13 --version
+echo "-- nvcc --"
+nvcc --version
+echo "-- env --"
+echo "CC=$CC"
+echo "CXX=$CXX"
+echo "CUDA_HOME=$CUDA_HOME"
+echo "TORCH_CUDA_ARCH_LIST=$TORCH_CUDA_ARCH_LIST"
+echo "FLASH_ATTENTION_FORCE_BUILD=$FLASH_ATTENTION_FORCE_BUILD"
+python - <<'PY'
+import importlib
+import os
+import sys
+
+import torch
+from torch.utils import cpp_extension
+
+required_env = {
+    "CC": "/usr/bin/gcc-13",
+    "CXX": "/usr/bin/g++-13",
+    "CUDA_HOME": "/usr/local/cuda",
+    "TORCH_CUDA_ARCH_LIST": "9.0",
+    "FLASH_ATTENTION_FORCE_BUILD": "TRUE",
+}
+for key, expected in required_env.items():
+    actual = os.environ.get(key)
+    print(f"env {key}={actual!r}")
+    if actual != expected:
+        raise SystemExit(f"incompatible env {key}: {actual!r} != {expected!r}")
+
+print(f"python={sys.version.split()[0]}")
+print(f"torch={torch.__version__}")
+print(f"torch.version.cuda={torch.version.cuda}")
+if not str(torch.__version__).startswith("2.11.0"):
+    raise SystemExit(f"unexpected torch version {torch.__version__!r}")
+if torch.version.cuda is None:
+    raise SystemExit("torch was not built with CUDA")
+
+cxx = cpp_extension.get_cxx_compiler()
+print(f"torch_cpp_extension_cxx={cxx!r}")
+if "g++" not in os.path.basename(cxx) and "g++" not in cxx:
+    # get_cxx_compiler should honor $CXX; reject clang defaults.
+    raise SystemExit(f"PyTorch cxx compiler is not g++: {cxx!r}")
+
+for mod in ("wheel", "setuptools", "packaging", "ninja"):
+    importlib.import_module(mod)
+    print(f"python_dep_ok {mod}")
+
+print("compiler_preflight_ok")
+PY
+""".strip()
+
+
 def build_gpu_image(modal_module: Any) -> Any:
     """CUDA / PyTorch / FA3 / xLLM image definition (not built on CPU import)."""
     pins = load_huginn_pins()
@@ -241,6 +351,8 @@ def build_gpu_image(modal_module: Any) -> Any:
         .apt_install(
             "git",
             "build-essential",
+            "gcc-13",
+            "g++-13",
             "ninja-build",
             "cmake",
             "pkg-config",
@@ -263,8 +375,15 @@ def build_gpu_image(modal_module: Any) -> Any:
         # FA3 hopper + xLLM editable installs require these under --no-build-isolation.
         .pip_install(*GPU_BUILD_PYTHON_PACKAGES)
         .run_commands(
+            _gpu_compiler_preflight_command(),
+            env=dict(GPU_COMPILE_ENV),
+        )
+        .run_commands(
             "python -m pip install --no-build-isolation "
             f'"{fa3_url}"',
+            env=dict(GPU_COMPILE_ENV),
+        )
+        .run_commands(
             f"git clone https://github.com/ifm-ai/xllm-loop.git /opt/xllm-loop"
             f" && cd /opt/xllm-loop && git checkout {pins.code_commit}"
             " && python -m pip install -r requirements.txt"
@@ -272,17 +391,16 @@ def build_gpu_image(modal_module: Any) -> Any:
             " && python -m pip install -e . --no-build-isolation"
             " --config-settings editable_mode=compat"
             f" && python -m pip freeze > {INSTALLED_DEPS_PATH}",
-            env={
-                "TORCH_CUDA_ARCH_LIST": "9.0",
-                "MAX_JOBS": "4",
-                "ENABLE_FLASH_ATTENTION_3": "true",
-            },
+            env=dict(GPU_COMPILE_ENV),
         )
         .env(
             {
                 "ENABLE_FLASH_ATTENTION_3": "true",
                 "HF_XET_HIGH_PERFORMANCE": "1",
                 "TORCH_CUDA_ARCH_LIST": "9.0",
+                "CUDA_HOME": GPU_CUDA_HOME,
+                "CC": GPU_CC,
+                "CXX": GPU_CXX,
                 "PYTHONPATH": "/opt/xllm-loop:${PYTHONPATH}",
                 "XLLM_REPO_ROOT": "/opt/xllm-loop",
                 "ROUTERINTERP_ROOT": REMOTE_ROOT,

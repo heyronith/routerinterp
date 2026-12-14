@@ -67,7 +67,12 @@ OPERATION_RUN_IDS: dict[OperationName, str] = {
 # Explicitly authorized one-shot retries (must also appear in authorizations.toml).
 # Arbitrary run IDs are rejected; only listed retries bind to the operation.
 OPERATION_RETRY_RUN_IDS: dict[OperationName, frozenset[str]] = {
-    "image_build": frozenset({"T005-B-image-build-R1"}),
+    "image_build": frozenset(
+        {
+            "T005-B-image-build-R1",
+            "T005-B-image-build-R2",
+        }
+    ),
 }
 
 CAMPAIGN_RUN_ID = "T005-B-total"

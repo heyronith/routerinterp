@@ -17,9 +17,14 @@ from routerinterp.execution.t005b_ops import _resolve_run_id, cmd_plan
 
 def test_image_build_retry_run_id_bound() -> None:
     assert "T005-B-image-build-R1" in allowed_run_ids("image_build")
+    assert "T005-B-image-build-R2" in allowed_run_ids("image_build")
     assert_run_id_bound(
         "image_build",
         Authorization(task_id="T005-B", run_id="T005-B-image-build-R1"),
+    )
+    assert_run_id_bound(
+        "image_build",
+        Authorization(task_id="T005-B", run_id="T005-B-image-build-R2"),
     )
     assert_run_id_bound(
         "image_build",
@@ -28,7 +33,7 @@ def test_image_build_retry_run_id_bound() -> None:
     with pytest.raises(PreflightError, match="not bound"):
         assert_run_id_bound(
             "image_build",
-            Authorization(task_id="T005-B", run_id="T005-B-image-build-R2"),
+            Authorization(task_id="T005-B", run_id="T005-B-image-build-R99"),
         )
 
 

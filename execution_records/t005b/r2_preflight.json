@@ -1,0 +1,55 @@
+{
+  "build_python_packages": [
+    "wheel",
+    "setuptools",
+    "packaging",
+    "ninja"
+  ],
+  "campaign_cap_usd": 15.0,
+  "campaign_consumed_usd": 5.8902206,
+  "compile_env": {
+    "CC": "/usr/bin/gcc-13",
+    "CUDA_HOME": "/usr/local/cuda",
+    "CXX": "/usr/bin/g++-13",
+    "ENABLE_FLASH_ATTENTION_3": "true",
+    "FLASH_ATTENTION_FORCE_BUILD": "TRUE",
+    "MAX_JOBS": "4",
+    "NVCC_THREADS": "4",
+    "TORCH_CUDA_ARCH_LIST": "9.0"
+  },
+  "fa3_xllm_source_check": "inspected hopper/setup.py FORCE_BUILD+CUDA_HOME; xLLM Dockerfile CUDA_HOME+TORCH_CUDA_ARCH_LIST; no extra speculative deps beyond gcc-13/g++-13",
+  "gpu_smoke_estimate_usd": 3.4877008,
+  "image_build_estimate_usd": 1.4533104,
+  "ledger_preserved": {
+    "T005-B-checkpoint-download": 1.1802672,
+    "T005-B-image-build": 1.4533104,
+    "T005-B-image-build-R1": 1.4533104,
+    "T005-B-volume-create": 1.8033325999999998
+  },
+  "platform_billing_before": {
+    "billed_cost_usd": 3.2,
+    "metered_cost_usd": 71.86
+  },
+  "prerequisite_commit": "cb6d0b0a8df755f1b8842a47a99efc857dec77de",
+  "preserve_checkpoint": true,
+  "preserve_ledger": true,
+  "preserve_volumes": true,
+  "proceed": true,
+  "rebuild_and_smoke_need_usd": 4.9410112,
+  "recipe_hash": "cbce3fbc5513af25d7afdfd14f80eb20fa05e938f5af5e7d567e6c84be475350",
+  "remaining_usd": 9.1097794,
+  "retry_run_id": "T005-B-image-build-R2",
+  "task": "T005-B-R2",
+  "volumes_verified": {
+    "routerinterp-artifacts": {
+      "created_at": "2026-12-13 18:31:14.609207-06:00",
+      "hydrated": true,
+      "object_id": "vo-WHnt6WfTyopmN8UjrB1ogw"
+    },
+    "routerinterp-models": {
+      "created_at": "2026-12-13 18:31:14.448169-06:00",
+      "hydrated": true,
+      "object_id": "vo-wVf4N4iU1RZ1cS69jczVF9"
+    }
+  }
+}
