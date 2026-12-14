@@ -1,12 +1,12 @@
 # T005-B user expenditure authorization.
-# Revised campaign ceiling: $18.00 (T005-B-R4-A-R1 final preflight).
-# Application estimates are not Modal billing caps — monitor platform usage.
+# Campaign ceiling: $18.00 (authoritative; supersedes older $15 review figures).
+# Application ledger ≠ Modal platform billed spend — see tasks/T005-P.md §6.
 # Workspace HF secret: ROUTERINTERP_HF_SECRET_NAME=hf-token (never commit credentials).
-# Prior image-build retries R1–R3 are consumed in the ledger (do not re-use).
-# T005-B-image-build-R4: bounded FA3/xLLM recovery at agreed $4.25055 (prepared;
-#   not consumed until explicit execution clearance).
-# Preserve $4.00 for T005-B-gpu-smoke (unconsumed).
+# Image-build R1–R4 authorizations are consumed in the ledger (do not re-use).
+# T005-B-image-build-R4: $4.25055 consumed at launch; platform metered ≈ $0.00001152.
+# Live ledger consumed_usd ≈ 13.0473914. Preserve $4.00 smoke (still unconsumed).
 # R3 platform-overage holdback $0.4766896 remains enforced in campaign guards.
+# T005-P: FA3 compile path discontinued for planned execution; no new image-build spend here.
 
 approvals = [
     { task_id = "T005-B", run_id = "T005-B-total", approved_by = "user+research-lead", max_budget_usd = 18.0, max_runtime_seconds = 7200.0, max_cpu_cores = 8.0, max_memory_gib = 64.0, max_containers = 1, min_containers = 0, retries = 0, scaledown_window_seconds = 10.0, startup_timeout_seconds = 600.0, startup_overhead_seconds = 600.0, storage_gib_months = 20.0, network_egress_gib = 20.0, expires_at = "2026-12-20T23:59:59+00:00" },

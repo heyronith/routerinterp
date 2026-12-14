@@ -1,8 +1,8 @@
-# Model specification (IPR-01-R3)
+# Model specification (IPR-01-R3; amended T005-P)
 
-**Status:** Research-lead-authorized model-strategy amendment under IPR-01-R3. Documentation only.  
+**Status:** Research-lead-authorized model-strategy under IPR-01-R3, **amended by T005-P** (minimal PyTorch runtime transition). Documentation only for T005-P.  
 **Prerequisite:** IPR-01-R2 approved at `09104ba71628929a172ef29cd52d6ecb5dfb82b9`.  
-**Does not clear IPR-01.** Does not authorize downloads, GPU jobs, or T005.
+**T005-P does not** download weights, run GPU jobs, consume authorizations, or start T006.
 
 ## Evidence classes
 
@@ -66,17 +66,19 @@ Configuration mirror: `configs/model.toml`.
 | Hub tip vs manifest | Hub `sha` `f1321d5…` is the immutable revision to record at download. Manifest integrity is enforced by `manifest_sha256` over listed files. |
 | Shard content hashes | Listed in manifest; **not re-hashed locally** (no weight download). Integrity check deferred to T005 download+verify. |
 | Trained `A_log` / `dt_bias` values | Not read (would require weight load). Per-dimension decay rates deferred to instrumentation. |
-| FA3 / GPU claim | Card requires CUDA + FlashAttention 3 (`ENABLE_FLASH_ATTENTION_3=true`). The **xllm-loop README** (pinned commit family) documents that the Part I paper experiments ran on **H200** and that the release was checked with Python 3.12, PyTorch 2.11.0+cu128, and FlashAttention 3.0.0 — that is the attribution for the H200 fallback (IPR-01-F-N6). Preferred GPU per research-lead instruction remains **H100 80 GB with FA3**, subject to compatibility verification in T005. |
+| FA3 / GPU claim (historical) | Card requires CUDA + FlashAttention 3 for the **stock xLLM** path. Part I paper runs attributed to H200 + FA3 in upstream docs (IPR-01-F-N6). |
+| Runtime transition (T005-P) | **Custom FA3/xLLM compilation discontinued** for planned project execution after T005-B image-build failures. Proposed path: **minimal PyTorch runtime** without custom CUDA extensions (`docs/MINIMAL_PYTORCH_RUNTIME.md`). Stock xLLM+FA3 code and T005-B evidence remain for provenance only. |
 
-### 2.3 Dependencies (from public docs / source; not installed here)
+### 2.3 Dependencies
 
 | Dependency | Requirement | Status |
 | --- | --- | --- |
-| xllm-loop | Commit `755c7b3…` | Verified pin |
-| Python / PyTorch / FA3 | Card + design review cite Python 3.12, PyTorch 2.11+cu128, FlashAttention 3; **exact env lock deferred to T005** | Provisional / deferred |
-| Attention backend | Prefer FA3 with `ENABLE_FLASH_ATTENTION_3=true`; keep backend **fixed** across conditions of an experiment | Finalized principle |
-| Precision | BF16 weights; loader applies TF32 matmul policy (`native_inference.py`) | Verified in source |
-| Not a `transformers` checkpoint | `AutoModel.from_pretrained` cannot load; native loader required | Verified (card) |
+| xllm-loop (semantics pin) | Commit `755c7b3…` — **source of truth for computational semantics** | Verified pin |
+| Proposed runtime | Standard **PyTorch + safetensors + tokenizers**; no FA3 / `xllm_extension` / custom CUDA | T005-P specification |
+| Historical stock path | Python 3.12, PyTorch 2.11+cu128, FlashAttention 3 (card) | Preserved; not required for proposed path |
+| Attention backend | Keep backend **fixed** within each experiment; proposed default = pure causal softmax (or SDPA only after equivalence) | Finalized principle |
+| Precision | BF16 weights; TF32 matmul policy as in `native_inference.configure_native_runtime` | Verified in source |
+| Not a `transformers` AutoModel checkpoint | Native key layout / loader semantics required | Verified (card) |
 
 ---
 
@@ -146,14 +148,17 @@ Do **not** implement hooks or initialization patches in IPR-01-R3.
 ## 5. Engineering validation sequence (minimum; T005/T008)
 
 1. Checkpoint integrity verification against `artifact_manifest.json` / `manifest_sha256`.
-2. Native inference smoke test.
-3. Hooked-versus-unhooked equivalence.
-4. Repeated-run numerical checks (flip floor).
-5. Route freezing / replay identity (clamp-to-self, replay-to-self).
-6. Positive-control detection through B−C and D−A.
-7. Throughput and memory benchmarking.
+2. **Minimal-runtime** smoke + numerical fidelity suite (see `docs/MINIMAL_PYTORCH_RUNTIME.md` §5); published benchmarks alone are insufficient.
+3. Behavioral gates: Part I **HellaSwag** protocol and **Appendix C** frozen-identity expert intervention.
+4. Hooked-versus-unhooked equivalence.
+5. Repeated-run numerical checks (flip floor).
+6. Route freezing / replay identity (clamp-to-self, replay-to-self).
+7. Positive-control detection through B−C and D−A.
+8. Throughput and memory benchmarking.
 
 Tiny random-weight Huginn fixture may support early hook/clamp tests; it does not replace checkpoint validation.
+
+**Batch-size-one:** reference path uses `B=1` so `_hashed_normal_state` batch term is 0. Do not silently introduce row-independent initialization.
 
 ---
 
@@ -171,17 +176,18 @@ Representation-validation failure is a **feasibility limitation**, not falsifica
 
 ## 7. Replication candidates (Phase 5; not automatically authorized)
 
-Verified public Hub presence and config fields (2026-12-13); licensing Apache-2.0 on cards inspected:
+Verified public Hub presence and config fields (2026-12-13 / T005-P 2026-12-14); licensing Apache-2.0 on cards inspected:
 
 | Candidate | Hub ID | Scientific role | Config notes (verified) |
 | --- | --- | --- | --- |
+| **MoE-Ouro-500B (provisional priority)** | `IFM/LoopedLM-P1-moe-ouro-500b` | Full-stack loop MoE comparator to Huginn | `arch=transformer`, `loop_times=4`, MoE top-2 sigmoid; Hub `sha` `f0e9c8af…`; `manifest_sha256` `f4b8fcb3…` |
 | Huginn 336B | `IFM/LoopedLM-P1-moe-huginn-336b` | Within-architecture training-stage robustness | Same 8/12/8 Huginn; diagonal injection; normal state init |
 | MoE-middle (no injection) | `IFM/LoopedLM-P1-moe-middle-500b` | Input-injection comparison (pair) | `huginn_input_injection=none`; `state_init=input` |
 | MoE-middle + injection | `IFM/LoopedLM-P1-moe-middle-input-injection-500b` | Input-injection comparison (pair) | `diagonal` injection; `state_init=input` |
 | Dense Huginn | `IFM/LoopedLM-P1-dense-huginn-500b` | Recurrence without expert routing | `num_experts=0` |
 | MoE-FF112 | `IFM/LoopedLM-P1-moe-ff112-500b` | Depth-matched non-recurrent MoE | `arch=transformer`, 112 layers, `loop_times=1` |
 
-Prioritize after the primary pilot by scientific contribution. Resource estimates: see `docs/COMPUTE_FEASIBILITY.md`. Full integration deferred to T021 (and related Phase 5 tasks).
+Prioritize after the primary pilot by scientific contribution. Resource estimates: see `docs/COMPUTE_FEASIBILITY.md`. Full integration deferred to T021 (and related Phase 5 tasks). MoE-Ouro is **not** a substitute for Huginn-500B as primary.
 
 ---
 

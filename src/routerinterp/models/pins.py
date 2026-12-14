@@ -76,7 +76,13 @@ def load_huginn_pins(path: Path | None = None) -> HuginnPins:
         num_activated_experts=int(architecture["num_activated_experts"]),
         vocab_size=int(architecture["vocab_size"]),
         preferred_gpu=str(hardware["preferred_gpu"]),
-        require_flash_attention_3=bool(code["require_flash_attention_3"]),
+        # Stock xLLM upstream still documents FA3; proposed minimal runtime does not.
+        require_flash_attention_3=bool(
+            code.get(
+                "stock_xllm_require_flash_attention_3",
+                code["require_flash_attention_3"],
+            )
+        ),
     )
     validate_pins(pins)
     return pins

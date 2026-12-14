@@ -14,13 +14,21 @@ from routerinterp.models.bounded_compile import (
 )
 from routerinterp.models.estimate import CHECKPOINT_GIB, VOLUME_STORAGE_GIB_MONTHS
 
-# Post-R3 ledger (preserved; must not be rewritten by preflight).
-LEDGER_CONSUMED_USD = 8.7968414
+# Ledger snapshots (application authorization envelopes — not Modal billed spend).
+# Post-R3 (before R4 consume): used by historical R4-A preflight helpers/tests.
+LEDGER_CONSUMED_USD_POST_R3 = 8.7968414
+# Post-R4: includes T005-B-image-build-R4 authorization $4.25055 at launch.
+# Platform metered for that app was ≈ $0.00001152 — do not equate to ledger.
+LEDGER_CONSUMED_USD_POST_R4 = 13.0473914
+LEDGER_CONSUMED_USD = LEDGER_CONSUMED_USD_POST_R4
 R3_HOLDBACK_USD = 0.4766896
 SMOKE_RESERVE_USD = 4.0
+# $15 is historical/outdated for remaining-budget math; ceiling is $18.
 PRIOR_CAMPAIGN_CAP_USD = 15.0
 PREPARED_CAMPAIGN_CAP_USD = 18.0
 PROPOSED_CAMPAIGN_CAP_USD = PREPARED_CAMPAIGN_CAP_USD
+R4_AUTHORIZATION_CONSUMED_USD = 4.25055
+R4_PLATFORM_METERED_USD = 0.00001152
 
 # Planning slice for artifacts volume alongside the checkpoint models volume.
 ARTIFACTS_STORAGE_GIB_PLANNING = 5.0
@@ -66,10 +74,20 @@ def billing_reconciliation() -> dict[str, Any]:
         },
         "ledger": {
             "consumed_usd": LEDGER_CONSUMED_USD,
+            "consumed_usd_post_r3": LEDGER_CONSUMED_USD_POST_R3,
+            "consumed_usd_post_r4": LEDGER_CONSUMED_USD_POST_R4,
+            "r4_authorization_consumed_usd": R4_AUTHORIZATION_CONSUMED_USD,
+            "r4_platform_metered_usd": R4_PLATFORM_METERED_USD,
             "r3_holdback_usd": R3_HOLDBACK_USD,
             "smoke_reserve_usd": SMOKE_RESERVE_USD,
             "smoke_untouched": True,
+            "note": (
+                "consumed_usd is the live application ledger total. "
+                "R4 authorization ($4.25055) ≠ R4 platform metered (~$1.15e-5). "
+                "Campaign ceiling is $18 (not $15)."
+            ),
         },
+        "campaign_ceiling_usd": PREPARED_CAMPAIGN_CAP_USD,
         "ongoing_storage": {
             "checkpoint_gib_approx": CHECKPOINT_GIB,
             "artifacts_gib_planning": ARTIFACTS_STORAGE_GIB_PLANNING,

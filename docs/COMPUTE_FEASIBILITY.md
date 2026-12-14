@@ -8,11 +8,12 @@
 
 | Role | Configuration | Status |
 | --- | --- | --- |
-| Preferred | One **H100 80 GB** with **FlashAttention 3** | Research-lead instruction; compatibility verification deferred to T005 |
-| Fallback | **H200** where scientifically or technically necessary | Card emphasizes FA3; H200 listed on Modal |
-| Alternatives | A100 80 GB / L40S (FA2 path) only with cross-backend routing equivalence checks | Provisional |
+| Preferred (T005-P) | One GPU ≥~24–40 GiB for BF16 Huginn weights + activations; **H100 80 GB** for throughput | FA3 **not** required for proposed minimal PyTorch runtime |
+| Historical stock xLLM | H100/H200 **with FlashAttention 3** | Discontinued for planned execution; provenance only |
+| Fallback | **H200** where scientifically or technically necessary | Listed on Modal |
+| Alternatives | A100 80 GB / L40S only with cross-backend routing equivalence checks | Provisional |
 
-Keep attention backend and precision policy **fixed** across all conditions of a given experiment.
+Keep attention backend and precision policy **fixed** across all conditions of a given experiment. See `docs/MINIMAL_PYTORCH_RUNTIME.md` and `tasks/T005-P.md` §7 for revised bring-up estimates.
 
 ## 2. Modal pricing (verified 2026-12-13)
 

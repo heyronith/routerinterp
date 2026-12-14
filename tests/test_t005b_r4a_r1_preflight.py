@@ -210,9 +210,15 @@ def test_billing_and_storage_reconciliation() -> None:
         17.0 * 0.09
     )
     assert recon["ledger"]["smoke_untouched"] is True
-    assert recon["ledger"]["consumed_usd"] == pytest.approx(8.7968414)
+    # Live ledger is post-R4 (authorization consume ≠ platform metered).
+    assert recon["ledger"]["consumed_usd"] == pytest.approx(13.0473914)
+    assert recon["ledger"]["consumed_usd_post_r3"] == pytest.approx(8.7968414)
+    assert recon["ledger"]["r4_authorization_consumed_usd"] == pytest.approx(4.25055)
+    assert recon["ledger"]["r4_platform_metered_usd"] == pytest.approx(0.00001152)
+    assert recon["campaign_ceiling_usd"] == pytest.approx(18.0)
     assert recon["campaign"]["recovery_fits_under_15"] is False
-    assert recon["campaign"]["recovery_fits_under_18"] is True
+    # R4 already consumed; further $4.25055 recovery does not fit under $18 headroom.
+    assert recon["campaign"]["recovery_fits_under_18"] is False
     assert recon["recovery"]["agreed_authorization_usd"] == pytest.approx(4.25055)
 
 

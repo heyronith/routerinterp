@@ -1,4 +1,4 @@
-# Model configuration (IPR-01-R3).
+# Model configuration (IPR-01-R3; amended T005-P).
 # Specification only: does not download weights or run inference.
 
 [strategy]
@@ -9,6 +9,11 @@ stages_distinguished_by = ["purpose", "data_partitions", "methodological_locks"]
 optional_within_architecture_robustness = "IFM/LoopedLM-P1-moe-huginn-336b"
 tiny_random_huginn_fixture_for_engineering = true
 integrate_other_pretrained_pilot = false
+# T005-P: discontinue custom FA3/xLLM compile for planned execution; keep code/history.
+discontinue_custom_fa3_xllm_compile = true
+proposed_runtime = "minimal_pytorch_safetensors_tokenizers"
+proposed_runtime_spec = "docs/MINIMAL_PYTORCH_RUNTIME.md"
+provisional_replication_candidate = "IFM/LoopedLM-P1-moe-ouro-500b"
 
 [primary]
 hub_id = "IFM/LoopedLM-P1-moe-huginn-500b"
@@ -54,14 +59,20 @@ coda_cannot_feedback = true
 [code]
 repo = "https://github.com/ifm-ai/xllm-loop"
 commit = "755c7b3a91081fe0f83500eabd53bd2490b8b745"
-require_flash_attention_3 = true
+# Semantics pin for the forward pass. Stock FA3 path is historical provenance only.
+require_flash_attention_3 = false
+stock_xllm_require_flash_attention_3 = true
 enable_flash_attention_3_env = "ENABLE_FLASH_ATTENTION_3=true"
 precision_policy = "bf16_weights_tf32_matmuls"
+proposed_attention_backend = "eager_causal_softmax"
+forbid_custom_cuda_extensions_in_proposed_runtime = true
 
 [hardware]
 preferred_gpu = "H100"
 preferred_gpu_memory_gb = 80
 fallback_gpu = "H200"
+# FA3 no longer required for the proposed runtime; GPU still useful for throughput.
+require_fa3_for_proposed_runtime = false
 fix_attention_backend_within_experiment = true
 
 [instrumentation_requirements]
@@ -78,6 +89,10 @@ implement_hooks_in_ipr01_r3 = false
 
 [replication_candidates]
 # Not automatically authorized. Verify again at Phase 5 adoption.
+# Provisional priority (T005-P): MoE-Ouro-500B.
+moe_ouro_500b = "IFM/LoopedLM-P1-moe-ouro-500b"
+moe_ouro_500b_hub_revision = "f0e9c8af22c10f34ac716c52495ceb00525f3556"
+moe_ouro_500b_manifest_sha256 = "f4b8fcb378b7cffcc11810d82dcc10c0884df2ab95a18930d1756ef75ff39172"
 huginn_336b = "IFM/LoopedLM-P1-moe-huginn-336b"
 moe_middle = "IFM/LoopedLM-P1-moe-middle-500b"
 moe_middle_input_injection = "IFM/LoopedLM-P1-moe-middle-input-injection-500b"
