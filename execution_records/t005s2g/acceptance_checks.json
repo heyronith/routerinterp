@@ -1,0 +1,17 @@
+{
+  "all_passed": true,
+  "bf16": true,
+  "expected_routing_key_count": 112,
+  "f1_f8_ok": true,
+  "finite_outputs": true,
+  "l40s": true,
+  "n_comparisons": 18,
+  "natural_and_frozen": true,
+  "negative_tests_ok": true,
+  "perturbation_detection_ok": true,
+  "post_block_hooks": true,
+  "pretrained": true,
+  "routing_keys_verified": true,
+  "shared_storage": true,
+  "thresholds_unrelaxed": true
+}

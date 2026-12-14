@@ -1,0 +1,131 @@
+{
+  "cancellations": [],
+  "deadline_breaches": [],
+  "events": [
+    {
+      "at_utc": "2026-12-14T21:46:25.168803+00:00",
+      "type": "monitor_start"
+    },
+    {
+      "at_utc": "2026-12-14T21:46:25.168907+00:00",
+      "inflight_ops": [],
+      "seen_app_ids": {},
+      "type": "heartbeat"
+    },
+    {
+      "app_id": null,
+      "at_utc": "2026-12-14T21:46:25.169068+00:00",
+      "operation": "numerical_fidelity",
+      "type": "inflight_seen"
+    },
+    {
+      "at_utc": "2026-12-14T21:46:40.182459+00:00",
+      "inflight_ops": [
+        "numerical_fidelity"
+      ],
+      "seen_app_ids": {},
+      "type": "heartbeat"
+    },
+    {
+      "app_id": "ap-Sqb7TO8pvnPmrpiuVyHTam",
+      "at_utc": "2026-12-14T21:46:40.183335+00:00",
+      "operation": "numerical_fidelity",
+      "type": "app_id_captured"
+    },
+    {
+      "at_utc": "2026-12-14T21:46:55.195473+00:00",
+      "inflight_ops": [
+        "numerical_fidelity"
+      ],
+      "seen_app_ids": {
+        "numerical_fidelity": "ap-Sqb7TO8pvnPmrpiuVyHTam"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-14T21:47:10.205179+00:00",
+      "inflight_ops": [
+        "numerical_fidelity"
+      ],
+      "seen_app_ids": {
+        "numerical_fidelity": "ap-Sqb7TO8pvnPmrpiuVyHTam"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-14T21:47:25.218865+00:00",
+      "inflight_ops": [
+        "numerical_fidelity"
+      ],
+      "seen_app_ids": {
+        "numerical_fidelity": "ap-Sqb7TO8pvnPmrpiuVyHTam"
+      },
+      "type": "heartbeat"
+    }
+  ],
+  "final_dir": "/private/tmp/routerinterp_t005s2g_final_20261214T214622Z",
+  "heartbeats": [
+    {
+      "at_utc": "2026-12-14T21:46:25.168907+00:00",
+      "inflight_ops": [],
+      "seen_app_ids": {},
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-14T21:46:40.182459+00:00",
+      "inflight_ops": [
+        "numerical_fidelity"
+      ],
+      "seen_app_ids": {},
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-14T21:46:55.195473+00:00",
+      "inflight_ops": [
+        "numerical_fidelity"
+      ],
+      "seen_app_ids": {
+        "numerical_fidelity": "ap-Sqb7TO8pvnPmrpiuVyHTam"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-14T21:47:10.205179+00:00",
+      "inflight_ops": [
+        "numerical_fidelity"
+      ],
+      "seen_app_ids": {
+        "numerical_fidelity": "ap-Sqb7TO8pvnPmrpiuVyHTam"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-14T21:47:25.218865+00:00",
+      "inflight_ops": [
+        "numerical_fidelity"
+      ],
+      "seen_app_ids": {
+        "numerical_fidelity": "ap-Sqb7TO8pvnPmrpiuVyHTam"
+      },
+      "type": "heartbeat"
+    }
+  ],
+  "limits": {
+    "arc_easy": 7200.0,
+    "arc_easy_n100": 1210.0,
+    "behavioral_pilot": 1210.0,
+    "checkpoint_download": 2520.0,
+    "hellaswag": 7200.0,
+    "hellaswag_n100": 1210.0,
+    "image_create": 780.0,
+    "independent_numerical_fidelity": 1210.0,
+    "l40s_smoke": 1200.0,
+    "numerical_fidelity": 1210.0,
+    "throughput_calibration": 1800.0,
+    "volume_create": 180.0
+  },
+  "runtime_dir": "/private/tmp/routerinterp_t005s2g_runtime_20261214T214622Z",
+  "seen_app_ids": {
+    "numerical_fidelity": "ap-Sqb7TO8pvnPmrpiuVyHTam"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "billing_summary_after": "Metered Cost:                19.94  \n    Volumes:                   19.64  \n    Ephemeral Apps:             0.28  \n    Network Egress:             0.02  \n  Credits:                     -0.28  \n  Free Storage:               -19.64  \n  Network Egress Allowance:    -0.02  \n  Billed Cost:                 $0.00",
+  "billing_summary_before": "Metered Cost:                19.92  \n    Volumes:                   19.64  \n    Ephemeral Apps:             0.26  \n    Network Egress:             0.02  \n  Free Storage:               -19.64  \n  Credits:                     -0.26  \n  Network Egress Allowance:    -0.02  \n  Billed Cost:                 $0.00",
+  "estimated_cost_usd": 0.9448756,
+  "ledger_delta_usd": 0.9448756,
+  "note": "Platform billing summary may show $0 when credits cover ephemeral usage"
+}

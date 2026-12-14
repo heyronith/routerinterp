@@ -8,7 +8,8 @@ All notable repository changes are recorded here. Experimental results are not e
 
 - Post-block activations via temporary forward hooks; F4 = primary ExpertSwiGLU vs reference; negative detection tests.
 - Finite outputs, L40S/BF16 placement, unrelaxed thresholds; monitor heartbeat + verified termination gates; raw results preserved on failure.
-- Activate ≤$2 numerical auth; one monitored L40S campaign. Evidence: `execution_records/t005s2g/`. No retries / sweeps / redownloads / T006.
+- Activated ≤$2 auth; one monitored L40S campaign (`ap-Sqb7TO8pvnPmrpiuVyHTam`): 18 comparisons, 112 keys, all acceptance gates ok; $0.944876 consumed.
+- Evidence: `execution_records/t005s2g/`. Stop for independent audit. No retries / sweeps / redownloads / T006.
 
 ### T005-S2-F-R1 — Numerical fidelity execution integration (2026-12-14)
 

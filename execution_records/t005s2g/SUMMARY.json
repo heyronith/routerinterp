@@ -1,0 +1,139 @@
+{
+  "acceptance": {
+    "all_passed": true,
+    "bf16": true,
+    "expected_routing_key_count": 112,
+    "f1_f8_ok": true,
+    "finite_outputs": true,
+    "l40s": true,
+    "n_comparisons": 18,
+    "natural_and_frozen": true,
+    "negative_tests_ok": true,
+    "perturbation_detection_ok": true,
+    "post_block_hooks": true,
+    "pretrained": true,
+    "routing_keys_verified": true,
+    "shared_storage": true,
+    "thresholds_unrelaxed": true
+  },
+  "activation_commit": "d492bd0bce32d3de729660ab88a530fc277aaa14",
+  "app_id": "ap-Sqb7TO8pvnPmrpiuVyHTam",
+  "authorization": {
+    "estimated_cost_usd": 0.9448756,
+    "ledger_consumed_total_for_run_usd": 0.9448756,
+    "ledger_consumed_usd": 0.9448756,
+    "max_budget_usd": 2.0,
+    "run_id": "T005-S2-F-l40s-numerical-fidelity",
+    "status": "active",
+    "task_id": "T005-S2-F"
+  },
+  "baseline": "473cf2049ae756f384fbcaf5849f90c0625c7cb4",
+  "billing_reconciliation": {
+    "billing_summary_after": "Metered Cost:                19.94  \n    Volumes:                   19.64  \n    Ephemeral Apps:             0.28  \n    Network Egress:             0.02  \n  Credits:                     -0.28  \n  Free Storage:               -19.64  \n  Network Egress Allowance:    -0.02  \n  Billed Cost:                 $0.00",
+    "billing_summary_before": "Metered Cost:                19.92  \n    Volumes:                   19.64  \n    Ephemeral Apps:             0.26  \n    Network Egress:             0.02  \n  Free Storage:               -19.64  \n  Credits:                     -0.26  \n  Network Egress Allowance:    -0.02  \n  Billed Cost:                 $0.00",
+    "estimated_cost_usd": 0.9448756,
+    "ledger_delta_usd": 0.9448756,
+    "note": "Platform billing summary may show $0 when credits cover ephemeral usage"
+  },
+  "claims_pretrained_fidelity": false,
+  "execution_commit": "d492bd0bce32d3de729660ab88a530fc277aaa14",
+  "f1_f8": {
+    "ok": true,
+    "thresholds_unrelaxed": true
+  },
+  "memory": {
+    "max_memory_allocated_bytes": 17639320064,
+    "max_memory_allocated_gib": 16.427896976470947,
+    "max_memory_reserved_bytes": 17744003072,
+    "max_memory_reserved_gib": 16.525390625
+  },
+  "monitor": {
+    "heartbeats": 1,
+    "heartbeats_ok": true,
+    "n_heartbeat_events": 5,
+    "n_heartbeats_list": 5,
+    "require_heartbeats": true,
+    "require_verified_termination": true
+  },
+  "n_comparisons": 18,
+  "negative_tests": {
+    "f4_perturbation": {
+      "comparison": "perturbed_ExpertSwiGLU_vs_clean_ref",
+      "max_abs_err": 0.003461679210886359,
+      "ok": true,
+      "pass_if_le": 1e-05,
+      "perturbation_detected": true
+    },
+    "ok": true,
+    "post_block_perturbation": {
+      "clean_comparison_ok": true,
+      "max_block_abs_err": 1.000000238418579,
+      "n_independent_keys": 10,
+      "n_primary_hooks": 10,
+      "ok": true,
+      "perturbation_detected": true,
+      "victim_key": [
+        "coda",
+        0,
+        5
+      ]
+    },
+    "reference_perturbation": {
+      "clean_comparison_ok": true,
+      "indices_mismatched": false,
+      "ok": true,
+      "perturbation_detected": true,
+      "perturbed_logits_max_abs_err": 0.0001755356788635254,
+      "perturbed_score_max_abs_err": 0.09179985523223877
+    }
+  },
+  "ok": true,
+  "placement": {
+    "bf16": true,
+    "cuda_available": true,
+    "device_name": "NVIDIA L40S",
+    "dtype": "torch.bfloat16",
+    "l40s": true
+  },
+  "prohibitions": [
+    "no_automatic_retries",
+    "no_threshold_relaxation",
+    "no_full_benchmark_sweeps",
+    "no_checkpoint_redownload",
+    "no_T006"
+  ],
+  "raw_comparison_archived": true,
+  "raw_paths": [
+    "raw_comparison.json",
+    "remote_result.json",
+    "t005s2g_numerical_fidelity_raw.json",
+    "execute_result.json"
+  ],
+  "recorded_at_utc": "2026-12-14T21:47:44.490585+00:00",
+  "routing_key_count": 112,
+  "status": "ok",
+  "task": "T005-S2-G",
+  "termination": {
+    "evidence": {
+      "app_id": "ap-Sqb7TO8pvnPmrpiuVyHTam",
+      "app_id_matched": true,
+      "evidence_app_id": "ap-Sqb7TO8pvnPmrpiuVyHTam",
+      "method": "app.stop+info",
+      "ok": true,
+      "state": "STOPPED",
+      "stopped_at": "2026-12-14 21:47:25.204032+00:00",
+      "stopped_by": "ronithworks",
+      "verified": true,
+      "version": null
+    },
+    "ok": true,
+    "verification": {
+      "app_id": "ap-Sqb7TO8pvnPmrpiuVyHTam",
+      "app_id_matched": true,
+      "ok": true,
+      "require_verified_termination": true,
+      "state": "STOPPED",
+      "verified": true
+    }
+  }
+}
