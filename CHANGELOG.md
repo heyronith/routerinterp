@@ -4,6 +4,13 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T005-S2-B-R2 — Calibration integration corrections (2026-12-14)
+
+- Unpack `(model, meta)` from checkpoint loader; attach source to existing Modal image without rebuilding deps.
+- Align reference tensors to activation device/dtype; measure H1/H2 prefix at recurrence boundaries.
+- Enforce authorized == application resources; persist failure/cancellation evidence; accurate numerical-reference limitations.
+- Evidence: `execution_records/t005s2b_r2/`. Report: `tasks/T005-S2-B-R2.md`. Auth remains proposed; no paid launch.
+
 ### T005-S2-B-R1 — Calibration execution readiness (2026-12-14)
 
 - Throughput accepts external pretrained models; prefix/H1/H2 timed separately; independent functional reference from weights.

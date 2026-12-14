@@ -1,0 +1,1412 @@
+{
+  "authorization_usd": 0,
+  "baseline": "27af2e7efaf3c37aa788b272ddd4bfa99ddcdc66",
+  "calibration_readiness": {
+    "authorization_usd": 0,
+    "ceiling_usd": 2.0,
+    "cost_plan": {
+      "aggregate_watchdog_seconds": 1510.0,
+      "authorized": false,
+      "billable_seconds": 1510.0,
+      "breakdown_usd": {
+        "cpu": 0.158248,
+        "gpu": 0.83503,
+        "memory": 0.16090559999999998,
+        "network": 0.02,
+        "storage": 0.0,
+        "total": 1.1741836
+      },
+      "ceiling_usd": 2.0,
+      "existing_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+      "no_checkpoint_redownload": true,
+      "resource": {
+        "cpu_cores": 8.0,
+        "gpu": "L40S",
+        "max_containers": 1,
+        "max_runtime_seconds": 1200.0,
+        "memory_gib": 48.0,
+        "min_containers": 0,
+        "network_egress_gib": 0.5,
+        "retries": 0,
+        "scaledown_window_seconds": 10.0,
+        "startup_overhead_seconds": 300.0,
+        "startup_timeout_seconds": 300.0,
+        "storage_gib_months": 0.0
+      },
+      "reuse_checkpoint_volume": true,
+      "run_id": "T005-S2-B-R1-l40s-calibration",
+      "status": "proposed",
+      "task_id": "T005-S2-B-R1",
+      "watchdog_matches_billable": true,
+      "within_ceiling": true,
+      "workspace_id": "ronithworks"
+    },
+    "existing_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+    "functional_reference": {
+      "allowed": [
+        "safetensors load / state_dict clone",
+        "routerinterp.runtime.references.*",
+        "explicit device/dtype alignment of cloned weights"
+      ],
+      "checkpoint_path": "bundle_from_artifact(volume/artifact)",
+      "claims_pretrained_fidelity": false,
+      "fixture_path": "bundle_from_module_state(tiny)",
+      "forbidden_call_sites": [
+        "routerinterp.runtime.moe",
+        "routerinterp.runtime.norms",
+        "routerinterp.runtime.rope",
+        "routerinterp.runtime.injection",
+        "routerinterp.runtime.huginn",
+        "routerinterp.runtime.layers",
+        "routerinterp.runtime.attention",
+        "HuginnMinimal.forward",
+        "HuginnMinimal.build_prefix_cache",
+        "HuginnMinimal.continue_from_cache"
+      ],
+      "independent_of_primary_forward": true,
+      "limitations": [
+        {
+          "detail": "Reference covers selected sites (router/rmsnorm/injection/hashed-state), not a full pretrained forward or logits dump",
+          "id": "site_not_full_forward",
+          "severity": "critical"
+        },
+        {
+          "detail": "IFM Hub golden activation/logit dumps remain inaccessible; agreement with references.py is not pretrained IFM parity",
+          "id": "not_ifm_golden_tensors",
+          "severity": "critical"
+        },
+        {
+          "detail": "Formula-level / fixture agreement is necessary but not sufficient for pretrained fidelity acceptance",
+          "id": "formula_not_sufficient",
+          "severity": "major"
+        },
+        {
+          "detail": "BF16 comparisons use absolute tolerances; bit-exact FP32 agreement is not claimed for BF16 activations",
+          "id": "bf16_tolerance",
+          "severity": "major"
+        },
+        {
+          "detail": "Eager attention path is not proven equivalent to FA3 without a dedicated EQ study",
+          "id": "no_fa3_equivalence",
+          "severity": "advisory"
+        }
+      ],
+      "sites": [
+        "router_indices_scores",
+        "rmsnorm",
+        "hashed_state",
+        "diagonal_injection"
+      ],
+      "task_id": "T005-S2-B-R2-REF"
+    },
+    "local_smoke": {
+      "benchmark_sweeps": false,
+      "calibration_record": {
+        "executed": true,
+        "h1_prefix_completed_recurrences": 0,
+        "h2_prefix_completed_recurrences": 1,
+        "load_meta": {
+          "construction": "tiny_fixture",
+          "tuple_unpacked": false
+        },
+        "measured_continuation_cost_ratios": {
+          "32": {
+            "h1": 0.19074859450352938,
+            "h2": 0.27484876515918355
+          }
+        },
+        "model_source": "tiny_fixture_local_smoke",
+        "modes": [
+          "full_forward",
+          "h1_prefix_construction",
+          "h2_prefix_construction",
+          "h1_continuation",
+          "h2_continuation"
+        ],
+        "peak_memory": [
+          {
+            "mode": "full_forward",
+            "peak_gpu_memory_bytes": null,
+            "sequence_length": 32
+          },
+          {
+            "mode": "h1_prefix_construction",
+            "peak_gpu_memory_bytes": null,
+            "sequence_length": 32
+          },
+          {
+            "mode": "h2_prefix_construction",
+            "peak_gpu_memory_bytes": null,
+            "sequence_length": 32
+          },
+          {
+            "mode": "h1_continuation",
+            "peak_gpu_memory_bytes": null,
+            "sequence_length": 32
+          },
+          {
+            "mode": "h2_continuation",
+            "peak_gpu_memory_bytes": null,
+            "sequence_length": 32
+          }
+        ],
+        "prefix_h1_h2_separated": true,
+        "raw_timing_samples": [
+          {
+            "completed_recurrences": null,
+            "mode": "full_forward",
+            "prefix_kind": null,
+            "sequence_length": 32,
+            "wall_seconds_mean": 0.003010292013641447,
+            "wall_seconds_samples": [
+              0.003010292013641447
+            ],
+            "wall_seconds_std": 0.0
+          },
+          {
+            "completed_recurrences": 0,
+            "mode": "h1_prefix_construction",
+            "prefix_kind": "h1_three_layer",
+            "sequence_length": 32,
+            "wall_seconds_mean": 0.00046954199206084013,
+            "wall_seconds_samples": [
+              0.00046954199206084013
+            ],
+            "wall_seconds_std": 0.0
+          },
+          {
+            "completed_recurrences": 1,
+            "mode": "h2_prefix_construction",
+            "prefix_kind": "h2_full_tail",
+            "sequence_length": 32,
+            "wall_seconds_mean": 0.0010249170009046793,
+            "wall_seconds_samples": [
+              0.0010249170009046793
+            ],
+            "wall_seconds_std": 0.0
+          },
+          {
+            "completed_recurrences": 0,
+            "mode": "h1_continuation",
+            "prefix_kind": "h1_three_layer",
+            "sequence_length": 32,
+            "wall_seconds_mean": 0.0005742089706473053,
+            "wall_seconds_samples": [
+              0.0005742089706473053
+            ],
+            "wall_seconds_std": 0.0
+          },
+          {
+            "completed_recurrences": 1,
+            "mode": "h2_continuation",
+            "prefix_kind": "h2_full_tail",
+            "sequence_length": 32,
+            "wall_seconds_mean": 0.0008273750427179039,
+            "wall_seconds_samples": [
+              0.0008273750427179039
+            ],
+            "wall_seconds_std": 0.0
+          }
+        ],
+        "routing_equivalence": {
+          "bundle_source": "module_state_dict",
+          "claims_pretrained_fidelity": false,
+          "device": "cpu",
+          "dtype": "torch.float32",
+          "independent_reference": {
+            "allowed": [
+              "safetensors load / state_dict clone",
+              "routerinterp.runtime.references.*",
+              "explicit device/dtype alignment of cloned weights"
+            ],
+            "checkpoint_path": "bundle_from_artifact(volume/artifact)",
+            "claims_pretrained_fidelity": false,
+            "fixture_path": "bundle_from_module_state(tiny)",
+            "forbidden_call_sites": [
+              "routerinterp.runtime.moe",
+              "routerinterp.runtime.norms",
+              "routerinterp.runtime.rope",
+              "routerinterp.runtime.injection",
+              "routerinterp.runtime.huginn",
+              "routerinterp.runtime.layers",
+              "routerinterp.runtime.attention",
+              "HuginnMinimal.forward",
+              "HuginnMinimal.build_prefix_cache",
+              "HuginnMinimal.continue_from_cache"
+            ],
+            "independent_of_primary_forward": true,
+            "limitations": [
+              {
+                "detail": "Reference covers selected sites (router/rmsnorm/injection/hashed-state), not a full pretrained forward or logits dump",
+                "id": "site_not_full_forward",
+                "severity": "critical"
+              },
+              {
+                "detail": "IFM Hub golden activation/logit dumps remain inaccessible; agreement with references.py is not pretrained IFM parity",
+                "id": "not_ifm_golden_tensors",
+                "severity": "critical"
+              },
+              {
+                "detail": "Formula-level / fixture agreement is necessary but not sufficient for pretrained fidelity acceptance",
+                "id": "formula_not_sufficient",
+                "severity": "major"
+              },
+              {
+                "detail": "BF16 comparisons use absolute tolerances; bit-exact FP32 agreement is not claimed for BF16 activations",
+                "id": "bf16_tolerance",
+                "severity": "major"
+              },
+              {
+                "detail": "Eager attention path is not proven equivalent to FA3 without a dedicated EQ study",
+                "id": "no_fa3_equivalence",
+                "severity": "advisory"
+              }
+            ],
+            "sites": [
+              "router_indices_scores",
+              "rmsnorm",
+              "hashed_state",
+              "diagonal_injection"
+            ],
+            "task_id": "T005-S2-B-R2-REF"
+          },
+          "limitations": [
+            {
+              "detail": "Reference covers selected sites (router/rmsnorm/injection/hashed-state), not a full pretrained forward or logits dump",
+              "id": "site_not_full_forward",
+              "severity": "critical"
+            },
+            {
+              "detail": "IFM Hub golden activation/logit dumps remain inaccessible; agreement with references.py is not pretrained IFM parity",
+              "id": "not_ifm_golden_tensors",
+              "severity": "critical"
+            },
+            {
+              "detail": "Formula-level / fixture agreement is necessary but not sufficient for pretrained fidelity acceptance",
+              "id": "formula_not_sufficient",
+              "severity": "major"
+            },
+            {
+              "detail": "BF16 comparisons use absolute tolerances; bit-exact FP32 agreement is not claimed for BF16 activations",
+              "id": "bf16_tolerance",
+              "severity": "major"
+            },
+            {
+              "detail": "Eager attention path is not proven equivalent to FA3 without a dedicated EQ study",
+              "id": "no_fa3_equivalence",
+              "severity": "advisory"
+            }
+          ],
+          "n_layers_checked": 3,
+          "ok": true,
+          "reports": [
+            {
+              "device_aligned": true,
+              "dtype_aligned": true,
+              "independent_of_primary_forward": true,
+              "indices_exact": true,
+              "layer_id": 0,
+              "ok": true,
+              "reference_module": "routerinterp.runtime.references",
+              "score_atol": 1e-05,
+              "scores_max_abs_err": 0.0
+            },
+            {
+              "device_aligned": true,
+              "dtype_aligned": true,
+              "independent_of_primary_forward": true,
+              "indices_exact": true,
+              "layer_id": 1,
+              "ok": true,
+              "reference_module": "routerinterp.runtime.references",
+              "score_atol": 1e-05,
+              "scores_max_abs_err": 0.0
+            },
+            {
+              "device_aligned": true,
+              "dtype_aligned": true,
+              "independent_of_primary_forward": true,
+              "indices_exact": true,
+              "layer_id": 2,
+              "ok": true,
+              "reference_module": "routerinterp.runtime.references",
+              "score_atol": 1e-05,
+              "scores_max_abs_err": 0.0
+            }
+          ]
+        },
+        "run_id": "T005-S2-B-R1-l40s-calibration",
+        "sequence_lengths": [
+          32
+        ],
+        "task_id": "T005-S2-B-R1"
+      },
+      "checkpoint_redownload": false,
+      "claims_pretrained_fidelity": false,
+      "load_meta": {
+        "construction": "tiny_fixture",
+        "tuple_unpacked": false
+      },
+      "numerical_reference_limitations": [
+        {
+          "detail": "Reference covers selected sites (router/rmsnorm/injection/hashed-state), not a full pretrained forward or logits dump",
+          "id": "site_not_full_forward",
+          "severity": "critical"
+        },
+        {
+          "detail": "IFM Hub golden activation/logit dumps remain inaccessible; agreement with references.py is not pretrained IFM parity",
+          "id": "not_ifm_golden_tensors",
+          "severity": "critical"
+        },
+        {
+          "detail": "Formula-level / fixture agreement is necessary but not sufficient for pretrained fidelity acceptance",
+          "id": "formula_not_sufficient",
+          "severity": "major"
+        },
+        {
+          "detail": "BF16 comparisons use absolute tolerances; bit-exact FP32 agreement is not claimed for BF16 activations",
+          "id": "bf16_tolerance",
+          "severity": "major"
+        },
+        {
+          "detail": "Eager attention path is not proven equivalent to FA3 without a dedicated EQ study",
+          "id": "no_fa3_equivalence",
+          "severity": "advisory"
+        }
+      ],
+      "ok": true,
+      "paid_execution": false,
+      "routing_equivalence": {
+        "bundle_source": "module_state_dict",
+        "claims_pretrained_fidelity": false,
+        "device": "cpu",
+        "dtype": "torch.float32",
+        "independent_reference": {
+          "allowed": [
+            "safetensors load / state_dict clone",
+            "routerinterp.runtime.references.*",
+            "explicit device/dtype alignment of cloned weights"
+          ],
+          "checkpoint_path": "bundle_from_artifact(volume/artifact)",
+          "claims_pretrained_fidelity": false,
+          "fixture_path": "bundle_from_module_state(tiny)",
+          "forbidden_call_sites": [
+            "routerinterp.runtime.moe",
+            "routerinterp.runtime.norms",
+            "routerinterp.runtime.rope",
+            "routerinterp.runtime.injection",
+            "routerinterp.runtime.huginn",
+            "routerinterp.runtime.layers",
+            "routerinterp.runtime.attention",
+            "HuginnMinimal.forward",
+            "HuginnMinimal.build_prefix_cache",
+            "HuginnMinimal.continue_from_cache"
+          ],
+          "independent_of_primary_forward": true,
+          "limitations": [
+            {
+              "detail": "Reference covers selected sites (router/rmsnorm/injection/hashed-state), not a full pretrained forward or logits dump",
+              "id": "site_not_full_forward",
+              "severity": "critical"
+            },
+            {
+              "detail": "IFM Hub golden activation/logit dumps remain inaccessible; agreement with references.py is not pretrained IFM parity",
+              "id": "not_ifm_golden_tensors",
+              "severity": "critical"
+            },
+            {
+              "detail": "Formula-level / fixture agreement is necessary but not sufficient for pretrained fidelity acceptance",
+              "id": "formula_not_sufficient",
+              "severity": "major"
+            },
+            {
+              "detail": "BF16 comparisons use absolute tolerances; bit-exact FP32 agreement is not claimed for BF16 activations",
+              "id": "bf16_tolerance",
+              "severity": "major"
+            },
+            {
+              "detail": "Eager attention path is not proven equivalent to FA3 without a dedicated EQ study",
+              "id": "no_fa3_equivalence",
+              "severity": "advisory"
+            }
+          ],
+          "sites": [
+            "router_indices_scores",
+            "rmsnorm",
+            "hashed_state",
+            "diagonal_injection"
+          ],
+          "task_id": "T005-S2-B-R2-REF"
+        },
+        "limitations": [
+          {
+            "detail": "Reference covers selected sites (router/rmsnorm/injection/hashed-state), not a full pretrained forward or logits dump",
+            "id": "site_not_full_forward",
+            "severity": "critical"
+          },
+          {
+            "detail": "IFM Hub golden activation/logit dumps remain inaccessible; agreement with references.py is not pretrained IFM parity",
+            "id": "not_ifm_golden_tensors",
+            "severity": "critical"
+          },
+          {
+            "detail": "Formula-level / fixture agreement is necessary but not sufficient for pretrained fidelity acceptance",
+            "id": "formula_not_sufficient",
+            "severity": "major"
+          },
+          {
+            "detail": "BF16 comparisons use absolute tolerances; bit-exact FP32 agreement is not claimed for BF16 activations",
+            "id": "bf16_tolerance",
+            "severity": "major"
+          },
+          {
+            "detail": "Eager attention path is not proven equivalent to FA3 without a dedicated EQ study",
+            "id": "no_fa3_equivalence",
+            "severity": "advisory"
+          }
+        ],
+        "n_layers_checked": 3,
+        "ok": true,
+        "reports": [
+          {
+            "device_aligned": true,
+            "dtype_aligned": true,
+            "independent_of_primary_forward": true,
+            "indices_exact": true,
+            "layer_id": 0,
+            "ok": true,
+            "reference_module": "routerinterp.runtime.references",
+            "score_atol": 1e-05,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "device_aligned": true,
+            "dtype_aligned": true,
+            "independent_of_primary_forward": true,
+            "indices_exact": true,
+            "layer_id": 1,
+            "ok": true,
+            "reference_module": "routerinterp.runtime.references",
+            "score_atol": 1e-05,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "device_aligned": true,
+            "dtype_aligned": true,
+            "independent_of_primary_forward": true,
+            "indices_exact": true,
+            "layer_id": 2,
+            "ok": true,
+            "reference_module": "routerinterp.runtime.references",
+            "score_atol": 1e-05,
+            "scores_max_abs_err": 0.0
+          }
+        ]
+      },
+      "status": "ok",
+      "throughput": {
+        "cells": [
+          {
+            "device": "cpu",
+            "external_model": true,
+            "mode": "full_forward",
+            "peak_gpu_memory_bytes": null,
+            "repeats": 1,
+            "sequence_length": 32,
+            "tokens_per_s": 10630.197952553679,
+            "used_tiny_fixture": false,
+            "wall_seconds_mean": 0.003010292013641447,
+            "wall_seconds_samples": [
+              0.003010292013641447
+            ],
+            "wall_seconds_std": 0.0,
+            "warmup": 0
+          },
+          {
+            "completed_recurrences": 0,
+            "device": "cpu",
+            "external_model": true,
+            "mode": "h1_prefix_construction",
+            "peak_gpu_memory_bytes": null,
+            "prefix_kind": "h1_three_layer",
+            "repeats": 1,
+            "sequence_length": 32,
+            "tokens_per_s": 68151.51901441363,
+            "used_tiny_fixture": false,
+            "wall_seconds_mean": 0.00046954199206084013,
+            "wall_seconds_samples": [
+              0.00046954199206084013
+            ],
+            "wall_seconds_std": 0.0,
+            "warmup": 0
+          },
+          {
+            "completed_recurrences": 1,
+            "device": "cpu",
+            "external_model": true,
+            "mode": "h2_prefix_construction",
+            "peak_gpu_memory_bytes": null,
+            "prefix_kind": "h2_full_tail",
+            "repeats": 1,
+            "sequence_length": 32,
+            "tokens_per_s": 31222.04039132346,
+            "used_tiny_fixture": false,
+            "wall_seconds_mean": 0.0010249170009046793,
+            "wall_seconds_samples": [
+              0.0010249170009046793
+            ],
+            "wall_seconds_std": 0.0,
+            "warmup": 0
+          },
+          {
+            "completed_recurrences": 0,
+            "continuation_cost_factor_vs_full": 0.19074859450352938,
+            "device": "cpu",
+            "external_model": true,
+            "mode": "h1_continuation",
+            "peak_gpu_memory_bytes": null,
+            "prefix_excluded_from_continuation": true,
+            "prefix_kind": "h1_three_layer",
+            "repeats": 1,
+            "sequence_length": 32,
+            "tokens_per_s": 55728.84025814928,
+            "used_tiny_fixture": false,
+            "wall_seconds_mean": 0.0005742089706473053,
+            "wall_seconds_samples": [
+              0.0005742089706473053
+            ],
+            "wall_seconds_std": 0.0,
+            "warmup": 0
+          },
+          {
+            "completed_recurrences": 1,
+            "continuation_cost_factor_vs_full": 0.27484876515918355,
+            "device": "cpu",
+            "external_model": true,
+            "mode": "h2_continuation",
+            "peak_gpu_memory_bytes": null,
+            "prefix_excluded_from_continuation": true,
+            "prefix_kind": "h2_full_tail",
+            "repeats": 1,
+            "sequence_length": 32,
+            "tokens_per_s": 38676.535244380706,
+            "used_tiny_fixture": false,
+            "wall_seconds_mean": 0.0008273750427179039,
+            "wall_seconds_samples": [
+              0.0008273750427179039
+            ],
+            "wall_seconds_std": 0.0,
+            "warmup": 0
+          }
+        ],
+        "device": "cpu",
+        "executed": true,
+        "external_model": true,
+        "h1_prefix_completed_recurrences": 0,
+        "h2_prefix_completed_recurrences": 1,
+        "measured_continuation_cost_ratios": {
+          "32": {
+            "h1": 0.19074859450352938,
+            "h2": 0.27484876515918355
+          }
+        },
+        "modes": [
+          "full_forward",
+          "h1_prefix_construction",
+          "h2_prefix_construction",
+          "h1_continuation",
+          "h2_continuation"
+        ],
+        "sequence_lengths": [
+          32
+        ],
+        "synchronized": true,
+        "task_id": "T005-S2-B-R2-THR-MEASURE",
+        "used_tiny_fixture": false
+      }
+    },
+    "numerical_reference_limitations": [
+      {
+        "detail": "Reference covers selected sites (router/rmsnorm/injection/hashed-state), not a full pretrained forward or logits dump",
+        "id": "site_not_full_forward",
+        "severity": "critical"
+      },
+      {
+        "detail": "IFM Hub golden activation/logit dumps remain inaccessible; agreement with references.py is not pretrained IFM parity",
+        "id": "not_ifm_golden_tensors",
+        "severity": "critical"
+      },
+      {
+        "detail": "Formula-level / fixture agreement is necessary but not sufficient for pretrained fidelity acceptance",
+        "id": "formula_not_sufficient",
+        "severity": "major"
+      },
+      {
+        "detail": "BF16 comparisons use absolute tolerances; bit-exact FP32 agreement is not claimed for BF16 activations",
+        "id": "bf16_tolerance",
+        "severity": "major"
+      },
+      {
+        "detail": "Eager attention path is not proven equivalent to FA3 without a dedicated EQ study",
+        "id": "no_fa3_equivalence",
+        "severity": "advisory"
+      }
+    ],
+    "ok": true,
+    "prohibitions": [
+      "no_paid_execution_until_activated",
+      "no_benchmark_sweeps",
+      "no_checkpoint_redownload",
+      "no_T006"
+    ],
+    "proposed_authorization": {
+      "approved_by": "user+research-lead",
+      "expires_at": "2026-12-31T23:59:59+00:00",
+      "gpu": "L40S",
+      "max_budget_usd": 2.0,
+      "max_containers": 1,
+      "max_cpu_cores": 8.0,
+      "max_memory_gib": 48.0,
+      "max_runtime_seconds": 1200.0,
+      "min_containers": 0,
+      "network_egress_gib": 0.5,
+      "retries": 0,
+      "run_id": "T005-S2-B-R1-l40s-calibration",
+      "scaledown_window_seconds": 10.0,
+      "startup_overhead_seconds": 300.0,
+      "startup_timeout_seconds": 300.0,
+      "status": "proposed",
+      "storage_gib_months": 0.0,
+      "task_id": "T005-S2-B-R1",
+      "workspace_id": "ronithworks"
+    },
+    "resource_spec": {
+      "cpu_cores": 8.0,
+      "gpu": "L40S",
+      "max_containers": 1,
+      "max_runtime_seconds": 1200.0,
+      "memory_gib": 48.0,
+      "min_containers": 0,
+      "network_egress_gib": 0.5,
+      "retries": 0,
+      "scaledown_window_seconds": 10.0,
+      "startup_overhead_seconds": 300.0,
+      "startup_timeout_seconds": 300.0,
+      "storage_gib_months": 0.0
+    },
+    "sequence_lengths_full": [
+      32,
+      128,
+      256
+    ],
+    "task": "T005-S2-B-R2",
+    "throughput_protocol": {
+      "accepts_external_model": true,
+      "batch_size": 1,
+      "calibration_from_s1_smoke": {
+        "forward_seconds": 0.7572302450000024,
+        "tokens": 8
+      },
+      "dtype": "bfloat16",
+      "executed": false,
+      "gpu": "L40S",
+      "h1_h2_prefix_at_corresponding_boundaries": true,
+      "matrix": [
+        {
+          "modes": [
+            {
+              "description": "Full Huginn forward (112 logical layers) B=1 BF16",
+              "measure": [
+                "wall_seconds",
+                "tokens_per_s",
+                "peak_gpu_memory_bytes",
+                "wall_seconds_samples"
+              ],
+              "mode": "full_forward"
+            },
+            {
+              "description": "build_prefix_cache for H1 boundary (completed_recurrences=0, kind=h1_three_layer)",
+              "measure": [
+                "wall_seconds",
+                "peak_gpu_memory_bytes",
+                "wall_seconds_samples",
+                "completed_recurrences"
+              ],
+              "mode": "h1_prefix_construction"
+            },
+            {
+              "description": "build_prefix_cache for H2 boundary (completed_recurrences=loop_times//2, kind=h2_full_tail)",
+              "measure": [
+                "wall_seconds",
+                "peak_gpu_memory_bytes",
+                "wall_seconds_samples",
+                "completed_recurrences"
+              ],
+              "mode": "h2_prefix_construction"
+            },
+            {
+              "description": "H1 three-layer continuation from H1-boundary prefix (prefix time excluded)",
+              "measure": [
+                "wall_seconds",
+                "tokens_per_s",
+                "peak_gpu_memory_bytes",
+                "continuation_cost_factor_vs_full",
+                "wall_seconds_samples"
+              ],
+              "mode": "h1_continuation"
+            },
+            {
+              "description": "H2 full-tail continuation from H2-boundary prefix (prefix time excluded)",
+              "measure": [
+                "wall_seconds",
+                "tokens_per_s",
+                "peak_gpu_memory_bytes",
+                "continuation_cost_factor_vs_full",
+                "wall_seconds_samples"
+              ],
+              "mode": "h2_continuation"
+            }
+          ],
+          "sequence_length": 32
+        },
+        {
+          "modes": [
+            {
+              "description": "Full Huginn forward (112 logical layers) B=1 BF16",
+              "measure": [
+                "wall_seconds",
+                "tokens_per_s",
+                "peak_gpu_memory_bytes",
+                "wall_seconds_samples"
+              ],
+              "mode": "full_forward"
+            },
+            {
+              "description": "build_prefix_cache for H1 boundary (completed_recurrences=0, kind=h1_three_layer)",
+              "measure": [
+                "wall_seconds",
+                "peak_gpu_memory_bytes",
+                "wall_seconds_samples",
+                "completed_recurrences"
+              ],
+              "mode": "h1_prefix_construction"
+            },
+            {
+              "description": "build_prefix_cache for H2 boundary (completed_recurrences=loop_times//2, kind=h2_full_tail)",
+              "measure": [
+                "wall_seconds",
+                "peak_gpu_memory_bytes",
+                "wall_seconds_samples",
+                "completed_recurrences"
+              ],
+              "mode": "h2_prefix_construction"
+            },
+            {
+              "description": "H1 three-layer continuation from H1-boundary prefix (prefix time excluded)",
+              "measure": [
+                "wall_seconds",
+                "tokens_per_s",
+                "peak_gpu_memory_bytes",
+                "continuation_cost_factor_vs_full",
+                "wall_seconds_samples"
+              ],
+              "mode": "h1_continuation"
+            },
+            {
+              "description": "H2 full-tail continuation from H2-boundary prefix (prefix time excluded)",
+              "measure": [
+                "wall_seconds",
+                "tokens_per_s",
+                "peak_gpu_memory_bytes",
+                "continuation_cost_factor_vs_full",
+                "wall_seconds_samples"
+              ],
+              "mode": "h2_continuation"
+            }
+          ],
+          "sequence_length": 128
+        },
+        {
+          "modes": [
+            {
+              "description": "Full Huginn forward (112 logical layers) B=1 BF16",
+              "measure": [
+                "wall_seconds",
+                "tokens_per_s",
+                "peak_gpu_memory_bytes",
+                "wall_seconds_samples"
+              ],
+              "mode": "full_forward"
+            },
+            {
+              "description": "build_prefix_cache for H1 boundary (completed_recurrences=0, kind=h1_three_layer)",
+              "measure": [
+                "wall_seconds",
+                "peak_gpu_memory_bytes",
+                "wall_seconds_samples",
+                "completed_recurrences"
+              ],
+              "mode": "h1_prefix_construction"
+            },
+            {
+              "description": "build_prefix_cache for H2 boundary (completed_recurrences=loop_times//2, kind=h2_full_tail)",
+              "measure": [
+                "wall_seconds",
+                "peak_gpu_memory_bytes",
+                "wall_seconds_samples",
+                "completed_recurrences"
+              ],
+              "mode": "h2_prefix_construction"
+            },
+            {
+              "description": "H1 three-layer continuation from H1-boundary prefix (prefix time excluded)",
+              "measure": [
+                "wall_seconds",
+                "tokens_per_s",
+                "peak_gpu_memory_bytes",
+                "continuation_cost_factor_vs_full",
+                "wall_seconds_samples"
+              ],
+              "mode": "h1_continuation"
+            },
+            {
+              "description": "H2 full-tail continuation from H2-boundary prefix (prefix time excluded)",
+              "measure": [
+                "wall_seconds",
+                "tokens_per_s",
+                "peak_gpu_memory_bytes",
+                "continuation_cost_factor_vs_full",
+                "wall_seconds_samples"
+              ],
+              "mode": "h2_continuation"
+            }
+          ],
+          "sequence_length": 256
+        }
+      ],
+      "modes": [
+        "full_forward",
+        "h1_prefix_construction",
+        "h2_prefix_construction",
+        "h1_continuation",
+        "h2_continuation"
+      ],
+      "outputs_required": [
+        "raw wall_seconds_samples per cell",
+        "peak_gpu_memory_bytes when CUDA available",
+        "H1 and H2 prefix construction at corresponding boundaries",
+        "H1 and H2 continuation_cost_factor vs full at each seq length",
+        "routing equivalence vs independent functional reference"
+      ],
+      "prefix_h1_h2_measured_separately": true,
+      "repeats_per_cell": 3,
+      "sequence_lengths": [
+        32,
+        128,
+        256
+      ],
+      "synchronized": true,
+      "task_id": "T005-S2-B-R2-THR",
+      "tiny_fixture_only_when_model_omitted": true,
+      "warmup_runs": 1
+    },
+    "within_ceiling": true
+  },
+  "ci": {
+    "t005s1_artifact_hashes_preserved": {
+      "hash_manifest": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t005s1/ARTIFACT_HASHES.json",
+      "mismatches": [],
+      "missing": [],
+      "n_recorded": 56,
+      "ok": true
+    },
+    "t005s2b_artifact_hashes_preserved": {
+      "hash_manifest": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t005s2b/ARTIFACT_HASHES.json",
+      "mismatches": [],
+      "missing": [],
+      "n_recorded": 12,
+      "ok": true
+    },
+    "t005s2b_r1_artifact_hashes_preserved": {
+      "hash_manifest": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t005s2b_r1/ARTIFACT_HASHES.json",
+      "mismatches": [],
+      "missing": [],
+      "n_recorded": 7,
+      "ok": true
+    }
+  },
+  "corrections": {
+    "failure_cancellation_evidence": true,
+    "h1_prefix_boundary": 0,
+    "h2_prefix_boundary": 1,
+    "image_source_attach": {
+      "attach_method": "Image.from_id + add_local_python_source",
+      "image_id": "im-9L567yuhHDNcr53kiOtBEC",
+      "imports_to_verify": [
+        "routerinterp.fidelity.calibration",
+        "routerinterp.fidelity.calibration_runtime",
+        "routerinterp.fidelity.throughput",
+        "routerinterp.fidelity.functional_reference",
+        "routerinterp.runtime.load",
+        "routerinterp.runtime.references",
+        "routerinterp.models.calib_estimate"
+      ],
+      "modules": [
+        "routerinterp"
+      ],
+      "note": "Remote import verification runs inside the activated calibration job after source attach; local verify_local_imports is the $0 proxy.",
+      "paid_execution": false,
+      "rebuild_dependencies": false
+    },
+    "loader_tuple_unpack": {
+      "function": "routerinterp.runtime.load.load_huginn_from_artifact",
+      "returns": "(HuginnMinimal, meta)",
+      "unpacking": "model, meta = load_huginn_from_artifact(...)"
+    },
+    "local_import_check": {
+      "attach_plan": {
+        "attach_method": "Image.from_id + add_local_python_source",
+        "image_id": "im-9L567yuhHDNcr53kiOtBEC",
+        "imports_to_verify": [
+          "routerinterp.fidelity.calibration",
+          "routerinterp.fidelity.calibration_runtime",
+          "routerinterp.fidelity.throughput",
+          "routerinterp.fidelity.functional_reference",
+          "routerinterp.runtime.load",
+          "routerinterp.runtime.references",
+          "routerinterp.models.calib_estimate"
+        ],
+        "modules": [
+          "routerinterp"
+        ],
+        "note": "Remote import verification runs inside the activated calibration job after source attach; local verify_local_imports is the $0 proxy.",
+        "paid_execution": false,
+        "rebuild_dependencies": false
+      },
+      "errors": {},
+      "ok": true,
+      "rebuild_dependencies": false,
+      "results": {
+        "routerinterp.fidelity.calibration": true,
+        "routerinterp.fidelity.calibration_runtime": true,
+        "routerinterp.fidelity.functional_reference": true,
+        "routerinterp.fidelity.throughput": true,
+        "routerinterp.models.calib_estimate": true,
+        "routerinterp.runtime.load": true,
+        "routerinterp.runtime.references": true
+      }
+    },
+    "numerical_reference_limitations": [
+      {
+        "detail": "Reference covers selected sites (router/rmsnorm/injection/hashed-state), not a full pretrained forward or logits dump",
+        "id": "site_not_full_forward",
+        "severity": "critical"
+      },
+      {
+        "detail": "IFM Hub golden activation/logit dumps remain inaccessible; agreement with references.py is not pretrained IFM parity",
+        "id": "not_ifm_golden_tensors",
+        "severity": "critical"
+      },
+      {
+        "detail": "Formula-level / fixture agreement is necessary but not sufficient for pretrained fidelity acceptance",
+        "id": "formula_not_sufficient",
+        "severity": "major"
+      },
+      {
+        "detail": "BF16 comparisons use absolute tolerances; bit-exact FP32 agreement is not claimed for BF16 activations",
+        "id": "bf16_tolerance",
+        "severity": "major"
+      },
+      {
+        "detail": "Eager attention path is not proven equivalent to FA3 without a dedicated EQ study",
+        "id": "no_fa3_equivalence",
+        "severity": "advisory"
+      }
+    ],
+    "reference_device_dtype_alignment": true,
+    "resource_equality_enforced": true,
+    "resource_equality_error": null
+  },
+  "modal_pipeline_error": null,
+  "modal_pipeline_local": {
+    "app_name": "routerinterp-pytorch-l40s-calibration",
+    "artifact_subdir": "moe_huginn/500b",
+    "authorized": false,
+    "authorized_equals_application": true,
+    "benchmark_sweeps": false,
+    "checkpoint_redownload": false,
+    "cost_plan": {
+      "aggregate_watchdog_seconds": 1510.0,
+      "authorized": false,
+      "billable_seconds": 1510.0,
+      "breakdown_usd": {
+        "cpu": 0.158248,
+        "gpu": 0.83503,
+        "memory": 0.16090559999999998,
+        "network": 0.02,
+        "storage": 0.0,
+        "total": 1.1741836
+      },
+      "ceiling_usd": 2.0,
+      "existing_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+      "no_checkpoint_redownload": true,
+      "resource": {
+        "cpu_cores": 8.0,
+        "gpu": "L40S",
+        "max_containers": 1,
+        "max_runtime_seconds": 1200.0,
+        "memory_gib": 48.0,
+        "min_containers": 0,
+        "network_egress_gib": 0.5,
+        "retries": 0,
+        "scaledown_window_seconds": 10.0,
+        "startup_overhead_seconds": 300.0,
+        "startup_timeout_seconds": 300.0,
+        "storage_gib_months": 0.0
+      },
+      "reuse_checkpoint_volume": true,
+      "run_id": "T005-S2-B-R1-l40s-calibration",
+      "status": "proposed",
+      "task_id": "T005-S2-B-R1",
+      "watchdog_matches_billable": true,
+      "within_ceiling": true,
+      "workspace_id": "ronithworks"
+    },
+    "custom_cuda": false,
+    "existing_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+    "function_qualname": "l40s_calibration_job",
+    "image_attach": {
+      "attach_method": "Image.from_id + add_local_python_source",
+      "image_id": "im-9L567yuhHDNcr53kiOtBEC",
+      "imports_to_verify": [
+        "routerinterp.fidelity.calibration",
+        "routerinterp.fidelity.calibration_runtime",
+        "routerinterp.fidelity.throughput",
+        "routerinterp.fidelity.functional_reference",
+        "routerinterp.runtime.load",
+        "routerinterp.runtime.references",
+        "routerinterp.models.calib_estimate"
+      ],
+      "modules": [
+        "routerinterp"
+      ],
+      "note": "Remote import verification runs inside the activated calibration job after source attach; local verify_local_imports is the $0 proxy.",
+      "paid_execution": false,
+      "rebuild_dependencies": false
+    },
+    "kwargs": {
+      "cpu": 8.0,
+      "gpu": "L40S",
+      "max_containers": 1,
+      "memory": 49152,
+      "min_containers": 0,
+      "retries": 0,
+      "scaledown_window": 10,
+      "startup_timeout": 300,
+      "timeout": 1200
+    },
+    "loader_contract": {
+      "function": "routerinterp.runtime.load.load_huginn_from_artifact",
+      "returns": "(HuginnMinimal, meta)",
+      "unpacking": "model, meta = load_huginn_from_artifact(...)"
+    },
+    "local_import_check": {
+      "attach_plan": {
+        "attach_method": "Image.from_id + add_local_python_source",
+        "image_id": "im-9L567yuhHDNcr53kiOtBEC",
+        "imports_to_verify": [
+          "routerinterp.fidelity.calibration",
+          "routerinterp.fidelity.calibration_runtime",
+          "routerinterp.fidelity.throughput",
+          "routerinterp.fidelity.functional_reference",
+          "routerinterp.runtime.load",
+          "routerinterp.runtime.references",
+          "routerinterp.models.calib_estimate"
+        ],
+        "modules": [
+          "routerinterp"
+        ],
+        "note": "Remote import verification runs inside the activated calibration job after source attach; local verify_local_imports is the $0 proxy.",
+        "paid_execution": false,
+        "rebuild_dependencies": false
+      },
+      "errors": {},
+      "ok": true,
+      "rebuild_dependencies": false,
+      "results": {
+        "routerinterp.fidelity.calibration": true,
+        "routerinterp.fidelity.calibration_runtime": true,
+        "routerinterp.fidelity.functional_reference": true,
+        "routerinterp.fidelity.throughput": true,
+        "routerinterp.models.calib_estimate": true,
+        "routerinterp.runtime.load": true,
+        "routerinterp.runtime.references": true
+      }
+    },
+    "rebuild_dependencies": false,
+    "remote_execution": false,
+    "resource_equality_enforced": true,
+    "resource_spec": {
+      "cpu_cores": 8.0,
+      "gpu": "L40S",
+      "max_containers": 1,
+      "max_runtime_seconds": 1200.0,
+      "memory_gib": 48.0,
+      "min_containers": 0,
+      "network_egress_gib": 0.5,
+      "retries": 0,
+      "scaledown_window_seconds": 10.0,
+      "startup_overhead_seconds": 300.0,
+      "startup_timeout_seconds": 300.0,
+      "storage_gib_months": 0.0
+    },
+    "run_id": "T005-S2-B-R1-l40s-calibration",
+    "status": "proposed",
+    "task_id": "T005-S2-B-R1",
+    "volume_mount": "/models",
+    "volume_name": "routerinterp-models",
+    "within_ceiling": true
+  },
+  "ok": true,
+  "prohibitions": [
+    "no_paid_execution",
+    "no_benchmark_sweeps",
+    "no_checkpoint_redownload",
+    "no_T006",
+    "authorization_remains_proposed"
+  ],
+  "proposed_authorization": {
+    "approved_by": "user+research-lead",
+    "expires_at": "2026-12-31T23:59:59+00:00",
+    "gpu": "L40S",
+    "max_budget_usd": 2.0,
+    "max_containers": 1,
+    "max_cpu_cores": 8.0,
+    "max_memory_gib": 48.0,
+    "max_runtime_seconds": 1200.0,
+    "min_containers": 0,
+    "network_egress_gib": 0.5,
+    "retries": 0,
+    "run_id": "T005-S2-B-R1-l40s-calibration",
+    "scaledown_window_seconds": 10.0,
+    "startup_overhead_seconds": 300.0,
+    "startup_timeout_seconds": 300.0,
+    "status": "proposed",
+    "storage_gib_months": 0.0,
+    "task_id": "T005-S2-B-R1",
+    "workspace_id": "ronithworks"
+  },
+  "proposed_run_id": "T005-S2-B-R1-l40s-calibration",
+  "recorded_at_utc": "2026-12-14T17:38:52.750161+00:00",
+  "task": "T005-S2-B-R2",
+  "throughput_protocol": {
+    "accepts_external_model": true,
+    "batch_size": 1,
+    "calibration_from_s1_smoke": {
+      "forward_seconds": 0.7572302450000024,
+      "tokens": 8
+    },
+    "dtype": "bfloat16",
+    "executed": false,
+    "gpu": "L40S",
+    "h1_h2_prefix_at_corresponding_boundaries": true,
+    "matrix": [
+      {
+        "modes": [
+          {
+            "description": "Full Huginn forward (112 logical layers) B=1 BF16",
+            "measure": [
+              "wall_seconds",
+              "tokens_per_s",
+              "peak_gpu_memory_bytes",
+              "wall_seconds_samples"
+            ],
+            "mode": "full_forward"
+          },
+          {
+            "description": "build_prefix_cache for H1 boundary (completed_recurrences=0, kind=h1_three_layer)",
+            "measure": [
+              "wall_seconds",
+              "peak_gpu_memory_bytes",
+              "wall_seconds_samples",
+              "completed_recurrences"
+            ],
+            "mode": "h1_prefix_construction"
+          },
+          {
+            "description": "build_prefix_cache for H2 boundary (completed_recurrences=loop_times//2, kind=h2_full_tail)",
+            "measure": [
+              "wall_seconds",
+              "peak_gpu_memory_bytes",
+              "wall_seconds_samples",
+              "completed_recurrences"
+            ],
+            "mode": "h2_prefix_construction"
+          },
+          {
+            "description": "H1 three-layer continuation from H1-boundary prefix (prefix time excluded)",
+            "measure": [
+              "wall_seconds",
+              "tokens_per_s",
+              "peak_gpu_memory_bytes",
+              "continuation_cost_factor_vs_full",
+              "wall_seconds_samples"
+            ],
+            "mode": "h1_continuation"
+          },
+          {
+            "description": "H2 full-tail continuation from H2-boundary prefix (prefix time excluded)",
+            "measure": [
+              "wall_seconds",
+              "tokens_per_s",
+              "peak_gpu_memory_bytes",
+              "continuation_cost_factor_vs_full",
+              "wall_seconds_samples"
+            ],
+            "mode": "h2_continuation"
+          }
+        ],
+        "sequence_length": 32
+      },
+      {
+        "modes": [
+          {
+            "description": "Full Huginn forward (112 logical layers) B=1 BF16",
+            "measure": [
+              "wall_seconds",
+              "tokens_per_s",
+              "peak_gpu_memory_bytes",
+              "wall_seconds_samples"
+            ],
+            "mode": "full_forward"
+          },
+          {
+            "description": "build_prefix_cache for H1 boundary (completed_recurrences=0, kind=h1_three_layer)",
+            "measure": [
+              "wall_seconds",
+              "peak_gpu_memory_bytes",
+              "wall_seconds_samples",
+              "completed_recurrences"
+            ],
+            "mode": "h1_prefix_construction"
+          },
+          {
+            "description": "build_prefix_cache for H2 boundary (completed_recurrences=loop_times//2, kind=h2_full_tail)",
+            "measure": [
+              "wall_seconds",
+              "peak_gpu_memory_bytes",
+              "wall_seconds_samples",
+              "completed_recurrences"
+            ],
+            "mode": "h2_prefix_construction"
+          },
+          {
+            "description": "H1 three-layer continuation from H1-boundary prefix (prefix time excluded)",
+            "measure": [
+              "wall_seconds",
+              "tokens_per_s",
+              "peak_gpu_memory_bytes",
+              "continuation_cost_factor_vs_full",
+              "wall_seconds_samples"
+            ],
+            "mode": "h1_continuation"
+          },
+          {
+            "description": "H2 full-tail continuation from H2-boundary prefix (prefix time excluded)",
+            "measure": [
+              "wall_seconds",
+              "tokens_per_s",
+              "peak_gpu_memory_bytes",
+              "continuation_cost_factor_vs_full",
+              "wall_seconds_samples"
+            ],
+            "mode": "h2_continuation"
+          }
+        ],
+        "sequence_length": 128
+      },
+      {
+        "modes": [
+          {
+            "description": "Full Huginn forward (112 logical layers) B=1 BF16",
+            "measure": [
+              "wall_seconds",
+              "tokens_per_s",
+              "peak_gpu_memory_bytes",
+              "wall_seconds_samples"
+            ],
+            "mode": "full_forward"
+          },
+          {
+            "description": "build_prefix_cache for H1 boundary (completed_recurrences=0, kind=h1_three_layer)",
+            "measure": [
+              "wall_seconds",
+              "peak_gpu_memory_bytes",
+              "wall_seconds_samples",
+              "completed_recurrences"
+            ],
+            "mode": "h1_prefix_construction"
+          },
+          {
+            "description": "build_prefix_cache for H2 boundary (completed_recurrences=loop_times//2, kind=h2_full_tail)",
+            "measure": [
+              "wall_seconds",
+              "peak_gpu_memory_bytes",
+              "wall_seconds_samples",
+              "completed_recurrences"
+            ],
+            "mode": "h2_prefix_construction"
+          },
+          {
+            "description": "H1 three-layer continuation from H1-boundary prefix (prefix time excluded)",
+            "measure": [
+              "wall_seconds",
+              "tokens_per_s",
+              "peak_gpu_memory_bytes",
+              "continuation_cost_factor_vs_full",
+              "wall_seconds_samples"
+            ],
+            "mode": "h1_continuation"
+          },
+          {
+            "description": "H2 full-tail continuation from H2-boundary prefix (prefix time excluded)",
+            "measure": [
+              "wall_seconds",
+              "tokens_per_s",
+              "peak_gpu_memory_bytes",
+              "continuation_cost_factor_vs_full",
+              "wall_seconds_samples"
+            ],
+            "mode": "h2_continuation"
+          }
+        ],
+        "sequence_length": 256
+      }
+    ],
+    "modes": [
+      "full_forward",
+      "h1_prefix_construction",
+      "h2_prefix_construction",
+      "h1_continuation",
+      "h2_continuation"
+    ],
+    "outputs_required": [
+      "raw wall_seconds_samples per cell",
+      "peak_gpu_memory_bytes when CUDA available",
+      "H1 and H2 prefix construction at corresponding boundaries",
+      "H1 and H2 continuation_cost_factor vs full at each seq length",
+      "routing equivalence vs independent functional reference"
+    ],
+    "prefix_h1_h2_measured_separately": true,
+    "repeats_per_cell": 3,
+    "sequence_lengths": [
+      32,
+      128,
+      256
+    ],
+    "synchronized": true,
+    "task_id": "T005-S2-B-R2-THR",
+    "tiny_fixture_only_when_model_omitted": true,
+    "warmup_runs": 1
+  }
+}

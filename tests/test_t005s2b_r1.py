@@ -68,7 +68,10 @@ def test_throughput_accepts_external_model() -> None:
 
 
 def test_prefix_h1_h2_measured_separately() -> None:
-    assert "prefix_construction" in MODES
+    # R2: H1/H2 prefix construction are first-class modes (not a single
+    # legacy "prefix_construction" cell).
+    assert "h1_prefix_construction" in MODES
+    assert "h2_prefix_construction" in MODES
     model = build_tiny_huginn(seed=1)
     matrix = measure_throughput_matrix(
         sequence_lengths=(32,),

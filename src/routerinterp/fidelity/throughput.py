@@ -1,8 +1,10 @@
-"""Synchronized throughput measurements for seq 32 / 128 / 256 (T005-S2-B-R1).
+"""Synchronized throughput measurements (T005-S2-B-R2).
 
 Accepts an externally loaded pretrained Huginn model. Tiny fixtures are used
-only when ``model`` is omitted (local unit tests). Prefix construction, H1
-continuation, and H2 continuation are timed as separate cells.
+only when ``model`` is omitted (local unit tests).
+
+H1 and H2 prefix construction are measured at their corresponding recurrence
+boundaries, separately from H1/H2 continuations.
 """
 
 from __future__ import annotations
@@ -17,23 +19,37 @@ from torch import nn
 from routerinterp.runtime.fixtures import build_tiny_huginn
 from routerinterp.runtime.huginn import HuginnMinimal
 
-# Measured B=1 smoke forward (~8 tokens) on L40S during T005-S1.
 S1_SMOKE_FORWARD_SECONDS = 0.7572302450000024
 S1_SMOKE_TOKENS = 8
 
 SEQUENCE_LENGTHS: tuple[int, ...] = (32, 128, 256)
 ModeName = Literal[
     "full_forward",
-    "prefix_construction",
+    "h1_prefix_construction",
+    "h2_prefix_construction",
     "h1_continuation",
     "h2_continuation",
 ]
 MODES: tuple[ModeName, ...] = (
     "full_forward",
-    "prefix_construction",
+    "h1_prefix_construction",
+    "h2_prefix_construction",
     "h1_continuation",
     "h2_continuation",
 )
+
+# Back-compat alias used by older callers/tests that still say "prefix_construction".
+LEGACY_PREFIX_MODE = "prefix_construction"
+
+
+def h1_prefix_boundary(model: HuginnMinimal) -> int:
+    """H1 prefix: completed_recurrences=0 (next window is the first recurrence)."""
+    return 0
+
+
+def h2_prefix_boundary(model: HuginnMinimal) -> int:
+    """H2 prefix: midpoint completed recurrences before full-tail continuation."""
+    return max(model.cfg.loop_times // 2, 0)
 
 
 def throughput_benchmark_protocol() -> dict[str, Any]:
@@ -57,22 +73,36 @@ def throughput_benchmark_protocol() -> dict[str, Any]:
                         ],
                     },
                     {
-                        "mode": "prefix_construction",
+                        "mode": "h1_prefix_construction",
                         "description": (
-                            "build_prefix_cache only (timed separately from "
-                            "H1/H2 continuation)"
+                            "build_prefix_cache for H1 boundary "
+                            "(completed_recurrences=0, kind=h1_three_layer)"
                         ),
                         "measure": [
                             "wall_seconds",
                             "peak_gpu_memory_bytes",
                             "wall_seconds_samples",
+                            "completed_recurrences",
+                        ],
+                    },
+                    {
+                        "mode": "h2_prefix_construction",
+                        "description": (
+                            "build_prefix_cache for H2 boundary "
+                            "(completed_recurrences=loop_times//2, kind=h2_full_tail)"
+                        ),
+                        "measure": [
+                            "wall_seconds",
+                            "peak_gpu_memory_bytes",
+                            "wall_seconds_samples",
+                            "completed_recurrences",
                         ],
                     },
                     {
                         "mode": "h1_continuation",
                         "description": (
-                            "H1 three-layer continuation from a pre-built "
-                            "prefix cache (prefix time excluded)"
+                            "H1 three-layer continuation from H1-boundary "
+                            "prefix (prefix time excluded)"
                         ),
                         "measure": [
                             "wall_seconds",
@@ -85,8 +115,8 @@ def throughput_benchmark_protocol() -> dict[str, Any]:
                     {
                         "mode": "h2_continuation",
                         "description": (
-                            "H2 full-tail continuation from a pre-built "
-                            "prefix cache (prefix time excluded)"
+                            "H2 full-tail continuation from H2-boundary "
+                            "prefix (prefix time excluded)"
                         ),
                         "measure": [
                             "wall_seconds",
@@ -100,7 +130,7 @@ def throughput_benchmark_protocol() -> dict[str, Any]:
             }
         )
     return {
-        "task_id": "T005-S2-B-R1-THR",
+        "task_id": "T005-S2-B-R2-THR",
         "gpu": "L40S",
         "dtype": "bfloat16",
         "batch_size": 1,
@@ -110,22 +140,18 @@ def throughput_benchmark_protocol() -> dict[str, Any]:
         "repeats_per_cell": 3,
         "warmup_runs": 1,
         "synchronized": True,
+        "h1_h2_prefix_at_corresponding_boundaries": True,
         "prefix_h1_h2_measured_separately": True,
         "accepts_external_model": True,
         "tiny_fixture_only_when_model_omitted": True,
         "calibration_from_s1_smoke": {
             "forward_seconds": S1_SMOKE_FORWARD_SECONDS,
             "tokens": S1_SMOKE_TOKENS,
-            "note": (
-                "Planning scales from the measured S1 smoke forward with "
-                "explicit assumptions until authorized calibration replaces "
-                "cells with measured samples."
-            ),
         },
         "outputs_required": [
             "raw wall_seconds_samples per cell",
             "peak_gpu_memory_bytes when CUDA available",
-            "prefix / H1 / H2 measured separately",
+            "H1 and H2 prefix construction at corresponding boundaries",
             "H1 and H2 continuation_cost_factor vs full at each seq length",
             "routing equivalence vs independent functional reference",
         ],
@@ -134,14 +160,12 @@ def throughput_benchmark_protocol() -> dict[str, Any]:
 
 
 def smoke_linear_sec_per_full_forward(seq_len: int) -> float:
-    """Uncapped smoke-linear L40S full-forward seconds (explicit assumption)."""
     if seq_len < 1:
         raise ValueError("seq_len must be positive")
     return float(S1_SMOKE_FORWARD_SECONDS * (seq_len / float(S1_SMOKE_TOKENS)))
 
 
 def conservative_sec_per_full_forward(seq_len: int) -> float:
-    """Conservative planning estimate: smoke-linear × 1.25 (no timing caps)."""
     return float(smoke_linear_sec_per_full_forward(seq_len) * 1.25)
 
 
@@ -172,15 +196,13 @@ def _resolve_model(
     return build_tiny_huginn(seed=seed, device=device)
 
 
-def _prefix_kind_and_completed(model: HuginnMinimal, mode: ModeName) -> tuple[str, int]:
-    if mode == "prefix_construction":
-        # Midpoint prefix used as the shared construction baseline for H2;
-        # H1 uses completed_recurrences=0 (measured in its own cell).
-        return "h2_full_tail", max(model.cfg.loop_times // 2, 0)
-    if mode == "h1_continuation":
-        return "h1_three_layer", 0
-    if mode == "h2_continuation":
-        return "h2_full_tail", max(model.cfg.loop_times // 2, 0)
+def _prefix_kind_and_completed(
+    model: HuginnMinimal, mode: ModeName | str
+) -> tuple[str, int]:
+    if mode in {"h1_prefix_construction", "h1_continuation"}:
+        return "h1_three_layer", h1_prefix_boundary(model)
+    if mode in {"h2_prefix_construction", "h2_continuation", LEGACY_PREFIX_MODE}:
+        return "h2_full_tail", h2_prefix_boundary(model)
     raise ValueError(f"mode {mode} has no prefix kind")
 
 
@@ -188,7 +210,7 @@ def _prefix_kind_and_completed(model: HuginnMinimal, mode: ModeName) -> tuple[st
 def measure_throughput_cell(
     *,
     seq_len: int,
-    mode: ModeName,
+    mode: ModeName | str,
     model: HuginnMinimal | None = None,
     tokens: torch.Tensor | None = None,
     repeats: int = 3,
@@ -196,45 +218,41 @@ def measure_throughput_cell(
     seed: int = 0,
     device: str | torch.device = "cpu",
 ) -> dict[str, Any]:
-    """Measure one (seq_len, mode) cell with synchronized wall timing.
-
-    When ``model`` is provided it is used as-is (pretrained path). When omitted,
-    a tiny fixture is built for local tests only.
-    """
+    """Measure one (seq_len, mode) cell with synchronized wall timing."""
     if seq_len < 1:
         raise ValueError(f"invalid seq_len {seq_len}")
+    if mode == LEGACY_PREFIX_MODE:
+        mode = "h2_prefix_construction"
     if mode not in MODES:
         raise ValueError(f"unknown mode {mode}")
     used_fixture = model is None
     model = _resolve_model(model, seed=seed, device=device)
+    model_device = next(model.parameters()).device
     if tokens is None:
         tokens = torch.randint(
-            0,
-            model.cfg.vocab_size,
-            (1, seq_len),
-            device=next(model.parameters()).device,
+            0, model.cfg.vocab_size, (1, seq_len), device=model_device
         )
     else:
-        tokens = tokens.to(device=next(model.parameters()).device)
+        tokens = tokens.to(device=model_device)
         if tokens.shape[-1] != seq_len:
             raise ValueError(f"tokens length {tokens.shape[-1]} != seq_len {seq_len}")
 
-    # Pre-build prefix outside the timed loop for continuation modes so that
-    # prefix construction is excluded from H1/H2 wall samples.
+    kind: str | None = None
+    completed: int | None = None
     prebuilt_cache = None
-    if mode in {"h1_continuation", "h2_continuation"}:
+    if mode != "full_forward":
         kind, completed = _prefix_kind_and_completed(model, mode)
-        prebuilt_cache = model.build_prefix_cache(
-            tokens, kind=kind, completed_recurrences=completed
-        )
+        if mode in {"h1_continuation", "h2_continuation"}:
+            prebuilt_cache = model.build_prefix_cache(
+                tokens, kind=kind, completed_recurrences=completed
+            )
 
     def _once() -> None:
-        nonlocal prebuilt_cache
         if mode == "full_forward":
             model(tokens)
             return
-        if mode == "prefix_construction":
-            kind, completed = _prefix_kind_and_completed(model, mode)
+        assert kind is not None and completed is not None
+        if mode in {"h1_prefix_construction", "h2_prefix_construction"}:
             model.build_prefix_cache(tokens, kind=kind, completed_recurrences=completed)
             return
         assert prebuilt_cache is not None
@@ -257,7 +275,7 @@ def measure_throughput_cell(
 
     mean = statistics.fmean(times) if times else 0.0
     std = statistics.pstdev(times) if len(times) > 1 else 0.0
-    return {
+    out: dict[str, Any] = {
         "sequence_length": seq_len,
         "mode": mode,
         "repeats": repeats,
@@ -267,10 +285,19 @@ def measure_throughput_cell(
         "wall_seconds_samples": list(times),
         "tokens_per_s": float(seq_len) / mean if mean > 0 else 0.0,
         "peak_gpu_memory_bytes": _peak_memory_bytes(),
-        "device": str(next(model.parameters()).device),
+        "device": str(model_device),
         "used_tiny_fixture": used_fixture,
         "external_model": not used_fixture,
     }
+    if mode in {
+        "h1_prefix_construction",
+        "h2_prefix_construction",
+        "h1_continuation",
+        "h2_continuation",
+    }:
+        out["prefix_kind"] = kind
+        out["completed_recurrences"] = completed
+    return out
 
 
 @torch.inference_mode()
@@ -283,7 +310,7 @@ def measure_throughput_matrix(
     seed: int = 0,
     device: str | torch.device = "cpu",
 ) -> dict[str, Any]:
-    """Synchronized matrix: full, prefix, H1, and H2 per sequence length."""
+    """Synchronized matrix including H1/H2 prefix at corresponding boundaries."""
     used_fixture = model is None
     resolved = _resolve_model(model, seed=seed, device=device)
     cells: list[dict[str, Any]] = []
@@ -317,7 +344,7 @@ def measure_throughput_matrix(
                     cell["continuation_cost_factor_vs_full"] = factor
                     cell["prefix_excluded_from_continuation"] = True
     return {
-        "task_id": "T005-S2-B-R1-THR-MEASURE",
+        "task_id": "T005-S2-B-R2-THR-MEASURE",
         "synchronized": True,
         "sequence_lengths": list(sequence_lengths),
         "modes": list(MODES),
@@ -326,6 +353,8 @@ def measure_throughput_matrix(
         "used_tiny_fixture": used_fixture,
         "external_model": not used_fixture,
         "device": str(next(resolved.parameters()).device),
+        "h1_prefix_completed_recurrences": h1_prefix_boundary(resolved),
+        "h2_prefix_completed_recurrences": h2_prefix_boundary(resolved),
         "measured_continuation_cost_ratios": {
             str(seq): {
                 "h1": next(

@@ -1,0 +1,68 @@
+{
+  "application": {
+    "cpu_cores": 8.0,
+    "gpu": "L40S",
+    "max_containers": 1,
+    "max_runtime_seconds": 1200.0,
+    "memory_gib": 48.0,
+    "min_containers": 0,
+    "network_egress_gib": 0.5,
+    "retries": 0,
+    "scaledown_window_seconds": 10.0,
+    "startup_overhead_seconds": 300.0,
+    "startup_timeout_seconds": 300.0,
+    "storage_gib_months": 0.0
+  },
+  "application_kwargs": {
+    "cpu": 8.0,
+    "gpu": "L40S",
+    "max_containers": 1,
+    "memory": 49152,
+    "min_containers": 0,
+    "retries": 0,
+    "scaledown_window": 10,
+    "startup_timeout": 300,
+    "timeout": 1200
+  },
+  "approval_envelope": {
+    "cpu_cores": 8.0,
+    "gpu": "L40S",
+    "max_containers": 1,
+    "max_runtime_seconds": 1200.0,
+    "memory_gib": 48.0,
+    "min_containers": 0,
+    "network_egress_gib": 0.5,
+    "retries": 0,
+    "scaledown_window_seconds": 10.0,
+    "startup_overhead_seconds": 300.0,
+    "startup_timeout_seconds": 300.0,
+    "storage_gib_months": 0.0
+  },
+  "authorized": {
+    "cpu_cores": 8.0,
+    "gpu": "L40S",
+    "max_containers": 1,
+    "max_runtime_seconds": 1200.0,
+    "memory_gib": 48.0,
+    "min_containers": 0,
+    "network_egress_gib": 0.5,
+    "retries": 0,
+    "scaledown_window_seconds": 10.0,
+    "startup_overhead_seconds": 300.0,
+    "startup_timeout_seconds": 300.0,
+    "storage_gib_months": 0.0
+  },
+  "equal": true,
+  "kwargs_from_spec": {
+    "cpu": 8.0,
+    "gpu": "L40S",
+    "max_containers": 1,
+    "memory": 49152,
+    "min_containers": 0,
+    "retries": 0,
+    "scaledown_window": 10,
+    "startup_timeout": 300,
+    "timeout": 1200
+  },
+  "written_at_utc": "2026-12-14T17:38:52Z"
+}

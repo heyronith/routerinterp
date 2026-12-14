@@ -165,14 +165,39 @@ def bundle_from_module_state(
     *,
     layer_ids: tuple[int, ...] | None = None,
     topk: int = 2,
+    device: torch.device | str | None = None,
+    dtype: torch.dtype | None = None,
 ) -> FunctionalReferenceBundle:
     """Clone weights from a module state_dict (fixture or loaded model).
 
     Cloning the state dict does not invoke ``forward`` or runtime kernels.
+    When ``device``/``dtype`` are set, clones are placed there for alignment
+    with activations under test.
     """
-    state = {k: v.detach().cpu().clone() for k, v in module.state_dict().items()}
+    state: dict[str, Tensor] = {}
+    for key, value in module.state_dict().items():
+        tensor = value.detach().clone()
+        if dtype is not None:
+            tensor = tensor.to(dtype=dtype)
+        if device is not None:
+            tensor = tensor.to(device=device)
+        state[key] = tensor
     return bundle_from_state_dict(
         state, layer_ids=layer_ids, topk=topk, source="module_state_dict"
+    )
+
+
+def align_router_weights(
+    router: RouterSiteWeights,
+    *,
+    device: torch.device | str,
+    dtype: torch.dtype,
+) -> RouterSiteWeights:
+    """Return a router site with weight on ``device``/``dtype``."""
+    return RouterSiteWeights(
+        layer_id=router.layer_id,
+        weight=router.weight.to(device=device, dtype=dtype),
+        topk=router.topk,
     )
 
 
@@ -181,15 +206,25 @@ def reference_route(
     hidden: Tensor,
     router: RouterSiteWeights,
 ) -> dict[str, Tensor]:
-    """Independent top-k sigmoid route via ``references.ref_topk_sigmoid_route``."""
+    """Independent top-k sigmoid route via ``references.ref_topk_sigmoid_route``.
+
+    Aligns router weights to ``hidden``'s device/dtype before the matmul.
+    """
+    weight = router.weight.to(device=hidden.device, dtype=hidden.dtype)
     scores, indices, logits = ref.ref_topk_sigmoid_route(
-        hidden, router.weight, topk=router.topk
+        hidden, weight, topk=router.topk
     )
     return {
         "scores": scores,
         "indices": indices,
         "router_logits": logits,
-        "layer_id": torch.tensor(router.layer_id),
+        "layer_id": torch.tensor(
+            router.layer_id, device=hidden.device, dtype=torch.long
+        ),
+        "weight_device": str(weight.device),
+        "weight_dtype": str(weight.dtype),
+        "hidden_device": str(hidden.device),
+        "hidden_dtype": str(hidden.dtype),
     }
 
 
@@ -243,8 +278,14 @@ def routing_equivalence_report(
     score_atol: float = 1e-5,
 ) -> dict[str, Any]:
     """Compare primary routing tensors to the independent reference."""
-    ref_out = reference_route(hidden, router)
-    idx_ok = bool(torch.equal(primary_indices, ref_out["indices"]))
+    aligned = align_router_weights(router, device=hidden.device, dtype=hidden.dtype)
+    ref_out = reference_route(hidden, aligned)
+    idx_ok = bool(
+        torch.equal(
+            primary_indices.to(device=ref_out["indices"].device),
+            ref_out["indices"],
+        )
+    )
     score_err = float(
         (primary_scores.float() - ref_out["scores"].float()).abs().max().item()
     )
@@ -254,14 +295,62 @@ def routing_equivalence_report(
         "scores_max_abs_err": score_err,
         "ok": idx_ok and score_err <= score_atol,
         "score_atol": score_atol,
+        "device_aligned": ref_out["weight_device"] == ref_out["hidden_device"],
+        "dtype_aligned": ref_out["weight_dtype"] == ref_out["hidden_dtype"],
         "independent_of_primary_forward": True,
         "reference_module": "routerinterp.runtime.references",
     }
 
 
+def numerical_reference_limitations() -> list[dict[str, str]]:
+    """Accurate limitations of the independent numerical/functional reference."""
+    return [
+        {
+            "id": "site_not_full_forward",
+            "severity": "critical",
+            "detail": (
+                "Reference covers selected sites (router/rmsnorm/injection/"
+                "hashed-state), not a full pretrained forward or logits dump"
+            ),
+        },
+        {
+            "id": "not_ifm_golden_tensors",
+            "severity": "critical",
+            "detail": (
+                "IFM Hub golden activation/logit dumps remain inaccessible; "
+                "agreement with references.py is not pretrained IFM parity"
+            ),
+        },
+        {
+            "id": "formula_not_sufficient",
+            "severity": "major",
+            "detail": (
+                "Formula-level / fixture agreement is necessary but not "
+                "sufficient for pretrained fidelity acceptance"
+            ),
+        },
+        {
+            "id": "bf16_tolerance",
+            "severity": "major",
+            "detail": (
+                "BF16 comparisons use absolute tolerances; bit-exact FP32 "
+                "agreement is not claimed for BF16 activations"
+            ),
+        },
+        {
+            "id": "no_fa3_equivalence",
+            "severity": "advisory",
+            "detail": (
+                "Eager attention path is not proven equivalent to FA3 without "
+                "a dedicated EQ study"
+            ),
+        },
+    ]
+
+
 def functional_reference_protocol() -> dict[str, Any]:
     return {
-        "task_id": "T005-S2-B-R1-REF",
+        "task_id": "T005-S2-B-R2-REF",
         "independent_of_primary_forward": True,
         "forbidden_call_sites": list(_FORBIDDEN_RUNTIME_MODULES)
         + [
@@ -272,6 +361,7 @@ def functional_reference_protocol() -> dict[str, Any]:
         "allowed": [
             "safetensors load / state_dict clone",
             "routerinterp.runtime.references.*",
+            "explicit device/dtype alignment of cloned weights",
         ],
         "sites": [
             "router_indices_scores",
@@ -281,4 +371,6 @@ def functional_reference_protocol() -> dict[str, Any]:
         ],
         "checkpoint_path": "bundle_from_artifact(volume/artifact)",
         "fixture_path": "bundle_from_module_state(tiny)",
+        "limitations": numerical_reference_limitations(),
+        "claims_pretrained_fidelity": False,
     }

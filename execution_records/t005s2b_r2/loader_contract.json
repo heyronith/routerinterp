@@ -1,0 +1,5 @@
+{
+  "function": "routerinterp.runtime.load.load_huginn_from_artifact",
+  "returns": "(HuginnMinimal, meta)",
+  "unpacking": "model, meta = load_huginn_from_artifact(...)"
+}

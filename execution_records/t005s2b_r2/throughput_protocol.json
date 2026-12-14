@@ -1,0 +1,210 @@
+{
+  "accepts_external_model": true,
+  "batch_size": 1,
+  "calibration_from_s1_smoke": {
+    "forward_seconds": 0.7572302450000024,
+    "tokens": 8
+  },
+  "dtype": "bfloat16",
+  "executed": false,
+  "gpu": "L40S",
+  "h1_h2_prefix_at_corresponding_boundaries": true,
+  "matrix": [
+    {
+      "modes": [
+        {
+          "description": "Full Huginn forward (112 logical layers) B=1 BF16",
+          "measure": [
+            "wall_seconds",
+            "tokens_per_s",
+            "peak_gpu_memory_bytes",
+            "wall_seconds_samples"
+          ],
+          "mode": "full_forward"
+        },
+        {
+          "description": "build_prefix_cache for H1 boundary (completed_recurrences=0, kind=h1_three_layer)",
+          "measure": [
+            "wall_seconds",
+            "peak_gpu_memory_bytes",
+            "wall_seconds_samples",
+            "completed_recurrences"
+          ],
+          "mode": "h1_prefix_construction"
+        },
+        {
+          "description": "build_prefix_cache for H2 boundary (completed_recurrences=loop_times//2, kind=h2_full_tail)",
+          "measure": [
+            "wall_seconds",
+            "peak_gpu_memory_bytes",
+            "wall_seconds_samples",
+            "completed_recurrences"
+          ],
+          "mode": "h2_prefix_construction"
+        },
+        {
+          "description": "H1 three-layer continuation from H1-boundary prefix (prefix time excluded)",
+          "measure": [
+            "wall_seconds",
+            "tokens_per_s",
+            "peak_gpu_memory_bytes",
+            "continuation_cost_factor_vs_full",
+            "wall_seconds_samples"
+          ],
+          "mode": "h1_continuation"
+        },
+        {
+          "description": "H2 full-tail continuation from H2-boundary prefix (prefix time excluded)",
+          "measure": [
+            "wall_seconds",
+            "tokens_per_s",
+            "peak_gpu_memory_bytes",
+            "continuation_cost_factor_vs_full",
+            "wall_seconds_samples"
+          ],
+          "mode": "h2_continuation"
+        }
+      ],
+      "sequence_length": 32
+    },
+    {
+      "modes": [
+        {
+          "description": "Full Huginn forward (112 logical layers) B=1 BF16",
+          "measure": [
+            "wall_seconds",
+            "tokens_per_s",
+            "peak_gpu_memory_bytes",
+            "wall_seconds_samples"
+          ],
+          "mode": "full_forward"
+        },
+        {
+          "description": "build_prefix_cache for H1 boundary (completed_recurrences=0, kind=h1_three_layer)",
+          "measure": [
+            "wall_seconds",
+            "peak_gpu_memory_bytes",
+            "wall_seconds_samples",
+            "completed_recurrences"
+          ],
+          "mode": "h1_prefix_construction"
+        },
+        {
+          "description": "build_prefix_cache for H2 boundary (completed_recurrences=loop_times//2, kind=h2_full_tail)",
+          "measure": [
+            "wall_seconds",
+            "peak_gpu_memory_bytes",
+            "wall_seconds_samples",
+            "completed_recurrences"
+          ],
+          "mode": "h2_prefix_construction"
+        },
+        {
+          "description": "H1 three-layer continuation from H1-boundary prefix (prefix time excluded)",
+          "measure": [
+            "wall_seconds",
+            "tokens_per_s",
+            "peak_gpu_memory_bytes",
+            "continuation_cost_factor_vs_full",
+            "wall_seconds_samples"
+          ],
+          "mode": "h1_continuation"
+        },
+        {
+          "description": "H2 full-tail continuation from H2-boundary prefix (prefix time excluded)",
+          "measure": [
+            "wall_seconds",
+            "tokens_per_s",
+            "peak_gpu_memory_bytes",
+            "continuation_cost_factor_vs_full",
+            "wall_seconds_samples"
+          ],
+          "mode": "h2_continuation"
+        }
+      ],
+      "sequence_length": 128
+    },
+    {
+      "modes": [
+        {
+          "description": "Full Huginn forward (112 logical layers) B=1 BF16",
+          "measure": [
+            "wall_seconds",
+            "tokens_per_s",
+            "peak_gpu_memory_bytes",
+            "wall_seconds_samples"
+          ],
+          "mode": "full_forward"
+        },
+        {
+          "description": "build_prefix_cache for H1 boundary (completed_recurrences=0, kind=h1_three_layer)",
+          "measure": [
+            "wall_seconds",
+            "peak_gpu_memory_bytes",
+            "wall_seconds_samples",
+            "completed_recurrences"
+          ],
+          "mode": "h1_prefix_construction"
+        },
+        {
+          "description": "build_prefix_cache for H2 boundary (completed_recurrences=loop_times//2, kind=h2_full_tail)",
+          "measure": [
+            "wall_seconds",
+            "peak_gpu_memory_bytes",
+            "wall_seconds_samples",
+            "completed_recurrences"
+          ],
+          "mode": "h2_prefix_construction"
+        },
+        {
+          "description": "H1 three-layer continuation from H1-boundary prefix (prefix time excluded)",
+          "measure": [
+            "wall_seconds",
+            "tokens_per_s",
+            "peak_gpu_memory_bytes",
+            "continuation_cost_factor_vs_full",
+            "wall_seconds_samples"
+          ],
+          "mode": "h1_continuation"
+        },
+        {
+          "description": "H2 full-tail continuation from H2-boundary prefix (prefix time excluded)",
+          "measure": [
+            "wall_seconds",
+            "tokens_per_s",
+            "peak_gpu_memory_bytes",
+            "continuation_cost_factor_vs_full",
+            "wall_seconds_samples"
+          ],
+          "mode": "h2_continuation"
+        }
+      ],
+      "sequence_length": 256
+    }
+  ],
+  "modes": [
+    "full_forward",
+    "h1_prefix_construction",
+    "h2_prefix_construction",
+    "h1_continuation",
+    "h2_continuation"
+  ],
+  "outputs_required": [
+    "raw wall_seconds_samples per cell",
+    "peak_gpu_memory_bytes when CUDA available",
+    "H1 and H2 prefix construction at corresponding boundaries",
+    "H1 and H2 continuation_cost_factor vs full at each seq length",
+    "routing equivalence vs independent functional reference"
+  ],
+  "prefix_h1_h2_measured_separately": true,
+  "repeats_per_cell": 3,
+  "sequence_lengths": [
+    32,
+    128,
+    256
+  ],
+  "synchronized": true,
+  "task_id": "T005-S2-B-R2-THR",
+  "tiny_fixture_only_when_model_omitted": true,
+  "warmup_runs": 1
+}

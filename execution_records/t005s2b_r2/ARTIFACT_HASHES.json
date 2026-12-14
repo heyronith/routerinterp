@@ -1,0 +1,12 @@
+{
+  "SUMMARY.json": "05f852b3e6088ec1e41ec6050643e0f7be6fa60b6e6d99413848aa7a469f4f7c",
+  "calibration_readiness.json": "77fa905b6ebc51a1fd27d913bf4efb41449673ec6a5023d4a47849ec33cd9e13",
+  "corrections.json": "b4f54fea24afc6a994d4f0cc156e0dd998832f939759da3d939cab70c9bbf1b8",
+  "modal_pipeline_local.json": "000a6020a464f930d7b8efa04f0278048fe6f38a7e2325ffc77535bcba4c72dc",
+  "numerical_reference_limitations.json": "0bc74070e79404d3e9909807450f5f39ec19dc02336b8a5ed107ede1387d2450",
+  "proposed_authorization.json": "7bfd9895825b03e295c6b156d1d6a8b09dcf7439957d812a457f827424967723",
+  "t005s1_artifact_hash_check.json": "a351534f2ff49f2dae753e37ac0dc2a7c92a07d57e2fa21044d5ec33d803b2a1",
+  "t005s2b_artifact_hash_check.json": "5693690be50135a7151735f8e11d12721c0846dcd598104d549fc9bfb413f685",
+  "t005s2b_r1_artifact_hash_check.json": "f229dbeca4d60106abf4fa57f62b875ffc4489d2cf6d10b84c11c2fde4e37f0f",
+  "throughput_protocol.json": "e06d1fc84009c668ccb727251f607a1f1552e4e834feb04fcac1d4f287502708"
+}

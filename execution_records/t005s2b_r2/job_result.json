@@ -1,0 +1,14 @@
+{
+  "activate": false,
+  "authorization_status": "proposed",
+  "paid_execution": false,
+  "paths": {
+    "authorization": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t005s2b_r2/authorization.json",
+    "import_check": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t005s2b_r2/import_check.json",
+    "limitations": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t005s2b_r2/numerical_reference_limitations.json",
+    "loader_contract": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t005s2b_r2/loader_contract.json",
+    "resource_equality": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t005s2b_r2/resource_equality.json"
+  },
+  "status": "proposed_only",
+  "written_at_utc": "2026-12-14T17:38:52Z"
+}

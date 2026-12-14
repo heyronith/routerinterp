@@ -1,0 +1,29 @@
+{
+  "limitations": [
+    {
+      "detail": "Reference covers selected sites (router/rmsnorm/injection/hashed-state), not a full pretrained forward or logits dump",
+      "id": "site_not_full_forward",
+      "severity": "critical"
+    },
+    {
+      "detail": "IFM Hub golden activation/logit dumps remain inaccessible; agreement with references.py is not pretrained IFM parity",
+      "id": "not_ifm_golden_tensors",
+      "severity": "critical"
+    },
+    {
+      "detail": "Formula-level / fixture agreement is necessary but not sufficient for pretrained fidelity acceptance",
+      "id": "formula_not_sufficient",
+      "severity": "major"
+    },
+    {
+      "detail": "BF16 comparisons use absolute tolerances; bit-exact FP32 agreement is not claimed for BF16 activations",
+      "id": "bf16_tolerance",
+      "severity": "major"
+    },
+    {
+      "detail": "Eager attention path is not proven equivalent to FA3 without a dedicated EQ study",
+      "id": "no_fa3_equivalence",
+      "severity": "advisory"
+    }
+  ]
+}
