@@ -1,6 +1,6 @@
 # Roadmap
 
-**Status:** Phase 1 **complete**. IPR-01 **CLEARED** (external PASS WITH NON-BLOCKING RECOMMENDATIONS at `308b13fd0039367561d3b571fc5e0687851dec4c`; research-lead acceptance). IPR-01-R3 approved at the same commit. Gate-clearance commit `f1eedf91e357e8107a09d7c8e3a9c08fb36131a1`. **T005-A** implemented pending research-lead audit; **T005** incomplete until T005-B. Authorized spend remains **$0**.
+**Status:** Phase 1 **complete**. IPR-01 **CLEARED**. **T005-A** approved at `9c953f8…`. **T005-B** authorized at $15 and **stopped** after GPU image-build failure (checkpoint verified; smoke not run). **T005** incomplete and not independently approved. App ledger consumed ~$4.44 of $15; platform billing may lag.
 
 **Source:** Research-lead specifications through IPR-01 clearance. Do not independently add, reorder, or expand implementation tasks T001–T026. Independent phase review gates (IPR-01–IPR-06) are mandatory governance, not additional scientific tasks.
 
