@@ -4,6 +4,12 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T005-S2-A — Pretrained fidelity preparation (2026-12-14)
+
+- Restored CI (Ruff excludes `execution_records/`); preserved T005-S1 artifact hashes.
+- Diagnosed empty S1 monitor events; prepared HellaSwag / ARC-Easy frozen-expert / xLLM reference / throughput / thresholds / staged L40S plan (~$4.48 default).
+- Read-only billing reconciliation refreshed. Evidence: `execution_records/t005s2a/`. Report: `tasks/T005-S2-A.md`.
+
 ### T005-S1 — Authorized pretrained execution (2026-12-14)
 
 - Activated five T005-S0 `ronithworks` authorizations ($5 campaign); historical T005-B ledger preserved.

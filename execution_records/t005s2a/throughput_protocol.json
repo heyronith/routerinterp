@@ -1,0 +1,99 @@
+{
+  "batch_size": 1,
+  "calibration_from_s1_smoke": {
+    "forward_seconds": 0.7572302450000024,
+    "note": "Conservative planning scales from the measured S1 smoke forward; replace with measured cells after authorized runs",
+    "tokens": 8
+  },
+  "dtype": "bfloat16",
+  "executed": false,
+  "gpu": "L40S",
+  "matrix": [
+    {
+      "modes": [
+        {
+          "description": "Full Huginn forward (112 logical layers) B=1 BF16",
+          "measure": [
+            "wall_seconds",
+            "tokens_per_s",
+            "peak_gpu_memory_bytes"
+          ],
+          "mode": "full_forward"
+        },
+        {
+          "description": "Cached continuation at the same sequence length (prefix cache held; measure continuation wall time)",
+          "measure": [
+            "wall_seconds",
+            "tokens_per_s",
+            "peak_gpu_memory_bytes",
+            "continuation_cost_factor_vs_full"
+          ],
+          "mode": "cached_continuation"
+        }
+      ],
+      "sequence_length": 32
+    },
+    {
+      "modes": [
+        {
+          "description": "Full Huginn forward (112 logical layers) B=1 BF16",
+          "measure": [
+            "wall_seconds",
+            "tokens_per_s",
+            "peak_gpu_memory_bytes"
+          ],
+          "mode": "full_forward"
+        },
+        {
+          "description": "Cached continuation at the same sequence length (prefix cache held; measure continuation wall time)",
+          "measure": [
+            "wall_seconds",
+            "tokens_per_s",
+            "peak_gpu_memory_bytes",
+            "continuation_cost_factor_vs_full"
+          ],
+          "mode": "cached_continuation"
+        }
+      ],
+      "sequence_length": 128
+    },
+    {
+      "modes": [
+        {
+          "description": "Full Huginn forward (112 logical layers) B=1 BF16",
+          "measure": [
+            "wall_seconds",
+            "tokens_per_s",
+            "peak_gpu_memory_bytes"
+          ],
+          "mode": "full_forward"
+        },
+        {
+          "description": "Cached continuation at the same sequence length (prefix cache held; measure continuation wall time)",
+          "measure": [
+            "wall_seconds",
+            "tokens_per_s",
+            "peak_gpu_memory_bytes",
+            "continuation_cost_factor_vs_full"
+          ],
+          "mode": "cached_continuation"
+        }
+      ],
+      "sequence_length": 256
+    }
+  ],
+  "outputs_required": [
+    "per_cell mean/std wall seconds",
+    "tokens_per_s",
+    "peak_gpu_memory_bytes",
+    "continuation_cost_factor at each seq length"
+  ],
+  "repeats_per_cell": 3,
+  "sequence_lengths": [
+    32,
+    128,
+    256
+  ],
+  "task_id": "T005-S2-A-THR",
+  "warmup_runs": 1
+}

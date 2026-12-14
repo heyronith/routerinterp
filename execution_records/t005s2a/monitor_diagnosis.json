@@ -1,0 +1,47 @@
+{
+  "events_empty": true,
+  "evidence_dir": "execution_records/t005s1",
+  "findings": [
+    {
+      "detail": "monitor_state.json initializes events=[] but the S1 script never appended to state['events']; only print/log lines were used",
+      "id": "events_never_appended",
+      "severity": "critical"
+    },
+    {
+      "detail": "monitor.log / monitor.stdout contain only monitor_start and never monitor_stop or inflight_seen, indicating the background monitor process exited (or was reaped by the parent agent shell) before observing runtime inflight records",
+      "id": "process_died_after_start",
+      "severity": "critical"
+    },
+    {
+      "detail": "S1 monitor called `modal app info --json`, which is not a valid Modal CLI command in the installed CLI; cancellation verification must use App.lookup(...).info() or app list",
+      "id": "cli_app_info_unavailable",
+      "severity": "major"
+    },
+    {
+      "detail": "Record dirs were set under /tmp/...; macOS resolves to /private/tmp/.... Glob usually still works via symlink, but monitors must Path.resolve() both runtime and final dirs",
+      "id": "path_resolve_risk",
+      "severity": "advisory"
+    }
+  ],
+  "historical_artifacts_preserved": true,
+  "log_lines": [
+    "2026-12-14T16:52:52.772004+00:00 monitor_start"
+  ],
+  "remediation": [
+    "Use routerinterp.execution.campaign_monitor for future campaigns",
+    "Launch with start_detached so the monitor outlives the agent shell",
+    "Append structured events on every inflight/app_id/termination sighting",
+    "Resolve record directories before globbing",
+    "Do not rewrite historical t005s1 artifact bytes (preserve hashes)"
+  ],
+  "seen_app_ids_empty": true,
+  "state": {
+    "cancellations": [],
+    "events": [],
+    "seen_app_ids": {}
+  },
+  "stdout_lines": [
+    "2026-12-14T16:52:52.772004+00:00 monitor_start"
+  ],
+  "task": "T005-S1-monitor-diagnosis"
+}

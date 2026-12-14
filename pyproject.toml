@@ -49,6 +49,8 @@ pythonpath = ["."]
 line-length = 88
 target-version = "py311"
 src = ["src", "tests"]
+# Preserve historical execution evidence byte-for-byte (artifact hashes).
+extend-exclude = ["execution_records"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP"]

@@ -1,0 +1,289 @@
+{
+  "abort_rule": "Stop immediately on any failed stage; do not open optional full stages unless measured throughput keeps the projected total within the authorized envelope (phase-2 ceiling $15.0)",
+  "authorized": false,
+  "conservative_default_envelope_usd": 4.48293943125,
+  "conservative_total_usd_with_debug": 4.48293943125,
+  "default_stages": [
+    {
+      "cost": {
+        "estimate_usd_subtotal": 0.118825875,
+        "estimate_usd_with_debug": 0.16041493125,
+        "gpu_seconds": 214.875,
+        "inputs": {
+          "continuation_cost_factor": 0.55,
+          "debug_multiplier": 1.35,
+          "n_cached_continuations": 9.0,
+          "n_full_forwards": 9.0,
+          "sec_per_full_forward_b1_conservative": 2.5,
+          "seq_len": 256,
+          "startup_seconds": 180.0
+        },
+        "label": "throughput_32_128_256"
+      },
+      "in_default_envelope": true,
+      "name": "throughput_calibration",
+      "order": 1,
+      "requires_prior_success": [],
+      "stop_on_failure": true
+    },
+    {
+      "gpu_usd": 0.0,
+      "in_default_envelope": true,
+      "name": "independent_numerical_reference",
+      "note": "CPU formula / optional xLLM differential; no GPU",
+      "order": 2,
+      "requires_prior_success": [
+        "throughput_calibration"
+      ],
+      "stop_on_failure": true
+    },
+    {
+      "cost": {
+        "estimate_usd_subtotal": 0.23779,
+        "estimate_usd_with_debug": 0.32101650000000004,
+        "gpu_seconds": 430.0,
+        "inputs": {
+          "continuation_cost_factor": null,
+          "debug_multiplier": 1.35,
+          "n_cached_continuations": 0.0,
+          "n_full_forwards": 100.0,
+          "sec_per_full_forward_b1_conservative": 2.5,
+          "seq_len": 256,
+          "startup_seconds": 180.0
+        },
+        "label": "hellaswag_100"
+      },
+      "in_default_envelope": true,
+      "name": "hellaswag_n100",
+      "order": 3,
+      "requires_prior_success": [
+        "independent_numerical_reference"
+      ],
+      "stop_on_failure": true
+    },
+    {
+      "cost": {
+        "estimate_usd_subtotal": 1.48204,
+        "estimate_usd_with_debug": 2.000754,
+        "gpu_seconds": 2680.0,
+        "inputs": {
+          "continuation_cost_factor": null,
+          "debug_multiplier": 1.35,
+          "n_cached_continuations": 0.0,
+          "n_full_forwards": 1000.0,
+          "sec_per_full_forward_b1_conservative": 2.5,
+          "seq_len": 256,
+          "startup_seconds": 180.0
+        },
+        "label": "hellaswag_1000"
+      },
+      "in_default_envelope": true,
+      "name": "hellaswag_n1000",
+      "order": 4,
+      "requires_prior_success": [
+        "hellaswag_n100"
+      ],
+      "stop_on_failure": true
+    },
+    {
+      "cost": {
+        "estimate_usd_subtotal": 1.48204,
+        "estimate_usd_with_debug": 2.000754,
+        "gpu_seconds": 2680.0,
+        "inputs": {
+          "continuation_cost_factor": null,
+          "debug_multiplier": 1.35,
+          "n_cached_continuations": 0.0,
+          "n_full_forwards": 1000.0,
+          "sec_per_full_forward_b1_conservative": 2.5,
+          "seq_len": 256,
+          "startup_seconds": 180.0
+        },
+        "label": "arc_easy_subset"
+      },
+      "in_default_envelope": true,
+      "name": "arc_easy_frozen_expert_subset",
+      "order": 5,
+      "requires_prior_success": [
+        "hellaswag_n1000"
+      ],
+      "stop_on_failure": true
+    }
+  ],
+  "executed": false,
+  "gpu": "L40S",
+  "l40s_usd_per_sec": 0.000553,
+  "no_custom_cuda": true,
+  "no_gpu_substitution": true,
+  "no_retries": true,
+  "notes": [
+    "Default envelope: throughput + CPU reference + HS 100/1000 + ARC-E subset",
+    "Full HellaSwag / full ARC-Easy are optional and must be re-authorized",
+    "Recalibrate sec_per_full_forward after throughput_calibration",
+    "Published behavioral targets must be locked before paid eval"
+  ],
+  "optional_additional_usd": 27.879909750000003,
+  "optional_stages": [
+    {
+      "cost": {
+        "estimate_usd_subtotal": 13.982605,
+        "estimate_usd_with_debug": 18.87651675,
+        "gpu_seconds": 25285.0,
+        "inputs": {
+          "continuation_cost_factor": null,
+          "debug_multiplier": 1.35,
+          "n_cached_continuations": 0.0,
+          "n_full_forwards": 10042.0,
+          "sec_per_full_forward_b1_conservative": 2.5,
+          "seq_len": 256,
+          "startup_seconds": 180.0
+        },
+        "label": "hellaswag_full"
+      },
+      "in_default_envelope": false,
+      "name": "hellaswag_n10042",
+      "note": "Optional full val; authorize only after throughput recalibration and n1000 gate",
+      "order": 6,
+      "requires_explicit_authorization": true,
+      "requires_prior_success": [
+        "hellaswag_n1000"
+      ],
+      "stop_on_failure": true
+    },
+    {
+      "cost": {
+        "estimate_usd_subtotal": 6.66918,
+        "estimate_usd_with_debug": 9.003393,
+        "gpu_seconds": 12060.0,
+        "inputs": {
+          "continuation_cost_factor": null,
+          "debug_multiplier": 1.35,
+          "n_cached_continuations": 0.0,
+          "n_full_forwards": 4752.0,
+          "sec_per_full_forward_b1_conservative": 2.5,
+          "seq_len": 256,
+          "startup_seconds": 180.0
+        },
+        "label": "arc_easy_full"
+      },
+      "in_default_envelope": false,
+      "name": "arc_easy_frozen_expert_full",
+      "order": 7,
+      "requires_explicit_authorization": true,
+      "requires_prior_success": [
+        "arc_easy_frozen_expert_subset"
+      ],
+      "stop_on_failure": true
+    }
+  ],
+  "phase2_instrumentation_ceiling_usd": 15.0,
+  "stages": [
+    {
+      "cost": {
+        "estimate_usd_subtotal": 0.118825875,
+        "estimate_usd_with_debug": 0.16041493125,
+        "gpu_seconds": 214.875,
+        "inputs": {
+          "continuation_cost_factor": 0.55,
+          "debug_multiplier": 1.35,
+          "n_cached_continuations": 9.0,
+          "n_full_forwards": 9.0,
+          "sec_per_full_forward_b1_conservative": 2.5,
+          "seq_len": 256,
+          "startup_seconds": 180.0
+        },
+        "label": "throughput_32_128_256"
+      },
+      "in_default_envelope": true,
+      "name": "throughput_calibration",
+      "order": 1,
+      "requires_prior_success": [],
+      "stop_on_failure": true
+    },
+    {
+      "gpu_usd": 0.0,
+      "in_default_envelope": true,
+      "name": "independent_numerical_reference",
+      "note": "CPU formula / optional xLLM differential; no GPU",
+      "order": 2,
+      "requires_prior_success": [
+        "throughput_calibration"
+      ],
+      "stop_on_failure": true
+    },
+    {
+      "cost": {
+        "estimate_usd_subtotal": 0.23779,
+        "estimate_usd_with_debug": 0.32101650000000004,
+        "gpu_seconds": 430.0,
+        "inputs": {
+          "continuation_cost_factor": null,
+          "debug_multiplier": 1.35,
+          "n_cached_continuations": 0.0,
+          "n_full_forwards": 100.0,
+          "sec_per_full_forward_b1_conservative": 2.5,
+          "seq_len": 256,
+          "startup_seconds": 180.0
+        },
+        "label": "hellaswag_100"
+      },
+      "in_default_envelope": true,
+      "name": "hellaswag_n100",
+      "order": 3,
+      "requires_prior_success": [
+        "independent_numerical_reference"
+      ],
+      "stop_on_failure": true
+    },
+    {
+      "cost": {
+        "estimate_usd_subtotal": 1.48204,
+        "estimate_usd_with_debug": 2.000754,
+        "gpu_seconds": 2680.0,
+        "inputs": {
+          "continuation_cost_factor": null,
+          "debug_multiplier": 1.35,
+          "n_cached_continuations": 0.0,
+          "n_full_forwards": 1000.0,
+          "sec_per_full_forward_b1_conservative": 2.5,
+          "seq_len": 256,
+          "startup_seconds": 180.0
+        },
+        "label": "hellaswag_1000"
+      },
+      "in_default_envelope": true,
+      "name": "hellaswag_n1000",
+      "order": 4,
+      "requires_prior_success": [
+        "hellaswag_n100"
+      ],
+      "stop_on_failure": true
+    },
+    {
+      "cost": {
+        "estimate_usd_subtotal": 1.48204,
+        "estimate_usd_with_debug": 2.000754,
+        "gpu_seconds": 2680.0,
+        "inputs": {
+          "continuation_cost_factor": null,
+          "debug_multiplier": 1.35,
+          "n_cached_continuations": 0.0,
+          "n_full_forwards": 1000.0,
+          "sec_per_full_forward_b1_conservative": 2.5,
+          "seq_len": 256,
+          "startup_seconds": 180.0
+        },
+        "label": "arc_easy_subset"
+      },
+      "in_default_envelope": true,
+      "name": "arc_easy_frozen_expert_subset",
+      "order": 5,
+      "requires_prior_success": [
+        "hellaswag_n1000"
+      ],
+      "stop_on_failure": true
+    }
+  ],
+  "task_id": "T005-S2-A-PLAN",
+  "within_phase2_ceiling": true
+}

@@ -1,0 +1,242 @@
+"""Independent campaign monitor (T005-S2-A remediation).
+
+Diagnoses the empty T005-S1 monitor event records and provides a corrected
+monitor that:
+1. Resolves record directories (macOS ``/tmp`` → ``/private/tmp``).
+2. Appends structured events (not only log lines).
+3. Survives as a detached process when launched via ``start_detached``.
+
+Does not rewrite historical ``execution_records/t005s1/`` artifacts.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+import time
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
+
+
+def diagnose_t005s1_monitor(
+    *,
+    evidence_dir: Path | None = None,
+) -> dict[str, Any]:
+    """Explain why T005-S1 ``monitor_state.json`` events stayed empty."""
+    root = evidence_dir or Path("execution_records/t005s1")
+    log_path = root / "monitor.log"
+    state_path = root / "monitor_state.json"
+    stdout_path = root / "monitor.stdout"
+    log_text = log_path.read_text(encoding="utf-8") if log_path.is_file() else ""
+    state = (
+        json.loads(state_path.read_text(encoding="utf-8"))
+        if state_path.is_file()
+        else {}
+    )
+    stdout = stdout_path.read_text(encoding="utf-8") if stdout_path.is_file() else ""
+    findings = [
+        {
+            "id": "events_never_appended",
+            "severity": "critical",
+            "detail": (
+                "monitor_state.json initializes events=[] but the S1 script "
+                "never appended to state['events']; only print/log lines were used"
+            ),
+        },
+        {
+            "id": "process_died_after_start",
+            "severity": "critical",
+            "detail": (
+                "monitor.log / monitor.stdout contain only monitor_start and "
+                "never monitor_stop or inflight_seen, indicating the background "
+                "monitor process exited (or was reaped by the parent agent "
+                "shell) before observing runtime inflight records"
+            ),
+        },
+        {
+            "id": "cli_app_info_unavailable",
+            "severity": "major",
+            "detail": (
+                "S1 monitor called `modal app info --json`, which is not a "
+                "valid Modal CLI command in the installed CLI; cancellation "
+                "verification must use App.lookup(...).info() or app list"
+            ),
+        },
+        {
+            "id": "path_resolve_risk",
+            "severity": "advisory",
+            "detail": (
+                "Record dirs were set under /tmp/...; macOS resolves to "
+                "/private/tmp/.... Glob usually still works via symlink, but "
+                "monitors must Path.resolve() both runtime and final dirs"
+            ),
+        },
+    ]
+    return {
+        "task": "T005-S1-monitor-diagnosis",
+        "evidence_dir": str(root),
+        "log_lines": [ln for ln in log_text.splitlines() if ln.strip()],
+        "stdout_lines": [ln for ln in stdout.splitlines() if ln.strip()],
+        "state": state,
+        "events_empty": list(state.get("events") or []) == [],
+        "seen_app_ids_empty": dict(state.get("seen_app_ids") or {}) == {},
+        "findings": findings,
+        "remediation": [
+            "Use routerinterp.execution.campaign_monitor for future campaigns",
+            "Launch with start_detached so the monitor outlives the agent shell",
+            "Append structured events on every inflight/app_id/termination sighting",
+            "Resolve record directories before globbing",
+            "Do not rewrite historical t005s1 artifact bytes (preserve hashes)",
+        ],
+        "historical_artifacts_preserved": True,
+    }
+
+
+def _utc_now() -> str:
+    return datetime.now(UTC).isoformat()
+
+
+def _append_event(state: dict[str, Any], event: dict[str, Any]) -> None:
+    events = state.setdefault("events", [])
+    assert isinstance(events, list)
+    body = dict(event)
+    body.setdefault("at_utc", _utc_now())
+    events.append(body)
+
+
+def run_monitor_loop(
+    *,
+    runtime_dir: Path,
+    final_dir: Path,
+    stop_path: Path,
+    state_path: Path,
+    log_path: Path,
+    poll_seconds: float = 5.0,
+    limits: dict[str, float] | None = None,
+) -> None:
+    """Foreground monitor loop with structured events."""
+    runtime_dir = runtime_dir.expanduser().resolve()
+    final_dir = final_dir.expanduser().resolve()
+    stop_path = stop_path.expanduser().resolve()
+    state_path = state_path.expanduser().resolve()
+    log_path = log_path.expanduser().resolve()
+    limits = limits or {
+        "image_create": 780.0,
+        "volume_create": 180.0,
+        "checkpoint_download": 2520.0,
+        "l40s_smoke": 1200.0,
+    }
+    state: dict[str, Any] = {
+        "seen_app_ids": {},
+        "cancellations": [],
+        "events": [],
+        "runtime_dir": str(runtime_dir),
+        "final_dir": str(final_dir),
+    }
+    started: dict[str, float] = {}
+
+    def log(msg: str) -> None:
+        line = f"{_utc_now()} {msg}"
+        with log_path.open("a", encoding="utf-8") as handle:
+            handle.write(line + "\n")
+
+    def write_state() -> None:
+        state_path.write_text(
+            json.dumps(state, indent=2, sort_keys=True, default=str) + "\n",
+            encoding="utf-8",
+        )
+
+    log("monitor_start")
+    _append_event(state, {"type": "monitor_start"})
+    write_state()
+    while not stop_path.exists():
+        for path in sorted(runtime_dir.glob("t005s0_*_inflight.json")):
+            try:
+                data = json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                continue
+            if not isinstance(data, dict):
+                continue
+            op = str(data.get("operation") or path.name)
+            app_id = data.get("app_id")
+            if op not in started:
+                started[op] = time.time()
+                _append_event(
+                    state,
+                    {"type": "inflight_seen", "operation": op, "app_id": app_id},
+                )
+                log(f"inflight_seen op={op} app_id={app_id}")
+            if (
+                isinstance(app_id, str)
+                and app_id.startswith("ap-")
+                and state["seen_app_ids"].get(op) != app_id
+            ):
+                state["seen_app_ids"][op] = app_id
+                _append_event(
+                    state,
+                    {
+                        "type": "app_id_captured",
+                        "operation": op,
+                        "app_id": app_id,
+                    },
+                )
+                log(f"app_id_captured op={op} app_id={app_id}")
+        write_state()
+        time.sleep(poll_seconds)
+    _append_event(state, {"type": "monitor_stop"})
+    write_state()
+    log("monitor_stop")
+
+
+def start_detached(
+    *,
+    runtime_dir: Path,
+    final_dir: Path,
+) -> dict[str, Any]:
+    """Start the monitor in a new session so agent shells cannot reap it."""
+    runtime_dir = runtime_dir.expanduser().resolve()
+    final_dir = final_dir.expanduser().resolve()
+    final_dir.mkdir(parents=True, exist_ok=True)
+    stop_path = final_dir / "monitor_stop"
+    if stop_path.exists():
+        stop_path.unlink()
+    env = os.environ.copy()
+    env["ROUTERINTERP_S0_RUNTIME_DIR"] = str(runtime_dir)
+    env["ROUTERINTERP_S0_FINAL_RECORDS_DIR"] = str(final_dir)
+    import sys
+
+    cmd = [
+        sys.executable,
+        "-c",
+        (
+            "from pathlib import Path; "
+            "from routerinterp.execution.campaign_monitor import run_monitor_loop; "
+            "run_monitor_loop("
+            f"runtime_dir=Path({str(runtime_dir)!r}), "
+            f"final_dir=Path({str(final_dir)!r}), "
+            f"stop_path=Path({str(stop_path)!r}), "
+            f"state_path=Path({str(final_dir / 'monitor_state.json')!r}), "
+            f"log_path=Path({str(final_dir / 'monitor.log')!r})"
+            ")"
+        ),
+    ]
+    proc = subprocess.Popen(  # noqa: S603 — fixed local monitor entry
+        cmd,
+        env=env,
+        start_new_session=True,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
+    meta = {
+        "pid": proc.pid,
+        "runtime_dir": str(runtime_dir),
+        "final_dir": str(final_dir),
+        "stop_path": str(stop_path),
+        "detached": True,
+    }
+    (final_dir / "monitor_launch.json").write_text(
+        json.dumps(meta, indent=2) + "\n", encoding="utf-8"
+    )
+    return meta

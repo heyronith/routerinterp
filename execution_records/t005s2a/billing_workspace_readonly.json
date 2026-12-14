@@ -1,0 +1,139 @@
+{
+  "checks": {
+    "app_list": {
+      "argv": [
+        "modal",
+        "app",
+        "list"
+      ],
+      "billable": false,
+      "ok": true,
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "                                            Apps                                \n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\n\u2503 App ID                    \u2503 Description  \u2503 State   \u2503 Tasks \u2503 Created at   \u2503 St\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\n\u2502 ap-G8Jx8AkZuvr0v12xgXNbjk \u2502 routerinter\u2026 \u2502 stopped \u2502 0     \u2502 2026-12-14   \u2502 20\n\u2502                           \u2502              \u2502         \u2502       \u2502 10:58 CST    \u2502 10\n\u2502 ap-ZU2XOgvWOtqeryd4fADGGE \u2502 routerinter\u2026 \u2502 stopped \u2502 0     \u2502 2026-12-14   \u2502 20\n\u2502                           \u2502              \u2502         \u2502       \u2502 10:55 CST    \u2502 10\n\u2502 ap-PM4MN6jmaU3fxpIdL1zBqs \u2502 routerinter\u2026 \u2502 stopped \u2502 0     \u2502 2026-12-14   \u2502 20\n\u2502                           \u2502              \u2502         \u2502       \u2502 10:53 CST    \u2502 10\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\n"
+    },
+    "billing_rates": {
+      "argv": [
+        "modal",
+        "billing",
+        "rates"
+      ],
+      "billable": false,
+      "ok": true,
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "                                                                                \n  CPU:                                             $0.0473 / core / hour        \n  CPU (Sandbox):                                   $0.1419 / core / hour        \n  CPU (Windows Sandbox):                          $0.21285 / vCPU / hour        \n  Memory:                                            $0.008 / GiB / hour        \n  Memory (Sandbox):                                  $0.024 / GiB / hour        \n  Memory (Windows Sandbox):                          $0.024 / GiB / hour        \n  GPUs:                                                                         \n    Nvidia A100 (40 GB):                                    $2.19 / hour        \n    Nvidia A100 (80 GB):                                    $2.69 / hour        \n    Nvidia A10G:                                            $0.99 / hour        \n    Nvidia B200:                                            $7.49 / hour        \n    Nvidia B300:                                            $8.99 / hour        \n    Nvidia H100:                                            $4.29 / hour        \n    Nvidia H200:                                            $4.99 / hour        \n    Nvidia L4:                                              $0.74 / hour        \n    Nvidia L40S:                                            $1.99 / hour        \n    Nvidia RTX PRO 6000:                                    $3.39 / hour        \n    Nvidia T4:                                              $0.54 / hour        \n  Volumes:                                           $0.09 / GiB / month        \n  Network Egress:                                            $0.04 / GiB        \n  LLM Tokens:                                                                   \n    deepseek-ai/DeepSeek-V4.1-Flash-1017:                                       \n      Prompt:                                               $0.25 / MTok        \n      Prompt (Cached):                                     $0.005 / MTok        \n      Completion:                                           $1.00 / MTok        \n      Reasoning:                                            $1.00 / MTok        \n    deepseek-ai/DeepSeek-V4.1-Flash-1017-EU:                                    \n      Prompt:                                              $0.375 / MTok        \n      Prompt (Cached):                                    $0.0075 / MTok        \n      Completion:                                           $1.50 / MTok        \n      Reasoning:                                            $1.50 / MTok        \n    deepseek-ai/DeepSeek-V4.1-Flash-1017-Fast:                                  \n      Prompt:                                               $0.50 / MTok        \n      Prompt (Cached):                                      $0.01 / MTok        \n      Completion:                                           $2.00 / MTok        \n      Reasoning:                                            $2.00 / MTok        \n    moonshotai/Kimi-K3:                                                         \n      Prompt:                                               $3.00 / MTok        \n      Prompt (Cached):                                      $0.30 / MTok        \n      Completion:                                          $15.00 / MTok        \n      Reasoning:                                           $15.00 / MTok        \n    moonshotai/Kimi-K3.1-Pro:                                                   \n      Prompt:                                               $2.00 / MTok        \n      Prompt (Cached):                                      $0.20 / MTok        \n      Completion:                                          $10.00 / MTok        \n      Reasoning:                                           $10.00 / MTok        \n    nvidia/GLM-5.2-NVFP4:                                                       \n      Prompt:                                               $1.00 / MTok        \n      Prompt (Cached):                                      $1.00 / MTok        \n      Completion:                                           $1.00 / MTok        \n      Reasoning:                                            $1.00 / MTok        \n    Qwen/Qwen3.8-2.4T-A95B:                                                     \n      Prompt:                                               $2.00 / MTok        \n      Prompt (Cached):                                      $0.25 / MTok        \n      Completion:                                           $6.00 / MTok        \n      Reasoning:                                            $6.00 / MTok        \n    Qwen/Qwen4-35B-A3B:                                                         \n      Prompt:                                               $0.06 / MTok        \n      Prompt (Cached):                                     $0.003 / MTok        \n      Completion:                                           $0.36 / MTok        \n      Reasoning:                                            $0.36 / MTok        \n    thinkingmachines/inkling-2-small:                                           \n      Prompt:                                               $0.30 / MTok        \n      Prompt (Cached):                                      $0.03 / MTok        \n      Completion:                                           $1.00 / MTok        \n      Reasoning:                                            $1.00 / MTok        \n    thinkingmachines/Inkling-NVFP4:                                             \n      Prompt:                                               $1.20 / MTok        \n      Prompt (Cached):                                      $0.27 / MTok        \n      Completion:                                           $5.00 / MTok        \n      Reasoning:                                            $5.00 / MTok        \n    zai-org/GLM-5.3:                                                            \n      Prompt:                                               $1.40 / MTok        \n      Prompt (Cached):                                      $0.26 / MTok        \n      Completion:                                           $4.40 / MTok        \n      Reasoning:                                            $4.40 / MTok        \n    zai-org/GLM-5.3-Flash:                                                      \n      Prompt:                                               $0.45 / MTok        \n      Prompt (Cached):                                      $0.09 / MTok        \n      Completion:                                           $1.50 / MTok        \n      Reasoning:                                            $1.50 / MTok        \n    zai-org/GLM-5.4:                                                            \n      Prompt:                                               $1.40 / MTok        \n      Prompt (Cached):                                      $0.26 / MTok        \n      Completion:                                           $4.40 / MTok        \n      Reasoning:                                            $4.40 / MTok        \n                                                                                \n"
+    },
+    "billing_summary": {
+      "argv": [
+        "modal",
+        "billing",
+        "summary"
+      ],
+      "billable": false,
+      "ok": true,
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "                                      \n  Metered Cost:                19.72  \n    Volumes:                   19.64  \n    Ephemeral Apps:             0.06  \n    Network Egress:             0.02  \n  Free Storage:               -19.64  \n  Credits:                     -0.06  \n  Network Egress Allowance:    -0.02  \n  Billed Cost:                 $0.00  \n                                      \n"
+    },
+    "plan": {
+      "billable": false,
+      "checklist": [
+        "New workspace identity string recorded from `modal profile current`",
+        "Credits / billed cost observed (credits \u2264$30 toward $100 target)",
+        "Billing summary inspected; no GPU/app start",
+        "Volume/app lists read-only; no creation/deletion",
+        "Credentials redacted in recorded artifacts",
+        "treat_credits_as_authorization=false remains enforced",
+        "fail_closed_execution_authorizations preserved"
+      ],
+      "commands": [
+        {
+          "argv": [
+            "modal",
+            "profile",
+            "current"
+          ],
+          "billable": false,
+          "name": "profile_current"
+        },
+        {
+          "argv": [
+            "modal",
+            "billing",
+            "summary"
+          ],
+          "billable": false,
+          "name": "billing_summary"
+        },
+        {
+          "argv": [
+            "modal",
+            "billing",
+            "rates"
+          ],
+          "billable": false,
+          "name": "billing_rates"
+        },
+        {
+          "argv": [
+            "modal",
+            "app",
+            "list"
+          ],
+          "billable": false,
+          "name": "app_list"
+        },
+        {
+          "argv": [
+            "modal",
+            "volume",
+            "list"
+          ],
+          "billable": false,
+          "name": "volume_list"
+        }
+      ],
+      "launches_jobs": false,
+      "prohibitions": [
+        "Do not launch Modal functions / GPU jobs",
+        "Do not create or delete volumes",
+        "Do not download pretrained weights in this verification"
+      ],
+      "purpose": "new_modal_workspace_readonly_identity_credit_billing"
+    },
+    "profile_current": {
+      "argv": [
+        "modal",
+        "profile",
+        "current"
+      ],
+      "billable": false,
+      "ok": true,
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "ronithworks\n"
+    },
+    "volume_list": {
+      "argv": [
+        "modal",
+        "volume",
+        "list"
+      ],
+      "billable": false,
+      "ok": true,
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Name                                    \u2503 Created at           \u2503 Created by  \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502 routerinterp-models                     \u2502 2026-12-14 10:55 CST \u2502 ronithworks \u2502\n\u2502 phase27-extreme-roleplay-grading-resul\u2026 \u2502 2026-10-02 18:19 CST \u2502 ronithworks \u2502\n\u2502 phase27-extreme-roleplay-results        \u2502 2026-10-02 17:19 CST \u2502 ronithworks \u2502\n\u2502 phase26c-primary-results                \u2502 2026-10-02 13:52 CST \u2502 ronithworks \u2502\n\u2502 pre-output-physiology-phase24g-r2       \u2502 2026-09-30 21:25 CST \u2502 ronithworks \u2502\n\u2502 preoutput-gemma4-cache                  \u2502 2026-09-30 12:28 CST \u2502 ronithworks \u2502\n\u2502 preoutput-open-grader-cache             \u2502 2026-09-29 13:22 CST \u2502 ronithworks \u2502\n\u2502 preoutput-phase5-artifacts              \u2502 2026-09-25 13:49 CST \u2502 ronithworks \u2502\n\u2502 preoutput-phase3-artifacts              \u2502 2026-09-25 08:43 CST \u2502 ronithworks \u2502\n\u2502 preoutput-mistral-cache                 \u2502 2026-09-24 22:00 CST \u2502 ronithworks \u2502\n\u2502 trencher-baseline-artifacts-v1          \u2502 2026-09-05 14:04 CST \u2502 ronithworks \u2502\n\u2502 trencher-world-model-v1                 \u2502 2026-09-05 14:04 CST \u2502 ronithworks \u2502\n\u2502 reaper-wp7-research-v1                  \u2502 2026-08-31 14:31 CST \u2502 ronithworks \u2502\n\u2502 ccpt-authoritative-data-vol             \u2502 2026-08-23 16:27 CST \u2502 ronithworks \u2502\n\u2502 ccpt-data-task4-vol                     \u2502 2026-08-23 16:27 CST \u2502 ronithworks \u2502\n\u2502 ccpt-runs-vol                           \u2502 2026-08-23 16:27 CST \u2502 ronithworks \u2502\n\u2502 ccpt-authoritative-data                 \u2502 2026-08-22 14:48 CST \u2502 ronithworks \u2502\n\u2502 ccpt-authoritative-runs                 \u2502 2026-08-22 14:48 CST \u2502 ronithworks \u2502\n\u2502 ccpt-task7-data                         \u2502 2026-08-21 14:55 CST \u2502 ronithworks \u2502\n\u2502 ccpt-stage6-data                        \u2502 2026-08-21 09:55 CST \u2502 ronithworks \u2502\n\u2502 ccpt-runs                               \u2502 2026-08-21 08:08 CST \u2502 ronithworks \u2502\n\u2502 ccpt-data                               \u2502 2026-08-20 22:20 CST \u2502 ronithworks \u2502\n\u2502 sycophancy-slm-model-cache              \u2502 2026-07-21 14:38 CST \u2502 ronithworks \u2502\n\u2502 recipient_sycophancy_outputs            \u2502 2026-06-28 12:27 CST \u2502 ronithworks \u2502\n\u2502 rh-interp-runs                          \u2502 2026-06-22 17:06 CST \u2502 ronithworks \u2502\n\u2502 rh-interp-hf-cache                      \u2502 2026-06-22 17:06 CST \u2502 ronithworks \u2502\n\u2502 gemma-model-cache                       \u2502 2026-06-18 14:16 CST \u2502 ronithworks \u2502\n\u2502 doubtbench-vllm-cache                   \u2502 2026-05-30 10:13 CST \u2502 ronithworks \u2502\n\u2502 doubtbench-hf-cache                     \u2502 2026-05-30 10:12 CST \u2502 ronithworks \u2502\n\u2502 it-fda-storage                          \u2502 2026-05-14 17:03 CST \u2502 ronithworks \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
+    }
+  },
+  "executed": true,
+  "launched_jobs": false,
+  "modal_cli_available": true,
+  "notes": [
+    "Read-only workspace verification; credentials redacted",
+    "No jobs launched; no volume create/delete"
+  ],
+  "recorded_at_utc": "2026-12-14T17:07:38.714377+00:00",
+  "workspace_identity": "ronithworks"
+}

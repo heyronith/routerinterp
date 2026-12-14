@@ -1,0 +1,71 @@
+{
+  "campaign": {
+    "available_under_15_after_holdback_smoke_usd": -2.5240810000000007,
+    "available_under_18_after_holdback_smoke_usd": 0.4759189999999993,
+    "prepared_revised_cap_usd": 18.0,
+    "prior_cap_usd": 15.0,
+    "recovery_fits_under_15": false,
+    "recovery_fits_under_18": false
+  },
+  "campaign_ceiling_usd": 18.0,
+  "ledger": {
+    "consumed_usd": 13.0473914,
+    "consumed_usd_post_r3": 8.7968414,
+    "consumed_usd_post_r4": 13.0473914,
+    "note": "consumed_usd is the live application ledger total. R4 authorization ($4.25055) \u2260 R4 platform metered (~$1.15e-5). Campaign ceiling is $18 (not $15).",
+    "r3_holdback_usd": 0.4766896,
+    "r4_authorization_consumed_usd": 4.25055,
+    "r4_platform_metered_usd": 1.152e-05,
+    "smoke_reserve_usd": 4.0,
+    "smoke_untouched": true
+  },
+  "no_remote_contact": true,
+  "ongoing_storage": {
+    "artifacts_gib_planning": 5.0,
+    "artifacts_usd_per_month": 0.44999999999999996,
+    "authorized_volume_create_storage_gib_months": 20.0,
+    "authorized_volume_create_usd_per_month_envelope": 1.7999999999999998,
+    "checkpoint_gib_approx": 17.0,
+    "checkpoint_usd_per_month": 1.53,
+    "combined_usd_per_day": 0.066,
+    "combined_usd_per_month": 1.98,
+    "note": "Checkpoint (~17 GiB) and artifacts remain on Modal volumes and accrue storage charges continuously until deleted. Recovery authorization does not include deleting volumes.",
+    "volume_usd_per_gib_per_month": 0.09
+  },
+  "pricing": {
+    "cpu_usd_per_core_per_sec": 1.31e-05,
+    "gpu_h100_usd_per_sec": 0.001192,
+    "memory_usd_per_gib_per_sec": 2.22e-06,
+    "network_egress_usd_per_gib": 0.04,
+    "note": "Application-side rates from configs/compute.toml (re-verified 2026-12-13 against https://modal.com/pricing). Not Modal billing caps.",
+    "retrieved_date": "2026-12-13",
+    "source_url": "https://modal.com/pricing",
+    "volume_usd_per_gib_per_month": 0.09
+  },
+  "recovery": {
+    "agreed_authorization_usd": 4.25055,
+    "authorization_binds_to_agreed": true,
+    "rate_corrected_plan_total_usd": 1.4844540000000002
+  },
+  "workspaces": {
+    "historical": {
+      "account_role": "historical",
+      "campaign": "T005-B",
+      "campaign_ceiling_usd": 18.0,
+      "execution_records_root": "execution_records/t005b",
+      "ledger_consumed_usd": 13.0473914,
+      "note": "T005-B FA3 path discontinued; ledger and records preserved",
+      "workspace_id": "historical"
+    },
+    "ronithworks": {
+      "account_role": "primary",
+      "authorizations_status": "active",
+      "campaign": "T005-S0 / T005-S1",
+      "campaign_ceiling_usd": 5.0,
+      "execution_records_root": "execution_records/t005s1",
+      "ledger_consumed_usd": 4.0593282,
+      "note": "Primary workspace for PyTorch/L40S path; T005-S1 executed under user-approved $5 campaign (application ledger)",
+      "workspace_id": "ronithworks"
+    }
+  }
+}

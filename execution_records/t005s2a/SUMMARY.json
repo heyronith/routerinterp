@@ -1,0 +1,941 @@
+{
+  "authorization_usd": 0,
+  "baseline": "2e20fa81db1baecf45836947ac7014c607f39178",
+  "billing_reconciliation_local": {
+    "campaign": {
+      "available_under_15_after_holdback_smoke_usd": -2.5240810000000007,
+      "available_under_18_after_holdback_smoke_usd": 0.4759189999999993,
+      "prepared_revised_cap_usd": 18.0,
+      "prior_cap_usd": 15.0,
+      "recovery_fits_under_15": false,
+      "recovery_fits_under_18": false
+    },
+    "campaign_ceiling_usd": 18.0,
+    "ledger": {
+      "consumed_usd": 13.0473914,
+      "consumed_usd_post_r3": 8.7968414,
+      "consumed_usd_post_r4": 13.0473914,
+      "note": "consumed_usd is the live application ledger total. R4 authorization ($4.25055) \u2260 R4 platform metered (~$1.15e-5). Campaign ceiling is $18 (not $15).",
+      "r3_holdback_usd": 0.4766896,
+      "r4_authorization_consumed_usd": 4.25055,
+      "r4_platform_metered_usd": 1.152e-05,
+      "smoke_reserve_usd": 4.0,
+      "smoke_untouched": true
+    },
+    "no_remote_contact": true,
+    "ongoing_storage": {
+      "artifacts_gib_planning": 5.0,
+      "artifacts_usd_per_month": 0.44999999999999996,
+      "authorized_volume_create_storage_gib_months": 20.0,
+      "authorized_volume_create_usd_per_month_envelope": 1.7999999999999998,
+      "checkpoint_gib_approx": 17.0,
+      "checkpoint_usd_per_month": 1.53,
+      "combined_usd_per_day": 0.066,
+      "combined_usd_per_month": 1.98,
+      "note": "Checkpoint (~17 GiB) and artifacts remain on Modal volumes and accrue storage charges continuously until deleted. Recovery authorization does not include deleting volumes.",
+      "volume_usd_per_gib_per_month": 0.09
+    },
+    "pricing": {
+      "cpu_usd_per_core_per_sec": 1.31e-05,
+      "gpu_h100_usd_per_sec": 0.001192,
+      "memory_usd_per_gib_per_sec": 2.22e-06,
+      "network_egress_usd_per_gib": 0.04,
+      "note": "Application-side rates from configs/compute.toml (re-verified 2026-12-13 against https://modal.com/pricing). Not Modal billing caps.",
+      "retrieved_date": "2026-12-13",
+      "source_url": "https://modal.com/pricing",
+      "volume_usd_per_gib_per_month": 0.09
+    },
+    "recovery": {
+      "agreed_authorization_usd": 4.25055,
+      "authorization_binds_to_agreed": true,
+      "rate_corrected_plan_total_usd": 1.4844540000000002
+    },
+    "workspaces": {
+      "historical": {
+        "account_role": "historical",
+        "campaign": "T005-B",
+        "campaign_ceiling_usd": 18.0,
+        "execution_records_root": "execution_records/t005b",
+        "ledger_consumed_usd": 13.0473914,
+        "note": "T005-B FA3 path discontinued; ledger and records preserved",
+        "workspace_id": "historical"
+      },
+      "ronithworks": {
+        "account_role": "primary",
+        "authorizations_status": "active",
+        "campaign": "T005-S0 / T005-S1",
+        "campaign_ceiling_usd": 5.0,
+        "execution_records_root": "execution_records/t005s1",
+        "ledger_consumed_usd": 4.0593282,
+        "note": "Primary workspace for PyTorch/L40S path; T005-S1 executed under user-approved $5 campaign (application ledger)",
+        "workspace_id": "ronithworks"
+      }
+    }
+  },
+  "billing_workspace_readonly": {
+    "checks": {
+      "app_list": {
+        "argv": [
+          "modal",
+          "app",
+          "list"
+        ],
+        "billable": false,
+        "ok": true,
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "                                            Apps                                \n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\n\u2503 App ID                    \u2503 Description  \u2503 State   \u2503 Tasks \u2503 Created at   \u2503 St\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\n\u2502 ap-G8Jx8AkZuvr0v12xgXNbjk \u2502 routerinter\u2026 \u2502 stopped \u2502 0     \u2502 2026-12-14   \u2502 20\n\u2502                           \u2502              \u2502         \u2502       \u2502 10:58 CST    \u2502 10\n\u2502 ap-ZU2XOgvWOtqeryd4fADGGE \u2502 routerinter\u2026 \u2502 stopped \u2502 0     \u2502 2026-12-14   \u2502 20\n\u2502                           \u2502              \u2502         \u2502       \u2502 10:55 CST    \u2502 10\n\u2502 ap-PM4MN6jmaU3fxpIdL1zBqs \u2502 routerinter\u2026 \u2502 stopped \u2502 0     \u2502 2026-12-14   \u2502 20\n\u2502                           \u2502              \u2502         \u2502       \u2502 10:53 CST    \u2502 10\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\n"
+      },
+      "billing_rates": {
+        "argv": [
+          "modal",
+          "billing",
+          "rates"
+        ],
+        "billable": false,
+        "ok": true,
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "                                                                                \n  CPU:                                             $0.0473 / core / hour        \n  CPU (Sandbox):                                   $0.1419 / core / hour        \n  CPU (Windows Sandbox):                          $0.21285 / vCPU / hour        \n  Memory:                                            $0.008 / GiB / hour        \n  Memory (Sandbox):                                  $0.024 / GiB / hour        \n  Memory (Windows Sandbox):                          $0.024 / GiB / hour        \n  GPUs:                                                                         \n    Nvidia A100 (40 GB):                                    $2.19 / hour        \n    Nvidia A100 (80 GB):                                    $2.69 / hour        \n    Nvidia A10G:                                            $0.99 / hour        \n    Nvidia B200:                                            $7.49 / hour        \n    Nvidia B300:                                            $8.99 / hour        \n    Nvidia H100:                                            $4.29 / hour        \n    Nvidia H200:                                            $4.99 / hour        \n    Nvidia L4:                                              $0.74 / hour        \n    Nvidia L40S:                                            $1.99 / hour        \n    Nvidia RTX PRO 6000:                                    $3.39 / hour        \n    Nvidia T4:                                              $0.54 / hour        \n  Volumes:                                           $0.09 / GiB / month        \n  Network Egress:                                            $0.04 / GiB        \n  LLM Tokens:                                                                   \n    deepseek-ai/DeepSeek-V4.1-Flash-1017:                                       \n      Prompt:                                               $0.25 / MTok        \n      Prompt (Cached):                                     $0.005 / MTok        \n      Completion:                                           $1.00 / MTok        \n      Reasoning:                                            $1.00 / MTok        \n    deepseek-ai/DeepSeek-V4.1-Flash-1017-EU:                                    \n      Prompt:                                              $0.375 / MTok        \n      Prompt (Cached):                                    $0.0075 / MTok        \n      Completion:                                           $1.50 / MTok        \n      Reasoning:                                            $1.50 / MTok        \n    deepseek-ai/DeepSeek-V4.1-Flash-1017-Fast:                                  \n      Prompt:                                               $0.50 / MTok        \n      Prompt (Cached):                                      $0.01 / MTok        \n      Completion:                                           $2.00 / MTok        \n      Reasoning:                                            $2.00 / MTok        \n    moonshotai/Kimi-K3:                                                         \n      Prompt:                                               $3.00 / MTok        \n      Prompt (Cached):                                      $0.30 / MTok        \n      Completion:                                          $15.00 / MTok        \n      Reasoning:                                           $15.00 / MTok        \n    moonshotai/Kimi-K3.1-Pro:                                                   \n      Prompt:                                               $2.00 / MTok        \n      Prompt (Cached):                                      $0.20 / MTok        \n      Completion:                                          $10.00 / MTok        \n      Reasoning:                                           $10.00 / MTok        \n    nvidia/GLM-5.2-NVFP4:                                                       \n      Prompt:                                               $1.00 / MTok        \n      Prompt (Cached):                                      $1.00 / MTok        \n      Completion:                                           $1.00 / MTok        \n      Reasoning:                                            $1.00 / MTok        \n    Qwen/Qwen3.8-2.4T-A95B:                                                     \n      Prompt:                                               $2.00 / MTok        \n      Prompt (Cached):                                      $0.25 / MTok        \n      Completion:                                           $6.00 / MTok        \n      Reasoning:                                            $6.00 / MTok        \n    Qwen/Qwen4-35B-A3B:                                                         \n      Prompt:                                               $0.06 / MTok        \n      Prompt (Cached):                                     $0.003 / MTok        \n      Completion:                                           $0.36 / MTok        \n      Reasoning:                                            $0.36 / MTok        \n    thinkingmachines/inkling-2-small:                                           \n      Prompt:                                               $0.30 / MTok        \n      Prompt (Cached):                                      $0.03 / MTok        \n      Completion:                                           $1.00 / MTok        \n      Reasoning:                                            $1.00 / MTok        \n    thinkingmachines/Inkling-NVFP4:                                             \n      Prompt:                                               $1.20 / MTok        \n      Prompt (Cached):                                      $0.27 / MTok        \n      Completion:                                           $5.00 / MTok        \n      Reasoning:                                            $5.00 / MTok        \n    zai-org/GLM-5.3:                                                            \n      Prompt:                                               $1.40 / MTok        \n      Prompt (Cached):                                      $0.26 / MTok        \n      Completion:                                           $4.40 / MTok        \n      Reasoning:                                            $4.40 / MTok        \n    zai-org/GLM-5.3-Flash:                                                      \n      Prompt:                                               $0.45 / MTok        \n      Prompt (Cached):                                      $0.09 / MTok        \n      Completion:                                           $1.50 / MTok        \n      Reasoning:                                            $1.50 / MTok        \n    zai-org/GLM-5.4:                                                            \n      Prompt:                                               $1.40 / MTok        \n      Prompt (Cached):                                      $0.26 / MTok        \n      Completion:                                           $4.40 / MTok        \n      Reasoning:                                            $4.40 / MTok        \n                                                                                \n"
+      },
+      "billing_summary": {
+        "argv": [
+          "modal",
+          "billing",
+          "summary"
+        ],
+        "billable": false,
+        "ok": true,
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "                                      \n  Metered Cost:                19.72  \n    Volumes:                   19.64  \n    Ephemeral Apps:             0.06  \n    Network Egress:             0.02  \n  Free Storage:               -19.64  \n  Credits:                     -0.06  \n  Network Egress Allowance:    -0.02  \n  Billed Cost:                 $0.00  \n                                      \n"
+      },
+      "plan": {
+        "billable": false,
+        "checklist": [
+          "New workspace identity string recorded from `modal profile current`",
+          "Credits / billed cost observed (credits \u2264$30 toward $100 target)",
+          "Billing summary inspected; no GPU/app start",
+          "Volume/app lists read-only; no creation/deletion",
+          "Credentials redacted in recorded artifacts",
+          "treat_credits_as_authorization=false remains enforced",
+          "fail_closed_execution_authorizations preserved"
+        ],
+        "commands": [
+          {
+            "argv": [
+              "modal",
+              "profile",
+              "current"
+            ],
+            "billable": false,
+            "name": "profile_current"
+          },
+          {
+            "argv": [
+              "modal",
+              "billing",
+              "summary"
+            ],
+            "billable": false,
+            "name": "billing_summary"
+          },
+          {
+            "argv": [
+              "modal",
+              "billing",
+              "rates"
+            ],
+            "billable": false,
+            "name": "billing_rates"
+          },
+          {
+            "argv": [
+              "modal",
+              "app",
+              "list"
+            ],
+            "billable": false,
+            "name": "app_list"
+          },
+          {
+            "argv": [
+              "modal",
+              "volume",
+              "list"
+            ],
+            "billable": false,
+            "name": "volume_list"
+          }
+        ],
+        "launches_jobs": false,
+        "prohibitions": [
+          "Do not launch Modal functions / GPU jobs",
+          "Do not create or delete volumes",
+          "Do not download pretrained weights in this verification"
+        ],
+        "purpose": "new_modal_workspace_readonly_identity_credit_billing"
+      },
+      "profile_current": {
+        "argv": [
+          "modal",
+          "profile",
+          "current"
+        ],
+        "billable": false,
+        "ok": true,
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "ronithworks\n"
+      },
+      "volume_list": {
+        "argv": [
+          "modal",
+          "volume",
+          "list"
+        ],
+        "billable": false,
+        "ok": true,
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Name                                    \u2503 Created at           \u2503 Created by  \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502 routerinterp-models                     \u2502 2026-12-14 10:55 CST \u2502 ronithworks \u2502\n\u2502 phase27-extreme-roleplay-grading-resul\u2026 \u2502 2026-10-02 18:19 CST \u2502 ronithworks \u2502\n\u2502 phase27-extreme-roleplay-results        \u2502 2026-10-02 17:19 CST \u2502 ronithworks \u2502\n\u2502 phase26c-primary-results                \u2502 2026-10-02 13:52 CST \u2502 ronithworks \u2502\n\u2502 pre-output-physiology-phase24g-r2       \u2502 2026-09-30 21:25 CST \u2502 ronithworks \u2502\n\u2502 preoutput-gemma4-cache                  \u2502 2026-09-30 12:28 CST \u2502 ronithworks \u2502\n\u2502 preoutput-open-grader-cache             \u2502 2026-09-29 13:22 CST \u2502 ronithworks \u2502\n\u2502 preoutput-phase5-artifacts              \u2502 2026-09-25 13:49 CST \u2502 ronithworks \u2502\n\u2502 preoutput-phase3-artifacts              \u2502 2026-09-25 08:43 CST \u2502 ronithworks \u2502\n\u2502 preoutput-mistral-cache                 \u2502 2026-09-24 22:00 CST \u2502 ronithworks \u2502\n\u2502 trencher-baseline-artifacts-v1          \u2502 2026-09-05 14:04 CST \u2502 ronithworks \u2502\n\u2502 trencher-world-model-v1                 \u2502 2026-09-05 14:04 CST \u2502 ronithworks \u2502\n\u2502 reaper-wp7-research-v1                  \u2502 2026-08-31 14:31 CST \u2502 ronithworks \u2502\n\u2502 ccpt-authoritative-data-vol             \u2502 2026-08-23 16:27 CST \u2502 ronithworks \u2502\n\u2502 ccpt-data-task4-vol                     \u2502 2026-08-23 16:27 CST \u2502 ronithworks \u2502\n\u2502 ccpt-runs-vol                           \u2502 2026-08-23 16:27 CST \u2502 ronithworks \u2502\n\u2502 ccpt-authoritative-data                 \u2502 2026-08-22 14:48 CST \u2502 ronithworks \u2502\n\u2502 ccpt-authoritative-runs                 \u2502 2026-08-22 14:48 CST \u2502 ronithworks \u2502\n\u2502 ccpt-task7-data                         \u2502 2026-08-21 14:55 CST \u2502 ronithworks \u2502\n\u2502 ccpt-stage6-data                        \u2502 2026-08-21 09:55 CST \u2502 ronithworks \u2502\n\u2502 ccpt-runs                               \u2502 2026-08-21 08:08 CST \u2502 ronithworks \u2502\n\u2502 ccpt-data                               \u2502 2026-08-20 22:20 CST \u2502 ronithworks \u2502\n\u2502 sycophancy-slm-model-cache              \u2502 2026-07-21 14:38 CST \u2502 ronithworks \u2502\n\u2502 recipient_sycophancy_outputs            \u2502 2026-06-28 12:27 CST \u2502 ronithworks \u2502\n\u2502 rh-interp-runs                          \u2502 2026-06-22 17:06 CST \u2502 ronithworks \u2502\n\u2502 rh-interp-hf-cache                      \u2502 2026-06-22 17:06 CST \u2502 ronithworks \u2502\n\u2502 gemma-model-cache                       \u2502 2026-06-18 14:16 CST \u2502 ronithworks \u2502\n\u2502 doubtbench-vllm-cache                   \u2502 2026-05-30 10:13 CST \u2502 ronithworks \u2502\n\u2502 doubtbench-hf-cache                     \u2502 2026-05-30 10:12 CST \u2502 ronithworks \u2502\n\u2502 it-fda-storage                          \u2502 2026-05-14 17:03 CST \u2502 ronithworks \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
+      }
+    },
+    "executed": true,
+    "launched_jobs": false,
+    "modal_cli_available": true,
+    "notes": [
+      "Read-only workspace verification; credentials redacted",
+      "No jobs launched; no volume create/delete"
+    ],
+    "recorded_at_utc": "2026-12-14T17:07:38.714377+00:00",
+    "workspace_identity": "ronithworks"
+  },
+  "ci": {
+    "ruff_excludes_execution_records": true,
+    "t005s1_artifact_hashes_preserved": {
+      "hash_manifest": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t005s1/ARTIFACT_HASHES.json",
+      "mismatches": [],
+      "missing": [],
+      "n_recorded": 56,
+      "ok": true
+    }
+  },
+  "frozen_expert_arc_easy": {
+    "batch_size": 1,
+    "comparison": {
+      "acceptance": "Reproduce published Appendix C directional/effect pattern on ARC-Easy within locked absolute tolerance after runtime numerical lock; exact published deltas locked before execution",
+      "baseline": "natural top-2 each iteration (no freeze)",
+      "metric": "accuracy",
+      "treatment": "frozen identities + recomputed/renormalized scores"
+    },
+    "dataset_downloaded": false,
+    "dtype": "bfloat16",
+    "executed": false,
+    "gpu": "L40S",
+    "intervention": {
+      "do_not": [
+        "Freeze scores from iteration 1",
+        "Resample identities each iteration",
+        "Change tokenizer / template"
+      ],
+      "iteration_1": "Run natural top-2 routing; record expert *identities* (indices) per recurrent layer application",
+      "iterations_2_through_8": "Reuse iteration-1 expert identities; recompute sigmoid scores from the *current* hidden state for those fixed indices; renormalize the top-2 scores"
+    },
+    "loop_times": 8,
+    "mc_suite": [
+      "arc_easy",
+      "arc_challenge",
+      "boolq",
+      "copa",
+      "piqa",
+      "mmlu"
+    ],
+    "model_pins": {
+      "hub_id": "IFM/LoopedLM-P1-moe-huginn-500b",
+      "hub_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+      "manifest_sha256": "9737e9164c83537845fc809a1f5217655f7587e3e0c29b632c77ff02dc33b421"
+    },
+    "paper_reference": "Appendix C (arXiv 2610.23036)",
+    "primary_benchmark": "arc_easy",
+    "probe_diagnostics": {
+      "n_inputs": 48,
+      "note": "Probe set optional; primary gate is ARC-Easy accuracy delta",
+      "optional": true
+    },
+    "protocol": "appendix_c_frozen_expert_identities",
+    "recurrent_physical_layers": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "schedule_length": 112,
+    "sealed_test_access": false,
+    "stages": [
+      "protocol_lock",
+      "subset_smoke",
+      "full_arc_easy"
+    ],
+    "task_id": "T005-S2-A-B2",
+    "xllm_commit": "755c7b3a91081fe0f83500eabd53bd2490b8b745"
+  },
+  "hellaswag": {
+    "batch_size": 1,
+    "benchmark": "HellaSwag",
+    "chat_template": null,
+    "dataset_downloaded": false,
+    "dtype": "bfloat16",
+    "executed": false,
+    "gpu": "L40S",
+    "max_text_len": 256,
+    "metric": "acc",
+    "model_pins": {
+      "hub_id": "IFM/LoopedLM-P1-moe-huginn-500b",
+      "hub_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+      "manifest_sha256": "9737e9164c83537845fc809a1f5217655f7587e3e0c29b632c77ff02dc33b421"
+    },
+    "n_full": 10042,
+    "prohibitions": [
+      "Do not use a different tokenizer or chat template",
+      "Do not silently truncate below max_text_len protocol",
+      "Do not treat published score alone as numerical fidelity",
+      "Do not download the dataset in T005-S2-A"
+    ],
+    "published_target": {
+      "absolute_tolerance_pp": 1.0,
+      "note": "Target accuracy must be frozen from a pinned citation before any paid HellaSwag run. Tolerance is \u00b11.0 percentage points absolute vs that locked target.",
+      "source": "IFM model card / Part I paper (arXiv 2610.23036) HellaSwag val 0-shot acc under native protocol",
+      "value": null,
+      "value_status": "must_lock_from_pinned_citation_before_execution"
+    },
+    "scoring": "part1_native_continuation_likelihood",
+    "shots": 0,
+    "split": "validation",
+    "stages": [
+      100,
+      1000,
+      10042
+    ],
+    "task_id": "T005-S2-A-B1",
+    "tokenizer": "checkpoint_native",
+    "xllm_pin": {
+      "code_commit": "755c7b3a91081fe0f83500eabd53bd2490b8b745",
+      "eval_protocol": "paper_part1/eval_protocol.py",
+      "task_module": "paper_part1/tasks/hellaswag.py"
+    }
+  },
+  "independent_xllm_reference": {
+    "claim": "Formula-level agreement is necessary but not sufficient for pretrained fidelity; upstream module execution is preferred when accessible; self-consistency is excluded as independent evidence.",
+    "differential_module": "routerinterp.runtime.differential",
+    "fidelity_limitations": [
+      "Synthetic and formula-level checks do not establish pretrained fidelity.",
+      "Stock xLLM GroupRMSNorm / mgmm require xllm_extension CUDA ops.",
+      "Eager causal softmax is not proven bit-equal to FA3 without an EQ study.",
+      "BF16 CPU coverage is best-effort; some ops promote to FP32 internally."
+    ],
+    "forbidden_as_independent_validation": [
+      "run_twice_same_runtime",
+      "hooked_equals_unhooked_alone",
+      "published_benchmark_score_alone"
+    ],
+    "independent_of_runtime_self_consistency": true,
+    "ok": true,
+    "paths": {
+      "formula_level": {
+        "checks": {
+          "bf16_rmsnorm": {
+            "dtype": "bfloat16",
+            "max_abs_err": 0.0,
+            "ok": true,
+            "supported": true
+          },
+          "hashed_state": {
+            "max_abs_err": 0.0,
+            "note": "independent closed-form reference; not xLLM module differential",
+            "ok": true
+          },
+          "injection": {
+            "max_abs_err": 0.0,
+            "ok": true
+          },
+          "rmsnorm": {
+            "dtype": "torch.float32",
+            "max_abs_err": 0.0,
+            "ok": true
+          },
+          "rope": {
+            "freqs_err": 0.0,
+            "max_abs": 0.0,
+            "ok": true
+          },
+          "router": {
+            "indices_equal": true,
+            "logits_max_abs": 0.0,
+            "ok": true,
+            "scores_max_abs": 0.0
+          }
+        },
+        "description": "Compare runtime kernels against independently re-derived formulas in references.py (must not import runtime kernels)",
+        "ok": true,
+        "status": "executed_local"
+      },
+      "upstream_xllm_modules": {
+        "attempt": {
+          "comparisons": {
+            "reason": "xllm import failed: No module named 'xllm'",
+            "status": "inaccessible"
+          },
+          "substitutions": {
+            "GroupRMSNorm": "ref_rmsnorm_affine / runtime.GroupRMSNorm",
+            "flash_attn": "eager causal softmax",
+            "mgmm": "sequential ExpertSwiGLU F.linear"
+          },
+          "xllm_differential_available": false,
+          "xllm_status": "xllm import failed: No module named 'xllm'"
+        },
+        "description": "Execute stock xLLM modules when importable, with explicit substitutions for GroupRMSNorm/mgmm/FA3",
+        "executed": false,
+        "status": "inaccessible_without_xllm_extension",
+        "xllm_importable": false,
+        "xllm_status": "xllm import failed: No module named 'xllm'"
+      }
+    },
+    "reference_module": "routerinterp.runtime.references",
+    "task_id": "T005-S2-A-REF",
+    "unsupported_without_extension": [
+      "xllm.modules.rms_norm.GroupRMSNorm (CUDA xllm_extension)",
+      "xllm.modules.fused_ops.mgmm",
+      "flash attention backend"
+    ],
+    "xllm_commit": "755c7b3a91081fe0f83500eabd53bd2490b8b745"
+  },
+  "monitor_diagnosis": {
+    "events_empty": true,
+    "evidence_dir": "execution_records/t005s1",
+    "findings": [
+      {
+        "detail": "monitor_state.json initializes events=[] but the S1 script never appended to state['events']; only print/log lines were used",
+        "id": "events_never_appended",
+        "severity": "critical"
+      },
+      {
+        "detail": "monitor.log / monitor.stdout contain only monitor_start and never monitor_stop or inflight_seen, indicating the background monitor process exited (or was reaped by the parent agent shell) before observing runtime inflight records",
+        "id": "process_died_after_start",
+        "severity": "critical"
+      },
+      {
+        "detail": "S1 monitor called `modal app info --json`, which is not a valid Modal CLI command in the installed CLI; cancellation verification must use App.lookup(...).info() or app list",
+        "id": "cli_app_info_unavailable",
+        "severity": "major"
+      },
+      {
+        "detail": "Record dirs were set under /tmp/...; macOS resolves to /private/tmp/.... Glob usually still works via symlink, but monitors must Path.resolve() both runtime and final dirs",
+        "id": "path_resolve_risk",
+        "severity": "advisory"
+      }
+    ],
+    "historical_artifacts_preserved": true,
+    "log_lines": [
+      "2026-12-14T16:52:52.772004+00:00 monitor_start"
+    ],
+    "remediation": [
+      "Use routerinterp.execution.campaign_monitor for future campaigns",
+      "Launch with start_detached so the monitor outlives the agent shell",
+      "Append structured events on every inflight/app_id/termination sighting",
+      "Resolve record directories before globbing",
+      "Do not rewrite historical t005s1 artifact bytes (preserve hashes)"
+    ],
+    "seen_app_ids_empty": true,
+    "state": {
+      "cancellations": [],
+      "events": [],
+      "seen_app_ids": {}
+    },
+    "stdout_lines": [
+      "2026-12-14T16:52:52.772004+00:00 monitor_start"
+    ],
+    "task": "T005-S1-monitor-diagnosis"
+  },
+  "ok": true,
+  "prohibitions": [
+    "no_paid_execution",
+    "no_new_checkpoint_download",
+    "no_sealed_test_access",
+    "no_T006"
+  ],
+  "recorded_at_utc": "2026-12-14T17:07:43.510418+00:00",
+  "staged_l40s_plan": {
+    "abort_rule": "Stop immediately on any failed stage; do not open optional full stages unless measured throughput keeps the projected total within the authorized envelope (phase-2 ceiling $15.0)",
+    "authorized": false,
+    "conservative_default_envelope_usd": 4.48293943125,
+    "conservative_total_usd_with_debug": 4.48293943125,
+    "default_stages": [
+      {
+        "cost": {
+          "estimate_usd_subtotal": 0.118825875,
+          "estimate_usd_with_debug": 0.16041493125,
+          "gpu_seconds": 214.875,
+          "inputs": {
+            "continuation_cost_factor": 0.55,
+            "debug_multiplier": 1.35,
+            "n_cached_continuations": 9.0,
+            "n_full_forwards": 9.0,
+            "sec_per_full_forward_b1_conservative": 2.5,
+            "seq_len": 256,
+            "startup_seconds": 180.0
+          },
+          "label": "throughput_32_128_256"
+        },
+        "in_default_envelope": true,
+        "name": "throughput_calibration",
+        "order": 1,
+        "requires_prior_success": [],
+        "stop_on_failure": true
+      },
+      {
+        "gpu_usd": 0.0,
+        "in_default_envelope": true,
+        "name": "independent_numerical_reference",
+        "note": "CPU formula / optional xLLM differential; no GPU",
+        "order": 2,
+        "requires_prior_success": [
+          "throughput_calibration"
+        ],
+        "stop_on_failure": true
+      },
+      {
+        "cost": {
+          "estimate_usd_subtotal": 0.23779,
+          "estimate_usd_with_debug": 0.32101650000000004,
+          "gpu_seconds": 430.0,
+          "inputs": {
+            "continuation_cost_factor": null,
+            "debug_multiplier": 1.35,
+            "n_cached_continuations": 0.0,
+            "n_full_forwards": 100.0,
+            "sec_per_full_forward_b1_conservative": 2.5,
+            "seq_len": 256,
+            "startup_seconds": 180.0
+          },
+          "label": "hellaswag_100"
+        },
+        "in_default_envelope": true,
+        "name": "hellaswag_n100",
+        "order": 3,
+        "requires_prior_success": [
+          "independent_numerical_reference"
+        ],
+        "stop_on_failure": true
+      },
+      {
+        "cost": {
+          "estimate_usd_subtotal": 1.48204,
+          "estimate_usd_with_debug": 2.000754,
+          "gpu_seconds": 2680.0,
+          "inputs": {
+            "continuation_cost_factor": null,
+            "debug_multiplier": 1.35,
+            "n_cached_continuations": 0.0,
+            "n_full_forwards": 1000.0,
+            "sec_per_full_forward_b1_conservative": 2.5,
+            "seq_len": 256,
+            "startup_seconds": 180.0
+          },
+          "label": "hellaswag_1000"
+        },
+        "in_default_envelope": true,
+        "name": "hellaswag_n1000",
+        "order": 4,
+        "requires_prior_success": [
+          "hellaswag_n100"
+        ],
+        "stop_on_failure": true
+      },
+      {
+        "cost": {
+          "estimate_usd_subtotal": 1.48204,
+          "estimate_usd_with_debug": 2.000754,
+          "gpu_seconds": 2680.0,
+          "inputs": {
+            "continuation_cost_factor": null,
+            "debug_multiplier": 1.35,
+            "n_cached_continuations": 0.0,
+            "n_full_forwards": 1000.0,
+            "sec_per_full_forward_b1_conservative": 2.5,
+            "seq_len": 256,
+            "startup_seconds": 180.0
+          },
+          "label": "arc_easy_subset"
+        },
+        "in_default_envelope": true,
+        "name": "arc_easy_frozen_expert_subset",
+        "order": 5,
+        "requires_prior_success": [
+          "hellaswag_n1000"
+        ],
+        "stop_on_failure": true
+      }
+    ],
+    "executed": false,
+    "gpu": "L40S",
+    "l40s_usd_per_sec": 0.000553,
+    "no_custom_cuda": true,
+    "no_gpu_substitution": true,
+    "no_retries": true,
+    "notes": [
+      "Default envelope: throughput + CPU reference + HS 100/1000 + ARC-E subset",
+      "Full HellaSwag / full ARC-Easy are optional and must be re-authorized",
+      "Recalibrate sec_per_full_forward after throughput_calibration",
+      "Published behavioral targets must be locked before paid eval"
+    ],
+    "optional_additional_usd": 27.879909750000003,
+    "optional_stages": [
+      {
+        "cost": {
+          "estimate_usd_subtotal": 13.982605,
+          "estimate_usd_with_debug": 18.87651675,
+          "gpu_seconds": 25285.0,
+          "inputs": {
+            "continuation_cost_factor": null,
+            "debug_multiplier": 1.35,
+            "n_cached_continuations": 0.0,
+            "n_full_forwards": 10042.0,
+            "sec_per_full_forward_b1_conservative": 2.5,
+            "seq_len": 256,
+            "startup_seconds": 180.0
+          },
+          "label": "hellaswag_full"
+        },
+        "in_default_envelope": false,
+        "name": "hellaswag_n10042",
+        "note": "Optional full val; authorize only after throughput recalibration and n1000 gate",
+        "order": 6,
+        "requires_explicit_authorization": true,
+        "requires_prior_success": [
+          "hellaswag_n1000"
+        ],
+        "stop_on_failure": true
+      },
+      {
+        "cost": {
+          "estimate_usd_subtotal": 6.66918,
+          "estimate_usd_with_debug": 9.003393,
+          "gpu_seconds": 12060.0,
+          "inputs": {
+            "continuation_cost_factor": null,
+            "debug_multiplier": 1.35,
+            "n_cached_continuations": 0.0,
+            "n_full_forwards": 4752.0,
+            "sec_per_full_forward_b1_conservative": 2.5,
+            "seq_len": 256,
+            "startup_seconds": 180.0
+          },
+          "label": "arc_easy_full"
+        },
+        "in_default_envelope": false,
+        "name": "arc_easy_frozen_expert_full",
+        "order": 7,
+        "requires_explicit_authorization": true,
+        "requires_prior_success": [
+          "arc_easy_frozen_expert_subset"
+        ],
+        "stop_on_failure": true
+      }
+    ],
+    "phase2_instrumentation_ceiling_usd": 15.0,
+    "stages": [
+      {
+        "cost": {
+          "estimate_usd_subtotal": 0.118825875,
+          "estimate_usd_with_debug": 0.16041493125,
+          "gpu_seconds": 214.875,
+          "inputs": {
+            "continuation_cost_factor": 0.55,
+            "debug_multiplier": 1.35,
+            "n_cached_continuations": 9.0,
+            "n_full_forwards": 9.0,
+            "sec_per_full_forward_b1_conservative": 2.5,
+            "seq_len": 256,
+            "startup_seconds": 180.0
+          },
+          "label": "throughput_32_128_256"
+        },
+        "in_default_envelope": true,
+        "name": "throughput_calibration",
+        "order": 1,
+        "requires_prior_success": [],
+        "stop_on_failure": true
+      },
+      {
+        "gpu_usd": 0.0,
+        "in_default_envelope": true,
+        "name": "independent_numerical_reference",
+        "note": "CPU formula / optional xLLM differential; no GPU",
+        "order": 2,
+        "requires_prior_success": [
+          "throughput_calibration"
+        ],
+        "stop_on_failure": true
+      },
+      {
+        "cost": {
+          "estimate_usd_subtotal": 0.23779,
+          "estimate_usd_with_debug": 0.32101650000000004,
+          "gpu_seconds": 430.0,
+          "inputs": {
+            "continuation_cost_factor": null,
+            "debug_multiplier": 1.35,
+            "n_cached_continuations": 0.0,
+            "n_full_forwards": 100.0,
+            "sec_per_full_forward_b1_conservative": 2.5,
+            "seq_len": 256,
+            "startup_seconds": 180.0
+          },
+          "label": "hellaswag_100"
+        },
+        "in_default_envelope": true,
+        "name": "hellaswag_n100",
+        "order": 3,
+        "requires_prior_success": [
+          "independent_numerical_reference"
+        ],
+        "stop_on_failure": true
+      },
+      {
+        "cost": {
+          "estimate_usd_subtotal": 1.48204,
+          "estimate_usd_with_debug": 2.000754,
+          "gpu_seconds": 2680.0,
+          "inputs": {
+            "continuation_cost_factor": null,
+            "debug_multiplier": 1.35,
+            "n_cached_continuations": 0.0,
+            "n_full_forwards": 1000.0,
+            "sec_per_full_forward_b1_conservative": 2.5,
+            "seq_len": 256,
+            "startup_seconds": 180.0
+          },
+          "label": "hellaswag_1000"
+        },
+        "in_default_envelope": true,
+        "name": "hellaswag_n1000",
+        "order": 4,
+        "requires_prior_success": [
+          "hellaswag_n100"
+        ],
+        "stop_on_failure": true
+      },
+      {
+        "cost": {
+          "estimate_usd_subtotal": 1.48204,
+          "estimate_usd_with_debug": 2.000754,
+          "gpu_seconds": 2680.0,
+          "inputs": {
+            "continuation_cost_factor": null,
+            "debug_multiplier": 1.35,
+            "n_cached_continuations": 0.0,
+            "n_full_forwards": 1000.0,
+            "sec_per_full_forward_b1_conservative": 2.5,
+            "seq_len": 256,
+            "startup_seconds": 180.0
+          },
+          "label": "arc_easy_subset"
+        },
+        "in_default_envelope": true,
+        "name": "arc_easy_frozen_expert_subset",
+        "order": 5,
+        "requires_prior_success": [
+          "hellaswag_n1000"
+        ],
+        "stop_on_failure": true
+      }
+    ],
+    "task_id": "T005-S2-A-PLAN",
+    "within_phase2_ceiling": true
+  },
+  "task": "T005-S2-A",
+  "thresholds": {
+    "behavioral": {
+      "B1_hellaswag_val_0shot_acc": {
+        "absolute_tolerance_pp": 1.0,
+        "max_text_len": 256,
+        "metric": "accuracy",
+        "n_full": 10042,
+        "pass_rule": "abs(measured_acc_pp - locked_target_pp) <= 1.0",
+        "published_target_status": "must_lock_from_pinned_citation_before_execution",
+        "split": "validation"
+      },
+      "B2_arc_easy_frozen_expert": {
+        "absolute_tolerance_pp": 1.5,
+        "benchmark": "arc_easy",
+        "metric": "accuracy_delta_vs_baseline",
+        "pass_rule": "abs(measured_delta_pp - locked_delta_pp) <= 1.5",
+        "published_delta_status": "must_lock_from_appendix_c_before_execution",
+        "sign_must_match_published": true
+      }
+    },
+    "custom_cuda_forbidden": true,
+    "gpu_substitutions_forbidden": true,
+    "independent_reference_required": true,
+    "locked_before_execution": true,
+    "numerical": {
+      "BF16_rmsnorm_max_abs": {
+        "dtype": "bfloat16",
+        "metric": "max_abs_err",
+        "note": "Provisional BF16 bound pending flip-floor lock",
+        "pass_if_le": 0.02
+      },
+      "F1_rmsnorm_fp32_max_abs": {
+        "dtype": "float32",
+        "metric": "max_abs_err",
+        "pass_if_le": 1e-05
+      },
+      "F2_rope_fp32_bit_exact_before_cast": {
+        "dtype": "float32",
+        "metric": "bit_exact",
+        "pass_if": true
+      },
+      "F3_router_indices_exact": {
+        "metric": "indices_equal",
+        "pass_if": true
+      },
+      "F3_router_scores_fp32_max_abs": {
+        "dtype": "float32",
+        "metric": "max_abs_err",
+        "pass_if_le": 1e-06
+      },
+      "F4_swiglu_synthetic_max_abs": {
+        "metric": "max_abs_err",
+        "pass_if_le": 1e-05
+      },
+      "F5_diagonal_injection_max_abs": {
+        "metric": "max_abs_err",
+        "pass_if_le": 1e-05
+      },
+      "F6_hashed_state_b1_max_abs": {
+        "metric": "max_abs_err",
+        "pass_if_le": 1e-05
+      },
+      "F7_schedule_length": {
+        "metric": "logical_layer_executions",
+        "pass_if_eq": 112
+      },
+      "F8_self_consistency_short_prompt": {
+        "independent_validation": false,
+        "metric": "repeated_run_identity",
+        "note": "Required engineering check; does NOT count as independent xLLM/reference validation",
+        "pass_if": true
+      }
+    },
+    "self_consistency_is_independent": false,
+    "task_id": "T005-S2-A-THRESH"
+  },
+  "throughput": {
+    "batch_size": 1,
+    "calibration_from_s1_smoke": {
+      "forward_seconds": 0.7572302450000024,
+      "note": "Conservative planning scales from the measured S1 smoke forward; replace with measured cells after authorized runs",
+      "tokens": 8
+    },
+    "dtype": "bfloat16",
+    "executed": false,
+    "gpu": "L40S",
+    "matrix": [
+      {
+        "modes": [
+          {
+            "description": "Full Huginn forward (112 logical layers) B=1 BF16",
+            "measure": [
+              "wall_seconds",
+              "tokens_per_s",
+              "peak_gpu_memory_bytes"
+            ],
+            "mode": "full_forward"
+          },
+          {
+            "description": "Cached continuation at the same sequence length (prefix cache held; measure continuation wall time)",
+            "measure": [
+              "wall_seconds",
+              "tokens_per_s",
+              "peak_gpu_memory_bytes",
+              "continuation_cost_factor_vs_full"
+            ],
+            "mode": "cached_continuation"
+          }
+        ],
+        "sequence_length": 32
+      },
+      {
+        "modes": [
+          {
+            "description": "Full Huginn forward (112 logical layers) B=1 BF16",
+            "measure": [
+              "wall_seconds",
+              "tokens_per_s",
+              "peak_gpu_memory_bytes"
+            ],
+            "mode": "full_forward"
+          },
+          {
+            "description": "Cached continuation at the same sequence length (prefix cache held; measure continuation wall time)",
+            "measure": [
+              "wall_seconds",
+              "tokens_per_s",
+              "peak_gpu_memory_bytes",
+              "continuation_cost_factor_vs_full"
+            ],
+            "mode": "cached_continuation"
+          }
+        ],
+        "sequence_length": 128
+      },
+      {
+        "modes": [
+          {
+            "description": "Full Huginn forward (112 logical layers) B=1 BF16",
+            "measure": [
+              "wall_seconds",
+              "tokens_per_s",
+              "peak_gpu_memory_bytes"
+            ],
+            "mode": "full_forward"
+          },
+          {
+            "description": "Cached continuation at the same sequence length (prefix cache held; measure continuation wall time)",
+            "measure": [
+              "wall_seconds",
+              "tokens_per_s",
+              "peak_gpu_memory_bytes",
+              "continuation_cost_factor_vs_full"
+            ],
+            "mode": "cached_continuation"
+          }
+        ],
+        "sequence_length": 256
+      }
+    ],
+    "outputs_required": [
+      "per_cell mean/std wall seconds",
+      "tokens_per_s",
+      "peak_gpu_memory_bytes",
+      "continuation_cost_factor at each seq length"
+    ],
+    "repeats_per_cell": 3,
+    "sequence_lengths": [
+      32,
+      128,
+      256
+    ],
+    "task_id": "T005-S2-A-THR",
+    "warmup_runs": 1
+  }
+}

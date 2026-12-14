@@ -1,0 +1,45 @@
+{
+  "batch_size": 1,
+  "benchmark": "HellaSwag",
+  "chat_template": null,
+  "dataset_downloaded": false,
+  "dtype": "bfloat16",
+  "executed": false,
+  "gpu": "L40S",
+  "max_text_len": 256,
+  "metric": "acc",
+  "model_pins": {
+    "hub_id": "IFM/LoopedLM-P1-moe-huginn-500b",
+    "hub_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+    "manifest_sha256": "9737e9164c83537845fc809a1f5217655f7587e3e0c29b632c77ff02dc33b421"
+  },
+  "n_full": 10042,
+  "prohibitions": [
+    "Do not use a different tokenizer or chat template",
+    "Do not silently truncate below max_text_len protocol",
+    "Do not treat published score alone as numerical fidelity",
+    "Do not download the dataset in T005-S2-A"
+  ],
+  "published_target": {
+    "absolute_tolerance_pp": 1.0,
+    "note": "Target accuracy must be frozen from a pinned citation before any paid HellaSwag run. Tolerance is \u00b11.0 percentage points absolute vs that locked target.",
+    "source": "IFM model card / Part I paper (arXiv 2610.23036) HellaSwag val 0-shot acc under native protocol",
+    "value": null,
+    "value_status": "must_lock_from_pinned_citation_before_execution"
+  },
+  "scoring": "part1_native_continuation_likelihood",
+  "shots": 0,
+  "split": "validation",
+  "stages": [
+    100,
+    1000,
+    10042
+  ],
+  "task_id": "T005-S2-A-B1",
+  "tokenizer": "checkpoint_native",
+  "xllm_pin": {
+    "code_commit": "755c7b3a91081fe0f83500eabd53bd2490b8b745",
+    "eval_protocol": "paper_part1/eval_protocol.py",
+    "task_module": "paper_part1/tasks/hellaswag.py"
+  }
+}

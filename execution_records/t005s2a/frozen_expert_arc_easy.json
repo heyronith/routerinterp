@@ -1,0 +1,67 @@
+{
+  "batch_size": 1,
+  "comparison": {
+    "acceptance": "Reproduce published Appendix C directional/effect pattern on ARC-Easy within locked absolute tolerance after runtime numerical lock; exact published deltas locked before execution",
+    "baseline": "natural top-2 each iteration (no freeze)",
+    "metric": "accuracy",
+    "treatment": "frozen identities + recomputed/renormalized scores"
+  },
+  "dataset_downloaded": false,
+  "dtype": "bfloat16",
+  "executed": false,
+  "gpu": "L40S",
+  "intervention": {
+    "do_not": [
+      "Freeze scores from iteration 1",
+      "Resample identities each iteration",
+      "Change tokenizer / template"
+    ],
+    "iteration_1": "Run natural top-2 routing; record expert *identities* (indices) per recurrent layer application",
+    "iterations_2_through_8": "Reuse iteration-1 expert identities; recompute sigmoid scores from the *current* hidden state for those fixed indices; renormalize the top-2 scores"
+  },
+  "loop_times": 8,
+  "mc_suite": [
+    "arc_easy",
+    "arc_challenge",
+    "boolq",
+    "copa",
+    "piqa",
+    "mmlu"
+  ],
+  "model_pins": {
+    "hub_id": "IFM/LoopedLM-P1-moe-huginn-500b",
+    "hub_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+    "manifest_sha256": "9737e9164c83537845fc809a1f5217655f7587e3e0c29b632c77ff02dc33b421"
+  },
+  "paper_reference": "Appendix C (arXiv 2610.23036)",
+  "primary_benchmark": "arc_easy",
+  "probe_diagnostics": {
+    "n_inputs": 48,
+    "note": "Probe set optional; primary gate is ARC-Easy accuracy delta",
+    "optional": true
+  },
+  "protocol": "appendix_c_frozen_expert_identities",
+  "recurrent_physical_layers": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "schedule_length": 112,
+  "sealed_test_access": false,
+  "stages": [
+    "protocol_lock",
+    "subset_smoke",
+    "full_arc_easy"
+  ],
+  "task_id": "T005-S2-A-B2",
+  "xllm_commit": "755c7b3a91081fe0f83500eabd53bd2490b8b745"
+}
