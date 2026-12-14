@@ -4,6 +4,12 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T005-S2-I — Full behavioral fidelity execution (2026-12-14)
+
+- Activate separate HS ($8) / ARC ($5) authorizations; runtime envelopes include checkpoint commit overhead.
+- Detached Modal unattended sequential orchestrator; remote git-SHA validation; observable volume commits; L40S/BF16 before scoring; archived dataset hash verify; ARC ambiguity documented; raw preserved on threshold miss.
+- Evidence: `execution_records/t005s2i/`. No automatic retries / threshold relaxation / T006.
+
 ### T005-S2-H-R1 — Full benchmark execution integration (2026-12-14)
 
 - Force-add S2-G `monitor.log` so CI hash verification passes without relaxing criteria.

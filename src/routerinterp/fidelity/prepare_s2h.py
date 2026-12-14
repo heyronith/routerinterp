@@ -331,7 +331,13 @@ def build_s2h_report(*, work_tmp: Path | None = None) -> dict[str, Any]:
         "ok": bool(
             plans.get("ok")
             and auth_bundle.get("ok")
-            and auth_status.get("both_proposed")
+            and (
+                auth_status.get("both_proposed")
+                or (
+                    auth_status.get("hellaswag_status") == "active"
+                    and auth_status.get("arc_easy_status") == "active"
+                )
+            )
             and appendix.get("ok")
             and upstream.get("ok")
             and thresholds_preserved

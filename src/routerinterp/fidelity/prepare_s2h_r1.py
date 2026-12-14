@@ -151,6 +151,11 @@ def build_s2h_r1_report(*, work_tmp: Path | None = None) -> dict[str, Any]:
         and all(r.status == "proposed" for r in rows)
         and all(is_activatable(r) is False for r in rows)
     )
+    both_active = (
+        len(rows) == 2
+        and all(r.status == "active" for r in rows)
+        and all(is_activatable(r) is True for r in rows)
+    )
 
     behavioral = thresholds["behavioral"]
     thresholds_preserved = (
@@ -188,6 +193,7 @@ def build_s2h_r1_report(*, work_tmp: Path | None = None) -> dict[str, Any]:
         "verified_termination_gate": bool(termination_check.get("ok")),
         "thresholds_preserved": thresholds_preserved,
         "authorizations_remain_proposed": both_proposed,
+        "authorizations_activated_for_s2i": both_active,
         "execute_blocked_while_proposed": blocked,
         "paid_launch": False,
         "T006": False,
@@ -203,6 +209,7 @@ def build_s2h_r1_report(*, work_tmp: Path | None = None) -> dict[str, Any]:
         "authorization_bundle": auth_bundle,
         "authorization_status": {
             "both_proposed": both_proposed,
+            "both_active": both_active,
             "hellaswag_run_id": HS_RUN_ID,
             "arc_easy_run_id": ARC_RUN_ID,
             "n_rows": len(rows),
@@ -254,7 +261,7 @@ def build_s2h_r1_report(*, work_tmp: Path | None = None) -> dict[str, Any]:
         ],
         "ok": bool(
             auth_bundle.get("ok")
-            and both_proposed
+            and (both_proposed or both_active)
             and appendix.get("ok")
             and upstream.get("ok")
             and thresholds_preserved
@@ -267,7 +274,7 @@ def build_s2h_r1_report(*, work_tmp: Path | None = None) -> dict[str, Any]:
             and termination_check.get("ok")
             and hs_pipeline
             and arc_pipeline
-            and blocked
+            and (blocked or both_active)
             and s2e.get("ok")
             and s2g.get("ok")
             and s2h.get("ok")

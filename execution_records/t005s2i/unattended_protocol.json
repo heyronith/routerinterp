@@ -1,0 +1,7 @@
+{
+  "cloud_timeout_enforcement": true,
+  "disconnect_resilience_required_before_full": true,
+  "modal_detach": true,
+  "reconnectable_status_commands": true,
+  "volume_progress_persistence": true
+}

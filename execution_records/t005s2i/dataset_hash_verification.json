@@ -1,0 +1,26 @@
+{
+  "arc_easy": {
+    "acquisition_normalized_sha256": "76484354ec2e5e63cb4536113ed31d054111be8631578aea1d0009e26413dcb5",
+    "live_normalized_sha256": "76484354ec2e5e63cb4536113ed31d054111be8631578aea1d0009e26413dcb5",
+    "match": true,
+    "n_rows": 2376,
+    "parquet_sha256": "4160597d618ae851c7eb04e281574f3f654776216ac6b6641588d64527b47177"
+  },
+  "archived": {
+    "arc_easy_normalized_sha256": "76484354ec2e5e63cb4536113ed31d054111be8631578aea1d0009e26413dcb5",
+    "arc_easy_parquet_sha256": "4160597d618ae851c7eb04e281574f3f654776216ac6b6641588d64527b47177",
+    "hellaswag_normalized_sha256": "10ffe00e9792ec01d6f9528374ea92e77fc5fe50eee21f2b4464db9db9cd6696",
+    "hellaswag_parquet_sha256": "899813071e1e95efafec90f856e1987d2150fa4d020fc005df6962c259f660cd",
+    "path": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t005s2d_r1/datasets.json",
+    "source": "archived_file"
+  },
+  "hellaswag": {
+    "acquisition_normalized_sha256": "10ffe00e9792ec01d6f9528374ea92e77fc5fe50eee21f2b4464db9db9cd6696",
+    "live_normalized_sha256": "10ffe00e9792ec01d6f9528374ea92e77fc5fe50eee21f2b4464db9db9cd6696",
+    "match": true,
+    "n_rows": 10042,
+    "parquet_sha256": "899813071e1e95efafec90f856e1987d2150fa4d020fc005df6962c259f660cd"
+  },
+  "ok": true,
+  "source_of_truth": "execution_records/t005s2d_r1/datasets.json"
+}

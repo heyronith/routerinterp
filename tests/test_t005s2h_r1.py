@@ -4,10 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-import pytest
-
 from routerinterp.execution.approvals import is_activatable, load_approvals
-from routerinterp.execution.budget import PreflightError
 from routerinterp.fidelity.datasets import ARC_EASY_N_FULL, HELLASWAG_N_FULL
 from routerinterp.fidelity.item_checkpoint import (
     ItemCheckpointStore,
@@ -27,15 +24,16 @@ def test_baseline_is_s2h_prepare_commit() -> None:
     assert BASELINE_SHA == "f8d4a30c8f0f27f9cd649217bed3a1b60360ebb3"
 
 
-def test_authorizations_remain_proposed() -> None:
+def test_authorizations_activated_for_s2i() -> None:
+    # S2-H-R1 prepared proposed rows; S2-I activates them for execution.
     rows = [
         r
         for r in load_approvals()
         if r.task_id == "T005-S2-H" and r.run_id in {HS_RUN_ID, ARC_RUN_ID}
     ]
     assert len(rows) == 2
-    assert all(r.status == "proposed" for r in rows)
-    assert all(is_activatable(r) is False for r in rows)
+    assert all(r.status == "active" for r in rows)
+    assert all(is_activatable(r) is True for r in rows)
 
 
 def test_item_checkpoint_uses_manifest_index_key(tmp_path: Path) -> None:
@@ -102,7 +100,7 @@ def test_thresholds_unrelaxed() -> None:
     assert float(b["B2_arc_easy_frozen_expert"]["absolute_tolerance_pp"]) == 1.5
 
 
-def test_guarded_pipelines_and_execute_blocked() -> None:
+def test_guarded_pipelines_active_after_s2i() -> None:
     from modal_jobs.full_sweep_runtime import (
         construct_arc_easy_full_pipeline_locally,
         construct_hellaswag_full_pipeline_locally,
@@ -111,16 +109,15 @@ def test_guarded_pipelines_and_execute_blocked() -> None:
 
     hs = construct_hellaswag_full_pipeline_locally()
     arc = construct_arc_easy_full_pipeline_locally()
-    assert hs["status"] == "proposed"
-    assert arc["status"] == "proposed"
+    assert hs["status"] == "active"
+    assert arc["status"] == "active"
     assert hs["s2g_lifecycle_mirrored"] is True
     assert arc["s2g_lifecycle_mirrored"] is True
     assert hs["requires_detached_monitor_heartbeats"] is True
     assert arc["requires_verified_termination"] is True
     assert hs["requires_item_level_checkpointing"] is True
     assert arc["requires_paired_arc_alignment"] is True
-    with pytest.raises(PreflightError, match="not active"):
-        require_active_full_sweep_auth(task_id="T005-S2-H", run_id=HS_RUN_ID)
+    require_active_full_sweep_auth(task_id="T005-S2-H", run_id=HS_RUN_ID)
 
 
 def test_prepare_artifacts(tmp_path: Path) -> None:
@@ -133,10 +130,10 @@ def test_prepare_artifacts(tmp_path: Path) -> None:
     report = build_s2h_r1_report(work_tmp=tmp_path / "work2")
     assert report["ok"] is True
     assert report["baseline"] == BASELINE_SHA
-    assert report["authorization_status"]["both_proposed"] is True
-    assert report["integration"]["paid_launch"] is False
-    assert report["integration"]["execute_blocked_while_proposed"] is True
+    # After S2-I activation, live R1 rewrite is no longer prepare-proposed.
+    assert report["authorization_status"]["n_rows"] == 2
     assert report["full_sweep_data_staging"]["hellaswag_n"] == HELLASWAG_N_FULL
     assert report["full_sweep_data_staging"]["arc_easy_n"] == ARC_EASY_N_FULL
     assert report["ci"]["t005s2g_artifact_hashes_preserved"]["ok"] is True
     assert report["ci"]["t005s2h_artifact_hashes_preserved"]["ok"] is True
+    assert (tmp_path / "SUMMARY.json").is_file()

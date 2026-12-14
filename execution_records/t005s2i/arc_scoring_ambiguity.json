@@ -1,0 +1,50 @@
+{
+  "ambiguities": [
+    {
+      "api": "routerinterp.fidelity.frozen_expert.order_arc_choice_keys",
+      "detail": "Some items use letter keys A\u2013E; others use numeric keys 1..N",
+      "id": "choice_key_alphabet",
+      "resolution": "order_arc_choice_keys: prefer A\u2013E letter order when present; else numeric 1..N; else sorted string keys"
+    },
+    {
+      "detail": "Choice cardinality is not fixed at 4",
+      "id": "variable_choice_count",
+      "resolution": "Score every present choice; n_full_forwards sums actual choice counts for baseline and frozen passes"
+    },
+    {
+      "detail": "Answer key may be letter or 1-indexed numeric",
+      "id": "label_to_index",
+      "label_map": {
+        "A": 0,
+        "B": 1,
+        "C": 2,
+        "D": 3,
+        "E": 4
+      },
+      "resolution": "Map via ordered keys; letter via ARC_EASY_LABEL_MAP; numeric label uses int(label)-1"
+    },
+    {
+      "detail": "Published Appendix C effect is a signed accuracy delta",
+      "id": "delta_definition",
+      "resolution": "delta_pp = frozen_acc_pp - baseline_acc_pp (published -9.6 pp)"
+    },
+    {
+      "detail": "Baseline and frozen must evaluate identical item order",
+      "id": "paired_alignment",
+      "resolution": "Per-item paired scoring under resume key item_id; verify_paired_item_alignment required"
+    }
+  ],
+  "ok": true,
+  "order_arc_choice_keys_smoke": [
+    "A",
+    "B",
+    "C"
+  ],
+  "paper_reference": "Appendix C (arXiv 2610.23036)",
+  "pilot_precedent": {
+    "s2e_corrections_flag": "arc_numeric_and_variable_choices",
+    "value": true
+  },
+  "silent_reinterpretation": false,
+  "task_id": "T005-S2-I-ARC-AMBIGUITY"
+}

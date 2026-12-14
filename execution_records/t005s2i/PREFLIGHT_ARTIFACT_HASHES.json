@@ -1,0 +1,9 @@
+{
+  "PREFLIGHT_SUMMARY.json": "a19590d0258730c19adaa360540ac64193328d7d5dd1d812791189a1f7707954",
+  "arc_scoring_ambiguity.json": "f284b19c05033a273141c8c2ad82bf0e215210a4f4b57c34663f70efece0968e",
+  "authorization_bundle.json": "b6a9207ebfb69703e730b31537feabd08bed3a76a513b6b39c55dd8307280a44",
+  "behavioral_acceptance_ranges.json": "0641642c6b7a6d4c95aac4bc7d3681d914e56bd13a80f785876380513034f1fd",
+  "dataset_hash_verification.json": "3eda17fd40e1bfa6255a87d7edf7871cd9dbfff2a54ab68255c8b32c3804bd43",
+  "pipeline_local.json": "3d588a62b6c2c9c0f0685f2691a2dbdf47d8b571d59d6bcdaac12ceeb5814787",
+  "unattended_protocol.json": "be75f0afe01e7a2917dbde723de6cc251993d3840ec1b551923d8c103a34c5a0"
+}

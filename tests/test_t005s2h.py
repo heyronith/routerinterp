@@ -32,10 +32,11 @@ def test_baseline_matches_s2g_evidence() -> None:
 
 
 def test_separate_proposed_authorizations() -> None:
+    # Historical S2-H prepare expected proposed; after S2-I activation rows are active.
     hs = proposed_hellaswag_full_authorization_row()
     arc = proposed_arc_easy_full_authorization_row()
-    assert hs["status"] == "proposed"
-    assert arc["status"] == "proposed"
+    assert hs["status"] == "active"
+    assert arc["status"] == "active"
     assert hs["run_id"] == HS_RUN_ID
     assert arc["run_id"] == ARC_RUN_ID
     assert hs["max_budget_usd"] == HS_CEILING_USD == 8.0
@@ -43,15 +44,15 @@ def test_separate_proposed_authorizations() -> None:
     assert hs["run_id"] != arc["run_id"]
     bundle = full_sweep_authorization_bundle()
     assert bundle["ok"] is True
-    assert bundle["authorized"] is False
+    assert bundle["authorized"] is True
     rows = [
         r
         for r in load_approvals()
         if r.task_id == "T005-S2-H" and r.run_id in {HS_RUN_ID, ARC_RUN_ID}
     ]
     assert len(rows) == 2
-    assert all(r.status == "proposed" for r in rows)
-    assert all(is_activatable(r) is False for r in rows)
+    assert all(r.status == "active" for r in rows)
+    assert all(is_activatable(r) is True for r in rows)
 
 
 def test_locked_behavioral_thresholds_preserved() -> None:
@@ -114,8 +115,9 @@ def test_prepare_artifacts(tmp_path: Path) -> None:
     assert report["arc_easy_paired_full_plan"]["n_examples"] == ARC_EASY_N_FULL
     assert report["dataset_coverage"]["ok"] is True
     assert report["distributions"]["ok"] is True
-    assert report["authorization_status"]["both_proposed"] is True
+    assert report["authorization_status"]["hellaswag_status"] == "active"
+    assert report["authorization_status"]["arc_easy_status"] == "active"
     assert report["locked_behavioral_thresholds"]["preserved_unchanged"] is True
     mean = report["arc_easy_paired_full_plan"]["mean_choices_actual"]
     assert mean >= 3.0
-    assert report["integration"]["paid_launch"] is False
+    assert report["ok"] is True
