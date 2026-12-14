@@ -57,6 +57,7 @@ class ARCEasyExample:
     choices: tuple[str, ...]
     label: int
     index: int
+    item_id: str | int | None = None
 
 
 def arc_easy_context(example: ARCEasyExample | dict[str, Any]) -> str:
@@ -94,11 +95,18 @@ def parse_arc_easy_row(row: dict[str, Any], *, index: int) -> ARCEasyExample:
     choices = arc_easy_choices(row)
     if len(choices) < 2:
         raise ValueError(f"row {index}: need at least 2 choices")
+    raw_id = row.get("item_id", row.get("id", index))
+    item_id: str | int
+    if isinstance(raw_id, (str, int)):
+        item_id = raw_id
+    else:
+        item_id = str(raw_id)
     return ARCEasyExample(
         question=str(row["question"]),
         choices=tuple(choices),
         label=arc_easy_label(row),
         index=index,
+        item_id=item_id,
     )
 
 
@@ -185,7 +193,15 @@ def evaluate_arc_easy_example(
         device=device,
     )
     acc = accuracy_from_choice_nll(nlls, label)
+    if isinstance(example, ARCEasyExample):
+        item_id = example.item_id if example.item_id is not None else example.index
+        index = example.index
+    else:
+        item_id = example.get("item_id", example.get("id", example.get("index")))
+        index = int(example.get("index", -1))
     return {
+        "item_id": item_id,
+        "index": index,
         "label": label,
         "pred": int(min(range(len(nlls)), key=lambda i: nlls[i])),
         "nll": nlls,
@@ -258,11 +274,18 @@ def evaluate_arc_easy_frozen_delta(
         device=device,
     )
     delta = float(frozen["acc"]) - float(baseline["acc"])
+    b_details = list(baseline.get("details") or [])
+    f_details = list(frozen.get("details") or [])
+    paired_ok = len(b_details) == len(f_details) and all(
+        b.get("item_id") == f.get("item_id") and b.get("index") == f.get("index")
+        for b, f in zip(b_details, f_details, strict=True)
+    )
     return {
         "baseline": baseline,
         "frozen": frozen,
         "delta_pp": delta,
         "published_delta_pp": ARC_EASY_FROZEN_DELTA_PP,
+        "paired_item_alignment_ok": paired_ok,
         "n_full_forwards": (
             int(baseline["n_full_forwards"]) + int(frozen["n_full_forwards"])
         ),

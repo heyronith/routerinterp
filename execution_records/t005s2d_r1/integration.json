@@ -1,0 +1,13 @@
+{
+  "T006": false,
+  "acceptance_rejects_missing_benchmarks": true,
+  "authorization_remains_proposed": true,
+  "datasets_acquired": true,
+  "evaluators_wired": true,
+  "full_benchmark_sweeps": false,
+  "guarded_execute_lifecycle": true,
+  "h1_and_h2_at_boundary_4": true,
+  "item_ids_preserved": true,
+  "paid_launch": false,
+  "recurrent_core_reference_routing": true
+}

@@ -1,0 +1,1428 @@
+{
+  "appendix_c_verification": {
+    "checks": [
+      {
+        "detail": "Run natural top-2 routing; record expert *identities* (indices) per recurrent layer application",
+        "id": "iteration_0_natural_top2",
+        "ok": true
+      },
+      {
+        "detail": "Reuse iteration-1 expert identities; recompute sigmoid scores from the *current* hidden state for those fixed indices; renormalize the top-2 scores",
+        "id": "iterations_2_8_frozen_identities_recomputed_scores",
+        "ok": true
+      },
+      {
+        "detail": [
+          "Freeze scores from iteration 1",
+          "Resample identities each iteration",
+          "Change tokenizer / template"
+        ],
+        "id": "do_not_freeze_scores",
+        "ok": true
+      },
+      {
+        "detail": "freeze_expert_identities_after_first_iteration",
+        "id": "runtime_flag_wired",
+        "ok": true
+      },
+      {
+        "detail": "frozen_acc_pp - baseline_acc_pp",
+        "id": "delta_definition",
+        "ok": true
+      },
+      {
+        "detail": -9.6,
+        "id": "published_delta_locked",
+        "ok": true
+      },
+      {
+        "detail": {
+          "baseline_and_frozen": "routerinterp.fidelity.frozen_expert.evaluate_arc_easy_frozen_delta"
+        },
+        "id": "executable_api",
+        "ok": true
+      }
+    ],
+    "note": "Verification is protocol/wiring agreement with Appendix C; N=100 pilots are diagnostic and do not claim full ARC-Easy equivalence to the published \u22129.6 pp delta.",
+    "ok": true,
+    "paper_reference": "Appendix C (arXiv 2610.23036)",
+    "protocol": "appendix_c_frozen_expert_identities",
+    "task_id": "T005-S2-D-APPENDIX-C"
+  },
+  "arc_easy_n100": {
+    "appendix_c_verification": {
+      "checks": [
+        {
+          "detail": "Run natural top-2 routing; record expert *identities* (indices) per recurrent layer application",
+          "id": "iteration_0_natural_top2",
+          "ok": true
+        },
+        {
+          "detail": "Reuse iteration-1 expert identities; recompute sigmoid scores from the *current* hidden state for those fixed indices; renormalize the top-2 scores",
+          "id": "iterations_2_8_frozen_identities_recomputed_scores",
+          "ok": true
+        },
+        {
+          "detail": [
+            "Freeze scores from iteration 1",
+            "Resample identities each iteration",
+            "Change tokenizer / template"
+          ],
+          "id": "do_not_freeze_scores",
+          "ok": true
+        },
+        {
+          "detail": "freeze_expert_identities_after_first_iteration",
+          "id": "runtime_flag_wired",
+          "ok": true
+        },
+        {
+          "detail": "frozen_acc_pp - baseline_acc_pp",
+          "id": "delta_definition",
+          "ok": true
+        },
+        {
+          "detail": -9.6,
+          "id": "published_delta_locked",
+          "ok": true
+        },
+        {
+          "detail": {
+            "baseline_and_frozen": "routerinterp.fidelity.frozen_expert.evaluate_arc_easy_frozen_delta"
+          },
+          "id": "executable_api",
+          "ok": true
+        }
+      ],
+      "note": "Verification is protocol/wiring agreement with Appendix C; N=100 pilots are diagnostic and do not claim full ARC-Easy equivalence to the published \u22129.6 pp delta.",
+      "ok": true,
+      "paper_reference": "Appendix C (arXiv 2610.23036)",
+      "protocol": "appendix_c_frozen_expert_identities",
+      "task_id": "T005-S2-D-APPENDIX-C"
+    },
+    "batch_size": 1,
+    "comparison": {
+      "absolute_tolerance_pp": 1.5,
+      "acceptance": "Reproduce published Appendix C ARC-Easy delta within \u00b11.5 pp absolute with matching sign",
+      "baseline": "natural top-2 each iteration (no freeze)",
+      "delta_definition": "frozen_acc_pp - baseline_acc_pp",
+      "metric": "accuracy",
+      "published_delta_pp": -9.6,
+      "published_source": "arXiv 2610.23036 Appendix C \u2014 freezing route identities lowers ARC-Easy by 9.6 percentage points (original minus frozen-route)",
+      "treatment": "frozen identities + recomputed/renormalized scores"
+    },
+    "dataset_downloaded": true,
+    "diagnostic_pilot_only": true,
+    "dtype": "bfloat16",
+    "executable_api": {
+      "baseline_and_frozen": "routerinterp.fidelity.frozen_expert.evaluate_arc_easy_frozen_delta"
+    },
+    "executed": false,
+    "gpu": "L40S",
+    "intervention": {
+      "do_not": [
+        "Freeze scores from iteration 1",
+        "Resample identities each iteration",
+        "Change tokenizer / template"
+      ],
+      "iteration_1": "Run natural top-2 routing; record expert *identities* (indices) per recurrent layer application",
+      "iterations_2_through_8": "Reuse iteration-1 expert identities; recompute sigmoid scores from the *current* hidden state for those fixed indices; renormalize the top-2 scores",
+      "runtime_flag": "freeze_expert_identities_after_first_iteration"
+    },
+    "loop_times": 8,
+    "max_text_len": 512,
+    "mc_suite": [
+      "arc_easy",
+      "arc_challenge",
+      "boolq",
+      "copa",
+      "piqa",
+      "mmlu"
+    ],
+    "model_pins": {
+      "hub_id": "IFM/LoopedLM-P1-moe-huginn-500b",
+      "hub_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+      "manifest_sha256": "9737e9164c83537845fc809a1f5217655f7587e3e0c29b632c77ff02dc33b421"
+    },
+    "not_full_benchmark_equivalence": true,
+    "paired_baseline_and_frozen": true,
+    "paper_reference": "Appendix C (arXiv 2610.23036)",
+    "pilot_n": 100,
+    "preserves_original_item_ids": true,
+    "primary_benchmark": "arc_easy",
+    "probe_diagnostics": {
+      "n_inputs": 48,
+      "note": "Probe set optional; primary gate is ARC-Easy accuracy delta",
+      "optional": true
+    },
+    "protocol": "appendix_c_frozen_expert_identities",
+    "recurrent_physical_layers": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "schedule_length": 112,
+    "sealed_test_access": false,
+    "selection": {
+      "acquisition": {
+        "benchmark": "ARC-Easy",
+        "downloaded": true,
+        "hf_config": "ARC-Easy",
+        "hf_id": "allenai/ai2_arc",
+        "hf_revision": "210d026faf9955653af8916fad021475a3f00453",
+        "item_id_field": "id\u2192item_id",
+        "n_rows": 2376,
+        "normalized_jsonl": "/Users/ronny/.cache/routerinterp/datasets/arc_easy/210d026faf9955653af8916fad021475a3f00453/test_normalized.jsonl",
+        "normalized_sha256": "76484354ec2e5e63cb4536113ed31d054111be8631578aea1d0009e26413dcb5",
+        "parquet_path": "/Users/ronny/.cache/routerinterp/datasets/arc_easy/210d026faf9955653af8916fad021475a3f00453/hub/ARC-Easy/test-00000-of-00001.parquet",
+        "parquet_sha256": "4160597d618ae851c7eb04e281574f3f654776216ac6b6641588d64527b47177",
+        "revision_verified": true,
+        "split": "test"
+      },
+      "algorithm": "sha256_rank_v1",
+      "benchmark": "ARC-Easy",
+      "dataset_bytes_hash_status": "recorded",
+      "hf_config": "ARC-Easy",
+      "hf_id": "allenai/ai2_arc",
+      "hf_revision": "210d026faf9955653af8916fad021475a3f00453",
+      "indices": [
+        0,
+        4,
+        37,
+        57,
+        64,
+        78,
+        127,
+        155,
+        172,
+        173,
+        183,
+        188,
+        221,
+        278,
+        365,
+        378,
+        474,
+        478,
+        492,
+        494,
+        516,
+        548,
+        582,
+        594,
+        651,
+        669,
+        673,
+        678,
+        689,
+        726,
+        762,
+        788,
+        790,
+        808,
+        831,
+        885,
+        960,
+        981,
+        982,
+        989,
+        990,
+        992,
+        993,
+        1038,
+        1044,
+        1086,
+        1125,
+        1126,
+        1127,
+        1149,
+        1165,
+        1173,
+        1202,
+        1245,
+        1291,
+        1292,
+        1296,
+        1317,
+        1319,
+        1357,
+        1387,
+        1416,
+        1450,
+        1461,
+        1495,
+        1497,
+        1500,
+        1552,
+        1636,
+        1649,
+        1688,
+        1735,
+        1742,
+        1745,
+        1773,
+        1798,
+        1801,
+        1835,
+        1836,
+        1849,
+        1885,
+        1908,
+        1946,
+        1947,
+        1949,
+        1972,
+        2065,
+        2106,
+        2125,
+        2138,
+        2165,
+        2185,
+        2239,
+        2262,
+        2266,
+        2285,
+        2329,
+        2340,
+        2342,
+        2365
+      ],
+      "item_id_field": "item_id",
+      "n_full": 2376,
+      "n_select": 100,
+      "normalized_sha256": "76484354ec2e5e63cb4536113ed31d054111be8631578aea1d0009e26413dcb5",
+      "parquet_sha256": "4160597d618ae851c7eb04e281574f3f654776216ac6b6641588d64527b47177",
+      "preserves_original_item_ids": true,
+      "seed": 20251214,
+      "selection_plan_sha256": "1ebca5b2809c6a939cdbd5f9457d98407258f5062dce55ccce00f408826e5e60",
+      "split": "test"
+    },
+    "stages": [
+      "protocol_lock",
+      "subset_smoke",
+      "full_arc_easy"
+    ],
+    "task_id": "T005-S2-D-ARC100",
+    "xllm_commit": "755c7b3a91081fe0f83500eabd53bd2490b8b745"
+  },
+  "authorization_usd": 0,
+  "boundary_completed_recurrences": 4,
+  "ceiling_usd": 2.0,
+  "cost_plan": {
+    "aggregate_watchdog_seconds": 1210.0,
+    "authorized": false,
+    "billable_seconds": 1210.0,
+    "breakdown_usd": {
+      "cpu": 0.126808,
+      "gpu": 0.66913,
+      "memory": 0.12893759999999999,
+      "network": 0.02,
+      "storage": 0.0,
+      "total": 0.9448756
+    },
+    "ceiling_usd": 2.0,
+    "diagnostic_pilot_only": true,
+    "existing_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+    "measured_stage_costs_usd": {
+      "arc_easy_n100_paired_usd_with_debug": 0.28424211499304686,
+      "hellaswag_n100_usd_with_debug": 0.22430851749652342,
+      "source": "execution_records/t005s2c/cost_projections_recalibrated.json"
+    },
+    "measured_stages_sum_usd": 0.5085506324895703,
+    "measured_stages_within_ceiling": true,
+    "no_T006": true,
+    "no_checkpoint_redownload": true,
+    "no_full_benchmark_sweeps": true,
+    "resource": {
+      "cpu_cores": 8.0,
+      "gpu": "L40S",
+      "max_containers": 1,
+      "max_runtime_seconds": 900.0,
+      "memory_gib": 48.0,
+      "min_containers": 0,
+      "network_egress_gib": 0.5,
+      "retries": 0,
+      "scaledown_window_seconds": 10.0,
+      "startup_overhead_seconds": 300.0,
+      "startup_timeout_seconds": 300.0,
+      "storage_gib_months": 0.0
+    },
+    "reuse_checkpoint_volume": true,
+    "run_id": "T005-S2-D-l40s-behavioral-pilot",
+    "status": "proposed",
+    "task_id": "T005-S2-D",
+    "watchdog_matches_billable": true,
+    "within_ceiling": true,
+    "workspace_id": "ronithworks"
+  },
+  "datasets": {
+    "arc_easy": {
+      "acquisition": {
+        "benchmark": "ARC-Easy",
+        "downloaded": true,
+        "hf_config": "ARC-Easy",
+        "hf_id": "allenai/ai2_arc",
+        "hf_revision": "210d026faf9955653af8916fad021475a3f00453",
+        "item_id_field": "id\u2192item_id",
+        "n_rows": 2376,
+        "normalized_jsonl": "/Users/ronny/.cache/routerinterp/datasets/arc_easy/210d026faf9955653af8916fad021475a3f00453/test_normalized.jsonl",
+        "normalized_sha256": "76484354ec2e5e63cb4536113ed31d054111be8631578aea1d0009e26413dcb5",
+        "parquet_path": "/Users/ronny/.cache/routerinterp/datasets/arc_easy/210d026faf9955653af8916fad021475a3f00453/hub/ARC-Easy/test-00000-of-00001.parquet",
+        "parquet_sha256": "4160597d618ae851c7eb04e281574f3f654776216ac6b6641588d64527b47177",
+        "revision_verified": true,
+        "split": "test"
+      },
+      "algorithm": "sha256_rank_v1",
+      "benchmark": "ARC-Easy",
+      "dataset_bytes_hash_status": "recorded",
+      "hf_config": "ARC-Easy",
+      "hf_id": "allenai/ai2_arc",
+      "hf_revision": "210d026faf9955653af8916fad021475a3f00453",
+      "indices": [
+        0,
+        4,
+        37,
+        57,
+        64,
+        78,
+        127,
+        155,
+        172,
+        173,
+        183,
+        188,
+        221,
+        278,
+        365,
+        378,
+        474,
+        478,
+        492,
+        494,
+        516,
+        548,
+        582,
+        594,
+        651,
+        669,
+        673,
+        678,
+        689,
+        726,
+        762,
+        788,
+        790,
+        808,
+        831,
+        885,
+        960,
+        981,
+        982,
+        989,
+        990,
+        992,
+        993,
+        1038,
+        1044,
+        1086,
+        1125,
+        1126,
+        1127,
+        1149,
+        1165,
+        1173,
+        1202,
+        1245,
+        1291,
+        1292,
+        1296,
+        1317,
+        1319,
+        1357,
+        1387,
+        1416,
+        1450,
+        1461,
+        1495,
+        1497,
+        1500,
+        1552,
+        1636,
+        1649,
+        1688,
+        1735,
+        1742,
+        1745,
+        1773,
+        1798,
+        1801,
+        1835,
+        1836,
+        1849,
+        1885,
+        1908,
+        1946,
+        1947,
+        1949,
+        1972,
+        2065,
+        2106,
+        2125,
+        2138,
+        2165,
+        2185,
+        2239,
+        2262,
+        2266,
+        2285,
+        2329,
+        2340,
+        2342,
+        2365
+      ],
+      "item_id_field": "item_id",
+      "n_full": 2376,
+      "n_select": 100,
+      "normalized_sha256": "76484354ec2e5e63cb4536113ed31d054111be8631578aea1d0009e26413dcb5",
+      "parquet_sha256": "4160597d618ae851c7eb04e281574f3f654776216ac6b6641588d64527b47177",
+      "preserves_original_item_ids": true,
+      "seed": 20251214,
+      "selection_plan_sha256": "1ebca5b2809c6a939cdbd5f9457d98407258f5062dce55ccce00f408826e5e60",
+      "split": "test"
+    },
+    "diagnostic_only": true,
+    "downloaded": true,
+    "hellaswag": {
+      "acquisition": {
+        "benchmark": "HellaSwag",
+        "downloaded": true,
+        "hf_id": "Rowan/hellaswag",
+        "hf_revision": "218ec52e09a7e7462a5400043bb9a69a41d06b76",
+        "item_id_field": "ind\u2192item_id",
+        "n_rows": 10042,
+        "normalized_jsonl": "/Users/ronny/.cache/routerinterp/datasets/hellaswag/218ec52e09a7e7462a5400043bb9a69a41d06b76/validation_normalized.jsonl",
+        "normalized_sha256": "10ffe00e9792ec01d6f9528374ea92e77fc5fe50eee21f2b4464db9db9cd6696",
+        "parquet_path": "/Users/ronny/.cache/routerinterp/datasets/hellaswag/218ec52e09a7e7462a5400043bb9a69a41d06b76/hub/data/validation-00000-of-00001.parquet",
+        "parquet_sha256": "899813071e1e95efafec90f856e1987d2150fa4d020fc005df6962c259f660cd",
+        "revision_verified": true,
+        "split": "validation"
+      },
+      "algorithm": "sha256_rank_v1",
+      "benchmark": "HellaSwag",
+      "dataset_bytes_hash_status": "recorded",
+      "hf_id": "Rowan/hellaswag",
+      "hf_revision": "218ec52e09a7e7462a5400043bb9a69a41d06b76",
+      "indices": [
+        4,
+        478,
+        494,
+        516,
+        548,
+        582,
+        651,
+        669,
+        673,
+        678,
+        762,
+        960,
+        981,
+        1038,
+        1149,
+        1165,
+        1202,
+        1450,
+        1801,
+        1849,
+        1908,
+        1946,
+        1972,
+        2106,
+        2165,
+        2185,
+        2342,
+        2420,
+        2425,
+        2537,
+        2589,
+        2590,
+        2597,
+        2741,
+        2756,
+        2826,
+        2839,
+        2924,
+        3140,
+        3233,
+        3309,
+        3570,
+        3621,
+        3625,
+        3677,
+        3712,
+        3771,
+        3827,
+        3840,
+        3910,
+        3918,
+        3925,
+        3995,
+        4142,
+        4203,
+        4217,
+        4232,
+        4581,
+        4596,
+        4632,
+        4689,
+        4794,
+        4860,
+        5083,
+        5202,
+        5483,
+        5587,
+        5742,
+        5962,
+        5973,
+        6012,
+        6564,
+        6913,
+        6988,
+        7130,
+        7172,
+        7312,
+        7525,
+        7581,
+        7781,
+        7814,
+        7952,
+        8130,
+        8276,
+        8821,
+        8899,
+        9079,
+        9156,
+        9163,
+        9185,
+        9198,
+        9205,
+        9331,
+        9355,
+        9483,
+        9514,
+        9546,
+        9759,
+        9769,
+        10034
+      ],
+      "item_id_field": "item_id",
+      "n_full": 10042,
+      "n_select": 100,
+      "normalized_sha256": "10ffe00e9792ec01d6f9528374ea92e77fc5fe50eee21f2b4464db9db9cd6696",
+      "parquet_sha256": "899813071e1e95efafec90f856e1987d2150fa4d020fc005df6962c259f660cd",
+      "preserves_original_item_ids": true,
+      "seed": 20251214,
+      "selection_plan_sha256": "3abf0ac153bd8009e0f20db86f896e8959b47b24c721c46a5d5783658bbf256d",
+      "split": "validation"
+    },
+    "not_full_benchmark_equivalence": true,
+    "pilot_n": 100,
+    "prohibitions": [
+      "do_not_alter_selection_seed_or_algorithm",
+      "do_not_treat_N100_as_full_benchmark_equivalence",
+      "do_not_drop_original_item_ids"
+    ],
+    "task_id": "T005-S2-D-R1-DATA"
+  },
+  "diagnostic_pilot_only": true,
+  "guarded_execute_lifecycle": true,
+  "h1_and_h2_validated_at_boundary_4": true,
+  "hellaswag_n100": {
+    "batch_size": 1,
+    "benchmark": "HellaSwag",
+    "chat_template": null,
+    "dataset_downloaded": true,
+    "dataset_revision": "218ec52e09a7e7462a5400043bb9a69a41d06b76",
+    "diagnostic_pilot_only": true,
+    "dtype": "bfloat16",
+    "executable_api": {
+      "preprocess": "routerinterp.fidelity.hellaswag.hellaswag_preprocess",
+      "score": "routerinterp.fidelity.hellaswag.evaluate_hellaswag",
+      "tokenize": "routerinterp.fidelity.hellaswag.render_hellaswag_example"
+    },
+    "executed": false,
+    "full_n": 10042,
+    "gpu": "L40S",
+    "local_hub_acquire_allowed_under_prepare": true,
+    "max_text_len": 256,
+    "metric": "acc",
+    "model_pins": {
+      "hub_id": "IFM/LoopedLM-P1-moe-huginn-500b",
+      "hub_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+      "manifest_sha256": "9737e9164c83537845fc809a1f5217655f7587e3e0c29b632c77ff02dc33b421"
+    },
+    "n_choices": 4,
+    "n_full": 10042,
+    "not_full_benchmark_equivalence": true,
+    "pilot_n": 100,
+    "preserves_original_item_ids": true,
+    "prohibitions": [
+      "Do not use a different tokenizer or chat template",
+      "Do not silently truncate below max_text_len protocol",
+      "Do not treat published score alone as numerical fidelity",
+      "Do not launch paid Modal scoring under proposed authorization"
+    ],
+    "published_target": {
+      "absolute_tolerance_pp": 1.0,
+      "source": "arXiv 2610.23036 Table 5 \u2014 Huginn MoE HSwag = 55.10 (Part I native protocol: val, 0-shot, metric=acc, max_text_len=256, N=10042)",
+      "value": 55.1,
+      "value_status": "locked_from_primary_source"
+    },
+    "published_target_applies_to_full_n_only": true,
+    "scoring": "part1_native_continuation_likelihood",
+    "selection": {
+      "acquisition": {
+        "benchmark": "HellaSwag",
+        "downloaded": true,
+        "hf_id": "Rowan/hellaswag",
+        "hf_revision": "218ec52e09a7e7462a5400043bb9a69a41d06b76",
+        "item_id_field": "ind\u2192item_id",
+        "n_rows": 10042,
+        "normalized_jsonl": "/Users/ronny/.cache/routerinterp/datasets/hellaswag/218ec52e09a7e7462a5400043bb9a69a41d06b76/validation_normalized.jsonl",
+        "normalized_sha256": "10ffe00e9792ec01d6f9528374ea92e77fc5fe50eee21f2b4464db9db9cd6696",
+        "parquet_path": "/Users/ronny/.cache/routerinterp/datasets/hellaswag/218ec52e09a7e7462a5400043bb9a69a41d06b76/hub/data/validation-00000-of-00001.parquet",
+        "parquet_sha256": "899813071e1e95efafec90f856e1987d2150fa4d020fc005df6962c259f660cd",
+        "revision_verified": true,
+        "split": "validation"
+      },
+      "algorithm": "sha256_rank_v1",
+      "benchmark": "HellaSwag",
+      "dataset_bytes_hash_status": "recorded",
+      "hf_id": "Rowan/hellaswag",
+      "hf_revision": "218ec52e09a7e7462a5400043bb9a69a41d06b76",
+      "indices": [
+        4,
+        478,
+        494,
+        516,
+        548,
+        582,
+        651,
+        669,
+        673,
+        678,
+        762,
+        960,
+        981,
+        1038,
+        1149,
+        1165,
+        1202,
+        1450,
+        1801,
+        1849,
+        1908,
+        1946,
+        1972,
+        2106,
+        2165,
+        2185,
+        2342,
+        2420,
+        2425,
+        2537,
+        2589,
+        2590,
+        2597,
+        2741,
+        2756,
+        2826,
+        2839,
+        2924,
+        3140,
+        3233,
+        3309,
+        3570,
+        3621,
+        3625,
+        3677,
+        3712,
+        3771,
+        3827,
+        3840,
+        3910,
+        3918,
+        3925,
+        3995,
+        4142,
+        4203,
+        4217,
+        4232,
+        4581,
+        4596,
+        4632,
+        4689,
+        4794,
+        4860,
+        5083,
+        5202,
+        5483,
+        5587,
+        5742,
+        5962,
+        5973,
+        6012,
+        6564,
+        6913,
+        6988,
+        7130,
+        7172,
+        7312,
+        7525,
+        7581,
+        7781,
+        7814,
+        7952,
+        8130,
+        8276,
+        8821,
+        8899,
+        9079,
+        9156,
+        9163,
+        9185,
+        9198,
+        9205,
+        9331,
+        9355,
+        9483,
+        9514,
+        9546,
+        9759,
+        9769,
+        10034
+      ],
+      "item_id_field": "item_id",
+      "n_full": 10042,
+      "n_select": 100,
+      "normalized_sha256": "10ffe00e9792ec01d6f9528374ea92e77fc5fe50eee21f2b4464db9db9cd6696",
+      "parquet_sha256": "899813071e1e95efafec90f856e1987d2150fa4d020fc005df6962c259f660cd",
+      "preserves_original_item_ids": true,
+      "seed": 20251214,
+      "selection_plan_sha256": "3abf0ac153bd8009e0f20db86f896e8959b47b24c721c46a5d5783658bbf256d",
+      "split": "validation"
+    },
+    "shots": 0,
+    "split": "validation",
+    "stages": [
+      100,
+      1000,
+      10042
+    ],
+    "task_id": "T005-S2-D-HS100",
+    "tokenizer": "checkpoint_native",
+    "xllm_pin": {
+      "code_commit": "755c7b3a91081fe0f83500eabd53bd2490b8b745",
+      "eval_protocol": "paper_part1/eval_protocol.py",
+      "task_module": "paper_part1/tasks/hellaswag.py"
+    }
+  },
+  "local_smoke": {
+    "arc_easy_smoke": {
+      "delta_pp": 0.0,
+      "n_full_forwards": 24,
+      "paired_item_alignment_ok": true,
+      "target_check": {
+        "abs_delta_pp": 9.6,
+        "measured_delta_pp": 0.0,
+        "pass": false,
+        "sign_matches": false,
+        "target_delta_pp": -9.6,
+        "tolerance_pp": 1.5
+      }
+    },
+    "cache_boundary": {
+      "boundary_completed_recurrences": 4,
+      "cache_boundary": {
+        "atol": 1e-05,
+        "cache_seq_len_preserved": true,
+        "completed_recurrences": 4,
+        "hidden_max_abs_err": 0.0,
+        "indices_exact": true,
+        "logits_max_abs_err": 0.0,
+        "ok": true,
+        "prefix_kind": "h1_three_layer",
+        "routing_keys_compared": [
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              4,
+              2
+            ],
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              4,
+              3
+            ],
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              4,
+              4
+            ],
+            "scores_max_abs_err": 0.0
+          }
+        ],
+        "scores_max_abs_err": 0.0
+      },
+      "h1_cache_boundary": {
+        "atol": 1e-05,
+        "cache_seq_len_preserved": true,
+        "completed_recurrences": 4,
+        "hidden_max_abs_err": 0.0,
+        "indices_exact": true,
+        "logits_max_abs_err": 0.0,
+        "ok": true,
+        "prefix_kind": "h1_three_layer",
+        "routing_keys_compared": [
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              4,
+              2
+            ],
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              4,
+              3
+            ],
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              4,
+              4
+            ],
+            "scores_max_abs_err": 0.0
+          }
+        ],
+        "scores_max_abs_err": 0.0
+      },
+      "h2_cache_boundary": {
+        "atol": 1e-05,
+        "cache_seq_len_preserved": true,
+        "completed_recurrences": 4,
+        "hidden_max_abs_err": 0.0,
+        "indices_exact": true,
+        "logits_max_abs_err": 0.0,
+        "ok": true,
+        "prefix_kind": "h2_full_tail",
+        "routing_keys_compared": [
+          {
+            "indices_exact": true,
+            "key": [
+              "coda",
+              0,
+              5
+            ],
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "coda",
+              0,
+              6
+            ],
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              4,
+              2
+            ],
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              4,
+              3
+            ],
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              4,
+              4
+            ],
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              5,
+              2
+            ],
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              5,
+              3
+            ],
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              5,
+              4
+            ],
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              6,
+              2
+            ],
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              6,
+              3
+            ],
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              6,
+              4
+            ],
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              7,
+              2
+            ],
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              7,
+              3
+            ],
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              7,
+              4
+            ],
+            "scores_max_abs_err": 0.0
+          }
+        ],
+        "scores_max_abs_err": 0.0
+      },
+      "ok": true,
+      "paid_execution": false,
+      "routing_vs_reference": {
+        "activation_source": "recurrent_core_post_attention",
+        "claims_pretrained_fidelity": false,
+        "completed_recurrences": 4,
+        "independent_module": "routerinterp.runtime.references",
+        "n_layers_checked": 3,
+        "ok": true,
+        "reports": [
+          {
+            "activation_source": "recurrent_core_post_attention",
+            "indices_exact": true,
+            "iteration": 4,
+            "layer_id": 2,
+            "not_synthetic_prelude": true,
+            "ok": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "activation_source": "recurrent_core_post_attention",
+            "indices_exact": true,
+            "iteration": 4,
+            "layer_id": 3,
+            "not_synthetic_prelude": true,
+            "ok": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "activation_source": "recurrent_core_post_attention",
+            "indices_exact": true,
+            "iteration": 4,
+            "layer_id": 4,
+            "not_synthetic_prelude": true,
+            "ok": true,
+            "scores_max_abs_err": 0.0
+          }
+        ]
+      }
+    },
+    "diagnostic_pilot_only": true,
+    "hellaswag_smoke": {
+      "acc": 0.0,
+      "item_ids": [
+        9000,
+        9001,
+        9002
+      ],
+      "n": 3,
+      "n_full_forwards": 12
+    },
+    "independent_reference": {
+      "claims_pretrained_fidelity": false,
+      "ok": true
+    },
+    "ok": true,
+    "paid_execution": false,
+    "report": {
+      "arc_easy": {
+        "baseline": {
+          "acc_pp": 0.0,
+          "confidence": {
+            "acc_pp": 0.0,
+            "method": "wilson",
+            "n": 3,
+            "n_correct": 0,
+            "wilson_ci_95_pp": {
+              "high": 56.15060804490177,
+              "low": 0.0
+            }
+          },
+          "items": [
+            {
+              "acc_pp": 0.0,
+              "correct": false,
+              "frozen": false,
+              "index": 0,
+              "item_id": "smoke_0",
+              "label": 1,
+              "nll": [
+                21.392271041870117,
+                32.62760543823242,
+                30.51360511779785,
+                23.483612060546875
+              ],
+              "pred": 0
+            },
+            {
+              "acc_pp": 0.0,
+              "correct": false,
+              "frozen": false,
+              "index": 1,
+              "item_id": "smoke_1",
+              "label": 1,
+              "nll": [
+                21.392271041870117,
+                32.62760543823242,
+                30.51360511779785,
+                23.483612060546875
+              ],
+              "pred": 0
+            },
+            {
+              "acc_pp": 0.0,
+              "correct": false,
+              "frozen": false,
+              "index": 2,
+              "item_id": "smoke_2",
+              "label": 1,
+              "nll": [
+                21.392271041870117,
+                32.62760543823242,
+                30.51360511779785,
+                23.483612060546875
+              ],
+              "pred": 0
+            }
+          ],
+          "n": 3
+        },
+        "delta_pp": 0.0,
+        "frozen": {
+          "acc_pp": 0.0,
+          "confidence": {
+            "acc_pp": 0.0,
+            "method": "wilson",
+            "n": 3,
+            "n_correct": 0,
+            "wilson_ci_95_pp": {
+              "high": 56.15060804490177,
+              "low": 0.0
+            }
+          },
+          "items": [
+            {
+              "acc_pp": 0.0,
+              "correct": false,
+              "frozen": true,
+              "index": 0,
+              "item_id": "smoke_0",
+              "label": 1,
+              "nll": [
+                21.39227294921875,
+                32.62760925292969,
+                30.51447105407715,
+                23.483613967895508
+              ],
+              "pred": 0
+            },
+            {
+              "acc_pp": 0.0,
+              "correct": false,
+              "frozen": true,
+              "index": 1,
+              "item_id": "smoke_1",
+              "label": 1,
+              "nll": [
+                21.39227294921875,
+                32.62760925292969,
+                30.51447105407715,
+                23.483613967895508
+              ],
+              "pred": 0
+            },
+            {
+              "acc_pp": 0.0,
+              "correct": false,
+              "frozen": true,
+              "index": 2,
+              "item_id": "smoke_2",
+              "label": 1,
+              "nll": [
+                21.39227294921875,
+                32.62760925292969,
+                30.51447105407715,
+                23.483613967895508
+              ],
+              "pred": 0
+            }
+          ],
+          "n": 3
+        },
+        "paired_intervention": {
+          "baseline_acc_pp": 0.0,
+          "delta_ci_95_pp": {
+            "high": 0.0,
+            "low": 0.0,
+            "method": "normal_approx_paired_item_deltas"
+          },
+          "delta_pp": 0.0,
+          "item_deltas_pp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mcnemar": {
+            "baseline_only": 0,
+            "both_correct": 0,
+            "neither_correct": 3,
+            "treatment_only": 0
+          },
+          "n": 3,
+          "treatment_acc_pp": 0.0
+        },
+        "paired_item_alignment": {
+          "mismatches": [],
+          "n": 3,
+          "n_mismatches": 0,
+          "ok": true
+        },
+        "published_delta_pp": -9.6
+      },
+      "diagnostic_pilot_only": true,
+      "hellaswag": {
+        "aggregate": {
+          "acc_pp": 0.0,
+          "n": 3
+        },
+        "confidence": {
+          "acc_pp": 0.0,
+          "method": "wilson",
+          "n": 3,
+          "n_correct": 0,
+          "wilson_ci_95_pp": {
+            "high": 56.15060804490177,
+            "low": 0.0
+          }
+        },
+        "items": [
+          {
+            "acc_pp": 0.0,
+            "correct": false,
+            "frozen": null,
+            "index": 0,
+            "item_id": 9000,
+            "label": 0,
+            "nll": [
+              109.96775817871094,
+              86.83778381347656,
+              98.5242919921875,
+              104.49842834472656
+            ],
+            "pred": 1
+          },
+          {
+            "acc_pp": 0.0,
+            "correct": false,
+            "frozen": null,
+            "index": 1,
+            "item_id": 9001,
+            "label": 0,
+            "nll": [
+              109.96775817871094,
+              86.83778381347656,
+              98.5242919921875,
+              104.49842834472656
+            ],
+            "pred": 1
+          },
+          {
+            "acc_pp": 0.0,
+            "correct": false,
+            "frozen": null,
+            "index": 2,
+            "item_id": 9002,
+            "label": 0,
+            "nll": [
+              109.96775817871094,
+              86.83778381347656,
+              98.5242919921875,
+              104.49842834472656
+            ],
+            "pred": 1
+          }
+        ]
+      },
+      "not_full_benchmark_equivalence": true,
+      "task_id": "T005-S2-D-REPORT"
+    },
+    "synthetic_job": {
+      "acceptance_checks": {
+        "all_passed": true,
+        "arc_easy_present": true,
+        "cache_h1_ok": true,
+        "cache_h2_ok": true,
+        "hellaswag_present": true,
+        "item_ids_preserved_arc": true,
+        "item_ids_preserved_hs": true,
+        "paired_item_alignment_ok": true,
+        "routing_vs_reference_ok": true
+      },
+      "status": "ok"
+    }
+  },
+  "locked_targets": {
+    "B1_hellaswag_val_0shot_acc": {
+      "absolute_tolerance_pp": 1.0,
+      "metric": "acc",
+      "pass_rule": "abs(measured_acc_pp - 55.1) <= 1.0",
+      "published_target_pp": 55.1,
+      "source": "arXiv 2610.23036 Table 5 \u2014 Huginn MoE HSwag = 55.10 (Part I native protocol: val, 0-shot, metric=acc, max_text_len=256, N=10042)",
+      "unit": "percentage_points",
+      "value_status": "locked_from_primary_source"
+    },
+    "B2_arc_easy_frozen_expert": {
+      "absolute_tolerance_pp": 1.5,
+      "metric": "accuracy_delta_vs_baseline_pp",
+      "note": "Delta is frozen_acc_pp - baseline_acc_pp (negative = accuracy drop under frozen identities)",
+      "pass_rule": "abs(measured_delta_pp - (-9.6)) <= 1.5 and sign(measured_delta_pp) == sign(published)",
+      "published_delta_pp": -9.6,
+      "sign_must_match_published": true,
+      "source": "arXiv 2610.23036 Appendix C \u2014 freezing route identities lowers ARC-Easy by 9.6 percentage points (original minus frozen-route)",
+      "unit": "percentage_points",
+      "value_status": "locked_from_primary_source"
+    },
+    "locked": true,
+    "paper": {
+      "arxiv_id": "2610.23036",
+      "title": "Towards Looped Models Done Right",
+      "xllm_commit_pin": "755c7b3a91081fe0f83500eabd53bd2490b8b745"
+    },
+    "task_id": "T005-S2-B-TARGETS"
+  },
+  "not_full_benchmark_equivalence": true,
+  "ok": true,
+  "prohibitions": [
+    "no_paid_execution_until_activated",
+    "no_full_benchmark_sweeps",
+    "no_checkpoint_redownload",
+    "no_T006"
+  ],
+  "proposed_authorization": {
+    "approved_by": "user+research-lead",
+    "expires_at": "2026-12-31T23:59:59+00:00",
+    "gpu": "L40S",
+    "max_budget_usd": 2.0,
+    "max_containers": 1,
+    "max_cpu_cores": 8.0,
+    "max_memory_gib": 48.0,
+    "max_runtime_seconds": 900.0,
+    "min_containers": 0,
+    "network_egress_gib": 0.5,
+    "retries": 0,
+    "run_id": "T005-S2-D-l40s-behavioral-pilot",
+    "scaledown_window_seconds": 10.0,
+    "startup_overhead_seconds": 300.0,
+    "startup_timeout_seconds": 300.0,
+    "status": "proposed",
+    "storage_gib_months": 0.0,
+    "task_id": "T005-S2-D",
+    "workspace_id": "ronithworks"
+  },
+  "recurrent_core_reference_routing": true,
+  "run_id": "T005-S2-D-l40s-behavioral-pilot",
+  "task": "T005-S2-D-R1"
+}

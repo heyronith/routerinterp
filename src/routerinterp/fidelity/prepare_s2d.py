@@ -57,7 +57,8 @@ def build_s2d_report() -> dict[str, Any]:
     s2b = verify_t005s2b_artifact_hashes()
     s2b_r1 = verify_t005s2b_r1_artifact_hashes()
     s2c = verify_t005s2c_artifact_hashes()
-    readiness = behavioral_pilot_readiness_report()
+    # Historical S2-D prepare evidence: pin-only (no Hub acquire). R1 acquires.
+    readiness = behavioral_pilot_readiness_report(acquire_datasets=False)
     auth = proposed_pilot_authorization_row()
     limits = default_operation_limits()
     try:
@@ -125,9 +126,7 @@ def write_s2d_artifacts(*, out_dir: Path | None = None) -> dict[str, Any]:
         "datasets.json": report["readiness"]["datasets"],
         "hellaswag_n100_protocol.json": report["readiness"]["hellaswag_n100"],
         "arc_easy_n100_protocol.json": report["readiness"]["arc_easy_n100"],
-        "appendix_c_verification.json": report["readiness"][
-            "appendix_c_verification"
-        ],
+        "appendix_c_verification.json": report["readiness"]["appendix_c_verification"],
         "monitor_deadlines.json": report["monitor_deadlines"],
         "modal_pipeline_local.json": report["modal_pipeline_local"]
         or {"error": report["modal_pipeline_error"]},

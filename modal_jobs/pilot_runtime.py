@@ -1,8 +1,10 @@
-"""Guarded L40S behavioral-fidelity pilot Modal entrypoint (T005-S2-D).
+"""Guarded L40S behavioral-fidelity pilot Modal entrypoint (T005-S2-D-R1).
 
 Reuses the existing PyTorch image and ``routerinterp-models`` checkpoint volume.
-Importing this module does not download datasets or launch jobs.
-``execute_l40s_behavioral_pilot`` refuses while authorization is ``proposed``.
+Importing this module does not launch jobs. ``execute_l40s_behavioral_pilot``
+follows the S2-C guarded lifecycle and refuses while authorization is
+``proposed``. Remote body wires real HellaSwag + paired ARC-Easy evaluators,
+H1/H2@4 cache checks, and recurrent-core reference routing.
 """
 
 from __future__ import annotations
@@ -21,6 +23,7 @@ from routerinterp.execution.budget import (
     ResourceSpec,
     function_kwargs_from_spec,
 )
+from routerinterp.execution.budget_types import repo_root
 from routerinterp.execution.modal_cancel import (
     is_modal_app_id,
     pre_app_id_timeout_result,
@@ -33,11 +36,18 @@ from routerinterp.execution.s0_lifecycle import (
     aggregate_watchdog_seconds,
     assert_checkpoint_acquired,
 )
+from routerinterp.execution.s0_records import (
+    promote_execution_record,
+    write_runtime_record,
+)
+from routerinterp.execution.watchdog import AggregateWatchdog
 from routerinterp.fidelity.calibration_runtime import (
     ATTACHED_SOURCE_MODULES,
     attach_current_source_to_existing_image,
     verify_local_imports,
+    write_json,
 )
+from routerinterp.fidelity.pilot_job import accept_pilot_remote_result
 from routerinterp.models.checkpoint import (
     DEFAULT_ARTIFACT_SUBDIR,
     DEFAULT_MODELS_VOLUME,
@@ -49,6 +59,8 @@ from routerinterp.models.pilot_estimate import (
     l40s_pilot_spec,
     pilot_cost_plan,
 )
+
+PILOT_EVIDENCE_DIR = Path("execution_records/t005s2d_r1")
 
 try:
     import modal
@@ -88,6 +100,91 @@ def _stop_fn(app: Any | None, *, app_id: str | None = None) -> dict[str, Any]:
     return stop_and_verify_app(app, app_id=str(app_id))
 
 
+def _failure_payload(
+    *,
+    operation: str,
+    authorization: Authorization | None,
+    git_sha: str | None,
+    app_holder: dict[str, Any],
+    watchdog: AggregateWatchdog | None,
+    error: BaseException,
+) -> dict[str, Any]:
+    stop_result = getattr(watchdog, "stop_result", None) if watchdog else None
+    app_id = app_holder.get("app_id")
+    if not app_id:
+        app_obj = app_holder.get("app")
+        captured = getattr(app_obj, "app_id", None) if app_obj is not None else None
+        if captured:
+            app_id = str(captured)
+    return {
+        "status": "failed",
+        "operation": operation,
+        "run_id": authorization.run_id if authorization else None,
+        "git_commit_sha": git_sha,
+        "workspace_id": WORKSPACE_ID,
+        "app_id": app_id,
+        "error_type": type(error).__name__,
+        "error": str(error),
+        "watchdog_stages": list(watchdog.stages) if watchdog else [],
+        "cancellation_evidence": stop_result,
+    }
+
+
+def _pilot_evidence_dir(root: Path | None = None) -> Path:
+    path = (root or repo_root()) / PILOT_EVIDENCE_DIR
+    path.mkdir(parents=True, exist_ok=True)
+    return path
+
+
+def _persist_failure_and_cancel(
+    name: str,
+    payload: dict[str, Any],
+    *,
+    root: Path | None = None,
+) -> Path:
+    write_runtime_record(name, payload)
+    promoted = promote_execution_record(name, payload)
+    evidence = _pilot_evidence_dir(root)
+    cancel = payload.get("cancellation_evidence")
+    write_json(
+        evidence / "failure.json",
+        {
+            "status": "failed",
+            "reason": str(
+                payload.get("error_type") or payload.get("status") or "failed"
+            ),
+            "detail": {
+                "operation": payload.get("operation"),
+                "error": payload.get("error"),
+                "git_commit_sha": payload.get("git_commit_sha"),
+                "promoted_record": str(promoted),
+            },
+            "app_id": payload.get("app_id"),
+            "cancellation_evidence": cancel,
+            "task_id": PILOT_TASK_ID,
+            "run_id": PILOT_RUN_ID,
+            "authorization_status": "proposed",
+            "paid_execution": False,
+        },
+    )
+    if isinstance(cancel, dict):
+        write_json(
+            evidence / "cancellation.json",
+            {
+                "status": "cancelled",
+                "reason": "watchdog_or_failure_stop",
+                "detail": {"operation": payload.get("operation")},
+                "app_id": payload.get("app_id"),
+                "stop_result": cancel,
+                "task_id": PILOT_TASK_ID,
+                "run_id": PILOT_RUN_ID,
+                "authorization_status": "proposed",
+                "paid_execution": False,
+            },
+        )
+    return promoted
+
+
 def assert_pilot_resources_equal() -> ResourceSpec:
     if function_kwargs_from_spec(PILOT_SPEC) != PILOT_KWARGS:
         raise PreflightError("pilot function kwargs drifted from PILOT_SPEC")
@@ -108,27 +205,18 @@ def assert_pilot_resources_equal() -> ResourceSpec:
 
 
 def l40s_behavioral_pilot_job() -> dict[str, Any]:
-    """Remote body placeholder — executed only after activation.
-
-    Loads the pretrained checkpoint, runs HellaSwag N=100 + ARC-Easy paired
-    N=100, cache/routing checks at boundary 4, and returns item-level reports.
-    Dataset download occurs only inside an activated job (not during prepare).
-    """
+    """Remote body: checkpoint load + H1/H2@4 + HS/ARC N=100 with item IDs."""
     import torch
 
-    from routerinterp.fidelity.cache_boundary import (
-        BOUNDARY_COMPLETED_RECURRENCES,
-        compare_routing_to_independent_reference,
-        validate_cache_at_boundary,
+    from routerinterp.fidelity.pilot_job import (
+        acquire_and_prepare_remote_examples,
+        run_pilot_job_core,
     )
-    from routerinterp.fidelity.datasets import (
-        arc_easy_pilot_selection,
-        hellaswag_pilot_selection,
-    )
-    from routerinterp.fidelity.reporting import pilot_report_bundle
     from routerinterp.models.checkpoint import verify_local_checkpoint
+    from routerinterp.models.pilot_estimate import PINNED_IMAGE_ID as _IMG
     from routerinterp.models.pins import load_huginn_pins
     from routerinterp.runtime.load import load_huginn_from_artifact
+    from routerinterp.runtime.tokenizer import load_checkpoint_tokenizer
 
     imports = verify_local_imports()
     if not imports["ok"]:
@@ -138,55 +226,27 @@ def l40s_behavioral_pilot_job() -> dict[str, Any]:
             "import_report": imports,
         }
 
-    if not torch.cuda.is_available():
-        raise RuntimeError("CUDA required for L40S behavioral pilot")
-    device_name = torch.cuda.get_device_name(0)
-    if "L40S" not in device_name.upper():
-        raise RuntimeError(f"required L40S; found {device_name!r}")
-    if not torch.cuda.is_bf16_supported():
-        raise RuntimeError("BF16 required on L40S pilot path")
-
     device = torch.device("cuda")
     dtype = torch.bfloat16
     artifact = Path(VOLUME_MOUNT) / ARTIFACT_SUBDIR
     pins = load_huginn_pins()
     verify_local_checkpoint(artifact, pins)
     model, meta = load_huginn_from_artifact(artifact, device=device, dtype=dtype)
-    model.eval()
-
-    tokens = torch.randint(0, model.cfg.vocab_size, (1, 32), device=device)
-    cache = validate_cache_at_boundary(
-        model, tokens, completed_recurrences=BOUNDARY_COMPLETED_RECURRENCES
+    tokenizer = load_checkpoint_tokenizer(artifact)
+    hs_ex, arc_ex, dataset_meta = acquire_and_prepare_remote_examples()
+    result = run_pilot_job_core(
+        model,
+        tokenizer=tokenizer,
+        hellaswag_examples=hs_ex,
+        arc_easy_examples=arc_ex,
+        device=device,
+        require_cuda_l40s=True,
+        load_meta=meta if isinstance(meta, dict) else {"meta": meta},
+        dataset_meta=dataset_meta,
     )
-    routing = compare_routing_to_independent_reference(model)
-
-    # Dataset scoring is activated-only; prepare path never reaches here without
-    # an activated auth. If datasets are absent, fail closed (no silent skip).
-    return {
-        "status": "ok",
-        "device_name": device_name,
-        "dtype": str(dtype),
-        "image_id_expected": PINNED_IMAGE_ID,
-        "artifact_dir": str(artifact),
-        "tuple_unpacked": True,
-        "load_meta": meta if isinstance(meta, dict) else {"meta": meta},
-        "cache_boundary": cache,
-        "routing_vs_reference": routing,
-        "hellaswag_selection": hellaswag_pilot_selection(),
-        "arc_easy_selection": arc_easy_pilot_selection(),
-        "benchmark_results": None,
-        "report": pilot_report_bundle(hellaswag=None, arc_easy_delta=None),
-        "diagnostic_pilot_only": True,
-        "not_full_benchmark_equivalence": True,
-        "dataset_scoring_pending_download": True,
-        "benchmark_sweeps": False,
-        "checkpoint_redownload": False,
-        "claims_pretrained_fidelity": False,
-        "note": (
-            "Activated launch must download pinned Hub shards, verify content "
-            "hashes, then fill benchmark_results before acceptance."
-        ),
-    }
+    result["image_id_expected"] = _IMG
+    result["artifact_dir"] = str(artifact)
+    return result
 
 
 def get_pilot_runtime(*, image_id: str | None = PINNED_IMAGE_ID) -> dict[str, Any]:
@@ -277,7 +337,52 @@ def construct_pilot_pipeline_locally() -> dict[str, Any]:
         "diagnostic_pilot_only": True,
         "no_full_benchmark_sweeps": True,
         "no_T006": True,
+        "guarded_lifecycle": True,
+        "acceptance_rejects_missing_benchmarks": True,
     }
+
+
+def consume_pilot_authorization(
+    authorization: Authorization,
+    *,
+    requested_spec: ResourceSpec | None = None,
+) -> tuple[ResourceSpec, float]:
+    """Consume the pilot row only (independent of T005-S0 campaign)."""
+    from routerinterp.execution.approvals import Ledger, exclusive_ledger, ledger_path
+    from routerinterp.execution.budget import validate_preflight
+    from routerinterp.execution.s0_lifecycle import assert_live_workspace
+
+    require_active_pilot_auth(authorization.run_id)
+    live_ws = assert_live_workspace()
+    _ = live_ws
+    spec = requested_spec or PILOT_SPEC
+    assert_pilot_resources_equal()
+    if spec != PILOT_SPEC:
+        raise PreflightError(
+            f"requested_spec {spec!r} != authorized PILOT_SPEC {PILOT_SPEC!r}"
+        )
+    if authorization.task_id != PILOT_TASK_ID:
+        raise PreflightError(f"task_id {authorization.task_id!r} != {PILOT_TASK_ID}")
+    if authorization.run_id != PILOT_RUN_ID:
+        raise PreflightError(f"run_id {authorization.run_id!r} != {PILOT_RUN_ID}")
+    path = ledger_path()
+    with exclusive_ledger(path):
+        ledger = Ledger.load(path)
+        estimate = validate_preflight(
+            authorization,
+            spec,
+            application_spec=spec,
+            ledger=ledger,
+        )
+        record = lookup_approval(authorization.task_id, authorization.run_id)
+        amount = float(estimate.total_usd)
+        if amount > float(record.max_budget_usd) + 1e-9:
+            raise PreflightError(
+                f"estimated ${amount:.6f} exceeds pilot ceiling "
+                f"${record.max_budget_usd:.6f}"
+            )
+        ledger.consume(record, amount)
+    return spec, amount
 
 
 def execute_l40s_behavioral_pilot(
@@ -289,7 +394,91 @@ def execute_l40s_behavioral_pilot(
     require_active_pilot_auth(authorization.run_id)
     assert_checkpoint_acquired()
     assert_pilot_resources_equal()
-    raise PreflightError(
-        "T005-S2-D prepare-only: execute_l40s_behavioral_pilot is wired but "
-        "must not run until independent launch audit clears activation"
+
+    git_sha = _git_sha()
+    app_holder: dict[str, Any] = {"app": None, "app_id": None}
+    watchdog = AggregateWatchdog(
+        limit_seconds=aggregate_watchdog_seconds(PILOT_SPEC),
+        stop_fn=lambda: _stop_fn(app_holder["app"], app_id=app_holder.get("app_id")),
     )
+    watchdog.start()
+    poller = watchdog.start_background_poller(interval_seconds=5.0)
+    try:
+        watchdog.mark_stage("watchdog_armed_pre_remote")
+        write_runtime_record(
+            "t005s2d_behavioral_pilot_inflight.json",
+            {
+                "status": "inflight",
+                "operation": "behavioral_pilot",
+                "run_id": authorization.run_id,
+                "git_commit_sha": git_sha,
+            },
+        )
+        spec, estimated = consume_pilot_authorization(
+            authorization, requested_spec=requested_spec
+        )
+        watchdog.mark_stage("authorization_consumed", detail=str(estimated))
+        runtime = get_pilot_runtime()
+        app = runtime["app"]
+        app_holder["app"] = app
+        volume = runtime["models_volume"]
+        volume.hydrate()
+        volume.info()
+        watchdog.mark_stage("volumes_hydrated")
+        watchdog.raise_if_failed()
+        with app.run():
+            captured_id = getattr(app, "app_id", None)
+            if captured_id:
+                app_holder["app_id"] = str(captured_id)
+                write_runtime_record(
+                    "t005s2d_behavioral_pilot_inflight.json",
+                    {
+                        "status": "inflight",
+                        "operation": "behavioral_pilot",
+                        "run_id": authorization.run_id,
+                        "git_commit_sha": git_sha,
+                        "workspace_id": WORKSPACE_ID,
+                        "app_id": app_holder.get("app_id"),
+                    },
+                )
+            watchdog.mark_stage("app_started", detail=str(app_holder.get("app_id")))
+            watchdog.raise_if_failed()
+            remote_result = runtime["l40s_behavioral_pilot_job"].remote()
+            accept_pilot_remote_result(remote_result)
+            watchdog.mark_stage("remote_complete")
+            payload = {
+                "status": "ok",
+                "operation": "behavioral_pilot",
+                "run_id": authorization.run_id,
+                "git_commit_sha": git_sha,
+                "estimated_cost_usd": estimated,
+                "workspace_id": WORKSPACE_ID,
+                "app_id": app_holder.get("app_id"),
+                "image_id": runtime.get("image_id"),
+                "source_attach": runtime.get("source_attach"),
+                "rebuild_dependencies": False,
+                "resource_equality_enforced": True,
+                "aggregate_watchdog_seconds": aggregate_watchdog_seconds(spec),
+                "watchdog_stages": list(watchdog.stages),
+                "result": remote_result,
+                "diagnostic_pilot_only": True,
+                "not_full_benchmark_equivalence": True,
+            }
+            promote_execution_record("t005s2d_behavioral_pilot_result.json", payload)
+            return payload
+    except BaseException as exc:
+        _persist_failure_and_cancel(
+            "t005s2d_behavioral_pilot_failure.json",
+            _failure_payload(
+                operation="behavioral_pilot",
+                authorization=authorization,
+                git_sha=git_sha,
+                app_holder=app_holder,
+                watchdog=watchdog,
+                error=exc,
+            ),
+        )
+        raise
+    finally:
+        watchdog.stop_background_poller(poller)
+        watchdog.raise_if_failed()

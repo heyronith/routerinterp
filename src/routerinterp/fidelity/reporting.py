@@ -64,8 +64,10 @@ def item_level_rows(
     """Normalize per-example prediction rows for evidence dumps."""
     rows: list[dict[str, Any]] = []
     for i, d in enumerate(details):
+        item_id = d.get("item_id", d.get(index_key, i))
         rows.append(
             {
+                "item_id": item_id,
                 "index": int(d.get(index_key, i)),
                 "label": int(d["label"]),
                 "pred": int(d["pred"]),
@@ -76,6 +78,40 @@ def item_level_rows(
             }
         )
     return rows
+
+
+def verify_paired_item_alignment(
+    baseline_details: Sequence[dict[str, Any]],
+    treatment_details: Sequence[dict[str, Any]],
+) -> dict[str, Any]:
+    """Require identical original item IDs in identical order for paired scoring."""
+    if len(baseline_details) != len(treatment_details):
+        return {
+            "ok": False,
+            "reason": "length_mismatch",
+            "n_baseline": len(baseline_details),
+            "n_treatment": len(treatment_details),
+        }
+    mismatches: list[dict[str, Any]] = []
+    for i, (b, t) in enumerate(zip(baseline_details, treatment_details, strict=True)):
+        b_id = b.get("item_id", b.get("index"))
+        t_id = t.get("item_id", t.get("index"))
+        if b_id != t_id or b.get("index") != t.get("index"):
+            mismatches.append(
+                {
+                    "position": i,
+                    "baseline_item_id": b_id,
+                    "treatment_item_id": t_id,
+                    "baseline_index": b.get("index"),
+                    "treatment_index": t.get("index"),
+                }
+            )
+    return {
+        "ok": not mismatches,
+        "n": len(baseline_details),
+        "mismatches": mismatches[:20],
+        "n_mismatches": len(mismatches),
+    }
 
 
 def paired_intervention_effects(
@@ -160,9 +196,14 @@ def pilot_report_bundle(
         frozen = arc_easy_delta.get("frozen") or {}
         b_details = list(baseline.get("details") or [])
         f_details = list(frozen.get("details") or [])
+        alignment = (
+            verify_paired_item_alignment(b_details, f_details)
+            if b_details and f_details
+            else {"ok": False, "reason": "missing_details"}
+        )
         paired = (
             paired_intervention_effects(b_details, f_details)
-            if b_details and f_details
+            if b_details and f_details and alignment.get("ok")
             else None
         )
         out["arc_easy"] = {
@@ -182,6 +223,7 @@ def pilot_report_bundle(
                 ),
                 "items": item_level_rows(f_details) if f_details else [],
             },
+            "paired_item_alignment": alignment,
             "paired_intervention": paired,
             "delta_pp": arc_easy_delta.get("delta_pp"),
             "published_delta_pp": arc_easy_delta.get("published_delta_pp"),

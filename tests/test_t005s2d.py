@@ -93,7 +93,12 @@ def test_cache_boundary_four_and_routing_reference() -> None:
     assert smoke["ok"] is True
     assert smoke["cache_boundary"]["completed_recurrences"] == 4
     assert smoke["cache_boundary"]["indices_exact"] is True
+    assert smoke["h1_cache_boundary"]["ok"] is True
+    assert smoke["h2_cache_boundary"]["ok"] is True
     assert smoke["routing_vs_reference"]["ok"] is True
+    assert smoke["routing_vs_reference"]["activation_source"] == (
+        "recurrent_core_post_attention"
+    )
     assert smoke["paid_execution"] is False
 
 
@@ -101,7 +106,8 @@ def test_local_pilot_smoke_and_readiness() -> None:
     local = run_local_pilot_smoke()
     assert local["ok"] is True
     assert local["diagnostic_pilot_only"] is True
-    report = behavioral_pilot_readiness_report()
+    # Historical S2-D pin-only readiness (R1 acquires separately).
+    report = behavioral_pilot_readiness_report(acquire_datasets=False)
     assert report["ok"] is True
     assert report["authorization_usd"] == 0
     assert report["proposed_authorization"]["status"] == "proposed"

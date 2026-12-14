@@ -1,7 +1,8 @@
-"""Behavioral fidelity pilot protocols and local dry-run body (T005-S2-D).
+"""Behavioral fidelity pilot protocols and local dry-run body (T005-S2-D-R1).
 
-Prepare-only: does not download datasets or launch Modal. Subsets are diagnostic
-pilots, not full-benchmark equivalence tests.
+Prepare acquires pinned Hub datasets locally ($0; no Modal). Subsets are
+diagnostic pilots, not full-benchmark equivalence tests. Paid scoring remains
+blocked while authorization is ``proposed``.
 """
 
 from __future__ import annotations
@@ -14,6 +15,7 @@ from routerinterp.fidelity.cache_boundary import (
 )
 from routerinterp.fidelity.datasets import (
     PILOT_N,
+    acquire_pilot_datasets,
     pinned_benchmark_datasets,
 )
 from routerinterp.fidelity.frozen_expert import (
@@ -26,6 +28,7 @@ from routerinterp.fidelity.hellaswag import (
     hellaswag_native_protocol,
     parse_hellaswag_row,
 )
+from routerinterp.fidelity.pilot_job import run_local_synthetic_pilot_job
 from routerinterp.fidelity.reporting import pilot_report_bundle
 from routerinterp.fidelity.targets import (
     check_arc_easy_frozen_delta,
@@ -35,7 +38,6 @@ from routerinterp.fidelity.xllm_reference import independent_xllm_reference_path
 from routerinterp.models.pilot_estimate import (
     PILOT_CEILING_USD,
     PILOT_RUN_ID,
-    PILOT_TASK_ID,
     pilot_cost_plan,
     proposed_pilot_authorization_row,
 )
@@ -107,7 +109,7 @@ def appendix_c_scoring_verification() -> dict[str, Any]:
     }
 
 
-def hellaswag_n100_protocol() -> dict[str, Any]:
+def hellaswag_n100_protocol(*, dataset_downloaded: bool = False) -> dict[str, Any]:
     base = hellaswag_native_protocol()
     data = pinned_benchmark_datasets()["hellaswag"]
     return {
@@ -120,11 +122,12 @@ def hellaswag_n100_protocol() -> dict[str, Any]:
         "full_n": base["n_full"],
         "published_target_applies_to_full_n_only": True,
         "executed": False,
-        "dataset_downloaded": False,
+        "dataset_downloaded": dataset_downloaded,
+        "preserves_original_item_ids": True,
     }
 
 
-def arc_easy_n100_protocol() -> dict[str, Any]:
+def arc_easy_n100_protocol(*, dataset_downloaded: bool = False) -> dict[str, Any]:
     base = frozen_expert_arc_easy_protocol()
     data = pinned_benchmark_datasets()["arc_easy"]
     return {
@@ -137,7 +140,8 @@ def arc_easy_n100_protocol() -> dict[str, Any]:
         "paired_baseline_and_frozen": True,
         "appendix_c_verification": appendix_c_scoring_verification(),
         "executed": False,
-        "dataset_downloaded": False,
+        "dataset_downloaded": dataset_downloaded,
+        "preserves_original_item_ids": True,
     }
 
 
@@ -158,6 +162,7 @@ def run_local_pilot_smoke() -> dict[str, Any]:
     hs_rows = [
         parse_hellaswag_row(
             {
+                "ind": 9000 + i,
                 "activity_label": "Cooking",
                 "ctx_a": "A person walks into a kitchen.",
                 "ctx_b": "they",
@@ -177,6 +182,7 @@ def run_local_pilot_smoke() -> dict[str, Any]:
     arc_rows = [
         parse_arc_easy_row(
             {
+                "id": f"smoke_{i}",
                 "question": "Which is a liquid at room temperature?",
                 "choices": {"A": "ice", "B": "water", "C": "steam", "D": "rock"},
                 "label": "B",
@@ -190,21 +196,34 @@ def run_local_pilot_smoke() -> dict[str, Any]:
     )
     report = pilot_report_bundle(hellaswag=hs, arc_easy_delta=arc)
     boundary = local_boundary4_smoke(seed=0)
+    synthetic_job = run_local_synthetic_pilot_job(seed=0)
     ref = independent_xllm_reference_path()
     return {
-        "ok": bool(boundary["ok"]) and bool(ref["ok"]) and bool(hs.get("n")),
+        "ok": (
+            bool(boundary["ok"])
+            and bool(ref["ok"])
+            and bool(hs.get("n"))
+            and bool(synthetic_job.get("acceptance_checks", {}).get("all_passed"))
+            and bool(arc.get("paired_item_alignment_ok"))
+        ),
         "hellaswag_smoke": {
             "n": hs["n"],
             "acc": hs["acc"],
             "n_full_forwards": hs["n_full_forwards"],
+            "item_ids": [d.get("item_id") for d in hs.get("details") or []],
         },
         "arc_easy_smoke": {
             "delta_pp": arc["delta_pp"],
             "n_full_forwards": arc["n_full_forwards"],
+            "paired_item_alignment_ok": arc.get("paired_item_alignment_ok"),
             "target_check": check_arc_easy_frozen_delta(arc["delta_pp"]),
         },
         "report": report,
         "cache_boundary": boundary,
+        "synthetic_job": {
+            "status": synthetic_job.get("status"),
+            "acceptance_checks": synthetic_job.get("acceptance_checks"),
+        },
         "independent_reference": {
             "ok": ref["ok"],
             "claims_pretrained_fidelity": False,
@@ -214,18 +233,28 @@ def run_local_pilot_smoke() -> dict[str, Any]:
     }
 
 
-def behavioral_pilot_readiness_report() -> dict[str, Any]:
-    """Full prepare-only readiness (no download, no Modal launch)."""
+def behavioral_pilot_readiness_report(
+    *,
+    acquire_datasets: bool = True,
+) -> dict[str, Any]:
+    """Full prepare readiness; optionally acquire Hub datasets ($0, no Modal)."""
     cost = pilot_cost_plan()
     auth = proposed_pilot_authorization_row()
-    data = pinned_benchmark_datasets()
-    hs = hellaswag_n100_protocol()
-    arc = arc_easy_n100_protocol()
+    if acquire_datasets:
+        data = acquire_pilot_datasets()
+    else:
+        data = pinned_benchmark_datasets()
+    downloaded = bool(data.get("downloaded"))
+    hs = hellaswag_n100_protocol(dataset_downloaded=downloaded)
+    arc = arc_easy_n100_protocol(dataset_downloaded=downloaded)
+    if downloaded:
+        hs["selection"] = data["hellaswag"]
+        arc["selection"] = data["arc_easy"]
     appendix = appendix_c_scoring_verification()
     local = run_local_pilot_smoke()
     targets = locked_behavioral_targets()
     return {
-        "task": PILOT_TASK_ID,
+        "task": "T005-S2-D-R1",
         "run_id": PILOT_RUN_ID,
         "authorization_usd": 0,
         "ceiling_usd": PILOT_CEILING_USD,
@@ -240,6 +269,9 @@ def behavioral_pilot_readiness_report() -> dict[str, Any]:
         "local_smoke": local,
         "diagnostic_pilot_only": True,
         "not_full_benchmark_equivalence": True,
+        "guarded_execute_lifecycle": True,
+        "h1_and_h2_validated_at_boundary_4": True,
+        "recurrent_core_reference_routing": True,
         "prohibitions": [
             "no_paid_execution_until_activated",
             "no_full_benchmark_sweeps",
@@ -251,6 +283,6 @@ def behavioral_pilot_readiness_report() -> dict[str, Any]:
             and appendix.get("ok")
             and local.get("ok")
             and auth.get("status") == "proposed"
-            and data.get("downloaded") is False
+            and (downloaded is True if acquire_datasets else downloaded is False)
         ),
     }

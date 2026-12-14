@@ -40,7 +40,7 @@ XLLM_TASK_PATH = "paper_part1/tasks/hellaswag.py"
 XLLM_PROTOCOL_PATH = "paper_part1/eval_protocol.py"
 XLLM_COMMIT = "755c7b3a91081fe0f83500eabd53bd2490b8b745"
 HELLASWAG_STAGES: tuple[int, ...] = (100, 1000, HELLASWAG_N_FULL)
-HELLASWAG_DATASET_REVISION = "6774d74db0a963013d28bd9323c32de8dd506038"
+HELLASWAG_DATASET_REVISION = "218ec52e09a7e7462a5400043bb9a69a41d06b76"
 
 
 class EncodeTokenizer(Protocol):
@@ -74,6 +74,7 @@ class HellaSwagExample:
     endings: tuple[str, ...]
     label: int
     index: int
+    item_id: str | int | None = None
 
 
 def hellaswag_preprocess(text: str) -> str:
@@ -218,6 +219,12 @@ def parse_hellaswag_row(row: dict[str, Any], *, index: int) -> HellaSwagExample:
     endings = row.get("endings")
     if not isinstance(endings, list) or len(endings) != HELLASWAG_N_CHOICES:
         raise ValueError(f"row {index}: endings must be length {HELLASWAG_N_CHOICES}")
+    raw_id = row.get("item_id", row.get("ind", index))
+    item_id: str | int
+    if isinstance(raw_id, (str, int)):
+        item_id = raw_id
+    else:
+        item_id = str(raw_id)
     return HellaSwagExample(
         activity_label=str(row["activity_label"]),
         ctx_a=str(row["ctx_a"]),
@@ -225,6 +232,7 @@ def parse_hellaswag_row(row: dict[str, Any], *, index: int) -> HellaSwagExample:
         endings=tuple(str(e) for e in endings),
         label=int(row["label"]),
         index=index,
+        item_id=item_id,
     )
 
 
@@ -289,7 +297,15 @@ def evaluate_hellaswag_example(
         nlls.append(nll)
         n_toks.append(n_tok)
     acc = accuracy_from_choice_nll(nlls, label)
+    if isinstance(example, HellaSwagExample):
+        item_id = example.item_id if example.item_id is not None else example.index
+        index = example.index
+    else:
+        item_id = example.get("item_id", example.get("ind", example.get("index")))
+        index = int(example.get("index", -1))
     return {
+        "item_id": item_id,
+        "index": index,
         "label": label,
         "pred": int(min(range(len(nlls)), key=lambda i: nlls[i])),
         "nll": nlls,
@@ -397,8 +413,9 @@ def hellaswag_native_protocol() -> dict[str, Any]:
             "Do not use a different tokenizer or chat template",
             "Do not silently truncate below max_text_len protocol",
             "Do not treat published score alone as numerical fidelity",
-            "Do not download the dataset under $0 authorization",
+            "Do not launch paid Modal scoring under proposed authorization",
         ],
         "executed": False,
         "dataset_downloaded": False,
+        "local_hub_acquire_allowed_under_prepare": True,
     }

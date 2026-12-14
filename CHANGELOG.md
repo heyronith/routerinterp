@@ -4,6 +4,13 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T005-S2-D-R1 — Complete behavioral pilot integration (2026-12-14)
+
+- Guarded S2-C-style execute lifecycle; Hub acquire + content hashes; HellaSwag/ARC evaluators wired.
+- H1+H2 cache EQ at boundary 4; recurrent-core vs `references.py`; item IDs + paired alignment; acceptance rejects missing benchmarks.
+- Local synthetic + mocked Modal path tests; ≤$2 auth remains proposed; historical `t005s2d/` preserved.
+- Evidence: `execution_records/t005s2d_r1/`. No paid launch / sweeps / T006.
+
 ### T005-S2-D — Behavioral fidelity pilot preparation (2026-12-14)
 
 - Guarded L40S pilot entrypoint; pinned Hub datasets + deterministic N=100 selection; Appendix C scoring verification.

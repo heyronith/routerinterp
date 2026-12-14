@@ -1,0 +1,529 @@
+{
+  "arc_easy_smoke": {
+    "delta_pp": 0.0,
+    "n_full_forwards": 24,
+    "paired_item_alignment_ok": true,
+    "target_check": {
+      "abs_delta_pp": 9.6,
+      "measured_delta_pp": 0.0,
+      "pass": false,
+      "sign_matches": false,
+      "target_delta_pp": -9.6,
+      "tolerance_pp": 1.5
+    }
+  },
+  "cache_boundary": {
+    "boundary_completed_recurrences": 4,
+    "cache_boundary": {
+      "atol": 1e-05,
+      "cache_seq_len_preserved": true,
+      "completed_recurrences": 4,
+      "hidden_max_abs_err": 0.0,
+      "indices_exact": true,
+      "logits_max_abs_err": 0.0,
+      "ok": true,
+      "prefix_kind": "h1_three_layer",
+      "routing_keys_compared": [
+        {
+          "indices_exact": true,
+          "key": [
+            "recurrent",
+            4,
+            2
+          ],
+          "scores_max_abs_err": 0.0
+        },
+        {
+          "indices_exact": true,
+          "key": [
+            "recurrent",
+            4,
+            3
+          ],
+          "scores_max_abs_err": 0.0
+        },
+        {
+          "indices_exact": true,
+          "key": [
+            "recurrent",
+            4,
+            4
+          ],
+          "scores_max_abs_err": 0.0
+        }
+      ],
+      "scores_max_abs_err": 0.0
+    },
+    "h1_cache_boundary": {
+      "atol": 1e-05,
+      "cache_seq_len_preserved": true,
+      "completed_recurrences": 4,
+      "hidden_max_abs_err": 0.0,
+      "indices_exact": true,
+      "logits_max_abs_err": 0.0,
+      "ok": true,
+      "prefix_kind": "h1_three_layer",
+      "routing_keys_compared": [
+        {
+          "indices_exact": true,
+          "key": [
+            "recurrent",
+            4,
+            2
+          ],
+          "scores_max_abs_err": 0.0
+        },
+        {
+          "indices_exact": true,
+          "key": [
+            "recurrent",
+            4,
+            3
+          ],
+          "scores_max_abs_err": 0.0
+        },
+        {
+          "indices_exact": true,
+          "key": [
+            "recurrent",
+            4,
+            4
+          ],
+          "scores_max_abs_err": 0.0
+        }
+      ],
+      "scores_max_abs_err": 0.0
+    },
+    "h2_cache_boundary": {
+      "atol": 1e-05,
+      "cache_seq_len_preserved": true,
+      "completed_recurrences": 4,
+      "hidden_max_abs_err": 0.0,
+      "indices_exact": true,
+      "logits_max_abs_err": 0.0,
+      "ok": true,
+      "prefix_kind": "h2_full_tail",
+      "routing_keys_compared": [
+        {
+          "indices_exact": true,
+          "key": [
+            "coda",
+            0,
+            5
+          ],
+          "scores_max_abs_err": 0.0
+        },
+        {
+          "indices_exact": true,
+          "key": [
+            "coda",
+            0,
+            6
+          ],
+          "scores_max_abs_err": 0.0
+        },
+        {
+          "indices_exact": true,
+          "key": [
+            "recurrent",
+            4,
+            2
+          ],
+          "scores_max_abs_err": 0.0
+        },
+        {
+          "indices_exact": true,
+          "key": [
+            "recurrent",
+            4,
+            3
+          ],
+          "scores_max_abs_err": 0.0
+        },
+        {
+          "indices_exact": true,
+          "key": [
+            "recurrent",
+            4,
+            4
+          ],
+          "scores_max_abs_err": 0.0
+        },
+        {
+          "indices_exact": true,
+          "key": [
+            "recurrent",
+            5,
+            2
+          ],
+          "scores_max_abs_err": 0.0
+        },
+        {
+          "indices_exact": true,
+          "key": [
+            "recurrent",
+            5,
+            3
+          ],
+          "scores_max_abs_err": 0.0
+        },
+        {
+          "indices_exact": true,
+          "key": [
+            "recurrent",
+            5,
+            4
+          ],
+          "scores_max_abs_err": 0.0
+        },
+        {
+          "indices_exact": true,
+          "key": [
+            "recurrent",
+            6,
+            2
+          ],
+          "scores_max_abs_err": 0.0
+        },
+        {
+          "indices_exact": true,
+          "key": [
+            "recurrent",
+            6,
+            3
+          ],
+          "scores_max_abs_err": 0.0
+        },
+        {
+          "indices_exact": true,
+          "key": [
+            "recurrent",
+            6,
+            4
+          ],
+          "scores_max_abs_err": 0.0
+        },
+        {
+          "indices_exact": true,
+          "key": [
+            "recurrent",
+            7,
+            2
+          ],
+          "scores_max_abs_err": 0.0
+        },
+        {
+          "indices_exact": true,
+          "key": [
+            "recurrent",
+            7,
+            3
+          ],
+          "scores_max_abs_err": 0.0
+        },
+        {
+          "indices_exact": true,
+          "key": [
+            "recurrent",
+            7,
+            4
+          ],
+          "scores_max_abs_err": 0.0
+        }
+      ],
+      "scores_max_abs_err": 0.0
+    },
+    "ok": true,
+    "paid_execution": false,
+    "routing_vs_reference": {
+      "activation_source": "recurrent_core_post_attention",
+      "claims_pretrained_fidelity": false,
+      "completed_recurrences": 4,
+      "independent_module": "routerinterp.runtime.references",
+      "n_layers_checked": 3,
+      "ok": true,
+      "reports": [
+        {
+          "activation_source": "recurrent_core_post_attention",
+          "indices_exact": true,
+          "iteration": 4,
+          "layer_id": 2,
+          "not_synthetic_prelude": true,
+          "ok": true,
+          "scores_max_abs_err": 0.0
+        },
+        {
+          "activation_source": "recurrent_core_post_attention",
+          "indices_exact": true,
+          "iteration": 4,
+          "layer_id": 3,
+          "not_synthetic_prelude": true,
+          "ok": true,
+          "scores_max_abs_err": 0.0
+        },
+        {
+          "activation_source": "recurrent_core_post_attention",
+          "indices_exact": true,
+          "iteration": 4,
+          "layer_id": 4,
+          "not_synthetic_prelude": true,
+          "ok": true,
+          "scores_max_abs_err": 0.0
+        }
+      ]
+    }
+  },
+  "diagnostic_pilot_only": true,
+  "hellaswag_smoke": {
+    "acc": 0.0,
+    "item_ids": [
+      9000,
+      9001,
+      9002
+    ],
+    "n": 3,
+    "n_full_forwards": 12
+  },
+  "independent_reference": {
+    "claims_pretrained_fidelity": false,
+    "ok": true
+  },
+  "ok": true,
+  "paid_execution": false,
+  "report": {
+    "arc_easy": {
+      "baseline": {
+        "acc_pp": 0.0,
+        "confidence": {
+          "acc_pp": 0.0,
+          "method": "wilson",
+          "n": 3,
+          "n_correct": 0,
+          "wilson_ci_95_pp": {
+            "high": 56.15060804490177,
+            "low": 0.0
+          }
+        },
+        "items": [
+          {
+            "acc_pp": 0.0,
+            "correct": false,
+            "frozen": false,
+            "index": 0,
+            "item_id": "smoke_0",
+            "label": 1,
+            "nll": [
+              21.392271041870117,
+              32.62760543823242,
+              30.51360511779785,
+              23.483612060546875
+            ],
+            "pred": 0
+          },
+          {
+            "acc_pp": 0.0,
+            "correct": false,
+            "frozen": false,
+            "index": 1,
+            "item_id": "smoke_1",
+            "label": 1,
+            "nll": [
+              21.392271041870117,
+              32.62760543823242,
+              30.51360511779785,
+              23.483612060546875
+            ],
+            "pred": 0
+          },
+          {
+            "acc_pp": 0.0,
+            "correct": false,
+            "frozen": false,
+            "index": 2,
+            "item_id": "smoke_2",
+            "label": 1,
+            "nll": [
+              21.392271041870117,
+              32.62760543823242,
+              30.51360511779785,
+              23.483612060546875
+            ],
+            "pred": 0
+          }
+        ],
+        "n": 3
+      },
+      "delta_pp": 0.0,
+      "frozen": {
+        "acc_pp": 0.0,
+        "confidence": {
+          "acc_pp": 0.0,
+          "method": "wilson",
+          "n": 3,
+          "n_correct": 0,
+          "wilson_ci_95_pp": {
+            "high": 56.15060804490177,
+            "low": 0.0
+          }
+        },
+        "items": [
+          {
+            "acc_pp": 0.0,
+            "correct": false,
+            "frozen": true,
+            "index": 0,
+            "item_id": "smoke_0",
+            "label": 1,
+            "nll": [
+              21.39227294921875,
+              32.62760925292969,
+              30.51447105407715,
+              23.483613967895508
+            ],
+            "pred": 0
+          },
+          {
+            "acc_pp": 0.0,
+            "correct": false,
+            "frozen": true,
+            "index": 1,
+            "item_id": "smoke_1",
+            "label": 1,
+            "nll": [
+              21.39227294921875,
+              32.62760925292969,
+              30.51447105407715,
+              23.483613967895508
+            ],
+            "pred": 0
+          },
+          {
+            "acc_pp": 0.0,
+            "correct": false,
+            "frozen": true,
+            "index": 2,
+            "item_id": "smoke_2",
+            "label": 1,
+            "nll": [
+              21.39227294921875,
+              32.62760925292969,
+              30.51447105407715,
+              23.483613967895508
+            ],
+            "pred": 0
+          }
+        ],
+        "n": 3
+      },
+      "paired_intervention": {
+        "baseline_acc_pp": 0.0,
+        "delta_ci_95_pp": {
+          "high": 0.0,
+          "low": 0.0,
+          "method": "normal_approx_paired_item_deltas"
+        },
+        "delta_pp": 0.0,
+        "item_deltas_pp": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mcnemar": {
+          "baseline_only": 0,
+          "both_correct": 0,
+          "neither_correct": 3,
+          "treatment_only": 0
+        },
+        "n": 3,
+        "treatment_acc_pp": 0.0
+      },
+      "paired_item_alignment": {
+        "mismatches": [],
+        "n": 3,
+        "n_mismatches": 0,
+        "ok": true
+      },
+      "published_delta_pp": -9.6
+    },
+    "diagnostic_pilot_only": true,
+    "hellaswag": {
+      "aggregate": {
+        "acc_pp": 0.0,
+        "n": 3
+      },
+      "confidence": {
+        "acc_pp": 0.0,
+        "method": "wilson",
+        "n": 3,
+        "n_correct": 0,
+        "wilson_ci_95_pp": {
+          "high": 56.15060804490177,
+          "low": 0.0
+        }
+      },
+      "items": [
+        {
+          "acc_pp": 0.0,
+          "correct": false,
+          "frozen": null,
+          "index": 0,
+          "item_id": 9000,
+          "label": 0,
+          "nll": [
+            109.96775817871094,
+            86.83778381347656,
+            98.5242919921875,
+            104.49842834472656
+          ],
+          "pred": 1
+        },
+        {
+          "acc_pp": 0.0,
+          "correct": false,
+          "frozen": null,
+          "index": 1,
+          "item_id": 9001,
+          "label": 0,
+          "nll": [
+            109.96775817871094,
+            86.83778381347656,
+            98.5242919921875,
+            104.49842834472656
+          ],
+          "pred": 1
+        },
+        {
+          "acc_pp": 0.0,
+          "correct": false,
+          "frozen": null,
+          "index": 2,
+          "item_id": 9002,
+          "label": 0,
+          "nll": [
+            109.96775817871094,
+            86.83778381347656,
+            98.5242919921875,
+            104.49842834472656
+          ],
+          "pred": 1
+        }
+      ]
+    },
+    "not_full_benchmark_equivalence": true,
+    "task_id": "T005-S2-D-REPORT"
+  },
+  "synthetic_job": {
+    "acceptance_checks": {
+      "all_passed": true,
+      "arc_easy_present": true,
+      "cache_h1_ok": true,
+      "cache_h2_ok": true,
+      "hellaswag_present": true,
+      "item_ids_preserved_arc": true,
+      "item_ids_preserved_hs": true,
+      "paired_item_alignment_ok": true,
+      "routing_vs_reference_ok": true
+    },
+    "status": "ok"
+  }
+}
