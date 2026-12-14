@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
-from typing import Any
+from typing import Any, Literal
 
 import torch
 from torch import Tensor, nn
@@ -13,22 +13,47 @@ from routerinterp.models.schedule import build_huginn_execution_schedule
 from routerinterp.runtime.config import HuginnRuntimeConfig
 from routerinterp.runtime.injection import DiagonalInputInjection
 from routerinterp.runtime.layers import TransformerMoEBlock
+from routerinterp.runtime.moe import RoutingTrace
 from routerinterp.runtime.norms import GroupRMSNorm
 from routerinterp.runtime.rope import RotaryEmbedding
+
+RoutingIndex = tuple[str, int, int]  # (stage, iteration, physical_layer_id)
+StageName = Literal["prelude", "recurrent", "coda"]
+
+
+@dataclass(frozen=True)
+class RoutingKey:
+    """Index for one logical MoE execution (never overwritten across loops)."""
+
+    stage: StageName
+    iteration: int
+    layer_id: int
+
+    def as_tuple(self) -> RoutingIndex:
+        return (self.stage, self.iteration, self.layer_id)
+
+
+@dataclass
+class InjectionBoundary:
+    """Recurrent-state snapshot around diagonal input injection."""
+
+    iteration: int
+    before_injection: Tensor
+    after_injection: Tensor
 
 
 @dataclass
 class PrefixCache:
     """Activations after a shared prefix boundary for continuation.
 
-    H1 three-layer: store state after injection at a recurrence boundary, then
-    run only ``measurement_layers`` (default first 3 recurrent layers).
-    H2 full-tail: store state after a completed recurrence index, then finish
-    remaining loop iterations + coda at the original sequence length.
+    H1 three-layer: store state at a recurrence boundary *before* the next
+    injection, then run injection + measurement layers.
+    H2 full-tail: store state after completed full recurrences, then finish
+    remaining loop iterations + coda. Sequence length is always preserved.
     """
 
-    hidden: Tensor
-    input_embeds: Tensor  # prelude output e for injection
+    hidden: Tensor  # pre-injection recurrent state
+    input_embeds: Tensor
     freqs_cis: Tensor
     completed_recurrences: int
     seq_len: int
@@ -121,15 +146,23 @@ class HuginnMinimal(nn.Module):
         hidden: Tensor,
         freqs_cis: Tensor,
         *,
-        collect_routing: dict[int, Any] | None = None,
+        stage: StageName | None = None,
+        iteration: int = 0,
+        routing: dict[RoutingIndex, RoutingTrace] | None = None,
     ) -> Tensor:
         for layer_id in layer_ids:
             layer = self.layers[layer_id]
-            if collect_routing is not None:
-                hidden, trace = layer(
-                    hidden, freqs_cis, return_routing=True
-                )
-                collect_routing[layer_id] = trace
+            if routing is not None:
+                if stage is None:
+                    raise ValueError("stage required when collecting routing")
+                key = (stage, iteration, int(layer_id))
+                if key in routing:
+                    raise RuntimeError(
+                        f"routing key overwritten: stage={stage} "
+                        f"iteration={iteration} layer={layer_id}"
+                    )
+                hidden, trace = layer(hidden, freqs_cis, return_routing=True)
+                routing[key] = trace
             else:
                 hidden = layer(hidden, freqs_cis)
         return hidden
@@ -140,15 +173,31 @@ class HuginnMinimal(nn.Module):
         input_embeds: Tensor,
         freqs_cis: Tensor,
         *,
+        iteration: int,
         start: int | None = None,
         end: int | None = None,
-        collect_routing: dict[int, Any] | None = None,
+        routing: dict[RoutingIndex, RoutingTrace] | None = None,
+        record_boundaries: list[InjectionBoundary] | None = None,
     ) -> Tensor:
         start = self.cfg.loop_start_layer if start is None else start
         end = self.cfg.loop_end_layer if end is None else end
+        before = state
         state = self.input_injection(state, input_embeds)
+        if record_boundaries is not None:
+            record_boundaries.append(
+                InjectionBoundary(
+                    iteration=iteration,
+                    before_injection=before,
+                    after_injection=state,
+                )
+            )
         return self._run_layers(
-            range(start, end), state, freqs_cis, collect_routing=collect_routing
+            range(start, end),
+            state,
+            freqs_cis,
+            stage="recurrent",
+            iteration=iteration,
+            routing=routing,
         )
 
     def forward(
@@ -159,39 +208,45 @@ class HuginnMinimal(nn.Module):
     ) -> Tensor | dict[str, Any]:
         if tokens.ndim != 2:
             raise ValueError("tokens must be B×L")
-        bsz, seq_len = tokens.shape
+        seq_len = tokens.shape[1]
         hidden = self.embed(tokens)
         freqs_cis = self.rope.get_freqs_cis(0, seq_len, hidden.device)
         layer_calls = 0
-        routing: dict[int, Any] = {}
+        routing: dict[RoutingIndex, RoutingTrace] = {}
+        boundaries: list[InjectionBoundary] = []
+        collect = routing if return_intermediates else None
+        bound = boundaries if return_intermediates else None
 
-        # Prelude
         hidden = self._run_layers(
             range(self.cfg.loop_start_layer),
             hidden,
             freqs_cis,
-            collect_routing=routing if return_intermediates else None,
+            stage="prelude",
+            iteration=0,
+            routing=collect,
         )
         layer_calls += self.cfg.loop_start_layer
         input_embeds = hidden
         state = hashed_normal_state(input_embeds, model_dim=self.cfg.model_dim)
 
-        # Recurrences
-        for _ in range(self.cfg.loop_times):
+        for it in range(self.cfg.loop_times):
             state = self._recur(
                 state,
                 input_embeds,
                 freqs_cis,
-                collect_routing=routing if return_intermediates else None,
+                iteration=it,
+                routing=collect,
+                record_boundaries=bound,
             )
             layer_calls += self.cfg.huginn_recurrent_layers
 
-        # Coda
         hidden = self._run_layers(
             range(self.cfg.loop_end_layer, self.cfg.num_layers),
             state,
             freqs_cis,
-            collect_routing=routing if return_intermediates else None,
+            stage="coda",
+            iteration=0,
+            routing=collect,
         )
         layer_calls += self.cfg.huginn_coda_layers
         assert layer_calls == self.logical_layer_count()
@@ -199,13 +254,20 @@ class HuginnMinimal(nn.Module):
         logits = self.output(self.final_norm(hidden)).float()
         if not return_intermediates:
             return logits
+        expected_routing = layer_calls  # one MoE trace per logical layer app
+        if len(routing) != expected_routing:
+            raise RuntimeError(
+                f"expected {expected_routing} routing traces, got {len(routing)}"
+            )
         return {
             "logits": logits,
             "hidden": hidden,
             "input_embeds": input_embeds,
             "routing": routing,
+            "injection_boundaries": boundaries,
             "layer_calls": layer_calls,
             "freqs_cis": freqs_cis,
+            "state_after_recurrences": state,
         }
 
     def build_prefix_cache(
@@ -215,12 +277,14 @@ class HuginnMinimal(nn.Module):
         kind: str,
         completed_recurrences: int | None = None,
     ) -> PrefixCache:
-        """Run through prelude + ``completed_recurrences`` full loops; cache state."""
+        """Run prelude + ``completed_recurrences`` loops; cache pre-injection state.
+
+        Does **not** run a redundant full forward.
+        """
         if kind not in {"h1_three_layer", "h2_full_tail"}:
             raise ValueError(f"unknown cache kind: {kind}")
-        out = self.forward(tokens, return_intermediates=True)
-        assert isinstance(out, dict)
-        # Recompute cache point more carefully for partial recurrences.
+        if tokens.ndim != 2:
+            raise ValueError("tokens must be B×L")
         hidden = self.embed(tokens)
         seq_len = tokens.shape[1]
         freqs_cis = self.rope.get_freqs_cis(0, seq_len, hidden.device)
@@ -236,8 +300,8 @@ class HuginnMinimal(nn.Module):
         )
         if n < 0 or n > self.cfg.loop_times:
             raise ValueError("completed_recurrences out of range")
-        for _ in range(n):
-            state = self._recur(state, input_embeds, freqs_cis)
+        for it in range(n):
+            state = self._recur(state, input_embeds, freqs_cis, iteration=it)
         return PrefixCache(
             hidden=state,
             input_embeds=input_embeds,
@@ -252,51 +316,159 @@ class HuginnMinimal(nn.Module):
         cache: PrefixCache,
         *,
         h1_measurement_layers: int = 3,
-    ) -> Tensor:
-        """Continue from prefix cache; preserves original sequence length."""
+        return_routing: bool = False,
+        compute_logits: bool = True,
+    ) -> Tensor | dict[str, Any]:
+        """Continue from prefix cache; preserves original sequence length.
+
+        For H1 scientific use, set ``compute_logits=False`` and
+        ``return_routing=True`` to obtain window state + routing without the
+        output head.
+        """
         if cache.seq_len != cache.hidden.shape[1]:
             raise ValueError("sequence length must match cached hidden")
         state = cache.hidden
         input_embeds = cache.input_embeds
         freqs_cis = cache.freqs_cis
+        routing: dict[RoutingIndex, RoutingTrace] = {}
+        boundaries: list[InjectionBoundary] = []
+
         if cache.kind == "h1_three_layer":
             start = self.cfg.loop_start_layer
             end = start + h1_measurement_layers
             if end > self.cfg.loop_end_layer:
                 raise ValueError("h1_measurement_layers exceeds recurrent span")
+            iteration = cache.completed_recurrences
+            before = state
             state = self.input_injection(state, input_embeds)
-            state = self._run_layers(range(start, end), state, freqs_cis)
-            # H1 window readout (state→logits helper for EQ tests; science uses state).
-            return self.output(self.final_norm(state)).float()
-        # H2 full tail: finish remaining recurrences + coda.
-        for _ in range(cache.completed_recurrences, self.cfg.loop_times):
-            state = self._recur(state, input_embeds, freqs_cis)
+            boundaries.append(
+                InjectionBoundary(
+                    iteration=iteration,
+                    before_injection=before,
+                    after_injection=state,
+                )
+            )
+            collect = routing if return_routing else None
+            state = self._run_layers(
+                range(start, end),
+                state,
+                freqs_cis,
+                stage="recurrent",
+                iteration=iteration,
+                routing=collect,
+            )
+            if not compute_logits and not return_routing:
+                return state
+            result: dict[str, Any] = {
+                "hidden": state,
+                "injection_boundaries": boundaries,
+                "seq_len": cache.seq_len,
+            }
+            if return_routing:
+                result["routing"] = routing
+            if compute_logits:
+                result["logits"] = self.output(self.final_norm(state)).float()
+                if not return_routing and compute_logits:
+                    return result["logits"]
+            return result
+
+        # H2 full tail
+        for it in range(cache.completed_recurrences, self.cfg.loop_times):
+            state = self._recur(
+                state,
+                input_embeds,
+                freqs_cis,
+                iteration=it,
+                routing=routing if return_routing else None,
+                record_boundaries=boundaries if return_routing else None,
+            )
         hidden = self._run_layers(
             range(self.cfg.loop_end_layer, self.cfg.num_layers),
             state,
             freqs_cis,
+            stage="coda",
+            iteration=0,
+            routing=routing if return_routing else None,
         )
-        return self.output(self.final_norm(hidden)).float()
+        logits = self.output(self.final_norm(hidden)).float()
+        if not return_routing and compute_logits:
+            return logits
+        out: dict[str, Any] = {
+            "logits": logits,
+            "hidden": hidden,
+            "seq_len": cache.seq_len,
+        }
+        if return_routing:
+            out["routing"] = routing
+            out["injection_boundaries"] = boundaries
+        return out
 
     def h1_three_layer_reference(
         self,
         tokens: Tensor,
         *,
         h1_measurement_layers: int = 3,
-    ) -> Tensor:
-        """Independent uncached H1 window (prelude + init + injection + N layers)."""
+        completed_recurrences: int = 0,
+        return_routing: bool = False,
+        compute_logits: bool = True,
+    ) -> Tensor | dict[str, Any]:
+        """Independent uncached H1 window after ``completed_recurrences`` loops."""
         if tokens.ndim != 2:
             raise ValueError("tokens must be B×L")
         start = self.cfg.loop_start_layer
         end = start + h1_measurement_layers
         if end > self.cfg.loop_end_layer:
             raise ValueError("h1_measurement_layers exceeds recurrent span")
+        if (
+            completed_recurrences < 0
+            or completed_recurrences > self.cfg.loop_times
+        ):
+            raise ValueError("completed_recurrences out of range")
         hidden = self.embed(tokens)
         seq_len = tokens.shape[1]
         freqs_cis = self.rope.get_freqs_cis(0, seq_len, hidden.device)
         hidden = self._run_layers(range(start), hidden, freqs_cis)
         input_embeds = hidden
         state = hashed_normal_state(input_embeds, model_dim=self.cfg.model_dim)
+        routing: dict[RoutingIndex, RoutingTrace] = {}
+        boundaries: list[InjectionBoundary] = []
+        for it in range(completed_recurrences):
+            state = self._recur(
+                state,
+                input_embeds,
+                freqs_cis,
+                iteration=it,
+                routing=routing if return_routing else None,
+                record_boundaries=boundaries if return_routing else None,
+            )
+        before = state
         state = self.input_injection(state, input_embeds)
-        state = self._run_layers(range(start, end), state, freqs_cis)
-        return self.output(self.final_norm(state)).float()
+        boundaries.append(
+            InjectionBoundary(
+                iteration=completed_recurrences,
+                before_injection=before,
+                after_injection=state,
+            )
+        )
+        state = self._run_layers(
+            range(start, end),
+            state,
+            freqs_cis,
+            stage="recurrent",
+            iteration=completed_recurrences,
+            routing=routing if return_routing else None,
+        )
+        if not compute_logits and not return_routing:
+            return state
+        result: dict[str, Any] = {
+            "hidden": state,
+            "injection_boundaries": boundaries,
+            "seq_len": seq_len,
+        }
+        if return_routing:
+            result["routing"] = routing
+        if compute_logits:
+            result["logits"] = self.output(self.final_norm(state)).float()
+            if not return_routing:
+                return result["logits"]
+        return result

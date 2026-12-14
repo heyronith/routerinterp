@@ -65,7 +65,8 @@ May proceed after IPR-01 clearance. T005-A is the authorized local preparation; 
 | T005-B-R4 | Recovery investigation + bounded compile prep + remote R4 | R4 remote **failed** (client disconnect); evidence `177dd0b…` |
 | T005-P | Minimal PyTorch runtime specification (discontinue FA3 compile path) | Spec at `3e3b868…` |
 | T005-P-R1 | Budget-constrained redesign (112 schedule, cache/batch gates, L40S, power, $100 lifetime) | Spec at baseline for T005-M |
-| T005-M | Minimal Huginn runtime + audit corrections ($0 local) | **Implementation — audit** (`tasks/T005-M.md`) |
+| T005-M | Minimal Huginn runtime + audit corrections ($0 local) | Audited; remediations in T005-M-R1 |
+| T005-M-R1 | Runtime audit remediation (Ruff, CI deps, routing/cache/loader) | **Remediation — audit** (`tasks/T005-M-R1.md`) |
 | T005 | Huginn-500B integration (complete only after runtime + fidelity gate) | **Incomplete — not independently approved** |
 | T006 | Architecture mapping (empirical 8/12/8 map; cross-iteration routers; site verification) | Not started — blocked until T005 fidelity path |
 | T007 | Instrumentation (hooks; injection records; clamp/replay; `tokens_per_expert`) | Not started |

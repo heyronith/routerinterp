@@ -38,9 +38,37 @@ def test_measured_batch_throughput_scenario() -> None:
     )
     assert b1.assumptions["linear_batch_speedup_assumed"] is False
     assert batched.assumptions["batching_model"] == "measured_or_scenario_call_seconds"
-    assert batched.n_full_forward_calls == 2.0  # 8 / 4
-    # Batched GPU compute (excluding startup) uses 2 * 0.8, not 8 * 0.5 / 4.
+    assert batched.n_full_forward_calls == 2.0  # ceil(8/4)
     assert batched.assumptions["sec_per_batched_forward"] == 0.8
+
+
+def test_fractional_batch_calls_use_ceil() -> None:
+    # 5 examples / batch 4 → 2 calls, not 1.25
+    breakdown = estimate_package_cost(
+        CostInputs(
+            n_full_forwards=5,
+            n_cached_continuations=5,
+            continuation_kind=ContinuationKind.H1_THREE_LAYER,
+            batch_size=4,
+            sec_per_batched_forward=1.0,
+            startup_seconds=0.0,
+        )
+    )
+    assert breakdown.n_full_forward_calls == 2.0
+    assert breakdown.n_continuation_calls == 2.0
+
+
+def test_invalid_cost_inputs_rejected() -> None:
+    with pytest.raises(ValueError, match="batch_size"):
+        estimate_package_cost(CostInputs(batch_size=0))
+    with pytest.raises(ValueError, match="non-negative"):
+        estimate_package_cost(CostInputs(n_full_forwards=-1))
+    with pytest.raises(ValueError, match="sec_per_full_forward_b1"):
+        estimate_package_cost(CostInputs(sec_per_full_forward_b1=0.0))
+    with pytest.raises(ValueError, match="sec_per_batched_forward"):
+        estimate_package_cost(
+            CostInputs(batch_size=2, sec_per_batched_forward=-0.1)
+        )
 
 
 def test_h1_vs_h2_continuation_kinds_distinct() -> None:

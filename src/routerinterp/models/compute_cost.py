@@ -8,9 +8,10 @@ in batch size. H1 vs H2 continuation kinds are distinct.
 
 from __future__ import annotations
 
+import math
 import tomllib
 from dataclasses import asdict, dataclass
-from enum import Enum
+from enum import StrEnum
 from pathlib import Path
 from typing import Any
 
@@ -18,7 +19,7 @@ from routerinterp.execution.budget_types import repo_root
 from routerinterp.models.schedule import HUGINN_500B_LOGICAL_LAYER_APPLICATIONS
 
 
-class ContinuationKind(str, Enum):
+class ContinuationKind(StrEnum):
     """Cached continuation scope (T005-M audit).
 
     H1: resume after shared prefix and run only the early next-iteration
@@ -102,13 +103,36 @@ def default_continuation_cost_factor(kind: ContinuationKind) -> float:
     return 0.0
 
 
+def _validate_cost_inputs(inputs: CostInputs) -> None:
+    if inputs.batch_size < 1:
+        raise ValueError("batch_size must be >= 1")
+    if inputs.n_full_forwards < 0 or inputs.n_cached_continuations < 0:
+        raise ValueError("forward/continuation counts must be non-negative")
+    if inputs.sec_per_full_forward_b1 <= 0:
+        raise ValueError("sec_per_full_forward_b1 must be positive")
+    if (
+        inputs.sec_per_batched_forward is not None
+        and inputs.sec_per_batched_forward <= 0
+    ):
+        raise ValueError("sec_per_batched_forward must be positive when set")
+    if inputs.startup_seconds < 0:
+        raise ValueError("startup_seconds must be non-negative")
+    if inputs.debug_multiplier <= 0:
+        raise ValueError("debug_multiplier must be positive")
+    if inputs.tokens_per_sequence <= 0:
+        raise ValueError("tokens_per_sequence must be positive")
+
+
+def _ceil_calls(n_examples: float, batch_size: float) -> float:
+    """Integer number of forward *calls* (ceil); never a fractional call count."""
+    if n_examples == 0:
+        return 0.0
+    return float(math.ceil(n_examples / batch_size))
+
+
 def _forward_call_seconds(inputs: CostInputs) -> float:
     """Seconds for one forward *call* (may cover batch_size examples)."""
-    if inputs.batch_size <= 0:
-        raise ValueError("batch_size must be positive")
     if inputs.sec_per_batched_forward is not None:
-        if inputs.batch_size < 1:
-            raise ValueError("batched timing requires batch_size >= 1")
         return float(inputs.sec_per_batched_forward)
     if inputs.batch_size != 1.0:
         raise ValueError(
@@ -123,6 +147,7 @@ def estimate_package_cost(
     *,
     pricing: dict[str, Any] | None = None,
 ) -> CostBreakdown:
+    _validate_cost_inputs(inputs)
     pricing = pricing or load_pricing()
     gpu_rates = pricing["gpu_usd_per_sec"]
     if inputs.gpu not in gpu_rates:
@@ -130,14 +155,14 @@ def estimate_package_cost(
     gpu_rate = float(gpu_rates[inputs.gpu])
 
     call_sec = _forward_call_seconds(inputs)
-    # Number of forward *calls*: ceil of examples / batch_size.
-    full_calls = inputs.n_full_forwards / inputs.batch_size
+    # Number of forward *calls*: ceil of examples / batch_size (not fractional).
+    full_calls = _ceil_calls(inputs.n_full_forwards, inputs.batch_size)
     cont_factor = (
         inputs.continuation_cost_factor
         if inputs.continuation_cost_factor is not None
         else default_continuation_cost_factor(inputs.continuation_kind)
     )
-    cont_calls = inputs.n_cached_continuations / inputs.batch_size
+    cont_calls = _ceil_calls(inputs.n_cached_continuations, inputs.batch_size)
     gpu_seconds = (
         full_calls * call_sec
         + cont_calls * call_sec * cont_factor

@@ -302,6 +302,19 @@ Published benchmark scores alone are **insufficient** fidelity evidence.
 - Using a different tokenizer or chat template.
 - Silently changing state init for batching.
 
+### 5.4 Numerical fidelity limitations (T005-M-R1; explicit)
+
+| Limitation | Status |
+| --- | --- |
+| Synthetic / formula / fixture tests | Do **not** establish pretrained-model fidelity |
+| Stock xLLM `GroupRMSNorm` / `mgmm` | Require `xllm_extension` CUDA; inaccessible on CPU-only CI hosts |
+| FlashAttention 3 vs eager softmax | Not proven equivalent without a dedicated EQ study |
+| BF16 on CPU | Best-effort; several ops promote to FP32 internally |
+| xLLM module differential | Attempted when importable; otherwise recorded **Inaccessible** with substitutions documented |
+| Independent references | `runtime/references.py` — must not call runtime kernel modules |
+
+Routing traces are indexed by `(stage, iteration, physical_layer_id)` so recurrent applications are never overwritten.
+
 ---
 
 ## 6. MoE-Ouro-500B (provisional replication candidate)

@@ -16,11 +16,11 @@ def repeat_kv(x: Tensor, n_rep: int) -> Tensor:
     if n_rep == 1:
         return x
     # B L H D -> B L (H*n) D
-    b, l, h, d = x.shape
+    batch, seq_len, n_kv, head_dim = x.shape
     return (
         x[:, :, :, None, :]
-        .expand(b, l, h, n_rep, d)
-        .reshape(b, l, h * n_rep, d)
+        .expand(batch, seq_len, n_kv, n_rep, head_dim)
+        .reshape(batch, seq_len, n_kv * n_rep, head_dim)
     )
 
 
@@ -69,7 +69,12 @@ class CausalAttention(nn.Module):
         xv_t = xv.transpose(1, 2)
         scores = torch.matmul(xq_t, xk_t.transpose(-2, -1)) * self.scale
         mask = torch.triu(
-            torch.full((slen, slen), float("-inf"), device=x.device, dtype=scores.dtype),
+            torch.full(
+                (slen, slen),
+                float("-inf"),
+                device=x.device,
+                dtype=scores.dtype,
+            ),
             diagonal=1,
         )
         scores = scores + mask
