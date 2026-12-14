@@ -92,7 +92,7 @@ def build_s2b_r1_report() -> dict[str, Any]:
             s1.get("ok")
             and s2b.get("ok")
             and readiness.get("ok")
-            and auth_row.get("status") == "proposed"
+            and auth_row.get("status") in {"proposed", "active"}
         ),
     }
 

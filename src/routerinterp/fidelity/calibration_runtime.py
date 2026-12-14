@@ -28,7 +28,7 @@ from routerinterp.models.calib_estimate import (
 )
 
 EVIDENCE_DIR = Path("execution_records/t005s2b_r2")
-AUTH_STATUS = "proposed"
+AUTH_STATUS = "active"
 ATTACHED_SOURCE_MODULES = ("routerinterp",)
 LOADER_RETURNS = "(HuginnMinimal, meta)"
 LOADER_UNPACK = "model, meta = load_huginn_from_artifact(...)"

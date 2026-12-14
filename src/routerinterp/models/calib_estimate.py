@@ -60,13 +60,13 @@ def calibration_cost_plan() -> dict[str, Any]:
         "existing_image_id": PINNED_EXISTING_IMAGE_ID,
         "reuse_checkpoint_volume": True,
         "no_checkpoint_redownload": True,
-        "authorized": False,
-        "status": "proposed",
+        "authorized": True,
+        "status": "active",
     }
 
 
 def proposed_authorization_row() -> dict[str, Any]:
-    """One proposed authorization row for configs/authorizations.toml."""
+    """Authorization row mirroring configs/authorizations.toml (activated for S2-C)."""
     spec = l40s_calibration_spec()
     return {
         "task_id": CALIBRATION_TASK_ID,
@@ -87,5 +87,5 @@ def proposed_authorization_row() -> dict[str, Any]:
         "network_egress_gib": spec.network_egress_gib,
         "expires_at": "2026-12-31T23:59:59+00:00",
         "workspace_id": WORKSPACE_ID,
-        "status": "proposed",
+        "status": "active",
     }

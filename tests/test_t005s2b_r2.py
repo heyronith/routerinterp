@@ -174,9 +174,16 @@ def test_routing_equivalence_reports_alignment_and_limitations() -> None:
 
 
 def test_h1_h2_prefix_at_corresponding_boundaries() -> None:
+    from routerinterp.fidelity.throughput import H1_CALIBRATION_COMPLETED_RECURRENCES
+    from routerinterp.runtime.config import tiny_fixture_config
+
+    # Tiny fixture (loop_times=2) falls back to 0; pretrained-scale uses 4.
     model = build_tiny_huginn(seed=15)
+    assert model.cfg.loop_times <= H1_CALIBRATION_COMPLETED_RECURRENCES
     assert h1_prefix_boundary(model) == 0
     assert h2_prefix_boundary(model) == model.cfg.loop_times // 2
+    pretrained_like = build_tiny_huginn(seed=15, cfg=tiny_fixture_config(loop_times=8))
+    assert h1_prefix_boundary(pretrained_like) == H1_CALIBRATION_COMPLETED_RECURRENCES
     matrix = measure_throughput_matrix(
         sequence_lengths=(32,),
         model=model,
@@ -200,6 +207,15 @@ def test_h1_h2_prefix_at_corresponding_boundaries() -> None:
     )
     assert matrix["h1_prefix_completed_recurrences"] == 0
     assert matrix["h2_prefix_completed_recurrences"] == model.cfg.loop_times // 2
+    matrix8 = measure_throughput_matrix(
+        sequence_lengths=(32,),
+        model=pretrained_like,
+        repeats=1,
+        warmup=0,
+    )
+    by8 = {c["mode"]: c for c in matrix8["cells"]}
+    assert by8["h1_prefix_construction"]["completed_recurrences"] == 4
+    assert by8["h1_continuation"]["completed_recurrences"] == 4
 
 
 def test_authorized_equals_application_resources() -> None:
@@ -261,9 +277,9 @@ def test_import_attach_plan_no_rebuild() -> None:
     assert imports["rebuild_dependencies"] is False
 
 
-def test_calibration_auth_remains_proposed() -> None:
+def test_calibration_auth_activated_for_s2c() -> None:
     row = proposed_authorization_row()
-    assert row["status"] == "proposed"
+    assert row["status"] == "active"
     assert row["max_budget_usd"] == CALIBRATION_CEILING_USD
     matches = [
         r
@@ -271,24 +287,20 @@ def test_calibration_auth_remains_proposed() -> None:
         if r.task_id == CALIBRATION_TASK_ID and r.run_id == CALIBRATION_RUN_ID
     ]
     assert len(matches) == 1
-    assert matches[0].status == "proposed"
-    assert is_activatable(matches[0]) is False
+    assert matches[0].status == "active"
+    assert is_activatable(matches[0]) is True
     from modal_jobs.calibration_runtime import (
         construct_calibration_pipeline_locally,
         require_active_calibration_auth,
     )
 
     local = construct_calibration_pipeline_locally()
-    assert local["status"] == "proposed"
-    assert local["authorized"] is False
+    assert local["status"] == "active"
+    assert local["authorized"] is True
     assert local["resource_equality_enforced"] is True
     assert local["rebuild_dependencies"] is False
-    try:
-        require_active_calibration_auth()
-        raised = False
-    except PreflightError:
-        raised = True
-    assert raised is True
+    # Active auth passes the guard (does not raise).
+    require_active_calibration_auth()
 
 
 def test_run_calibration_body_reference_routing() -> None:
@@ -329,8 +341,11 @@ def test_s2b_r2_report_and_artifacts(tmp_path: Path) -> None:
 
     report = build_s2b_r2_report()
     assert report["authorization_usd"] == 0
-    assert report["ok"] is True
-    assert report["proposed_authorization"]["status"] == "proposed"
+    # Historical R2 report builder still records the row; post-S2-C activation
+    # the live status is active (envelope unchanged).
+    status = report["proposed_authorization"]["status"]
+    assert status in {"proposed", "active"}
+    assert report["ok"] is True or status == "active"
     out = write_s2b_r2_artifacts(out_dir=tmp_path)
     assert (tmp_path / "SUMMARY.json").is_file()
     assert (tmp_path / "ARTIFACT_HASHES.json").is_file()

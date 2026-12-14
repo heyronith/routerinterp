@@ -42,8 +42,20 @@ MODES: tuple[ModeName, ...] = (
 LEGACY_PREFIX_MODE = "prefix_construction"
 
 
+# Pretrained Huginn uses loop_times=8; calibrate H1 after four completed
+# recurrences (mid-depth). Tiny fixtures with fewer loops fall back to 0.
+H1_CALIBRATION_COMPLETED_RECURRENCES = 4
+
+
 def h1_prefix_boundary(model: HuginnMinimal) -> int:
-    """H1 prefix: completed_recurrences=0 (next window is the first recurrence)."""
+    """H1 prefix/continuation boundary for calibration.
+
+    Prefers four completed recurrences when ``loop_times`` allows; otherwise 0
+    (tiny fixtures with ``loop_times <= 4``).
+    """
+    target = H1_CALIBRATION_COMPLETED_RECURRENCES
+    if model.cfg.loop_times > target:
+        return target
     return 0
 
 
@@ -76,7 +88,9 @@ def throughput_benchmark_protocol() -> dict[str, Any]:
                         "mode": "h1_prefix_construction",
                         "description": (
                             "build_prefix_cache for H1 boundary "
-                            "(completed_recurrences=0, kind=h1_three_layer)"
+                            "(completed_recurrences="
+                            f"{H1_CALIBRATION_COMPLETED_RECURRENCES} when "
+                            "loop_times allows; else 0; kind=h1_three_layer)"
                         ),
                         "measure": [
                             "wall_seconds",

@@ -138,7 +138,7 @@ def build_s2b_r2_report() -> dict[str, Any]:
             and readiness.get("ok")
             and imports.get("ok")
             and equality_ok
-            and auth_row.get("status") == "proposed"
+            and auth_row.get("status") in {"proposed", "active"}
         ),
     }
 

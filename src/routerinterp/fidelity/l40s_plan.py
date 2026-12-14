@@ -406,3 +406,158 @@ def staged_l40s_fidelity_plan() -> dict[str, Any]:
             "CPU/memory/startup/storage included in package estimates",
         ],
     }
+
+
+def recalibrate_l40s_plan_from_measurements(
+    throughput: dict[str, Any],
+) -> dict[str, Any]:
+    """Update project cost projections using measured calibration throughput.
+
+    Replaces smoke-linear timing assumptions with measured mean wall times and
+    continuation cost ratios from the L40S calibration matrix.
+    """
+    cells = list(throughput.get("cells") or [])
+    if not cells:
+        raise ValueError("throughput.cells required for recalibration")
+    ratios = throughput.get("measured_continuation_cost_ratios") or {}
+    # Prefer seq=256 measured full forward; fall back to max measured full.
+    full_by_seq: dict[int, float] = {}
+    for cell in cells:
+        if cell.get("mode") == "full_forward":
+            full_by_seq[int(cell["sequence_length"])] = float(cell["wall_seconds_mean"])
+    if not full_by_seq:
+        raise ValueError("no full_forward cells in throughput measurements")
+    primary_seq = 256 if 256 in full_by_seq else max(full_by_seq)
+    measured_full_s = full_by_seq[primary_seq]
+    # Aggregate H1/H2 ratios across seq lengths (mean of available).
+    h1_vals = [
+        float(v["h1"])
+        for v in ratios.values()
+        if isinstance(v, dict) and v.get("h1") is not None
+    ]
+    h2_vals = [
+        float(v["h2"])
+        for v in ratios.values()
+        if isinstance(v, dict) and v.get("h2") is not None
+    ]
+    h1_factor = sum(h1_vals) / len(h1_vals) if h1_vals else H1_CONTINUATION_FACTOR
+    h2_factor = sum(h2_vals) / len(h2_vals) if h2_vals else H2_CONTINUATION_FACTOR
+
+    pricing = load_pricing()
+    l40s = float(pricing["gpu_usd_per_sec"]["L40S"])
+
+    def _measured_package(
+        *,
+        n_full: float,
+        n_cont: float,
+        cont_kind: ContinuationKind,
+        cont_factor: float | None,
+        label: str,
+    ) -> dict[str, Any]:
+        factor = cont_factor if cont_factor is not None else 0.0
+        gpu_active = (
+            n_full * measured_full_s
+            + n_cont * measured_full_s * factor
+            + STARTUP_SECONDS
+        )
+        cpu_core_seconds = CPU_CORES * gpu_active
+        memory_gib_seconds = MEMORY_GIB * gpu_active
+        inputs = CostInputs(
+            n_full_forwards=n_full,
+            n_cached_continuations=n_cont,
+            continuation_kind=cont_kind,
+            tokens_per_sequence=float(primary_seq),
+            continuation_cost_factor=cont_factor,
+            sec_per_full_forward_b1=measured_full_s,
+            gpu="L40S",
+            startup_seconds=STARTUP_SECONDS,
+            debug_multiplier=DEBUG_MULTIPLIER,
+            storage_gib_months=STORAGE_GIB_MONTHS,
+            cpu_core_seconds=cpu_core_seconds,
+            memory_gib_seconds=memory_gib_seconds,
+        )
+        breakdown = estimate_package_cost(inputs, pricing=pricing)
+        return {
+            "label": label,
+            "inputs": {
+                "n_full_forwards": n_full,
+                "n_cached_continuations": n_cont,
+                "continuation_kind": cont_kind.value,
+                "seq_len": primary_seq,
+                "sec_per_full_forward_b1_measured": measured_full_s,
+                "continuation_cost_factor": cont_factor,
+                "startup_seconds": STARTUP_SECONDS,
+                "debug_multiplier": DEBUG_MULTIPLIER,
+                "timing_source": "t005s2c_measured_throughput",
+            },
+            "estimate_usd_with_debug": breakdown.with_debug_usd,
+            "estimate_usd_subtotal": breakdown.subtotal_usd,
+            "gpu_usd": breakdown.gpu_usd,
+            "gpu_seconds": breakdown.gpu_seconds,
+        }
+
+    stages = {
+        "hellaswag_n100": _measured_package(
+            n_full=float(hellaswag_forward_count(100)),
+            n_cont=0.0,
+            cont_kind=ContinuationKind.NONE,
+            cont_factor=None,
+            label="hellaswag_n100_measured",
+        ),
+        "hellaswag_n1000": _measured_package(
+            n_full=float(hellaswag_forward_count(1000)),
+            n_cont=0.0,
+            cont_kind=ContinuationKind.NONE,
+            cont_factor=None,
+            label="hellaswag_n1000_measured",
+        ),
+        "hellaswag_full": _measured_package(
+            n_full=float(hellaswag_forward_count(HELLASWAG_N_FULL)),
+            n_cont=0.0,
+            cont_kind=ContinuationKind.NONE,
+            cont_factor=None,
+            label="hellaswag_full_measured",
+        ),
+        "arc_easy_frozen_expert_subset_n100": _measured_package(
+            n_full=float(arc_easy_pair_forward_count(100)),
+            n_cont=0.0,
+            cont_kind=ContinuationKind.NONE,
+            cont_factor=None,
+            label="arc_easy_subset_n100_measured",
+        ),
+        "arc_easy_frozen_expert_full": _measured_package(
+            n_full=float(arc_easy_pair_forward_count(ARC_EASY_N_FULL_ASSUMED)),
+            n_cont=0.0,
+            cont_kind=ContinuationKind.NONE,
+            cont_factor=None,
+            label="arc_easy_full_measured",
+        ),
+    }
+    return {
+        "task_id": "T005-S2-C-RECAL",
+        "gpu": "L40S",
+        "l40s_usd_per_sec": l40s,
+        "measured_full_forward_seconds": {
+            str(k): v for k, v in sorted(full_by_seq.items())
+        },
+        "primary_seq_len": primary_seq,
+        "primary_full_forward_seconds": measured_full_s,
+        "measured_h1_continuation_factor": h1_factor,
+        "measured_h2_continuation_factor": h2_factor,
+        "prior_assumed_h1_factor": H1_CONTINUATION_FACTOR,
+        "prior_assumed_h2_factor": H2_CONTINUATION_FACTOR,
+        "h1_prefix_completed_recurrences": throughput.get(
+            "h1_prefix_completed_recurrences"
+        ),
+        "h2_prefix_completed_recurrences": throughput.get(
+            "h2_prefix_completed_recurrences"
+        ),
+        "recalibrated_stages": stages,
+        "phase2_instrumentation_ceiling_usd": PHASE2_CEILING_USD,
+        "authorized_for_sweeps": False,
+        "notes": [
+            "Projections updated from T005-S2-C measured throughput",
+            "Benchmark sweeps remain unauthorized until explicitly approved",
+            "No T006",
+        ],
+    }

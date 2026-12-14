@@ -327,8 +327,8 @@ def construct_calibration_pipeline_locally() -> dict[str, Any]:
         "loader_contract": loader_contract(),
         "cost_plan": plan,
         "within_ceiling": plan["within_ceiling"],
-        "authorized": False,
-        "status": "proposed",
+        "authorized": True,
+        "status": "active",
         "remote_execution": False,
         "custom_cuda": False,
         "benchmark_sweeps": False,
@@ -403,7 +403,7 @@ def execute_l40s_calibration(
     try:
         watchdog.mark_stage("watchdog_armed_pre_remote")
         write_runtime_record(
-            "t005s2b_r2_throughput_calibration_inflight.json",
+            "t005s2c_throughput_calibration_inflight.json",
             {
                 "status": "inflight",
                 "operation": "throughput_calibration",
@@ -428,7 +428,7 @@ def execute_l40s_calibration(
             if captured_id:
                 app_holder["app_id"] = str(captured_id)
                 write_runtime_record(
-                    "t005s2b_r2_throughput_calibration_inflight.json",
+                    "t005s2c_throughput_calibration_inflight.json",
                     {
                         "status": "inflight",
                         "operation": "throughput_calibration",
@@ -441,6 +441,20 @@ def execute_l40s_calibration(
             watchdog.mark_stage("app_started", detail=str(app_holder.get("app_id")))
             watchdog.raise_if_failed()
             remote_result = runtime["l40s_calibration_job"].remote()
+            # Failed remote checks must propagate as execution failures.
+            if (
+                not isinstance(remote_result, dict)
+                or remote_result.get("status") != "ok"
+            ):
+                raise RuntimeError(f"remote calibration job failed: {remote_result!r}")
+            if remote_result.get("routing_equivalence", {}).get("ok") is not True:
+                raise RuntimeError(
+                    "remote routing equivalence check failed: "
+                    f"{remote_result.get('routing_equivalence')!r}"
+                )
+            thr = remote_result.get("throughput") or {}
+            if not thr.get("executed") or not thr.get("cells"):
+                raise RuntimeError(f"remote throughput matrix incomplete: {thr!r}")
             watchdog.mark_stage("remote_complete")
             payload = {
                 "status": "ok",
@@ -459,12 +473,12 @@ def execute_l40s_calibration(
                 "result": remote_result,
             }
             promote_execution_record(
-                "t005s2b_r2_throughput_calibration_result.json", payload
+                "t005s2c_throughput_calibration_result.json", payload
             )
             return payload
     except BaseException as exc:
         _persist_failure_and_cancel(
-            "t005s2b_r2_throughput_calibration_failure.json",
+            "t005s2c_throughput_calibration_failure.json",
             _failure_payload(
                 operation="throughput_calibration",
                 authorization=authorization,

@@ -132,7 +132,8 @@ def test_calibration_record_contains_raw_samples() -> None:
 
 def test_proposed_authorization_max_two_dollars() -> None:
     row = proposed_authorization_row()
-    assert row["status"] == "proposed"
+    # S2-C activates the same ≤$2 envelope (status active; ceiling unchanged).
+    assert row["status"] == "active"
     assert row["max_budget_usd"] == CALIBRATION_CEILING_USD == 2.0
     assert row["run_id"] == CALIBRATION_RUN_ID
     assert row["task_id"] == CALIBRATION_TASK_ID
@@ -140,15 +141,14 @@ def test_proposed_authorization_max_two_dollars() -> None:
     plan = calibration_cost_plan()
     assert plan["within_ceiling"] is True
     assert plan["breakdown_usd"]["total"] <= 2.0 + 1e-9
-    # Loaded approvals must include the proposed row and keep it non-activatable.
     matches = [
         r
         for r in load_approvals()
         if r.task_id == CALIBRATION_TASK_ID and r.run_id == CALIBRATION_RUN_ID
     ]
     assert len(matches) == 1
-    assert matches[0].status == "proposed"
-    assert is_activatable(matches[0]) is False
+    assert matches[0].status == "active"
+    assert is_activatable(matches[0]) is True
 
 
 def test_monitor_deadline_calls_modal_cancel(tmp_path: Path) -> None:
@@ -218,25 +218,18 @@ def test_monitor_deadline_calls_modal_cancel(tmp_path: Path) -> None:
     assert demo["terminal_verified"] is True
 
 
-def test_calibration_entrypoint_blocked_while_proposed() -> None:
+def test_calibration_entrypoint_active_after_s2c_activation() -> None:
     from modal_jobs.calibration_runtime import (
         construct_calibration_pipeline_locally,
         require_active_calibration_auth,
     )
 
-    from routerinterp.execution.budget import PreflightError
-
     local = construct_calibration_pipeline_locally()
-    assert local["authorized"] is False
-    assert local["status"] == "proposed"
+    assert local["authorized"] is True
+    assert local["status"] == "active"
     assert local["within_ceiling"] is True
     assert local["existing_image_id"].startswith("im-")
-    try:
-        require_active_calibration_auth()
-        raised = False
-    except PreflightError:
-        raised = True
-    assert raised is True
+    require_active_calibration_auth()
 
 
 def test_s2b_r1_report_and_artifacts(tmp_path: Path) -> None:

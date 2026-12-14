@@ -4,6 +4,12 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T005-S2-C — Pretrained throughput calibration (2026-12-14)
+
+- Activate ≤$2 L40S calibration envelope; H1 after four completed recurrences; remote failures propagate.
+- Execute pretrained timing matrix (32/128/256); routing equivalence; termination + billing; recalibrated projections.
+- Evidence: `execution_records/t005s2c/`. Report: `tasks/T005-S2-C.md`. No retries / sweeps / redownloads / T006.
+
 ### T005-S2-B-R2 — Calibration integration corrections (2026-12-14)
 
 - Unpack `(model, meta)` from checkpoint loader; attach source to existing Modal image without rebuilding deps.
