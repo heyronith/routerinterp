@@ -121,5 +121,32 @@ def billing_reconciliation() -> dict[str, Any]:
             "recovery_fits_under_18": available_18 + 1e-12
             >= AGREED_RECOVERY_AUTHORIZATION_USD,
         },
+        # Independent dual-workspace roll-up (append-only; do not rewrite history).
+        "workspaces": {
+            "historical": {
+                "workspace_id": "historical",
+                "account_role": "historical",
+                "campaign": "T005-B",
+                "ledger_consumed_usd": LEDGER_CONSUMED_USD,
+                "campaign_ceiling_usd": PREPARED_CAMPAIGN_CAP_USD,
+                "execution_records_root": "execution_records/t005b",
+                "note": (
+                    "T005-B FA3 path discontinued; ledger and records preserved"
+                ),
+            },
+            "ronithworks": {
+                "workspace_id": "ronithworks",
+                "account_role": "primary",
+                "campaign": "T005-S0",
+                "ledger_consumed_usd": 0.0,
+                "campaign_ceiling_usd": 5.0,
+                "execution_records_root": "execution_records/migration",
+                "authorizations_status": "proposed",
+                "note": (
+                    "Primary workspace for PyTorch/L40S path; S0 auths not "
+                    "activated in prepare/guard-wiring tasks"
+                ),
+            },
+        },
         "no_remote_contact": True,
     }
