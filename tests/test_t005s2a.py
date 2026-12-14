@@ -76,7 +76,9 @@ def test_throughput_matrix_includes_full_and_cached() -> None:
     assert proto["sequence_lengths"] == list(SEQUENCE_LENGTHS) == [32, 128, 256]
     for cell in proto["matrix"]:
         modes = {m["mode"] for m in cell["modes"]}
-        assert modes == {"full_forward", "h1_continuation", "h2_continuation"}
+        assert "full_forward" in modes
+        assert "h1_continuation" in modes
+        assert "h2_continuation" in modes
     assert proto["executed"] is False
 
 

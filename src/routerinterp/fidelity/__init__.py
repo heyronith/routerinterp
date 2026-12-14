@@ -1,12 +1,13 @@
-"""Pretrained fidelity evaluation pipeline (T005-S2-B).
+"""Pretrained fidelity evaluation pipeline (T005-S2-B / S2-B-R1).
 
 Executable HellaSwag / ARC-Easy frozen-expert scoring, locked targets,
-independent reference path, throughput measurement, and calibration plans.
+independent reference path, throughput measurement, and calibration readiness.
 Does not download datasets or spend GPU budget without separate authorization.
 """
 
 from __future__ import annotations
 
+from routerinterp.fidelity.calibration import calibration_readiness_report
 from routerinterp.fidelity.frozen_expert import (
     evaluate_arc_easy_frozen_delta,
     frozen_expert_arc_easy_protocol,
@@ -29,6 +30,7 @@ from routerinterp.fidelity.xllm_reference import independent_xllm_reference_path
 
 __all__ = [
     "calibration_only_l40s_plan",
+    "calibration_readiness_report",
     "evaluate_arc_easy_frozen_delta",
     "evaluate_hellaswag",
     "fidelity_acceptance_thresholds",

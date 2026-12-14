@@ -1,4 +1,4 @@
-"""Independent campaign monitor (T005-S2-B).
+"""Independent campaign monitor (T005-S2-B-R1).
 
 Diagnoses empty T005-S1 monitor event records and provides a corrected monitor
 with:
@@ -6,10 +6,10 @@ with:
 2. Structured events (not only log lines).
 3. Detached process survival via ``start_detached``.
 4. Deadline enforcement per operation.
-5. Cancellation verification records.
+5. Modal cancellation + terminal-state verification on deadline breach.
 6. Heartbeat records.
 
-Does not rewrite historical ``execution_records/t005s1/`` artifacts.
+Does not rewrite historical ``execution_records/t005s1/`` or ``t005s2b/`` artifacts.
 """
 
 from __future__ import annotations
@@ -123,41 +123,81 @@ def default_operation_limits() -> dict[str, float]:
     }
 
 
+def default_modal_cancel_and_verify(app_id: str) -> dict[str, Any]:
+    """Stop the Modal app by id and verify a terminal lifecycle state."""
+    from routerinterp.execution.modal_cancel import stop_and_verify_by_app_id
+
+    result = stop_and_verify_by_app_id(app_id)
+    state = str(result.get("state") or "").upper()
+    terminal = bool(result.get("verified")) and state in {
+        "STOPPED",
+        "DISABLED",
+    }
+    return {
+        **result,
+        "status": state.lower() if state else str(result.get("error") or "unknown"),
+        "cancelled": terminal,
+        "terminal_verified": terminal,
+    }
+
+
 def verify_cancellation(
     *,
     app_id: str,
     operation: str,
     lookup: Callable[[str], dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
-    """Verify an app cancellation (or record lookup failure without inventing success).
+    """Verify terminal cancellation state for ``app_id``.
 
-    ``lookup`` should return a dict with at least ``status``. When omitted, the
-    monitor records that CLI verification was attempted via a stub that marks
-    verification as ``pending_external_lookup`` (no fabricated cancelled status).
+    Prefer injecting ``cancel_fn`` into ``run_monitor_loop`` so deadline breaches
+    actually stop the Modal app. ``lookup`` remains for read-only status checks.
     """
     if lookup is None:
-
-        def _pending(_app_id: str) -> dict[str, Any]:
-            return {
-                "status": "pending_external_lookup",
-                "app_id": _app_id,
-                "note": (
-                    "Provide App.lookup(...).info()-compatible lookup; "
-                    "do not use invalid `modal app info --json`"
-                ),
-            }
-
-        lookup = _pending
-    info = lookup(app_id)
-    status = str(info.get("status") or "unknown").lower()
-    cancelled = status in {"cancelled", "canceled", "stopped", "stopped_by_user"}
+        info = default_modal_cancel_and_verify(app_id)
+    else:
+        info = lookup(app_id)
+    status = str(info.get("status") or info.get("state") or "unknown").lower()
+    cancelled = bool(info.get("cancelled")) or status in {
+        "cancelled",
+        "canceled",
+        "stopped",
+        "stopped_by_user",
+        "disabled",
+    }
+    terminal = bool(info.get("terminal_verified", info.get("verified", cancelled)))
     return {
         "operation": operation,
         "app_id": app_id,
         "status": status,
         "cancelled": cancelled,
+        "terminal_verified": terminal,
         "verified_at_utc": _utc_now(),
         "raw": info,
+    }
+
+
+def cancel_on_deadline(
+    *,
+    app_id: str,
+    operation: str,
+    cancel_fn: Callable[[str], dict[str, Any]] | None = None,
+) -> dict[str, Any]:
+    """Execute Modal cancellation then verify terminal state."""
+    stopper = cancel_fn or default_modal_cancel_and_verify
+    result = stopper(app_id)
+    status = str(result.get("status") or result.get("state") or "unknown").lower()
+    terminal = bool(
+        result.get("terminal_verified", result.get("verified", result.get("cancelled")))
+    )
+    return {
+        "operation": operation,
+        "app_id": app_id,
+        "status": status,
+        "cancelled": bool(result.get("cancelled", terminal)),
+        "terminal_verified": terminal,
+        "verified_at_utc": _utc_now(),
+        "method": result.get("method"),
+        "raw": result,
     }
 
 
@@ -172,9 +212,10 @@ def run_monitor_loop(
     heartbeat_seconds: float = 30.0,
     limits: dict[str, float] | None = None,
     cancel_lookup: Callable[[str], dict[str, Any]] | None = None,
+    cancel_fn: Callable[[str], dict[str, Any]] | None = None,
     inflight_glob: str = "t005*_inflight.json",
 ) -> None:
-    """Foreground monitor loop with heartbeats, deadlines, and cancel records."""
+    """Foreground monitor loop with heartbeats, deadlines, and Modal cancel."""
     runtime_dir = runtime_dir.expanduser().resolve()
     final_dir = final_dir.expanduser().resolve()
     stop_path = stop_path.expanduser().resolve()
@@ -282,19 +323,30 @@ def run_monitor_loop(
                             f"limit={limit}"
                         )
                         if isinstance(app_id, str) and app_id.startswith("ap-"):
-                            cancel = verify_cancellation(
-                                app_id=app_id,
-                                operation=op,
-                                lookup=cancel_lookup,
-                            )
+                            if cancel_fn is not None or cancel_lookup is None:
+                                cancel = cancel_on_deadline(
+                                    app_id=app_id,
+                                    operation=op,
+                                    cancel_fn=cancel_fn,
+                                )
+                            else:
+                                cancel = verify_cancellation(
+                                    app_id=app_id,
+                                    operation=op,
+                                    lookup=cancel_lookup,
+                                )
                             state["cancellations"].append(cancel)
                             _append_event(
                                 state,
-                                {"type": "cancellation_verification", **cancel},
+                                {
+                                    "type": "cancellation_verification",
+                                    **cancel,
+                                },
                             )
                             log(
                                 f"cancellation_verification op={op} "
                                 f"cancelled={cancel['cancelled']} "
+                                f"terminal={cancel.get('terminal_verified')} "
                                 f"status={cancel['status']}"
                             )
 

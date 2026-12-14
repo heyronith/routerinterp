@@ -1,0 +1,9 @@
+{
+  "SUMMARY.json": "b1567d38430a9d943f48547918973a7ad4dedb867b9d2b19fcca119156bd5aef",
+  "calibration_readiness.json": "39e3e6021a58dbe7790bd76fecc90a5046eee00824e60da621e1a4033927425b",
+  "modal_pipeline_local.json": "cbcd4359423c6e3049057f12894c8ad559246948cd798b4eab8b61191ba66bf9",
+  "monitor_capabilities.json": "e715da04d61233f38f4a4fe92b1e352df9cfa8e70a69d5da8526cf0ea062ac9e",
+  "proposed_authorization.json": "7bfd9895825b03e295c6b156d1d6a8b09dcf7439957d812a457f827424967723",
+  "t005s1_artifact_hash_check.json": "a351534f2ff49f2dae753e37ac0dc2a7c92a07d57e2fa21044d5ec33d803b2a1",
+  "t005s2b_artifact_hash_check.json": "5693690be50135a7151735f8e11d12721c0846dcd598104d549fc9bfb413f685"
+}

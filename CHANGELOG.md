@@ -4,6 +4,12 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T005-S2-B-R1 — Calibration execution readiness (2026-12-14)
+
+- Throughput accepts external pretrained models; prefix/H1/H2 timed separately; independent functional reference from weights.
+- Monitor deadline → Modal cancel + terminal verify; guarded calib entrypoint (existing image + volume); proposed ≤$2 auth.
+- Evidence: `execution_records/t005s2b_r1/`. Report: `tasks/T005-S2-B-R1.md`. No paid launch.
+
 ### T005-S2-B — Executable fidelity validation (2026-12-14)
 
 - Implemented HellaSwag / ARC-Easy frozen-expert evaluation pipelines; locked published targets (55.10% / −9.6 pp).

@@ -223,7 +223,7 @@ def test_throughput_matrix_separates_h1_h2() -> None:
     proto = throughput_benchmark_protocol()
     assert proto["sequence_lengths"] == list(SEQUENCE_LENGTHS)
     assert set(proto["modes"]) == set(MODES)
-    assert proto["h1_h2_measured_separately"] is True
+    assert proto["prefix_h1_h2_measured_separately"] is True
     measured = measure_throughput_matrix(
         sequence_lengths=(32,),
         repeats=1,
@@ -234,7 +234,7 @@ def test_throughput_matrix_separates_h1_h2() -> None:
     modes = {c["mode"] for c in measured["cells"]}
     assert modes == set(MODES)
     for cell in measured["cells"]:
-        if cell["mode"] != "full_forward":
+        if cell["mode"] in {"h1_continuation", "h2_continuation"}:
             assert "continuation_cost_factor_vs_full" in cell
 
 
