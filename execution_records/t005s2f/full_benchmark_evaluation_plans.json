@@ -1,0 +1,126 @@
+{
+  "arc_easy_paired": {
+    "max_text_len": 512,
+    "mean_choices_per_example_pilot": 4.0,
+    "metric": "acc_delta_vs_baseline",
+    "n_full": 2376,
+    "split": "test",
+    "stages": [
+      {
+        "authorized": false,
+        "kind": "subset_reference",
+        "n_examples": 100,
+        "n_full_forwards": 800.0,
+        "name": "arc_easy_paired_n100_reference",
+        "projected_ledger_usd": 0.6299170666666667,
+        "projected_remote_wall_seconds": 159.5988618613143,
+        "scaling": {
+          "basis": "t005s2e_pilot_remote_complete_and_ledger",
+          "pilot_eval_forwards": 1200,
+          "sec_per_forward": 0.1994985773266429,
+          "usd_per_forward": 0.0007873963333333334
+        },
+        "within_phase2_ceiling_usd": true
+      },
+      {
+        "authorized": false,
+        "kind": "full",
+        "n_examples": 2376,
+        "n_full_forwards": 19008.0,
+        "name": "arc_easy_paired_full",
+        "projected_ledger_usd": 14.966829504000001,
+        "projected_remote_wall_seconds": 3792.068957824828,
+        "scaling": {
+          "basis": "t005s2e_pilot_remote_complete_and_ledger",
+          "pilot_eval_forwards": 1200,
+          "sec_per_forward": 0.1994985773266429,
+          "usd_per_forward": 0.0007873963333333334
+        },
+        "within_phase2_ceiling_usd": true
+      }
+    ],
+    "task": "arc_easy_paired_frozen"
+  },
+  "authorized_for_sweeps": false,
+  "combined_full_projected_usd": 46.594965421333335,
+  "hellaswag": {
+    "max_text_len": 256,
+    "metric": "acc",
+    "n_full": 10042,
+    "split": "validation",
+    "stages": [
+      {
+        "authorized": false,
+        "kind": "subset_reference",
+        "n_examples": 100,
+        "n_full_forwards": 400.0,
+        "name": "hellaswag_n100_reference",
+        "projected_ledger_usd": 0.31495853333333335,
+        "projected_remote_wall_seconds": 79.79943093065715,
+        "scaling": {
+          "basis": "t005s2e_pilot_remote_complete_and_ledger",
+          "pilot_eval_forwards": 1200,
+          "sec_per_forward": 0.1994985773266429,
+          "usd_per_forward": 0.0007873963333333334
+        },
+        "within_phase2_ceiling_usd": true
+      },
+      {
+        "authorized": false,
+        "kind": "subset",
+        "n_examples": 1000,
+        "n_full_forwards": 4000.0,
+        "name": "hellaswag_n1000",
+        "projected_ledger_usd": 3.1495853333333335,
+        "projected_remote_wall_seconds": 797.9943093065716,
+        "scaling": {
+          "basis": "t005s2e_pilot_remote_complete_and_ledger",
+          "pilot_eval_forwards": 1200,
+          "sec_per_forward": 0.1994985773266429,
+          "usd_per_forward": 0.0007873963333333334
+        },
+        "within_phase2_ceiling_usd": true
+      },
+      {
+        "authorized": false,
+        "kind": "full",
+        "n_examples": 10042,
+        "n_full_forwards": 40168.0,
+        "name": "hellaswag_full",
+        "projected_ledger_usd": 31.628135917333335,
+        "projected_remote_wall_seconds": 8013.458854056592,
+        "scaling": {
+          "basis": "t005s2e_pilot_remote_complete_and_ledger",
+          "pilot_eval_forwards": 1200,
+          "sec_per_forward": 0.1994985773266429,
+          "usd_per_forward": 0.0007873963333333334
+        },
+        "within_phase2_ceiling_usd": false
+      }
+    ],
+    "task": "hellaswag"
+  },
+  "ok": true,
+  "phase2_instrumentation_ceiling_usd": 15.0,
+  "pilot": {
+    "app_id": "ap-ycCTY6hGHswgGOeAlSd1ZM",
+    "arc_paired_forwards": 800,
+    "eval_forwards_total": 1200,
+    "evidence": "execution_records/t005s2e/",
+    "git_commit_sha": "d79b2456350a88d3c8b35d743d91775802bfaa0a",
+    "hs_forwards": 400,
+    "ledger_consumed_usd": 0.9448756,
+    "remote_elapsed_seconds": 239.39829279197147
+  },
+  "prohibitions": [
+    "no_full_benchmark_sweeps_in_t005_s2_f",
+    "no_checkpoint_redownload",
+    "no_T006"
+  ],
+  "task_id": "T005-S2-F-EVAL-PLANS",
+  "unit_costs": {
+    "method": "pilot_remote_complete_wall / (hs_forwards + arc_paired_forwards); same ratio for ledger consume",
+    "sec_per_full_forward": 0.1994985773266429,
+    "usd_per_full_forward": 0.0007873963333333334
+  }
+}

@@ -126,3 +126,177 @@ def ref_apply_rope(xq: Tensor, xk: Tensor, freqs_cis: Tensor) -> tuple[Tensor, T
     xq_out = torch.view_as_real(xq_c * freqs).flatten(3)
     xk_out = torch.view_as_real(xk_c * freqs).flatten(3)
     return xq_out.type_as(xq), xk_out.type_as(xk)
+
+
+def ref_repeat_kv(x: Tensor, n_rep: int) -> Tensor:
+    """Expand KV heads for GQA (B L H_kv D → B L H_q D)."""
+    if n_rep == 1:
+        return x
+    batch, seq_len, n_kv, head_dim = x.shape
+    return (
+        x[:, :, :, None, :]
+        .expand(batch, seq_len, n_kv, n_rep, head_dim)
+        .reshape(batch, seq_len, n_kv * n_rep, head_dim)
+    )
+
+
+def ref_causal_attention(
+    x: Tensor,
+    *,
+    norm_gamma: Tensor,
+    wq: Tensor,
+    wk: Tensor,
+    wv: Tensor,
+    wo: Tensor,
+    freqs_cis: Tensor,
+    num_heads: int,
+    num_kv_heads: int,
+    head_dim: int,
+    rmsnorm_eps: float = 1e-6,
+) -> Tensor:
+    """Eager GQA causal attention with pre-norm residual (source-faithful)."""
+    residual = x
+    x = ref_rmsnorm_affine(x, norm_gamma, eps=rmsnorm_eps)
+    bsz, slen, _ = x.shape
+    xq = torch.nn.functional.linear(x, wq).view(bsz, slen, num_heads, head_dim)
+    xk = torch.nn.functional.linear(x, wk).view(bsz, slen, num_kv_heads, head_dim)
+    xv = torch.nn.functional.linear(x, wv).view(bsz, slen, num_kv_heads, head_dim)
+    xq, xk = ref_apply_rope(xq, xk, freqs_cis)
+    n_rep = num_heads // num_kv_heads
+    xk = ref_repeat_kv(xk, n_rep)
+    xv = ref_repeat_kv(xv, n_rep)
+    scale = 1.0 / math.sqrt(head_dim)
+    xq_t = xq.transpose(1, 2)
+    xk_t = xk.transpose(1, 2)
+    xv_t = xv.transpose(1, 2)
+    scores = torch.matmul(xq_t, xk_t.transpose(-2, -1)) * scale
+    mask = torch.triu(
+        torch.full(
+            (slen, slen),
+            float("-inf"),
+            device=x.device,
+            dtype=scores.dtype,
+        ),
+        diagonal=1,
+    )
+    scores = scores + mask
+    probs = torch.nn.functional.softmax(scores, dim=-1, dtype=torch.float32).to(
+        dtype=xq.dtype
+    )
+    out = torch.matmul(probs, xv_t)
+    out = out.transpose(1, 2).contiguous().view(bsz, slen, -1)
+    return torch.nn.functional.linear(out, wo) + residual
+
+
+def ref_moe_block(
+    x: Tensor,
+    *,
+    norm_gamma: Tensor,
+    router_weight: Tensor,
+    expert_w1: Tensor,
+    expert_w2: Tensor,
+    expert_w3: Tensor,
+    num_experts: int,
+    topk: int,
+    expert_inter_dim: int,
+    model_dim: int,
+    rmsnorm_eps: float = 1e-6,
+    fixed_indices: Tensor | None = None,
+) -> tuple[Tensor, Tensor, Tensor, Tensor]:
+    """Pre-norm MoE: route + sequential SwiGLU experts + score-weighted residual.
+
+    Returns ``(out, scores, indices, router_logits)``.
+    """
+    residual = x
+    x = ref_rmsnorm_affine(x, norm_gamma, eps=rmsnorm_eps)
+    bsz, slen, dim = x.shape
+    scores, indices, logits = ref_topk_sigmoid_route(
+        x, router_weight, topk=topk
+    )
+    if fixed_indices is not None:
+        indices = fixed_indices.to(device=x.device, dtype=torch.long)
+        # Recompute + renormalize scores for frozen identities (Appendix C).
+        probs = torch.sigmoid(logits)
+        gathered = torch.gather(probs, dim=-1, index=indices)
+        if topk > 1:
+            gathered = gathered / gathered.sum(dim=-1, keepdim=True)
+        scores = gathered.to(dtype=x.dtype)
+    flat = x.reshape(bsz * slen, dim)
+    indices_flat = indices.reshape(-1)
+    sorted_indices = torch.argsort(indices_flat, stable=True)
+    permute_indices = sorted_indices // topk
+    tokens_per_expert = torch.bincount(indices_flat, minlength=num_experts)
+    group_sizes = tokens_per_expert.tolist()
+    permuted = flat.index_select(0, permute_indices)
+    w1 = expert_w1.view(num_experts, expert_inter_dim, model_dim)
+    w2 = expert_w2.view(num_experts, model_dim, expert_inter_dim)
+    w3 = expert_w3.view(num_experts, expert_inter_dim, model_dim)
+    outs: list[Tensor] = []
+    offset = 0
+    for expert_id, size in enumerate(group_sizes):
+        if size == 0:
+            continue
+        chunk = permuted[offset : offset + size]
+        offset += size
+        outs.append(
+            ref_swiglu_expert(chunk, w1[expert_id], w2[expert_id], w3[expert_id])
+        )
+    y = torch.cat(outs, dim=0) if outs else permuted
+    inverse = torch.argsort(sorted_indices, stable=True)
+    y = y.index_select(0, inverse)
+    y = (y.view(bsz, slen, topk, dim) * scores.unsqueeze(-1)).sum(dim=2)
+    return y + residual, scores, indices, logits
+
+
+def ref_transformer_moe_block(
+    x: Tensor,
+    *,
+    attn_norm_gamma: Tensor,
+    wq: Tensor,
+    wk: Tensor,
+    wv: Tensor,
+    wo: Tensor,
+    moe_norm_gamma: Tensor,
+    router_weight: Tensor,
+    expert_w1: Tensor,
+    expert_w2: Tensor,
+    expert_w3: Tensor,
+    freqs_cis: Tensor,
+    num_heads: int,
+    num_kv_heads: int,
+    head_dim: int,
+    num_experts: int,
+    topk: int,
+    expert_inter_dim: int,
+    model_dim: int,
+    rmsnorm_eps: float = 1e-6,
+    fixed_indices: Tensor | None = None,
+) -> tuple[Tensor, Tensor, Tensor, Tensor]:
+    """Attention then MoE; returns ``(hidden, scores, indices, router_logits)``."""
+    y = ref_causal_attention(
+        x,
+        norm_gamma=attn_norm_gamma,
+        wq=wq,
+        wk=wk,
+        wv=wv,
+        wo=wo,
+        freqs_cis=freqs_cis,
+        num_heads=num_heads,
+        num_kv_heads=num_kv_heads,
+        head_dim=head_dim,
+        rmsnorm_eps=rmsnorm_eps,
+    )
+    return ref_moe_block(
+        y,
+        norm_gamma=moe_norm_gamma,
+        router_weight=router_weight,
+        expert_w1=expert_w1,
+        expert_w2=expert_w2,
+        expert_w3=expert_w3,
+        num_experts=num_experts,
+        topk=topk,
+        expert_inter_dim=expert_inter_dim,
+        model_dim=model_dim,
+        rmsnorm_eps=rmsnorm_eps,
+        fixed_indices=fixed_indices,
+    )

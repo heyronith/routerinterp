@@ -1,0 +1,111 @@
+{
+  "F8_self_consistency_short_prompt": {
+    "independent_validation": false,
+    "observed": true,
+    "ok": true
+  },
+  "claims_pretrained_fidelity": false,
+  "coverage": [
+    "attention",
+    "rope",
+    "normalization",
+    "expert_computation",
+    "routing",
+    "input_injection",
+    "recurrent_initialization",
+    "output_logits"
+  ],
+  "errors": {
+    "hidden_max_abs_err": 0.0,
+    "injection_max_abs_err": 0.0,
+    "input_embeds_max_abs_err": 0.0,
+    "logits_max_abs_err": 0.0,
+    "routing_scores_max_abs_err": 0.0
+  },
+  "forbidden_runtime_kernels": [
+    "routerinterp.runtime.moe",
+    "routerinterp.runtime.norms",
+    "routerinterp.runtime.rope",
+    "routerinterp.runtime.injection",
+    "routerinterp.runtime.huginn",
+    "routerinterp.runtime.layers",
+    "routerinterp.runtime.attention"
+  ],
+  "import_graph": {
+    "allowed": [
+      "routerinterp.runtime.references",
+      "torch",
+      "config dataclass"
+    ],
+    "forbidden_listed": [
+      "routerinterp.runtime.moe",
+      "routerinterp.runtime.norms",
+      "routerinterp.runtime.rope",
+      "routerinterp.runtime.injection",
+      "routerinterp.runtime.huginn",
+      "routerinterp.runtime.layers",
+      "routerinterp.runtime.attention"
+    ],
+    "import_hits": [],
+    "ok": true,
+    "string_mentions": [
+      "routerinterp.runtime.moe",
+      "routerinterp.runtime.norms",
+      "routerinterp.runtime.rope",
+      "routerinterp.runtime.injection",
+      "routerinterp.runtime.huginn",
+      "routerinterp.runtime.layers",
+      "routerinterp.runtime.attention"
+    ]
+  },
+  "independent_of_primary_forward": true,
+  "layer_calls": 10,
+  "locked_thresholds_task": "T005-S2-B-THRESH",
+  "note": "Agreement with the primary runtime is necessary for numerical fidelity; IFM Hub golden dumps remain inaccessible.",
+  "ok": true,
+  "routing_indices_exact": true,
+  "routing_reports_n": 10,
+  "threshold_checks": {
+    "F3_router_indices_exact": {
+      "observed": true,
+      "ok": true,
+      "pass_if": true
+    },
+    "F3_router_scores_fp32_max_abs": {
+      "observed": 0.0,
+      "ok": true,
+      "pass_if_le": 1e-06
+    },
+    "F5_diagonal_injection_max_abs": {
+      "observed": 0.0,
+      "ok": true,
+      "pass_if_le": 1e-05
+    },
+    "F7_schedule_length": {
+      "note": "Full-model F7 (==112) applies to pretrained Huginn-500B only",
+      "observed_independent": 10,
+      "observed_primary": 10,
+      "ok": true,
+      "pass_if_eq": "fixture_local_schedule"
+    },
+    "hidden_max_abs": {
+      "observed": 0.0,
+      "ok": true,
+      "pass_if_le": 1e-05
+    },
+    "input_embeds_max_abs": {
+      "observed": 0.0,
+      "ok": true,
+      "pass_if_le": 1e-05
+    },
+    "logits_max_abs": {
+      "observed": 0.0,
+      "ok": true,
+      "pass_if_le": 1e-05
+    }
+  },
+  "tokens_shape": [
+    1,
+    4
+  ]
+}

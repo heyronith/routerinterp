@@ -1,0 +1,116 @@
+{
+  "arc_easy_checks": [
+    {
+      "detail": "upstream ARCTask.get_context",
+      "id": "arc_get_context_question_answer",
+      "ok": true
+    },
+    {
+      "detail": "upstream mapping A:0..D:3; local also allows E / numeric",
+      "id": "arc_label_letter_map",
+      "ok": true
+    },
+    {
+      "detail": "upstream ARCTask.max_text_len",
+      "id": "arc_easy_max_text_len_512",
+      "ok": true
+    },
+    {
+      "id": "arc_frozen_delta_published",
+      "ok": true,
+      "published_delta_pp": -9.6
+    },
+    {
+      "detail": "Appendix C / local ARC-Easy uses raw Acc (min sum NLL). Paper protocol ARC-Challenge metric is acc_token \u2014 different task.",
+      "id": "arc_scoring_uses_raw_acc_not_acc_token",
+      "ok": true
+    }
+  ],
+  "fetches": {
+    "arc.py": {
+      "fetched": true,
+      "get_context": true,
+      "max_text_len_512": true,
+      "n_chars": 1645,
+      "ok": true,
+      "sha256": "568f594a6dadf21f9cabe364ba7f6ece30e9074ba6e16ed3a1a2e246288f879d",
+      "url": "https://raw.githubusercontent.com/ifm-ai/xllm-loop/755c7b3a91081fe0f83500eabd53bd2490b8b745/xllm/paper_part1/tasks/arc.py"
+    },
+    "base.py": {
+      "choice_evaluate_acc": true,
+      "fetched": true,
+      "n_chars": 8447,
+      "ok": true,
+      "sha256": "beb3babf56beff5a2ba3106d265bfc643a7465253f65278dccd52856fd16e241",
+      "url": "https://raw.githubusercontent.com/ifm-ai/xllm-loop/755c7b3a91081fe0f83500eabd53bd2490b8b745/xllm/paper_part1/tasks/base.py"
+    },
+    "eval_protocol.py": {
+      "fetched": true,
+      "hellaswag_acc_10042": true,
+      "n_chars": 8209,
+      "ok": true,
+      "sha256": "4d4447e27e5cebffee2b22c15ee08d45636d60dd542167dd00799c2b6ddf0082",
+      "url": "https://raw.githubusercontent.com/ifm-ai/xllm-loop/755c7b3a91081fe0f83500eabd53bd2490b8b745/xllm/paper_part1/eval_protocol.py"
+    },
+    "hellaswag.py": {
+      "contains_get_input_output": true,
+      "contains_preprocess": true,
+      "fetched": true,
+      "max_text_len_256": true,
+      "n_chars": 3413,
+      "ok": true,
+      "sha256": "36e8f44e8aba539210c2e04e5b627337bba4e65821deb113575478068c782fdf",
+      "url": "https://raw.githubusercontent.com/ifm-ai/xllm-loop/755c7b3a91081fe0f83500eabd53bd2490b8b745/xllm/paper_part1/tasks/hellaswag.py"
+    }
+  },
+  "hellaswag_checks": [
+    {
+      "id": "hellaswag_preprocess",
+      "local": "Foo. bar  baz",
+      "ok": true,
+      "upstream_rederived": "Foo. bar  baz"
+    },
+    {
+      "detail": "eval_protocol TaskSpec(hellaswag, metric=acc)",
+      "id": "hellaswag_metric_raw_acc",
+      "ok": true
+    },
+    {
+      "detail": "eval_protocol + HellaSwagTask.max_text_len",
+      "id": "hellaswag_max_text_len_256",
+      "ok": true
+    },
+    {
+      "detail": "eval_protocol TaskSpec.num_items",
+      "id": "hellaswag_n_full_10042",
+      "ok": true
+    },
+    {
+      "detail": "upstream HellaSwagTask.get_input_output_tokens uses bos=True",
+      "id": "hellaswag_get_input_output_tokens_bos_mask",
+      "ok": true
+    },
+    {
+      "detail": "ChoiceTask.evaluate uses nll.min \u2192 Acc (raw, not length-norm)",
+      "id": "hellaswag_scoring_min_sum_nll",
+      "ok": true
+    },
+    {
+      "id": "hellaswag_published_target_locked",
+      "ok": true,
+      "published_target_pp": 55.1
+    }
+  ],
+  "note": "Verification uses actual upstream task/base/protocol source at the pinned commit when reachable; structural re-derivation always runs.",
+  "ok": true,
+  "remote_source_contacted": true,
+  "structural_ok": true,
+  "task_id": "T005-S2-F-UPSTREAM-SCORE",
+  "upstream_urls": {
+    "arc.py": "https://raw.githubusercontent.com/ifm-ai/xllm-loop/755c7b3a91081fe0f83500eabd53bd2490b8b745/xllm/paper_part1/tasks/arc.py",
+    "base.py": "https://raw.githubusercontent.com/ifm-ai/xllm-loop/755c7b3a91081fe0f83500eabd53bd2490b8b745/xllm/paper_part1/tasks/base.py",
+    "eval_protocol.py": "https://raw.githubusercontent.com/ifm-ai/xllm-loop/755c7b3a91081fe0f83500eabd53bd2490b8b745/xllm/paper_part1/eval_protocol.py",
+    "hellaswag.py": "https://raw.githubusercontent.com/ifm-ai/xllm-loop/755c7b3a91081fe0f83500eabd53bd2490b8b745/xllm/paper_part1/tasks/hellaswag.py"
+  },
+  "xllm_commit": "755c7b3a91081fe0f83500eabd53bd2490b8b745"
+}

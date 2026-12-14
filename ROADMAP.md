@@ -76,7 +76,11 @@ May proceed after IPR-01 clearance. T005-A is the authorized local preparation; 
 | T005-S1 | Authorized pretrained execution ($5; image/volume/checkpoint/L40S smoke) | Audited baseline for T005-S2-A (`2e20fa8…`) |
 | T005-S2-A | Pretrained fidelity preparation (protocols, thresholds, L40S plan; $0) | Audited baseline for T005-S2-B (`c858528…`) |
 | T005-S2-B | Executable fidelity validation (evaluators, locked targets, calib ≤$2 prep; $0) | Audited baseline for T005-S2-B-R1 (`8b4be1b…`) |
-| T005-S2-B-R1 | Calibration execution readiness (external model throughput, Modal entrypoint, proposed ≤$2; $0) | **Impl — audit** (`tasks/T005-S2-B-R1.md`, `execution_records/t005s2b_r1/`) |
+| T005-S2-B-R1 | Calibration execution readiness (external model throughput, Modal entrypoint, proposed ≤$2; $0) | Audited → S2-B-R2 / S2-C |
+| T005-S2-C | Pretrained throughput calibration (L40S; ≤$2) | Audited baseline for S2-D |
+| T005-S2-D / R1 | Behavioral pilot prepare + integration ($0) | Audited → S2-E |
+| T005-S2-E | Behavioral fidelity pilot execution (HS/ARC N=100; ≤$2) | Audited baseline for S2-F (`e244833…`) |
+| T005-S2-F | Independent pretrained numerical fidelity (prepare; proposed ≤$2) | **Impl — launch audit** (`tasks/T005-S2-F.md`, `execution_records/t005s2f/`) |
 | T005 | Huginn-500B integration (complete only after runtime + fidelity gate) | **Incomplete — not independently approved** |
 | T006 | Architecture mapping (empirical 8/12/8 map; cross-iteration routers; site verification) | Not started — blocked until T005 fidelity path |
 | T007 | Instrumentation (hooks; injection records; clamp/replay; `tokens_per_expert`) | Not started |

@@ -4,6 +4,13 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T005-S2-F — Independent pretrained numerical fidelity (2026-12-14)
+
+- Source-derived independent Huginn forward (no primary runtime kernels); short-prompt comparison under locked thresholds.
+- Upstream evaluator scoring verified against pinned xLLM task/base/protocol sources.
+- Full HellaSwag / paired ARC-Easy plans from S2-E pilot costs; detached campaign monitor restored.
+- Proposed ≤$2 auth for launch audit. Evidence: `execution_records/t005s2f/`. No sweeps / redownloads / T006.
+
 ### T005-S2-E — Behavioral fidelity pilot execution (2026-12-14)
 
 - Preflight: attach normalized N=100 selections (no remote parquet); R1 hash verify; ARC numeric/variable choices; H1 three-layer + H2 key completeness.

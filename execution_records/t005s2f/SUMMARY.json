@@ -1,0 +1,629 @@
+{
+  "authorization_activatable": false,
+  "authorization_row_present": true,
+  "authorization_usd": 2.0,
+  "baseline": "e2448339f6ff133eb002c5dc195386521d78fc6d",
+  "ci": {
+    "t005s2c_artifact_hashes_preserved": {
+      "hash_manifest": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t005s2c/ARTIFACT_HASHES.json",
+      "mismatches": [],
+      "missing": [],
+      "n_recorded": 22,
+      "ok": true
+    },
+    "t005s2e_artifact_hashes_preserved": {
+      "hash_manifest": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t005s2e/ARTIFACT_HASHES.json",
+      "mismatches": [],
+      "missing": [],
+      "n_recorded": 37,
+      "ok": true
+    }
+  },
+  "cost_plan": {
+    "aggregate_watchdog_seconds": 1210.0,
+    "authorized": false,
+    "billable_seconds": 1210.0,
+    "breakdown_usd": {
+      "cpu": 0.126808,
+      "gpu": 0.66913,
+      "memory": 0.12893759999999999,
+      "network": 0.02,
+      "storage": 0.0,
+      "total": 0.9448756
+    },
+    "ceiling_usd": 2.0,
+    "existing_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+    "no_T006": true,
+    "no_checkpoint_redownload": true,
+    "no_full_benchmark_sweeps": true,
+    "requires_detached_campaign_monitor": true,
+    "resource": {
+      "cpu_cores": 8.0,
+      "gpu": "L40S",
+      "max_containers": 1,
+      "max_runtime_seconds": 900.0,
+      "memory_gib": 48.0,
+      "min_containers": 0,
+      "network_egress_gib": 0.5,
+      "retries": 0,
+      "scaledown_window_seconds": 10.0,
+      "startup_overhead_seconds": 300.0,
+      "startup_timeout_seconds": 300.0,
+      "storage_gib_months": 0.0
+    },
+    "reuse_checkpoint_volume": true,
+    "run_id": "T005-S2-F-l40s-numerical-fidelity",
+    "status": "proposed",
+    "subject_to_independent_launch_audit": true,
+    "task_id": "T005-S2-F",
+    "watchdog_matches_billable": true,
+    "within_ceiling": true,
+    "workspace_id": "ronithworks"
+  },
+  "full_benchmark_evaluation_plans": {
+    "arc_easy_paired": {
+      "max_text_len": 512,
+      "mean_choices_per_example_pilot": 4.0,
+      "metric": "acc_delta_vs_baseline",
+      "n_full": 2376,
+      "split": "test",
+      "stages": [
+        {
+          "authorized": false,
+          "kind": "subset_reference",
+          "n_examples": 100,
+          "n_full_forwards": 800.0,
+          "name": "arc_easy_paired_n100_reference",
+          "projected_ledger_usd": 0.6299170666666667,
+          "projected_remote_wall_seconds": 159.5988618613143,
+          "scaling": {
+            "basis": "t005s2e_pilot_remote_complete_and_ledger",
+            "pilot_eval_forwards": 1200,
+            "sec_per_forward": 0.1994985773266429,
+            "usd_per_forward": 0.0007873963333333334
+          },
+          "within_phase2_ceiling_usd": true
+        },
+        {
+          "authorized": false,
+          "kind": "full",
+          "n_examples": 2376,
+          "n_full_forwards": 19008.0,
+          "name": "arc_easy_paired_full",
+          "projected_ledger_usd": 14.966829504000001,
+          "projected_remote_wall_seconds": 3792.068957824828,
+          "scaling": {
+            "basis": "t005s2e_pilot_remote_complete_and_ledger",
+            "pilot_eval_forwards": 1200,
+            "sec_per_forward": 0.1994985773266429,
+            "usd_per_forward": 0.0007873963333333334
+          },
+          "within_phase2_ceiling_usd": true
+        }
+      ],
+      "task": "arc_easy_paired_frozen"
+    },
+    "authorized_for_sweeps": false,
+    "combined_full_projected_usd": 46.594965421333335,
+    "hellaswag": {
+      "max_text_len": 256,
+      "metric": "acc",
+      "n_full": 10042,
+      "split": "validation",
+      "stages": [
+        {
+          "authorized": false,
+          "kind": "subset_reference",
+          "n_examples": 100,
+          "n_full_forwards": 400.0,
+          "name": "hellaswag_n100_reference",
+          "projected_ledger_usd": 0.31495853333333335,
+          "projected_remote_wall_seconds": 79.79943093065715,
+          "scaling": {
+            "basis": "t005s2e_pilot_remote_complete_and_ledger",
+            "pilot_eval_forwards": 1200,
+            "sec_per_forward": 0.1994985773266429,
+            "usd_per_forward": 0.0007873963333333334
+          },
+          "within_phase2_ceiling_usd": true
+        },
+        {
+          "authorized": false,
+          "kind": "subset",
+          "n_examples": 1000,
+          "n_full_forwards": 4000.0,
+          "name": "hellaswag_n1000",
+          "projected_ledger_usd": 3.1495853333333335,
+          "projected_remote_wall_seconds": 797.9943093065716,
+          "scaling": {
+            "basis": "t005s2e_pilot_remote_complete_and_ledger",
+            "pilot_eval_forwards": 1200,
+            "sec_per_forward": 0.1994985773266429,
+            "usd_per_forward": 0.0007873963333333334
+          },
+          "within_phase2_ceiling_usd": true
+        },
+        {
+          "authorized": false,
+          "kind": "full",
+          "n_examples": 10042,
+          "n_full_forwards": 40168.0,
+          "name": "hellaswag_full",
+          "projected_ledger_usd": 31.628135917333335,
+          "projected_remote_wall_seconds": 8013.458854056592,
+          "scaling": {
+            "basis": "t005s2e_pilot_remote_complete_and_ledger",
+            "pilot_eval_forwards": 1200,
+            "sec_per_forward": 0.1994985773266429,
+            "usd_per_forward": 0.0007873963333333334
+          },
+          "within_phase2_ceiling_usd": false
+        }
+      ],
+      "task": "hellaswag"
+    },
+    "ok": true,
+    "phase2_instrumentation_ceiling_usd": 15.0,
+    "pilot": {
+      "app_id": "ap-ycCTY6hGHswgGOeAlSd1ZM",
+      "arc_paired_forwards": 800,
+      "eval_forwards_total": 1200,
+      "evidence": "execution_records/t005s2e/",
+      "git_commit_sha": "d79b2456350a88d3c8b35d743d91775802bfaa0a",
+      "hs_forwards": 400,
+      "ledger_consumed_usd": 0.9448756,
+      "remote_elapsed_seconds": 239.39829279197147
+    },
+    "prohibitions": [
+      "no_full_benchmark_sweeps_in_t005_s2_f",
+      "no_checkpoint_redownload",
+      "no_T006"
+    ],
+    "task_id": "T005-S2-F-EVAL-PLANS",
+    "unit_costs": {
+      "method": "pilot_remote_complete_wall / (hs_forwards + arc_paired_forwards); same ratio for ledger consume",
+      "sec_per_full_forward": 0.1994985773266429,
+      "usd_per_full_forward": 0.0007873963333333334
+    }
+  },
+  "independent_forward_comparison": {
+    "F8_self_consistency_short_prompt": {
+      "independent_validation": false,
+      "observed": true,
+      "ok": true
+    },
+    "claims_pretrained_fidelity": false,
+    "coverage": [
+      "attention",
+      "rope",
+      "normalization",
+      "expert_computation",
+      "routing",
+      "input_injection",
+      "recurrent_initialization",
+      "output_logits"
+    ],
+    "errors": {
+      "hidden_max_abs_err": 0.0,
+      "injection_max_abs_err": 0.0,
+      "input_embeds_max_abs_err": 0.0,
+      "logits_max_abs_err": 0.0,
+      "routing_scores_max_abs_err": 0.0
+    },
+    "forbidden_runtime_kernels": [
+      "routerinterp.runtime.moe",
+      "routerinterp.runtime.norms",
+      "routerinterp.runtime.rope",
+      "routerinterp.runtime.injection",
+      "routerinterp.runtime.huginn",
+      "routerinterp.runtime.layers",
+      "routerinterp.runtime.attention"
+    ],
+    "import_graph": {
+      "allowed": [
+        "routerinterp.runtime.references",
+        "torch",
+        "config dataclass"
+      ],
+      "forbidden_listed": [
+        "routerinterp.runtime.moe",
+        "routerinterp.runtime.norms",
+        "routerinterp.runtime.rope",
+        "routerinterp.runtime.injection",
+        "routerinterp.runtime.huginn",
+        "routerinterp.runtime.layers",
+        "routerinterp.runtime.attention"
+      ],
+      "import_hits": [],
+      "ok": true,
+      "string_mentions": [
+        "routerinterp.runtime.moe",
+        "routerinterp.runtime.norms",
+        "routerinterp.runtime.rope",
+        "routerinterp.runtime.injection",
+        "routerinterp.runtime.huginn",
+        "routerinterp.runtime.layers",
+        "routerinterp.runtime.attention"
+      ]
+    },
+    "independent_of_primary_forward": true,
+    "layer_calls": 10,
+    "locked_thresholds_task": "T005-S2-B-THRESH",
+    "note": "Agreement with the primary runtime is necessary for numerical fidelity; IFM Hub golden dumps remain inaccessible.",
+    "ok": true,
+    "routing_indices_exact": true,
+    "routing_reports_n": 10,
+    "threshold_checks": {
+      "F3_router_indices_exact": {
+        "observed": true,
+        "ok": true,
+        "pass_if": true
+      },
+      "F3_router_scores_fp32_max_abs": {
+        "observed": 0.0,
+        "ok": true,
+        "pass_if_le": 1e-06
+      },
+      "F5_diagonal_injection_max_abs": {
+        "observed": 0.0,
+        "ok": true,
+        "pass_if_le": 1e-05
+      },
+      "F7_schedule_length": {
+        "note": "Full-model F7 (==112) applies to pretrained Huginn-500B only",
+        "observed_independent": 10,
+        "observed_primary": 10,
+        "ok": true,
+        "pass_if_eq": "fixture_local_schedule"
+      },
+      "hidden_max_abs": {
+        "observed": 0.0,
+        "ok": true,
+        "pass_if_le": 1e-05
+      },
+      "input_embeds_max_abs": {
+        "observed": 0.0,
+        "ok": true,
+        "pass_if_le": 1e-05
+      },
+      "logits_max_abs": {
+        "observed": 0.0,
+        "ok": true,
+        "pass_if_le": 1e-05
+      }
+    },
+    "tokens_shape": [
+      1,
+      4
+    ]
+  },
+  "locked_thresholds": {
+    "behavioral": {
+      "B1_hellaswag_val_0shot_acc": {
+        "absolute_tolerance_pp": 1.0,
+        "max_text_len": 256,
+        "metric": "accuracy",
+        "n_full": 10042,
+        "pass_rule": "abs(measured_acc_pp - 55.1) <= 1.0",
+        "published_target_pp": 55.1,
+        "published_target_status": "locked_from_primary_source",
+        "source": "arXiv 2610.23036 Table 5 \u2014 Huginn MoE HSwag = 55.10 (Part I native protocol: val, 0-shot, metric=acc, max_text_len=256, N=10042)",
+        "split": "validation"
+      },
+      "B2_arc_easy_frozen_expert": {
+        "absolute_tolerance_pp": 1.5,
+        "benchmark": "arc_easy",
+        "metric": "accuracy_delta_vs_baseline",
+        "pass_rule": "abs(measured_delta_pp - (-9.6)) <= 1.5",
+        "published_delta_pp": -9.6,
+        "published_delta_status": "locked_from_primary_source",
+        "sign_must_match_published": true,
+        "source": "arXiv 2610.23036 Appendix C \u2014 freezing route identities lowers ARC-Easy by 9.6 percentage points (original minus frozen-route)"
+      }
+    },
+    "custom_cuda_forbidden": true,
+    "gpu_substitutions_forbidden": true,
+    "independent_reference_required": true,
+    "locked_before_execution": true,
+    "locked_targets": {
+      "B1_hellaswag_val_0shot_acc": {
+        "absolute_tolerance_pp": 1.0,
+        "metric": "acc",
+        "pass_rule": "abs(measured_acc_pp - 55.1) <= 1.0",
+        "published_target_pp": 55.1,
+        "source": "arXiv 2610.23036 Table 5 \u2014 Huginn MoE HSwag = 55.10 (Part I native protocol: val, 0-shot, metric=acc, max_text_len=256, N=10042)",
+        "unit": "percentage_points",
+        "value_status": "locked_from_primary_source"
+      },
+      "B2_arc_easy_frozen_expert": {
+        "absolute_tolerance_pp": 1.5,
+        "metric": "accuracy_delta_vs_baseline_pp",
+        "note": "Delta is frozen_acc_pp - baseline_acc_pp (negative = accuracy drop under frozen identities)",
+        "pass_rule": "abs(measured_delta_pp - (-9.6)) <= 1.5 and sign(measured_delta_pp) == sign(published)",
+        "published_delta_pp": -9.6,
+        "sign_must_match_published": true,
+        "source": "arXiv 2610.23036 Appendix C \u2014 freezing route identities lowers ARC-Easy by 9.6 percentage points (original minus frozen-route)",
+        "unit": "percentage_points",
+        "value_status": "locked_from_primary_source"
+      },
+      "locked": true,
+      "paper": {
+        "arxiv_id": "2610.23036",
+        "title": "Towards Looped Models Done Right",
+        "xllm_commit_pin": "755c7b3a91081fe0f83500eabd53bd2490b8b745"
+      },
+      "task_id": "T005-S2-B-TARGETS"
+    },
+    "numerical": {
+      "BF16_rmsnorm_max_abs": {
+        "dtype": "bfloat16",
+        "metric": "max_abs_err",
+        "note": "Provisional BF16 bound pending flip-floor lock",
+        "pass_if_le": 0.02
+      },
+      "F1_rmsnorm_fp32_max_abs": {
+        "dtype": "float32",
+        "metric": "max_abs_err",
+        "pass_if_le": 1e-05
+      },
+      "F2_rope_fp32_bit_exact_before_cast": {
+        "dtype": "float32",
+        "metric": "bit_exact",
+        "pass_if": true
+      },
+      "F3_router_indices_exact": {
+        "metric": "indices_equal",
+        "pass_if": true
+      },
+      "F3_router_scores_fp32_max_abs": {
+        "dtype": "float32",
+        "metric": "max_abs_err",
+        "pass_if_le": 1e-06
+      },
+      "F4_swiglu_synthetic_max_abs": {
+        "metric": "max_abs_err",
+        "pass_if_le": 1e-05
+      },
+      "F5_diagonal_injection_max_abs": {
+        "metric": "max_abs_err",
+        "pass_if_le": 1e-05
+      },
+      "F6_hashed_state_b1_max_abs": {
+        "metric": "max_abs_err",
+        "pass_if_le": 1e-05
+      },
+      "F7_schedule_length": {
+        "metric": "logical_layer_executions",
+        "pass_if_eq": 112
+      },
+      "F8_self_consistency_short_prompt": {
+        "independent_validation": false,
+        "metric": "repeated_run_identity",
+        "note": "Required engineering check; does NOT count as independent xLLM/reference validation",
+        "pass_if": true
+      }
+    },
+    "self_consistency_is_independent": false,
+    "task_id": "T005-S2-B-THRESH"
+  },
+  "monitor_restoration": {
+    "cost_plan": {
+      "aggregate_watchdog_seconds": 1210.0,
+      "authorized": false,
+      "billable_seconds": 1210.0,
+      "breakdown_usd": {
+        "cpu": 0.126808,
+        "gpu": 0.66913,
+        "memory": 0.12893759999999999,
+        "network": 0.02,
+        "storage": 0.0,
+        "total": 0.9448756
+      },
+      "ceiling_usd": 2.0,
+      "existing_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+      "no_T006": true,
+      "no_checkpoint_redownload": true,
+      "no_full_benchmark_sweeps": true,
+      "requires_detached_campaign_monitor": true,
+      "resource": {
+        "cpu_cores": 8.0,
+        "gpu": "L40S",
+        "max_containers": 1,
+        "max_runtime_seconds": 900.0,
+        "memory_gib": 48.0,
+        "min_containers": 0,
+        "network_egress_gib": 0.5,
+        "retries": 0,
+        "scaledown_window_seconds": 10.0,
+        "startup_overhead_seconds": 300.0,
+        "startup_timeout_seconds": 300.0,
+        "storage_gib_months": 0.0
+      },
+      "reuse_checkpoint_volume": true,
+      "run_id": "T005-S2-F-l40s-numerical-fidelity",
+      "status": "proposed",
+      "subject_to_independent_launch_audit": true,
+      "task_id": "T005-S2-F",
+      "watchdog_matches_billable": true,
+      "within_ceiling": true,
+      "workspace_id": "ronithworks"
+    },
+    "ok": true,
+    "operation_limits_seconds": {
+      "arc_easy": 7200.0,
+      "arc_easy_n100": 1210.0,
+      "behavioral_pilot": 1210.0,
+      "checkpoint_download": 2520.0,
+      "hellaswag": 7200.0,
+      "hellaswag_n100": 1210.0,
+      "image_create": 780.0,
+      "independent_numerical_fidelity": 1210.0,
+      "l40s_smoke": 1200.0,
+      "numerical_fidelity": 1210.0,
+      "throughput_calibration": 1800.0,
+      "volume_create": 180.0
+    },
+    "required_steps": [
+      "Resolve runtime_dir and final_dir via Path.resolve()",
+      "start_detached(runtime_dir=..., final_dir=...)",
+      "Write inflight JSON with operation + app_id under runtime_dir",
+      "On completion write monitor_stop and promote termination evidence",
+      "Do not rely solely on AggregateWatchdog for cancellation visibility"
+    ],
+    "restored_independent_monitor": true,
+    "run_id": "T005-S2-F-l40s-numerical-fidelity",
+    "s2e_gap": {
+      "detail": "T005-S2-E used AggregateWatchdog stages only; detached campaign_monitor was not started",
+      "remediation": "start_detached before app.run / remote job"
+    },
+    "start_detached_api": "routerinterp.execution.campaign_monitor.start_detached",
+    "task_id": "T005-S2-F-MONITOR"
+  },
+  "ok": true,
+  "phase": "prepare_launch_audit",
+  "prohibitions": [
+    "no_full_benchmark_sweeps",
+    "no_checkpoint_redownload",
+    "no_T006",
+    "no_paid_launch_before_independent_audit"
+  ],
+  "proposed_authorization": {
+    "approved_by": "user+research-lead",
+    "expires_at": "2026-12-31T23:59:59+00:00",
+    "gpu": "L40S",
+    "max_budget_usd": 2.0,
+    "max_containers": 1,
+    "max_cpu_cores": 8.0,
+    "max_memory_gib": 48.0,
+    "max_runtime_seconds": 900.0,
+    "min_containers": 0,
+    "network_egress_gib": 0.5,
+    "retries": 0,
+    "run_id": "T005-S2-F-l40s-numerical-fidelity",
+    "scaledown_window_seconds": 10.0,
+    "startup_overhead_seconds": 300.0,
+    "startup_timeout_seconds": 300.0,
+    "status": "proposed",
+    "storage_gib_months": 0.0,
+    "task_id": "T005-S2-F",
+    "workspace_id": "ronithworks"
+  },
+  "recorded_at_utc": "2026-12-14T20:31:20.149977+00:00",
+  "task": "T005-S2-F",
+  "upstream_scoring_verification": {
+    "arc_easy_checks": [
+      {
+        "detail": "upstream ARCTask.get_context",
+        "id": "arc_get_context_question_answer",
+        "ok": true
+      },
+      {
+        "detail": "upstream mapping A:0..D:3; local also allows E / numeric",
+        "id": "arc_label_letter_map",
+        "ok": true
+      },
+      {
+        "detail": "upstream ARCTask.max_text_len",
+        "id": "arc_easy_max_text_len_512",
+        "ok": true
+      },
+      {
+        "id": "arc_frozen_delta_published",
+        "ok": true,
+        "published_delta_pp": -9.6
+      },
+      {
+        "detail": "Appendix C / local ARC-Easy uses raw Acc (min sum NLL). Paper protocol ARC-Challenge metric is acc_token \u2014 different task.",
+        "id": "arc_scoring_uses_raw_acc_not_acc_token",
+        "ok": true
+      }
+    ],
+    "fetches": {
+      "arc.py": {
+        "fetched": true,
+        "get_context": true,
+        "max_text_len_512": true,
+        "n_chars": 1645,
+        "ok": true,
+        "sha256": "568f594a6dadf21f9cabe364ba7f6ece30e9074ba6e16ed3a1a2e246288f879d",
+        "url": "https://raw.githubusercontent.com/ifm-ai/xllm-loop/755c7b3a91081fe0f83500eabd53bd2490b8b745/xllm/paper_part1/tasks/arc.py"
+      },
+      "base.py": {
+        "choice_evaluate_acc": true,
+        "fetched": true,
+        "n_chars": 8447,
+        "ok": true,
+        "sha256": "beb3babf56beff5a2ba3106d265bfc643a7465253f65278dccd52856fd16e241",
+        "url": "https://raw.githubusercontent.com/ifm-ai/xllm-loop/755c7b3a91081fe0f83500eabd53bd2490b8b745/xllm/paper_part1/tasks/base.py"
+      },
+      "eval_protocol.py": {
+        "fetched": true,
+        "hellaswag_acc_10042": true,
+        "n_chars": 8209,
+        "ok": true,
+        "sha256": "4d4447e27e5cebffee2b22c15ee08d45636d60dd542167dd00799c2b6ddf0082",
+        "url": "https://raw.githubusercontent.com/ifm-ai/xllm-loop/755c7b3a91081fe0f83500eabd53bd2490b8b745/xllm/paper_part1/eval_protocol.py"
+      },
+      "hellaswag.py": {
+        "contains_get_input_output": true,
+        "contains_preprocess": true,
+        "fetched": true,
+        "max_text_len_256": true,
+        "n_chars": 3413,
+        "ok": true,
+        "sha256": "36e8f44e8aba539210c2e04e5b627337bba4e65821deb113575478068c782fdf",
+        "url": "https://raw.githubusercontent.com/ifm-ai/xllm-loop/755c7b3a91081fe0f83500eabd53bd2490b8b745/xllm/paper_part1/tasks/hellaswag.py"
+      }
+    },
+    "hellaswag_checks": [
+      {
+        "id": "hellaswag_preprocess",
+        "local": "Foo. bar  baz",
+        "ok": true,
+        "upstream_rederived": "Foo. bar  baz"
+      },
+      {
+        "detail": "eval_protocol TaskSpec(hellaswag, metric=acc)",
+        "id": "hellaswag_metric_raw_acc",
+        "ok": true
+      },
+      {
+        "detail": "eval_protocol + HellaSwagTask.max_text_len",
+        "id": "hellaswag_max_text_len_256",
+        "ok": true
+      },
+      {
+        "detail": "eval_protocol TaskSpec.num_items",
+        "id": "hellaswag_n_full_10042",
+        "ok": true
+      },
+      {
+        "detail": "upstream HellaSwagTask.get_input_output_tokens uses bos=True",
+        "id": "hellaswag_get_input_output_tokens_bos_mask",
+        "ok": true
+      },
+      {
+        "detail": "ChoiceTask.evaluate uses nll.min \u2192 Acc (raw, not length-norm)",
+        "id": "hellaswag_scoring_min_sum_nll",
+        "ok": true
+      },
+      {
+        "id": "hellaswag_published_target_locked",
+        "ok": true,
+        "published_target_pp": 55.1
+      }
+    ],
+    "note": "Verification uses actual upstream task/base/protocol source at the pinned commit when reachable; structural re-derivation always runs.",
+    "ok": true,
+    "remote_source_contacted": true,
+    "structural_ok": true,
+    "task_id": "T005-S2-F-UPSTREAM-SCORE",
+    "upstream_urls": {
+      "arc.py": "https://raw.githubusercontent.com/ifm-ai/xllm-loop/755c7b3a91081fe0f83500eabd53bd2490b8b745/xllm/paper_part1/tasks/arc.py",
+      "base.py": "https://raw.githubusercontent.com/ifm-ai/xllm-loop/755c7b3a91081fe0f83500eabd53bd2490b8b745/xllm/paper_part1/tasks/base.py",
+      "eval_protocol.py": "https://raw.githubusercontent.com/ifm-ai/xllm-loop/755c7b3a91081fe0f83500eabd53bd2490b8b745/xllm/paper_part1/eval_protocol.py",
+      "hellaswag.py": "https://raw.githubusercontent.com/ifm-ai/xllm-loop/755c7b3a91081fe0f83500eabd53bd2490b8b745/xllm/paper_part1/tasks/hellaswag.py"
+    },
+    "xllm_commit": "755c7b3a91081fe0f83500eabd53bd2490b8b745"
+  }
+}

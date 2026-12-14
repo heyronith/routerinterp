@@ -1,0 +1,12 @@
+{
+  "SUMMARY.json": "99a1dda6215557cdea846826893af9b85c66e296e3a5f9be340a799db5ab5a70",
+  "cost_plan.json": "691e3eee0e0f5b7d8b41bd706e00fa31fcb9468662a68e2e494f777ae03111bf",
+  "full_benchmark_evaluation_plans.json": "b9fe70a31041c32308758dcedbe01c6c1c94ea43b76b1c44c51897b3a29286cb",
+  "independent_forward_comparison.json": "f2572479fdf36fe750cdb9ce86695a71072a236c200efc3894f8aea1e8529e61",
+  "locked_thresholds.json": "3e13d009ab3f2e70eee125e288b514eefcdf4dac91b00c8a80a6dfdec8f31a77",
+  "monitor_restoration.json": "9b6d12d33f2c0d8837154be914569e4629823c54e8385641c5dde36f969cd4e4",
+  "proposed_authorization.json": "bd908f1ab9ab28b342cf6b73942ac4b52fe17fe3035a679d7bf3ca70eb31a750",
+  "t005s2c_artifact_hash_check.json": "74180729e6bd8f5f1050d114db3030464b1f10581ef3237b7979e6806780c87f",
+  "t005s2e_artifact_hash_check.json": "baebadcab607ccdf8a483967e0b26605f2400b1a63b048708e82888a6973c210",
+  "upstream_scoring_verification.json": "15ec9171c1e4af30fd9fd98294fdb3913a00bfb3b60d024091c8089806e3e4d6"
+}

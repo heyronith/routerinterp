@@ -1,0 +1,41 @@
+{
+  "aggregate_watchdog_seconds": 1210.0,
+  "authorized": false,
+  "billable_seconds": 1210.0,
+  "breakdown_usd": {
+    "cpu": 0.126808,
+    "gpu": 0.66913,
+    "memory": 0.12893759999999999,
+    "network": 0.02,
+    "storage": 0.0,
+    "total": 0.9448756
+  },
+  "ceiling_usd": 2.0,
+  "existing_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+  "no_T006": true,
+  "no_checkpoint_redownload": true,
+  "no_full_benchmark_sweeps": true,
+  "requires_detached_campaign_monitor": true,
+  "resource": {
+    "cpu_cores": 8.0,
+    "gpu": "L40S",
+    "max_containers": 1,
+    "max_runtime_seconds": 900.0,
+    "memory_gib": 48.0,
+    "min_containers": 0,
+    "network_egress_gib": 0.5,
+    "retries": 0,
+    "scaledown_window_seconds": 10.0,
+    "startup_overhead_seconds": 300.0,
+    "startup_timeout_seconds": 300.0,
+    "storage_gib_months": 0.0
+  },
+  "reuse_checkpoint_volume": true,
+  "run_id": "T005-S2-F-l40s-numerical-fidelity",
+  "status": "proposed",
+  "subject_to_independent_launch_audit": true,
+  "task_id": "T005-S2-F",
+  "watchdog_matches_billable": true,
+  "within_ceiling": true,
+  "workspace_id": "ronithworks"
+}
