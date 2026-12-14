@@ -98,6 +98,7 @@ pip install -e ".[huginn-planning]"
 - **T005-A-R3** — Final SDK execution corrections: approved at `9c953f8…`.
 - **T005-B / R1 / R2** — Authorized remote integration ($15): checkpoint preserved; image-build attempts failed (wheel → clang/FA3 → Modal preflight parse); smoke not started.
 - **T005-B-R3** — Remote image-build terminated after runtime ceiling (>7200 s) during FA3 compile; no image ID; smoke not started.
+- **T005-B-R4** — $0 recovery investigation: reject unaudited FA3 wheels; prefer bounded `run_function` compile (`tasks/T005-B-R4.md`).
 - **T005** — Incomplete; not independently approved. T006–T026 not started.
 - **IPR-02–IPR-06** — Pending.
 

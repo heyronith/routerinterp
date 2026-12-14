@@ -4,6 +4,13 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T005-B-R4 — Environment recovery investigation (2026-12-14)
+
+- $0 local investigation: IFM/xLLM containers, Dao/third-party FA3 wheels (incl. aw920h), FA3 setup.py arch scope, Modal 1.7.0 `run_function` bounds.
+- Recommendation: controlled compile with SM80 disabled + hard timeouts; reject unaudited wheels lacking `e2743ab…` provenance.
+- Budget: preserve ledger + $4 smoke; hold ~$0.48 R3 platform overage; recovery headroom ≤ ~$1.73.
+- Report: `tasks/T005-B-R4.md`.
+
 ### T005-B-R3 — Build pipeline correction + remote termination (2026-12-14)
 
 - Local stages + exact version gates; authorized `T005-B-image-build-R3` (≤$3.65) under $15 campaign.
