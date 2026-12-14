@@ -1,12 +1,14 @@
-# Minimal PyTorch runtime specification (T005-P)
+# Minimal PyTorch runtime specification (T005-P; amended T005-P-R1)
 
-**Status:** Research-lead-authorized specification under **T005-P**. Documentation only.  
-**Budget:** **$0** (no downloads, remote compute, authorizations, or T006).  
+**Status:** Research-lead-authorized specification under **T005-P**, **amended by T005-P-R1** (budget-constrained redesign). Documentation + local helpers only.  
+**Budget:** **$0** for specification tasks (no downloads, remote compute, authorizations, or T006).  
 **xLLM source pin:** commit `755c7b3a91081fe0f83500eabd53bd2490b8b745` (inspected locally via shallow fetch).  
-**Primary model:** Huginn-500B (`IFM/LoopedLM-P1-moe-huginn-500b`).  
+**Primary model:** Huginn-500B only; replication deferred (T005-P-R1).  
 **Discontinued for planned execution:** custom FA3 / xLLM CUDA-extension compilation pipeline (code and T005-B history **preserved** for provenance).
 
 Evidence classes match `docs/MODEL_SPEC.md` (Verified / Provisional / Estimate / Deferred).
+
+**T005-P-R1 amendment:** corrected logical layer count to **112**; added prefix-cache, batching, differential CPU testing, and L40S feasibility requirements.
 
 ---
 
@@ -134,11 +136,13 @@ Huginn-500B (`huginn_prelude_layers=8`, `huginn_recurrent_layers=12`, `huginn_co
 
 | Phase | Physical layers | Logical executions |
 | --- | --- | --- |
-| Prelude | 0–7 | Once |
-| Per recurrence | inject → 8–19 | ×8 |
-| Coda | 20–27 | Once |
+| Prelude | 0–7 | **8** |
+| Recurrent block | 8–19 | **12 × 8 = 96** |
+| Coda | 20–27 | **8** |
+| **Total logical layer applications** | | **112** |
 
-`build_loop_execution_schedule` ⇒ `0..7 + (8..19)×8 + 20..27` (**104** physical layer applications). Cross-iteration router feedback can only occur inside layers **8–19**.
+`build_loop_execution_schedule` ⇒ `0..7 + (8..19)×8 + 20..27` = **112** (code: `routerinterp.models.schedule`).  
+**T005-P erratum:** an earlier draft incorrectly stated 104; **112 is correct** (`8+96+8`). Cross-iteration router feedback can only occur inside layers **8–19**. Matches depth accounting vs MoE-FF112.
 
 ### 2.11 Precision and accumulation
 
@@ -172,9 +176,66 @@ routerinterp.runtime.minimal_huginn   # proposed package (not implemented in T00
 
 **Dependencies (proposed):** `torch`, `safetensors`, `tokenizers` / `transformers` tokenizer only, `einops` (optional). **Forbidden for this path:** FA3, `xllm_extension`, Triton expert kernels, custom CUDA builds.
 
-**Hardware:** Prefer single GPU with ≥24–40 GiB for BF16 weights (~16.4 GiB) + activations (measure). H100 remains useful for throughput but is **not** required for FA3. CPU-only is for tiny fixtures only.
+**Hardware:** Primary feasibility GPU under T005-P-R1: **L40S**. H100 remains optional if authorized and within lifetime ceilings. FA3 not required. CPU-only is for tiny fixtures / differential unit tests.
 
 **Relationship to discontinued pipeline:** retain `modal_jobs/huginn_integration.py`, FA3 compile stages, and `execution_records/t005b/**` as historical provenance. Do not delete. New work must not require those images.
+
+---
+
+## 3.1 Prefix-cached continuation (T005-P-R1)
+
+**Use case:** H1 and H2/H3 intervention loops share a long narrative prefix; only the post-intervention recurrent/coda continuation differs.
+
+| Requirement | Rule |
+| --- | --- |
+| Cache contents | Activations / KV (if used) / recurrent state sufficient to resume **after** the shared prefix boundary — exact boundary locked in implementation task |
+| Equivalence gate | Before adoption: max abs / relative error on **logits**, **end-of-core states**, and **router indices+renormalized scores** vs full forward on a validation prompt set |
+| Routing equivalence | Expert identities and top-2 weights must match within flip-floor + stated tolerance |
+| Failure mode | If equivalence fails, **forbid** cache for confirmatory work; fall back to full forwards |
+| Conditions A–D | Shared prefix encoding identical across A–D (already finalized); cache must not introduce condition-dependent prefix drift |
+
+Cost model: `compute_cost.CostInputs.continuation_cost_factor` (planning default 0.35–0.40) until measured.
+
+---
+
+## 3.2 Validated intervention batching (T005-P-R1)
+
+| Requirement | Rule |
+| --- | --- |
+| Reference | **B=1** with `_hashed_normal_state` batch term `0` |
+| Batched init | If `B>1`, each row’s batch term is `row_index * 0.037719` as in xLLM — **or** an approved row-independent patch that is **bit-exact on row 0 vs B=1** |
+| Adoption gate | For every batched op used in science: match B=1 logits/routing on the same texts when sliced |
+| Prohibition | Do not silently switch to row-independent init without validation |
+
+---
+
+## 3.3 Differential CPU testing vs pinned xLLM (T005-P-R1)
+
+**Goal:** Independent fidelity evidence against commit `755c7b3…`, not merely runtime self-consistency.
+
+1. Build a **tiny random-weight** Huginn-shaped module tree in pure PyTorch (proposed runtime kernels).
+2. Construct the **same** tree via xLLM modules on CPU where importable, with **explicit replacements**:
+   - `GroupRMSNorm` CUDA → pure PyTorch RMSNorm (γ+1)
+   - `mgmm` / fused permute → sequential expert matmuls + index ops
+   - `flash` attention → eager causal softmax (`backend=None` path)
+3. Compare layer-wise and end-to-end tensors on fixed seeds.
+4. **Do not** treat “run twice in our runtime” as satisfying this gate.
+5. If full xLLM cannot import without CUDA extensions, still compare against **formula-level references** extracted from source (router, injection, hashed state, RoPE) and document gaps as **Inaccessible** for stock fused kernels.
+
+---
+
+## 3.4 L40S feasibility benchmarking (T005-P-R1)
+
+When GPU spend is authorized, measure on **L40S** before scaling causal sweeps:
+
+| Metric | Purpose |
+| --- | --- |
+| Peak memory (B=1, seq≈128–256, hooked vs unhooked) | Fit check |
+| Throughput (full forwards / s; cached continuations / s) | Cost calculator calibration |
+| Routing flip floor (identical repeats) | Tolerance lock |
+| Cost per intervention (A–D pack) | Phase ceiling planning |
+
+Prefer L40S (`$0.000553/s`) over H100 unless a written exception exists.
 
 ---
 
@@ -222,6 +283,8 @@ Published benchmark scores alone are **insufficient** fidelity evidence.
 | --- | --- | --- |
 | B1 | **HellaSwag** val, 0-shot, Part I native scoring (`acc`; protocol in `paper_part1/tasks/hellaswag.py` + `eval_protocol.py`, `max_text_len=256`, N=10 042) | Reproduce published card/paper figure within stated tolerance after runtime lock |
 | B2 | **Appendix C frozen-expert intervention** | Iteration 1 natural top-2 **identities**; iterations 2–8 reuse those indices; **recompute and renormalize** scores from current hidden state for fixed identities; compare accuracy vs baseline on the paper’s MC suite (ARC-E/C, BoolQ, COPA, PIQA, MMLU). Probe diagnostics optional (48-input set). |
+
+**Staged evaluation (T005-P-R1):** run small subsets first (e.g. 100 → 1 000 → full) using **measured** L40S throughput from §3.4; abort or descope if projected cost breaches phase ceilings. Published targets remain the acceptance bar; staging only controls spend.
 
 ### 5.3 Explicit non-goals for fidelity
 

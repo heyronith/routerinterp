@@ -1,0 +1,45 @@
+# Lifetime resource budget (T005-P-R1). Specification only — not spend authorization.
+# Distinguishes personal cash, credits, historical spend, and phase ceilings.
+
+[lifetime]
+lifetime_resource_budget_usd = 100.0
+# Includes up to $30 credits toward the $100 resource envelope.
+max_credits_toward_lifetime_usd = 30.0
+max_personal_expenditure_usd = 70.0
+conservative_internal_cumulative_target_usd = 55.0
+# Do not treat credits as authorization to run jobs without explicit approval.
+treat_credits_as_authorization = false
+
+[historical]
+# Application-side T005-B ledger consume (authorization envelopes).
+t005b_ledger_consumed_usd = 13.0473914
+# Observed Modal billed snapshot after R4 (workspace may move; reconcile append-only).
+t005b_platform_billed_after_r4_usd = 5.06
+r4_authorization_consumed_usd = 4.25055
+r4_platform_metered_usd = 0.00001152
+note = "Ledger ≠ platform. Historical personal charge depends on credits applied at billing time."
+
+[campaign_t005b]
+# Still the T005-B campaign ceiling on the original auth file; lifetime supersedes for new work.
+ceiling_usd = 18.0
+outdated_review_figure_usd = 15.0
+
+[phase_ceilings]
+# Planning ceilings under the $55 cumulative target (provisional; lock before each phase).
+# Sum of remaining planned phases should leave contingency under personal $70 / lifetime $100.
+phase2_instrumentation_usd = 18.0
+phase3_representations_usd = 8.0
+phase4_causal_pilot_usd = 16.0
+phase5_confirmatory_usd = 10.0
+contingency_usd = 3.0
+# Historical T005-B counted toward cumulative target separately.
+
+[termination_gates]
+stop_if_personal_spent_ge_usd = 70.0
+stop_if_cumulative_project_ge_usd = 100.0
+warn_if_cumulative_ge_usd = 55.0
+require_power_gate_before_h1_confirmatory = true
+require_h1_before_h2_confirmatory = true
+h3_pre_registered_exploratory = true
+defer_replication = true
+primary_model_only = "IFM/LoopedLM-P1-moe-huginn-500b"

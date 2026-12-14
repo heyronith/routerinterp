@@ -1,10 +1,12 @@
 # Roadmap
 
-**Status:** Phase 1 **complete**. IPR-01 **CLEARED**. **T005-A** family approved through R3. **T005-B** volume/download OK; image-builds R1–R4 failed/terminated (FA3/xLLM compile path). **T005-P** specifies a **minimal PyTorch runtime** transition ($0; FA3 compile discontinued for planned execution). Smoke not run. **T005** incomplete. **App ledger ≈ $13.05 of $18 campaign ceiling** (do not use outdated $15 figure). Ledger authorization ≠ platform billed spend (R4 auth $4.25055 vs ~$1e-5 metered).
+**Status:** Phase 1 **complete**. IPR-01 **CLEARED**. **T005-A** family approved through R3. **T005-B** volume/download OK; image-builds R1–R4 failed/terminated (FA3/xLLM compile path). **T005-P** minimal PyTorch runtime spec; **T005-P-R1** budget-constrained redesign ($0). Smoke not run. **T005** incomplete.  
 
-**Source:** Research-lead specifications through IPR-01 clearance and T005-P. Do not independently add, reorder, or expand implementation tasks T001–T026 beyond research-lead amendments. Independent phase review gates (IPR-01–IPR-06) are mandatory governance, not additional scientific tasks.
+**Budget (T005-P-R1):** lifetime resource **$100** (≤$30 credits); personal max **$70**; conservative target **$55**. Historical T005-B ledger ≈ **$13.05** of campaign **$18** (not $15). Ledger ≠ platform billed. Huginn-500B only; replication deferred. H1 confirmatory (power-gated); H2 confirmatory gated on H1; H3 pre-registered exploratory.
 
-Paid compute is not authorized until a later task and explicit user approval. No paid annotation is authorized. No subsequent phase begins until its preceding IPR gate is cleared. Model strategy: Huginn-500B (`docs/MODEL_SPEC.md`); runtime spec: `docs/MINIMAL_PYTORCH_RUNTIME.md`.
+**Source:** Research-lead specifications through IPR-01 clearance, T005-P, and T005-P-R1. Do not independently add, reorder, or expand implementation tasks T001–T026 beyond research-lead amendments. Independent phase review gates (IPR-01–IPR-06) are mandatory governance, not additional scientific tasks.
+
+Paid compute is not authorized until a later task and explicit user approval. No paid annotation is authorized. No subsequent phase begins until its preceding IPR gate is cleared. Model strategy: Huginn-500B (`docs/MODEL_SPEC.md`); runtime: `docs/MINIMAL_PYTORCH_RUNTIME.md`; lifetime budget: `configs/lifetime_budget.toml`.
 
 ## Independent phase review gates
 
@@ -61,7 +63,8 @@ May proceed after IPR-01 clearance. T005-A is the authorized local preparation; 
 | T005-B-R2 | gcc-13 CUDA compiler correction (`T005-B-image-build-R2`) | **Stopped** — Modal multiline run_commands parse; smoke not started |
 | T005-B-R3 | Staged pipeline + remote image-build-R3 | **Terminated** — runtime ceiling exceeded; no image ID |
 | T005-B-R4 | Recovery investigation + bounded compile prep + remote R4 | R4 remote **failed** (client disconnect); evidence `177dd0b…` |
-| T005-P | Minimal PyTorch runtime specification (discontinue FA3 compile path) | **Spec complete — audit** (`tasks/T005-P.md`) |
+| T005-P | Minimal PyTorch runtime specification (discontinue FA3 compile path) | Spec at `3e3b868…` |
+| T005-P-R1 | Budget-constrained redesign (112 schedule, cache/batch gates, L40S, power, $100 lifetime) | **Spec complete — audit** (`tasks/T005-P-R1.md`) |
 | T005 | Huginn-500B integration (complete only after runtime + fidelity gate) | **Incomplete — not independently approved** |
 | T006 | Architecture mapping (empirical 8/12/8 map; cross-iteration routers; site verification) | Not started — blocked until T005 fidelity path |
 | T007 | Instrumentation (hooks; injection records; clamp/replay; `tokens_per_expert`) | Not started |
@@ -100,9 +103,9 @@ Does not begin until IPR-04 is cleared.
 | ID | Task | Status |
 | --- | --- | --- |
 | T018 | Pilot replication / robustness on Huginn-500B (seeds, subsets) | Not started |
-| T019 | Optional within-architecture robustness (e.g. Huginn 336B) if authorized | Not started |
-| T020 | **Confirmatory** causal experiments on Huginn-500B — **first opening of the sealed test partition** (only after tagged T017 lock and IPR-04 clearance) | Not started |
-| T021 | Control architectures (middle±injection, dense Huginn, MoE-FF112; prioritize after pilot) | Not started |
+| T019 | Optional within-architecture robustness (e.g. Huginn 336B) if authorized | **Deferred** (T005-P-R1: Huginn-500B only) |
+| T020 | **Confirmatory** causal experiments on Huginn-500B — **first opening of the sealed test partition** (only after tagged T017 lock and IPR-04 clearance; H1 then H2) | Not started |
+| T021 | Control architectures / MoE-Ouro replication | **Deferred** under lifetime budget |
 | T022 | Robustness analysis | Not started |
 | IPR-05 | Phase 5 external review | Pending (after T022) |
 

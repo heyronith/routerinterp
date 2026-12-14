@@ -141,7 +141,7 @@ def test_pins_match_approved_identifiers() -> None:
     assert pins.loader == "xllm.paper_part1.native_inference.load_native_model"
     assert pins.native_loader == pins.loader
     assert pins.loop_times == 8
-    assert pins.preferred_gpu == "H100"
+    assert pins.preferred_gpu == "L40S"  # T005-P-R1 feasibility default
     assert pins.require_flash_attention_3 is True
 
 

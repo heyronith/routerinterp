@@ -2,7 +2,8 @@
 
 **Status:** Research-lead-authorized model-strategy under IPR-01-R3, **amended by T005-P** (minimal PyTorch runtime transition). Documentation only for T005-P.  
 **Prerequisite:** IPR-01-R2 approved at `09104ba71628929a172ef29cd52d6ecb5dfb82b9`.  
-**T005-P does not** download weights, run GPU jobs, consume authorizations, or start T006.
+**T005-P / T005-P-R1 do not** download weights, run GPU jobs, consume authorizations, or start T006.  
+**T005-P-R1:** lifetime budget $100 / personal $70 / target $55; Huginn-500B only; replication deferred; L40S feasibility path; logical schedule **112**.
 
 ## Evidence classes
 
@@ -180,7 +181,7 @@ Verified public Hub presence and config fields (2026-12-13 / T005-P 2026-12-14);
 
 | Candidate | Hub ID | Scientific role | Config notes (verified) |
 | --- | --- | --- | --- |
-| **MoE-Ouro-500B (provisional priority)** | `IFM/LoopedLM-P1-moe-ouro-500b` | Full-stack loop MoE comparator to Huginn | `arch=transformer`, `loop_times=4`, MoE top-2 sigmoid; Hub `sha` `f0e9c8af…`; `manifest_sha256` `f4b8fcb3…` |
+| **MoE-Ouro-500B (deferred; was provisional)** | `IFM/LoopedLM-P1-moe-ouro-500b` | Full-stack loop MoE comparator — **deferred under T005-P-R1 lifetime budget** | Metadata retained; not scheduled |
 | Huginn 336B | `IFM/LoopedLM-P1-moe-huginn-336b` | Within-architecture training-stage robustness | Same 8/12/8 Huginn; diagonal injection; normal state init |
 | MoE-middle (no injection) | `IFM/LoopedLM-P1-moe-middle-500b` | Input-injection comparison (pair) | `huginn_input_injection=none`; `state_init=input` |
 | MoE-middle + injection | `IFM/LoopedLM-P1-moe-middle-input-injection-500b` | Input-injection comparison (pair) | `diagonal` injection; `state_init=input` |

@@ -169,6 +169,11 @@ within_topic_narratives_not_independent_topics = true
 require_clustered_or_topic_permutation_inference = true
 no_power_adequacy_claim_before_analysis = true
 consider_repartition_or_more_narratives_before_test_access = true
+# T005-P-R1: sealed test cell size for planning sims — do not read test text here.
+test_stories_per_topic_category_cell = 2
+test_topics = 20
+repartition_without_approval = false
+planning_power_module = "routerinterp.models.power_sim"
 
 [reproducibility]
 text_hash = "sha256"

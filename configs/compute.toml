@@ -23,8 +23,8 @@ T4 = 0.000150
 
 [limits]
 cpu_only_default = true
-# Planning candidate only. Still requires explicit per-run approval and $ authorization.
-pilot_gpu_candidate = "H100"
+# Planning candidate only (T005-P-R1: L40S). Still requires explicit per-run approval.
+pilot_gpu_candidate = "L40S"
 max_containers = 1
 min_containers = 0
 retries = 0

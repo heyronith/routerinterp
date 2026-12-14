@@ -13,7 +13,10 @@ integrate_other_pretrained_pilot = false
 discontinue_custom_fa3_xllm_compile = true
 proposed_runtime = "minimal_pytorch_safetensors_tokenizers"
 proposed_runtime_spec = "docs/MINIMAL_PYTORCH_RUNTIME.md"
+# T005-P-R1: Huginn-500B only; replication deferred (Ouro metadata retained below).
+replication_deferred = true
 provisional_replication_candidate = "IFM/LoopedLM-P1-moe-ouro-500b"
+logical_layer_applications = 112
 
 [primary]
 hub_id = "IFM/LoopedLM-P1-moe-huginn-500b"
@@ -68,12 +71,14 @@ proposed_attention_backend = "eager_causal_softmax"
 forbid_custom_cuda_extensions_in_proposed_runtime = true
 
 [hardware]
-preferred_gpu = "H100"
-preferred_gpu_memory_gb = 80
+preferred_gpu = "L40S"
+preferred_gpu_memory_gb = 48
+throughput_optional_gpu = "H100"
 fallback_gpu = "H200"
 # FA3 no longer required for the proposed runtime; GPU still useful for throughput.
 require_fa3_for_proposed_runtime = false
 fix_attention_backend_within_experiment = true
+feasibility_benchmark_gpu = "L40S"
 
 [instrumentation_requirements]
 batch_size_one_reference = true

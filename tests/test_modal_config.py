@@ -26,7 +26,7 @@ def test_compute_toml_resource_limits() -> None:
     limits = cfg["limits"]
     assert limits["cpu_only_default"] is True
     # IPR-01-R3 planning candidate for Huginn FA3 stack; still not authorized to spend.
-    assert limits["pilot_gpu_candidate"] == "H100"
+    assert limits["pilot_gpu_candidate"] == "L40S"  # T005-P-R1
     gpus = cfg["pricing"]["gpu_usd_per_sec"]
     assert gpus["H100"] == pytest.approx(0.001192)
     assert gpus["H200"] == pytest.approx(0.001386)

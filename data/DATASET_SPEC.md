@@ -102,6 +102,8 @@ Exact lists are frozen in code before discovery extraction. Planning seeds (not 
 | Validation | 20 | 280 | Methodological selection, thresholding, calibration |
 | Test | 20 | 280 | Held-out evaluation only |
 
+**Test cell (T005-P-R1):** exactly **2** stories per topic×category cell on the sealed test partition (20×7×2=280). Power planning treats topics (N=20) as the clustering unit. **Do not access sealed test text** for power sims; do not expand or repartition without research-lead approval.
+
 **Hard rule:** The same topic must never appear in more than one partition.
 
 Recompute the **topic intersection across all seven categories** during T009. If the intersection has fewer than 100 topics after QC, **stop and report**; do not silently relax balance or substitute topics.

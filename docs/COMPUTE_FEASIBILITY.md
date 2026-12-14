@@ -1,8 +1,9 @@
-# Compute feasibility (IPR-01-R3)
+# Compute feasibility (IPR-01-R3; amended T005-P-R1)
 
-**Status:** Planning estimates under IPR-01-R3. **Not expenditure authorization.**  
-**Pricing retrieved:** 2026-12-13 from https://modal.com/pricing (re-verified in this task).  
-**Budget:** current authorized spend remains **$0**.
+**Status:** Planning estimates under IPR-01-R3, **amended by T005-P-R1**. **Not expenditure authorization.**  
+**Pricing retrieved:** 2026-12-13 from https://modal.com/pricing (re-verified).  
+**Authorized spend now:** **$0**.  
+**Lifetime envelope (T005-P-R1):** resource **$100** (≤$30 credits); personal max **$70**; conservative cumulative target **$55**. Historical T005-B counts toward these totals via append-only recon.
 
 ## 1. Preferred hardware
 
@@ -31,7 +32,7 @@ Keep attention backend and precision policy **fixed** across all conditions of a
 
 Mirrored in `configs/compute.toml`. Existing safeguards, empty production authorizations, and per-run resource approvals are preserved. This document does **not** redesign the budget system.
 
-**Pilot GPU candidate (planning):** `H100` (was L4). Still requires explicit per-run approval before any spend.
+**Pilot GPU candidate (T005-P-R1):** `L40S` (feasibility + cost). H100 only with written exception. Still requires explicit per-run approval before any spend. Calculator: `routerinterp.models.compute_cost`.
 
 ## 3. Memory and storage estimates (Huginn 500B)
 
@@ -41,7 +42,7 @@ Mirrored in `configs/compute.toml`. Existing safeguards, empty production author
 | Parameters (card) | ~8.78B resident | Card; not re-counted |
 | Activation memory | Strongly sequence- and hook-dependent | **Estimate only**; measure in T005/T008 |
 | Temporary inference / allocator overhead | Often +20–50% beyond steady weights+activations | Rough rule of thumb; measure |
-| Full residual record (design-review scale) | ~88 MB / 256-token forward (112 layer applications × 1536 × bf16) | Reviewer estimate; treat as order-of-magnitude |
+| Full residual record (design-review scale) | ~88 MB / 256-token forward (**112** logical layer applications × 1536 × bf16) | Reviewer estimate; schedule count verified in `schedule.py` |
 | Full router logits | ~1.4 MB / similar forward | Reviewer estimate |
 | Output logits (fp32, vocab 250624) | ~1.0 MB / token if fully materialized | ~4×250624 bytes; prefer score only needed positions |
 | Artifact policy | Prefer gate-mass summaries, probe projections, window routing; keep **full tensors only for independently selected audit subsets** | Finalized principle |
@@ -53,49 +54,42 @@ Mirrored in `configs/compute.toml`. Existing safeguards, empty production author
 
 ## 4. Throughput assumptions (transparent; uncertain)
 
-Design-review order-of-magnitude (not measured here): ~7.3 GFLOP/token active path; at 5–15% of H100 peak → roughly **0.02–0.06 s** per ~200-token hooked forward.
+Eager PyTorch attention on L40S is expected **slower** than FA3/H100. Until measured, planning uses conservative **0.3–1.0 s** per ~200-token hooked B=1 full forward on L40S (Estimate). Cached continuations: apply `continuation_cost_factor` ≈ 0.35–0.40 after equivalence gate.
 
 | Assumption | Value | Class |
 | --- | --- | --- |
-| Forward time / 200-token hooked pass | 0.02–0.06 s | Estimate |
-| Useful utilization after overhead | 0.5–0.8 of raw forward time in early engineering | Estimate |
-| Scientific pilot forward count | Highly design-dependent (conditions × strengths × ensembles × prompts) | Deferred to T017 planning |
+| L40S sec / full forward (B=1, ~200 tok) | 0.3–1.0 | Estimate — replace with §3.4 measurements |
+| Continuation / full relative cost | 0.35–0.40 | Provisional until measured |
+| Debug / failed-run multiplier | 1.35 | Planning |
 
-## 5. Stage cost estimates (H100; GPU-seconds only, ± wide uncertainty)
+## 5. Stage ceilings under lifetime budget (planning; not authorization)
 
-| Stage | Work (planning) | H100-hours | GPU $ (approx.) | Notes |
-| --- | --- | ---: | ---: | --- |
-| E1 Engineering validation | Download verify, smoke, identity, flip floor, positive control, throughput | 1–3 | **$4–13** | Plus download/debug overhead |
-| S1 Scientific pilot | Validation-oriented H1/C/D sweeps with ensembles | 2–8 | **$9–34** | Dominated by ensemble size and window logging |
-| Confirmatory (later) | Sealed test + ~96 AI prompts | 3–12 | **$13–52** | Only after locks; not authorized now |
+From `configs/lifetime_budget.toml` (toward **$55** cumulative target, after historical ~$13 ledger / ~$5 platform):
 
-**CPU/memory/volume/egress** add smaller but non-zero amounts; include in per-run envelopes when authorized.
-
-### Caps (unchanged planning figures; not authorization)
-
-| Cap | USD | Status |
+| Phase | Ceiling USD | Notes |
 | --- | ---: | --- |
-| Proposed pilot cap | **40** | Retained until measured throughput justifies revision |
-| Full project planning estimate | **250–600** | Retained |
+| Phase 2 instrumentation / fidelity | **18** | L40S smoke, F-suite, staged HellaSwag/Appendix C |
+| Phase 3 representations | **8** | Discovery/validation only |
+| Phase 4 causal pilot | **16** | H1 then conditional H2; cache/batch only if gated |
+| Phase 5 confirmatory | **10** | Sealed test; H3 exploratory |
+| Contingency | **3** | |
 | Currently authorized | **0** | Binding |
 
-If measured T005/T008 throughput is slower than assumed, **revise estimates upward** before requesting spend; do not silently burn the pilot cap.
+Hard stops: personal ≥ **$70** or resource ≥ **$100**. Warn at cumulative ≥ **$55**.
 
-## 6. Replication resource notes (optional Phase 5)
+**Supersedes** prior open **$250–600** project planning band for go/no-go under T005-P-R1. Older figures remain historical context only.
 
-| Checkpoint | Weight scale (planning) | Notes |
-| --- | --- | --- |
-| Huginn 336B | Similar architecture; expect same order ~16 GiB class unless card differs | Verify manifest at adoption |
-| MoE-middle pair | Same dim/experts as Huginn sandwich | Injection comparison |
-| Dense Huginn | Same sandwich; no experts | May change activation patterns |
-| MoE-FF112 | 112-layer feedforward MoE | Likely higher activation cost per forward |
+Use `planning_scenario_table()` in `compute_cost.py` for reproducible scenario math; recalibrate `sec_per_full_forward_b1` after L40S benchmarks.
 
-Do not automatically authorize every comparison.
+## 6. Replication resource notes
+
+**Deferred** (T005-P-R1). MoE-Ouro / 336B / controls remain documented in `MODEL_SPEC` but are not scheduled under the lifetime envelope.
 
 ## 7. Deferred measurements (T005 / T008)
 
-- Peak GPU memory by sequence length and hook set.
-- Tokens/s and forwards/s under FA3 on H100 (and H200 if used).
-- Flip floor under locked precision policy.
+- Peak GPU memory by sequence length and hook set (**L40S**).
+- Tokens/s and forwards/s for full vs cached continuation (eager attention).
+- Routing flip floor under locked precision policy.
+- Cost per A–D intervention pack.
 - Artifact bytes per run under summary-first logging.
-- Cross-backend equivalence if a non-FA3 path is ever used.
+- Prefix-cache and batching equivalence margins.

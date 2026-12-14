@@ -1,11 +1,21 @@
 # Causal estimand and measurement specification
 
-**Status:** Authorized methodological amendment under IPR-01-R1 (documentation only).  
+**Status:** Authorized methodological amendment under IPR-01-R1 (documentation only); **amended T005-P-R1** (hypothesis roles, power, efficiency gates).  
 **Reviewed foundation commit:** `9395445daed6a7f2cad2db6e267cceaac202e9df`  
-**Authority:** Research-lead instruction for IPR-01-R1, incorporating essential modifications from `reviews/IPR-01-DESIGN.md`.  
+**Authority:** Research-lead instruction for IPR-01-R1, incorporating essential modifications from `reviews/IPR-01-DESIGN.md`; T005-P-R1 binding decisions.  
 **Does not clear IPR-01.**
 
 This document operationalizes F1–F4. It does **not** change the primary research question. It does **not** introduce scientific assumptions beyond the authorized remediation text.
+
+## Hypothesis roles (T005-P-R1 amendment)
+
+| Hypothesis | Role | Gate |
+| --- | --- | --- |
+| **H1** | **Confirmatory**, subject to adequate power | Power sim + pilot variance lock before test access |
+| **H2** | **Confirmatory**, gated on H1 | Do not open H2 confirmatory if H1 fails power/go gate |
+| **H3** | **Pre-registered exploratory** | Report with exploratory multiplicity; not a confirmatory claim |
+
+**Preserved:** conditions A–D; estimands B−A, C−A, **B−C**, **D−A**, (B−C)−(D−A); replay fidelity requirements; routing-window coverage; natural correspondence; injection-dependence diagnostics; odd/even F4 decomposition; essential controls (random, semantic, discriminant ensembles).
 
 ## Notation: finalized principles vs provisional settings
 
@@ -212,7 +222,13 @@ H2 requires meaningful evidence from **both** B−C and D−A, relative to match
 - Record random seeds and Monte Carlo uncertainty.
 - Prespecify primary endpoints and multiplicity handling.
 - Lock confirmatory settings in a **tagged commit** before test access.
-- Leave final power calculations to the scientific pilot.
+- **T005-P-R1:** planning power simulations live in `routerinterp.models.power_sim` (H1 magnitude component; H2 B−C∧D−A). Final confirmatory power still requires pilot-estimated variance at T017.
+- **Test cell (sealed design, not accessed here):** 20 topics × 7 categories × **2** stories/cell = 280 narratives. Inference clusters at the **topic** level (N=20), not story level. Do not expand/repartition without approval.
+
+## Efficiency gates (T005-P-R1; do not weaken identification)
+
+- Prefix-cached continuations and intervention batching may be used for H1/H2/H3 **only after** numerical and routing equivalence to full B=1 forwards (`docs/MINIMAL_PYTORCH_RUNTIME.md` §3.1–3.2).
+- Inadequate equivalence → retain full forwards; descope ensembles/strengths rather than weakening B−C/D−A or controls.
 
 ---
 
