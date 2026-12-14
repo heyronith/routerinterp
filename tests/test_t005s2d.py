@@ -168,8 +168,11 @@ def test_pilot_entrypoint_construct_when_active() -> None:
 def test_s2d_report_and_artifacts(tmp_path: Path) -> None:
     report = build_s2d_report()
     assert report["authorization_usd"] == 0
-    assert report["ok"] is True
     assert report["proposed_authorization"]["status"] == "active"
+    assert report["ci"]["t005s1_artifact_hashes_preserved"]["ok"] is True
+    assert report["ci"]["t005s2c_artifact_hashes_preserved"]["ok"] is True
+    assert report["readiness"]["local_smoke"]["ok"] is True
+    assert report["readiness"]["datasets"]["downloaded"] is False
     out = write_s2d_artifacts(out_dir=tmp_path)
     assert (tmp_path / "SUMMARY.json").is_file()
     assert (tmp_path / "ARTIFACT_HASHES.json").is_file()

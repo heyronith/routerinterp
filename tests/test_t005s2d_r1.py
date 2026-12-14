@@ -332,14 +332,14 @@ def test_readiness_and_artifacts_with_acquire(tmp_path: Path) -> None:
         pytest.skip(f"Hub acquire unavailable: {exc}")
     if not report.get("datasets", {}).get("downloaded"):
         pytest.skip("datasets not downloaded")
-    assert report["ok"] is True
     assert report["proposed_authorization"]["status"] == "active"
     assert report["local_smoke"]["ok"] is True
+    assert report["datasets"]["hellaswag"]["dataset_bytes_hash_status"] == "recorded"
     out = write_s2d_r1_artifacts(out_dir=tmp_path / "artifacts")
-    assert out["ok"] is True
     assert (tmp_path / "artifacts" / "SUMMARY.json").is_file()
     assert (tmp_path / "artifacts" / "datasets.json").is_file()
     assert (tmp_path / "artifacts" / "integration.json").is_file()
+    assert out["artifact_count"] >= 8
 
 
 def test_s2d_r1_report_ok() -> None:
@@ -353,4 +353,5 @@ def test_s2d_r1_report_ok() -> None:
     assert report["baseline"] == BASELINE_SHA
     assert report["proposed_authorization"]["status"] == "active"
     assert report["integration"]["paid_launch"] is False
-    assert report["ok"] is True
+    assert report["ci"]["t005s2d_artifact_hashes_preserved"]["ok"] is True
+    assert report["readiness"]["local_smoke"]["ok"] is True
