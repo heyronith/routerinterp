@@ -135,21 +135,23 @@ class HuginnModelAdapter:
         skip_integrity: bool = False,
         loader: Any | None = None,
     ) -> LoadedHuginn:
-        """Verify integrity (unless skipped for unit mocks), then native-load.
+        """Verify integrity, then native-load with the verified upstream API.
 
-        ``skip_integrity`` is only for tests that inject a fake loader. Production
-        and T005-B paths must leave it false.
+        ``skip_integrity`` is allowed only together with an injected ``loader``
+        test fixture. Production and T005-B paths must leave both unset/default.
+        The loader is always invoked as ``load_fn(root, device=...)`` to match
+        ``xllm.paper_part1.native_inference.load_native_model``.
         """
         root = Path(artifact_dir)
+        if skip_integrity and loader is None:
+            raise ValueError(
+                "skip_integrity is restricted to injected test fixtures; "
+                "provide loader=..."
+            )
         if not skip_integrity:
             verify_local_checkpoint(root, self.pins)
         load_fn = loader or import_native_loader()
-        target = device
-        try:
-            model, tokenizer, model_config = load_fn(root, device=target)
-        except TypeError:
-            # Some stubs omit the device kwarg.
-            model, tokenizer, model_config = load_fn(root)
+        model, tokenizer, model_config = load_fn(root, device=device)
         assert_architecture_matches(model_config, self.pins)
         model.eval()
         freeze_parameters(model)

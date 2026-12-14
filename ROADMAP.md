@@ -52,8 +52,9 @@ May proceed after IPR-01 clearance. T005-A is the authorized local preparation; 
 
 | ID | Task | Status |
 | --- | --- | --- |
-| T005-A | Huginn integration preparation (adapter; integrity; deps; guarded Modal prep; dry-run) | Implemented — **pending research-lead audit** ($0) |
-| T005-B | Authorized download + H100 FA3 smoke | Not started — proposed **$10** (user approval) |
+| T005-A | Huginn integration preparation | Audited `598d4c7…` — **not approved** (integration blockers) |
+| T005-A-R1 | Executable jobs, Xet retrieval, guarded lifecycle, $15 plan | Implemented — **pending research-lead audit** ($0) |
+| T005-B | Authorized image/volume/download + H100 FA3 smoke | Not started — proposed cumulative **$15** (user approval) |
 | T005 | Huginn-500B integration (complete only after T005-B) | **Incomplete** |
 | T006 | Architecture mapping (empirical 8/12/8 map; cross-iteration routers; site verification) | Not started |
 | T007 | Instrumentation (hooks; injection records; clamp/replay; `tokens_per_expert`) | Not started |

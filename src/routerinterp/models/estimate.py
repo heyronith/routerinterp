@@ -15,37 +15,52 @@ from routerinterp.models.checkpoint import build_fetch_plan, plan_as_dict
 from routerinterp.models.pins import load_huginn_pins
 from routerinterp.models.smoke import acceptance_criteria_dict
 
-# Weight footprint from approved model.toml (~16.36 GiB) plus tokenizer headroom.
 CHECKPOINT_GIB = 17.0
-# Prefer CPU download+verify before allocating H100.
+
+# --- Per-operation envelopes (distinct run IDs at authorization time) ---
+
 DOWNLOAD_CPU_CORES = 8.0
 DOWNLOAD_MEMORY_GIB = 16.0
-DOWNLOAD_RUNTIME_SECONDS = 2400.0  # 40 min envelope for HF snapshot + hash verify
+DOWNLOAD_RUNTIME_SECONDS = 2400.0
 DOWNLOAD_STARTUP_TIMEOUT = 300.0
 DOWNLOAD_STARTUP_OVERHEAD = 120.0
 DOWNLOAD_SCALEDOWN = 10.0
-# Network egress if Modal bills outbound; HF→Modal may be free but envelope budgets it.
 DOWNLOAD_NETWORK_EGRESS_GIB = 20.0
-# Persistent volume: charge ~1 month × footprint for first authorized window.
 VOLUME_STORAGE_GIB_MONTHS = 20.0
 
-# H100 smoke: host RAM comfort for loader + BF16 resident weights (~16 GiB) + overhead.
 SMOKE_GPU = "H100"
 SMOKE_CPU_CORES = 8.0
 SMOKE_MEMORY_GIB = 64.0
-SMOKE_RUNTIME_SECONDS = 1800.0  # 30 min: load + short forwards + provenance
+SMOKE_RUNTIME_SECONDS = 1800.0
 SMOKE_STARTUP_TIMEOUT = 600.0
 SMOKE_STARTUP_OVERHEAD = 600.0
 SMOKE_SCALEDOWN = 10.0
 
-# Image construction is separately authorized; include planning-only estimate notes.
-IMAGE_BUILD_NOTE = (
-    "Remote image build (CUDA extensions + FlashAttention 3) is NOT covered by the "
-    "CPU/GPU run envelopes below and requires separate authorization. First-time "
-    "FA3/xLLM extension compiles can dominate early spend; plan $2–5 contingency."
-)
+# Image build: CPU/devel compile. Wall-clock is poorly bounded before execution.
+IMAGE_CPU_CORES = 8.0
+IMAGE_MEMORY_GIB = 32.0
+IMAGE_RUNTIME_SECONDS = 7200.0  # 2h planning envelope; may still overrun
+IMAGE_STARTUP_TIMEOUT = 600.0
+IMAGE_STARTUP_OVERHEAD = 600.0
+IMAGE_SCALEDOWN = 10.0
 
-PROPOSED_T005B_BUDGET_USD = 10.0
+# Volume creation is nearly free; still requires an authorization row.
+VOLUME_CPU_CORES = 1.0
+VOLUME_MEMORY_GIB = 2.0
+VOLUME_RUNTIME_SECONDS = 120.0
+VOLUME_STARTUP_TIMEOUT = 60.0
+VOLUME_STARTUP_OVERHEAD = 60.0
+VOLUME_SCALEDOWN = 10.0
+
+PROPOSED_T005B_BUDGET_USD = 15.0
+
+IMAGE_BUILD_NOTE = (
+    "Remote image build (CUDA extensions + FlashAttention 3 hopper + xLLM "
+    "xllm_extension) cannot be bounded reliably before execution. Compile time "
+    "depends on cold caches, FA3 hopper build, and Modal builder scheduling. "
+    "The 2h CPU envelope below is a planning ceiling, not a guarantee. "
+    "Authorize image construction as its own run_id; escalate if overrun."
+)
 
 
 def download_resource_spec() -> ResourceSpec:
@@ -74,9 +89,42 @@ def smoke_resource_spec() -> ResourceSpec:
         startup_overhead_seconds=SMOKE_STARTUP_OVERHEAD,
         scaledown_window_seconds=SMOKE_SCALEDOWN,
         startup_timeout_seconds=SMOKE_STARTUP_TIMEOUT,
-        # Volume already provisioned / charged in the download phase.
         storage_gib_months=0.0,
-        network_egress_gib=0.5,  # artifact upload headroom
+        network_egress_gib=0.5,
+        max_containers=1,
+        min_containers=0,
+        retries=0,
+    )
+
+
+def image_build_resource_spec() -> ResourceSpec:
+    return ResourceSpec(
+        cpu_cores=IMAGE_CPU_CORES,
+        memory_gib=IMAGE_MEMORY_GIB,
+        gpu=None,
+        max_runtime_seconds=IMAGE_RUNTIME_SECONDS,
+        startup_overhead_seconds=IMAGE_STARTUP_OVERHEAD,
+        scaledown_window_seconds=IMAGE_SCALEDOWN,
+        startup_timeout_seconds=IMAGE_STARTUP_TIMEOUT,
+        storage_gib_months=0.0,
+        network_egress_gib=2.0,
+        max_containers=1,
+        min_containers=0,
+        retries=0,
+    )
+
+
+def volume_create_resource_spec() -> ResourceSpec:
+    return ResourceSpec(
+        cpu_cores=VOLUME_CPU_CORES,
+        memory_gib=VOLUME_MEMORY_GIB,
+        gpu=None,
+        max_runtime_seconds=VOLUME_RUNTIME_SECONDS,
+        startup_overhead_seconds=VOLUME_STARTUP_OVERHEAD,
+        scaledown_window_seconds=VOLUME_SCALEDOWN,
+        startup_timeout_seconds=VOLUME_STARTUP_TIMEOUT,
+        storage_gib_months=VOLUME_STORAGE_GIB_MONTHS,
+        network_egress_gib=0.0,
         max_containers=1,
         min_containers=0,
         retries=0,
@@ -103,43 +151,65 @@ def _estimate_dict(spec: ResourceSpec) -> dict[str, Any]:
 
 
 def t005b_cost_plan() -> dict[str, Any]:
-    """Auditable dry-run plan for proposed T005-B ($10 subject to user approval)."""
+    """Auditable dry-run plan for proposed cumulative T005-B ($15 proposal)."""
     pins = load_huginn_pins()
     plan = build_fetch_plan()
+    image = _estimate_dict(image_build_resource_spec())
+    volume = _estimate_dict(volume_create_resource_spec())
     download = _estimate_dict(download_resource_spec())
     smoke = _estimate_dict(smoke_resource_spec())
-    combined = float(download["total_usd"]) + float(smoke["total_usd"])
+    sum_known = (
+        float(image["total_usd"])
+        + float(volume["total_usd"])
+        + float(download["total_usd"])
+        + float(smoke["total_usd"])
+    )
     cfg = load_compute_config()
     return {
         "task": "T005-B",
         "status": "proposed_not_authorized",
-        "proposed_budget_usd": PROPOSED_T005B_BUDGET_USD,
-        "combined_run_estimate_usd": round(combined, 6),
-        "headroom_usd": round(PROPOSED_T005B_BUDGET_USD - combined, 6),
+        "proposed_cumulative_budget_usd": PROPOSED_T005B_BUDGET_USD,
+        "proposed_budget_usd": PROPOSED_T005B_BUDGET_USD,  # alias for prior readers
+        "operations": {
+            "image_build": {
+                **image,
+                "suggested_run_id": "T005-B-image-build",
+                "bound_reliable": False,
+                "note": IMAGE_BUILD_NOTE,
+            },
+            "volume_create": {
+                **volume,
+                "suggested_run_id": "T005-B-volume-create",
+                "bound_reliable": True,
+            },
+            "checkpoint_download": {
+                **download,
+                "suggested_run_id": "T005-B-checkpoint-download",
+                "bound_reliable": True,
+            },
+            "gpu_smoke": {
+                **smoke,
+                "suggested_run_id": "T005-B-gpu-smoke",
+                "bound_reliable": True,
+            },
+        },
+        # Back-compat phase aliases used by earlier T005-A docs/tests.
         "phases": {
             "cpu_download_and_integrity": download,
             "h100_smoke_inference": smoke,
+            "image_build": image,
+            "volume_create": volume,
         },
-        "covers": [
-            "GPU and CPU resources",
-            "Host memory",
-            "Checkpoint download and integrity verification (CPU-first)",
-            "Model loading",
-            "Smoke-test inference",
-            "Persistent cache storage (volume gib-months in download phase)",
-            "Artifact storage / small egress headroom",
-            "Shutdown / scaledown window",
-        ],
-        "separate_authorization_required": [
-            "Remote Modal image construction (CUDA/xLLM/FA3)",
-            "Volume creation if routerinterp-models does not yet exist",
-        ],
+        "sum_of_operation_estimates_usd": round(sum_known, 6),
+        "combined_run_estimate_usd": round(sum_known, 6),
+        "headroom_usd": round(PROPOSED_T005B_BUDGET_USD - sum_known, 6),
         "image_build_note": IMAGE_BUILD_NOTE,
         "checkpoint_fetch_plan": plan_as_dict(plan),
         "acceptance_criteria": acceptance_criteria_dict(pins),
         "hf_secret": {
             "modal_secret_name": plan.hf_secret_name,
             "env_var": plan.hf_token_env,
+            "configurable_env": "ROUTERINTERP_HF_SECRET_NAME",
             "verify_before_execution": True,
             "never_log_token": True,
         },
@@ -152,10 +222,12 @@ def t005b_cost_plan() -> dict[str, Any]:
         "pricing_source": cfg["pricing"]["source_url"],
         "pricing_retrieved_date": cfg["pricing"]["retrieved_date"],
         "recommendation": (
-            f"Authorize up to ${PROPOSED_T005B_BUDGET_USD:.0f} for T005-B with the "
-            "download + H100 envelopes above. Do not shrink the H100 host memory "
-            "below 64 GiB or the runtime below 30 minutes merely to fit a lower "
-            "estimate; first-load timing is unmeasured. Image build spend is extra."
+            f"Authorize a cumulative T005-B ceiling of "
+            f"${PROPOSED_T005B_BUDGET_USD:.0f} with distinct run_ids and "
+            "resource envelopes for image_build, volume_create, "
+            "checkpoint_download, and gpu_smoke. Image-build spend is the "
+            "least reliable estimate; keep headroom and do not shrink the "
+            "H100 64 GiB / 30 min smoke envelope."
         ),
     }
 
@@ -163,7 +235,7 @@ def t005b_cost_plan() -> dict[str, Any]:
 def dry_run_t005b(
     authorization: Authorization | None = None,
 ) -> dict[str, Any]:
-    """Local dry-run for both planned envelopes. Never contacts Modal."""
+    """Local dry-run for all planned envelopes. Never contacts Modal."""
     auth = authorization or Authorization(
         task_id="T005-B",
         run_id="local-dry-run",
@@ -173,6 +245,8 @@ def dry_run_t005b(
     )
     return {
         "plan": t005b_cost_plan(),
+        "image_build_dry_run": dry_run(auth, image_build_resource_spec()),
+        "volume_create_dry_run": dry_run(auth, volume_create_resource_spec()),
         "download_dry_run": dry_run(auth, download_resource_spec()),
         "smoke_dry_run": dry_run(auth, smoke_resource_spec()),
     }

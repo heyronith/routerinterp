@@ -4,6 +4,13 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T005-A-R1 — Executable integration preparation (2026-12-13)
+
+- Replaced placeholder Modal jobs with real CPU download (manifest-first Xet retrieval, integrity, volume commit) and H100 smoke (measured checks + provenance).
+- Migrated HF retrieval to Xet (`HF_XET_HIGH_PERFORMANCE`); pinned `huggingface_hub==2.7.0` and FA3 hopper `e2743ab…`; removed obsolete `hf_transfer` / symlink kwargs.
+- Added guarded lifecycle entrypoints for image build, volume create, download, and GPU smoke; production authorizations remain empty.
+- Proposed cumulative T005-B ceiling **$15** with per-operation envelopes (proposal only). Expenditure: **$0**.
+
 ### T005-A — MoE-Huginn integration preparation (2026-12-13)
 
 - Implemented Huginn pins, upstream-aligned manifest verification, checkpoint fetch plan (no download), native loader adapter, smoke acceptance criteria, and T005-B cost envelopes.

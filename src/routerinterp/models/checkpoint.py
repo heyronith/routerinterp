@@ -86,8 +86,9 @@ def plan_as_dict(plan: CheckpointFetchPlan) -> dict[str, Any]:
         ),
         "note": (
             "Reuse Modal Secret via HF_TOKEN; never log the token. "
-            "Download with huggingface_hub snapshot_download into the volume. "
-            "Verify all manifest files before any GPU load. "
+            "Download with huggingface_hub snapshot_download (Xet / "
+            "HF_XET_HIGH_PERFORMANCE) into the volume. Restrict to "
+            "manifest-listed files. Verify all sizes/hashes before GPU load. "
             "No silent revision/checkpoint fallback."
         ),
     }
@@ -108,14 +109,19 @@ def verify_local_checkpoint(
 
 
 def download_kwargs(plan: CheckpointFetchPlan) -> dict[str, Any]:
-    """Keyword arguments for ``huggingface_hub.snapshot_download`` (T005-B)."""
-    return {
-        "repo_id": plan.hub_id,
-        "revision": plan.hub_revision,
-        "local_dir": plan.volume_artifact_path,
-        # Optimized HF transfer when available; token from env/secret only.
-        "local_dir_use_symlinks": False,
-    }
+    """Keyword arguments for ``huggingface_hub.snapshot_download`` (T005-B).
+
+    Uses Xet-era Hub APIs only. Removed parameters such as
+    ``local_dir_use_symlinks`` are intentionally absent. Prefer
+    ``routerinterp.models.retrieval.snapshot_download_kwargs`` for allow_patterns.
+    """
+    from routerinterp.models.retrieval import snapshot_download_kwargs
+
+    return snapshot_download_kwargs(
+        plan,
+        local_dir=plan.volume_artifact_path,
+        allow_patterns=["artifact_manifest.json"],
+    )
 
 
 def assert_no_revision_fallback(

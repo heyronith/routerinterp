@@ -11,13 +11,20 @@ def main() -> None:
     report = dry_run_t005b()
     print(json.dumps(report["plan"], indent=2, sort_keys=True))
     print()
-    download = report["download_dry_run"]
-    smoke = report["smoke_dry_run"]
-    print("download submission_allowed:", download["submission_allowed"])
-    print("download blocked_reason:", download["blocked_reason"])
-    print("smoke submission_allowed:", smoke["submission_allowed"])
-    print("smoke blocked_reason:", smoke["blocked_reason"])
+    for name in (
+        "image_build_dry_run",
+        "volume_create_dry_run",
+        "download_dry_run",
+        "smoke_dry_run",
+    ):
+        block = report[name]
+        print(f"{name} submission_allowed:", block["submission_allowed"])
+        print(f"{name} blocked_reason:", block["blocked_reason"])
     print("would_contact_modal: False")
+    print(
+        "proposed_cumulative_budget_usd:",
+        report["plan"]["proposed_cumulative_budget_usd"],
+    )
 
 
 if __name__ == "__main__":

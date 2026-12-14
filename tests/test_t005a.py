@@ -336,7 +336,7 @@ def test_adapter_mock_loader_and_logits(tmp_path: Path) -> None:
         vocab_size=pins.vocab_size,
     )
 
-    def fake_loader(_root: Path, device: str | None = None) -> tuple[Any, Any, Any]:
+    def fake_loader(_root: Path, *, device: str | None = None) -> tuple[Any, Any, Any]:
         return FakeModel(), FakeTok(), config
 
     adapter = HuginnModelAdapter(pins=pins)
@@ -461,6 +461,7 @@ def test_dry_run_t005b_blocked_and_local() -> None:
         report = dry_run_t005b()
         plan = report["plan"]
         assert plan["proposed_budget_usd"] == PROPOSED_T005B_BUDGET_USD
+        assert plan["proposed_cumulative_budget_usd"] == 15.0
         assert plan["combined_run_estimate_usd"] < PROPOSED_T005B_BUDGET_USD
         assert report["download_dry_run"]["would_contact_modal"] is False
         assert report["smoke_dry_run"]["would_contact_modal"] is False
