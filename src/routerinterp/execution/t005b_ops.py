@@ -100,6 +100,10 @@ def cmd_plan() -> dict[str, Any]:
                 "python -m routerinterp.execution.t005b_ops "
                 "image-build --which gpu --run-id T005-B-image-build-R2"
             ),
+            "image-build-R3": (
+                "python -m routerinterp.execution.t005b_ops "
+                "image-build --which gpu --run-id T005-B-image-build-R3"
+            ),
             "checkpoint-download": (
                 "python -m routerinterp.execution.t005b_ops checkpoint-download"
             ),

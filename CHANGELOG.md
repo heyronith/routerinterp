@@ -4,13 +4,12 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
-### T005-B-R3 — Build pipeline correction (2026-12-14)
+### T005-B-R3 — Build pipeline correction + remote attempt (2026-12-14)
 
-- Local-only ($0): standalone compiler preflight + post-validate scripts via `add_local_file(copy=True)`.
-- Single-line `run_commands` stages for preflight / FA3 / xLLM / dependency validation; script contents in recipe hash.
-- Local `bash -n` + pinned Modal SDK `1.7.0` image-definition validation (no remote compile).
-- Functional preflight fix: robust nvcc release parse (not `V12.8.93`), PyTorch ABI via `get_compiler_abi_compatibility_and_version`, `importlib.metadata` version checks, fixture regression tests.
-- Volumes, checkpoint, ledger, and prior failure evidence preserved. No new paid authorization.
+- Local-only stages then controlled remote: standalone preflight/post-validate scripts via `add_local_file(copy=True)`.
+- Exact version gates: torch `2.11.0+cu128`, CUDA `12.8`, FA3 `3.0.0`, huggingface_hub `2.7.0`.
+- Authorized one-shot `T005-B-image-build-R3` at ≤$3.65 under existing $15 campaign; preserve $4 smoke auth.
+- Volumes, checkpoint, and prior ledger entries preserved.
 
 ### T005-B-R2 — CUDA compiler correction attempt (2026-12-14)
 

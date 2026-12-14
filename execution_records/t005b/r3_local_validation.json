@@ -16,9 +16,9 @@
     "abi_check": "torch.utils.cpp_extension.get_compiler_abi_compatibility_and_version",
     "nvcc_release_parse": "regex:release\\s+(MAJOR.MINOR)",
     "post_install_version_source": "importlib.metadata",
-    "post_validate_script_sha256": "b76b75b7899a81a7237f0f7594bfe2e55b006d9767bdcc00c645f8e8682bce33",
-    "preflight_script_sha256": "73ac1c944b01b87ea3c1f1238d29c1b08156d861765095767eda9bd295a75ad0",
-    "validate_lib_sha256": "da5e13a9b1bb0da2d41671ed61e1d3c667b97f3f14954d6fbb7e555d3798f175"
+    "post_validate_script_sha256": "3a3be90ab94d98306614501d09b462199cccbae3820377cad11e9328cd8ec55d",
+    "preflight_script_sha256": "aff4e6c7c435ad4ce4a70ed8498449cd1f640638641c4c83dea9d0ffce3b2d6b",
+    "validate_lib_sha256": "4868575f8ef60faceca3a6a9f41c2c2992a6625e28f06a6d73fd1e03405eaf20"
   },
   "exact_build_instructions": {
     "notes": [
@@ -45,6 +45,13 @@
       }
     ]
   },
+  "exact_version_gates": {
+    "flash_attn_3": "3.0.0",
+    "huggingface_hub": "2.7.0",
+    "nvcc_release": "12.8",
+    "torch": "2.11.0+cu128",
+    "torch_cuda": "12.8"
+  },
   "fa3_commit": "e2743ab5b3803bb672b16437ba98a3b1d4576c50",
   "functional_checks": {
     "compiler_abi_via_get_compiler_abi_compatibility_and_version": true,
@@ -59,7 +66,7 @@
     "multiline_run_commands": [],
     "ok": true,
     "pinned_sdk": "1.7.0",
-    "recipe_hash": "3a73848860a13170c0112718c2657aae51718c0ada4170274d50de80d08e49ee",
+    "recipe_hash": "92dd7bf43b6c49a88550dc8dcf4c7c122d62cf7f41c35a1681577e7fe528c099",
     "remote_build_executed": false,
     "run_command_count": 9,
     "sdk_version": "1.7.0",
@@ -74,6 +81,7 @@
   "paid_authorization_added": false,
   "pinned_modal_sdk": "1.7.0",
   "prerequisite_commit": "877f4cb19d56151dbb48d3fe815135528f3f2d3a",
+  "prerequisite_commit_for_remote": "40f6d035e9165d7a8220e58af8ceacb0fe2f1fea",
   "preserved": {
     "checkpoint": "IFM/LoopedLM-P1-moe-huginn-500b @ f1321d5\u2026 manifest 9737e916\u2026",
     "ledger_consumed_run_ids": [
@@ -93,7 +101,7 @@
       "routerinterp-artifacts"
     ]
   },
-  "recipe_hash": "3a73848860a13170c0112718c2657aae51718c0ada4170274d50de80d08e49ee",
+  "recipe_hash": "92dd7bf43b6c49a88550dc8dcf4c7c122d62cf7f41c35a1681577e7fe528c099",
   "remote_build_executed": false,
   "revised_cost_estimate": {
     "campaign_cap_usd": 15.0,

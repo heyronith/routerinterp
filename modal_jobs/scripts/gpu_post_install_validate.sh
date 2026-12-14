@@ -22,5 +22,10 @@ export CXX="${GPU_CXX}"
 export CUDA_HOME="${GPU_CUDA_HOME}"
 export PYTHONPATH="/opt/xllm-loop:${PYTHONPATH:-}"
 
-# importlib.metadata version checks (not fragile pip-freeze substrings).
-python "${VALIDATE_PY}" post-install
+PYTHON_BIN="${ROUTERINTERP_PYTHON:-python}"
+if ! command -v "${PYTHON_BIN}" >/dev/null 2>&1; then
+  PYTHON_BIN=python3
+fi
+
+# Exact approved distribution versions via importlib.metadata.
+"${PYTHON_BIN}" "${VALIDATE_PY}" post-install

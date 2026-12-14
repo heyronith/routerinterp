@@ -18,10 +18,12 @@
   "billing_before_download.txt": "f1df677bb305b2dc3440e02e5e3b6c8def6db729e74f34ed3a449475fc8172d3",
   "billing_before_r1.txt": "bcdb05181ecc662048aa0e6f7d58fe6c50c39903d07b95a2983869692bdfb7a3",
   "billing_before_r2.txt": "39b54f059a59434110e3a745da16f52b2999727043376aef48430d7c44aaeda7",
+  "billing_before_r3.txt": "37da3a8e31f6cc577f858595891ad8d17ac8814deb9fcdca74263f0ea6ece2ef",
   "billing_final.txt": "a54d5f9526d66f3f28cad745ebe99f17b05093a7b341fbcf0d530191bcd3399a",
   "preflight.json": "4bb0b7dea33bd61d751a8d0e80dbb22c46480a49010ef4ebe3969e3e2b723a93",
   "r1_preflight.json": "91b0c454eea93153fd4885a3c1752fa2ffc499cb69a6790eb44c7546e76a80c7",
   "r2_preflight.json": "78c5d1c16b3a828cb4e3c338900ef2d9ad119ad1ed1ac9e2a6380e2e009bdef4",
-  "r3_image_recipe_identity.json": "ff0bae5ef23dd760b0668d39b53264d628b749ade092230c3a4d4daa435bbe23",
-  "r3_local_validation.json": "fcd58d4b0868432ccd174b9c8ebf1abad7f7b7a54b9b3c2c622ae789fff6e1a3"
+  "r3_image_recipe_identity.json": "ae2a9b0da04a417397b56b6b23b8fbc97fd147d46e23cdf406215c443eb70dcb",
+  "r3_local_validation.json": "6f0a418d04c6dd3428dc29f0c4a5b9cf93230e598d3084a681fc82869871b651",
+  "r3_preflight.json": "33503381ca7d240cc6cc74962f43ea99d22ebc3e3a3e0c317c3d2c8fad402ef6"
 }

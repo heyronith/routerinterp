@@ -19,12 +19,22 @@ from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
 
-EXPECTED_TORCH_PREFIX = "2.11.0"
-EXPECTED_TORCH_CUDA_PREFIX = "12.8"
-EXPECTED_NVCC_RELEASE_PREFIX = "12.8"
-EXPECTED_HF_HUB_PREFIX = "2.7.0"
+from packaging.version import InvalidVersion, Version
+
+# Approved exact identities (local labels required when specified).
+EXPECTED_TORCH = "2.11.0+cu128"
+EXPECTED_TORCH_CUDA = "12.8"
+EXPECTED_NVCC_RELEASE = "12.8"
+EXPECTED_FA3 = "3.0.0"
+EXPECTED_HF_HUB = "2.7.0"
 EXPECTED_CC_NAME = "gcc-13"
 EXPECTED_CXX_NAME = "g++-13"
+
+# Back-compat aliases used by older tests / callers.
+EXPECTED_TORCH_PREFIX = "2.11.0"
+EXPECTED_TORCH_CUDA_PREFIX = EXPECTED_TORCH_CUDA
+EXPECTED_NVCC_RELEASE_PREFIX = EXPECTED_NVCC_RELEASE
+EXPECTED_HF_HUB_PREFIX = EXPECTED_HF_HUB
 DEFAULT_CC = "/usr/bin/gcc-13"
 DEFAULT_CXX = "/usr/bin/g++-13"
 DEFAULT_CUDA_HOME = "/usr/local/cuda"
@@ -94,42 +104,62 @@ def parse_nvcc_release(nvcc_version_text: str) -> str:
     return match.group(1)
 
 
+def version_matches_approved(actual: str, expected: str) -> bool:
+    """Require approved PEP 440 identity, including local labels when set.
+
+    ``2.11.0+cu128`` matches only that full identity (not bare ``2.11.0`` or
+    another CUDA local tag). Plain versions like ``3.0.0`` / ``2.7.0`` /
+    ``12.8`` require equal base versions with no unexpected local label.
+    """
+    try:
+        actual_v = Version(actual)
+        expected_v = Version(expected)
+    except InvalidVersion:
+        return False
+    if actual_v.base_version != expected_v.base_version:
+        return False
+    return (actual_v.local or "") == (expected_v.local or "")
+
+
 def require_nvcc_release(
     nvcc_version_text: str,
     *,
-    expected_prefix: str = EXPECTED_NVCC_RELEASE_PREFIX,
+    expected: str = EXPECTED_NVCC_RELEASE,
 ) -> str:
-    """Parse and accept only the expected CUDA toolkit release family."""
+    """Parse and accept only the approved CUDA toolkit release (exact)."""
     release = parse_nvcc_release(nvcc_version_text)
     print(f"nvcc_release={release}")
-    if not release.startswith(expected_prefix):
+    if not version_matches_approved(release, expected):
         raise ValidationError(
-            f"incompatible nvcc release: {release} "
-            f"(expected {expected_prefix}.x)"
+            f"incompatible nvcc release: {release} (expected exact {expected})"
         )
-    print(f"nvcc_release_ok prefix={expected_prefix}")
+    print(f"nvcc_release_ok expected={expected}")
     return release
 
 
 def require_torch_cuda_build(
     torch_mod: Any,
     *,
-    torch_prefix: str = EXPECTED_TORCH_PREFIX,
-    cuda_prefix: str = EXPECTED_TORCH_CUDA_PREFIX,
+    torch_expected: str = EXPECTED_TORCH,
+    cuda_expected: str = EXPECTED_TORCH_CUDA,
 ) -> dict[str, str]:
-    """Verify the exact PyTorch version family and CUDA build tag."""
+    """Verify approved PyTorch ``2.11.0+cu128`` and CUDA ``12.8`` identities."""
     version = str(torch_mod.__version__)
     cuda_tag = torch_mod.version.cuda
     print(f"torch={version}")
     print(f"torch.version.cuda={cuda_tag}")
-    if not version.startswith(torch_prefix):
-        raise ValidationError(f"unexpected torch version {version!r}")
+    if not version_matches_approved(version, torch_expected):
+        raise ValidationError(
+            f"unexpected torch version {version!r} "
+            f"(expected exact {torch_expected!r})"
+        )
     if cuda_tag is None:
         raise ValidationError("torch was not built with CUDA")
     cuda_tag_s = str(cuda_tag)
-    if not cuda_tag_s.startswith(cuda_prefix):
+    if not version_matches_approved(cuda_tag_s, cuda_expected):
         raise ValidationError(
-            f"unexpected torch CUDA build {cuda_tag_s!r} (expected {cuda_prefix}.x)"
+            f"unexpected torch CUDA build {cuda_tag_s!r} "
+            f"(expected exact {cuda_expected!r})"
         )
     print(f"torch_cuda_build_ok {cuda_tag_s}")
     return {"torch": version, "torch_cuda": cuda_tag_s}
@@ -166,9 +196,9 @@ def require_distribution_versions(
     *,
     metadata: Any = importlib.metadata,
 ) -> dict[str, str]:
-    """Validate installed distributions via ``importlib.metadata`` versions."""
+    """Validate installed distributions via exact approved version identities."""
     found: dict[str, str] = {}
-    for name, prefix in requirements.items():
+    for name, expected in requirements.items():
         try:
             ver = str(metadata.version(name))
         except importlib.metadata.PackageNotFoundError as exc:
@@ -176,10 +206,10 @@ def require_distribution_versions(
                 f"required distribution not installed: {name}"
             ) from exc
         print(f"distribution {name}=={ver}")
-        if prefix is not None and not ver.startswith(prefix):
+        if expected is not None and not version_matches_approved(ver, expected):
             raise ValidationError(
                 f"distribution {name} version {ver!r} "
-                f"does not start with {prefix!r}"
+                f"does not match approved {expected!r}"
             )
         found[name] = ver
         print(f"distribution_ok {name}")
@@ -282,9 +312,9 @@ def run_post_install_validate(
 
     versions = require_distribution_versions(
         {
-            "torch": EXPECTED_TORCH_PREFIX,
-            "flash_attn_3": None,
-            "huggingface_hub": EXPECTED_HF_HUB_PREFIX,
+            "torch": EXPECTED_TORCH,
+            "flash_attn_3": EXPECTED_FA3,
+            "huggingface_hub": EXPECTED_HF_HUB,
         },
         metadata=metadata,
     )
@@ -313,7 +343,7 @@ def _cmd_check_nvcc(args: argparse.Namespace) -> int:
             [nvcc, "--version"],
             text=True,
         )
-    require_nvcc_release(text, expected_prefix=args.expected_prefix)
+    require_nvcc_release(text, expected=args.expected)
     return 0
 
 
@@ -348,8 +378,9 @@ def main(argv: list[str] | None = None) -> int:
         help="nvcc binary to execute when --text/--file are omitted",
     )
     p_nvcc.add_argument(
-        "--expected-prefix",
-        default=EXPECTED_NVCC_RELEASE_PREFIX,
+        "--expected",
+        default=EXPECTED_NVCC_RELEASE,
+        help="Approved CUDA release (exact major.minor)",
     )
     p_nvcc.set_defaults(func=_cmd_check_nvcc)
 

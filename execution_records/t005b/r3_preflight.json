@@ -1,0 +1,42 @@
+{
+  "allocation_reduced_for_billing": false,
+  "billing_delta_since_r2": 0.0,
+  "campaign_cap_usd": 15.0,
+  "campaign_consumed_usd": 7.343531,
+  "exact_version_gates": {
+    "flash_attn_3": "3.0.0",
+    "huggingface_hub": "2.7.0",
+    "nvcc_release": "12.8",
+    "torch": "2.11.0+cu128",
+    "torch_cuda": "12.8"
+  },
+  "gpu_smoke_estimate_usd": 3.4877008,
+  "gpu_smoke_preserved_usd": 4.0,
+  "image_build_allocation_usd": 3.65,
+  "image_build_estimate_usd": 1.4533104,
+  "ledger_preserved": {
+    "T005-B-checkpoint-download": 1.1802672,
+    "T005-B-image-build": 1.4533104,
+    "T005-B-image-build-R1": 1.4533104,
+    "T005-B-image-build-R2": 1.4533104,
+    "T005-B-volume-create": 1.8033325999999998
+  },
+  "platform_billing_before": {
+    "billed_cost_usd": 3.21,
+    "metered_cost_usd": 71.87
+  },
+  "prerequisite_commit": "40f6d035e9165d7a8220e58af8ceacb0fe2f1fea",
+  "preserve_checkpoint": true,
+  "preserve_ledger": true,
+  "preserve_volumes": true,
+  "proceed": true,
+  "rebuild_and_smoke_need_usd": 4.9410112,
+  "recipe_hash": "92dd7bf43b6c49a88550dc8dcf4c7c122d62cf7f41c35a1681577e7fe528c099",
+  "remaining_usd": 7.656469,
+  "retry_run_id": "T005-B-image-build-R3",
+  "task": "T005-B-R3-remote",
+  "volumes_verified": {
+    "routerinterp-artifacts": "listed_present",
+    "routerinterp-models": "listed_present"
+  }
+}

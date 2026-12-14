@@ -40,8 +40,14 @@ echo "CUDA_HOME=${CUDA_HOME}"
 echo "TORCH_CUDA_ARCH_LIST=${TORCH_CUDA_ARCH_LIST}"
 echo "FLASH_ATTENTION_FORCE_BUILD=${FLASH_ATTENTION_FORCE_BUILD}"
 
+# Prefer explicit interpreter (Modal image provides ``python``; fixtures may set this).
+PYTHON_BIN="${ROUTERINTERP_PYTHON:-python}"
+if ! command -v "${PYTHON_BIN}" >/dev/null 2>&1; then
+  PYTHON_BIN=python3
+fi
+
 # Robust release-pattern parse (not positional awk / V12.8.93 tag).
-python "${VALIDATE_PY}" check-nvcc --text "${NVCC_TEXT}"
+"${PYTHON_BIN}" "${VALIDATE_PY}" check-nvcc --text "${NVCC_TEXT}"
 
 # Torch CUDA build + get_compiler_abi_compatibility_and_version + build deps.
-python "${VALIDATE_PY}" preflight
+"${PYTHON_BIN}" "${VALIDATE_PY}" preflight

@@ -71,6 +71,7 @@ OPERATION_RETRY_RUN_IDS: dict[OperationName, frozenset[str]] = {
         {
             "T005-B-image-build-R1",
             "T005-B-image-build-R2",
+            "T005-B-image-build-R3",
         }
     ),
 }

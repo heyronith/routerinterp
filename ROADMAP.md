@@ -59,7 +59,7 @@ May proceed after IPR-01 clearance. T005-A is the authorized local preparation; 
 | T005-B | Authorized volume/download/image/smoke ($15) | Checkpoint OK; image-build failed |
 | T005-B-R1 | Controlled image rebuild (`T005-B-image-build-R1`) | Failed — FA3 clang++/wheel-URL |
 | T005-B-R2 | gcc-13 CUDA compiler correction (`T005-B-image-build-R2`) | **Stopped** — Modal multiline run_commands parse; smoke not started |
-| T005-B-R3 | Build pipeline correction (scripts + staged RUN; local only) | **Stopped for audit** — $0 local validation; no remote build |
+| T005-B-R3 | Staged pipeline + exact version gates; remote image-build-R3 | **In progress** — authorized under existing $15 campaign |
 | T005 | Huginn-500B integration (complete only after T005-B) | **Incomplete — not independently approved** |
 | T006 | Architecture mapping (empirical 8/12/8 map; cross-iteration routers; site verification) | Not started |
 | T007 | Instrumentation (hooks; injection records; clamp/replay; `tokens_per_expert`) | Not started |

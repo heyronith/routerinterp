@@ -40,24 +40,24 @@
       "nvcc_release_parse": "regex:release\\s+(MAJOR.MINOR)",
       "post_install_version_source": "importlib.metadata",
       "post_validate_script": {
-        "content_bytes": 917,
+        "content_bytes": 1039,
         "path": "modal_jobs/scripts/gpu_post_install_validate.sh",
-        "sha256": "b76b75b7899a81a7237f0f7594bfe2e55b006d9767bdcc00c645f8e8682bce33"
+        "sha256": "3a3be90ab94d98306614501d09b462199cccbae3820377cad11e9328cd8ec55d"
       },
       "preflight_before_expensive_compile": true,
       "preflight_script": {
-        "content_bytes": 1538,
+        "content_bytes": 1767,
         "path": "modal_jobs/scripts/gpu_compiler_preflight.sh",
-        "sha256": "73ac1c944b01b87ea3c1f1238d29c1b08156d861765095767eda9bd295a75ad0"
+        "sha256": "aff4e6c7c435ad4ce4a70ed8498449cd1f640638641c4c83dea9d0ffce3b2d6b"
       },
       "source_notes": {
         "fa3": "hopper/setup.py uses FLASH_ATTENTION_FORCE_BUILD, CUDA_HOME, and torch cpp_extension (expects g++ on Linux); pinned commit e2743ab5b3803bb672b16437ba98a3b1d4576c50",
         "xllm": "Dockerfile sets CUDA_HOME + TORCH_CUDA_ARCH_LIST=9.0; setup.py builds CUDAExtension with CXX/NVCC flags; pinned commit 755c7b3a91081fe0f83500eabd53bd2490b8b745"
       },
       "validate_lib": {
-        "content_bytes": 12130,
+        "content_bytes": 13287,
         "path": "modal_jobs/scripts/gpu_image_validate.py",
-        "sha256": "da5e13a9b1bb0da2d41671ed61e1d3c667b97f3f14954d6fbb7e555d3798f175"
+        "sha256": "4868575f8ef60faceca3a6a9f41c2c2992a6625e28f06a6d73fd1e03405eaf20"
       }
     },
     "constraints_applied_during_image_build": true,
@@ -129,5 +129,5 @@
       ]
     }
   },
-  "recipe_hash": "3a73848860a13170c0112718c2657aae51718c0ada4170274d50de80d08e49ee"
+  "recipe_hash": "92dd7bf43b6c49a88550dc8dcf4c7c122d62cf7f41c35a1681577e7fe528c099"
 }

@@ -21,8 +21,12 @@ def test_r2_run_id_bound_and_resolves() -> None:
         _resolve_run_id("image_build", "T005-B-image-build-R2")
         == "T005-B-image-build-R2"
     )
-    with pytest.raises(PreflightError, match="not allowed"):
+    assert (
         _resolve_run_id("image_build", "T005-B-image-build-R3")
+        == "T005-B-image-build-R3"
+    )
+    with pytest.raises(PreflightError, match="not allowed"):
+        _resolve_run_id("image_build", "T005-B-image-build-R99")
 
 
 def test_recipe_includes_compiler_config() -> None:

@@ -4,8 +4,6 @@ from __future__ import annotations
 
 from pathlib import Path
 
-import pytest
-
 
 def test_preflight_and_post_validate_scripts_exist() -> None:
     import modal_jobs.huginn_integration as huginn_job
@@ -118,9 +116,17 @@ def test_local_modal_sdk_image_definition_validation() -> None:
     assert result["run_command_count"] > 0
 
 
-def test_r3_does_not_authorize_remote_image_build_run_id() -> None:
-    from routerinterp.execution.budget import PreflightError
+def test_r3_image_build_run_id_is_bound() -> None:
+    from routerinterp.execution.budget import Authorization
+    from routerinterp.execution.lifecycle import allowed_run_ids, assert_run_id_bound
     from routerinterp.execution.t005b_ops import _resolve_run_id
 
-    with pytest.raises(PreflightError, match="not allowed"):
+    assert "T005-B-image-build-R3" in allowed_run_ids("image_build")
+    assert_run_id_bound(
+        "image_build",
+        Authorization(task_id="T005-B", run_id="T005-B-image-build-R3"),
+    )
+    assert (
         _resolve_run_id("image_build", "T005-B-image-build-R3")
+        == "T005-B-image-build-R3"
+    )

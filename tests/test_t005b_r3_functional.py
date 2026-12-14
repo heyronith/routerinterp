@@ -188,12 +188,20 @@ def test_require_torch_cuda_build(validate_mod: ModuleType) -> None:
         version=SimpleNamespace(cuda="12.8"),
     )
     info = validate_mod.require_torch_cuda_build(good)
+    assert info["torch"] == "2.11.0+cu128"
     assert info["torch_cuda"] == "12.8"
 
+    with pytest.raises(validate_mod.ValidationError, match="unexpected torch version"):
+        validate_mod.require_torch_cuda_build(
+            SimpleNamespace(
+                __version__="2.11.0",
+                version=SimpleNamespace(cuda="12.8"),
+            )
+        )
     with pytest.raises(validate_mod.ValidationError, match="unexpected torch CUDA"):
         validate_mod.require_torch_cuda_build(
             SimpleNamespace(
-                __version__="2.11.0+cu126",
+                __version__="2.11.0+cu128",
                 version=SimpleNamespace(cuda="12.6"),
             )
         )
@@ -211,14 +219,26 @@ def test_distribution_versions_via_metadata(validate_mod: ModuleType) -> None:
 
     found = validate_mod.require_distribution_versions(
         {
-            "torch": "2.11.0",
-            "flash_attn_3": None,
-            "huggingface_hub": "2.7.0",
+            "torch": validate_mod.EXPECTED_TORCH,
+            "flash_attn_3": validate_mod.EXPECTED_FA3,
+            "huggingface_hub": validate_mod.EXPECTED_HF_HUB,
         },
         metadata=FakeMeta,
     )
-    assert found["torch"].startswith("2.11.0")
+    assert found["torch"] == "2.11.0+cu128"
     assert found["flash_attn_3"] == "3.0.0"
+    assert found["huggingface_hub"] == "2.7.0"
+
+    class WrongTorch:
+        @staticmethod
+        def version(name: str) -> str:
+            return "2.11.0" if name == "torch" else "0"
+
+    with pytest.raises(validate_mod.ValidationError, match="does not match approved"):
+        validate_mod.require_distribution_versions(
+            {"torch": validate_mod.EXPECTED_TORCH},
+            metadata=WrongTorch,
+        )
 
     class Missing:
         @staticmethod
@@ -227,7 +247,7 @@ def test_distribution_versions_via_metadata(validate_mod: ModuleType) -> None:
 
     with pytest.raises(validate_mod.ValidationError, match="not installed"):
         validate_mod.require_distribution_versions(
-            {"torch": "2.11.0"},
+            {"torch": validate_mod.EXPECTED_TORCH},
             metadata=Missing,
         )
 
@@ -370,6 +390,7 @@ def test_preflight_shell_script_functional_fixture(
             "ROUTERINTERP_GPU_CC": str(bin_dir / "gcc-13"),
             "ROUTERINTERP_GPU_CXX": str(bin_dir / "g++-13"),
             "ROUTERINTERP_GPU_NVCC": str(bin_dir / "nvcc"),
+            "ROUTERINTERP_PYTHON": sys.executable,
             "CUDA_HOME": str(tmp_path / "cuda"),
             "TORCH_CUDA_ARCH_LIST": "9.0",
             "FLASH_ATTENTION_FORCE_BUILD": "TRUE",
@@ -415,6 +436,7 @@ def test_preflight_shell_rejects_incompatible_nvcc_fixture(
             "ROUTERINTERP_GPU_CC": str(bin_dir / "gcc-13"),
             "ROUTERINTERP_GPU_CXX": str(bin_dir / "g++-13"),
             "ROUTERINTERP_GPU_NVCC": str(bin_dir / "nvcc"),
+            "ROUTERINTERP_PYTHON": sys.executable,
             "CUDA_HOME": str(tmp_path / "cuda"),
             "PATH": f"{bin_dir}:{env.get('PATH', '')}",
         }
@@ -456,6 +478,7 @@ def test_post_install_shell_script_functional_fixture(tmp_path: Path) -> None:
 
     env = os.environ.copy()
     env["ROUTERINTERP_INSTALLED_DEPS_PATH"] = str(freeze)
+    env["ROUTERINTERP_PYTHON"] = sys.executable
     env["CUDA_HOME"] = str(tmp_path / "cuda")
     (tmp_path / "cuda" / "bin").mkdir(parents=True)
 
