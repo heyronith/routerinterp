@@ -43,7 +43,8 @@ def test_recipe_includes_compiler_config() -> None:
     source = Path("modal_jobs/huginn_integration.py").read_text(encoding="utf-8")
     assert "gcc-13" in source and "g++-13" in source
     assert "FLASH_ATTENTION_FORCE_BUILD" in source
-    assert "_gpu_compiler_preflight_command" in source
+    assert "GPU_PREFLIGHT_REMOTE" in source
+    assert "gpu_compiler_preflight.sh" in source
     assert len(huginn_job.image_recipe_hash()) == 64
 
 

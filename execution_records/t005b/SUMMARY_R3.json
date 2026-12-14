@@ -1,0 +1,30 @@
+{
+  "budget_usd": 0.0,
+  "campaign_cap_usd": 15.0,
+  "campaign_consumed_usd": 7.343531,
+  "local_validation": {
+    "bash_n_ok": true,
+    "fa3_compiled": false,
+    "modal_sdk_definition_ok": true,
+    "xllm_compiled": false
+  },
+  "operations": {
+    "checkpoint_download": "succeeded_prior_preserved",
+    "gpu_smoke": "not_started",
+    "image_build": "failed_prior",
+    "image_build_R1": "failed_prior",
+    "image_build_R2": "failed_prior",
+    "image_build_R3": "local_pipeline_correction_only",
+    "volume_create": "succeeded_prior_preserved"
+  },
+  "recipe_hash": "145e3275ee81342f10b0cce58584f5a68fe110414d462acff2e79ff9ed1fa96f",
+  "remaining_authorized_usd": 7.656469,
+  "remote_build_executed": false,
+  "revised_cost_estimate_usd": {
+    "gpu_smoke": 3.487701,
+    "next_image_build": 1.45331,
+    "remaining_after_both": 2.715458
+  },
+  "status": "stopped_for_research_lead_audit",
+  "task": "T005-B-R3"
+}

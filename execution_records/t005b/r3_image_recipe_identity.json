@@ -1,0 +1,125 @@
+{
+  "recipe": {
+    "approved_config_files": [
+      "configs/model.toml",
+      "configs/compute.toml",
+      "configs/xllm_dependencies.toml",
+      "configs/gpu_constraints.txt"
+    ],
+    "build_authorized": false,
+    "build_python_packages": {
+      "ninja": "required_for_cuda_extension_builds",
+      "packaging": "required_before_fa3_and_xllm_no_build_isolation",
+      "setuptools": "required_before_fa3_and_xllm_no_build_isolation",
+      "wheel": "required_before_fa3_and_xllm_no_build_isolation"
+    },
+    "build_risks": [
+      "FA3 hopper CUDA extension compile time/failure on Modal builders",
+      "xLLM xllm_extension CUDA compile (many kernels; needs devel image)",
+      "Image build wall-clock cannot be bounded reliably before execution",
+      "PyTorch must install from cu128 index (PyPI default is CUDA 13.0)"
+    ],
+    "build_stages": [
+      "base_cuda_pytorch",
+      "compiler_preflight",
+      "fa3_compile",
+      "xllm_compile",
+      "post_install_validate"
+    ],
+    "compiler": {
+      "CC": "/usr/bin/gcc-13",
+      "CUDA_HOME": "/usr/local/cuda",
+      "CXX": "/usr/bin/g++-13",
+      "FLASH_ATTENTION_FORCE_BUILD": "TRUE",
+      "TORCH_CUDA_ARCH_LIST": "9.0",
+      "apt_packages": [
+        "gcc-13",
+        "g++-13"
+      ],
+      "post_validate_script": {
+        "content_bytes": 1674,
+        "path": "modal_jobs/scripts/gpu_post_install_validate.sh",
+        "sha256": "fd752e1e0e4f2580319b5cd910b72bc46e2fbf65f12e713126194c0ebf9eb1cb"
+      },
+      "preflight_before_expensive_compile": true,
+      "preflight_script": {
+        "content_bytes": 2709,
+        "path": "modal_jobs/scripts/gpu_compiler_preflight.sh",
+        "sha256": "cf3d7487e82e1dbe562e200c74e04458686684bbf08280132460e7f119268d96"
+      },
+      "source_notes": {
+        "fa3": "hopper/setup.py uses FLASH_ATTENTION_FORCE_BUILD, CUDA_HOME, and torch cpp_extension (expects g++ on Linux); pinned commit e2743ab5b3803bb672b16437ba98a3b1d4576c50",
+        "xllm": "Dockerfile sets CUDA_HOME + TORCH_CUDA_ARCH_LIST=9.0; setup.py builds CUDAExtension with CXX/NVCC flags; pinned commit 755c7b3a91081fe0f83500eabd53bd2490b8b745"
+      }
+    },
+    "constraints_applied_during_image_build": true,
+    "constraints_file": "configs/gpu_constraints.txt",
+    "constraints_sha256": "d61a138908f77fef58e38b8816c4a7e8c7122c6676019ec17300dd8757f9fc65",
+    "cuda_base": "nvidia/cuda:12.8.1-cudnn-devel-ubuntu24.04",
+    "env": {
+      "CC": "/usr/bin/gcc-13",
+      "CUDA_HOME": "/usr/local/cuda",
+      "CXX": "/usr/bin/g++-13",
+      "ENABLE_FLASH_ATTENTION_3": "true",
+      "HF_XET_HIGH_PERFORMANCE": "1",
+      "ROUTERINTERP_ROOT": "/opt/routerinterp",
+      "TORCH_CUDA_ARCH_LIST": "9.0"
+    },
+    "flash_attention": {
+      "commit": "e2743ab5b3803bb672b16437ba98a3b1d4576c50",
+      "force_build": true,
+      "install": "python -m pip install --no-build-isolation git+https://github.com/Dao-AILab/flash-attention.git@e2743ab5b3803bb672b16437ba98a3b1d4576c50#subdirectory=hopper",
+      "package": "flash_attn_3",
+      "requires_build_python_packages": [
+        "wheel",
+        "setuptools",
+        "packaging",
+        "ninja"
+      ],
+      "subdirectory": "hopper",
+      "version": "3.0.0"
+    },
+    "huggingface_hub": "2.7.0",
+    "installed_versions_path": "/opt/routerinterp-installed.txt",
+    "pinned_packages": {
+      "huggingface_hub": "2.7.0",
+      "tiktoken": "0.8.0",
+      "torch": "2.11.0"
+    },
+    "python_version": "3.12",
+    "pytorch": "2.11.0+cu128",
+    "pytorch_index_url": "https://download.pytorch.org/whl/cu128",
+    "remote_root": "/opt/routerinterp",
+    "unresolved_packages": {
+      "blobfile": "unpinned",
+      "einops": "unpinned",
+      "fire": "unpinned",
+      "hf_xet": "unpinned",
+      "nvidia-ml-py": "unpinned",
+      "pyarrow": "unpinned",
+      "safetensors": "unpinned",
+      "sentencepiece": "unpinned",
+      "tqdm": "unpinned",
+      "transformers": "unpinned",
+      "typeguard>=4.5.0": "range_or_other"
+    },
+    "xllm_loop": {
+      "commit": "755c7b3a91081fe0f83500eabd53bd2490b8b745",
+      "install_steps": [
+        "git clone https://github.com/ifm-ai/xllm-loop.git /opt/xllm-loop",
+        "git checkout 755c7b3a91081fe0f83500eabd53bd2490b8b745",
+        "python -m pip install -r requirements.txt -c /opt/gpu_constraints.txt",
+        "python -m pip install -e . --no-build-isolation --config-settings editable_mode=compat"
+      ],
+      "native_loader": "xllm.paper_part1.native_inference.load_native_model",
+      "repo": "https://github.com/ifm-ai/xllm-loop",
+      "requires_build_python_packages": [
+        "wheel",
+        "setuptools",
+        "packaging",
+        "ninja"
+      ]
+    }
+  },
+  "recipe_hash": "145e3275ee81342f10b0cce58584f5a68fe110414d462acff2e79ff9ed1fa96f"
+}

@@ -4,6 +4,13 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T005-B-R3 — Build pipeline correction (2026-12-14)
+
+- Local-only ($0): standalone compiler preflight + post-validate scripts via `add_local_file(copy=True)`.
+- Single-line `run_commands` stages for preflight / FA3 / xLLM / dependency validation; script contents in recipe hash.
+- Local `bash -n` + pinned Modal SDK `1.7.0` image-definition validation (no remote compile).
+- Volumes, checkpoint, ledger, and prior failure evidence preserved. No new paid authorization.
+
 ### T005-B-R2 — CUDA compiler correction attempt (2026-12-14)
 
 - Authorized `T005-B-image-build-R2`; added gcc-13/g++-13, compile env, and fail-early preflight to recipe hash.

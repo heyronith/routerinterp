@@ -97,6 +97,7 @@ pip install -e ".[huginn-planning]"
 - **T005-A-R2** — Execution correctness: audited at `d34c651…`, remediations required.
 - **T005-A-R3** — Final SDK execution corrections: approved at `9c953f8…`.
 - **T005-B / R1 / R2** — Authorized remote integration ($15): checkpoint preserved; image-build attempts failed (wheel → clang/FA3 → Modal preflight parse); smoke not started.
+- **T005-B-R3** — Local pipeline correction ($0): script-based preflight stages + Modal SDK definition validation; no remote build.
 - **T005** — Incomplete; not independently approved. T006–T026 not started.
 - **IPR-02–IPR-06** — Pending.
 

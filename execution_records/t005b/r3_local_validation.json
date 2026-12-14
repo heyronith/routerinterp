@@ -1,0 +1,134 @@
+{
+  "budget_usd": 0.0,
+  "build_stages": [
+    "base_cuda_pytorch",
+    "compiler_preflight",
+    "fa3_compile",
+    "xllm_compile",
+    "post_install_validate"
+  ],
+  "compiler": {
+    "CC": "/usr/bin/gcc-13",
+    "CUDA_HOME": "/usr/local/cuda",
+    "CXX": "/usr/bin/g++-13",
+    "FLASH_ATTENTION_FORCE_BUILD": "TRUE",
+    "TORCH_CUDA_ARCH_LIST": "9.0",
+    "post_validate_script_sha256": "fd752e1e0e4f2580319b5cd910b72bc46e2fbf65f12e713126194c0ebf9eb1cb",
+    "preflight_script_sha256": "cf3d7487e82e1dbe562e200c74e04458686684bbf08280132460e7f119268d96"
+  },
+  "exact_build_instructions": {
+    "notes": [
+      "Scripts copied via add_local_file(copy=True) before preflight.",
+      "Each stage is an independent Modal run_commands layer (single-line RUN).",
+      "Local validation only \u2014 FA3/xLLM not compiled in R3."
+    ],
+    "stage_commands": [
+      {
+        "command": "bash /opt/routerinterp/scripts/gpu_compiler_preflight.sh",
+        "stage": "compiler_preflight"
+      },
+      {
+        "command": "python -m pip install --no-build-isolation \"git+https://github.com/Dao-AILab/flash-attention.git@e2743ab5b3803bb672b16437ba98a3b1d4576c50#subdirectory=hopper\"",
+        "stage": "fa3_compile"
+      },
+      {
+        "command": "git clone https://github.com/ifm-ai/xllm-loop.git /opt/xllm-loop && cd /opt/xllm-loop && git checkout 755c7b3a91081fe0f83500eabd53bd2490b8b745 && python -m pip install -r requirements.txt -c /opt/gpu_constraints.txt && python -m pip install -e . --no-build-isolation --config-settings editable_mode=compat",
+        "stage": "xllm_compile"
+      },
+      {
+        "command": "python -m pip freeze > /opt/routerinterp-installed.txt && bash /opt/routerinterp/scripts/gpu_post_install_validate.sh",
+        "stage": "post_install_validate"
+      }
+    ]
+  },
+  "fa3_commit": "e2743ab5b3803bb672b16437ba98a3b1d4576c50",
+  "modal_sdk_definition_validation": {
+    "fa3_compiled": false,
+    "local_definition_validated": true,
+    "multiline_run_commands": [],
+    "ok": true,
+    "pinned_sdk": "1.7.0",
+    "recipe_hash": "145e3275ee81342f10b0cce58584f5a68fe110414d462acff2e79ff9ed1fa96f",
+    "remote_build_executed": false,
+    "run_command_count": 9,
+    "sdk_version": "1.7.0",
+    "xllm_compiled": false
+  },
+  "paid_authorization_added": false,
+  "pinned_modal_sdk": "1.7.0",
+  "prerequisite_commit": "1b5f9a269269043d9049ed9a7e201b89b7298ea2",
+  "preserved": {
+    "checkpoint": "IFM/LoopedLM-P1-moe-huginn-500b @ f1321d5\u2026 manifest 9737e916\u2026",
+    "ledger_consumed_run_ids": [
+      "T005-B-volume-create",
+      "T005-B-checkpoint-download",
+      "T005-B-image-build",
+      "T005-B-image-build-R1",
+      "T005-B-image-build-R2"
+    ],
+    "prior_failure_evidence": [
+      "03_image_build.json",
+      "04_image_build_r1.json",
+      "05_image_build_r2.json"
+    ],
+    "volumes": [
+      "routerinterp-models",
+      "routerinterp-artifacts"
+    ]
+  },
+  "recipe_hash": "145e3275ee81342f10b0cce58584f5a68fe110414d462acff2e79ff9ed1fa96f",
+  "remote_build_executed": false,
+  "revised_cost_estimate": {
+    "campaign_cap_usd": 15.0,
+    "gpu_smoke_estimate_usd": 3.487701,
+    "ledger_consumed_usd": 7.343531,
+    "next_image_build_estimate_usd": 1.45331,
+    "note": "R3 spent $0. Future image rebuild + smoke still require explicit authorization under the existing $15 campaign; estimates unchanged in magnitude from prior planning envelopes.",
+    "remaining_after_image_and_smoke_usd": 2.715458,
+    "remaining_authorized_usd": 7.656469
+  },
+  "syntax_validation": {
+    "command_checks": [
+      {
+        "command": "bash /opt/routerinterp/scripts/gpu_compiler_preflight.sh",
+        "ok": true,
+        "stage": "compiler_preflight",
+        "stderr": ""
+      },
+      {
+        "command": "python -m pip install --no-build-isolation \"git+https://github.com/Dao-AILab/flash-attention.git@e2743ab5b3803bb672b16437ba98a3b1d4576c50#subdirectory=hopper\"",
+        "ok": true,
+        "stage": "fa3_compile",
+        "stderr": ""
+      },
+      {
+        "command": "git clone https://github.com/ifm-ai/xllm-loop.git /opt/xllm-loop && cd /opt/xllm-loop && git checkout 755c7b3a91081fe0f83500eabd53bd2490b8b745 && python -m pip install -r requirements.txt -c /opt/gpu_constraints.txt && python -m pip install -e . --no-build-isolation --config-settings editable_mode=compat",
+        "ok": true,
+        "stage": "xllm_compile",
+        "stderr": ""
+      },
+      {
+        "command": "python -m pip freeze > /opt/routerinterp-installed.txt && bash /opt/routerinterp/scripts/gpu_post_install_validate.sh",
+        "ok": true,
+        "stage": "post_install_validate",
+        "stderr": ""
+      }
+    ],
+    "ok": true,
+    "remote_build_executed": false,
+    "script_checks": [
+      {
+        "ok": true,
+        "path": "modal_jobs/scripts/gpu_compiler_preflight.sh",
+        "stderr": ""
+      },
+      {
+        "ok": true,
+        "path": "modal_jobs/scripts/gpu_post_install_validate.sh",
+        "stderr": ""
+      }
+    ]
+  },
+  "task": "T005-B-R3",
+  "xllm_commit": "755c7b3a91081fe0f83500eabd53bd2490b8b745"
+}

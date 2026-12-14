@@ -15,6 +15,7 @@ import hashlib
 import inspect
 import json
 import os
+import subprocess
 from pathlib import Path
 from typing import Any
 
@@ -67,6 +68,11 @@ FA3_COMMIT = "e2743ab5b3803bb672b16437ba98a3b1d4576c50"
 XLLM_COMMIT = "755c7b3a91081fe0f83500eabd53bd2490b8b745"
 INSTALLED_DEPS_PATH = "/opt/routerinterp-installed.txt"
 CONSTRAINTS_REMOTE = "/opt/gpu_constraints.txt"
+GPU_SCRIPTS_DIR = "modal_jobs/scripts"
+GPU_PREFLIGHT_SCRIPT = f"{GPU_SCRIPTS_DIR}/gpu_compiler_preflight.sh"
+GPU_POST_VALIDATE_SCRIPT = f"{GPU_SCRIPTS_DIR}/gpu_post_install_validate.sh"
+GPU_PREFLIGHT_REMOTE = f"{REMOTE_ROOT}/scripts/gpu_compiler_preflight.sh"
+GPU_POST_VALIDATE_REMOTE = f"{REMOTE_ROOT}/scripts/gpu_post_install_validate.sh"
 
 APPROVED_CONFIG_FILES = (
     "configs/model.toml",
@@ -131,12 +137,25 @@ GPU_COMPILE_ENV: dict[str, str] = {
     "MAX_JOBS": "4",
     "NVCC_THREADS": "4",
     "ENABLE_FLASH_ATTENTION_3": "true",
+    "ROUTERINTERP_INSTALLED_DEPS_PATH": INSTALLED_DEPS_PATH,
 }
+
+
+def _script_identity(rel_path: str) -> dict[str, str]:
+    path = repo_root() / rel_path
+    text = path.read_text(encoding="utf-8")
+    return {
+        "path": rel_path,
+        "sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(),
+        "content": text,
+    }
 
 
 def image_recipe() -> dict[str, Any]:
     pins = load_huginn_pins()
     constraints = parse_gpu_constraints()
+    preflight = _script_identity(GPU_PREFLIGHT_SCRIPT)
+    post_validate = _script_identity(GPU_POST_VALIDATE_SCRIPT)
     return {
         "python_version": "3.12",
         "cuda_base": "nvidia/cuda:12.8.1-cudnn-devel-ubuntu24.04",
@@ -162,18 +181,29 @@ def image_recipe() -> dict[str, Any]:
             "CUDA_HOME": GPU_CUDA_HOME,
             "TORCH_CUDA_ARCH_LIST": "9.0",
             "FLASH_ATTENTION_FORCE_BUILD": "TRUE",
+            "preflight_script": preflight,
+            "post_validate_script": post_validate,
             "preflight_before_expensive_compile": True,
             "source_notes": {
                 "fa3": (
                     "hopper/setup.py uses FLASH_ATTENTION_FORCE_BUILD, CUDA_HOME, "
-                    "and torch cpp_extension (expects g++ on Linux)"
+                    "and torch cpp_extension (expects g++ on Linux); pinned "
+                    f"commit {FA3_COMMIT}"
                 ),
                 "xllm": (
                     "Dockerfile sets CUDA_HOME + TORCH_CUDA_ARCH_LIST=9.0; "
-                    "setup.py builds CUDAExtension with CXX/NVCC flags"
+                    "setup.py builds CUDAExtension with CXX/NVCC flags; pinned "
+                    f"commit {XLLM_COMMIT}"
                 ),
             },
         },
+        "build_stages": [
+            "base_cuda_pytorch",
+            "compiler_preflight",
+            "fa3_compile",
+            "xllm_compile",
+            "post_install_validate",
+        ],
         "installed_versions_path": INSTALLED_DEPS_PATH,
         "flash_attention": {
             "package": "flash_attn_3",
@@ -182,12 +212,26 @@ def image_recipe() -> dict[str, Any]:
             "subdirectory": "hopper",
             "requires_build_python_packages": list(GPU_BUILD_PYTHON_PACKAGES),
             "force_build": True,
+            "install": (
+                "python -m pip install --no-build-isolation "
+                f"git+https://github.com/Dao-AILab/flash-attention.git@"
+                f"{FA3_COMMIT}#subdirectory=hopper"
+            ),
         },
         "xllm_loop": {
             "repo": "https://github.com/ifm-ai/xllm-loop",
             "commit": pins.code_commit,
             "native_loader": pins.loader,
             "requires_build_python_packages": list(GPU_BUILD_PYTHON_PACKAGES),
+            "install_steps": [
+                "git clone https://github.com/ifm-ai/xllm-loop.git /opt/xllm-loop",
+                f"git checkout {pins.code_commit}",
+                f"python -m pip install -r requirements.txt -c {CONSTRAINTS_REMOTE}",
+                (
+                    "python -m pip install -e . --no-build-isolation "
+                    "--config-settings editable_mode=compat"
+                ),
+            ],
         },
         "huggingface_hub": PINNED_HUGGINGFACE_HUB,
         "remote_root": REMOTE_ROOT,
@@ -259,96 +303,243 @@ def build_download_image(modal_module: Any) -> Any:
     return img
 
 
-def _gpu_compiler_preflight_command() -> str:
-    """Shell + Python checks that must pass before FA3/xLLM compilation.
+def _fa3_install_command() -> str:
+    """Single-line FA3 hopper install (pinned commit; no multiline shell)."""
+    return (
+        "python -m pip install --no-build-isolation "
+        '"git+https://github.com/Dao-AILab/flash-attention.git@'
+        f'{FA3_COMMIT}#subdirectory=hopper"'
+    )
 
-    Modal ``run_commands`` must receive a single shell string (one Dockerfile RUN).
-    Multiline scripts are wrapped in ``bash -lc`` so newlines are not parsed as
-    Dockerfile instructions (T005-B-R2 failure mode).
+
+def _xllm_install_command(*, code_commit: str) -> str:
+    """Single-line xLLM clone + pinned checkout + editable CUDA build."""
+    if code_commit != XLLM_COMMIT:
+        raise ValueError(
+            f"xLLM commit mismatch: pins={code_commit!r} constant={XLLM_COMMIT!r}"
+        )
+    return (
+        "git clone https://github.com/ifm-ai/xllm-loop.git /opt/xllm-loop"
+        f" && cd /opt/xllm-loop && git checkout {code_commit}"
+        " && python -m pip install -r requirements.txt"
+        f" -c {CONSTRAINTS_REMOTE}"
+        " && python -m pip install -e . --no-build-isolation"
+        " --config-settings editable_mode=compat"
+    )
+
+
+def _post_install_validate_command() -> str:
+    """Single-line freeze + dependency validation after FA3/xLLM."""
+    return (
+        f"python -m pip freeze > {INSTALLED_DEPS_PATH}"
+        f" && bash {GPU_POST_VALIDATE_REMOTE}"
+    )
+
+
+def gpu_image_build_commands() -> list[dict[str, str]]:
+    """All GPU image shell commands that become Modal ``RUN`` layers.
+
+    Each ``command`` must be a single physical line (no embedded newlines) so
+    Modal Dockerfile generation cannot mis-parse intermediate lines as
+    instructions (T005-B-R2 failure mode).
     """
-    inner = r"""
-set -euo pipefail
-echo '=== T005-B compiler preflight (fail early) ==='
-test -x /usr/bin/gcc-13
-test -x /usr/bin/g++-13
-test -x /usr/local/cuda/bin/nvcc
-export PATH="/usr/local/cuda/bin:${PATH}"
-export CC=/usr/bin/gcc-13
-export CXX=/usr/bin/g++-13
-export CUDA_HOME=/usr/local/cuda
-export TORCH_CUDA_ARCH_LIST=9.0
-export FLASH_ATTENTION_FORCE_BUILD=TRUE
-echo "-- gcc-13 --"
-/usr/bin/gcc-13 --version
-echo "-- g++-13 --"
-/usr/bin/g++-13 --version
-echo "-- nvcc --"
-nvcc --version
-echo "-- env --"
-echo "CC=$CC"
-echo "CXX=$CXX"
-echo "CUDA_HOME=$CUDA_HOME"
-echo "TORCH_CUDA_ARCH_LIST=$TORCH_CUDA_ARCH_LIST"
-echo "FLASH_ATTENTION_FORCE_BUILD=$FLASH_ATTENTION_FORCE_BUILD"
-python - <<'PY'
-import importlib
-import os
-import sys
+    pins = load_huginn_pins()
+    return [
+        {
+            "stage": "compiler_preflight",
+            "command": f"bash {GPU_PREFLIGHT_REMOTE}",
+        },
+        {
+            "stage": "fa3_compile",
+            "command": _fa3_install_command(),
+        },
+        {
+            "stage": "xllm_compile",
+            "command": _xllm_install_command(code_commit=pins.code_commit),
+        },
+        {
+            "stage": "post_install_validate",
+            "command": _post_install_validate_command(),
+        },
+    ]
 
-import torch
-from torch.utils import cpp_extension
 
-required_env = {
-    "CC": "/usr/bin/gcc-13",
-    "CXX": "/usr/bin/g++-13",
-    "CUDA_HOME": "/usr/local/cuda",
-    "TORCH_CUDA_ARCH_LIST": "9.0",
-    "FLASH_ATTENTION_FORCE_BUILD": "TRUE",
-}
-for key, expected in required_env.items():
-    actual = os.environ.get(key)
-    print(f"env {key}={actual!r}")
-    if actual != expected:
-        raise SystemExit(f"incompatible env {key}: {actual!r} != {expected!r}")
+def validate_gpu_build_command_syntax() -> dict[str, Any]:
+    """Local ``bash -n`` checks for build scripts and generated RUN commands.
 
-print(f"python={sys.version.split()[0]}")
-print(f"torch={torch.__version__}")
-print(f"torch.version.cuda={torch.version.cuda}")
-if not str(torch.__version__).startswith("2.11.0"):
-    raise SystemExit(f"unexpected torch version {torch.__version__!r}")
-if torch.version.cuda is None:
-    raise SystemExit("torch was not built with CUDA")
+    Does not contact Modal and does not compile FA3/xLLM.
+    """
+    root = repo_root()
+    script_checks: list[dict[str, Any]] = []
+    for rel in (GPU_PREFLIGHT_SCRIPT, GPU_POST_VALIDATE_SCRIPT):
+        path = root / rel
+        proc = subprocess.run(
+            ["bash", "-n", str(path)],
+            check=False,
+            capture_output=True,
+            text=True,
+        )
+        script_checks.append(
+            {
+                "path": rel,
+                "ok": proc.returncode == 0,
+                "stderr": proc.stderr.strip(),
+            }
+        )
+        if proc.returncode != 0:
+            raise RuntimeError(
+                f"bash -n failed for {rel}: {proc.stderr.strip() or proc.stdout}"
+            )
 
-cxx = cpp_extension.get_cxx_compiler()
-print(f"torch_cpp_extension_cxx={cxx!r}")
-if "g++" not in os.path.basename(cxx) and "g++" not in cxx:
-    raise SystemExit(f"PyTorch cxx compiler is not g++: {cxx!r}")
+    command_checks: list[dict[str, Any]] = []
+    for entry in gpu_image_build_commands():
+        cmd = entry["command"]
+        if "\n" in cmd or "\r" in cmd:
+            raise RuntimeError(
+                f"stage {entry['stage']!r} command embeds newlines "
+                "(invalid for Modal run_commands Dockerfile RUN)"
+            )
+        proc = subprocess.run(
+            ["bash", "-n", "-c", cmd],
+            check=False,
+            capture_output=True,
+            text=True,
+        )
+        command_checks.append(
+            {
+                "stage": entry["stage"],
+                "command": cmd,
+                "ok": proc.returncode == 0,
+                "stderr": proc.stderr.strip(),
+            }
+        )
+        if proc.returncode != 0:
+            raise RuntimeError(
+                f"bash -n -c failed for stage {entry['stage']!r}: "
+                f"{proc.stderr.strip() or proc.stdout}"
+            )
 
-for mod in ("wheel", "setuptools", "packaging", "ninja"):
-    importlib.import_module(mod)
-    print(f"python_dep_ok {mod}")
+    return {
+        "ok": True,
+        "remote_build_executed": False,
+        "script_checks": script_checks,
+        "command_checks": command_checks,
+    }
 
-print("compiler_preflight_ok")
-PY
-""".strip()
-    # Escape for embedding inside bash -lc '...'
-    escaped = inner.replace("'", "'\"'\"'")
-    return f"bash -lc '{escaped}'"
+
+def _unwrap_modal_image(image: Any) -> Any:
+    """Return the underlying ``modal._image._Image`` for a blocking Image."""
+    for attr in dir(image):
+        if attr.startswith("_sync_original_"):
+            return getattr(image, attr)
+    return image
+
+
+def _collect_dockerfile_run_commands(image: Any) -> list[str]:
+    """Walk Modal Image layers and collect ``RUN`` bodies (local, no hydrate)."""
+    from modal._image import DockerfileSpec  # pinned SDK internal
+
+    version = "2025.06"
+    seen: set[int] = set()
+    runs: list[str] = []
+
+    def walk(node: Any) -> None:
+        if id(node) in seen:
+            return
+        seen.add(id(node))
+        load = getattr(node, "_load", None)
+        if load is not None and getattr(load, "__closure__", None):
+            for cell in load.__closure__:
+                contents = cell.cell_contents
+                if not callable(contents):
+                    continue
+                try:
+                    spec = contents(version)
+                except (TypeError, ValueError, AttributeError, KeyError):
+                    continue
+                if isinstance(spec, DockerfileSpec):
+                    for command in spec.commands:
+                        if command.startswith("RUN "):
+                            runs.append(command[4:])
+                    break
+        deps_fn = getattr(node, "_deps", None)
+        if deps_fn is None:
+            return
+        for dep in deps_fn():
+            if type(dep).__name__ == "_Image":
+                walk(dep)
+
+    walk(_unwrap_modal_image(image))
+    return runs
+
+
+def validate_gpu_image_definition_local(modal_module: Any) -> dict[str, Any]:
+    """Construct the GPU Image with the pinned Modal SDK and inspect layers.
+
+    This validates image **definition** only. It does **not** call
+    ``Image.build`` / ``hydrate`` and does **not** compile FA3 or xLLM remotely.
+    """
+    sdk_version = getattr(modal_module, "__version__", None)
+    if sdk_version != PINNED_MODAL_SDK:
+        raise RuntimeError(
+            f"Modal SDK {sdk_version!r} != pinned {PINNED_MODAL_SDK!r}"
+        )
+    syntax = validate_gpu_build_command_syntax()
+    image = build_gpu_image(modal_module)
+    run_commands = _collect_dockerfile_run_commands(image)
+    expected = {entry["command"] for entry in gpu_image_build_commands()}
+    missing = sorted(expected - set(run_commands))
+    multiline = [cmd for cmd in run_commands if "\n" in cmd or "\r" in cmd]
+    if missing:
+        raise RuntimeError(f"expected RUN commands missing from Image: {missing}")
+    if multiline:
+        raise RuntimeError(
+            f"Image definition still embeds multiline RUN commands: {multiline!r}"
+        )
+    # Stage markers must appear as independent single-line invocations.
+    for needle in (
+        f"bash {GPU_PREFLIGHT_REMOTE}",
+        f"bash {GPU_POST_VALIDATE_REMOTE}",
+        FA3_COMMIT,
+        XLLM_COMMIT,
+    ):
+        if not any(needle in cmd for cmd in run_commands):
+            raise RuntimeError(f"Image RUN layers missing expected marker {needle!r}")
+
+    return {
+        "ok": True,
+        "sdk_version": sdk_version,
+        "pinned_sdk": PINNED_MODAL_SDK,
+        "local_definition_validated": True,
+        "remote_build_executed": False,
+        "fa3_compiled": False,
+        "xllm_compiled": False,
+        "syntax": syntax,
+        "run_command_count": len(run_commands),
+        "stage_commands": gpu_image_build_commands(),
+        "multiline_run_commands": multiline,
+        "recipe_hash": image_recipe_hash(),
+    }
 
 
 def build_gpu_image(modal_module: Any) -> Any:
-    """CUDA / PyTorch / FA3 / xLLM image definition (not built on CPU import)."""
-    pins = load_huginn_pins()
+    """CUDA / PyTorch / FA3 / xLLM image definition (not built on CPU import).
+
+    Build stages are separate ``run_commands`` layers so a successful preflight
+    or FA3 layer can be reused across rebuilds. Compiler preflight and post
+    validation live in standalone scripts copied with ``add_local_file(copy=True)``
+    and invoked via single-line ``RUN`` instructions.
+    """
     constraints = parse_gpu_constraints()
     req_lines = [
         line
         for line in pip_requirement_lines(constraints)
         if not line.startswith("torch==")
     ]
-    fa3_url = (
-        "git+https://github.com/Dao-AILab/flash-attention.git@"
-        f"{FA3_COMMIT}#subdirectory=hopper"
-    )
+    root = repo_root()
+    compile_env = dict(GPU_COMPILE_ENV)
+    stages = {entry["stage"]: entry["command"] for entry in gpu_image_build_commands()}
+
     image = (
         modal_module.Image.from_registry(
             "nvidia/cuda:12.8.1-cudnn-devel-ubuntu24.04",
@@ -365,7 +556,7 @@ def build_gpu_image(modal_module: Any) -> Any:
             "ca-certificates",
         )
         .add_local_file(
-            str(repo_root() / "configs" / "gpu_constraints.txt"),
+            str(root / "configs" / "gpu_constraints.txt"),
             CONSTRAINTS_REMOTE,
             copy=True,
         )
@@ -380,24 +571,35 @@ def build_gpu_image(modal_module: Any) -> Any:
         )
         # FA3 hopper + xLLM editable installs require these under --no-build-isolation.
         .pip_install(*GPU_BUILD_PYTHON_PACKAGES)
-        .run_commands(
-            _gpu_compiler_preflight_command(),
-            env=dict(GPU_COMPILE_ENV),
+        .add_local_file(
+            str(root / GPU_PREFLIGHT_SCRIPT),
+            GPU_PREFLIGHT_REMOTE,
+            copy=True,
         )
-        .run_commands(
-            "python -m pip install --no-build-isolation "
-            f'"{fa3_url}"',
-            env=dict(GPU_COMPILE_ENV),
+        .add_local_file(
+            str(root / GPU_POST_VALIDATE_SCRIPT),
+            GPU_POST_VALIDATE_REMOTE,
+            copy=True,
         )
+        # Stage: compiler_preflight (fail before expensive FA3/xLLM compile).
         .run_commands(
-            f"git clone https://github.com/ifm-ai/xllm-loop.git /opt/xllm-loop"
-            f" && cd /opt/xllm-loop && git checkout {pins.code_commit}"
-            " && python -m pip install -r requirements.txt"
-            f" -c {CONSTRAINTS_REMOTE}"
-            " && python -m pip install -e . --no-build-isolation"
-            " --config-settings editable_mode=compat"
-            f" && python -m pip freeze > {INSTALLED_DEPS_PATH}",
-            env=dict(GPU_COMPILE_ENV),
+            stages["compiler_preflight"],
+            env=compile_env,
+        )
+        # Stage: fa3_compile (pinned hopper commit).
+        .run_commands(
+            stages["fa3_compile"],
+            env=compile_env,
+        )
+        # Stage: xllm_compile (pinned xllm-loop commit).
+        .run_commands(
+            stages["xllm_compile"],
+            env=compile_env,
+        )
+        # Stage: post_install_validate (freeze + importability checks).
+        .run_commands(
+            stages["post_install_validate"],
+            env=compile_env,
         )
         .env(
             {
@@ -410,6 +612,7 @@ def build_gpu_image(modal_module: Any) -> Any:
                 "PYTHONPATH": "/opt/xllm-loop:${PYTHONPATH}",
                 "XLLM_REPO_ROOT": "/opt/xllm-loop",
                 "ROUTERINTERP_ROOT": REMOTE_ROOT,
+                "ROUTERINTERP_INSTALLED_DEPS_PATH": INSTALLED_DEPS_PATH,
             }
         )
     )
