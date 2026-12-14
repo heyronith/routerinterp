@@ -160,6 +160,41 @@ def local_git_state(repo: Path | None = None) -> tuple[str, str]:
     return sha, "dirty" if dirty.strip() else "clean"
 
 
+def require_verified_git_sha(
+    repo: Path | None = None,
+    *,
+    allow_dirty: bool = False,
+) -> tuple[str, str]:
+    """Return a clean, verified Git HEAD SHA. Never accepts env-invented SHAs.
+
+    ``ROUTERINTERP_GIT_SHA``, when set, must exactly match verified HEAD; it
+    cannot authorize an arbitrary alternate commit.
+    """
+    import os
+
+    from routerinterp.execution.budget_types import PreflightError
+
+    sha, tree = local_git_state(repo)
+    if sha == PENDING or len(sha) != 40 or any(
+        ch not in "0123456789abcdef" for ch in sha.lower()
+    ):
+        raise PreflightError(
+            "verified git commit SHA unavailable; clean repository required"
+        )
+    if not allow_dirty and tree != "clean":
+        raise PreflightError(
+            f"working tree is not clean ({tree}); refusing provenance binding"
+        )
+    if tree == PENDING:
+        raise PreflightError("git working-tree status unavailable")
+    env = os.environ.get("ROUTERINTERP_GIT_SHA")
+    if env and env != sha:
+        raise PreflightError(
+            "ROUTERINTERP_GIT_SHA does not match verified repository HEAD"
+        )
+    return sha, tree
+
+
 def utcnow_iso() -> str:
     return datetime.now(UTC).replace(microsecond=0).isoformat()
 

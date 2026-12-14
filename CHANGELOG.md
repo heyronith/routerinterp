@@ -4,6 +4,13 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T005-A-R3 — Final SDK execution corrections (2026-12-13)
+
+- Module-level Modal job registration; real-SDK local CPU/GPU construction tests.
+- Hash-bound image reuse with config reattach; mandatory unexpired `T005-B-total`.
+- Apply GPU constraints during image build; require xLLM FA3 flag; verified Git provenance.
+- Entrypoint: `python -m routerinterp.execution.t005b_ops`. Expenditure: **$0**.
+
 ### T005-A-R2 — Targeted execution correctness fixes (2026-12-13)
 
 - Isolated CPU vs GPU Modal apps; authorize-before-`app.run()` entrypoints; verified `Volume.objects.create` + hydrate.

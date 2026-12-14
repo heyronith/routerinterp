@@ -36,7 +36,7 @@ from routerinterp.models.retrieval import (
     snapshot_download_kwargs,
 )
 from routerinterp.models.smoke import execute_smoke_suite
-from tests.helpers import write_default_approvals
+from tests.helpers import write_t005b_approvals
 
 
 def _repo() -> Path:
@@ -393,7 +393,8 @@ def test_job_bodies_are_not_placeholders() -> None:
     assert "not_executed_in_t005a" not in source
     assert "run_checkpoint_download" in source
     assert "execute_smoke_suite" in source
-    assert "models_volume.commit()" in source
+    assert "Volume.from_name(MODELS_VOLUME" in source
+    assert ".commit()" in source
     assert huginn_job.integration_plan()["placeholder_bodies"] is False
     assert huginn_job.integration_plan()["cpu_gpu_apps_isolated"] is True
     recipe = huginn_job.image_recipe()
@@ -458,23 +459,25 @@ def test_authorized_lifecycle_consumes_before_callable(
 
     spec = smoke_resource_spec()
     approvals = tmp_path / "auth.toml"
-    write_default_approvals(
+    write_t005b_approvals(
         approvals,
-        task_id="T005-B",
-        run_id="T005-B-gpu-smoke",
-        max_budget_usd=15.0,
-        gpu="H100",
-        max_runtime_seconds=spec.max_runtime_seconds,
-        max_cpu_cores=spec.cpu_cores,
-        max_memory_gib=spec.memory_gib,
-        startup_timeout_seconds=spec.startup_timeout_seconds,
-        startup_overhead_seconds=spec.startup_overhead_seconds,
-        scaledown_window_seconds=spec.scaledown_window_seconds,
-        storage_gib_months=spec.storage_gib_months,
-        network_egress_gib=spec.network_egress_gib,
-        max_containers=spec.max_containers,
-        min_containers=spec.min_containers,
-        retries=spec.retries,
+        operation={
+            "task_id": "T005-B",
+            "run_id": "T005-B-gpu-smoke",
+            "max_budget_usd": 15.0,
+            "gpu": "H100",
+            "max_runtime_seconds": spec.max_runtime_seconds,
+            "max_cpu_cores": spec.cpu_cores,
+            "max_memory_gib": spec.memory_gib,
+            "startup_timeout_seconds": spec.startup_timeout_seconds,
+            "startup_overhead_seconds": spec.startup_overhead_seconds,
+            "scaledown_window_seconds": spec.scaledown_window_seconds,
+            "storage_gib_months": spec.storage_gib_months,
+            "network_egress_gib": spec.network_egress_gib,
+            "max_containers": spec.max_containers,
+            "min_containers": spec.min_containers,
+            "retries": spec.retries,
+        },
     )
     monkeypatch.setenv("ROUTERINTERP_APPROVALS", str(approvals))
     monkeypatch.setenv("ROUTERINTERP_LEDGER", str(tmp_path / "ledger.json"))

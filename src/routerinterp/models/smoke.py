@@ -358,7 +358,10 @@ def execute_smoke_suite(
 
         if require_fa3:
             try:
-                fa3 = verify_fa3_backend(torch_module=torch_module)
+                fa3 = verify_fa3_backend(
+                    torch_module=torch_module,
+                    require_xllm_flag=True,
+                )
                 measurements["fa3"] = fa3
                 checks["fa3_backend"] = bool(fa3.get("accepted"))
             except FA3BackendError as exc:
@@ -422,22 +425,36 @@ def execute_smoke_suite(
         hardware = detect_hardware(torch_module)
         measurements.setdefault("hardware", hardware)
 
-    # Always persist artifacts + provenance for success and failure.
-    git_sha, tree = local_git_state()
+    # Provenance SHA must come from the authorized submitter (verified locally
+    # before remote dispatch). Never invent SHAs from ROUTERINTERP_GIT_SHA or
+    # zero-fill placeholders inside the smoke suite.
+    local_sha, local_tree = local_git_state()
     if git_commit_sha:
-        git_sha = git_commit_sha
-        tree = tree if tree != "pending" else "clean"
-    elif git_sha == "pending":
-        env_sha = os.environ.get("ROUTERINTERP_GIT_SHA")
-        if env_sha and len(env_sha) == 40:
-            git_sha = env_sha
-            tree = "clean"
+        if len(git_commit_sha) != 40 or any(
+            ch not in "0123456789abcdef" for ch in git_commit_sha.lower()
+        ):
+            errors.append("git_commit_sha_invalid")
+            execution_status = "failed"
+            suite_passed = False
+            git_sha = git_commit_sha
+            tree = "unverified"
         else:
-            git_sha = "0" * 40
-            tree = "clean"
+            git_sha = git_commit_sha
+            tree = local_tree if local_tree not in ("pending",) else "authorized"
+    else:
+        # No caller SHA: require a clean verified local HEAD (local/dev only).
+        if (
+            local_sha != "pending"
+            and len(local_sha) == 40
+            and local_tree == "clean"
+        ):
+            git_sha, tree = local_sha, local_tree
+        else:
             errors.append("git_commit_sha_unavailable")
             execution_status = "failed"
             suite_passed = False
+            git_sha = "pending"
+            tree = "pending"
 
     deps = collect_dependency_identities(torch_module)
     py_ver, base_deps = local_python_and_dependencies()
@@ -528,20 +545,20 @@ def execute_smoke_suite(
         suite_passed = False
         manifest.execution_status = "failed"
 
-    manifest_bytes = json.dumps(manifest.to_dict(), sort_keys=True).encode("utf-8")
-    Path(manifest_path).write_bytes(manifest_bytes)
-    artifact_paths = list(artifact_paths)
-    artifact_hashes[str(manifest_path)] = _sha256_bytes(manifest_bytes)
-
-    # Recompute suite pass after provenance.
+    # Recompute suite pass after provenance, then write the final manifest once.
     if execution_status == "succeeded":
         suite_passed = all(bool(v) for v in checks.values()) and not errors
         if not suite_passed:
             execution_status = "failed"
             manifest.execution_status = "failed"
-            Path(manifest_path).write_bytes(
-                json.dumps(manifest.to_dict(), sort_keys=True).encode("utf-8")
-            )
+
+    manifest_bytes = json.dumps(manifest.to_dict(), sort_keys=True).encode("utf-8")
+    Path(manifest_path).write_bytes(manifest_bytes)
+    artifact_paths = list(artifact_paths)
+    if str(manifest_path) not in artifact_paths:
+        artifact_paths.append(str(manifest_path))
+    # Hash must reflect the final written bytes.
+    artifact_hashes[str(manifest_path)] = _sha256_bytes(manifest_bytes)
 
     result.checks = checks
     result.measurements = measurements

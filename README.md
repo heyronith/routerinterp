@@ -45,6 +45,8 @@ Optional Modal extra (still no remote jobs):
 pip install -e ".[modal]"
 python -m routerinterp.execution.dry_run
 python -m routerinterp.execution.t005_dry_run   # T005-B cost plan; still no remote contact
+python -m routerinterp.execution.t005b_ops plan # Exact T005-B invocations; no remote contact
+python -m routerinterp.execution.t005b_ops construct-local  # Real Modal SDK local construction
 ```
 
 Optional planning helpers (still no torch/xllm/FA3; those stay in the Modal image):
@@ -92,7 +94,8 @@ pip install -e ".[huginn-planning]"
 - **Phase 1** — Complete. Non-blocking F-N2/F-N3/F-N6 remain with deadlines before T013/T016/T010.
 - **T005-A** — MoE-Huginn integration preparation: audited at `598d4c7…`, not approved.
 - **T005-A-R1** — Executable jobs / Xet / lifecycle: audited at `45d24e8…`, partially accepted.
-- **T005-A-R2** — Execution correctness (lifecycle/resources/FA3/provenance): implemented, pending research-lead audit ($0).
+- **T005-A-R2** — Execution correctness: audited at `d34c651…`, remediations required.
+- **T005-A-R3** — Final SDK execution corrections: implemented, pending research-lead audit ($0).
 - **T005-B** — Authorized remote image/volume/download/smoke: not started (proposed cumulative $15; requires user approval).
 - **T005** — Incomplete until T005-B succeeds. T006–T026 not started.
 - **IPR-02–IPR-06** — Pending.

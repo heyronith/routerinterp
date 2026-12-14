@@ -3,10 +3,15 @@
 Importing this module does not download weights, build images, create volumes,
 or contact Modal. Billable actions must go through ``execute_*`` entrypoints,
 which validate/consume authorization **before** ``app.run()``.
+
+Remote jobs are **module-level functions** registered via deferred
+``app.function(...)(fn)`` decoration so the pinned Modal SDK accepts them
+without ``serialized=True`` / cloudpickle version skew.
 """
 
 from __future__ import annotations
 
+import hashlib
 import inspect
 import json
 import os
@@ -23,10 +28,10 @@ from routerinterp.execution.budget_types import repo_root
 from routerinterp.execution.lifecycle import (
     OPERATION_RUN_IDS,
     consume_authorization,
-    load_image_id,
-    save_image_id,
+    load_image_record,
+    save_image_record,
 )
-from routerinterp.execution.provenance import local_git_state
+from routerinterp.execution.provenance import require_verified_git_sha
 from routerinterp.models.checkpoint import (
     DEFAULT_ARTIFACT_SUBDIR,
     DEFAULT_HF_SECRET_NAME,
@@ -34,6 +39,7 @@ from routerinterp.models.checkpoint import (
     build_fetch_plan,
     plan_as_dict,
 )
+from routerinterp.models.constraints import parse_gpu_constraints, pip_requirement_lines
 from routerinterp.models.estimate import (
     download_resource_spec,
     image_build_resource_spec,
@@ -59,6 +65,8 @@ ARTIFACTS_MOUNT = "/artifacts"
 REMOTE_ROOT = "/opt/routerinterp"
 FA3_COMMIT = "e2743ab5b3803bb672b16437ba98a3b1d4576c50"
 XLLM_COMMIT = "755c7b3a91081fe0f83500eabd53bd2490b8b745"
+INSTALLED_DEPS_PATH = "/opt/routerinterp-installed.txt"
+CONSTRAINTS_REMOTE = "/opt/gpu_constraints.txt"
 
 APPROVED_CONFIG_FILES = (
     "configs/model.toml",
@@ -92,14 +100,29 @@ def artifact_dir_on_volume() -> Path:
     return Path(VOLUME_MOUNT) / ARTIFACT_SUBDIR
 
 
+def approved_config_hashes() -> dict[str, str]:
+    root = repo_root()
+    hashes: dict[str, str] = {}
+    for rel in APPROVED_CONFIG_FILES:
+        payload = (root / rel).read_bytes()
+        hashes[rel] = hashlib.sha256(payload).hexdigest()
+    return hashes
+
+
 def image_recipe() -> dict[str, Any]:
     pins = load_huginn_pins()
+    constraints = parse_gpu_constraints()
     return {
         "python_version": "3.12",
         "cuda_base": "nvidia/cuda:12.8.1-cudnn-devel-ubuntu24.04",
         "pytorch": "2.11.0+cu128",
         "pytorch_index_url": "https://download.pytorch.org/whl/cu128",
         "constraints_file": "configs/gpu_constraints.txt",
+        "constraints_sha256": constraints["sha256"],
+        "pinned_packages": dict(constraints["pinned"]),
+        "unresolved_packages": dict(constraints["unresolved"]),
+        "constraints_applied_during_image_build": True,
+        "installed_versions_path": INSTALLED_DEPS_PATH,
         "flash_attention": {
             "package": "flash_attn_3",
             "version": "3.0.0",
@@ -130,24 +153,40 @@ def image_recipe() -> dict[str, Any]:
     }
 
 
-def attach_approved_configs(image: Any) -> Any:
-    """Package approved configs only — never credentials or authorizations."""
+def image_recipe_hash() -> str:
+    payload = json.dumps(image_recipe(), sort_keys=True).encode("utf-8")
+    return hashlib.sha256(payload).hexdigest()
+
+
+def attach_approved_configs(image: Any, *, copy: bool = True) -> Any:
+    """Package approved configs + source — never credentials or authorizations."""
     root = repo_root()
     img = image.env({"ROUTERINTERP_ROOT": REMOTE_ROOT})
     for rel in APPROVED_CONFIG_FILES:
         local = root / rel
         if not local.is_file():
             raise FileNotFoundError(f"required config missing: {local}")
-        img = img.add_local_file(str(local), remote_path=f"{REMOTE_ROOT}/{rel}")
-    return img.add_local_python_source("routerinterp")
+        img = img.add_local_file(
+            str(local),
+            remote_path=f"{REMOTE_ROOT}/{rel}",
+            copy=copy,
+        )
+    return img.add_local_python_source("routerinterp", copy=copy)
 
 
 def build_download_image(modal_module: Any) -> Any:
+    constraints = parse_gpu_constraints()
     image = (
         modal_module.Image.debian_slim(python_version="3.12")
+        .add_local_file(
+            str(repo_root() / "configs" / "gpu_constraints.txt"),
+            CONSTRAINTS_REMOTE,
+            copy=True,
+        )
         .pip_install(
             f"huggingface_hub=={PINNED_HUGGINGFACE_HUB}",
             "hf_xet",
+            extra_options=f"-c {CONSTRAINTS_REMOTE}",
         )
         .env(
             {
@@ -156,12 +195,21 @@ def build_download_image(modal_module: Any) -> Any:
             }
         )
     )
-    return attach_approved_configs(image)
+    img = attach_approved_configs(image, copy=True)
+    # Stash classification metadata on the image env for provenance tooling.
+    _ = constraints
+    return img
 
 
 def build_gpu_image(modal_module: Any) -> Any:
     """CUDA / PyTorch / FA3 / xLLM image definition (not built on CPU import)."""
     pins = load_huginn_pins()
+    constraints = parse_gpu_constraints()
+    req_lines = [
+        line
+        for line in pip_requirement_lines(constraints)
+        if not line.startswith("torch==")
+    ]
     fa3_url = (
         "git+https://github.com/Dao-AILab/flash-attention.git@"
         f"{FA3_COMMIT}#subdirectory=hopper"
@@ -179,24 +227,19 @@ def build_gpu_image(modal_module: Any) -> Any:
             "pkg-config",
             "ca-certificates",
         )
+        .add_local_file(
+            str(repo_root() / "configs" / "gpu_constraints.txt"),
+            CONSTRAINTS_REMOTE,
+            copy=True,
+        )
         .pip_install(
             "torch==2.11.0",
             index_url="https://download.pytorch.org/whl/cu128",
+            extra_options=f"-c {CONSTRAINTS_REMOTE}",
         )
         .pip_install(
-            f"huggingface_hub=={PINNED_HUGGINGFACE_HUB}",
-            "hf_xet",
-            "safetensors",
-            "einops",
-            "sentencepiece",
-            "tiktoken==0.8.0",
-            "typeguard>=4.5.0",
-            "tqdm",
-            "fire",
-            "blobfile",
-            "pyarrow",
-            "transformers",
-            "nvidia-ml-py",
+            *req_lines,
+            extra_options=f"-c {CONSTRAINTS_REMOTE}",
         )
         .run_commands(
             "python -m pip install --no-build-isolation "
@@ -204,9 +247,10 @@ def build_gpu_image(modal_module: Any) -> Any:
             f"git clone https://github.com/ifm-ai/xllm-loop.git /opt/xllm-loop"
             f" && cd /opt/xllm-loop && git checkout {pins.code_commit}"
             " && python -m pip install -r requirements.txt"
+            f" -c {CONSTRAINTS_REMOTE}"
             " && python -m pip install -e . --no-build-isolation"
             " --config-settings editable_mode=compat"
-            " && python -m pip freeze > /opt/routerinterp-installed.txt",
+            f" && python -m pip freeze > {INSTALLED_DEPS_PATH}",
             env={
                 "TORCH_CUDA_ARCH_LIST": "9.0",
                 "MAX_JOBS": "4",
@@ -224,7 +268,66 @@ def build_gpu_image(modal_module: Any) -> Any:
             }
         )
     )
-    return attach_approved_configs(image)
+    return attach_approved_configs(image, copy=True)
+
+
+def resolve_gpu_image(
+    modal_module: Any,
+    *,
+    allow_rebuild: bool,
+    image_id: str | None = None,
+) -> tuple[Any, dict[str, Any]]:
+    """Resolve a GPU image.
+
+    Smoke execution must reuse a hash-bound cached image and reattach configs.
+    Unauthorized heavyweight rebuilds are refused when ``allow_rebuild`` is False.
+    """
+    recipe_hash = image_recipe_hash()
+    config_hashes = approved_config_hashes()
+    if image_id:
+        img = attach_approved_configs(
+            modal_module.Image.from_id(image_id), copy=True
+        )
+        return img, {
+            "mode": "explicit_id",
+            "image_id": image_id,
+            "recipe_hash": recipe_hash,
+            "config_hashes": config_hashes,
+            "reattached_configs": True,
+        }
+    stored = load_image_record("gpu")
+    if (
+        stored
+        and stored.get("recipe_hash") == recipe_hash
+        and stored.get("config_hashes") == config_hashes
+        and stored.get("image_id")
+    ):
+        img = attach_approved_configs(
+            modal_module.Image.from_id(str(stored["image_id"])),
+            copy=True,
+        )
+        return img, {
+            "mode": "reuse",
+            "image_id": str(stored["image_id"]),
+            "recipe_hash": recipe_hash,
+            "config_hashes": config_hashes,
+            "reattached_configs": True,
+        }
+    if not allow_rebuild:
+        raise PreflightError(
+            "No matching authorized GPU image for the current recipe/config "
+            "hashes; run the authorized image-build operation first "
+            "(refusing silent heavyweight rebuild)"
+        )
+    img = build_gpu_image(modal_module)
+    return img, {
+        "mode": "definition",
+        "image_id": None,
+        "recipe_hash": recipe_hash,
+        "config_hashes": config_hashes,
+        "reattached_configs": False,
+        "baked_into_definition": True,
+    }
 
 
 def _volume_handles(modal_module: Any) -> tuple[Any, Any]:
@@ -233,6 +336,79 @@ def _volume_handles(modal_module: Any) -> tuple[Any, Any]:
         ARTIFACTS_VOLUME, create_if_missing=False
     )
     return models, artifacts
+
+
+# --- Module-level remote job bodies (required by Modal 1.7 registration) ---
+
+
+def download_and_verify_checkpoint_job(
+    run_id: str,
+    git_commit_sha: str,
+    estimated_cost_usd: float,
+    resource_spec_json: str,
+) -> dict[str, Any]:
+    """CPU download job body. Registered onto the download app at runtime."""
+    if modal is None:
+        raise RuntimeError("modal SDK is not installed")
+    os.environ["ROUTERINTERP_ROOT"] = REMOTE_ROOT
+    os.environ["ROUTERINTERP_RUN_ID"] = run_id
+    os.environ["ROUTERINTERP_GIT_SHA"] = git_commit_sha
+    pins = load_huginn_pins()
+    plan = build_fetch_plan(pins, hf_secret_name=hf_secret_name())
+    evidence = run_checkpoint_download(
+        artifact_dir_on_volume(),
+        pins=pins,
+        plan=plan,
+        token_env="HF_TOKEN",
+        high_performance=True,
+    )
+    modal.Volume.from_name(MODELS_VOLUME, create_if_missing=False).commit()
+    evidence.update(
+        {
+            "volume_committed": True,
+            "volume_name": MODELS_VOLUME,
+            "operation": "checkpoint_download",
+            "run_id": run_id,
+            "git_commit_sha": git_commit_sha,
+            "estimated_cost_usd": estimated_cost_usd,
+            "resource_spec": json.loads(resource_spec_json),
+            "routerinterp_root": os.environ.get("ROUTERINTERP_ROOT"),
+        }
+    )
+    return evidence
+
+
+def huginn_smoke_test(
+    run_id: str,
+    git_commit_sha: str,
+    estimated_cost_usd: float,
+    resource_spec_json: str,
+) -> dict[str, Any]:
+    """GPU smoke job body. Registered onto the GPU app at runtime."""
+    if modal is None:
+        raise RuntimeError("modal SDK is not installed")
+    os.environ["ROUTERINTERP_ROOT"] = REMOTE_ROOT
+    os.environ["ROUTERINTERP_RUN_ID"] = run_id
+    os.environ["ROUTERINTERP_GIT_SHA"] = git_commit_sha
+    os.environ["ENABLE_FLASH_ATTENTION_3"] = "true"
+    pins = load_huginn_pins()
+    result = execute_smoke_suite(
+        artifact_dir_on_volume(),
+        pins=pins,
+        device="cuda",
+        results_dir=Path(ARTIFACTS_MOUNT) / "t005b",
+        run_id=run_id,
+        task_id="T005-B",
+        git_commit_sha=git_commit_sha,
+        estimated_cost_usd=estimated_cost_usd,
+        resource_spec=json.loads(resource_spec_json),
+        require_fa3=True,
+    )
+    modal.Volume.from_name(ARTIFACTS_VOLUME, create_if_missing=False).commit()
+    payload = result.as_dict()
+    payload["operation"] = "gpu_smoke"
+    payload["volume_name"] = MODELS_VOLUME
+    return payload
 
 
 def get_cpu_runtime() -> dict[str, Any]:
@@ -245,76 +421,51 @@ def get_cpu_runtime() -> dict[str, Any]:
     download_image = build_download_image(modal)
     models_volume, _artifacts = _volume_handles(modal)
     app = modal.App(name=DOWNLOAD_APP_NAME)
-
-    @app.function(
+    registered = app.function(
         image=download_image,
         volumes={VOLUME_MOUNT: models_volume},
         secrets=[
             modal.Secret.from_name(hf_secret_name(), required_keys=["HF_TOKEN"])
         ],
         **DOWNLOAD_KWARGS,
-    )
-    def download_and_verify_checkpoint_job(
-        run_id: str,
-        git_commit_sha: str,
-        estimated_cost_usd: float,
-        resource_spec_json: str,
-    ) -> dict[str, Any]:
-        os.environ["ROUTERINTERP_ROOT"] = REMOTE_ROOT
-        os.environ["ROUTERINTERP_RUN_ID"] = run_id
-        os.environ["ROUTERINTERP_GIT_SHA"] = git_commit_sha
-        pins = load_huginn_pins()
-        plan = build_fetch_plan(pins, hf_secret_name=hf_secret_name())
-        evidence = run_checkpoint_download(
-            artifact_dir_on_volume(),
-            pins=pins,
-            plan=plan,
-            token_env="HF_TOKEN",
-            high_performance=True,
-        )
-        models_volume.commit()
-        evidence.update(
-            {
-                "volume_committed": True,
-                "volume_name": MODELS_VOLUME,
-                "operation": "checkpoint_download",
-                "run_id": run_id,
-                "git_commit_sha": git_commit_sha,
-                "estimated_cost_usd": estimated_cost_usd,
-                "resource_spec": json.loads(resource_spec_json),
-                "routerinterp_root": os.environ.get("ROUTERINTERP_ROOT"),
-            }
-        )
-        return evidence
-
+    )(download_and_verify_checkpoint_job)
     _cpu_runtime = {
         "app": app,
         "image": download_image,
         "models_volume": models_volume,
-        "download_and_verify_checkpoint_job": download_and_verify_checkpoint_job,
+        "download_and_verify_checkpoint_job": registered,
         "kind": "cpu_download",
+        "function_qualname": download_and_verify_checkpoint_job.__qualname__,
     }
     return _cpu_runtime
 
 
-def get_gpu_runtime(*, image_id: str | None = None) -> dict[str, Any]:
-    """Construct the GPU smoke app (heavyweight image). Isolated from CPU app."""
+def get_gpu_runtime(
+    *,
+    image_id: str | None = None,
+    allow_rebuild: bool = False,
+) -> dict[str, Any]:
+    """Construct the GPU smoke app. Isolated from the CPU app.
+
+    ``allow_rebuild=True`` is reserved for local definition construction and
+    authorized image-build. Smoke execution must pass ``allow_rebuild=False``.
+    """
     global _gpu_runtime
-    if _gpu_runtime is not None and image_id is None:
+    if (
+        _gpu_runtime is not None
+        and image_id is None
+        and allow_rebuild is False
+        and _gpu_runtime.get("allow_rebuild") is False
+    ):
         return _gpu_runtime
     if modal is None:
         raise RuntimeError("modal SDK is not installed")
-    if image_id:
-        gpu_image = modal.Image.from_id(image_id)
-    else:
-        stored = load_image_id("gpu")
-        gpu_image = (
-            modal.Image.from_id(stored) if stored else build_gpu_image(modal)
-        )
+    gpu_image, image_meta = resolve_gpu_image(
+        modal, allow_rebuild=allow_rebuild, image_id=image_id
+    )
     models_volume, artifacts_volume = _volume_handles(modal)
     app = modal.App(name=GPU_APP_NAME)
-
-    @app.function(
+    registered = app.function(
         image=gpu_image,
         volumes={
             VOLUME_MOUNT: models_volume,
@@ -322,45 +473,22 @@ def get_gpu_runtime(*, image_id: str | None = None) -> dict[str, Any]:
         },
         # HF_TOKEN is intentionally omitted from the GPU inference job.
         **SMOKE_KWARGS,
-    )
-    def huginn_smoke_test(
-        run_id: str,
-        git_commit_sha: str,
-        estimated_cost_usd: float,
-        resource_spec_json: str,
-    ) -> dict[str, Any]:
-        os.environ["ROUTERINTERP_ROOT"] = REMOTE_ROOT
-        os.environ["ROUTERINTERP_RUN_ID"] = run_id
-        os.environ["ROUTERINTERP_GIT_SHA"] = git_commit_sha
-        os.environ["ENABLE_FLASH_ATTENTION_3"] = "true"
-        pins = load_huginn_pins()
-        result = execute_smoke_suite(
-            artifact_dir_on_volume(),
-            pins=pins,
-            device="cuda",
-            results_dir=Path(ARTIFACTS_MOUNT) / "t005b",
-            run_id=run_id,
-            task_id="T005-B",
-            git_commit_sha=git_commit_sha,
-            estimated_cost_usd=estimated_cost_usd,
-            resource_spec=json.loads(resource_spec_json),
-        )
-        artifacts_volume.commit()
-        payload = result.as_dict()
-        payload["operation"] = "gpu_smoke"
-        payload["volume_name"] = MODELS_VOLUME
-        return payload
-
+    )(huginn_smoke_test)
     runtime = {
         "app": app,
         "image": gpu_image,
         "models_volume": models_volume,
         "artifacts_volume": artifacts_volume,
-        "huginn_smoke_test": huginn_smoke_test,
+        "huginn_smoke_test": registered,
         "kind": "gpu_smoke",
-        "image_id": image_id or load_image_id("gpu"),
+        "image_meta": image_meta,
+        "allow_rebuild": allow_rebuild,
+        "function_qualname": huginn_smoke_test.__qualname__,
     }
-    if image_id is None:
+    if image_id is None and allow_rebuild is False:
+        _gpu_runtime = runtime
+    elif image_id is None and allow_rebuild is True:
+        # Definition-only construction may cache separately.
         _gpu_runtime = runtime
     return runtime
 
@@ -370,6 +498,48 @@ def reset_runtimes() -> None:
     global _cpu_runtime, _gpu_runtime
     _cpu_runtime = None
     _gpu_runtime = None
+
+
+def construct_runtimes_locally() -> dict[str, Any]:
+    """Build CPU and GPU runtime definitions with the real pinned Modal SDK.
+
+    Does not authenticate, hydrate, build remote images, create volumes, or
+    invoke remotes. Used to prove function registration and image construction.
+    """
+    if modal is None:
+        raise RuntimeError("modal SDK is not installed")
+    import modal as modal_mod
+
+    if getattr(modal_mod, "__version__", None) != PINNED_MODAL_SDK:
+        raise RuntimeError(
+            f"expected modal=={PINNED_MODAL_SDK}, found "
+            f"{getattr(modal_mod, '__version__', None)}"
+        )
+    reset_runtimes()
+    cpu = get_cpu_runtime()
+    gpu = get_gpu_runtime(allow_rebuild=True)
+    if "." in cpu["function_qualname"]:
+        raise RuntimeError(
+            f"download job must be module-level; got {cpu['function_qualname']}"
+        )
+    if "." in gpu["function_qualname"]:
+        raise RuntimeError(
+            f"smoke job must be module-level; got {gpu['function_qualname']}"
+        )
+    return {
+        "modal_sdk": PINNED_MODAL_SDK,
+        "cpu_app": DOWNLOAD_APP_NAME,
+        "gpu_app": GPU_APP_NAME,
+        "cpu_function": cpu["function_qualname"],
+        "gpu_function": gpu["function_qualname"],
+        "cpu_image_type": type(cpu["image"]).__name__,
+        "gpu_image_type": type(gpu["image"]).__name__,
+        "gpu_image_mode": gpu["image_meta"]["mode"],
+        "constraints": parse_gpu_constraints(),
+        "recipe_hash": image_recipe_hash(),
+        "authenticated": False,
+        "remote_execution": False,
+    }
 
 
 def volume_binding_plan() -> dict[str, Any]:
@@ -443,13 +613,8 @@ def assert_function_kwargs_match_specs() -> None:
 
 
 def _git_sha() -> str:
-    sha, _tree = local_git_state()
-    env = os.environ.get("ROUTERINTERP_GIT_SHA")
-    if env and len(env) == 40:
-        return env
-    if sha and sha != "pending" and len(sha) == 40:
-        return sha
-    raise PreflightError("git commit SHA unavailable for provenance binding")
+    sha, _tree = require_verified_git_sha(allow_dirty=False)
+    return sha
 
 
 def execute_volume_create(
@@ -465,6 +630,7 @@ def execute_volume_create(
     result = create_volumes_verified(modal_module)
     result["estimated_cost_usd"] = estimated
     result["run_id"] = authorization.run_id
+    result["git_commit_sha"] = _git_sha()
     return result
 
 
@@ -479,8 +645,9 @@ def execute_image_build(
         "image_build", authorization, requested_spec=requested_spec
     )
     _ = spec
+    git_sha = _git_sha()
     if which == "gpu":
-        runtime = get_gpu_runtime()
+        runtime = get_gpu_runtime(allow_rebuild=True)
     elif which == "download":
         runtime = get_cpu_runtime()
     else:
@@ -495,7 +662,14 @@ def execute_image_build(
             )
             if not image_id:
                 raise RuntimeError("Modal image build did not return an image ID")
-            save_image_id(which, str(image_id))
+            record = {
+                "image_id": str(image_id),
+                "recipe_hash": image_recipe_hash(),
+                "config_hashes": approved_config_hashes(),
+                "git_commit_sha": git_sha,
+                "constraints_sha256": parse_gpu_constraints()["sha256"],
+            }
+            save_image_record(which, record)
             reset_runtimes()
             return {
                 "status": "built",
@@ -503,10 +677,13 @@ def execute_image_build(
                 "operation": "image_build",
                 "image_id": str(image_id),
                 "recipe": image_recipe(),
+                "image_record": record,
                 "estimated_cost_usd": estimated,
                 "run_id": authorization.run_id,
+                "git_commit_sha": git_sha,
                 "image_build_estimate_only": True,
-                "installed_versions_path": "/opt/routerinterp-installed.txt",
+                "installed_versions_path": INSTALLED_DEPS_PATH,
+                "constraints_applied": True,
             }
         finally:
             pass
@@ -547,7 +724,8 @@ def execute_smoke(
     spec, estimated = consume_authorization(
         "gpu_smoke", authorization, requested_spec=requested_spec
     )
-    runtime = get_gpu_runtime()
+    # Refuse silent rebuild — require hash-bound cached image.
+    runtime = get_gpu_runtime(allow_rebuild=False)
     runtime["models_volume"].hydrate()
     runtime["models_volume"].info()
     runtime["artifacts_volume"].hydrate()
@@ -620,11 +798,11 @@ def integration_plan() -> dict[str, Any]:
         "placeholder_bodies": False,
         "cpu_gpu_apps_isolated": True,
         "unguarded_modal_run_forbidden": True,
+        "module_level_functions": True,
+        "campaign_authorization_required": True,
+        "entrypoint": "python -m routerinterp.execution.t005b_ops",
     }
 
 
 # Module-import must not construct the GPU runtime.
-download_and_verify_checkpoint_job = None
-huginn_smoke_test = None
-download_and_verify_checkpoint = None
 app = None

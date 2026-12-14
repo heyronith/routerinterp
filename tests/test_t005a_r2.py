@@ -36,7 +36,7 @@ from routerinterp.models.remote_config import (
     discover_remote_configs,
 )
 from routerinterp.models.smoke import execute_smoke_suite
-from tests.helpers import write_default_approvals
+from tests.helpers import write_t005b_approvals
 
 
 def _repo() -> Path:
@@ -122,20 +122,22 @@ def test_cheaper_caller_spec_cannot_authorize_expensive_function(
 ) -> None:
     smoke = smoke_resource_spec()
     cheap = replace(smoke, memory_gib=8.0, max_runtime_seconds=60.0)
-    write_default_approvals(
+    write_t005b_approvals(
         tmp_path / "auth.toml",
-        task_id="T005-B",
-        run_id="T005-B-gpu-smoke",
-        max_budget_usd=15.0,
-        gpu="H100",
-        max_runtime_seconds=smoke.max_runtime_seconds,
-        max_cpu_cores=smoke.cpu_cores,
-        max_memory_gib=smoke.memory_gib,
-        startup_timeout_seconds=smoke.startup_timeout_seconds,
-        startup_overhead_seconds=smoke.startup_overhead_seconds,
-        scaledown_window_seconds=smoke.scaledown_window_seconds,
-        storage_gib_months=smoke.storage_gib_months,
-        network_egress_gib=smoke.network_egress_gib,
+        operation={
+            "task_id": "T005-B",
+            "run_id": "T005-B-gpu-smoke",
+            "max_budget_usd": 15.0,
+            "gpu": "H100",
+            "max_runtime_seconds": smoke.max_runtime_seconds,
+            "max_cpu_cores": smoke.cpu_cores,
+            "max_memory_gib": smoke.memory_gib,
+            "startup_timeout_seconds": smoke.startup_timeout_seconds,
+            "startup_overhead_seconds": smoke.startup_overhead_seconds,
+            "scaledown_window_seconds": smoke.scaledown_window_seconds,
+            "storage_gib_months": smoke.storage_gib_months,
+            "network_egress_gib": smoke.network_egress_gib,
+        },
     )
     monkeypatch.setenv("ROUTERINTERP_APPROVALS", str(tmp_path / "auth.toml"))
     monkeypatch.setenv("ROUTERINTERP_LEDGER", str(tmp_path / "ledger.json"))
@@ -624,5 +626,5 @@ def test_hf_token_not_on_gpu_job() -> None:
     assert plan["gpu_job_receives_hf_token"] is False
     source = (_repo() / "modal_jobs" / "huginn_integration.py").read_text()
     gpu_section = source.split("def get_gpu_runtime")[1].split("def reset_runtimes")[0]
-    assert "HF_TOKEN" not in gpu_section or "omitted" in gpu_section.lower()
+    assert "HF_TOKEN is intentionally omitted" in gpu_section
     assert "Secret.from_name" not in gpu_section

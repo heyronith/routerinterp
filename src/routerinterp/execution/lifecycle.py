@@ -3,6 +3,9 @@
 Authorization is validated and the run reservation consumed **before** entering
 ``app.run()``, building images, or provisioning volumes. Production
 ``configs/authorizations.toml`` remains empty until explicit approval.
+
+Every T005-B operation requires a valid, unexpired ``T005-B-total`` campaign
+authorization in addition to the per-operation approval.
 """
 
 from __future__ import annotations
@@ -13,7 +16,13 @@ from contextlib import contextmanager
 from pathlib import Path
 from typing import Any, Literal
 
-from routerinterp.execution.approvals import Ledger, exclusive_ledger, ledger_path
+from routerinterp.execution.approvals import (
+    ApprovalRecord,
+    Ledger,
+    exclusive_ledger,
+    is_expired,
+    ledger_path,
+)
 from routerinterp.execution.budget import (
     Authorization,
     PreflightError,
@@ -109,11 +118,11 @@ def campaign_consumed_usd(ledger: Ledger) -> float:
     return total
 
 
-def authorized_campaign_cap_usd(
+def lookup_campaign_authorization(
     *,
     approvals: list[Any] | None = None,
-) -> float | None:
-    """Return the explicitly authorized T005-B total, if recorded."""
+) -> ApprovalRecord:
+    """Return the T005-B campaign approval or fail closed."""
     records = approvals if approvals is not None else load_approvals()
     matches = [
         row
@@ -121,8 +130,28 @@ def authorized_campaign_cap_usd(
         if row.task_id == "T005-B" and row.run_id == CAMPAIGN_RUN_ID
     ]
     if not matches:
-        return None
-    return float(matches[0].max_budget_usd)
+        raise PreflightError(
+            "Missing T005-B campaign authorization "
+            f"(required run_id={CAMPAIGN_RUN_ID})"
+        )
+    record = matches[0]
+    if is_expired(record):
+        raise PreflightError(
+            f"Expired T005-B campaign authorization: {CAMPAIGN_RUN_ID}"
+        )
+    if float(record.max_budget_usd) <= 0:
+        raise PreflightError(
+            "Zero T005-B campaign authorization blocks all operations"
+        )
+    return record
+
+
+def authorized_campaign_cap_usd(
+    *,
+    approvals: list[Any] | None = None,
+) -> float:
+    """Return the explicitly authorized T005-B total (required)."""
+    return float(lookup_campaign_authorization(approvals=approvals).max_budget_usd)
 
 
 def assert_within_campaign_total(
@@ -131,10 +160,8 @@ def assert_within_campaign_total(
     *,
     approvals: list[Any] | None = None,
 ) -> None:
+    """Fail closed unless a valid campaign authorization exists and headroom remains."""
     cap = authorized_campaign_cap_usd(approvals=approvals)
-    if cap is None:
-        # No campaign authorization yet — per-operation approvals still required.
-        return
     projected = campaign_consumed_usd(ledger) + float(additional_usd)
     if projected > cap + 1e-9:
         raise PreflightError(
@@ -152,6 +179,8 @@ def require_authorization(
 ) -> float:
     """Fail closed. Returns estimated USD if submission would be allowed."""
     assert_run_id_bound(operation, authorization)
+    # Campaign authorization is mandatory for every T005-B operation.
+    lookup_campaign_authorization(approvals=kwargs.get("approvals"))
     spec = constructed_spec_or_reject(operation, requested_spec)
     estimate = validate_preflight(
         authorization,
@@ -178,6 +207,7 @@ def consume_authorization(
 ) -> tuple[ResourceSpec, float]:
     """Validate + consume before any billable Modal lifecycle action."""
     assert_run_id_bound(operation, authorization)
+    lookup_campaign_authorization(approvals=approvals)
     spec = constructed_spec_or_reject(operation, requested_spec)
     path = ledger_path()
     records = approvals if approvals is not None else load_approvals()
@@ -303,21 +333,51 @@ def image_id_store_path() -> Path:
     return repo_root() / IMAGE_ID_STORE
 
 
-def save_image_id(which: str, image_id: str) -> Path:
+def save_image_record(which: str, record: dict[str, Any]) -> Path:
+    """Persist image ID bound to recipe and configuration hashes."""
     path = image_id_store_path()
     path.parent.mkdir(parents=True, exist_ok=True)
     data: dict[str, Any] = {}
     if path.exists():
         data = json.loads(path.read_text(encoding="utf-8"))
-    data[which] = image_id
+    required = {"image_id", "recipe_hash", "config_hashes"}
+    missing = required - set(record)
+    if missing:
+        raise PreflightError(f"image record missing fields: {sorted(missing)}")
+    data[which] = record
     path.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     return path
 
 
-def load_image_id(which: str) -> str | None:
+def load_image_record(which: str) -> dict[str, Any] | None:
     path = image_id_store_path()
     if not path.exists():
         return None
     data = json.loads(path.read_text(encoding="utf-8"))
     value = data.get(which)
-    return str(value) if value else None
+    if not value:
+        return None
+    if isinstance(value, str):
+        # Legacy R2 format: bare image id string — treat as unbound/unusable.
+        return None
+    if not isinstance(value, dict) or not value.get("image_id"):
+        return None
+    return dict(value)
+
+
+def save_image_id(which: str, image_id: str) -> Path:
+    """Backward-compatible wrapper; prefers save_image_record for new writes."""
+    existing = load_image_record(which) or {}
+    record = {
+        "image_id": image_id,
+        "recipe_hash": existing.get("recipe_hash", ""),
+        "config_hashes": existing.get("config_hashes", {}),
+    }
+    return save_image_record(which, record)
+
+
+def load_image_id(which: str) -> str | None:
+    record = load_image_record(which)
+    if record is None:
+        return None
+    return str(record["image_id"])
