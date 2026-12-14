@@ -1,7 +1,10 @@
-"""Statistical power simulations for H1/H2 decision rules (T005-P-R1).
+"""Preliminary effect-threshold simulations for H1/H2 (T005-P-R1; labeled T005-M).
+
+These are **not** complete inferential power estimates. They probe whether
+assumed effect sizes clear simple thresholds under topic clustering. Calibrated
+statistical tests and null simulations are required before T017.
 
 Local Monte Carlo only (stdlib RNG). Does not access sealed test narratives.
-Uses the designed test cell size (2 stories / topic×category) as a planning input.
 """
 
 from __future__ import annotations
@@ -132,11 +135,11 @@ def simulate_h1_power(config: H1SimConfig | None = None) -> PowerResult:
         n_simulations=cfg.n_simulations,
         config=asdict(cfg),
         notes=(
-            "Planning simulation for magnitude superiority only; "
-            "discriminant/natural-correspondence gates are additional and "
-            "will reduce effective power. Uses designed test cell size "
-            f"{cfg.stories_per_topic_category} stories/topic×category without "
-            "reading sealed test text."
+            "PRELIMINARY effect-threshold simulation — not inferential power. "
+            "Magnitude component only; discriminant/natural-correspondence "
+            "gates omitted. Cell size "
+            f"{cfg.stories_per_topic_category} stories/topic×category; "
+            "sealed test text not read."
         ),
     )
 
@@ -174,9 +177,9 @@ def simulate_h2_power(config: H2SimConfig | None = None) -> PowerResult:
         n_simulations=cfg.n_simulations,
         config=asdict(cfg),
         notes=(
-            "Requires both B−C and D−A to clear control-relative minima. "
-            "H2 confirmatory is gated on H1. Replay-fidelity metrics (F-N3) "
-            "are additional constraints not fully encoded here."
+            "PRELIMINARY effect-threshold simulation — not inferential power. "
+            "Requires both B−C and D−A vs control minima. H2 gated on H1. "
+            "Replay-fidelity (F-N3) and calibrated nulls deferred to pre-T017."
         ),
     )
 
@@ -208,6 +211,9 @@ def run_power_report(
     h1_res = simulate_h1_power(h1)
     h2_res = simulate_h2_power(h2)
     return {
+        "status": "PRELIMINARY_effect_threshold_simulations",
+        "not_inferential_power": True,
+        "calibrated_tests_required_before": "T017",
         "test_cell_design": evaluate_test_cell_design(),
         "h1": h1_res.as_dict(),
         "h2": h2_res.as_dict(),

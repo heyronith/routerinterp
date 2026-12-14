@@ -52,34 +52,46 @@ Mirrored in `configs/compute.toml`. Existing safeguards, empty production author
 
 **Do not** record every full activation tensor for every intervention.
 
-## 4. Throughput assumptions (transparent; uncertain)
+## 4. Throughput assumptions (transparent; uncertain; T005-M)
 
-Eager PyTorch attention on L40S is expected **slower** than FA3/H100. Until measured, planning uses conservative **0.3–1.0 s** per ~200-token hooked B=1 full forward on L40S (Estimate). Cached continuations: apply `continuation_cost_factor` ≈ 0.35–0.40 after equivalence gate.
+Eager PyTorch attention on L40S is expected **slower** than FA3/H100. Until measured, planning uses conservative **0.3–1.0 s** per ~200-token hooked B=1 full forward on L40S (Estimate).
+
+**Batching:** do **not** assume linear speedup in batch size. Use measured or scenario-documented `sec_per_batched_forward` (seconds per forward *call* that covers `batch_size` examples).
+
+**Cached continuations** (after equivalence gate) are kind-specific:
+
+| Kind | Relative cost factor (scenario default) | Notes |
+| --- | ---: | --- |
+| H1 three-layer measurement window | ≈ 0.12 | Truncated compute; **original sequence length preserved** |
+| H2 full-tail | ≈ 0.55 | Remaining loops + coda; **original sequence length preserved** |
 
 | Assumption | Value | Class |
 | --- | --- | --- |
 | L40S sec / full forward (B=1, ~200 tok) | 0.3–1.0 | Estimate — replace with §3.4 measurements |
-| Continuation / full relative cost | 0.35–0.40 | Provisional until measured |
+| H1 / H2 continuation factors | 0.12 / 0.55 | Scenario defaults until measured |
+| Batched call seconds | measured or scenario | **Required** if batch_size > 1 |
 | Debug / failed-run multiplier | 1.35 | Planning |
 
 ## 5. Stage ceilings under lifetime budget (planning; not authorization)
 
-From `configs/lifetime_budget.toml` (toward **$55** cumulative target, after historical ~$13 ledger / ~$5 platform):
+From `configs/lifetime_budget.toml` (toward **$55** cumulative *target*, reconciled with historical platform billed ≈ **$5.06**; ledger auth ≈ **$13.05** is separate):
 
-| Phase | Ceiling USD | Notes |
+| Bucket | Ceiling USD | Notes |
 | --- | ---: | --- |
-| Phase 2 instrumentation / fidelity | **18** | L40S smoke, F-suite, staged HellaSwag/Appendix C |
-| Phase 3 representations | **8** | Discovery/validation only |
-| Phase 4 causal pilot | **16** | H1 then conditional H2; cache/batch only if gated |
-| Phase 5 confirmatory | **10** | Sealed test; H3 exploratory |
-| Contingency | **3** | |
+| Historical platform (counted) | **5.06** | R4 workspace billed snapshot |
+| Phase 2 instrumentation / fidelity | **15** | L40S smoke, F-suite, staged HellaSwag/Appendix C |
+| Phase 3 representations | **7** | Discovery/validation only |
+| Phase 4 causal pilot | **14** | H1 then conditional H2; cache/batch only if gated |
+| Phase 5 confirmatory | **9** | Sealed test; H3 exploratory |
+| Contingency | **4.94** | |
+| **Sum** | **55.00** | Planning envelope |
 | Currently authorized | **0** | Binding |
 
-Hard stops: personal ≥ **$70** or resource ≥ **$100**. Warn at cumulative ≥ **$55**.
+**$100** is the **project target**, not automatic abandonment. Crossing it requires **explicit user approval** to continue. Net personal ≥ **$70** stops paid work. Missing/invalid run authorizations remain **fail-closed**. Warn at cumulative planning ≥ **$55**.
 
 **Supersedes** prior open **$250–600** project planning band for go/no-go under T005-P-R1. Older figures remain historical context only.
 
-Use `planning_scenario_table()` in `compute_cost.py` for reproducible scenario math; recalibrate `sec_per_full_forward_b1` after L40S benchmarks.
+Use `planning_scenario_table()` in `compute_cost.py` for reproducible scenario math; recalibrate `sec_per_full_forward_b1` / `sec_per_batched_forward` after L40S benchmarks.
 
 ## 6. Replication resource notes
 

@@ -1,7 +1,7 @@
 # Minimal PyTorch runtime specification (T005-P; amended T005-P-R1)
 
-**Status:** Research-lead-authorized specification under **T005-P**, **amended by T005-P-R1** (budget-constrained redesign). Documentation + local helpers only.  
-**Budget:** **$0** for specification tasks (no downloads, remote compute, authorizations, or T006).  
+**Status:** Research-lead-authorized specification under **T005-P**, amended by **T005-P-R1**, implemented under **T005-M** (`src/routerinterp/runtime/`).  
+**Budget:** **$0** for T005-M (no downloads, remote compute, authorizations, or T006).  
 **xLLM source pin:** commit `755c7b3a91081fe0f83500eabd53bd2490b8b745` (inspected locally via shallow fetch).  
 **Primary model:** Huginn-500B only; replication deferred (T005-P-R1).  
 **Discontinued for planned execution:** custom FA3 / xLLM CUDA-extension compilation pipeline (code and T005-B history **preserved** for provenance).
@@ -182,23 +182,32 @@ routerinterp.runtime.minimal_huginn   # proposed package (not implemented in T00
 
 ---
 
-## 3.1 Prefix-cached continuation (T005-P-R1)
+## 3.1 Prefix-cached continuation (T005-P-R1; clarified T005-M)
 
 **Use case:** H1 and H2/H3 intervention loops share a long narrative prefix; only the post-intervention recurrent/coda continuation differs.
 
+**Continuation kinds are distinct** (`ContinuationKind` in `compute_cost.py`):
+
+| Kind | Scope | Sequence length |
+| --- | --- | --- |
+| **H1 three-layer** (`H1_THREE_LAYER`) | After shared prefix / init, run only the early next-iteration **measurement window** (provisional: first **3** recurrent-core layers + injection) | **Preserved** — original prompt length; compute is truncated, not the sequence |
+| **H2 full-tail** (`H2_FULL_TAIL`) | Finish remaining recurrent iterations + coda from a cached recurrence boundary | **Preserved** — full original sequence length through remaining work |
+
+Do not conflate H1’s truncated compute window with H2’s full-tail continuation.
+
 | Requirement | Rule |
 | --- | --- |
-| Cache contents | Activations / KV (if used) / recurrent state sufficient to resume **after** the shared prefix boundary — exact boundary locked in implementation task |
-| Equivalence gate | Before adoption: max abs / relative error on **logits**, **end-of-core states**, and **router indices+renormalized scores** vs full forward on a validation prompt set |
+| Cache contents | Activations / recurrent state / input embeds / RoPE freqs sufficient to resume at the stated boundary |
+| Equivalence gate | Before adoption: max abs / relative error on **logits**, **end-of-window or end-of-core states**, and **router indices+renormalized scores** vs the matching uncached path |
 | Routing equivalence | Expert identities and top-2 weights must match within flip-floor + stated tolerance |
 | Failure mode | If equivalence fails, **forbid** cache for confirmatory work; fall back to full forwards |
-| Conditions A–D | Shared prefix encoding identical across A–D (already finalized); cache must not introduce condition-dependent prefix drift |
+| Conditions A–D | Shared prefix encoding identical across A–D; cache must not introduce condition-dependent prefix drift |
 
-Cost model: `compute_cost.CostInputs.continuation_cost_factor` (planning default 0.35–0.40) until measured.
+Cost model: kind-specific `continuation_cost_factor` (scenario defaults until measured). **Not** a single 0.35–0.40 factor for both H1 and H2.
 
 ---
 
-## 3.2 Validated intervention batching (T005-P-R1)
+## 3.2 Validated intervention batching (T005-P-R1; audited T005-M)
 
 | Requirement | Rule |
 | --- | --- |
@@ -206,6 +215,7 @@ Cost model: `compute_cost.CostInputs.continuation_cost_factor` (planning default
 | Batched init | If `B>1`, each row’s batch term is `row_index * 0.037719` as in xLLM — **or** an approved row-independent patch that is **bit-exact on row 0 vs B=1** |
 | Adoption gate | For every batched op used in science: match B=1 logits/routing on the same texts when sliced |
 | Prohibition | Do not silently switch to row-independent init without validation |
+| Throughput | **No linear batch-size speedup assumption.** Cost calculator requires measured or scenario `sec_per_batched_forward` when `batch_size > 1` |
 
 ---
 

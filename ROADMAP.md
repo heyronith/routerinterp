@@ -1,8 +1,8 @@
 # Roadmap
 
-**Status:** Phase 1 **complete**. IPR-01 **CLEARED**. **T005-A** family approved through R3. **T005-B** volume/download OK; image-builds R1–R4 failed/terminated (FA3/xLLM compile path). **T005-P** minimal PyTorch runtime spec; **T005-P-R1** budget-constrained redesign ($0). Smoke not run. **T005** incomplete.  
+**Status:** Phase 1 **complete**. IPR-01 **CLEARED**. **T005-A** family approved through R3. **T005-B** volume/download OK; image-builds R1–R4 failed/terminated (FA3/xLLM compile path). **T005-P** / **T005-P-R1** specs; **T005-M** minimal Huginn runtime implementation ($0) — pending independent audit. Smoke not run. **T005** incomplete.  
 
-**Budget (T005-P-R1):** lifetime resource **$100** (≤$30 credits); personal max **$70**; conservative target **$55**. Historical T005-B ledger ≈ **$13.05** of campaign **$18** (not $15). Ledger ≠ platform billed. Huginn-500B only; replication deferred. H1 confirmatory (power-gated); H2 confirmatory gated on H1; H3 pre-registered exploratory.
+**Budget (T005-P-R1 / T005-M):** project target **$100** (≤$30 credits; overrun needs explicit user approval, not auto-abandon); personal max **$70**; conservative planning **$55** (historical platform ≈**$5.06** + phase ceilings). Ledger auth ≈**$13.05** ≠ platform billed. Fail-closed authorizations preserved. Huginn-500B only; replication deferred. H1 confirmatory (power-gated); H2 confirmatory gated on H1; H3 pre-registered exploratory.
 
 **Source:** Research-lead specifications through IPR-01 clearance, T005-P, and T005-P-R1. Do not independently add, reorder, or expand implementation tasks T001–T026 beyond research-lead amendments. Independent phase review gates (IPR-01–IPR-06) are mandatory governance, not additional scientific tasks.
 
@@ -64,7 +64,8 @@ May proceed after IPR-01 clearance. T005-A is the authorized local preparation; 
 | T005-B-R3 | Staged pipeline + remote image-build-R3 | **Terminated** — runtime ceiling exceeded; no image ID |
 | T005-B-R4 | Recovery investigation + bounded compile prep + remote R4 | R4 remote **failed** (client disconnect); evidence `177dd0b…` |
 | T005-P | Minimal PyTorch runtime specification (discontinue FA3 compile path) | Spec at `3e3b868…` |
-| T005-P-R1 | Budget-constrained redesign (112 schedule, cache/batch gates, L40S, power, $100 lifetime) | **Spec complete — audit** (`tasks/T005-P-R1.md`) |
+| T005-P-R1 | Budget-constrained redesign (112 schedule, cache/batch gates, L40S, power, $100 lifetime) | Spec at baseline for T005-M |
+| T005-M | Minimal Huginn runtime + audit corrections ($0 local) | **Implementation — audit** (`tasks/T005-M.md`) |
 | T005 | Huginn-500B integration (complete only after runtime + fidelity gate) | **Incomplete — not independently approved** |
 | T006 | Architecture mapping (empirical 8/12/8 map; cross-iteration routers; site verification) | Not started — blocked until T005 fidelity path |
 | T007 | Instrumentation (hooks; injection records; clamp/replay; `tokens_per_expert`) | Not started |

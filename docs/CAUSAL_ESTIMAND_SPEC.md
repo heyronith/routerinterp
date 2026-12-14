@@ -222,7 +222,7 @@ H2 requires meaningful evidence from **both** B−C and D−A, relative to match
 - Record random seeds and Monte Carlo uncertainty.
 - Prespecify primary endpoints and multiplicity handling.
 - Lock confirmatory settings in a **tagged commit** before test access.
-- **T005-P-R1:** planning power simulations live in `routerinterp.models.power_sim` (H1 magnitude component; H2 B−C∧D−A). Final confirmatory power still requires pilot-estimated variance at T017.
+- **T005-P-R1 / T005-M:** `routerinterp.models.power_sim` runs are **preliminary effect-threshold simulations**, not complete inferential power estimates. Calibrated statistical tests and null simulations are required before T017. Do not report current sims as confirmatory power.
 - **Test cell (sealed design, not accessed here):** 20 topics × 7 categories × **2** stories/cell = 280 narratives. Inference clusters at the **topic** level (N=20), not story level. Do not expand/repartition without approval.
 
 ## Efficiency gates (T005-P-R1; do not weaken identification)

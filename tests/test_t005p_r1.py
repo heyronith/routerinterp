@@ -47,9 +47,11 @@ def test_runtime_doc_says_112_not_104() -> None:
 def test_lifetime_budget_config() -> None:
     cfg = load_lifetime_budget()
     assert cfg["lifetime"]["lifetime_resource_budget_usd"] == 100.0
+    assert cfg["lifetime"]["project_target_usd"] == 100.0
     assert cfg["lifetime"]["max_personal_expenditure_usd"] == 70.0
     assert cfg["lifetime"]["conservative_internal_cumulative_target_usd"] == 55.0
     assert cfg["lifetime"]["max_credits_toward_lifetime_usd"] == 30.0
+    assert cfg["lifetime"]["overrun_requires_explicit_user_approval"] is True
     assert cfg["termination_gates"]["require_h1_before_h2_confirmatory"] is True
     assert cfg["termination_gates"]["h3_pre_registered_exploratory"] is True
     assert cfg["termination_gates"]["defer_replication"] is True
@@ -63,8 +65,9 @@ def test_compute_cost_calculator_l40s() -> None:
     assert breakdown.gpu_usd > 0
     assert breakdown.with_debug_usd >= breakdown.subtotal_usd
     table = planning_scenario_table(gpu="L40S", sec_per_full_forward_b1=0.5)
-    assert "h1_pilot_cached" in table
-    assert table["h1_pilot_cached"].effective_forwards > 0
+    assert "h1_pilot_three_layer_cache" in table
+    assert table["h1_pilot_three_layer_cache"].n_continuation_calls > 0
+    assert breakdown.assumptions["linear_batch_speedup_assumed"] is False
 
 
 def test_power_sims_and_test_cell_without_sealed_access() -> None:
@@ -82,7 +85,9 @@ def test_power_sims_and_test_cell_without_sealed_access() -> None:
     assert 0.0 <= h1.power <= 1.0
     assert 0.0 <= h2.power <= 1.0
     assert h1.n_simulations == 200
+    assert "PRELIMINARY" in h1.notes
     report = run_power_report(h1=h1_cfg, h2=h2_cfg)
+    assert report["not_inferential_power"] is True
     assert report["binding_decisions"]["h1"] == "confirmatory_subject_to_power"
     assert report["binding_decisions"]["h2"] == "confirmatory_gated_on_h1"
     assert report["binding_decisions"]["h3"] == "pre_registered_exploratory"
