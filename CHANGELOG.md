@@ -4,6 +4,13 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T005-S2-F-R1 — Numerical fidelity execution integration (2026-12-14)
+
+- Shared-weight independent forward (no redundant checkpoint cloning); multi-input natural+frozen protocol; full F1–F8 unrelaxed.
+- Perturbation detection; upstream scoring via fetch + pinned SHA-256 digests; eval plans split fixed startup vs marginal inference from S2-C timing + pricing.
+- Guarded Modal numerical entrypoint mirroring S2-E lifecycle; detached monitor requires heartbeats + verified termination.
+- ≤$2 auth remains proposed. Evidence: `execution_records/t005s2f_r1/`. No paid launch / sweeps / redownloads / T006.
+
 ### T005-S2-F — Independent pretrained numerical fidelity (2026-12-14)
 
 - Source-derived independent Huginn forward (no primary runtime kernels); short-prompt comparison under locked thresholds.

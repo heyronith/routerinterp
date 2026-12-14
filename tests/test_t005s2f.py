@@ -85,10 +85,11 @@ def test_locked_thresholds_applied() -> None:
 def test_upstream_scoring_verification() -> None:
     v = verify_upstream_scoring(fetch_remote=True)
     assert v["ok"] is True
-    assert v["structural_ok"] is True
-    ids = {c["id"] for c in v["hellaswag_checks"] + v["arc_easy_checks"]}
-    assert "hellaswag_preprocess" in ids
-    assert "arc_get_context_question_answer" in ids
+    assert v["all_digests_match"] is True
+    assert v["all_fetched"] is True
+    ids = {c["id"] for c in v["semantic_checks"]}
+    assert "hellaswag_preprocess_matches_upstream_algorithm" in ids
+    assert "arc_context_matches_upstream_get_context" in ids
 
 
 def test_full_eval_plans_from_pilot_costs() -> None:

@@ -1,0 +1,26 @@
+{
+  "cfg_logical_layers": 112,
+  "deterministic_seeds": [
+    0,
+    1,
+    2
+  ],
+  "expected_routing_keys": 112,
+  "no_checkpoint_redownload": true,
+  "ok": true,
+  "require_f1_f8_unrelaxed": true,
+  "require_final_logits": true,
+  "require_injection_boundaries": true,
+  "require_intermediate_block_keys": true,
+  "require_natural_and_frozen": true,
+  "require_perturbation_detection": true,
+  "require_router_logits": true,
+  "require_routing_weights": true,
+  "require_shared_weight_storage": true,
+  "seq_lens": [
+    2,
+    3,
+    4
+  ],
+  "task_id": "T005-S2-F-R1-PRETRAINED-PROTOCOL"
+}

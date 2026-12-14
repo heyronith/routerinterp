@@ -1,0 +1,59 @@
+{
+  "checks": {
+    "F1_rmsnorm_fp32_max_abs": {
+      "observed": 0.0,
+      "ok": true,
+      "pass_if_le": 1e-05
+    },
+    "F2_rope_fp32_bit_exact_before_cast": {
+      "detail": {
+        "freqs_err": 0.0,
+        "max_abs": 0.0,
+        "ok": true
+      },
+      "observed": true,
+      "ok": true,
+      "pass_if": true
+    },
+    "F3_router_indices_exact": {
+      "observed": true,
+      "ok": true,
+      "pass_if": true
+    },
+    "F3_router_scores_fp32_max_abs": {
+      "observed": 0.0,
+      "ok": true,
+      "pass_if_le": 1e-06
+    },
+    "F4_swiglu_synthetic_max_abs": {
+      "observed": 0.0,
+      "ok": true,
+      "pass_if_le": 1e-05
+    },
+    "F5_diagonal_injection_max_abs": {
+      "observed": 0.0,
+      "ok": true,
+      "pass_if_le": 1e-05
+    },
+    "F6_hashed_state_b1_max_abs": {
+      "observed": 0.0,
+      "ok": true,
+      "pass_if_le": 1e-05
+    },
+    "F7_schedule_length": {
+      "expected_fixture": 10,
+      "note": "Fixture schedule must match config sum; pretrained gate requires 112 logical executions",
+      "observed": 10,
+      "ok": true,
+      "pass_if_eq_pretrained": 112
+    },
+    "F8_self_consistency_short_prompt": {
+      "independent_validation": false,
+      "observed": true,
+      "ok": true
+    }
+  },
+  "locked_thresholds_task": "T005-S2-B-THRESH",
+  "ok": true,
+  "thresholds_unrelaxed": true
+}

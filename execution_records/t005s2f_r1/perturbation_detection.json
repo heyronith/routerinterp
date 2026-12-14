@@ -1,0 +1,8 @@
+{
+  "clean_comparison_ok": true,
+  "indices_mismatched": false,
+  "ok": true,
+  "perturbation_detected": true,
+  "perturbed_logits_max_abs_err": 0.00017571449279785156,
+  "perturbed_score_max_abs_err": 0.09179994463920593
+}

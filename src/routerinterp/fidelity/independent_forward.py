@@ -1,9 +1,9 @@
-"""Independent source-derived Huginn forward (T005-S2-F).
+"""Independent source-derived Huginn forward (T005-S2-F / R1).
 
-Runs a complete functional forward from cloned checkpoint / module weights
-using only ``runtime.references`` formulas. Does **not** call primary runtime
-kernels (``moe``, ``norms``, ``rope``, ``injection``, ``attention``, ``layers``,
-``huginn``) or ``HuginnMinimal.forward``.
+Runs a complete functional forward from checkpoint / module weights (shared
+storage by default) using only ``runtime.references`` formulas. Does **not**
+call primary runtime kernels (``moe``, ``norms``, ``rope``, ``injection``,
+``attention``, ``layers``, ``huginn``) or ``HuginnMinimal.forward``.
 """
 
 from __future__ import annotations
@@ -45,7 +45,13 @@ class IndependentLayerWeights:
 
 @dataclass(frozen=True)
 class IndependentWeightPack:
-    """Plain tensors sufficient for a full independent forward."""
+    """Plain tensors sufficient for a full independent forward.
+
+    By default tensors are **read-only views** into the caller's state dict
+    (``detach()`` without ``clone()``). Independent computation does not
+    require independent weight copies. Set ``shared_storage=False`` only when
+    a defensive clone is explicitly required.
+    """
 
     cfg: HuginnRuntimeConfig
     embed: Tensor
@@ -56,6 +62,7 @@ class IndependentWeightPack:
     final_norm: Tensor
     output: Tensor
     source: str = "state_dict"
+    shared_storage: bool = True
 
 
 def assert_independent_import_graph() -> dict[str, Any]:
@@ -79,49 +86,75 @@ def assert_independent_import_graph() -> dict[str, Any]:
     }
 
 
+def _view(tensor: Tensor, *, clone: bool) -> Tensor:
+    """Read-only view (default) or optional defensive clone."""
+    t = tensor.detach()
+    return t.clone() if clone else t
+
+
 def weight_pack_from_state_dict(
     state: dict[str, Tensor],
     cfg: HuginnRuntimeConfig,
     *,
     source: str = "state_dict",
+    share_storage: bool = True,
 ) -> IndependentWeightPack:
-    """Clone tensors needed for independent forward (no module construction)."""
+    """Build a weight pack without constructing modules.
+
+    Default ``share_storage=True`` avoids redundant checkpoint tensor clones.
+    """
+    clone = not share_storage
     layers: list[IndependentLayerWeights] = []
     for lid in range(cfg.num_layers):
         p = f"layers.{lid}"
         layers.append(
             IndependentLayerWeights(
-                attn_norm=state[f"{p}.attention.norm.weight"].detach().clone(),
-                wq=state[f"{p}.attention.wq.weight"].detach().clone(),
-                wk=state[f"{p}.attention.wk.weight"].detach().clone(),
-                wv=state[f"{p}.attention.wv.weight"].detach().clone(),
-                wo=state[f"{p}.attention.wo.weight"].detach().clone(),
-                moe_norm=state[f"{p}.moe.norm.weight"].detach().clone(),
-                router=state[f"{p}.moe.router.weight"].detach().clone(),
-                expert_w1=state[f"{p}.moe.experts.weight1"].detach().clone(),
-                expert_w2=state[f"{p}.moe.experts.weight2"].detach().clone(),
-                expert_w3=state[f"{p}.moe.experts.weight3"].detach().clone(),
+                attn_norm=_view(state[f"{p}.attention.norm.weight"], clone=clone),
+                wq=_view(state[f"{p}.attention.wq.weight"], clone=clone),
+                wk=_view(state[f"{p}.attention.wk.weight"], clone=clone),
+                wv=_view(state[f"{p}.attention.wv.weight"], clone=clone),
+                wo=_view(state[f"{p}.attention.wo.weight"], clone=clone),
+                moe_norm=_view(state[f"{p}.moe.norm.weight"], clone=clone),
+                router=_view(state[f"{p}.moe.router.weight"], clone=clone),
+                expert_w1=_view(state[f"{p}.moe.experts.weight1"], clone=clone),
+                expert_w2=_view(state[f"{p}.moe.experts.weight2"], clone=clone),
+                expert_w3=_view(state[f"{p}.moe.experts.weight3"], clone=clone),
             )
         )
     return IndependentWeightPack(
         cfg=cfg,
-        embed=state["embed.weight"].detach().clone(),
+        embed=_view(state["embed.weight"], clone=clone),
         layers=tuple(layers),
-        injection_adapter=state["input_injection.input_adapter.weight"].detach().clone(),
-        injection_a_log=state["input_injection.A_log"].detach().clone(),
-        injection_dt_bias=state["input_injection.dt_bias"].detach().clone(),
-        final_norm=state["final_norm.weight"].detach().clone(),
-        output=state["output.weight"].detach().clone(),
-        source=source,
+        injection_adapter=_view(
+            state["input_injection.input_adapter.weight"], clone=clone
+        ),
+        injection_a_log=_view(state["input_injection.A_log"], clone=clone),
+        injection_dt_bias=_view(state["input_injection.dt_bias"], clone=clone),
+        final_norm=_view(state["final_norm.weight"], clone=clone),
+        output=_view(state["output.weight"], clone=clone),
+        source=source if share_storage else f"{source}_cloned",
+        shared_storage=share_storage,
     )
 
 
 def weight_pack_from_module_state(
     state: dict[str, Tensor],
     cfg: HuginnRuntimeConfig,
+    *,
+    share_storage: bool = True,
 ) -> IndependentWeightPack:
-    """Clone a provided ``state_dict`` (caller may obtain it from a module)."""
-    return weight_pack_from_state_dict(state, cfg, source="module_state_dict_clone")
+    """Build a pack from a provided ``state_dict`` (shared by default)."""
+    return weight_pack_from_state_dict(
+        state,
+        cfg,
+        source="module_state_dict",
+        share_storage=share_storage,
+    )
+
+
+def weights_share_storage(a: Tensor, b: Tensor) -> bool:
+    """True when ``a`` and ``b`` reference the same underlying storage."""
+    return a.data_ptr() == b.data_ptr()
 
 
 def _run_layer(

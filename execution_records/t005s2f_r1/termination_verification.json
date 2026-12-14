@@ -1,0 +1,19 @@
+{
+  "accept_stopped": {
+    "app_id": "ap-LOCALTERMINATIONCHECK01",
+    "app_id_matched": true,
+    "ok": true,
+    "require_verified_termination": true,
+    "state": "STOPPED",
+    "verified": true
+  },
+  "ok": true,
+  "reject_running": {
+    "app_id": "ap-LOCALTERMINATIONCHECK01",
+    "app_id_matched": true,
+    "ok": false,
+    "require_verified_termination": true,
+    "state": "RUNNING",
+    "verified": false
+  }
+}

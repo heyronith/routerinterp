@@ -1,0 +1,21 @@
+{
+  "SUMMARY.json": "6f5b48a0bcdc179ad1f6d1015a2d80c0589984feee5e9a539a676abf05280078",
+  "cost_plan.json": "691e3eee0e0f5b7d8b41bd706e00fa31fcb9468662a68e2e494f777ae03111bf",
+  "f1_f8_threshold_suite.json": "4ee6a1b093a847a0ed7dc6a6a6a49cd2c40d3208e927daf525b399b01773951e",
+  "full_benchmark_evaluation_plans.json": "6c2d9300102bc20122da10cea7a97654202ba91ae4672d6dff0857f70f1c7855",
+  "integration.json": "13fe3acbfe539cd0d0b2d4eefa294415bacd935f1937ad86dac00b825253031a",
+  "local_synthetic_numerical_job.json": "5d976b154a2e0fcb3cfdccdb797f8c1af58219dd3283ed21781df51485f57bc9",
+  "modal_pipeline_local.json": "98abbb2846938ce13a3cdc895a8d83633cefd9321e1cfd77217bdc651c580e45",
+  "monitor_heartbeat_smoke.json": "b34936227e36f25d6b257d45cfee48ed45abf629f8487acbc0054ba3c29ac001",
+  "monitor_restoration.json": "768e0bc8110eb1388de2d32fc42a68956f9ce02512f2192102ae9af19050b31a",
+  "multi_input_comparison.json": "51c5d6b288e20cb76f54cc4ae50d7f2f7eb2054f0b2064571726c0d92482c3bf",
+  "perturbation_detection.json": "e23a1c307ddec4ff85abf48c751858060464ac496bb0f85178c3fcf025d4bf54",
+  "pretrained_protocol.json": "595b4a639d8f4b9bbd929d7af14943e487270e5022e4025753d253538bf488a6",
+  "proposed_authorization.json": "bd908f1ab9ab28b342cf6b73942ac4b52fe17fe3035a679d7bf3ca70eb31a750",
+  "shared_weight_storage.json": "cb4ed48f9a3d03e1df36aa62877b1ed5dfe7ba51ce3d993558674f18f6a25c30",
+  "t005s2c_artifact_hash_check.json": "74180729e6bd8f5f1050d114db3030464b1f10581ef3237b7979e6806780c87f",
+  "t005s2e_artifact_hash_check.json": "baebadcab607ccdf8a483967e0b26605f2400b1a63b048708e82888a6973c210",
+  "t005s2f_artifact_hash_check.json": "cf6f156179f5c571b6582139b1d15daf7b154a7430e1e04688640e1ceeb1eed8",
+  "termination_verification.json": "8569bed8920d48e38726bbb15a57d5e6b62d4a6731099720f23a160b8eba0a34",
+  "upstream_scoring_verification.json": "526916d61aabc1f9ab815c228161b1287790b8a91d98dc45c39a295719ccb357"
+}

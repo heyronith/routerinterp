@@ -1,0 +1,18 @@
+{
+  "acceptance": {
+    "all_passed": true,
+    "expected_routing_key_count": 10,
+    "f1_f8_ok": true,
+    "n_comparisons": 18,
+    "natural_and_frozen": true,
+    "perturbation_detection_ok": true,
+    "pretrained": false,
+    "routing_keys_verified": true,
+    "shared_storage": true,
+    "thresholds_unrelaxed": true
+  },
+  "fixture": true,
+  "ok": true,
+  "routing_key_count": 10,
+  "status": "ok"
+}

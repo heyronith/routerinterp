@@ -1,0 +1,16 @@
+{
+  "T006": false,
+  "authorization_status": "proposed",
+  "cost_plans_startup_vs_marginal": true,
+  "f1_f8_unrelaxed": true,
+  "full_benchmark_sweeps": false,
+  "guarded_modal_entrypoint": true,
+  "monitor_requires_heartbeats": true,
+  "monitor_requires_verified_termination": true,
+  "multi_input_natural_and_frozen": true,
+  "paid_launch": false,
+  "perturbation_detects_broken_refs": true,
+  "s2e_lifecycle_mirrored": true,
+  "shared_weights_no_redundant_clone": true,
+  "upstream_fetch_and_digest": true
+}

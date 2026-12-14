@@ -1,13 +1,13 @@
-"""Restore independent detached campaign monitoring for paid launches (T005-S2-F).
+"""Independent detached campaign monitoring for numerical fidelity (T005-S2-F-R1).
 
-T005-S2-E relied on in-process AggregateWatchdog only. Subsequent paid execution
-must start ``campaign_monitor.start_detached`` before remote work so heartbeats,
-deadlines, and Modal cancellation survive the agent shell.
+Requires monitor heartbeats and verified Modal termination evidence for any
+subsequent paid execution. AggregateWatchdog alone is insufficient.
 """
 
 from __future__ import annotations
 
 import json
+import time
 from pathlib import Path
 from typing import Any
 
@@ -37,9 +37,11 @@ def monitored_launch_protocol() -> dict[str, Any]:
     plan = numerical_cost_plan()
     limits = numerical_monitor_limits()
     return {
-        "task_id": "T005-S2-F-MONITOR",
+        "task_id": "T005-S2-F-R1-MONITOR",
         "run_id": NUMERICAL_RUN_ID,
         "restored_independent_monitor": True,
+        "require_heartbeats": True,
+        "require_verified_termination": True,
         "s2e_gap": {
             "detail": (
                 "T005-S2-E used AggregateWatchdog stages only; detached "
@@ -50,10 +52,18 @@ def monitored_launch_protocol() -> dict[str, Any]:
         "required_steps": [
             "Resolve runtime_dir and final_dir via Path.resolve()",
             "start_detached(runtime_dir=..., final_dir=...)",
-            "Write inflight JSON with operation + app_id under runtime_dir",
-            "On completion write monitor_stop and promote termination evidence",
+            "Write inflight JSON with operation=numerical_fidelity + app_id",
+            "Confirm monitor_state.json records >=1 heartbeat before remote done",
+            "On completion: stop monitor; verify termination STOPPED/DISABLED",
+            "Promote termination_evidence with app_id match",
             "Do not rely solely on AggregateWatchdog for cancellation visibility",
         ],
+        "acceptance_gates": {
+            "heartbeat_events_min": 1,
+            "termination_states": ["STOPPED", "DISABLED"],
+            "termination_verified": True,
+            "app_id_matched": True,
+        },
         "start_detached_api": "routerinterp.execution.campaign_monitor.start_detached",
         "operation_limits_seconds": limits,
         "cost_plan": plan,
@@ -78,8 +88,6 @@ def start_numerical_monitor(
         poll_seconds=poll_seconds,
         heartbeat_seconds=heartbeat_seconds,
     )
-    # Persist limits used for this campaign (monitor process reads defaults;
-    # evidence records the intended numerical deadlines).
     limits_path = final_dir / "monitor_limits.json"
     limits_path.write_text(
         json.dumps(numerical_monitor_limits(), indent=2, sort_keys=True) + "\n",
@@ -99,3 +107,93 @@ def stop_numerical_monitor(final_dir: Path) -> Path:
     stop = final_dir / "monitor_stop"
     stop.write_text("stop\n", encoding="utf-8")
     return stop
+
+
+def wait_for_monitor_heartbeats(
+    final_dir: Path,
+    *,
+    min_heartbeats: int = 1,
+    timeout_seconds: float = 10.0,
+) -> dict[str, Any]:
+    """Poll monitor_state.json until heartbeats appear or timeout."""
+    final_dir = final_dir.expanduser().resolve()
+    state_path = final_dir / "monitor_state.json"
+    deadline = time.time() + timeout_seconds
+    last: dict[str, Any] = {}
+    while time.time() < deadline:
+        if state_path.is_file():
+            last = json.loads(state_path.read_text(encoding="utf-8"))
+            beats = list(last.get("heartbeats") or [])
+            events = list(last.get("events") or [])
+            hb_events = [e for e in events if e.get("type") == "heartbeat"]
+            n = max(len(beats), len(hb_events))
+            if n >= min_heartbeats:
+                return {
+                    "ok": True,
+                    "heartbeats": n,
+                    "state_path": str(state_path),
+                    "require_heartbeats": True,
+                }
+        time.sleep(0.2)
+    return {
+        "ok": False,
+        "heartbeats": len(last.get("heartbeats") or []),
+        "state_path": str(state_path),
+        "error": "heartbeat_timeout",
+        "require_heartbeats": True,
+    }
+
+
+def verify_termination_evidence(evidence: dict[str, Any]) -> dict[str, Any]:
+    """Require verified terminal Modal state with matching app_id."""
+    state = str(evidence.get("state") or evidence.get("status") or "").upper()
+    verified = bool(evidence.get("verified") or evidence.get("terminal_verified"))
+    app_id = evidence.get("app_id")
+    evidence_id = evidence.get("evidence_app_id", app_id)
+    matched = (
+        isinstance(app_id, str)
+        and app_id.startswith("ap-")
+        and str(evidence_id) == str(app_id)
+    )
+    ok = verified and state in {"STOPPED", "DISABLED"} and matched
+    return {
+        "ok": ok,
+        "state": state,
+        "verified": verified,
+        "app_id_matched": matched,
+        "app_id": app_id,
+        "require_verified_termination": True,
+    }
+
+
+def local_monitor_heartbeat_smoke(tmp_dir: Path) -> dict[str, Any]:
+    """Start monitor, write inflight, require heartbeat, stop."""
+    runtime = (tmp_dir / "runtime").resolve()
+    final = (tmp_dir / "final").resolve()
+    runtime.mkdir(parents=True, exist_ok=True)
+    final.mkdir(parents=True, exist_ok=True)
+    meta = start_numerical_monitor(
+        runtime_dir=runtime,
+        final_dir=final,
+        poll_seconds=0.2,
+        heartbeat_seconds=0.3,
+    )
+    inflight = {
+        "status": "inflight",
+        "operation": "numerical_fidelity",
+        "app_id": "ap-LOCALTESTMONITOR0001",
+        "run_id": NUMERICAL_RUN_ID,
+    }
+    (runtime / "t005s2f_numerical_fidelity_inflight.json").write_text(
+        json.dumps(inflight, indent=2) + "\n", encoding="utf-8"
+    )
+    hb = wait_for_monitor_heartbeats(final, min_heartbeats=1, timeout_seconds=8.0)
+    stop_numerical_monitor(final)
+    time.sleep(0.5)
+    return {
+        "ok": bool(hb.get("ok")),
+        "monitor_launch": meta,
+        "heartbeats": hb,
+        "require_heartbeats": True,
+        "require_verified_termination": True,
+    }

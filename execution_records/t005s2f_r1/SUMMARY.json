@@ -1,0 +1,1152 @@
+{
+  "authorization_activatable": false,
+  "authorization_row_present": true,
+  "authorization_usd": 2.0,
+  "baseline": "bd89e14468b8c62fa8f9be559ced2cbaffe03907",
+  "ci": {
+    "t005s2c_artifact_hashes_preserved": {
+      "hash_manifest": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t005s2c/ARTIFACT_HASHES.json",
+      "mismatches": [],
+      "missing": [],
+      "n_recorded": 22,
+      "ok": true
+    },
+    "t005s2e_artifact_hashes_preserved": {
+      "hash_manifest": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t005s2e/ARTIFACT_HASHES.json",
+      "mismatches": [],
+      "missing": [],
+      "n_recorded": 37,
+      "ok": true
+    },
+    "t005s2f_artifact_hashes_preserved": {
+      "hash_manifest": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t005s2f/ARTIFACT_HASHES.json",
+      "mismatches": [],
+      "missing": [],
+      "n_recorded": 10,
+      "ok": true,
+      "preserved_historical_evidence": true
+    }
+  },
+  "cost_plan": {
+    "aggregate_watchdog_seconds": 1210.0,
+    "authorized": false,
+    "billable_seconds": 1210.0,
+    "breakdown_usd": {
+      "cpu": 0.126808,
+      "gpu": 0.66913,
+      "memory": 0.12893759999999999,
+      "network": 0.02,
+      "storage": 0.0,
+      "total": 0.9448756
+    },
+    "ceiling_usd": 2.0,
+    "existing_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+    "no_T006": true,
+    "no_checkpoint_redownload": true,
+    "no_full_benchmark_sweeps": true,
+    "requires_detached_campaign_monitor": true,
+    "resource": {
+      "cpu_cores": 8.0,
+      "gpu": "L40S",
+      "max_containers": 1,
+      "max_runtime_seconds": 900.0,
+      "memory_gib": 48.0,
+      "min_containers": 0,
+      "network_egress_gib": 0.5,
+      "retries": 0,
+      "scaledown_window_seconds": 10.0,
+      "startup_overhead_seconds": 300.0,
+      "startup_timeout_seconds": 300.0,
+      "storage_gib_months": 0.0
+    },
+    "reuse_checkpoint_volume": true,
+    "run_id": "T005-S2-F-l40s-numerical-fidelity",
+    "status": "proposed",
+    "subject_to_independent_launch_audit": true,
+    "task_id": "T005-S2-F",
+    "watchdog_matches_billable": true,
+    "within_ceiling": true,
+    "workspace_id": "ronithworks"
+  },
+  "f1_f8_threshold_suite": {
+    "checks": {
+      "F1_rmsnorm_fp32_max_abs": {
+        "observed": 0.0,
+        "ok": true,
+        "pass_if_le": 1e-05
+      },
+      "F2_rope_fp32_bit_exact_before_cast": {
+        "detail": {
+          "freqs_err": 0.0,
+          "max_abs": 0.0,
+          "ok": true
+        },
+        "observed": true,
+        "ok": true,
+        "pass_if": true
+      },
+      "F3_router_indices_exact": {
+        "observed": true,
+        "ok": true,
+        "pass_if": true
+      },
+      "F3_router_scores_fp32_max_abs": {
+        "observed": 0.0,
+        "ok": true,
+        "pass_if_le": 1e-06
+      },
+      "F4_swiglu_synthetic_max_abs": {
+        "observed": 0.0,
+        "ok": true,
+        "pass_if_le": 1e-05
+      },
+      "F5_diagonal_injection_max_abs": {
+        "observed": 0.0,
+        "ok": true,
+        "pass_if_le": 1e-05
+      },
+      "F6_hashed_state_b1_max_abs": {
+        "observed": 0.0,
+        "ok": true,
+        "pass_if_le": 1e-05
+      },
+      "F7_schedule_length": {
+        "expected_fixture": 10,
+        "note": "Fixture schedule must match config sum; pretrained gate requires 112 logical executions",
+        "observed": 10,
+        "ok": true,
+        "pass_if_eq_pretrained": 112
+      },
+      "F8_self_consistency_short_prompt": {
+        "independent_validation": false,
+        "observed": true,
+        "ok": true
+      }
+    },
+    "locked_thresholds_task": "T005-S2-B-THRESH",
+    "ok": true,
+    "thresholds_unrelaxed": true
+  },
+  "full_benchmark_evaluation_plans": {
+    "arc_easy_paired": {
+      "max_text_len": 512,
+      "mean_choices_per_example_pilot": 4.0,
+      "metric": "acc_delta_vs_baseline",
+      "n_full": 2376,
+      "split": "test",
+      "stages": [
+        {
+          "authorized": false,
+          "costs": {
+            "debug_multiplier": 1.35,
+            "estimate_usd_subtotal": 0.21054971480966433,
+            "estimate_usd_with_debug": 0.28424211499304686,
+            "fixed_startup": {
+              "cpu_usd": 0.009432,
+              "gpu_seconds": 180.0,
+              "gpu_usd": 0.09954,
+              "memory_usd": 0.0127872,
+              "subtotal_usd": 0.1217592,
+              "with_debug_usd": 0.16437492
+            },
+            "gpu_seconds_total": 311.2614789333338,
+            "gpu_usd_per_sec": 0.000553,
+            "label": "arc_easy_paired_n100_reference",
+            "marginal_inference": {
+              "cpu_usd": 0.006878101496106692,
+              "gpu_seconds": 131.26147893333382,
+              "gpu_usd": 0.0725875978501336,
+              "memory_usd": 0.009324815463424034,
+              "subtotal_usd": 0.08879051480966434,
+              "usd_per_forward_with_debug": 0.00014983399374130857,
+              "with_debug_usd": 0.11986719499304686
+            },
+            "n_full_forwards": 800.0,
+            "sec_per_full_forward_b1_measured": 0.16407684866666727,
+            "seq_len": 256,
+            "startup_seconds": 180.0,
+            "timing_source": "execution_records/t005s2c/cost_projections_recalibrated.json"
+          },
+          "kind": "subset_reference",
+          "n_examples": 100,
+          "n_full_forwards": 800.0,
+          "name": "arc_easy_paired_n100_reference",
+          "projected_ledger_usd": 0.28424211499304686,
+          "projected_marginal_usd": 0.11986719499304686,
+          "projected_startup_usd": 0.16437492,
+          "within_phase2_ceiling_usd": true
+        },
+        {
+          "authorized": false,
+          "costs": {
+            "debug_multiplier": 1.35,
+            "estimate_usd_subtotal": 2.231421831877624,
+            "estimate_usd_with_debug": 3.012419473034793,
+            "fixed_startup": {
+              "cpu_usd": 0.009432,
+              "gpu_seconds": 180.0,
+              "gpu_usd": 0.09954,
+              "memory_usd": 0.0127872,
+              "subtotal_usd": 0.1217592,
+              "with_debug_usd": 0.16437492
+            },
+            "gpu_seconds_total": 3298.7727394560115,
+            "gpu_usd_per_sec": 0.000553,
+            "label": "arc_easy_paired_full",
+            "marginal_inference": {
+              "cpu_usd": 0.163423691547495,
+              "gpu_seconds": 3118.7727394560115,
+              "gpu_usd": 1.7246813249191744,
+              "memory_usd": 0.22155761541095506,
+              "subtotal_usd": 2.109662631877624,
+              "usd_per_forward_with_debug": 0.00014983399374130855,
+              "with_debug_usd": 2.848044553034793
+            },
+            "n_full_forwards": 19008.0,
+            "sec_per_full_forward_b1_measured": 0.16407684866666727,
+            "seq_len": 256,
+            "startup_seconds": 180.0,
+            "timing_source": "execution_records/t005s2c/cost_projections_recalibrated.json"
+          },
+          "kind": "full",
+          "n_examples": 2376,
+          "n_full_forwards": 19008.0,
+          "name": "arc_easy_paired_full",
+          "projected_ledger_usd": 3.012419473034793,
+          "projected_marginal_usd": 2.848044553034793,
+          "projected_startup_usd": 0.16437492,
+          "within_phase2_ceiling_usd": true
+        }
+      ],
+      "task": "arc_easy_paired_frozen"
+    },
+    "authorized_for_sweeps": false,
+    "combined_full_marginal_usd": 8.866576413635675,
+    "combined_full_projected_usd": 9.195326253635676,
+    "combined_full_startup_usd": 0.32874984,
+    "hellaswag": {
+      "max_text_len": 256,
+      "metric": "acc",
+      "n_full": 10042,
+      "split": "validation",
+      "stages": [
+        {
+          "authorized": false,
+          "costs": {
+            "debug_multiplier": 1.35,
+            "estimate_usd_subtotal": 0.16615445740483217,
+            "estimate_usd_with_debug": 0.22430851749652345,
+            "fixed_startup": {
+              "cpu_usd": 0.009432,
+              "gpu_seconds": 180.0,
+              "gpu_usd": 0.09954,
+              "memory_usd": 0.0127872,
+              "subtotal_usd": 0.1217592,
+              "with_debug_usd": 0.16437492
+            },
+            "gpu_seconds_total": 245.6307394666669,
+            "gpu_usd_per_sec": 0.000553,
+            "label": "hellaswag_n100_reference",
+            "marginal_inference": {
+              "cpu_usd": 0.003439050748053346,
+              "gpu_seconds": 65.63073946666691,
+              "gpu_usd": 0.0362937989250668,
+              "memory_usd": 0.004662407731712017,
+              "subtotal_usd": 0.04439525740483217,
+              "usd_per_forward_with_debug": 0.00014983399374130857,
+              "with_debug_usd": 0.05993359749652343
+            },
+            "n_full_forwards": 400.0,
+            "sec_per_full_forward_b1_measured": 0.16407684866666727,
+            "seq_len": 256,
+            "startup_seconds": 180.0,
+            "timing_source": "execution_records/t005s2c/cost_projections_recalibrated.json"
+          },
+          "kind": "subset_reference",
+          "n_examples": 100,
+          "n_full_forwards": 400.0,
+          "name": "hellaswag_n100_reference",
+          "projected_ledger_usd": 0.22430851749652345,
+          "projected_marginal_usd": 0.05993359749652343,
+          "projected_startup_usd": 0.16437492,
+          "within_phase2_ceiling_usd": true
+        },
+        {
+          "authorized": false,
+          "costs": {
+            "debug_multiplier": 1.35,
+            "estimate_usd_subtotal": 0.5657117740483216,
+            "estimate_usd_with_debug": 0.7637108949652343,
+            "fixed_startup": {
+              "cpu_usd": 0.009432,
+              "gpu_seconds": 180.0,
+              "gpu_usd": 0.09954,
+              "memory_usd": 0.0127872,
+              "subtotal_usd": 0.1217592,
+              "with_debug_usd": 0.16437492
+            },
+            "gpu_seconds_total": 836.3073946666691,
+            "gpu_usd_per_sec": 0.000553,
+            "label": "hellaswag_n1000",
+            "marginal_inference": {
+              "cpu_usd": 0.03439050748053346,
+              "gpu_seconds": 656.3073946666691,
+              "gpu_usd": 0.362937989250668,
+              "memory_usd": 0.04662407731712017,
+              "subtotal_usd": 0.4439525740483216,
+              "usd_per_forward_with_debug": 0.00014983399374130855,
+              "with_debug_usd": 0.5993359749652342
+            },
+            "n_full_forwards": 4000.0,
+            "sec_per_full_forward_b1_measured": 0.16407684866666727,
+            "seq_len": 256,
+            "startup_seconds": 180.0,
+            "timing_source": "execution_records/t005s2c/cost_projections_recalibrated.json"
+          },
+          "kind": "subset",
+          "n_examples": 1000,
+          "n_full_forwards": 4000.0,
+          "name": "hellaswag_n1000",
+          "projected_ledger_usd": 0.7637108949652343,
+          "projected_marginal_usd": 0.5993359749652342,
+          "projected_startup_usd": 0.16437492,
+          "within_phase2_ceiling_usd": true
+        },
+        {
+          "authorized": false,
+          "costs": {
+            "debug_multiplier": 1.35,
+            "estimate_usd_subtotal": 4.579930948593246,
+            "estimate_usd_with_debug": 6.182906780600883,
+            "fixed_startup": {
+              "cpu_usd": 0.009432,
+              "gpu_seconds": 180.0,
+              "gpu_usd": 0.09954,
+              "memory_usd": 0.0127872,
+              "subtotal_usd": 0.1217592,
+              "with_debug_usd": 0.16437492
+            },
+            "gpu_seconds_total": 6770.638857242691,
+            "gpu_usd_per_sec": 0.000553,
+            "label": "hellaswag_full",
+            "marginal_inference": {
+              "cpu_usd": 0.345349476119517,
+              "gpu_seconds": 6590.638857242691,
+              "gpu_usd": 3.6446232880552083,
+              "memory_usd": 0.46819898441852076,
+              "subtotal_usd": 4.458171748593246,
+              "usd_per_forward_with_debug": 0.00014983399374130857,
+              "with_debug_usd": 6.018531860600882
+            },
+            "n_full_forwards": 40168.0,
+            "sec_per_full_forward_b1_measured": 0.16407684866666727,
+            "seq_len": 256,
+            "startup_seconds": 180.0,
+            "timing_source": "execution_records/t005s2c/cost_projections_recalibrated.json"
+          },
+          "kind": "full",
+          "n_examples": 10042,
+          "n_full_forwards": 40168.0,
+          "name": "hellaswag_full",
+          "projected_ledger_usd": 6.182906780600883,
+          "projected_marginal_usd": 6.018531860600882,
+          "projected_startup_usd": 0.16437492,
+          "within_phase2_ceiling_usd": true
+        }
+      ],
+      "task": "hellaswag"
+    },
+    "method": {
+      "debug_multiplier": 1.35,
+      "measured_full_forward_seconds": 0.16407684866666727,
+      "pricing_source": "configs/compute.toml",
+      "rejected_method": "Do not amortize pilot remote_complete wall across forwards (mixes startup/load/cache EQ into per-forward unit cost)",
+      "seq_len": 256,
+      "startup_seconds": 180.0,
+      "startup_separated_from_marginal": true,
+      "timing_source": "execution_records/t005s2c/cost_projections_recalibrated.json"
+    },
+    "ok": true,
+    "phase2_instrumentation_ceiling_usd": 15.0,
+    "prohibitions": [
+      "no_full_benchmark_sweeps_in_t005_s2_f_r1",
+      "no_checkpoint_redownload",
+      "no_T006"
+    ],
+    "task_id": "T005-S2-F-R1-EVAL-PLANS"
+  },
+  "integration": {
+    "T006": false,
+    "authorization_status": "proposed",
+    "cost_plans_startup_vs_marginal": true,
+    "f1_f8_unrelaxed": true,
+    "full_benchmark_sweeps": false,
+    "guarded_modal_entrypoint": true,
+    "monitor_requires_heartbeats": true,
+    "monitor_requires_verified_termination": true,
+    "multi_input_natural_and_frozen": true,
+    "paid_launch": false,
+    "perturbation_detects_broken_refs": true,
+    "s2e_lifecycle_mirrored": true,
+    "shared_weights_no_redundant_clone": true,
+    "upstream_fetch_and_digest": true
+  },
+  "local_synthetic_numerical_job": {
+    "acceptance": {
+      "all_passed": true,
+      "expected_routing_key_count": 10,
+      "f1_f8_ok": true,
+      "n_comparisons": 18,
+      "natural_and_frozen": true,
+      "perturbation_detection_ok": true,
+      "pretrained": false,
+      "routing_keys_verified": true,
+      "shared_storage": true,
+      "thresholds_unrelaxed": true
+    },
+    "fixture": true,
+    "ok": true,
+    "routing_key_count": 10,
+    "status": "ok"
+  },
+  "modal_pipeline_error": null,
+  "modal_pipeline_local": {
+    "aggregate_watchdog_seconds": 1210.0,
+    "app_name": "routerinterp-pytorch-l40s-numerical-fidelity",
+    "artifact_subdir": "moe_huginn/500b",
+    "authorized": false,
+    "cost_plan": {
+      "aggregate_watchdog_seconds": 1210.0,
+      "authorized": false,
+      "billable_seconds": 1210.0,
+      "breakdown_usd": {
+        "cpu": 0.126808,
+        "gpu": 0.66913,
+        "memory": 0.12893759999999999,
+        "network": 0.02,
+        "storage": 0.0,
+        "total": 0.9448756
+      },
+      "ceiling_usd": 2.0,
+      "existing_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+      "no_T006": true,
+      "no_checkpoint_redownload": true,
+      "no_full_benchmark_sweeps": true,
+      "requires_detached_campaign_monitor": true,
+      "resource": {
+        "cpu_cores": 8.0,
+        "gpu": "L40S",
+        "max_containers": 1,
+        "max_runtime_seconds": 900.0,
+        "memory_gib": 48.0,
+        "min_containers": 0,
+        "network_egress_gib": 0.5,
+        "retries": 0,
+        "scaledown_window_seconds": 10.0,
+        "startup_overhead_seconds": 300.0,
+        "startup_timeout_seconds": 300.0,
+        "storage_gib_months": 0.0
+      },
+      "reuse_checkpoint_volume": true,
+      "run_id": "T005-S2-F-l40s-numerical-fidelity",
+      "status": "proposed",
+      "subject_to_independent_launch_audit": true,
+      "task_id": "T005-S2-F",
+      "watchdog_matches_billable": true,
+      "within_ceiling": true,
+      "workspace_id": "ronithworks"
+    },
+    "existing_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+    "function_qualname": "l40s_numerical_fidelity_job",
+    "guarded_lifecycle": true,
+    "kwargs": {
+      "cpu": 8.0,
+      "gpu": "L40S",
+      "max_containers": 1,
+      "memory": 49152,
+      "min_containers": 0,
+      "retries": 0,
+      "scaledown_window": 10,
+      "startup_timeout": 300,
+      "timeout": 900
+    },
+    "monitor_deadlines": {
+      "aligned_with_aggregate_watchdog": true,
+      "numerical_fidelity": 1210.0
+    },
+    "monitor_protocol": {
+      "acceptance_gates": {
+        "app_id_matched": true,
+        "heartbeat_events_min": 1,
+        "termination_states": [
+          "STOPPED",
+          "DISABLED"
+        ],
+        "termination_verified": true
+      },
+      "cost_plan": {
+        "aggregate_watchdog_seconds": 1210.0,
+        "authorized": false,
+        "billable_seconds": 1210.0,
+        "breakdown_usd": {
+          "cpu": 0.126808,
+          "gpu": 0.66913,
+          "memory": 0.12893759999999999,
+          "network": 0.02,
+          "storage": 0.0,
+          "total": 0.9448756
+        },
+        "ceiling_usd": 2.0,
+        "existing_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+        "no_T006": true,
+        "no_checkpoint_redownload": true,
+        "no_full_benchmark_sweeps": true,
+        "requires_detached_campaign_monitor": true,
+        "resource": {
+          "cpu_cores": 8.0,
+          "gpu": "L40S",
+          "max_containers": 1,
+          "max_runtime_seconds": 900.0,
+          "memory_gib": 48.0,
+          "min_containers": 0,
+          "network_egress_gib": 0.5,
+          "retries": 0,
+          "scaledown_window_seconds": 10.0,
+          "startup_overhead_seconds": 300.0,
+          "startup_timeout_seconds": 300.0,
+          "storage_gib_months": 0.0
+        },
+        "reuse_checkpoint_volume": true,
+        "run_id": "T005-S2-F-l40s-numerical-fidelity",
+        "status": "proposed",
+        "subject_to_independent_launch_audit": true,
+        "task_id": "T005-S2-F",
+        "watchdog_matches_billable": true,
+        "within_ceiling": true,
+        "workspace_id": "ronithworks"
+      },
+      "ok": true,
+      "operation_limits_seconds": {
+        "arc_easy": 7200.0,
+        "arc_easy_n100": 1210.0,
+        "behavioral_pilot": 1210.0,
+        "checkpoint_download": 2520.0,
+        "hellaswag": 7200.0,
+        "hellaswag_n100": 1210.0,
+        "image_create": 780.0,
+        "independent_numerical_fidelity": 1210.0,
+        "l40s_smoke": 1200.0,
+        "numerical_fidelity": 1210.0,
+        "throughput_calibration": 1800.0,
+        "volume_create": 180.0
+      },
+      "require_heartbeats": true,
+      "require_verified_termination": true,
+      "required_steps": [
+        "Resolve runtime_dir and final_dir via Path.resolve()",
+        "start_detached(runtime_dir=..., final_dir=...)",
+        "Write inflight JSON with operation=numerical_fidelity + app_id",
+        "Confirm monitor_state.json records >=1 heartbeat before remote done",
+        "On completion: stop monitor; verify termination STOPPED/DISABLED",
+        "Promote termination_evidence with app_id match",
+        "Do not rely solely on AggregateWatchdog for cancellation visibility"
+      ],
+      "restored_independent_monitor": true,
+      "run_id": "T005-S2-F-l40s-numerical-fidelity",
+      "s2e_gap": {
+        "detail": "T005-S2-E used AggregateWatchdog stages only; detached campaign_monitor was not started",
+        "remediation": "start_detached before app.run / remote job"
+      },
+      "start_detached_api": "routerinterp.execution.campaign_monitor.start_detached",
+      "task_id": "T005-S2-F-R1-MONITOR"
+    },
+    "no_T006": true,
+    "no_checkpoint_redownload": true,
+    "no_full_benchmark_sweeps": true,
+    "rebuild_dependencies": false,
+    "remote_execution": false,
+    "requires_detached_monitor_heartbeats": true,
+    "requires_verified_termination": true,
+    "resource_equality_enforced": true,
+    "resource_spec": {
+      "cpu_cores": 8.0,
+      "gpu": "L40S",
+      "max_containers": 1,
+      "max_runtime_seconds": 900.0,
+      "memory_gib": 48.0,
+      "min_containers": 0,
+      "network_egress_gib": 0.5,
+      "retries": 0,
+      "scaledown_window_seconds": 10.0,
+      "startup_overhead_seconds": 300.0,
+      "startup_timeout_seconds": 300.0,
+      "storage_gib_months": 0.0
+    },
+    "run_id": "T005-S2-F-l40s-numerical-fidelity",
+    "s2e_lifecycle_mirrored": true,
+    "status": "proposed",
+    "task_id": "T005-S2-F",
+    "volume_mount": "/models",
+    "volume_name": "routerinterp-models",
+    "within_ceiling": true
+  },
+  "monitor_heartbeat_smoke": {
+    "heartbeats": {
+      "heartbeats": 1,
+      "ok": true,
+      "require_heartbeats": true,
+      "state_path": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t005s2f_r1/_hb_smoke/final/monitor_state.json"
+    },
+    "monitor_launch": {
+      "detached": true,
+      "final_dir": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t005s2f_r1/_hb_smoke/final",
+      "heartbeat_seconds": 0.3,
+      "limits_path": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t005s2f_r1/_hb_smoke/final/monitor_limits.json",
+      "operation": "numerical_fidelity",
+      "pid": 10194,
+      "poll_seconds": 0.2,
+      "protocol": {
+        "acceptance_gates": {
+          "app_id_matched": true,
+          "heartbeat_events_min": 1,
+          "termination_states": [
+            "STOPPED",
+            "DISABLED"
+          ],
+          "termination_verified": true
+        },
+        "cost_plan": {
+          "aggregate_watchdog_seconds": 1210.0,
+          "authorized": false,
+          "billable_seconds": 1210.0,
+          "breakdown_usd": {
+            "cpu": 0.126808,
+            "gpu": 0.66913,
+            "memory": 0.12893759999999999,
+            "network": 0.02,
+            "storage": 0.0,
+            "total": 0.9448756
+          },
+          "ceiling_usd": 2.0,
+          "existing_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+          "no_T006": true,
+          "no_checkpoint_redownload": true,
+          "no_full_benchmark_sweeps": true,
+          "requires_detached_campaign_monitor": true,
+          "resource": {
+            "cpu_cores": 8.0,
+            "gpu": "L40S",
+            "max_containers": 1,
+            "max_runtime_seconds": 900.0,
+            "memory_gib": 48.0,
+            "min_containers": 0,
+            "network_egress_gib": 0.5,
+            "retries": 0,
+            "scaledown_window_seconds": 10.0,
+            "startup_overhead_seconds": 300.0,
+            "startup_timeout_seconds": 300.0,
+            "storage_gib_months": 0.0
+          },
+          "reuse_checkpoint_volume": true,
+          "run_id": "T005-S2-F-l40s-numerical-fidelity",
+          "status": "proposed",
+          "subject_to_independent_launch_audit": true,
+          "task_id": "T005-S2-F",
+          "watchdog_matches_billable": true,
+          "within_ceiling": true,
+          "workspace_id": "ronithworks"
+        },
+        "ok": true,
+        "operation_limits_seconds": {
+          "arc_easy": 7200.0,
+          "arc_easy_n100": 1210.0,
+          "behavioral_pilot": 1210.0,
+          "checkpoint_download": 2520.0,
+          "hellaswag": 7200.0,
+          "hellaswag_n100": 1210.0,
+          "image_create": 780.0,
+          "independent_numerical_fidelity": 1210.0,
+          "l40s_smoke": 1200.0,
+          "numerical_fidelity": 1210.0,
+          "throughput_calibration": 1800.0,
+          "volume_create": 180.0
+        },
+        "require_heartbeats": true,
+        "require_verified_termination": true,
+        "required_steps": [
+          "Resolve runtime_dir and final_dir via Path.resolve()",
+          "start_detached(runtime_dir=..., final_dir=...)",
+          "Write inflight JSON with operation=numerical_fidelity + app_id",
+          "Confirm monitor_state.json records >=1 heartbeat before remote done",
+          "On completion: stop monitor; verify termination STOPPED/DISABLED",
+          "Promote termination_evidence with app_id match",
+          "Do not rely solely on AggregateWatchdog for cancellation visibility"
+        ],
+        "restored_independent_monitor": true,
+        "run_id": "T005-S2-F-l40s-numerical-fidelity",
+        "s2e_gap": {
+          "detail": "T005-S2-E used AggregateWatchdog stages only; detached campaign_monitor was not started",
+          "remediation": "start_detached before app.run / remote job"
+        },
+        "start_detached_api": "routerinterp.execution.campaign_monitor.start_detached",
+        "task_id": "T005-S2-F-R1-MONITOR"
+      },
+      "runtime_dir": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t005s2f_r1/_hb_smoke/runtime",
+      "stop_path": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t005s2f_r1/_hb_smoke/final/monitor_stop"
+    },
+    "ok": true,
+    "require_heartbeats": true,
+    "require_verified_termination": true
+  },
+  "monitor_restoration": {
+    "acceptance_gates": {
+      "app_id_matched": true,
+      "heartbeat_events_min": 1,
+      "termination_states": [
+        "STOPPED",
+        "DISABLED"
+      ],
+      "termination_verified": true
+    },
+    "cost_plan": {
+      "aggregate_watchdog_seconds": 1210.0,
+      "authorized": false,
+      "billable_seconds": 1210.0,
+      "breakdown_usd": {
+        "cpu": 0.126808,
+        "gpu": 0.66913,
+        "memory": 0.12893759999999999,
+        "network": 0.02,
+        "storage": 0.0,
+        "total": 0.9448756
+      },
+      "ceiling_usd": 2.0,
+      "existing_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+      "no_T006": true,
+      "no_checkpoint_redownload": true,
+      "no_full_benchmark_sweeps": true,
+      "requires_detached_campaign_monitor": true,
+      "resource": {
+        "cpu_cores": 8.0,
+        "gpu": "L40S",
+        "max_containers": 1,
+        "max_runtime_seconds": 900.0,
+        "memory_gib": 48.0,
+        "min_containers": 0,
+        "network_egress_gib": 0.5,
+        "retries": 0,
+        "scaledown_window_seconds": 10.0,
+        "startup_overhead_seconds": 300.0,
+        "startup_timeout_seconds": 300.0,
+        "storage_gib_months": 0.0
+      },
+      "reuse_checkpoint_volume": true,
+      "run_id": "T005-S2-F-l40s-numerical-fidelity",
+      "status": "proposed",
+      "subject_to_independent_launch_audit": true,
+      "task_id": "T005-S2-F",
+      "watchdog_matches_billable": true,
+      "within_ceiling": true,
+      "workspace_id": "ronithworks"
+    },
+    "ok": true,
+    "operation_limits_seconds": {
+      "arc_easy": 7200.0,
+      "arc_easy_n100": 1210.0,
+      "behavioral_pilot": 1210.0,
+      "checkpoint_download": 2520.0,
+      "hellaswag": 7200.0,
+      "hellaswag_n100": 1210.0,
+      "image_create": 780.0,
+      "independent_numerical_fidelity": 1210.0,
+      "l40s_smoke": 1200.0,
+      "numerical_fidelity": 1210.0,
+      "throughput_calibration": 1800.0,
+      "volume_create": 180.0
+    },
+    "require_heartbeats": true,
+    "require_verified_termination": true,
+    "required_steps": [
+      "Resolve runtime_dir and final_dir via Path.resolve()",
+      "start_detached(runtime_dir=..., final_dir=...)",
+      "Write inflight JSON with operation=numerical_fidelity + app_id",
+      "Confirm monitor_state.json records >=1 heartbeat before remote done",
+      "On completion: stop monitor; verify termination STOPPED/DISABLED",
+      "Promote termination_evidence with app_id match",
+      "Do not rely solely on AggregateWatchdog for cancellation visibility"
+    ],
+    "restored_independent_monitor": true,
+    "run_id": "T005-S2-F-l40s-numerical-fidelity",
+    "s2e_gap": {
+      "detail": "T005-S2-E used AggregateWatchdog stages only; detached campaign_monitor was not started",
+      "remediation": "start_detached before app.run / remote job"
+    },
+    "start_detached_api": "routerinterp.execution.campaign_monitor.start_detached",
+    "task_id": "T005-S2-F-R1-MONITOR"
+  },
+  "multi_input_comparison": {
+    "f1_f8": {
+      "checks": {
+        "F1_rmsnorm_fp32_max_abs": {
+          "observed": 0.0,
+          "ok": true,
+          "pass_if_le": 1e-05
+        },
+        "F2_rope_fp32_bit_exact_before_cast": {
+          "detail": {
+            "freqs_err": 0.0,
+            "max_abs": 0.0,
+            "ok": true
+          },
+          "observed": true,
+          "ok": true,
+          "pass_if": true
+        },
+        "F3_router_indices_exact": {
+          "observed": true,
+          "ok": true,
+          "pass_if": true
+        },
+        "F3_router_scores_fp32_max_abs": {
+          "observed": 0.0,
+          "ok": true,
+          "pass_if_le": 1e-06
+        },
+        "F4_swiglu_synthetic_max_abs": {
+          "observed": 0.0,
+          "ok": true,
+          "pass_if_le": 1e-05
+        },
+        "F5_diagonal_injection_max_abs": {
+          "observed": 0.0,
+          "ok": true,
+          "pass_if_le": 1e-05
+        },
+        "F6_hashed_state_b1_max_abs": {
+          "observed": 0.0,
+          "ok": true,
+          "pass_if_le": 1e-05
+        },
+        "F7_schedule_length": {
+          "expected_fixture": 10,
+          "note": "Fixture schedule must match config sum; pretrained gate requires 112 logical executions",
+          "observed": 10,
+          "ok": true,
+          "pass_if_eq_pretrained": 112
+        },
+        "F8_self_consistency_short_prompt": {
+          "independent_validation": false,
+          "observed": true,
+          "ok": true
+        }
+      },
+      "locked_thresholds_task": "T005-S2-B-THRESH",
+      "ok": true,
+      "thresholds_unrelaxed": true
+    },
+    "fixture_key_count": 10,
+    "n_comparisons": 6,
+    "ok": true,
+    "pretrained_protocol_requires_112_keys": true,
+    "reports": [
+      {
+        "errors": {
+          "block_activation_max_abs_err": 0.0,
+          "hidden_max_abs_err": 0.0,
+          "injection_max_abs_err": 0.0,
+          "input_embeds_max_abs_err": 0.0,
+          "logits_max_abs_err": 0.0,
+          "router_logits_max_abs_err": 0.0,
+          "routing_scores_max_abs_err": 0.0
+        },
+        "expected_routing_key_count": 10,
+        "mode": "natural",
+        "ok": true,
+        "routing_key_count": 10,
+        "seq_len": 2,
+        "shared_storage_verified": true
+      },
+      {
+        "errors": {
+          "block_activation_max_abs_err": 0.0,
+          "hidden_max_abs_err": 0.0,
+          "injection_max_abs_err": 0.0,
+          "input_embeds_max_abs_err": 0.0,
+          "logits_max_abs_err": 0.0,
+          "router_logits_max_abs_err": 0.0,
+          "routing_scores_max_abs_err": 0.0
+        },
+        "expected_routing_key_count": 10,
+        "mode": "frozen",
+        "ok": true,
+        "routing_key_count": 10,
+        "seq_len": 2,
+        "shared_storage_verified": true
+      },
+      {
+        "errors": {
+          "block_activation_max_abs_err": 0.0,
+          "hidden_max_abs_err": 0.0,
+          "injection_max_abs_err": 0.0,
+          "input_embeds_max_abs_err": 0.0,
+          "logits_max_abs_err": 0.0,
+          "router_logits_max_abs_err": 0.0,
+          "routing_scores_max_abs_err": 0.0
+        },
+        "expected_routing_key_count": 10,
+        "mode": "natural",
+        "ok": true,
+        "routing_key_count": 10,
+        "seq_len": 3,
+        "shared_storage_verified": true
+      },
+      {
+        "errors": {
+          "block_activation_max_abs_err": 0.0,
+          "hidden_max_abs_err": 0.0,
+          "injection_max_abs_err": 0.0,
+          "input_embeds_max_abs_err": 0.0,
+          "logits_max_abs_err": 0.0,
+          "router_logits_max_abs_err": 0.0,
+          "routing_scores_max_abs_err": 0.0
+        },
+        "expected_routing_key_count": 10,
+        "mode": "frozen",
+        "ok": true,
+        "routing_key_count": 10,
+        "seq_len": 3,
+        "shared_storage_verified": true
+      },
+      {
+        "errors": {
+          "block_activation_max_abs_err": 0.0,
+          "hidden_max_abs_err": 0.0,
+          "injection_max_abs_err": 0.0,
+          "input_embeds_max_abs_err": 0.0,
+          "logits_max_abs_err": 0.0,
+          "router_logits_max_abs_err": 0.0,
+          "routing_scores_max_abs_err": 0.0
+        },
+        "expected_routing_key_count": 10,
+        "mode": "natural",
+        "ok": true,
+        "routing_key_count": 10,
+        "seq_len": 4,
+        "shared_storage_verified": true
+      },
+      {
+        "errors": {
+          "block_activation_max_abs_err": 0.0,
+          "hidden_max_abs_err": 0.0,
+          "injection_max_abs_err": 0.0,
+          "input_embeds_max_abs_err": 0.0,
+          "logits_max_abs_err": 0.0,
+          "router_logits_max_abs_err": 0.0,
+          "routing_scores_max_abs_err": 0.0
+        },
+        "expected_routing_key_count": 10,
+        "mode": "frozen",
+        "ok": true,
+        "routing_key_count": 10,
+        "seq_len": 4,
+        "shared_storage_verified": true
+      }
+    ]
+  },
+  "ok": true,
+  "perturbation_detection": {
+    "clean_comparison_ok": true,
+    "indices_mismatched": false,
+    "ok": true,
+    "perturbation_detected": true,
+    "perturbed_logits_max_abs_err": 0.00017571449279785156,
+    "perturbed_score_max_abs_err": 0.09179994463920593
+  },
+  "phase": "execution_integration_prepare",
+  "pretrained_protocol": {
+    "cfg_logical_layers": 112,
+    "deterministic_seeds": [
+      0,
+      1,
+      2
+    ],
+    "expected_routing_keys": 112,
+    "no_checkpoint_redownload": true,
+    "ok": true,
+    "require_f1_f8_unrelaxed": true,
+    "require_final_logits": true,
+    "require_injection_boundaries": true,
+    "require_intermediate_block_keys": true,
+    "require_natural_and_frozen": true,
+    "require_perturbation_detection": true,
+    "require_router_logits": true,
+    "require_routing_weights": true,
+    "require_shared_weight_storage": true,
+    "seq_lens": [
+      2,
+      3,
+      4
+    ],
+    "task_id": "T005-S2-F-R1-PRETRAINED-PROTOCOL"
+  },
+  "prohibitions": [
+    "no_full_benchmark_sweeps",
+    "no_checkpoint_redownload",
+    "no_T006",
+    "no_paid_launch_before_independent_audit"
+  ],
+  "proposed_authorization": {
+    "approved_by": "user+research-lead",
+    "expires_at": "2026-12-31T23:59:59+00:00",
+    "gpu": "L40S",
+    "max_budget_usd": 2.0,
+    "max_containers": 1,
+    "max_cpu_cores": 8.0,
+    "max_memory_gib": 48.0,
+    "max_runtime_seconds": 900.0,
+    "min_containers": 0,
+    "network_egress_gib": 0.5,
+    "retries": 0,
+    "run_id": "T005-S2-F-l40s-numerical-fidelity",
+    "scaledown_window_seconds": 10.0,
+    "startup_overhead_seconds": 300.0,
+    "startup_timeout_seconds": 300.0,
+    "status": "proposed",
+    "storage_gib_months": 0.0,
+    "task_id": "T005-S2-F",
+    "workspace_id": "ronithworks"
+  },
+  "recorded_at_utc": "2026-12-14T21:31:47.938223+00:00",
+  "shared_weight_storage": {
+    "default_share_storage": true,
+    "ok": true,
+    "verified_on_multi_input": true
+  },
+  "task": "T005-S2-F-R1",
+  "termination_verification": {
+    "accept_stopped": {
+      "app_id": "ap-LOCALTERMINATIONCHECK01",
+      "app_id_matched": true,
+      "ok": true,
+      "require_verified_termination": true,
+      "state": "STOPPED",
+      "verified": true
+    },
+    "ok": true,
+    "reject_running": {
+      "app_id": "ap-LOCALTERMINATIONCHECK01",
+      "app_id_matched": true,
+      "ok": false,
+      "require_verified_termination": true,
+      "state": "RUNNING",
+      "verified": false
+    }
+  },
+  "upstream_scoring_verification": {
+    "all_digests_match": true,
+    "all_fetched": true,
+    "fetches": {
+      "arc.py": {
+        "digest_match": true,
+        "fetched": true,
+        "n_bytes": 1645,
+        "ok": true,
+        "pinned_sha256": "568f594a6dadf21f9cabe364ba7f6ece30e9074ba6e16ed3a1a2e246288f879d",
+        "sha256": "568f594a6dadf21f9cabe364ba7f6ece30e9074ba6e16ed3a1a2e246288f879d",
+        "url": "https://raw.githubusercontent.com/ifm-ai/xllm-loop/755c7b3a91081fe0f83500eabd53bd2490b8b745/xllm/paper_part1/tasks/arc.py"
+      },
+      "base.py": {
+        "digest_match": true,
+        "fetched": true,
+        "n_bytes": 8447,
+        "ok": true,
+        "pinned_sha256": "beb3babf56beff5a2ba3106d265bfc643a7465253f65278dccd52856fd16e241",
+        "sha256": "beb3babf56beff5a2ba3106d265bfc643a7465253f65278dccd52856fd16e241",
+        "url": "https://raw.githubusercontent.com/ifm-ai/xllm-loop/755c7b3a91081fe0f83500eabd53bd2490b8b745/xllm/paper_part1/tasks/base.py"
+      },
+      "eval_protocol.py": {
+        "digest_match": true,
+        "fetched": true,
+        "n_bytes": 8209,
+        "ok": true,
+        "pinned_sha256": "4d4447e27e5cebffee2b22c15ee08d45636d60dd542167dd00799c2b6ddf0082",
+        "sha256": "4d4447e27e5cebffee2b22c15ee08d45636d60dd542167dd00799c2b6ddf0082",
+        "url": "https://raw.githubusercontent.com/ifm-ai/xllm-loop/755c7b3a91081fe0f83500eabd53bd2490b8b745/xllm/paper_part1/eval_protocol.py"
+      },
+      "hellaswag.py": {
+        "digest_match": true,
+        "fetched": true,
+        "n_bytes": 3413,
+        "ok": true,
+        "pinned_sha256": "36e8f44e8aba539210c2e04e5b627337bba4e65821deb113575478068c782fdf",
+        "sha256": "36e8f44e8aba539210c2e04e5b627337bba4e65821deb113575478068c782fdf",
+        "url": "https://raw.githubusercontent.com/ifm-ai/xllm-loop/755c7b3a91081fe0f83500eabd53bd2490b8b745/xllm/paper_part1/tasks/hellaswag.py"
+      }
+    },
+    "note": "R1 requires actual upstream bytes at the pinned commit with exact SHA-256 match; string-presence-only checks are insufficient.",
+    "ok": true,
+    "pinned_sha256": {
+      "arc.py": "568f594a6dadf21f9cabe364ba7f6ece30e9074ba6e16ed3a1a2e246288f879d",
+      "base.py": "beb3babf56beff5a2ba3106d265bfc643a7465253f65278dccd52856fd16e241",
+      "eval_protocol.py": "4d4447e27e5cebffee2b22c15ee08d45636d60dd542167dd00799c2b6ddf0082",
+      "hellaswag.py": "36e8f44e8aba539210c2e04e5b627337bba4e65821deb113575478068c782fdf"
+    },
+    "semantic_checks": [
+      {
+        "id": "upstream_hellaswag_preprocess_present",
+        "ok": true,
+        "requires_digest_match": true
+      },
+      {
+        "id": "hellaswag_preprocess_matches_upstream_algorithm",
+        "local": "Foo. bar  baz",
+        "ok": true,
+        "upstream_algorithm": "Foo. bar  baz"
+      },
+      {
+        "id": "upstream_hellaswag_max_text_len_256",
+        "ok": true,
+        "requires_digest_match": true
+      },
+      {
+        "id": "upstream_eval_protocol_hellaswag_acc_10042",
+        "ok": true,
+        "requires_digest_match": true
+      },
+      {
+        "id": "upstream_choice_task_acc_uses_nll_min",
+        "ok": true,
+        "requires_digest_match": true
+      },
+      {
+        "id": "local_scoring_uses_argmin_nll",
+        "ok": true
+      },
+      {
+        "id": "upstream_arc_get_context",
+        "ok": true,
+        "requires_digest_match": true
+      },
+      {
+        "id": "arc_context_matches_upstream_get_context",
+        "ok": true
+      },
+      {
+        "id": "hellaswag_metric_and_cardinality",
+        "ok": true
+      },
+      {
+        "id": "published_targets_locked",
+        "ok": true
+      }
+    ],
+    "task_id": "T005-S2-F-R1-UPSTREAM-SCORE",
+    "upstream_urls": {
+      "arc.py": "https://raw.githubusercontent.com/ifm-ai/xllm-loop/755c7b3a91081fe0f83500eabd53bd2490b8b745/xllm/paper_part1/tasks/arc.py",
+      "base.py": "https://raw.githubusercontent.com/ifm-ai/xllm-loop/755c7b3a91081fe0f83500eabd53bd2490b8b745/xllm/paper_part1/tasks/base.py",
+      "eval_protocol.py": "https://raw.githubusercontent.com/ifm-ai/xllm-loop/755c7b3a91081fe0f83500eabd53bd2490b8b745/xllm/paper_part1/eval_protocol.py",
+      "hellaswag.py": "https://raw.githubusercontent.com/ifm-ai/xllm-loop/755c7b3a91081fe0f83500eabd53bd2490b8b745/xllm/paper_part1/tasks/hellaswag.py"
+    },
+    "xllm_commit": "755c7b3a91081fe0f83500eabd53bd2490b8b745"
+  }
+}
