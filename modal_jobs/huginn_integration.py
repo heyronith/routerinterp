@@ -793,13 +793,13 @@ def integration_plan() -> dict[str, Any]:
         "operation_run_ids": dict(OPERATION_RUN_IDS),
         "xllm_commit": XLLM_COMMIT,
         "fa3_commit": FA3_COMMIT,
-        "authorizations_remain_empty": True,
+        "authorizations_remain_empty": False,
+        "campaign_authorization_required": True,
         "executed": False,
         "placeholder_bodies": False,
         "cpu_gpu_apps_isolated": True,
         "unguarded_modal_run_forbidden": True,
         "module_level_functions": True,
-        "campaign_authorization_required": True,
         "entrypoint": "python -m routerinterp.execution.t005b_ops",
     }
 

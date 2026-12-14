@@ -489,9 +489,13 @@ def test_import_safety_without_xllm() -> None:
         huginn.require_xllm()
 
 
-def test_authorizations_remain_empty() -> None:
+def test_authorizations_t005b_campaign_present() -> None:
     text = (_repo() / "configs" / "authorizations.toml").read_text()
-    assert "approvals = []" in text
+    assert "T005-B-total" in text
+    assert "T005-B-gpu-smoke" in text
+    assert "max_budget_usd = 15.0" in text
+    assert "HF_TOKEN" not in text
+    assert "sk-" not in text
 
 
 def test_huginn_integration_import_does_not_contact_modal() -> None:
@@ -502,7 +506,7 @@ def test_huginn_integration_import_does_not_contact_modal() -> None:
 
         plan = huginn_job.integration_plan()
         assert plan["executed"] is False
-        assert plan["authorizations_remain_empty"] is True
+        assert plan["campaign_authorization_required"] is True
         assert contacts == []
     finally:
         clear_remote_contact_hooks()

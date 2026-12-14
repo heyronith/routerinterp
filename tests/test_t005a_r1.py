@@ -518,5 +518,8 @@ def test_budget_revision_fifteen() -> None:
     assert plan["operations"]["image_build"]["bound_reliable"] is False
 
 
-def test_authorizations_still_empty() -> None:
-    assert "approvals = []" in (_repo() / "configs" / "authorizations.toml").read_text()
+def test_authorizations_t005b_recorded() -> None:
+    text = (_repo() / "configs" / "authorizations.toml").read_text()
+    assert "T005-B-total" in text
+    assert "user+research-lead" in text
+    assert "approvals = []" not in text
