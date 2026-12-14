@@ -1,0 +1,262 @@
+{
+  "apps": {
+    "download": "routerinterp-pytorch-download",
+    "image": "routerinterp-pytorch-image",
+    "independent_lifecycles": true,
+    "smoke": "routerinterp-pytorch-l40s-smoke"
+  },
+  "artifact_subdir": "moe_huginn/500b",
+  "authorizations_activated": false,
+  "campaign_cap_usd": 5.0,
+  "cost_plan": {
+    "activated": false,
+    "campaign_cap_usd": 5.0,
+    "checkpoint_plan": {
+      "artifact_subdir": "moe_huginn/500b",
+      "checkpoint_id": "checkpoint_0119210",
+      "create_volume_requires_authorization": true,
+      "download_on_cpu_first": true,
+      "hf_secret_name": "huggingface",
+      "hf_token_env": "HF_TOKEN",
+      "hub_id": "IFM/LoopedLM-P1-moe-huginn-500b",
+      "hub_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+      "manifest_sha256": "9737e9164c83537845fc809a1f5217655f7587e3e0c29b632c77ff02dc33b421",
+      "note": "Reuse Modal Secret via HF_TOKEN; never log the token. Download with huggingface_hub snapshot_download (Xet / HF_XET_HIGH_PERFORMANCE) into the volume. Restrict to manifest-listed files. Verify all sizes/hashes before GPU load. No silent revision/checkpoint fallback.",
+      "prefer_hf_hub_snapshot": true,
+      "volume_artifact_path": "/models/moe_huginn/500b",
+      "volume_name": "routerinterp-models"
+    },
+    "combined_maximum_estimated_usd": 4.0593281999999995,
+    "custom_cuda": false,
+    "estimation_basis": "Full authorized max_runtime_seconds + conservative startup (max of overhead, startup_timeout, floor) + scaledown_window; includes CPU, memory, GPU, storage GiB-months, network egress, and standard PyTorch image creation (no FA3 compile).",
+    "fa3": false,
+    "launched": false,
+    "operations": {
+      "checkpoint_download": {
+        "billable_seconds": 2710.0,
+        "breakdown_usd": {
+          "cpu": 0.284008,
+          "gpu": 0.0,
+          "memory": 0.0962592,
+          "network": 0.8,
+          "storage": 0.0
+        },
+        "notes": "Application-side estimate only; not a Modal billing cap. Includes requested runtime, conservative startup overhead, scaledown window, max_containers, and retries. Plan credits are not authorization.",
+        "pricing_retrieved_date": "2026-12-13",
+        "pricing_source_url": "https://modal.com/pricing",
+        "resource": {
+          "cpu_cores": 8.0,
+          "gpu": null,
+          "max_containers": 1,
+          "max_runtime_seconds": 2400.0,
+          "memory_gib": 16.0,
+          "min_containers": 0,
+          "network_egress_gib": 20.0,
+          "retries": 0,
+          "scaledown_window_seconds": 10.0,
+          "startup_overhead_seconds": 120.0,
+          "startup_timeout_seconds": 300.0,
+          "storage_gib_months": 0.0
+        },
+        "total_usd": 1.1802672
+      },
+      "image_create": {
+        "billable_seconds": 790.0,
+        "breakdown_usd": {
+          "cpu": 0.082792,
+          "gpu": 0.0,
+          "memory": 0.0280608,
+          "network": 0.02,
+          "storage": 0.0
+        },
+        "notes": "Application-side estimate only; not a Modal billing cap. Includes requested runtime, conservative startup overhead, scaledown window, max_containers, and retries. Plan credits are not authorization.",
+        "pricing_retrieved_date": "2026-12-13",
+        "pricing_source_url": "https://modal.com/pricing",
+        "resource": {
+          "cpu_cores": 8.0,
+          "gpu": null,
+          "max_containers": 1,
+          "max_runtime_seconds": 600.0,
+          "memory_gib": 16.0,
+          "min_containers": 0,
+          "network_egress_gib": 0.5,
+          "retries": 0,
+          "scaledown_window_seconds": 10.0,
+          "startup_overhead_seconds": 180.0,
+          "startup_timeout_seconds": 180.0,
+          "storage_gib_months": 0.0
+        },
+        "total_usd": 0.1308528
+      },
+      "l40s_smoke": {
+        "billable_seconds": 1210.0,
+        "breakdown_usd": {
+          "cpu": 0.126808,
+          "gpu": 0.66913,
+          "memory": 0.12893759999999999,
+          "network": 0.02,
+          "storage": 0.0
+        },
+        "notes": "Application-side estimate only; not a Modal billing cap. Includes requested runtime, conservative startup overhead, scaledown window, max_containers, and retries. Plan credits are not authorization.",
+        "pricing_retrieved_date": "2026-12-13",
+        "pricing_source_url": "https://modal.com/pricing",
+        "resource": {
+          "cpu_cores": 8.0,
+          "gpu": "L40S",
+          "max_containers": 1,
+          "max_runtime_seconds": 900.0,
+          "memory_gib": 48.0,
+          "min_containers": 0,
+          "network_egress_gib": 0.5,
+          "retries": 0,
+          "scaledown_window_seconds": 10.0,
+          "startup_overhead_seconds": 300.0,
+          "startup_timeout_seconds": 300.0,
+          "storage_gib_months": 0.0
+        },
+        "total_usd": 0.9448756
+      },
+      "volume_create": {
+        "billable_seconds": 190.0,
+        "breakdown_usd": {
+          "cpu": 0.002489,
+          "gpu": 0.0,
+          "memory": 0.0008436,
+          "network": 0.0,
+          "storage": 1.7999999999999998
+        },
+        "notes": "Application-side estimate only; not a Modal billing cap. Includes requested runtime, conservative startup overhead, scaledown window, max_containers, and retries. Plan credits are not authorization.",
+        "pricing_retrieved_date": "2026-12-13",
+        "pricing_source_url": "https://modal.com/pricing",
+        "resource": {
+          "cpu_cores": 1.0,
+          "gpu": null,
+          "max_containers": 1,
+          "max_runtime_seconds": 120.0,
+          "memory_gib": 2.0,
+          "min_containers": 0,
+          "network_egress_gib": 0.0,
+          "retries": 0,
+          "scaledown_window_seconds": 10.0,
+          "startup_overhead_seconds": 60.0,
+          "startup_timeout_seconds": 60.0,
+          "storage_gib_months": 20.0
+        },
+        "total_usd": 1.8033325999999998
+      }
+    },
+    "smoke_enforceable_limits": {
+      "gpu": "L40S",
+      "max_containers": 1,
+      "retries": 0,
+      "startup_timeout_seconds": 300,
+      "timeout_seconds": 900
+    },
+    "within_campaign_cap": true,
+    "workspace_id": "ronithworks"
+  },
+  "custom_cuda": false,
+  "fa3": false,
+  "launched": false,
+  "operation_run_ids": {
+    "checkpoint_download": "T005-S0-checkpoint-download",
+    "image_create": "T005-S0-image-create",
+    "l40s_smoke": "T005-S0-l40s-smoke",
+    "total": "T005-S0-total",
+    "volume_create": "T005-S0-volume-create"
+  },
+  "runtime": "minimal_pytorch_safetensors_tokenizers",
+  "secret_binding": {
+    "configurable_env": "ROUTERINTERP_HF_SECRET_NAME",
+    "download_only": true,
+    "env_var": "HF_TOKEN",
+    "modal_secret_name": "hf-token",
+    "never_log_or_print_token": true,
+    "required_keys": [
+      "HF_TOKEN"
+    ],
+    "smoke_job_receives_hf_token": false
+  },
+  "smoke_limits": {
+    "gpu": "L40S",
+    "max_containers": 1,
+    "min_containers": 0,
+    "retries": 0,
+    "scaledown_window_seconds": 10,
+    "startup_timeout_seconds": 300,
+    "timeout_seconds": 900
+  },
+  "specs": {
+    "checkpoint_download": {
+      "cpu_cores": 8.0,
+      "gpu": null,
+      "max_containers": 1,
+      "max_runtime_seconds": 2400.0,
+      "memory_gib": 16.0,
+      "min_containers": 0,
+      "network_egress_gib": 20.0,
+      "retries": 0,
+      "scaledown_window_seconds": 10.0,
+      "startup_overhead_seconds": 120.0,
+      "startup_timeout_seconds": 300.0,
+      "storage_gib_months": 0.0
+    },
+    "image_create": {
+      "cpu_cores": 8.0,
+      "gpu": null,
+      "max_containers": 1,
+      "max_runtime_seconds": 600.0,
+      "memory_gib": 16.0,
+      "min_containers": 0,
+      "network_egress_gib": 0.5,
+      "retries": 0,
+      "scaledown_window_seconds": 10.0,
+      "startup_overhead_seconds": 180.0,
+      "startup_timeout_seconds": 180.0,
+      "storage_gib_months": 0.0
+    },
+    "l40s_smoke": {
+      "cpu_cores": 8.0,
+      "gpu": "L40S",
+      "max_containers": 1,
+      "max_runtime_seconds": 900.0,
+      "memory_gib": 48.0,
+      "min_containers": 0,
+      "network_egress_gib": 0.5,
+      "retries": 0,
+      "scaledown_window_seconds": 10.0,
+      "startup_overhead_seconds": 300.0,
+      "startup_timeout_seconds": 300.0,
+      "storage_gib_months": 0.0
+    },
+    "volume_create": {
+      "cpu_cores": 1.0,
+      "gpu": null,
+      "max_containers": 1,
+      "max_runtime_seconds": 120.0,
+      "memory_gib": 2.0,
+      "min_containers": 0,
+      "network_egress_gib": 0.0,
+      "retries": 0,
+      "scaledown_window_seconds": 10.0,
+      "startup_overhead_seconds": 60.0,
+      "startup_timeout_seconds": 60.0,
+      "storage_gib_months": 20.0
+    }
+  },
+  "task_id": "T005-S0",
+  "volume": "routerinterp-models",
+  "volume_binding": {
+    "artifact_subdir": "moe_huginn/500b",
+    "create_api": "modal.Volume.objects.create",
+    "create_if_missing_default": false,
+    "create_requires_active_authorization": true,
+    "created": false,
+    "models": "routerinterp-models",
+    "mount": "/models",
+    "verify_api": "Volume.hydrate + Volume.info",
+    "workspace_id": "ronithworks"
+  },
+  "workspace_id": "ronithworks",
+  "xllm_extension": false
+}

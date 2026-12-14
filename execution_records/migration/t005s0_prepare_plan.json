@@ -1,0 +1,346 @@
+{
+  "any_s0_activatable": false,
+  "authorizations_activated": false,
+  "campaign_cap_usd": 5.0,
+  "cost_plan": {
+    "activated": false,
+    "campaign_cap_usd": 5.0,
+    "checkpoint_plan": {
+      "artifact_subdir": "moe_huginn/500b",
+      "checkpoint_id": "checkpoint_0119210",
+      "create_volume_requires_authorization": true,
+      "download_on_cpu_first": true,
+      "hf_secret_name": "huggingface",
+      "hf_token_env": "HF_TOKEN",
+      "hub_id": "IFM/LoopedLM-P1-moe-huginn-500b",
+      "hub_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+      "manifest_sha256": "9737e9164c83537845fc809a1f5217655f7587e3e0c29b632c77ff02dc33b421",
+      "note": "Reuse Modal Secret via HF_TOKEN; never log the token. Download with huggingface_hub snapshot_download (Xet / HF_XET_HIGH_PERFORMANCE) into the volume. Restrict to manifest-listed files. Verify all sizes/hashes before GPU load. No silent revision/checkpoint fallback.",
+      "prefer_hf_hub_snapshot": true,
+      "volume_artifact_path": "/models/moe_huginn/500b",
+      "volume_name": "routerinterp-models"
+    },
+    "combined_maximum_estimated_usd": 4.0593281999999995,
+    "custom_cuda": false,
+    "estimation_basis": "Full authorized max_runtime_seconds + conservative startup (max of overhead, startup_timeout, floor) + scaledown_window; includes CPU, memory, GPU, storage GiB-months, network egress, and standard PyTorch image creation (no FA3 compile).",
+    "fa3": false,
+    "launched": false,
+    "operations": {
+      "checkpoint_download": {
+        "billable_seconds": 2710.0,
+        "breakdown_usd": {
+          "cpu": 0.284008,
+          "gpu": 0.0,
+          "memory": 0.0962592,
+          "network": 0.8,
+          "storage": 0.0
+        },
+        "notes": "Application-side estimate only; not a Modal billing cap. Includes requested runtime, conservative startup overhead, scaledown window, max_containers, and retries. Plan credits are not authorization.",
+        "pricing_retrieved_date": "2026-12-13",
+        "pricing_source_url": "https://modal.com/pricing",
+        "resource": {
+          "cpu_cores": 8.0,
+          "gpu": null,
+          "max_containers": 1,
+          "max_runtime_seconds": 2400.0,
+          "memory_gib": 16.0,
+          "min_containers": 0,
+          "network_egress_gib": 20.0,
+          "retries": 0,
+          "scaledown_window_seconds": 10.0,
+          "startup_overhead_seconds": 120.0,
+          "startup_timeout_seconds": 300.0,
+          "storage_gib_months": 0.0
+        },
+        "total_usd": 1.1802672
+      },
+      "image_create": {
+        "billable_seconds": 790.0,
+        "breakdown_usd": {
+          "cpu": 0.082792,
+          "gpu": 0.0,
+          "memory": 0.0280608,
+          "network": 0.02,
+          "storage": 0.0
+        },
+        "notes": "Application-side estimate only; not a Modal billing cap. Includes requested runtime, conservative startup overhead, scaledown window, max_containers, and retries. Plan credits are not authorization.",
+        "pricing_retrieved_date": "2026-12-13",
+        "pricing_source_url": "https://modal.com/pricing",
+        "resource": {
+          "cpu_cores": 8.0,
+          "gpu": null,
+          "max_containers": 1,
+          "max_runtime_seconds": 600.0,
+          "memory_gib": 16.0,
+          "min_containers": 0,
+          "network_egress_gib": 0.5,
+          "retries": 0,
+          "scaledown_window_seconds": 10.0,
+          "startup_overhead_seconds": 180.0,
+          "startup_timeout_seconds": 180.0,
+          "storage_gib_months": 0.0
+        },
+        "total_usd": 0.1308528
+      },
+      "l40s_smoke": {
+        "billable_seconds": 1210.0,
+        "breakdown_usd": {
+          "cpu": 0.126808,
+          "gpu": 0.66913,
+          "memory": 0.12893759999999999,
+          "network": 0.02,
+          "storage": 0.0
+        },
+        "notes": "Application-side estimate only; not a Modal billing cap. Includes requested runtime, conservative startup overhead, scaledown window, max_containers, and retries. Plan credits are not authorization.",
+        "pricing_retrieved_date": "2026-12-13",
+        "pricing_source_url": "https://modal.com/pricing",
+        "resource": {
+          "cpu_cores": 8.0,
+          "gpu": "L40S",
+          "max_containers": 1,
+          "max_runtime_seconds": 900.0,
+          "memory_gib": 48.0,
+          "min_containers": 0,
+          "network_egress_gib": 0.5,
+          "retries": 0,
+          "scaledown_window_seconds": 10.0,
+          "startup_overhead_seconds": 300.0,
+          "startup_timeout_seconds": 300.0,
+          "storage_gib_months": 0.0
+        },
+        "total_usd": 0.9448756
+      },
+      "volume_create": {
+        "billable_seconds": 190.0,
+        "breakdown_usd": {
+          "cpu": 0.002489,
+          "gpu": 0.0,
+          "memory": 0.0008436,
+          "network": 0.0,
+          "storage": 1.7999999999999998
+        },
+        "notes": "Application-side estimate only; not a Modal billing cap. Includes requested runtime, conservative startup overhead, scaledown window, max_containers, and retries. Plan credits are not authorization.",
+        "pricing_retrieved_date": "2026-12-13",
+        "pricing_source_url": "https://modal.com/pricing",
+        "resource": {
+          "cpu_cores": 1.0,
+          "gpu": null,
+          "max_containers": 1,
+          "max_runtime_seconds": 120.0,
+          "memory_gib": 2.0,
+          "min_containers": 0,
+          "network_egress_gib": 0.0,
+          "retries": 0,
+          "scaledown_window_seconds": 10.0,
+          "startup_overhead_seconds": 60.0,
+          "startup_timeout_seconds": 60.0,
+          "storage_gib_months": 20.0
+        },
+        "total_usd": 1.8033325999999998
+      }
+    },
+    "smoke_enforceable_limits": {
+      "gpu": "L40S",
+      "max_containers": 1,
+      "retries": 0,
+      "startup_timeout_seconds": 300,
+      "timeout_seconds": 900
+    },
+    "within_campaign_cap": true,
+    "workspace_id": "ronithworks"
+  },
+  "disabled_fa3_authorizations": [
+    {
+      "disabled": true,
+      "is_activatable": false,
+      "max_budget_usd": 6.0,
+      "run_id": "T005-B-image-build",
+      "status": "disabled"
+    },
+    {
+      "disabled": true,
+      "is_activatable": false,
+      "max_budget_usd": 4.0,
+      "run_id": "T005-B-gpu-smoke",
+      "status": "disabled"
+    },
+    {
+      "disabled": true,
+      "is_activatable": false,
+      "max_budget_usd": 6.0,
+      "run_id": "T005-B-image-build-R1",
+      "status": "disabled"
+    },
+    {
+      "disabled": true,
+      "is_activatable": false,
+      "max_budget_usd": 6.0,
+      "run_id": "T005-B-image-build-R2",
+      "status": "disabled"
+    },
+    {
+      "disabled": true,
+      "is_activatable": false,
+      "max_budget_usd": 3.65,
+      "run_id": "T005-B-image-build-R3",
+      "status": "disabled"
+    },
+    {
+      "disabled": true,
+      "is_activatable": false,
+      "max_budget_usd": 4.25055,
+      "run_id": "T005-B-image-build-R4",
+      "status": "disabled"
+    }
+  ],
+  "invocations": {
+    "cancel-app": "python -m routerinterp.execution.t005s0_ops cancel-app --app-id <ap-...>",
+    "cancel-procedures": "python -m routerinterp.execution.t005s0_ops cancel-procedures",
+    "checkpoint-download": "python -m routerinterp.execution.t005s0_ops checkpoint-download",
+    "construct-local": "python -m routerinterp.execution.t005s0_ops construct-local",
+    "image-create": "python -m routerinterp.execution.t005s0_ops image-create",
+    "inventory": "python -m routerinterp.execution.t005s0_ops inventory",
+    "l40s-smoke": "python -m routerinterp.execution.t005s0_ops l40s-smoke",
+    "plan": "python -m routerinterp.execution.t005s0_ops plan",
+    "volume-create": "python -m routerinterp.execution.t005s0_ops volume-create"
+  },
+  "notes": [
+    "T005-S0 prepares pipeline + proposed authorizations only.",
+    "Do not flip status=active until independent audit clears launch.",
+    "No remote execution, weight downloads, volume creation, or T006."
+  ],
+  "operation_run_ids": {
+    "checkpoint_download": "T005-S0-checkpoint-download",
+    "image_create": "T005-S0-image-create",
+    "l40s_smoke": "T005-S0-l40s-smoke",
+    "total": "T005-S0-total",
+    "volume_create": "T005-S0-volume-create"
+  },
+  "proposed_authorizations": [
+    {
+      "approved_by": "user+research-lead",
+      "disabled": false,
+      "expires_at": "2026-12-31T23:59:59+00:00",
+      "gpu": null,
+      "is_activatable": false,
+      "max_budget_usd": 5.0,
+      "max_containers": 1,
+      "max_cpu_cores": 8.0,
+      "max_memory_gib": 64.0,
+      "max_runtime_seconds": 3600.0,
+      "min_containers": 0,
+      "network_egress_gib": 20.0,
+      "retries": 0,
+      "run_id": "T005-S0-total",
+      "scaledown_window_seconds": 10.0,
+      "startup_overhead_seconds": 300.0,
+      "startup_timeout_seconds": 300.0,
+      "status": "proposed",
+      "storage_gib_months": 20.0,
+      "task_id": "T005-S0",
+      "workspace_id": "ronithworks"
+    },
+    {
+      "approved_by": "user+research-lead",
+      "disabled": false,
+      "expires_at": "2026-12-31T23:59:59+00:00",
+      "gpu": null,
+      "is_activatable": false,
+      "max_budget_usd": 1.85,
+      "max_containers": 1,
+      "max_cpu_cores": 1.0,
+      "max_memory_gib": 2.0,
+      "max_runtime_seconds": 120.0,
+      "min_containers": 0,
+      "network_egress_gib": 0.0,
+      "retries": 0,
+      "run_id": "T005-S0-volume-create",
+      "scaledown_window_seconds": 10.0,
+      "startup_overhead_seconds": 60.0,
+      "startup_timeout_seconds": 60.0,
+      "status": "proposed",
+      "storage_gib_months": 20.0,
+      "task_id": "T005-S0",
+      "workspace_id": "ronithworks"
+    },
+    {
+      "approved_by": "user+research-lead",
+      "disabled": false,
+      "expires_at": "2026-12-31T23:59:59+00:00",
+      "gpu": null,
+      "is_activatable": false,
+      "max_budget_usd": 0.4,
+      "max_containers": 1,
+      "max_cpu_cores": 8.0,
+      "max_memory_gib": 16.0,
+      "max_runtime_seconds": 600.0,
+      "min_containers": 0,
+      "network_egress_gib": 0.5,
+      "retries": 0,
+      "run_id": "T005-S0-image-create",
+      "scaledown_window_seconds": 10.0,
+      "startup_overhead_seconds": 180.0,
+      "startup_timeout_seconds": 180.0,
+      "status": "proposed",
+      "storage_gib_months": 0.0,
+      "task_id": "T005-S0",
+      "workspace_id": "ronithworks"
+    },
+    {
+      "approved_by": "user+research-lead",
+      "disabled": false,
+      "expires_at": "2026-12-31T23:59:59+00:00",
+      "gpu": null,
+      "is_activatable": false,
+      "max_budget_usd": 1.5,
+      "max_containers": 1,
+      "max_cpu_cores": 8.0,
+      "max_memory_gib": 16.0,
+      "max_runtime_seconds": 2400.0,
+      "min_containers": 0,
+      "network_egress_gib": 20.0,
+      "retries": 0,
+      "run_id": "T005-S0-checkpoint-download",
+      "scaledown_window_seconds": 10.0,
+      "startup_overhead_seconds": 120.0,
+      "startup_timeout_seconds": 300.0,
+      "status": "proposed",
+      "storage_gib_months": 0.0,
+      "task_id": "T005-S0",
+      "workspace_id": "ronithworks"
+    },
+    {
+      "approved_by": "user+research-lead",
+      "disabled": false,
+      "expires_at": "2026-12-31T23:59:59+00:00",
+      "gpu": "L40S",
+      "is_activatable": false,
+      "max_budget_usd": 1.2,
+      "max_containers": 1,
+      "max_cpu_cores": 8.0,
+      "max_memory_gib": 48.0,
+      "max_runtime_seconds": 900.0,
+      "min_containers": 0,
+      "network_egress_gib": 0.5,
+      "retries": 0,
+      "run_id": "T005-S0-l40s-smoke",
+      "scaledown_window_seconds": 10.0,
+      "startup_overhead_seconds": 300.0,
+      "startup_timeout_seconds": 300.0,
+      "status": "proposed",
+      "storage_gib_months": 0.0,
+      "task_id": "T005-S0",
+      "workspace_id": "ronithworks"
+    }
+  ],
+  "proposed_launch_sequence": [
+    "python -m routerinterp.execution.t005s0_ops volume-create",
+    "python -m routerinterp.execution.t005s0_ops image-create",
+    "python -m routerinterp.execution.t005s0_ops checkpoint-download",
+    "python -m routerinterp.execution.t005s0_ops l40s-smoke"
+  ],
+  "stop_for_independent_audit": true,
+  "task_id": "T005-S0",
+  "workspace_id": "ronithworks",
+  "would_contact_modal": false
+}

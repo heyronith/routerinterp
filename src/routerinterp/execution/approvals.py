@@ -53,6 +53,10 @@ class ApprovalRecord:
     storage_gib_months: float
     network_egress_gib: float
     expires_at: str | None = None
+    # T005-S0: workspace binding + disable/proposed without deleting history.
+    workspace_id: str | None = None
+    disabled: bool = False
+    status: str = "active"  # active | proposed | disabled
 
     def resource_envelope(self) -> ResourceSpec:
         return ResourceSpec(
@@ -202,9 +206,23 @@ def load_approvals(path: Path | None = None) -> list[ApprovalRecord]:
                     "network_egress_gib", row.get("network_egress_gib", 0.0)
                 ),
                 expires_at=parse_expiry(row.get("expires_at")),
+                workspace_id=(
+                    str(row["workspace_id"]).strip()
+                    if row.get("workspace_id") not in (None, "")
+                    else None
+                ),
+                disabled=bool(row.get("disabled", False)),
+                status=str(row.get("status", "active")).strip() or "active",
             )
         )
     return records
+
+
+def is_activatable(record: ApprovalRecord) -> bool:
+    """False for disabled / proposed rows (cannot consume or launch)."""
+    if record.disabled or record.status in {"disabled", "proposed"}:
+        return False
+    return record.status == "active"
 
 
 def lookup_approval(
@@ -219,7 +237,13 @@ def lookup_approval(
     matches = [row for row in rows if row.task_id == task_id and row.run_id == run_id]
     if not matches:
         raise PreflightError(f"Unapproved run identifier: {run_id}")
-    return matches[0]
+    record = matches[0]
+    if not is_activatable(record):
+        raise PreflightError(
+            f"Run authorization not active "
+            f"(status={record.status!r}, disabled={record.disabled}): {run_id}"
+        )
+    return record
 
 
 def is_expired(record: ApprovalRecord, now: datetime | None = None) -> bool:
