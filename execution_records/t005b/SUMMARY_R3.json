@@ -5,7 +5,10 @@
   "local_validation": {
     "bash_n_ok": true,
     "fa3_compiled": false,
+    "functional_script_fixtures_ok": true,
     "modal_sdk_definition_ok": true,
+    "nvcc_fixture_regression_ok": true,
+    "py_compile_ok": true,
     "xllm_compiled": false
   },
   "operations": {
@@ -17,7 +20,7 @@
     "image_build_R3": "local_pipeline_correction_only",
     "volume_create": "succeeded_prior_preserved"
   },
-  "recipe_hash": "145e3275ee81342f10b0cce58584f5a68fe110414d462acff2e79ff9ed1fa96f",
+  "recipe_hash": "3a73848860a13170c0112718c2657aae51718c0ada4170274d50de80d08e49ee",
   "remaining_authorized_usd": 7.656469,
   "remote_build_executed": false,
   "revised_cost_estimate_usd": {
@@ -26,5 +29,5 @@
     "remaining_after_both": 2.715458
   },
   "status": "stopped_for_research_lead_audit",
-  "task": "T005-B-R3"
+  "task": "T005-B-R3-functional-preflight"
 }

@@ -16,6 +16,7 @@ import inspect
 import json
 import os
 import subprocess
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -71,8 +72,10 @@ CONSTRAINTS_REMOTE = "/opt/gpu_constraints.txt"
 GPU_SCRIPTS_DIR = "modal_jobs/scripts"
 GPU_PREFLIGHT_SCRIPT = f"{GPU_SCRIPTS_DIR}/gpu_compiler_preflight.sh"
 GPU_POST_VALIDATE_SCRIPT = f"{GPU_SCRIPTS_DIR}/gpu_post_install_validate.sh"
+GPU_VALIDATE_LIB = f"{GPU_SCRIPTS_DIR}/gpu_image_validate.py"
 GPU_PREFLIGHT_REMOTE = f"{REMOTE_ROOT}/scripts/gpu_compiler_preflight.sh"
 GPU_POST_VALIDATE_REMOTE = f"{REMOTE_ROOT}/scripts/gpu_post_install_validate.sh"
+GPU_VALIDATE_LIB_REMOTE = f"{REMOTE_ROOT}/scripts/gpu_image_validate.py"
 
 APPROVED_CONFIG_FILES = (
     "configs/model.toml",
@@ -156,6 +159,7 @@ def image_recipe() -> dict[str, Any]:
     constraints = parse_gpu_constraints()
     preflight = _script_identity(GPU_PREFLIGHT_SCRIPT)
     post_validate = _script_identity(GPU_POST_VALIDATE_SCRIPT)
+    validate_lib = _script_identity(GPU_VALIDATE_LIB)
     return {
         "python_version": "3.12",
         "cuda_base": "nvidia/cuda:12.8.1-cudnn-devel-ubuntu24.04",
@@ -183,7 +187,14 @@ def image_recipe() -> dict[str, Any]:
             "FLASH_ATTENTION_FORCE_BUILD": "TRUE",
             "preflight_script": preflight,
             "post_validate_script": post_validate,
+            "validate_lib": validate_lib,
             "preflight_before_expensive_compile": True,
+            "nvcc_release_parse": "regex:release\\s+(MAJOR.MINOR)",
+            "abi_check": (
+                "torch.utils.cpp_extension."
+                "get_compiler_abi_compatibility_and_version"
+            ),
+            "post_install_version_source": "importlib.metadata",
             "source_notes": {
                 "fa3": (
                     "hopper/setup.py uses FLASH_ATTENTION_FORCE_BUILD, CUDA_HOME, "
@@ -390,6 +401,25 @@ def validate_gpu_build_command_syntax() -> dict[str, Any]:
             raise RuntimeError(
                 f"bash -n failed for {rel}: {proc.stderr.strip() or proc.stdout}"
             )
+    py_path = root / GPU_VALIDATE_LIB
+    py_proc = subprocess.run(
+        [sys.executable, "-m", "py_compile", str(py_path)],
+        check=False,
+        capture_output=True,
+        text=True,
+    )
+    script_checks.append(
+        {
+            "path": GPU_VALIDATE_LIB,
+            "ok": py_proc.returncode == 0,
+            "stderr": py_proc.stderr.strip(),
+        }
+    )
+    if py_proc.returncode != 0:
+        raise RuntimeError(
+            f"py_compile failed for {GPU_VALIDATE_LIB}: "
+            f"{py_proc.stderr.strip() or py_proc.stdout}"
+        )
 
     command_checks: list[dict[str, Any]] = []
     for entry in gpu_image_build_commands():
@@ -571,6 +601,11 @@ def build_gpu_image(modal_module: Any) -> Any:
         )
         # FA3 hopper + xLLM editable installs require these under --no-build-isolation.
         .pip_install(*GPU_BUILD_PYTHON_PACKAGES)
+        .add_local_file(
+            str(root / GPU_VALIDATE_LIB),
+            GPU_VALIDATE_LIB_REMOTE,
+            copy=True,
+        )
         .add_local_file(
             str(root / GPU_PREFLIGHT_SCRIPT),
             GPU_PREFLIGHT_REMOTE,

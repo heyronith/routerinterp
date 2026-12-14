@@ -13,15 +13,22 @@ def test_preflight_and_post_validate_scripts_exist() -> None:
     root = Path(".")
     preflight = root / huginn_job.GPU_PREFLIGHT_SCRIPT
     post = root / huginn_job.GPU_POST_VALIDATE_SCRIPT
+    validate_lib = root / huginn_job.GPU_VALIDATE_LIB
     assert preflight.is_file()
     assert post.is_file()
+    assert validate_lib.is_file()
     text = preflight.read_text(encoding="utf-8")
+    lib = validate_lib.read_text(encoding="utf-8")
     assert "gcc-13" in text and "g++-13" in text
-    assert "12.8" in text
-    assert "2.11.0" in text
-    assert "FLASH_ATTENTION_FORCE_BUILD" in text
+    assert "gpu_image_validate.py" in text
+    assert "check-nvcc" in text
+    assert "get_compiler_abi_compatibility_and_version" in lib
+    assert "FLASH_ATTENTION_FORCE_BUILD" in lib
     for mod in ("wheel", "setuptools", "packaging", "ninja"):
-        assert mod in text
+        assert mod in lib
+    assert "importlib.metadata" in lib
+    assert "awk '/release/'" not in text
+    assert "print $6" not in text
 
 
 def test_recipe_embeds_script_identity_and_stages() -> None:
@@ -33,10 +40,17 @@ def test_recipe_embeds_script_identity_and_stages() -> None:
     post = compiler["post_validate_script"]
     assert preflight["path"] == huginn_job.GPU_PREFLIGHT_SCRIPT
     assert post["path"] == huginn_job.GPU_POST_VALIDATE_SCRIPT
+    validate_lib = compiler["validate_lib"]
+    assert validate_lib["path"] == huginn_job.GPU_VALIDATE_LIB
     assert len(preflight["sha256"]) == 64
     assert len(post["sha256"]) == 64
+    assert len(validate_lib["sha256"]) == 64
     assert "set -euo pipefail" in preflight["content"]
-    assert "post_install_validate_ok" in post["content"]
+    assert "get_compiler_abi_compatibility_and_version" in validate_lib["content"]
+    assert "importlib.metadata" in validate_lib["content"]
+    assert "post_install_validate_ok" in validate_lib["content"]
+    assert "get_compiler_abi_compatibility_and_version" in compiler["abi_check"]
+    assert compiler["post_install_version_source"] == "importlib.metadata"
     assert recipe["build_stages"] == [
         "base_cuda_pytorch",
         "compiler_preflight",

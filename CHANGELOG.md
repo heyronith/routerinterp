@@ -9,6 +9,7 @@ All notable repository changes are recorded here. Experimental results are not e
 - Local-only ($0): standalone compiler preflight + post-validate scripts via `add_local_file(copy=True)`.
 - Single-line `run_commands` stages for preflight / FA3 / xLLM / dependency validation; script contents in recipe hash.
 - Local `bash -n` + pinned Modal SDK `1.7.0` image-definition validation (no remote compile).
+- Functional preflight fix: robust nvcc release parse (not `V12.8.93`), PyTorch ABI via `get_compiler_abi_compatibility_and_version`, `importlib.metadata` version checks, fixture regression tests.
 - Volumes, checkpoint, ledger, and prior failure evidence preserved. No new paid authorization.
 
 ### T005-B-R2 — CUDA compiler correction attempt (2026-12-14)

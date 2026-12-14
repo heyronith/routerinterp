@@ -13,14 +13,18 @@
     "CXX": "/usr/bin/g++-13",
     "FLASH_ATTENTION_FORCE_BUILD": "TRUE",
     "TORCH_CUDA_ARCH_LIST": "9.0",
-    "post_validate_script_sha256": "fd752e1e0e4f2580319b5cd910b72bc46e2fbf65f12e713126194c0ebf9eb1cb",
-    "preflight_script_sha256": "cf3d7487e82e1dbe562e200c74e04458686684bbf08280132460e7f119268d96"
+    "abi_check": "torch.utils.cpp_extension.get_compiler_abi_compatibility_and_version",
+    "nvcc_release_parse": "regex:release\\s+(MAJOR.MINOR)",
+    "post_install_version_source": "importlib.metadata",
+    "post_validate_script_sha256": "b76b75b7899a81a7237f0f7594bfe2e55b006d9767bdcc00c645f8e8682bce33",
+    "preflight_script_sha256": "73ac1c944b01b87ea3c1f1238d29c1b08156d861765095767eda9bd295a75ad0",
+    "validate_lib_sha256": "da5e13a9b1bb0da2d41671ed61e1d3c667b97f3f14954d6fbb7e555d3798f175"
   },
   "exact_build_instructions": {
     "notes": [
-      "Scripts copied via add_local_file(copy=True) before preflight.",
-      "Each stage is an independent Modal run_commands layer (single-line RUN).",
-      "Local validation only \u2014 FA3/xLLM not compiled in R3."
+      "Staged pipeline unchanged: preflight / FA3 / xLLM / post-validate.",
+      "Scripts call gpu_image_validate.py for nvcc parse, ABI, metadata.",
+      "Local validation only \u2014 FA3/xLLM not compiled."
     ],
     "stage_commands": [
       {
@@ -42,21 +46,34 @@
     ]
   },
   "fa3_commit": "e2743ab5b3803bb672b16437ba98a3b1d4576c50",
+  "functional_checks": {
+    "compiler_abi_via_get_compiler_abi_compatibility_and_version": true,
+    "nvcc_release_pattern_parse": true,
+    "post_install_importlib_metadata": true,
+    "shell_script_fixtures_exercised": true,
+    "syntax_only": false
+  },
   "modal_sdk_definition_validation": {
     "fa3_compiled": false,
     "local_definition_validated": true,
     "multiline_run_commands": [],
     "ok": true,
     "pinned_sdk": "1.7.0",
-    "recipe_hash": "145e3275ee81342f10b0cce58584f5a68fe110414d462acff2e79ff9ed1fa96f",
+    "recipe_hash": "3a73848860a13170c0112718c2657aae51718c0ada4170274d50de80d08e49ee",
     "remote_build_executed": false,
     "run_command_count": 9,
     "sdk_version": "1.7.0",
     "xllm_compiled": false
   },
+  "nvcc_fixture_regression": {
+    "cuda_12_4_rejected": true,
+    "cuda_12_8": "12.8",
+    "cuda_13_0_rejected": true,
+    "malformed_rejected": true
+  },
   "paid_authorization_added": false,
   "pinned_modal_sdk": "1.7.0",
-  "prerequisite_commit": "1b5f9a269269043d9049ed9a7e201b89b7298ea2",
+  "prerequisite_commit": "877f4cb19d56151dbb48d3fe815135528f3f2d3a",
   "preserved": {
     "checkpoint": "IFM/LoopedLM-P1-moe-huginn-500b @ f1321d5\u2026 manifest 9737e916\u2026",
     "ledger_consumed_run_ids": [
@@ -76,14 +93,14 @@
       "routerinterp-artifacts"
     ]
   },
-  "recipe_hash": "145e3275ee81342f10b0cce58584f5a68fe110414d462acff2e79ff9ed1fa96f",
+  "recipe_hash": "3a73848860a13170c0112718c2657aae51718c0ada4170274d50de80d08e49ee",
   "remote_build_executed": false,
   "revised_cost_estimate": {
     "campaign_cap_usd": 15.0,
     "gpu_smoke_estimate_usd": 3.487701,
     "ledger_consumed_usd": 7.343531,
     "next_image_build_estimate_usd": 1.45331,
-    "note": "R3 spent $0. Future image rebuild + smoke still require explicit authorization under the existing $15 campaign; estimates unchanged in magnitude from prior planning envelopes.",
+    "note": "Functional preflight fix spent $0; ledger unchanged.",
     "remaining_after_image_and_smoke_usd": 2.715458,
     "remaining_authorized_usd": 7.656469
   },
@@ -126,9 +143,14 @@
         "ok": true,
         "path": "modal_jobs/scripts/gpu_post_install_validate.sh",
         "stderr": ""
+      },
+      {
+        "ok": true,
+        "path": "modal_jobs/scripts/gpu_image_validate.py",
+        "stderr": ""
       }
     ]
   },
-  "task": "T005-B-R3",
+  "task": "T005-B-R3-functional-preflight",
   "xllm_commit": "755c7b3a91081fe0f83500eabd53bd2490b8b745"
 }

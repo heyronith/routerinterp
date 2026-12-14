@@ -10,7 +10,7 @@
   "SUMMARY.json": "ba1a297393b44a5659f1cce43dfb7fb0df2b927cd44e0565e8de2245d4a83511",
   "SUMMARY_R1.json": "82346618a6667833438c67fe5978ddd5a9778dec153a7b1f4c7a6ec08f983229",
   "SUMMARY_R2.json": "36923e3cdf3eb7e7d5fcae953b55e0740c10ff4ea9f87fac24fe1af25341684a",
-  "SUMMARY_R3.json": "d070d7166b45dbaeba65768e1d2455586a94a6471c60a247eee2947c5014b630",
+  "SUMMARY_R3.json": "327c67c75146cd8296f297e8592cf60acaf7016fbf4196b170d855942ba232db",
   "billing_after_download.txt": "46333f8c99857b423bcd5da461ff3a3cba79a3ebfee3a29dc4f75e75fd46ea73",
   "billing_after_r1.txt": "b278cb419349a97f19ce615d3d93eee644d3525f4fc1b5ba99f4094c3ffdef41",
   "billing_after_r2.txt": "6ebe489c8d8bc0f72058f75965eaadd61fcbb5cca3aad2cb908d7eb0355e7c37",
@@ -22,6 +22,6 @@
   "preflight.json": "4bb0b7dea33bd61d751a8d0e80dbb22c46480a49010ef4ebe3969e3e2b723a93",
   "r1_preflight.json": "91b0c454eea93153fd4885a3c1752fa2ffc499cb69a6790eb44c7546e76a80c7",
   "r2_preflight.json": "78c5d1c16b3a828cb4e3c338900ef2d9ad119ad1ed1ac9e2a6380e2e009bdef4",
-  "r3_image_recipe_identity.json": "ff2d09a0f209828f2791869795e943b302b77a56444c2d3411bf53f626956f78",
-  "r3_local_validation.json": "37c781869256e21d70053afe69efe47264c04211847bea7a07ea481068285c06"
+  "r3_image_recipe_identity.json": "ff0bae5ef23dd760b0668d39b53264d628b749ade092230c3a4d4daa435bbe23",
+  "r3_local_validation.json": "fcd58d4b0868432ccd174b9c8ebf1abad7f7b7a54b9b3c2c622ae789fff6e1a3"
 }

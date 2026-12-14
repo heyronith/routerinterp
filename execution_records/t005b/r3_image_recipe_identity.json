@@ -32,24 +32,32 @@
       "CXX": "/usr/bin/g++-13",
       "FLASH_ATTENTION_FORCE_BUILD": "TRUE",
       "TORCH_CUDA_ARCH_LIST": "9.0",
+      "abi_check": "torch.utils.cpp_extension.get_compiler_abi_compatibility_and_version",
       "apt_packages": [
         "gcc-13",
         "g++-13"
       ],
+      "nvcc_release_parse": "regex:release\\s+(MAJOR.MINOR)",
+      "post_install_version_source": "importlib.metadata",
       "post_validate_script": {
-        "content_bytes": 1674,
+        "content_bytes": 917,
         "path": "modal_jobs/scripts/gpu_post_install_validate.sh",
-        "sha256": "fd752e1e0e4f2580319b5cd910b72bc46e2fbf65f12e713126194c0ebf9eb1cb"
+        "sha256": "b76b75b7899a81a7237f0f7594bfe2e55b006d9767bdcc00c645f8e8682bce33"
       },
       "preflight_before_expensive_compile": true,
       "preflight_script": {
-        "content_bytes": 2709,
+        "content_bytes": 1538,
         "path": "modal_jobs/scripts/gpu_compiler_preflight.sh",
-        "sha256": "cf3d7487e82e1dbe562e200c74e04458686684bbf08280132460e7f119268d96"
+        "sha256": "73ac1c944b01b87ea3c1f1238d29c1b08156d861765095767eda9bd295a75ad0"
       },
       "source_notes": {
         "fa3": "hopper/setup.py uses FLASH_ATTENTION_FORCE_BUILD, CUDA_HOME, and torch cpp_extension (expects g++ on Linux); pinned commit e2743ab5b3803bb672b16437ba98a3b1d4576c50",
         "xllm": "Dockerfile sets CUDA_HOME + TORCH_CUDA_ARCH_LIST=9.0; setup.py builds CUDAExtension with CXX/NVCC flags; pinned commit 755c7b3a91081fe0f83500eabd53bd2490b8b745"
+      },
+      "validate_lib": {
+        "content_bytes": 12130,
+        "path": "modal_jobs/scripts/gpu_image_validate.py",
+        "sha256": "da5e13a9b1bb0da2d41671ed61e1d3c667b97f3f14954d6fbb7e555d3798f175"
       }
     },
     "constraints_applied_during_image_build": true,
@@ -121,5 +129,5 @@
       ]
     }
   },
-  "recipe_hash": "145e3275ee81342f10b0cce58584f5a68fe110414d462acff2e79ff9ed1fa96f"
+  "recipe_hash": "3a73848860a13170c0112718c2657aae51718c0ada4170274d50de80d08e49ee"
 }
