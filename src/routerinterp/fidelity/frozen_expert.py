@@ -39,7 +39,19 @@ HUGINN_LOOP_TIMES = 8
 HUGINN_RECURRENT_PHYSICAL_LAYERS: tuple[int, ...] = tuple(range(8, 20))
 ARC_EASY_MAX_TEXT_LEN = 512
 ARC_EASY_CHOICE_KEYS: tuple[str, ...] = ("A", "B", "C", "D")
-ARC_EASY_LABEL_MAP = {"A": 0, "B": 1, "C": 2, "D": 3}
+ARC_EASY_LABEL_MAP = {"A": 0, "B": 1, "C": 2, "D": 3, "E": 4}
+
+
+def order_arc_choice_keys(keys: list[str] | tuple[str, ...]) -> list[str]:
+    """Stable choice-key order: A–E letter keys, else numeric 1..N, else sorted."""
+    key_list = [str(k) for k in keys]
+    letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    if all(k in letters for k in key_list):
+        return sorted(key_list, key=lambda k: letters.index(k))
+    if all(k.isdigit() for k in key_list):
+        return sorted(key_list, key=lambda k: int(k))
+    return sorted(key_list)
+
 
 MC_SUITE: tuple[str, ...] = (
     "arc_easy",
@@ -72,29 +84,62 @@ def arc_easy_context(example: ARCEasyExample | dict[str, Any]) -> str:
 
 
 def arc_easy_choices(example: ARCEasyExample | dict[str, Any]) -> list[str]:
+    """Return choice texts without dropping variable-count / numeric-key items."""
     if isinstance(example, ARCEasyExample):
         return list(example.choices)
     raw = example["choices"]
     if isinstance(raw, dict):
-        return [str(raw[k]) for k in ARC_EASY_CHOICE_KEYS]
+        keys = order_arc_choice_keys(list(raw.keys()))
+        return [str(raw[k]) for k in keys]
     if isinstance(raw, list):
         return [str(c) for c in raw]
     raise TypeError("choices must be a dict or list")
 
 
 def arc_easy_label(example: ARCEasyExample | dict[str, Any]) -> int:
+    """Map answer key (A–E or 1–N) onto the ordered choice index."""
     if isinstance(example, ARCEasyExample):
         return int(example.label)
-    label = example["label"]
+    label = example.get("label", example.get("answerKey"))
+    raw = example.get("choices")
+    if isinstance(raw, dict):
+        keys = order_arc_choice_keys(list(raw.keys()))
+        key = str(label)
+        if key in keys:
+            return keys.index(key)
+        # Numeric labels sometimes stored as ints while keys are strings.
+        if str(int(label)) in keys if _is_int_like(label) else False:
+            return keys.index(str(int(label)))
+        raise KeyError(
+            f"ARC label {label!r} not in choice keys {keys} (item index/id may vary)"
+        )
     if isinstance(label, str):
-        return ARC_EASY_LABEL_MAP[label]
+        if label in ARC_EASY_LABEL_MAP:
+            return ARC_EASY_LABEL_MAP[label]
+        if label.isdigit():
+            return int(label) - 1  # 1-indexed numeric → 0-indexed
+        raise KeyError(f"unsupported ARC label {label!r}")
     return int(label)
+
+
+def _is_int_like(value: Any) -> bool:
+    try:
+        int(value)
+        return True
+    except (TypeError, ValueError):
+        return False
 
 
 def parse_arc_easy_row(row: dict[str, Any], *, index: int) -> ARCEasyExample:
     choices = arc_easy_choices(row)
     if len(choices) < 2:
         raise ValueError(f"row {index}: need at least 2 choices")
+    label_idx = arc_easy_label(row)
+    if label_idx < 0 or label_idx >= len(choices):
+        raise ValueError(
+            f"row {index}: label index {label_idx} out of range for "
+            f"{len(choices)} choices"
+        )
     raw_id = row.get("item_id", row.get("id", index))
     item_id: str | int
     if isinstance(raw_id, (str, int)):
@@ -104,7 +149,7 @@ def parse_arc_easy_row(row: dict[str, Any], *, index: int) -> ARCEasyExample:
     return ARCEasyExample(
         question=str(row["question"]),
         choices=tuple(choices),
-        label=arc_easy_label(row),
+        label=label_idx,
         index=index,
         item_id=item_id,
     )

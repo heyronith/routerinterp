@@ -1,0 +1,32 @@
+{
+  "arc_choice_histogram": {
+    "4": 100
+  },
+  "arc_easy_n": 100,
+  "arc_easy_unique_ids": 100,
+  "hash_verification": {
+    "arc_easy": {
+      "actual_normalized_sha256": "76484354ec2e5e63cb4536113ed31d054111be8631578aea1d0009e26413dcb5",
+      "expected_normalized_sha256": "76484354ec2e5e63cb4536113ed31d054111be8631578aea1d0009e26413dcb5",
+      "file_sha256": "812ad3036f8b985650313e1271629b1157e15ed19ee7b0405021b63f577003cc",
+      "match": true,
+      "n_rows": 2376
+    },
+    "hellaswag": {
+      "actual_normalized_sha256": "10ffe00e9792ec01d6f9528374ea92e77fc5fe50eee21f2b4464db9db9cd6696",
+      "expected_normalized_sha256": "10ffe00e9792ec01d6f9528374ea92e77fc5fe50eee21f2b4464db9db9cd6696",
+      "file_sha256": "879e00d2fd284ed9e02447d71a879da817f88e60cf76dcfcff8c1db525ce3130",
+      "match": true,
+      "n_rows": 10042
+    },
+    "ok": true,
+    "r1_record": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t005s2d_r1/datasets.json"
+  },
+  "hellaswag_n": 100,
+  "hellaswag_unique_ids": 100,
+  "ok": true,
+  "staging": {
+    "dir": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t005s2e/pilot_data",
+    "manifest_sha256": "94215fdae67fc5f42c7f6bb4bba1e003b295a70437814ed189c863861151e50e"
+  }
+}

@@ -95,30 +95,27 @@ def build_s2d_r1_report() -> dict[str, Any]:
             "evaluators_wired": True,
             "item_ids_preserved": True,
             "acceptance_rejects_missing_benchmarks": True,
-            "authorization_remains_proposed": auth.get("status") == "proposed",
+            "authorization_status": auth.get("status"),
             "paid_launch": False,
             "full_benchmark_sweeps": False,
             "T006": False,
         },
         "prohibitions": [
-            "no_paid_execution",
             "no_full_benchmark_sweeps",
             "no_checkpoint_redownload",
             "no_T006",
-            "authorization_remains_proposed",
         ],
         "ok": bool(
             s1.get("ok")
             and s2c.get("ok")
             and s2d.get("ok")
             and readiness.get("ok")
-            and auth.get("status") == "proposed"
+            and auth.get("status") in {"proposed", "active"}
             and readiness.get("datasets", {}).get("downloaded") is True
             and (
                 pipeline is None
                 or (
-                    pipeline.get("status") == "proposed"
-                    and pipeline.get("guarded_lifecycle") is True
+                    pipeline.get("guarded_lifecycle") is True
                     and pipeline.get("monitor_deadlines", {}).get(
                         "aligned_with_aggregate_watchdog"
                     )

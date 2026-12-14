@@ -38,7 +38,11 @@ from routerinterp.fidelity.reporting import (
 from routerinterp.runtime.huginn import HuginnMinimal
 
 
-def accept_pilot_remote_result(remote_result: dict[str, Any] | None) -> None:
+def accept_pilot_remote_result(
+    remote_result: dict[str, Any] | None,
+    *,
+    expected_n: int = PILOT_N,
+) -> None:
     """Raise if remote pilot result fails acceptance (incl. missing benchmarks)."""
     if not isinstance(remote_result, dict):
         raise RuntimeError(f"remote pilot job returned non-dict: {remote_result!r}")
@@ -52,18 +56,40 @@ def accept_pilot_remote_result(remote_result: dict[str, Any] | None) -> None:
         raise RuntimeError("remote pilot missing benchmark_results")
     hs = bench.get("hellaswag")
     arc = bench.get("arc_easy")
-    if not isinstance(hs, dict) or not hs.get("n"):
-        raise RuntimeError("remote pilot missing HellaSwag benchmark results")
+    if not isinstance(hs, dict) or int(hs.get("n") or 0) != expected_n:
+        raise RuntimeError(
+            f"remote pilot HellaSwag must have n={expected_n}; got {hs!r}"
+        )
     if not isinstance(arc, dict) or arc.get("delta_pp") is None:
         raise RuntimeError("remote pilot missing ARC-Easy benchmark results")
+    arc_n = int((arc.get("baseline") or {}).get("n") or 0)
+    if arc_n != expected_n:
+        raise RuntimeError(
+            f"remote pilot ARC-Easy must have n={expected_n}; got {arc_n}"
+        )
+    hs_ids = [d.get("item_id") for d in (hs.get("details") or [])]
+    if len(hs_ids) != expected_n or len(set(hs_ids)) != expected_n:
+        raise RuntimeError(f"HellaSwag must preserve {expected_n} unique item IDs")
+    b_details = list((arc.get("baseline") or {}).get("details") or [])
+    arc_ids = [d.get("item_id") for d in b_details]
+    if len(arc_ids) != expected_n or len(set(arc_ids)) != expected_n:
+        raise RuntimeError(f"ARC-Easy must preserve {expected_n} unique item IDs")
     boundary = remote_result.get("cache_boundary_bundle") or {}
     if not boundary.get("ok"):
         raise RuntimeError(f"remote H1/H2/routing boundary checks failed: {boundary!r}")
+    h1 = boundary.get("h1_cache_boundary") or {}
+    h2 = boundary.get("h2_cache_boundary") or {}
+    if not h1.get("routing_key_completeness_ok"):
+        raise RuntimeError(f"H1 routing-key completeness failed: {h1!r}")
+    if not h2.get("routing_key_completeness_ok"):
+        raise RuntimeError(f"H2 routing-key completeness failed: {h2!r}")
     alignment = (remote_result.get("report") or {}).get("arc_easy", {}).get(
         "paired_item_alignment"
     ) or {}
     if alignment.get("ok") is not True:
         raise RuntimeError(f"paired ARC item alignment failed: {alignment!r}")
+    if arc.get("paired_item_alignment_ok") is False:
+        raise RuntimeError("ARC paired_item_alignment_ok is False")
 
 
 def _examples_from_normalized(
@@ -199,22 +225,34 @@ def run_pilot_job_core(
     alignment = scoring["paired_item_alignment"]
     report = scoring["report"]
 
+    hs_details = list(hs.get("details") or [])
+    arc_b = list((arc.get("baseline") or {}).get("details") or [])
+    hs_ids = [d.get("item_id") for d in hs_details]
+    arc_ids = [d.get("item_id") for d in arc_b]
+    h1 = boundary.get("h1_cache_boundary") or {}
+    h2 = boundary.get("h2_cache_boundary") or {}
     acceptance_checks = {
-        "cache_h1_ok": bool((boundary.get("h1_cache_boundary") or {}).get("ok")),
-        "cache_h2_ok": bool((boundary.get("h2_cache_boundary") or {}).get("ok")),
+        "cache_h1_ok": bool(h1.get("ok")),
+        "cache_h2_ok": bool(h2.get("ok")),
+        "h1_routing_key_completeness_ok": bool(h1.get("routing_key_completeness_ok")),
+        "h2_routing_key_completeness_ok": bool(h2.get("routing_key_completeness_ok")),
         "routing_vs_reference_ok": bool(
             (boundary.get("routing_vs_reference") or {}).get("ok")
         ),
-        "hellaswag_present": bool(hs.get("n")),
-        "arc_easy_present": arc.get("delta_pp") is not None,
+        "hellaswag_present": int(hs.get("n") or 0) == len(hellaswag_examples),
+        "arc_easy_present": arc.get("delta_pp") is not None
+        and int((arc.get("baseline") or {}).get("n") or 0) == len(arc_easy_examples),
         "paired_item_alignment_ok": bool(alignment.get("ok")),
-        "item_ids_preserved_hs": all(
-            d.get("item_id") is not None for d in (hs.get("details") or [])
-        ),
-        "item_ids_preserved_arc": all(
-            d.get("item_id") is not None
-            for d in ((arc.get("baseline") or {}).get("details") or [])
-        ),
+        "item_ids_preserved_hs": all(i is not None for i in hs_ids)
+        and len(set(hs_ids)) == len(hs_ids),
+        "item_ids_preserved_arc": all(i is not None for i in arc_ids)
+        and len(set(arc_ids)) == len(arc_ids),
+        "unique_item_ids_hs": len(set(hs_ids))
+        == len(hs_ids)
+        == len(hellaswag_examples),
+        "unique_item_ids_arc": len(set(arc_ids))
+        == len(arc_ids)
+        == len(arc_easy_examples),
     }
     acceptance_checks["all_passed"] = all(acceptance_checks.values())
 
@@ -230,8 +268,10 @@ def run_pilot_job_core(
         "dataset_meta": dataset_meta or {},
         "cache_boundary_bundle": boundary,
         "cache_boundary": boundary.get("h1_cache_boundary"),
+        "h1_cache_boundary": boundary.get("h1_cache_boundary"),
         "h2_cache_boundary": boundary.get("h2_cache_boundary"),
         "routing_vs_reference": boundary.get("routing_vs_reference"),
+        "h1_measurement_layers": boundary.get("h1_measurement_layers"),
         "boundary_completed_recurrences": BOUNDARY_COMPLETED_RECURRENCES,
         "benchmark_results": {
             "hellaswag": hs,

@@ -1,0 +1,9 @@
+{
+  "arc_numeric_and_variable_choices": true,
+  "attached_normalized_selections": true,
+  "h1_three_layer_window": 3,
+  "h2_full_tail_routing_key_completeness": true,
+  "hash_verified_vs_r1": true,
+  "no_remote_parquet_download": true,
+  "require_100_unique_item_ids": true
+}

@@ -1,0 +1,1502 @@
+[
+  {
+    "activity_label": "High jump",
+    "ctx_a": "The boy lifts his body above the height of a pole. The boy lands on his back on to a red mat.",
+    "ctx_b": "the boy",
+    "endings": [
+      "turns his body around on the mat.",
+      "gets up from the mat.",
+      "continues to lift his body over the pole.",
+      "wiggles out of the mat."
+    ],
+    "index": 4,
+    "item_id": 116,
+    "label": 1,
+    "selection_index": 4
+  },
+  {
+    "activity_label": "Cheerleading",
+    "ctx_a": "A group of cheerleaders are seen walking on stage while the audience cheers. The group then begins performing a cheering routine with one another.",
+    "ctx_b": "the group",
+    "endings": [
+      "continues to cheer in bursts while replayed in slow motion.",
+      "continues dancing and playing the drums that leads back to the crowd.",
+      "continues to move around and end with a picture.",
+      "continues to jump and flip around each other and ends by holding a pose and cheering to the camera."
+    ],
+    "index": 478,
+    "item_id": 6707,
+    "label": 3,
+    "selection_index": 478
+  },
+  {
+    "activity_label": "Clean and jerk",
+    "ctx_a": "The man roll the barbel on the floor.",
+    "ctx_b": "the man",
+    "endings": [
+      "uses the barbel on the wall.",
+      "lifted the barbel up to his chest.",
+      "lays the keys on a wire table.",
+      "stands still, preparing for the cymbals."
+    ],
+    "index": 494,
+    "item_id": 6904,
+    "label": 1,
+    "selection_index": 494
+  },
+  {
+    "activity_label": "Hand car wash",
+    "ctx_a": "A large white truck with its hood open backs up. Marc man speaks to the camera by a vintage red car.",
+    "ctx_b": "he",
+    "endings": [
+      "wipes some car cleaner on the driver's side door and polishes it.",
+      "proceeds to wipe down the shiny black car with sponge.",
+      "is painting the inside windshield purple.",
+      "vacuums back onto his and someone else's hose."
+    ],
+    "index": 516,
+    "item_id": 7310,
+    "label": 0,
+    "selection_index": 516
+  },
+  {
+    "activity_label": "Baking cookies",
+    "ctx_a": "Two young girls stand in a kitchen, with one holding a bag of something and talking and the other standing on a chair.",
+    "ctx_b": "the two",
+    "endings": [
+      "collaborate to mix the bag and some other ingredients in a large bowl.",
+      "girls begin move the girl on the chair and then the one on the chair exercises along with her while she talks.",
+      "women begin cooking something into a pan, then around the food, having it made straight out from scratch.",
+      "girls serve a sandwich, then, the two girl and one put sheet cake on the table."
+    ],
+    "index": 548,
+    "item_id": 7646,
+    "label": 0,
+    "selection_index": 548
+  },
+  {
+    "activity_label": "Making a lemonade",
+    "ctx_a": "A counter top with lemons and ingredients in small bowls is shown, with several individuals standing by the counter. One of the individuals extends a hand and manipulates the ingredients.",
+    "ctx_b": "the individual",
+    "endings": [
+      "then breaks the lemon in half with action.",
+      "holds a lemon while pouring it into one of the large bowls.",
+      "then squeezes the orange juice into the bowl of a lemon.",
+      "uses a knife to cut the lemons."
+    ],
+    "index": 582,
+    "item_id": 8232,
+    "label": 3,
+    "selection_index": 582
+  },
+  {
+    "activity_label": "Removing curlers",
+    "ctx_a": "This woman is showing viewers how to get big bouncy curls using hot rollers. First she lets the rollers heat up and she puts them onto her hair.",
+    "ctx_b": "next she flat",
+    "endings": [
+      "irons her hair and puts some rollers on it.",
+      "irons the bottom layer of her hair that doesn't have rollers on there and when the roolers cool off she takes them out.",
+      "irons her hair and spikes it up.",
+      "irons the edge of the rollers for her hair."
+    ],
+    "index": 651,
+    "item_id": 8976,
+    "label": 1,
+    "selection_index": 651
+  },
+  {
+    "activity_label": "Cutting the grass",
+    "ctx_a": "A man is seen wandering around a field cutting grass that pans into other people chopping up the grass as well.",
+    "ctx_b": "the camera",
+    "endings": [
+      "pans around the area to see people cutting and ends with a close up of a person smiling and continuing to cut.",
+      "shows more shots of the people cutting the grass and walk back to the camera.",
+      "pans all around a row of trees and leads into him cutting up more dead grass and a man opposing him in a shoulder to shoulder hug.",
+      "pans around to more people cutting up the field as well as still shots of people moving around."
+    ],
+    "index": 669,
+    "item_id": 9373,
+    "label": 0,
+    "selection_index": 669
+  },
+  {
+    "activity_label": "Using uneven bars",
+    "ctx_a": "A gymnast is seen standing ready before uneven bars while many are watching on the sides.",
+    "ctx_b": "the girl",
+    "endings": [
+      "jumps up and begins performing a routine on the bars.",
+      "stands on the bars for a brief moment while the others cheer and grab her around the neck and feet.",
+      "then begins performing a gymnastics routine on the bars walking up and down the bars.",
+      "then begins performing several cool along arm springs and repeating herself while looking off into the distance."
+    ],
+    "index": 673,
+    "item_id": 9434,
+    "label": 0,
+    "selection_index": 673
+  },
+  {
+    "activity_label": "Skiing",
+    "ctx_a": "This man is skiing in the snow while holding a selfie stick recording himself. First he starts at the start line where racers are who participate in skiing competitions.",
+    "ctx_b": "then he",
+    "endings": [
+      "goes to another line where skiers are continuing to sled in the snow.",
+      "records himself on a snowy slope, then he starts skiing down lemkes.",
+      "continues skiing until he reaches the end and only people who are very loud speak to him.",
+      "shows himself in the snow skiing down the snowy slopes."
+    ],
+    "index": 678,
+    "item_id": 9640,
+    "label": 3,
+    "selection_index": 678
+  },
+  {
+    "activity_label": "Ice fishing",
+    "ctx_a": "One of the men comes out of his camping tent with a fish in his hand. The two men are sitting in their make shift tent, fishing through a hole in the frozen lake.",
+    "ctx_b": "they",
+    "endings": [
+      "are patiently sitting with their fishing rods till they fish out mid size fish from the holes.",
+      "come out to fish from the ice, looking back as they go down the mountain.",
+      "then try and catch a seal, but it is too fish ridden for them to finally get one in their mouths.",
+      "fish up a large red hole while wearing protective tape over their mouths."
+    ],
+    "index": 762,
+    "item_id": 10667,
+    "label": 0,
+    "selection_index": 762
+  },
+  {
+    "activity_label": "Longboarding",
+    "ctx_a": "A man is skateboarding down a sidewalk. He does a flip on the skateboard.",
+    "ctx_b": "he",
+    "endings": [
+      "falls off the skateboard onto the ground.",
+      "hops off the board into the street.",
+      "jumps down and run as another man does a flip.",
+      "jumps off the skateboard onto the street."
+    ],
+    "index": 960,
+    "item_id": 13653,
+    "label": 0,
+    "selection_index": 960
+  },
+  {
+    "activity_label": "Arm wrestling",
+    "ctx_a": "A shot is seen of two men performing an arm wrestling match together while the audience cheers.",
+    "ctx_b": "one man",
+    "endings": [
+      "wins by curlew flips and the audience applauds.",
+      "beats the other and the two hold up their arms to cheer and everybody celebrates.",
+      "holds the other man's other arm while the competitors continue fighting around each other.",
+      "is then shown put down and the third man succeeds in the match."
+    ],
+    "index": 981,
+    "item_id": 14141,
+    "label": 1,
+    "selection_index": 981
+  },
+  {
+    "activity_label": "Playing saxophone",
+    "ctx_a": "A man dressed in black plays a saxophone on a pool patio.",
+    "ctx_b": "the saxophone player",
+    "endings": [
+      "returns and plays along with the man in black.",
+      "falls down.",
+      "glances over to his keyboard player.",
+      "spins around on the bar causing his client to drop his drinks."
+    ],
+    "index": 1038,
+    "item_id": 14956,
+    "label": 2,
+    "selection_index": 1038
+  },
+  {
+    "activity_label": "Polishing shoes",
+    "ctx_a": "A woman is standing inside a bathroom. She is using the rollers on the bottom of a machine.",
+    "ctx_b": "she",
+    "endings": [
+      "uses a curling iron to scrub the side of her face.",
+      "sticks her boots in the machine and they get polished.",
+      "uses them to blow dry her hair.",
+      "begins to groom dogs using the product."
+    ],
+    "index": 1149,
+    "item_id": 16338,
+    "label": 1,
+    "selection_index": 1149
+  },
+  {
+    "activity_label": "Clean and jerk",
+    "ctx_a": "After a long time, the man picks up the weight in a squat, bends his knees several times and finally jerks it over his head.",
+    "ctx_b": "a replay",
+    "endings": [
+      "is then shown from another angle and the individuals behind him begin throwing their fist up in excitement before congratulating the man with a hug.",
+      "is made of the man's hunched back inside a gym.",
+      "of the barbel is shown and the man tries again four more times.",
+      "is shown of the man bending over knees before dropping the weight on the ground."
+    ],
+    "index": 1165,
+    "item_id": 16531,
+    "label": 0,
+    "selection_index": 1165
+  },
+  {
+    "activity_label": "Playing beach volleyball",
+    "ctx_a": "A man and woman are facing off on a beach. They engage in a game of volleyball.",
+    "ctx_b": "they",
+    "endings": [
+      "lob the ball back and forth between them.",
+      "hit a ball back and forth over a net.",
+      "pick the ball up and serve, throwing the ball at each other.",
+      "kick the ball back and forth over the net."
+    ],
+    "index": 1202,
+    "item_id": 17273,
+    "label": 1,
+    "selection_index": 1202
+  },
+  {
+    "activity_label": "Playing violin",
+    "ctx_a": "A man unzips his violin from the bag and plays a little bit for the camera while the reporter commentates. He begins to struggle playing with his condition, and shows surgery on how to fix him.",
+    "ctx_b": "the reporter",
+    "endings": [
+      "claims that the man is better than ever and shows his progress playing a violin in a show.",
+      "sets down his violin and plays more for the camera.",
+      "is now seen in the room beneath the camera and he begins to play a little more for the camera.",
+      "beams like a good cop enjoys chasing a prize."
+    ],
+    "index": 1450,
+    "item_id": 21496,
+    "label": 0,
+    "selection_index": 1450
+  },
+  {
+    "activity_label": "Playing violin",
+    "ctx_a": "Men is standing in stage playing frums.",
+    "ctx_b": "blonde woman wearnig a white dress",
+    "endings": [
+      "and men is talking maging kickball behind her.",
+      "is playing violin walking around the stage.",
+      "in stage.",
+      "and start partying with people."
+    ],
+    "index": 1801,
+    "item_id": 27660,
+    "label": 1,
+    "selection_index": 1801
+  },
+  {
+    "activity_label": "Vacuuming floor",
+    "ctx_a": "The man then takes out fries and dumps them on the floor and begins eating the fries off the ground.",
+    "ctx_b": "while he",
+    "endings": [
+      "'s eating he still twirls his stick around while talking.",
+      "'s doing this another man comes and grabs a chair and sits next to him who mouths off the food and continues eating.",
+      "is doing it, several people walking by stop to take pictures in amusement that he is eating off the ground.",
+      "'s eating, another kind of skinny and hairy woman walks into frame and begins to hold up movies she has made."
+    ],
+    "index": 1849,
+    "item_id": 28576,
+    "label": 2,
+    "selection_index": 1849
+  },
+  {
+    "activity_label": "Drinking beer",
+    "ctx_a": "A man chugs an entire mug of beer.",
+    "ctx_b": "the friends",
+    "endings": [
+      "watch the beers come.",
+      "raises his arms and cheers.",
+      "look away as the bartender drains it.",
+      "shingles on a roof with him as some men ease the roof down and push it into place."
+    ],
+    "index": 1908,
+    "item_id": 29590,
+    "label": 1,
+    "selection_index": 1908
+  },
+  {
+    "activity_label": "Clipping cat claws",
+    "ctx_a": "We see a lady sitting holding a cat and talking. The lady shows us nail clippers. The lady clips her cats claws.",
+    "ctx_b": "the lady",
+    "endings": [
+      "pulls on the claws of her cat.",
+      "leaves.",
+      "sets the claws and the cat's head into her lap.",
+      "shows us a clipped claw."
+    ],
+    "index": 1946,
+    "item_id": 30055,
+    "label": 3,
+    "selection_index": 1946
+  },
+  {
+    "activity_label": "Playing badminton",
+    "ctx_a": "We see an opening title screen.",
+    "ctx_b": "a man",
+    "endings": [
+      "is talking on a cell phone using a palette.",
+      "puts bull horns on his chin.",
+      "holds a badminton racket in a gym and talks.",
+      "stands in a casino and hands young man blackjack."
+    ],
+    "index": 1972,
+    "item_id": 30343,
+    "label": 2,
+    "selection_index": 1972
+  },
+  {
+    "activity_label": "Using parallel bars",
+    "ctx_a": "A female gymnasts sits in a chair and waits for her turn. The female gymnasts stretches out her arms before the routine.",
+    "ctx_b": "a replay",
+    "endings": [
+      "begins and the female gymnast begins the routine.",
+      "is repeated in slow motion, with the weight lifting routine occurring in slow motion.",
+      "is then shown of the performance with her finishing the routine and cheering.",
+      "shows the highlights of the gymnasts routine on the double bars."
+    ],
+    "index": 2106,
+    "item_id": 32418,
+    "label": 3,
+    "selection_index": 2106
+  },
+  {
+    "activity_label": "Playing lacrosse",
+    "ctx_a": "A man is seen standing in front of a goal holding a stick and speaking to the camera. Several shots of him speaking are shown and he demonstrates how to properly be a goalie.",
+    "ctx_b": "he",
+    "endings": [
+      "also demonstrates his quick hissy when the ball falls into his goal and unmisses.",
+      "pulls out the white ball and begins hitting it while another man hits him and a few more shots are shown.",
+      "moves back and fourth a bit while moving the stick while still holding his arms up and speaking to the camera.",
+      "continues speaking and then more shots of the game are shown."
+    ],
+    "index": 2165,
+    "item_id": 33110,
+    "label": 2,
+    "selection_index": 2165
+  },
+  {
+    "activity_label": "Beer pong",
+    "ctx_a": "Two men stand on the far left of a beer pong table.",
+    "ctx_b": "one of the men",
+    "endings": [
+      "throws a beer pong ball across the table, into a cup.",
+      "begins hitting the ball into the other dealer.",
+      "throws a shot put, then two men play beer pong.",
+      "hits the ball."
+    ],
+    "index": 2185,
+    "item_id": 33260,
+    "label": 0,
+    "selection_index": 2185
+  },
+  {
+    "activity_label": "Pole vault",
+    "ctx_a": "A man is running while holding a pole on a track.",
+    "ctx_b": "he",
+    "endings": [
+      "uses the pole to vault through the air.",
+      "runs down the track, wrapping his legs around the pole.",
+      "runs into a sand pit and starts to jump.",
+      "lands on a pile of sand."
+    ],
+    "index": 2342,
+    "item_id": 36123,
+    "label": 0,
+    "selection_index": 2342
+  },
+  {
+    "activity_label": "Spinning",
+    "ctx_a": "A stationary bike class is being held in a darkened room. The instructor points to the class.",
+    "ctx_b": "she",
+    "endings": [
+      "then explains the mechanics behind using the inet.",
+      "squats on the floor and starts moving her hand around before the class picks her up and places her on the left hip.",
+      "points to several people with their life parts strapped into hines.",
+      "leans back and speaks to the class."
+    ],
+    "index": 2420,
+    "item_id": 37351,
+    "label": 3,
+    "selection_index": 2420
+  },
+  {
+    "activity_label": "Playing badminton",
+    "ctx_a": "The players have a long volley until the play in the foreground misses and the birdie lands at her feet.",
+    "ctx_b": "the",
+    "endings": [
+      "start with a 170 the 2nd time and she almost misses the birdie.",
+      "players raise their arms in victory as the crowd gives a cheer.",
+      "game ensues and the goalie dives into the net and hits the wood to pull the birdie out of the net.",
+      "players volley and the birdie is hit out of view and the player retrieves it then serves."
+    ],
+    "index": 2425,
+    "item_id": 37385,
+    "label": 3,
+    "selection_index": 2425
+  },
+  {
+    "activity_label": "Having an ice cream",
+    "ctx_a": "Ice cream gets on her nose as she's licking the cone. As she continues to eat her ice cream ,she gets some on her arm and licks it off.",
+    "ctx_b": "while",
+    "endings": [
+      "the woman is eating, a group of people are seen going up a snowy hill surrounded by snowslides.",
+      "she stands up trying to see what is going on, someone lays the ice cream on her face.",
+      "she continues to eat, the boy next to her begins to sing while being dragged behind him.",
+      "looking around ice cream drips down her chin."
+    ],
+    "index": 2537,
+    "item_id": 38909,
+    "label": 3,
+    "selection_index": 2537
+  },
+  {
+    "activity_label": "Mooping floor",
+    "ctx_a": "A person cleans the floor garage with a large mop.",
+    "ctx_b": "then",
+    "endings": [
+      ", the person cleans a large black desk with a clean mop.",
+      ", the person cleans a large sink with a dull length in other parts of the garage.",
+      ", the person sweeps by putting water and a cloth.",
+      ", the man drain the mop in a yellow bucket."
+    ],
+    "index": 2589,
+    "item_id": 39593,
+    "label": 3,
+    "selection_index": 2589
+  },
+  {
+    "activity_label": "Playing drums",
+    "ctx_a": "A boy plays a set of drums in a studio.",
+    "ctx_b": "the boy",
+    "endings": [
+      "pitches the drums to the floor, then stands to clap.",
+      "signals to a man behind him.",
+      "is smiling in the mirror.",
+      "uses his foot to play a base drum."
+    ],
+    "index": 2590,
+    "item_id": 39653,
+    "label": 3,
+    "selection_index": 2590
+  },
+  {
+    "activity_label": "Playing badminton",
+    "ctx_a": "A man and woman are shown standing on a tennis court passing a ball back and fourth.",
+    "ctx_b": "behind them",
+    "endings": [
+      "the man sharpens his knees as he takes hold of the ball missing all times and the woman's plays foosball.",
+      "are another group of people playing and the man and woman continuously pass the ball back ad fourth to one another.",
+      "is a woman on a lawn and doing some tricks with the ball as well as a man in a room playing with the ball.",
+      ", the man is blowing the whistle and the woman is talking."
+    ],
+    "index": 2597,
+    "item_id": 39715,
+    "label": 1,
+    "selection_index": 2597
+  },
+  {
+    "activity_label": "Wakeboarding",
+    "ctx_a": "A female stands on waterboard that is on grass. People jump off an inflated boat.",
+    "ctx_b": "the credits of a video",
+    "endings": [
+      "clip hang on the screen.",
+      "show her sailing on a large boat.",
+      "are shown and shows shows people hitting the sand.",
+      "are shown with clips."
+    ],
+    "index": 2741,
+    "item_id": 41887,
+    "label": 3,
+    "selection_index": 2741
+  },
+  {
+    "activity_label": "Calf roping",
+    "ctx_a": "People are in a rodeo arena while a man on a horse prepares a rope with a loop.",
+    "ctx_b": "then",
+    "endings": [
+      ", two men secure the rope by doing pulleys.",
+      ", the man talks hands on race line while people walk in pass next to the horses.",
+      ", the bull get chased by a crowd.",
+      ", the man spins the loop and throw to catch a calf, then run and tie the calf."
+    ],
+    "index": 2756,
+    "item_id": 42094,
+    "label": 3,
+    "selection_index": 2756
+  },
+  {
+    "activity_label": "Discus throw",
+    "ctx_a": "A black screen appears again with red and white words that say \"other similar exercises on the same idea: focus on the low point of the implement trajectory. A boy is now standing on the concrete circle and he's practicing his swings with a shirt.",
+    "ctx_b": "a man",
+    "endings": [
+      "is now indoors and he's practicing his swings with a golf club.",
+      "wearing a neatly pressed blue shirt picks up the pace and continues to swing at the swing.",
+      "is then shown teaching the learned to swing the tried and fail swing and he is shown farther back behind in the weightlifting attempt, swinging the lot of his arms, doing more over and over.",
+      "shows him how to properly demonstrates and how to properly get the swing to move."
+    ],
+    "index": 2826,
+    "item_id": 43256,
+    "label": 0,
+    "selection_index": 2826
+  },
+  {
+    "activity_label": "Blowing leaves",
+    "ctx_a": "This elderly man is blowing the leaves out of the way using a leaf blower. First the camera is giving viewers a close up view only showing the man's face.",
+    "ctx_b": "then the camera",
+    "endings": [
+      "man is showing viewers how the elderly man placed a close up of his face using an 8 inch leaf blower.",
+      "briefly focuses on the person's hands on the rake as he continues raking and leaves fall on the ground.",
+      "returns to the same young man blowing leaves with the blower.",
+      "zooms out and shows the man blowing the leaves using a machine and when he's done half doing his job, he turns the leaf blower off."
+    ],
+    "index": 2839,
+    "item_id": 43613,
+    "label": 3,
+    "selection_index": 2839
+  },
+  {
+    "activity_label": "Hula hoop",
+    "ctx_a": "A small girl is seen hula hooping over and over again with her hands on her hips.",
+    "ctx_b": "the girl",
+    "endings": [
+      "spins around with the hula hoop moving from her feet to her knees as well as the rest of her body.",
+      "moves all over the bar with her hands hanging down her sides and ends by smiling to the camera.",
+      "takes off then back ins the water when she is done.",
+      "continues shaking her hips and ends by jumping up and walking away from the camera."
+    ],
+    "index": 2924,
+    "item_id": 44684,
+    "label": 0,
+    "selection_index": 2924
+  },
+  {
+    "activity_label": "Dodgeball",
+    "ctx_a": "A referee walks on the floor and tells a player something. A referee walks to a person on the right and tells them they are out.",
+    "ctx_b": "a person",
+    "endings": [
+      "on the left decides to play and wins the game.",
+      "missed a shot.",
+      "in white on the right cheers and the blue team huddle up.",
+      "is able to hit a birdie to the right the players hit the birdie with their hands and walk."
+    ],
+    "index": 3140,
+    "item_id": 48275,
+    "label": 2,
+    "selection_index": 3140
+  },
+  {
+    "activity_label": "Playing violin",
+    "ctx_a": "A girl is talking to the camera. She holds up a violin and a stick. A boy does the same after her.",
+    "ctx_b": "they",
+    "endings": [
+      "talk about playing the violin together.",
+      "begin playing that section.",
+      "continue playing the violin.",
+      "begin playing a song for the camera."
+    ],
+    "index": 3233,
+    "item_id": 50048,
+    "label": 3,
+    "selection_index": 3233
+  },
+  {
+    "activity_label": "Computers and Electronics",
+    "ctx_a": "[header] How to list references in a cover letter [title] Select the people you think would make good references. [step] Generally companies will ask for two to three references, if they ask for any references at all. Just in case, make a list of four to five people you think would be good, on the off chance that one of the people you select does not want to be a reference.",
+    "ctx_b": "",
+    "endings": [
+      "[substeps] People could include former employers, supervisors, and people who worked closely with your company. Most employers and supervisors do not want references that are beginning to devalue the company, so think about who your potential references are.",
+      "The more references you provide, the longer your cover letter will stay. [title] Dress professionally, don't wear shorts.",
+      "[substeps] You should still include the references in your cover letter. For example, if you need references from two previous people that worked in the same company, pick three people over three, and work backwards on the list.",
+      "You should pick people who have worked closely with you in a school or work setting. Choose former supervisors, employers, coordinators, or teachers or faculty members who can share information about the positive abilities, skills and qualifications you have to offer."
+    ],
+    "index": 3309,
+    "item_id": 507,
+    "label": 3,
+    "selection_index": 3309
+  },
+  {
+    "activity_label": "Health",
+    "ctx_a": "[header] How to relax before an exciting event [title] Avoid caffeine. [step] Do not ingest any caffeine after 12:00 pm the day before your event. Caffeine increases your stress response and your perception of stress.",
+    "ctx_b": "",
+    "endings": [
+      "Even on stressful days you can still experience certain feelings, including anxiety and depression, about 1:30 pm, but be wary of taking along any caffeine. [title] Avoid smaller noisy and boisterous events.",
+      "This disruption could possibly prevent you from relaxing and feeling relaxed. [substeps] If you're very active, then trying to avoid caffeine might be easier, but do not do this unless you are fully engaged with your activity.",
+      "If you are already feeling stressed about your event, drinking caffeine will make your body have a stronger response to stress. You may feel more relaxed if you do not drink or eat any caffeine (e.g.",
+      "Indulging in a non-caffeinated beverage can be particularly unpleasant and it's better to stop drinking than to develop negative reactions such as afternoon headaches. [substeps] Caffeine alone should not be a major cause of stress."
+    ],
+    "index": 3570,
+    "item_id": 2568,
+    "label": 2,
+    "selection_index": 3570
+  },
+  {
+    "activity_label": "Holidays and Traditions",
+    "ctx_a": "[header] How to give roses to a valentine [title] Buy five to ten real roses and one fake rose. [step] Get the roses from a quality flower shop and on the day that you will present your valentine with them. This adds to the freshness and scent of your roses.",
+    "ctx_b": "",
+    "endings": [
+      "[title] Write the following words on a piece of paper : [step] \" i will love you until the last rose wilts...\" experiment with different fonts and colours for the best effect. Make sure that the piece of paper is the same size as a post-it note.",
+      "For the fake roses, you need two premixed roses. [title] Trace the color of the \" real \" roses onto the tissue in half inch squares of paper.",
+      "[title] Dress the roses up the night before they are going to be presented. [step] Get the fake blooms out in the moonlight.",
+      "Look for a garden design kit at a local gardening store. [title] Cut the fake rose flowers into small pieces and paint them or use a black eye makeup application."
+    ],
+    "index": 3621,
+    "item_id": 2925,
+    "label": 0,
+    "selection_index": 3621
+  },
+  {
+    "activity_label": "Pets and Animals",
+    "ctx_a": "[header] How to take care of a lost pigeon [title] Seek urgent care. [step] If the pigeon is shaking, bleeding, or vomiting, immediately take him to an avian veterinarian. If you are not sure where to take the pigeon, call the wildcare hotline at (415) 456-7283.",
+    "ctx_b": "",
+    "endings": [
+      "[title] Walk over a fallen pigeon, watch for signs of death, and call emergency services. [step] Any bleeding streaks are signs of blood loss to be sustained, or of loss to the back leg.",
+      "If you are alarmed that there is blood in the pigeon's stool, notify your veterinarian. He or she may run blood tests to confirm that the pigeon needs emergency care.",
+      "In the u.s., call [substeps] Emergency services: this is a serious emergency. If the pigeon is lying motionless on the floor or has blood running down his body (the pigeon is losing complete blood), you should seek medical attention immediately.",
+      "They can also tell you how to care for the pigeon. [substeps] Always seek urgent care if you have a baby pigeon."
+    ],
+    "index": 3625,
+    "item_id": 2944,
+    "label": 3,
+    "selection_index": 3625
+  },
+  {
+    "activity_label": "Travel",
+    "ctx_a": "[header] How to use a luggage strap [title] Wrap the strap around a hard-sided piece of luggage. [step] One use for luggage straps is to keep luggage from accidentally popping open at some point during transit. Hard-sided luggage usually has locks or clasps that can occasionally be damaged if they are thrown around.",
+    "ctx_b": "",
+    "endings": [
+      "These small pieces can be easily removed without problem, much like bags like timex or air bags, but they are stuck onto vertical objects, which could rip and break. Keep the strap loose and firmly secure as you're working on the bag.",
+      "Make sure you're using case handles that can slide, which helps to prevent them from touching any luggage, and which locks on securely. [substeps] Some common cases include check-in bags and elastic or spandex bags.",
+      "[substeps] For hard sided luggage that has some sort of clasp on the top, wrap the strap around the luggage so that it keeps the luggage closed. Place the buckle in the middle of the front or back side.",
+      "[substeps] The lock must be at least 0.5 inches (1.4 cm) thick. Cover any hard-sided luggage with paper towels or a piece of cardboard to help ensure it doesn't rattle."
+    ],
+    "index": 3677,
+    "item_id": 3302,
+    "label": 2,
+    "selection_index": 3677
+  },
+  {
+    "activity_label": "Education and Communications",
+    "ctx_a": "[header] How to write a personal statement for law school [title] Give yourself enough time. [step] One of the biggest mistakes that you can make with regards to your personal statement is not allowing yourself enough time to brainstorm, write, rewrite and edit. It is recommended that you allow yourself at least four to eight weeks to complete your personal statement.",
+    "ctx_b": "",
+    "endings": [
+      "You should ask yourself how often you plan on writing in the future. Under any circumstances, the best time to start is right after graduating from law school.",
+      "To ensure that you get enough time to write an effective statement and to reflect on what you were thinking and feeling the whole time, you should be considering a full-length essay. [title] Break your personal statement into several pages.",
+      "Therefore, as soon as you notice that your schedule has become limited, set aside the time to brainstorm and revise your personal statement. [substeps] Think back over your personal statement and consider the ways it could be improved.",
+      "[substeps] If you know that writing is particularly difficult for you, consider giving yourself 10 to 12 weeks to work on your statement. Start the process as soon as possible so as to give yourself enough time to take a break from writing and editing."
+    ],
+    "index": 3712,
+    "item_id": 3609,
+    "label": 3,
+    "selection_index": 3712
+  },
+  {
+    "activity_label": "Home and Garden",
+    "ctx_a": "[header] How to force forsythia blossoms [title] Check for new buds on the branches in early to late winter. [step] Depending on your climate, you should begin checking forsythia branches every few days for new flower buds in december, january or february. In usda hardiness zones 8 and 9, begin checking in december as these shrubs can begin to bloom by the end of january.",
+    "ctx_b": "",
+    "endings": [
+      "These buds are most likely to start blooming between early october to mid july. Use annual zaletti plant mullein mixed with the tips of and in a biological lab to help fertilize any new, healthy buds.",
+      "In zones 5 through 7, begin checking in january or february. [substeps] These buds will appear small, elongated, and pointed and green or yellowish in color, encircling the branch all along its length.",
+      "[substeps] If you live in an area that gets heavy snowfall regularly, wait until winter is over and try to prune in late november. You can also prune in the early spring, if you live near a highway or in the forest.",
+      "[substeps] Start by inspecting any branches growing outwards from the canopy of the tree, such as the branches above. If you spot any growth coming inwards from the branches, they can likely be forsythia buds."
+    ],
+    "index": 3771,
+    "item_id": 4014,
+    "label": 1,
+    "selection_index": 3771
+  },
+  {
+    "activity_label": "Food and Entertaining",
+    "ctx_a": "[header] How to cook a whole pig [title] Make a bed for the coals. [step] Find an out of the way place where you can fashion a bed of coals that will serve as the roasting pit. A flat, open space will work best.",
+    "ctx_b": "",
+    "endings": [
+      "For best results, dig a shallow ditch and fill or ring it with gravel or flat stones of a uniform size, allowing space in the center for the wood you'll be burning to produce the coals. You also have the option of simply lining a flat patch of ground with stones and then burning off the wood.",
+      "One designed for grilling should also have two or three holes at either end. A large roasting pan will also work well, if it's large enough.",
+      "[substeps] Don't use a kitchen stove fire to create the bed. You will wind up needing a more oven-proof base, making sure that the coals are thoroughly roasted.",
+      "You could lay a thicker material like hay or cardboard across it, or layer with newspaper or a piece of straw. If you're planning on roasting your pig, your friends would appreciate it."
+    ],
+    "index": 3827,
+    "item_id": 4524,
+    "label": 0,
+    "selection_index": 3827
+  },
+  {
+    "activity_label": "Family Life",
+    "ctx_a": "[header] How to care for a premature baby [title] Speak to the professionals about the problems that your baby is facing. [step] It can be very overwhelming and difficult for parents to understand exactly what their baby is at risk of. The staff is aware of this and generally will explain things to you in a way that you will understand if you continue to have questions and concerns.",
+    "ctx_b": "",
+    "endings": [
+      "[substeps] If you do not have professional advice, then educate your parents and work with an pediatrician to get your baby diagnosed. They should be able to provide you with some solid advice.",
+      "[substeps] Fill out all of the paperwork prior to or after your appointment. Request copies of the drug and alcohol tests or any other testing the office has before and after your appointment.",
+      "[substeps] Call the health and emergency services, drug and alcohol abuse hotline. If you feel wary about giving your baby anything, you can go a notch deeper and ask during a meeting for more information.",
+      "[title] Ask as many questions as you need to in order to completely understand the care that is being provided to your baby. [step] Strange machines, special lighting, monitors and tubes attached to your baby can be frightening."
+    ],
+    "index": 3840,
+    "item_id": 4608,
+    "label": 3,
+    "selection_index": 3840
+  },
+  {
+    "activity_label": "Home and Garden",
+    "ctx_a": "[header] How to prune lilacs [title] Cut fresh flowers in the spring. [step] When lilac flowers reach their peak and are just this side of fading out, cutting them to create indoor bouquets actually helps the plant. Left on their stems, the flowers will die but continue sapping energy that could be spent on new growth.",
+    "ctx_b": "",
+    "endings": [
+      "Pruning is also a good way to improve the quality of the new growth. [substeps] To trim daisies from their dormant season, you will need at least 1 to 2 flocking cultivars-the strawberries and cherry-as well as lots of mulch.",
+      "Cut back the flowers you plant with your scissors when cutting away branches and roots. [title] Prune deadwood breakcuts.",
+      "[substeps] Go for blooms that peak midway up the stem, while above the rough boil. If you have the right palette, you can still produce blooms inexpensively.",
+      "So don't feel guilty or wasteful when you go outside with your hand trimmers to take off the prettiest flowers-you're doing just the right thing for your lilac bush or tree. [substeps] Another term for this type of pruning is deadheading."
+    ],
+    "index": 3910,
+    "item_id": 5157,
+    "label": 3,
+    "selection_index": 3910
+  },
+  {
+    "activity_label": "Personal Care and Style",
+    "ctx_a": "[header] How to make hair treatments [title] Raw egg yolks nourish and moisturize dry hair. [title] Coat damp hair (before shampooing) with 125 ml (or 1/2 cup) of egg yolk, and leave it on for 20 minutes. [title] Rinse off with cool water and shampoo as usual.",
+    "ctx_b": "",
+    "endings": [
+      "[step] This can be used once a month. [title] Massage 250 ml (1 cup) of natural yoghurt or sour cream into your scalp, the lengths and ends of your hair (after rinsing, before shampooing) and leave for 20-30 minutes.",
+      "[title] Underwash hair with bentonite (thinned hair) shampoo. [title] Using a mild product, massage the juice of 1 egg yolk into hair, and leave the mixture on your hair for 1 to 2 minutes.",
+      "[title] Once you have the egg yolk, slather a dime-sized amount of mousse into your hair. [title] Gently move the bowl of egg yolk into your hair while gently brushing against the side of the bowl.",
+      "[title] Wash hair with a pre-wash shower. [step] Your hair needs some time to absorb the egg yolk, so always rinse with cool water when your hair is wet."
+    ],
+    "index": 3918,
+    "item_id": 5282,
+    "label": 0,
+    "selection_index": 3918
+  },
+  {
+    "activity_label": "Health",
+    "ctx_a": "[header] How to take cla supplements [title] Think about why you want to take cla. [step] There are number of claims made by people who manufacture and distribute cla supplements. The primary reason people buy cla is to lose weight.",
+    "ctx_b": "",
+    "endings": [
+      "But cla has also, in some studies, been linked to the prevention of heart disease, reduced likelihood for diabetes and various cancers, and stronger bones. [title] Get the right variety of cla.",
+      "Because of this, the person may be taking cla for a reason. Maybe the person seems to be taking it for personal gain.",
+      "These types of supplements are linked to specific health conditions, such as diabetes and heart disease. While many studies suggest eating cla may prevent irregular birth cycles and it can also prevent things like kidney issues, mood disorders and peptides.",
+      "Patients typically buy cla even if they need to eat the supplement-especially pregnant women. If you are supposed to lose weight, look into that issue."
+    ],
+    "index": 3925,
+    "item_id": 5304,
+    "label": 0,
+    "selection_index": 3925
+  },
+  {
+    "activity_label": "Personal Care and Style",
+    "ctx_a": "[header] How to wrap african head wraps [title] Open wide the head wrap or headgear from length to length. [substeps] If it is too wide, fold it into another triangle. This size will be okay to fit to your head.",
+    "ctx_b": "",
+    "endings": [
+      "Now you will have the longer side and the tailed and pointed side. [title] Hold the longer side from one palm to the other.",
+      "[title] Press down with your thumb on the side that faces you. [step] This creates a long necklace and wrapping times will generally be 2 to 3 full minutes.",
+      "Alternatively, get a heavy staple gun and staple to the bottom of the head wrap first for extra security. [title] Cut holes for the ear pieces and the eyes.",
+      "Ensure that the eye hole is just through the opening of the body wrap. If it is not very wide, gently pinch the ends from one end and pull them through each from the other end to form an open triangle."
+    ],
+    "index": 3995,
+    "item_id": 5769,
+    "label": 0,
+    "selection_index": 3995
+  },
+  {
+    "activity_label": "Personal Care and Style",
+    "ctx_a": "[header] How to make natural hairspray [title] Fill a pot with 2 cups of water and bring it to a boil. [step] This will take 6-8 minutes depending on your stovetop. Covering the pot while it heats up can make it boil a bit faster.",
+    "ctx_b": "",
+    "endings": [
+      "[title] Wait ten minutes and pour the water in. [step] Start by setting the timer for ten minutes.",
+      "[substeps] Make sure that you have enough water to cover the pot so that the water doesn't bubble. [title] Beat the eggs in a small bowl until soft peaks begin to form.",
+      "[title] Add the extra flour to the boiling water and stir it to mix. [step] Be sure to stir the mix every time the water boils up because it releases steam more and will agitate the flour in the air.",
+      "[title] Stir in 2 tablespoons of sugar until sugar is dissolved. [step] While the water is at a boil, add the sugar."
+    ],
+    "index": 4142,
+    "item_id": 6765,
+    "label": 3,
+    "selection_index": 4142
+  },
+  {
+    "activity_label": "Family Life",
+    "ctx_a": "[header] How to police your kids on the internet [title] Set rules. [step] Ensure that your children can't install anything on your home computer without parental permission; children may download harmful programs onto your computer because cybercriminals have disguised them as \" games \" or fun \" software \". Remind your children to never send personal information, such as phone numbers or addresses, to strangers.",
+    "ctx_b": "",
+    "endings": [
+      "As a general rule of thumb, when you give out personal information to strangers or users, only others who know you will know the information about the identity of the stranger or user. [title] Write down a list of questions for your kids.",
+      "[title] Use an \" open content \" setting on your website. [step] This will let your kids know that you are not going to let them use internet blockers.",
+      "[substeps] Clearly warn children to not share the information online to remain anonymous. Tell your kids that reporting a suspected source not only damages your privacy but also produces hefty taxes.",
+      "Make sure that your children are aware of which sites they are and aren't allowed to visit. Set a time limit for certain sites, and make sure that your children stick to that time limit."
+    ],
+    "index": 4203,
+    "item_id": 7252,
+    "label": 3,
+    "selection_index": 4203
+  },
+  {
+    "activity_label": "Pets and Animals",
+    "ctx_a": "[header] How to start a saltwater reef tank [title] Pick the correct tank size for your fish and background. [step] You should determine the correct size tank by considering your level of experience, as well as the fish you want to keep. Research the tank size requirements for the specific fish and corals you want to keep.",
+    "ctx_b": "",
+    "endings": [
+      "Consider your level of experience with the hobby. Pick a tank size that you are comfortable maintaining and that is large enough for the organisms you want to keep.",
+      "These changes will be important when building a saltwater reef tank. [substeps] Saltwater plants should come up with their own space as you build them and live in it.",
+      "[substeps] Fish like salmon, zebra, swordfish, or lake bass tend to need more depth to keep their populations up. Coral reef water seals well at around 1 , 500 lbs.",
+      "Do your research and purchase a tank you are reasonably sure is clean and sturdy. [substeps] If your tank is not sedimentary, and you are in a flood prone area, you need to take precautions."
+    ],
+    "index": 4217,
+    "item_id": 7360,
+    "label": 0,
+    "selection_index": 4217
+  },
+  {
+    "activity_label": "Personal Care and Style",
+    "ctx_a": "[header] How to size an overcoat [title] Use your basic suit size for reference. [step] If you tend to wear a particular size in business attire, keep these dimensions in mind when shopping for an overcoat. If you're unsure, visit a professional tailor or buy a fabric measuring tape and find out for yourself.",
+    "ctx_b": "",
+    "endings": [
+      "[substeps] Any size will work for a large overcoat, but larger overcoat sizes may need additional measurements of additional size. A large overcoat tends to look stylish and professional, and a smaller overcoat may look better than a smaller overcoat.",
+      "[substeps] If you only live in certain urban areas or work in cold climates, use these dimensions for reference. If you're a little adventurous, invest in some sizing equipment specifically to measure the material you bought.",
+      "[substeps] While 1800-size may seem too large for the budget in this particular industry, it's a good idea. Overcoat sizes have always been about 18 inches (45.7 cm) long, with rooks costing around $70-990.",
+      "In most cases, your optimal overcoat size will correspond exactly with your suit size, as modern overcoats are sized to fit over a suit jacket or sport coat. [substeps] A size 42 overcoat will not be exactly 42 inches (106.7 cm) around the chest."
+    ],
+    "index": 4232,
+    "item_id": 7477,
+    "label": 3,
+    "selection_index": 4232
+  },
+  {
+    "activity_label": "Family Life",
+    "ctx_a": "[header] How to maximize your baby's alert time [title] Wait for a quiet alert time. [step] Quiet alert time usually comes right after your baby has just woken up. While the baby may move their arms or legs, they are mostly quiet.",
+    "ctx_b": "",
+    "endings": [
+      "They do not display any signs of alertness until they've opened their eyes. [substeps] Mild to moderate alert time may be indicated by just your baby's head facing the ceiling.",
+      "Seek out their body language and especially monitor their mouth. This can help guide your decisions regarding when it's appropriate to alert your baby and what to do at a moment's notice.",
+      "You don't need to wait for a loud alert time. [substeps] You can download an alert time app on a smartphone or tablet and use it in order to get alerts as soon as your baby comes out of the womb.",
+      "They may be looking at your face or responding to sounds. This state usually lasts for about an hour at a time, but you may be able to extend it through contact with your baby."
+    ],
+    "index": 4581,
+    "item_id": 10252,
+    "label": 3,
+    "selection_index": 4581
+  },
+  {
+    "activity_label": "Family Life",
+    "ctx_a": "[header] How to prepare for a wedding [title] Consider hiring a wedding planner. [step] If you're expecting to have a large budget for your wedding, consider hiring a full-time wedding planner. Your wedding planner will help you make a budget, book vendors, and keep you on schedule.",
+    "ctx_b": "",
+    "endings": [
+      "They can also help you know when to take on new tasks. [substeps] If the exact budget for your wedding is too much, you may want to hire a wedding planner who is a bit more involved in bookkeeping.",
+      "[substeps] If you're worried about budget concerns, consider hiring a part-time coordinator to help with wedding details or a day-of coordinator to help at the wedding. If you don't want to hire a planner, find a comprehensive wedding checklist online to help you stay organized.",
+      "[substeps] If you're in college, you may qualify for a full-time wedding planner. However, you'll likely need someone more experienced in weddings to easily handle your finances.",
+      "[title] Assess your wedding day to see how things can be arranged and how they go. [step] Is there a venue that will suit your budget? Will you be renting small spaces or inviting people over? [title] Get a wedding planner to help you plan."
+    ],
+    "index": 4596,
+    "item_id": 10318,
+    "label": 1,
+    "selection_index": 4596
+  },
+  {
+    "activity_label": "Health",
+    "ctx_a": "[header] How to treat malaria [title] Determine if you're at risk of malaria. [step] Though certain populations are at higher risk, anyone can get malaria. You should be aware of the risk factors to know if there's a possibility you've contracted the disease.",
+    "ctx_b": "",
+    "endings": [
+      "Some organs, such as the liver, kidneys, and intestines. [substeps] Bladder infections, for example, are seen by doctors as the risk factors for malaria.",
+      "Contact your local health agency and educate them about any other risks you might be experiencing. [substeps] A lot of people, as humans, who have had malaria in their lives have been directly affected by its effects on their bodies.",
+      "In very rare cases, it can be spread through blood transfusions or organ transplants if the medical staff has made a mistake in screening the donor. Sharing needles for injection can also spread the disease.",
+      "The more you know about the symptoms, the better equipped you are to prepare for the diagnosis, if necessary. [substeps] If you have to know the specific conditions in your area, such as high blood sugar, you may be at high risk of getting malaria."
+    ],
+    "index": 4632,
+    "item_id": 10553,
+    "label": 2,
+    "selection_index": 4632
+  },
+  {
+    "activity_label": "Food and Entertaining",
+    "ctx_a": "[header] How to make gelato [title] Fill a shallow pan with water and bring it to a simmer. [step] The pan should be large enough to hold a smaller heatproof bowl. [title] Separate the yolks from the whites.",
+    "ctx_b": "",
+    "endings": [
+      "[step] This will divide the yolks in half. [title] Add the flour , 1 tablespoon (15 ml) at a time; these should be separated from one another.",
+      "[step] Sift them into a small container. [title] Add the other ingredients (optional).",
+      "[step] Place 2 bowls or other containers on a flat, clean surface. One container is for the egg whites and the other is for the yolks.",
+      "[step] While each piece of yolk can go in small batches, there are two basic ways to separate them. [substeps] For instance, you could break each yolk into two separate bowls, so you can place the yolks into one large bowl and the whites into another."
+    ],
+    "index": 4689,
+    "item_id": 11125,
+    "label": 2,
+    "selection_index": 4689
+  },
+  {
+    "activity_label": "Personal Care and Style",
+    "ctx_a": "[header] How to find big and tall men's clothes [title] Do a search of google or similar search engine. [step] This can yield mail order shops and places that are local to you for the clothing you need. Don't be afraid of mail order, a s things can be returned.",
+    "ctx_b": "",
+    "endings": [
+      "[title] Keep a cell phone in your pocket. [step] Send an email or voicemail telling the people running your store from where you are at all times.",
+      "[title] Visit newsstands, local coffee shops, the mall, or other places that are available in your area. [step] Display a universal order mark then select one to retain for reference in the future.",
+      "[title] If money is not an issue, get lots of merchandise from other stores in the vicinity. [step] Add some pictures, videos, whatever.",
+      "But remember, mail order is just like a store. Things that may fit from one manufacturer may not fit from another, and even things from the same manufacturer may fit differently."
+    ],
+    "index": 4794,
+    "item_id": 11866,
+    "label": 3,
+    "selection_index": 4794
+  },
+  {
+    "activity_label": "Home and Garden",
+    "ctx_a": "[header] How to paint french doors [title] Lay a tarp under the doors. [step] While you can remove the doors to paint them, leaving them in the door frame makes the job easier. Protect your floors by spreading a plastic tarp out under the doors.",
+    "ctx_b": "",
+    "endings": [
+      "You can purchase a tarp at a home improvement store or wherever else paint supplies are sold. [substeps] Cardboard and other absorbent scrap material can be used as a makeshift tarp.",
+      "[title] Mix up a generous amount of acrylic paint with a lot of green. [step] Mix together 11 squirts of warm acrylic paint with 10 drops of green food coloring.",
+      "This will help keep rain and wind out. [title] Pound your nails with hammer for a more precise finish.",
+      "[title] Extend a pipe through the door frame. [step] If you're painting the doors with metal screws or other tools, you'll need to stretch out a pipe carefully."
+    ],
+    "index": 4860,
+    "item_id": 12335,
+    "label": 0,
+    "selection_index": 4860
+  },
+  {
+    "activity_label": "Personal Care and Style",
+    "ctx_a": "[header] How to choose workout leggings [title] Look for compression styles for intense activities. [step] Compression fabrics are tightly woven to help increase the circulation in your legs. If you're engaging in an intense workout such as running or kickboxing, they can help reduce your soreness following your workout.",
+    "ctx_b": "",
+    "endings": [
+      "[substeps] Compression materials let you stretch more quickly than materials like exercise pants. Compression fabrics also give your legs an outlet that can keep you from putting on extra weight.",
+      "[substeps] Compression leggings tend to be more expensive, so unless you're engaging in high-intensity activities they may not be necessary. However, they have an added benefit of making your legs look taut, your muscles more defined.",
+      "Loose, flowing styles can also help strengthen your muscles. The easiest way to select the right compression leggings is to look for one that will allow you to enjoy your workout without feeling the need to lengthen the gaps in your muscles.",
+      "Wear compression leggings if you're running most days or cycling. Generally, compression styles are loose jogging leggings that hug your legs at lower hips and let you kick more comfortably and run more comfortably."
+    ],
+    "index": 5083,
+    "item_id": 13724,
+    "label": 1,
+    "selection_index": 5083
+  },
+  {
+    "activity_label": "Family Life",
+    "ctx_a": "[header] How to use cognitive behavioral therapy [title] Practice mindfulness to observe your thoughts and feelings. [step] You may believe that a bad situation leads to negative feelings. The cbt approach challenges this by stating that it is the thoughts we have that lead us to have those emotions.",
+    "ctx_b": "",
+    "endings": [
+      "You get a rewarding response from a therapist if you observe calm within yourself and then ask questions. Focus on your thought when you start feeling angry, frustrated, embarrassed, or uncomfortable.",
+      "A situation gives rise to a thought which in turn leads to a feeling or action. [substeps] Here is an example of how a positive outcome is linked to thought: you went to the gym and exercised.",
+      "The focus is on recognizing the negative thoughts, which are the thoughts we choose to walk into situations to cope and not let them interfere with our life. [substeps] As a basic process develops over the course of becoming successful, practice mindfulness more frequently.",
+      "Example: you believe you have been rude to a friend because you upset him. Instead of criticizing him, say to yourself, \" thank you for the explanation and for the apology."
+    ],
+    "index": 5202,
+    "item_id": 14579,
+    "label": 1,
+    "selection_index": 5202
+  },
+  {
+    "activity_label": "Personal Care and Style",
+    "ctx_a": "[header] How to deal with \" type a \" personalities [title] Don't compete. [step] Type a personalities can be very competitive, even with spouses and partners. They often lack self-esteem and carry a sense of dread, seeing any failure as a personal fault.",
+    "ctx_b": "",
+    "endings": [
+      "Failure can therefore hit them hard and lead in some to depression or withdrawal. For the sake of your relationship, avoid competing with your type a partner if at all possible-competition can lead to a toxic mix of inadequacy, jealousy, and resentment.",
+      "[substeps] Being critical of some or all of the single-player personalities can cause conflict in relationships. Unfortunately, it's hard to bring someone together and put some effort into a single relationship, making it difficult for anyone to have a healthy conversation.",
+      "Plus, choosing a personality in a marriage can be challenging, and the marriage could go to ruins if your disagreements don't improve. Consider whether you may want to meet a partner that is emotionally stable but also is naturally bossy.",
+      "They might idealize themselves, think you're not the \" ideal \" partner, or speak of your partner as a weakness. [substeps] The opinion of even the most polite, tolerant, and kind-hearted husband of yours holds a lot of truth in his convictions."
+    ],
+    "index": 5483,
+    "item_id": 16820,
+    "label": 0,
+    "selection_index": 5483
+  },
+  {
+    "activity_label": "Holidays and Traditions",
+    "ctx_a": "[header] How to decorate your yard for halloween with or without money [title] Clean up your yard. [step] Rake leaves, pick up trash, animal litter, and mow the lawn. [title] Now, gather your supplies.",
+    "ctx_b": "",
+    "endings": [
+      "[step] The following items will make it easier to treat your yard like a haunted house for halloween : [substeps] Plus you will have treats and snacks. Leftover trash bags and diy costumes.",
+      "[step] Stock up on newspaper that's cool to dry. Spray paint if needed to cover the area of your yard you wish to decorate.",
+      "[step] You'll need the following items : [substeps] Masking tape. Masking tape is a can that is hung over your mailbox and helps remove odors from the surrounding environment.",
+      "[step] You may want to take a trip to the dollar store, walmart or any other store. Have, pumpkins, skeletons, signs, tombstones, coffins."
+    ],
+    "index": 5587,
+    "item_id": 17464,
+    "label": 3,
+    "selection_index": 5587
+  },
+  {
+    "activity_label": "Family Life",
+    "ctx_a": "[header] How to adopt a japanese baby [title] Ensure that you qualify. [step] Before you can actually begin the adoption process, you should take steps to ensure that you qualify for an international adoption. Because the adoption is an international coordination, there are certain conditions that must be met in order for the process to be approved.",
+    "ctx_b": "",
+    "endings": [
+      "[substeps] The adopting parents must typically live in japan throughout the entire court process. This requires a minimum stay of six months, but the court process may take up to 18 months.",
+      "You need to ensure that you meet all of the following requirements for the custody and child support process : [substeps] You are approved for an international adoption if you are able to provide adequate financial support for your travel expenses and pay out of pocket all expenses. Your income will be that of your adopted baby.",
+      "You should review your passport closely to determine if you are eligible to adopt a japanese baby. [substeps] You should also consider your weight and age.",
+      "These include : [substeps] You will be traveling with your child. It might be necessary to hire an organization to conduct the adoption."
+    ],
+    "index": 5742,
+    "item_id": 18629,
+    "label": 0,
+    "selection_index": 5742
+  },
+  {
+    "activity_label": "Family Life",
+    "ctx_a": "[header] How to be a stepmother [title] Accept your spouse and children the way they are. [step] Decide to be okay with your stepdaughter listening to strange music or your stepson earning below-average grades at school. You cannot transform the people you live with, and in order to build a solid relationship, you must be okay with the core parts of their identity.",
+    "ctx_b": "",
+    "endings": [
+      "[substeps] There is nothing wrong with helping your children (e.g. helping your son study for his quiz), but there is something wrong with trying to change who they are (e.g.",
+      "[substeps] Some aspects your stepchildren are unconditionally disrespectful of can prove detrimental to you and your own values. Turn them into your children even if your partner forbid it.",
+      "[substeps] Recognize your role in how the family changes, and figure out if mom or dad sees you as important. They may try to convince you that you are the archetype, or their own unique personality.",
+      "[substeps] When talking to your spouse, be willing to identify what they may need. Depending on who the children are and their age, are there other things to talk about besides their dysfunctional lifestyle? [title] Encourage your spouse's emotions."
+    ],
+    "index": 5962,
+    "item_id": 20186,
+    "label": 0,
+    "selection_index": 5962
+  },
+  {
+    "activity_label": "Computers and Electronics",
+    "ctx_a": "[header] How to get japanese characters (kanji, hiragana, katakana) on firefox [title] In the firefox toolbar, go to view] character encoding] auto-detect. [step] While most browsers are already capable of reading international characters, you may simply need to help firefox detect them. [title] Select japanese.",
+    "ctx_b": "",
+    "endings": [
+      "[step] By default, most of the newer characters on a firefox list are japanese (or katakana). However, you may have to reach up and back to find ones you'd like to include or that make similarities between each other.",
+      "[title] Focus your attention on chikatakana. [title] Choose the gender and intent of the character, ren.",
+      "[step] Some of the same characters can be found on the scroll bar. Selected japanese is the most commonly used japanese toolbar.",
+      "[step] Your firefox should now be able to detect japanese characters. If not, you may need to install a language pack using one of the methods below."
+    ],
+    "index": 5973,
+    "item_id": 20249,
+    "label": 3,
+    "selection_index": 5973
+  },
+  {
+    "activity_label": "Finance and Business",
+    "ctx_a": "[header] How to terminate parental rights [title] Learn the consequences of terminating your rights. [step] Before you decide to voluntarily give up parental rights, understand the consequences of this decision. Terminating parental rights has fairly serious legal repercussions and it's not a decision that should be made lightly.",
+    "ctx_b": "",
+    "endings": [
+      "[substeps] All rights and responsibilities regarding your parenthood will be terminated once parental rights are terminated. If you volunteer your rights, you'll have no input regarding the child's education, religion, upbringing, location, and any other factors regarding the child.",
+      "You should be aware, however, that to lose parental rights: you will be taken into custody and possibly executed, even if you were not the cause of the violation. These are the consequences that you'll reap from terminating all parental rights.",
+      "Unless you decide on permanent termination, you won't be able to terminate the rights. The following events can affect you : [substeps] Termination of parental rights.",
+      "[substeps] The consequence of terminating the primary parent is that the longer your parental rights last, the less protection you'll be protected from legal liability and deadly criminal charges. Keep in mind that after terminating, you either and your child are eligible for parental rights."
+    ],
+    "index": 6012,
+    "item_id": 20487,
+    "label": 0,
+    "selection_index": 6012
+  },
+  {
+    "activity_label": "Personal Care and Style",
+    "ctx_a": "[header] How to dress in simple alternative fashion [title] Decide on a style. [step] You don't need to decide on a label; go with what catches your eye. However, just make sure you have a pretty good idea of what you want.",
+    "ctx_b": "",
+    "endings": [
+      "[title] Consider what \" texas style \" means to you. [step] Texas style is a standard style, but you should go with something more...straight-forward, elegant, fun, and versatile.",
+      "As always, try looking back in the mirror and removing any items that clash with your utilitarian look. You can refine your choices by researching online and by word-of-mouth.",
+      "It might help to take some extra time to think, and you might benefit from doing a shoe-browsing tutorial too. If your budget is high, a friend might be able to design.",
+      "Print or cut our pictures from the internet and magazines of styles you like to keep you inspired. Paste them to your wall, or create a little fashion notebook and put them in there, if you think it would look awesome with your d\u00e9cor."
+    ],
+    "index": 6564,
+    "item_id": 24520,
+    "label": 3,
+    "selection_index": 6564
+  },
+  {
+    "activity_label": "Family Life",
+    "ctx_a": "[header] How to stop your child from being aggressive [title] Discuss feelings with your child. [step] As your child grows, they will experience a range of changing feelings. Some stages, like being a toddler or teenager, will bring extreme changes to your child's emotions.",
+    "ctx_b": "",
+    "endings": [
+      "Discuss any feelings you are experiencing with your child so that they can process what has happened. [substeps] Sometimes young children do not know how to express their feelings.",
+      "They may decide to be aggressive once they know that the other children in their care treat them as children. By educating your child on these changes, you will gradually make adjustments.",
+      "If your child is young, talk to them about the different feelings that they may experience. As your child becomes familiar with their emotions, ask them to identify how they are feeling to help them practice processing their emotions.",
+      "Talk with your child's pediatrician to make sure this is the case for your child and to figure out if you can : [substeps] Ask them how they feel. Start by asking about their response to verbal praise."
+    ],
+    "index": 6913,
+    "item_id": 27211,
+    "label": 2,
+    "selection_index": 6913
+  },
+  {
+    "activity_label": "Family Life",
+    "ctx_a": "[header] How to announce the bridal party at a reception [title] Give the mc a written list of names. [step] Your wedding party is a big part of your special day. When you introduce them, you want to make sure that they get the recognition that they deserve.",
+    "ctx_b": "",
+    "endings": [
+      "Count up to fifty names at the reception and give each one two days' notice. [substeps] Making a list of names is a great way to tell if your reception is going well.",
+      "Make sure the dj or mc has a written list of the names of the entire bridal party. [substeps] If necessary, include a pronunciation guide for the announcer.",
+      "List their contact information as soon as possible, because this gives the mc time to do the actual announcement, or else you could miss out. [title] Note the formality of the wedding.",
+      "Write down the names of everyone involved, the names of the bride, and the groom. Have them read it to the camera for the party and make sure all the names are correct."
+    ],
+    "index": 6988,
+    "item_id": 27778,
+    "label": 1,
+    "selection_index": 6988
+  },
+  {
+    "activity_label": "Family Life",
+    "ctx_a": "[header] How to be loved by your family [title] Talk to family members with whom you're experiencing problems. [step] Talking about the problems in an attempt to clear things out will help you to better identify the actual problem as perceived by the family members in question and can get all of you started on making amends. [title] Ask someone who is neutral in any dispute to arbitrate.",
+    "ctx_b": "",
+    "endings": [
+      "[step] A neutral person has an opportunity to assess each family member's side of the argument and decides who can resolve the situation. [substeps] Send your family members to a mediator to discuss a possible solution.",
+      "[step] If you don't know anyone in the family and have at least a friend or acquaintance with you, your people should remain neutral in any dispute or disagreement. [title] Let your spouse/partner know exactly how you want to be loved.",
+      "[step] If they are very neutral in your family, this may help diffuse the situation and minimize a potentially confrontational discussion. [title] Offer to set up a meeting with an impartial neutral friend and probably the mediator.",
+      "[step] They can act as the go-between and come up with suggestions for moving ahead on impasses. [title] Realize that in some cases, people are wedded to their hardship or self-piteous story of things."
+    ],
+    "index": 7130,
+    "item_id": 28862,
+    "label": 3,
+    "selection_index": 7130
+  },
+  {
+    "activity_label": "Youth",
+    "ctx_a": "[header] How to ask a guy to a school dance [title] Determine whether or not he already has a date. [step] This will save you a great deal of time and trouble, and give you enough time to find another potential date if necessary. [substeps] If you are unsure, then ask one of his friends or someone in his social circle.",
+    "ctx_b": "",
+    "endings": [
+      "Don't feel bad if you didn't know. If the guy has a date already, it will make it a lot easier to find him after the dance.",
+      "If he already has a date set up, then find out if it is to be a date. [title] Determine whether he only has friends, or if he doesn't have any at all.",
+      "The idea is to find someone else to spend time with that you can count on, to help you get into a mood that is conducive to dancing. [title] Be specific about who will be dancing.",
+      "Try to figure this out before asking him out. If he has a girlfriend, then he is probably going with her."
+    ],
+    "index": 7172,
+    "item_id": 29192,
+    "label": 3,
+    "selection_index": 7172
+  },
+  {
+    "activity_label": "Travel",
+    "ctx_a": "[header] How to do business in qatar [title] Visit at the right time of year. [step] If one plans on visiting qatar strictly for business purpose; the most favorable time for visit would be between the months of october to june. Usually the officers from private and public sectors go for vacation during the time frame between july and september.",
+    "ctx_b": "",
+    "endings": [
+      "Regular business time is usually from august to june. [title] Take business away from the capital in qatar.",
+      "Besides being possible, just because some of the members of the military routinely attend training has a large impact on your ability to effectively decide who to serve in a military situation. [substeps] By participating in a business can help you get become politically active.",
+      "Avoid visiting the cells within july during business hours. [substeps] If you are planning to visit qatar by car, train, bus, or ferry, arrive between july and september.",
+      "However one should avoid going to qatar for business trips during the fasting month of ramadan as this is the time when the businessmen of qatar give more priority to family and worship. [title] Be aware of closure dates and working hours."
+    ],
+    "index": 7312,
+    "item_id": 30232,
+    "label": 3,
+    "selection_index": 7312
+  },
+  {
+    "activity_label": "Computers and Electronics",
+    "ctx_a": "[header] How to find travel destinations on wanderfly [title] Visit the wanderfly website. [title] Enter the city or town you are leaving from. [title] Use the sliders to select how much you want to spend per person, when you want to leave, and how long you want to go for.",
+    "ctx_b": "",
+    "endings": [
+      "[title] Browse to the destinations section of the dashboard. [title] Tap the \" leave city \" button.",
+      "[step] You can drag more tickets, if desired. You can save money by only spending this much money.",
+      "[substeps] You can increase your budget or select exact dates by clicking the links underneath the sliders. [title] Enter the city, town, country, state, or continent you want to find travel destination recommendations for.",
+      "[step] ( based on your preference, it isn't too long. ) [title] Wait for a response from wanderfly after a few seconds."
+    ],
+    "index": 7525,
+    "item_id": 31805,
+    "label": 2,
+    "selection_index": 7525
+  },
+  {
+    "activity_label": "Relationships",
+    "ctx_a": "[header] How to hook up with a girl at a bar [title] Practice good hygiene and grooming. [step] Present your most attractive self by practicing good hygiene and grooming. Take a hot shower, style your hair, trim your beard or shave (if necessary), and put on cologne.",
+    "ctx_b": "",
+    "endings": [
+      "Try not to throw on too much cologne, as the overwhelming smell may turn off potential dates at the bar. [title] Choose a bar that will have a higher likelihood of single women.",
+      "If your feminine friend tends to wear perfumes and other negative products, make sure you go into the bathroom and spray a little one on yourself before entering a bar. Avoid eating before a meal or drinking during the time you are sitting down.",
+      "Shave too, and wear a stylish outfit that makes you look fresh and confident. If you're a bit too thin, try eating lots of whole grains, fruits, and vegetables, and switching your diet completely to healthier and delicious vegetables.",
+      "[substeps] Even if you have a bad habit (the girl would probably be attracted by this), be sure to keep it to a minimum and not inadvertently put on perfume. [title] Wait at least an hour before you strike up a relationship with the girl in question."
+    ],
+    "index": 7581,
+    "item_id": 32198,
+    "label": 0,
+    "selection_index": 7581
+  },
+  {
+    "activity_label": "Food and Entertaining",
+    "ctx_a": "[header] How to make chicken tikka (indian barbecued chicken ) [title] Thaw the chicken, if frozen. [step] Take the boneless chicken pieces or strips and cut them into pieces. Make each piece about 1 inch (2.5 cm) long and wide.",
+    "ctx_b": "",
+    "endings": [
+      "You do not need to be very precise-just make sure they are the right size to fit on a skewer. [title] Add a scoop of plain (preferably refrigerated) yogurt into a bowl.",
+      "You can also slice them with a knife, although this will make them thinner. The main thing is to thaw them briefly so that they're firm enough to eat.",
+      "You can even use a meat thermometer to measure the frozen chicken pieces properly. [title] Preheat the oven to 350 degrees fahrenheit (177 degrees celsius).",
+      "Next, mash them until they are fully mashed. [substeps] You can prepare the chicken individually, or you can dice it into pieces for you."
+    ],
+    "index": 7781,
+    "item_id": 33568,
+    "label": 0,
+    "selection_index": 7781
+  },
+  {
+    "activity_label": "Food and Entertaining",
+    "ctx_a": "[header] How to roast walnuts [title] Preheat the oven. [step] Turn on the oven and set it to 350\u00baf/180\u00bac. [title] Place walnuts on a cookie sheet or shallow baking pan. [step] Line the pan with parchment paper or kitchen foil.",
+    "ctx_b": "",
+    "endings": [
+      "Spray the pan with nonstick cooking spray. [title] Arrange the nuts on the parchment paper.",
+      "[substeps] If you choose to make a baking sheet, you'll need to line the bottom of the pan with tin foil before placing the nuts in the oven. You'll also need to cover the bottom of the pan with aluminum foil, since foil is not necessary when storing the nuts in the oven.",
+      "Put the nuts on the pan in a single layer. [substeps] If you don't have parchment paper or foil you can just put the walnuts right on the pan.",
+      "Preheat the oven to 475\u00baf. [title] Crush 2 large walnuts and crush them."
+    ],
+    "index": 7814,
+    "item_id": 33855,
+    "label": 2,
+    "selection_index": 7814
+  },
+  {
+    "activity_label": "Family Life",
+    "ctx_a": "[header] How to help your chronically ill toddler exercise [title] Make an appointment with your child's pediatrician. [step] Your toddler's doctor can help you understand your child's needs, strengths, and limitations. They may also be able to recommend basic exercises that are safe and appropriate for your child's age, physical condition, and overall health.",
+    "ctx_b": "",
+    "endings": [
+      "[substeps] Avoid asking your doctor any leading questions during the appointment. Your child is supposed to know their' doctor' better.",
+      "Tell the doctor about your toddler's health history, any current symptoms, and any medications they are taking. [substeps] Depending on your child's condition, your pediatrician may recommend medications to help make physical activity easier and safer.",
+      "[substeps] If you child's doctor does not have a thorough list of approved exercises for their recommendation, you should ask if a physical therapy specialist is in your area. [title] Suggest encourage that your toddler exercise outdoors.",
+      "[substeps] If your toddler's medical needs do not involve exercise or your toddler's health, your doctor may be able to suggest alternative exercises that could ease your toddler's symptoms. [title] Ensure the cramps are minimized."
+    ],
+    "index": 7952,
+    "item_id": 34831,
+    "label": 1,
+    "selection_index": 7952
+  },
+  {
+    "activity_label": "Computers and Electronics",
+    "ctx_a": "[header] How to teach yourself a language using flashcards [title] Find existing flashcards. [step] Making and customizing your own is the most impactful way to learn, but you can also buy flashcards or find them online. Check retail stores or phone applications.",
+    "ctx_b": "",
+    "endings": [
+      "You'll find several excellent kinds of flashcards online that will help you learn a range of languages. [substeps] Ensure your palm, finger, thumb, and index finger are visible before inserting a flashcard.",
+      "You can use programs to make your own simple flashcards that you use the same way as you would paper ones. This is at the very least an easy way to start before you tailor your own flashcards to your needs.",
+      "They are bound to be able to find flashcards for free or for a significantly lower price. [title] Make flashcards to test out a vocabulary word.",
+      "[title] Choose a format and type of flashcard. [step] Either print a one-sentence message or format it by pressing ctrl + f."
+    ],
+    "index": 8130,
+    "item_id": 36031,
+    "label": 1,
+    "selection_index": 8130
+  },
+  {
+    "activity_label": "Personal Care and Style",
+    "ctx_a": "[header] How to use vinegar for beauty [title] Make a toner. [step] To do this, combine apple cider vinegar with other household items. Facial toners utilizing apple cider vinegar can help tighten skin, minimize pores, and remove any lingering traces of makeup.",
+    "ctx_b": "",
+    "endings": [
+      "[substeps] The natural alpha-hydroxy acids present in apple cider vinegar help exfoliate the skin. A popular recipe for toner is one part apple cider vinegar with four parts water.",
+      "[substeps] After washing your face, add some baking soda to the mixture. Apply the toner using clean fingers or a cotton pad.",
+      "Toners can be found over-the-counter and they can be applied to your skin as a facial cleanser or moisturizer. Purchase a toner from a local beauty supply store or online.",
+      "To make an effective toner, combine 1 tablespoon cider vinegar and 2 tablespoons honey in a small, clean container. Mix equal parts apple cider vinegar and honey and apply this solution generously over the acne."
+    ],
+    "index": 8276,
+    "item_id": 37091,
+    "label": 0,
+    "selection_index": 8276
+  },
+  {
+    "activity_label": "Personal Care and Style",
+    "ctx_a": "[header] How to get vomit smell out of hair [title] Wash very thoroughly with shampoo. [step] Scrub hard and leave the shampoo in for a few minutes, then rinse and repeat if the smell is still there. This may be all you have to do.",
+    "ctx_b": "",
+    "endings": [
+      "If the dog resists at first, continue to work shampoo through their coat with a foaming motion. Or, rinse their whole hair and use a hair dryer set to low so that the shampoo is not absorbed as far as it should.",
+      "[title] Scrub your hair with a quality shampoo. [step] Using a cheap shampoo will not be as effective, especially if you have lots of hair to get rid of and you're on a very low budget.",
+      "[title] If you have hair that is taut and the smell is getting worse, stop washing. [step] Limit the use of conditioner as it will weigh down the hair shaft and lead to frizz.",
+      "[title] Mix some baking soda in with your shampoo if 1 by itself is not effective. [step] Just pour your normal amount of shampoo into your palm and pour some baking soda in and rub your hands together."
+    ],
+    "index": 8821,
+    "item_id": 41292,
+    "label": 3,
+    "selection_index": 8821
+  },
+  {
+    "activity_label": "Family Life",
+    "ctx_a": "[header] How to establish a curfew with your child [title] Decide on an appropriate curfew. [step] This should take into account when your child gets sleepy, age, and how long they typically nap during the day. Younger children need more sleep than older children or adults, but each child will vary in how much sleep is needed and you need to take this into account when making your decision.",
+    "ctx_b": "",
+    "endings": [
+      "[substeps] Many teens need eight hours of sleep per night, depending on the age group. Some may not need 10, but consider adding it if you are trying to establish a curfew of 12 hours.",
+      "[substeps] Typically, children need a minimum of eight hours of sleep per night. The more hours your child gets, the more sleep they'll need each night.",
+      "[substeps] If you have a sleep schedule and don't know how much time you have before bedtime, you might have to track the time. If your child is actually getting sleepy, you'll need to adjust your schedule.",
+      "[substeps] This step should not involve your child. [title] Tell your child about the curfew."
+    ],
+    "index": 8899,
+    "item_id": 41831,
+    "label": 3,
+    "selection_index": 8899
+  },
+  {
+    "activity_label": "Personal Care and Style",
+    "ctx_a": "[header] How to choose the best deodorant [title] Know the difference between deodorant and antiperspirant. [step] Deodorant reduces odor by eliminating the bacteria in sweat, while antiperspirant reduce sweat by stopping up sweat glands and keeping it from reaching your skin. [title] Consider if deodorant is right for you.",
+    "ctx_b": "",
+    "endings": [
+      "[step] If sweat is not really an issue for you, and you are only looking to control odor, this is probably your best bet. [title] Consider if antiperspirant is right for you.",
+      "[step] Antiperspirants can lead to excessive sweat, so look into different brands carefully, just to be doubly sure. [substeps] Don't over-do deodorants.",
+      "[step] Antiperspirants might be harmless on the face, but they aren't necessary for every skin type. If you are only planning on sweating, pick a deodorant that is right for you if you are working out or if you are exercising.",
+      "[step] Change your deodorant once a day. However, do not use your normal deodorant on wet or dirty skin."
+    ],
+    "index": 9079,
+    "item_id": 43131,
+    "label": 0,
+    "selection_index": 9079
+  },
+  {
+    "activity_label": "Pets and Animals",
+    "ctx_a": "[header] How to ease your horse's sore hooves after trimming [title] Hire a professional. [step] If your horse's hooves are trimmed improperly, it could be causing some discomfort. A horse's gait requires a delicate balance on the ground.",
+    "ctx_b": "",
+    "endings": [
+      "If the horse's hooves are trimmed unevenly, it could throw off the horse's gait and cause some discomfort. [substeps] For example, when trimming the bottom of a horse's hooves one must make sure that the bottoms are completely level to the ground.",
+      "Like any horse, it is best to get a professional's opinion. Your vet will be able to diagnose problems and recommend treatment.",
+      "[title] Schedule a time to allow your horse to rest. [step] Whether an hour or several hours are your preference, it's always a good idea to schedule this early in the day, since there will be less time it takes you to groom your horse or get any clean-up done.",
+      "Hoof trimming requires a professional to guide you through the process, especially if your horse's gait is seriously different. Look for an experienced horse vet at a horse supply or grooming store."
+    ],
+    "index": 9156,
+    "item_id": 43705,
+    "label": 0,
+    "selection_index": 9156
+  },
+  {
+    "activity_label": "Computers and Electronics",
+    "ctx_a": "[header] How to create flash cards in powerpoint [title] Compile your desired flash card content. [step] Try to outline your content before making the actual flash cards. This will streamline your creation process later.",
+    "ctx_b": "",
+    "endings": [
+      "[substeps] Format your content as pen to paper format your flash cards the way that you want them to be. [title] Change the brightness settings to brokerage or high and low.",
+      "[title] Make sure your flash cards are connected to a computer so you can properly organize them. [step] Powerpoint will display your notes within a set time frame and shift between time frames using the hours and days box.",
+      "[title] Right-click onto the blockage you want to smooth it down with your cursor to create a 3d effect. [step] This will allow slideshows on video and capture digital videos.",
+      "[substeps] For example, if you're making flash cards for a science test, you might want terms and their definitions. If you plan on using pictures in your flash cards, download or locate them now."
+    ],
+    "index": 9163,
+    "item_id": 43732,
+    "label": 3,
+    "selection_index": 9163
+  },
+  {
+    "activity_label": "Home and Garden",
+    "ctx_a": "[header] How to choose a hvac contractor [title] Ask your friends, family, or neighbors for hvac contractor referrals. [substeps] When you speak to others for referrals, ask about the situation that required them to seek an hvac contractor in the first place. This will give you a better idea regarding whether that specific contractor will best suit your needs.",
+    "ctx_b": "",
+    "endings": [
+      "If you can't get direct referrals, search local business directories with customer reviews. Don't base your choice on a nice contractor website only.",
+      "[title] Assess the quality of the materials and equipment your contractor is using. [step] Don't let your opinion of the contractor affect the cost of the equipment.",
+      "[title] Find local information on where to place an hvac contractor in your area. [substeps] Hvac contractors typically operate in locations with street access to a home or any place with lots of open space.",
+      "[title] Review your own services to determine the level of experience you need. [step] It is a good idea to secure advice from a qualified contractor if you need additional experience building hvac filters, buying custom hvac products, and marketing."
+    ],
+    "index": 9185,
+    "item_id": 43889,
+    "label": 0,
+    "selection_index": 9185
+  },
+  {
+    "activity_label": "Home and Garden",
+    "ctx_a": "[header] How to be comfortable and entertained at a school assembly [title] Dress in layers. [step] With so many people packed together, the temperature may rise rapidly. Other schools may crank up the air conditioner too much and keep you chilled.",
+    "ctx_b": "",
+    "endings": [
+      "Wear thermal layers or other suitable clothing, since there is a lot of movement going on there at a school assembly. If you dress in loose, layered pieces, such as a dress or skirt, you are more likely to stay warm than if you were to wear loose clothing.",
+      "Bring a jacket along, if you don't need it, then use it as a cushion for hard seats/when on the floor. [title] Sit near the edge of the row.",
+      "Your soft linen shirt is a perfect summer color for a walk in the woods, with all the necessary layers. Brining a long sleeve sweatshirt along with you is part of dress up as well.",
+      "Consequently you may sweat even more if you have nothing to wear. Layer an all-your-clothes skirt or a cardigan on and some boots."
+    ],
+    "index": 9198,
+    "item_id": 44030,
+    "label": 1,
+    "selection_index": 9198
+  },
+  {
+    "activity_label": "Family Life",
+    "ctx_a": "[header] How to teach your child not to bully [title] Set a positive example. [step] Demonstrate kind behavior when you're with your own friends, loved ones, and your children themselves. Children mimic the language and behavior of parents.",
+    "ctx_b": "",
+    "endings": [
+      "If you want your child to be nice to other children, be nice to your child. [substeps] When your child is around, try your best to keep an even temper.",
+      "[substeps] Do your best to be kind, but also listen to your loved ones when they are talking with other kids. If you sit down with your kids and speak in their presence, you will look removed from the conversation because you aren't there to explain things.",
+      "For example, demonstrating good posture and being composed and assured allows your children to rely on you. [substeps] Don't be mean and use angry or disrespectful behaviors.",
+      "Make it your goal to teach your child that being kind and accepting of all forms of childhood behavior creates more healthy self-esteem. [substeps] Do not try to force your kid to \" be nice \" by using words such as \" he doesn't want to be mean, \" or \" he wants to feel confident."
+    ],
+    "index": 9205,
+    "item_id": 44055,
+    "label": 0,
+    "selection_index": 9205
+  },
+  {
+    "activity_label": "Personal Care and Style",
+    "ctx_a": "[header] How to brush thick long hair [title] Brush your hair by the tips first. [step] Start from about halfway down your hair, and slowly brush the knots and tangles out. [title] Slowly bring your hairbrush up higher after each stroke.",
+    "ctx_b": "",
+    "endings": [
+      "[step] Don't brush up too high or use too much pressure. The longer you brush your hair, the less force you use to straighten it, creating an afro or longer wavy hair.",
+      "[step] This leaves your head less achy because it doesn't pull as much on the hair. [title] When your hair is almost all the way brushed out, you can go over all of it again to make sure all tangles are out.",
+      "[step] This may take several passes in between strokes so be patient. [title] If you have time, add a fold between your brush and the rest of your hair to even out the length of your hair for less.",
+      "[step] This will help both sexes shed these long, thick hairs. [title] Continue combing and brushing out the whole hair to remove excess hair."
+    ],
+    "index": 9331,
+    "item_id": 45010,
+    "label": 1,
+    "selection_index": 9331
+  },
+  {
+    "activity_label": "Pets and Animals",
+    "ctx_a": "[header] How to treat fractures in cats [title] Watch your cat walk. [step] Fractures can affect your cat's ability to walk. For example, if she has fractured a leg bone, she may hold the injured leg up in the air and hop around on the other legs.",
+    "ctx_b": "",
+    "endings": [
+      "This motion, however, causes the pieces of bone to break. Your cat might faint or rock from side to side as she is in this position.",
+      "Your cat may also accidentally fall onto her knee and injure herself. [substeps] If your cat is around a particular post-game veterinarian, you should try to steer her toward that vet.",
+      "If she keeps yelping and jumping around, there may be an underlying emotional issue that means she has been injured. [substeps] Cats with fractures on their feet may otherwise straighten and shift their feet often, which can lead to limping or lightheadedness.",
+      "Or, if she can put weight on the injured leg, she may walk with a limp. If your cat has fractures in multiple legs, she would likely be unable to walk at all."
+    ],
+    "index": 9355,
+    "item_id": 45174,
+    "label": 3,
+    "selection_index": 9355
+  },
+  {
+    "activity_label": "Personal Care and Style",
+    "ctx_a": "[header] How to make makeup last all day [title] Wash your face. [step] Washing away dirt, sebum and old makeup will help your fresh makeup stay in place a lot longer. If you put fresh makeup on a dirty face, it'll tend to slip off or flake away.",
+    "ctx_b": "",
+    "endings": [
+      "It's important that you don't scrub, touch, wash, rub, or otherwise irritate your face in a day or two. If your face is freshly washed, keep it clean and fresh in the bathroom.",
+      "Make sure to rinse your face thoroughly with warm water or a fresh cloth to clear out any extra ingredients and clean it immediately. [substeps] Make sure that you're using a clean towel so you don't bleed.",
+      "[substeps] Wash your face in the morning, before putting on makeup. Don't use harsh soap on your face.",
+      "Do a good scrub to fight the psoriasis. [substeps] Rub some baby oil on your face as you work."
+    ],
+    "index": 9483,
+    "item_id": 46104,
+    "label": 2,
+    "selection_index": 9483
+  },
+  {
+    "activity_label": "Food and Entertaining",
+    "ctx_a": "[header] How to core apples [title] Set the apple on the cutting board. [step] The stem should be facing up. [title] Insert a short, thin bladed knife directly into the top of the apple.",
+    "ctx_b": "",
+    "endings": [
+      "[step] When you are trimming the apple to use as a core, you will place it between the two slices. You want to place your blade just above the peeled and quartered apple slices.",
+      "[title] Turn the apple and make a two-inch (4-cm) cut through the core. [step] A serrated knife will cut through easier.",
+      "[step] You should insert it about one centimeter from the center of the apple to avoid inserting it directly into the core. [title] Push the blade all the way through the apple.",
+      "[step] This is important because you need to remove both top (puree) and apple core, at the same time. Because apples require multiple blades, you should set aside several blades so you are then able to clean them up."
+    ],
+    "index": 9514,
+    "item_id": 46357,
+    "label": 2,
+    "selection_index": 9514
+  },
+  {
+    "activity_label": "Home and Garden",
+    "ctx_a": "[header] How to become a better kickboxer [title] Start slowly. [step] Once you are ready to graduate from training on your own to practicing with real live partners, resist the urge to treat sparring sessions as actual matches. Instead, utilize these sessions as what they are: practice.",
+    "ctx_b": "",
+    "endings": [
+      "Figure out whether you are able to spar effectively on your own. If you are due to an injury or longer distance between you and your opponent, do not pick up a partner or alternate switching you situations.",
+      "Begin sparring at a pace and volume that suits your abilities at the current moment, rather than launching into an all-out bout right from the get-go. [substeps] As an upcoming match draws near, increase the intensity to match-level during the week leading up to it to prepare yourself for an actual fight.",
+      "Practice your first kick, then simply move on to a more controlled and controlled attack and try to catch in the instructor's stance. Better yet, further challenge your instructor by learning to throw the punch for your first email versus following their lead.",
+      "[substeps] Learn to distinguish between fighting with your hands and punching, like regular boxing and boxing, versus using your correct hand weights. Practicing is also a great way to prove your skills."
+    ],
+    "index": 9546,
+    "item_id": 46551,
+    "label": 1,
+    "selection_index": 9546
+  },
+  {
+    "activity_label": "Youth",
+    "ctx_a": "[header] How to decorate school supplies [title] Use stickers. [step] One of the easiest and best ways of decorating your notebooks, binders, and other school supplies is to use stickers. Head to the craft store or the hobby store and find some stickers that you like, and decorate your notebooks.",
+    "ctx_b": "",
+    "endings": [
+      "Consider pressing and gluing stickers for extra fun. [substeps] Glue art or designs onto your notebooks and binders in colorful boxes.",
+      "[substeps] Apply the stickers in unusual patterns for a neat effect. Even if you've just got a bunch of football stickers, if you make them into the shape of a face, or a peace sign, it might be cool.",
+      "Brush (or paste) your stickers onto the outside of your notebooks. [substeps] You could also use a tacky glue on the inside or edges of the corner of the tabs of your notebooks as well.",
+      "They can be as small as math stars, as large as bike wheels, or as big as the words in english. [substeps] You can often find stickers online in large baskets and inside themed packs of things."
+    ],
+    "index": 9759,
+    "item_id": 48396,
+    "label": 1,
+    "selection_index": 9759
+  },
+  {
+    "activity_label": "Computers and Electronics",
+    "ctx_a": "[header] How to use a marine gps [title] Install your gps unit on your boat properly. [step] There are two types of marine gps units ones with internal antennas and units with external antennas. The gps devices with internal antennas are used on smaller boats with no top or cover since the receiver is built into the unit and it needs direct line of site to the satellites providing the signal to the device.",
+    "ctx_b": "",
+    "endings": [
+      "[title] Set up an outdoor outdoor antenna system of your choice. [step] The antennas help to fuse in the signal from the satellite receiver to the antenna systems included with it.",
+      "One of the cost differences between the three models of gps unit is the size of the camera-like unit. The smaller your camera unit is, the more water and marine data you'll want to store in your unit.",
+      "The second ones are the external antenna units. In those cases, make sure the antenna is installed on top of the hard cover of the vessel and it has direct line of site to the satellites.",
+      "The transmitter is designed to function in conjunction with this transmission. [substeps] For boats with external antennas satellite radio."
+    ],
+    "index": 9769,
+    "item_id": 48450,
+    "label": 2,
+    "selection_index": 9769
+  },
+  {
+    "activity_label": "Family Life",
+    "ctx_a": "[header] How to become a foster parent in new york [title] Read up on the responsibilities. [step] A foster parent provides nurturing care and a stable home for children who cannot currently live with their natural parents. Typically, children are removed because of abuse or neglect.",
+    "ctx_b": "",
+    "endings": [
+      "If you need help, ask a qualified foster parent. [substeps] A qualified foster care agency, if applicable, is responsible for providing foster care.",
+      "To prepare for this role, you should read up on the responsibilities you have experienced while serving as your foster parent. [substeps] To learn more about the responsibilities you will see, go to: https: // elevearcare.",
+      "Because the child probably suffers from trauma due to being separated from his or her home, a foster parent needs to provide patience, love, and affection in addition to food, shelter, and clothing. [substeps] You will also need to make sure that children get the mental and physical health care that they need.",
+      "For this reason, the foster parents are required to have a few years of experience with their child's household in order to have a high likelihood of earning legal custody of the child. [substeps] It can take several years to earn the license to be a foster parent."
+    ],
+    "index": 10034,
+    "item_id": 50580,
+    "label": 2,
+    "selection_index": 10034
+  }
+]

@@ -77,8 +77,8 @@ def pilot_cost_plan() -> dict[str, Any]:
         "existing_image_id": PINNED_IMAGE_ID,
         "reuse_checkpoint_volume": True,
         "no_checkpoint_redownload": True,
-        "authorized": False,
-        "status": "proposed",
+        "authorized": True,
+        "status": "active",
         "diagnostic_pilot_only": True,
         "no_full_benchmark_sweeps": True,
         "no_T006": True,
@@ -86,7 +86,7 @@ def pilot_cost_plan() -> dict[str, Any]:
 
 
 def proposed_pilot_authorization_row() -> dict[str, Any]:
-    """Proposed authorization row for configs/authorizations.toml."""
+    """Authorization row for configs/authorizations.toml (activated for T005-S2-E)."""
     spec = l40s_pilot_spec()
     return {
         "task_id": PILOT_TASK_ID,
@@ -107,5 +107,5 @@ def proposed_pilot_authorization_row() -> dict[str, Any]:
         "network_egress_gib": spec.network_egress_gib,
         "expires_at": "2026-12-31T23:59:59+00:00",
         "workspace_id": WORKSPACE_ID,
-        "status": "proposed",
+        "status": "active",
     }

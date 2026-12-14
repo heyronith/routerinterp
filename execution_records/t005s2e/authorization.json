@@ -1,0 +1,21 @@
+{
+  "approved_by": "user+research-lead",
+  "expires_at": "2026-12-31T23:59:59+00:00",
+  "gpu": "L40S",
+  "max_budget_usd": 2.0,
+  "max_containers": 1,
+  "max_cpu_cores": 8.0,
+  "max_memory_gib": 48.0,
+  "max_runtime_seconds": 900.0,
+  "min_containers": 0,
+  "network_egress_gib": 0.5,
+  "retries": 0,
+  "run_id": "T005-S2-D-l40s-behavioral-pilot",
+  "scaledown_window_seconds": 10.0,
+  "startup_overhead_seconds": 300.0,
+  "startup_timeout_seconds": 300.0,
+  "status": "active",
+  "storage_gib_months": 0.0,
+  "task_id": "T005-S2-D",
+  "workspace_id": "ronithworks"
+}

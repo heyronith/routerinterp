@@ -1,0 +1,1302 @@
+[
+  {
+    "choices": {
+      "A": "Sunlight is the source of energy for nearly all ecosystems.",
+      "B": "Most ecosystems are found on land instead of in water.",
+      "C": "Carbon dioxide is more available than other gases.",
+      "D": "The producers in all ecosystems are plants."
+    },
+    "index": 0,
+    "item_id": "Mercury_417466",
+    "label": "A",
+    "question": "Which statement best explains why photosynthesis is the foundation of most food webs?",
+    "selection_index": 0
+  },
+  {
+    "choices": {
+      "A": "a lightweight core surrounded by neutral particles",
+      "B": "a massive core surrounded by negatively-charged particles",
+      "C": "a network of interacting positive and negative particles",
+      "D": "overlapping layers of neutral, positive, and negative particles"
+    },
+    "index": 4,
+    "item_id": "Mercury_7037258",
+    "label": "B",
+    "question": "Which best describes the structure of an atom?",
+    "selection_index": 4
+  },
+  {
+    "choices": {
+      "A": "remove the old theory from historical records",
+      "B": "change the research notes in the original theory",
+      "C": "use the new information to update the old theory",
+      "D": "ban the public from discussing the old theory"
+    },
+    "index": 37,
+    "item_id": "Mercury_7128660",
+    "label": "C",
+    "question": "New research uncovers information that proves that the data from an old theory is partially incorrect. What should the scientific community do about the old theory?",
+    "selection_index": 37
+  },
+  {
+    "choices": {
+      "A": "They live in the same habitat and niche.",
+      "B": "They forage and eat the same type of food.",
+      "C": "They mate and produce fertile offspring.",
+      "D": "They are similar in appearance and color."
+    },
+    "index": 57,
+    "item_id": "Mercury_7241063",
+    "label": "C",
+    "question": "Which factor determines if two individuals are members of the same species?",
+    "selection_index": 57
+  },
+  {
+    "choices": {
+      "A": "chemical",
+      "B": "physical",
+      "C": "magnetic",
+      "D": "electric"
+    },
+    "index": 64,
+    "item_id": "Mercury_177223",
+    "label": "A",
+    "question": "In a classroom demonstration, a teacher pours sulfuric acid on some granulated sugar in a beaker. The sugar turns yellow and then black. Smoke rises and a strong smell is released. This demonstration is an example of what kind of change?",
+    "selection_index": 64
+  },
+  {
+    "choices": {
+      "A": "weight of heavy machinery moving over the rocks",
+      "B": "pressure on the rock formation inside Earth",
+      "C": "a sandstorm that caused the rocks to be eroded",
+      "D": "a quick burial of the rocks by tons of volcanic ash"
+    },
+    "index": 78,
+    "item_id": "Mercury_7071418",
+    "label": "B",
+    "question": "A scientist finds a metamorphic rock formation next to a magma chamber and determines that it was originally a sedimentary rock formation. He concludes that the temperature of the magma chamber caused the rock formation to become metamorphic. Which is another reliable explanation of how the rock formation was changed?",
+    "selection_index": 78
+  },
+  {
+    "choices": {
+      "A": "initiation of nuclear fusion",
+      "B": "increase in noble gas destabilization",
+      "C": "increase in thermal energy",
+      "D": "initiation of photosynthesis reactions"
+    },
+    "index": 127,
+    "item_id": "Mercury_7230178",
+    "label": "C",
+    "question": "The compression of matter due to gravitational attraction increased as the protoplanets formed. What was a result of this compression within each protoplanet?",
+    "selection_index": 127
+  },
+  {
+    "choices": {
+      "A": "liquids",
+      "B": "metals",
+      "C": "metals and gases",
+      "D": "nonmetals and gases"
+    },
+    "index": 155,
+    "item_id": "ACTAAP_2007_7_18",
+    "label": "D",
+    "question": "Which elements are found to the right of the zigzag line in the periodic table?",
+    "selection_index": 155
+  },
+  {
+    "choices": {
+      "A": "malleable",
+      "B": "white metal",
+      "C": "conductor of heat",
+      "D": "reacts with nitric acid"
+    },
+    "index": 172,
+    "item_id": "Mercury_178605",
+    "label": "D",
+    "question": "Which of the following is a chemical property of silver?",
+    "selection_index": 172
+  },
+  {
+    "choices": {
+      "A": "a thicker neck and longer tail",
+      "B": "a larger mouth and stronger jaws",
+      "C": "an increase in fur and fat",
+      "D": "an increase in height and speed"
+    },
+    "index": 173,
+    "item_id": "Mercury_SC_400364",
+    "label": "C",
+    "question": "If the climate in an area changed over time to become very cold, which change would most likely help a species living there to survive?",
+    "selection_index": 173
+  },
+  {
+    "choices": {
+      "A": "weathering",
+      "B": "deposition",
+      "C": "condensation",
+      "D": "decomposing"
+    },
+    "index": 183,
+    "item_id": "Mercury_SC_LBS10174",
+    "label": "A",
+    "question": "What is happening when rocks are broken down by both physical and chemical changes?",
+    "selection_index": 183
+  },
+  {
+    "choices": {
+      "A": "supports body posture",
+      "B": "controls body functions",
+      "C": "supplies the blood with oxygen",
+      "D": "carries blood to and from the heart"
+    },
+    "index": 188,
+    "item_id": "Mercury_SC_406012",
+    "label": "B",
+    "question": "The nervous system consists of the brain, spinal cord, and nerves that run throughout the entire body. Which of these is one function of the nervous system?",
+    "selection_index": 188
+  },
+  {
+    "choices": {
+      "A": "rain gauge",
+      "B": "light meter",
+      "C": "tape measure",
+      "D": "thermometer"
+    },
+    "index": 221,
+    "item_id": "Mercury_7024745",
+    "label": "D",
+    "question": "A student wants to perform an experiment to determine what temperature is best for growing tomato plants. Which is the best piece of equipment to use in this experiment to measure the independent variable?",
+    "selection_index": 221
+  },
+  {
+    "choices": {
+      "A": "sand.",
+      "B": "humus.",
+      "C": "clay.",
+      "D": "iron."
+    },
+    "index": 278,
+    "item_id": "Mercury_7086783",
+    "label": "C",
+    "question": "The finest-grained soils are richest in",
+    "selection_index": 278
+  },
+  {
+    "choices": {
+      "1": "flow as currents through liquids",
+      "2": "form waves that travel through space",
+      "3": "become less dense and rise",
+      "4": "collide with other molecules"
+    },
+    "index": 365,
+    "item_id": "NYSEDREGENTS_2015_8_33",
+    "label": "4",
+    "question": "Heat transfer by conduction occurs when molecules",
+    "selection_index": 365
+  },
+  {
+    "choices": {
+      "1": "competition",
+      "2": "natural selection",
+      "3": "selective breeding",
+      "4": "ecological succession"
+    },
+    "index": 378,
+    "item_id": "NYSEDREGENTS_2008_8_10",
+    "label": "3",
+    "question": "A scientist crosses two different varieties of corn to produce a single variety that has traits from both parents. This technique is an example of",
+    "selection_index": 378
+  },
+  {
+    "choices": {
+      "A": "higher levels of oxygen in the atmosphere",
+      "B": "lower levels of ozone in the atmosphere",
+      "C": "higher levels of carbon dioxide in the atmosphere",
+      "D": "lower levels of nitrogen in the atmosphere"
+    },
+    "index": 474,
+    "item_id": "Mercury_179130",
+    "label": "C",
+    "question": "The average temperature of Earth's surface has increased approximately 1\u00b0C in the past century. Which of the following can best explain this increase in temperature?",
+    "selection_index": 474
+  },
+  {
+    "choices": {
+      "A": "soil, water, and oxygen",
+      "B": "oxygen, sunlight, and soil",
+      "C": "carbon dioxide, sunlight, and soil",
+      "D": "sunlight, water, and carbon dioxide"
+    },
+    "index": 478,
+    "item_id": "Mercury_SC_407227",
+    "label": "D",
+    "question": "What does a plant need to make sugar through photosynthesis?",
+    "selection_index": 478
+  },
+  {
+    "choices": {
+      "A": "mass.",
+      "B": "density.",
+      "C": "volume.",
+      "D": "viscosity."
+    },
+    "index": 492,
+    "item_id": "Mercury_7018498",
+    "label": "C",
+    "question": "Beakers and graduated cylinders are designed to measure",
+    "selection_index": 492
+  },
+  {
+    "choices": {
+      "A": "to reduce the amount of work for all involved",
+      "B": "to reduce the cost of conducting experiments on people",
+      "C": "to obtain results quickly in a short period of time",
+      "D": "to perform experiments that would be irresponsible using human subjects"
+    },
+    "index": 494,
+    "item_id": "Mercury_7174895",
+    "label": "D",
+    "question": "Scientists often use mathematical models and computer simulations to study systems. What is the main advantage of using these techniques for studying the spread of infectious diseases?",
+    "selection_index": 494
+  },
+  {
+    "choices": {
+      "A": "brain",
+      "B": "spinal cord",
+      "C": "receptors",
+      "D": "skin"
+    },
+    "index": 516,
+    "item_id": "TIMSS_2003_4_pg8",
+    "label": "A",
+    "question": "Humans interpret seeing, hearing, tasting, and smelling in the",
+    "selection_index": 516
+  },
+  {
+    "choices": {
+      "A": "ash.",
+      "B": "sand.",
+      "C": "clay.",
+      "D": "peat."
+    },
+    "index": 548,
+    "item_id": "Mercury_7086800",
+    "label": "C",
+    "question": "Soil that drains slowly most likely has a high amount of",
+    "selection_index": 548
+  },
+  {
+    "choices": {
+      "A": "nervous and respiratory systems",
+      "B": "digestive and endocrine systems",
+      "C": "muscular and immune systems",
+      "D": "skeletal and cardiac systems"
+    },
+    "index": 582,
+    "item_id": "Mercury_7252263",
+    "label": "B",
+    "question": "Which two body systems maintain the level of glucose in the blood?",
+    "selection_index": 582
+  },
+  {
+    "choices": {
+      "A": "an electron",
+      "B": "an atom",
+      "C": "a molecule",
+      "D": "a proton"
+    },
+    "index": 594,
+    "item_id": "Mercury_7212625",
+    "label": "B",
+    "question": "What is the smallest particle of an element that still exhibits all the properties of that element?",
+    "selection_index": 594
+  },
+  {
+    "choices": {
+      "A": "metal.",
+      "B": "wood.",
+      "C": "solids.",
+      "D": "liquids."
+    },
+    "index": 651,
+    "item_id": "Mercury_405948",
+    "label": "A",
+    "question": "Plastic conducts very little thermal energy or electricity. Because of this property, plastic would most likely be used to cover",
+    "selection_index": 651
+  },
+  {
+    "choices": {
+      "A": "amoeba",
+      "B": "euglena",
+      "C": "paramecium",
+      "D": "volvox"
+    },
+    "index": 669,
+    "item_id": "Mercury_416642",
+    "label": "B",
+    "question": "Which protist has starch granules in its cytoplasm?",
+    "selection_index": 669
+  },
+  {
+    "choices": {
+      "A": "water",
+      "B": "trees",
+      "C": "wind",
+      "D": "soil"
+    },
+    "index": 673,
+    "item_id": "Mercury_SC_LBS10338",
+    "label": "A",
+    "question": "Which of these is necessary for life on Earth?",
+    "selection_index": 673
+  },
+  {
+    "choices": {
+      "A": "condensation",
+      "B": "transpiration",
+      "C": "evaporation",
+      "D": "precipitation"
+    },
+    "index": 678,
+    "item_id": "Mercury_7008383",
+    "label": "C",
+    "question": "Which process moves water from the oceans to the atmosphere?",
+    "selection_index": 678
+  },
+  {
+    "choices": {
+      "A": "They are planting trees to replace the ones that are cut.",
+      "B": "They are building more roads so more people can see natural areas.",
+      "C": "They are building more dumps to hold the trash we create.",
+      "D": "They are using their cars more to get to places faster."
+    },
+    "index": 689,
+    "item_id": "LEAP_2004_4_10258",
+    "label": "A",
+    "question": "What is one way people are helping the environment?",
+    "selection_index": 689
+  },
+  {
+    "choices": {
+      "A": "worms",
+      "B": "cocoons",
+      "C": "caterpillars",
+      "D": "little butterflies"
+    },
+    "index": 726,
+    "item_id": "MEAP_2005_5_16",
+    "label": "C",
+    "question": "When butterfly eggs hatch, the young are called ___.",
+    "selection_index": 726
+  },
+  {
+    "choices": {
+      "A": "chemical properties",
+      "B": "mechanical properties",
+      "C": "thermal properties",
+      "D": "acoustical properties"
+    },
+    "index": 762,
+    "item_id": "MCAS_1999_8_17",
+    "label": "D",
+    "question": "Which would be the most important to consider when selecting material for the walls and ceiling of a concert hall?",
+    "selection_index": 762
+  },
+  {
+    "choices": {
+      "A": "igneous",
+      "B": "sedimentary",
+      "C": "magma",
+      "D": "metamorphic"
+    },
+    "index": 788,
+    "item_id": "Mercury_7219030",
+    "label": "B",
+    "question": "As some organisms die, their remains become buried by mud and are eventually compressed into a type of rock. Which of these is a rock type that forms from this process?",
+    "selection_index": 788
+  },
+  {
+    "choices": {
+      "A": "muscular",
+      "B": "nervous",
+      "C": "respiratory",
+      "D": "excretory"
+    },
+    "index": 790,
+    "item_id": "Mercury_7075215",
+    "label": "C",
+    "question": "Which body system is directly threatened when bacteria infect the lungs?",
+    "selection_index": 790
+  },
+  {
+    "choices": {
+      "A": "Its color changed.",
+      "B": "Its mass increased.",
+      "C": "Its volume stayed the same.",
+      "D": "Its temperature quickly increased."
+    },
+    "index": 808,
+    "item_id": "AKDE&ED_2012_4_2",
+    "label": "C",
+    "question": "Liquid cooking oil was poured into a container. Which statement best describes a property of the cooking oil after it was poured into the container?",
+    "selection_index": 808
+  },
+  {
+    "choices": {
+      "A": "semipermeable",
+      "B": "impervious",
+      "C": "resilient",
+      "D": "unyielding"
+    },
+    "index": 831,
+    "item_id": "Mercury_7194320",
+    "label": "A",
+    "question": "Cell membranes allow some molecules to move freely across the membrane, while other molecules are restricted. Which term best describes this capability of a cell membrane?",
+    "selection_index": 831
+  },
+  {
+    "choices": {
+      "A": "An object in motion eventually stops.",
+      "B": "The ball must have been going slightly uphill.",
+      "C": "The ball did not have enough mass to keep going.",
+      "D": "There must have been an outside force acting on the ball."
+    },
+    "index": 885,
+    "item_id": "ACTAAP_2009_7_9",
+    "label": "D",
+    "question": "A ball rolling on the ground is observed to slow down and stop. Based on Newton's first law of motion, what is the best conclusion?",
+    "selection_index": 885
+  },
+  {
+    "choices": {
+      "A": "different from copper or oxygen.",
+      "B": "similar to both copper and oxygen.",
+      "C": "similar only to copper.",
+      "D": "similar only to oxygen."
+    },
+    "index": 960,
+    "item_id": "CSZ_2009_8_CSZ30585",
+    "label": "A",
+    "question": "Copper (Cu) reacts with oxygen (O) to form copper oxide (CuO). The properties of CuO are most likely",
+    "selection_index": 960
+  },
+  {
+    "choices": {
+      "A": "light",
+      "B": "smoke",
+      "C": "sound",
+      "D": "water vapor"
+    },
+    "index": 981,
+    "item_id": "MCAS_2006_9_42",
+    "label": "A",
+    "question": "Some campers are sitting around a campfire outside their tent. Which product of the fire is in the form of electromagnetic waves?",
+    "selection_index": 981
+  },
+  {
+    "choices": {
+      "A": "momentum",
+      "B": "power",
+      "C": "pressure",
+      "D": "work"
+    },
+    "index": 982,
+    "item_id": "Mercury_410467",
+    "label": "D",
+    "question": "Jon had a flat tire on his car. He used a hydraulic jack to lift the car up so that he could change the tire. If Jon knows the amount of force used to lift the car 0.25 meter off of the ground, what is he able to calculate?",
+    "selection_index": 982
+  },
+  {
+    "choices": {
+      "A": "extreme thirst and weight loss",
+      "B": "intense aches and spasms",
+      "C": "severe loss of hearing and vision",
+      "D": "excessive loss of coordination and memory"
+    },
+    "index": 989,
+    "item_id": "Mercury_7220010",
+    "label": "A",
+    "question": "In Type 1 diabetes, the immune system attacks the pancreatic cells that produce insulin. Without insulin, people that have Type 1 diabetes are unable to regulate blood glucose levels. What two symptoms are most likely associated with Type 1 diabetes?",
+    "selection_index": 989
+  },
+  {
+    "choices": {
+      "A": "heat",
+      "B": "current",
+      "C": "wave motion",
+      "D": "magnetic force"
+    },
+    "index": 990,
+    "item_id": "Mercury_7041878",
+    "label": "C",
+    "question": "When the cardboard cone of a radio speaker vibrates, it produces a sound in the air around it. The cone produces this sound by transferring which of the following to the air around it?",
+    "selection_index": 990
+  },
+  {
+    "choices": {
+      "A": "neutrons.",
+      "B": "protons.",
+      "C": "electrons.",
+      "D": "neutrinos."
+    },
+    "index": 992,
+    "item_id": "Mercury_7030783",
+    "label": "A",
+    "question": "Atoms of the same element can have different atomic masses because they can have different numbers of",
+    "selection_index": 992
+  },
+  {
+    "choices": {
+      "A": "air",
+      "B": "cork",
+      "C": "water",
+      "D": "silver"
+    },
+    "index": 993,
+    "item_id": "Mercury_SC_402642",
+    "label": "D",
+    "question": "Which would be the best conductor of electricity?",
+    "selection_index": 993
+  },
+  {
+    "choices": {
+      "A": "metals",
+      "B": "nonmetals",
+      "C": "elements",
+      "D": "compounds"
+    },
+    "index": 1038,
+    "item_id": "MCAS_2000_8_17",
+    "label": "A",
+    "question": "Scientists classify matter into various groups. Which group is typically described by the characteristics listed below? \u2022 usually solid at room temperature \u2022 can be bent or changed in shape without breaking \u2022 show a shiny luster when scratched or polished",
+    "selection_index": 1038
+  },
+  {
+    "choices": {
+      "A": "balance",
+      "B": "thermometer",
+      "C": "meter stick",
+      "D": "graduated cylinder"
+    },
+    "index": 1044,
+    "item_id": "AKDE&ED_2008_8_38",
+    "label": "A",
+    "question": "Which tool, when properly used, would best help a student classify a basket of apples into groups based on mass?",
+    "selection_index": 1044
+  },
+  {
+    "choices": {
+      "A": "The speed of the particles decreases.",
+      "B": "The particles begin to move in a straight line.",
+      "C": "The particles begin to move with a greater force.",
+      "D": "The motion of the particles becomes more random."
+    },
+    "index": 1086,
+    "item_id": "MCAS_8_2015_4",
+    "label": "A",
+    "question": "The freezing point of nitrous oxide is -91\u00b0C. Which of the following statements best describes the effect on the particles in liquid nitrous oxide as its temperature is lowered to -91\u00b0C?",
+    "selection_index": 1086
+  },
+  {
+    "choices": {
+      "A": "liter",
+      "B": "gram",
+      "C": "meter",
+      "D": "yard"
+    },
+    "index": 1125,
+    "item_id": "Mercury_SC_401129",
+    "label": "B",
+    "question": "The mass of an object is measured using which unit?",
+    "selection_index": 1125
+  },
+  {
+    "choices": {
+      "A": "The Sun is losing mass and hydrogen.",
+      "B": "The Sun is losing volume and hydrogen.",
+      "C": "The Sun is losing mass and helium.",
+      "D": "The Sun is losing volume and helium."
+    },
+    "index": 1126,
+    "item_id": "Mercury_7263095",
+    "label": "A",
+    "question": "The Sun transforms matter into energy through nuclear fusion. What can be inferred about the Sun from this fact?",
+    "selection_index": 1126
+  },
+  {
+    "choices": {
+      "A": "Picking apples",
+      "B": "Feeding animals",
+      "C": "Selling clothes",
+      "D": "Building houses"
+    },
+    "index": 1127,
+    "item_id": "VASoL_2009_3_25",
+    "label": "A",
+    "question": "Which job is done in Virginia only during the fall season?",
+    "selection_index": 1127
+  },
+  {
+    "choices": {
+      "A": "nucleus",
+      "B": "cell membrane",
+      "C": "vacuole",
+      "D": "chloroplast"
+    },
+    "index": 1149,
+    "item_id": "MCAS_2010_8_12003",
+    "label": "B",
+    "question": "Substances enter any plant or animal cell by passing through which of the following structures?",
+    "selection_index": 1149
+  },
+  {
+    "choices": {
+      "A": "deep-sea currents",
+      "B": "earthquake formation",
+      "C": "spreading of the sea floor",
+      "D": "sedimentary rocks"
+    },
+    "index": 1165,
+    "item_id": "Mercury_7016520",
+    "label": "C",
+    "question": "When scientists proposed the Theory of Continental Drift, there were many skeptics. Which discovery confirmed that the continents move on plates?",
+    "selection_index": 1165
+  },
+  {
+    "choices": {
+      "A": "region",
+      "B": "niche",
+      "C": "family",
+      "D": "community"
+    },
+    "index": 1173,
+    "item_id": "VASoL_2011_5_25",
+    "label": "D",
+    "question": "All of the populations of species in an area make up a",
+    "selection_index": 1173
+  },
+  {
+    "choices": {
+      "A": "bird",
+      "B": "insect",
+      "C": "dog",
+      "D": "water"
+    },
+    "index": 1202,
+    "item_id": "NYSEDREGENTS_2012_4_26",
+    "label": "D",
+    "question": "Which is an example of a nonliving thing?",
+    "selection_index": 1202
+  },
+  {
+    "choices": {
+      "A": "troposphere",
+      "B": "stratosphere",
+      "C": "thermosphere",
+      "D": "exosphere"
+    },
+    "index": 1245,
+    "item_id": "Mercury_7263848",
+    "label": "C",
+    "question": "Auroras occur where Earth's magnetosphere traps high-energy particles in which region of the atmosphere?",
+    "selection_index": 1245
+  },
+  {
+    "choices": {
+      "A": "Darwin",
+      "B": "Einstein",
+      "C": "Mendel",
+      "D": "Newton"
+    },
+    "index": 1291,
+    "item_id": "Mercury_SC_401615",
+    "label": "A",
+    "question": "Which scientist hypothesized that the environment can affect the characteristics of a species?",
+    "selection_index": 1291
+  },
+  {
+    "choices": {
+      "A": "Heat from the room is absorbed by the ice cube.",
+      "B": "The ice cube molecules move more slowly.",
+      "C": "One side of the ice cube is colder than the other.",
+      "D": "Heat from the ice cube moves into the air."
+    },
+    "index": 1292,
+    "item_id": "Mercury_7007858",
+    "label": "A",
+    "question": "Which statement describes the reason why an ice cube melts when set out in a warm room?",
+    "selection_index": 1292
+  },
+  {
+    "choices": {
+      "A": "Announce to the world that her theory is better than the old theory.",
+      "B": "Call the news media and tell them about her new theory.",
+      "C": "Challenge the old theory with scientific evidence.",
+      "D": "Request that the old theory be banned."
+    },
+    "index": 1296,
+    "item_id": "Mercury_7174143",
+    "label": "C",
+    "question": "Professor Walden studies genetics at a local university. She believes that she has discovered information that contradicts a widely accepted theory. As a scientist and leader in the study of genetics, which action should she take?",
+    "selection_index": 1296
+  },
+  {
+    "choices": {
+      "A": "sour taste",
+      "B": "pH equal to 6",
+      "C": "turns litmus paper blue",
+      "D": "forms bubbles with limestone"
+    },
+    "index": 1317,
+    "item_id": "MSA_2012_8_28",
+    "label": "C",
+    "question": "Common soaps are often basic. Which of these is a property of a chemical base?",
+    "selection_index": 1317
+  },
+  {
+    "choices": {
+      "A": "to find food for their young",
+      "B": "to adapt to environmental changes",
+      "C": "to attract a mate",
+      "D": "to avoid predators"
+    },
+    "index": 1319,
+    "item_id": "NYSEDREGENTS_2010_4_22",
+    "label": "B",
+    "question": "Why do some animals hibernate in the winter?",
+    "selection_index": 1319
+  },
+  {
+    "choices": {
+      "A": "kinetic",
+      "B": "chemical",
+      "C": "electrical",
+      "D": "mechanical"
+    },
+    "index": 1357,
+    "item_id": "Mercury_7165813",
+    "label": "B",
+    "question": "A student is reading the nutritional information on a box of cereal. It says that a single serving contains 215 calories. Which type of energy is being measured by this unit?",
+    "selection_index": 1357
+  },
+  {
+    "choices": {
+      "A": "periodic dimming of the stars",
+      "B": "periodic X-ray bursts from the stars",
+      "C": "rapid location changes of the stars",
+      "D": "regular spectrum changes from the stars"
+    },
+    "index": 1387,
+    "item_id": "Mercury_7235935",
+    "label": "A",
+    "question": "Which observation provides evidence of the existence of planets orbiting other stars?",
+    "selection_index": 1387
+  },
+  {
+    "choices": {
+      "A": "deposition at transform boundaries",
+      "B": "accretion at convergent boundaries",
+      "C": "landslides at divergent boundaries",
+      "D": "meteorite impact at convergent boundaries"
+    },
+    "index": 1416,
+    "item_id": "Mercury_7254538",
+    "label": "B",
+    "question": "The western coast of the United States has been increasing in size for millions of years. Which process has added material to the western coast of the United States?",
+    "selection_index": 1416
+  },
+  {
+    "choices": {
+      "A": "increase friction.",
+      "B": "carry heavy weights.",
+      "C": "increase the stopping distance.",
+      "D": "prevent braking of the bicycle."
+    },
+    "index": 1450,
+    "item_id": "Mercury_7017903",
+    "label": "A",
+    "question": "Mountain bike tires have large, knob-like treads. These tires are useful on steep slopes because they",
+    "selection_index": 1450
+  },
+  {
+    "choices": {
+      "1": "age of the rocks",
+      "2": "way the rocks were formed",
+      "3": "types of fossils the rocks contain",
+      "4": "number of minerals found in the rocks"
+    },
+    "index": 1461,
+    "item_id": "NYSEDREGENTS_2012_8_30",
+    "label": "2",
+    "question": "Rocks are classified as sedimentary, metamorphic, or igneous on the basis of the",
+    "selection_index": 1461
+  },
+  {
+    "choices": {
+      "A": "color",
+      "B": "odor",
+      "C": "temperature",
+      "D": "weight"
+    },
+    "index": 1495,
+    "item_id": "NYSEDREGENTS_2008_4_2",
+    "label": "B",
+    "question": "Which property of an object is identified using the sense of smell?",
+    "selection_index": 1495
+  },
+  {
+    "choices": {
+      "A": "color",
+      "B": "taste",
+      "C": "shape",
+      "D": "texture"
+    },
+    "index": 1497,
+    "item_id": "Mercury_SC_401160",
+    "label": "B",
+    "question": "Which property of sugar remains after sugar is dissolved in water?",
+    "selection_index": 1497
+  },
+  {
+    "choices": {
+      "A": "weathering and erosion",
+      "B": "sedimentation and flooding",
+      "C": "volcanic eruptions and landslides",
+      "D": "tectonic collisions and earthquakes"
+    },
+    "index": 1500,
+    "item_id": "MCAS_2010_8_12006",
+    "label": "A",
+    "question": "The Appalachian Mountains, which extend from Canada to Alabama, were much taller in the past than they are today. Which of the following two processes are most responsible for the decrease in the height of the Appalachian Mountains?",
+    "selection_index": 1500
+  },
+  {
+    "choices": {
+      "A": "drought",
+      "B": "thunderstorm",
+      "C": "tornado",
+      "D": "flood"
+    },
+    "index": 1552,
+    "item_id": "VASoL_2010_3_20",
+    "label": "A",
+    "question": "Having dry, hot weather for a long time can cause a",
+    "selection_index": 1552
+  },
+  {
+    "choices": {
+      "A": "Water at the bottom of the ocean contains more dissolved solids.",
+      "B": "Water at the surface of the ocean absorbs more energy from the Sun.",
+      "C": "Friction is created by fast moving currents at the surface of the ocean.",
+      "D": "Wave action transfers heat from the bottom of the ocean to the surface."
+    },
+    "index": 1636,
+    "item_id": "MCAS_2011_8_17681",
+    "label": "B",
+    "question": "Which of the following is the main reason water at the surface of the ocean is warmer than water at the bottom of the ocean?",
+    "selection_index": 1636
+  },
+  {
+    "choices": {
+      "A": "cardiovascular",
+      "B": "digestive",
+      "C": "immune",
+      "D": "musculoskeletal"
+    },
+    "index": 1649,
+    "item_id": "Mercury_7164920",
+    "label": "D",
+    "question": "Dr. Mendez specializes in patients who have osteoarthritis. His patients often complain of pain and swelling due to loss of cartilage. Which system is most affected by this disease?",
+    "selection_index": 1649
+  },
+  {
+    "choices": {
+      "A": "condensation",
+      "B": "evaporation",
+      "C": "precipitation",
+      "D": "runoff"
+    },
+    "index": 1688,
+    "item_id": "Mercury_7103548",
+    "label": "B",
+    "question": "Which process causes water to move from the ocean to the atmosphere during the formation of a hurricane?",
+    "selection_index": 1688
+  },
+  {
+    "choices": {
+      "A": "Mars",
+      "B": "The moon",
+      "C": "Jupiter",
+      "D": "The sun"
+    },
+    "index": 1735,
+    "item_id": "TAKS_2009_5_18",
+    "label": "D",
+    "question": "Which of these is the center of our solar system?",
+    "selection_index": 1735
+  },
+  {
+    "choices": {
+      "A": "The young look like the adults in both cycles.",
+      "B": "The young hatch from eggs in both cycles.",
+      "C": "Both life cycles begin in a water habitat.",
+      "D": "Both life cycles have a pupa stage."
+    },
+    "index": 1742,
+    "item_id": "Mercury_SC_414356",
+    "label": "B",
+    "question": "How are the life cycles of a ladybug and a frog similar?",
+    "selection_index": 1742
+  },
+  {
+    "choices": {
+      "A": "Water quality will improve.",
+      "B": "Aquatic animals will thrive.",
+      "C": "Fish will die from a lack of oxygen.",
+      "D": "Aquatic plants will stop growing."
+    },
+    "index": 1745,
+    "item_id": "Mercury_7092243",
+    "label": "C",
+    "question": "Which of these will most likely occur if chemicals from fertilizers run off into lakes and streams?",
+    "selection_index": 1745
+  },
+  {
+    "choices": {
+      "A": "algae",
+      "B": "fungi",
+      "C": "reptiles",
+      "D": "angiosperms"
+    },
+    "index": 1773,
+    "item_id": "Mercury_184380",
+    "label": "A",
+    "question": "Which group of organisms is most responsible for changing the composition of Earth's early atmosphere?",
+    "selection_index": 1773
+  },
+  {
+    "choices": {
+      "A": "being open to new ideas",
+      "B": "sharing limited research",
+      "C": "focus on completing research first",
+      "D": "focus on formulating conclusions"
+    },
+    "index": 1798,
+    "item_id": "Mercury_7124355",
+    "label": "A",
+    "question": "Which characteristic would a scientist most likely maintain throughout an investigation?",
+    "selection_index": 1798
+  },
+  {
+    "choices": {
+      "A": "It makes the ocean water saltier.",
+      "B": "It removes sand from the ocean floor.",
+      "C": "It causes ocean waves to become stronger.",
+      "D": "It creates a habitat for some ocean animals."
+    },
+    "index": 1801,
+    "item_id": "MCAS_2010_5_11995",
+    "label": "D",
+    "question": "Corals are small marine organisms that live in groups and make hard outer skeletons to protect their bodies. Over time, these outer skeletons can build up to make large coral reefs. Which of the following statements best describes one way the formation of a coral reef changes the ocean ecosystem?",
+    "selection_index": 1801
+  },
+  {
+    "choices": {
+      "A": "They would produce more offspring.",
+      "B": "They would change the color of their feathers.",
+      "C": "They would experience a decrease in available food.",
+      "D": "They would experience a decrease in competition."
+    },
+    "index": 1835,
+    "item_id": "NCEOGA_2013_5_18",
+    "label": "C",
+    "question": "How would the woodpecker population in a forest area most likely be affected if a housing development is built in that area?",
+    "selection_index": 1835
+  },
+  {
+    "choices": {
+      "A": "sea",
+      "B": "lake",
+      "C": "river",
+      "D": "estuary"
+    },
+    "index": 1836,
+    "item_id": "Mercury_SC_416521",
+    "label": "D",
+    "question": "Where is water most likely to be brackish?",
+    "selection_index": 1836
+  },
+  {
+    "choices": {
+      "A": "mixing salt and pepper",
+      "B": "melting butter",
+      "C": "stirring salt into water",
+      "D": "melting an ice cube"
+    },
+    "index": 1849,
+    "item_id": "Mercury_SC_408578",
+    "label": "C",
+    "question": "Louisa needs to demonstrate a solution to her class. Which is the best example of a solution?",
+    "selection_index": 1849
+  },
+  {
+    "choices": {
+      "A": "They are composed mostly of iron.",
+      "B": "They are composed mostly of ice.",
+      "C": "They regularly revolve near the Sun.",
+      "D": "They regularly replenish water on Earth."
+    },
+    "index": 1885,
+    "item_id": "Mercury_7234028",
+    "label": "B",
+    "question": "Which property is thought to characterize objects in the Oort Cloud?",
+    "selection_index": 1885
+  },
+  {
+    "choices": {
+      "A": "snakes",
+      "B": "viruses",
+      "C": "insects",
+      "D": "bacteria"
+    },
+    "index": 1908,
+    "item_id": "Mercury_7138425",
+    "label": "D",
+    "question": "Which organisms contribute most to the decomposition of dead organisms?",
+    "selection_index": 1908
+  },
+  {
+    "choices": {
+      "A": "when mutations decrease the number of individuals in an ecosystem",
+      "B": "when mutations increase the number of individuals in an ecosystem",
+      "C": "when mutations decrease the number of species in an ecosystem",
+      "D": "when mutations increase the number of species in an ecosystem"
+    },
+    "index": 1946,
+    "item_id": "Mercury_7245158",
+    "label": "D",
+    "question": "When do mutations help make an ecosystem more sustainable?",
+    "selection_index": 1946
+  },
+  {
+    "choices": {
+      "A": "Botanist",
+      "B": "Engineer",
+      "C": "Ecologist",
+      "D": "Veterinarian"
+    },
+    "index": 1947,
+    "item_id": "ACTAAP_2010_5_12",
+    "label": "C",
+    "question": "Which scientist would be most likely to study the changes in animal populations in nature?",
+    "selection_index": 1947
+  },
+  {
+    "choices": {
+      "A": "They vibrate quickly in place.",
+      "B": "They spread apart to fill their container.",
+      "C": "They move at the same speed as in a liquid.",
+      "D": "They move slowly over one another."
+    },
+    "index": 1949,
+    "item_id": "Mercury_7077578",
+    "label": "B",
+    "question": "Which best describes the motion of molecules in the gaseous state?",
+    "selection_index": 1949
+  },
+  {
+    "choices": {
+      "A": "Less than 1 second",
+      "B": "About 1 hour",
+      "C": "About 1 month",
+      "D": "About 4 years"
+    },
+    "index": 1972,
+    "item_id": "TIMSS_1995_8_Q16",
+    "label": "D",
+    "question": "How long does it take light from the nearest star other than the Sun to reach Earth?",
+    "selection_index": 1972
+  },
+  {
+    "choices": {
+      "A": "a fault",
+      "B": "a ridge",
+      "C": "a trench",
+      "D": "a rift zone"
+    },
+    "index": 2065,
+    "item_id": "Mercury_7246313",
+    "label": "C",
+    "question": "Which feature results when plates of different densities converge and one plate slips under the other?",
+    "selection_index": 2065
+  },
+  {
+    "choices": {
+      "1": "hardness",
+      "2": "density",
+      "3": "color",
+      "4": "streak"
+    },
+    "index": 2106,
+    "item_id": "NYSEDREGENTS_2010_8_32",
+    "label": "1",
+    "question": "Which physical property is used to identify a mineral based on its resistance to being scratched?",
+    "selection_index": 2106
+  },
+  {
+    "choices": {
+      "A": "soil.",
+      "B": "air.",
+      "C": "water.",
+      "D": "pollen."
+    },
+    "index": 2125,
+    "item_id": "Mercury_7057768",
+    "label": "A",
+    "question": "In order for plants to grow, the cells require nutrients in the form of minerals. The minerals come from",
+    "selection_index": 2125
+  },
+  {
+    "choices": {
+      "A": "to simulate the air pressure of Earth",
+      "B": "to help astronauts float in outer space",
+      "C": "to protect astronauts from solar radiation",
+      "D": "to provide an oxygen supply for breathing"
+    },
+    "index": 2138,
+    "item_id": "Mercury_7267908",
+    "label": "A",
+    "question": "Why is a spacesuit inflated like a balloon?",
+    "selection_index": 2138
+  },
+  {
+    "choices": {
+      "A": "The book is not very heavy.",
+      "B": "The table pushes up on the book.",
+      "C": "The book probably has a sticky cover.",
+      "D": "The table is composed of a stronger material than the book."
+    },
+    "index": 2165,
+    "item_id": "Mercury_7082478",
+    "label": "B",
+    "question": "A book placed on a table is observed to remain stationary. Which statement about the observation would be considered a fact rather than an opinion?",
+    "selection_index": 2165
+  },
+  {
+    "choices": {
+      "A": "kilometers.",
+      "B": "light years.",
+      "C": "megameters.",
+      "D": "astronomical units."
+    },
+    "index": 2185,
+    "item_id": "Mercury_7041528",
+    "label": "B",
+    "question": "Great distances in space are measured in",
+    "selection_index": 2185
+  },
+  {
+    "choices": {
+      "A": "The powder dissolves in the water.",
+      "B": "The water changes color.",
+      "C": "The student stirs the water.",
+      "D": "The water is the proper temperature."
+    },
+    "index": 2239,
+    "item_id": "VASoL_2009_5_18",
+    "label": "A",
+    "question": "A student makes a fruit drink by stirring a powdered mix into cold water. Why is the fruit drink a solution?",
+    "selection_index": 2239
+  },
+  {
+    "choices": {
+      "A": "Mercury, Venus, Earth, Saturn, Uranus, Jupiter, Mars, Neptune",
+      "B": "Mercury, Earth, Mars, Venus, Saturn, Jupiter, Neptune, Uranus",
+      "C": "Mercury, Venus, Mars, Earth, Jupiter, Uranus, Saturn, Neptune",
+      "D": "Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune"
+    },
+    "index": 2262,
+    "item_id": "ACTAAP_2013_5_13",
+    "label": "D",
+    "question": "Which is the correct order of the planets from the Sun?",
+    "selection_index": 2262
+  },
+  {
+    "choices": {
+      "A": "increasing the pressure inside the wings",
+      "B": "decreasing the density of the wings",
+      "C": "increasing the temperature inside the wings",
+      "D": "decreasing the mass of the wings"
+    },
+    "index": 2266,
+    "item_id": "TAKS_2009_8_11",
+    "label": "A",
+    "question": "When a butterfly emerges from its chrysalis, its wings are crumpled. In order to expand its wings, the butterfly hangs upside down, causing fluid to be pumped into the veins of its wings. This pumping most likely expands the wings by",
+    "selection_index": 2266
+  },
+  {
+    "choices": {
+      "A": "Earth to travel halfway around the Sun.",
+      "B": "the Moon to travel halfway around Earth.",
+      "C": "Earth to complete one orbit around the Sun.",
+      "D": "the Moon to complete one orbit around Earth."
+    },
+    "index": 2285,
+    "item_id": "Mercury_SC_403014",
+    "label": "C",
+    "question": "It takes 365 days for",
+    "selection_index": 2285
+  },
+  {
+    "choices": {
+      "1": "have a lower temperature",
+      "2": "have less kinetic energy",
+      "3": "are moving faster",
+      "4": "are closer together"
+    },
+    "index": 2329,
+    "item_id": "NYSEDREGENTS_2010_8_39",
+    "label": "3",
+    "question": "Compared to the particles in a hardened lava sample, the particles in a liquid lava sample",
+    "selection_index": 2329
+  },
+  {
+    "choices": {
+      "A": "they are part of the instructions.",
+      "B": "they are used to test a hypothesis.",
+      "C": "they are required to make a hypothesis.",
+      "D": "they keep you safe during an investigation."
+    },
+    "index": 2340,
+    "item_id": "Mercury_SC_401787",
+    "label": "B",
+    "question": "Observation and measurement are important to scientific investigations because",
+    "selection_index": 2340
+  },
+  {
+    "choices": {
+      "A": "These mountains were once under the ocean.",
+      "B": "These mountains once had a more rainy climate.",
+      "C": "Mountain river clams evolved from ocean clams.",
+      "D": "Ocean clams evolved from mountain river clams."
+    },
+    "index": 2342,
+    "item_id": "Mercury_416355",
+    "label": "A",
+    "question": "Imprints of the shells of ocean clams are often found in the rocks of the Appalachian Mountains. What do these imprint fossils most likely indicate?",
+    "selection_index": 2342
+  },
+  {
+    "choices": {
+      "A": "a hawk eating a mouse",
+      "B": "worms tunneling through soil",
+      "C": "bacteria feeding on dead plants",
+      "D": "a plant using nitrogen to make proteins"
+    },
+    "index": 2365,
+    "item_id": "Mercury_7185255",
+    "label": "C",
+    "question": "Nutrients are recycled when materials decompose in an ecosystem. Which is the best example of the decomposition process where organic material is recycled in an ecosystem?",
+    "selection_index": 2365
+  }
+]

@@ -4,6 +4,12 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T005-S2-E — Behavioral fidelity pilot execution (2026-12-14)
+
+- Preflight: attach normalized N=100 selections (no remote parquet); R1 hash verify; ARC numeric/variable choices; H1 three-layer + H2 key completeness.
+- Activate ≤$2 pilot authorization; Appendix C vs primary docs; require 100 unique IDs + paired alignment.
+- Evidence: `execution_records/t005s2e/` (preflight). Paid L40S launch follows green CI.
+
 ### T005-S2-D-R1 — Complete behavioral pilot integration (2026-12-14)
 
 - Guarded S2-C-style execute lifecycle; Hub acquire + content hashes; HellaSwag/ARC evaluators wired.

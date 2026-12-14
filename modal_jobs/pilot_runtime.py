@@ -47,6 +47,12 @@ from routerinterp.fidelity.calibration_runtime import (
     verify_local_imports,
     write_json,
 )
+from routerinterp.fidelity.pilot_data import (
+    PILOT_DATA_REMOTE_DIR,
+    attach_pilot_data_to_image,
+    default_staging_dir,
+    stage_pilot_selection_files,
+)
 from routerinterp.fidelity.pilot_job import accept_pilot_remote_result
 from routerinterp.models.checkpoint import (
     DEFAULT_ARTIFACT_SUBDIR,
@@ -60,7 +66,7 @@ from routerinterp.models.pilot_estimate import (
     pilot_cost_plan,
 )
 
-PILOT_EVIDENCE_DIR = Path("execution_records/t005s2d_r1")
+PILOT_EVIDENCE_DIR = Path("execution_records/t005s2e")
 
 try:
     import modal
@@ -205,13 +211,11 @@ def assert_pilot_resources_equal() -> ResourceSpec:
 
 
 def l40s_behavioral_pilot_job() -> dict[str, Any]:
-    """Remote body: checkpoint load + H1/H2@4 + HS/ARC N=100 with item IDs."""
+    """Remote body: checkpoint load + H1/H2@4 + HS/ARC N=100 from attached data."""
     import torch
 
-    from routerinterp.fidelity.pilot_job import (
-        acquire_and_prepare_remote_examples,
-        run_pilot_job_core,
-    )
+    from routerinterp.fidelity.pilot_data import load_attached_pilot_examples
+    from routerinterp.fidelity.pilot_job import run_pilot_job_core
     from routerinterp.models.checkpoint import verify_local_checkpoint
     from routerinterp.models.pilot_estimate import PINNED_IMAGE_ID as _IMG
     from routerinterp.models.pins import load_huginn_pins
@@ -233,7 +237,8 @@ def l40s_behavioral_pilot_job() -> dict[str, Any]:
     verify_local_checkpoint(artifact, pins)
     model, meta = load_huginn_from_artifact(artifact, device=device, dtype=dtype)
     tokenizer = load_checkpoint_tokenizer(artifact)
-    hs_ex, arc_ex, dataset_meta = acquire_and_prepare_remote_examples()
+    # Attached normalized selections only — no remote parquet / Hub download.
+    hs_ex, arc_ex, dataset_meta = load_attached_pilot_examples(PILOT_DATA_REMOTE_DIR)
     result = run_pilot_job_core(
         model,
         tokenizer=tokenizer,
@@ -246,16 +251,25 @@ def l40s_behavioral_pilot_job() -> dict[str, Any]:
     )
     result["image_id_expected"] = _IMG
     result["artifact_dir"] = str(artifact)
+    result["pilot_data_remote_dir"] = PILOT_DATA_REMOTE_DIR
+    result["no_remote_parquet_download"] = True
     return result
 
 
-def get_pilot_runtime(*, image_id: str | None = PINNED_IMAGE_ID) -> dict[str, Any]:
+def get_pilot_runtime(
+    *,
+    image_id: str | None = PINNED_IMAGE_ID,
+    staging_dir: Path | str | None = None,
+) -> dict[str, Any]:
     global _pilot_runtime
     if _pilot_runtime is not None:
         return _pilot_runtime
     if modal is None:
         raise RuntimeError("modal SDK is not installed")
     assert_pilot_resources_equal()
+    staged = stage_pilot_selection_files(
+        dest=Path(staging_dir) if staging_dir else default_staging_dir()
+    )
     volume = modal.Volume.from_name(MODELS_VOLUME, create_if_missing=False)
     if image_id:
         image = modal.Image.from_id(image_id)
@@ -264,6 +278,7 @@ def get_pilot_runtime(*, image_id: str | None = PINNED_IMAGE_ID) -> dict[str, An
         from modal_jobs.pytorch_runtime import _build_image
 
         image = _build_image(modal)
+    image = attach_pilot_data_to_image(image, staged["staging_dir"])
     app = modal.App(name=PILOT_APP_NAME)
     registered = app.function(
         image=image,
@@ -275,6 +290,12 @@ def get_pilot_runtime(*, image_id: str | None = PINNED_IMAGE_ID) -> dict[str, An
         "image": image,
         "image_id": image_id,
         "source_attach": list(ATTACHED_SOURCE_MODULES),
+        "pilot_data_attach": {
+            "remote_dir": PILOT_DATA_REMOTE_DIR,
+            "staging_dir": staged["staging_dir"],
+            "manifest_sha256": staged["manifest_sha256"],
+            "no_remote_parquet_download": True,
+        },
         "rebuild_dependencies": False,
         "models_volume": volume,
         "l40s_behavioral_pilot_job": registered,
@@ -330,8 +351,8 @@ def construct_pilot_pipeline_locally() -> dict[str, Any]:
                 abs(float(limits.get("behavioral_pilot", -1)) - watchdog) < 1e-9
             ),
         },
-        "authorized": False,
-        "status": "proposed",
+        "authorized": True,
+        "status": "active",
         "remote_execution": False,
         "rebuild_dependencies": False,
         "diagnostic_pilot_only": True,
@@ -339,6 +360,8 @@ def construct_pilot_pipeline_locally() -> dict[str, Any]:
         "no_T006": True,
         "guarded_lifecycle": True,
         "acceptance_rejects_missing_benchmarks": True,
+        "attached_pilot_data": True,
+        "no_remote_parquet_download": True,
     }
 
 

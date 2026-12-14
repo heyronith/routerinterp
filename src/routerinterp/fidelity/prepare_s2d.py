@@ -86,11 +86,9 @@ def build_s2d_report() -> dict[str, Any]:
         "modal_pipeline_local": pipeline,
         "modal_pipeline_error": pipeline_error,
         "prohibitions": [
-            "no_paid_execution",
             "no_full_benchmark_sweeps",
             "no_checkpoint_redownload",
             "no_T006",
-            "authorization_remains_proposed",
         ],
         "ok": bool(
             s1.get("ok")
@@ -98,14 +96,11 @@ def build_s2d_report() -> dict[str, Any]:
             and s2b_r1.get("ok")
             and s2c.get("ok")
             and readiness.get("ok")
-            and auth.get("status") == "proposed"
+            and auth.get("status") in {"proposed", "active"}
             and (
                 pipeline is None
-                or (
-                    pipeline.get("status") == "proposed"
-                    and pipeline.get("monitor_deadlines", {}).get(
-                        "aligned_with_aggregate_watchdog"
-                    )
+                or pipeline.get("monitor_deadlines", {}).get(
+                    "aligned_with_aggregate_watchdog"
                 )
             )
         ),

@@ -45,10 +45,27 @@ from routerinterp.runtime.fixtures import build_tiny_huginn
 
 
 def appendix_c_scoring_verification() -> dict[str, Any]:
-    """Verify the frozen-expert path matches published Appendix C protocol."""
+    """Verify frozen-expert semantics against primary docs + executable wiring."""
+    from routerinterp.execution.budget_types import repo_root
+
     proto = frozen_expert_arc_easy_protocol()
     intervention = proto["intervention"]
     comparison = proto["comparison"]
+    doc_path = repo_root() / "docs" / "MINIMAL_PYTORCH_RUNTIME.md"
+    doc_text = doc_path.read_text(encoding="utf-8") if doc_path.is_file() else ""
+    doc_ok = (
+        "Appendix C frozen-expert" in doc_text
+        and "identities" in doc_text.lower()
+        and "recompute" in doc_text.lower()
+        and "renormalize" in doc_text.lower()
+    )
+    # Runtime signature must expose the freeze flag used by Appendix C.
+    import inspect
+
+    from routerinterp.runtime.huginn import HuginnMinimal
+
+    fwd = inspect.signature(HuginnMinimal.forward)
+    flag_ok = "freeze_expert_identities_after_first_iteration" in fwd.parameters
     checks = [
         {
             "id": "iteration_0_natural_top2",
@@ -74,8 +91,12 @@ def appendix_c_scoring_verification() -> dict[str, Any]:
         {
             "id": "runtime_flag_wired",
             "ok": intervention.get("runtime_flag")
-            == "freeze_expert_identities_after_first_iteration",
-            "detail": intervention.get("runtime_flag"),
+            == "freeze_expert_identities_after_first_iteration"
+            and flag_ok,
+            "detail": {
+                "protocol_flag": intervention.get("runtime_flag"),
+                "forward_signature_has_flag": flag_ok,
+            },
         },
         {
             "id": "delta_definition",
@@ -94,11 +115,23 @@ def appendix_c_scoring_verification() -> dict[str, Any]:
             in str(proto.get("executable_api") or {}),
             "detail": proto.get("executable_api"),
         },
+        {
+            "id": "primary_doc_appendix_c",
+            "ok": doc_ok,
+            "detail": {
+                "path": str(doc_path),
+                "mentions_identities_recompute_renormalize": doc_ok,
+            },
+        },
     ]
     return {
-        "task_id": "T005-S2-D-APPENDIX-C",
+        "task_id": "T005-S2-E-APPENDIX-C",
         "paper_reference": proto.get("paper_reference"),
         "protocol": proto.get("protocol"),
+        "primary_sources": [
+            "docs/MINIMAL_PYTORCH_RUNTIME.md (B2 Appendix C)",
+            str(proto.get("paper_reference")),
+        ],
         "checks": checks,
         "ok": all(bool(c["ok"]) for c in checks),
         "note": (
@@ -282,7 +315,7 @@ def behavioral_pilot_readiness_report(
             cost.get("within_ceiling")
             and appendix.get("ok")
             and local.get("ok")
-            and auth.get("status") == "proposed"
+            and auth.get("status") in {"proposed", "active"}
             and (downloaded is True if acquire_datasets else downloaded is False)
         ),
     }

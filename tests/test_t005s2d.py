@@ -5,7 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from routerinterp.execution.approvals import is_activatable, load_approvals
-from routerinterp.execution.budget import PreflightError, function_kwargs_from_spec
+from routerinterp.execution.budget import function_kwargs_from_spec
 from routerinterp.execution.campaign_monitor import default_operation_limits
 from routerinterp.fidelity.cache_boundary import (
     BOUNDARY_COMPLETED_RECURRENCES,
@@ -110,14 +110,14 @@ def test_local_pilot_smoke_and_readiness() -> None:
     report = behavioral_pilot_readiness_report(acquire_datasets=False)
     assert report["ok"] is True
     assert report["authorization_usd"] == 0
-    assert report["proposed_authorization"]["status"] == "proposed"
+    assert report["proposed_authorization"]["status"] == "active"
     assert report["datasets"]["downloaded"] is False
     assert report["not_full_benchmark_equivalence"] is True
 
 
-def test_pilot_authorization_proposed_within_two_dollars() -> None:
+def test_pilot_authorization_within_two_dollars() -> None:
     row = proposed_pilot_authorization_row()
-    assert row["status"] == "proposed"
+    assert row["status"] == "active"
     assert row["max_budget_usd"] == PILOT_CEILING_USD == 2.0
     assert row["run_id"] == PILOT_RUN_ID
     assert row["task_id"] == PILOT_TASK_ID
@@ -131,8 +131,8 @@ def test_pilot_authorization_proposed_within_two_dollars() -> None:
         if r.task_id == PILOT_TASK_ID and r.run_id == PILOT_RUN_ID
     ]
     assert len(matches) == 1
-    assert matches[0].status == "proposed"
-    assert is_activatable(matches[0]) is False
+    assert matches[0].status == "active"
+    assert is_activatable(matches[0]) is True
 
 
 def test_monitor_deadlines_align_with_aggregate_watchdog() -> None:
@@ -147,44 +147,29 @@ def test_monitor_deadlines_align_with_aggregate_watchdog() -> None:
     assert limits["arc_easy"] > watchdog
 
 
-def test_pilot_entrypoint_blocked_while_proposed() -> None:
+def test_pilot_entrypoint_construct_when_active() -> None:
     from modal_jobs.pilot_runtime import (
         PILOT_KWARGS,
         PILOT_SPEC,
         construct_pilot_pipeline_locally,
-        execute_l40s_behavioral_pilot,
         require_active_pilot_auth,
     )
 
-    from routerinterp.execution.budget import Authorization
-
     local = construct_pilot_pipeline_locally()
-    assert local["authorized"] is False
-    assert local["status"] == "proposed"
+    assert local["authorized"] is True
+    assert local["status"] == "active"
     assert local["within_ceiling"] is True
     assert local["monitor_deadlines"]["aligned_with_aggregate_watchdog"] is True
+    assert local["no_remote_parquet_download"] is True
     assert PILOT_KWARGS == function_kwargs_from_spec(PILOT_SPEC)
-    try:
-        require_active_pilot_auth()
-        raised = False
-    except PreflightError:
-        raised = True
-    assert raised is True
-    try:
-        execute_l40s_behavioral_pilot(
-            Authorization(task_id=PILOT_TASK_ID, run_id=PILOT_RUN_ID)
-        )
-        exec_raised = False
-    except PreflightError:
-        exec_raised = True
-    assert exec_raised is True
+    require_active_pilot_auth()
 
 
 def test_s2d_report_and_artifacts(tmp_path: Path) -> None:
     report = build_s2d_report()
     assert report["authorization_usd"] == 0
     assert report["ok"] is True
-    assert report["proposed_authorization"]["status"] == "proposed"
+    assert report["proposed_authorization"]["status"] == "active"
     out = write_s2d_artifacts(out_dir=tmp_path)
     assert (tmp_path / "SUMMARY.json").is_file()
     assert (tmp_path / "ARTIFACT_HASHES.json").is_file()
