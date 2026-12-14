@@ -1,0 +1,35 @@
+{
+  "aggregate_watchdog_seconds": 1210.0,
+  "stages": [
+    {
+      "detail": null,
+      "elapsed_seconds": 0.00010233302600681782,
+      "remaining_seconds": 1209.9998948749853,
+      "stage": "watchdog_armed_pre_remote"
+    },
+    {
+      "detail": "0.9448756",
+      "elapsed_seconds": 0.20529212499968708,
+      "remaining_seconds": 1209.794706207991,
+      "stage": "authorization_consumed"
+    },
+    {
+      "detail": null,
+      "elapsed_seconds": 0.48289529199246317,
+      "remaining_seconds": 1209.5171036670217,
+      "stage": "volumes_hydrated"
+    },
+    {
+      "detail": "ap-ycCTY6hGHswgGOeAlSd1ZM",
+      "elapsed_seconds": 41.23435141699156,
+      "remaining_seconds": 1168.7656428330229,
+      "stage": "app_started"
+    },
+    {
+      "detail": null,
+      "elapsed_seconds": 239.39829279197147,
+      "remaining_seconds": 970.6017005419708,
+      "stage": "remote_complete"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "app_id": "ap-ycCTY6hGHswgGOeAlSd1ZM",
+    "created_at": "2026-12-14 13:51:12-06:00",
+    "description": "routerinterp-pytorch-l40s-behavioral-pilot",
+    "state": "stopped",
+    "stopped_at": "2026-12-14 13:55:12-06:00",
+    "tasks": "0"
+  },
+  {
+    "app_id": "ap-3LogVOFQv33jURwbYWWwio",
+    "created_at": "2026-12-14 11:57:48-06:00",
+    "description": "routerinterp-pytorch-l40s-calibration",
+    "state": "stopped",
+    "stopped_at": "2026-12-14 11:59:14-06:00",
+    "tasks": "0"
+  }
+]

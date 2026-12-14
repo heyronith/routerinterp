@@ -8,7 +8,8 @@ All notable repository changes are recorded here. Experimental results are not e
 
 - Preflight: attach normalized N=100 selections (no remote parquet); R1 hash verify; ARC numeric/variable choices; H1 three-layer + H2 key completeness.
 - Activate ≤$2 pilot authorization; Appendix C vs primary docs; require 100 unique IDs + paired alignment.
-- Evidence: `execution_records/t005s2e/` (preflight). Paid L40S launch follows green CI.
+- Executed one monitored L40S pilot (`ap-ycCTY6hGHswgGOeAlSd1ZM`): HS 50.0%; ARC 78.0%/72.0% (Δ −6.0 pp diagnostic); routing + H1/H2 EQ ok; $0.944876 consumed.
+- Evidence: `execution_records/t005s2e/`. Stop for independent audit. No retries / sweeps / T006.
 
 ### T005-S2-D-R1 — Complete behavioral pilot integration (2026-12-14)
 

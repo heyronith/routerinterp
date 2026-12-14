@@ -1,0 +1,38 @@
+{
+  "activation_source": "recurrent_core_post_attention",
+  "claims_pretrained_fidelity": false,
+  "completed_recurrences": 4,
+  "h1_measurement_layers": 3,
+  "independent_module": "routerinterp.runtime.references",
+  "n_layers_checked": 3,
+  "ok": true,
+  "reports": [
+    {
+      "activation_source": "recurrent_core_post_attention",
+      "indices_exact": true,
+      "iteration": 4,
+      "layer_id": 8,
+      "not_synthetic_prelude": true,
+      "ok": true,
+      "scores_max_abs_err": 0.0
+    },
+    {
+      "activation_source": "recurrent_core_post_attention",
+      "indices_exact": true,
+      "iteration": 4,
+      "layer_id": 9,
+      "not_synthetic_prelude": true,
+      "ok": true,
+      "scores_max_abs_err": 0.0
+    },
+    {
+      "activation_source": "recurrent_core_post_attention",
+      "indices_exact": true,
+      "iteration": 4,
+      "layer_id": 10,
+      "not_synthetic_prelude": true,
+      "ok": true,
+      "scores_max_abs_err": 0.0
+    }
+  ]
+}

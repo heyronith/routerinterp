@@ -1,0 +1,15 @@
+{
+  "all_passed": true,
+  "arc_easy_present": true,
+  "cache_h1_ok": true,
+  "cache_h2_ok": true,
+  "h1_routing_key_completeness_ok": true,
+  "h2_routing_key_completeness_ok": true,
+  "hellaswag_present": true,
+  "item_ids_preserved_arc": true,
+  "item_ids_preserved_hs": true,
+  "paired_item_alignment_ok": true,
+  "routing_vs_reference_ok": true,
+  "unique_item_ids_arc": true,
+  "unique_item_ids_hs": true
+}

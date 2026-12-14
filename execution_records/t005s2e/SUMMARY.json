@@ -1,0 +1,230 @@
+{
+  "acceptance": {
+    "all_passed": true,
+    "app_id": "ap-ycCTY6hGHswgGOeAlSd1ZM",
+    "application_termination_verified": true,
+    "arc_easy_present": true,
+    "benchmark_sweeps": false,
+    "bf16": true,
+    "boundary_completed_recurrences": 4,
+    "cache_h1_ok": true,
+    "cache_h2_ok": true,
+    "claims_pretrained_fidelity": false,
+    "device_name": "NVIDIA L40S",
+    "diagnostic_pilot_only": true,
+    "dtype": "torch.bfloat16",
+    "h1_cache_ok": true,
+    "h1_expected_n_keys": 3,
+    "h1_measurement_layers": 3,
+    "h1_routing_key_completeness_ok": true,
+    "h2_cache_ok": true,
+    "h2_expected_n_keys": 56,
+    "h2_routing_key_completeness_ok": true,
+    "hellaswag_present": true,
+    "image_id": "im-9L567yuhHDNcr53kiOtBEC",
+    "item_ids_preserved_arc": true,
+    "item_ids_preserved_hs": true,
+    "l40s": true,
+    "no_remote_parquet_download": true,
+    "not_full_benchmark_equivalence": true,
+    "paired_item_alignment_ok": true,
+    "rebuild_dependencies": false,
+    "resource_equality_enforced": true,
+    "routing_vs_reference_ok": true,
+    "unique_item_ids_arc": true,
+    "unique_item_ids_hs": true
+  },
+  "activation_commit": "d79b2456350a88d3c8b35d743d91775802bfaa0a",
+  "authorization": {
+    "estimated_cost_usd": 0.9448756,
+    "ledger_consumed_usd": 0.9448756,
+    "max_budget_usd": 2.0,
+    "run_id": "T005-S2-D-l40s-behavioral-pilot",
+    "status": "active",
+    "task_id": "T005-S2-D"
+  },
+  "baseline": "aa3b4249f4d0090d122743cc4fabf50245e20a78",
+  "benchmarks": {
+    "arc_easy": {
+      "baseline_acc_pp": 78.0,
+      "baseline_confidence": {
+        "acc_pp": 78.0,
+        "method": "wilson",
+        "n": 100,
+        "n_correct": 78,
+        "wilson_ci_95_pp": {
+          "high": 84.9988254963442,
+          "low": 68.9294652849997
+        }
+      },
+      "delta_pp": -6.0,
+      "frozen_acc_pp": 72.0,
+      "frozen_confidence": {
+        "acc_pp": 72.0,
+        "method": "wilson",
+        "n": 100,
+        "n_correct": 72,
+        "wilson_ci_95_pp": {
+          "high": 79.86044083240164,
+          "low": 62.51178763865427
+        }
+      },
+      "n": 100,
+      "note": "N=100 diagnostic pilot; delta_pp does not claim full ARC-Easy equivalence to published -9.6 pp.",
+      "paired_item_alignment_ok": true,
+      "published_delta_pp": -9.6,
+      "unique_item_ids": true
+    },
+    "hellaswag": {
+      "acc_pp": 50.0,
+      "confidence": {
+        "acc_pp": 50.0,
+        "method": "wilson",
+        "n": 100,
+        "n_correct": 50,
+        "wilson_ci_95_pp": {
+          "high": 59.61701714098528,
+          "low": 40.38298285901472
+        }
+      },
+      "n": 100,
+      "unique_item_ids": true
+    }
+  },
+  "billing_reconciliation": {
+    "application_ledger_after_usd": 19.2257788,
+    "application_ledger_before_usd": 18.280903199999997,
+    "notes": [
+      "Application ledger estimates are not Modal billing caps.",
+      "Platform billed cost reported $0.00 with credits covering ephemeral apps.",
+      "Ephemeral apps metered rose from 0.11 to 0.28 during this campaign window."
+    ],
+    "pilot_authorization_consumed_usd": 0.9448756,
+    "platform_billing_summary_after_text": "                                      \n  Metered Cost:                19.94  \n    Volumes:                   19.64  \n    Ephemeral Apps:             0.28  \n    Network Egress:             0.02  \n  Credits:                     -0.28  \n  Free Storage:               -19.64  \n  Network Egress Allowance:    -0.02  \n  Billed Cost:                 $0.00  \n                                      \n",
+    "platform_billing_summary_before_text": "                                      \n  Metered Cost:                19.77  \n    Volumes:                   19.64  \n    Ephemeral Apps:             0.11  \n    Network Egress:             0.02  \n  Free Storage:               -19.64  \n  Credits:                     -0.11  \n  Network Egress Allowance:    -0.02  \n  Billed Cost:                 $0.00  \n                                      \n"
+  },
+  "cache_equivalence": {
+    "h1": {
+      "expected_n_keys": 3,
+      "hidden_max_abs_err": 0.0,
+      "logits_max_abs_err": 0.0,
+      "observed_n_keys": 3,
+      "ok": true,
+      "prefix_kind": "h1_three_layer",
+      "routing_key_completeness_ok": true,
+      "scores_max_abs_err": 0.0
+    },
+    "h2": {
+      "expected_n_keys": 56,
+      "hidden_max_abs_err": 0.0,
+      "logits_max_abs_err": 0.0,
+      "observed_n_keys": 56,
+      "ok": true,
+      "prefix_kind": "h2_full_tail",
+      "routing_key_completeness_ok": true,
+      "scores_max_abs_err": 0.0
+    }
+  },
+  "execution_git_sha": "d79b2456350a88d3c8b35d743d91775802bfaa0a",
+  "monitor": {
+    "aggregate_watchdog_seconds": 1210.0,
+    "mechanism": "AggregateWatchdog (in-process; stages recorded)",
+    "remote_complete_elapsed_seconds": 239.39829279197147,
+    "stages": [
+      "watchdog_armed_pre_remote",
+      "authorization_consumed",
+      "volumes_hydrated",
+      "app_started",
+      "remote_complete"
+    ]
+  },
+  "ok": true,
+  "prohibitions": [
+    "no_automatic_retries",
+    "no_benchmark_sweeps",
+    "no_checkpoint_redownload",
+    "no_T006"
+  ],
+  "recorded_at_utc": "2026-12-14T19:56:06.280895+00:00",
+  "routing_vs_reference": {
+    "activation_source": "recurrent_core_post_attention",
+    "independent_module": "routerinterp.runtime.references",
+    "n_layers_checked": 3,
+    "ok": true,
+    "reports": [
+      {
+        "activation_source": "recurrent_core_post_attention",
+        "indices_exact": true,
+        "iteration": 4,
+        "layer_id": 8,
+        "not_synthetic_prelude": true,
+        "ok": true,
+        "scores_max_abs_err": 0.0
+      },
+      {
+        "activation_source": "recurrent_core_post_attention",
+        "indices_exact": true,
+        "iteration": 4,
+        "layer_id": 9,
+        "not_synthetic_prelude": true,
+        "ok": true,
+        "scores_max_abs_err": 0.0
+      },
+      {
+        "activation_source": "recurrent_core_post_attention",
+        "indices_exact": true,
+        "iteration": 4,
+        "layer_id": 10,
+        "not_synthetic_prelude": true,
+        "ok": true,
+        "scores_max_abs_err": 0.0
+      }
+    ]
+  },
+  "task_id": "T005-S2-E",
+  "termination": {
+    "app_id": "ap-ycCTY6hGHswgGOeAlSd1ZM",
+    "app_id_matched": true,
+    "created_at": "2026-12-14 13:51:12-06:00",
+    "description": "routerinterp-pytorch-l40s-behavioral-pilot",
+    "evidence_app_id": "ap-ycCTY6hGHswgGOeAlSd1ZM",
+    "method": "modal app list --json (post-completion)",
+    "ok": true,
+    "state": "STOPPED",
+    "stopped_at": "2026-12-14 13:55:12-06:00",
+    "tasks": "0",
+    "verified": true,
+    "watchdog_stages": [
+      {
+        "detail": null,
+        "elapsed_seconds": 0.00010233302600681782,
+        "remaining_seconds": 1209.9998948749853,
+        "stage": "watchdog_armed_pre_remote"
+      },
+      {
+        "detail": "0.9448756",
+        "elapsed_seconds": 0.20529212499968708,
+        "remaining_seconds": 1209.794706207991,
+        "stage": "authorization_consumed"
+      },
+      {
+        "detail": null,
+        "elapsed_seconds": 0.48289529199246317,
+        "remaining_seconds": 1209.5171036670217,
+        "stage": "volumes_hydrated"
+      },
+      {
+        "detail": "ap-ycCTY6hGHswgGOeAlSd1ZM",
+        "elapsed_seconds": 41.23435141699156,
+        "remaining_seconds": 1168.7656428330229,
+        "stage": "app_started"
+      },
+      {
+        "detail": null,
+        "elapsed_seconds": 239.39829279197147,
+        "remaining_seconds": 970.6017005419708,
+        "stage": "remote_complete"
+      }
+    ]
+  }
+}
