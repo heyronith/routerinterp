@@ -110,15 +110,34 @@ def version_matches_approved(actual: str, expected: str) -> bool:
     ``2.11.0+cu128`` matches only that full identity (not bare ``2.11.0`` or
     another CUDA local tag). Plain versions like ``3.0.0`` / ``2.7.0`` /
     ``12.8`` require equal base versions with no unexpected local label.
+    Unapproved pre-release / post-release / dev variants are rejected when the
+    expected identity does not itself declare those segments.
     """
     try:
-        actual_v = Version(actual)
-        expected_v = Version(expected)
-    except InvalidVersion:
-        return False
-    if actual_v.base_version != expected_v.base_version:
-        return False
-    return (actual_v.local or "") == (expected_v.local or "")
+        from routerinterp.models.versions import (
+            version_matches_approved as _exact_match,
+        )
+
+        return _exact_match(actual, expected)
+    except ImportError:
+        # Builder image may invoke this script before routerinterp is on path;
+        # fall back to an equivalent local check.
+        try:
+            actual_v = Version(actual)
+            expected_v = Version(expected)
+        except InvalidVersion:
+            return False
+        if actual_v.base_version != expected_v.base_version:
+            return False
+        if (actual_v.local or "") != (expected_v.local or ""):
+            return False
+        if expected_v.pre is None and actual_v.pre is not None:
+            return False
+        if expected_v.post is None and actual_v.post is not None:
+            return False
+        if expected_v.dev is None and actual_v.dev is not None:
+            return False
+        return True
 
 
 def require_nvcc_release(

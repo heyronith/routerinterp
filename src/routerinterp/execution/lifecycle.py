@@ -177,14 +177,48 @@ def assert_within_campaign_total(
     additional_usd: float,
     *,
     approvals: list[Any] | None = None,
+    protect_smoke_reserve: bool = True,
 ) -> None:
-    """Fail closed unless a valid campaign authorization exists and headroom remains."""
+    """Fail closed unless a valid campaign authorization exists and headroom remains.
+
+    Enforces the hard campaign cap, the conservative R3 platform-overage holdback,
+    and (by default) the $4 smoke reserve. Smoke operations pass
+    ``protect_smoke_reserve=False`` so they may consume the reserved smoke budget
+    while still respecting the holdback.
+    """
+    from routerinterp.execution.campaign_guards import (
+        R3_PLATFORM_OVERAGE_HOLDBACK_USD,
+        SMOKE_RESERVE_USD,
+        assert_smoke_reserve_intact,
+    )
+
     cap = authorized_campaign_cap_usd(approvals=approvals)
-    projected = campaign_consumed_usd(ledger) + float(additional_usd)
+    consumed = campaign_consumed_usd(ledger)
+    additional = float(additional_usd)
+    projected = consumed + additional
     if projected > cap + 1e-9:
         raise PreflightError(
             f"cumulative T005-B allocation ${projected:.6f} would exceed "
             f"authorized total ${cap:.6f}"
+        )
+    remaining_after_holdback = (
+        cap - consumed - additional - R3_PLATFORM_OVERAGE_HOLDBACK_USD
+    )
+    if remaining_after_holdback < -1e-9:
+        holdback = R3_PLATFORM_OVERAGE_HOLDBACK_USD
+        before_holdback = cap - consumed - additional
+        raise PreflightError(
+            f"budget rejected after R3 holdback ${holdback:.6f}: "
+            f"projected ${projected:.6f} leaves ${before_holdback:.6f} "
+            f"before holdback under cap ${cap:.6f}"
+        )
+    if protect_smoke_reserve:
+        assert_smoke_reserve_intact(
+            campaign_consumed_usd=consumed,
+            pending_usd=additional,
+            campaign_cap_usd=cap,
+            holdback_usd=R3_PLATFORM_OVERAGE_HOLDBACK_USD,
+            smoke_reserve_usd=SMOKE_RESERVE_USD,
         )
 
 
@@ -211,6 +245,7 @@ def require_authorization(
         ledger,
         float(estimate.total_usd),
         approvals=kwargs.get("approvals"),
+        protect_smoke_reserve=operation != "gpu_smoke",
     )
     return float(estimate.total_usd)
 
@@ -239,7 +274,10 @@ def consume_authorization(
             ledger=active,
         )
         assert_within_campaign_total(
-            active, float(estimate.total_usd), approvals=records
+            active,
+            float(estimate.total_usd),
+            approvals=records,
+            protect_smoke_reserve=operation != "gpu_smoke",
         )
         record = lookup_approval(authorization.task_id, authorization.run_id, records)
         # Image-build estimates are not enforceable Modal billing limits; still

@@ -20,6 +20,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from modal_jobs.compile_stages import compile_fa3_bounded, compile_xllm_bounded
 from routerinterp.execution.budget import (
     Authorization,
     PreflightError,
@@ -34,6 +35,17 @@ from routerinterp.execution.lifecycle import (
     save_image_record,
 )
 from routerinterp.execution.provenance import require_verified_git_sha
+from routerinterp.models.bounded_compile import (
+    AGGREGATE_WATCHDOG_SECONDS,
+    FA3_ENVELOPE,
+    FLASH_ATTENTION_DISABLE_BACKWARD_INVESTIGATION,
+    FLASH_ATTENTION_DISABLE_BACKWARD_PROPOSED,
+    FLASH_ATTENTION_DISABLE_SM80,
+    XLLM_ENVELOPE,
+    fa3_compile_env,
+    recovery_cost_plan,
+    xllm_compile_env,
+)
 from routerinterp.models.checkpoint import (
     DEFAULT_ARTIFACT_SUBDIR,
     DEFAULT_HF_SECRET_NAME,
@@ -131,17 +143,35 @@ GPU_CC = "/usr/bin/gcc-13"
 GPU_CXX = "/usr/bin/g++-13"
 GPU_CUDA_HOME = "/usr/local/cuda"
 
-GPU_COMPILE_ENV: dict[str, str] = {
+GPU_HOST_COMPILER_ENV: dict[str, str] = {
     "CC": GPU_CC,
     "CXX": GPU_CXX,
     "CUDA_HOME": GPU_CUDA_HOME,
-    "TORCH_CUDA_ARCH_LIST": "9.0",
-    "FLASH_ATTENTION_FORCE_BUILD": "TRUE",
-    "MAX_JOBS": "4",
-    "NVCC_THREADS": "4",
     "ENABLE_FLASH_ATTENTION_3": "true",
     "ROUTERINTERP_INSTALLED_DEPS_PATH": INSTALLED_DEPS_PATH,
 }
+
+# Shared host-compiler env for preflight / post-validate RUN layers.
+GPU_COMPILE_ENV: dict[str, str] = {
+    **GPU_HOST_COMPILER_ENV,
+    "TORCH_CUDA_ARCH_LIST": "9.0",
+    "FLASH_ATTENTION_FORCE_BUILD": "TRUE",
+    "FLASH_ATTENTION_DISABLE_SM80": FLASH_ATTENTION_DISABLE_SM80,
+    "MAX_JOBS": str(FA3_ENVELOPE.max_jobs),
+    "NVCC_THREADS": str(FA3_ENVELOPE.nvcc_threads),
+}
+
+
+def fa3_stage_env() -> dict[str, str]:
+    """FA3 ``run_function`` env: host compilers + bounded envelope + DISABLE_SM80."""
+    env = {**GPU_HOST_COMPILER_ENV, **fa3_compile_env()}
+    env["FLASH_ATTENTION_DISABLE_SM80"] = FLASH_ATTENTION_DISABLE_SM80
+    return env
+
+
+def xllm_stage_env() -> dict[str, str]:
+    """xLLM ``run_function`` env: host compilers + independent bounded envelope."""
+    return {**GPU_HOST_COMPILER_ENV, **xllm_compile_env()}
 
 
 def _script_identity(rel_path: str) -> dict[str, str]:
@@ -215,6 +245,23 @@ def image_recipe() -> dict[str, Any]:
             "xllm_compile",
             "post_install_validate",
         ],
+        "bounded_compile": {
+            "modal_api": "Image.run_function",
+            "modal_sdk": PINNED_MODAL_SDK,
+            "aggregate_watchdog_seconds": AGGREGATE_WATCHDOG_SECONDS,
+            "flash_attention_disable_sm80": FLASH_ATTENTION_DISABLE_SM80,
+            "flash_attention_disable_backward_proposed": (
+                FLASH_ATTENTION_DISABLE_BACKWARD_PROPOSED
+            ),
+            "flash_attention_disable_backward_investigation": (
+                FLASH_ATTENTION_DISABLE_BACKWARD_INVESTIGATION
+            ),
+            "fa3": FA3_ENVELOPE.to_dict(),
+            "xllm": XLLM_ENVELOPE.to_dict(),
+            "wheel_artifacts_volume": ARTIFACTS_VOLUME,
+            "wheel_artifacts_mount": ARTIFACTS_MOUNT,
+            "recovery_cost_plan_usd": recovery_cost_plan().total_usd,
+        },
         "installed_versions_path": INSTALLED_DEPS_PATH,
         "flash_attention": {
             "package": "flash_attn_3",
@@ -223,6 +270,9 @@ def image_recipe() -> dict[str, Any]:
             "subdirectory": "hopper",
             "requires_build_python_packages": list(GPU_BUILD_PYTHON_PACKAGES),
             "force_build": True,
+            "disable_sm80": True,
+            "disable_backward_proposed": FLASH_ATTENTION_DISABLE_BACKWARD_PROPOSED,
+            "bounded_stage": FA3_ENVELOPE.to_dict(),
             "install": (
                 "python -m pip install --no-build-isolation "
                 f"git+https://github.com/Dao-AILab/flash-attention.git@"
@@ -260,7 +310,10 @@ def image_recipe() -> dict[str, Any]:
         "build_risks": [
             "FA3 hopper CUDA extension compile time/failure on Modal builders",
             "xLLM xllm_extension CUDA compile (many kernels; needs devel image)",
-            "Image build wall-clock cannot be bounded reliably before execution",
+            (
+                "Compile stages use Image.run_function bounds; "
+                "aggregate watchdog covers startup"
+            ),
             "PyTorch must install from cu128 index (PyPI default is CUDA 13.0)",
         ],
     }
@@ -347,12 +400,27 @@ def _post_install_validate_command() -> str:
     )
 
 
-def gpu_image_build_commands() -> list[dict[str, str]]:
-    """All GPU image shell commands that become Modal ``RUN`` layers.
+def gpu_image_shell_run_commands() -> list[dict[str, str]]:
+    """Shell stages that remain Modal ``run_commands`` / Dockerfile ``RUN`` layers."""
+    return [
+        {
+            "stage": "compiler_preflight",
+            "command": f"bash {GPU_PREFLIGHT_REMOTE}",
+        },
+        {
+            "stage": "post_install_validate",
+            "command": _post_install_validate_command(),
+        },
+    ]
 
-    Each ``command`` must be a single physical line (no embedded newlines) so
-    Modal Dockerfile generation cannot mis-parse intermediate lines as
-    instructions (T005-B-R2 failure mode).
+
+def gpu_image_build_commands() -> list[dict[str, Any]]:
+    """Documented compile/install commands (syntax-checked; FA3/xLLM via run_function).
+
+    Preflight and post-validate still become ``RUN`` layers. FA3/xLLM command
+    strings remain single-line (no embedded newlines) for bash -n validation and
+    provenance documentation; they execute inside bounded ``run_function`` bodies
+    rather than unbounded ``run_commands`` layers.
     """
     pins = load_huginn_pins()
     return [
@@ -363,10 +431,12 @@ def gpu_image_build_commands() -> list[dict[str, str]]:
         {
             "stage": "fa3_compile",
             "command": _fa3_install_command(),
+            "execution": "Image.run_function",
         },
         {
             "stage": "xllm_compile",
             "command": _xllm_install_command(code_commit=pins.code_commit),
+            "execution": "Image.run_function",
         },
         {
             "stage": "post_install_validate",
@@ -517,8 +587,8 @@ def validate_gpu_image_definition_local(modal_module: Any) -> dict[str, Any]:
     syntax = validate_gpu_build_command_syntax()
     image = build_gpu_image(modal_module)
     run_commands = _collect_dockerfile_run_commands(image)
-    expected = {entry["command"] for entry in gpu_image_build_commands()}
-    missing = sorted(expected - set(run_commands))
+    expected_shell = {entry["command"] for entry in gpu_image_shell_run_commands()}
+    missing = sorted(expected_shell - set(run_commands))
     multiline = [cmd for cmd in run_commands if "\n" in cmd or "\r" in cmd]
     if missing:
         raise RuntimeError(f"expected RUN commands missing from Image: {missing}")
@@ -526,15 +596,54 @@ def validate_gpu_image_definition_local(modal_module: Any) -> dict[str, Any]:
         raise RuntimeError(
             f"Image definition still embeds multiline RUN commands: {multiline!r}"
         )
-    # Stage markers must appear as independent single-line invocations.
+    # Shell stage markers must appear as independent single-line RUN layers.
     for needle in (
         f"bash {GPU_PREFLIGHT_REMOTE}",
         f"bash {GPU_POST_VALIDATE_REMOTE}",
-        FA3_COMMIT,
-        XLLM_COMMIT,
     ):
         if not any(needle in cmd for cmd in run_commands):
             raise RuntimeError(f"Image RUN layers missing expected marker {needle!r}")
+    # FA3/xLLM must not remain unbounded run_commands layers.
+    for commit in (FA3_COMMIT, XLLM_COMMIT):
+        if any(commit in cmd for cmd in run_commands):
+            raise RuntimeError(
+                f"compile commit {commit!r} still present in unbounded RUN layers"
+            )
+
+    build_source = inspect.getsource(build_gpu_image)
+    run_function_count = build_source.count(".run_function(")
+    run_commands_count = build_source.count(".run_commands(")
+    if run_function_count != 2:
+        raise RuntimeError(
+            "expected exactly 2 bounded run_function stages, "
+            f"found {run_function_count}"
+        )
+    if run_commands_count != 2:
+        raise RuntimeError(
+            "expected exactly 2 shell run_commands stages, "
+            f"found {run_commands_count}"
+        )
+    if "FLASH_ATTENTION_DISABLE_SM80" not in build_source:
+        raise RuntimeError(
+            "build_gpu_image missing FLASH_ATTENTION_DISABLE_SM80 wiring"
+        )
+    if (
+        "compile_fa3_bounded" not in build_source
+        or "compile_xllm_bounded" not in build_source
+    ):
+        raise RuntimeError(
+            "build_gpu_image missing bounded compile stage callables"
+        )
+
+    recipe = image_recipe()
+    bounded = recipe.get("bounded_compile") or {}
+    if bounded.get("flash_attention_disable_sm80") != FLASH_ATTENTION_DISABLE_SM80:
+        raise RuntimeError("recipe missing FLASH_ATTENTION_DISABLE_SM80=TRUE")
+    fa3_timeout = int(bounded.get("fa3", {}).get("timeout_seconds", 0))
+    if fa3_timeout != FA3_ENVELOPE.timeout_seconds:
+        raise RuntimeError("recipe FA3 timeout does not match envelope")
+    if float(bounded.get("fa3", {}).get("cpu", 0)) != FA3_ENVELOPE.cpu:
+        raise RuntimeError("recipe FA3 cpu does not match envelope")
 
     return {
         "ok": True,
@@ -546,19 +655,24 @@ def validate_gpu_image_definition_local(modal_module: Any) -> dict[str, Any]:
         "xllm_compiled": False,
         "syntax": syntax,
         "run_command_count": len(run_commands),
+        "run_function_stages": 2,
+        "shell_run_stages": 2,
         "stage_commands": gpu_image_build_commands(),
+        "shell_run_commands": gpu_image_shell_run_commands(),
         "multiline_run_commands": multiline,
         "recipe_hash": image_recipe_hash(),
+        "bounded_compile": bounded,
+        "disable_backward_proposed": FLASH_ATTENTION_DISABLE_BACKWARD_PROPOSED,
     }
 
 
 def build_gpu_image(modal_module: Any) -> Any:
     """CUDA / PyTorch / FA3 / xLLM image definition (not built on CPU import).
 
-    Build stages are separate ``run_commands`` layers so a successful preflight
-    or FA3 layer can be reused across rebuilds. Compiler preflight and post
-    validation live in standalone scripts copied with ``add_local_file(copy=True)``
-    and invoked via single-line ``RUN`` instructions.
+    Compiler preflight and post-validation remain single-line ``run_commands``
+    layers. FA3 and xLLM compile stages use separately bounded
+    ``Image.run_function`` envelopes (Modal SDK 1.7.0) with artifact-volume
+    wheel persistence. Definition construction does not hydrate or compile.
     """
     constraints = parse_gpu_constraints()
     req_lines = [
@@ -569,6 +683,11 @@ def build_gpu_image(modal_module: Any) -> Any:
     root = repo_root()
     compile_env = dict(GPU_COMPILE_ENV)
     stages = {entry["stage"]: entry["command"] for entry in gpu_image_build_commands()}
+    artifacts_vol = modal_module.Volume.from_name(
+        ARTIFACTS_VOLUME, create_if_missing=False
+    )
+    fa3_env = fa3_stage_env()
+    xllm_env = xllm_stage_env()
 
     image = (
         modal_module.Image.from_registry(
@@ -621,15 +740,23 @@ def build_gpu_image(modal_module: Any) -> Any:
             stages["compiler_preflight"],
             env=compile_env,
         )
-        # Stage: fa3_compile (pinned hopper commit).
-        .run_commands(
-            stages["fa3_compile"],
-            env=compile_env,
+        # Stage: fa3_compile — separately bounded Image.run_function.
+        .run_function(
+            compile_fa3_bounded,
+            volumes={ARTIFACTS_MOUNT: artifacts_vol},
+            timeout=FA3_ENVELOPE.timeout_seconds,
+            cpu=FA3_ENVELOPE.cpu,
+            memory=FA3_ENVELOPE.memory_mib,
+            env=fa3_env,
         )
-        # Stage: xllm_compile (pinned xllm-loop commit).
-        .run_commands(
-            stages["xllm_compile"],
-            env=compile_env,
+        # Stage: xllm_compile — independently bounded Image.run_function.
+        .run_function(
+            compile_xllm_bounded,
+            volumes={ARTIFACTS_MOUNT: artifacts_vol},
+            timeout=XLLM_ENVELOPE.timeout_seconds,
+            cpu=XLLM_ENVELOPE.cpu,
+            memory=XLLM_ENVELOPE.memory_mib,
+            env=xllm_env,
         )
         # Stage: post_install_validate (freeze + importability checks).
         .run_commands(
@@ -641,6 +768,7 @@ def build_gpu_image(modal_module: Any) -> Any:
                 "ENABLE_FLASH_ATTENTION_3": "true",
                 "HF_XET_HIGH_PERFORMANCE": "1",
                 "TORCH_CUDA_ARCH_LIST": "9.0",
+                "FLASH_ATTENTION_DISABLE_SM80": FLASH_ATTENTION_DISABLE_SM80,
                 "CUDA_HOME": GPU_CUDA_HOME,
                 "CC": GPU_CC,
                 "CXX": GPU_CXX,
@@ -1027,13 +1155,31 @@ def execute_volume_create(
     return result
 
 
+def _image_build_stop_fn(app: Any) -> dict[str, Any]:
+    """Attempt remote Modal application termination for the aggregate watchdog."""
+    stopper = getattr(app, "stop", None)
+    if callable(stopper):
+        result = stopper()
+        return {"ok": True, "method": "app.stop", "result": result}
+    # Modal App.run context managers exit on exception; signal success so the
+    # watchdog raises WatchdogTimeoutError after recording the stop attempt.
+    return {"ok": True, "method": "exception_propagation"}
+
+
 def execute_image_build(
     authorization: Authorization,
     *,
     which: str = "gpu",
     requested_spec: ResourceSpec | None = None,
 ) -> dict[str, Any]:
-    """Verify Git provenance, authorize, then build image inside ``app.run()``."""
+    """Verify Git provenance, authorize, then build image inside ``app.run()``.
+
+    An aggregate wall-clock watchdog covers startup, image construction,
+    compilation, and cancellation. Remote builds are not executed under the
+    T005-B-R4-A $0 authorization.
+    """
+    from routerinterp.execution.watchdog import AggregateWatchdog
+
     git_sha = _git_sha()
     spec, estimated = consume_authorization(
         "image_build", authorization, requested_spec=requested_spec
@@ -1047,9 +1193,19 @@ def execute_image_build(
         raise PreflightError(f"unknown image target: {which}")
     app = runtime["app"]
     image = runtime["image"]
+    watchdog = AggregateWatchdog(
+        limit_seconds=float(AGGREGATE_WATCHDOG_SECONDS),
+        stop_fn=lambda: _image_build_stop_fn(app),
+    )
+    watchdog.mark_stage("authorization_consumed")
+    poller = None
     with app.run():
         try:
+            watchdog.mark_stage("app_started")
+            poller = watchdog.start_background_poller(interval_seconds=5.0)
+            watchdog.mark_stage("image_build_start")
             built = image.build(app)
+            watchdog.mark_stage("image_build_complete")
             image_id = getattr(built, "object_id", None) or getattr(
                 built, "image_id", None
             )
@@ -1077,9 +1233,11 @@ def execute_image_build(
                 "image_build_estimate_only": True,
                 "installed_versions_path": INSTALLED_DEPS_PATH,
                 "constraints_applied": True,
+                "aggregate_watchdog_seconds": AGGREGATE_WATCHDOG_SECONDS,
+                "watchdog_stages": list(watchdog.stages),
             }
         finally:
-            pass
+            watchdog.stop_background_poller(poller)
 
 
 def execute_download(

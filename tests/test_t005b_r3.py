@@ -78,7 +78,9 @@ def test_build_commands_are_single_line_and_pass_bash_n() -> None:
         assert "\r" not in entry["command"]
     assert commands[0]["command"] == f"bash {huginn_job.GPU_PREFLIGHT_REMOTE}"
     assert huginn_job.FA3_COMMIT in commands[1]["command"]
+    assert commands[1].get("execution") == "Image.run_function"
     assert huginn_job.XLLM_COMMIT in commands[2]["command"]
+    assert commands[2].get("execution") == "Image.run_function"
     assert huginn_job.GPU_POST_VALIDATE_REMOTE in commands[3]["command"]
 
     syntax = huginn_job.validate_gpu_build_command_syntax()
@@ -97,8 +99,9 @@ def test_no_multiline_run_commands_or_heredoc_in_build_gpu_image() -> None:
     assert "add_local_file" in build_fn
     assert "GPU_PREFLIGHT_REMOTE" in build_fn
     assert "GPU_POST_VALIDATE_REMOTE" in build_fn
-    # Four independently staged run_commands blocks.
-    assert build_fn.count(".run_commands(") == 4
+    # Preflight + post-validate remain run_commands; FA3/xLLM use run_function.
+    assert build_fn.count(".run_commands(") == 2
+    assert build_fn.count(".run_function(") == 2
 
 
 def test_local_modal_sdk_image_definition_validation() -> None:
