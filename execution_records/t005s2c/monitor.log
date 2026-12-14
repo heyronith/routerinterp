@@ -1,0 +1,11 @@
+2026-12-14T17:57:38.770376+00:00 monitor_start
+2026-12-14T17:57:38.770683+00:00 heartbeat inflight=[]
+2026-12-14T17:57:48.780043+00:00 inflight_seen op=throughput_calibration app_id=None
+2026-12-14T17:57:53.783358+00:00 heartbeat inflight=['throughput_calibration']
+2026-12-14T17:57:53.784396+00:00 app_id_captured op=throughput_calibration app_id=ap-3LogVOFQv33jURwbYWWwio
+2026-12-14T17:58:08.799617+00:00 heartbeat inflight=['throughput_calibration']
+2026-12-14T17:58:23.821387+00:00 heartbeat inflight=['throughput_calibration']
+2026-12-14T17:58:38.845419+00:00 heartbeat inflight=['throughput_calibration']
+2026-12-14T17:58:53.875766+00:00 heartbeat inflight=['throughput_calibration']
+2026-12-14T17:59:08.891802+00:00 heartbeat inflight=['throughput_calibration']
+2026-12-14T17:59:18.904483+00:00 monitor_stop
