@@ -109,6 +109,15 @@ def approved_config_hashes() -> dict[str, str]:
     return hashes
 
 
+# Build helpers required before FA3/xLLM ``--no-build-isolation`` installs.
+GPU_BUILD_PYTHON_PACKAGES: tuple[str, ...] = (
+    "wheel",
+    "setuptools",
+    "packaging",
+    "ninja",
+)
+
+
 def image_recipe() -> dict[str, Any]:
     pins = load_huginn_pins()
     constraints = parse_gpu_constraints()
@@ -122,17 +131,27 @@ def image_recipe() -> dict[str, Any]:
         "pinned_packages": dict(constraints["pinned"]),
         "unresolved_packages": dict(constraints["unresolved"]),
         "constraints_applied_during_image_build": True,
+        "build_python_packages": {
+            name: (
+                "required_before_fa3_and_xllm_no_build_isolation"
+                if name != "ninja"
+                else "required_for_cuda_extension_builds"
+            )
+            for name in GPU_BUILD_PYTHON_PACKAGES
+        },
         "installed_versions_path": INSTALLED_DEPS_PATH,
         "flash_attention": {
             "package": "flash_attn_3",
             "version": "3.0.0",
             "commit": FA3_COMMIT,
             "subdirectory": "hopper",
+            "requires_build_python_packages": list(GPU_BUILD_PYTHON_PACKAGES),
         },
         "xllm_loop": {
             "repo": "https://github.com/ifm-ai/xllm-loop",
             "commit": pins.code_commit,
             "native_loader": pins.loader,
+            "requires_build_python_packages": list(GPU_BUILD_PYTHON_PACKAGES),
         },
         "huggingface_hub": PINNED_HUGGINGFACE_HUB,
         "remote_root": REMOTE_ROOT,
@@ -241,8 +260,8 @@ def build_gpu_image(modal_module: Any) -> Any:
             *req_lines,
             extra_options=f"-c {CONSTRAINTS_REMOTE}",
         )
-        # FA3 hopper metadata/build requires wheel under --no-build-isolation.
-        .pip_install("wheel", "setuptools", "packaging", "ninja")
+        # FA3 hopper + xLLM editable installs require these under --no-build-isolation.
+        .pip_install(*GPU_BUILD_PYTHON_PACKAGES)
         .run_commands(
             "python -m pip install --no-build-isolation "
             f'"{fa3_url}"',
@@ -410,6 +429,15 @@ def huginn_smoke_test(
     payload = result.as_dict()
     payload["operation"] = "gpu_smoke"
     payload["volume_name"] = MODELS_VOLUME
+    freeze_path = Path(INSTALLED_DEPS_PATH)
+    if freeze_path.is_file():
+        payload["installed_dependencies_freeze"] = freeze_path.read_text(
+            encoding="utf-8"
+        )
+        payload["installed_dependencies_path"] = INSTALLED_DEPS_PATH
+    else:
+        payload["installed_dependencies_freeze"] = None
+        payload["installed_dependencies_path"] = INSTALLED_DEPS_PATH
     return payload
 
 

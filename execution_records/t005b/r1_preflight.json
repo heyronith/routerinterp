@@ -1,0 +1,44 @@
+{
+  "build_python_packages": [
+    "wheel",
+    "setuptools",
+    "packaging",
+    "ninja"
+  ],
+  "campaign_cap_usd": 15.0,
+  "campaign_consumed_usd": 4.4369102,
+  "gpu_smoke_estimate_usd": 3.4877008,
+  "image_build_estimate_usd": 1.4533104,
+  "ledger_preserved": {
+    "T005-B-checkpoint-download": 1.1802672,
+    "T005-B-image-build": 1.4533104,
+    "T005-B-volume-create": 1.8033325999999998
+  },
+  "no_redownload": true,
+  "platform_billing_before": {
+    "billed_cost_usd": 3.2,
+    "metered_cost_usd": 71.86,
+    "note": "No additional delayed image-build charges visible beyond prior $0.03 ephemeral delta; pending charges still possible"
+  },
+  "prerequisite_commit": "624d69c9712e3a539fc4248357c2eb7224766137",
+  "preserve_checkpoint": true,
+  "preserve_volumes": true,
+  "proceed": true,
+  "rebuild_and_smoke_need_usd": 4.9410112,
+  "recipe_hash": "6f793e37c66aaa29c51f5ab8e6e5590d391f497dda8fd85564daeeecb1b5ee5d",
+  "remaining_usd": 10.5630898,
+  "retry_run_id": "T005-B-image-build-R1",
+  "task": "T005-B-R1",
+  "volumes_verified": {
+    "routerinterp-artifacts": {
+      "created_at": "2026-12-13 18:31:14.609207-06:00",
+      "hydrated": true,
+      "object_id": "vo-WHnt6WfTyopmN8UjrB1ogw"
+    },
+    "routerinterp-models": {
+      "created_at": "2026-12-13 18:31:14.448169-06:00",
+      "hydrated": true,
+      "object_id": "vo-wVf4N4iU1RZ1cS69jczVF9"
+    }
+  }
+}

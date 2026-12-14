@@ -64,6 +64,12 @@ OPERATION_RUN_IDS: dict[OperationName, str] = {
     "gpu_smoke": "T005-B-gpu-smoke",
 }
 
+# Explicitly authorized one-shot retries (must also appear in authorizations.toml).
+# Arbitrary run IDs are rejected; only listed retries bind to the operation.
+OPERATION_RETRY_RUN_IDS: dict[OperationName, frozenset[str]] = {
+    "image_build": frozenset({"T005-B-image-build-R1"}),
+}
+
 CAMPAIGN_RUN_ID = "T005-B-total"
 CAMPAIGN_PREFIX = "T005-B-"
 IMAGE_ID_STORE = "results/t005b_image_ids.json"
@@ -84,12 +90,18 @@ def expected_run_id(operation: OperationName) -> str:
     return OPERATION_RUN_IDS[operation]
 
 
+def allowed_run_ids(operation: OperationName) -> frozenset[str]:
+    """Primary run id plus any explicitly authorized retries for the operation."""
+    retries = OPERATION_RETRY_RUN_IDS.get(operation, frozenset())
+    return frozenset({OPERATION_RUN_IDS[operation]}) | retries
+
+
 def assert_run_id_bound(operation: OperationName, authorization: Authorization) -> None:
-    expected = expected_run_id(operation)
-    if authorization.run_id != expected:
+    allowed = allowed_run_ids(operation)
+    if authorization.run_id not in allowed:
         raise PreflightError(
             f"run_id {authorization.run_id!r} is not bound to operation "
-            f"{operation!r} (expected {expected!r})"
+            f"{operation!r} (allowed {sorted(allowed)!r})"
         )
 
 

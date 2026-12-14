@@ -1,7 +1,7 @@
 """Executable local entrypoint for authorized T005-B operations.
 
 Does not contact Modal unless an authorized operation is invoked and
-approvals/ledger allow it. Production authorizations remain empty.
+approvals/ledger allow it.
 
 Exact invocations (from the repository root, with the project venv active):
 
@@ -11,7 +11,9 @@ Exact invocations (from the repository root, with the project venv active):
   # Authorized operations (require configs/authorizations.toml entries for
   # T005-B-total plus the matching per-operation run_id):
   python -m routerinterp.execution.t005b_ops volume-create
-  python -m routerinterp.execution.t005b_ops image-build [--which gpu|download]
+  python -m routerinterp.execution.t005b_ops image-build --which gpu
+  python -m routerinterp.execution.t005b_ops image-build --which gpu \\
+      --run-id T005-B-image-build-R1
   python -m routerinterp.execution.t005b_ops checkpoint-download
   python -m routerinterp.execution.t005b_ops gpu-smoke
 
@@ -29,7 +31,10 @@ from typing import Any
 from routerinterp.execution.budget import Authorization, PreflightError
 from routerinterp.execution.lifecycle import (
     CAMPAIGN_RUN_ID,
+    OPERATION_RETRY_RUN_IDS,
     OPERATION_RUN_IDS,
+    OperationName,
+    allowed_run_ids,
     operation_estimate,
 )
 from routerinterp.models.estimate import t005b_cost_plan
@@ -45,6 +50,19 @@ def _authorization(run_id: str) -> Authorization:
     )
 
 
+def _resolve_run_id(operation: OperationName, run_id: str | None) -> str:
+    """Use the primary run id unless an explicitly allowed retry is requested."""
+    if run_id is None:
+        return OPERATION_RUN_IDS[operation]
+    allowed = allowed_run_ids(operation)
+    if run_id not in allowed:
+        raise PreflightError(
+            f"run_id {run_id!r} is not allowed for {operation!r}; "
+            f"allowed={sorted(allowed)!r}"
+        )
+    return run_id
+
+
 def cmd_construct_local() -> dict[str, Any]:
     import modal_jobs.huginn_integration as huginn_job
 
@@ -55,6 +73,9 @@ def cmd_plan() -> dict[str, Any]:
     return {
         "campaign_run_id": CAMPAIGN_RUN_ID,
         "operation_run_ids": dict(OPERATION_RUN_IDS),
+        "operation_retry_run_ids": {
+            k: sorted(v) for k, v in OPERATION_RETRY_RUN_IDS.items()
+        },
         "cost_plan": t005b_cost_plan(),
         "estimates": {
             name: operation_estimate(name)  # type: ignore[arg-type]
@@ -70,6 +91,10 @@ def cmd_plan() -> dict[str, Any]:
             "image-build": (
                 "python -m routerinterp.execution.t005b_ops "
                 "image-build --which gpu"
+            ),
+            "image-build-R1": (
+                "python -m routerinterp.execution.t005b_ops "
+                "image-build --which gpu --run-id T005-B-image-build-R1"
             ),
             "checkpoint-download": (
                 "python -m routerinterp.execution.t005b_ops checkpoint-download"
@@ -88,11 +113,12 @@ def cmd_volume_create() -> dict[str, Any]:
     )
 
 
-def cmd_image_build(which: str) -> dict[str, Any]:
+def cmd_image_build(which: str, run_id: str | None = None) -> dict[str, Any]:
     import modal_jobs.huginn_integration as huginn_job
 
+    resolved = _resolve_run_id("image_build", run_id)
     return huginn_job.execute_image_build(
-        _authorization(OPERATION_RUN_IDS["image_build"]),
+        _authorization(resolved),
         which=which,
     )
 
@@ -122,6 +148,14 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("volume-create", help="Authorized volume create+verify")
     img = sub.add_parser("image-build", help="Authorized Modal image build")
     img.add_argument("--which", choices=("gpu", "download"), default="gpu")
+    img.add_argument(
+        "--run-id",
+        default=None,
+        help=(
+            "Primary or explicitly authorized retry run id "
+            "(e.g. T005-B-image-build-R1)"
+        ),
+    )
     sub.add_parser("checkpoint-download", help="Authorized CPU checkpoint download")
     sub.add_parser("gpu-smoke", help="Authorized H100 FA3 smoke")
     return parser
@@ -138,7 +172,7 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "volume-create":
             result = cmd_volume_create()
         elif args.command == "image-build":
-            result = cmd_image_build(args.which)
+            result = cmd_image_build(args.which, run_id=args.run_id)
         elif args.command == "checkpoint-download":
             result = cmd_checkpoint_download()
         elif args.command == "gpu-smoke":
