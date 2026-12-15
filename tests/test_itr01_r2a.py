@@ -121,8 +121,15 @@ def test_behavioral_scoring_rejects_missing_archive(
 
 def test_spend_and_termination_reconciliation() -> None:
     report = build_spend_reconciliation_report()
-    assert report["ledger_reconciliation"]["stock_fa2"]["consumed"] is True
-    assert report["ledger_reconciliation"]["differential"]["consumed"] is True
+    ledger = report["ledger_reconciliation"]
+    assert ledger["ledger_source"] in {
+        "committed_snapshot",
+        "live_results_ledger",
+    }
+    assert ledger["stock_fa2"]["consumed"] is True
+    assert ledger["differential"]["consumed"] is True
+    assert ledger["stock_fa2"]["within_ceiling"] is True
+    assert ledger["differential"]["within_ceiling"] is True
     assert report["termination"]["stock_fa2"]["termination_verification"]["ok"] is True
     assert report["ok"] is True
 

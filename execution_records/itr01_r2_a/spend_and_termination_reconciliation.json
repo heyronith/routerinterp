@@ -20,7 +20,8 @@
       "run_id": "ITR-01-R2-l40s-differential",
       "within_ceiling": true
     },
-    "ledger_path": "results/budget_ledger.json",
+    "ledger_path": "execution_records/itr01_r2_a/ledger_snapshot.json",
+    "ledger_source": "committed_snapshot",
     "ok": true,
     "stock_fa2": {
       "authorization_ceiling_usd": 5.0,

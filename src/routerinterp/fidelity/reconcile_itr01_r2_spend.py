@@ -27,7 +27,15 @@ def _load_json(path: Path) -> dict[str, Any] | None:
 
 def reconcile_ledger(*, root: Path | None = None) -> dict[str, Any]:
     root = root or repo_root()
-    ledger_path = root / "results" / "budget_ledger.json"
+    # Prefer committed snapshot (results/ is gitignored); fall back to live ledger.
+    snapshot_path = root / EVIDENCE_DIR / "ledger_snapshot.json"
+    live_path = root / "results" / "budget_ledger.json"
+    if snapshot_path.is_file():
+        ledger_path = snapshot_path
+        ledger_source = "committed_snapshot"
+    else:
+        ledger_path = live_path
+        ledger_source = "live_results_ledger"
     ledger = _load_json(ledger_path) or {}
     consumed = dict(ledger.get("consumed") or {})
     stock_consumed = float(consumed.get(STOCK_RUN_ID) or 0.0)
@@ -55,6 +63,7 @@ def reconcile_ledger(*, root: Path | None = None) -> dict[str, Any]:
     diff_row = _row(DIFF_RUN_ID, diff_consumed)
     return {
         "ledger_path": str(ledger_path.relative_to(root)),
+        "ledger_source": ledger_source,
         "task_id": TASK_ID,
         "stock_fa2": stock_row,
         "differential": diff_row,
