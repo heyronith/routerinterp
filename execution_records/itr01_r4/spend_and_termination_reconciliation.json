@@ -1,0 +1,28 @@
+{
+  "apps_stopped": true,
+  "arc_easy_delta_pp": -9.30134680134681,
+  "behavioral_carryover_completed": true,
+  "campaign_ceiling_usd": 10.0,
+  "cpu_preflight_app_id": "ap-RsB5Kvo0jd8LLjF5IYRCK2",
+  "finished_at_utc": "2026-12-15T19:50:33.120947+00:00",
+  "gpu_app_id": "ap-TxDBMcWlIjQcsGQCHe4ZWB",
+  "hellaswag_acc_pp": 55.476996614220276,
+  "ledger_consumed": {
+    "ITR-01-R4-cpu-preflight": 0.0389028,
+    "ITR-01-R4-l40s-path-c-full-behavioral": 9.6585796
+  },
+  "ledger_consumed_total_usd": 9.6974824,
+  "ledger_vs_billed_note": "Ledger amounts are preflight authorization estimates consumed at launch. Modal workspace billing statements remain the authoritative actual billed expenditure.",
+  "no_T006": true,
+  "no_automatic_retries": true,
+  "no_stock_xllm_install": true,
+  "no_threshold_relaxation": true,
+  "ok": true,
+  "scientific_ok": true,
+  "task_id": "ITR-01-R4",
+  "volume_commits": {
+    "all_ok": true,
+    "n": 1557
+  },
+  "within_campaign_ceiling": true
+}

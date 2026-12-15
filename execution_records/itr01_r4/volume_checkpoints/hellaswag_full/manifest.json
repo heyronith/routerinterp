@@ -1,0 +1,26 @@
+{
+  "benchmark": "hellaswag",
+  "dataset_sha256": "10ffe00e9792ec01d6f9528374ea92e77fc5fe50eee21f2b4464db9db9cd6696",
+  "deterministic_order": "dataset_index_ascending",
+  "execution_provenance": {
+    "code_commit": "755c7b3a91081fe0f83500eabd53bd2490b8b745",
+    "dataset_sha256": "10ffe00e9792ec01d6f9528374ea92e77fc5fe50eee21f2b4464db9db9cd6696",
+    "git_commit_sha": "43386df79ae6db30a5c9cdee10f111459509f0ed",
+    "hub_id": "IFM/LoopedLM-P1-moe-huginn-500b",
+    "model_checkpoint_id": "checkpoint_0119210",
+    "model_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+    "run_id": "ITR-01-R4-l40s-path-c-full-behavioral-hellaswag",
+    "scoring_protocol": "hellaswag_native_acc_max_text_len_256"
+  },
+  "freeze_expert_identities": null,
+  "git_commit_sha": "43386df79ae6db30a5c9cdee10f111459509f0ed",
+  "item_id_field": "index",
+  "model_checkpoint_id": "checkpoint_0119210",
+  "model_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+  "n_expected": 10042,
+  "protocol_id": "hellaswag_native_acc_max_text_len_256",
+  "run_id": "ITR-01-R4-l40s-path-c-full-behavioral-hellaswag",
+  "scoring_protocol": "hellaswag_native_acc_max_text_len_256",
+  "seed": 0,
+  "split": "validation"
+}

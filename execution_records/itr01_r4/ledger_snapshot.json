@@ -1,0 +1,9 @@
+{
+  "consumed_itr01_r4": {
+    "ITR-01-R4-cpu-preflight": 0.0389028,
+    "ITR-01-R4-l40s-path-c-full-behavioral": 9.6585796
+  },
+  "consumed_total_usd": 9.6974824,
+  "note": "Ledger consume != Modal billed spend",
+  "source": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/results/budget_ledger.json"
+}

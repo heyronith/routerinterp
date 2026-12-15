@@ -1,0 +1,37 @@
+{
+  "arc_easy_behavioral": {
+    "absolute_tolerance_pp": 1.5,
+    "acceptance_range_pp": [
+      -11.1,
+      -8.1
+    ],
+    "measured_delta_pp": -9.30134680134681,
+    "metric": "B2_arc_easy_frozen_expert",
+    "ok": true,
+    "published_delta_pp": -9.6,
+    "sign_must_match_published": true,
+    "sign_ok": true,
+    "thresholds_relaxed": false
+  },
+  "hellaswag_behavioral": {
+    "absolute_tolerance_pp": 1.0,
+    "acceptance_range_pp": [
+      54.1,
+      56.1
+    ],
+    "measured_acc_pp": 55.476996614220276,
+    "metric": "B1_hellaswag_val_0shot_acc",
+    "ok": true,
+    "published_target_pp": 55.1,
+    "thresholds_relaxed": false
+  },
+  "ok": true,
+  "termination": {
+    "app_id": "ap-TxDBMcWlIjQcsGQCHe4ZWB",
+    "app_id_matched": true,
+    "ok": true,
+    "require_verified_termination": true,
+    "state": "STOPPED",
+    "verified": true
+  }
+}

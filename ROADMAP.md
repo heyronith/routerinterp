@@ -1,6 +1,6 @@
 # Roadmap
 
-**Status:** Phase 1 **complete**. IPR-01 **CLEARED**. Pretrained path through **T005-S2-J** executed/archived. **ITR-01 FAIL** at `f561e4b…`; remediations through **R2-A** archived (C-vs-D exact-zero vs fallback; stock FA2 = failed dependency probe). **ITR-01-R3** locks Path-C numerical policy. **ITR-01-R3-A** subset carryover **scientific FAIL**. **ITR-01-R4** full Path-C HS+ARC revalidation under ≤$10. **T006 blocked** until ITR-01 A.7 clears under research-lead audit (stock-kernel equivalence still uncleared).  
+**Status:** Phase 1 **complete**. IPR-01 **CLEARED**. Pretrained path through **T005-S2-J** executed/archived. **ITR-01 FAIL** at `f561e4b…`; remediations through **R2-A** archived (C-vs-D exact-zero vs fallback; stock FA2 = failed dependency probe). **ITR-01-R3** locks Path-C numerical policy. **ITR-01-R3-A** subset carryover **scientific FAIL**. **ITR-01-R4** full Path-C HS+ARC revalidation **PASS** (HS 55.48%; ARC Δ −9.30 pp; ≤$10). **T006 blocked** until ITR-01 A.7 clears under research-lead audit (stock-kernel equivalence still uncleared).  
 
 **Budget (T005-P-R1 / T005-M):** project target **$100** (≤$30 credits; overrun needs explicit user approval, not auto-abandon); personal max **$70**; conservative planning **$55** (historical platform ≈**$5.06** + phase ceilings). Ledger auth ≈**$13.05** ≠ platform billed. Fail-closed authorizations preserved. Huginn-500B only; replication deferred. H1 confirmatory (power-gated); H2 confirmatory gated on H1; H3 pre-registered exploratory.
 
@@ -92,7 +92,7 @@ May proceed after IPR-01 clearance. T005-A is the authorized local preparation; 
 | ITR-01-R2 / R2-A | Paid differential + offline evidence analysis | **Complete** — C-vs-D exact-zero vs fallback; stock FA2 = failed dependency probe; evidence `execution_records/itr01_r2/` + `itr01_r2_a/` |
 | ITR-01-R3 | Final numerical policy + Path-C behavioral validation (≤$3) | **Policy locked; behavioral incomplete** — ≤$3 headroom exhausted on aborted launches; evidence `execution_records/itr01_r3/` |
 | ITR-01-R3-A | Behavioral completion (additional ≤$3; CPU preflight → Path-C B=1) | **Complete; scientific FAIL** — coverage 500/500; HS/ARC agreement <99%; archived `execution_records/itr01_r3a/`; no retry |
-| ITR-01-R4 | Full Path-C behavioral revalidation (≤$10; full HS + ARC paired) | **In progress** — evidence `execution_records/itr01_r4/` |
+| ITR-01-R4 | Full Path-C behavioral revalidation (≤$10; full HS + ARC paired) | **Complete; scientific PASS** — HS 55.48% / ARC Δ −9.30 pp; archived `execution_records/itr01_r4/` |
 | T005 | Huginn-500B integration (complete only after runtime + fidelity gate) | **Incomplete — ITR-01 A.7 not yet cleared** |
 | T006 | Architecture mapping (empirical 8/12/8 map; cross-iteration routers; site verification) | Not started — **blocked until ITR-01 clears** |
 
