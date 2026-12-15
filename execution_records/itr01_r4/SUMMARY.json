@@ -1,22 +1,63 @@
 {
-  "acceptance_thresholds_ok": true,
-  "authorization_status": "proposed",
+  "acceptance": {
+    "arc_easy_behavioral": {
+      "absolute_tolerance_pp": 1.5,
+      "acceptance_range_pp": [
+        -11.1,
+        -8.1
+      ],
+      "measured_delta_pp": -9.30134680134681,
+      "metric": "B2_arc_easy_frozen_expert",
+      "ok": true,
+      "published_delta_pp": -9.6,
+      "sign_must_match_published": true,
+      "sign_ok": true,
+      "thresholds_relaxed": false
+    },
+    "hellaswag_behavioral": {
+      "absolute_tolerance_pp": 1.0,
+      "acceptance_range_pp": [
+        54.1,
+        56.1
+      ],
+      "measured_acc_pp": 55.476996614220276,
+      "metric": "B1_hellaswag_val_0shot_acc",
+      "ok": true,
+      "published_target_pp": 55.1,
+      "thresholds_relaxed": false
+    },
+    "ok": true,
+    "termination": {
+      "app_id": "ap-TxDBMcWlIjQcsGQCHe4ZWB",
+      "app_id_matched": true,
+      "ok": true,
+      "require_verified_termination": true,
+      "state": "STOPPED",
+      "verified": true
+    }
+  },
+  "app_id": "ap-TxDBMcWlIjQcsGQCHe4ZWB",
+  "arc_easy_baseline_acc_pp": 81.1026936026936,
+  "arc_easy_delta_pp": -9.30134680134681,
+  "arc_easy_frozen_acc_pp": 71.8013468013468,
   "baseline_sha": "02b903dc53f03087550c3767f3d24299f44c7733",
   "campaign_ceiling_usd": 10.0,
-  "campaign_within_ceiling": true,
-  "local_cpu_preflight_ok": true,
-  "modal_prepare_ok": true,
+  "coverage_complete": true,
+  "cpu_preflight_ok": true,
+  "execution_git_commit_sha": "43386df79ae6db30a5c9cdee10f111459509f0ed",
+  "function_call_id": "fc-01M9X8ZFNV9R31XV7FKJFNC42D",
+  "gpu_behavioral_completed": true,
+  "hellaswag_acc_pp": 55.476996614220276,
+  "ledger_consumed_total_usd": 9.6974824,
+  "n_arc_easy": 2376,
+  "n_hellaswag": 10042,
   "no_T006": true,
   "no_automatic_retries": true,
-  "no_differential_rerun": true,
   "no_stock_xllm_install": true,
   "no_threshold_relaxation": true,
   "ok": true,
-  "paid_execution": false,
-  "policy_id": "ITR-01-R3-path-C-locked",
-  "requires_cpu_preflight_before_gpu": true,
-  "requires_expenditure_approval": false,
-  "reuses_s2i_full_benchmark_infrastructure": true,
-  "sum_estimates_usd": 9.6974824,
-  "task_id": "ITR-01-R4"
+  "scientific_gates_ok": true,
+  "task_id": "ITR-01-R4",
+  "termination_verified": true,
+  "within_campaign_ceiling": true
 }
