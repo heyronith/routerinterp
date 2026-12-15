@@ -1,0 +1,20 @@
+{
+  "arc_easy": {
+    "file_sha256": "812ad3036f8b985650313e1271629b1157e15ed19ee7b0405021b63f577003cc",
+    "filename": "arc_easy_test_normalized.jsonl",
+    "hf_revision": "210d026faf9955653af8916fad021475a3f00453",
+    "n_rows": 2376,
+    "normalized_sha256": "76484354ec2e5e63cb4536113ed31d054111be8631578aea1d0009e26413dcb5",
+    "resume_key": "item_id"
+  },
+  "checkpoint_volume_subdir": "eval_checkpoints/t005s2h",
+  "hellaswag": {
+    "file_sha256": "879e00d2fd284ed9e02447d71a879da817f88e60cf76dcfcff8c1db525ce3130",
+    "filename": "hellaswag_validation_normalized.jsonl",
+    "hf_revision": "218ec52e09a7e7462a5400043bb9a69a41d06b76",
+    "n_rows": 10042,
+    "normalized_sha256": "10ffe00e9792ec01d6f9528374ea92e77fc5fe50eee21f2b4464db9db9cd6696",
+    "resume_key": "index"
+  },
+  "no_remote_parquet_download": true
+}

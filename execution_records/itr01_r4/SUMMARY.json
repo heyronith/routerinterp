@@ -1,0 +1,22 @@
+{
+  "acceptance_thresholds_ok": true,
+  "authorization_status": "proposed",
+  "baseline_sha": "02b903dc53f03087550c3767f3d24299f44c7733",
+  "campaign_ceiling_usd": 10.0,
+  "campaign_within_ceiling": true,
+  "local_cpu_preflight_ok": true,
+  "modal_prepare_ok": true,
+  "no_T006": true,
+  "no_automatic_retries": true,
+  "no_differential_rerun": true,
+  "no_stock_xllm_install": true,
+  "no_threshold_relaxation": true,
+  "ok": true,
+  "paid_execution": false,
+  "policy_id": "ITR-01-R3-path-C-locked",
+  "requires_cpu_preflight_before_gpu": true,
+  "requires_expenditure_approval": false,
+  "reuses_s2i_full_benchmark_infrastructure": true,
+  "sum_estimates_usd": 9.6974824,
+  "task_id": "ITR-01-R4"
+}

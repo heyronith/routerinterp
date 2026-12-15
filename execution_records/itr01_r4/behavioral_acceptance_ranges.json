@@ -1,0 +1,23 @@
+{
+  "arc_easy_delta_pp": {
+    "hi": -8.1,
+    "lo": -11.1,
+    "range": [
+      -11.1,
+      -8.1
+    ],
+    "target": -9.6
+  },
+  "hellaswag_acc_pp": {
+    "hi": 56.1,
+    "lo": 54.1,
+    "range": [
+      54.1,
+      56.1
+    ],
+    "target": 55.1
+  },
+  "ok": true,
+  "preserve_raw_on_threshold_fail": true,
+  "thresholds_relaxed": false
+}
