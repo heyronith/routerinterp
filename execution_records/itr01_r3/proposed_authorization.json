@@ -6,7 +6,7 @@
   "max_containers": 1,
   "max_cpu_cores": 8.0,
   "max_memory_gib": 48.0,
-  "max_runtime_seconds": 2400.0,
+  "max_runtime_seconds": 840.0,
   "min_containers": 0,
   "network_egress_gib": 0.5,
   "retries": 0,
@@ -14,7 +14,7 @@
   "scaledown_window_seconds": 10.0,
   "startup_overhead_seconds": 300.0,
   "startup_timeout_seconds": 300.0,
-  "status": "active",
+  "status": "proposed",
   "storage_gib_months": 0.0,
   "task_id": "ITR-01-R3",
   "workspace_id": "ronithworks"

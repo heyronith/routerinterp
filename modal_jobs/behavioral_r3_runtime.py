@@ -320,6 +320,9 @@ def get_behavioral_runtime(
     volume = modal.Volume.from_name(MODELS_VOLUME, create_if_missing=False)
     if image_id:
         image = modal.Image.from_id(image_id)
+        # Build steps before any add_local_* (Modal forbids pip after local mounts
+        # unless copy=True).
+        image = image.pip_install("pyarrow")
         image = attach_current_source_to_existing_image(image)
         # Stage hash-verified local normalized JSONL + acquisition meta at the
         # exact cache paths acquire_* expects (avoid Hub re-download / pyarrow).
@@ -333,6 +336,7 @@ def get_behavioral_runtime(
 
         hs = acquire_hellaswag()
         arc = acquire_arc_easy()
+        _ = (hs, arc)
         local_root = dataset_cache_root()
         hs_local = local_root / "hellaswag" / HELLASWAG_HF_REVISION
         arc_local = local_root / "arc_easy" / ARC_EASY_HF_REVISION
@@ -355,15 +359,11 @@ def get_behavioral_runtime(
                         f"{remote_ds}/arc_easy/{ARC_EASY_HF_REVISION}/{fname}"
                     ),
                 )
-        # Silence unused if acquire returned alternate paths.
-        _ = (hs, arc)
         archive = repo_root() / "execution_records" / "t005s2j"
         if archive.is_dir():
             image = image.add_local_dir(
                 str(archive), remote_path="/root/execution_records/t005s2j"
             )
-        # Safety net if acquisition meta is incomplete on remote.
-        image = image.pip_install("pyarrow")
     else:
         from modal_jobs.pytorch_runtime import _build_image
 

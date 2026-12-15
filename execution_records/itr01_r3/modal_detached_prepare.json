@@ -1,21 +1,21 @@
 {
-  "aggregate_watchdog_seconds": 2710.0,
+  "aggregate_watchdog_seconds": 1150.0,
   "app_name": "routerinterp-pytorch-l40s-itr01-r3-behavioral",
   "artifact_subdir": "moe_huginn/500b",
   "authorization_status": "active",
   "authorized": false,
   "checkpoint_volume_subdir": "itr01_r3_behavioral_checkpoints",
   "cost_plan": {
-    "aggregate_watchdog_seconds": 2710.0,
+    "aggregate_watchdog_seconds": 1150.0,
     "authorized": false,
-    "billable_seconds": 2710.0,
+    "billable_seconds": 1150.0,
     "breakdown_usd": {
-      "cpu": 0.284008,
-      "gpu": 1.49863,
-      "memory": 0.28877759999999997,
+      "cpu": 0.12052,
+      "gpu": 0.63595,
+      "memory": 0.122544,
       "network": 0.02,
       "storage": 0.0,
-      "total": 2.0914156
+      "total": 0.899014
     },
     "ceiling_usd": 3.0,
     "detached_execution": true,
@@ -31,7 +31,7 @@
       "cpu_cores": 8.0,
       "gpu": "L40S",
       "max_containers": 1,
-      "max_runtime_seconds": 2400.0,
+      "max_runtime_seconds": 840.0,
       "memory_gib": 48.0,
       "min_containers": 0,
       "network_egress_gib": 0.5,
@@ -62,7 +62,7 @@
     "retries": 0,
     "scaledown_window": 10,
     "startup_timeout": 300,
-    "timeout": 2400
+    "timeout": 840
   },
   "modal_sdk_available": true,
   "monitor_protocol": {
@@ -273,7 +273,7 @@
     "cpu_cores": 8.0,
     "gpu": "L40S",
     "max_containers": 1,
-    "max_runtime_seconds": 2400.0,
+    "max_runtime_seconds": 840.0,
     "memory_gib": 48.0,
     "min_containers": 0,
     "network_egress_gib": 0.5,

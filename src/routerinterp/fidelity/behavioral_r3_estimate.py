@@ -22,7 +22,10 @@ def l40s_behavioral_spec() -> ResourceSpec:
         cpu_cores=8.0,
         memory_gib=48.0,
         gpu=BEHAVIORAL_GPU,
-        max_runtime_seconds=2400.0,
+        # Sized for remaining ≤$3 campaign headroom after the aborted first launch
+        # consume (~$2.09). ~840s fits remaining ~$0.91 and covers ~2600 B=1
+        # forwards at the measured 0.164 s/forward plus load overhead.
+        max_runtime_seconds=840.0,
         startup_overhead_seconds=300.0,
         scaledown_window_seconds=10.0,
         startup_timeout_seconds=300.0,
