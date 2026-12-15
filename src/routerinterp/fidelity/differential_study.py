@@ -6,28 +6,24 @@ and pre-registered 2× floor acceptance — locked before any GPU launch.
 
 from __future__ import annotations
 
-import hashlib
-import json
 from dataclasses import asdict, dataclass
-from pathlib import Path
 from typing import Any
 
-from routerinterp.fidelity.datasets import acquire_arc_easy, acquire_hellaswag
 from routerinterp.fidelity.eval_plans import MEASURED_FULL_FORWARD_SECONDS
-from routerinterp.fidelity.frozen_expert import (
-    arc_easy_choices,
-    arc_easy_context,
-    parse_arc_easy_row,
+from routerinterp.fidelity.path_d import investigate_stock_xllm_fa2_feasibility
+from routerinterp.fidelity.tokenizer_prompts import (
+    N_PROMPTS_TARGET,
+    STUDY_SEED,
+    select_tokenizer_length_prompts,
 )
-from routerinterp.fidelity.hellaswag import parse_hellaswag_row
 from routerinterp.models.calib_estimate import PINNED_EXISTING_IMAGE_ID
 from routerinterp.models.compute_cost import load_pricing
+from routerinterp.models.schedule import HUGINN_500B_LOGICAL_LAYER_APPLICATIONS
 from routerinterp.runtime.config import HuginnRuntimeConfig
+from routerinterp.runtime.flash_backend import flash_attention_probe
 
 XLLM_PIN = "755c7b3a91081fe0f83500eabd53bd2490b8b745"
-STUDY_SEED = 20261214
-N_PROMPTS_TARGET = 64
-SEQ_BINS = (16, 32, 64, 128, 256)
+EXPECTED_ROUTING_SITES = HUGINN_500B_LOGICAL_LAYER_APPLICATIONS
 
 
 @dataclass(frozen=True)
@@ -105,6 +101,7 @@ def path_runtime_config(path: ComputationalPath) -> HuginnRuntimeConfig:
 
 
 def stock_xllm_reference_plan() -> dict[str, Any]:
+    feasibility = investigate_stock_xllm_fa2_feasibility()
     return {
         "preferred": {
             "engine": "stock_xllm_load_native_model",
@@ -114,13 +111,30 @@ def stock_xllm_reference_plan() -> dict[str, Any]:
             "fa3_restart_forbidden": True,
             "build_cap_usd": 5.0,
         },
-        "feasibility_status": "unverified_at_prepare",
+        "feasibility_status": (
+            "feasible_on_host"
+            if feasibility["stock_xllm_fa2_feasible_on_this_host"]
+            else "infeasible_on_host_use_independent_fallback"
+        ),
+        "feasibility_probe": feasibility,
+        "executable_path_d": {
+            "module": "routerinterp.fidelity.path_d",
+            "attention_fn": (
+                "routerinterp.runtime.references.ref_causal_attention_sdpa_flash"
+            ),
+            "not_path_c": "routerinterp.runtime.attention.CausalAttention",
+            "configuration_label_alone_insufficient": True,
+        },
         "fallback_if_infeasible": {
             "engine": "independent_kernel_semantics_reference",
             "components": {
                 "rmsnorm": "references.ref_rmsnorm_affine (kernel param-dtype gain)",
-                "attention": "F.scaled_dot_product_attention is_causal (FA2-class)",
+                "attention": (
+                    "references.ref_causal_attention_sdpa_flash "
+                    "(SDPBackend.FLASH_ATTENTION fail-closed)"
+                ),
                 "routing_experts": "references.py formulas",
+                "forward": "independent_forward / path_d_forward",
             },
             "limitations": (
                 "Not bit-identical to stock CUDA GroupRMSNorm/mgmm kernels.",
@@ -188,127 +202,13 @@ def preregistered_floor_criterion() -> dict[str, Any]:
     }
 
 
-def _estimate_prompt_tokens(text: str) -> int:
-    # Whitespace heuristic for selection only; tokenizer lengths used at execution.
-    return max(1, len(text.split()))
-
-
 def select_differential_prompts(
     *,
     n_target: int = N_PROMPTS_TARGET,
     seed: int = STUDY_SEED,
 ) -> dict[str, Any]:
-    """Deterministic ~64 natural-text prompts from public HS/ARC (not sealed test)."""
-    hs_meta = acquire_hellaswag()
-    arc_meta = acquire_arc_easy()
-    hs_rows = [
-        json.loads(line)
-        for line in Path(hs_meta["normalized_jsonl"]).read_text().splitlines()
-        if line.strip()
-    ]
-    arc_rows = [
-        json.loads(line)
-        for line in Path(arc_meta["normalized_jsonl"]).read_text().splitlines()
-        if line.strip()
-    ]
-
-    candidates: list[dict[str, Any]] = []
-    for i, row in enumerate(hs_rows):
-        ex = parse_hellaswag_row(row, index=i)
-        # Use context+first ending as a natural prompt proxy for routing study.
-        text = f"{ex.ctx_a} {ex.ctx_b} {ex.endings[0]}".strip()
-        n_tok = _estimate_prompt_tokens(text)
-        if 16 <= n_tok <= 256:
-            candidates.append(
-                {
-                    "source": "hellaswag_validation",
-                    "index": i,
-                    "item_id": ex.item_id,
-                    "text": text,
-                    "approx_tokens": n_tok,
-                    "sealed_test_partition": False,
-                }
-            )
-    for i, row in enumerate(arc_rows):
-        ex = parse_arc_easy_row(row, index=i)
-        ctx = arc_easy_context(ex)
-        choice0 = arc_easy_choices(ex)[0]
-        text = f"{ctx} {choice0}".strip()
-        n_tok = _estimate_prompt_tokens(text)
-        if 16 <= n_tok <= 256:
-            candidates.append(
-                {
-                    "source": "arc_easy_test",
-                    "index": i,
-                    "item_id": ex.item_id,
-                    "text": text,
-                    "approx_tokens": n_tok,
-                    "sealed_test_partition": False,
-                }
-            )
-
-    # Deterministic stratified sample across length bins.
-    by_bin: dict[int, list[dict[str, Any]]] = {b: [] for b in SEQ_BINS}
-    for c in candidates:
-        bin_id = min(SEQ_BINS, key=lambda b: abs(b - int(c["approx_tokens"])))
-        by_bin[bin_id].append(c)
-
-    selected: list[dict[str, Any]] = []
-    per_bin = max(1, n_target // len(SEQ_BINS))
-    for bin_id in SEQ_BINS:
-        pool = sorted(
-            by_bin[bin_id],
-            key=lambda r: hashlib.sha256(
-                f"{seed}:{r['source']}:{r['index']}".encode()
-            ).hexdigest(),
-        )
-        take = pool[:per_bin]
-        for r in take:
-            r = dict(r)
-            r["seq_bin"] = bin_id
-            selected.append(r)
-
-    # Top up deterministically if short.
-    if len(selected) < n_target:
-        remaining = [
-            c
-            for c in sorted(
-                candidates,
-                key=lambda r: hashlib.sha256(
-                    f"{seed}:fill:{r['source']}:{r['index']}".encode()
-                ).hexdigest(),
-            )
-            if (c["source"], c["index"])
-            not in {(s["source"], s["index"]) for s in selected}
-        ]
-        for c in remaining:
-            if len(selected) >= n_target:
-                break
-            c = dict(c)
-            c["seq_bin"] = min(SEQ_BINS, key=lambda b: abs(b - int(c["approx_tokens"])))
-            selected.append(c)
-
-    selected = selected[:n_target]
-    digest = hashlib.sha256(
-        json.dumps(
-            [{"s": s["source"], "i": s["index"]} for s in selected],
-            sort_keys=True,
-        ).encode()
-    ).hexdigest()
-    return {
-        "n": len(selected),
-        "n_target": n_target,
-        "seed": seed,
-        "seq_bins": list(SEQ_BINS),
-        "selection_sha256": digest,
-        "sealed_test_partition_accessed": False,
-        "sources": {
-            "hellaswag": hs_meta["normalized_sha256"],
-            "arc_easy": arc_meta["normalized_sha256"],
-        },
-        "prompts": selected,
-        "ok": len(selected) >= min(48, n_target),
-    }
+    """Deterministic ~64 natural-text prompts with pinned-tokenizer lengths."""
+    return select_tokenizer_length_prompts(n_target=n_target, seed=seed)
 
 
 def unordered_top2_disagreement(a: list[int], b: list[int]) -> bool:
@@ -325,19 +225,48 @@ def cost_envelope_differential_study(
     *,
     n_prompts: int = N_PROMPTS_TARGET,
     n_paths: int = 4,
+    floor_paths: int = 2,
     floor_batch_sizes: tuple[int, ...] = (1, 2),
     behavioral_subset: int = 500,
+    n_hs_subset: int = 350,
+    n_arc_subset: int = 150,
+    hs_choices: int = 4,
+    arc_mean_choices: float = 4.0,
+    instrumentation_overhead_factor: float = 1.15,
+    startup_s: float = 300.0,
 ) -> dict[str, Any]:
-    """Measured-throughput cost estimate; prepare-only (not authorized to spend)."""
+    """Recalculated measured-throughput cost from actual forward counts.
+
+    Includes both scoring protocols, path-D reference execution, instrumentation
+    overhead, and startup. Prepare-only — not authorized to spend.
+    """
     pricing = load_pricing()
-    # ~1 forward per prompt per path + floor doubles + subset scoring overhead.
-    n_forwards = (
-        n_prompts * n_paths
-        + n_prompts * len(floor_batch_sizes)
-        + behavioral_subset * 4  # HS/ARC choice scoring ballpark
+
+    # Differential: one full forward per prompt per path (A–D), path D = reference.
+    diff_forwards = n_prompts * n_paths
+    # Benign floor: B=1 and B=2 on floor_paths (typically B and C), identical init.
+    # B=2 counts as one batched forward call (not 2× B=1 linearization).
+    floor_forwards = n_prompts * floor_paths * len(floor_batch_sizes)
+    # Behavioral carryover: two scoring protocols × (HS + ARC natural + ARC frozen).
+    # Upstream batched: 1 forward per item; B=1 protocol: 1 forward per choice.
+    hs_upstream = n_hs_subset  # B = n_choices batched item forward
+    hs_b1 = n_hs_subset * hs_choices
+    arc_natural_upstream = n_arc_subset
+    arc_natural_b1 = int(round(n_arc_subset * arc_mean_choices))
+    arc_frozen_upstream = n_arc_subset
+    arc_frozen_b1 = int(round(n_arc_subset * arc_mean_choices))
+    behavioral_forwards = (
+        hs_upstream
+        + hs_b1
+        + arc_natural_upstream
+        + arc_natural_b1
+        + arc_frozen_upstream
+        + arc_frozen_b1
     )
-    marginal_s = n_forwards * MEASURED_FULL_FORWARD_SECONDS
-    startup_s = 300.0
+
+    base_forwards = diff_forwards + floor_forwards + behavioral_forwards
+    instrumented_forwards = base_forwards * instrumentation_overhead_factor
+    marginal_s = instrumented_forwards * MEASURED_FULL_FORWARD_SECONDS
     billable_s = marginal_s + startup_s
     gpu_rate = float(pricing["gpu_usd_per_sec"]["L40S"])
     cpu_rate = float(pricing["cpu_usd_per_core_per_sec"])
@@ -349,8 +278,28 @@ def cost_envelope_differential_study(
     return {
         "status": "proposed_prepare_only",
         "authorized_to_spend": False,
-        "n_full_forwards_estimate": n_forwards,
+        "forward_counts": {
+            "differential_paths_a_to_d": diff_forwards,
+            "benign_floor_b1_b2": floor_forwards,
+            "behavioral_carryover": {
+                "hellaswag_upstream_batched": hs_upstream,
+                "hellaswag_b1_per_choice": hs_b1,
+                "arc_natural_upstream_batched": arc_natural_upstream,
+                "arc_natural_b1_per_choice": arc_natural_b1,
+                "arc_frozen_upstream_batched": arc_frozen_upstream,
+                "arc_frozen_b1_per_choice": arc_frozen_b1,
+                "total": behavioral_forwards,
+            },
+            "base_total": base_forwards,
+            "instrumentation_overhead_factor": instrumentation_overhead_factor,
+            "instrumented_total": instrumented_forwards,
+            "includes_path_d_reference": True,
+            "includes_both_scoring_protocols": True,
+            "routing_sites_per_forward": EXPECTED_ROUTING_SITES,
+        },
+        "n_full_forwards_estimate": instrumented_forwards,
         "sec_per_full_forward_measured": MEASURED_FULL_FORWARD_SECONDS,
+        "startup_seconds": startup_s,
         "billable_seconds": billable_s,
         "breakdown_usd": {
             "gpu": gpu_usd,
@@ -370,13 +319,20 @@ def cost_envelope_differential_study(
 
 
 def backend_lock_specification() -> dict[str, Any]:
+    probe = flash_attention_probe()
     return {
         "spec_id": "ITR-01-F3-backend-lock",
         "status": "prepared_pending_study",
         "candidates": {
             "eager": "xLLM backend=None path (bf16 scores)",
-            "sdpa_flash": "torch SDPA flash / FA2-class",
+            "sdpa_flash": "torch SDPA FLASH_ATTENTION only (path C; fail-closed)",
             "stock_xllm_flash": "xLLM flash.py FA2 (preferred if stock feasible)",
+        },
+        "path_c_enforcement": {
+            "backend": "SDPBackend.FLASH_ATTENTION",
+            "fail_closed": True,
+            "fa3_forbidden": True,
+            "host_probe": probe,
         },
         "lock_rule": (
             "After the differential study, lock exactly one attention backend "
@@ -392,7 +348,13 @@ def backend_lock_specification() -> dict[str, Any]:
 def build_differential_study_prepare_report() -> dict[str, Any]:
     prompts = select_differential_prompts()
     floor = preregistered_floor_criterion()
-    cost = cost_envelope_differential_study(n_prompts=int(prompts["n"]))
+    n_hs = int(round(500 * 0.7))
+    n_arc = 500 - n_hs
+    cost = cost_envelope_differential_study(
+        n_prompts=int(prompts["n"]),
+        n_hs_subset=n_hs,
+        n_arc_subset=n_arc,
+    )
     stock = stock_xllm_reference_plan()
     return {
         "task_id": "ITR-01-R1-F2-F3",
@@ -408,6 +370,7 @@ def build_differential_study_prepare_report() -> dict[str, Any]:
         },
         "prompts": prompts,
         "floor_criterion": floor,
+        "expected_routing_sites": EXPECTED_ROUTING_SITES,
         "stock_xllm_reference": stock,
         "backend_lock": backend_lock_specification(),
         "cost_envelope": cost,

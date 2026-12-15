@@ -1,0 +1,32 @@
+{
+  "candidates": {
+    "eager": "xLLM backend=None path (bf16 scores)",
+    "sdpa_flash": "torch SDPA FLASH_ATTENTION only (path C; fail-closed)",
+    "stock_xllm_flash": "xLLM flash.py FA2 (preferred if stock feasible)"
+  },
+  "fa3_compilation_forbidden": true,
+  "lock_rule": "After the differential study, lock exactly one attention backend for all T006\u2013T010 data. Record measured routing disagreement vs the source-semantics path under the pre-registered 2\u00d7 floor criterion.",
+  "path_C_not_independent_comparator": true,
+  "path_c_enforcement": {
+    "backend": "SDPBackend.FLASH_ATTENTION",
+    "fa3_forbidden": true,
+    "fail_closed": true,
+    "host_probe": {
+      "cuda_available": false,
+      "cuda_device_count": 0,
+      "enforcement": "SDPBackend.FLASH_ATTENTION_only_fail_closed",
+      "fa3_forbidden": true,
+      "flash_attention_available": false,
+      "flash_sdp_enabled": true,
+      "is_flash_attention_available": false,
+      "sdp_backends": {
+        "EFFICIENT_ATTENTION": 2,
+        "FLASH_ATTENTION": 1,
+        "MATH": 0
+      },
+      "torch_version": "2.15.0"
+    }
+  },
+  "spec_id": "ITR-01-F3-backend-lock",
+  "status": "prepared_pending_study"
+}

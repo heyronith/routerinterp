@@ -1,0 +1,50 @@
+{
+  "feasibility": {
+    "attention": "FA2 via causal_attn_backend=flash (not FA3)",
+    "build_cap_usd": 5.0,
+    "fa3_restart_forbidden": true,
+    "flash_attention_probe": {
+      "cuda_available": false,
+      "cuda_device_count": 0,
+      "enforcement": "SDPBackend.FLASH_ATTENTION_only_fail_closed",
+      "fa3_forbidden": true,
+      "flash_attention_available": false,
+      "flash_sdp_enabled": true,
+      "is_flash_attention_available": false,
+      "sdp_backends": {
+        "EFFICIENT_ATTENTION": 2,
+        "FLASH_ATTENTION": 1,
+        "MATH": 0
+      },
+      "torch_version": "2.15.0"
+    },
+    "flash_attn_fa2_importable": false,
+    "limitations": [
+      "xllm package not installed on this host",
+      "xllm_extension CUDA ops unavailable",
+      "flash_attn (FA2) wheel not installed",
+      "CUDA unavailable (CPU host / CI)",
+      "PyTorch FLASH_ATTENTION backend unavailable"
+    ],
+    "ok": true,
+    "path_C_reuse_forbidden": true,
+    "preferred_engine": "stock_xllm_load_native_model",
+    "selected_engine": "independent_sdpa_flash_fallback",
+    "stock_xllm_fa2_feasible_on_this_host": false,
+    "xllm_commit": "755c7b3a91081fe0f83500eabd53bd2490b8b745",
+    "xllm_extension_importable": false,
+    "xllm_importable": false,
+    "xllm_message": "xllm import failed: No module named 'xllm'",
+    "xllm_plus_extension_ok": false
+  },
+  "independence": {
+    "configuration_label_alone_is_not_independence": true,
+    "ok": true,
+    "path_c_attention_cls": "routerinterp.runtime.attention.CausalAttention",
+    "path_d_attention_fn": "routerinterp.runtime.references.ref_causal_attention_sdpa_flash",
+    "path_d_module": "routerinterp.fidelity.path_d",
+    "same_call_site": false,
+    "uses_huginn_minimal_causal_attention": false,
+    "uses_independent_forward": true
+  }
+}

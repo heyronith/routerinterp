@@ -1,0 +1,109 @@
+{
+  "carryover_negative": {
+    "agreement_min": 0.99,
+    "all_passed": false,
+    "enforce_separately": true,
+    "gates": {
+      "arc_easy_frozen": {
+        "n": 1,
+        "n_agree": 1,
+        "ok": true,
+        "rate": 1.0,
+        "threshold": 0.99
+      },
+      "arc_easy_natural": {
+        "n": 1,
+        "n_agree": 1,
+        "ok": true,
+        "rate": 1.0,
+        "threshold": 0.99
+      },
+      "hellaswag": {
+        "n": 100,
+        "n_agree": 98,
+        "ok": false,
+        "rate": 0.98,
+        "threshold": 0.99
+      }
+    },
+    "ok": false
+  },
+  "carryover_positive": {
+    "agreement_min": 0.99,
+    "all_passed": true,
+    "enforce_separately": true,
+    "gates": {
+      "arc_easy_frozen": {
+        "n": 3,
+        "n_agree": 3,
+        "ok": true,
+        "rate": 1.0,
+        "threshold": 0.99
+      },
+      "arc_easy_natural": {
+        "n": 2,
+        "n_agree": 2,
+        "ok": true,
+        "rate": 1.0,
+        "threshold": 0.99
+      },
+      "hellaswag": {
+        "n": 3,
+        "n_agree": 3,
+        "ok": true,
+        "rate": 1.0,
+        "threshold": 0.99
+      }
+    },
+    "ok": true
+  },
+  "floor_aggregate_positive": {
+    "all_sites_passed": true,
+    "n_failed": 0,
+    "n_inconclusive": 0,
+    "n_passed": 2,
+    "n_sites": 2,
+    "ok": true,
+    "post_hoc_threshold_adjustment_forbidden": true
+  },
+  "floor_negative_2x": {
+    "benign_floor_rate": 0.01,
+    "disagreement_rate": 0.03,
+    "n_tokens": 10,
+    "passed": false,
+    "reason": "exceeds_2x_floor",
+    "rule": "disagreement_rate <= 2 * benign_floor_rate",
+    "status": "evaluated",
+    "threshold": 0.02
+  },
+  "floor_negative_zero": {
+    "benign_floor_rate": 0.0,
+    "disagreement_rate": 0.01,
+    "n_tokens": 10,
+    "passed": false,
+    "reason": "zero_floor_but_nonzero_disagreement",
+    "rule": "disagreement_rate == 0 when floor == 0",
+    "status": "evaluated",
+    "threshold": 0.0
+  },
+  "floor_positive_2x": {
+    "benign_floor_rate": 0.01,
+    "disagreement_rate": 0.02,
+    "n_tokens": 10,
+    "passed": true,
+    "reason": "within_2x_floor",
+    "rule": "disagreement_rate <= 2 * benign_floor_rate",
+    "status": "evaluated",
+    "threshold": 0.02
+  },
+  "floor_positive_zero": {
+    "benign_floor_rate": 0.0,
+    "disagreement_rate": 0.0,
+    "n_tokens": 10,
+    "passed": true,
+    "reason": "zero_floor_requires_exact_zero_disagreement",
+    "rule": "disagreement_rate == 0 when floor == 0",
+    "status": "evaluated",
+    "threshold": 0.0
+  }
+}

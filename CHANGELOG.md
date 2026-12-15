@@ -4,6 +4,17 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### ITR-01-R1-A — Differential study execution readiness (2026-12-14)
+
+- Executable path D: stock xLLM+FA2 feasibility probe; independent `ref_causal_attention_sdpa_flash` fallback (not path C / CausalAttention).
+- Path C: force `SDPBackend.FLASH_ATTENTION` only; fail-closed; record backend evidence.
+- Pinned-tokenizer prompt selection with exact bins 16/32/64/128/256 (whitespace heuristic removed).
+- Differential harness: 112 routing sites, finite checks, gate-mass TVD, decision margins, activation/output metrics; 2× floor gates with exact-zero handling; `identical_batch_init` for B=1 vs B=2.
+- Behavioral carryover: ≥99% agreement enforced separately for HellaSwag / ARC natural / ARC frozen.
+- Cost envelope recalculated from actual forward counts (both scoring protocols, path D, instrumentation, startup).
+- Detached Modal prepare (`modal_jobs/differential_runtime.py`) with proposed auth guards; no GPU launch.
+- Preserved F1/F5 copies under `execution_records/itr01_r1a/preserved/`; historical `itr01_r1` untouched. $0 / no T006.
+
 ### ITR-01-R1 — Source fidelity remediation and validation preparation (2026-12-14)
 
 - Archive ITR-01 Section A verbatim; research-lead disposition in Section B.

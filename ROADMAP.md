@@ -1,6 +1,6 @@
 # Roadmap
 
-**Status:** Phase 1 **complete**. IPR-01 **CLEARED**. Pretrained path through **T005-S2-J** executed/archived. **ITR-01 FAIL** at `f561e4b…` (RMSNorm/attention/common-mode gaps). **ITR-01-R1** $0 prepare: F1 RMSNorm corrected; F2–F5 study/carryover/normalization prepared; F6–F11 deadlines registered. **T006 blocked** until ITR-01 A.7 criteria clear after authorized differential study.  
+**Status:** Phase 1 **complete**. IPR-01 **CLEARED**. Pretrained path through **T005-S2-J** executed/archived. **ITR-01 FAIL** at `f561e4b…` (RMSNorm/attention/common-mode gaps). **ITR-01-R1** $0 prepare: F1 RMSNorm corrected; F2–F5 study/carryover/normalization prepared; F6–F11 deadlines registered. **ITR-01-R1-A** $0 execution readiness: path D executable, path C FLASH fail-closed, tokenizer bins, harness/floor/carryover/cost/Modal prepare; evidence `execution_records/itr01_r1a/`. **T006 blocked** until ITR-01 A.7 criteria clear after authorized differential study.  
 
 **Budget (T005-P-R1 / T005-M):** project target **$100** (≤$30 credits; overrun needs explicit user approval, not auto-abandon); personal max **$70**; conservative planning **$55** (historical platform ≈**$5.06** + phase ceilings). Ledger auth ≈**$13.05** ≠ platform billed. Fail-closed authorizations preserved. Huginn-500B only; replication deferred. H1 confirmatory (power-gated); H2 confirmatory gated on H1; H3 pre-registered exploratory.
 
@@ -87,6 +87,7 @@ May proceed after IPR-01 clearance. T005-A is the authorized local preparation; 
 | T005-S2-J | Final evidence archival (CPU; volume retrieve; McNemar/CI; Appendix C ambiguity) | **Complete** — evidence `execution_records/t005s2j/` |
 | ITR-01 | Independent technical review of Huginn runtime / fidelity | **FAIL** at `f561e4b…` — report `reviews/ITR-01.md` Section A |
 | ITR-01-R1 | Source fidelity remediation + validation preparation ($0) | **Prepare complete** — F1 fixed; F2–F5 prepared; evidence `execution_records/itr01_r1/` |
+| ITR-01-R1-A | Differential study execution readiness ($0) | **Prepare complete** — path D / FLASH / harness / floor / carryover / cost / Modal; evidence `execution_records/itr01_r1a/`; **no GPU yet** |
 | T005 | Huginn-500B integration (complete only after runtime + fidelity gate) | **Incomplete — ITR-01 A.7 not yet cleared** |
 | T006 | Architecture mapping (empirical 8/12/8 map; cross-iteration routers; site verification) | Not started — **blocked until ITR-01 clears** |
 

@@ -1,0 +1,18 @@
+{
+  "expected_routing_sites": 112,
+  "floor": {
+    "identical_batch_init": true,
+    "rule": "disagreement <= 2 * benign_floor (exact 0 if floor == 0)"
+  },
+  "math_constants_ok": true,
+  "metrics": [
+    "unordered_top2_expert_identity_disagreement",
+    "gate_mass_tvd_25_experts",
+    "router_logit_differences",
+    "router_decision_margins",
+    "activation_and_final_logit_differences",
+    "output_distribution_kl",
+    "per_choice_nll_differences",
+    "finite_value_checks"
+  ]
+}

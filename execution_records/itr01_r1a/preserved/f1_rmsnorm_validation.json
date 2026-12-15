@@ -1,0 +1,26 @@
+{
+  "corrected_bit_equal_kernel": true,
+  "corrected_vs_kernel_max_abs": 0.0,
+  "dim": 1536,
+  "fixture_fails_under_legacy": true,
+  "fixture_passes_under_correction": true,
+  "fraction_outputs_differ": 0.2676595052083333,
+  "gain_relative_max": 0.0038610037881881,
+  "legacy_disagrees_with_kernel": true,
+  "legacy_path": {
+    "module": "GroupRMSNormLegacyFp32Gain",
+    "path_id": "A",
+    "reference": "ref_rmsnorm_affine_legacy_fp32_gain"
+  },
+  "legacy_vs_kernel_max_abs": 0.03125,
+  "legacy_vs_legacy_ref_max_abs": 0.0,
+  "n_output_elements_differing_bf16_bits": 6578,
+  "ok": true,
+  "reference_derivation": {
+    "api": "routerinterp.runtime.references.ref_rmsnorm_affine",
+    "source": "xllm/modules/rms_norm.py (weight = self.weight + 1.0 in param dtype) + group_rms_norm_kernel.cu (x * rstd * float(\u03b3))",
+    "xllm_commit": "755c7b3a91081fe0f83500eabd53bd2490b8b745"
+  },
+  "seed": 0,
+  "weight_dtype": "bfloat16"
+}

@@ -1,0 +1,19 @@
+{
+  "enforcement": "SDPBackend.FLASH_ATTENTION_only_fail_closed",
+  "fa3_forbidden": true,
+  "probe": {
+    "cuda_available": false,
+    "cuda_device_count": 0,
+    "enforcement": "SDPBackend.FLASH_ATTENTION_only_fail_closed",
+    "fa3_forbidden": true,
+    "flash_attention_available": false,
+    "flash_sdp_enabled": true,
+    "is_flash_attention_available": false,
+    "sdp_backends": {
+      "EFFICIENT_ATTENTION": 2,
+      "FLASH_ATTENTION": 1,
+      "MATH": 0
+    },
+    "torch_version": "2.15.0"
+  }
+}

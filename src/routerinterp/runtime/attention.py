@@ -1,14 +1,23 @@
-"""GQA causal attention — eager (xLLM backend=None) and SDPA-flash paths."""
+"""GQA causal attention — eager (xLLM backend=None) and SDPA-flash paths.
+
+Path C (``attention_backend="sdpa_flash"``) forces
+``SDPBackend.FLASH_ATTENTION`` exclusively and fails closed when unavailable.
+No FA3.
+"""
 
 from __future__ import annotations
 
 import math
-from typing import Literal
+from typing import Any, Literal
 
 import torch
 import torch.nn.functional as F
 from torch import Tensor, nn
 
+from routerinterp.runtime.flash_backend import (
+    require_flash_attention_backend,
+    sdpa_flash_context,
+)
 from routerinterp.runtime.norms import AffineGainMode, GroupRMSNorm
 from routerinterp.runtime.rope import apply_rotary_embeddings
 
@@ -47,6 +56,7 @@ class CausalAttention(nn.Module):
         self.rope_head_dim = rope_head_dim
         self.scale = 1.0 / math.sqrt(head_dim)
         self.attention_backend: AttentionBackend = attention_backend
+        self._flash_backend_evidence: dict[str, Any] | None = None
         self.norm = GroupRMSNorm(
             model_dim,
             eps=rmsnorm_eps,
@@ -56,6 +66,10 @@ class CausalAttention(nn.Module):
         self.wk = nn.Linear(model_dim, num_kv_heads * head_dim, bias=False)
         self.wv = nn.Linear(model_dim, num_kv_heads * head_dim, bias=False)
         self.wo = nn.Linear(num_heads * head_dim, model_dim, bias=False)
+
+    @property
+    def flash_backend_evidence(self) -> dict[str, Any] | None:
+        return self._flash_backend_evidence
 
     def forward(self, x: Tensor, freqs_cis: Tensor) -> Tensor:
         residual = x
@@ -78,16 +92,20 @@ class CausalAttention(nn.Module):
         xk_t = xk.transpose(1, 2)
         xv_t = xv.transpose(1, 2)
         if self.attention_backend == "sdpa_flash":
-            # FA2-class path via PyTorch SDPA (ITR-01-F3 path C). No FA3 build.
-            out = F.scaled_dot_product_attention(
-                xq_t,
-                xk_t,
-                xv_t,
-                attn_mask=None,
-                dropout_p=0.0,
-                is_causal=True,
-                scale=self.scale,
+            # Path C: force FLASH_ATTENTION only; fail closed if unavailable.
+            self._flash_backend_evidence = require_flash_attention_backend(
+                context="path_C_CausalAttention"
             )
+            with sdpa_flash_context():
+                out = F.scaled_dot_product_attention(
+                    xq_t,
+                    xk_t,
+                    xv_t,
+                    attn_mask=None,
+                    dropout_p=0.0,
+                    is_causal=True,
+                    scale=self.scale,
+                )
         else:
             # Eager xLLM backend=None path (bf16 score matmul + fp32 softmax).
             scores = torch.matmul(xq_t, xk_t.transpose(-2, -1)) * self.scale

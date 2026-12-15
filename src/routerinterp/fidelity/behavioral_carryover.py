@@ -89,6 +89,12 @@ def scoring_protocol_comparison() -> dict[str, Any]:
 def carryover_acceptance() -> dict[str, Any]:
     return {
         "item_level_prediction_agreement_min": AGREEMENT_MIN,
+        "separate_gates": {
+            "hellaswag": AGREEMENT_MIN,
+            "arc_easy_natural": AGREEMENT_MIN,
+            "arc_easy_frozen": AGREEMENT_MIN,
+        },
+        "enforce_separately": True,
         "compare_archived_vs_corrected_runtime": True,
         "compare_upstream_batched_vs_b1": True,
         "retain_natural_and_frozen_arc": True,
@@ -101,6 +107,52 @@ def carryover_acceptance() -> dict[str, Any]:
             "Do not silently carry over; rerun ARC-Easy paired (~$3) after "
             "research-lead authorization."
         ),
+    }
+
+
+def prediction_agreement_rate(
+    preds_a: list[int],
+    preds_b: list[int],
+) -> dict[str, Any]:
+    if len(preds_a) != len(preds_b):
+        raise ValueError("prediction length mismatch")
+    if not preds_a:
+        return {"n": 0, "n_agree": 0, "rate": 0.0, "ok": False}
+    n_agree = sum(int(a) == int(b) for a, b in zip(preds_a, preds_b, strict=True))
+    rate = n_agree / len(preds_a)
+    return {
+        "n": len(preds_a),
+        "n_agree": n_agree,
+        "rate": rate,
+        "ok": rate >= AGREEMENT_MIN,
+    }
+
+
+def evaluate_carryover_agreement_gates(
+    *,
+    hellaswag_preds_a: list[int],
+    hellaswag_preds_b: list[int],
+    arc_natural_preds_a: list[int],
+    arc_natural_preds_b: list[int],
+    arc_frozen_preds_a: list[int],
+    arc_frozen_preds_b: list[int],
+) -> dict[str, Any]:
+    """Enforce ≥99% agreement separately for HS, ARC natural, and ARC frozen."""
+    hs = prediction_agreement_rate(hellaswag_preds_a, hellaswag_preds_b)
+    arc_nat = prediction_agreement_rate(arc_natural_preds_a, arc_natural_preds_b)
+    arc_froz = prediction_agreement_rate(arc_frozen_preds_a, arc_frozen_preds_b)
+    gates = {
+        "hellaswag": {**hs, "threshold": AGREEMENT_MIN},
+        "arc_easy_natural": {**arc_nat, "threshold": AGREEMENT_MIN},
+        "arc_easy_frozen": {**arc_froz, "threshold": AGREEMENT_MIN},
+    }
+    all_ok = all(g["ok"] for g in gates.values())
+    return {
+        "gates": gates,
+        "agreement_min": AGREEMENT_MIN,
+        "enforce_separately": True,
+        "all_passed": all_ok,
+        "ok": all_ok,
     }
 
 

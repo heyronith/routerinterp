@@ -99,21 +99,30 @@ def ref_hashed_normal_state(
     dtype: torch.dtype,
     device: torch.device | str = "cpu",
     cache_len: int = 0,
+    identical_batch_init: bool = False,
 ) -> Tensor:
     """Closed-form `_hashed_normal_state` (eval); batch_term = b * 0.037719.
 
     Independent vectorized construction (does not call runtime.huginn).
+    When ``identical_batch_init`` is True, every row uses batch_term 0
+    (required for B=1 vs B=2 benign-floor comparisons).
     """
     device_t = torch.device(device)
     scale = math.sqrt(2.0 / model_dim)
-    batch = torch.arange(batch_size, device=device_t, dtype=torch.float32).view(
-        -1, 1, 1
-    )
+    if identical_batch_init:
+        batch_term = torch.zeros(batch_size, 1, 1, device=device_t, dtype=torch.float32)
+    else:
+        batch_term = (
+            torch.arange(batch_size, device=device_t, dtype=torch.float32).view(
+                -1, 1, 1
+            )
+            * 0.037719
+        )
     dim = torch.arange(model_dim, device=device_t, dtype=torch.float32).view(1, 1, -1)
     pos = torch.arange(
         cache_len, cache_len + seq_len, device=device_t, dtype=torch.float32
     ).view(1, -1, 1)
-    arg = 0.013579 * dim + 0.021713 * pos + batch * 0.037719 + 0.123457
+    arg = 0.013579 * dim + 0.021713 * pos + batch_term + 0.123457
     u = torch.sin(arg) * 43758.5453123
     u = u - torch.floor(u)
     u = torch.clamp(u, 1e-6, 1.0 - 1e-6)
@@ -161,6 +170,33 @@ def ref_repeat_kv(x: Tensor, n_rep: int) -> Tensor:
     )
 
 
+def _attn_qkv_rope(
+    x: Tensor,
+    *,
+    norm_gamma: Tensor,
+    wq: Tensor,
+    wk: Tensor,
+    wv: Tensor,
+    freqs_cis: Tensor,
+    num_heads: int,
+    num_kv_heads: int,
+    head_dim: int,
+    rmsnorm_eps: float,
+) -> tuple[Tensor, Tensor, Tensor, Tensor, float]:
+    residual = x
+    x = ref_rmsnorm_affine(x, norm_gamma, eps=rmsnorm_eps)
+    bsz, slen, _ = x.shape
+    xq = torch.nn.functional.linear(x, wq).view(bsz, slen, num_heads, head_dim)
+    xk = torch.nn.functional.linear(x, wk).view(bsz, slen, num_kv_heads, head_dim)
+    xv = torch.nn.functional.linear(x, wv).view(bsz, slen, num_kv_heads, head_dim)
+    xq, xk = ref_apply_rope(xq, xk, freqs_cis)
+    n_rep = num_heads // num_kv_heads
+    xk = ref_repeat_kv(xk, n_rep)
+    xv = ref_repeat_kv(xv, n_rep)
+    scale = 1.0 / math.sqrt(head_dim)
+    return residual, xq, xk, xv, scale
+
+
 def ref_causal_attention(
     x: Tensor,
     *,
@@ -176,17 +212,19 @@ def ref_causal_attention(
     rmsnorm_eps: float = 1e-6,
 ) -> Tensor:
     """Eager GQA causal attention with pre-norm residual (source-faithful)."""
-    residual = x
-    x = ref_rmsnorm_affine(x, norm_gamma, eps=rmsnorm_eps)
-    bsz, slen, _ = x.shape
-    xq = torch.nn.functional.linear(x, wq).view(bsz, slen, num_heads, head_dim)
-    xk = torch.nn.functional.linear(x, wk).view(bsz, slen, num_kv_heads, head_dim)
-    xv = torch.nn.functional.linear(x, wv).view(bsz, slen, num_kv_heads, head_dim)
-    xq, xk = ref_apply_rope(xq, xk, freqs_cis)
-    n_rep = num_heads // num_kv_heads
-    xk = ref_repeat_kv(xk, n_rep)
-    xv = ref_repeat_kv(xv, n_rep)
-    scale = 1.0 / math.sqrt(head_dim)
+    residual, xq, xk, xv, scale = _attn_qkv_rope(
+        x,
+        norm_gamma=norm_gamma,
+        wq=wq,
+        wk=wk,
+        wv=wv,
+        freqs_cis=freqs_cis,
+        num_heads=num_heads,
+        num_kv_heads=num_kv_heads,
+        head_dim=head_dim,
+        rmsnorm_eps=rmsnorm_eps,
+    )
+    bsz, slen, _, _ = xq.shape
     xq_t = xq.transpose(1, 2)
     xk_t = xk.transpose(1, 2)
     xv_t = xv.transpose(1, 2)
@@ -205,6 +243,61 @@ def ref_causal_attention(
         dtype=xq.dtype
     )
     out = torch.matmul(probs, xv_t)
+    out = out.transpose(1, 2).contiguous().view(bsz, slen, -1)
+    return torch.nn.functional.linear(out, wo) + residual
+
+
+def ref_causal_attention_sdpa_flash(
+    x: Tensor,
+    *,
+    norm_gamma: Tensor,
+    wq: Tensor,
+    wk: Tensor,
+    wv: Tensor,
+    wo: Tensor,
+    freqs_cis: Tensor,
+    num_heads: int,
+    num_kv_heads: int,
+    head_dim: int,
+    rmsnorm_eps: float = 1e-6,
+) -> Tensor:
+    """Path-D attention: SDPA FLASH_ATTENTION via references.py (not CausalAttention).
+
+    Independent call site from path C's ``runtime.attention.CausalAttention``.
+    Fail-closed if FLASH_ATTENTION is unavailable. No FA3.
+    """
+    from routerinterp.runtime.flash_backend import (
+        require_flash_attention_backend,
+        sdpa_flash_context,
+    )
+
+    require_flash_attention_backend(context="path_D_ref_causal_attention_sdpa_flash")
+    residual, xq, xk, xv, scale = _attn_qkv_rope(
+        x,
+        norm_gamma=norm_gamma,
+        wq=wq,
+        wk=wk,
+        wv=wv,
+        freqs_cis=freqs_cis,
+        num_heads=num_heads,
+        num_kv_heads=num_kv_heads,
+        head_dim=head_dim,
+        rmsnorm_eps=rmsnorm_eps,
+    )
+    bsz, slen, _, _ = xq.shape
+    xq_t = xq.transpose(1, 2)
+    xk_t = xk.transpose(1, 2)
+    xv_t = xv.transpose(1, 2)
+    with sdpa_flash_context():
+        out = torch.nn.functional.scaled_dot_product_attention(
+            xq_t,
+            xk_t,
+            xv_t,
+            attn_mask=None,
+            dropout_p=0.0,
+            is_causal=True,
+            scale=scale,
+        )
     out = out.transpose(1, 2).contiguous().view(bsz, slen, -1)
     return torch.nn.functional.linear(out, wo) + residual
 
@@ -290,9 +383,19 @@ def ref_transformer_moe_block(
     model_dim: int,
     rmsnorm_eps: float = 1e-6,
     fixed_indices: Tensor | None = None,
+    attention_backend: str = "eager",
 ) -> tuple[Tensor, Tensor, Tensor, Tensor]:
-    """Attention then MoE; returns ``(hidden, scores, indices, router_logits)``."""
-    y = ref_causal_attention(
+    """Attention then MoE; returns ``(hidden, scores, indices, router_logits)``.
+
+    ``attention_backend="sdpa_flash"`` uses the path-D independent FLASH call
+    site (``ref_causal_attention_sdpa_flash``), not path C's CausalAttention.
+    """
+    attn_fn = (
+        ref_causal_attention_sdpa_flash
+        if attention_backend == "sdpa_flash"
+        else ref_causal_attention
+    )
+    y = attn_fn(
         x,
         norm_gamma=attn_norm_gamma,
         wq=wq,

@@ -1,0 +1,41 @@
+{
+  "authorized_to_spend": false,
+  "billable_seconds": 1009.8456703866025,
+  "breakdown_usd": {
+    "cpu": 0.10583182625651594,
+    "gpu": 0.5584446557237912,
+    "memory": 0.10760915463639636,
+    "total": 0.7718856366167035
+  },
+  "ceiling_guidance_usd": 5.0,
+  "detached_execution": true,
+  "durable_checkpoints": true,
+  "existing_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+  "forward_counts": {
+    "base_total": 3762,
+    "behavioral_carryover": {
+      "arc_frozen_b1_per_choice": 600,
+      "arc_frozen_upstream_batched": 150,
+      "arc_natural_b1_per_choice": 600,
+      "arc_natural_upstream_batched": 150,
+      "hellaswag_b1_per_choice": 1400,
+      "hellaswag_upstream_batched": 350,
+      "total": 3250
+    },
+    "benign_floor_b1_b2": 256,
+    "differential_paths_a_to_d": 256,
+    "includes_both_scoring_protocols": true,
+    "includes_path_d_reference": true,
+    "instrumentation_overhead_factor": 1.15,
+    "instrumented_total": 4326.299999999999,
+    "routing_sites_per_forward": 112
+  },
+  "n_full_forwards_estimate": 4326.299999999999,
+  "ok": true,
+  "optional_stock_xllm_build_cap_usd": 5.0,
+  "sec_per_full_forward_measured": 0.16407684866666727,
+  "startup_seconds": 300.0,
+  "status": "proposed_prepare_only",
+  "verified_termination_required": true,
+  "within_five_dollars_without_build": true
+}

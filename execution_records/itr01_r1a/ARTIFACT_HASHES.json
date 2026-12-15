@@ -1,0 +1,17 @@
+{
+  "BASELINE_SHA.txt": "4b1f5cba844ce9e52c003aac4f771532a642249a04f8aaa0ee84e1db19086c57",
+  "READINESS_REPORT.json": "e36972c5b6c02261389cbb637cc61bd2f4ca6856a80ef87c6c7b2ff9b485b831",
+  "SUMMARY.json": "37c20533ebf6c32f4483b899bb60a16be6138fdc5f66a2486c1267b04db15730",
+  "acceptance_gate_demos.json": "9758a8e9047bf92b83e7f4ccab6e26361e8122061904a80432cece401d4bff77",
+  "backend_lock_specification.json": "79b1c48e9074087a41441c29c4860bd0d74c54879996c79bd69a9a9e30d7dff5",
+  "behavioral_carryover.json": "a196453c3adee75ae8a0989e8737a1f8da1a5718c538e44d931da94ee5f656a0",
+  "cost_envelope_recalculated.json": "d5d7cf08e4ec8e0d69e8dda05a592f4adbe7a3bbe2f5a44eedd7eb48ae46db4e",
+  "differential_prompts.json": "b8a13bf13c1c19d79b0726b223c02c6d2058e88d9551bd776b2c26b1fcb23003",
+  "f1_rmsnorm_validation.json": "7571a57d261165a90b3b77f20c148588fc6da97ec5f240ee8fa3ef0e825c8231",
+  "f5_arc_normalization.json": "2beb27896b576b004a6b7b43bf501d675945088ac6d13be78e97aeeb1f955981",
+  "floor_criterion_preregistered.json": "d801d7a22bb9c9d62bfc60231eb4133b696f26d357327584814e4ebdebaba16f",
+  "harness_metrics.json": "e6ab8f5000464be3c5bf81130f6be279344eb98be2fd3326ea9aa73639bb67a9",
+  "modal_detached_prepare.json": "7931970140bab5c22b15e4e5a4627755cdd49433f55e53eb29d84367a358ab3d",
+  "path_c_flash_enforcement.json": "40aa48b440c04554af539e5c834f7365748a49553e028906c14f512348aa069e",
+  "path_d_feasibility.json": "817685082038409f289647f6f5d74a7bd2035e73a8c52623f93d2419d18360d0"
+}

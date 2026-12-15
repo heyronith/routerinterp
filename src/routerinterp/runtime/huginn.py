@@ -242,6 +242,7 @@ class HuginnMinimal(nn.Module):
         *,
         return_intermediates: bool = False,
         freeze_expert_identities_after_first_iteration: bool = False,
+        identical_batch_init: bool = False,
     ) -> Tensor | dict[str, Any]:
         """Forward pass.
 
@@ -250,6 +251,9 @@ class HuginnMinimal(nn.Module):
         identities; iterations 1..T-1 reuse those identities while recomputing
         and renormalizing scores from the current hidden state. Prelude/coda
         always use natural routing.
+
+        ``identical_batch_init=True`` holds recurrent initialization constant
+        across batch rows (required for B=1 vs B=2 benign-floor comparisons).
         """
         if tokens.ndim != 2:
             raise ValueError("tokens must be B×L")
@@ -273,7 +277,11 @@ class HuginnMinimal(nn.Module):
         )
         layer_calls += self.cfg.loop_start_layer
         input_embeds = hidden
-        state = hashed_normal_state(input_embeds, model_dim=self.cfg.model_dim)
+        state = hashed_normal_state(
+            input_embeds,
+            model_dim=self.cfg.model_dim,
+            identical_batch_init=identical_batch_init,
+        )
 
         for it in range(self.cfg.loop_times):
             capture = (
@@ -326,6 +334,7 @@ class HuginnMinimal(nn.Module):
             "layer_calls": layer_calls,
             "freqs_cis": freqs_cis,
             "state_after_recurrences": state,
+            "identical_batch_init": identical_batch_init,
             "frozen_expert_identities": (
                 {k: v.detach().cpu() for k, v in frozen_store.items()}
                 if freeze_expert_identities_after_first_iteration

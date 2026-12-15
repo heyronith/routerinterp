@@ -164,6 +164,7 @@ def _run_layer(
     freqs_cis: Tensor,
     cfg: HuginnRuntimeConfig,
     fixed_indices: Tensor | None = None,
+    attention_backend: str = "eager",
 ) -> tuple[Tensor, Tensor, Tensor, Tensor]:
     return ref.ref_transformer_moe_block(
         hidden,
@@ -187,6 +188,7 @@ def _run_layer(
         model_dim=cfg.model_dim,
         rmsnorm_eps=cfg.rmsnorm_eps,
         fixed_indices=fixed_indices,
+        attention_backend=attention_backend,
     )
 
 
@@ -197,8 +199,15 @@ def independent_forward(
     *,
     return_intermediates: bool = True,
     freeze_expert_identities_after_first_iteration: bool = False,
+    attention_backend: str = "eager",
+    identical_batch_init: bool = False,
 ) -> dict[str, Any]:
-    """Full source-derived forward: embed → prelude → recur → coda → logits."""
+    """Full source-derived forward: embed → prelude → recur → coda → logits.
+
+    Path D uses ``attention_backend="sdpa_flash"``
+    (``ref_causal_attention_sdpa_flash``), a separate call site from path C's
+    ``CausalAttention``.
+    """
     if tokens.ndim != 2:
         raise ValueError("tokens must be B×L")
     cfg = pack.cfg
@@ -230,6 +239,7 @@ def independent_forward(
                 freqs_cis=freqs_cis,
                 cfg=cfg,
                 fixed_indices=fixed_idx,
+                attention_backend=attention_backend,
             )
             key = (stage, iteration, int(lid))
             routing[key] = {
@@ -253,6 +263,7 @@ def independent_forward(
         cfg.model_dim,
         dtype=input_embeds.dtype,
         device=input_embeds.device,
+        identical_batch_init=identical_batch_init,
     )
 
     for it in range(cfg.loop_times):
@@ -320,6 +331,9 @@ def independent_forward(
         "independent_of_primary_forward": True,
         "reference_module": "routerinterp.runtime.references",
         "source": pack.source,
+        "attention_backend": attention_backend,
+        "identical_batch_init": identical_batch_init,
+        "uses_path_c_causal_attention": False,
     }
     if return_intermediates:
         out["injection_boundaries"] = boundaries
