@@ -1,0 +1,18 @@
+{
+  "authorization_status": "proposed",
+  "baseline_sha": "ba430356f25baec3862d53f3a1403d08cf8ffdbf",
+  "behavioral_preflight_ok": true,
+  "bounded_fidelity_claim_ok": true,
+  "cost_within_ceiling": true,
+  "modal_prepare_ok": true,
+  "no_T006": true,
+  "no_automatic_retries": true,
+  "no_differential_rerun": true,
+  "no_stock_xllm_install": true,
+  "ok": true,
+  "outstanding_findings_documented": true,
+  "paid_execution": false,
+  "policy_id": "ITR-01-R3-path-C-locked",
+  "task_id": "ITR-01-R3",
+  "two_x_prospective_retirement_documented": true
+}

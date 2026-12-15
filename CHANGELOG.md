@@ -4,6 +4,16 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### ITR-01-R3 — Final numerical policy and behavioral validation (2026-12-15)
+
+- Archive remediations re-review status + research-lead disposition (`reviews/ITR-01-REREVIEW.md`, `ITR-01-RESPONSE-R3.md`).
+- Prospectively retire per-site 2× criterion without rewriting historical failures; schedule pooled statistical preregistration before T008.
+- Lock Path-C numerical policy (param-dtype RMSNorm, exclusive FLASH, BF16, B=1/row 0, pinned 2.6.0+cu124/L40S image); reject mismatched contrast geometry/policies.
+- Bounded fidelity claim: no stock-kernel equivalence; distinguish batch-geometry sensitivity; forbid universal 6% MDE.
+- Path-C B=1 behavioral carryover (≤$3): 350 HS + 150 ARC natural/frozen; ≥99% archived agreement; stop on gate failure.
+- Escalate F6 to Major; record N2; stock event = failed FA2 dependency probe; ledger≠billed.
+- Evidence `execution_records/itr01_r3/`. No stock install / differential rerun / retries / T006.
+
 ### ITR-01-R1-B — Final differential execution integration (2026-12-14)
 
 - Replace Modal placeholder with complete differential remote body (checkpoint load, paths A–D, durable checkpoints).

@@ -273,6 +273,22 @@ Published benchmark scores alone are **insufficient** fidelity evidence.
 
 ---
 
+## 4.3 Bounded fidelity claim (ITR-01-R3)
+
+The implementation uses pretrained Huginn weights, source-verified computational semantics and an FA2-class BF16 runtime under a fixed numerical policy (`routerinterp.fidelity.numerical_policy`). Exact equivalence to stock xLLM CUDA kernels has **not** been established.
+
+| Locked element | Value |
+| --- | --- |
+| Path | C (parameter-dtype RMSNorm + exclusive SDPA `FLASH_ATTENTION`) |
+| Weights | BF16 pretrained; RMSNorm affine parameters asserted bf16 |
+| Stack | PyTorch `2.6.0+cu124`, L40S, pinned checkpoint + execution image |
+| Scientific geometry | B=1, row 0; matched sequence geometry and recurrent init |
+| Optimizations | No intervention batching or prefix-cache until validated vs locked runtime |
+
+**Batch-geometry sensitivity** (ITR-01-F6, escalated Major) is distinct from numerical variability within this locked policy. Do **not** impose a universal 6% minimum detectable scientific effect.
+
+Historical per-site 2× floor results remain archived under their original criteria; the 2× rule is prospectively retired for new contrasts (pooled statistical criterion due before T008).
+
 ## 5. Fidelity-validation specification
 
 ### 5.1 Numerical fidelity (required)

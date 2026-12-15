@@ -311,3 +311,14 @@ These requirements bind later tasks when authorized. This document does **not** 
 - Implementation of T005–T017.
 - Experiments, model downloads, dataset preparation, annotation execution, Modal execution.
 - Gate clearance.
+
+---
+
+## Runtime fidelity bound (ITR-01-R3)
+
+**Finalized principle:** Causal experiments on this runtime claim fidelity only to the locked numerical policy (path C; BF16; B=1 / row 0; FA2-class SDPA flash). Exact equivalence to stock xLLM CUDA kernels has **not** been established.
+
+**Finalized principle:** Distinguish **batch-geometry sensitivity** from numerical variability within the locked policy. Do not treat a universal 6% minimum detectable effect as a scientific floor.
+
+**Finalized principle:** Do not enable intervention batching or prefix-cache optimizations for confirmatory work until equivalence to the locked B=1 runtime is validated and recorded.
+

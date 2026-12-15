@@ -1,0 +1,295 @@
+{
+  "aggregate_watchdog_seconds": 2710.0,
+  "app_name": "routerinterp-pytorch-l40s-itr01-r3-behavioral",
+  "artifact_subdir": "moe_huginn/500b",
+  "authorization_status": "proposed",
+  "authorized": false,
+  "checkpoint_volume_subdir": "itr01_r3_behavioral_checkpoints",
+  "cost_plan": {
+    "aggregate_watchdog_seconds": 2710.0,
+    "authorized": false,
+    "billable_seconds": 2710.0,
+    "breakdown_usd": {
+      "cpu": 0.284008,
+      "gpu": 1.49863,
+      "memory": 0.28877759999999997,
+      "network": 0.02,
+      "storage": 0.0,
+      "total": 2.0914156
+    },
+    "ceiling_usd": 3.0,
+    "detached_execution": true,
+    "durable_checkpoints": true,
+    "existing_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+    "gpu": "L40S",
+    "no_T006": true,
+    "no_automatic_retries": true,
+    "no_differential_rerun": true,
+    "no_stock_xllm_install": true,
+    "paid_execution": false,
+    "resource_spec": {
+      "cpu_cores": 8.0,
+      "gpu": "L40S",
+      "max_containers": 1,
+      "max_runtime_seconds": 2400.0,
+      "memory_gib": 48.0,
+      "min_containers": 0,
+      "network_egress_gib": 0.5,
+      "retries": 0,
+      "scaledown_window_seconds": 10.0,
+      "startup_overhead_seconds": 300.0,
+      "startup_timeout_seconds": 300.0,
+      "storage_gib_months": 0.0
+    },
+    "run_id": "ITR-01-R3-l40s-path-c-behavioral",
+    "scope": "behavioral_only_path_c_b1",
+    "status": "proposed",
+    "task_id": "ITR-01-R3",
+    "verified_termination_required": true,
+    "watchdog_matches_billable": true,
+    "within_ceiling": true,
+    "workspace_id": "ronithworks"
+  },
+  "durable_checkpoints": true,
+  "existing_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+  "function_qualname": "l40s_behavioral_path_c_job",
+  "kwargs": {
+    "cpu": 8.0,
+    "gpu": "L40S",
+    "max_containers": 1,
+    "memory": 49152,
+    "min_containers": 0,
+    "retries": 0,
+    "scaledown_window": 10,
+    "startup_timeout": 300,
+    "timeout": 2400
+  },
+  "modal_sdk_available": true,
+  "monitor_protocol": {
+    "acceptance_gates": {
+      "app_id_matched": true,
+      "heartbeat_events_min": 1,
+      "termination_states": [
+        "STOPPED",
+        "DISABLED"
+      ],
+      "termination_verified": true
+    },
+    "cost_plan": {
+      "activated_for": "T005-S2-G",
+      "aggregate_watchdog_seconds": 1210.0,
+      "authorized": true,
+      "billable_seconds": 1210.0,
+      "breakdown_usd": {
+        "cpu": 0.126808,
+        "gpu": 0.66913,
+        "memory": 0.12893759999999999,
+        "network": 0.02,
+        "storage": 0.0,
+        "total": 0.9448756
+      },
+      "ceiling_usd": 2.0,
+      "existing_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+      "no_T006": true,
+      "no_checkpoint_redownload": true,
+      "no_full_benchmark_sweeps": true,
+      "requires_detached_campaign_monitor": true,
+      "requires_monitor_heartbeats": true,
+      "requires_verified_termination": true,
+      "resource": {
+        "cpu_cores": 8.0,
+        "gpu": "L40S",
+        "max_containers": 1,
+        "max_runtime_seconds": 900.0,
+        "memory_gib": 48.0,
+        "min_containers": 0,
+        "network_egress_gib": 0.5,
+        "retries": 0,
+        "scaledown_window_seconds": 10.0,
+        "startup_overhead_seconds": 300.0,
+        "startup_timeout_seconds": 300.0,
+        "storage_gib_months": 0.0
+      },
+      "reuse_checkpoint_volume": true,
+      "run_id": "T005-S2-F-l40s-numerical-fidelity",
+      "status": "active",
+      "subject_to_independent_launch_audit": false,
+      "task_id": "T005-S2-F",
+      "watchdog_matches_billable": true,
+      "within_ceiling": true,
+      "workspace_id": "ronithworks"
+    },
+    "ok": true,
+    "operation_limits_seconds": {
+      "arc_easy": 4600.0,
+      "arc_easy_n100": 1210.0,
+      "arc_easy_paired_full": 4600.0,
+      "behavioral_pilot": 1210.0,
+      "checkpoint_download": 2520.0,
+      "hellaswag": 8290.0,
+      "hellaswag_full": 8290.0,
+      "hellaswag_n100": 1210.0,
+      "image_create": 780.0,
+      "independent_numerical_fidelity": 1210.0,
+      "l40s_smoke": 1200.0,
+      "numerical_fidelity": 1210.0,
+      "throughput_calibration": 1800.0,
+      "volume_create": 180.0
+    },
+    "require_heartbeats": true,
+    "require_verified_termination": true,
+    "required_steps": [
+      "Resolve runtime_dir and final_dir via Path.resolve()",
+      "start_detached(runtime_dir=..., final_dir=...)",
+      "Write inflight JSON with operation=numerical_fidelity + app_id",
+      "Confirm monitor_state.json records >=1 heartbeat before remote done",
+      "On completion: stop monitor; verify termination STOPPED/DISABLED",
+      "Promote termination_evidence with app_id match",
+      "Do not rely solely on AggregateWatchdog for cancellation visibility"
+    ],
+    "restored_independent_monitor": true,
+    "run_id": "T005-S2-F-l40s-numerical-fidelity",
+    "s2e_gap": {
+      "detail": "T005-S2-E used AggregateWatchdog stages only; detached campaign_monitor was not started",
+      "remediation": "start_detached before app.run / remote job"
+    },
+    "start_detached_api": "routerinterp.execution.campaign_monitor.start_detached",
+    "task_id": "T005-S2-F-R1-MONITOR"
+  },
+  "no_T006": true,
+  "no_automatic_retries": true,
+  "no_differential_rerun": true,
+  "no_stock_xllm_install": true,
+  "no_threshold_relaxation": true,
+  "numerical_policy": {
+    "assert_rmsnorm_param_dtype_bf16": true,
+    "attention_backend": "sdpa_flash",
+    "attention_enforcement": "SDPBackend.FLASH_ATTENTION_only_fail_closed",
+    "dtype_name": "bfloat16",
+    "gpu": "L40S",
+    "identical_recurrent_initialization_required": true,
+    "identical_sequence_geometry_required": true,
+    "intervention_batching_allowed": false,
+    "path_id": "C",
+    "pinned_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+    "policy_id": "ITR-01-R3-path-C-locked",
+    "prefix_cache_optimization_allowed": false,
+    "pretrained_weights_bf16": true,
+    "rmsnorm_affine_gain_mode": "kernel_param_dtype",
+    "scientific_batch_size": 1,
+    "scientific_row_index": 0,
+    "stock_xllm_kernel_equivalence_established": false,
+    "torch_cuda_pin": "2.6.0+cu124",
+    "universal_detectable_effect_floor_pp": null
+  },
+  "ok": true,
+  "paid_execution": false,
+  "preflight": {
+    "agreement_min": 0.99,
+    "archived_prediction_coverage": {
+      "arc_baseline_missing_indices": [],
+      "arc_easy_archived_sha256": "e63b0de9f6127622c31edaf96e772f5c0bb47d36eb43bfbdb50eb1b2da5720c4",
+      "arc_frozen_missing_indices": [],
+      "archived_index_exists": true,
+      "hellaswag_archived_sha256": "e464d309b7d0dd968b2e88d8b07f9e55eab87a1d95c632707b1479bb8ea07c89",
+      "hellaswag_missing_indices": [],
+      "n_arc_baseline_missing": 0,
+      "n_arc_frozen_missing": 0,
+      "n_arc_subset": 150,
+      "n_hellaswag_missing": 0,
+      "n_hellaswag_subset": 350,
+      "ok": true,
+      "self_substitution_forbidden": true,
+      "subset_selection_sha256": "a9ce02be55142d7301d20b52a65ef880ad05cf2d3b4eeae0e56f8c74a68cf570"
+    },
+    "dependencies": {
+      "errors": {},
+      "ok": true,
+      "optional": {
+        "transformers": false
+      },
+      "pyarrow_required_reason": "Hub parquet shard reads in acquire_hellaswag / acquire_arc_easy; also required on Modal image for any remote re-acquire. Prefer staging hash-verified local normalized JSONL to avoid Hub reads.",
+      "required": [
+        "torch",
+        "pyarrow"
+      ],
+      "results": {
+        "pyarrow": true,
+        "torch": true
+      },
+      "torch_version": "2.15.0"
+    },
+    "gpu_execution": false,
+    "launch_authorized": false,
+    "local_datasets": {
+      "acquisition_remote_forbidden_at_launch": "Prefer attaching these hash-verified local JSONL files; do not re-download Hub parquet without pyarrow.",
+      "arc_easy": {
+        "exists": true,
+        "file_sha256": "812ad3036f8b985650313e1271629b1157e15ed19ee7b0405021b63f577003cc",
+        "n_rows": 2376,
+        "normalized_jsonl": "/Users/ronny/.cache/routerinterp/datasets/arc_easy/210d026faf9955653af8916fad021475a3f00453/test_normalized.jsonl",
+        "normalized_sha256": "76484354ec2e5e63cb4536113ed31d054111be8631578aea1d0009e26413dcb5"
+      },
+      "hellaswag": {
+        "exists": true,
+        "file_sha256": "879e00d2fd284ed9e02447d71a879da817f88e60cf76dcfcff8c1db525ce3130",
+        "n_rows": 10042,
+        "normalized_jsonl": "/Users/ronny/.cache/routerinterp/datasets/hellaswag/218ec52e09a7e7462a5400043bb9a69a41d06b76/validation_normalized.jsonl",
+        "normalized_sha256": "10ffe00e9792ec01d6f9528374ea92e77fc5fe50eee21f2b4464db9db9cd6696"
+      },
+      "ok": true
+    },
+    "modal_image_requirements": {
+      "attach_or_stage_normalized_jsonl": true,
+      "attach_t005s2j_archived_predictions": true,
+      "prior_failure": "ITR-01-R2 differential remote failed in behavioral_runner because pyarrow was missing on the pinned runtime image.",
+      "pyarrow_required": true
+    },
+    "no_automatic_retries": true,
+    "numerical_policy_id": "ITR-01-R3-path-C-locked",
+    "ok": true,
+    "paid_execution": false,
+    "path_id": "C",
+    "scope": "behavioral_only_500_item_carryover",
+    "scoring": "b1_per_choice",
+    "self_substitution_forbidden": true,
+    "subset": {
+      "n_arc_easy": 150,
+      "n_hellaswag": 350,
+      "seed": 20261214,
+      "selection_sha256": "a9ce02be55142d7301d20b52a65ef880ad05cf2d3b4eeae0e56f8c74a68cf570"
+    },
+    "task_id": "ITR-01-R3-behavioral-preflight",
+    "tokenizer": {
+      "error": null,
+      "ok": true
+    }
+  },
+  "preflight_error": null,
+  "remote_execution": false,
+  "requires_detached_monitor_heartbeats": true,
+  "requires_verified_termination": true,
+  "resource_spec": {
+    "cpu_cores": 8.0,
+    "gpu": "L40S",
+    "max_containers": 1,
+    "max_runtime_seconds": 2400.0,
+    "memory_gib": 48.0,
+    "min_containers": 0,
+    "network_egress_gib": 0.5,
+    "retries": 0,
+    "scaledown_window_seconds": 10.0,
+    "startup_overhead_seconds": 300.0,
+    "startup_timeout_seconds": 300.0,
+    "storage_gib_months": 0.0
+  },
+  "retries": 0,
+  "run_id": "ITR-01-R3-l40s-path-c-behavioral",
+  "source_attach_modules": [
+    "routerinterp"
+  ],
+  "task_id": "ITR-01-R3",
+  "volume_mount": "/models",
+  "volume_name": "routerinterp-models",
+  "within_ceiling": true
+}

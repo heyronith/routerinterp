@@ -206,6 +206,9 @@ def acquire_hellaswag(
     meta_path = root / "acquisition.json"
     if jsonl_path.is_file() and meta_path.is_file() and not force:
         meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        # Rebind paths to this host cache (meta may be staged cross-machine).
+        meta = dict(meta)
+        meta["normalized_jsonl"] = str(jsonl_path)
         return meta
 
     parquet = _download_hub_file(
@@ -258,7 +261,10 @@ def acquire_arc_easy(
     jsonl_path = root / "test_normalized.jsonl"
     meta_path = root / "acquisition.json"
     if jsonl_path.is_file() and meta_path.is_file() and not force:
-        return json.loads(meta_path.read_text(encoding="utf-8"))
+        meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        meta = dict(meta)
+        meta["normalized_jsonl"] = str(jsonl_path)
+        return meta
 
     parquet = _download_hub_file(
         repo_id=ARC_EASY_HF_ID,

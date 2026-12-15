@@ -1,0 +1,21 @@
+{
+  "assert_rmsnorm_param_dtype_bf16": true,
+  "attention_backend": "sdpa_flash",
+  "attention_enforcement": "SDPBackend.FLASH_ATTENTION_only_fail_closed",
+  "dtype_name": "bfloat16",
+  "gpu": "L40S",
+  "identical_recurrent_initialization_required": true,
+  "identical_sequence_geometry_required": true,
+  "intervention_batching_allowed": false,
+  "path_id": "C",
+  "pinned_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+  "policy_id": "ITR-01-R3-path-C-locked",
+  "prefix_cache_optimization_allowed": false,
+  "pretrained_weights_bf16": true,
+  "rmsnorm_affine_gain_mode": "kernel_param_dtype",
+  "scientific_batch_size": 1,
+  "scientific_row_index": 0,
+  "stock_xllm_kernel_equivalence_established": false,
+  "torch_cuda_pin": "2.6.0+cu124",
+  "universal_detectable_effect_floor_pp": null
+}

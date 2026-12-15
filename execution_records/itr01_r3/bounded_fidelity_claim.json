@@ -1,0 +1,11 @@
+{
+  "batch_geometry_sensitivity": {
+    "distinct_from_within_policy_numerical_variability": true,
+    "note": "Batch-geometry sensitivity (F6) is a separate Major finding; do not conflate it with benign numerical variability under the locked B=1 / row-0 policy."
+  },
+  "claim": "The implementation uses pretrained Huginn weights, source-verified computational semantics and an FA2-class BF16 runtime under a fixed numerical policy. Exact equivalence to stock xLLM CUDA kernels has not been established.",
+  "forbid_universal_6pct_mde": true,
+  "policy_id": "ITR-01-R3-path-C-locked",
+  "stock_xllm_kernel_equivalence_established": false,
+  "universal_minimum_detectable_effect_pp": null
+}

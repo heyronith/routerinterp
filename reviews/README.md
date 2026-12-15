@@ -19,7 +19,7 @@ Additional technical gate (does not replace IPR-02):
 
 | Gate | After | Focus | Status |
 | --- | --- | --- | --- |
-| ITR-01 | T005-S2-J | Huginn runtime / fidelity source agreement before T006 | **FAIL** at `f561e4b…` (`reviews/ITR-01.md`); ITR-01-R1 prepare in progress |
+| ITR-01 | T005-S2-J | Huginn runtime / fidelity source agreement before T006 | **FAIL** at `f561e4b…` (`reviews/ITR-01.md`); remediations through R2-A archived; R3 policy + behavioral in progress; remediations re-review: `ITR-01-REREVIEW.md` / disposition `ITR-01-RESPONSE-R3.md` |
 
 All six IPR reviews are initially pending until cleared.
 

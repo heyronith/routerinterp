@@ -1,0 +1,49 @@
+{
+  "task_id": "ITR-01-R3",
+  "baseline_sha": "ba430356f25baec3862d53f3a1403d08cf8ffdbf",
+  "findings": [
+    {
+      "id": "pooled_statistical_criterion",
+      "severity": "Major",
+      "disposition": "Schedule pooled statistical criterion preregistration before T008.",
+      "blocks_T006": false,
+      "deadline": "before_T008"
+    },
+    {
+      "id": "ITR-01-F5",
+      "severity": "Minor",
+      "disposition": "Retain ARC scoring ambiguity as non-blocking.",
+      "blocks_T006": false,
+      "deadline": "T005_closeout_CPU"
+    },
+    {
+      "id": "ITR-01-F6",
+      "severity": "Major",
+      "prior_severity": "Minor",
+      "disposition": "Escalate batch-geometry sensitivity to Major. Distinct from within-policy numerical variability.",
+      "blocks_T006": false,
+      "deadline": "before_any_batched_T008_data"
+    },
+    {
+      "id": "N2",
+      "severity": "Advisory",
+      "disposition": "The isolated pretrained RMSNorm correction effect was not quantified.",
+      "blocks_T006": false,
+      "deadline": "record_only"
+    },
+    {
+      "id": "stock_fa2_event",
+      "severity": "Advisory",
+      "disposition": "Describe the stock installation event as a failed FA2 dependency installation probe, not a completed stock xLLM build attempt.",
+      "blocks_T006": false,
+      "evidence": "execution_records/itr01_r2_a/stock_fa2_diagnosis_and_env_spec.json"
+    },
+    {
+      "id": "ledger_vs_billed",
+      "severity": "Advisory",
+      "disposition": "Distinguish authorization ledger consumption from actual billed expenditure.",
+      "blocks_T006": false,
+      "note": "Ledger records preflight consume estimates; Modal billing statements are authoritative for billed spend."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "criterion_id": "ITR-01-F2-2x-benign-floor",
+  "disposition": "prospective_retirement",
+  "retroactive_rewrite_forbidden": true,
+  "prior_results_preserved": true,
+  "prior_acceptance_criteria_unchanged_historically": true,
+  "failed_comparisons_remain_failed": true,
+  "examples_preserved": {
+    "B_vs_D_R2A": {
+      "ok_scientific": false,
+      "note": "Remains a failed scientific comparison under the original 2× rule; not reinterpreted as success."
+    },
+    "C_vs_D_R2A": {
+      "ok_scientific": true,
+      "comparator": "independent_sdpa_flash_fallback",
+      "stock_kernel_equivalence_claimed": false,
+      "note": "Historical PASS vs fallback only; stock xLLM+FA2 still uncleared."
+    }
+  },
+  "future_policy": {
+    "per_site_2x_floor": "retired_prospectively_for_new_scientific_contrasts",
+    "pooled_statistical_criterion": "must_be_preregistered_before_T008",
+    "thresholds_not_relaxed_for_historical_runs": true
+  },
+  "authority": "ITR-01-R3 research-lead authorization",
+  "baseline_sha": "ba430356f25baec3862d53f3a1403d08cf8ffdbf"
+}
