@@ -12,6 +12,7 @@ from typing import Any
 
 from routerinterp.architecture.t006_estimate import (
     CPU_PREFLIGHT_RUN_ID,
+    CPU_PREFLIGHT_RUN_ID_CONT,
     GPU_RUN_ID,
     ORCHESTRATOR_TIMEOUT_SECONDS,
     PINNED_IMAGE_ID,
@@ -253,13 +254,13 @@ def consume_auth(
     return spec, amount
 
 
-def get_cpu_runtime() -> dict[str, Any]:
+def get_cpu_runtime(*, run_id: str = CPU_PREFLIGHT_RUN_ID) -> dict[str, Any]:
     global _cpu_runtime
     if _cpu_runtime is not None:
         return _cpu_runtime
     if modal is None:
         raise RuntimeError("modal SDK is not installed")
-    require_active_auth(CPU_PREFLIGHT_RUN_ID)
+    require_active_auth(run_id)
     image = _build_image()
     app = modal.App(name=CPU_APP_NAME)
     registered = app.function(image=image, **CPU_KWARGS)(cpu_preflight_remote_job)
@@ -311,18 +312,26 @@ def _stop_fn(app: Any, *, app_id: str | None) -> dict[str, Any]:
     return stop_and_verify_app(app, app_id=str(app_id))
 
 
-def execute_cpu_preflight(authorization: Authorization | None = None) -> dict[str, Any]:
+def execute_cpu_preflight(
+    authorization: Authorization | None = None,
+    *,
+    run_id: str | None = None,
+) -> dict[str, Any]:
     if authorization is None:
         raise PreflightError("CPU preflight refused: authorization missing")
-    require_active_auth(authorization.run_id)
+    cpu_run_id = run_id or authorization.run_id or CPU_PREFLIGHT_RUN_ID
+    if cpu_run_id not in {CPU_PREFLIGHT_RUN_ID, CPU_PREFLIGHT_RUN_ID_CONT}:
+        raise PreflightError(f"unexpected CPU run_id {cpu_run_id!r}")
+    require_active_auth(cpu_run_id)
     git_sha = _git_sha()
     evidence = _evidence_dir()
     app_holder: dict[str, Any] = {"app": None, "app_id": None}
     try:
         spec, estimated = consume_auth(
-            authorization, run_id=CPU_PREFLIGHT_RUN_ID, spec=CPU_SPEC
+            authorization, run_id=cpu_run_id, spec=CPU_SPEC
         )
-        runtime = get_cpu_runtime()
+        reset_t006_runtime()
+        runtime = get_cpu_runtime(run_id=cpu_run_id)
         app = runtime["app"]
         app_holder["app"] = app
         with app.run():
@@ -334,7 +343,7 @@ def execute_cpu_preflight(authorization: Authorization | None = None) -> dict[st
             payload = {
                 "status": remote.get("status"),
                 "operation": "cpu_preflight",
-                "run_id": authorization.run_id,
+                "run_id": cpu_run_id,
                 "git_commit_sha": git_sha,
                 "estimated_cost_usd": estimated,
                 "app_id": app_holder.get("app_id"),

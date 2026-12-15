@@ -16,10 +16,12 @@ PINNED_IMAGE_ID = PINNED_EXISTING_IMAGE_ID
 PINNED_TORCH_CUDA = "2.6.0+cu124"
 
 CPU_PREFLIGHT_RUN_ID = "T006-cpu-preflight"
+# Fresh run_id after first consume when remote lacked execution_records mount.
+CPU_PREFLIGHT_RUN_ID_CONT = "T006-cpu-preflight-cont"
 CPU_PREFLIGHT_CEILING_USD = 0.15
 
 GPU_RUN_ID = "T006-l40s-architecture-characterization"
-GPU_CEILING_USD = 2.85
+GPU_CEILING_USD = 2.70
 
 # Architecture map + reinjection + H1/H2 cache at 32/128/256 with throughput.
 # Conservative wall with load + Path-C forwards; headroom under $2.85.
@@ -120,12 +122,24 @@ def gpu_t006_cost_plan() -> dict[str, Any]:
 
 def campaign_cost_plan() -> dict[str, Any]:
     cpu = cpu_preflight_cost_plan()
+    cpu_cont = _plan(
+        run_id=CPU_PREFLIGHT_RUN_ID_CONT,
+        ceiling=CPU_PREFLIGHT_CEILING_USD,
+        spec=cpu_preflight_spec(),
+        scope="cpu_preflight_continuation_after_first_consume",
+    )
     gpu = gpu_t006_cost_plan()
-    total = float(cpu["estimate_usd"]) + float(gpu["estimate_usd"])
+    # Worst-case ledger if both CPU rows plus GPU are consumed (still ≤ $3).
+    total = (
+        float(cpu["estimate_usd"])
+        + float(cpu_cont["estimate_usd"])
+        + float(gpu["estimate_usd"])
+    )
     return {
         "task_id": TASK_ID,
         "campaign_ceiling_usd": CAMPAIGN_CEILING_USD,
         "cpu_preflight": cpu,
+        "cpu_preflight_cont": cpu_cont,
         "gpu": gpu,
         "combined_estimate_usd": total,
         "within_campaign_ceiling": total <= CAMPAIGN_CEILING_USD + 1e-9,
@@ -134,6 +148,7 @@ def campaign_cost_plan() -> dict[str, Any]:
         ),
         "ok": (
             bool(cpu["within_ceiling"])
+            and bool(cpu_cont["within_ceiling"])
             and bool(gpu["within_ceiling"])
             and total <= CAMPAIGN_CEILING_USD + 1e-9
         ),
