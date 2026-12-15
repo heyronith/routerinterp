@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+from pathlib import Path
 from typing import Any
 
 from routerinterp.execution.budget_types import repo_root
@@ -157,19 +158,43 @@ def evaluate_carryover_agreement_gates(
 
 
 def load_archived_predictions_index() -> dict[str, Any]:
-    root = repo_root() / "execution_records" / "t005s2j"
+    """Resolve S2-J archives from repo root or staged Modal mount candidates."""
+    candidates = [
+        repo_root() / "execution_records" / "t005s2j",
+        Path("/root/execution_records/t005s2j"),
+        Path("/opt/routerinterp/execution_records/t005s2j"),
+    ]
+    root = next(
+        (
+            p
+            for p in candidates
+            if (p / "hash_verification.json").is_file()
+            and (p / "hellaswag" / "item_results.jsonl").is_file()
+            and (p / "arc_easy_paired" / "item_results.jsonl").is_file()
+        ),
+        candidates[0],
+    )
     hs_path = root / "hellaswag" / "item_results.jsonl"
     arc_path = root / "arc_easy_paired" / "item_results.jsonl"
+    hash_path = root / "hash_verification.json"
+    if not hash_path.is_file():
+        return {
+            "hellaswag_results": str(hs_path),
+            "arc_easy_paired_results": str(arc_path),
+            "hellaswag_sha256": None,
+            "arc_easy_sha256": None,
+            "exists": False,
+            "root": str(root),
+            "candidates_checked": [str(p) for p in candidates],
+        }
+    hashes = json.loads(hash_path.read_text(encoding="utf-8"))
     return {
         "hellaswag_results": str(hs_path),
         "arc_easy_paired_results": str(arc_path),
-        "hellaswag_sha256": json.loads(
-            (root / "hash_verification.json").read_text(encoding="utf-8")
-        )["hellaswag"]["computed_sha256"],
-        "arc_easy_sha256": json.loads(
-            (root / "hash_verification.json").read_text(encoding="utf-8")
-        )["arc_easy_paired"]["computed_sha256"],
+        "hellaswag_sha256": hashes["hellaswag"]["computed_sha256"],
+        "arc_easy_sha256": hashes["arc_easy_paired"]["computed_sha256"],
         "exists": hs_path.is_file() and arc_path.is_file(),
+        "root": str(root),
     }
 
 

@@ -1,0 +1,33 @@
+{
+  "apps": [
+    {
+      "app_id": "ap-rxAPWpTyfOJc0SFCgSvZeZ",
+      "note": "continuation launch",
+      "state": "stopped"
+    },
+    {
+      "app_id": "ap-frasrUrwjX1AHpYeUtXX90",
+      "note": "first/continuation app instances",
+      "state": "stopped"
+    }
+  ],
+  "behavioral_carryover_completed": false,
+  "campaign_ceiling_usd": 3.0,
+  "continuation_run_id": "ITR-01-R3-l40s-path-c-behavioral-cont",
+  "ledger_consumed": {
+    "ITR-01-R3-l40s-path-c-behavioral": 2.0914156,
+    "ITR-01-R3-l40s-path-c-behavioral-cont": 0.899014
+  },
+  "ledger_consumed_total_usd": 2.9904295999999997,
+  "ledger_vs_billed_note": "Ledger amounts are preflight authorization estimates consumed at launch. Modal workspace billing statements remain the authoritative actual billed expenditure. Distinguishing ledger consume from billed spend is mandatory.",
+  "no_T006": true,
+  "no_differential_rerun": true,
+  "no_stock_xllm_install": true,
+  "ok": false,
+  "path_c_archive_mount_fix_prepared": true,
+  "prior_run_id": "ITR-01-R3-l40s-path-c-behavioral",
+  "stop_reason": "Campaign \u2264$3 authorization headroom exhausted after two aborted launches (1) Modal image layer-order InvalidError before GPU work; (2) GPU started but archived S2-J path missing under repo_root on Modal. No automatic retry / threshold relaxation / T006. Additional spend requires new research-lead authorization.",
+  "task_id": "ITR-01-R3",
+  "termination_observed": "both_apps_stopped_via_modal_app_list",
+  "within_campaign_ceiling": true
+}

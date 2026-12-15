@@ -1,0 +1,27 @@
+{
+  "consumed": {
+    "ITR-01-R2-l40s-differential": 3.0086476,
+    "ITR-01-R2-stock-xllm-fa2-install": 3.0086476,
+    "ITR-01-R3-l40s-path-c-behavioral": 2.0914156,
+    "ITR-01-R3-l40s-path-c-behavioral-cont": 0.899014,
+    "T005-B-checkpoint-download": 1.1802672,
+    "T005-B-image-build": 1.4533104,
+    "T005-B-image-build-R1": 1.4533104,
+    "T005-B-image-build-R2": 1.4533104,
+    "T005-B-image-build-R3": 1.4533104,
+    "T005-B-image-build-R4": 4.25055,
+    "T005-B-volume-create": 1.8033325999999998,
+    "T005-S0-checkpoint-download": 1.1802672,
+    "T005-S0-image-create": 0.1308528,
+    "T005-S0-l40s-smoke": 0.9448756,
+    "T005-S0-volume-create": 1.8033325999999998,
+    "T005-S2-B-R1-l40s-calibration": 1.1741836,
+    "T005-S2-D-l40s-behavioral-pilot": 0.9448756,
+    "T005-S2-F-l40s-numerical-fidelity": 0.9448756,
+    "T005-S2-H-l40s-arc-easy-paired-full": 3.556056,
+    "T005-S2-H-l40s-hellaswag-full": 6.3765444
+  },
+  "consumed_usd": 39.1109796,
+  "reserved": {},
+  "reserved_usd": 0
+}

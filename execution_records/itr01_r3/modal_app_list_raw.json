@@ -1,0 +1,4 @@
+{
+  "returncode": 0,
+  "stdout": "[\n  {\n    \"app_id\": \"ap-rxAPWpTyfOJc0SFCgSvZeZ\",\n    \"description\": \"routerinterp-pytorch-l40s-itr01-r3-behavioral\",\n    \"state\": \"stopped\",\n    \"tasks\": \"0\",\n    \"created_at\": \"2026-12-15 09:01:48-06:00\",\n    \"stopped_at\": \"2026-12-15 09:04:05-06:00\"\n  },\n  {\n    \"app_id\": \"ap-frasrUrwjX1AHpYeUtXX90\",\n    \"description\": \"routerinterp-pytorch-l40s-itr01-r3-behavioral\",\n    \"state\": \"stopped\",\n    \"tasks\": \"0\",\n    \"created_at\": \"2026-12-15 08:55:45-06:00\",\n    \"stopped_at\": \"2026-12-15 08:55:50-06:00\"\n  }\n]\n"
+}

@@ -1,0 +1,11 @@
+{
+  "app_id": "ap-rxAPWpTyfOJc0SFCgSvZeZ",
+  "error": "[Errno 2] No such file or directory: '/opt/routerinterp/execution_records/t005s2j/hash_verification.json'",
+  "error_type": "FileNotFoundError",
+  "git_commit_sha": "d36bd3318bf6eba1dce65640e55156b6e93c2897",
+  "no_automatic_retries": true,
+  "ok": false,
+  "operation": "path_c_b1_behavioral_carryover",
+  "run_id": "ITR-01-R3-l40s-path-c-behavioral-cont",
+  "status": "failed"
+}

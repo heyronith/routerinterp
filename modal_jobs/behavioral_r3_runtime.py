@@ -361,6 +361,11 @@ def get_behavioral_runtime(
                 )
         archive = repo_root() / "execution_records" / "t005s2j"
         if archive.is_dir():
+            # Mount beside the packaged source tree AND at /root for path fallbacks.
+            image = image.add_local_dir(
+                str(archive),
+                remote_path="/opt/routerinterp/execution_records/t005s2j",
+            )
             image = image.add_local_dir(
                 str(archive), remote_path="/root/execution_records/t005s2j"
             )
