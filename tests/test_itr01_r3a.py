@@ -174,8 +174,9 @@ def test_authorizations_toml_contains_r3a_rows() -> None:
     assert by_id[GPU_RUN_ID].status in {"proposed", "active"}
 
 
-def test_prepare_report_offline() -> None:
-    report = build_prepare_report()
+def test_prepare_report_offline(tmp_path: Path) -> None:
+    # Isolated root: do not overwrite archived execution_records/itr01_r3a.
+    report = build_prepare_report(root=tmp_path)
     assert report["task_id"] == TASK_ID
     assert report["baseline_sha"] == BASELINE_SHA
     assert report["campaign_within_ceiling"] is True
@@ -185,12 +186,15 @@ def test_prepare_report_offline() -> None:
     assert report["no_T006"] is True
     assert report["authorization_status"] == "proposed"
     assert report["ok"] is True
-    evidence = ROOT / "execution_records" / "itr01_r3a"
+    evidence = tmp_path / "execution_records" / "itr01_r3a"
     assert (evidence / "SUMMARY.json").is_file()
     assert (evidence / "campaign_cost_plan.json").is_file()
     assert (evidence / "local_cpu_preflight.json").is_file()
     summary = json.loads((evidence / "SUMMARY.json").read_text(encoding="utf-8"))
     assert summary["ok"] is True
+    # Archived originals remain present in the repo.
+    archived = ROOT / "execution_records" / "itr01_r3a"
+    assert (archived / "SUMMARY.json").is_file()
 
 
 def test_runtime_refuses_gpu_without_cpu_preflight(

@@ -1,0 +1,10 @@
+{
+  "task": "T007-R1",
+  "archived_vector_path": "execution_records/t006/diagonal_retention_vector.json",
+  "archived_vector_dtype": "float32",
+  "archived_vector_equation": "D=exp(-softplus(dt_bias)*exp(A_log)) computed in float32",
+  "runtime_operator_dtype": "bfloat16",
+  "runtime_operator": "injection_operator_tensors(..., dtype=state.dtype) under Path-C BF16",
+  "archived_equals_runtime_bf16": false,
+  "note": "The T006 archive stores a complete FP32 diagonal retention vector for diagnostics. Path-C causal runtime applies the retention operator in BF16 (matching carried-state dtype). Do not treat the FP32 archive as bit-identical to the BF16 runtime operator."
+}

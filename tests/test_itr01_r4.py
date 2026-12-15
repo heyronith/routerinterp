@@ -113,8 +113,9 @@ def test_s2i_acceptance_thresholds_preserved() -> None:
     assert evaluate_arc_easy_behavioral(1.0)["ok"] is False  # sign
 
 
-def test_prepare_report_offline() -> None:
-    report = build_prepare_report()
+def test_prepare_report_offline(tmp_path: Path) -> None:
+    # Isolated root: do not overwrite archived execution_records/itr01_r4.
+    report = build_prepare_report(root=tmp_path)
     assert report["task_id"] == TASK_ID
     assert report["baseline_sha"] == BASELINE_SHA
     assert report["campaign_within_ceiling"] is True
@@ -126,12 +127,14 @@ def test_prepare_report_offline() -> None:
     assert report["no_T006"] is True
     assert report["authorization_status"] == "proposed"
     assert report["ok"] is True
-    evidence = ROOT / "execution_records" / "itr01_r4"
+    evidence = tmp_path / "execution_records" / "itr01_r4"
     assert (evidence / "SUMMARY.json").is_file()
     assert (evidence / "campaign_cost_plan.json").is_file()
     assert (evidence / "behavioral_acceptance_ranges.json").is_file()
     summary = json.loads((evidence / "SUMMARY.json").read_text(encoding="utf-8"))
     assert summary["ok"] is True
+    archived = ROOT / "execution_records" / "itr01_r4"
+    assert (archived / "SUMMARY.json").is_file()
 
 
 def test_runtime_refuses_gpu_without_cpu_preflight(

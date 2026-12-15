@@ -93,10 +93,22 @@ def apply_end_of_core_intervention(
             )
     else:
         raise ValueError(f"unsupported delta ndim {d.ndim}")
+    untouched = [i for i in range(seq_len) if i not in set(positions)]
+    untouched_ok = True
+    if untouched:
+        untouched_ok = bool(
+            torch.equal(out[:, untouched, :], state[:, untouched, :])
+        )
     meta = {
         "physical_layer": physical_layer,
         "token_positions": positions,
         "single_shot": True,
+        "application_count": 1,
+        "n_selected_tokens": len(positions),
+        "n_untouched_tokens": len(untouched),
+        "selected_token_isolation": untouched_ok,
+        "pre_intervention_state": state.detach().clone(),
+        "post_intervention_state": out.detach().clone(),
         "delta_norm_l2": float(torch.linalg.vector_norm(d.float()).item()),
         "state_delta_norm_l2": float(
             torch.linalg.vector_norm((out - state).float()).item()

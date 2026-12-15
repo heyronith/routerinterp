@@ -19,6 +19,66 @@ class RoutingTrace:
     router_logits: Tensor  # B L N (fp32)
 
 
+def _validate_override_payload(
+    *,
+    fixed_indices: Tensor,
+    fixed_scores: Tensor | None,
+    n_experts: int,
+    topk: int,
+    expected_prefix: tuple[int, ...],
+) -> None:
+    """Fail-closed checks shared with instrumentation overrides."""
+    if fixed_indices.dtype not in (torch.int64, torch.int32, torch.long):
+        raise ValueError(
+            f"fixed_indices dtype must be integer, got {fixed_indices.dtype}"
+        )
+    expected = (*expected_prefix, topk)
+    if tuple(fixed_indices.shape) != expected:
+        raise ValueError(
+            f"fixed_indices must have shape {expected}, "
+            f"got {tuple(fixed_indices.shape)}"
+        )
+    if fixed_indices.numel() == 0:
+        raise ValueError("fixed_indices must be non-empty")
+    idx_min = int(fixed_indices.min().item())
+    idx_max = int(fixed_indices.max().item())
+    if idx_min < 0 or idx_max >= n_experts:
+        raise ValueError(
+            f"fixed_indices out of range for n_experts={n_experts} "
+            f"(min={idx_min}, max={idx_max})"
+        )
+    flat = fixed_indices.reshape(-1, topk)
+    for row in flat:
+        if int(torch.unique(row).numel()) != topk:
+            raise ValueError(
+                f"fixed_indices must be unique per token (topk={topk}); "
+                f"got {row.tolist()}"
+            )
+    if fixed_scores is None:
+        return
+    if tuple(fixed_scores.shape) != tuple(fixed_indices.shape):
+        raise ValueError(
+            "fixed_scores must match fixed_indices shape "
+            f"{tuple(fixed_indices.shape)}, got {tuple(fixed_scores.shape)}"
+        )
+    scores_f = fixed_scores.float()
+    if not torch.isfinite(scores_f).all():
+        raise ValueError("fixed_scores must be finite")
+    if bool((scores_f < 0).any().item()):
+        raise ValueError("fixed_scores must be nonnegative")
+    if topk > 1:
+        row_sums = scores_f.reshape(-1, topk).sum(dim=-1)
+        ones = torch.ones_like(row_sums)
+        if not torch.allclose(row_sums, ones, atol=1e-3, rtol=1e-3):
+            raise ValueError(
+                "fixed_scores must be BF16-compatible normalized weights "
+                f"(max |sum-1|={float((row_sums - 1).abs().max().item())})"
+            )
+    bf = scores_f.to(torch.bfloat16).float()
+    if not torch.isfinite(bf).all() or bool((bf < 0).any().item()):
+        raise ValueError("fixed_scores are not BF16-compatible after cast")
+
+
 def topk_sigmoid_route(
     x: Tensor,
     weight: Tensor,
@@ -27,18 +87,41 @@ def topk_sigmoid_route(
     topk: int,
     fixed_indices: Tensor | None = None,
     fixed_scores: Tensor | None = None,
+    logit_bias: Tensor | None = None,
 ) -> RoutingTrace:
     """Match xLLM TopKRouting forward (TP=1, no bias, no scaling).
 
-    Override modes (T007 / ITR-01-F7):
+    Override modes (T007 / ITR-01-F7 / T007-R1):
 
     - ``fixed_indices`` only (secondary / Appendix C): reuse identities;
       **recompute + renormalize** sigmoid scores from the *current* hidden state.
     - ``fixed_indices`` + ``fixed_scores`` (primary clamp): reuse identities and
       the provided (already normalized) weights. ``tokens_per_expert`` is always
       recomputed from the active indices after any override.
+
+    ``logit_bias`` (optional) adds a vector/tensor to router logits before
+    sigmoid (engineering positive control). Overrides remain fail-closed.
     """
     logits = F.linear(x, weight).to(torch.float32)
+    if logit_bias is not None:
+        bias = logit_bias.to(device=logits.device, dtype=logits.dtype)
+        if bias.ndim == 1:
+            if bias.shape[0] != n_experts:
+                raise ValueError(
+                    f"logit_bias length {bias.shape[0]} != n_experts={n_experts}"
+                )
+            logits = logits + bias.view(1, 1, n_experts)
+        elif bias.shape == logits.shape:
+            logits = logits + bias
+        elif bias.shape == (n_experts,):
+            logits = logits + bias.view(1, 1, n_experts)
+        else:
+            raise ValueError(
+                f"logit_bias shape {tuple(bias.shape)} incompatible with "
+                f"logits {tuple(logits.shape)}"
+            )
+        if not torch.isfinite(logits).all():
+            raise ValueError("router logits not finite after logit_bias")
     scores = torch.sigmoid(logits)
     if fixed_indices is None:
         if fixed_scores is not None:
@@ -49,24 +132,26 @@ def topk_sigmoid_route(
             gathered = gathered / gathered.sum(dim=-1, keepdim=True)
         gathered = gathered.to(dtype=x.dtype)
     else:
-        if fixed_indices.shape != (*x.shape[:-1], topk):
-            raise ValueError(
-                "fixed_indices must have shape "
-                f"{(*x.shape[:-1], topk)}, got {tuple(fixed_indices.shape)}"
-            )
+        _validate_override_payload(
+            fixed_indices=fixed_indices,
+            fixed_scores=fixed_scores,
+            n_experts=n_experts,
+            topk=topk,
+            expected_prefix=tuple(x.shape[:-1]),
+        )
         indices = fixed_indices.to(device=x.device, dtype=torch.long)
         if fixed_scores is None:
             gathered = torch.gather(scores, dim=-1, index=indices)
             if topk > 1:
-                gathered = gathered / gathered.sum(dim=-1, keepdim=True)
+                denom = gathered.sum(dim=-1, keepdim=True)
+                if not torch.isfinite(denom).all() or bool((denom <= 0).any().item()):
+                    raise ValueError("invalid gathered score mass under override")
+                gathered = gathered / denom
             gathered = gathered.to(dtype=x.dtype)
         else:
-            if fixed_scores.shape != indices.shape:
-                raise ValueError(
-                    "fixed_scores must match fixed_indices shape "
-                    f"{tuple(indices.shape)}, got {tuple(fixed_scores.shape)}"
-                )
             gathered = fixed_scores.to(device=x.device, dtype=x.dtype)
+    if not torch.isfinite(gathered.float()).all():
+        raise ValueError("routing scores not finite after override/normalization")
     # Always recompute dispatch counts from the active identities.
     tokens_per_expert = torch.bincount(indices.reshape(-1), minlength=n_experts)
     return RoutingTrace(
@@ -152,6 +237,7 @@ class NormalizedMoE(nn.Module):
         return_trace: bool = False,
         fixed_indices: Tensor | None = None,
         fixed_scores: Tensor | None = None,
+        logit_bias: Tensor | None = None,
     ) -> Tensor | tuple[Tensor, RoutingTrace]:
         residual = x
         x = self.norm(x)
@@ -163,6 +249,7 @@ class NormalizedMoE(nn.Module):
             topk=self.topk,
             fixed_indices=fixed_indices,
             fixed_scores=fixed_scores,
+            logit_bias=logit_bias,
         )
         flat = x.reshape(bsz * slen, dim)
         indices_flat = trace.indices.reshape(-1)

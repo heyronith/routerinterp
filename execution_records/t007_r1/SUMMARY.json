@@ -1,0 +1,21 @@
+{
+  "task": "T007-R1",
+  "title": "Causal Instrumentation Corrections",
+  "baseline": "6aadcf44eea072ce05affdfe26e304a9de19e333",
+  "authorization_usd": 0,
+  "paid_execution": false,
+  "ok": true,
+  "correction_report": "docs/T007_R1_CORRECTION_REPORT.md",
+  "historical_restore": "execution_records/t007_r1/historical_restore.json",
+  "retention_dtype_note": "execution_records/t007_r1/retention_dtype_note.json",
+  "corrected_live_policy": "execution_records/t007_r1/locked_numerical_policy_corrected.json",
+  "positive_control_cpu_fixture_executable": true,
+  "pretrained_t008_validation_executed": false,
+  "bans_honored": [
+    "no_paid_execution",
+    "no_scientific_dataset",
+    "no_intervention_batching",
+    "no_H1_H3",
+    "no_T008_execution"
+  ]
+}

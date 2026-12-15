@@ -161,6 +161,7 @@ class HuginnMinimal(nn.Module):
         routing: dict[RoutingIndex, RoutingTrace] | None = None,
         fixed_indices_by_layer: dict[int, Tensor] | None = None,
         fixed_scores_by_layer: dict[int, Tensor] | None = None,
+        logit_bias_by_layer: dict[int, Tensor] | None = None,
         capture_indices_by_layer: dict[int, Tensor] | None = None,
         state_trajectory: dict[RoutingIndex, Tensor] | None = None,
     ) -> Tensor:
@@ -177,12 +178,18 @@ class HuginnMinimal(nn.Module):
                 if fixed_scores_by_layer is not None
                 else None
             )
+            logit_bias = (
+                logit_bias_by_layer.get(lid)
+                if logit_bias_by_layer is not None
+                else None
+            )
             need_trace = (
                 routing is not None
                 or capture_indices_by_layer is not None
                 or state_trajectory is not None
                 or fixed is not None
                 or fixed_scores is not None
+                or logit_bias is not None
             )
             if need_trace:
                 if routing is not None and stage is None:
@@ -193,6 +200,7 @@ class HuginnMinimal(nn.Module):
                     return_routing=True,
                     fixed_indices=fixed,
                     fixed_scores=fixed_scores,
+                    logit_bias=logit_bias,
                 )
                 if routing is not None:
                     assert stage is not None
@@ -225,6 +233,7 @@ class HuginnMinimal(nn.Module):
         record_boundaries: list[InjectionBoundary] | None = None,
         fixed_indices_by_layer: dict[int, Tensor] | None = None,
         fixed_scores_by_layer: dict[int, Tensor] | None = None,
+        logit_bias_by_layer: dict[int, Tensor] | None = None,
         capture_indices_by_layer: dict[int, Tensor] | None = None,
         state_trajectory: dict[RoutingIndex, Tensor] | None = None,
     ) -> Tensor:
@@ -249,6 +258,7 @@ class HuginnMinimal(nn.Module):
             routing=routing,
             fixed_indices_by_layer=fixed_indices_by_layer,
             fixed_scores_by_layer=fixed_scores_by_layer,
+            logit_bias_by_layer=logit_bias_by_layer,
             capture_indices_by_layer=capture_indices_by_layer,
             state_trajectory=state_trajectory,
         )

@@ -1,42 +1,21 @@
 {
-  "policy_id": "ITR-01-R3-path-C-locked",
-  "path_id": "C",
-  "rmsnorm_affine_gain_mode": "kernel_param_dtype",
+  "assert_rmsnorm_param_dtype_bf16": true,
   "attention_backend": "sdpa_flash",
   "attention_enforcement": "SDPBackend.FLASH_ATTENTION_only_fail_closed",
   "dtype_name": "bfloat16",
-  "pretrained_weights_bf16": true,
-  "assert_rmsnorm_param_dtype_bf16": true,
-  "torch_cuda_pin": "2.6.0+cu124",
   "gpu": "L40S",
+  "identical_recurrent_initialization_required": true,
+  "identical_sequence_geometry_required": true,
+  "intervention_batching_allowed": false,
+  "path_id": "C",
   "pinned_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+  "policy_id": "ITR-01-R3-path-C-locked",
+  "prefix_cache_optimization_allowed": true,
+  "pretrained_weights_bf16": true,
+  "rmsnorm_affine_gain_mode": "kernel_param_dtype",
   "scientific_batch_size": 1,
   "scientific_row_index": 0,
-  "identical_sequence_geometry_required": true,
-  "identical_recurrent_initialization_required": true,
-  "intervention_batching_allowed": false,
-  "prefix_cache_optimization_allowed": false,
   "stock_xllm_kernel_equivalence_established": false,
-  "universal_detectable_effect_floor_pp": null,
-  "prefix_cache_validated_configs": [
-    {
-      "kind": "h1_three_layer",
-      "completed_recurrences": 4,
-      "sequence_lengths": [
-        32,
-        128,
-        256
-      ]
-    },
-    {
-      "kind": "h2_full_tail",
-      "completed_recurrences": 4,
-      "sequence_lengths": [
-        32,
-        128,
-        256
-      ]
-    }
-  ],
-  "prefix_cache_adoption_note": "Prefix cache may be used only for validated (kind, completed_recurrences, seq_len) tuples from T006 until expanded equivalence testing in T008. The blanket prefix_cache_optimization_allowed flag remains False."
+  "torch_cuda_pin": "2.6.0+cu124",
+  "universal_detectable_effect_floor_pp": null
 }

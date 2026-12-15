@@ -1,0 +1,43 @@
+{
+  "task": "T007-R1",
+  "baseline_sha": "6aadcf44eea072ce05affdfe26e304a9de19e333",
+  "historical_byte_source": "9d1fcc6edcf99ae2dc32bb90aa36b160a9b77e12",
+  "restored_paths": [
+    "execution_records/itr01_r3/locked_numerical_policy.json",
+    "execution_records/itr01_r3/modal_detached_prepare.json",
+    "execution_records/itr01_r3/ARTIFACT_HASHES.json",
+    "execution_records/t006/locked_numerical_policy.json",
+    "execution_records/t006/ARTIFACT_HASHES.json"
+  ],
+  "restored_sha256": {
+    "execution_records/itr01_r3/locked_numerical_policy.json": "c4f7012cb60142411f4ef9478cd995c2c439b25f7d39690bf178e7360b45b48a",
+    "execution_records/itr01_r3/modal_detached_prepare.json": "fe7e597fae15d23462ca1956ecdbd58327a5b166afcbf3c696a927c2ffbfbeba",
+    "execution_records/itr01_r3/ARTIFACT_HASHES.json": "43bed3dde56f2953bd48df400537ae13ba4572877dfae070ac2dc9a0cc68a98a",
+    "execution_records/t006/locked_numerical_policy.json": "7072522dc194cb097f53235c70fefd1cb857cc637decbf01c1d8f15ae469ec3f",
+    "execution_records/t006/ARTIFACT_HASHES.json": "efb3fee897f06d59534272e1fb39cb7dfe3c721b45efc272ca069dead7664746"
+  },
+  "historical_t006_policy_prefix_cache_flag": true,
+  "corrected_live_policy_path": "execution_records/t007_r1/locked_numerical_policy_corrected.json",
+  "corrected_live_prefix_cache_flag": false,
+  "corrected_live_validated_configs": [
+    {
+      "kind": "h1_three_layer",
+      "completed_recurrences": 4,
+      "sequence_lengths": [
+        32,
+        128,
+        256
+      ]
+    },
+    {
+      "kind": "h2_full_tail",
+      "completed_recurrences": 4,
+      "sequence_lengths": [
+        32,
+        128,
+        256
+      ]
+    }
+  ],
+  "note": "Historical execution records restored byte-for-byte from 9d1fcc6. Policy corrections and validated-config gate live in t007_r1 artifacts and src/routerinterp/fidelity/numerical_policy.py."
+}

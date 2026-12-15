@@ -152,9 +152,11 @@ def test_research_lead_disposition_exists() -> None:
     assert "ITR-01-F6" in text
 
 
-def test_prepare_report_offline() -> None:
-    report = build_prepare_report()
+def test_prepare_report_offline(tmp_path: Path) -> None:
+    # Write into an isolated root so historical execution_records stay untouched.
+    report = build_prepare_report(root=tmp_path)
     assert report["policy_id"] == LOCKED_POLICY.policy_id
     assert report["no_T006"] is True
     assert report["behavioral_preflight_ok"] is True
     assert report["ok"] is True
+    assert (tmp_path / "execution_records/itr01_r3/SUMMARY.json").is_file()

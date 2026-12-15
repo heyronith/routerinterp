@@ -1,6 +1,6 @@
 # Causal instrumentation (T007)
 
-Local, `$0` implementation of precisely indexed hooks, single-shot end-of-core interventions, and causal conditions A–D. No paid execution, no scientific dataset access, no H1–H3 testing, and no T008 validation runs.
+Local, `$0` implementation of precisely indexed hooks, single-shot end-of-core interventions, and causal conditions A–D. **T007-R1** adds fail-closed routing overrides, Path-C vs CPU-fixture separation, strengthened identity/single-shot checks, and an executable CPU-fixture router-logit positive control. No paid execution, no scientific dataset access, no H1–H3 testing, and no pretrained T008 validation runs. See `docs/T007_R1_CORRECTION_REPORT.md`.
 
 ## Module map
 
