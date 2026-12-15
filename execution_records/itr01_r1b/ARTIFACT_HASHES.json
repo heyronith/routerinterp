@@ -1,0 +1,17 @@
+{
+  "BASELINE_SHA.txt": "21474fe324a67ff5133aa6e0f4fa517d8704ceaec5fb7b56535457bb6944fa0e",
+  "READINESS_REPORT.json": "94a631764bad4aa7b6bf80891ef289e246074cbacf763770e39d806afe8c75a2",
+  "SUMMARY.json": "cba9876a76ee3e1a0b83244ee173db633b17eb0d253867a11d7d8a6afa56eed8",
+  "coverage.json": "0669f1df49ccbb0c44db10c98216987a18b55c29546468b5439c346a07a00724",
+  "cpu_orchestration_summary.json": "f701ff5d84fbcf0ae33df46247f03fdc6bf669fb517379c0c59747414fa1e07a",
+  "f1_rmsnorm_validation.json": "7571a57d261165a90b3b77f20c148588fc6da97ec5f240ee8fa3ef0e825c8231",
+  "f5_arc_normalization.json": "2beb27896b576b004a6b7b43bf501d675945088ac6d13be78e97aeeb1f955981",
+  "floor_criterion_preregistered.json": "d801d7a22bb9c9d62bfc60231eb4133b696f26d357327584814e4ebdebaba16f",
+  "item_results.jsonl": "c160f5bdc81324580e60875a7676ad9f2e1d8e890851b6373e074689a2d3d2ff",
+  "itr01_r1a_SUMMARY.json": "37c20533ebf6c32f4483b899bb60a16be6138fdc5f66a2486c1267b04db15730",
+  "manifest.json": "13469c1f65528ee79ca97bb320562a2f28806388fc2f27ef555bb9a3f93587b6",
+  "modal_detached_prepare.json": "5fd22d0e7f0fef5bca45a67025aa8192a1639886e3f8010146233ec413436b9a",
+  "orchestration_report.json": "f701ff5d84fbcf0ae33df46247f03fdc6bf669fb517379c0c59747414fa1e07a",
+  "path_c_d_shared_kernels.json": "88803cbe1bf7dc51453816416f209ac78fc9cc9372322d0b8c35f2d0d56b5f91",
+  "stock_xllm_fa2_modal.json": "f5616bf40abcfdaef3abefc5d9bf802ce392c072133e43606c80b19ac8f05b2d"
+}

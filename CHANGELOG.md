@@ -4,6 +4,15 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### ITR-01-R1-B — Final differential execution integration (2026-12-14)
+
+- Replace Modal placeholder with complete differential remote body (checkpoint load, paths A–D, durable checkpoints).
+- Modal stock xLLM+FA2 feasibility via pinned L40S/image specs (local CPU infeasibility not dispositive); FA3 forbidden; no paid build.
+- Document shared SDPA FLASH kernel dependencies between paths C and D (call-site ≠ kernel independence).
+- Floor pipeline: complete routing-key coverage, finite checks, identical_batch_init, matched token denominators; per-layer activations.
+- CI fetches pinned Huginn tokenizer JSON (no weights); CPU e2e orchestration with failure/resume demo.
+- Evidence `execution_records/itr01_r1b/`. $0 / no T006.
+
 ### ITR-01-R1-A — Differential study execution readiness (2026-12-14)
 
 - Executable path D: stock xLLM+FA2 feasibility probe; independent `ref_causal_attention_sdpa_flash` fallback (not path C / CausalAttention).

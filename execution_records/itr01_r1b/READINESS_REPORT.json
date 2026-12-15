@@ -1,0 +1,192 @@
+{
+  "baseline_sha": "7b65409c2e8aeb7d287cf48a3b671f4959538956",
+  "cpu_orchestration": {
+    "ok": true,
+    "partial_preserved_on_failure": true,
+    "recovered": true
+  },
+  "generated_at_utc": "2026-12-15T04:30:18.505660+00:00",
+  "matched_denominator_gate_demo": {
+    "benign_floor_rate": 0.0,
+    "disagreement_rate": 0.0,
+    "floor_n_tokens": 7,
+    "n_tokens": 8,
+    "passed": false,
+    "reason": "token_denominator_mismatch",
+    "status": "inconclusive",
+    "threshold": null
+  },
+  "modal_prepare": {
+    "authorization_status": "proposed",
+    "fa3_forbidden": true,
+    "function_qualname": "l40s_differential_study_job",
+    "placeholder_replaced": true,
+    "remote_body": "routerinterp.fidelity.differential_job.run_l40s_differential_remote_body"
+  },
+  "no_GPU_execution": true,
+  "no_T006": true,
+  "no_automatic_retries": true,
+  "no_threshold_relaxation": true,
+  "ok": true,
+  "paid_execution": false,
+  "path_c_d_shared_kernels": {
+    "call_site_independence": {
+      "path_C": "routerinterp.runtime.attention.CausalAttention",
+      "path_C_is_not_path_D": true,
+      "path_D_fallback": "routerinterp.runtime.references.ref_causal_attention_sdpa_flash",
+      "same_python_call_site": false
+    },
+    "doc_id": "ITR-01-R1-B-path-C-D-shared-kernels",
+    "ok": true,
+    "rmsnorm": {
+      "cuda_kernel_bit_equality_unproven": true,
+      "formula_aligned": true,
+      "path_C": "GroupRMSNorm kernel_param_dtype",
+      "path_D_fallback": "references.ref_rmsnorm_affine"
+    },
+    "shared_when_both_use_sdpa_flash": {
+      "api": "torch.nn.functional.scaled_dot_product_attention",
+      "backend_enforcement": "SDPBackend.FLASH_ATTENTION",
+      "claim_forbidden": "Do not claim independence from the underlying attention kernel when path C and path-D fallback both execute SDPA FLASH.",
+      "kernel_independence": false
+    },
+    "stock_path_D_if_installed": {
+      "attention": "xLLM flash.py FA2 (flash-attn package)",
+      "may_differ_from_path_C_sdpa": true,
+      "still_not_bit_proof_vs_GroupRMSNorm_mgmm_without_extension": true
+    }
+  },
+  "preserve": {
+    "criteria_relaxed": false,
+    "historical_overwritten": false,
+    "ok": true,
+    "preserved": {
+      "f1_rmsnorm_validation.json": {
+        "copy_sha256": "7571a57d261165a90b3b77f20c148588fc6da97ec5f240ee8fa3ef0e825c8231",
+        "sha256": "7571a57d261165a90b3b77f20c148588fc6da97ec5f240ee8fa3ef0e825c8231",
+        "source": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/itr01_r1/f1_rmsnorm_validation.json",
+        "unchanged": true
+      },
+      "f5_arc_normalization.json": {
+        "copy_sha256": "2beb27896b576b004a6b7b43bf501d675945088ac6d13be78e97aeeb1f955981",
+        "sha256": "2beb27896b576b004a6b7b43bf501d675945088ac6d13be78e97aeeb1f955981",
+        "source": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/itr01_r1/f5_arc_normalization.json",
+        "unchanged": true
+      },
+      "floor_criterion_preregistered.json": {
+        "copy_sha256": "d801d7a22bb9c9d62bfc60231eb4133b696f26d357327584814e4ebdebaba16f",
+        "sha256": "d801d7a22bb9c9d62bfc60231eb4133b696f26d357327584814e4ebdebaba16f",
+        "source": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/itr01_r1a/floor_criterion_preregistered.json",
+        "unchanged": true
+      },
+      "itr01_r1a_SUMMARY.json": {
+        "copy_sha256": "37c20533ebf6c32f4483b899bb60a16be6138fdc5f66a2486c1267b04db15730",
+        "sha256": "37c20533ebf6c32f4483b899bb60a16be6138fdc5f66a2486c1267b04db15730",
+        "source": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/itr01_r1a/SUMMARY.json",
+        "unchanged": true
+      }
+    }
+  },
+  "stock_xllm_fa2_modal": {
+    "hardware_notes": [
+      "L40S supports FlashAttention-2 (Ampere/Ada/Hopper FA2 CUDA path).",
+      "FA3 (hopper/flash_attn_3) targets H100/H200; forbidden for this study.",
+      "Prior project FA3 failures do not imply FA2 install failure."
+    ],
+    "investigation_id": "ITR-01-R1-B-stock-xllm-fa2-modal",
+    "local_flash_probe": {
+      "cuda_available": false,
+      "cuda_device_count": 0,
+      "enforcement": "SDPBackend.FLASH_ATTENTION_only_fail_closed",
+      "fa3_forbidden": true,
+      "flash_attention_available": false,
+      "flash_sdp_enabled": true,
+      "is_flash_attention_available": false,
+      "sdp_backends": {
+        "EFFICIENT_ATTENTION": 2,
+        "FLASH_ATTENTION": 1,
+        "MATH": 0
+      },
+      "torch_version": "2.15.0"
+    },
+    "local_host_probe": {
+      "attention": "FA2 via causal_attn_backend=flash (not FA3)",
+      "build_cap_usd": 5.0,
+      "fa3_restart_forbidden": true,
+      "flash_attention_probe": {
+        "cuda_available": false,
+        "cuda_device_count": 0,
+        "enforcement": "SDPBackend.FLASH_ATTENTION_only_fail_closed",
+        "fa3_forbidden": true,
+        "flash_attention_available": false,
+        "flash_sdp_enabled": true,
+        "is_flash_attention_available": false,
+        "sdp_backends": {
+          "EFFICIENT_ATTENTION": 2,
+          "FLASH_ATTENTION": 1,
+          "MATH": 0
+        },
+        "torch_version": "2.15.0"
+      },
+      "flash_attn_fa2_importable": false,
+      "limitations": [
+        "xllm package not installed on this host",
+        "xllm_extension CUDA ops unavailable",
+        "flash_attn (FA2) wheel not installed",
+        "CUDA unavailable (CPU host / CI)",
+        "PyTorch FLASH_ATTENTION backend unavailable"
+      ],
+      "ok": true,
+      "path_C_reuse_forbidden": true,
+      "preferred_engine": "stock_xllm_load_native_model",
+      "selected_engine": "independent_sdpa_flash_fallback",
+      "stock_xllm_fa2_feasible_on_this_host": false,
+      "xllm_commit": "755c7b3a91081fe0f83500eabd53bd2490b8b745",
+      "xllm_extension_importable": false,
+      "xllm_importable": false,
+      "xllm_message": "xllm import failed: No module named 'xllm'",
+      "xllm_plus_extension_ok": false
+    },
+    "modal_target": {
+      "build_cap_usd": 5.0,
+      "cuda_tag": "cu124",
+      "existing_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+      "fa2_install_command": "pip install flash-attn --no-build-isolation",
+      "fa2_package": "flash-attn",
+      "fa3_env_must_remain_unset_or_false": true,
+      "fa3_forbidden": true,
+      "fa3_package": "flash_attn_3",
+      "gpu": "L40S",
+      "paid_build_authorized": false,
+      "torch_base": "2.6.0",
+      "torch_pin": "2.6.0+cu124",
+      "xllm_commit": "755c7b3a91081fe0f83500eabd53bd2490b8b745",
+      "xllm_native_loader": "xllm.paper_part1.native_inference.load_native_model"
+    },
+    "ok": true,
+    "residual_risks": [
+      "Existing Modal image may lack flash-attn and/or xllm_extension until an authorized \u2264$5 install pass.",
+      "FA2 wheel must match torch 2.6.0+cu124 / cp312 (or image Python) ABI; otherwise source build needs CUDA toolkit on the image.",
+      "xllm_extension CUDA compile remains the larger residual under the build cap.",
+      "Stock load_native_model wiring still requires validation after install."
+    ],
+    "verdict": {
+      "fa3_compilation_forbidden": true,
+      "local_cpu_infeasibility_is_not_dispositive": true,
+      "local_host_feasible": false,
+      "modal_target_plausible": true,
+      "paid_build_executed": false,
+      "preferred_if_install_succeeds": "stock_xllm_FA2",
+      "selected_for_execution_until_install": "independent_sdpa_flash_fallback_with_documented_limitations",
+      "status": "plausibly_feasible_on_modal_pending_authorized_install"
+    },
+    "xllm_deps_meta": {
+      "note": "configs/xllm_dependencies.toml historically pins FA3 for the stock H100 path; differential path D forbids FA3 and targets FA2 on L40S instead.",
+      "task": "T005-A-R1",
+      "xllm_commit": "755c7b3a91081fe0f83500eabd53bd2490b8b745"
+    }
+  },
+  "task_id": "ITR-01-R1-B",
+  "tokenizer_dir": "/tmp/itr01_tokenizer/tokenizer",
+  "tokenizer_vocab_size": 250624
+}

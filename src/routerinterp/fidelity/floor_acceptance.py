@@ -1,7 +1,8 @@
-"""Executable 2× benign-floor acceptance gates (ITR-01-R1-A / F2).
+"""Executable 2× benign-floor acceptance gates (ITR-01-R1-A / R1-B).
 
 Site-specific. Exact-zero floor ⇒ absolute disagreement must be exactly 0.
 Insufficient samples ⇒ inconclusive (do not pass). No post-hoc relaxation.
+R1-B: require matched token denominators between disagreement and floor rates.
 """
 
 from __future__ import annotations
@@ -15,20 +16,28 @@ def site_floor_acceptance(
     benign_floor_rate: float | None,
     n_tokens: int,
     min_tokens: int = 1,
+    floor_n_tokens: int | None = None,
 ) -> dict[str, Any]:
     """Apply the preregistered 2× floor rule at one routing site.
 
-    Parameters
-    ----------
-    disagreement_rate
-        Unordered top-2 identity disagreement rate of locked runtime vs path D
-        at this site (fraction in [0, 1]).
-    benign_floor_rate
-        Same-path B=1 vs B=2 (identical_batch_init) disagreement rate, or None
-        if undefined.
-    n_tokens
-        Token count contributing to the site aggregate.
+    ``floor_n_tokens`` must match ``n_tokens`` when provided (matched
+    denominators). Mismatch ⇒ inconclusive (do not pass).
     """
+    if (
+        floor_n_tokens is not None
+        and int(floor_n_tokens) != int(n_tokens)
+    ):
+        return {
+            "status": "inconclusive",
+            "passed": False,
+            "reason": "token_denominator_mismatch",
+            "disagreement_rate": float(disagreement_rate),
+            "benign_floor_rate": benign_floor_rate,
+            "n_tokens": int(n_tokens),
+            "floor_n_tokens": int(floor_n_tokens),
+            "threshold": None,
+        }
+
     if n_tokens < min_tokens or benign_floor_rate is None:
         return {
             "status": "inconclusive",
@@ -37,6 +46,7 @@ def site_floor_acceptance(
             "disagreement_rate": float(disagreement_rate),
             "benign_floor_rate": benign_floor_rate,
             "n_tokens": int(n_tokens),
+            "floor_n_tokens": floor_n_tokens,
             "threshold": None,
         }
 
@@ -58,6 +68,9 @@ def site_floor_acceptance(
             "benign_floor_rate": floor,
             "threshold": 0.0,
             "n_tokens": int(n_tokens),
+            "floor_n_tokens": (
+                int(floor_n_tokens) if floor_n_tokens is not None else int(n_tokens)
+            ),
             "rule": "disagreement_rate == 0 when floor == 0",
         }
 
@@ -71,12 +84,17 @@ def site_floor_acceptance(
         "benign_floor_rate": floor,
         "threshold": threshold,
         "n_tokens": int(n_tokens),
+        "floor_n_tokens": (
+            int(floor_n_tokens) if floor_n_tokens is not None else int(n_tokens)
+        ),
         "rule": "disagreement_rate <= 2 * benign_floor_rate",
     }
 
 
 def aggregate_site_floor_results(
     site_results: dict[str, dict[str, Any]],
+    *,
+    expected_n_sites: int | None = None,
 ) -> dict[str, Any]:
     """Aggregate per-site floor gates; any failure or inconclusive blocks pass."""
     n = len(site_results)
@@ -89,14 +107,22 @@ def aggregate_site_floor_results(
     n_inconclusive = sum(
         1 for r in site_results.values() if r.get("status") == "inconclusive"
     )
+    coverage_ok = expected_n_sites is None or n == int(expected_n_sites)
+    all_passed = (
+        n > 0
+        and n_pass == n
+        and n_fail == 0
+        and n_inconclusive == 0
+        and coverage_ok
+    )
     return {
         "n_sites": n,
+        "expected_n_sites": expected_n_sites,
+        "routing_key_coverage_complete": coverage_ok,
         "n_passed": n_pass,
         "n_failed": n_fail,
         "n_inconclusive": n_inconclusive,
-        "all_sites_passed": (
-            n > 0 and n_pass == n and n_fail == 0 and n_inconclusive == 0
-        ),
+        "all_sites_passed": all_passed,
         "post_hoc_threshold_adjustment_forbidden": True,
-        "ok": n > 0 and n_pass == n and n_fail == 0 and n_inconclusive == 0,
+        "ok": all_passed,
     }

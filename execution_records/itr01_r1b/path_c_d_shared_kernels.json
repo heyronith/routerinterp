@@ -1,0 +1,27 @@
+{
+  "call_site_independence": {
+    "path_C": "routerinterp.runtime.attention.CausalAttention",
+    "path_C_is_not_path_D": true,
+    "path_D_fallback": "routerinterp.runtime.references.ref_causal_attention_sdpa_flash",
+    "same_python_call_site": false
+  },
+  "doc_id": "ITR-01-R1-B-path-C-D-shared-kernels",
+  "ok": true,
+  "rmsnorm": {
+    "cuda_kernel_bit_equality_unproven": true,
+    "formula_aligned": true,
+    "path_C": "GroupRMSNorm kernel_param_dtype",
+    "path_D_fallback": "references.ref_rmsnorm_affine"
+  },
+  "shared_when_both_use_sdpa_flash": {
+    "api": "torch.nn.functional.scaled_dot_product_attention",
+    "backend_enforcement": "SDPBackend.FLASH_ATTENTION",
+    "claim_forbidden": "Do not claim independence from the underlying attention kernel when path C and path-D fallback both execute SDPA FLASH.",
+    "kernel_independence": false
+  },
+  "stock_path_D_if_installed": {
+    "attention": "xLLM flash.py FA2 (flash-attn package)",
+    "may_differ_from_path_C_sdpa": true,
+    "still_not_bit_proof_vs_GroupRMSNorm_mgmm_without_extension": true
+  }
+}

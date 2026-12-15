@@ -1,0 +1,23 @@
+{
+  "all_bins_covered": true,
+  "baseline_sha": "355b9b2eee0f4e90f1311f5d4e29bcd9d7a5a690",
+  "cost_within_five": true,
+  "criteria_relaxed": false,
+  "generated_at_utc": "2026-12-15T03:50:26.466665+00:00",
+  "historical_results_overwritten": false,
+  "includes_256": true,
+  "modal_authorization_status": "proposed",
+  "no_GPU_execution": true,
+  "no_T006": true,
+  "ok": true,
+  "paid_execution": false,
+  "path_d_engine": "independent_sdpa_flash_fallback",
+  "preserve_f1_f5_ok": true,
+  "prompts_ok": true,
+  "routing_sites": {
+    "enumerated": 112,
+    "expected": 112,
+    "ok": true
+  },
+  "task_id": "ITR-01-R1-A"
+}

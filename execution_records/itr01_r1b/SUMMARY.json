@@ -1,0 +1,14 @@
+{
+  "baseline_sha": "7b65409c2e8aeb7d287cf48a3b671f4959538956",
+  "cpu_orchestration_ok": true,
+  "criteria_relaxed": false,
+  "generated_at_utc": "2026-12-15T04:30:18.505660+00:00",
+  "modal_authorization_status": "proposed",
+  "no_GPU_execution": true,
+  "no_T006": true,
+  "ok": true,
+  "paid_execution": false,
+  "placeholder_replaced": true,
+  "preserve_ok": true,
+  "task_id": "ITR-01-R1-B"
+}

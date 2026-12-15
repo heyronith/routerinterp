@@ -1,0 +1,86 @@
+{
+  "coverage_after_failure": {
+    "benchmark": "itr01_differential",
+    "binding_fingerprint": "525f053cf15473af26fe544d76bec42e8b8e56201514e23ec540c45db8a0d821",
+    "complete_dataset_coverage": false,
+    "finite_scores": true,
+    "index_key": "prompt_key",
+    "manifest": {
+      "benchmark": "itr01_differential",
+      "dataset_sha256": "cpu_fixture_sha",
+      "deterministic_order": "sorted_prompt_key",
+      "execution_provenance": {},
+      "freeze_expert_identities": null,
+      "git_commit_sha": "cpu_fixture",
+      "item_id_field": "prompt_key",
+      "model_checkpoint_id": null,
+      "model_revision": null,
+      "n_expected": 4,
+      "protocol_id": "ITR-01-F2-differential-v1",
+      "run_id": "ITR-01-R1-B-cpu-orchestration",
+      "scoring_protocol": "paths_A_B_C_D_plus_floor",
+      "seed": 20261214,
+      "split": "prompts"
+    },
+    "missing_item_ids_sample": [
+      "cpu_fixture:2:16",
+      "cpu_fixture:3:16"
+    ],
+    "n_completed": 2,
+    "n_expected": 4,
+    "n_missing": 2,
+    "n_unexpected": 0,
+    "ok": false,
+    "results_sha256": "6cdbddf14cdbd5b5c7c1b3e12fa1a43d1384d643385d5803fdf167de4e0e63c3",
+    "unexpected_item_ids_sample": []
+  },
+  "expected_sites": 10,
+  "final_coverage": {
+    "benchmark": "itr01_differential",
+    "binding_fingerprint": "525f053cf15473af26fe544d76bec42e8b8e56201514e23ec540c45db8a0d821",
+    "complete_dataset_coverage": true,
+    "finite_scores": true,
+    "index_key": "prompt_key",
+    "manifest": {
+      "benchmark": "itr01_differential",
+      "dataset_sha256": "cpu_fixture_sha",
+      "deterministic_order": "sorted_prompt_key",
+      "execution_provenance": {},
+      "freeze_expert_identities": null,
+      "git_commit_sha": "cpu_fixture",
+      "item_id_field": "prompt_key",
+      "model_checkpoint_id": null,
+      "model_revision": null,
+      "n_expected": 4,
+      "protocol_id": "ITR-01-F2-differential-v1",
+      "run_id": "ITR-01-R1-B-cpu-orchestration",
+      "scoring_protocol": "paths_A_B_C_D_plus_floor",
+      "seed": 20261214,
+      "split": "prompts"
+    },
+    "missing_item_ids_sample": [],
+    "n_completed": 4,
+    "n_expected": 4,
+    "n_missing": 0,
+    "n_unexpected": 0,
+    "ok": true,
+    "results_sha256": "c160f5bdc81324580e60875a7676ad9f2e1d8e890851b6373e074689a2d3d2ff",
+    "unexpected_item_ids_sample": []
+  },
+  "n_prompts": 4,
+  "no_paid_execution": true,
+  "ok": true,
+  "partial_preserved_on_failure": true,
+  "path_c_skipped_without_flash": true,
+  "recovered": true,
+  "resume_summary": {
+    "completed_this_invocation": 2,
+    "ok": true
+  },
+  "simulated_failure": {
+    "error": "simulated_failure:cpu_fixture:2:16",
+    "error_type": "RuntimeError",
+    "preserved_partial_checkpoints": true
+  },
+  "task_id": "ITR-01-R1-B-cpu-orchestration"
+}

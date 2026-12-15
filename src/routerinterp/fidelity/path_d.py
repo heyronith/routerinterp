@@ -82,7 +82,12 @@ def investigate_stock_xllm_fa2_feasibility() -> dict[str, Any]:
 
 
 def path_d_independence_checks() -> dict[str, Any]:
-    """Static guarantees that path D is not a path-C label reuse."""
+    """Static guarantees that path D is not a path-C label reuse.
+
+    Call-site independence does **not** imply independence from the underlying
+    FLASH attention kernel when both paths use SDPA FLASH (documented in
+    ``path_c_d_shared_numerical_dependencies``).
+    """
     return {
         "path_d_module": PATH_D_MODULE,
         "path_d_attention_fn": PATH_D_ATTN_FN,
@@ -91,6 +96,8 @@ def path_d_independence_checks() -> dict[str, Any]:
         "uses_huginn_minimal_causal_attention": False,
         "uses_independent_forward": True,
         "configuration_label_alone_is_not_independence": True,
+        "kernel_independence_from_path_C_sdpa_flash": False,
+        "shared_sdpa_flash_kernel_when_fallback": True,
         "ok": PATH_D_ATTN_FN != PATH_C_ATTN_CLS,
     }
 

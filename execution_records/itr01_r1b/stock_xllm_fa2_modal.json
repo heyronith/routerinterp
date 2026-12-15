@@ -1,0 +1,99 @@
+{
+  "hardware_notes": [
+    "L40S supports FlashAttention-2 (Ampere/Ada/Hopper FA2 CUDA path).",
+    "FA3 (hopper/flash_attn_3) targets H100/H200; forbidden for this study.",
+    "Prior project FA3 failures do not imply FA2 install failure."
+  ],
+  "investigation_id": "ITR-01-R1-B-stock-xllm-fa2-modal",
+  "local_flash_probe": {
+    "cuda_available": false,
+    "cuda_device_count": 0,
+    "enforcement": "SDPBackend.FLASH_ATTENTION_only_fail_closed",
+    "fa3_forbidden": true,
+    "flash_attention_available": false,
+    "flash_sdp_enabled": true,
+    "is_flash_attention_available": false,
+    "sdp_backends": {
+      "EFFICIENT_ATTENTION": 2,
+      "FLASH_ATTENTION": 1,
+      "MATH": 0
+    },
+    "torch_version": "2.15.0"
+  },
+  "local_host_probe": {
+    "attention": "FA2 via causal_attn_backend=flash (not FA3)",
+    "build_cap_usd": 5.0,
+    "fa3_restart_forbidden": true,
+    "flash_attention_probe": {
+      "cuda_available": false,
+      "cuda_device_count": 0,
+      "enforcement": "SDPBackend.FLASH_ATTENTION_only_fail_closed",
+      "fa3_forbidden": true,
+      "flash_attention_available": false,
+      "flash_sdp_enabled": true,
+      "is_flash_attention_available": false,
+      "sdp_backends": {
+        "EFFICIENT_ATTENTION": 2,
+        "FLASH_ATTENTION": 1,
+        "MATH": 0
+      },
+      "torch_version": "2.15.0"
+    },
+    "flash_attn_fa2_importable": false,
+    "limitations": [
+      "xllm package not installed on this host",
+      "xllm_extension CUDA ops unavailable",
+      "flash_attn (FA2) wheel not installed",
+      "CUDA unavailable (CPU host / CI)",
+      "PyTorch FLASH_ATTENTION backend unavailable"
+    ],
+    "ok": true,
+    "path_C_reuse_forbidden": true,
+    "preferred_engine": "stock_xllm_load_native_model",
+    "selected_engine": "independent_sdpa_flash_fallback",
+    "stock_xllm_fa2_feasible_on_this_host": false,
+    "xllm_commit": "755c7b3a91081fe0f83500eabd53bd2490b8b745",
+    "xllm_extension_importable": false,
+    "xllm_importable": false,
+    "xllm_message": "xllm import failed: No module named 'xllm'",
+    "xllm_plus_extension_ok": false
+  },
+  "modal_target": {
+    "build_cap_usd": 5.0,
+    "cuda_tag": "cu124",
+    "existing_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+    "fa2_install_command": "pip install flash-attn --no-build-isolation",
+    "fa2_package": "flash-attn",
+    "fa3_env_must_remain_unset_or_false": true,
+    "fa3_forbidden": true,
+    "fa3_package": "flash_attn_3",
+    "gpu": "L40S",
+    "paid_build_authorized": false,
+    "torch_base": "2.6.0",
+    "torch_pin": "2.6.0+cu124",
+    "xllm_commit": "755c7b3a91081fe0f83500eabd53bd2490b8b745",
+    "xllm_native_loader": "xllm.paper_part1.native_inference.load_native_model"
+  },
+  "ok": true,
+  "residual_risks": [
+    "Existing Modal image may lack flash-attn and/or xllm_extension until an authorized \u2264$5 install pass.",
+    "FA2 wheel must match torch 2.6.0+cu124 / cp312 (or image Python) ABI; otherwise source build needs CUDA toolkit on the image.",
+    "xllm_extension CUDA compile remains the larger residual under the build cap.",
+    "Stock load_native_model wiring still requires validation after install."
+  ],
+  "verdict": {
+    "fa3_compilation_forbidden": true,
+    "local_cpu_infeasibility_is_not_dispositive": true,
+    "local_host_feasible": false,
+    "modal_target_plausible": true,
+    "paid_build_executed": false,
+    "preferred_if_install_succeeds": "stock_xllm_FA2",
+    "selected_for_execution_until_install": "independent_sdpa_flash_fallback_with_documented_limitations",
+    "status": "plausibly_feasible_on_modal_pending_authorized_install"
+  },
+  "xllm_deps_meta": {
+    "note": "configs/xllm_dependencies.toml historically pins FA3 for the stock H100 path; differential path D forbids FA3 and targets FA2 on L40S instead.",
+    "task": "T005-A-R1",
+    "xllm_commit": "755c7b3a91081fe0f83500eabd53bd2490b8b745"
+  }
+}

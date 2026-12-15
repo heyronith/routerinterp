@@ -26,18 +26,63 @@ STUDY_SEED = 20261214
 N_PROMPTS_TARGET = 64
 
 
-def default_tokenizer() -> CheckpointTokenizer:
+def _tokenizer_dir_ready(path: Path) -> bool:
+    return (
+        (path / "tokenizer.json").is_file()
+        and (path / "tokenizer_config.json").is_file()
+        and (path / "special_tokens_map.json").is_file()
+    )
+
+
+def ensure_pinned_tokenizer(
+    *,
+    dest: Path | None = None,
+) -> CheckpointTokenizer:
+    """Resolve the pinned Huginn tokenizer locally or fetch metadata-only from Hub.
+
+    Downloads ``tokenizer/`` JSON files only (no model weights). Used by CI so
+    tokenizer-length prompt tests keep full coverage without a pre-seeded volume.
+    """
     candidates = [
         Path("/tmp/itr01_tokenizer/tokenizer"),
         repo_root() / "execution_records" / "itr01_r1" / "tokenizer",
+        Path.home() / ".cache" / "routerinterp" / "huginn_tokenizer",
     ]
+    if dest is not None:
+        candidates.insert(0, Path(dest))
     for path in candidates:
-        if (path / "tokenizer.json").is_file():
+        if _tokenizer_dir_ready(path):
             return CheckpointTokenizer(path)
-    raise FileNotFoundError(
-        "pinned Huginn tokenizer not found; expected "
-        "/tmp/itr01_tokenizer/tokenizer or execution_records/itr01_r1/tokenizer"
-    )
+
+    from huggingface_hub import hf_hub_download
+
+    from routerinterp.models.pins import load_huginn_pins
+
+    pins = load_huginn_pins()
+    tok_dir = Path(dest) if dest is not None else candidates[-1]
+    tok_dir.mkdir(parents=True, exist_ok=True)
+    for filename in (
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "special_tokens_map.json",
+    ):
+        cached = hf_hub_download(
+            repo_id=pins.hub_id,
+            filename=f"tokenizer/{filename}",
+            revision=pins.hub_revision,
+        )
+        target = tok_dir / filename
+        if not target.is_file():
+            target.write_bytes(Path(cached).read_bytes())
+    if not _tokenizer_dir_ready(tok_dir):
+        raise FileNotFoundError(
+            f"failed to materialize pinned tokenizer under {tok_dir}"
+        )
+    return CheckpointTokenizer(tok_dir)
+
+
+def default_tokenizer() -> CheckpointTokenizer:
+    return ensure_pinned_tokenizer()
 
 
 def tokenize_length(tokenizer: CheckpointTokenizer, text: str) -> int:

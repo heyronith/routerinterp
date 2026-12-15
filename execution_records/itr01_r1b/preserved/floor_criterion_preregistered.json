@@ -1,0 +1,36 @@
+{
+  "acceptance": {
+    "item_level_prediction_agreement_min": 0.99,
+    "max_sequence_length_tokens": 256,
+    "report_separately_by": [
+      "stage",
+      "iteration",
+      "physical_layer",
+      "sequence_length_bin"
+    ],
+    "routing_identity_disagreement_vs_source": "disagreement_rate(locked_runtime, path_D) <= 2 * benign_floor_rate(same_site)",
+    "when_floor_zero": "disagreement_rate must be exactly 0"
+  },
+  "benign_floor_definition": {
+    "aggregation": "per (stage, iteration, physical_layer); also report length-binned and global means",
+    "metric": "unordered_top2_expert_identity_disagreement_rate",
+    "protocol": "Identical inputs and identical recurrent initialization; compare the same computational path at B=1 vs B=2 (row 0 of B=2 vs the B=1 run).",
+    "site_specific": true,
+    "zero_floor_handling": {
+      "if_floor_equals_zero": "Require absolute disagreement rate == 0 against the source-semantics comparator at that site. Do not invent an epsilon floor.",
+      "if_floor_undefined_insufficient_samples": "Mark site as inconclusive; do not pass the site."
+    }
+  },
+  "criterion_id": "ITR-01-F2-2x-benign-floor",
+  "locked_before_execution": true,
+  "metrics_required": [
+    "unordered_top2_expert_identity_disagreement",
+    "gate_mass_tvd_25_experts",
+    "router_logit_differences",
+    "activation_and_final_logit_differences",
+    "output_distribution_kl",
+    "per_choice_nll_differences",
+    "router_decision_margins"
+  ],
+  "post_hoc_threshold_adjustment_forbidden": true
+}

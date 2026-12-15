@@ -26,6 +26,10 @@ jobs:
           pip install "torch==2.5.1" --index-url https://download.pytorch.org/whl/cpu
           pip install -e ".[dev,runtime-cpu]"
 
+      - name: Fetch pinned Huginn tokenizer (JSON only; no weights)
+        run: |
+          python -c "from routerinterp.fidelity.tokenizer_prompts import ensure_pinned_tokenizer; t=ensure_pinned_tokenizer(); print(t.tokenizer_dir, t.vocab_size)"
+
       - name: Ruff
         run: ruff check .
 
