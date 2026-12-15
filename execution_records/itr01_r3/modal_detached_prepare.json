@@ -2,7 +2,7 @@
   "aggregate_watchdog_seconds": 2710.0,
   "app_name": "routerinterp-pytorch-l40s-itr01-r3-behavioral",
   "artifact_subdir": "moe_huginn/500b",
-  "authorization_status": "proposed",
+  "authorization_status": "active",
   "authorized": false,
   "checkpoint_volume_subdir": "itr01_r3_behavioral_checkpoints",
   "cost_plan": {

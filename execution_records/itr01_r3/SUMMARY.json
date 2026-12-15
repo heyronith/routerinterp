@@ -1,5 +1,5 @@
 {
-  "authorization_status": "proposed",
+  "authorization_status": "active",
   "baseline_sha": "ba430356f25baec3862d53f3a1403d08cf8ffdbf",
   "behavioral_preflight_ok": true,
   "bounded_fidelity_claim_ok": true,
@@ -12,6 +12,7 @@
   "ok": true,
   "outstanding_findings_documented": true,
   "paid_execution": false,
+  "paid_execution_authorized": true,
   "policy_id": "ITR-01-R3-path-C-locked",
   "task_id": "ITR-01-R3",
   "two_x_prospective_retirement_documented": true

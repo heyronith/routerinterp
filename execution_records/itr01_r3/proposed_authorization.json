@@ -14,7 +14,7 @@
   "scaledown_window_seconds": 10.0,
   "startup_overhead_seconds": 300.0,
   "startup_timeout_seconds": 300.0,
-  "status": "proposed",
+  "status": "active",
   "storage_gib_months": 0.0,
   "task_id": "ITR-01-R3",
   "workspace_id": "ronithworks"
