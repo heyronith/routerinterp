@@ -9,22 +9,24 @@ from routerinterp.models.calib_estimate import PINNED_EXISTING_IMAGE_ID
 from routerinterp.models.s0_estimate import watchdog_seconds_for_spec
 
 WORKSPACE_ID = "ronithworks"
-BEHAVIORAL_CEILING_USD = 3.0
+BEHAVIORAL_CAMPAIGN_CEILING_USD = 3.0
+# First launch aborted after ledger consume (~$2.09) with no GPU work; continuation
+# uses a fresh run_id within remaining campaign headroom (ledger forbids re-consume).
+BEHAVIORAL_CEILING_USD = 0.90
 BEHAVIORAL_GPU = "L40S"
-BEHAVIORAL_RUN_ID = "ITR-01-R3-l40s-path-c-behavioral"
+BEHAVIORAL_RUN_ID = "ITR-01-R3-l40s-path-c-behavioral-cont"
 BEHAVIORAL_TASK_ID = "ITR-01-R3"
+BEHAVIORAL_PRIOR_RUN_ID = "ITR-01-R3-l40s-path-c-behavioral"
 PINNED_IMAGE_ID = PINNED_EXISTING_IMAGE_ID
 
 
 def l40s_behavioral_spec() -> ResourceSpec:
-    """Enforceable L40S behavioral-only envelope (≤ $3)."""
+    """Enforceable L40S behavioral-only continuation envelope (≤ remaining $0.90)."""
     return ResourceSpec(
         cpu_cores=8.0,
         memory_gib=48.0,
         gpu=BEHAVIORAL_GPU,
-        # Sized for remaining ≤$3 campaign headroom after the aborted first launch
-        # consume (~$2.09). ~840s fits remaining ~$0.91 and covers ~2600 B=1
-        # forwards at the measured 0.164 s/forward plus load overhead.
+        # ~840s fits ≤$0.90 and covers ~2600 B=1 forwards at 0.164 s/forward + load.
         max_runtime_seconds=840.0,
         startup_overhead_seconds=300.0,
         scaledown_window_seconds=10.0,
@@ -61,8 +63,10 @@ def behavioral_cost_plan() -> dict[str, Any]:
             "total": estimate.total_usd,
         },
         "ceiling_usd": BEHAVIORAL_CEILING_USD,
+        "campaign_ceiling_usd": BEHAVIORAL_CAMPAIGN_CEILING_USD,
+        "prior_run_id": BEHAVIORAL_PRIOR_RUN_ID,
         "within_ceiling": within,
-        "scope": "behavioral_only_path_c_b1",
+        "scope": "behavioral_only_path_c_b1_continuation",
         "no_stock_xllm_install": True,
         "no_differential_rerun": True,
         "no_automatic_retries": True,

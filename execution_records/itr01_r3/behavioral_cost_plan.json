@@ -10,7 +10,8 @@
     "storage": 0.0,
     "total": 0.899014
   },
-  "ceiling_usd": 3.0,
+  "campaign_ceiling_usd": 3.0,
+  "ceiling_usd": 0.9,
   "detached_execution": true,
   "durable_checkpoints": true,
   "existing_image_id": "im-9L567yuhHDNcr53kiOtBEC",
@@ -20,6 +21,7 @@
   "no_differential_rerun": true,
   "no_stock_xllm_install": true,
   "paid_execution": false,
+  "prior_run_id": "ITR-01-R3-l40s-path-c-behavioral",
   "resource_spec": {
     "cpu_cores": 8.0,
     "gpu": "L40S",
@@ -34,8 +36,8 @@
     "startup_timeout_seconds": 300.0,
     "storage_gib_months": 0.0
   },
-  "run_id": "ITR-01-R3-l40s-path-c-behavioral",
-  "scope": "behavioral_only_path_c_b1",
+  "run_id": "ITR-01-R3-l40s-path-c-behavioral-cont",
+  "scope": "behavioral_only_path_c_b1_continuation",
   "status": "proposed",
   "task_id": "ITR-01-R3",
   "verified_termination_required": true,

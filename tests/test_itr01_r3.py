@@ -90,9 +90,10 @@ def test_reject_optimizations_until_validated() -> None:
         assert_optimizations_disabled(prefix_cache=True)
 
 
-def test_behavioral_cost_within_three_dollars() -> None:
+def test_behavioral_cost_within_campaign_headroom() -> None:
     plan = behavioral_cost_plan()
     assert plan["ceiling_usd"] == BEHAVIORAL_CEILING_USD
+    assert plan["campaign_ceiling_usd"] == 3.0
     assert plan["within_ceiling"] is True
     assert plan["breakdown_usd"]["total"] <= BEHAVIORAL_CEILING_USD + 1e-9
     assert plan["no_stock_xllm_install"] is True

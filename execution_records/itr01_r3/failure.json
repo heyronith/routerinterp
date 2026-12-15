@@ -1,8 +1,8 @@
 {
   "app_id": null,
-  "error": "An image tried to run a build step after using `image.add_local_*` to include local files.\n\nRun `image.add_local_*` commands last in your image build to avoid rebuilding images with every local file change. Modal will then add these files to containers on startup instead, saving build time.\nIf you need to run other build steps after adding local files, set `copy=True` to copy the files directly into the image, at the expense of some added build time.\n\nExample:\n\nmy_image = (\n    Image.debian_slim()\n    .add_local_file(\"data.json\", copy=True)\n    .run_commands(\"python -m mypak\")  # this now works!\n)\n",
-  "error_type": "InvalidError",
-  "git_commit_sha": "c86a8fb925c9f2bbe5060c49b4838897ef7c85f9",
+  "error": "Run authorization already consumed: ITR-01-R3-l40s-path-c-behavioral",
+  "error_type": "PreflightError",
+  "git_commit_sha": "ab6c61b90b22e6c167d32fc08fc3fcf8d6c7e2bd",
   "no_automatic_retries": true,
   "ok": false,
   "operation": "path_c_b1_behavioral_carryover",

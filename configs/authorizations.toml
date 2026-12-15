@@ -49,7 +49,8 @@ approvals = [
 
     # --- ITR-01-R3: Path-C behavioral-only carryover (≤$3); no stock install / no differential ---
     # Activated after prepare CI green for authorized ≤$3 Path-C B=1 carryover.
-    # max_runtime reduced to 840s so a continuation consume fits remaining ≤$3 headroom
-    # after the aborted first-launch ledger consume (image layer-order bug; no GPU work).
-    { task_id = "ITR-01-R3", run_id = "ITR-01-R3-l40s-path-c-behavioral", approved_by = "user+research-lead", max_budget_usd = 3.0, max_runtime_seconds = 840.0, max_cpu_cores = 8.0, max_memory_gib = 48.0, gpu = "L40S", max_containers = 1, min_containers = 0, retries = 0, scaledown_window_seconds = 10.0, startup_timeout_seconds = 300.0, startup_overhead_seconds = 300.0, storage_gib_months = 0.0, network_egress_gib = 0.5, expires_at = "2026-12-31T23:59:59+00:00", workspace_id = "ronithworks", status = "active" },
+    # First launch aborted after ledger consume with no GPU work (Modal image layer order).
+    { task_id = "ITR-01-R3", run_id = "ITR-01-R3-l40s-path-c-behavioral", approved_by = "user+research-lead", max_budget_usd = 3.0, max_runtime_seconds = 2400.0, max_cpu_cores = 8.0, max_memory_gib = 48.0, gpu = "L40S", max_containers = 1, min_containers = 0, retries = 0, scaledown_window_seconds = 10.0, startup_timeout_seconds = 300.0, startup_overhead_seconds = 300.0, storage_gib_months = 0.0, network_egress_gib = 0.5, expires_at = "2026-12-31T23:59:59+00:00", workspace_id = "ronithworks", status = "active" },
+    # Continuation within remaining ≤$3 campaign headroom (fresh run_id; ledger forbids re-consume).
+    { task_id = "ITR-01-R3", run_id = "ITR-01-R3-l40s-path-c-behavioral-cont", approved_by = "user+research-lead", max_budget_usd = 0.90, max_runtime_seconds = 840.0, max_cpu_cores = 8.0, max_memory_gib = 48.0, gpu = "L40S", max_containers = 1, min_containers = 0, retries = 0, scaledown_window_seconds = 10.0, startup_timeout_seconds = 300.0, startup_overhead_seconds = 300.0, storage_gib_months = 0.0, network_egress_gib = 0.5, expires_at = "2026-12-31T23:59:59+00:00", workspace_id = "ronithworks", status = "active" },
 ]
