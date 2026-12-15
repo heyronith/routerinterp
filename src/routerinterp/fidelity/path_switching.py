@@ -13,7 +13,6 @@ from __future__ import annotations
 from typing import Any
 
 import torch
-from torch import Tensor
 
 from routerinterp.fidelity.differential_study import PATHS, path_runtime_config
 from routerinterp.fidelity.independent_forward import (

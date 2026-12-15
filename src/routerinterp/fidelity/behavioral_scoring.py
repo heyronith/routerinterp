@@ -16,7 +16,6 @@ from typing import Any
 import torch
 from torch import Tensor, nn
 
-from routerinterp.execution.budget_types import repo_root
 from routerinterp.fidelity.behavioral_carryover import (
     AGREEMENT_MIN,
     evaluate_carryover_agreement_gates,
@@ -24,9 +23,9 @@ from routerinterp.fidelity.behavioral_carryover import (
     select_behavioral_subset,
 )
 from routerinterp.fidelity.datasets import (
-    load_normalized_jsonl,
     acquire_arc_easy,
     acquire_hellaswag,
+    load_normalized_jsonl,
 )
 from routerinterp.fidelity.frozen_expert import (
     parse_arc_easy_row,

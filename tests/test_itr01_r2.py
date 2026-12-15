@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-from pathlib import Path
-
 import pytest
 import torch
 from modal_jobs.differential_runtime import (
@@ -21,9 +19,11 @@ from routerinterp.fidelity.differential_job import (
     run_prompt_cell,
 )
 from routerinterp.fidelity.floor_acceptance import aggregate_site_floor_results
+from routerinterp.fidelity.path_switching import apply_computational_path as switch_path
 from routerinterp.fidelity.path_switching import (
-    apply_computational_path as switch_path,
     peak_memory_feasibility_report as mem_report,
+)
+from routerinterp.fidelity.path_switching import (
     shared_weight_pack,
     verify_path_d_shares_storage,
 )

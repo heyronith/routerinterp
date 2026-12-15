@@ -89,7 +89,8 @@ def build_itr01_r2_prepare_report() -> dict[str, Any]:
         "modal_prepare": prep,
         "no_T006": True,
         "no_automatic_retries": True,
-        "ok": bool(prep.get("ok")) and meta["selection_sha256"] == PINNED_SELECTION_SHA256,
+        "ok": bool(prep.get("ok"))
+        and meta["selection_sha256"] == PINNED_SELECTION_SHA256,
     }
 
 

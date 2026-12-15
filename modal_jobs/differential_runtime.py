@@ -197,7 +197,8 @@ def l40s_differential_study_job(
         raise RuntimeError("execution Git SHA not provided to remote job")
     if selection_sha256 != PINNED_SELECTION_SHA256:
         raise RuntimeError(
-            f"selection_sha256 mismatch: {selection_sha256} != {PINNED_SELECTION_SHA256}"
+            "selection_sha256 mismatch: "
+            f"{selection_sha256} != {PINNED_SELECTION_SHA256}"
         )
 
     artifact = Path(VOLUME_MOUNT) / ARTIFACT_SUBDIR

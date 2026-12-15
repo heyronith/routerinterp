@@ -14,7 +14,10 @@ import sys
 import time
 from typing import Any
 
-from routerinterp.fidelity.path_d import XLLM_PIN, investigate_stock_xllm_fa2_feasibility
+from routerinterp.fidelity.path_d import (
+    XLLM_PIN,
+    investigate_stock_xllm_fa2_feasibility,
+)
 from routerinterp.fidelity.stock_xllm_modal_feasibility import (
     FA2_INSTALL,
     FA2_PACKAGE,
@@ -74,7 +77,14 @@ def run_stock_fa2_install_attempt(
         # Prefer wheel; no FA3.
         _step(
             "pip_install_flash_attn_fa2",
-            [sys.executable, "-m", "pip", "install", FA2_PACKAGE, "--no-build-isolation"],
+            [
+                sys.executable,
+                "-m",
+                "pip",
+                "install",
+                FA2_PACKAGE,
+                "--no-build-isolation",
+            ],
         )
     else:
         _step("pip_install_flash_attn_fa2", None)
