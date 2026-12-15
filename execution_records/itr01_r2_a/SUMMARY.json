@@ -1,0 +1,19 @@
+{
+  "B_vs_D_ok_scientific": false,
+  "C_vs_D_ok_scientific": true,
+  "archive_ok": true,
+  "baseline_sha": "d950d3a4118d145de717311c829a932ac52fc814",
+  "behavioral_continuation_ready": true,
+  "gpu_execution": false,
+  "no_T006": true,
+  "no_automatic_retries": true,
+  "no_backend_lock": true,
+  "ok": true,
+  "paid_execution": false,
+  "path_c_ruling": "PASS",
+  "path_c_satisfies_preregistered": true,
+  "spend_termination_ok": true,
+  "stock_fa2_diagnosis_ok": true,
+  "task_id": "ITR-01-R2-A",
+  "thresholds_unchanged": true
+}

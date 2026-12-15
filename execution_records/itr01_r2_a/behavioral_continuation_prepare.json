@@ -1,0 +1,78 @@
+{
+  "agreement_min": 0.99,
+  "archived_prediction_coverage": {
+    "arc_baseline_missing_indices": [],
+    "arc_easy_archived_sha256": "e63b0de9f6127622c31edaf96e772f5c0bb47d36eb43bfbdb50eb1b2da5720c4",
+    "arc_frozen_missing_indices": [],
+    "archived_index_exists": true,
+    "hellaswag_archived_sha256": "e464d309b7d0dd968b2e88d8b07f9e55eab87a1d95c632707b1479bb8ea07c89",
+    "hellaswag_missing_indices": [],
+    "n_arc_baseline_missing": 0,
+    "n_arc_frozen_missing": 0,
+    "n_arc_subset": 150,
+    "n_hellaswag_missing": 0,
+    "n_hellaswag_subset": 350,
+    "ok": true,
+    "self_substitution_forbidden": true,
+    "subset_selection_sha256": "a9ce02be55142d7301d20b52a65ef880ad05cf2d3b4eeae0e56f8c74a68cf570"
+  },
+  "dependencies": {
+    "errors": {},
+    "ok": true,
+    "optional": {
+      "transformers": false
+    },
+    "pyarrow_required_reason": "Hub parquet shard reads in acquire_hellaswag / acquire_arc_easy; also required on Modal image for any remote re-acquire. Prefer staging hash-verified local normalized JSONL to avoid Hub reads.",
+    "required": [
+      "torch",
+      "pyarrow"
+    ],
+    "results": {
+      "pyarrow": true,
+      "torch": true
+    },
+    "torch_version": "2.15.0"
+  },
+  "gpu_execution": false,
+  "launch_authorized": false,
+  "local_datasets": {
+    "acquisition_remote_forbidden_at_launch": "Prefer attaching these hash-verified local JSONL files; do not re-download Hub parquet without pyarrow.",
+    "arc_easy": {
+      "exists": true,
+      "file_sha256": "812ad3036f8b985650313e1271629b1157e15ed19ee7b0405021b63f577003cc",
+      "n_rows": 2376,
+      "normalized_jsonl": "/Users/ronny/.cache/routerinterp/datasets/arc_easy/210d026faf9955653af8916fad021475a3f00453/test_normalized.jsonl",
+      "normalized_sha256": "76484354ec2e5e63cb4536113ed31d054111be8631578aea1d0009e26413dcb5"
+    },
+    "hellaswag": {
+      "exists": true,
+      "file_sha256": "879e00d2fd284ed9e02447d71a879da817f88e60cf76dcfcff8c1db525ce3130",
+      "n_rows": 10042,
+      "normalized_jsonl": "/Users/ronny/.cache/routerinterp/datasets/hellaswag/218ec52e09a7e7462a5400043bb9a69a41d06b76/validation_normalized.jsonl",
+      "normalized_sha256": "10ffe00e9792ec01d6f9528374ea92e77fc5fe50eee21f2b4464db9db9cd6696"
+    },
+    "ok": true
+  },
+  "modal_image_requirements": {
+    "attach_or_stage_normalized_jsonl": true,
+    "attach_t005s2j_archived_predictions": true,
+    "prior_failure": "ITR-01-R2 differential remote failed in behavioral_runner because pyarrow was missing on the pinned runtime image.",
+    "pyarrow_required": true
+  },
+  "no_automatic_retries": true,
+  "ok": true,
+  "paid_execution": false,
+  "scope": "behavioral_only_500_item_carryover",
+  "self_substitution_forbidden": true,
+  "subset": {
+    "n_arc_easy": 150,
+    "n_hellaswag": 350,
+    "seed": 20261214,
+    "selection_sha256": "a9ce02be55142d7301d20b52a65ef880ad05cf2d3b4eeae0e56f8c74a68cf570"
+  },
+  "task_id": "ITR-01-R2-A-behavioral-continuation",
+  "tokenizer": {
+    "error": null,
+    "ok": true
+  }
+}

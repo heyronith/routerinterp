@@ -1,0 +1,118 @@
+{
+  "B_vs_D": {
+    "global": {
+      "max_activation_max_abs_final_hidden": 64.0,
+      "max_disagreement_rate": 0.4375,
+      "max_gate_mass_tvd": 0.1614990234375,
+      "mean_activation_max_abs_final_hidden": 20.160400390625,
+      "mean_disagreement_rate": 0.06021881103515625,
+      "mean_gate_mass_tvd": 0.01887436239381454
+    },
+    "length_bins_present": [
+      "128",
+      "16",
+      "256",
+      "32",
+      "64"
+    ],
+    "n_routing_sites": 112,
+    "ok": false,
+    "ok_coverage": true,
+    "ok_scientific": false,
+    "prompt_level": {
+      "n_coverage_fail": 0,
+      "n_coverage_pass": 64,
+      "n_scientific_fail": 64,
+      "n_scientific_pass": 0
+    },
+    "site_gate_reason_counts": {
+      "exceeds_2x_floor": 255,
+      "within_2x_floor": 5838,
+      "zero_floor_but_nonzero_disagreement": 419,
+      "zero_floor_requires_exact_zero_disagreement": 656
+    }
+  },
+  "C_vs_D": {
+    "global": {
+      "max_activation_max_abs_final_hidden": 0.0,
+      "max_disagreement_rate": 0.0,
+      "max_gate_mass_tvd": 0.0,
+      "mean_activation_max_abs_final_hidden": 0.0,
+      "mean_disagreement_rate": 0.0,
+      "mean_gate_mass_tvd": 0.0
+    },
+    "length_bins_present": [
+      "128",
+      "16",
+      "256",
+      "32",
+      "64"
+    ],
+    "n_routing_sites": 112,
+    "ok": true,
+    "ok_coverage": true,
+    "ok_scientific": true,
+    "prompt_level": {
+      "n_coverage_fail": 0,
+      "n_coverage_pass": 64,
+      "n_scientific_fail": 0,
+      "n_scientific_pass": 64
+    },
+    "site_gate_reason_counts": {
+      "within_2x_floor": 6005,
+      "zero_floor_requires_exact_zero_disagreement": 1163
+    }
+  },
+  "archive": {
+    "compression": "xz",
+    "expected_raw_sha256": "f7ec105d456164ab2fbc020a82239cb93ec8ea3ac862003d8fc4c84c6864c6fa",
+    "lossless_roundtrip_verified": true,
+    "n_rows": 64,
+    "n_rows_expected": 64,
+    "ok": true,
+    "path": "execution_records/itr01_r2_a/item_results.jsonl.xz",
+    "raw_bytes": 34935746,
+    "raw_sha256": "f7ec105d456164ab2fbc020a82239cb93ec8ea3ac862003d8fc4c84c6864c6fa",
+    "raw_sha256_match": true,
+    "xz_bytes": 829704,
+    "xz_sha256": "7b242ff13bcb7927797dd08791055cef1d587bd347a311ffee005e4469d27433"
+  },
+  "baseline_sha": "d950d3a4118d145de717311c829a932ac52fc814",
+  "gpu_execution": false,
+  "no_T006": true,
+  "no_automatic_retries": true,
+  "no_backend_lock": true,
+  "ok": true,
+  "paid_execution": false,
+  "path_c_preregistered_ruling": {
+    "basis": "Path C must satisfy disagreement_rate(C, D) <= 2 * benign_floor (exact 0 when floor == 0) at every routing site on every prompt, with complete site coverage.",
+    "candidate": "C_vs_D",
+    "comparator": {
+      "automatic_f2_clearance": false,
+      "note": "PASS is versus the documented independent source-semantics fallback (path D), not stock xLLM+FA2 kernels. Stock install failed; F2 clearance against stock kernels remains uncleared.",
+      "path_d_engine": "independent_sdpa_flash_fallback",
+      "stock_kernel_equivalence_claimed": false,
+      "stock_xllm_fa2": false
+    },
+    "criterion_id": "ITR-01-F2-2x-benign-floor",
+    "observed_exact_zero_vs_fallback": true,
+    "ok_coverage": true,
+    "ok_scientific": true,
+    "post_hoc_threshold_adjustment_forbidden": true,
+    "prompt_level": {
+      "n_coverage_fail": 0,
+      "n_coverage_pass": 64,
+      "n_scientific_fail": 0,
+      "n_scientific_pass": 64
+    },
+    "ruling": "PASS",
+    "satisfies_preregistered_criteria": true,
+    "site_gate_reason_counts": {
+      "within_2x_floor": 6005,
+      "zero_floor_requires_exact_zero_disagreement": 1163
+    },
+    "thresholds_unchanged": true
+  },
+  "task_id": "ITR-01-R2-A",
+  "thresholds_unchanged": true
+}

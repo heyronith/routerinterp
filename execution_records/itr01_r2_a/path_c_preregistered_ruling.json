@@ -1,0 +1,29 @@
+{
+  "basis": "Path C must satisfy disagreement_rate(C, D) <= 2 * benign_floor (exact 0 when floor == 0) at every routing site on every prompt, with complete site coverage.",
+  "candidate": "C_vs_D",
+  "comparator": {
+    "automatic_f2_clearance": false,
+    "note": "PASS is versus the documented independent source-semantics fallback (path D), not stock xLLM+FA2 kernels. Stock install failed; F2 clearance against stock kernels remains uncleared.",
+    "path_d_engine": "independent_sdpa_flash_fallback",
+    "stock_kernel_equivalence_claimed": false,
+    "stock_xllm_fa2": false
+  },
+  "criterion_id": "ITR-01-F2-2x-benign-floor",
+  "observed_exact_zero_vs_fallback": true,
+  "ok_coverage": true,
+  "ok_scientific": true,
+  "post_hoc_threshold_adjustment_forbidden": true,
+  "prompt_level": {
+    "n_coverage_fail": 0,
+    "n_coverage_pass": 64,
+    "n_scientific_fail": 0,
+    "n_scientific_pass": 64
+  },
+  "ruling": "PASS",
+  "satisfies_preregistered_criteria": true,
+  "site_gate_reason_counts": {
+    "within_2x_floor": 6005,
+    "zero_floor_requires_exact_zero_disagreement": 1163
+  },
+  "thresholds_unchanged": true
+}

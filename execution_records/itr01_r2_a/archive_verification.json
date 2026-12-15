@@ -1,0 +1,14 @@
+{
+  "compression": "xz",
+  "expected_raw_sha256": "f7ec105d456164ab2fbc020a82239cb93ec8ea3ac862003d8fc4c84c6864c6fa",
+  "lossless_roundtrip_verified": true,
+  "n_rows": 64,
+  "n_rows_expected": 64,
+  "ok": true,
+  "path": "execution_records/itr01_r2_a/item_results.jsonl.xz",
+  "raw_bytes": 34935746,
+  "raw_sha256": "f7ec105d456164ab2fbc020a82239cb93ec8ea3ac862003d8fc4c84c6864c6fa",
+  "raw_sha256_match": true,
+  "xz_bytes": 829704,
+  "xz_sha256": "7b242ff13bcb7927797dd08791055cef1d587bd347a311ffee005e4469d27433"
+}

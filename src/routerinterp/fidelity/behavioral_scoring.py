@@ -165,6 +165,12 @@ def run_behavioral_subset_scoring(
     hs_details: list[dict[str, Any]] = []
 
     for idx in hs_idxs:
+        arch_pred = hs_arch.get(str(idx))
+        if arch_pred is None:
+            raise RuntimeError(
+                f"missing archived HellaSwag prediction for index={idx}; "
+                "self-substitution is forbidden"
+            )
         ex = parse_hellaswag_row(hs_rows[idx], index=idx)
         choices, label = render_hellaswag_example(ex, tok)
         nll_b1 = score_choices_b1(model, choices, device=device)
@@ -173,11 +179,7 @@ def run_behavioral_subset_scoring(
         r_up = _pred_from_nlls(nll_up, label)
         hs_b1.append(r_b1["pred"])
         hs_up.append(r_up["pred"])
-        arch_pred = hs_arch.get(str(idx))
-        if arch_pred is not None:
-            hs_arch_preds.append(arch_pred)
-        else:
-            hs_arch_preds.append(r_b1["pred"])  # self if missing
+        hs_arch_preds.append(arch_pred)
         hs_details.append(
             {
                 "index": idx,
@@ -196,6 +198,16 @@ def run_behavioral_subset_scoring(
     arc_details: list[dict[str, Any]] = []
 
     for idx in arc_idxs:
+        if str(idx) not in arc_arch:
+            raise RuntimeError(
+                f"missing archived ARC-Easy baseline prediction for index={idx}; "
+                "self-substitution is forbidden"
+            )
+        if str(idx) not in arc_froz_arch_map:
+            raise RuntimeError(
+                f"missing archived ARC-Easy frozen prediction for index={idx}; "
+                "self-substitution is forbidden"
+            )
         ex = parse_arc_easy_row(arc_rows[idx], index=idx)
         choices, label = render_arc_easy_example(ex, tok)
 
@@ -220,13 +232,8 @@ def run_behavioral_subset_scoring(
         arc_froz_b1.append(froz_b1["pred"])
         arc_froz_up.append(froz_up["pred"])
 
-        # Archived paired file: baseline_pred / frozen_pred when present.
-        if str(idx) in arc_arch:
-            arc_arch_nat.append(arc_arch[str(idx)])
-            arc_arch_froz.append(arc_froz_arch_map.get(str(idx), arc_arch[str(idx)]))
-        else:
-            arc_arch_nat.append(nat_b1["pred"])
-            arc_arch_froz.append(froz_b1["pred"])
+        arc_arch_nat.append(arc_arch[str(idx)])
+        arc_arch_froz.append(arc_froz_arch_map[str(idx)])
 
         arc_details.append(
             {
@@ -235,6 +242,8 @@ def run_behavioral_subset_scoring(
                 "natural_upstream": nat_up,
                 "frozen_b1": froz_b1,
                 "frozen_upstream": froz_up,
+                "archived_baseline_pred": arc_arch[str(idx)],
+                "archived_frozen_pred": arc_froz_arch_map[str(idx)],
             }
         )
 

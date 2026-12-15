@@ -1,0 +1,130 @@
+{
+  "compatible_environment_spec": {
+    "acceptance_of_environment": [
+      "nvcc present and CUDA_HOME set",
+      "import torch; torch.__version__ == '2.6.0+cu124'",
+      "import flash_attn succeeds (FA2)",
+      "import flash_attn_3 fails or package absent",
+      "import xllm and xllm_extension succeed"
+    ],
+    "base_image": {
+      "alternatives": [
+        "nvidia/cuda:12.4.1-devel-ubuntu22.04",
+        "pytorch/pytorch:2.6.0-cuda12.4-cudnn9-devel"
+      ],
+      "forbidden": [
+        "any hopper/FA3-only image",
+        "runtime-only images without nvcc"
+      ],
+      "preferred": "nvidia/cuda:12.4.1-cudnn-devel-ubuntu22.04",
+      "rationale": "Must be a *devel* image providing nvcc + CUDA toolkit headers so flash-attn and xllm_extension can compile. The existing pinned runtime image im-9L567yuhHDNcr53kiOtBEC lacks nvcc/CUDA_HOME."
+    },
+    "compiler_toolkit": {
+      "cuda_home_example": "/usr/local/cuda",
+      "cuda_home_required": true,
+      "gxx_compatible_with_nvcc": true,
+      "nvcc_required": true,
+      "verify_commands": [
+        "nvcc --version",
+        "echo $CUDA_HOME",
+        "test -x \"$CUDA_HOME/bin/nvcc\""
+      ]
+    },
+    "fa3_forbidden": true,
+    "flash_attention_fa2": {
+      "env_must_not_enable_fa3": {
+        "ENABLE_FLASH_ATTENTION_3": "unset_or_false"
+      },
+      "fa3_package_forbidden": "flash_attn_3",
+      "fallback_source_build": {
+        "command": "pip install flash-attn --no-build-isolation",
+        "note": "Only after wheel resolution fails; source build needs devel toolkit. Do not set ENABLE_FLASH_ATTENTION_3.",
+        "requires": [
+          "nvcc",
+          "CUDA_HOME",
+          "packaging",
+          "ninja",
+          "psutil"
+        ]
+      },
+      "package": "flash-attn",
+      "preferred": "prebuilt wheel matching torch 2.6.0+cu124 / cp311"
+    },
+    "installation_attempted": false,
+    "modal_notes": {
+      "build_cap_usd_guidance": 5.0,
+      "existing_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+      "no_install_in_this_task": true,
+      "requires_new_devel_image_or_layer": true,
+      "reuse_existing_runtime_image_insufficient": true
+    },
+    "ok": true,
+    "paid_execution": false,
+    "purpose": "Compatible CUDA development environment for a future authorized stock xLLM + FA2 install; not executed in R2-A.",
+    "python": {
+      "note": "Match the existing Modal image CPython 3.11 ABI used by the failed install attempt.",
+      "version": "3.11"
+    },
+    "pytorch": {
+      "base": "2.6.0",
+      "cuda_tag": "cu124",
+      "exact": "2.6.0+cu124",
+      "index_url": "https://download.pytorch.org/whl/cu124",
+      "install_command": "pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cu124"
+    },
+    "sm_arch": "8.9",
+    "spec_id": "ITR-01-R2-A-stock-xllm-fa2-cuda-devel",
+    "status": "specification_only",
+    "target_gpu": "L40S",
+    "xllm": {
+      "builds_cuda_extension": true,
+      "commit": "755c7b3a91081fe0f83500eabd53bd2490b8b745",
+      "extension_module": "xllm_extension",
+      "install_outline": [
+        "git clone https://github.com/ifm-ai/xllm-loop && cd xllm-loop && git checkout 755c7b3a91081fe0f83500eabd53bd2490b8b745",
+        "pip install -r requirements.txt",
+        "pip install -e . --no-build-isolation",
+        "pip install transformers pyarrow"
+      ],
+      "native_loader": "xllm.paper_part1.native_inference.load_native_model",
+      "repo": "https://github.com/ifm-ai/xllm-loop"
+    }
+  },
+  "diagnosis": {
+    "app_id": "ap-A7mGNIHIdaa7t5YzTnQpwr",
+    "automatic_f2_clearance": false,
+    "estimated_cost_usd": 3.0086476,
+    "existing_image_class": "pytorch_runtime_not_cuda_devel",
+    "existing_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+    "fa3_forbidden": true,
+    "flash_attn_attempted_version_sdist": "2.8.3.post2",
+    "flash_attn_pip_returncode": 1,
+    "ok": true,
+    "python_on_image": "3.11",
+    "root_causes": [
+      {
+        "detail": "flash-attn source build requires nvcc; the existing PyTorch runtime image is not a CUDA devel image.",
+        "id": "missing_nvcc"
+      },
+      {
+        "detail": "torch.utils.cpp_extension could not locate CUDA toolkit root (CUDA_HOME unset).",
+        "id": "cuda_home_unset"
+      },
+      {
+        "detail": "pip fell back to sdist flash_attn-2.8.3.post2; no ABI/platform wheel was used for the image's Python/torch.",
+        "id": "no_prebuilt_wheel_matched"
+      },
+      {
+        "detail": "Even with FA2 wheels, stock path also requires xllm + xllm_extension CUDA ops; neither was present on the image.",
+        "id": "xllm_and_extension_absent"
+      }
+    ],
+    "stderr_excerpt_present": true,
+    "stock_install_succeeded": false,
+    "stock_kernel_equivalence_claimed": false,
+    "torch_on_image": "2.6.0+cu124"
+  },
+  "installation_attempted": false,
+  "ok": true,
+  "task_id": "ITR-01-R2-A"
+}

@@ -1,0 +1,138 @@
+{
+  "apps": [
+    {
+      "app_id": "ap-A7mGNIHIdaa7t5YzTnQpwr",
+      "run_id": "ITR-01-R2-stock-xllm-fa2-install",
+      "state": "stopped"
+    },
+    {
+      "app_id": "ap-YEfHuGt8vDUjyQWVrT0g32",
+      "run_id": "ITR-01-R2-l40s-differential",
+      "state": "stopped"
+    }
+  ],
+  "ledger_reconciliation": {
+    "differential": {
+      "authorization_ceiling_usd": 5.0,
+      "authorization_status": "active",
+      "consumed": true,
+      "ledger_consumed_usd": 3.0086476,
+      "run_id": "ITR-01-R2-l40s-differential",
+      "within_ceiling": true
+    },
+    "ledger_path": "results/budget_ledger.json",
+    "ok": true,
+    "stock_fa2": {
+      "authorization_ceiling_usd": 5.0,
+      "authorization_status": "active",
+      "consumed": true,
+      "ledger_consumed_usd": 3.0086476,
+      "run_id": "ITR-01-R2-stock-xllm-fa2-install",
+      "within_ceiling": true
+    },
+    "sum_ceilings_usd": 10.0,
+    "task_id": "ITR-01-R2",
+    "total_consumed_usd": 6.0172952
+  },
+  "ok": true,
+  "platform_expenditure": {
+    "differential_estimated_usd": 3.0086476,
+    "modal_billing_api_unavailable_in_cli": true,
+    "note": "Consumed amounts are preflight estimates written to the local ledger at launch; Modal workspace billing statements remain the authoritative platform expenditure record for audit.",
+    "source": "authorization_consume_estimate_plus_ledger",
+    "stock_fa2_estimated_usd": 3.0086476
+  },
+  "task_id": "ITR-01-R2-A",
+  "termination": {
+    "differential": {
+      "app_id": "ap-YEfHuGt8vDUjyQWVrT0g32",
+      "app_name": "routerinterp-pytorch-l40s-differential-study",
+      "failure_error": "pyarrow is required to read Hub parquet shards; pip install 'pyarrow' or install huginn-planning extras",
+      "git_commit_sha": "ffb21c5e2b51dd2e6b9d64d5d76df82927c8a531",
+      "modal_list_state": "stopped",
+      "note": "Remote failed after A\u2013D checkpoint flush (pyarrow). App observed STOPPED via modal app list.",
+      "termination_evidence": {
+        "app_id": "ap-YEfHuGt8vDUjyQWVrT0g32",
+        "evidence_app_id": "ap-YEfHuGt8vDUjyQWVrT0g32",
+        "failure_record_present": true,
+        "source": "modal_app_list_stopped_plus_failure_record",
+        "state": "STOPPED",
+        "verified": true,
+        "watchdog_stages": [
+          {
+            "detail": null,
+            "elapsed_seconds": 8.699996396899223e-05,
+            "remaining_seconds": 3909.9999107919866,
+            "stage": "watchdog_armed_pre_remote"
+          },
+          {
+            "detail": "55228",
+            "elapsed_seconds": 9.445799514651299e-05,
+            "remaining_seconds": 3909.999905167031,
+            "stage": "monitor_detached_started"
+          },
+          {
+            "detail": "3.0086476",
+            "elapsed_seconds": 0.22511766699608415,
+            "remaining_seconds": 3909.7748808750184,
+            "stage": "authorization_consumed"
+          },
+          {
+            "detail": null,
+            "elapsed_seconds": 0.4251791249262169,
+            "remaining_seconds": 3909.574820208014,
+            "stage": "volumes_hydrated"
+          },
+          {
+            "detail": "1",
+            "elapsed_seconds": 4.520061291987076,
+            "remaining_seconds": 3905.4799372080015,
+            "stage": "monitor_heartbeat_verified"
+          },
+          {
+            "detail": "ap-YEfHuGt8vDUjyQWVrT0g32",
+            "elapsed_seconds": 4.520070999977179,
+            "remaining_seconds": 3905.479928374989,
+            "stage": "app_started"
+          }
+        ]
+      },
+      "termination_verification": {
+        "app_id": "ap-YEfHuGt8vDUjyQWVrT0g32",
+        "app_id_matched": true,
+        "ok": true,
+        "require_verified_termination": true,
+        "state": "STOPPED",
+        "verified": true
+      }
+    },
+    "ok": true,
+    "stock_fa2": {
+      "app_id": "ap-A7mGNIHIdaa7t5YzTnQpwr",
+      "app_name": "routerinterp-pytorch-l40s-stock-fa2-install",
+      "estimated_cost_usd": 3.0086476,
+      "git_commit_sha": "ffb21c5e2b51dd2e6b9d64d5d76df82927c8a531",
+      "modal_list_state": "stopped",
+      "termination_evidence": {
+        "app_id": "ap-A7mGNIHIdaa7t5YzTnQpwr",
+        "app_id_matched": true,
+        "evidence_app_id": "ap-A7mGNIHIdaa7t5YzTnQpwr",
+        "method": "app.stop+info",
+        "ok": true,
+        "state": "STOPPED",
+        "stopped_at": "2026-12-15 04:51:33.136197+00:00",
+        "stopped_by": "ronithworks",
+        "verified": true,
+        "version": null
+      },
+      "termination_verification": {
+        "app_id": "ap-A7mGNIHIdaa7t5YzTnQpwr",
+        "app_id_matched": true,
+        "ok": true,
+        "require_verified_termination": true,
+        "state": "STOPPED",
+        "verified": true
+      }
+    }
+  }
+}
