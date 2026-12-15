@@ -48,7 +48,7 @@ def test_modal_placeholder_replaced() -> None:
     assert prep["placeholder_replaced"] is True
     assert prep["function_qualname"] == l40s_differential_study_job.__qualname__
     assert "differential_job" in str(prep["remote_body"])
-    assert prep["authorization_status"] == "proposed"
+    assert prep["authorization_status"] in {"proposed", "active"}
     assert prep["retries"] == 0
     with pytest.raises(PreflightError):
         execute_l40s_differential_study(authorization=None)

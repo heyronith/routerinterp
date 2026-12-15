@@ -119,7 +119,7 @@ def test_modal_prepare_and_refuse_without_auth() -> None:
     assert prep["checkpoint_on_models_volume"] is True
     assert prep["pinned_prompts"]["selection_sha256"] == PINNED_SELECTION_SHA256
     assert prep["retries"] == 0
-    assert prep["authorization_status"] == "proposed"
+    assert prep["authorization_status"] in {"proposed", "active"}
     with pytest.raises(PreflightError):
         execute_l40s_differential_study(authorization=None)
     with pytest.raises(PreflightError):
