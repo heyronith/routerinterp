@@ -1,0 +1,10 @@
+{
+  "ARTIFACT_HASHES.json": "028679551fff23a6194331dc6bd73b5310064e724d6eb5b60b5c4ea794677566",
+  "BASELINE_SHA.txt": "f7515654ca9a9305b42d2a565a94344b1da6fd0c07388d50ee9f224a168dd80d",
+  "SUMMARY.json": "bd14a6fc671c8620e9a3b1e217be5552740b470d6fe705517b2f80e4edcfc769",
+  "campaign_cost_plan.json": "1e23c110ab0be6f81cc6d5757824fa435193c4f33ae14e40ac8d2f6056844dd4",
+  "local_cpu_preflight.json": "8c474c848734ff6297692dc868f14b84f9777567edf681e622fdf3831b3d3052",
+  "locked_numerical_policy.json": "c4f7012cb60142411f4ef9478cd995c2c439b25f7d39690bf178e7360b45b48a",
+  "modal_detached_prepare.json": "2c0195fa980864ff0b908f68d422d23089a4828f09519ff0a16eabc604fa02e4",
+  "proposed_authorizations.json": "3611a38e94f6fba51cfa06055bc544b89c323164f777f14f62f160e7a3e0812d"
+}

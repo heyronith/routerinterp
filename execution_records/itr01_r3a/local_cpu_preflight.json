@@ -1,0 +1,163 @@
+{
+  "archived_coverage": {
+    "arc_baseline_missing_indices": [],
+    "arc_easy_archived_sha256": "e63b0de9f6127622c31edaf96e772f5c0bb47d36eb43bfbdb50eb1b2da5720c4",
+    "arc_frozen_missing_indices": [],
+    "archived_index_exists": true,
+    "hellaswag_archived_sha256": "e464d309b7d0dd968b2e88d8b07f9e55eab87a1d95c632707b1479bb8ea07c89",
+    "hellaswag_missing_indices": [],
+    "n_arc_baseline_missing": 0,
+    "n_arc_frozen_missing": 0,
+    "n_arc_subset": 150,
+    "n_hellaswag_missing": 0,
+    "n_hellaswag_subset": 350,
+    "ok": true,
+    "self_substitution_forbidden": true,
+    "subset_selection_sha256": "a9ce02be55142d7301d20b52a65ef880ad05cf2d3b4eeae0e56f8c74a68cf570"
+  },
+  "archived_predictions": {
+    "arc_easy_expected_sha256": "e63b0de9f6127622c31edaf96e772f5c0bb47d36eb43bfbdb50eb1b2da5720c4",
+    "arc_easy_file_sha256": "e63b0de9f6127622c31edaf96e772f5c0bb47d36eb43bfbdb50eb1b2da5720c4",
+    "arc_easy_match": true,
+    "arc_easy_paired_results": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t005s2j/arc_easy_paired/item_results.jsonl",
+    "exists": true,
+    "hellaswag_expected_sha256": "e464d309b7d0dd968b2e88d8b07f9e55eab87a1d95c632707b1479bb8ea07c89",
+    "hellaswag_file_sha256": "e464d309b7d0dd968b2e88d8b07f9e55eab87a1d95c632707b1479bb8ea07c89",
+    "hellaswag_match": true,
+    "hellaswag_results": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t005s2j/hellaswag/item_results.jsonl",
+    "ok": true,
+    "root": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t005s2j"
+  },
+  "checkpoint_provenance_pins": {
+    "checkpoint_id": "checkpoint_0119210",
+    "code_commit": "755c7b3a91081fe0f83500eabd53bd2490b8b745",
+    "hub_id": "IFM/LoopedLM-P1-moe-huginn-500b",
+    "hub_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+    "manifest_sha256": "9737e9164c83537845fc809a1f5217655f7587e3e0c29b632c77ff02dc33b421",
+    "ok": true
+  },
+  "datasets": {
+    "arc_easy": {
+      "exists": true,
+      "file_matches_recorded": false,
+      "file_sha256": "812ad3036f8b985650313e1271629b1157e15ed19ee7b0405021b63f577003cc",
+      "n_rows": 2376,
+      "normalized_sha256": "76484354ec2e5e63cb4536113ed31d054111be8631578aea1d0009e26413dcb5",
+      "path": "/Users/ronny/.cache/routerinterp/datasets/arc_easy/210d026faf9955653af8916fad021475a3f00453/test_normalized.jsonl",
+      "revision": "210d026faf9955653af8916fad021475a3f00453"
+    },
+    "cache_root": "/Users/ronny/.cache/routerinterp/datasets",
+    "hellaswag": {
+      "exists": true,
+      "file_matches_recorded": false,
+      "file_sha256": "879e00d2fd284ed9e02447d71a879da817f88e60cf76dcfcff8c1db525ce3130",
+      "n_rows": 10042,
+      "normalized_sha256": "10ffe00e9792ec01d6f9528374ea92e77fc5fe50eee21f2b4464db9db9cd6696",
+      "path": "/Users/ronny/.cache/routerinterp/datasets/hellaswag/218ec52e09a7e7462a5400043bb9a69a41d06b76/validation_normalized.jsonl",
+      "revision": "218ec52e09a7e7462a5400043bb9a69a41d06b76"
+    },
+    "ok": true
+  },
+  "dependencies_local": {
+    "errors": {},
+    "ok": true,
+    "optional": {
+      "transformers": false
+    },
+    "pyarrow_required_reason": "Hub parquet shard reads in acquire_hellaswag / acquire_arc_easy; also required on Modal image for any remote re-acquire. Prefer staging hash-verified local normalized JSONL to avoid Hub reads.",
+    "required": [
+      "torch",
+      "pyarrow"
+    ],
+    "results": {
+      "pyarrow": true,
+      "torch": true
+    },
+    "torch_version": "2.15.0"
+  },
+  "dependency_imports": {
+    "errors": {},
+    "ok": true,
+    "required": [
+      "torch",
+      "pyarrow",
+      "safetensors",
+      "tokenizers"
+    ],
+    "results": {
+      "pyarrow": {
+        "ok": true,
+        "version": "26.0.1"
+      },
+      "safetensors": {
+        "ok": true,
+        "version": "0.8.0"
+      },
+      "tokenizers": {
+        "ok": true,
+        "version": "0.23.3"
+      },
+      "torch": {
+        "ok": true,
+        "version": "2.15.0"
+      }
+    }
+  },
+  "gpu_allocated": false,
+  "locked_policy": {
+    "ok": true,
+    "policy": {
+      "assert_rmsnorm_param_dtype_bf16": true,
+      "attention_backend": "sdpa_flash",
+      "attention_enforcement": "SDPBackend.FLASH_ATTENTION_only_fail_closed",
+      "dtype_name": "bfloat16",
+      "gpu": "L40S",
+      "identical_recurrent_initialization_required": true,
+      "identical_sequence_geometry_required": true,
+      "intervention_batching_allowed": false,
+      "path_id": "C",
+      "pinned_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+      "policy_id": "ITR-01-R3-path-C-locked",
+      "prefix_cache_optimization_allowed": false,
+      "pretrained_weights_bf16": true,
+      "rmsnorm_affine_gain_mode": "kernel_param_dtype",
+      "scientific_batch_size": 1,
+      "scientific_row_index": 0,
+      "stock_xllm_kernel_equivalence_established": false,
+      "torch_cuda_pin": "2.6.0+cu124",
+      "universal_detectable_effect_floor_pp": null
+    },
+    "policy_id": "ITR-01-R3-path-C-locked"
+  },
+  "ok": true,
+  "report_sha256": "853f3d66c30e66bd888008b78bc769ceb5265ae2815da3e5f1e4564fb9776f6d",
+  "resolved_paths": {
+    "archived_predictions_root": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t005s2j",
+    "dataset_cache_root": "/Users/ronny/.cache/routerinterp/datasets",
+    "ok": true,
+    "repo_root": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp",
+    "repo_root_exists": true
+  },
+  "schema": "itr01_r3a_cpu_preflight_v1",
+  "subset": {
+    "n_arc_easy": 150,
+    "n_hellaswag": 350,
+    "seed": 20261214,
+    "selection_sha256": "a9ce02be55142d7301d20b52a65ef880ad05cf2d3b4eeae0e56f8c74a68cf570"
+  },
+  "task_id": "ITR-01-R3-A",
+  "tokenizer": {
+    "error": null,
+    "ok": true,
+    "vocab_size": 250624
+  },
+  "torch": {
+    "cuda_available": false,
+    "note": null,
+    "ok": true,
+    "pin_match": null,
+    "pinned_torch_cuda": "2.6.0+cu124",
+    "require_cuda_pin": false,
+    "torch_version": "2.15.0"
+  }
+}

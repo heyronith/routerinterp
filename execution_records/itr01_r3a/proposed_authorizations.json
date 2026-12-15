@@ -1,0 +1,45 @@
+{
+  "rows": [
+    {
+      "approved_by": "user+research-lead",
+      "expires_at": "2026-12-31T23:59:59+00:00",
+      "max_budget_usd": 0.15,
+      "max_containers": 1,
+      "max_cpu_cores": 2.0,
+      "max_memory_gib": 8.0,
+      "max_runtime_seconds": 300.0,
+      "min_containers": 0,
+      "network_egress_gib": 0.5,
+      "retries": 0,
+      "run_id": "ITR-01-R3-A-cpu-preflight",
+      "scaledown_window_seconds": 10.0,
+      "startup_overhead_seconds": 60.0,
+      "startup_timeout_seconds": 120.0,
+      "status": "proposed",
+      "storage_gib_months": 0.0,
+      "task_id": "ITR-01-R3-A",
+      "workspace_id": "ronithworks"
+    },
+    {
+      "approved_by": "user+research-lead",
+      "expires_at": "2026-12-31T23:59:59+00:00",
+      "gpu": "L40S",
+      "max_budget_usd": 2.85,
+      "max_containers": 1,
+      "max_cpu_cores": 8.0,
+      "max_memory_gib": 48.0,
+      "max_runtime_seconds": 2400.0,
+      "min_containers": 0,
+      "network_egress_gib": 0.5,
+      "retries": 0,
+      "run_id": "ITR-01-R3-A-l40s-path-c-behavioral",
+      "scaledown_window_seconds": 10.0,
+      "startup_overhead_seconds": 300.0,
+      "startup_timeout_seconds": 300.0,
+      "status": "proposed",
+      "storage_gib_months": 0.0,
+      "task_id": "ITR-01-R3-A",
+      "workspace_id": "ronithworks"
+    }
+  ]
+}
