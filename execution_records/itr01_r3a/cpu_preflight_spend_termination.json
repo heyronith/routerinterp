@@ -1,0 +1,11 @@
+{
+  "app_id": "ap-JvLs5o7BHFvjFFd87xw8sp",
+  "gpu_allocated": false,
+  "ledger_consumed_usd": 0.0389028,
+  "ledger_vs_billed_note": "Ledger consumption is the preflight authorization estimate; Modal billing statements are authoritative for billed spend.",
+  "ok": true,
+  "scientific_ok": true,
+  "stage": "cpu_preflight",
+  "task_id": "ITR-01-R3-A",
+  "termination_state": "stopped"
+}
