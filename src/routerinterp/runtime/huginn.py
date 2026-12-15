@@ -126,12 +126,18 @@ class HuginnMinimal(nn.Module):
                     num_experts=cfg.num_experts,
                     num_activated_experts=cfg.num_activated_experts,
                     rmsnorm_eps=cfg.rmsnorm_eps,
+                    rmsnorm_affine_gain_mode=cfg.rmsnorm_affine_gain_mode,
+                    attention_backend=cfg.attention_backend,
                 )
                 for i in range(cfg.num_layers)
             ]
         )
         self.input_injection = DiagonalInputInjection(cfg.model_dim)
-        self.final_norm = GroupRMSNorm(cfg.model_dim, eps=cfg.rmsnorm_eps)
+        self.final_norm = GroupRMSNorm(
+            cfg.model_dim,
+            eps=cfg.rmsnorm_eps,
+            affine_gain_mode=cfg.rmsnorm_affine_gain_mode,
+        )
         self.output = nn.Linear(cfg.model_dim, cfg.vocab_size, bias=False)
         self.execution_schedule = build_huginn_execution_schedule(
             num_layers=cfg.num_layers,

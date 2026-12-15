@@ -1,0 +1,21 @@
+{
+  "directory": "execution_records/itr01_r1",
+  "n_files": 15,
+  "sha256": {
+    "PREPARE_REPORT.json": "0d1109e1ef8472f08ad27883e2dd02167ba4fb450cc17a3eed271b14d394f11e",
+    "SUMMARY.json": "d3bb1f37cd8aa39fac8ce2d67671b9a40f95173a5847b9f4190714e912d0e236",
+    "arc_easy_choice_counts.jsonl": "80af536fa20a43a33fa7896c186805801192363f7b5ccc6ed6f95f5e6c008b1a",
+    "backend_lock_specification.json": "4810d831968db4a395d452075d1bdefb3afd6e69a650291fcd6eef17add651e7",
+    "baseline_sha.txt": "fd9e933075f754a0c33a4c8a087010f6d35a36b80fe1cdc11d648bd7f4cc5951",
+    "behavioral_subset.json": "0fd5d9c178a06e300d584b7307c25a03a05cb7b49e30d1ca03ebf770e0784726",
+    "cost_envelope.json": "92876fd799563c96294f65989fc409db9b3d31048751d9419c6078a7a44cda99",
+    "differential_prompts.json": "a0c8c8e640ca6a18ee66b0d3c7b38ee78f90184f4060bbb43687df1e0863e820",
+    "f1_rmsnorm_validation.json": "7571a57d261165a90b3b77f20c148588fc6da97ec5f240ee8fa3ef0e825c8231",
+    "f2_f3_differential_study.json": "95cc8c446c63ffc191e05eb7542719e5aa38283b9558b58bb9d690a2d56320c6",
+    "f4_behavioral_carryover.json": "82ad160bf491303401e1ad07222a5f4fafad876a6ffeb04f5b2f61cb9009d937",
+    "f5_arc_normalization.json": "2beb27896b576b004a6b7b43bf501d675945088ac6d13be78e97aeeb1f955981",
+    "floor_criterion_preregistered.json": "d801d7a22bb9c9d62bfc60231eb4133b696f26d357327584814e4ebdebaba16f",
+    "reference_independence.json": "bc542c517e44ec3a23411a73f220c3a42dba64caf58c4b961959c493b013eaad",
+    "tokenizer_provenance.json": "ef4110e208aa3d6eae7f532145f06071b369559d978911c1a943f90d4542e1e7"
+  }
+}

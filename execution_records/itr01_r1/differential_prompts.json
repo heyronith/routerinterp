@@ -1,0 +1,597 @@
+{
+  "n": 64,
+  "n_target": 64,
+  "ok": true,
+  "prompts": [
+    {
+      "approx_tokens": 21,
+      "index": 1548,
+      "item_id": 23310,
+      "sealed_test_partition": false,
+      "seq_bin": 16,
+      "source": "hellaswag_validation",
+      "text": "A group of friends play shuffle board on an indoor court. the group takes turns shooting pucks onto the shuffleboard court."
+    },
+    {
+      "approx_tokens": 20,
+      "index": 2358,
+      "item_id": 36288,
+      "sealed_test_partition": false,
+      "seq_bin": 16,
+      "source": "hellaswag_validation",
+      "text": "A kid is shown riding a ski lift. then the kid rides down the ski slope looking for a snack."
+    },
+    {
+      "approx_tokens": 16,
+      "index": 1967,
+      "item_id": "Mercury_SC_402614",
+      "sealed_test_partition": false,
+      "seq_bin": 16,
+      "source": "arc_easy_test",
+      "text": "Question: Which of the following has the ability to change the state of matter?\nAnswer: heat"
+    },
+    {
+      "approx_tokens": 20,
+      "index": 1195,
+      "item_id": "Mercury_7216913",
+      "sealed_test_partition": false,
+      "seq_bin": 16,
+      "source": "arc_easy_test",
+      "text": "A plant is discolored and has large brown blotches on its leaves. This condition is most likely caused by pollination."
+    },
+    {
+      "approx_tokens": 19,
+      "index": 1212,
+      "item_id": 17560,
+      "sealed_test_partition": false,
+      "seq_bin": 16,
+      "source": "hellaswag_validation",
+      "text": "People are standing on a balcony. Men are standing on a field of grass. they hold two teflon tubers."
+    },
+    {
+      "approx_tokens": 23,
+      "index": 536,
+      "item_id": 7479,
+      "sealed_test_partition": false,
+      "seq_bin": 16,
+      "source": "hellaswag_validation",
+      "text": "A rabbit is cleaning itself with its tongue. It is underneath a chair. It looks into the camera. it stares blankly at it."
+    },
+    {
+      "approx_tokens": 19,
+      "index": 830,
+      "item_id": "MCAS_2011_8_17682",
+      "sealed_test_partition": false,
+      "seq_bin": 16,
+      "source": "arc_easy_test",
+      "text": "Question: Which body system typically recognizes, attacks, and destroys foreign cells or substances that may cause disease?\nAnswer: digestive"
+    },
+    {
+      "approx_tokens": 17,
+      "index": 2121,
+      "item_id": "Mercury_407263",
+      "sealed_test_partition": false,
+      "seq_bin": 16,
+      "source": "arc_easy_test",
+      "text": "Question: Which part of digestion is mainly a chemical change?\nAnswer: Teeth break food into small pieces."
+    },
+    {
+      "approx_tokens": 23,
+      "index": 1209,
+      "item_id": 17505,
+      "sealed_test_partition": false,
+      "seq_bin": 16,
+      "source": "hellaswag_validation",
+      "text": "A boy is on a concert stage sitting behind drums. the boy begins playing the drums with his hands with sticks behind drums."
+    },
+    {
+      "approx_tokens": 17,
+      "index": 1467,
+      "item_id": 21827,
+      "sealed_test_partition": false,
+      "seq_bin": 16,
+      "source": "hellaswag_validation",
+      "text": "A girl runs down a track in slow motion. she is throwing a javelin over the bar."
+    },
+    {
+      "approx_tokens": 20,
+      "index": 2487,
+      "item_id": 38315,
+      "sealed_test_partition": false,
+      "seq_bin": 16,
+      "source": "hellaswag_validation",
+      "text": "A chef's knife is shown with the word \"honing\" overlaid. a chef is shown cutting vegetables using a patio utensil."
+    },
+    {
+      "approx_tokens": 17,
+      "index": 1050,
+      "item_id": 15063,
+      "sealed_test_partition": false,
+      "seq_bin": 16,
+      "source": "hellaswag_validation",
+      "text": "A man is standing under a basketball goal. a group of boys is listening to the coach."
+    },
+    {
+      "approx_tokens": 37,
+      "index": 2162,
+      "item_id": 33071,
+      "sealed_test_partition": false,
+      "seq_bin": 32,
+      "source": "hellaswag_validation",
+      "text": "The buck stops and looks left, then right. The buck is drinking from a puddle the runs off startled. The buck stands in the clearing. a man is working with a bow while another films the animal."
+    },
+    {
+      "approx_tokens": 28,
+      "index": 2288,
+      "item_id": "Mercury_7228200",
+      "sealed_test_partition": false,
+      "seq_bin": 32,
+      "source": "arc_easy_test",
+      "text": "Question: Ribosomes present in a particular cell are smaller than those found in plants. In which taxonomic group or groups could the cell be classified?\nAnswer: fungi only"
+    },
+    {
+      "approx_tokens": 31,
+      "index": 89,
+      "item_id": "Mercury_SC_408434",
+      "sealed_test_partition": false,
+      "seq_bin": 32,
+      "source": "arc_easy_test",
+      "text": "Question: Some animals have behaviors that help them find food when little is available. Which best describes an animal with this type of behavior?\nAnswer: a robin that builds a nest"
+    },
+    {
+      "approx_tokens": 39,
+      "index": 1092,
+      "item_id": 15751,
+      "sealed_test_partition": false,
+      "seq_bin": 32,
+      "source": "hellaswag_validation",
+      "text": "Then she take off hr glasses and show how to put the contact on the eye, she grab it with the index finger and put it in the eye. and then put the contact in her eye to work."
+    },
+    {
+      "approx_tokens": 29,
+      "index": 2588,
+      "item_id": 39577,
+      "sealed_test_partition": false,
+      "seq_bin": 32,
+      "source": "hellaswag_validation",
+      "text": "A man sits down with a harmonica on his neck and plays a guitar. he takes the harmonica off his neck, adjusts the instrument and picks up another harmonica."
+    },
+    {
+      "approx_tokens": 44,
+      "index": 1106,
+      "item_id": "Mercury_7247083",
+      "sealed_test_partition": false,
+      "seq_bin": 32,
+      "source": "arc_easy_test",
+      "text": "Question: When manned space exploration began, NASA used the gravity assist concept so that spacecraft could conserve fuel. Which statement explains why the gravity assist concept was useful for spacecraft to successfully travel and return to Earth?\nAnswer: It gave spacecraft a timed trajectory."
+    },
+    {
+      "approx_tokens": 33,
+      "index": 596,
+      "item_id": 8363,
+      "sealed_test_partition": false,
+      "seq_bin": 32,
+      "source": "hellaswag_validation",
+      "text": "A man is standing in the snow holding a fishing pole and talking. A view of under the water is shown. the man is kneeling down in the snow reeling a fishing pole."
+    },
+    {
+      "approx_tokens": 45,
+      "index": 166,
+      "item_id": 2301,
+      "sealed_test_partition": false,
+      "seq_bin": 32,
+      "source": "hellaswag_validation",
+      "text": "A woman is seen putting makeup on her face and leads into several pictures of makeup. Many more pictures of products are shown with text across the screen. more pictures of products are shown on the screen leads into a woman putting makeup on herself."
+    },
+    {
+      "approx_tokens": 46,
+      "index": 1139,
+      "item_id": 16267,
+      "sealed_test_partition": false,
+      "seq_bin": 32,
+      "source": "hellaswag_validation",
+      "text": "An indoor arena appears and a brazil team is competing with a team from japan in a game of indoor soccer. a penalty kick is made and the three continue to play and the coach lets them have it for as long as they need to."
+    },
+    {
+      "approx_tokens": 29,
+      "index": 3116,
+      "item_id": 47973,
+      "sealed_test_partition": false,
+      "seq_bin": 32,
+      "source": "hellaswag_validation",
+      "text": "French cancan candy wrap, you need tissue paper, you fold it down really nicely. then you brand a knife with the tissue paper to get it out of sight."
+    },
+    {
+      "approx_tokens": 28,
+      "index": 2126,
+      "item_id": 32614,
+      "sealed_test_partition": false,
+      "seq_bin": 32,
+      "source": "hellaswag_validation",
+      "text": "We see an opening title screen. We see a girl run and perform a high jump and make it over the bar. we see about 30 girls jump."
+    },
+    {
+      "approx_tokens": 30,
+      "index": 1844,
+      "item_id": 28482,
+      "sealed_test_partition": false,
+      "seq_bin": 32,
+      "source": "hellaswag_validation",
+      "text": "People are playing a game in a pool. They are throwing a ball back and forth trying to score. they reach for the ball again, one gets it by accident."
+    },
+    {
+      "approx_tokens": 81,
+      "index": 5867,
+      "item_id": 19519,
+      "sealed_test_partition": false,
+      "seq_bin": 64,
+      "source": "hellaswag_validation",
+      "text": "[header] How to wear minimalist jewelry [title] Pick simple, clean pieces. [step] When it comes to minimalist jewelry, you don't want to get too fussy. However, you don't want to make it so simple that it's boring.  The key is picking pieces that make a statement while still being minimal, such as single stone in a clean setting dangling off a necklace or set in a ring. A single pearl on slim silver band can be this type of statement piece."
+    },
+    {
+      "approx_tokens": 77,
+      "index": 6992,
+      "item_id": 27799,
+      "sealed_test_partition": false,
+      "seq_bin": 64,
+      "source": "hellaswag_validation",
+      "text": "[header] How to make pin straight hair [title] Shampoo and condition your hair. [step] You'll need to start with wet hair, so shampoo and condition as normal. If your hair is on the dry and frizzy side, be sure to use a good moisturizing conditioner to protect it from your heat styling tools.  [substeps] Try to get shampoo that comes to a minimum of about 1/2 cup per month. If it's too thick, add a dime-sized amount."
+    },
+    {
+      "approx_tokens": 91,
+      "index": 5105,
+      "item_id": 13901,
+      "sealed_test_partition": false,
+      "seq_bin": 64,
+      "source": "hellaswag_validation",
+      "text": "[header] How to pickle onions [title] Halve, peel, and slice the onion. [step] Red onions go great for this recipe; with their distinctive taste and deep red color, they actually turn pink after a couple days in the refrigerator. [substeps] You can slice the onions to the thickness you prefer-however thick, they'll still take the pickling solution.  [title] Mix the pickling liquid with the onions. [step] Add a handful of loosely chopped onion , 1 teaspoon pickling mix , 2 teaspoons freshly grated paprika, and \u00bc cup of water to taste."
+    },
+    {
+      "approx_tokens": 80,
+      "index": 5224,
+      "item_id": 14750,
+      "sealed_test_partition": false,
+      "seq_bin": 64,
+      "source": "hellaswag_validation",
+      "text": "[header] How to look wonderful while being plus sized [title] Start your outfit by laying a solid foundation of proper-fitting undergarments. [substeps] Well fitting bras and panties are a must to avoid awkward lumps and bumps under clothing. Take the time to get measured at a specialty store to get under garments tailored to your shape.  Some look great on girls with sizes 31 and 45. Mix and match the body color, the shape and balance for a bedhead look."
+    },
+    {
+      "approx_tokens": 49,
+      "index": 2249,
+      "item_id": "Mercury_SC_400702",
+      "sealed_test_partition": false,
+      "seq_bin": 64,
+      "source": "arc_easy_test",
+      "text": "Question: When a spoon hits a table, it makes a loud sound. When the spoon hits a soft cushion, it does not make a sound. What is the difference between the table and the cushion that accounts for the sound?\nAnswer: The table is more reactive than the cushion."
+    },
+    {
+      "approx_tokens": 79,
+      "index": 9795,
+      "item_id": 48657,
+      "sealed_test_partition": false,
+      "seq_bin": 64,
+      "source": "hellaswag_validation",
+      "text": "[header] How to tell if it's cubic zirconia and to see the best quality [title] Look at the color. [step] Loose cubic zirconia stones are generally colorless, but many shades of colors can be added using trace elements during the manufacturing process. [title] Check the clarity.  [step] Clarity is considered lesser valuable than heavy metal, so it is very important to know how the stone is sold at consumers. [substeps] Never put gemstones or gemstones on well used stones."
+    },
+    {
+      "approx_tokens": 82,
+      "index": 3577,
+      "item_id": 2597,
+      "sealed_test_partition": false,
+      "seq_bin": 64,
+      "source": "hellaswag_validation",
+      "text": "[header] How to clean whirlpool tub jets with jetted tub bio cleaner [title] Fill your whirlpool jetted tub with water about 1-2 inches (2.5-5.1 cm) above the highest jet. [step] Point the jets down. [title] Add 1/2 to 1 teaspoon of a jetted tub bio cleaner.  [step] Do this slowly to avoid splashing or spilling any of the water. [title] Add a few squirts of your own liquid laundry detergent (not a class 2 but a bit for the sake of efficiency)."
+    },
+    {
+      "approx_tokens": 71,
+      "index": 4732,
+      "item_id": 11438,
+      "sealed_test_partition": false,
+      "seq_bin": 64,
+      "source": "hellaswag_validation",
+      "text": "[header] How to get wax off skin [title] Choose the oil you want to use. [step] Any type of oil will remove wax from your skin. The oil seeps under the edge of the wax to make your skin slippery, helping the wax slide right off.  These oils should be used to cover blemishes, to moisturize skin, and other imperfections. [title] Buy some of the same oils as you normally use."
+    },
+    {
+      "approx_tokens": 85,
+      "index": 3539,
+      "item_id": 2294,
+      "sealed_test_partition": false,
+      "seq_bin": 64,
+      "source": "hellaswag_validation",
+      "text": "[header] How to help children mature socially [title] Watch for opportunities to teach empathy. [step] Empathy is one of the most important skills for a child to build. Empathy marks social maturity as it requires putting oneself in another person's shoes, which is often a difficult thing for a young child to do.  Therefore, it is important to watch for opportunities for children to teach empathy, whether that be in school or in a group setting. [substeps] Learn how to train a child to train."
+    },
+    {
+      "approx_tokens": 93,
+      "index": 7106,
+      "item_id": 28681,
+      "sealed_test_partition": false,
+      "seq_bin": 64,
+      "source": "hellaswag_validation",
+      "text": "[header] How to find an animal law attorney [title] Talk to your friends and family. [step] People you know and trust can be your best sources when looking for an attorney. [substeps] Keep in mind that, depending on your situation, attorneys in other practice areas such as personal injury may be able to assist on your animal law case.  However, make sure those you talk to are clients rather than attorneys. Even if an attorney is a close friend or family member, you still cannot count on an expert on your animal law."
+    },
+    {
+      "approx_tokens": 75,
+      "index": 6200,
+      "item_id": 21937,
+      "sealed_test_partition": false,
+      "seq_bin": 64,
+      "source": "hellaswag_validation",
+      "text": "[header] How to wear yoga pants to work [title] Invest in high-quality yoga pants. [step] If you're wearing yoga pants to work, you want them to be durable while also providing comfort. Try to find yoga pants made of a thicker material, and try them on before purchasing them to ensure they aren't see-through.  High-quality yoga pants will likely be designed for yoga or other types of work. [title] Stick to a thin, stretchy, short-waist."
+    },
+    {
+      "approx_tokens": 86,
+      "index": 6466,
+      "item_id": 23866,
+      "sealed_test_partition": false,
+      "seq_bin": 64,
+      "source": "hellaswag_validation",
+      "text": "[header] How to keep hope inside after world tragedies [title] Take time to fully process your emotions. [step] You will likely feel a range of emotions, such as sadness and anger. Take time out for your feelings; you can even cry, scream or hit a soft object if you feel the urge.  [substeps] Take time to reflect on the events of your entire life to help you process your emotions. Think about your childhood, your loved ones, your volunteer work, the lives you had as teenagers."
+    },
+    {
+      "approx_tokens": 97,
+      "index": 7156,
+      "item_id": 29060,
+      "sealed_test_partition": false,
+      "seq_bin": 128,
+      "source": "hellaswag_validation",
+      "text": "[header] How to handle caffeine overdose [title] Call poison control. [step] This is especially important if you realize you've taken a medication high in caffeine or eaten or drank something high in caffeine. Foods that are high in caffeine include things like chocolate, and beverages like tea and coffee also tend to be high in caffeine.  [substeps] Make sure to place a call to poison control over the internet so you can access all of the information as quickly as possible. Also watch out for the belief that avoiding caffeine from your diet can trigger an overdose."
+    },
+    {
+      "approx_tokens": 107,
+      "index": 1019,
+      "item_id": "MCAS_2006_9_40",
+      "sealed_test_partition": false,
+      "seq_bin": 128,
+      "source": "arc_easy_test",
+      "text": "Question: The instructions below outline the procedure for a demonstration. Materials: four 100 g metal blocks, each of a different metal four polystyrene foam cups, each containing 150 g of 10\u00b0C water Procedure: 1. Place the four cups of water next to each other on the lab bench. 2. Heat each block to a temperature of 60\u00b0C. 3. Place each heated block in a separate cup of 10\u00b0C water. 4. Measure the temperature change in each cup of water after 100 s. At the end of the demonstration, which block raised the temperature of the 10\u00b0C water the greatest amount?\nAnswer: the block with the greatest density"
+    },
+    {
+      "approx_tokens": 107,
+      "index": 4811,
+      "item_id": 12021,
+      "sealed_test_partition": false,
+      "seq_bin": 128,
+      "source": "hellaswag_validation",
+      "text": "[header] How to make glow in the dark nail polish [title] Gather your supplies. [step] Because you will be using glow sticks, which only glow for a certain amount of time, it is best to have everything on hand and ready. Plan the make this polish just before you need to use it, but be sure to include enough drying time.  Here is a list of what you will need : [substeps] 1 glow stick 1 bottle of nail polish (partly full) sharp scissors strainer (recommended ) [title] Choose your nail polish and glow stick colors. [step] You can use a clear polish or a colored one."
+    },
+    {
+      "approx_tokens": 97,
+      "index": 9197,
+      "item_id": 44021,
+      "sealed_test_partition": false,
+      "seq_bin": 128,
+      "source": "hellaswag_validation",
+      "text": "[header] How to wear a scarf [title] Wrap it in a simple loop. [step] Of one of the most basic and attractive ways of wearing a scarf is just wrapping it in a loop around your neck. Wrap the scarf around your neck to create a single loop, with the tail ends loosely draped in the front.  This will make it look like a scarf is wrapped around a particularly desirable part of your body. [substeps] Tie the loop into a simple knot so that the loop, with the tail ends, can be seen and stood out."
+    },
+    {
+      "approx_tokens": 98,
+      "index": 9665,
+      "item_id": 47551,
+      "sealed_test_partition": false,
+      "seq_bin": 128,
+      "source": "hellaswag_validation",
+      "text": "[header] How to become a wedding officiant in new york [title] Find a church that ordains people online. [step] Online ordination has grown in popularity in recent years. In order to keep costs down and make the ceremony more personal, engaged couples are increasingly asking friends or family members to get ordained online and officiate their wedding.  Many churches produce online referral letters and community service service applications, but still there are some who allow students to get ordained online. [title] Contact the catholic church and holy trinity church in the area that ordains people into bishop positions."
+    },
+    {
+      "approx_tokens": 98,
+      "index": 7397,
+      "item_id": 30919,
+      "sealed_test_partition": false,
+      "seq_bin": 128,
+      "source": "hellaswag_validation",
+      "text": "[header] How to feel connected [title] Consider why you feel disconnected. [step] A simple \" thank you \" goes a very long way. Unfortunately, it is something that people who are close often take for granted.  Others may frown upon or insist you don't \" feel \", whereas you are probably ignored or unloved, and simply cannot bear. Recognizing your emotional need to be connected, and experiencing any of the ways that it might involve giving a hug, even a simple \" thanks \", can help remove any uncertainty or trauma that you may feel during your recovery."
+    },
+    {
+      "approx_tokens": 102,
+      "index": 6392,
+      "item_id": 23341,
+      "sealed_test_partition": false,
+      "seq_bin": 128,
+      "source": "hellaswag_validation",
+      "text": "[header] How to deal with unruly children [title] Create a set of family rules. [step] Your first priority should be to create rules around the behaviors that are causing the most disruption or have potential risk for harm. If you are the main caregiver for the child, you can develop the rules on your own.  However, if you are the child's primary caregiver, any aspect of the rules you set should be lifted from that list. This gives you some control over any grounds that you make for your rules and will result in you creating more effective behaviors in the future."
+    },
+    {
+      "approx_tokens": 97,
+      "index": 8472,
+      "item_id": 38576,
+      "sealed_test_partition": false,
+      "seq_bin": 128,
+      "source": "hellaswag_validation",
+      "text": "[header] How to file a lawsuit in new york city [title] Consider hiring an attorney. [step] Law can be very confusing, and one seemingly insignificant item can change the course of your case. If you can afford to hire a full-service attorney, that is usually best.  This varies among courts, so your options include either your local or state bar association, but the majority of them will probably have professional references available to support your case. [substeps] You will probably have better luck filing your lawsuit if your city or state bar association has a referral service."
+    },
+    {
+      "approx_tokens": 108,
+      "index": 4724,
+      "item_id": 11391,
+      "sealed_test_partition": false,
+      "seq_bin": 128,
+      "source": "hellaswag_validation",
+      "text": "[header] How to improve leg circulation [title] Don't sit or stand for too long. [step] It's important to move around during the day to get the blood flowing through your legs. Sitting or standing for long periods of time allows the blood to collect instead of flowing, and is detrimental to your health over time.  [substeps] During your daily activity, stand or bend your legs to give yourself a break from stress or you can use crutches for the bulk of the duration of the exercise. If you find that sitting for long periods of time doesn't work out well for you, try switching to a standing pose."
+    },
+    {
+      "approx_tokens": 102,
+      "index": 3721,
+      "item_id": 3657,
+      "sealed_test_partition": false,
+      "seq_bin": 128,
+      "source": "hellaswag_validation",
+      "text": "[header] How to make acquisitions in a down economy [title] Investigate the current market value of the asset under consideration. [step] This may or may not be the same as the asking price for the asset. Before making a commitment, you want to know how much you could sell the asset for in today's less than desirable economy and compare that amount to the seller's price.  Before committing to making a purchase, you should know how the sale will affect the current market price of the asset. Realize that any upfront costs are nothing but bonuses, no matter how much you purchase."
+    },
+    {
+      "approx_tokens": 100,
+      "index": 5630,
+      "item_id": 17774,
+      "sealed_test_partition": false,
+      "seq_bin": 128,
+      "source": "hellaswag_validation",
+      "text": "[header] How to prevent canine infectious hepatitis [title] Get your dog vaccinated. [step] The best way to prevent canine infectious hepatitis is to get your dog vaccinated against the disease. This vaccination can be done at the same time as a distemper vaccination, starting when a dog is 9 to 12 weeks old.  [substeps] Older dogs with an unknown vaccination status should be given the vaccine followed by a second one in 3-4 weeks. After the initial vaccines are done, it is common practice for a puppy or dog to get a yearly follow up vaccine to provide continuous protection."
+    },
+    {
+      "approx_tokens": 97,
+      "index": 8000,
+      "item_id": 35203,
+      "sealed_test_partition": false,
+      "seq_bin": 128,
+      "source": "hellaswag_validation",
+      "text": "[header] How to make scrambled eggs inside the shell [title] Gather the materials. [step] You will need the following : [substeps] A long-sleeved t-shirt rubber bands or twine an egg of your choice (uncooked ) [title] Insert the egg in one of the sleeves of the shirt. [step] Make sure that it is placed in the middle of the sleeve so you can have room to grab the ends in the next few steps.  Cut your shirt sleeve in half, revealing only the head and eggs at the top. Set the bottom half of the shirt aside."
+    },
+    {
+      "approx_tokens": 85,
+      "index": 9859,
+      "item_id": 49133,
+      "sealed_test_partition": false,
+      "seq_bin": 64,
+      "source": "hellaswag_validation",
+      "text": "[header] How to get soft skin with strawberries [title] Mash up 2-3 ripe strawberries. [step] This will form the base for your mask. Simply wash the berries, remove the stems, place them in a small bowl, and mash them with a fork.  This will create a puree, which should be easier for you to mash. [substeps] You can break the strawberries up with your fingers first, but if you don't have time to wash your hands first, use a puree basket at a local supermarket."
+    },
+    {
+      "approx_tokens": 89,
+      "index": 3985,
+      "item_id": 5682,
+      "sealed_test_partition": false,
+      "seq_bin": 64,
+      "source": "hellaswag_validation",
+      "text": "[header] How to bathe a toddler [title] Run the bath until it is about 15 centimeter (5.9 in) high (half a ruler), then turn the taps off and dip your elbow in. [step] If it's nice and hot to you, add a little cold. If it feels just a little bit too cold for your usual bath, it's the right temperature.  [title] Soak your child in the bath. [step] That is, if you and your toddler are in a large tub, try squirling some warm water over your child."
+    },
+    {
+      "approx_tokens": 21,
+      "index": 2090,
+      "item_id": 32269,
+      "sealed_test_partition": false,
+      "seq_bin": 16,
+      "source": "hellaswag_validation",
+      "text": "A woman is standing outdoors in a pink martial arts outfit. she is carrying a sword, and a bow and arrows."
+    },
+    {
+      "approx_tokens": 97,
+      "index": 7432,
+      "item_id": 31170,
+      "sealed_test_partition": false,
+      "seq_bin": 128,
+      "source": "hellaswag_validation",
+      "text": "[header] How to do condition scoring for horse yearlings [title] Put the yearling in a standing position. [step] It will need to be standing in order to be assessed properly. From a standing position you will be able to reach all the areas on the yearling's body that you need to feel.  If a horse is standing on its back, the upper limbs of the horse's body will be parallel to the ground. Have the yearling stand up and move towards the rear so that its front legs are fully extended over the surface of the ground."
+    },
+    {
+      "approx_tokens": 84,
+      "index": 3365,
+      "item_id": 1018,
+      "sealed_test_partition": false,
+      "seq_bin": 64,
+      "source": "hellaswag_validation",
+      "text": "[header] How to tell when to toss your old makeup [title] Throw away foundation and concealer after a year. [step] Most liquid and cream foundations are water-based, which means that they're a prime breeding ground for bacteria. Concealers have similar formulas, so they can turn just as quickly.  Even after a year with a different formulation, flakes of foundation or concealer can get sucked into your eyes. This water resistance often occurs due to a buildup of dirt and other residue behind your foundation."
+    },
+    {
+      "approx_tokens": 32,
+      "index": 1453,
+      "item_id": 21578,
+      "sealed_test_partition": false,
+      "seq_bin": 32,
+      "source": "hellaswag_validation",
+      "text": "A teen boy is running on the beach. A dog is chasing him, trying to catch his frisbee. he gets one and throws it and he and his dog chase after it."
+    },
+    {
+      "approx_tokens": 32,
+      "index": 2773,
+      "item_id": 42275,
+      "sealed_test_partition": false,
+      "seq_bin": 32,
+      "source": "hellaswag_validation",
+      "text": "A man is sitting on a bull in a gate. The bull is released and a man on a horse chases after it. the man grooms the bull and ties its legs."
+    },
+    {
+      "approx_tokens": 55,
+      "index": 4034,
+      "item_id": 6128,
+      "sealed_test_partition": false,
+      "seq_bin": 64,
+      "source": "hellaswag_validation",
+      "text": "[header] How to make pomegranate infused vodka [title] Sterilize a quart-sized jar by washing it in the dishwasher. [step] Alternatively, you can submerge the jar in boiling water. [title] Fill 1 medium-sized bowl about 2/3 full of cold water.  [step] Cover and squeeze the fermentation liquid. [title] Measure and pour sugar into the boiling water."
+    },
+    {
+      "approx_tokens": 80,
+      "index": 6127,
+      "item_id": 21375,
+      "sealed_test_partition": false,
+      "seq_bin": 64,
+      "source": "hellaswag_validation",
+      "text": "[header] How to be accepted for who you are [title] Ask for acceptance. [step] Depending on the situation, you may have an opportunity to voice what you're feeling to others about being unappreciated or feeling like you don't fit in. Sometimes this can help others to understand where you're coming from.  [substeps] Maybe the teacher got a promotion, but you had just kicked their desk in the hallway. This is a kinder time for you to express what you're feeling."
+    },
+    {
+      "approx_tokens": 30,
+      "index": 2866,
+      "item_id": 43946,
+      "sealed_test_partition": false,
+      "seq_bin": 32,
+      "source": "hellaswag_validation",
+      "text": "A man is lifting very heavy weight above his head and dropping it . he jumps up and walks away then walks back in to talk about the weight lifting."
+    },
+    {
+      "approx_tokens": 28,
+      "index": 1685,
+      "item_id": "MDSA_2007_8_60",
+      "sealed_test_partition": false,
+      "seq_bin": 32,
+      "source": "arc_easy_test",
+      "text": "Question: A puppy has traits from its mother and its father. Which of these structures provides genetic information from the father to the puppy?\nAnswer: a muscle cell"
+    },
+    {
+      "approx_tokens": 86,
+      "index": 6902,
+      "item_id": 27112,
+      "sealed_test_partition": false,
+      "seq_bin": 64,
+      "source": "hellaswag_validation",
+      "text": "[header] How to make organic baby wipes [title] Select a roll of organic paper towels. [step] These act as the actual wipe. Experiment with different brands and textures until you find the one that works best with your baby's skin.  It's important to use organic paper towels as non organic paper towels may contain bleach, dye and other chemicals commonly used in the production of paper products. [substeps] As a general rule of thumb, name brand paper towels make better wipes than the cheaper, generic versions."
+    },
+    {
+      "approx_tokens": 67,
+      "index": 4093,
+      "item_id": 6498,
+      "sealed_test_partition": false,
+      "seq_bin": 64,
+      "source": "hellaswag_validation",
+      "text": "[header] How to create a massage room in your home [title] Consult city ordinances before creating a home massage business. [step] Some cities pose restrictions on the room and location of the massage room. Apply for liability insurance, if necessary.  If you don't have a license to practice in a city, check state or regional regulations. [title] Apply for a home massage company membership or business membership."
+    },
+    {
+      "approx_tokens": 86,
+      "index": 8801,
+      "item_id": 41124,
+      "sealed_test_partition": false,
+      "seq_bin": 64,
+      "source": "hellaswag_validation",
+      "text": "[header] How to curl synthetic hair [title] Determine if you can curl the hair. [step] If you're using synthetic hair extensions or a wig, read the product label to see if it can be heated. The label should tell you how much heat the synthetic hair can handle.  If it can heat, then it's not dry. If it's not dry enough, it's not going to work, and you may have to wait a few minutes after the extensions have been heated to get the curl out."
+    },
+    {
+      "approx_tokens": 90,
+      "index": 4087,
+      "item_id": 6457,
+      "sealed_test_partition": false,
+      "seq_bin": 64,
+      "source": "hellaswag_validation",
+      "text": "[header] How to become a psychiatric nurse practitioner [title] Maintain a high gpa in high school. [step] To become a nurse, you'll need to get a college degree. Prepare yourself for college by maintaining your highest possible gpa in high school.  [substeps] If you plan to teach at a high school level, get a gpa about 100% in english, math, and science. If you intend to be a psychiatrist or a part-time nurse, you may want a class test that will include courses in good english and multiple choice questions."
+    },
+    {
+      "approx_tokens": 76,
+      "index": 3762,
+      "item_id": 3942,
+      "sealed_test_partition": false,
+      "seq_bin": 64,
+      "source": "hellaswag_validation",
+      "text": "[header] How to help a highly sensitive child [title] Give your child a peaceful and calm place to recharge. [step] Highly sensitive kids need time to settle down and regroup. They also tend to be quite shy, so they usually need some alone time.  If you can provide alternate, quiet surroundings for them, their sense of calm could last them a lifetime. [title] Avoid putting a toy, such as a big stuffed animal, in another room."
+    }
+  ],
+  "sealed_test_partition_accessed": false,
+  "seed": 20261214,
+  "selection_sha256": "e69abe61b8a02c44571710b1388faeb74ba246590af3edab9c5aceef056989f5",
+  "seq_bins": [
+    16,
+    32,
+    64,
+    128,
+    256
+  ],
+  "sources": {
+    "arc_easy": "76484354ec2e5e63cb4536113ed31d054111be8631578aea1d0009e26413dcb5",
+    "hellaswag": "10ffe00e9792ec01d6f9528374ea92e77fc5fe50eee21f2b4464db9db9cd6696"
+  }
+}

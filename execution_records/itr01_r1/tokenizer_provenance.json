@@ -1,0 +1,8 @@
+{
+  "committed_in_git": false,
+  "reason": "tokenizer.json is large; hashes pin the volume artifact",
+  "source_volume": "routerinterp-models:moe_huginn/500b/tokenizer",
+  "special_tokens_map_sha256": "431aa39c50202573663aad96e19dd5195091bd03c8e9b95f0dbecbb9c67b95da",
+  "tokenizer_config_sha256": "2481b319071cc584e32c57a7e49deef00753a62b4cba52861d663a00f9673c3e",
+  "tokenizer_json_sha256": "e0046eb3a1adc60249aa5310d1adfdb7ae5159f4a22126ac44b260fb424ac944"
+}

@@ -70,7 +70,9 @@ Verified from Hub `model.safetensors.index.json` for Huginn-500B (metadata only;
 | MoE / FFN residual | `NormalizedMoE` / `NormalizedFeedForwardNetwork` | Same base add residual after dropout |
 
 **Proposed pure-PyTorch RMSNorm (must match):** for each group of features,
-`y = (x / sqrt(mean(x²) + eps)) * (1 + γ)` with γ the stored affine weight (zeros init ⇒ scale 1). Validate against a reference implementation / golden vectors before scientific use.
+`y = (x / sqrt(mean(x²) + eps)) * (1 + γ)` with γ the stored affine weight (zeros init ⇒ scale 1).
+
+**ITR-01-F1 gain precision (locked):** evaluate `(γ + 1)` in the **parameter dtype** (bf16 under native inference), then upcast to fp32 for the multiply — matching `xllm/modules/rms_norm.py` + CUDA `group_rms_norm_kernel.cu`. Do **not** compute `1 + float(γ)` in fp32. The pre-fix path is retained only as `GroupRMSNormLegacyFp32Gain` / path A for differential comparison.
 
 ### 2.5 RoPE and grouped-query causal attention
 

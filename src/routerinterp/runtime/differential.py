@@ -19,7 +19,7 @@ from routerinterp.runtime import references as ref
 from routerinterp.runtime.huginn import hashed_normal_state
 from routerinterp.runtime.injection import DiagonalInputInjection
 from routerinterp.runtime.moe import topk_sigmoid_route
-from routerinterp.runtime.norms import GroupRMSNorm
+from routerinterp.runtime.norms import GroupRMSNorm, GroupRMSNormLegacyFp32Gain
 from routerinterp.runtime.rope import RotaryEmbedding, apply_rotary_embeddings
 
 UNSUPPORTED_WITHOUT_XLLM_EXTENSION = (
@@ -129,23 +129,29 @@ def check_injection_vs_reference(seed: int = 0) -> dict[str, Any]:
 
 
 def check_bf16_rmsnorm_vs_reference(seed: int = 0) -> dict[str, Any]:
-    if not torch.cuda.is_available() and not hasattr(torch.backends, "mps"):
-        pass
+    """BF16 parameter-dtype gain vs kernel-semantics reference (ITR-01-F1)."""
     torch.manual_seed(seed)
     try:
         x = torch.randn(2, 4, 16, dtype=torch.bfloat16)
-        gamma = torch.randn(16, dtype=torch.bfloat16) * 0.05
+        gamma = (torch.randn(16) * 0.05).to(dtype=torch.bfloat16)
         mod = GroupRMSNorm(16)
-        with torch.no_grad():
-            mod.weight.copy_(gamma.float())
+        mod.weight = torch.nn.Parameter(gamma.detach().clone())
         y = mod(x)
         expected = ref.ref_rmsnorm_affine(x, mod.weight)
         err = (y.float() - expected.float()).abs().max().item()
+        legacy = GroupRMSNormLegacyFp32Gain(16)
+        legacy.weight = torch.nn.Parameter(gamma.detach().clone())
+        y_legacy = legacy(x)
+        legacy_vs_kernel = (y_legacy.float() - expected.float()).abs().max().item()
         return {
             "supported": True,
             "max_abs_err": err,
-            "ok": err < 5e-3,
+            "legacy_vs_kernel_max_abs": legacy_vs_kernel,
+            "legacy_disagrees_with_kernel": legacy_vs_kernel > 0.0,
+            "ok": err == 0.0 or err < 1e-7,
             "dtype": "bfloat16",
+            "weight_dtype": str(mod.weight.dtype),
+            "affine_gain_mode": mod.affine_gain_mode,
         }
     except (RuntimeError, TypeError) as exc:
         return {"supported": False, "ok": True, "skipped_reason": str(exc)}

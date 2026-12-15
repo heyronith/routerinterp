@@ -15,7 +15,13 @@ Do not create fictional completed reviews. Reports `reviews/IPR-01.md` through `
 | IPR-05 | T022 | 5 Replication | Replication, robustness, and alternative explanations | Pending |
 | IPR-06 | T026 | 6 Publication | Manuscript claims and reproducibility | Pending |
 
-All six reviews are initially pending.
+Additional technical gate (does not replace IPR-02):
+
+| Gate | After | Focus | Status |
+| --- | --- | --- | --- |
+| ITR-01 | T005-S2-J | Huginn runtime / fidelity source agreement before T006 | **FAIL** at `f561e4b…` (`reviews/ITR-01.md`); ITR-01-R1 prepare in progress |
+
+All six IPR reviews are initially pending until cleared.
 
 ## Submission procedure
 

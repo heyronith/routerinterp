@@ -4,8 +4,9 @@ from __future__ import annotations
 
 from torch import Tensor, nn
 
-from routerinterp.runtime.attention import CausalAttention
+from routerinterp.runtime.attention import AttentionBackend, CausalAttention
 from routerinterp.runtime.moe import NormalizedMoE, RoutingTrace
+from routerinterp.runtime.norms import AffineGainMode
 
 
 class TransformerMoEBlock(nn.Module):
@@ -22,6 +23,8 @@ class TransformerMoEBlock(nn.Module):
         num_experts: int,
         num_activated_experts: int,
         rmsnorm_eps: float,
+        rmsnorm_affine_gain_mode: AffineGainMode = "kernel_param_dtype",
+        attention_backend: AttentionBackend = "eager",
     ) -> None:
         super().__init__()
         self.layer_id = layer_id
@@ -32,6 +35,8 @@ class TransformerMoEBlock(nn.Module):
             head_dim=head_dim,
             rope_head_dim=rope_head_dim,
             rmsnorm_eps=rmsnorm_eps,
+            attention_backend=attention_backend,
+            rmsnorm_affine_gain_mode=rmsnorm_affine_gain_mode,
         )
         self.moe = NormalizedMoE(
             model_dim=model_dim,
@@ -39,6 +44,7 @@ class TransformerMoEBlock(nn.Module):
             num_experts=num_experts,
             num_activated_experts=num_activated_experts,
             rmsnorm_eps=rmsnorm_eps,
+            rmsnorm_affine_gain_mode=rmsnorm_affine_gain_mode,
         )
 
     def forward(

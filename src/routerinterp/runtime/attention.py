@@ -1,15 +1,18 @@
-"""GQA causal softmax attention (eager) — xLLM backend=None path."""
+"""GQA causal attention — eager (xLLM backend=None) and SDPA-flash paths."""
 
 from __future__ import annotations
 
 import math
+from typing import Literal
 
 import torch
 import torch.nn.functional as F
 from torch import Tensor, nn
 
-from routerinterp.runtime.norms import GroupRMSNorm
+from routerinterp.runtime.norms import AffineGainMode, GroupRMSNorm
 from routerinterp.runtime.rope import apply_rotary_embeddings
+
+AttentionBackend = Literal["eager", "sdpa_flash"]
 
 
 def repeat_kv(x: Tensor, n_rep: int) -> Tensor:
@@ -34,6 +37,8 @@ class CausalAttention(nn.Module):
         head_dim: int,
         rope_head_dim: int,
         rmsnorm_eps: float,
+        attention_backend: AttentionBackend = "eager",
+        rmsnorm_affine_gain_mode: AffineGainMode = "kernel_param_dtype",
     ) -> None:
         super().__init__()
         self.num_heads = num_heads
@@ -41,7 +46,12 @@ class CausalAttention(nn.Module):
         self.head_dim = head_dim
         self.rope_head_dim = rope_head_dim
         self.scale = 1.0 / math.sqrt(head_dim)
-        self.norm = GroupRMSNorm(model_dim, eps=rmsnorm_eps)
+        self.attention_backend: AttentionBackend = attention_backend
+        self.norm = GroupRMSNorm(
+            model_dim,
+            eps=rmsnorm_eps,
+            affine_gain_mode=rmsnorm_affine_gain_mode,
+        )
         self.wq = nn.Linear(model_dim, num_heads * head_dim, bias=False)
         self.wk = nn.Linear(model_dim, num_kv_heads * head_dim, bias=False)
         self.wv = nn.Linear(model_dim, num_kv_heads * head_dim, bias=False)
@@ -67,19 +77,32 @@ class CausalAttention(nn.Module):
         xq_t = xq.transpose(1, 2)
         xk_t = xk.transpose(1, 2)
         xv_t = xv.transpose(1, 2)
-        scores = torch.matmul(xq_t, xk_t.transpose(-2, -1)) * self.scale
-        mask = torch.triu(
-            torch.full(
-                (slen, slen),
-                float("-inf"),
-                device=x.device,
-                dtype=scores.dtype,
-            ),
-            diagonal=1,
-        )
-        scores = scores + mask
-        probs = F.softmax(scores, dim=-1, dtype=torch.float32).to(dtype=xq.dtype)
-        out = torch.matmul(probs, xv_t)  # B H L D
+        if self.attention_backend == "sdpa_flash":
+            # FA2-class path via PyTorch SDPA (ITR-01-F3 path C). No FA3 build.
+            out = F.scaled_dot_product_attention(
+                xq_t,
+                xk_t,
+                xv_t,
+                attn_mask=None,
+                dropout_p=0.0,
+                is_causal=True,
+                scale=self.scale,
+            )
+        else:
+            # Eager xLLM backend=None path (bf16 score matmul + fp32 softmax).
+            scores = torch.matmul(xq_t, xk_t.transpose(-2, -1)) * self.scale
+            mask = torch.triu(
+                torch.full(
+                    (slen, slen),
+                    float("-inf"),
+                    device=x.device,
+                    dtype=scores.dtype,
+                ),
+                diagonal=1,
+            )
+            scores = scores + mask
+            probs = F.softmax(scores, dim=-1, dtype=torch.float32).to(dtype=xq.dtype)
+            out = torch.matmul(probs, xv_t)  # B H L D
         out = out.transpose(1, 2).contiguous().view(bsz, slen, -1)
         h = self.wo(out)
         return h + residual

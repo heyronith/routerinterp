@@ -1,6 +1,6 @@
 # Roadmap
 
-**Status:** Phase 1 **complete**. IPR-01 **CLEARED**. Pretrained path through **T005-S2-J**: numerical fidelity (S2-G) and full behavioral fidelity (S2-I) **executed**; item-level evidence archived (S2-J). **Pending interim independent review** before T006. **T005** incomplete until fidelity path independently approved.  
+**Status:** Phase 1 **complete**. IPR-01 **CLEARED**. Pretrained path through **T005-S2-J** executed/archived. **ITR-01 FAIL** at `f561e4b…` (RMSNorm/attention/common-mode gaps). **ITR-01-R1** $0 prepare: F1 RMSNorm corrected; F2–F5 study/carryover/normalization prepared; F6–F11 deadlines registered. **T006 blocked** until ITR-01 A.7 criteria clear after authorized differential study.  
 
 **Budget (T005-P-R1 / T005-M):** project target **$100** (≤$30 credits; overrun needs explicit user approval, not auto-abandon); personal max **$70**; conservative planning **$55** (historical platform ≈**$5.06** + phase ceilings). Ledger auth ≈**$13.05** ≠ platform billed. Fail-closed authorizations preserved. Huginn-500B only; replication deferred. H1 confirmatory (power-gated); H2 confirmatory gated on H1; H3 pre-registered exploratory.
 
@@ -84,9 +84,22 @@ May proceed after IPR-01 clearance. T005-A is the authorized local preparation; 
 | T005-S2-G | Pretrained numerical fidelity execution (L40S; ≤$2) | **Complete** — gates ok; evidence `execution_records/t005s2g/` |
 | T005-S2-H / H-R1 | Full behavioral validation prepare + execution integration | Audited → S2-I |
 | T005-S2-I | Full behavioral fidelity execution (HS 10,042 + ARC 2,376 paired; ≤$8+$5) | **Complete** — B1/B2 ok; evidence `execution_records/t005s2i/` (`3121b69…`) |
-| T005-S2-J | Final evidence archival (CPU; volume retrieve; McNemar/CI; Appendix C ambiguity) | **Complete** — evidence `execution_records/t005s2j/`; **pending interim independent review** |
-| T005 | Huginn-500B integration (complete only after runtime + fidelity gate) | **Incomplete — numerical + behavioral validation done; interim review pending** |
-| T006 | Architecture mapping (empirical 8/12/8 map; cross-iteration routers; site verification) | Not started — blocked until interim review clears fidelity path |
+| T005-S2-J | Final evidence archival (CPU; volume retrieve; McNemar/CI; Appendix C ambiguity) | **Complete** — evidence `execution_records/t005s2j/` |
+| ITR-01 | Independent technical review of Huginn runtime / fidelity | **FAIL** at `f561e4b…` — report `reviews/ITR-01.md` Section A |
+| ITR-01-R1 | Source fidelity remediation + validation preparation ($0) | **Prepare complete** — F1 fixed; F2–F5 prepared; evidence `execution_records/itr01_r1/` |
+| T005 | Huginn-500B integration (complete only after runtime + fidelity gate) | **Incomplete — ITR-01 A.7 not yet cleared** |
+| T006 | Architecture mapping (empirical 8/12/8 map; cross-iteration routers; site verification) | Not started — **blocked until ITR-01 clears** |
+
+### ITR-01 non-blocking remediation deadlines (F6–F11)
+
+| ID | Requirement | Deadline |
+| --- | --- | --- |
+| ITR-01-F6 | GPU batch invariance of batched intervention path (B=1 vs B∈{2,8,32} flip floor) | Before **any batched T008 data** / with T008 flip-floor |
+| ITR-01-F7 | Intervention API: per-(iteration, layer) identity replay + weight clamping | **T008** |
+| ITR-01-F8 | Characterize reinjection decay (`exp(−dt·a)`, retained vs injected norms) | **T006** |
+| ITR-01-F9 | Align CI torch to production CPU pin; mark network tests skippable offline | **T006 housekeeping** (before relying on CI as production-stack proof) |
+| ITR-01-F10 | Bind HellaSwag identity to (`index`, `ind`, `source_id`) | **T005 closeout** / next archival touch |
+| ITR-01-F11 | Budget accounting note (monthly credits) | Planning only — no code deadline |
 | T007 | Instrumentation (hooks; injection records; clamp/replay; `tokens_per_expert`) | Not started |
 | T008 | Instrumentation validation (hooked=unhooked; flip floor; identity; engineering positive control; throughput) | Not started |
 | IPR-02 | Phase 2 external review | Pending (after T008) |

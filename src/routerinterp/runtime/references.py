@@ -20,7 +20,28 @@ def ref_rmsnorm_affine(
     *,
     eps: float = 1e-6,
 ) -> Tensor:
-    """y = (x / sqrt(mean(x²)+eps)) * (1+γ) — GroupRMSNorm num_groups=1."""
+    """Kernel-semantics GroupRMSNorm (num_groups=1).
+
+    Independently derived from pinned xLLM CUDA path
+    (``xllm/modules/rms_norm.py`` + ``group_rms_norm_kernel.cu``):
+    gain is ``float(bf16(γ) + 1)`` when γ is bf16 — i.e. ``(γ + 1)`` in the
+    parameter dtype, then upcast — not ``1 + float(γ)``.
+    """
+    x_f = x.to(dtype=torch.float32)
+    inv = torch.rsqrt(x_f.pow(2).mean(dim=-1, keepdim=True) + eps)
+    # Match CUDA: weight = self.weight + 1.0 (param dtype), then float(weight).
+    gain = (gamma + 1.0).to(dtype=torch.float32)
+    y = x_f * inv * gain
+    return y.to(dtype=x.dtype)
+
+
+def ref_rmsnorm_affine_legacy_fp32_gain(
+    x: Tensor,
+    gamma: Tensor,
+    *,
+    eps: float = 1e-6,
+) -> Tensor:
+    """Pre-ITR-01-R1 reference: ``1 + γ`` entirely in fp32 (comparison only)."""
     x_f = x.to(dtype=torch.float32)
     inv = torch.rsqrt(x_f.pow(2).mean(dim=-1, keepdim=True) + eps)
     y = x_f * inv * (1.0 + gamma.to(dtype=torch.float32))
@@ -85,9 +106,9 @@ def ref_hashed_normal_state(
     """
     device_t = torch.device(device)
     scale = math.sqrt(2.0 / model_dim)
-    batch = torch.arange(
-        batch_size, device=device_t, dtype=torch.float32
-    ).view(-1, 1, 1)
+    batch = torch.arange(batch_size, device=device_t, dtype=torch.float32).view(
+        -1, 1, 1
+    )
     dim = torch.arange(model_dim, device=device_t, dtype=torch.float32).view(1, 1, -1)
     pos = torch.arange(
         cache_len, cache_len + seq_len, device=device_t, dtype=torch.float32
@@ -210,9 +231,7 @@ def ref_moe_block(
     residual = x
     x = ref_rmsnorm_affine(x, norm_gamma, eps=rmsnorm_eps)
     bsz, slen, dim = x.shape
-    scores, indices, logits = ref_topk_sigmoid_route(
-        x, router_weight, topk=topk
-    )
+    scores, indices, logits = ref_topk_sigmoid_route(x, router_weight, topk=topk)
     if fixed_indices is not None:
         indices = fixed_indices.to(device=x.device, dtype=torch.long)
         # Recompute + renormalize scores for frozen identities (Appendix C).

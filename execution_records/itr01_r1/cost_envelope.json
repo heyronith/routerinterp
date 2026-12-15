@@ -1,0 +1,21 @@
+{
+  "authorized_to_spend": false,
+  "billable_seconds": 691.1592072213348,
+  "breakdown_usd": {
+    "cpu": 0.07243348491679588,
+    "gpu": 0.38221104159339814,
+    "memory": 0.07364992512150544,
+    "total": 0.5282944516316995
+  },
+  "ceiling_guidance_usd": 5.0,
+  "detached_execution": true,
+  "durable_checkpoints": true,
+  "existing_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+  "n_full_forwards_estimate": 2384,
+  "ok": true,
+  "optional_stock_xllm_build_cap_usd": 5.0,
+  "sec_per_full_forward_measured": 0.16407684866666727,
+  "status": "proposed_prepare_only",
+  "verified_termination_required": true,
+  "within_five_dollars_without_build": true
+}

@@ -4,6 +4,15 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### ITR-01-R1 — Source fidelity remediation and validation preparation (2026-12-14)
+
+- Archive ITR-01 Section A verbatim; research-lead disposition in Section B.
+- F1: RMSNorm gain uses parameter-dtype `(weight+1)` then upcast; kernel-derived reference; BF16 fixtures; legacy fp32-gain path retained as path A.
+- F2/F3: prepare paths A–D, ~64 natural prompts, metrics, pre-registered 2× floor (zero-floor rule), backend-lock spec, measured cost envelope; FA3 restart forbidden; path C not an independent comparator.
+- F4: ~500-item carryover subset + ≥99% agreement protocol; B1/B2 historical sanity only.
+- F5: CPU ARC normalization (raw/token/char) with pinned tokenizer; distinguish robustness vs Appendix C metric ID.
+- ROADMAP: F6–F11 deadlines; T006 remains blocked. Evidence `execution_records/itr01_r1/`. $0 / no T006.
+
 ### T005-S2-J — Final evidence archival (2026-12-14)
 
 - CPU-only retrieve of S2-I HellaSwag / paired ARC-Easy item checkpoints from Modal volume; coverage `results_sha256` verified.

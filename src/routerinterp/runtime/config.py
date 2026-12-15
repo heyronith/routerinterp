@@ -3,6 +3,10 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from typing import Literal
+
+from routerinterp.runtime.attention import AttentionBackend
+from routerinterp.runtime.norms import AffineGainMode
 
 
 @dataclass(frozen=True)
@@ -25,6 +29,11 @@ class HuginnRuntimeConfig:
     expert_inter_dim: int = 2432
     rmsnorm_eps: float = 1e-6
     apply_rmsnorm_affine: bool = True
+    # ITR-01-R1: default corrected kernel gain; legacy kept for path A compares.
+    rmsnorm_affine_gain_mode: AffineGainMode = "kernel_param_dtype"
+    # ITR-01-F3: eager = historical path; sdpa_flash = FA2-class path C.
+    attention_backend: AttentionBackend = "eager"
+    path_label: Literal["A", "B", "C", "D", "default"] = "default"
 
     @property
     def loop_start_layer(self) -> int:

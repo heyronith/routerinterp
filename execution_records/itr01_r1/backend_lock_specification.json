@@ -1,0 +1,12 @@
+{
+  "candidates": {
+    "eager": "xLLM backend=None path (bf16 scores)",
+    "sdpa_flash": "torch SDPA flash / FA2-class",
+    "stock_xllm_flash": "xLLM flash.py FA2 (preferred if stock feasible)"
+  },
+  "fa3_compilation_forbidden": true,
+  "lock_rule": "After the differential study, lock exactly one attention backend for all T006\u2013T010 data. Record measured routing disagreement vs the source-semantics path under the pre-registered 2\u00d7 floor criterion.",
+  "path_C_not_independent_comparator": true,
+  "spec_id": "ITR-01-F3-backend-lock",
+  "status": "prepared_pending_study"
+}

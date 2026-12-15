@@ -1,0 +1,7 @@
+{
+  "common_mode_validation_rejected": "S2-G same-formula bit-exactness is insufficient for pretrained fidelity (ITR-01-F2).",
+  "fa3_restart_forbidden": true,
+  "fallback_limitations": "If stock xLLM+FA2 is infeasible under the $5 build cap, the fallback independent reference uses kernel-semantics RMSNorm (references.py) plus SDPA-flash called from a dedicated path-D entry \u2014 not path C's HuginnMinimal wiring. This still cannot prove bit-equality to CUDA GroupRMSNorm/mgmm.",
+  "path_C_not_independent_comparator": true,
+  "preferred_reference": "stock_xllm_FA2_with_xllm_extension"
+}

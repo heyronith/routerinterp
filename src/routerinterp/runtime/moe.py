@@ -8,7 +8,7 @@ import torch
 import torch.nn.functional as F
 from torch import Tensor, nn
 
-from routerinterp.runtime.norms import GroupRMSNorm
+from routerinterp.runtime.norms import AffineGainMode, GroupRMSNorm
 
 
 @dataclass
@@ -112,11 +112,16 @@ class NormalizedMoE(nn.Module):
         num_experts: int,
         num_activated_experts: int,
         rmsnorm_eps: float,
+        rmsnorm_affine_gain_mode: AffineGainMode = "kernel_param_dtype",
     ) -> None:
         super().__init__()
         self.n_experts = num_experts
         self.topk = num_activated_experts
-        self.norm = GroupRMSNorm(model_dim, eps=rmsnorm_eps)
+        self.norm = GroupRMSNorm(
+            model_dim,
+            eps=rmsnorm_eps,
+            affine_gain_mode=rmsnorm_affine_gain_mode,
+        )
         self.router = nn.Linear(model_dim, num_experts, bias=False)
         self.experts = ExpertSwiGLU(model_dim, expert_inter_dim, num_experts)
 
