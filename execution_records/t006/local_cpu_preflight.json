@@ -1,0 +1,186 @@
+{
+  "campaign_cost_plan": {
+    "campaign_ceiling_usd": 3.0,
+    "combined_estimate_usd": 1.6717024,
+    "cpu_preflight": {
+      "ceiling_usd": 0.15,
+      "estimate_usd": 0.0389028,
+      "gpu": null,
+      "pinned_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+      "pinned_torch_cuda": "2.6.0+cu124",
+      "resource_spec": {
+        "cpu_cores": 2.0,
+        "gpu": null,
+        "max_containers": 1,
+        "max_runtime_seconds": 300.0,
+        "memory_gib": 8.0,
+        "min_containers": 0,
+        "network_egress_gib": 0.5,
+        "retries": 0,
+        "scaledown_window_seconds": 10.0,
+        "startup_overhead_seconds": 60.0,
+        "startup_timeout_seconds": 120.0,
+        "storage_gib_months": 0.0
+      },
+      "run_id": "T006-cpu-preflight",
+      "scope": "cpu_preflight_deps_tokenizer_checkpoint_records",
+      "task_id": "T006",
+      "watchdog_seconds": 430.0,
+      "within_ceiling": true,
+      "workspace_id": "ronithworks"
+    },
+    "gpu": {
+      "ceiling_usd": 2.85,
+      "estimate_usd": 1.6327996,
+      "gpu": "L40S",
+      "intervention_batching": false,
+      "no_H1_H3_hypothesis_tests": true,
+      "no_T007": true,
+      "no_sealed_dataset": true,
+      "pinned_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+      "pinned_torch_cuda": "2.6.0+cu124",
+      "prefix_cache_adoption_requires_exact": true,
+      "resource_spec": {
+        "cpu_cores": 8.0,
+        "gpu": "L40S",
+        "max_containers": 1,
+        "max_runtime_seconds": 1800.0,
+        "memory_gib": 48.0,
+        "min_containers": 0,
+        "network_egress_gib": 0.5,
+        "retries": 0,
+        "scaledown_window_seconds": 10.0,
+        "startup_overhead_seconds": 300.0,
+        "startup_timeout_seconds": 300.0,
+        "storage_gib_months": 0.0
+      },
+      "run_id": "T006-l40s-architecture-characterization",
+      "scope": "path_c_architecture_reinjection_prefix_cache",
+      "sequence_lengths": [
+        32,
+        128,
+        256
+      ],
+      "task_id": "T006",
+      "watchdog_seconds": 2110.0,
+      "within_ceiling": true,
+      "workspace_id": "ronithworks"
+    },
+    "ledger_note": "Authorization ledger consumption is not Modal billed expenditure.",
+    "ok": true,
+    "task_id": "T006",
+    "within_campaign_ceiling": true
+  },
+  "checkpoint_records": {
+    "checkpoint_id": "checkpoint_0119210",
+    "ok": true,
+    "pinned_hub_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+    "pinned_manifest_sha256": "9737e9164c83537845fc809a1f5217655f7587e3e0c29b632c77ff02dc33b421",
+    "record_keys": [
+      "app_id",
+      "artifact_dir",
+      "git_commit_sha",
+      "manifest_sha256",
+      "manifest_verified",
+      "operation",
+      "run_id",
+      "status",
+      "workspace_id"
+    ],
+    "record_path": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/itr01_r4/t005s0_checkpoint_download_success.json"
+  },
+  "dependencies": {
+    "errors": {},
+    "ok": true,
+    "required": [
+      "torch",
+      "safetensors",
+      "tokenizers",
+      "numpy"
+    ],
+    "results": {
+      "numpy": {
+        "ok": true,
+        "version": "2.5.5"
+      },
+      "safetensors": {
+        "ok": true,
+        "version": "0.8.0"
+      },
+      "tokenizers": {
+        "ok": true,
+        "version": "0.23.3"
+      },
+      "torch": {
+        "ok": true,
+        "version": "2.15.0"
+      }
+    }
+  },
+  "locked_policy": {
+    "assert_rmsnorm_param_dtype_bf16": true,
+    "attention_backend": "sdpa_flash",
+    "attention_enforcement": "SDPBackend.FLASH_ATTENTION_only_fail_closed",
+    "dtype_name": "bfloat16",
+    "gpu": "L40S",
+    "identical_recurrent_initialization_required": true,
+    "identical_sequence_geometry_required": true,
+    "intervention_batching_allowed": false,
+    "path_id": "C",
+    "pinned_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+    "policy_id": "ITR-01-R3-path-C-locked",
+    "prefix_cache_optimization_allowed": false,
+    "pretrained_weights_bf16": true,
+    "rmsnorm_affine_gain_mode": "kernel_param_dtype",
+    "scientific_batch_size": 1,
+    "scientific_row_index": 0,
+    "stock_xllm_kernel_equivalence_established": false,
+    "torch_cuda_pin": "2.6.0+cu124",
+    "universal_detectable_effect_floor_pp": null
+  },
+  "no_intervention_batching": true,
+  "no_sealed_dataset_access": true,
+  "ok": true,
+  "pinned_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+  "policy_id": "ITR-01-R3-path-C-locked",
+  "report_sha256": "c335e247b9704be1fb23c9cf5d40269e1468bb28df15869b95ee3d2279c43fe3",
+  "schedule_cpu_check": {
+    "end_of_core_layer": {
+      "description": "Carried state at the end of the recurrent core, before the next iteration's input injection (output of physical layer 19)",
+      "physical_layer": 19,
+      "verified": true
+    },
+    "logical_layer_applications": 112,
+    "primary_window": {
+      "description": "Physical layers 8\u201310 of the immediately following recurrent iteration after end-of-core carried-state intervention",
+      "physical_layers": [
+        8,
+        9,
+        10
+      ],
+      "stage": "recurrent",
+      "verified_equals_first_three_recurrent": true
+    },
+    "sandwich_ok": true
+  },
+  "sequence_lengths": [
+    32,
+    128,
+    256
+  ],
+  "task_id": "T006",
+  "tokenizer": {
+    "ok": true,
+    "tokenizer_dir": "/tmp/itr01_tokenizer/tokenizer",
+    "vocab_size": 250624
+  },
+  "torch": {
+    "cuda_available": false,
+    "note": null,
+    "ok": true,
+    "pin_match": null,
+    "pinned_torch_cuda": "2.6.0+cu124",
+    "require_cuda_pin": false,
+    "torch_version": "2.15.0"
+  }
+}

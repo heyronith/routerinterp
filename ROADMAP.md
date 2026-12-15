@@ -1,6 +1,7 @@
 # Roadmap
 
-**Status:** Phase 1 **complete**. IPR-01 **CLEARED**. Pretrained path through **T005-S2-J** executed/archived. **ITR-01 FAIL** at `f561e4b…`; remediations through **R2-A** archived (C-vs-D exact-zero vs fallback; stock FA2 = failed dependency probe). **ITR-01-R3** locks Path-C numerical policy. **ITR-01-R3-A** subset carryover **scientific FAIL**. **ITR-01-R4** full Path-C HS+ARC revalidation **PASS** (HS 55.48%; ARC Δ −9.30 pp; ≤$10). **T006 blocked** until ITR-01 A.7 clears under research-lead audit (stock-kernel equivalence still uncleared).  
+**Status:** Phase 1 **complete**. IPR-01 **CLEARED**. Pretrained path through **T005-S2-J** executed/archived. **ITR-01** remediations through **R4** archived; research-lead clearance **PASS WITH NON-BLOCKING RECOMMENDATIONS** (stock-kernel equivalence **not blocking**). **T005 complete**. **T006 authorized** (architecture mapping + reinjection + Path-C prefix-cache; ≤$3). External interim/final remediation review text not supplied — placeholders archived.  
+
 
 **Budget (T005-P-R1 / T005-M):** project target **$100** (≤$30 credits; overrun needs explicit user approval, not auto-abandon); personal max **$70**; conservative planning **$55** (historical platform ≈**$5.06** + phase ceilings). Ledger auth ≈**$13.05** ≠ platform billed. Fail-closed authorizations preserved. Huginn-500B only; replication deferred. H1 confirmatory (power-gated); H2 confirmatory gated on H1; H3 pre-registered exploratory.
 
@@ -85,7 +86,7 @@ May proceed after IPR-01 clearance. T005-A is the authorized local preparation; 
 | T005-S2-H / H-R1 | Full behavioral validation prepare + execution integration | Audited → S2-I |
 | T005-S2-I | Full behavioral fidelity execution (HS 10,042 + ARC 2,376 paired; ≤$8+$5) | **Complete** — B1/B2 ok; evidence `execution_records/t005s2i/` (`3121b69…`) |
 | T005-S2-J | Final evidence archival (CPU; volume retrieve; McNemar/CI; Appendix C ambiguity) | **Complete** — evidence `execution_records/t005s2j/` |
-| ITR-01 | Independent technical review of Huginn runtime / fidelity | **FAIL** at `f561e4b…` — report `reviews/ITR-01.md` Section A |
+| ITR-01 | Independent technical review of Huginn runtime / fidelity | Original **FAIL** at `f561e4b…` preserved (`reviews/ITR-01.md`); **CLEARED** — **PASS WITH NON-BLOCKING RECOMMENDATIONS** (`reviews/ITR-01-RESPONSE-T006.md`) |
 | ITR-01-R1 | Source fidelity remediation + validation preparation ($0) | **Prepare complete** — F1 fixed; F2–F5 prepared; evidence `execution_records/itr01_r1/` |
 | ITR-01-R1-A | Differential study execution readiness ($0) | **Prepare complete** — path D / FLASH / harness / floor / carryover / cost / Modal; evidence `execution_records/itr01_r1a/`; **no GPU yet** |
 | ITR-01-R1-B | Final differential execution integration ($0) | **Prepare complete** — executable Modal body, Modal FA2 feasibility, floor/activation gates, CI tokenizer, CPU orchestration; evidence `execution_records/itr01_r1b/`; **auth proposed** |
@@ -93,8 +94,8 @@ May proceed after IPR-01 clearance. T005-A is the authorized local preparation; 
 | ITR-01-R3 | Final numerical policy + Path-C behavioral validation (≤$3) | **Policy locked; behavioral incomplete** — ≤$3 headroom exhausted on aborted launches; evidence `execution_records/itr01_r3/` |
 | ITR-01-R3-A | Behavioral completion (additional ≤$3; CPU preflight → Path-C B=1) | **Complete; scientific FAIL** — coverage 500/500; HS/ARC agreement <99%; archived `execution_records/itr01_r3a/`; no retry |
 | ITR-01-R4 | Full Path-C behavioral revalidation (≤$10; full HS + ARC paired) | **Complete; scientific PASS** — HS 55.48% / ARC Δ −9.30 pp; archived `execution_records/itr01_r4/` |
-| T005 | Huginn-500B integration (complete only after runtime + fidelity gate) | **Incomplete — ITR-01 A.7 not yet cleared** |
-| T006 | Architecture mapping (empirical 8/12/8 map; cross-iteration routers; site verification) | Not started — **blocked until ITR-01 clears** |
+| T005 | Huginn-500B integration (complete only after runtime + fidelity gate) | **Complete** — Path-C locked; R4 behavioral PASS; ITR-01 cleared |
+| T006 | Architecture mapping (empirical 8/12/8 map; cross-iteration routers; site verification; F8; Path-C prefix-cache) | **Authorized** (≤$3); evidence `execution_records/t006/` |
 
 ### ITR-01 non-blocking remediation deadlines (F6–F11)
 
@@ -104,9 +105,10 @@ May proceed after IPR-01 clearance. T005-A is the authorized local preparation; 
 | Pooled statistical criterion | Preregister replacement for prospectively retired per-site 2× floor | Before **T008** |
 | N2 | Isolated pretrained RMSNorm correction effect not quantified (record only) | Recorded in `execution_records/itr01_r3/outstanding_findings.json` |
 | ITR-01-F7 | Intervention API: per-(iteration, layer) identity replay + weight clamping | **T008** |
-| ITR-01-F8 | Characterize reinjection decay (`exp(−dt·a)`, retained vs injected norms) | **T006** |
-| ITR-01-F9 | Align CI torch to production CPU pin; mark network tests skippable offline | **T006 housekeeping** (before relying on CI as production-stack proof) |
-| ITR-01-F10 | Bind HellaSwag identity to (`index`, `ind`, `source_id`) | **T005 closeout** / next archival touch |
+| ITR-01-F8 | Characterize reinjection decay (`exp(−dt·a)`, retained vs injected norms) | **T006** (in progress) |
+| ITR-01-F9 | Align CI torch to production CPU pin; mark network tests skippable offline | **T006** housekeeping |
+| ITR-01-F10 | Bind HellaSwag identity to (`index`, `ind`, `source_id`) | **T006** closeout (`hellaswag_identity`) |
+| Stock-kernel equivalence | Exact stock xLLM CUDA kernel equivalence | **Not blocking** — remains undocumented as established; bounded fidelity claim applies |
 | ITR-01-F11 | Budget accounting note (monthly credits) | Planning only — no code deadline |
 | T007 | Instrumentation (hooks; injection records; clamp/replay; `tokens_per_expert`) | Not started |
 | T008 | Instrumentation validation (hooked=unhooked; flip floor; identity; engineering positive control; throughput) | Not started |

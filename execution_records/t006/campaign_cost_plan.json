@@ -1,0 +1,72 @@
+{
+  "campaign_ceiling_usd": 3.0,
+  "combined_estimate_usd": 1.6717024,
+  "cpu_preflight": {
+    "ceiling_usd": 0.15,
+    "estimate_usd": 0.0389028,
+    "gpu": null,
+    "pinned_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+    "pinned_torch_cuda": "2.6.0+cu124",
+    "resource_spec": {
+      "cpu_cores": 2.0,
+      "gpu": null,
+      "max_containers": 1,
+      "max_runtime_seconds": 300.0,
+      "memory_gib": 8.0,
+      "min_containers": 0,
+      "network_egress_gib": 0.5,
+      "retries": 0,
+      "scaledown_window_seconds": 10.0,
+      "startup_overhead_seconds": 60.0,
+      "startup_timeout_seconds": 120.0,
+      "storage_gib_months": 0.0
+    },
+    "run_id": "T006-cpu-preflight",
+    "scope": "cpu_preflight_deps_tokenizer_checkpoint_records",
+    "task_id": "T006",
+    "watchdog_seconds": 430.0,
+    "within_ceiling": true,
+    "workspace_id": "ronithworks"
+  },
+  "gpu": {
+    "ceiling_usd": 2.85,
+    "estimate_usd": 1.6327996,
+    "gpu": "L40S",
+    "intervention_batching": false,
+    "no_H1_H3_hypothesis_tests": true,
+    "no_T007": true,
+    "no_sealed_dataset": true,
+    "pinned_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+    "pinned_torch_cuda": "2.6.0+cu124",
+    "prefix_cache_adoption_requires_exact": true,
+    "resource_spec": {
+      "cpu_cores": 8.0,
+      "gpu": "L40S",
+      "max_containers": 1,
+      "max_runtime_seconds": 1800.0,
+      "memory_gib": 48.0,
+      "min_containers": 0,
+      "network_egress_gib": 0.5,
+      "retries": 0,
+      "scaledown_window_seconds": 10.0,
+      "startup_overhead_seconds": 300.0,
+      "startup_timeout_seconds": 300.0,
+      "storage_gib_months": 0.0
+    },
+    "run_id": "T006-l40s-architecture-characterization",
+    "scope": "path_c_architecture_reinjection_prefix_cache",
+    "sequence_lengths": [
+      32,
+      128,
+      256
+    ],
+    "task_id": "T006",
+    "watchdog_seconds": 2110.0,
+    "within_ceiling": true,
+    "workspace_id": "ronithworks"
+  },
+  "ledger_note": "Authorization ledger consumption is not Modal billed expenditure.",
+  "ok": true,
+  "task_id": "T006",
+  "within_campaign_ceiling": true
+}

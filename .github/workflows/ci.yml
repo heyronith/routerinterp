@@ -22,8 +22,8 @@ jobs:
       - name: Install CPU runtime deps and package
         run: |
           python -m pip install --upgrade pip
-          # CPU PyTorch from official index (required for runtime tests; no skip).
-          pip install "torch==2.5.1" --index-url https://download.pytorch.org/whl/cpu
+          # Align CI CPU torch major.minor to production CUDA pin 2.6.0+cu124 (ITR-01-F9).
+          pip install "torch==2.6.0" --index-url https://download.pytorch.org/whl/cpu
           pip install -e ".[dev,runtime-cpu]"
 
       - name: Fetch pinned Huginn tokenizer (JSON only; no weights)

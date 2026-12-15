@@ -170,6 +170,7 @@ def test_cpu_orchestration_recovery(tmp_path: Path) -> None:
     assert report["simulated_failure"] is not None
 
 
+@pytest.mark.network
 def test_tokenizer_ensure_and_bins() -> None:
     tok = ensure_pinned_tokenizer()
     assert tok.vocab_size > 1000

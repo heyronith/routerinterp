@@ -1,0 +1,95 @@
+{
+  "task_id": "T006",
+  "baseline_sha": "f4a667fa39ae1a1ec94678ea38788e3b2926cc9e",
+  "itr01_verdict": "PASS WITH NON-BLOCKING RECOMMENDATIONS",
+  "stock_kernel_equivalence_blocking": false,
+  "findings": [
+    {
+      "id": "pooled_statistical_criterion",
+      "severity": "Major",
+      "disposition": "Schedule pooled statistical criterion preregistration before T008.",
+      "blocks_T006": false,
+      "deadline": "before_T008"
+    },
+    {
+      "id": "ITR-01-F5",
+      "severity": "Minor",
+      "disposition": "Retain ARC scoring ambiguity as non-blocking.",
+      "blocks_T006": false,
+      "deadline": "T005_closeout_CPU"
+    },
+    {
+      "id": "ITR-01-F6",
+      "severity": "Major",
+      "disposition": "Batch-geometry sensitivity remains Major; distinct from within-policy numerical variability. No batched T008 data until flip-floor.",
+      "blocks_T006": false,
+      "deadline": "before_any_batched_T008_data"
+    },
+    {
+      "id": "ITR-01-F7",
+      "severity": "Minor",
+      "disposition": "Intervention API: per-(iteration, layer) identity replay + weight clamping.",
+      "blocks_T006": false,
+      "deadline": "T008"
+    },
+    {
+      "id": "ITR-01-F8",
+      "severity": "Minor",
+      "disposition": "Reinjection characterization executed under T006.",
+      "blocks_T006": false,
+      "deadline": "T006"
+    },
+    {
+      "id": "ITR-01-F9",
+      "severity": "Minor",
+      "disposition": "CI torch aligned to 2.6.0 CPU; network-dependent tests marked.",
+      "blocks_T006": false,
+      "deadline": "T006_housekeeping"
+    },
+    {
+      "id": "ITR-01-F10",
+      "severity": "Advisory",
+      "disposition": "HellaSwag identity bound to (index, ind, source_id) via hellaswag_identity.",
+      "blocks_T006": false,
+      "deadline": "T006_closeout"
+    },
+    {
+      "id": "N2",
+      "severity": "Advisory",
+      "disposition": "The isolated pretrained RMSNorm correction effect was not quantified.",
+      "blocks_T006": false,
+      "deadline": "record_only"
+    },
+    {
+      "id": "stock_fa2_event",
+      "severity": "Advisory",
+      "disposition": "Describe the stock installation event as a failed FA2 dependency installation probe, not a completed stock xLLM build attempt.",
+      "blocks_T006": false,
+      "evidence": "execution_records/itr01_r2_a/stock_fa2_diagnosis_and_env_spec.json"
+    },
+    {
+      "id": "ledger_vs_billed",
+      "severity": "Advisory",
+      "disposition": "Distinguish authorization ledger consumption from actual billed expenditure.",
+      "blocks_T006": false,
+      "note": "Ledger records preflight consume estimates; Modal billing statements are authoritative for billed spend."
+    },
+    {
+      "id": "stock_kernel_equivalence",
+      "severity": "Advisory",
+      "disposition": "Removed as blocking requirement for T006. Remains not established under bounded fidelity claim.",
+      "blocks_T006": false,
+      "deadline": "record_only"
+    },
+    {
+      "id": "external_remediation_review_text",
+      "severity": "Advisory",
+      "disposition": "Claude interim/final remediation review source text was not supplied; placeholders archived without inventing prose.",
+      "blocks_T006": false,
+      "evidence": [
+        "reviews/ITR-01-INTERIM-REMEDIATION.md",
+        "reviews/ITR-01-FINAL-REMEDIATION.md"
+      ]
+    }
+  ]
+}

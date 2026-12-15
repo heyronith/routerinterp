@@ -47,6 +47,9 @@ where = ["src"]
 testpaths = ["tests"]
 addopts = "-q"
 pythonpath = ["."]
+markers = [
+    "network: tests that require live network access (skippable offline)",
+]
 
 [tool.ruff]
 line-length = 88

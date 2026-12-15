@@ -97,11 +97,11 @@ If the affect effect lies within a pre-set equivalence bound of the matched rand
 ### Finalized principles
 
 1. **Primary intervention site:** carried state at the **end of the recurrent core**, before the next iteration’s input injection.
-2. For Huginn, the reported site is the output of **layer 19** under zero-based indexing. **Exact mapping must be verified in T006.**
+2. For Huginn, the reported site is the output of **layer 19** under zero-based indexing. **Exact mapping verified in T006** (end of recurrent core; `loop_end_layer - 1`).
 3. Select the intervention iteration using **validation data**, requiring **at least two subsequent iterations**.
 4. Use **single-shot** interventions.
 5. Keep original input encoding identical across primary causal conditions.
-6. **Primary routing measurement window:** early recurrent-core layers of the **immediately following** iteration.
+6. **Primary routing measurement window:** early recurrent-core layers of the **immediately following** iteration — confirmed as physical layers **8–10**.
 7. Record, at minimum:
    - Carried state before injection.
    - Diagonal state-retention factor.
@@ -110,6 +110,19 @@ If the affect effect lies within a pre-set equivalence bound of the matched rand
    - Subsequent router decisions and state trajectories.
 8. **Injection retention diagnostic:** ‖Dδ‖ / ‖δ‖, where D is the architectural decay operator.
 9. Do **not** interpret this linear diagnostic as a prediction of the complete nonlinear trajectory.
+
+### Measured implementation sensitivity (Path-C; T006 governance)
+
+Scientific causal work uses the locked Path-C numerical policy (BF16, kernel-param-dtype RMSNorm, exclusive SDPA FLASH, B=1 / row 0). Recorded sensitivities that must not be conflated:
+
+| Sensitivity | Status | Implication |
+| --- | --- | --- |
+| Within-policy numerical variability | Characterized under Path-C differential / R4 | Benign floor for routing comparisons under locked B=1 |
+| Batch-geometry sensitivity (ITR-01-F6) | **Major**; distinct from within-policy noise | No batched intervention data until T008 flip-floor |
+| Stock xLLM CUDA kernel equivalence | **Not established**; **not blocking** | Bounded fidelity claim; do not assert universal kernel identity |
+| Prefix-cache optimization | Disabled until exact Path-C revalidation adopts it | T006 gate; else remain disabled |
+
+Architectural reachability of cross-iteration routers (layers 8–19, iterations ≥1) is **not** demonstrated causal influence; interventions remain later tasks.
 10. **Input-dependence diagnostics:**
     - Estimate the affect direction in the actual **injected-input contribution** space.
     - Replace the target projection with its **neutral-discovery mean**.
@@ -124,8 +137,8 @@ If the affect effect lies within a pre-set equivalence bound of the matched rand
 
 | Setting | Provisional value | Lock / verify |
 | --- | --- | --- |
-| Huginn intervention layer | 19 (zero-based), end of recurrent core | Verify exact mapping in T006 |
-| Primary routing measurement window | First three recurrent-core layers of the next iteration | Subject to architecture verification in T006 |
+| Huginn intervention layer | 19 (zero-based), end of recurrent core | **Verified in T006** |
+| Primary routing measurement window | Physical layers 8–10 of the next iteration | **Verified in T006** |
 | Intervention iteration *t* | Chosen on validation; ≥2 iterations remaining | Lock on validation |
 
 ---

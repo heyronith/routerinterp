@@ -75,6 +75,37 @@ class HellaSwagExample:
     label: int
     index: int
     item_id: str | int | None = None
+    # ITR-01-F10: ``ind`` alone is not unique; bind identity to the triple.
+    ind: str | int | None = None
+    source_id: str | int | None = None
+
+
+def hellaswag_identity(
+    example: HellaSwagExample | dict[str, Any],
+) -> dict[str, Any]:
+    """Canonical HellaSwag identity: (index, ind, source_id).
+
+    ``item_id`` historically aliased ``ind`` and is not unique across the
+    validation split (ITR-01-F10). Prefer this triple for archival joins.
+    """
+    if isinstance(example, HellaSwagExample):
+        index = example.index
+        ind = example.ind if example.ind is not None else example.item_id
+        source_id = example.source_id
+    else:
+        index = int(example.get("index", -1))
+        ind = example.get("ind", example.get("item_id"))
+        source_id = example.get("source_id")
+    return {
+        "index": index,
+        "ind": ind,
+        "source_id": source_id,
+        "identity_key": (index, ind, source_id),
+        "binding": ("index", "ind", "source_id"),
+        "note": (
+            "ITR-01-F10: do not use ind/item_id alone; bind (index, ind, source_id)."
+        ),
+    }
 
 
 def hellaswag_preprocess(text: str) -> str:
@@ -219,12 +250,22 @@ def parse_hellaswag_row(row: dict[str, Any], *, index: int) -> HellaSwagExample:
     endings = row.get("endings")
     if not isinstance(endings, list) or len(endings) != HELLASWAG_N_CHOICES:
         raise ValueError(f"row {index}: endings must be length {HELLASWAG_N_CHOICES}")
-    raw_id = row.get("item_id", row.get("ind", index))
-    item_id: str | int
-    if isinstance(raw_id, (str, int)):
-        item_id = raw_id
+    raw_ind = row.get("ind", row.get("item_id", index))
+    ind: str | int
+    if isinstance(raw_ind, (str, int)):
+        ind = raw_ind
     else:
-        item_id = str(raw_id)
+        ind = str(raw_ind)
+    raw_source = row.get("source_id")
+    source_id: str | int | None
+    if raw_source is None:
+        source_id = None
+    elif isinstance(raw_source, (str, int)):
+        source_id = raw_source
+    else:
+        source_id = str(raw_source)
+    # Preserve historical item_id alias (= ind) while documenting the F10 triple.
+    item_id = ind
     return HellaSwagExample(
         activity_label=str(row["activity_label"]),
         ctx_a=str(row["ctx_a"]),
@@ -233,6 +274,8 @@ def parse_hellaswag_row(row: dict[str, Any], *, index: int) -> HellaSwagExample:
         label=int(row["label"]),
         index=index,
         item_id=item_id,
+        ind=ind,
+        source_id=source_id,
     )
 
 
@@ -297,6 +340,7 @@ def evaluate_hellaswag_example(
         nlls.append(nll)
         n_toks.append(n_tok)
     acc = accuracy_from_choice_nll(nlls, label)
+    identity = hellaswag_identity(example)
     if isinstance(example, HellaSwagExample):
         item_id = example.item_id if example.item_id is not None else example.index
         index = example.index
@@ -306,6 +350,13 @@ def evaluate_hellaswag_example(
     return {
         "item_id": item_id,
         "index": index,
+        "ind": identity["ind"],
+        "source_id": identity["source_id"],
+        "identity": {
+            "index": identity["index"],
+            "ind": identity["ind"],
+            "source_id": identity["source_id"],
+        },
         "label": label,
         "pred": int(min(range(len(nlls)), key=lambda i: nlls[i])),
         "nll": nlls,
