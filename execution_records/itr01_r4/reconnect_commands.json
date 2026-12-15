@@ -1,0 +1,7 @@
+{
+  "function_call_get": "python -c \"from modal.functions import FunctionCall; r=FunctionCall.from_id('fc-01M9X8ZFNV9R31XV7FKJFNC42D').get(timeout=0); print(r if r is not None else 'pending')\"",
+  "function_call_wait": "python -c \"from modal.functions import FunctionCall; print(FunctionCall.from_id('fc-01M9X8ZFNV9R31XV7FKJFNC42D').get())\"",
+  "modal_app_list": "modal app list",
+  "modal_app_logs": "modal app logs ap-TxDBMcWlIjQcsGQCHe4ZWB",
+  "volume_status_hint": "Status JSON under volume routerinterp-models:/eval_checkpoints/itr01_r4/status/"
+}
