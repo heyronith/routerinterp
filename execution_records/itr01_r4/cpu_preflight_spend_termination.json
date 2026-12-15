@@ -1,0 +1,10 @@
+{
+  "app_id": "ap-RsB5Kvo0jd8LLjF5IYRCK2",
+  "gpu_allocated": false,
+  "ledger_consumed_usd": 0.0389028,
+  "ok": true,
+  "scientific_ok": true,
+  "stage": "cpu_preflight",
+  "task_id": "ITR-01-R4",
+  "termination_state": "stopped"
+}

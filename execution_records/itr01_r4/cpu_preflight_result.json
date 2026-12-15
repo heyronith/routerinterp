@@ -1,0 +1,294 @@
+{
+  "app_id": "ap-RsB5Kvo0jd8LLjF5IYRCK2",
+  "campaign": {
+    "authorization_ceilings_usd": {
+      "cpu_preflight": 0.15,
+      "gpu_full_behavioral": 9.85,
+      "sum": 10.0
+    },
+    "campaign_ceiling_usd": 10.0,
+    "cpu_preflight": {
+      "aggregate_watchdog_seconds": 430.0,
+      "billable_seconds": 430.0,
+      "breakdown_usd": {
+        "cpu": 0.011266,
+        "gpu": 0.0,
+        "memory": 0.0076368,
+        "network": 0.02,
+        "storage": 0.0,
+        "total": 0.0389028
+      },
+      "campaign_ceiling_usd": 10.0,
+      "ceiling_usd": 0.15,
+      "detached_execution": true,
+      "durable_checkpoints": true,
+      "existing_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+      "gpu": null,
+      "no_T006": true,
+      "no_automatic_retries": true,
+      "no_differential_rerun": true,
+      "no_stock_xllm_install": true,
+      "no_threshold_relaxation": true,
+      "pinned_torch_cuda": "2.6.0+cu124",
+      "resource_spec": {
+        "cpu_cores": 2.0,
+        "gpu": null,
+        "max_containers": 1,
+        "max_runtime_seconds": 300.0,
+        "memory_gib": 8.0,
+        "min_containers": 0,
+        "network_egress_gib": 0.5,
+        "retries": 0,
+        "scaledown_window_seconds": 10.0,
+        "startup_overhead_seconds": 60.0,
+        "startup_timeout_seconds": 120.0,
+        "storage_gib_months": 0.0
+      },
+      "run_id": "ITR-01-R4-cpu-preflight",
+      "scope": "cpu_only_remote_preflight",
+      "task_id": "ITR-01-R4",
+      "verified_termination_required": true,
+      "within_ceiling": true,
+      "workspace_id": "ronithworks"
+    },
+    "gpu_full_behavioral": {
+      "aggregate_watchdog_seconds": 12610.0,
+      "billable_seconds": 12610.0,
+      "breakdown_usd": {
+        "cpu": 1.321528,
+        "gpu": 6.97333,
+        "memory": 1.3437215999999998,
+        "network": 0.02,
+        "storage": 0.0,
+        "total": 9.6585796
+      },
+      "campaign_ceiling_usd": 10.0,
+      "ceiling_usd": 9.85,
+      "detached_execution": true,
+      "durable_checkpoints": true,
+      "envelope_covers_measured_single_container": true,
+      "existing_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+      "gpu": "L40S",
+      "measured_projection_usd_separate_startups": 9.195326253635676,
+      "measured_projection_usd_single_container": 9.030951333635675,
+      "n_arc_easy": 2376,
+      "n_hellaswag": 10042,
+      "no_T006": true,
+      "no_automatic_retries": true,
+      "no_differential_rerun": true,
+      "no_stock_xllm_install": true,
+      "no_threshold_relaxation": true,
+      "orchestrator_timeout_seconds": 12300.0,
+      "pinned_torch_cuda": "2.6.0+cu124",
+      "resource_spec": {
+        "cpu_cores": 8.0,
+        "gpu": "L40S",
+        "max_containers": 1,
+        "max_runtime_seconds": 12300.0,
+        "memory_gib": 48.0,
+        "min_containers": 0,
+        "network_egress_gib": 0.5,
+        "retries": 0,
+        "scaledown_window_seconds": 10.0,
+        "startup_overhead_seconds": 300.0,
+        "startup_timeout_seconds": 300.0,
+        "storage_gib_months": 0.0
+      },
+      "run_id": "ITR-01-R4-l40s-path-c-full-behavioral",
+      "scope": "path_c_full_hellaswag_and_arc_easy_paired",
+      "sec_per_full_forward_measured": 0.16407684866666727,
+      "task_id": "ITR-01-R4",
+      "verified_termination_required": true,
+      "within_ceiling": true,
+      "workspace_id": "ronithworks"
+    },
+    "ok": true,
+    "requires_expenditure_approval": false,
+    "stop_for_expenditure_approval_if_over": true,
+    "sum_estimates_usd": 9.6974824,
+    "task_id": "ITR-01-R4",
+    "within_campaign_ceiling": true
+  },
+  "estimated_cost_usd": 0.0389028,
+  "git_commit_sha": "2331210e0f52dc1508b582fd0724f291273f720f",
+  "gpu_allocated": false,
+  "no_automatic_retries": true,
+  "ok": true,
+  "operation": "cpu_preflight",
+  "resource_spec": {
+    "cpu_cores": 2.0,
+    "gpu": null,
+    "max_containers": 1,
+    "max_runtime_seconds": 300.0,
+    "memory_gib": 8.0,
+    "min_containers": 0,
+    "network_egress_gib": 0.5,
+    "retries": 0,
+    "scaledown_window_seconds": 10.0,
+    "startup_overhead_seconds": 60.0,
+    "startup_timeout_seconds": 120.0,
+    "storage_gib_months": 0.0
+  },
+  "result": {
+    "acceptance_thresholds": {
+      "arc_easy_delta_pp": {
+        "hi": -8.1,
+        "lo": -11.1,
+        "target": -9.6
+      },
+      "hellaswag_acc_pp": {
+        "hi": 56.1,
+        "lo": 54.1,
+        "target": 55.1
+      },
+      "ok": true,
+      "thresholds_relaxed": false
+    },
+    "checkpoint_provenance_pins": {
+      "checkpoint_id": "checkpoint_0119210",
+      "code_commit": "755c7b3a91081fe0f83500eabd53bd2490b8b745",
+      "hub_id": "IFM/LoopedLM-P1-moe-huginn-500b",
+      "hub_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+      "manifest_sha256": "9737e9164c83537845fc809a1f5217655f7587e3e0c29b632c77ff02dc33b421",
+      "ok": true
+    },
+    "datasets": {
+      "arc_easy_n": 2376,
+      "arc_easy_sha256": "76484354ec2e5e63cb4536113ed31d054111be8631578aea1d0009e26413dcb5",
+      "archive_match": {
+        "arc_easy": true,
+        "hellaswag": true
+      },
+      "hellaswag_n": 10042,
+      "hellaswag_sha256": "10ffe00e9792ec01d6f9528374ea92e77fc5fe50eee21f2b4464db9db9cd6696",
+      "ok": true,
+      "paths": {
+        "arc_easy": "/full_sweep_data/arc_easy_test_normalized.jsonl",
+        "hellaswag": "/full_sweep_data/hellaswag_validation_normalized.jsonl"
+      }
+    },
+    "dependencies_local": {
+      "errors": {},
+      "ok": true,
+      "optional": {
+        "transformers": false
+      },
+      "pyarrow_required_reason": "Hub parquet shard reads in acquire_hellaswag / acquire_arc_easy; also required on Modal image for any remote re-acquire. Prefer staging hash-verified local normalized JSONL to avoid Hub reads.",
+      "required": [
+        "torch",
+        "pyarrow"
+      ],
+      "results": {
+        "pyarrow": true,
+        "torch": true
+      },
+      "torch_version": "2.6.0+cu124"
+    },
+    "dependency_imports": {
+      "errors": {},
+      "ok": true,
+      "required": [
+        "torch",
+        "pyarrow",
+        "safetensors",
+        "tokenizers"
+      ],
+      "results": {
+        "pyarrow": {
+          "ok": true,
+          "version": "26.0.1"
+        },
+        "safetensors": {
+          "ok": true,
+          "version": "0.8.0"
+        },
+        "tokenizers": {
+          "ok": true,
+          "version": "0.23.3"
+        },
+        "torch": {
+          "ok": true,
+          "version": "2.6.0+cu124"
+        }
+      }
+    },
+    "function_qualname": "cpu_preflight_remote_job",
+    "git_commit_sha": "2331210e0f52dc1508b582fd0724f291273f720f",
+    "gpu_allocated": false,
+    "locked_policy": {
+      "ok": true,
+      "policy": {
+        "assert_rmsnorm_param_dtype_bf16": true,
+        "attention_backend": "sdpa_flash",
+        "attention_enforcement": "SDPBackend.FLASH_ATTENTION_only_fail_closed",
+        "dtype_name": "bfloat16",
+        "gpu": "L40S",
+        "identical_recurrent_initialization_required": true,
+        "identical_sequence_geometry_required": true,
+        "intervention_batching_allowed": false,
+        "path_id": "C",
+        "pinned_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+        "policy_id": "ITR-01-R3-path-C-locked",
+        "prefix_cache_optimization_allowed": false,
+        "pretrained_weights_bf16": true,
+        "rmsnorm_affine_gain_mode": "kernel_param_dtype",
+        "scientific_batch_size": 1,
+        "scientific_row_index": 0,
+        "stock_xllm_kernel_equivalence_established": false,
+        "torch_cuda_pin": "2.6.0+cu124",
+        "universal_detectable_effect_floor_pp": null
+      },
+      "policy_id": "ITR-01-R3-path-C-locked"
+    },
+    "ok": true,
+    "report_sha256": "67c5571700193d792345d6664499d239025156fb9166b0fe2e5b8562f3788abd",
+    "resolved_paths": {
+      "dataset_cache_root": "/root/.cache/routerinterp/datasets",
+      "ok": true,
+      "repo_root": "/opt/routerinterp",
+      "repo_root_exists": true
+    },
+    "schema": "itr01_r4_cpu_preflight_v1",
+    "staging": {
+      "mode": "attached_full_sweep",
+      "ok": true
+    },
+    "status": "ok",
+    "task_id": "ITR-01-R4",
+    "tokenizer": {
+      "error": null,
+      "ok": true,
+      "vocab_size": 250624
+    },
+    "torch": {
+      "cuda_available": false,
+      "note": null,
+      "ok": true,
+      "pin_match": null,
+      "pinned_torch_cuda": "2.6.0+cu124",
+      "require_cuda_pin": false,
+      "torch_version": "2.6.0+cu124"
+    }
+  },
+  "run_id": "ITR-01-R4-cpu-preflight",
+  "status": "ok",
+  "termination_evidence": {
+    "app_id": "ap-RsB5Kvo0jd8LLjF5IYRCK2",
+    "app_id_matched": true,
+    "evidence_app_id": "ap-RsB5Kvo0jd8LLjF5IYRCK2",
+    "method": "app.stop+info",
+    "ok": true,
+    "state": "STOPPED",
+    "stopped_at": "2026-12-15 16:35:37.996005+00:00",
+    "stopped_by": "ronithworks",
+    "verified": true,
+    "version": null
+  },
+  "termination_postcheck": {
+    "app_id": "ap-RsB5Kvo0jd8LLjF5IYRCK2",
+    "ok": true,
+    "state": "stopped",
+    "verified_at_utc": "2026-12-15T16:35:45Z",
+    "verified_via": "modal app list"
+  }
+}
