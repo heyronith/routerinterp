@@ -1,0 +1,4752 @@
+{
+  "by_length_bin": {
+    "128": {
+      "exact_zero_count": 77,
+      "max_disagreement_rate": 0.21875,
+      "mean_disagreement_rate": 0.05188658997252747,
+      "min_disagreement_rate": 0.0,
+      "n": 1456
+    },
+    "16": {
+      "exact_zero_count": 524,
+      "max_disagreement_rate": 0.4375,
+      "mean_disagreement_rate": 0.06612723214285714,
+      "min_disagreement_rate": 0.0,
+      "n": 1344
+    },
+    "256": {
+      "exact_zero_count": 28,
+      "max_disagreement_rate": 0.2109375,
+      "mean_disagreement_rate": 0.05935523623511905,
+      "min_disagreement_rate": 0.0,
+      "n": 1344
+    },
+    "32": {
+      "exact_zero_count": 316,
+      "max_disagreement_rate": 0.3125,
+      "mean_disagreement_rate": 0.06708386479591837,
+      "min_disagreement_rate": 0.0,
+      "n": 1568
+    },
+    "64": {
+      "exact_zero_count": 140,
+      "max_disagreement_rate": 0.25,
+      "mean_disagreement_rate": 0.05650111607142857,
+      "min_disagreement_rate": 0.0,
+      "n": 1456
+    }
+  },
+  "by_routing_site": {
+    "coda|0|20": {
+      "exact_zero_count": 26,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.0147705078125,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "coda|0|21": {
+      "exact_zero_count": 28,
+      "max_disagreement_rate": 0.0625,
+      "mean_disagreement_rate": 0.0103759765625,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "coda|0|22": {
+      "exact_zero_count": 13,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.0277099609375,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "coda|0|23": {
+      "exact_zero_count": 30,
+      "max_disagreement_rate": 0.0625,
+      "mean_disagreement_rate": 0.0123291015625,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "coda|0|24": {
+      "exact_zero_count": 30,
+      "max_disagreement_rate": 0.0625,
+      "mean_disagreement_rate": 0.01129150390625,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "coda|0|25": {
+      "exact_zero_count": 13,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.03033447265625,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "coda|0|26": {
+      "exact_zero_count": 17,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.023193359375,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "coda|0|27": {
+      "exact_zero_count": 41,
+      "max_disagreement_rate": 0.0625,
+      "mean_disagreement_rate": 0.00738525390625,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "prelude|0|0": {
+      "exact_zero_count": 52,
+      "max_disagreement_rate": 0.015625,
+      "mean_disagreement_rate": 0.00164794921875,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "prelude|0|1": {
+      "exact_zero_count": 30,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.01171875,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "prelude|0|2": {
+      "exact_zero_count": 34,
+      "max_disagreement_rate": 0.0625,
+      "mean_disagreement_rate": 0.0091552734375,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "prelude|0|3": {
+      "exact_zero_count": 17,
+      "max_disagreement_rate": 0.0625,
+      "mean_disagreement_rate": 0.02215576171875,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "prelude|0|4": {
+      "exact_zero_count": 38,
+      "max_disagreement_rate": 0.0625,
+      "mean_disagreement_rate": 0.00726318359375,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "prelude|0|5": {
+      "exact_zero_count": 34,
+      "max_disagreement_rate": 0.0625,
+      "mean_disagreement_rate": 0.00897216796875,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "prelude|0|6": {
+      "exact_zero_count": 34,
+      "max_disagreement_rate": 0.0625,
+      "mean_disagreement_rate": 0.0081787109375,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "prelude|0|7": {
+      "exact_zero_count": 28,
+      "max_disagreement_rate": 0.0625,
+      "mean_disagreement_rate": 0.01324462890625,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|0|10": {
+      "exact_zero_count": 21,
+      "max_disagreement_rate": 0.09375,
+      "mean_disagreement_rate": 0.02215576171875,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|0|11": {
+      "exact_zero_count": 10,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.03167724609375,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|0|12": {
+      "exact_zero_count": 5,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.04541015625,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|0|13": {
+      "exact_zero_count": 7,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.0467529296875,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|0|14": {
+      "exact_zero_count": 7,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.0416259765625,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|0|15": {
+      "exact_zero_count": 12,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.045166015625,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|0|16": {
+      "exact_zero_count": 5,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.05596923828125,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|0|17": {
+      "exact_zero_count": 4,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.056396484375,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|0|18": {
+      "exact_zero_count": 3,
+      "max_disagreement_rate": 0.15625,
+      "mean_disagreement_rate": 0.05743408203125,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|0|19": {
+      "exact_zero_count": 4,
+      "max_disagreement_rate": 0.3125,
+      "mean_disagreement_rate": 0.06890869140625,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|0|8": {
+      "exact_zero_count": 13,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.0255126953125,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|0|9": {
+      "exact_zero_count": 16,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.026123046875,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|1|10": {
+      "exact_zero_count": 5,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.0543212890625,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|1|11": {
+      "exact_zero_count": 9,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.05450439453125,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|1|12": {
+      "exact_zero_count": 2,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.0667724609375,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|1|13": {
+      "exact_zero_count": 3,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.06195068359375,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|1|14": {
+      "exact_zero_count": 10,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.04345703125,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|1|15": {
+      "exact_zero_count": 8,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.05523681640625,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|1|16": {
+      "exact_zero_count": 4,
+      "max_disagreement_rate": 0.3125,
+      "mean_disagreement_rate": 0.0902099609375,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|1|17": {
+      "exact_zero_count": 5,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.07427978515625,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|1|18": {
+      "exact_zero_count": 3,
+      "max_disagreement_rate": 0.25,
+      "mean_disagreement_rate": 0.0836181640625,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|1|19": {
+      "exact_zero_count": 3,
+      "max_disagreement_rate": 0.375,
+      "mean_disagreement_rate": 0.099609375,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|1|8": {
+      "exact_zero_count": 6,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.05804443359375,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|1|9": {
+      "exact_zero_count": 6,
+      "max_disagreement_rate": 0.15625,
+      "mean_disagreement_rate": 0.05511474609375,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|2|10": {
+      "exact_zero_count": 3,
+      "max_disagreement_rate": 0.25,
+      "mean_disagreement_rate": 0.0806884765625,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|2|11": {
+      "exact_zero_count": 3,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.08856201171875,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|2|12": {
+      "exact_zero_count": 3,
+      "max_disagreement_rate": 0.25,
+      "mean_disagreement_rate": 0.09613037109375,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|2|13": {
+      "exact_zero_count": 3,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.0792236328125,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|2|14": {
+      "exact_zero_count": 4,
+      "max_disagreement_rate": 0.3125,
+      "mean_disagreement_rate": 0.0894775390625,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|2|15": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.3125,
+      "mean_disagreement_rate": 0.08636474609375,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|2|16": {
+      "exact_zero_count": 2,
+      "max_disagreement_rate": 0.28125,
+      "mean_disagreement_rate": 0.10662841796875,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|2|17": {
+      "exact_zero_count": 3,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.09698486328125,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|2|18": {
+      "exact_zero_count": 3,
+      "max_disagreement_rate": 0.3125,
+      "mean_disagreement_rate": 0.09423828125,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|2|19": {
+      "exact_zero_count": 3,
+      "max_disagreement_rate": 0.3125,
+      "mean_disagreement_rate": 0.10302734375,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|2|8": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.25,
+      "mean_disagreement_rate": 0.0838623046875,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|2|9": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.375,
+      "mean_disagreement_rate": 0.0899658203125,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|3|10": {
+      "exact_zero_count": 6,
+      "max_disagreement_rate": 0.25,
+      "mean_disagreement_rate": 0.07427978515625,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|3|11": {
+      "exact_zero_count": 4,
+      "max_disagreement_rate": 0.25,
+      "mean_disagreement_rate": 0.09893798828125,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|3|12": {
+      "exact_zero_count": 3,
+      "max_disagreement_rate": 0.25,
+      "mean_disagreement_rate": 0.10125732421875,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|3|13": {
+      "exact_zero_count": 3,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.08795166015625,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|3|14": {
+      "exact_zero_count": 3,
+      "max_disagreement_rate": 0.375,
+      "mean_disagreement_rate": 0.08477783203125,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|3|15": {
+      "exact_zero_count": 2,
+      "max_disagreement_rate": 0.19140625,
+      "mean_disagreement_rate": 0.1026611328125,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|3|16": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.25,
+      "mean_disagreement_rate": 0.11700439453125,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|3|17": {
+      "exact_zero_count": 4,
+      "max_disagreement_rate": 0.25,
+      "mean_disagreement_rate": 0.08349609375,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|3|18": {
+      "exact_zero_count": 4,
+      "max_disagreement_rate": 0.4375,
+      "mean_disagreement_rate": 0.09869384765625,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|3|19": {
+      "exact_zero_count": 2,
+      "max_disagreement_rate": 0.234375,
+      "mean_disagreement_rate": 0.10400390625,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|3|8": {
+      "exact_zero_count": 4,
+      "max_disagreement_rate": 0.25,
+      "mean_disagreement_rate": 0.06781005859375,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|3|9": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.375,
+      "mean_disagreement_rate": 0.0845947265625,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|4|10": {
+      "exact_zero_count": 2,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.08294677734375,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|4|11": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.3125,
+      "mean_disagreement_rate": 0.102294921875,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|4|12": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.10455322265625,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|4|13": {
+      "exact_zero_count": 3,
+      "max_disagreement_rate": 0.21875,
+      "mean_disagreement_rate": 0.088623046875,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|4|14": {
+      "exact_zero_count": 9,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.0645751953125,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|4|15": {
+      "exact_zero_count": 2,
+      "max_disagreement_rate": 0.25,
+      "mean_disagreement_rate": 0.09423828125,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|4|16": {
+      "exact_zero_count": 5,
+      "max_disagreement_rate": 0.25,
+      "mean_disagreement_rate": 0.08392333984375,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|4|17": {
+      "exact_zero_count": 2,
+      "max_disagreement_rate": 0.375,
+      "mean_disagreement_rate": 0.10968017578125,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|4|18": {
+      "exact_zero_count": 2,
+      "max_disagreement_rate": 0.25,
+      "mean_disagreement_rate": 0.1068115234375,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|4|19": {
+      "exact_zero_count": 3,
+      "max_disagreement_rate": 0.3125,
+      "mean_disagreement_rate": 0.076904296875,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|4|8": {
+      "exact_zero_count": 2,
+      "max_disagreement_rate": 0.375,
+      "mean_disagreement_rate": 0.0904541015625,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|4|9": {
+      "exact_zero_count": 8,
+      "max_disagreement_rate": 0.25,
+      "mean_disagreement_rate": 0.076171875,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|5|10": {
+      "exact_zero_count": 4,
+      "max_disagreement_rate": 0.15625,
+      "mean_disagreement_rate": 0.0655517578125,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|5|11": {
+      "exact_zero_count": 6,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.0762939453125,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|5|12": {
+      "exact_zero_count": 4,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.08349609375,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|5|13": {
+      "exact_zero_count": 6,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.0701904296875,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|5|14": {
+      "exact_zero_count": 8,
+      "max_disagreement_rate": 0.21875,
+      "mean_disagreement_rate": 0.0650634765625,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|5|15": {
+      "exact_zero_count": 6,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.06231689453125,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|5|16": {
+      "exact_zero_count": 10,
+      "max_disagreement_rate": 0.3125,
+      "mean_disagreement_rate": 0.0606689453125,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|5|17": {
+      "exact_zero_count": 3,
+      "max_disagreement_rate": 0.25,
+      "mean_disagreement_rate": 0.08355712890625,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|5|18": {
+      "exact_zero_count": 7,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.0667724609375,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|5|19": {
+      "exact_zero_count": 2,
+      "max_disagreement_rate": 0.25,
+      "mean_disagreement_rate": 0.0955810546875,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|5|8": {
+      "exact_zero_count": 3,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.08172607421875,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|5|9": {
+      "exact_zero_count": 5,
+      "max_disagreement_rate": 0.15625,
+      "mean_disagreement_rate": 0.0660400390625,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|6|10": {
+      "exact_zero_count": 3,
+      "max_disagreement_rate": 0.25,
+      "mean_disagreement_rate": 0.077392578125,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|6|11": {
+      "exact_zero_count": 7,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.058837890625,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|6|12": {
+      "exact_zero_count": 6,
+      "max_disagreement_rate": 0.25,
+      "mean_disagreement_rate": 0.06158447265625,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|6|13": {
+      "exact_zero_count": 11,
+      "max_disagreement_rate": 0.15625,
+      "mean_disagreement_rate": 0.0521240234375,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|6|14": {
+      "exact_zero_count": 10,
+      "max_disagreement_rate": 0.15625,
+      "mean_disagreement_rate": 0.042236328125,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|6|15": {
+      "exact_zero_count": 5,
+      "max_disagreement_rate": 0.15625,
+      "mean_disagreement_rate": 0.05377197265625,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|6|16": {
+      "exact_zero_count": 12,
+      "max_disagreement_rate": 0.25,
+      "mean_disagreement_rate": 0.05035400390625,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|6|17": {
+      "exact_zero_count": 12,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.0352783203125,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|6|18": {
+      "exact_zero_count": 11,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.04852294921875,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|6|19": {
+      "exact_zero_count": 6,
+      "max_disagreement_rate": 0.15625,
+      "mean_disagreement_rate": 0.047119140625,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|6|8": {
+      "exact_zero_count": 12,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.03375244140625,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|6|9": {
+      "exact_zero_count": 4,
+      "max_disagreement_rate": 0.25,
+      "mean_disagreement_rate": 0.06256103515625,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|7|10": {
+      "exact_zero_count": 10,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.04034423828125,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|7|11": {
+      "exact_zero_count": 13,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.05206298828125,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|7|12": {
+      "exact_zero_count": 6,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.0528564453125,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|7|13": {
+      "exact_zero_count": 14,
+      "max_disagreement_rate": 0.15625,
+      "mean_disagreement_rate": 0.03350830078125,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|7|14": {
+      "exact_zero_count": 14,
+      "max_disagreement_rate": 0.09375,
+      "mean_disagreement_rate": 0.03265380859375,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|7|15": {
+      "exact_zero_count": 18,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.02459716796875,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|7|16": {
+      "exact_zero_count": 25,
+      "max_disagreement_rate": 0.09375,
+      "mean_disagreement_rate": 0.01690673828125,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|7|17": {
+      "exact_zero_count": 23,
+      "max_disagreement_rate": 0.0625,
+      "mean_disagreement_rate": 0.01873779296875,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|7|18": {
+      "exact_zero_count": 29,
+      "max_disagreement_rate": 0.0625,
+      "mean_disagreement_rate": 0.014404296875,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|7|19": {
+      "exact_zero_count": 5,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.05560302734375,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|7|8": {
+      "exact_zero_count": 11,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.04443359375,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    },
+    "recurrent|7|9": {
+      "exact_zero_count": 11,
+      "max_disagreement_rate": 0.109375,
+      "mean_disagreement_rate": 0.03582763671875,
+      "min_disagreement_rate": 0.0,
+      "n": 64
+    }
+  },
+  "by_site_and_bin": {
+    "coda|0|20|128": {
+      "exact_zero_count": 4,
+      "max_disagreement_rate": 0.0234375,
+      "mean_disagreement_rate": 0.009014423076923076,
+      "min_disagreement_rate": 0.0,
+      "n": 13
+    },
+    "coda|0|20|16": {
+      "exact_zero_count": 9,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.020833333333333332,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "coda|0|20|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.02734375,
+      "mean_disagreement_rate": 0.013020833333333334,
+      "min_disagreement_rate": 0.00390625,
+      "n": 12
+    },
+    "coda|0|20|32": {
+      "exact_zero_count": 8,
+      "max_disagreement_rate": 0.0625,
+      "mean_disagreement_rate": 0.017857142857142856,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "coda|0|20|64": {
+      "exact_zero_count": 5,
+      "max_disagreement_rate": 0.046875,
+      "mean_disagreement_rate": 0.013221153846153846,
+      "min_disagreement_rate": 0.0,
+      "n": 13
+    },
+    "coda|0|21|128": {
+      "exact_zero_count": 2,
+      "max_disagreement_rate": 0.0234375,
+      "mean_disagreement_rate": 0.012620192307692308,
+      "min_disagreement_rate": 0.0,
+      "n": 13
+    },
+    "coda|0|21|16": {
+      "exact_zero_count": 11,
+      "max_disagreement_rate": 0.0625,
+      "mean_disagreement_rate": 0.005208333333333333,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "coda|0|21|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.046875,
+      "mean_disagreement_rate": 0.014322916666666666,
+      "min_disagreement_rate": 0.00390625,
+      "n": 12
+    },
+    "coda|0|21|32": {
+      "exact_zero_count": 11,
+      "max_disagreement_rate": 0.03125,
+      "mean_disagreement_rate": 0.006696428571428571,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "coda|0|21|64": {
+      "exact_zero_count": 4,
+      "max_disagreement_rate": 0.03125,
+      "mean_disagreement_rate": 0.013221153846153846,
+      "min_disagreement_rate": 0.0,
+      "n": 13
+    },
+    "coda|0|22|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.0390625,
+      "mean_disagreement_rate": 0.021634615384615384,
+      "min_disagreement_rate": 0.0078125,
+      "n": 13
+    },
+    "coda|0|22|16": {
+      "exact_zero_count": 6,
+      "max_disagreement_rate": 0.0625,
+      "mean_disagreement_rate": 0.03125,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "coda|0|22|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.03515625,
+      "mean_disagreement_rate": 0.018880208333333332,
+      "min_disagreement_rate": 0.00390625,
+      "n": 12
+    },
+    "coda|0|22|32": {
+      "exact_zero_count": 3,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.046875,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "coda|0|22|64": {
+      "exact_zero_count": 4,
+      "max_disagreement_rate": 0.0625,
+      "mean_disagreement_rate": 0.018028846153846152,
+      "min_disagreement_rate": 0.0,
+      "n": 13
+    },
+    "coda|0|23|128": {
+      "exact_zero_count": 4,
+      "max_disagreement_rate": 0.0234375,
+      "mean_disagreement_rate": 0.010817307692307692,
+      "min_disagreement_rate": 0.0,
+      "n": 13
+    },
+    "coda|0|23|16": {
+      "exact_zero_count": 10,
+      "max_disagreement_rate": 0.0625,
+      "mean_disagreement_rate": 0.010416666666666666,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "coda|0|23|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.03125,
+      "mean_disagreement_rate": 0.018880208333333332,
+      "min_disagreement_rate": 0.00390625,
+      "n": 12
+    },
+    "coda|0|23|32": {
+      "exact_zero_count": 9,
+      "max_disagreement_rate": 0.03125,
+      "mean_disagreement_rate": 0.011160714285714286,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "coda|0|23|64": {
+      "exact_zero_count": 7,
+      "max_disagreement_rate": 0.046875,
+      "mean_disagreement_rate": 0.010817307692307692,
+      "min_disagreement_rate": 0.0,
+      "n": 13
+    },
+    "coda|0|24|128": {
+      "exact_zero_count": 4,
+      "max_disagreement_rate": 0.03125,
+      "mean_disagreement_rate": 0.009014423076923076,
+      "min_disagreement_rate": 0.0,
+      "n": 13
+    },
+    "coda|0|24|16": {
+      "exact_zero_count": 11,
+      "max_disagreement_rate": 0.0625,
+      "mean_disagreement_rate": 0.005208333333333333,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "coda|0|24|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.03515625,
+      "mean_disagreement_rate": 0.0126953125,
+      "min_disagreement_rate": 0.00390625,
+      "n": 12
+    },
+    "coda|0|24|32": {
+      "exact_zero_count": 8,
+      "max_disagreement_rate": 0.0625,
+      "mean_disagreement_rate": 0.015625,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "coda|0|24|64": {
+      "exact_zero_count": 7,
+      "max_disagreement_rate": 0.046875,
+      "mean_disagreement_rate": 0.013221153846153846,
+      "min_disagreement_rate": 0.0,
+      "n": 13
+    },
+    "coda|0|25|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.0390625,
+      "mean_disagreement_rate": 0.025240384615384616,
+      "min_disagreement_rate": 0.0078125,
+      "n": 13
+    },
+    "coda|0|25|16": {
+      "exact_zero_count": 6,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.052083333333333336,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "coda|0|25|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.03515625,
+      "mean_disagreement_rate": 0.025065104166666668,
+      "min_disagreement_rate": 0.01171875,
+      "n": 12
+    },
+    "coda|0|25|32": {
+      "exact_zero_count": 5,
+      "max_disagreement_rate": 0.09375,
+      "mean_disagreement_rate": 0.026785714285714284,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "coda|0|25|64": {
+      "exact_zero_count": 2,
+      "max_disagreement_rate": 0.0625,
+      "mean_disagreement_rate": 0.02403846153846154,
+      "min_disagreement_rate": 0.0,
+      "n": 13
+    },
+    "coda|0|26|128": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.046875,
+      "mean_disagreement_rate": 0.021033653846153848,
+      "min_disagreement_rate": 0.0,
+      "n": 13
+    },
+    "coda|0|26|16": {
+      "exact_zero_count": 8,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.026041666666666668,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "coda|0|26|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.046875,
+      "mean_disagreement_rate": 0.024088541666666668,
+      "min_disagreement_rate": 0.0078125,
+      "n": 12
+    },
+    "coda|0|26|32": {
+      "exact_zero_count": 7,
+      "max_disagreement_rate": 0.0625,
+      "mean_disagreement_rate": 0.022321428571428572,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "coda|0|26|64": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.046875,
+      "mean_disagreement_rate": 0.02283653846153846,
+      "min_disagreement_rate": 0.0,
+      "n": 13
+    },
+    "coda|0|27|128": {
+      "exact_zero_count": 7,
+      "max_disagreement_rate": 0.0078125,
+      "mean_disagreement_rate": 0.003605769230769231,
+      "min_disagreement_rate": 0.0,
+      "n": 13
+    },
+    "coda|0|27|16": {
+      "exact_zero_count": 9,
+      "max_disagreement_rate": 0.0625,
+      "mean_disagreement_rate": 0.015625,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "coda|0|27|256": {
+      "exact_zero_count": 7,
+      "max_disagreement_rate": 0.01171875,
+      "mean_disagreement_rate": 0.0029296875,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "coda|0|27|32": {
+      "exact_zero_count": 10,
+      "max_disagreement_rate": 0.03125,
+      "mean_disagreement_rate": 0.008928571428571428,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "coda|0|27|64": {
+      "exact_zero_count": 8,
+      "max_disagreement_rate": 0.015625,
+      "mean_disagreement_rate": 0.006009615384615385,
+      "min_disagreement_rate": 0.0,
+      "n": 13
+    },
+    "prelude|0|0|128": {
+      "exact_zero_count": 9,
+      "max_disagreement_rate": 0.015625,
+      "mean_disagreement_rate": 0.0030048076923076925,
+      "min_disagreement_rate": 0.0,
+      "n": 13
+    },
+    "prelude|0|0|16": {
+      "exact_zero_count": 12,
+      "max_disagreement_rate": 0.0,
+      "mean_disagreement_rate": 0.0,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "prelude|0|0|256": {
+      "exact_zero_count": 6,
+      "max_disagreement_rate": 0.0078125,
+      "mean_disagreement_rate": 0.0029296875,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "prelude|0|0|32": {
+      "exact_zero_count": 14,
+      "max_disagreement_rate": 0.0,
+      "mean_disagreement_rate": 0.0,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "prelude|0|0|64": {
+      "exact_zero_count": 11,
+      "max_disagreement_rate": 0.015625,
+      "mean_disagreement_rate": 0.002403846153846154,
+      "min_disagreement_rate": 0.0,
+      "n": 13
+    },
+    "prelude|0|1|128": {
+      "exact_zero_count": 4,
+      "max_disagreement_rate": 0.0234375,
+      "mean_disagreement_rate": 0.008413461538461538,
+      "min_disagreement_rate": 0.0,
+      "n": 13
+    },
+    "prelude|0|1|16": {
+      "exact_zero_count": 9,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.020833333333333332,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "prelude|0|1|256": {
+      "exact_zero_count": 2,
+      "max_disagreement_rate": 0.0234375,
+      "mean_disagreement_rate": 0.009114583333333334,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "prelude|0|1|32": {
+      "exact_zero_count": 11,
+      "max_disagreement_rate": 0.03125,
+      "mean_disagreement_rate": 0.006696428571428571,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "prelude|0|1|64": {
+      "exact_zero_count": 4,
+      "max_disagreement_rate": 0.03125,
+      "mean_disagreement_rate": 0.014423076923076924,
+      "min_disagreement_rate": 0.0,
+      "n": 13
+    },
+    "prelude|0|2|128": {
+      "exact_zero_count": 6,
+      "max_disagreement_rate": 0.03125,
+      "mean_disagreement_rate": 0.007211538461538462,
+      "min_disagreement_rate": 0.0,
+      "n": 13
+    },
+    "prelude|0|2|16": {
+      "exact_zero_count": 11,
+      "max_disagreement_rate": 0.0625,
+      "mean_disagreement_rate": 0.005208333333333333,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "prelude|0|2|256": {
+      "exact_zero_count": 3,
+      "max_disagreement_rate": 0.01953125,
+      "mean_disagreement_rate": 0.007161458333333333,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "prelude|0|2|32": {
+      "exact_zero_count": 8,
+      "max_disagreement_rate": 0.0625,
+      "mean_disagreement_rate": 0.015625,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "prelude|0|2|64": {
+      "exact_zero_count": 6,
+      "max_disagreement_rate": 0.03125,
+      "mean_disagreement_rate": 0.009615384615384616,
+      "min_disagreement_rate": 0.0,
+      "n": 13
+    },
+    "prelude|0|3|128": {
+      "exact_zero_count": 2,
+      "max_disagreement_rate": 0.0390625,
+      "mean_disagreement_rate": 0.017427884615384616,
+      "min_disagreement_rate": 0.0,
+      "n": 13
+    },
+    "prelude|0|3|16": {
+      "exact_zero_count": 5,
+      "max_disagreement_rate": 0.0625,
+      "mean_disagreement_rate": 0.036458333333333336,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "prelude|0|3|256": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.0390625,
+      "mean_disagreement_rate": 0.015950520833333332,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "prelude|0|3|32": {
+      "exact_zero_count": 4,
+      "max_disagreement_rate": 0.0625,
+      "mean_disagreement_rate": 0.024553571428571428,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "prelude|0|3|64": {
+      "exact_zero_count": 5,
+      "max_disagreement_rate": 0.046875,
+      "mean_disagreement_rate": 0.016826923076923076,
+      "min_disagreement_rate": 0.0,
+      "n": 13
+    },
+    "prelude|0|4|128": {
+      "exact_zero_count": 5,
+      "max_disagreement_rate": 0.0234375,
+      "mean_disagreement_rate": 0.008413461538461538,
+      "min_disagreement_rate": 0.0,
+      "n": 13
+    },
+    "prelude|0|4|16": {
+      "exact_zero_count": 11,
+      "max_disagreement_rate": 0.0625,
+      "mean_disagreement_rate": 0.005208333333333333,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "prelude|0|4|256": {
+      "exact_zero_count": 2,
+      "max_disagreement_rate": 0.01953125,
+      "mean_disagreement_rate": 0.0087890625,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "prelude|0|4|32": {
+      "exact_zero_count": 13,
+      "max_disagreement_rate": 0.03125,
+      "mean_disagreement_rate": 0.002232142857142857,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "prelude|0|4|64": {
+      "exact_zero_count": 7,
+      "max_disagreement_rate": 0.046875,
+      "mean_disagreement_rate": 0.01201923076923077,
+      "min_disagreement_rate": 0.0,
+      "n": 13
+    },
+    "prelude|0|5|128": {
+      "exact_zero_count": 6,
+      "max_disagreement_rate": 0.03125,
+      "mean_disagreement_rate": 0.007211538461538462,
+      "min_disagreement_rate": 0.0,
+      "n": 13
+    },
+    "prelude|0|5|16": {
+      "exact_zero_count": 11,
+      "max_disagreement_rate": 0.0625,
+      "mean_disagreement_rate": 0.005208333333333333,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "prelude|0|5|256": {
+      "exact_zero_count": 3,
+      "max_disagreement_rate": 0.015625,
+      "mean_disagreement_rate": 0.006184895833333333,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "prelude|0|5|32": {
+      "exact_zero_count": 9,
+      "max_disagreement_rate": 0.0625,
+      "mean_disagreement_rate": 0.015625,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "prelude|0|5|64": {
+      "exact_zero_count": 5,
+      "max_disagreement_rate": 0.015625,
+      "mean_disagreement_rate": 0.009615384615384616,
+      "min_disagreement_rate": 0.0,
+      "n": 13
+    },
+    "prelude|0|6|128": {
+      "exact_zero_count": 4,
+      "max_disagreement_rate": 0.0234375,
+      "mean_disagreement_rate": 0.008413461538461538,
+      "min_disagreement_rate": 0.0,
+      "n": 13
+    },
+    "prelude|0|6|16": {
+      "exact_zero_count": 11,
+      "max_disagreement_rate": 0.0625,
+      "mean_disagreement_rate": 0.005208333333333333,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "prelude|0|6|256": {
+      "exact_zero_count": 2,
+      "max_disagreement_rate": 0.015625,
+      "mean_disagreement_rate": 0.005859375,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "prelude|0|6|32": {
+      "exact_zero_count": 9,
+      "max_disagreement_rate": 0.03125,
+      "mean_disagreement_rate": 0.011160714285714286,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "prelude|0|6|64": {
+      "exact_zero_count": 8,
+      "max_disagreement_rate": 0.03125,
+      "mean_disagreement_rate": 0.009615384615384616,
+      "min_disagreement_rate": 0.0,
+      "n": 13
+    },
+    "prelude|0|7|128": {
+      "exact_zero_count": 3,
+      "max_disagreement_rate": 0.0234375,
+      "mean_disagreement_rate": 0.01201923076923077,
+      "min_disagreement_rate": 0.0,
+      "n": 13
+    },
+    "prelude|0|7|16": {
+      "exact_zero_count": 10,
+      "max_disagreement_rate": 0.0625,
+      "mean_disagreement_rate": 0.010416666666666666,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "prelude|0|7|256": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.03515625,
+      "mean_disagreement_rate": 0.017252604166666668,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "prelude|0|7|32": {
+      "exact_zero_count": 10,
+      "max_disagreement_rate": 0.0625,
+      "mean_disagreement_rate": 0.011160714285714286,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "prelude|0|7|64": {
+      "exact_zero_count": 4,
+      "max_disagreement_rate": 0.03125,
+      "mean_disagreement_rate": 0.015625,
+      "min_disagreement_rate": 0.0,
+      "n": 13
+    },
+    "recurrent|0|10|128": {
+      "exact_zero_count": 2,
+      "max_disagreement_rate": 0.03125,
+      "mean_disagreement_rate": 0.021634615384615384,
+      "min_disagreement_rate": 0.0,
+      "n": 13
+    },
+    "recurrent|0|10|16": {
+      "exact_zero_count": 9,
+      "max_disagreement_rate": 0.0625,
+      "mean_disagreement_rate": 0.015625,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|0|10|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.03515625,
+      "mean_disagreement_rate": 0.021809895833333332,
+      "min_disagreement_rate": 0.01171875,
+      "n": 12
+    },
+    "recurrent|0|10|32": {
+      "exact_zero_count": 7,
+      "max_disagreement_rate": 0.09375,
+      "mean_disagreement_rate": 0.03125,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "recurrent|0|10|64": {
+      "exact_zero_count": 3,
+      "max_disagreement_rate": 0.09375,
+      "mean_disagreement_rate": 0.019230769230769232,
+      "min_disagreement_rate": 0.0,
+      "n": 13
+    },
+    "recurrent|0|11|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.0546875,
+      "mean_disagreement_rate": 0.027644230769230768,
+      "min_disagreement_rate": 0.0078125,
+      "n": 13
+    },
+    "recurrent|0|11|16": {
+      "exact_zero_count": 4,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.046875,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|0|11|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.05078125,
+      "mean_disagreement_rate": 0.0244140625,
+      "min_disagreement_rate": 0.01171875,
+      "n": 12
+    },
+    "recurrent|0|11|32": {
+      "exact_zero_count": 4,
+      "max_disagreement_rate": 0.09375,
+      "mean_disagreement_rate": 0.03794642857142857,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "recurrent|0|11|64": {
+      "exact_zero_count": 2,
+      "max_disagreement_rate": 0.046875,
+      "mean_disagreement_rate": 0.021634615384615384,
+      "min_disagreement_rate": 0.0,
+      "n": 13
+    },
+    "recurrent|0|12|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.046875,
+      "mean_disagreement_rate": 0.027043269230769232,
+      "min_disagreement_rate": 0.0078125,
+      "n": 13
+    },
+    "recurrent|0|12|16": {
+      "exact_zero_count": 2,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.08333333333333333,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|0|12|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.046875,
+      "mean_disagreement_rate": 0.033203125,
+      "min_disagreement_rate": 0.015625,
+      "n": 12
+    },
+    "recurrent|0|12|32": {
+      "exact_zero_count": 3,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.044642857142857144,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "recurrent|0|12|64": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.078125,
+      "mean_disagreement_rate": 0.040865384615384616,
+      "min_disagreement_rate": 0.015625,
+      "n": 13
+    },
+    "recurrent|0|13|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.078125,
+      "mean_disagreement_rate": 0.033052884615384616,
+      "min_disagreement_rate": 0.0078125,
+      "n": 13
+    },
+    "recurrent|0|13|16": {
+      "exact_zero_count": 5,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.07291666666666667,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|0|13|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.0390625,
+      "mean_disagreement_rate": 0.029947916666666668,
+      "min_disagreement_rate": 0.01953125,
+      "n": 12
+    },
+    "recurrent|0|13|32": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.0625,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "recurrent|0|13|64": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.078125,
+      "mean_disagreement_rate": 0.03485576923076923,
+      "min_disagreement_rate": 0.0,
+      "n": 13
+    },
+    "recurrent|0|14|128": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.078125,
+      "mean_disagreement_rate": 0.03245192307692308,
+      "min_disagreement_rate": 0.0,
+      "n": 13
+    },
+    "recurrent|0|14|16": {
+      "exact_zero_count": 4,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.057291666666666664,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|0|14|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.05859375,
+      "mean_disagreement_rate": 0.037109375,
+      "min_disagreement_rate": 0.0078125,
+      "n": 12
+    },
+    "recurrent|0|14|32": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.09375,
+      "mean_disagreement_rate": 0.04241071428571429,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "recurrent|0|14|64": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.078125,
+      "mean_disagreement_rate": 0.039663461538461536,
+      "min_disagreement_rate": 0.0,
+      "n": 13
+    },
+    "recurrent|0|15|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.0546875,
+      "mean_disagreement_rate": 0.03125,
+      "min_disagreement_rate": 0.0078125,
+      "n": 13
+    },
+    "recurrent|0|15|16": {
+      "exact_zero_count": 4,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.0625,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|0|15|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.05859375,
+      "mean_disagreement_rate": 0.037760416666666664,
+      "min_disagreement_rate": 0.01171875,
+      "n": 12
+    },
+    "recurrent|0|15|32": {
+      "exact_zero_count": 6,
+      "max_disagreement_rate": 0.15625,
+      "mean_disagreement_rate": 0.05133928571428571,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "recurrent|0|15|64": {
+      "exact_zero_count": 2,
+      "max_disagreement_rate": 0.09375,
+      "mean_disagreement_rate": 0.04326923076923077,
+      "min_disagreement_rate": 0.0,
+      "n": 13
+    },
+    "recurrent|0|16|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.0859375,
+      "mean_disagreement_rate": 0.043870192307692304,
+      "min_disagreement_rate": 0.0078125,
+      "n": 13
+    },
+    "recurrent|0|16|16": {
+      "exact_zero_count": 3,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.07291666666666667,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|0|16|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.078125,
+      "mean_disagreement_rate": 0.049153645833333336,
+      "min_disagreement_rate": 0.03125,
+      "n": 12
+    },
+    "recurrent|0|16|32": {
+      "exact_zero_count": 2,
+      "max_disagreement_rate": 0.15625,
+      "mean_disagreement_rate": 0.06696428571428571,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "recurrent|0|16|64": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.078125,
+      "mean_disagreement_rate": 0.046875,
+      "min_disagreement_rate": 0.015625,
+      "n": 13
+    },
+    "recurrent|0|17|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.0703125,
+      "mean_disagreement_rate": 0.038461538461538464,
+      "min_disagreement_rate": 0.0078125,
+      "n": 13
+    },
+    "recurrent|0|17|16": {
+      "exact_zero_count": 3,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.06770833333333333,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|0|17|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.046875,
+      "mean_disagreement_rate": 0.040364583333333336,
+      "min_disagreement_rate": 0.015625,
+      "n": 12
+    },
+    "recurrent|0|17|32": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.08705357142857142,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "recurrent|0|17|64": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.09375,
+      "mean_disagreement_rate": 0.04567307692307692,
+      "min_disagreement_rate": 0.015625,
+      "n": 13
+    },
+    "recurrent|0|18|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.1015625,
+      "mean_disagreement_rate": 0.05108173076923077,
+      "min_disagreement_rate": 0.0234375,
+      "n": 13
+    },
+    "recurrent|0|18|16": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.07291666666666667,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|0|18|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.08203125,
+      "mean_disagreement_rate": 0.046549479166666664,
+      "min_disagreement_rate": 0.03125,
+      "n": 12
+    },
+    "recurrent|0|18|32": {
+      "exact_zero_count": 2,
+      "max_disagreement_rate": 0.15625,
+      "mean_disagreement_rate": 0.06696428571428571,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "recurrent|0|18|64": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.09375,
+      "mean_disagreement_rate": 0.04927884615384615,
+      "min_disagreement_rate": 0.03125,
+      "n": 13
+    },
+    "recurrent|0|19|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.1015625,
+      "mean_disagreement_rate": 0.06009615384615385,
+      "min_disagreement_rate": 0.0234375,
+      "n": 13
+    },
+    "recurrent|0|19|16": {
+      "exact_zero_count": 2,
+      "max_disagreement_rate": 0.3125,
+      "mean_disagreement_rate": 0.10416666666666667,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|0|19|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.0859375,
+      "mean_disagreement_rate": 0.056315104166666664,
+      "min_disagreement_rate": 0.0390625,
+      "n": 12
+    },
+    "recurrent|0|19|32": {
+      "exact_zero_count": 2,
+      "max_disagreement_rate": 0.15625,
+      "mean_disagreement_rate": 0.060267857142857144,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "recurrent|0|19|64": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.140625,
+      "mean_disagreement_rate": 0.06610576923076923,
+      "min_disagreement_rate": 0.015625,
+      "n": 13
+    },
+    "recurrent|0|8|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.03125,
+      "mean_disagreement_rate": 0.020432692307692308,
+      "min_disagreement_rate": 0.0078125,
+      "n": 13
+    },
+    "recurrent|0|8|16": {
+      "exact_zero_count": 7,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.036458333333333336,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|0|8|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.02734375,
+      "mean_disagreement_rate": 0.017578125,
+      "min_disagreement_rate": 0.0078125,
+      "n": 12
+    },
+    "recurrent|0|8|32": {
+      "exact_zero_count": 3,
+      "max_disagreement_rate": 0.0625,
+      "mean_disagreement_rate": 0.029017857142857144,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "recurrent|0|8|64": {
+      "exact_zero_count": 3,
+      "max_disagreement_rate": 0.046875,
+      "mean_disagreement_rate": 0.02403846153846154,
+      "min_disagreement_rate": 0.0,
+      "n": 13
+    },
+    "recurrent|0|9|128": {
+      "exact_zero_count": 4,
+      "max_disagreement_rate": 0.03125,
+      "mean_disagreement_rate": 0.016826923076923076,
+      "min_disagreement_rate": 0.0,
+      "n": 13
+    },
+    "recurrent|0|9|16": {
+      "exact_zero_count": 6,
+      "max_disagreement_rate": 0.0625,
+      "mean_disagreement_rate": 0.03125,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|0|9|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.03515625,
+      "mean_disagreement_rate": 0.020833333333333332,
+      "min_disagreement_rate": 0.0078125,
+      "n": 12
+    },
+    "recurrent|0|9|32": {
+      "exact_zero_count": 4,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.03794642857142857,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "recurrent|0|9|64": {
+      "exact_zero_count": 2,
+      "max_disagreement_rate": 0.046875,
+      "mean_disagreement_rate": 0.02283653846153846,
+      "min_disagreement_rate": 0.0,
+      "n": 13
+    },
+    "recurrent|1|10|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.0703125,
+      "mean_disagreement_rate": 0.039663461538461536,
+      "min_disagreement_rate": 0.0234375,
+      "n": 13
+    },
+    "recurrent|1|10|16": {
+      "exact_zero_count": 2,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.078125,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|1|10|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.0703125,
+      "mean_disagreement_rate": 0.041015625,
+      "min_disagreement_rate": 0.015625,
+      "n": 12
+    },
+    "recurrent|1|10|32": {
+      "exact_zero_count": 3,
+      "max_disagreement_rate": 0.15625,
+      "mean_disagreement_rate": 0.07142857142857142,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "recurrent|1|10|64": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.078125,
+      "mean_disagreement_rate": 0.040865384615384616,
+      "min_disagreement_rate": 0.015625,
+      "n": 13
+    },
+    "recurrent|1|11|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.05709134615384615,
+      "min_disagreement_rate": 0.0234375,
+      "n": 13
+    },
+    "recurrent|1|11|16": {
+      "exact_zero_count": 5,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.046875,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|1|11|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.0859375,
+      "mean_disagreement_rate": 0.053059895833333336,
+      "min_disagreement_rate": 0.02734375,
+      "n": 12
+    },
+    "recurrent|1|11|32": {
+      "exact_zero_count": 4,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.0625,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "recurrent|1|11|64": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.051682692307692304,
+      "min_disagreement_rate": 0.03125,
+      "n": 13
+    },
+    "recurrent|1|12|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.09375,
+      "mean_disagreement_rate": 0.046274038461538464,
+      "min_disagreement_rate": 0.0078125,
+      "n": 13
+    },
+    "recurrent|1|12|16": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.09375,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|1|12|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.09765625,
+      "mean_disagreement_rate": 0.057291666666666664,
+      "min_disagreement_rate": 0.0234375,
+      "n": 12
+    },
+    "recurrent|1|12|32": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.15625,
+      "mean_disagreement_rate": 0.08258928571428571,
+      "min_disagreement_rate": 0.03125,
+      "n": 14
+    },
+    "recurrent|1|12|64": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.109375,
+      "mean_disagreement_rate": 0.054086538461538464,
+      "min_disagreement_rate": 0.0,
+      "n": 13
+    },
+    "recurrent|1|13|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.078125,
+      "mean_disagreement_rate": 0.043870192307692304,
+      "min_disagreement_rate": 0.0078125,
+      "n": 13
+    },
+    "recurrent|1|13|16": {
+      "exact_zero_count": 2,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.06770833333333333,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|1|13|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.09375,
+      "mean_disagreement_rate": 0.06282552083333333,
+      "min_disagreement_rate": 0.02734375,
+      "n": 12
+    },
+    "recurrent|1|13|32": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.07142857142857142,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "recurrent|1|13|64": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.06370192307692307,
+      "min_disagreement_rate": 0.046875,
+      "n": 13
+    },
+    "recurrent|1|14|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.09375,
+      "mean_disagreement_rate": 0.04927884615384615,
+      "min_disagreement_rate": 0.0078125,
+      "n": 13
+    },
+    "recurrent|1|14|16": {
+      "exact_zero_count": 10,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.015625,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|1|14|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.09375,
+      "mean_disagreement_rate": 0.057291666666666664,
+      "min_disagreement_rate": 0.03125,
+      "n": 12
+    },
+    "recurrent|1|14|32": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.0625,
+      "mean_disagreement_rate": 0.044642857142857144,
+      "min_disagreement_rate": 0.03125,
+      "n": 14
+    },
+    "recurrent|1|14|64": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.04927884615384615,
+      "min_disagreement_rate": 0.015625,
+      "n": 13
+    },
+    "recurrent|1|15|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.078125,
+      "mean_disagreement_rate": 0.05048076923076923,
+      "min_disagreement_rate": 0.015625,
+      "n": 13
+    },
+    "recurrent|1|15|16": {
+      "exact_zero_count": 7,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.036458333333333336,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|1|15|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.10546875,
+      "mean_disagreement_rate": 0.0732421875,
+      "min_disagreement_rate": 0.05078125,
+      "n": 12
+    },
+    "recurrent|1|15|32": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.0625,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "recurrent|1|15|64": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.109375,
+      "mean_disagreement_rate": 0.052884615384615384,
+      "min_disagreement_rate": 0.015625,
+      "n": 13
+    },
+    "recurrent|1|16|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.1015625,
+      "mean_disagreement_rate": 0.05588942307692308,
+      "min_disagreement_rate": 0.015625,
+      "n": 13
+    },
+    "recurrent|1|16|16": {
+      "exact_zero_count": 2,
+      "max_disagreement_rate": 0.3125,
+      "mean_disagreement_rate": 0.14583333333333334,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|1|16|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.09765625,
+      "mean_disagreement_rate": 0.0546875,
+      "min_disagreement_rate": 0.015625,
+      "n": 12
+    },
+    "recurrent|1|16|32": {
+      "exact_zero_count": 2,
+      "max_disagreement_rate": 0.21875,
+      "mean_disagreement_rate": 0.11830357142857142,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "recurrent|1|16|64": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.15625,
+      "mean_disagreement_rate": 0.07572115384615384,
+      "min_disagreement_rate": 0.03125,
+      "n": 13
+    },
+    "recurrent|1|17|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.09375,
+      "mean_disagreement_rate": 0.05829326923076923,
+      "min_disagreement_rate": 0.0078125,
+      "n": 13
+    },
+    "recurrent|1|17|16": {
+      "exact_zero_count": 3,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.09375,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|1|17|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.09375,
+      "mean_disagreement_rate": 0.060872395833333336,
+      "min_disagreement_rate": 0.02734375,
+      "n": 12
+    },
+    "recurrent|1|17|32": {
+      "exact_zero_count": 2,
+      "max_disagreement_rate": 0.15625,
+      "mean_disagreement_rate": 0.078125,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "recurrent|1|17|64": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.15625,
+      "mean_disagreement_rate": 0.08052884615384616,
+      "min_disagreement_rate": 0.015625,
+      "n": 13
+    },
+    "recurrent|1|18|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.09375,
+      "mean_disagreement_rate": 0.06490384615384616,
+      "min_disagreement_rate": 0.0390625,
+      "n": 13
+    },
+    "recurrent|1|18|16": {
+      "exact_zero_count": 3,
+      "max_disagreement_rate": 0.25,
+      "mean_disagreement_rate": 0.08333333333333333,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|1|18|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.11328125,
+      "mean_disagreement_rate": 0.07747395833333333,
+      "min_disagreement_rate": 0.0390625,
+      "n": 12
+    },
+    "recurrent|1|18|32": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.21875,
+      "mean_disagreement_rate": 0.12053571428571429,
+      "min_disagreement_rate": 0.03125,
+      "n": 14
+    },
+    "recurrent|1|18|64": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.171875,
+      "mean_disagreement_rate": 0.06850961538461539,
+      "min_disagreement_rate": 0.015625,
+      "n": 13
+    },
+    "recurrent|1|19|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.109375,
+      "mean_disagreement_rate": 0.07091346153846154,
+      "min_disagreement_rate": 0.03125,
+      "n": 13
+    },
+    "recurrent|1|19|16": {
+      "exact_zero_count": 2,
+      "max_disagreement_rate": 0.375,
+      "mean_disagreement_rate": 0.13541666666666666,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|1|19|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.1171875,
+      "mean_disagreement_rate": 0.07682291666666667,
+      "min_disagreement_rate": 0.0390625,
+      "n": 12
+    },
+    "recurrent|1|19|32": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.28125,
+      "mean_disagreement_rate": 0.12723214285714285,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "recurrent|1|19|64": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.140625,
+      "mean_disagreement_rate": 0.08653846153846154,
+      "min_disagreement_rate": 0.03125,
+      "n": 13
+    },
+    "recurrent|1|8|128": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.0546875,
+      "mean_disagreement_rate": 0.029447115384615384,
+      "min_disagreement_rate": 0.0,
+      "n": 13
+    },
+    "recurrent|1|8|16": {
+      "exact_zero_count": 3,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.09375,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|1|8|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.0625,
+      "mean_disagreement_rate": 0.040690104166666664,
+      "min_disagreement_rate": 0.01171875,
+      "n": 12
+    },
+    "recurrent|1|8|32": {
+      "exact_zero_count": 2,
+      "max_disagreement_rate": 0.15625,
+      "mean_disagreement_rate": 0.07142857142857142,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "recurrent|1|8|64": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.140625,
+      "mean_disagreement_rate": 0.055288461538461536,
+      "min_disagreement_rate": 0.015625,
+      "n": 13
+    },
+    "recurrent|1|9|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.0625,
+      "mean_disagreement_rate": 0.045072115384615384,
+      "min_disagreement_rate": 0.0234375,
+      "n": 13
+    },
+    "recurrent|1|9|16": {
+      "exact_zero_count": 6,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.046875,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|1|9|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.078125,
+      "mean_disagreement_rate": 0.052408854166666664,
+      "min_disagreement_rate": 0.03515625,
+      "n": 12
+    },
+    "recurrent|1|9|32": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.15625,
+      "mean_disagreement_rate": 0.078125,
+      "min_disagreement_rate": 0.03125,
+      "n": 14
+    },
+    "recurrent|1|9|64": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.09375,
+      "mean_disagreement_rate": 0.05048076923076923,
+      "min_disagreement_rate": 0.03125,
+      "n": 13
+    },
+    "recurrent|2|10|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.078125,
+      "mean_disagreement_rate": 0.055288461538461536,
+      "min_disagreement_rate": 0.015625,
+      "n": 13
+    },
+    "recurrent|2|10|16": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.25,
+      "mean_disagreement_rate": 0.109375,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|2|10|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.12890625,
+      "mean_disagreement_rate": 0.072265625,
+      "min_disagreement_rate": 0.04296875,
+      "n": 12
+    },
+    "recurrent|2|10|32": {
+      "exact_zero_count": 2,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.08258928571428571,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "recurrent|2|10|64": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.08533653846153846,
+      "min_disagreement_rate": 0.03125,
+      "n": 13
+    },
+    "recurrent|2|11|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.08233173076923077,
+      "min_disagreement_rate": 0.0234375,
+      "n": 13
+    },
+    "recurrent|2|11|16": {
+      "exact_zero_count": 2,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.08854166666666667,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|2|11|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.140625,
+      "mean_disagreement_rate": 0.09928385416666667,
+      "min_disagreement_rate": 0.0546875,
+      "n": 12
+    },
+    "recurrent|2|11|32": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.08035714285714286,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "recurrent|2|11|64": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.15625,
+      "mean_disagreement_rate": 0.09375,
+      "min_disagreement_rate": 0.015625,
+      "n": 13
+    },
+    "recurrent|2|12|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.140625,
+      "mean_disagreement_rate": 0.08533653846153846,
+      "min_disagreement_rate": 0.046875,
+      "n": 13
+    },
+    "recurrent|2|12|16": {
+      "exact_zero_count": 2,
+      "max_disagreement_rate": 0.25,
+      "mean_disagreement_rate": 0.109375,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|2|12|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.14453125,
+      "mean_disagreement_rate": 0.08561197916666667,
+      "min_disagreement_rate": 0.0390625,
+      "n": 12
+    },
+    "recurrent|2|12|32": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.21875,
+      "mean_disagreement_rate": 0.109375,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "recurrent|2|12|64": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.109375,
+      "mean_disagreement_rate": 0.09014423076923077,
+      "min_disagreement_rate": 0.03125,
+      "n": 13
+    },
+    "recurrent|2|13|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.1484375,
+      "mean_disagreement_rate": 0.078125,
+      "min_disagreement_rate": 0.046875,
+      "n": 13
+    },
+    "recurrent|2|13|16": {
+      "exact_zero_count": 2,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.078125,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|2|13|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.12109375,
+      "mean_disagreement_rate": 0.07877604166666667,
+      "min_disagreement_rate": 0.04296875,
+      "n": 12
+    },
+    "recurrent|2|13|32": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.15625,
+      "mean_disagreement_rate": 0.078125,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "recurrent|2|13|64": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.0829326923076923,
+      "min_disagreement_rate": 0.015625,
+      "n": 13
+    },
+    "recurrent|2|14|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.0829326923076923,
+      "min_disagreement_rate": 0.046875,
+      "n": 13
+    },
+    "recurrent|2|14|16": {
+      "exact_zero_count": 4,
+      "max_disagreement_rate": 0.3125,
+      "mean_disagreement_rate": 0.078125,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|2|14|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.16015625,
+      "mean_disagreement_rate": 0.09049479166666667,
+      "min_disagreement_rate": 0.0546875,
+      "n": 12
+    },
+    "recurrent|2|14|32": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.10491071428571429,
+      "min_disagreement_rate": 0.03125,
+      "n": 14
+    },
+    "recurrent|2|14|64": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.140625,
+      "mean_disagreement_rate": 0.0889423076923077,
+      "min_disagreement_rate": 0.03125,
+      "n": 13
+    },
+    "recurrent|2|15|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.109375,
+      "mean_disagreement_rate": 0.06670673076923077,
+      "min_disagreement_rate": 0.03125,
+      "n": 13
+    },
+    "recurrent|2|15|16": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.3125,
+      "mean_disagreement_rate": 0.125,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|2|15|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.15234375,
+      "mean_disagreement_rate": 0.08756510416666667,
+      "min_disagreement_rate": 0.05078125,
+      "n": 12
+    },
+    "recurrent|2|15|32": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.09151785714285714,
+      "min_disagreement_rate": 0.03125,
+      "n": 14
+    },
+    "recurrent|2|15|64": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.09375,
+      "mean_disagreement_rate": 0.06370192307692307,
+      "min_disagreement_rate": 0.03125,
+      "n": 13
+    },
+    "recurrent|2|16|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.09375,
+      "mean_disagreement_rate": 0.0673076923076923,
+      "min_disagreement_rate": 0.0234375,
+      "n": 13
+    },
+    "recurrent|2|16|16": {
+      "exact_zero_count": 2,
+      "max_disagreement_rate": 0.25,
+      "mean_disagreement_rate": 0.16145833333333334,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|2|16|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.140625,
+      "mean_disagreement_rate": 0.09602864583333333,
+      "min_disagreement_rate": 0.0546875,
+      "n": 12
+    },
+    "recurrent|2|16|32": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.28125,
+      "mean_disagreement_rate": 0.13169642857142858,
+      "min_disagreement_rate": 0.0625,
+      "n": 14
+    },
+    "recurrent|2|16|64": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.109375,
+      "mean_disagreement_rate": 0.078125,
+      "min_disagreement_rate": 0.03125,
+      "n": 13
+    },
+    "recurrent|2|17|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.08954326923076923,
+      "min_disagreement_rate": 0.03125,
+      "n": 13
+    },
+    "recurrent|2|17|16": {
+      "exact_zero_count": 2,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.10416666666666667,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|2|17|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.140625,
+      "mean_disagreement_rate": 0.0947265625,
+      "min_disagreement_rate": 0.03515625,
+      "n": 12
+    },
+    "recurrent|2|17|32": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.09821428571428571,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "recurrent|2|17|64": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.171875,
+      "mean_disagreement_rate": 0.0985576923076923,
+      "min_disagreement_rate": 0.03125,
+      "n": 13
+    },
+    "recurrent|2|18|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.1328125,
+      "mean_disagreement_rate": 0.0859375,
+      "min_disagreement_rate": 0.03125,
+      "n": 13
+    },
+    "recurrent|2|18|16": {
+      "exact_zero_count": 3,
+      "max_disagreement_rate": 0.3125,
+      "mean_disagreement_rate": 0.09895833333333333,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|2|18|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.2109375,
+      "mean_disagreement_rate": 0.095703125,
+      "min_disagreement_rate": 0.03515625,
+      "n": 12
+    },
+    "recurrent|2|18|32": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.10044642857142858,
+      "min_disagreement_rate": 0.0625,
+      "n": 14
+    },
+    "recurrent|2|18|64": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.09014423076923077,
+      "min_disagreement_rate": 0.03125,
+      "n": 13
+    },
+    "recurrent|2|19|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.08353365384615384,
+      "min_disagreement_rate": 0.046875,
+      "n": 13
+    },
+    "recurrent|2|19|16": {
+      "exact_zero_count": 2,
+      "max_disagreement_rate": 0.3125,
+      "mean_disagreement_rate": 0.109375,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|2|19|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.18359375,
+      "mean_disagreement_rate": 0.10872395833333333,
+      "min_disagreement_rate": 0.06640625,
+      "n": 12
+    },
+    "recurrent|2|19|32": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.10714285714285714,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "recurrent|2|19|64": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.25,
+      "mean_disagreement_rate": 0.10697115384615384,
+      "min_disagreement_rate": 0.015625,
+      "n": 13
+    },
+    "recurrent|2|8|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.1015625,
+      "mean_disagreement_rate": 0.07992788461538461,
+      "min_disagreement_rate": 0.03125,
+      "n": 13
+    },
+    "recurrent|2|8|16": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.25,
+      "mean_disagreement_rate": 0.09375,
+      "min_disagreement_rate": 0.0625,
+      "n": 12
+    },
+    "recurrent|2|8|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.08463541666666667,
+      "min_disagreement_rate": 0.03515625,
+      "n": 12
+    },
+    "recurrent|2|8|32": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.15625,
+      "mean_disagreement_rate": 0.08258928571428571,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "recurrent|2|8|64": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.140625,
+      "mean_disagreement_rate": 0.07932692307692307,
+      "min_disagreement_rate": 0.015625,
+      "n": 13
+    },
+    "recurrent|2|9|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.1171875,
+      "mean_disagreement_rate": 0.05588942307692308,
+      "min_disagreement_rate": 0.0234375,
+      "n": 13
+    },
+    "recurrent|2|9|16": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.375,
+      "mean_disagreement_rate": 0.13541666666666666,
+      "min_disagreement_rate": 0.0625,
+      "n": 12
+    },
+    "recurrent|2|9|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.10546875,
+      "mean_disagreement_rate": 0.06640625,
+      "min_disagreement_rate": 0.04296875,
+      "n": 12
+    },
+    "recurrent|2|9|32": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.10714285714285714,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "recurrent|2|9|64": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.140625,
+      "mean_disagreement_rate": 0.08533653846153846,
+      "min_disagreement_rate": 0.03125,
+      "n": 13
+    },
+    "recurrent|3|10|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.1484375,
+      "mean_disagreement_rate": 0.07091346153846154,
+      "min_disagreement_rate": 0.0234375,
+      "n": 13
+    },
+    "recurrent|3|10|16": {
+      "exact_zero_count": 4,
+      "max_disagreement_rate": 0.25,
+      "mean_disagreement_rate": 0.078125,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|3|10|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.0771484375,
+      "min_disagreement_rate": 0.03515625,
+      "n": 12
+    },
+    "recurrent|3|10|32": {
+      "exact_zero_count": 2,
+      "max_disagreement_rate": 0.25,
+      "mean_disagreement_rate": 0.07142857142857142,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "recurrent|3|10|64": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.07451923076923077,
+      "min_disagreement_rate": 0.03125,
+      "n": 13
+    },
+    "recurrent|3|11|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.171875,
+      "mean_disagreement_rate": 0.09915865384615384,
+      "min_disagreement_rate": 0.0390625,
+      "n": 13
+    },
+    "recurrent|3|11|16": {
+      "exact_zero_count": 2,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.078125,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|3|11|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.16015625,
+      "mean_disagreement_rate": 0.10774739583333333,
+      "min_disagreement_rate": 0.046875,
+      "n": 12
+    },
+    "recurrent|3|11|32": {
+      "exact_zero_count": 2,
+      "max_disagreement_rate": 0.25,
+      "mean_disagreement_rate": 0.10044642857142858,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "recurrent|3|11|64": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.15625,
+      "mean_disagreement_rate": 0.10817307692307693,
+      "min_disagreement_rate": 0.03125,
+      "n": 13
+    },
+    "recurrent|3|12|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.15625,
+      "mean_disagreement_rate": 0.10276442307692307,
+      "min_disagreement_rate": 0.03125,
+      "n": 13
+    },
+    "recurrent|3|12|16": {
+      "exact_zero_count": 3,
+      "max_disagreement_rate": 0.25,
+      "mean_disagreement_rate": 0.08333333333333333,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|3|12|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.1484375,
+      "mean_disagreement_rate": 0.09407552083333333,
+      "min_disagreement_rate": 0.05078125,
+      "n": 12
+    },
+    "recurrent|3|12|32": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.11607142857142858,
+      "min_disagreement_rate": 0.03125,
+      "n": 14
+    },
+    "recurrent|3|12|64": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.171875,
+      "mean_disagreement_rate": 0.10697115384615384,
+      "min_disagreement_rate": 0.046875,
+      "n": 13
+    },
+    "recurrent|3|13|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.15625,
+      "mean_disagreement_rate": 0.07932692307692307,
+      "min_disagreement_rate": 0.03125,
+      "n": 13
+    },
+    "recurrent|3|13|16": {
+      "exact_zero_count": 2,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.08854166666666667,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|3|13|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.11328125,
+      "mean_disagreement_rate": 0.08626302083333333,
+      "min_disagreement_rate": 0.0546875,
+      "n": 12
+    },
+    "recurrent|3|13|32": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.15625,
+      "mean_disagreement_rate": 0.09598214285714286,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "recurrent|3|13|64": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.171875,
+      "mean_disagreement_rate": 0.0889423076923077,
+      "min_disagreement_rate": 0.03125,
+      "n": 13
+    },
+    "recurrent|3|14|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.140625,
+      "mean_disagreement_rate": 0.07992788461538461,
+      "min_disagreement_rate": 0.0234375,
+      "n": 13
+    },
+    "recurrent|3|14|16": {
+      "exact_zero_count": 3,
+      "max_disagreement_rate": 0.375,
+      "mean_disagreement_rate": 0.109375,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|3|14|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.12890625,
+      "mean_disagreement_rate": 0.0869140625,
+      "min_disagreement_rate": 0.0546875,
+      "n": 12
+    },
+    "recurrent|3|14|32": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.21875,
+      "mean_disagreement_rate": 0.08705357142857142,
+      "min_disagreement_rate": 0.03125,
+      "n": 14
+    },
+    "recurrent|3|14|64": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.09375,
+      "mean_disagreement_rate": 0.0625,
+      "min_disagreement_rate": 0.015625,
+      "n": 13
+    },
+    "recurrent|3|15|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.140625,
+      "mean_disagreement_rate": 0.09495192307692307,
+      "min_disagreement_rate": 0.046875,
+      "n": 13
+    },
+    "recurrent|3|15|16": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.11979166666666667,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|3|15|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.19140625,
+      "mean_disagreement_rate": 0.107421875,
+      "min_disagreement_rate": 0.078125,
+      "n": 12
+    },
+    "recurrent|3|15|32": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.10491071428571429,
+      "min_disagreement_rate": 0.03125,
+      "n": 14
+    },
+    "recurrent|3|15|64": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.08774038461538461,
+      "min_disagreement_rate": 0.0,
+      "n": 13
+    },
+    "recurrent|3|16|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.21875,
+      "mean_disagreement_rate": 0.09795673076923077,
+      "min_disagreement_rate": 0.046875,
+      "n": 13
+    },
+    "recurrent|3|16|16": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.125,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|3|16|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.16796875,
+      "mean_disagreement_rate": 0.1181640625,
+      "min_disagreement_rate": 0.09375,
+      "n": 12
+    },
+    "recurrent|3|16|32": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.25,
+      "mean_disagreement_rate": 0.13616071428571427,
+      "min_disagreement_rate": 0.0625,
+      "n": 14
+    },
+    "recurrent|3|16|64": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.203125,
+      "mean_disagreement_rate": 0.10697115384615384,
+      "min_disagreement_rate": 0.046875,
+      "n": 13
+    },
+    "recurrent|3|17|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.1015625,
+      "mean_disagreement_rate": 0.06971153846153846,
+      "min_disagreement_rate": 0.015625,
+      "n": 13
+    },
+    "recurrent|3|17|16": {
+      "exact_zero_count": 3,
+      "max_disagreement_rate": 0.25,
+      "mean_disagreement_rate": 0.09895833333333333,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|3|17|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.09375,
+      "mean_disagreement_rate": 0.06770833333333333,
+      "min_disagreement_rate": 0.0234375,
+      "n": 12
+    },
+    "recurrent|3|17|32": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.10044642857142858,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "recurrent|3|17|64": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.07932692307692307,
+      "min_disagreement_rate": 0.03125,
+      "n": 13
+    },
+    "recurrent|3|18|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.1328125,
+      "mean_disagreement_rate": 0.08413461538461539,
+      "min_disagreement_rate": 0.0390625,
+      "n": 13
+    },
+    "recurrent|3|18|16": {
+      "exact_zero_count": 4,
+      "max_disagreement_rate": 0.4375,
+      "mean_disagreement_rate": 0.09375,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|3|18|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.140625,
+      "mean_disagreement_rate": 0.10579427083333333,
+      "min_disagreement_rate": 0.046875,
+      "n": 12
+    },
+    "recurrent|3|18|32": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.10714285714285714,
+      "min_disagreement_rate": 0.03125,
+      "n": 14
+    },
+    "recurrent|3|18|64": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.203125,
+      "mean_disagreement_rate": 0.10216346153846154,
+      "min_disagreement_rate": 0.03125,
+      "n": 13
+    },
+    "recurrent|3|19|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.15625,
+      "mean_disagreement_rate": 0.09254807692307693,
+      "min_disagreement_rate": 0.0546875,
+      "n": 13
+    },
+    "recurrent|3|19|16": {
+      "exact_zero_count": 2,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.09895833333333333,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|3|19|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.18359375,
+      "mean_disagreement_rate": 0.11979166666666667,
+      "min_disagreement_rate": 0.08203125,
+      "n": 12
+    },
+    "recurrent|3|19|32": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.10491071428571429,
+      "min_disagreement_rate": 0.03125,
+      "n": 14
+    },
+    "recurrent|3|19|64": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.234375,
+      "mean_disagreement_rate": 0.1045673076923077,
+      "min_disagreement_rate": 0.03125,
+      "n": 13
+    },
+    "recurrent|3|8|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.1015625,
+      "mean_disagreement_rate": 0.0673076923076923,
+      "min_disagreement_rate": 0.046875,
+      "n": 13
+    },
+    "recurrent|3|8|16": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.25,
+      "mean_disagreement_rate": 0.09895833333333333,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|3|8|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.11328125,
+      "mean_disagreement_rate": 0.07259114583333333,
+      "min_disagreement_rate": 0.01953125,
+      "n": 12
+    },
+    "recurrent|3|8|32": {
+      "exact_zero_count": 3,
+      "max_disagreement_rate": 0.15625,
+      "mean_disagreement_rate": 0.05133928571428571,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "recurrent|3|8|64": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.109375,
+      "mean_disagreement_rate": 0.052884615384615384,
+      "min_disagreement_rate": 0.015625,
+      "n": 13
+    },
+    "recurrent|3|9|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.1015625,
+      "mean_disagreement_rate": 0.0655048076923077,
+      "min_disagreement_rate": 0.0390625,
+      "n": 13
+    },
+    "recurrent|3|9|16": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.375,
+      "mean_disagreement_rate": 0.109375,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|3|9|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.140625,
+      "mean_disagreement_rate": 0.08984375,
+      "min_disagreement_rate": 0.05078125,
+      "n": 12
+    },
+    "recurrent|3|9|32": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.15625,
+      "mean_disagreement_rate": 0.08705357142857142,
+      "min_disagreement_rate": 0.03125,
+      "n": 14
+    },
+    "recurrent|3|9|64": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.140625,
+      "mean_disagreement_rate": 0.0733173076923077,
+      "min_disagreement_rate": 0.03125,
+      "n": 13
+    },
+    "recurrent|4|10|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.1171875,
+      "mean_disagreement_rate": 0.06430288461538461,
+      "min_disagreement_rate": 0.0234375,
+      "n": 13
+    },
+    "recurrent|4|10|16": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.11458333333333333,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|4|10|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.13671875,
+      "mean_disagreement_rate": 0.08365885416666667,
+      "min_disagreement_rate": 0.0390625,
+      "n": 12
+    },
+    "recurrent|4|10|32": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.07589285714285714,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "recurrent|4|10|64": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.109375,
+      "mean_disagreement_rate": 0.07932692307692307,
+      "min_disagreement_rate": 0.015625,
+      "n": 13
+    },
+    "recurrent|4|11|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.1328125,
+      "mean_disagreement_rate": 0.09375,
+      "min_disagreement_rate": 0.0390625,
+      "n": 13
+    },
+    "recurrent|4|11|16": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.3125,
+      "mean_disagreement_rate": 0.11458333333333333,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|4|11|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.171875,
+      "mean_disagreement_rate": 0.11067708333333333,
+      "min_disagreement_rate": 0.07421875,
+      "n": 12
+    },
+    "recurrent|4|11|32": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.15625,
+      "mean_disagreement_rate": 0.09598214285714286,
+      "min_disagreement_rate": 0.03125,
+      "n": 14
+    },
+    "recurrent|4|11|64": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.0985576923076923,
+      "min_disagreement_rate": 0.015625,
+      "n": 13
+    },
+    "recurrent|4|12|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.1484375,
+      "mean_disagreement_rate": 0.1015625,
+      "min_disagreement_rate": 0.0546875,
+      "n": 13
+    },
+    "recurrent|4|12|16": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.10416666666666667,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|4|12|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.15625,
+      "mean_disagreement_rate": 0.1142578125,
+      "min_disagreement_rate": 0.05078125,
+      "n": 12
+    },
+    "recurrent|4|12|32": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.10267857142857142,
+      "min_disagreement_rate": 0.03125,
+      "n": 14
+    },
+    "recurrent|4|12|64": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.10096153846153846,
+      "min_disagreement_rate": 0.046875,
+      "n": 13
+    },
+    "recurrent|4|13|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.140625,
+      "mean_disagreement_rate": 0.07572115384615384,
+      "min_disagreement_rate": 0.03125,
+      "n": 13
+    },
+    "recurrent|4|13|16": {
+      "exact_zero_count": 2,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.08333333333333333,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|4|13|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.08723958333333333,
+      "min_disagreement_rate": 0.0546875,
+      "n": 12
+    },
+    "recurrent|4|13|32": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.21875,
+      "mean_disagreement_rate": 0.10714285714285714,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "recurrent|4|13|64": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.15625,
+      "mean_disagreement_rate": 0.08774038461538461,
+      "min_disagreement_rate": 0.03125,
+      "n": 13
+    },
+    "recurrent|4|14|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.09375,
+      "mean_disagreement_rate": 0.06490384615384616,
+      "min_disagreement_rate": 0.03125,
+      "n": 13
+    },
+    "recurrent|4|14|16": {
+      "exact_zero_count": 5,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.0625,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|4|14|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.15625,
+      "mean_disagreement_rate": 0.08138020833333333,
+      "min_disagreement_rate": 0.0390625,
+      "n": 12
+    },
+    "recurrent|4|14|32": {
+      "exact_zero_count": 3,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.05580357142857143,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "recurrent|4|14|64": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.109375,
+      "mean_disagreement_rate": 0.06009615384615385,
+      "min_disagreement_rate": 0.0,
+      "n": 13
+    },
+    "recurrent|4|15|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.1484375,
+      "mean_disagreement_rate": 0.09194711538461539,
+      "min_disagreement_rate": 0.046875,
+      "n": 13
+    },
+    "recurrent|4|15|16": {
+      "exact_zero_count": 2,
+      "max_disagreement_rate": 0.25,
+      "mean_disagreement_rate": 0.09375,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|4|15|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.13671875,
+      "mean_disagreement_rate": 0.09700520833333333,
+      "min_disagreement_rate": 0.0625,
+      "n": 12
+    },
+    "recurrent|4|15|32": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.10491071428571429,
+      "min_disagreement_rate": 0.03125,
+      "n": 14
+    },
+    "recurrent|4|15|64": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.140625,
+      "mean_disagreement_rate": 0.0829326923076923,
+      "min_disagreement_rate": 0.046875,
+      "n": 13
+    },
+    "recurrent|4|16|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.140625,
+      "mean_disagreement_rate": 0.07692307692307693,
+      "min_disagreement_rate": 0.0234375,
+      "n": 13
+    },
+    "recurrent|4|16|16": {
+      "exact_zero_count": 4,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.057291666666666664,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|4|16|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.15625,
+      "mean_disagreement_rate": 0.0947265625,
+      "min_disagreement_rate": 0.05078125,
+      "n": 12
+    },
+    "recurrent|4|16|32": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.25,
+      "mean_disagreement_rate": 0.10491071428571429,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "recurrent|4|16|64": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.140625,
+      "mean_disagreement_rate": 0.0829326923076923,
+      "min_disagreement_rate": 0.03125,
+      "n": 13
+    },
+    "recurrent|4|17|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.1328125,
+      "mean_disagreement_rate": 0.09435096153846154,
+      "min_disagreement_rate": 0.046875,
+      "n": 13
+    },
+    "recurrent|4|17|16": {
+      "exact_zero_count": 2,
+      "max_disagreement_rate": 0.375,
+      "mean_disagreement_rate": 0.140625,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|4|17|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.12890625,
+      "mean_disagreement_rate": 0.1025390625,
+      "min_disagreement_rate": 0.0546875,
+      "n": 12
+    },
+    "recurrent|4|17|32": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.25,
+      "mean_disagreement_rate": 0.11607142857142858,
+      "min_disagreement_rate": 0.03125,
+      "n": 14
+    },
+    "recurrent|4|17|64": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.09615384615384616,
+      "min_disagreement_rate": 0.03125,
+      "n": 13
+    },
+    "recurrent|4|18|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.140625,
+      "mean_disagreement_rate": 0.08473557692307693,
+      "min_disagreement_rate": 0.0390625,
+      "n": 13
+    },
+    "recurrent|4|18|16": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.25,
+      "mean_disagreement_rate": 0.14583333333333334,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|4|18|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.14453125,
+      "mean_disagreement_rate": 0.08854166666666667,
+      "min_disagreement_rate": 0.04296875,
+      "n": 12
+    },
+    "recurrent|4|18|32": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.25,
+      "mean_disagreement_rate": 0.12946428571428573,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "recurrent|4|18|64": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.140625,
+      "mean_disagreement_rate": 0.08533653846153846,
+      "min_disagreement_rate": 0.046875,
+      "n": 13
+    },
+    "recurrent|4|19|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.1328125,
+      "mean_disagreement_rate": 0.07391826923076923,
+      "min_disagreement_rate": 0.0390625,
+      "n": 13
+    },
+    "recurrent|4|19|16": {
+      "exact_zero_count": 3,
+      "max_disagreement_rate": 0.3125,
+      "mean_disagreement_rate": 0.09895833333333333,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|4|19|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.15625,
+      "mean_disagreement_rate": 0.09049479166666667,
+      "min_disagreement_rate": 0.0390625,
+      "n": 12
+    },
+    "recurrent|4|19|32": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.06473214285714286,
+      "min_disagreement_rate": 0.03125,
+      "n": 14
+    },
+    "recurrent|4|19|64": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.15625,
+      "mean_disagreement_rate": 0.06009615384615385,
+      "min_disagreement_rate": 0.015625,
+      "n": 13
+    },
+    "recurrent|4|8|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.140625,
+      "mean_disagreement_rate": 0.08473557692307693,
+      "min_disagreement_rate": 0.03125,
+      "n": 13
+    },
+    "recurrent|4|8|16": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.375,
+      "mean_disagreement_rate": 0.09375,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|4|8|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.15625,
+      "mean_disagreement_rate": 0.09895833333333333,
+      "min_disagreement_rate": 0.0625,
+      "n": 12
+    },
+    "recurrent|4|8|32": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.15625,
+      "mean_disagreement_rate": 0.09151785714285714,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "recurrent|4|8|64": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.140625,
+      "mean_disagreement_rate": 0.08413461538461539,
+      "min_disagreement_rate": 0.015625,
+      "n": 13
+    },
+    "recurrent|4|9|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.1328125,
+      "mean_disagreement_rate": 0.07091346153846154,
+      "min_disagreement_rate": 0.0234375,
+      "n": 13
+    },
+    "recurrent|4|9|16": {
+      "exact_zero_count": 6,
+      "max_disagreement_rate": 0.25,
+      "mean_disagreement_rate": 0.046875,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|4|9|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.12890625,
+      "mean_disagreement_rate": 0.07682291666666667,
+      "min_disagreement_rate": 0.0546875,
+      "n": 12
+    },
+    "recurrent|4|9|32": {
+      "exact_zero_count": 2,
+      "max_disagreement_rate": 0.21875,
+      "mean_disagreement_rate": 0.08705357142857142,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "recurrent|4|9|64": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.09615384615384616,
+      "min_disagreement_rate": 0.03125,
+      "n": 13
+    },
+    "recurrent|5|10|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.0859375,
+      "mean_disagreement_rate": 0.055288461538461536,
+      "min_disagreement_rate": 0.0234375,
+      "n": 13
+    },
+    "recurrent|5|10|16": {
+      "exact_zero_count": 2,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.07291666666666667,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|5|10|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.1171875,
+      "mean_disagreement_rate": 0.072265625,
+      "min_disagreement_rate": 0.0390625,
+      "n": 12
+    },
+    "recurrent|5|10|32": {
+      "exact_zero_count": 2,
+      "max_disagreement_rate": 0.15625,
+      "mean_disagreement_rate": 0.0625,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "recurrent|5|10|64": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.06610576923076923,
+      "min_disagreement_rate": 0.015625,
+      "n": 13
+    },
+    "recurrent|5|11|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.09375,
+      "mean_disagreement_rate": 0.0625,
+      "min_disagreement_rate": 0.03125,
+      "n": 13
+    },
+    "recurrent|5|11|16": {
+      "exact_zero_count": 6,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.052083333333333336,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|5|11|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.140625,
+      "mean_disagreement_rate": 0.09049479166666667,
+      "min_disagreement_rate": 0.0625,
+      "n": 12
+    },
+    "recurrent|5|11|32": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.09375,
+      "min_disagreement_rate": 0.03125,
+      "n": 14
+    },
+    "recurrent|5|11|64": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.08052884615384616,
+      "min_disagreement_rate": 0.03125,
+      "n": 13
+    },
+    "recurrent|5|12|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.1328125,
+      "mean_disagreement_rate": 0.06971153846153846,
+      "min_disagreement_rate": 0.0390625,
+      "n": 13
+    },
+    "recurrent|5|12|16": {
+      "exact_zero_count": 4,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.08333333333333333,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|5|12|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.15234375,
+      "mean_disagreement_rate": 0.08854166666666667,
+      "min_disagreement_rate": 0.0390625,
+      "n": 12
+    },
+    "recurrent|5|12|32": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.10714285714285714,
+      "min_disagreement_rate": 0.03125,
+      "n": 14
+    },
+    "recurrent|5|12|64": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.109375,
+      "mean_disagreement_rate": 0.0673076923076923,
+      "min_disagreement_rate": 0.03125,
+      "n": 13
+    },
+    "recurrent|5|13|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.1171875,
+      "mean_disagreement_rate": 0.06790865384615384,
+      "min_disagreement_rate": 0.0234375,
+      "n": 13
+    },
+    "recurrent|5|13|16": {
+      "exact_zero_count": 6,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.057291666666666664,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|5|13|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.10546875,
+      "mean_disagreement_rate": 0.07682291666666667,
+      "min_disagreement_rate": 0.05078125,
+      "n": 12
+    },
+    "recurrent|5|13|32": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.15625,
+      "mean_disagreement_rate": 0.08035714285714286,
+      "min_disagreement_rate": 0.03125,
+      "n": 14
+    },
+    "recurrent|5|13|64": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.0673076923076923,
+      "min_disagreement_rate": 0.03125,
+      "n": 13
+    },
+    "recurrent|5|14|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.109375,
+      "mean_disagreement_rate": 0.0673076923076923,
+      "min_disagreement_rate": 0.046875,
+      "n": 13
+    },
+    "recurrent|5|14|16": {
+      "exact_zero_count": 7,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.03125,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|5|14|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.12890625,
+      "mean_disagreement_rate": 0.07747395833333333,
+      "min_disagreement_rate": 0.046875,
+      "n": 12
+    },
+    "recurrent|5|14|32": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.21875,
+      "mean_disagreement_rate": 0.08258928571428571,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "recurrent|5|14|64": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.140625,
+      "mean_disagreement_rate": 0.06370192307692307,
+      "min_disagreement_rate": 0.015625,
+      "n": 13
+    },
+    "recurrent|5|15|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.078125,
+      "mean_disagreement_rate": 0.040865384615384616,
+      "min_disagreement_rate": 0.015625,
+      "n": 13
+    },
+    "recurrent|5|15|16": {
+      "exact_zero_count": 5,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.046875,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|5|15|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.10546875,
+      "mean_disagreement_rate": 0.06412760416666667,
+      "min_disagreement_rate": 0.02734375,
+      "n": 12
+    },
+    "recurrent|5|15|32": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.15625,
+      "mean_disagreement_rate": 0.09151785714285714,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "recurrent|5|15|64": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.06490384615384616,
+      "min_disagreement_rate": 0.015625,
+      "n": 13
+    },
+    "recurrent|5|16|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.1015625,
+      "mean_disagreement_rate": 0.06129807692307692,
+      "min_disagreement_rate": 0.015625,
+      "n": 13
+    },
+    "recurrent|5|16|16": {
+      "exact_zero_count": 6,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.036458333333333336,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|5|16|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.15234375,
+      "mean_disagreement_rate": 0.07747395833333333,
+      "min_disagreement_rate": 0.0390625,
+      "n": 12
+    },
+    "recurrent|5|16|32": {
+      "exact_zero_count": 3,
+      "max_disagreement_rate": 0.3125,
+      "mean_disagreement_rate": 0.06696428571428571,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "recurrent|5|16|64": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.06009615384615385,
+      "min_disagreement_rate": 0.0,
+      "n": 13
+    },
+    "recurrent|5|17|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.1015625,
+      "mean_disagreement_rate": 0.06670673076923077,
+      "min_disagreement_rate": 0.0234375,
+      "n": 13
+    },
+    "recurrent|5|17|16": {
+      "exact_zero_count": 2,
+      "max_disagreement_rate": 0.25,
+      "mean_disagreement_rate": 0.09895833333333333,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|5|17|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.12109375,
+      "mean_disagreement_rate": 0.0712890625,
+      "min_disagreement_rate": 0.0234375,
+      "n": 12
+    },
+    "recurrent|5|17|32": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.21875,
+      "mean_disagreement_rate": 0.10491071428571429,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "recurrent|5|17|64": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.07451923076923077,
+      "min_disagreement_rate": 0.03125,
+      "n": 13
+    },
+    "recurrent|5|18|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.140625,
+      "mean_disagreement_rate": 0.07752403846153846,
+      "min_disagreement_rate": 0.03125,
+      "n": 13
+    },
+    "recurrent|5|18|16": {
+      "exact_zero_count": 5,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.052083333333333336,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|5|18|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.16015625,
+      "mean_disagreement_rate": 0.078125,
+      "min_disagreement_rate": 0.0390625,
+      "n": 12
+    },
+    "recurrent|5|18|32": {
+      "exact_zero_count": 2,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.060267857142857144,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "recurrent|5|18|64": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.06610576923076923,
+      "min_disagreement_rate": 0.015625,
+      "n": 13
+    },
+    "recurrent|5|19|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.1328125,
+      "mean_disagreement_rate": 0.08353365384615384,
+      "min_disagreement_rate": 0.0390625,
+      "n": 13
+    },
+    "recurrent|5|19|16": {
+      "exact_zero_count": 2,
+      "max_disagreement_rate": 0.25,
+      "mean_disagreement_rate": 0.10416666666666667,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|5|19|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.19921875,
+      "mean_disagreement_rate": 0.09895833333333333,
+      "min_disagreement_rate": 0.05078125,
+      "n": 12
+    },
+    "recurrent|5|19|32": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.15625,
+      "mean_disagreement_rate": 0.09821428571428571,
+      "min_disagreement_rate": 0.03125,
+      "n": 14
+    },
+    "recurrent|5|19|64": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.203125,
+      "mean_disagreement_rate": 0.09375,
+      "min_disagreement_rate": 0.03125,
+      "n": 13
+    },
+    "recurrent|5|8|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.1015625,
+      "mean_disagreement_rate": 0.07391826923076923,
+      "min_disagreement_rate": 0.046875,
+      "n": 13
+    },
+    "recurrent|5|8|16": {
+      "exact_zero_count": 2,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.10416666666666667,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|5|8|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.13671875,
+      "mean_disagreement_rate": 0.0927734375,
+      "min_disagreement_rate": 0.0546875,
+      "n": 12
+    },
+    "recurrent|5|8|32": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.07142857142857142,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "recurrent|5|8|64": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.109375,
+      "mean_disagreement_rate": 0.06971153846153846,
+      "min_disagreement_rate": 0.046875,
+      "n": 13
+    },
+    "recurrent|5|9|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.078125,
+      "mean_disagreement_rate": 0.057692307692307696,
+      "min_disagreement_rate": 0.015625,
+      "n": 13
+    },
+    "recurrent|5|9|16": {
+      "exact_zero_count": 3,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.0625,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|5|9|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.1015625,
+      "mean_disagreement_rate": 0.06315104166666667,
+      "min_disagreement_rate": 0.0390625,
+      "n": 12
+    },
+    "recurrent|5|9|32": {
+      "exact_zero_count": 2,
+      "max_disagreement_rate": 0.15625,
+      "mean_disagreement_rate": 0.078125,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "recurrent|5|9|64": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.15625,
+      "mean_disagreement_rate": 0.0673076923076923,
+      "min_disagreement_rate": 0.03125,
+      "n": 13
+    },
+    "recurrent|6|10|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.1015625,
+      "mean_disagreement_rate": 0.05829326923076923,
+      "min_disagreement_rate": 0.015625,
+      "n": 13
+    },
+    "recurrent|6|10|16": {
+      "exact_zero_count": 3,
+      "max_disagreement_rate": 0.25,
+      "mean_disagreement_rate": 0.10416666666666667,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|6|10|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.109375,
+      "mean_disagreement_rate": 0.057942708333333336,
+      "min_disagreement_rate": 0.015625,
+      "n": 12
+    },
+    "recurrent|6|10|32": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.21875,
+      "mean_disagreement_rate": 0.10491071428571429,
+      "min_disagreement_rate": 0.03125,
+      "n": 14
+    },
+    "recurrent|6|10|64": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.140625,
+      "mean_disagreement_rate": 0.06009615384615385,
+      "min_disagreement_rate": 0.015625,
+      "n": 13
+    },
+    "recurrent|6|11|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.09375,
+      "mean_disagreement_rate": 0.04807692307692308,
+      "min_disagreement_rate": 0.015625,
+      "n": 13
+    },
+    "recurrent|6|11|16": {
+      "exact_zero_count": 6,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.057291666666666664,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|6|11|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.10546875,
+      "mean_disagreement_rate": 0.059895833333333336,
+      "min_disagreement_rate": 0.0234375,
+      "n": 12
+    },
+    "recurrent|6|11|32": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.06919642857142858,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "recurrent|6|11|64": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.09375,
+      "mean_disagreement_rate": 0.05889423076923077,
+      "min_disagreement_rate": 0.015625,
+      "n": 13
+    },
+    "recurrent|6|12|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.078125,
+      "mean_disagreement_rate": 0.05588942307692308,
+      "min_disagreement_rate": 0.015625,
+      "n": 13
+    },
+    "recurrent|6|12|16": {
+      "exact_zero_count": 6,
+      "max_disagreement_rate": 0.25,
+      "mean_disagreement_rate": 0.052083333333333336,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|6|12|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.1015625,
+      "mean_disagreement_rate": 0.056966145833333336,
+      "min_disagreement_rate": 0.03515625,
+      "n": 12
+    },
+    "recurrent|6|12|32": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.21875,
+      "mean_disagreement_rate": 0.08258928571428571,
+      "min_disagreement_rate": 0.03125,
+      "n": 14
+    },
+    "recurrent|6|12|64": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.109375,
+      "mean_disagreement_rate": 0.057692307692307696,
+      "min_disagreement_rate": 0.03125,
+      "n": 13
+    },
+    "recurrent|6|13|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.0859375,
+      "mean_disagreement_rate": 0.04927884615384615,
+      "min_disagreement_rate": 0.0234375,
+      "n": 13
+    },
+    "recurrent|6|13|16": {
+      "exact_zero_count": 8,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.026041666666666668,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|6|13|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.1171875,
+      "mean_disagreement_rate": 0.06705729166666667,
+      "min_disagreement_rate": 0.0234375,
+      "n": 12
+    },
+    "recurrent|6|13|32": {
+      "exact_zero_count": 3,
+      "max_disagreement_rate": 0.15625,
+      "mean_disagreement_rate": 0.05803571428571429,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "recurrent|6|13|64": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.05889423076923077,
+      "min_disagreement_rate": 0.015625,
+      "n": 13
+    },
+    "recurrent|6|14|128": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.0625,
+      "mean_disagreement_rate": 0.04146634615384615,
+      "min_disagreement_rate": 0.0,
+      "n": 13
+    },
+    "recurrent|6|14|16": {
+      "exact_zero_count": 7,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.03125,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|6|14|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.05859375,
+      "mean_disagreement_rate": 0.043619791666666664,
+      "min_disagreement_rate": 0.02734375,
+      "n": 12
+    },
+    "recurrent|6|14|32": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.15625,
+      "mean_disagreement_rate": 0.05803571428571429,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "recurrent|6|14|64": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.09375,
+      "mean_disagreement_rate": 0.03485576923076923,
+      "min_disagreement_rate": 0.0,
+      "n": 13
+    },
+    "recurrent|6|15|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.078125,
+      "mean_disagreement_rate": 0.04447115384615385,
+      "min_disagreement_rate": 0.0078125,
+      "n": 13
+    },
+    "recurrent|6|15|16": {
+      "exact_zero_count": 3,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.057291666666666664,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|6|15|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.0859375,
+      "mean_disagreement_rate": 0.051106770833333336,
+      "min_disagreement_rate": 0.03515625,
+      "n": 12
+    },
+    "recurrent|6|15|32": {
+      "exact_zero_count": 2,
+      "max_disagreement_rate": 0.15625,
+      "mean_disagreement_rate": 0.060267857142857144,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "recurrent|6|15|64": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.109375,
+      "mean_disagreement_rate": 0.055288461538461536,
+      "min_disagreement_rate": 0.015625,
+      "n": 13
+    },
+    "recurrent|6|16|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.0859375,
+      "mean_disagreement_rate": 0.04807692307692308,
+      "min_disagreement_rate": 0.0234375,
+      "n": 13
+    },
+    "recurrent|6|16|16": {
+      "exact_zero_count": 8,
+      "max_disagreement_rate": 0.25,
+      "mean_disagreement_rate": 0.057291666666666664,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|6|16|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.09765625,
+      "mean_disagreement_rate": 0.056315104166666664,
+      "min_disagreement_rate": 0.0390625,
+      "n": 12
+    },
+    "recurrent|6|16|32": {
+      "exact_zero_count": 4,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.04241071428571429,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "recurrent|6|16|64": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.09375,
+      "mean_disagreement_rate": 0.04927884615384615,
+      "min_disagreement_rate": 0.015625,
+      "n": 13
+    },
+    "recurrent|6|17|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.0546875,
+      "mean_disagreement_rate": 0.03064903846153846,
+      "min_disagreement_rate": 0.0078125,
+      "n": 13
+    },
+    "recurrent|6|17|16": {
+      "exact_zero_count": 4,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.057291666666666664,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|6|17|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.05859375,
+      "mean_disagreement_rate": 0.032552083333333336,
+      "min_disagreement_rate": 0.01171875,
+      "n": 12
+    },
+    "recurrent|6|17|32": {
+      "exact_zero_count": 5,
+      "max_disagreement_rate": 0.0625,
+      "mean_disagreement_rate": 0.029017857142857144,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "recurrent|6|17|64": {
+      "exact_zero_count": 3,
+      "max_disagreement_rate": 0.046875,
+      "mean_disagreement_rate": 0.028846153846153848,
+      "min_disagreement_rate": 0.0,
+      "n": 13
+    },
+    "recurrent|6|18|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.109375,
+      "mean_disagreement_rate": 0.05048076923076923,
+      "min_disagreement_rate": 0.015625,
+      "n": 13
+    },
+    "recurrent|6|18|16": {
+      "exact_zero_count": 6,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.046875,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|6|18|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.078125,
+      "mean_disagreement_rate": 0.049153645833333336,
+      "min_disagreement_rate": 0.0234375,
+      "n": 12
+    },
+    "recurrent|6|18|32": {
+      "exact_zero_count": 4,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.046875,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "recurrent|6|18|64": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.09375,
+      "mean_disagreement_rate": 0.04927884615384615,
+      "min_disagreement_rate": 0.0,
+      "n": 13
+    },
+    "recurrent|6|19|128": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.0703125,
+      "mean_disagreement_rate": 0.039663461538461536,
+      "min_disagreement_rate": 0.0,
+      "n": 13
+    },
+    "recurrent|6|19|16": {
+      "exact_zero_count": 3,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.057291666666666664,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|6|19|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.0625,
+      "mean_disagreement_rate": 0.046875,
+      "min_disagreement_rate": 0.02734375,
+      "n": 12
+    },
+    "recurrent|6|19|32": {
+      "exact_zero_count": 2,
+      "max_disagreement_rate": 0.15625,
+      "mean_disagreement_rate": 0.05357142857142857,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "recurrent|6|19|64": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.09375,
+      "mean_disagreement_rate": 0.038461538461538464,
+      "min_disagreement_rate": 0.015625,
+      "n": 13
+    },
+    "recurrent|6|8|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.0546875,
+      "mean_disagreement_rate": 0.030048076923076924,
+      "min_disagreement_rate": 0.0078125,
+      "n": 13
+    },
+    "recurrent|6|8|16": {
+      "exact_zero_count": 7,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.036458333333333336,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|6|8|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.09765625,
+      "mean_disagreement_rate": 0.039388020833333336,
+      "min_disagreement_rate": 0.01953125,
+      "n": 12
+    },
+    "recurrent|6|8|32": {
+      "exact_zero_count": 4,
+      "max_disagreement_rate": 0.09375,
+      "mean_disagreement_rate": 0.033482142857142856,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "recurrent|6|8|64": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.09375,
+      "mean_disagreement_rate": 0.030048076923076924,
+      "min_disagreement_rate": 0.0,
+      "n": 13
+    },
+    "recurrent|6|9|128": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.0625,
+      "mean_disagreement_rate": 0.033052884615384616,
+      "min_disagreement_rate": 0.0,
+      "n": 13
+    },
+    "recurrent|6|9|16": {
+      "exact_zero_count": 2,
+      "max_disagreement_rate": 0.25,
+      "mean_disagreement_rate": 0.09895833333333333,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|6|9|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.09765625,
+      "mean_disagreement_rate": 0.062174479166666664,
+      "min_disagreement_rate": 0.02734375,
+      "n": 12
+    },
+    "recurrent|6|9|32": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.078125,
+      "min_disagreement_rate": 0.03125,
+      "n": 14
+    },
+    "recurrent|6|9|64": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.09375,
+      "mean_disagreement_rate": 0.042067307692307696,
+      "min_disagreement_rate": 0.0,
+      "n": 13
+    },
+    "recurrent|7|10|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.0625,
+      "mean_disagreement_rate": 0.03786057692307692,
+      "min_disagreement_rate": 0.0234375,
+      "n": 13
+    },
+    "recurrent|7|10|16": {
+      "exact_zero_count": 8,
+      "max_disagreement_rate": 0.0625,
+      "mean_disagreement_rate": 0.020833333333333332,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|7|10|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.0625,
+      "mean_disagreement_rate": 0.037434895833333336,
+      "min_disagreement_rate": 0.0078125,
+      "n": 12
+    },
+    "recurrent|7|10|32": {
+      "exact_zero_count": 2,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.05580357142857143,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "recurrent|7|10|64": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.09375,
+      "mean_disagreement_rate": 0.046875,
+      "min_disagreement_rate": 0.015625,
+      "n": 13
+    },
+    "recurrent|7|11|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.09375,
+      "mean_disagreement_rate": 0.052884615384615384,
+      "min_disagreement_rate": 0.0234375,
+      "n": 13
+    },
+    "recurrent|7|11|16": {
+      "exact_zero_count": 6,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.041666666666666664,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|7|11|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.10546875,
+      "mean_disagreement_rate": 0.0537109375,
+      "min_disagreement_rate": 0.02734375,
+      "n": 12
+    },
+    "recurrent|7|11|32": {
+      "exact_zero_count": 7,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.044642857142857144,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "recurrent|7|11|64": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.109375,
+      "mean_disagreement_rate": 0.0673076923076923,
+      "min_disagreement_rate": 0.015625,
+      "n": 13
+    },
+    "recurrent|7|12|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.078125,
+      "mean_disagreement_rate": 0.049879807692307696,
+      "min_disagreement_rate": 0.03125,
+      "n": 13
+    },
+    "recurrent|7|12|16": {
+      "exact_zero_count": 5,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.0625,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|7|12|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.0703125,
+      "mean_disagreement_rate": 0.052083333333333336,
+      "min_disagreement_rate": 0.02734375,
+      "n": 12
+    },
+    "recurrent|7|12|32": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.15625,
+      "mean_disagreement_rate": 0.05803571428571429,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "recurrent|7|12|64": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.078125,
+      "mean_disagreement_rate": 0.042067307692307696,
+      "min_disagreement_rate": 0.015625,
+      "n": 13
+    },
+    "recurrent|7|13|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.0859375,
+      "mean_disagreement_rate": 0.037259615384615384,
+      "min_disagreement_rate": 0.015625,
+      "n": 13
+    },
+    "recurrent|7|13|16": {
+      "exact_zero_count": 6,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.041666666666666664,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|7|13|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.05078125,
+      "mean_disagreement_rate": 0.025065104166666668,
+      "min_disagreement_rate": 0.00390625,
+      "n": 12
+    },
+    "recurrent|7|13|32": {
+      "exact_zero_count": 5,
+      "max_disagreement_rate": 0.15625,
+      "mean_disagreement_rate": 0.03571428571428571,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "recurrent|7|13|64": {
+      "exact_zero_count": 3,
+      "max_disagreement_rate": 0.0625,
+      "mean_disagreement_rate": 0.027644230769230768,
+      "min_disagreement_rate": 0.0,
+      "n": 13
+    },
+    "recurrent|7|14|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.0703125,
+      "mean_disagreement_rate": 0.036057692307692304,
+      "min_disagreement_rate": 0.0078125,
+      "n": 13
+    },
+    "recurrent|7|14|16": {
+      "exact_zero_count": 7,
+      "max_disagreement_rate": 0.0625,
+      "mean_disagreement_rate": 0.026041666666666668,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|7|14|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.08203125,
+      "mean_disagreement_rate": 0.038736979166666664,
+      "min_disagreement_rate": 0.01953125,
+      "n": 12
+    },
+    "recurrent|7|14|32": {
+      "exact_zero_count": 4,
+      "max_disagreement_rate": 0.09375,
+      "mean_disagreement_rate": 0.03571428571428571,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "recurrent|7|14|64": {
+      "exact_zero_count": 3,
+      "max_disagreement_rate": 0.0625,
+      "mean_disagreement_rate": 0.026442307692307692,
+      "min_disagreement_rate": 0.0,
+      "n": 13
+    },
+    "recurrent|7|15|128": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.0546875,
+      "mean_disagreement_rate": 0.020432692307692308,
+      "min_disagreement_rate": 0.0,
+      "n": 13
+    },
+    "recurrent|7|15|16": {
+      "exact_zero_count": 8,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.026041666666666668,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|7|15|256": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.0390625,
+      "mean_disagreement_rate": 0.0244140625,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|7|15|32": {
+      "exact_zero_count": 6,
+      "max_disagreement_rate": 0.09375,
+      "mean_disagreement_rate": 0.026785714285714284,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "recurrent|7|15|64": {
+      "exact_zero_count": 2,
+      "max_disagreement_rate": 0.0625,
+      "mean_disagreement_rate": 0.025240384615384616,
+      "min_disagreement_rate": 0.0,
+      "n": 13
+    },
+    "recurrent|7|16|128": {
+      "exact_zero_count": 2,
+      "max_disagreement_rate": 0.0390625,
+      "mean_disagreement_rate": 0.016826923076923076,
+      "min_disagreement_rate": 0.0,
+      "n": 13
+    },
+    "recurrent|7|16|16": {
+      "exact_zero_count": 12,
+      "max_disagreement_rate": 0.0,
+      "mean_disagreement_rate": 0.0,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|7|16|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.06640625,
+      "mean_disagreement_rate": 0.023763020833333332,
+      "min_disagreement_rate": 0.0078125,
+      "n": 12
+    },
+    "recurrent|7|16|32": {
+      "exact_zero_count": 7,
+      "max_disagreement_rate": 0.09375,
+      "mean_disagreement_rate": 0.024553571428571428,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "recurrent|7|16|64": {
+      "exact_zero_count": 4,
+      "max_disagreement_rate": 0.046875,
+      "mean_disagreement_rate": 0.018028846153846152,
+      "min_disagreement_rate": 0.0,
+      "n": 13
+    },
+    "recurrent|7|17|128": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.0390625,
+      "mean_disagreement_rate": 0.018629807692307692,
+      "min_disagreement_rate": 0.0,
+      "n": 13
+    },
+    "recurrent|7|17|16": {
+      "exact_zero_count": 11,
+      "max_disagreement_rate": 0.0625,
+      "mean_disagreement_rate": 0.005208333333333333,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|7|17|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.0546875,
+      "mean_disagreement_rate": 0.0302734375,
+      "min_disagreement_rate": 0.0078125,
+      "n": 12
+    },
+    "recurrent|7|17|32": {
+      "exact_zero_count": 8,
+      "max_disagreement_rate": 0.0625,
+      "mean_disagreement_rate": 0.015625,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "recurrent|7|17|64": {
+      "exact_zero_count": 3,
+      "max_disagreement_rate": 0.0625,
+      "mean_disagreement_rate": 0.02403846153846154,
+      "min_disagreement_rate": 0.0,
+      "n": 13
+    },
+    "recurrent|7|18|128": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.0390625,
+      "mean_disagreement_rate": 0.018028846153846152,
+      "min_disagreement_rate": 0.0,
+      "n": 13
+    },
+    "recurrent|7|18|16": {
+      "exact_zero_count": 10,
+      "max_disagreement_rate": 0.0625,
+      "mean_disagreement_rate": 0.010416666666666666,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|7|18|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.03125,
+      "mean_disagreement_rate": 0.018229166666666668,
+      "min_disagreement_rate": 0.00390625,
+      "n": 12
+    },
+    "recurrent|7|18|32": {
+      "exact_zero_count": 9,
+      "max_disagreement_rate": 0.0625,
+      "mean_disagreement_rate": 0.015625,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "recurrent|7|18|64": {
+      "exact_zero_count": 9,
+      "max_disagreement_rate": 0.03125,
+      "mean_disagreement_rate": 0.009615384615384616,
+      "min_disagreement_rate": 0.0,
+      "n": 13
+    },
+    "recurrent|7|19|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.0703125,
+      "mean_disagreement_rate": 0.0390625,
+      "min_disagreement_rate": 0.015625,
+      "n": 13
+    },
+    "recurrent|7|19|16": {
+      "exact_zero_count": 3,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.06770833333333333,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|7|19|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.078125,
+      "mean_disagreement_rate": 0.047200520833333336,
+      "min_disagreement_rate": 0.03125,
+      "n": 12
+    },
+    "recurrent|7|19|32": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.15625,
+      "mean_disagreement_rate": 0.078125,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "recurrent|7|19|64": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.078125,
+      "mean_disagreement_rate": 0.04447115384615385,
+      "min_disagreement_rate": 0.0,
+      "n": 13
+    },
+    "recurrent|7|8|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.078125,
+      "mean_disagreement_rate": 0.04146634615384615,
+      "min_disagreement_rate": 0.0078125,
+      "n": 13
+    },
+    "recurrent|7|8|16": {
+      "exact_zero_count": 6,
+      "max_disagreement_rate": 0.1875,
+      "mean_disagreement_rate": 0.041666666666666664,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|7|8|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.05859375,
+      "mean_disagreement_rate": 0.043619791666666664,
+      "min_disagreement_rate": 0.03125,
+      "n": 12
+    },
+    "recurrent|7|8|32": {
+      "exact_zero_count": 4,
+      "max_disagreement_rate": 0.125,
+      "mean_disagreement_rate": 0.049107142857142856,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "recurrent|7|8|64": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.109375,
+      "mean_disagreement_rate": 0.04567307692307692,
+      "min_disagreement_rate": 0.0,
+      "n": 13
+    },
+    "recurrent|7|9|128": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.046875,
+      "mean_disagreement_rate": 0.034254807692307696,
+      "min_disagreement_rate": 0.0234375,
+      "n": 13
+    },
+    "recurrent|7|9|16": {
+      "exact_zero_count": 6,
+      "max_disagreement_rate": 0.0625,
+      "mean_disagreement_rate": 0.03125,
+      "min_disagreement_rate": 0.0,
+      "n": 12
+    },
+    "recurrent|7|9|256": {
+      "exact_zero_count": 0,
+      "max_disagreement_rate": 0.05078125,
+      "mean_disagreement_rate": 0.032877604166666664,
+      "min_disagreement_rate": 0.015625,
+      "n": 12
+    },
+    "recurrent|7|9|32": {
+      "exact_zero_count": 4,
+      "max_disagreement_rate": 0.09375,
+      "mean_disagreement_rate": 0.03571428571428571,
+      "min_disagreement_rate": 0.0,
+      "n": 14
+    },
+    "recurrent|7|9|64": {
+      "exact_zero_count": 1,
+      "max_disagreement_rate": 0.109375,
+      "mean_disagreement_rate": 0.04447115384615385,
+      "min_disagreement_rate": 0.0,
+      "n": 13
+    }
+  },
+  "n_prompts": 64,
+  "ok_coverage": true,
+  "ok_coverage_all_prompts": true,
+  "ok_scientific": false,
+  "ok_scientific_all_prompts": false
+}

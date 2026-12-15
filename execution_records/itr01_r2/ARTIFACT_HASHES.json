@@ -1,7 +1,23 @@
 {
   "BASELINE_SHA.txt": "8ced6450f2d9725c9d5c527f565fa725eca3c96b8cf0f5b8da30ca09ad003326",
+  "PAID_EXECUTION_REPORT.json": "14c51090efe33772ff7c6d1da56db29ea0bf1dbfe54bc278b5daa736f166eabe",
+  "PAID_LAUNCH_SUMMARY.json": "dfc51958e465bffc1e9ce522bc503e9f291fd4e628fb5887c80cb188f4c69f5f",
   "PREPARE_REPORT.json": "7bfa7b13abea13e40e02aec9612ff9cd788ab577e5b0e0a5081f12b1ce453406",
-  "SUMMARY.json": "9bbfc97d24920b66e041939e90dd78acdf9733d8148ca2570ca48b45f04711b1",
+  "SUMMARY.json": "14c51090efe33772ff7c6d1da56db29ea0bf1dbfe54bc278b5daa736f166eabe",
+  "aggregates.json": "8a5dfa8ae9d0e0fe6ec1bb128eff2bc24378a68733fb76a24ed2ab00647e6dd6",
+  "differential_launch_failure.json": "8594fefd80d9e9a68ca6727c96421987d021fc04a52d225550873305ef87eaa6",
+  "failure.json": "1106e4d7b52743b1fc120362063490c7cb608b92be82ae3b58c0b80e09c4e0d1",
   "floor_criterion_preregistered.json": "d801d7a22bb9c9d62bfc60231eb4133b696f26d357327584814e4ebdebaba16f",
-  "modal_detached_prepare.json": "fb6ad25daa565ec21ffcaca6a143f06fbf3939d95256bc7c9843f9949ce8329d"
+  "itr01_r2_differential_failure.json": "1106e4d7b52743b1fc120362063490c7cb608b92be82ae3b58c0b80e09c4e0d1",
+  "itr01_r2_stock_fa2_failure.json": "bc761a2ae98b104f870e1c1069a0d073d5756b83137c156848eb2eb647b36d5f",
+  "itr01_r2_stock_fa2_result.json": "f448f0b639f323d2e536cab0f34a6974ab924ce617fb68ee095a42291a6aeee3",
+  "modal_detached_prepare.json": "fb6ad25daa565ec21ffcaca6a143f06fbf3939d95256bc7c9843f9949ce8329d",
+  "prompt_gate_flags.json": "04419663bf9e5006b42a70873e5fddbb51b19f96f71efd0b493c26f6c80f13c6",
+  "stock_fa2_install_failure.json": "bc761a2ae98b104f870e1c1069a0d073d5756b83137c156848eb2eb647b36d5f",
+  "stock_fa2_launch_failure.json": "470e369455d5bf2316bc6ffe5c40286eaea5b078540abbf95fc568ebdf33d3ad",
+  "volume_checkpoints/coverage.json": "48be19c1401289953f98d9a56893b239dc087fd543d419f203fac74266e1b62e",
+  "volume_checkpoints/item_results_POINTER.json": "172639e3a2c7497a791396adfee26574c615a21d013e8820a4c270b21f169f27",
+  "volume_checkpoints/manifest.json": "0cd3e9749e8ed6bc4459b6d1a76b7c0aa33c09d6e724eac6c5736a73dffc3999",
+  "volume_coverage.json": "48be19c1401289953f98d9a56893b239dc087fd543d419f203fac74266e1b62e",
+  "volume_manifest.json": "0cd3e9749e8ed6bc4459b6d1a76b7c0aa33c09d6e724eac6c5736a73dffc3999"
 }

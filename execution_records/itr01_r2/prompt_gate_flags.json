@@ -1,0 +1,453 @@
+{
+  "flags": [
+    {
+      "ok": false,
+      "ok_coverage": true,
+      "ok_scientific": false,
+      "prompt_key": "hellaswag_validation:5867:16",
+      "seq_bin": 16
+    },
+    {
+      "ok": false,
+      "ok_coverage": true,
+      "ok_scientific": false,
+      "prompt_key": "hellaswag_validation:2162:16",
+      "seq_bin": 16
+    },
+    {
+      "ok": false,
+      "ok_coverage": true,
+      "ok_scientific": false,
+      "prompt_key": "arc_easy_test:838:16",
+      "seq_bin": 16
+    },
+    {
+      "ok": false,
+      "ok_coverage": true,
+      "ok_scientific": false,
+      "prompt_key": "hellaswag_validation:6992:16",
+      "seq_bin": 16
+    },
+    {
+      "ok": false,
+      "ok_coverage": true,
+      "ok_scientific": false,
+      "prompt_key": "hellaswag_validation:5105:16",
+      "seq_bin": 16
+    },
+    {
+      "ok": false,
+      "ok_coverage": true,
+      "ok_scientific": false,
+      "prompt_key": "hellaswag_validation:5224:16",
+      "seq_bin": 16
+    },
+    {
+      "ok": false,
+      "ok_coverage": true,
+      "ok_scientific": false,
+      "prompt_key": "arc_easy_test:2249:16",
+      "seq_bin": 16
+    },
+    {
+      "ok": false,
+      "ok_coverage": true,
+      "ok_scientific": false,
+      "prompt_key": "hellaswag_validation:9795:16",
+      "seq_bin": 16
+    },
+    {
+      "ok": false,
+      "ok_coverage": true,
+      "ok_scientific": false,
+      "prompt_key": "hellaswag_validation:3577:16",
+      "seq_bin": 16
+    },
+    {
+      "ok": false,
+      "ok_coverage": true,
+      "ok_scientific": false,
+      "prompt_key": "hellaswag_validation:4732:16",
+      "seq_bin": 16
+    },
+    {
+      "ok": false,
+      "ok_coverage": true,
+      "ok_scientific": false,
+      "prompt_key": "hellaswag_validation:1548:16",
+      "seq_bin": 16
+    },
+    {
+      "ok": false,
+      "ok_coverage": true,
+      "ok_scientific": false,
+      "prompt_key": "hellaswag_validation:3539:16",
+      "seq_bin": 16
+    },
+    {
+      "ok": false,
+      "ok_coverage": true,
+      "ok_scientific": false,
+      "prompt_key": "hellaswag_validation:5867:32",
+      "seq_bin": 32
+    },
+    {
+      "ok": false,
+      "ok_coverage": true,
+      "ok_scientific": false,
+      "prompt_key": "hellaswag_validation:2162:32",
+      "seq_bin": 32
+    },
+    {
+      "ok": false,
+      "ok_coverage": true,
+      "ok_scientific": false,
+      "prompt_key": "hellaswag_validation:6992:32",
+      "seq_bin": 32
+    },
+    {
+      "ok": false,
+      "ok_coverage": true,
+      "ok_scientific": false,
+      "prompt_key": "hellaswag_validation:5105:32",
+      "seq_bin": 32
+    },
+    {
+      "ok": false,
+      "ok_coverage": true,
+      "ok_scientific": false,
+      "prompt_key": "hellaswag_validation:5224:32",
+      "seq_bin": 32
+    },
+    {
+      "ok": false,
+      "ok_coverage": true,
+      "ok_scientific": false,
+      "prompt_key": "arc_easy_test:2249:32",
+      "seq_bin": 32
+    },
+    {
+      "ok": false,
+      "ok_coverage": true,
+      "ok_scientific": false,
+      "prompt_key": "hellaswag_validation:9795:32",
+      "seq_bin": 32
+    },
+    {
+      "ok": false,
+      "ok_coverage": true,
+      "ok_scientific": false,
+      "prompt_key": "hellaswag_validation:3577:32",
+      "seq_bin": 32
+    },
+    {
+      "ok": false,
+      "ok_coverage": true,
+      "ok_scientific": false,
+      "prompt_key": "hellaswag_validation:4732:32",
+      "seq_bin": 32
+    },
+    {
+      "ok": false,
+      "ok_coverage": true,
+      "ok_scientific": false,
+      "prompt_key": "hellaswag_validation:1548:32",
+      "seq_bin": 32
+    },
+    {
+      "ok": false,
+      "ok_coverage": true,
+      "ok_scientific": false,
+      "prompt_key": "hellaswag_validation:3539:32",
+      "seq_bin": 32
+    },
+    {
+      "ok": false,
+      "ok_coverage": true,
+      "ok_scientific": false,
+      "prompt_key": "hellaswag_validation:7106:32",
+      "seq_bin": 32
+    },
+    {
+      "ok": false,
+      "ok_coverage": true,
+      "ok_scientific": false,
+      "prompt_key": "hellaswag_validation:5867:64",
+      "seq_bin": 64
+    },
+    {
+      "ok": false,
+      "ok_coverage": true,
+      "ok_scientific": false,
+      "prompt_key": "hellaswag_validation:2162:64",
+      "seq_bin": 64
+    },
+    {
+      "ok": false,
+      "ok_coverage": true,
+      "ok_scientific": false,
+      "prompt_key": "hellaswag_validation:6992:64",
+      "seq_bin": 64
+    },
+    {
+      "ok": false,
+      "ok_coverage": true,
+      "ok_scientific": false,
+      "prompt_key": "hellaswag_validation:5105:64",
+      "seq_bin": 64
+    },
+    {
+      "ok": false,
+      "ok_coverage": true,
+      "ok_scientific": false,
+      "prompt_key": "hellaswag_validation:5224:64",
+      "seq_bin": 64
+    },
+    {
+      "ok": false,
+      "ok_coverage": true,
+      "ok_scientific": false,
+      "prompt_key": "arc_easy_test:2249:64",
+      "seq_bin": 64
+    },
+    {
+      "ok": false,
+      "ok_coverage": true,
+      "ok_scientific": false,
+      "prompt_key": "hellaswag_validation:9795:64",
+      "seq_bin": 64
+    },
+    {
+      "ok": false,
+      "ok_coverage": true,
+      "ok_scientific": false,
+      "prompt_key": "hellaswag_validation:3577:64",
+      "seq_bin": 64
+    },
+    {
+      "ok": false,
+      "ok_coverage": true,
+      "ok_scientific": false,
+      "prompt_key": "hellaswag_validation:4732:64",
+      "seq_bin": 64
+    },
+    {
+      "ok": false,
+      "ok_coverage": true,
+      "ok_scientific": false,
+      "prompt_key": "hellaswag_validation:3539:64",
+      "seq_bin": 64
+    },
+    {
+      "ok": false,
+      "ok_coverage": true,
+      "ok_scientific": false,
+      "prompt_key": "hellaswag_validation:7106:64",
+      "seq_bin": 64
+    },
+    {
+      "ok": false,
+      "ok_coverage": true,
+      "ok_scientific": false,
+      "prompt_key": "hellaswag_validation:6200:64",
+      "seq_bin": 64
+    },
+    {
+      "ok": false,
+      "ok_coverage": true,
+      "ok_scientific": false,
+      "prompt_key": "hellaswag_validation:5867:128",
+      "seq_bin": 128
+    },
+    {
+      "ok": false,
+      "ok_coverage": true,
+      "ok_scientific": false,
+      "prompt_key": "hellaswag_validation:6992:128",
+      "seq_bin": 128
+    },
+    {
+      "ok": false,
+      "ok_coverage": true,
+      "ok_scientific": false,
+      "prompt_key": "hellaswag_validation:5105:128",
+      "seq_bin": 128
+    },
+    {
+      "ok": false,
+      "ok_coverage": true,
+      "ok_scientific": false,
+      "prompt_key": "hellaswag_validation:5224:128",
+      "seq_bin": 128
+    },
+    {
+      "ok": false,
+      "ok_coverage": true,
+      "ok_scientific": false,
+      "prompt_key": "hellaswag_validation:9795:128",
+      "seq_bin": 128
+    },
+    {
+      "ok": false,
+      "ok_coverage": true,
+      "ok_scientific": false,
+      "prompt_key": "hellaswag_validation:3577:128",
+      "seq_bin": 128
+    },
+    {
+      "ok": false,
+      "ok_coverage": true,
+      "ok_scientific": false,
+      "prompt_key": "hellaswag_validation:4732:128",
+      "seq_bin": 128
+    },
+    {
+      "ok": false,
+      "ok_coverage": true,
+      "ok_scientific": false,
+      "prompt_key": "hellaswag_validation:3539:128",
+      "seq_bin": 128
+    },
+    {
+      "ok": false,
+      "ok_coverage": true,
+      "ok_scientific": false,
+      "prompt_key": "hellaswag_validation:7106:128",
+      "seq_bin": 128
+    },
+    {
+      "ok": false,
+      "ok_coverage": true,
+      "ok_scientific": false,
+      "prompt_key": "hellaswag_validation:6200:128",
+      "seq_bin": 128
+    },
+    {
+      "ok": false,
+      "ok_coverage": true,
+      "ok_scientific": false,
+      "prompt_key": "hellaswag_validation:6466:128",
+      "seq_bin": 128
+    },
+    {
+      "ok": false,
+      "ok_coverage": true,
+      "ok_scientific": false,
+      "prompt_key": "hellaswag_validation:9706:128",
+      "seq_bin": 128
+    },
+    {
+      "ok": false,
+      "ok_coverage": true,
+      "ok_scientific": false,
+      "prompt_key": "hellaswag_validation:5105:256",
+      "seq_bin": 256
+    },
+    {
+      "ok": false,
+      "ok_coverage": true,
+      "ok_scientific": false,
+      "prompt_key": "hellaswag_validation:4811:256",
+      "seq_bin": 256
+    },
+    {
+      "ok": false,
+      "ok_coverage": true,
+      "ok_scientific": false,
+      "prompt_key": "hellaswag_validation:9665:256",
+      "seq_bin": 256
+    },
+    {
+      "ok": false,
+      "ok_coverage": true,
+      "ok_scientific": false,
+      "prompt_key": "hellaswag_validation:6392:256",
+      "seq_bin": 256
+    },
+    {
+      "ok": false,
+      "ok_coverage": true,
+      "ok_scientific": false,
+      "prompt_key": "hellaswag_validation:3288:256",
+      "seq_bin": 256
+    },
+    {
+      "ok": false,
+      "ok_coverage": true,
+      "ok_scientific": false,
+      "prompt_key": "hellaswag_validation:6502:256",
+      "seq_bin": 256
+    },
+    {
+      "ok": false,
+      "ok_coverage": true,
+      "ok_scientific": false,
+      "prompt_key": "hellaswag_validation:4724:256",
+      "seq_bin": 256
+    },
+    {
+      "ok": false,
+      "ok_coverage": true,
+      "ok_scientific": false,
+      "prompt_key": "hellaswag_validation:6181:256",
+      "seq_bin": 256
+    },
+    {
+      "ok": false,
+      "ok_coverage": true,
+      "ok_scientific": false,
+      "prompt_key": "hellaswag_validation:5358:256",
+      "seq_bin": 256
+    },
+    {
+      "ok": false,
+      "ok_coverage": true,
+      "ok_scientific": false,
+      "prompt_key": "hellaswag_validation:4163:256",
+      "seq_bin": 256
+    },
+    {
+      "ok": false,
+      "ok_coverage": true,
+      "ok_scientific": false,
+      "prompt_key": "hellaswag_validation:6870:256",
+      "seq_bin": 256
+    },
+    {
+      "ok": false,
+      "ok_coverage": true,
+      "ok_scientific": false,
+      "prompt_key": "hellaswag_validation:9220:256",
+      "seq_bin": 256
+    },
+    {
+      "ok": false,
+      "ok_coverage": true,
+      "ok_scientific": false,
+      "prompt_key": "hellaswag_validation:1199:32",
+      "seq_bin": 32
+    },
+    {
+      "ok": false,
+      "ok_coverage": true,
+      "ok_scientific": false,
+      "prompt_key": "arc_easy_test:2288:32",
+      "seq_bin": 32
+    },
+    {
+      "ok": false,
+      "ok_coverage": true,
+      "ok_scientific": false,
+      "prompt_key": "hellaswag_validation:6745:128",
+      "seq_bin": 128
+    },
+    {
+      "ok": false,
+      "ok_coverage": true,
+      "ok_scientific": false,
+      "prompt_key": "hellaswag_validation:369:64",
+      "seq_bin": 64
+    }
+  ],
+  "n": 64
+}

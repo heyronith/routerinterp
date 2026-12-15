@@ -1,0 +1,141 @@
+{
+  "app_id": "ap-A7mGNIHIdaa7t5YzTnQpwr",
+  "automatic_f2_clearance": false,
+  "estimated_cost_usd": 3.0086476,
+  "fa3_forbidden": true,
+  "git_commit_sha": "ffb21c5e2b51dd2e6b9d64d5d76df82927c8a531",
+  "no_automatic_retries": true,
+  "operation": "stock_fa2_install",
+  "result": {
+    "automatic_f2_clearance": false,
+    "ceiling_usd": 5.0,
+    "elapsed_s": 6.3102405071258545,
+    "error": "xllm package not installed on this host; xllm_extension CUDA ops unavailable; flash_attn (FA2) wheel not installed",
+    "fa2_install_command": "pip install flash-attn --no-build-isolation",
+    "fa3_forbidden": true,
+    "fa3_probe": {
+      "env_enable": null,
+      "forbidden": true,
+      "importable": false,
+      "package": "flash_attn_3"
+    },
+    "fallback_if_failed": "independent_sdpa_flash_source_semantics",
+    "no_automatic_retries": true,
+    "ok": true,
+    "paid_execution": true,
+    "pre_feasibility": {
+      "attention": "FA2 via causal_attn_backend=flash (not FA3)",
+      "build_cap_usd": 5.0,
+      "fa3_restart_forbidden": true,
+      "flash_attention_probe": {
+        "cuda_available": true,
+        "cuda_device_count": 1,
+        "enforcement": "SDPBackend.FLASH_ATTENTION_only_fail_closed",
+        "fa3_forbidden": true,
+        "flash_attention_available": true,
+        "flash_sdp_enabled": true,
+        "is_flash_attention_available": true,
+        "sdp_backends": {
+          "EFFICIENT_ATTENTION": 2,
+          "FLASH_ATTENTION": 1,
+          "MATH": 0
+        },
+        "torch_version": "2.6.0+cu124"
+      },
+      "flash_attn_fa2_importable": false,
+      "limitations": [
+        "xllm package not installed on this host",
+        "xllm_extension CUDA ops unavailable",
+        "flash_attn (FA2) wheel not installed"
+      ],
+      "ok": true,
+      "path_C_reuse_forbidden": true,
+      "preferred_engine": "stock_xllm_load_native_model",
+      "selected_engine": "independent_sdpa_flash_fallback",
+      "stock_xllm_fa2_feasible_on_this_host": false,
+      "xllm_commit": "755c7b3a91081fe0f83500eabd53bd2490b8b745",
+      "xllm_extension_importable": false,
+      "xllm_importable": false,
+      "xllm_message": "xllm import failed: No module named 'xllm'",
+      "xllm_plus_extension_ok": false
+    },
+    "run_id": "ITR-01-R2-stock-xllm-fa2-install",
+    "steps": [
+      {
+        "cmd": [
+          "/usr/local/bin/python",
+          "-m",
+          "pip",
+          "install",
+          "flash-attn",
+          "--no-build-isolation"
+        ],
+        "name": "pip_install_flash_attn_fa2",
+        "ok": false,
+        "returncode": 1,
+        "stderr_tail": "  error: subprocess-exited-with-error\n  \n  \u00d7 python setup.py egg_info did not run successfully.\n  \u2502 exit code: 1\n  \u2570\u2500> [21 lines of output]\n      /tmp/pip-install-i61dk541/flash-attn_1f3a5ec6ae934045b31dcbfb8c12fbec/setup.py:106: UserWarning: flash_attn was requested, but nvcc was not found.  Are you sure your environment has nvcc available?  If you're installing within a container from https://hub.docker.com/r/pytorch/pytorch, only images whose names contain 'devel' will provide nvcc.\n        warnings.warn(\n      Traceback (most recent call last):\n        File \"<string>\", line 2, in <module>\n        File \"<pip-setuptools-caller>\", line 35, in <module>\n        File \"/tmp/pip-install-i61dk541/flash-attn_1f3a5ec6ae934045b31dcbfb8c12fbec/setup.py\", line 227, in <module>\n          CUDAExtension(\n        File \"/usr/local/lib/python3.11/site-packages/torch/utils/cpp_extension.py\", line 1130, in CUDAExtension\n          library_dirs += library_paths(device_type=\"cuda\")\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        File \"/usr/local/lib/python3.11/site-packages/torch/utils/cpp_extension.py\", line 1264, in library_paths\n          if (not os.path.exists(_join_cuda_home(lib_dir)) and\n                                 ^^^^^^^^^^^^^^^^^^^^^^^^\n        File \"/usr/local/lib/python3.11/site-packages/torch/utils/cpp_extension.py\", line 2525, in _join_cuda_home\n          raise OSError('CUDA_HOME environment variable is not set. '\n      OSError: CUDA_HOME environment variable is not set. Please set it to your CUDA install root.\n      \n      \n      torch.__version__  = 2.6.0+cu124\n      \n      \n      [end of output]\n  \n  note: This error originates from a subprocess, and is likely not a problem with pip.\n\n[notice] A new release of pip is available: 25.2 -> 26.3.1\n[notice] To update, run: pip install --upgrade pip\nerror: metadata-generation-failed\n\n\u00d7 Encountered error while generating package metadata.\n\u2570\u2500> See above for output.\n\nnote: This is an issue with the package mentioned above, not pip.\nhint: See above for details.\n",
+        "stdout_tail": "Collecting flash-attn\n  Downloading flash_attn-2.8.3.post2.tar.gz (8.5 MB)\n     \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 8.5/8.5 MB 69.1 MB/s  0:00:00\n  Preparing metadata (setup.py): started\n  Preparing metadata (setup.py): finished with status 'error'\n"
+      },
+      {
+        "name": "post_feasibility",
+        "ok": false,
+        "report": {
+          "attention": "FA2 via causal_attn_backend=flash (not FA3)",
+          "build_cap_usd": 5.0,
+          "fa3_restart_forbidden": true,
+          "flash_attention_probe": {
+            "cuda_available": true,
+            "cuda_device_count": 1,
+            "enforcement": "SDPBackend.FLASH_ATTENTION_only_fail_closed",
+            "fa3_forbidden": true,
+            "flash_attention_available": true,
+            "flash_sdp_enabled": true,
+            "is_flash_attention_available": true,
+            "sdp_backends": {
+              "EFFICIENT_ATTENTION": 2,
+              "FLASH_ATTENTION": 1,
+              "MATH": 0
+            },
+            "torch_version": "2.6.0+cu124"
+          },
+          "flash_attn_fa2_importable": false,
+          "limitations": [
+            "xllm package not installed on this host",
+            "xllm_extension CUDA ops unavailable",
+            "flash_attn (FA2) wheel not installed"
+          ],
+          "ok": true,
+          "path_C_reuse_forbidden": true,
+          "preferred_engine": "stock_xllm_load_native_model",
+          "selected_engine": "independent_sdpa_flash_fallback",
+          "stock_xllm_fa2_feasible_on_this_host": false,
+          "xllm_commit": "755c7b3a91081fe0f83500eabd53bd2490b8b745",
+          "xllm_extension_importable": false,
+          "xllm_importable": false,
+          "xllm_message": "xllm import failed: No module named 'xllm'",
+          "xllm_plus_extension_ok": false
+        }
+      }
+    ],
+    "stock_install_succeeded": false,
+    "stock_kernel_equivalence_claimed": false,
+    "task_id": "ITR-01-R2",
+    "xllm_commit": "755c7b3a91081fe0f83500eabd53bd2490b8b745"
+  },
+  "run_id": "ITR-01-R2-stock-xllm-fa2-install",
+  "status": "ok",
+  "stock_install_succeeded": false,
+  "stock_kernel_equivalence_claimed": false,
+  "termination_evidence": {
+    "app_id": "ap-A7mGNIHIdaa7t5YzTnQpwr",
+    "app_id_matched": true,
+    "evidence_app_id": "ap-A7mGNIHIdaa7t5YzTnQpwr",
+    "method": "app.stop+info",
+    "ok": true,
+    "state": "STOPPED",
+    "stopped_at": "2026-12-15 04:51:33.136197+00:00",
+    "stopped_by": "ronithworks",
+    "verified": true,
+    "version": null
+  }
+}

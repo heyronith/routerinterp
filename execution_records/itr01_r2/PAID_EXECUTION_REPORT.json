@@ -1,0 +1,99 @@
+{
+  "aggregates_present": true,
+  "baseline_sha": "0515510f30c6a72143b3cd10cd832e3bfee7bc54",
+  "differential": {
+    "app_id": "ap-YEfHuGt8vDUjyQWVrT0g32",
+    "attempted": true,
+    "behavioral_scoring": {
+      "completed": false,
+      "error": "pyarrow missing on Modal image during acquire_hellaswag",
+      "note": "Failure occurred after A\u2013D differential checkpoint flush; volume checkpoints preserved."
+    },
+    "coverage": {
+      "benchmark": "itr01_differential",
+      "binding_fingerprint": "f95c76b1e4a192bca77d6e00931cdf7075eba44a3f0ada96c55e64bdb6126061",
+      "complete_dataset_coverage": true,
+      "finite_scores": true,
+      "index_key": "prompt_key",
+      "manifest": {
+        "benchmark": "itr01_differential",
+        "dataset_sha256": "4fe10ea9d06dcb46b6ce2f4794c468fee95a6c150eebc5530c0d7eecc45bb97b",
+        "deterministic_order": "sorted_prompt_key",
+        "execution_provenance": {},
+        "freeze_expert_identities": null,
+        "git_commit_sha": "ffb21c5e2b51dd2e6b9d64d5d76df82927c8a531",
+        "item_id_field": "prompt_key",
+        "model_checkpoint_id": null,
+        "model_revision": null,
+        "n_expected": 64,
+        "protocol_id": "ITR-01-F2-differential-v2",
+        "run_id": "ITR-01-R2-l40s-differential",
+        "scoring_protocol": "paths_A_B_C_D_plus_floor",
+        "seed": 20261214,
+        "split": "prompts"
+      },
+      "missing_item_ids_sample": [],
+      "n_completed": 64,
+      "n_expected": 64,
+      "n_missing": 0,
+      "n_unexpected": 0,
+      "ok": true,
+      "results_sha256": "f7ec105d456164ab2fbc020a82239cb93ec8ea3ac862003d8fc4c84c6864c6fa",
+      "unexpected_item_ids_sample": []
+    },
+    "failure_after_differential": true,
+    "failure_error": "pyarrow is required to read Hub parquet shards; pip install 'pyarrow' or install huginn-planning extras",
+    "floor_summary": {
+      "length_bins_reported": [
+        "128",
+        "16",
+        "256",
+        "32",
+        "64"
+      ],
+      "n_prompts": 64,
+      "n_routing_sites_reported": 112,
+      "ok_coverage": true,
+      "ok_scientific": false,
+      "ok_scientific_all_prompts": false
+    },
+    "n_prompt_results": 64,
+    "ok_coverage": true,
+    "ok_scientific": false,
+    "remote_completed_paths_a_to_d": true
+  },
+  "execution_git_sha": "ffb21c5e2b51dd2e6b9d64d5d76df82927c8a531",
+  "item_results_volume": {
+    "committed_in_git": false,
+    "local_download_sha256": "f7ec105d456164ab2fbc020a82239cb93ec8ea3ac862003d8fc4c84c6864c6fa",
+    "n_bytes": 34935746,
+    "n_rows": 64,
+    "path_on_volume": "routerinterp-models:/eval_checkpoints/itr01_differential/item_results.jsonl",
+    "reason": "large generated result dump; preserved on Modal volume + local workspace only"
+  },
+  "no_T006": true,
+  "no_automatic_retries": true,
+  "paid_execution": true,
+  "preregistered_thresholds_preserved": true,
+  "resource_consumption": {
+    "differential_auth_consumed": true,
+    "ledger_path": "results/budget_ledger.json",
+    "stock_fa2_estimated_usd": 3.0086476
+  },
+  "status": "differential_paths_archived_behavioral_incomplete",
+  "stock_fa2": {
+    "app_id": "ap-A7mGNIHIdaa7t5YzTnQpwr",
+    "attempted": true,
+    "automatic_f2_clearance": false,
+    "error": "xllm package not installed on this host; xllm_extension CUDA ops unavailable; flash_attn (FA2) wheel not installed",
+    "estimated_cost_usd": 3.0086476,
+    "fa3_forbidden": true,
+    "fallback_executed_in_differential": "independent_sdpa_flash_path_D",
+    "git_commit_sha": "ffb21c5e2b51dd2e6b9d64d5d76df82927c8a531",
+    "note": "First authorized install attempt completed; packages unavailable. Second launch correctly refused (auth consumed, no retries).",
+    "pip_flash_attn_returncode": 1,
+    "stock_install_succeeded": false,
+    "stock_kernel_equivalence_claimed": false
+  },
+  "task_id": "ITR-01-R2"
+}

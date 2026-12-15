@@ -1,0 +1,32 @@
+{
+  "differential": {
+    "app_id": null,
+    "error": {
+      "error": "pyarrow is required to read Hub parquet shards; pip install 'pyarrow' or install huginn-planning extras",
+      "error_type": "RuntimeError",
+      "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 58, in <module>\n  File \"/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/modal_jobs/differential_runtime.py\", line 547, in execute_l40s_differential_study\n    remote_result = runtime[\"job\"].remote(\n                    ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/.venv/lib/python3.12/site-packages/modal/_object.py\", line 49, in wrapped\n    return await method(self, *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/.venv/lib/python3.12/site-packages/modal/_functions.py\", line 2106, in remote\n    return await self._call_function(args, kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/.venv/lib/python3.12/site-packages/modal/_functions.py\", line 2041, in _call_function\n    return await invocation.run_function()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/.venv/lib/python3.12/site-packages/modal/_functions.py\", line 456, in run_function\n    return await _process_result(\n           ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/.venv/lib/python3.12/site-packages/modal/_utils/function_utils.py\", line 588, in _process_result\n    raise exc_with_hints(exc)\n  File \"<ta-01M9W0PACSGK1WVPHB72002R1R>:/root/modal_jobs/differential_runtime.py\", line 210, in l40s_differential_study_job\n  File \"<ta-01M9W0PACSGK1WVPHB72002R1R>:/root/routerinterp/fidelity/differential_job.py\", line 658, in run_l40s_differential_remote_body\n  File \"<ta-01M9W0PACSGK1WVPHB72002R1R>:/root/modal_jobs/differential_runtime.py\", line 208, in _behavioral\n  File \"<ta-01M9W0PACSGK1WVPHB72002R1R>:/root/routerinterp/fidelity/behavioral_scoring.py\", line 142, in run_behavioral_subset_scoring\n  File \"<ta-01M9W0PACSGK1WVPHB72002R1R>:/root/routerinterp/fidelity/behavioral_carryover.py\", line 36, in select_behavioral_subset\n  File \"<ta-01M9W0PACSGK1WVPHB72002R1R>:/root/routerinterp/fidelity/datasets.py\", line 218, in acquire_hellaswag\n  File \"<ta-01M9W0PACSGK1WVPHB72002R1R>:/root/routerinterp/fidelity/datasets.py\", line 164, in _read_parquet_rows\nRuntimeError: pyarrow is required to read Hub parquet shards; pip install 'pyarrow' or install huginn-planning extras\n"
+    },
+    "estimated_cost_usd": null,
+    "ok": false,
+    "ok_coverage": null,
+    "ok_scientific": null
+  },
+  "no_T006": true,
+  "no_automatic_retries": true,
+  "stock_fa2": {
+    "app_id": null,
+    "automatic_f2_clearance": false,
+    "error": {
+      "automatic_f2_clearance": false,
+      "error": "Run authorization already consumed: ITR-01-R2-stock-xllm-fa2-install",
+      "error_type": "PreflightError",
+      "stock_kernel_equivalence_claimed": false,
+      "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 32, in <module>\n  File \"/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/modal_jobs/differential_runtime.py\", line 666, in execute_stock_fa2_install\n    spec, estimated = consume_stock_fa2_authorization(authorization)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/modal_jobs/differential_runtime.py\", line 368, in consume_stock_fa2_authorization\n    estimate = validate_preflight(\n               ^^^^^^^^^^^^^^^^^^^\n  File \"/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/src/routerinterp/execution/budget.py\", line 341, in validate_preflight\n    active_ledger.assert_available(record)\n  File \"/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/src/routerinterp/execution/approvals.py\", line 294, in assert_available\n    raise PreflightError(\nrouterinterp.execution.budget_types.PreflightError: Run authorization already consumed: ITR-01-R2-stock-xllm-fa2-install\n"
+    },
+    "estimated_cost_usd": null,
+    "ok": false,
+    "stock_install_succeeded": false,
+    "stock_kernel_equivalence_claimed": false
+  },
+  "task_id": "ITR-01-R2"
+}

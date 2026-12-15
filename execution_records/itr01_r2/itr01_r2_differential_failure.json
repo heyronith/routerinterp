@@ -1,0 +1,49 @@
+{
+  "app_id": "ap-YEfHuGt8vDUjyQWVrT0g32",
+  "error": "pyarrow is required to read Hub parquet shards; pip install 'pyarrow' or install huginn-planning extras",
+  "error_type": "RuntimeError",
+  "git_commit_sha": "ffb21c5e2b51dd2e6b9d64d5d76df82927c8a531",
+  "operation": "differential_study",
+  "preserve_raw_on_failure": false,
+  "remote_result": null,
+  "run_id": "ITR-01-R2-l40s-differential",
+  "status": "failed",
+  "watchdog_stages": [
+    {
+      "detail": null,
+      "elapsed_seconds": 8.699996396899223e-05,
+      "remaining_seconds": 3909.9999107919866,
+      "stage": "watchdog_armed_pre_remote"
+    },
+    {
+      "detail": "55228",
+      "elapsed_seconds": 9.445799514651299e-05,
+      "remaining_seconds": 3909.999905167031,
+      "stage": "monitor_detached_started"
+    },
+    {
+      "detail": "3.0086476",
+      "elapsed_seconds": 0.22511766699608415,
+      "remaining_seconds": 3909.7748808750184,
+      "stage": "authorization_consumed"
+    },
+    {
+      "detail": null,
+      "elapsed_seconds": 0.4251791249262169,
+      "remaining_seconds": 3909.574820208014,
+      "stage": "volumes_hydrated"
+    },
+    {
+      "detail": "1",
+      "elapsed_seconds": 4.520061291987076,
+      "remaining_seconds": 3905.4799372080015,
+      "stage": "monitor_heartbeat_verified"
+    },
+    {
+      "detail": "ap-YEfHuGt8vDUjyQWVrT0g32",
+      "elapsed_seconds": 4.520070999977179,
+      "remaining_seconds": 3905.479928374989,
+      "stage": "app_started"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "benchmark": "itr01_differential",
+  "dataset_sha256": "4fe10ea9d06dcb46b6ce2f4794c468fee95a6c150eebc5530c0d7eecc45bb97b",
+  "deterministic_order": "sorted_prompt_key",
+  "execution_provenance": {},
+  "freeze_expert_identities": null,
+  "git_commit_sha": "ffb21c5e2b51dd2e6b9d64d5d76df82927c8a531",
+  "item_id_field": "prompt_key",
+  "model_checkpoint_id": null,
+  "model_revision": null,
+  "n_expected": 64,
+  "protocol_id": "ITR-01-F2-differential-v2",
+  "run_id": "ITR-01-R2-l40s-differential",
+  "scoring_protocol": "paths_A_B_C_D_plus_floor",
+  "seed": 20261214,
+  "split": "prompts"
+}

@@ -1,0 +1,8 @@
+{
+  "path_on_volume": "routerinterp-models:/eval_checkpoints/itr01_differential/item_results.jsonl",
+  "local_download_sha256": "f7ec105d456164ab2fbc020a82239cb93ec8ea3ac862003d8fc4c84c6864c6fa",
+  "n_bytes": 34935746,
+  "n_rows": 64,
+  "committed_in_git": false,
+  "reason": "large generated result dump; preserved on Modal volume + local workspace only"
+}

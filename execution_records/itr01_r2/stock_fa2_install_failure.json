@@ -1,0 +1,11 @@
+{
+  "automatic_f2_clearance": false,
+  "error": "Run authorization already consumed: ITR-01-R2-stock-xllm-fa2-install",
+  "error_type": "PreflightError",
+  "git_commit_sha": "ffb21c5e2b51dd2e6b9d64d5d76df82927c8a531",
+  "operation": "stock_fa2_install",
+  "remote_result": null,
+  "run_id": "ITR-01-R2-stock-xllm-fa2-install",
+  "status": "failed",
+  "stock_kernel_equivalence_claimed": false
+}

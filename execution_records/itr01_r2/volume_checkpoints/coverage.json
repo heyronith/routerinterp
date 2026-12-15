@@ -1,0 +1,32 @@
+{
+  "benchmark": "itr01_differential",
+  "binding_fingerprint": "f95c76b1e4a192bca77d6e00931cdf7075eba44a3f0ada96c55e64bdb6126061",
+  "complete_dataset_coverage": true,
+  "finite_scores": true,
+  "index_key": "prompt_key",
+  "manifest": {
+    "benchmark": "itr01_differential",
+    "dataset_sha256": "4fe10ea9d06dcb46b6ce2f4794c468fee95a6c150eebc5530c0d7eecc45bb97b",
+    "deterministic_order": "sorted_prompt_key",
+    "execution_provenance": {},
+    "freeze_expert_identities": null,
+    "git_commit_sha": "ffb21c5e2b51dd2e6b9d64d5d76df82927c8a531",
+    "item_id_field": "prompt_key",
+    "model_checkpoint_id": null,
+    "model_revision": null,
+    "n_expected": 64,
+    "protocol_id": "ITR-01-F2-differential-v2",
+    "run_id": "ITR-01-R2-l40s-differential",
+    "scoring_protocol": "paths_A_B_C_D_plus_floor",
+    "seed": 20261214,
+    "split": "prompts"
+  },
+  "missing_item_ids_sample": [],
+  "n_completed": 64,
+  "n_expected": 64,
+  "n_missing": 0,
+  "n_unexpected": 0,
+  "ok": true,
+  "results_sha256": "f7ec105d456164ab2fbc020a82239cb93ec8ea3ac862003d8fc4c84c6864c6fa",
+  "unexpected_item_ids_sample": []
+}
