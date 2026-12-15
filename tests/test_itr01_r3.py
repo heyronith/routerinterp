@@ -37,7 +37,8 @@ def test_locked_policy_path_c_contract() -> None:
     assert p["scientific_batch_size"] == 1
     assert p["scientific_row_index"] == 0
     assert p["intervention_batching_allowed"] is False
-    assert p["prefix_cache_optimization_allowed"] is False
+    # T006 Path-C exact H1/H2 revalidation adopted prefix cache.
+    assert p["prefix_cache_optimization_allowed"] is True
     assert p["stock_xllm_kernel_equivalence_established"] is False
     assert p["universal_detectable_effect_floor_pp"] is None
 
@@ -86,8 +87,10 @@ def test_reject_non_scientific_batch() -> None:
 def test_reject_optimizations_until_validated() -> None:
     with pytest.raises(NumericalPolicyMismatchError, match="intervention batching"):
         assert_optimizations_disabled(intervention_batching=True)
-    with pytest.raises(NumericalPolicyMismatchError, match="prefix-cache"):
-        assert_optimizations_disabled(prefix_cache=True)
+    # Prefix cache adopted under T006 Path-C exact revalidation.
+    allowed = assert_optimizations_disabled(prefix_cache=True)
+    assert allowed["prefix_cache_optimization_allowed"] is True
+    assert allowed["intervention_batching_allowed"] is False
 
 
 def test_behavioral_cost_within_campaign_headroom() -> None:

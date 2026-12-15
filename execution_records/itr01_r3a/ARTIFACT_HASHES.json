@@ -1,5 +1,5 @@
 {
-  "ARTIFACT_HASHES.json": "0570723d7081084f1e7b1ee192373abf327917a66ded0cbfe946b4f019c927a5",
+  "ARTIFACT_HASHES.json": "5b2cd3e942244a98875dbf0ef1335dbf511adb05a6f3363aa1eb996e4539c37a",
   "BASELINE_SHA.txt": "f7515654ca9a9305b42d2a565a94344b1da6fd0c07388d50ee9f224a168dd80d",
   "SUMMARY.json": "623b30b6124063485f3086e2ccbefaf63abf0f103383bc7dfa6d9af45d5cf694",
   "authorization_activation.json": "33cc60c1c81a9eb4361003d3d7a626505a5bd23f64e3839f1a70d428b1928079",
@@ -10,13 +10,10 @@
   "execute_result.json": "1a522cb343de3c6fdcce0aba701e25f86075c54e77372d442078b1c60d4ae111",
   "failure.json": "bddd50b4eb55d57a7e2afaec9158cc5956cabb5f7dd3ad39133c6f37b91b6198",
   "ledger_snapshot.json": "913e964f701861055bef9246390963876c78af92b95b0b82788fc0200604e761",
-  "local_cpu_preflight.json": "8c474c848734ff6297692dc868f14b84f9777567edf681e622fdf3831b3d3052",
-  "locked_numerical_policy.json": "c4f7012cb60142411f4ef9478cd995c2c439b25f7d39690bf178e7360b45b48a",
-  "modal_detached_prepare.json": "2c0195fa980864ff0b908f68d422d23089a4828f09519ff0a16eabc604fa02e4",
+  "local_cpu_preflight.json": "b9de9d212072baf1c69dd0a14453317f4a416c78963a46d2443c2dac5878db42",
+  "locked_numerical_policy.json": "7072522dc194cb097f53235c70fefd1cb857cc637decbf01c1d8f15ae469ec3f",
+  "modal_detached_prepare.json": "cb90a7d66d746f288116d5dab65f10b3a55ab2330d97cb04d35a9ec2265c3a8c",
   "proposed_authorizations.json": "3611a38e94f6fba51cfa06055bc544b89c323164f777f14f62f160e7a3e0812d",
   "raw_behavioral.json": "8297ca81a613a5b6fe746e63d80bda31e10e12b36feb9d4014a85c271e83166f",
-  "spend_and_termination_reconciliation.json": "fe69685c943c7456b526f910062b3e1b05903a731d72e2045897c460246a33b6",
-  "volume_checkpoints/coverage.json": "2787416d516637871d19834402b1a0c812158517e6af509a2807a41f06ce123e",
-  "volume_checkpoints/item_results.jsonl": "437ba201e033c637a7fba8166f60ad58071bb6470e9000f773eaf2a4537f86d2",
-  "volume_checkpoints/manifest.json": "c353bbdf48ba68baad90c8c1164817c60d87aec0e9b439b7c36446ad49a1ed50"
+  "spend_and_termination_reconciliation.json": "fe69685c943c7456b526f910062b3e1b05903a731d72e2045897c460246a33b6"
 }

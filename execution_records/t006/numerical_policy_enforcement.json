@@ -1,0 +1,71 @@
+{
+  "apply_locked_path_c": {
+    "flash_backend": {
+      "cuda_available": true,
+      "cuda_device_count": 1,
+      "enforcement": "SDPBackend.FLASH_ATTENTION_only_fail_closed",
+      "fa3_forbidden": true,
+      "flash_attention_available": true,
+      "flash_sdp_enabled": true,
+      "is_flash_attention_available": true,
+      "sdp_backends": {
+        "EFFICIENT_ATTENTION": 2,
+        "FLASH_ATTENTION": 1,
+        "MATH": 0
+      },
+      "torch_version": "2.6.0+cu124"
+    },
+    "ok": true,
+    "path_switch": {
+      "attention_backend": "sdpa_flash",
+      "n_attention_modules": 28,
+      "n_rmsnorm_modules": 57,
+      "path_id": "C",
+      "rmsnorm_affine_gain_mode": "kernel_param_dtype",
+      "weights_copied": false
+    },
+    "policy_id": "ITR-01-R3-path-C-locked",
+    "rmsnorm_dtype_assertions": {
+      "dtype": "torch.bfloat16",
+      "n_rmsnorm_affine_params": 57,
+      "ok": true
+    }
+  },
+  "attention_backend": "eager",
+  "locked_policy": {
+    "assert_rmsnorm_param_dtype_bf16": true,
+    "attention_backend": "sdpa_flash",
+    "attention_enforcement": "SDPBackend.FLASH_ATTENTION_only_fail_closed",
+    "dtype_name": "bfloat16",
+    "gpu": "L40S",
+    "identical_recurrent_initialization_required": true,
+    "identical_sequence_geometry_required": true,
+    "intervention_batching_allowed": false,
+    "path_id": "C",
+    "pinned_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+    "policy_id": "ITR-01-R3-path-C-locked",
+    "prefix_cache_optimization_allowed": false,
+    "pretrained_weights_bf16": true,
+    "rmsnorm_affine_gain_mode": "kernel_param_dtype",
+    "scientific_batch_size": 1,
+    "scientific_row_index": 0,
+    "stock_xllm_kernel_equivalence_established": false,
+    "torch_cuda_pin": "2.6.0+cu124",
+    "universal_detectable_effect_floor_pp": null
+  },
+  "model_path_label": "default",
+  "ok": true,
+  "optimizations_disabled": {
+    "intervention_batching_allowed": false,
+    "ok": true,
+    "policy_id": "ITR-01-R3-path-C-locked",
+    "prefix_cache_optimization_allowed": false
+  },
+  "policy_id": "ITR-01-R3-path-C-locked",
+  "rmsnorm_affine_gain_mode": "kernel_param_dtype",
+  "rmsnorm_bf16_assertions": {
+    "dtype": "torch.bfloat16",
+    "n_rmsnorm_affine_params": 57,
+    "ok": true
+  }
+}

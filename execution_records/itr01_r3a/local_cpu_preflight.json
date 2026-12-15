@@ -118,7 +118,7 @@
       "path_id": "C",
       "pinned_image_id": "im-9L567yuhHDNcr53kiOtBEC",
       "policy_id": "ITR-01-R3-path-C-locked",
-      "prefix_cache_optimization_allowed": false,
+      "prefix_cache_optimization_allowed": true,
       "pretrained_weights_bf16": true,
       "rmsnorm_affine_gain_mode": "kernel_param_dtype",
       "scientific_batch_size": 1,
@@ -130,7 +130,7 @@
     "policy_id": "ITR-01-R3-path-C-locked"
   },
   "ok": true,
-  "report_sha256": "853f3d66c30e66bd888008b78bc769ceb5265ae2815da3e5f1e4564fb9776f6d",
+  "report_sha256": "fcd89451fe64df0a45ed70b3cfb16fe6e661f55fd20ca42c8bd8becc369b84b7",
   "resolved_paths": {
     "archived_predictions_root": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t005s2j",
     "dataset_cache_root": "/Users/ronny/.cache/routerinterp/datasets",

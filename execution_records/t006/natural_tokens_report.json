@@ -1,0 +1,23 @@
+{
+  "batch_size": 1,
+  "sequence_lengths": [
+    32,
+    128,
+    256
+  ],
+  "shapes": {
+    "128": [
+      1,
+      128
+    ],
+    "256": [
+      1,
+      256
+    ],
+    "32": [
+      1,
+      32
+    ]
+  },
+  "source": "repeated_natural_prose_pinned_tokenizer"
+}

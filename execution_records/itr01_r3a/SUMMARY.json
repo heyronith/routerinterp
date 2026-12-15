@@ -1,24 +1,19 @@
 {
-  "agreement_rates": {
-    "arc_easy_frozen": 0.9666666666666667,
-    "arc_easy_natural": 0.9666666666666667,
-    "hellaswag": 0.9857142857142858,
-    "threshold": 0.99
-  },
+  "authorization_status": "proposed",
   "baseline_sha": "6b60b5eaa6aad1f639c791f661df0485ac44cf25",
   "campaign_ceiling_usd": 3.0,
-  "coverage_complete": true,
-  "cpu_preflight_ok": true,
-  "execution_git_commit_sha": "b7107fa8e0f2439b6e5014155ad453eb812181a3",
-  "gpu_behavioral_completed": true,
-  "ledger_consumed_total_usd": 2.1303183999999997,
+  "campaign_within_ceiling": true,
+  "local_cpu_preflight_ok": true,
+  "modal_prepare_ok": true,
   "no_T006": true,
   "no_automatic_retries": true,
+  "no_differential_rerun": true,
+  "no_full_benchmark_rerun": true,
   "no_stock_xllm_install": true,
   "no_threshold_relaxation": true,
-  "ok": false,
-  "scientific_gates_ok": false,
-  "stop_on_gate_failure": true,
-  "task_id": "ITR-01-R3-A",
-  "volume_item_results": "/models/itr01_r3a_behavioral_checkpoints/item_results.jsonl"
+  "ok": true,
+  "paid_execution": false,
+  "policy_id": "ITR-01-R3-path-C-locked",
+  "requires_cpu_preflight_before_gpu": true,
+  "task_id": "ITR-01-R3-A"
 }

@@ -95,7 +95,7 @@ May proceed after IPR-01 clearance. T005-A is the authorized local preparation; 
 | ITR-01-R3-A | Behavioral completion (additional ≤$3; CPU preflight → Path-C B=1) | **Complete; scientific FAIL** — coverage 500/500; HS/ARC agreement <99%; archived `execution_records/itr01_r3a/`; no retry |
 | ITR-01-R4 | Full Path-C behavioral revalidation (≤$10; full HS + ARC paired) | **Complete; scientific PASS** — HS 55.48% / ARC Δ −9.30 pp; archived `execution_records/itr01_r4/` |
 | T005 | Huginn-500B integration (complete only after runtime + fidelity gate) | **Complete** — Path-C locked; R4 behavioral PASS; ITR-01 cleared |
-| T006 | Architecture mapping (empirical 8/12/8 map; cross-iteration routers; site verification; F8; Path-C prefix-cache) | **Authorized** (≤$3); evidence `execution_records/t006/` |
+| T006 | Architecture mapping (empirical 8/12/8 map; cross-iteration routers; site verification; F8; Path-C prefix-cache) | **Complete** — Path-C map/F8/cache exact; prefix-cache adopted; ≤$3; evidence `execution_records/t006/` |
 
 ### ITR-01 non-blocking remediation deadlines (F6–F11)
 

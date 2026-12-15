@@ -1,0 +1,718 @@
+{
+  "architectural_reachability_only": true,
+  "coda_cannot_feed_back": [
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27
+  ],
+  "cross_iteration_feedback_locus_physical_layers": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "demonstrated_causal_influence_measured": false,
+  "n_reachable_router_applications": 84,
+  "prelude_runs_once_before_init": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "primary_window_physical_layers": [
+    8,
+    9,
+    10
+  ],
+  "routers_reachable_from_prior_state": [
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": true,
+      "physical_layer": 8,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 1,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": true,
+      "physical_layer": 9,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 1,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": true,
+      "physical_layer": 10,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 1,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": false,
+      "physical_layer": 11,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 1,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": false,
+      "physical_layer": 12,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 1,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": false,
+      "physical_layer": 13,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 1,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": false,
+      "physical_layer": 14,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 1,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": false,
+      "physical_layer": 15,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 1,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": false,
+      "physical_layer": 16,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 1,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": false,
+      "physical_layer": 17,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 1,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": false,
+      "physical_layer": 18,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 1,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": false,
+      "physical_layer": 19,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 1,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": true,
+      "physical_layer": 8,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 2,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": true,
+      "physical_layer": 9,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 2,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": true,
+      "physical_layer": 10,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 2,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": false,
+      "physical_layer": 11,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 2,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": false,
+      "physical_layer": 12,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 2,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": false,
+      "physical_layer": 13,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 2,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": false,
+      "physical_layer": 14,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 2,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": false,
+      "physical_layer": 15,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 2,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": false,
+      "physical_layer": 16,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 2,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": false,
+      "physical_layer": 17,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 2,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": false,
+      "physical_layer": 18,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 2,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": false,
+      "physical_layer": 19,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 2,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": true,
+      "physical_layer": 8,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 3,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": true,
+      "physical_layer": 9,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 3,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": true,
+      "physical_layer": 10,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 3,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": false,
+      "physical_layer": 11,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 3,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": false,
+      "physical_layer": 12,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 3,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": false,
+      "physical_layer": 13,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 3,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": false,
+      "physical_layer": 14,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 3,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": false,
+      "physical_layer": 15,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 3,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": false,
+      "physical_layer": 16,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 3,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": false,
+      "physical_layer": 17,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 3,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": false,
+      "physical_layer": 18,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 3,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": false,
+      "physical_layer": 19,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 3,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": true,
+      "physical_layer": 8,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 4,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": true,
+      "physical_layer": 9,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 4,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": true,
+      "physical_layer": 10,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 4,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": false,
+      "physical_layer": 11,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 4,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": false,
+      "physical_layer": 12,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 4,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": false,
+      "physical_layer": 13,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 4,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": false,
+      "physical_layer": 14,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 4,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": false,
+      "physical_layer": 15,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 4,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": false,
+      "physical_layer": 16,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 4,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": false,
+      "physical_layer": 17,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 4,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": false,
+      "physical_layer": 18,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 4,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": false,
+      "physical_layer": 19,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 4,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": true,
+      "physical_layer": 8,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 5,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": true,
+      "physical_layer": 9,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 5,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": true,
+      "physical_layer": 10,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 5,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": false,
+      "physical_layer": 11,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 5,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": false,
+      "physical_layer": 12,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 5,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": false,
+      "physical_layer": 13,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 5,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": false,
+      "physical_layer": 14,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 5,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": false,
+      "physical_layer": 15,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 5,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": false,
+      "physical_layer": 16,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 5,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": false,
+      "physical_layer": 17,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 5,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": false,
+      "physical_layer": 18,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 5,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": false,
+      "physical_layer": 19,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 5,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": true,
+      "physical_layer": 8,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 6,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": true,
+      "physical_layer": 9,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 6,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": true,
+      "physical_layer": 10,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 6,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": false,
+      "physical_layer": 11,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 6,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": false,
+      "physical_layer": 12,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 6,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": false,
+      "physical_layer": 13,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 6,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": false,
+      "physical_layer": 14,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 6,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": false,
+      "physical_layer": 15,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 6,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": false,
+      "physical_layer": 16,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 6,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": false,
+      "physical_layer": 17,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 6,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": false,
+      "physical_layer": 18,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 6,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": false,
+      "physical_layer": 19,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 6,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": true,
+      "physical_layer": 8,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 7,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": true,
+      "physical_layer": 9,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 7,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": true,
+      "physical_layer": 10,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 7,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": false,
+      "physical_layer": 11,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 7,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": false,
+      "physical_layer": 12,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 7,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": false,
+      "physical_layer": 13,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 7,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": false,
+      "physical_layer": 14,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 7,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": false,
+      "physical_layer": 15,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 7,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": false,
+      "physical_layer": 16,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 7,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": false,
+      "physical_layer": 17,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 7,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": false,
+      "physical_layer": 18,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 7,
+      "stage": "recurrent"
+    },
+    {
+      "demonstrated_causal_influence": false,
+      "in_primary_measurement_window": false,
+      "physical_layer": 19,
+      "reachable_from_prior_carried_state": true,
+      "recurrent_iteration": 7,
+      "stage": "recurrent"
+    }
+  ]
+}

@@ -1,0 +1,2149 @@
+{
+  "all_exact_agreement": true,
+  "completed_recurrences": 4,
+  "intervention_batching_enabled": false,
+  "ok": true,
+  "policy_id": "ITR-01-R3-path-C-locked",
+  "prefix_cache_adoption": true,
+  "prefix_cache_remains_disabled_if_not_exact": false,
+  "scientific_ok": true,
+  "sequence_lengths": [
+    32,
+    128,
+    256
+  ],
+  "throughput": [
+    {
+      "completed_recurrences": 4,
+      "continuation_samples": [
+        0.005181809999999842,
+        0.005205640999999872
+      ],
+      "continuation_wall_seconds_mean": 0.005193725499999857,
+      "intervention_batching_enabled": false,
+      "kind": "h1_three_layer",
+      "peak_gpu_memory_bytes": 17670283776,
+      "prefix_construction_wall_seconds_mean": 0.06815288600000002,
+      "prefix_samples": [
+        0.06692193700000004,
+        0.069383835
+      ],
+      "seq_len": 32
+    },
+    {
+      "completed_recurrences": 4,
+      "continuation_samples": [
+        0.062181965000000616,
+        0.06242925800000165
+      ],
+      "continuation_wall_seconds_mean": 0.062305611500001135,
+      "intervention_batching_enabled": false,
+      "kind": "h2_full_tail",
+      "peak_gpu_memory_bytes": 17670283776,
+      "prefix_construction_wall_seconds_mean": 0.06690459400000037,
+      "prefix_samples": [
+        0.06693339499999951,
+        0.06687579300000124
+      ],
+      "seq_len": 32
+    },
+    {
+      "completed_recurrences": 4,
+      "continuation_samples": [
+        0.006221071999995331,
+        0.00625471099999686
+      ],
+      "continuation_wall_seconds_mean": 0.0062378914999960955,
+      "intervention_batching_enabled": false,
+      "kind": "h1_three_layer",
+      "peak_gpu_memory_bytes": 17815937536,
+      "prefix_construction_wall_seconds_mean": 0.0825227720000008,
+      "prefix_samples": [
+        0.08256828500000069,
+        0.08247725900000091
+      ],
+      "seq_len": 128
+    },
+    {
+      "completed_recurrences": 4,
+      "continuation_samples": [
+        0.08085009599999893,
+        0.08065135199999673
+      ],
+      "continuation_wall_seconds_mean": 0.08075072399999783,
+      "intervention_batching_enabled": false,
+      "kind": "h2_full_tail",
+      "peak_gpu_memory_bytes": 17815937536,
+      "prefix_construction_wall_seconds_mean": 0.08307571499999966,
+      "prefix_samples": [
+        0.08304123299999588,
+        0.08311019700000344
+      ],
+      "seq_len": 128
+    },
+    {
+      "completed_recurrences": 4,
+      "continuation_samples": [
+        0.006952767999997889,
+        0.006924705000002973
+      ],
+      "continuation_wall_seconds_mean": 0.006938736500000431,
+      "intervention_batching_enabled": false,
+      "kind": "h1_three_layer",
+      "peak_gpu_memory_bytes": 18009137664,
+      "prefix_construction_wall_seconds_mean": 0.08821449250000057,
+      "prefix_samples": [
+        0.08814338300000202,
+        0.08828560199999913
+      ],
+      "seq_len": 256
+    },
+    {
+      "completed_recurrences": 4,
+      "continuation_samples": [
+        0.09085915800000066,
+        0.0895466069999955
+      ],
+      "continuation_wall_seconds_mean": 0.09020288249999808,
+      "intervention_batching_enabled": false,
+      "kind": "h2_full_tail",
+      "peak_gpu_memory_bytes": 18009137664,
+      "prefix_construction_wall_seconds_mean": 0.09093225550000028,
+      "prefix_samples": [
+        0.09151328000000092,
+        0.09035123099999964
+      ],
+      "seq_len": 256
+    }
+  ],
+  "validations": [
+    {
+      "adoption_allowed_if_all_exact": true,
+      "cache_seq_len_preserved": true,
+      "completed_recurrences": 4,
+      "exact_agreement": true,
+      "expert_identities_and_weights": {
+        "indices_exact": true,
+        "keys": [
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              4,
+              8
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              4,
+              9
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              4,
+              10
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          }
+        ],
+        "missing_in_cached": [],
+        "missing_in_reference": [],
+        "normalized_weights_exact": true,
+        "ok": true
+      },
+      "final_logits": {
+        "bit_identical": true,
+        "exact": true,
+        "max_abs_err": 0.0,
+        "shape_match": true
+      },
+      "hidden_states": {
+        "bit_identical": true,
+        "exact": true,
+        "max_abs_err": 0.0,
+        "shape_match": true
+      },
+      "input_encoding": {
+        "bit_identical": true,
+        "exact": true,
+        "max_abs_err": 0.0,
+        "shape_match": true
+      },
+      "kind": "h1_three_layer",
+      "ok": true,
+      "policy_id": "ITR-01-R3-path-C-locked",
+      "recurrent_initialization_at_boundary": {
+        "bit_identical": true,
+        "exact": true,
+        "max_abs_err": 0.0,
+        "shape_match": true
+      },
+      "seq_len": 32
+    },
+    {
+      "adoption_allowed_if_all_exact": true,
+      "cache_seq_len_preserved": true,
+      "completed_recurrences": 4,
+      "exact_agreement": true,
+      "expert_identities_and_weights": {
+        "indices_exact": true,
+        "keys": [
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              4,
+              8
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              4,
+              9
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              4,
+              10
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              4,
+              11
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              4,
+              12
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              4,
+              13
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              4,
+              14
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              4,
+              15
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              4,
+              16
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              4,
+              17
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              4,
+              18
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              4,
+              19
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              5,
+              8
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              5,
+              9
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              5,
+              10
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              5,
+              11
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              5,
+              12
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              5,
+              13
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              5,
+              14
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              5,
+              15
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              5,
+              16
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              5,
+              17
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              5,
+              18
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              5,
+              19
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              6,
+              8
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              6,
+              9
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              6,
+              10
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              6,
+              11
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              6,
+              12
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              6,
+              13
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              6,
+              14
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              6,
+              15
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              6,
+              16
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              6,
+              17
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              6,
+              18
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              6,
+              19
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              7,
+              8
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              7,
+              9
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              7,
+              10
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              7,
+              11
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              7,
+              12
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              7,
+              13
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              7,
+              14
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              7,
+              15
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              7,
+              16
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              7,
+              17
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              7,
+              18
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              7,
+              19
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "coda",
+              0,
+              20
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "coda",
+              0,
+              21
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "coda",
+              0,
+              22
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "coda",
+              0,
+              23
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "coda",
+              0,
+              24
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "coda",
+              0,
+              25
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "coda",
+              0,
+              26
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "coda",
+              0,
+              27
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          }
+        ],
+        "missing_in_cached": [],
+        "missing_in_reference": [],
+        "normalized_weights_exact": true,
+        "ok": true
+      },
+      "final_logits": {
+        "bit_identical": true,
+        "exact": true,
+        "max_abs_err": 0.0,
+        "shape_match": true
+      },
+      "hidden_states": {
+        "bit_identical": true,
+        "exact": true,
+        "max_abs_err": 0.0,
+        "shape_match": true
+      },
+      "input_encoding": {
+        "bit_identical": true,
+        "exact": true,
+        "max_abs_err": 0.0,
+        "shape_match": true
+      },
+      "kind": "h2_full_tail",
+      "ok": true,
+      "policy_id": "ITR-01-R3-path-C-locked",
+      "recurrent_initialization_at_boundary": {
+        "bit_identical": true,
+        "exact": true,
+        "max_abs_err": 0.0,
+        "shape_match": true
+      },
+      "seq_len": 32
+    },
+    {
+      "adoption_allowed_if_all_exact": true,
+      "cache_seq_len_preserved": true,
+      "completed_recurrences": 4,
+      "exact_agreement": true,
+      "expert_identities_and_weights": {
+        "indices_exact": true,
+        "keys": [
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              4,
+              8
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              4,
+              9
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              4,
+              10
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          }
+        ],
+        "missing_in_cached": [],
+        "missing_in_reference": [],
+        "normalized_weights_exact": true,
+        "ok": true
+      },
+      "final_logits": {
+        "bit_identical": true,
+        "exact": true,
+        "max_abs_err": 0.0,
+        "shape_match": true
+      },
+      "hidden_states": {
+        "bit_identical": true,
+        "exact": true,
+        "max_abs_err": 0.0,
+        "shape_match": true
+      },
+      "input_encoding": {
+        "bit_identical": true,
+        "exact": true,
+        "max_abs_err": 0.0,
+        "shape_match": true
+      },
+      "kind": "h1_three_layer",
+      "ok": true,
+      "policy_id": "ITR-01-R3-path-C-locked",
+      "recurrent_initialization_at_boundary": {
+        "bit_identical": true,
+        "exact": true,
+        "max_abs_err": 0.0,
+        "shape_match": true
+      },
+      "seq_len": 128
+    },
+    {
+      "adoption_allowed_if_all_exact": true,
+      "cache_seq_len_preserved": true,
+      "completed_recurrences": 4,
+      "exact_agreement": true,
+      "expert_identities_and_weights": {
+        "indices_exact": true,
+        "keys": [
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              4,
+              8
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              4,
+              9
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              4,
+              10
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              4,
+              11
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              4,
+              12
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              4,
+              13
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              4,
+              14
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              4,
+              15
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              4,
+              16
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              4,
+              17
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              4,
+              18
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              4,
+              19
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              5,
+              8
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              5,
+              9
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              5,
+              10
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              5,
+              11
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              5,
+              12
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              5,
+              13
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              5,
+              14
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              5,
+              15
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              5,
+              16
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              5,
+              17
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              5,
+              18
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              5,
+              19
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              6,
+              8
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              6,
+              9
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              6,
+              10
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              6,
+              11
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              6,
+              12
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              6,
+              13
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              6,
+              14
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              6,
+              15
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              6,
+              16
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              6,
+              17
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              6,
+              18
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              6,
+              19
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              7,
+              8
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              7,
+              9
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              7,
+              10
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              7,
+              11
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              7,
+              12
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              7,
+              13
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              7,
+              14
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              7,
+              15
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              7,
+              16
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              7,
+              17
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              7,
+              18
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              7,
+              19
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "coda",
+              0,
+              20
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "coda",
+              0,
+              21
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "coda",
+              0,
+              22
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "coda",
+              0,
+              23
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "coda",
+              0,
+              24
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "coda",
+              0,
+              25
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "coda",
+              0,
+              26
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "coda",
+              0,
+              27
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          }
+        ],
+        "missing_in_cached": [],
+        "missing_in_reference": [],
+        "normalized_weights_exact": true,
+        "ok": true
+      },
+      "final_logits": {
+        "bit_identical": true,
+        "exact": true,
+        "max_abs_err": 0.0,
+        "shape_match": true
+      },
+      "hidden_states": {
+        "bit_identical": true,
+        "exact": true,
+        "max_abs_err": 0.0,
+        "shape_match": true
+      },
+      "input_encoding": {
+        "bit_identical": true,
+        "exact": true,
+        "max_abs_err": 0.0,
+        "shape_match": true
+      },
+      "kind": "h2_full_tail",
+      "ok": true,
+      "policy_id": "ITR-01-R3-path-C-locked",
+      "recurrent_initialization_at_boundary": {
+        "bit_identical": true,
+        "exact": true,
+        "max_abs_err": 0.0,
+        "shape_match": true
+      },
+      "seq_len": 128
+    },
+    {
+      "adoption_allowed_if_all_exact": true,
+      "cache_seq_len_preserved": true,
+      "completed_recurrences": 4,
+      "exact_agreement": true,
+      "expert_identities_and_weights": {
+        "indices_exact": true,
+        "keys": [
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              4,
+              8
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              4,
+              9
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              4,
+              10
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          }
+        ],
+        "missing_in_cached": [],
+        "missing_in_reference": [],
+        "normalized_weights_exact": true,
+        "ok": true
+      },
+      "final_logits": {
+        "bit_identical": true,
+        "exact": true,
+        "max_abs_err": 0.0,
+        "shape_match": true
+      },
+      "hidden_states": {
+        "bit_identical": true,
+        "exact": true,
+        "max_abs_err": 0.0,
+        "shape_match": true
+      },
+      "input_encoding": {
+        "bit_identical": true,
+        "exact": true,
+        "max_abs_err": 0.0,
+        "shape_match": true
+      },
+      "kind": "h1_three_layer",
+      "ok": true,
+      "policy_id": "ITR-01-R3-path-C-locked",
+      "recurrent_initialization_at_boundary": {
+        "bit_identical": true,
+        "exact": true,
+        "max_abs_err": 0.0,
+        "shape_match": true
+      },
+      "seq_len": 256
+    },
+    {
+      "adoption_allowed_if_all_exact": true,
+      "cache_seq_len_preserved": true,
+      "completed_recurrences": 4,
+      "exact_agreement": true,
+      "expert_identities_and_weights": {
+        "indices_exact": true,
+        "keys": [
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              4,
+              8
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              4,
+              9
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              4,
+              10
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              4,
+              11
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              4,
+              12
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              4,
+              13
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              4,
+              14
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              4,
+              15
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              4,
+              16
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              4,
+              17
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              4,
+              18
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              4,
+              19
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              5,
+              8
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              5,
+              9
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              5,
+              10
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              5,
+              11
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              5,
+              12
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              5,
+              13
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              5,
+              14
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              5,
+              15
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              5,
+              16
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              5,
+              17
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              5,
+              18
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              5,
+              19
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              6,
+              8
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              6,
+              9
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              6,
+              10
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              6,
+              11
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              6,
+              12
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              6,
+              13
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              6,
+              14
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              6,
+              15
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              6,
+              16
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              6,
+              17
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              6,
+              18
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              6,
+              19
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              7,
+              8
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              7,
+              9
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              7,
+              10
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              7,
+              11
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              7,
+              12
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              7,
+              13
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              7,
+              14
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              7,
+              15
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              7,
+              16
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              7,
+              17
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              7,
+              18
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "recurrent",
+              7,
+              19
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "coda",
+              0,
+              20
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "coda",
+              0,
+              21
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "coda",
+              0,
+              22
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "coda",
+              0,
+              23
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "coda",
+              0,
+              24
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "coda",
+              0,
+              25
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "coda",
+              0,
+              26
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          },
+          {
+            "indices_exact": true,
+            "key": [
+              "coda",
+              0,
+              27
+            ],
+            "normalized_weights_exact": true,
+            "scores_max_abs_err": 0.0
+          }
+        ],
+        "missing_in_cached": [],
+        "missing_in_reference": [],
+        "normalized_weights_exact": true,
+        "ok": true
+      },
+      "final_logits": {
+        "bit_identical": true,
+        "exact": true,
+        "max_abs_err": 0.0,
+        "shape_match": true
+      },
+      "hidden_states": {
+        "bit_identical": true,
+        "exact": true,
+        "max_abs_err": 0.0,
+        "shape_match": true
+      },
+      "input_encoding": {
+        "bit_identical": true,
+        "exact": true,
+        "max_abs_err": 0.0,
+        "shape_match": true
+      },
+      "kind": "h2_full_tail",
+      "ok": true,
+      "policy_id": "ITR-01-R3-path-C-locked",
+      "recurrent_initialization_at_boundary": {
+        "bit_identical": true,
+        "exact": true,
+        "max_abs_err": 0.0,
+        "shape_match": true
+      },
+      "seq_len": 256
+    }
+  ]
+}

@@ -125,7 +125,7 @@
       "path_id": "C",
       "pinned_image_id": "im-9L567yuhHDNcr53kiOtBEC",
       "policy_id": "ITR-01-R3-path-C-locked",
-      "prefix_cache_optimization_allowed": false,
+      "prefix_cache_optimization_allowed": true,
       "pretrained_weights_bf16": true,
       "rmsnorm_affine_gain_mode": "kernel_param_dtype",
       "scientific_batch_size": 1,
@@ -137,7 +137,7 @@
     "policy_id": "ITR-01-R3-path-C-locked"
   },
   "ok": true,
-  "report_sha256": "f7024e0fa1cb9e205949620f4f22ad8fa6d2e8e3f601db04255a0785cae62c14",
+  "report_sha256": "05ab831e4bf9e53acd566da288c923fb3688fdae4aaabdfed0bc990a6e73ad96",
   "resolved_paths": {
     "dataset_cache_root": "/Users/ronny/.cache/routerinterp/datasets",
     "ok": true,

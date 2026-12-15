@@ -48,7 +48,8 @@ class LockedNumericalPolicy:
     identical_sequence_geometry_required: bool = True
     identical_recurrent_initialization_required: bool = True
     intervention_batching_allowed: bool = False
-    prefix_cache_optimization_allowed: bool = False
+    # T006 Path-C H1/H2 exact revalidation adopted prefix cache (seq 32/128/256).
+    prefix_cache_optimization_allowed: bool = True
     stock_xllm_kernel_equivalence_established: bool = False
     universal_detectable_effect_floor_pp: None = None  # no universal 6% MDE
 
@@ -235,13 +236,17 @@ def assert_optimizations_disabled(
     prefix_cache: bool = False,
     context: str = "locked_runtime",
 ) -> dict[str, Any]:
-    """Forbid intervention batching / prefix-cache until validated vs locked runtime."""
+    """Enforce optimization gates under the locked numerical policy.
+
+    Intervention batching remains forbidden. Prefix-cache is allowed after
+    T006 Path-C exact H1/H2 revalidation (``prefix_cache_optimization_allowed``).
+    """
     if intervention_batching:
         raise NumericalPolicyMismatchError(
             f"{context}: intervention batching is forbidden until validated "
             f"against locked policy {POLICY_ID}"
         )
-    if prefix_cache:
+    if prefix_cache and not LOCKED_POLICY.prefix_cache_optimization_allowed:
         raise NumericalPolicyMismatchError(
             f"{context}: prefix-cache optimization is forbidden until validated "
             f"against locked policy {POLICY_ID}"
@@ -249,6 +254,8 @@ def assert_optimizations_disabled(
     return {
         "ok": True,
         "intervention_batching_allowed": False,
-        "prefix_cache_optimization_allowed": False,
+        "prefix_cache_optimization_allowed": (
+            LOCKED_POLICY.prefix_cache_optimization_allowed
+        ),
         "policy_id": POLICY_ID,
     }

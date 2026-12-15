@@ -1,0 +1,2246 @@
+{
+  "diagonal_retention_operator_D": {
+    "fraction_gt_0_9": 0.0,
+    "fraction_lt_0_1": 0.0,
+    "max": 0.5625,
+    "mean": 0.37244924902915955,
+    "median": 0.3671875,
+    "min": 0.337890625,
+    "n_dims": 1536,
+    "note": "Per-dimension diagonal entries of D=exp(-dt\u00b7a). Linear retention only; not a nonlinear trajectory prediction.",
+    "p05": 0.34765625,
+    "p95": 0.41015625,
+    "std": 0.023961057886481285
+  },
+  "learned_injection_parameters": {
+    "A_log": {
+      "abs_mean": 0.3562365472316742,
+      "dtype": "torch.bfloat16",
+      "max": 0.466796875,
+      "mean": 0.35494956374168396,
+      "min": -0.6171875,
+      "name": "A_log",
+      "norm_l2": 14.179529190063477,
+      "numel": 1536,
+      "shape": [
+        1536
+      ],
+      "std": 0.07006169110536575
+    },
+    "D": {
+      "abs_mean": 0.37244924902915955,
+      "dtype": "torch.bfloat16",
+      "max": 0.5625,
+      "mean": 0.37244924902915955,
+      "min": 0.337890625,
+      "name": "D",
+      "norm_l2": 14.627145767211914,
+      "numel": 1536,
+      "shape": [
+        1536
+      ],
+      "std": 0.023961057886481285
+    },
+    "a": {
+      "abs_mean": 1.4295425415039062,
+      "dtype": "torch.bfloat16",
+      "max": 1.59375,
+      "mean": 1.4295425415039062,
+      "min": 0.5390625,
+      "name": "a",
+      "norm_l2": 56.13610076904297,
+      "numel": 1536,
+      "shape": [
+        1536
+      ],
+      "std": 0.08950325101613998
+    },
+    "dt": {
+      "abs_mean": 0.6922582387924194,
+      "dtype": "torch.bfloat16",
+      "max": 1.1953125,
+      "mean": 0.6922582387924194,
+      "min": 0.63671875,
+      "name": "dt",
+      "norm_l2": 27.139503479003906,
+      "numel": 1536,
+      "shape": [
+        1536
+      ],
+      "std": 0.017464712262153625
+    },
+    "dt_bias": {
+      "abs_mean": 0.015269724652171135,
+      "dtype": "torch.bfloat16",
+      "max": 0.8359375,
+      "mean": -0.002494179643690586,
+      "min": -0.11474609375,
+      "name": "dt_bias",
+      "norm_l2": 1.2345536947250366,
+      "numel": 1536,
+      "shape": [
+        1536
+      ],
+      "std": 0.0314013808965683
+    },
+    "input_adapter_weight": {
+      "abs_mean": 0.01029402669519186,
+      "dtype": "torch.bfloat16",
+      "max": 1.0390625,
+      "mean": 0.0002716267481446266,
+      "min": -0.431640625,
+      "name": "input_adapter_weight",
+      "norm_l2": 25.90328025817871,
+      "numel": 2359296,
+      "shape": [
+        1536,
+        1536
+      ],
+      "std": 0.0168619267642498
+    }
+  },
+  "linear_diagnostic_is_not_nonlinear_trajectory_prediction": true,
+  "ok": true,
+  "per_sequence": [
+    {
+      "iterations": [
+        {
+          "carried_before": {
+            "abs_mean": 0.02040552720427513,
+            "dtype": "torch.bfloat16",
+            "max": 0.0888671875,
+            "mean": -0.0002787371340673417,
+            "min": -0.12109375,
+            "name": "before_injection",
+            "norm_l2": 5.725953578948975,
+            "numel": 49152,
+            "shape": [
+              1,
+              32,
+              1536
+            ],
+            "std": 0.02582569047808647
+          },
+          "injected_contribution": {
+            "abs_mean": 0.6522223353385925,
+            "dtype": "torch.bfloat16",
+            "max": 5440.0,
+            "mean": 0.11437084525823593,
+            "min": -82.5,
+            "name": "injected_input_contribution",
+            "norm_l2": 5652.63916015625,
+            "numel": 49152,
+            "shape": [
+              1,
+              32,
+              1536
+            ],
+            "std": 25.496252059936523
+          },
+          "injection_equation_check": {
+            "bf16_atol": 0.02,
+            "dtype": "torch.bfloat16",
+            "equation": "h <- exp(-dt*a)*h + dt*(W e)",
+            "max_abs_err_bf16_roundtrip": 0.0,
+            "max_abs_err_vs_recomposed": 0.0,
+            "max_abs_err_vs_ref_diagonal_injection": 0.0,
+            "ok": true
+          },
+          "iteration": 0,
+          "retained_contribution": {
+            "abs_mean": 0.007597706280648708,
+            "dtype": "torch.bfloat16",
+            "max": 0.033447265625,
+            "mean": -0.00010038433538284153,
+            "min": -0.06640625,
+            "name": "retained_state_contribution",
+            "norm_l2": 2.135807752609253,
+            "numel": 49152,
+            "shape": [
+              1,
+              32,
+              1536
+            ],
+            "std": 0.009633143432438374
+          },
+          "retained_to_injected_norm_ratio": 0.0003778425779702901,
+          "state_after_injection": {
+            "abs_mean": 0.6522836089134216,
+            "dtype": "torch.bfloat16",
+            "max": 5440.0,
+            "mean": 0.11427198350429535,
+            "min": -82.5,
+            "name": "after_injection",
+            "norm_l2": 5652.64013671875,
+            "numel": 49152,
+            "shape": [
+              1,
+              32,
+              1536
+            ],
+            "std": 25.496253967285156
+          }
+        },
+        {
+          "carried_before": {
+            "abs_mean": 2.256950855255127,
+            "dtype": "torch.bfloat16",
+            "max": 5664.0,
+            "mean": 0.04583744704723358,
+            "min": -160.0,
+            "name": "before_injection",
+            "norm_l2": 5925.52001953125,
+            "numel": 49152,
+            "shape": [
+              1,
+              32,
+              1536
+            ],
+            "std": 26.727310180664062
+          },
+          "injected_contribution": {
+            "abs_mean": 0.6522223353385925,
+            "dtype": "torch.bfloat16",
+            "max": 5440.0,
+            "mean": 0.11437084525823593,
+            "min": -82.5,
+            "name": "injected_input_contribution",
+            "norm_l2": 5652.63916015625,
+            "numel": 49152,
+            "shape": [
+              1,
+              32,
+              1536
+            ],
+            "std": 25.496252059936523
+          },
+          "injection_equation_check": {
+            "bf16_atol": 0.02,
+            "dtype": "torch.bfloat16",
+            "equation": "h <- exp(-dt*a)*h + dt*(W e)",
+            "max_abs_err_bf16_roundtrip": 0.0,
+            "max_abs_err_vs_recomposed": 0.0,
+            "max_abs_err_vs_ref_diagonal_injection": 0.0,
+            "ok": true
+          },
+          "iteration": 1,
+          "retained_contribution": {
+            "abs_mean": 0.8668955564498901,
+            "dtype": "torch.bfloat16",
+            "max": 2960.0,
+            "mean": 0.03412029147148132,
+            "min": -65.5,
+            "name": "retained_state_contribution",
+            "norm_l2": 3045.1376953125,
+            "numel": 49152,
+            "shape": [
+              1,
+              32,
+              1536
+            ],
+            "std": 13.735207557678223
+          },
+          "retained_to_injected_norm_ratio": 0.5387107878346026,
+          "state_after_injection": {
+            "abs_mean": 1.3149471282958984,
+            "dtype": "torch.bfloat16",
+            "max": 8384.0,
+            "mean": 0.14823104441165924,
+            "min": -118.0,
+            "name": "after_injection",
+            "norm_l2": 8674.3837890625,
+            "numel": 49152,
+            "shape": [
+              1,
+              32,
+              1536
+            ],
+            "std": 39.125953674316406
+          }
+        },
+        {
+          "carried_before": {
+            "abs_mean": 3.099745512008667,
+            "dtype": "torch.bfloat16",
+            "max": 8576.0,
+            "mean": 0.08250628411769867,
+            "min": -206.0,
+            "name": "before_injection",
+            "norm_l2": 8914.9404296875,
+            "numel": 49152,
+            "shape": [
+              1,
+              32,
+              1536
+            ],
+            "std": 40.2111930847168
+          },
+          "injected_contribution": {
+            "abs_mean": 0.6522223353385925,
+            "dtype": "torch.bfloat16",
+            "max": 5440.0,
+            "mean": 0.11437084525823593,
+            "min": -82.5,
+            "name": "injected_input_contribution",
+            "norm_l2": 5652.63916015625,
+            "numel": 49152,
+            "shape": [
+              1,
+              32,
+              1536
+            ],
+            "std": 25.496252059936523
+          },
+          "injection_equation_check": {
+            "bf16_atol": 0.02,
+            "dtype": "torch.bfloat16",
+            "equation": "h <- exp(-dt*a)*h + dt*(W e)",
+            "max_abs_err_bf16_roundtrip": 0.0,
+            "max_abs_err_vs_recomposed": 0.0,
+            "max_abs_err_vs_ref_diagonal_injection": 0.0,
+            "ok": true
+          },
+          "iteration": 2,
+          "retained_contribution": {
+            "abs_mean": 1.1952837705612183,
+            "dtype": "torch.bfloat16",
+            "max": 4480.0,
+            "mean": 0.05620384216308594,
+            "min": -84.0,
+            "name": "retained_state_contribution",
+            "norm_l2": 4590.478515625,
+            "numel": 49152,
+            "shape": [
+              1,
+              32,
+              1536
+            ],
+            "std": 20.705507278442383
+          },
+          "retained_to_injected_norm_ratio": 0.8120947376195352,
+          "state_after_injection": {
+            "abs_mean": 1.6264417171478271,
+            "dtype": "torch.bfloat16",
+            "max": 9920.0,
+            "mean": 0.17074862122535706,
+            "min": -136.0,
+            "name": "after_injection",
+            "norm_l2": 10232.6259765625,
+            "numel": 49152,
+            "shape": [
+              1,
+              32,
+              1536
+            ],
+            "std": 46.154449462890625
+          }
+        },
+        {
+          "carried_before": {
+            "abs_mean": 3.6012611389160156,
+            "dtype": "torch.bfloat16",
+            "max": 10112.0,
+            "mean": 0.10292040556669235,
+            "min": -384.0,
+            "name": "before_injection",
+            "norm_l2": 10482.0,
+            "numel": 49152,
+            "shape": [
+              1,
+              32,
+              1536
+            ],
+            "std": 47.27946472167969
+          },
+          "injected_contribution": {
+            "abs_mean": 0.6522223353385925,
+            "dtype": "torch.bfloat16",
+            "max": 5440.0,
+            "mean": 0.11437084525823593,
+            "min": -82.5,
+            "name": "injected_input_contribution",
+            "norm_l2": 5652.63916015625,
+            "numel": 49152,
+            "shape": [
+              1,
+              32,
+              1536
+            ],
+            "std": 25.496252059936523
+          },
+          "injection_equation_check": {
+            "bf16_atol": 0.02,
+            "dtype": "torch.bfloat16",
+            "equation": "h <- exp(-dt*a)*h + dt*(W e)",
+            "max_abs_err_bf16_roundtrip": 0.0,
+            "max_abs_err_vs_recomposed": 0.0,
+            "max_abs_err_vs_ref_diagonal_injection": 0.0,
+            "ok": true
+          },
+          "iteration": 3,
+          "retained_contribution": {
+            "abs_mean": 1.389866590499878,
+            "dtype": "torch.bfloat16",
+            "max": 5280.0,
+            "mean": 0.06905681639909744,
+            "min": -157.0,
+            "name": "retained_state_contribution",
+            "norm_l2": 5401.623046875,
+            "numel": 49152,
+            "shape": [
+              1,
+              32,
+              1536
+            ],
+            "std": 24.36418342590332
+          },
+          "retained_to_injected_norm_ratio": 0.9555931121429815,
+          "state_after_injection": {
+            "abs_mean": 1.813887119293213,
+            "dtype": "torch.bfloat16",
+            "max": 10752.0,
+            "mean": 0.18395188450813293,
+            "min": -207.0,
+            "name": "after_injection",
+            "norm_l2": 11068.6201171875,
+            "numel": 49152,
+            "shape": [
+              1,
+              32,
+              1536
+            ],
+            "std": 49.925209045410156
+          }
+        },
+        {
+          "carried_before": {
+            "abs_mean": 3.5341782569885254,
+            "dtype": "torch.bfloat16",
+            "max": 10944.0,
+            "mean": 0.10628972947597504,
+            "min": -240.0,
+            "name": "before_injection",
+            "norm_l2": 11307.7734375,
+            "numel": 49152,
+            "shape": [
+              1,
+              32,
+              1536
+            ],
+            "std": 51.00414276123047
+          },
+          "injected_contribution": {
+            "abs_mean": 0.6522223353385925,
+            "dtype": "torch.bfloat16",
+            "max": 5440.0,
+            "mean": 0.11437084525823593,
+            "min": -82.5,
+            "name": "injected_input_contribution",
+            "norm_l2": 5652.63916015625,
+            "numel": 49152,
+            "shape": [
+              1,
+              32,
+              1536
+            ],
+            "std": 25.496252059936523
+          },
+          "injection_equation_check": {
+            "bf16_atol": 0.02,
+            "dtype": "torch.bfloat16",
+            "equation": "h <- exp(-dt*a)*h + dt*(W e)",
+            "max_abs_err_bf16_roundtrip": 0.0,
+            "max_abs_err_vs_recomposed": 0.0,
+            "max_abs_err_vs_ref_diagonal_injection": 0.0,
+            "ok": true
+          },
+          "iteration": 4,
+          "retained_contribution": {
+            "abs_mean": 1.3690268993377686,
+            "dtype": "torch.bfloat16",
+            "max": 5728.0,
+            "mean": 0.07369673252105713,
+            "min": -98.0,
+            "name": "retained_state_contribution",
+            "norm_l2": 5847.3212890625,
+            "numel": 49152,
+            "shape": [
+              1,
+              32,
+              1536
+            ],
+            "std": 26.37452507019043
+          },
+          "retained_to_injected_norm_ratio": 1.0344409263337568,
+          "state_after_injection": {
+            "abs_mean": 1.7907098531723022,
+            "dtype": "torch.bfloat16",
+            "max": 11136.0,
+            "mean": 0.18722349405288696,
+            "min": -151.0,
+            "name": "after_injection",
+            "norm_l2": 11450.2978515625,
+            "numel": 49152,
+            "shape": [
+              1,
+              32,
+              1536
+            ],
+            "std": 51.646785736083984
+          }
+        },
+        {
+          "carried_before": {
+            "abs_mean": 3.9000072479248047,
+            "dtype": "torch.bfloat16",
+            "max": 11328.0,
+            "mean": 0.09295924752950668,
+            "min": -212.0,
+            "name": "before_injection",
+            "norm_l2": 11707.5712890625,
+            "numel": 49152,
+            "shape": [
+              1,
+              32,
+              1536
+            ],
+            "std": 52.807498931884766
+          },
+          "injected_contribution": {
+            "abs_mean": 0.6522223353385925,
+            "dtype": "torch.bfloat16",
+            "max": 5440.0,
+            "mean": 0.11437084525823593,
+            "min": -82.5,
+            "name": "injected_input_contribution",
+            "norm_l2": 5652.63916015625,
+            "numel": 49152,
+            "shape": [
+              1,
+              32,
+              1536
+            ],
+            "std": 25.496252059936523
+          },
+          "injection_equation_check": {
+            "bf16_atol": 0.02,
+            "dtype": "torch.bfloat16",
+            "equation": "h <- exp(-dt*a)*h + dt*(W e)",
+            "max_abs_err_bf16_roundtrip": 0.0,
+            "max_abs_err_vs_recomposed": 0.0,
+            "max_abs_err_vs_ref_diagonal_injection": 0.0,
+            "ok": true
+          },
+          "iteration": 5,
+          "retained_contribution": {
+            "abs_mean": 1.5084469318389893,
+            "dtype": "torch.bfloat16",
+            "max": 5920.0,
+            "mean": 0.06868129968643188,
+            "min": -86.5,
+            "name": "retained_state_contribution",
+            "norm_l2": 6045.2548828125,
+            "numel": 49152,
+            "shape": [
+              1,
+              32,
+              1536
+            ],
+            "std": 27.267332077026367
+          },
+          "retained_to_injected_norm_ratio": 1.069457064484795,
+          "state_after_injection": {
+            "abs_mean": 1.9357690811157227,
+            "dtype": "torch.bfloat16",
+            "max": 11392.0,
+            "mean": 0.18374904990196228,
+            "min": -153.0,
+            "name": "after_injection",
+            "norm_l2": 11710.7998046875,
+            "numel": 49152,
+            "shape": [
+              1,
+              32,
+              1536
+            ],
+            "std": 52.82181930541992
+          }
+        },
+        {
+          "carried_before": {
+            "abs_mean": 3.920785903930664,
+            "dtype": "torch.bfloat16",
+            "max": 11584.0,
+            "mean": 0.09007658809423447,
+            "min": -210.0,
+            "name": "before_injection",
+            "norm_l2": 11967.865234375,
+            "numel": 49152,
+            "shape": [
+              1,
+              32,
+              1536
+            ],
+            "std": 53.98157501220703
+          },
+          "injected_contribution": {
+            "abs_mean": 0.6522223353385925,
+            "dtype": "torch.bfloat16",
+            "max": 5440.0,
+            "mean": 0.11437084525823593,
+            "min": -82.5,
+            "name": "injected_input_contribution",
+            "norm_l2": 5652.63916015625,
+            "numel": 49152,
+            "shape": [
+              1,
+              32,
+              1536
+            ],
+            "std": 25.496252059936523
+          },
+          "injection_equation_check": {
+            "bf16_atol": 0.02,
+            "dtype": "torch.bfloat16",
+            "equation": "h <- exp(-dt*a)*h + dt*(W e)",
+            "max_abs_err_bf16_roundtrip": 0.0,
+            "max_abs_err_vs_recomposed": 0.0,
+            "max_abs_err_vs_ref_diagonal_injection": 0.0,
+            "ok": true
+          },
+          "iteration": 6,
+          "retained_contribution": {
+            "abs_mean": 1.518235683441162,
+            "dtype": "torch.bfloat16",
+            "max": 6048.0,
+            "mean": 0.0685742050409317,
+            "min": -85.5,
+            "name": "retained_state_contribution",
+            "norm_l2": 6174.1796875,
+            "numel": 49152,
+            "shape": [
+              1,
+              32,
+              1536
+            ],
+            "std": 27.848857879638672
+          },
+          "retained_to_injected_norm_ratio": 1.0922649602366152,
+          "state_after_injection": {
+            "abs_mean": 1.9399932622909546,
+            "dtype": "torch.bfloat16",
+            "max": 11520.0,
+            "mean": 0.18341165781021118,
+            "min": -154.0,
+            "name": "after_injection",
+            "norm_l2": 11836.94140625,
+            "numel": 49152,
+            "shape": [
+              1,
+              32,
+              1536
+            ],
+            "std": 53.39079284667969
+          }
+        },
+        {
+          "carried_before": {
+            "abs_mean": 3.5522217750549316,
+            "dtype": "torch.bfloat16",
+            "max": 11712.0,
+            "mean": 0.16081106662750244,
+            "min": -199.0,
+            "name": "before_injection",
+            "norm_l2": 12083.8642578125,
+            "numel": 49152,
+            "shape": [
+              1,
+              32,
+              1536
+            ],
+            "std": 54.504638671875
+          },
+          "injected_contribution": {
+            "abs_mean": 0.6522223353385925,
+            "dtype": "torch.bfloat16",
+            "max": 5440.0,
+            "mean": 0.11437084525823593,
+            "min": -82.5,
+            "name": "injected_input_contribution",
+            "norm_l2": 5652.63916015625,
+            "numel": 49152,
+            "shape": [
+              1,
+              32,
+              1536
+            ],
+            "std": 25.496252059936523
+          },
+          "injection_equation_check": {
+            "bf16_atol": 0.02,
+            "dtype": "torch.bfloat16",
+            "equation": "h <- exp(-dt*a)*h + dt*(W e)",
+            "max_abs_err_bf16_roundtrip": 0.0,
+            "max_abs_err_vs_recomposed": 0.0,
+            "max_abs_err_vs_ref_diagonal_injection": 0.0,
+            "ok": true
+          },
+          "iteration": 7,
+          "retained_contribution": {
+            "abs_mean": 1.382992148399353,
+            "dtype": "torch.bfloat16",
+            "max": 6144.0,
+            "mean": 0.09505133330821991,
+            "min": -81.0,
+            "name": "retained_state_contribution",
+            "norm_l2": 6266.208984375,
+            "numel": 49152,
+            "shape": [
+              1,
+              32,
+              1536
+            ],
+            "std": 28.263887405395508
+          },
+          "retained_to_injected_norm_ratio": 1.1085457264888972,
+          "state_after_injection": {
+            "abs_mean": 1.8016700744628906,
+            "dtype": "torch.bfloat16",
+            "max": 11584.0,
+            "mean": 0.20926433801651,
+            "min": -154.0,
+            "name": "after_injection",
+            "norm_l2": 11897.896484375,
+            "numel": 49152,
+            "shape": [
+              1,
+              32,
+              1536
+            ],
+            "std": 53.66563415527344
+          }
+        }
+      ],
+      "n_injection_boundaries": 8,
+      "seq_len": 32
+    },
+    {
+      "iterations": [
+        {
+          "carried_before": {
+            "abs_mean": 0.020398221909999847,
+            "dtype": "torch.bfloat16",
+            "max": 0.09375,
+            "mean": -0.00024680866044946015,
+            "min": -0.12109375,
+            "name": "before_injection",
+            "norm_l2": 11.441019058227539,
+            "numel": 196608,
+            "shape": [
+              1,
+              128,
+              1536
+            ],
+            "std": 0.025801457464694977
+          },
+          "injected_contribution": {
+            "abs_mean": 0.4570523500442505,
+            "dtype": "torch.bfloat16",
+            "max": 5440.0,
+            "mean": 0.0029422759544104338,
+            "min": -82.5,
+            "name": "injected_input_contribution",
+            "norm_l2": 5664.06396484375,
+            "numel": 196608,
+            "shape": [
+              1,
+              128,
+              1536
+            ],
+            "std": 12.774019241333008
+          },
+          "injection_equation_check": {
+            "bf16_atol": 0.02,
+            "dtype": "torch.bfloat16",
+            "equation": "h <- exp(-dt*a)*h + dt*(W e)",
+            "max_abs_err_bf16_roundtrip": 0.0,
+            "max_abs_err_vs_recomposed": 0.0,
+            "max_abs_err_vs_ref_diagonal_injection": 0.0,
+            "ok": true
+          },
+          "iteration": 0,
+          "retained_contribution": {
+            "abs_mean": 0.007596320938318968,
+            "dtype": "torch.bfloat16",
+            "max": 0.04443359375,
+            "mean": -8.938294922700152e-05,
+            "min": -0.06640625,
+            "name": "retained_state_contribution",
+            "norm_l2": 4.268416404724121,
+            "numel": 196608,
+            "shape": [
+              1,
+              128,
+              1536
+            ],
+            "std": 0.009626036509871483
+          },
+          "retained_to_injected_norm_ratio": 0.0007535960806971343,
+          "state_after_injection": {
+            "abs_mean": 0.457157701253891,
+            "dtype": "torch.bfloat16",
+            "max": 5440.0,
+            "mean": 0.002852153033018112,
+            "min": -82.5,
+            "name": "after_injection",
+            "norm_l2": 5664.06640625,
+            "numel": 196608,
+            "shape": [
+              1,
+              128,
+              1536
+            ],
+            "std": 12.77402400970459
+          }
+        },
+        {
+          "carried_before": {
+            "abs_mean": 1.8993175029754639,
+            "dtype": "torch.bfloat16",
+            "max": 5664.0,
+            "mean": -0.031279247254133224,
+            "min": -158.0,
+            "name": "before_injection",
+            "norm_l2": 6026.7529296875,
+            "numel": 196608,
+            "shape": [
+              1,
+              128,
+              1536
+            ],
+            "std": 13.591944694519043
+          },
+          "injected_contribution": {
+            "abs_mean": 0.4570523500442505,
+            "dtype": "torch.bfloat16",
+            "max": 5440.0,
+            "mean": 0.0029422759544104338,
+            "min": -82.5,
+            "name": "injected_input_contribution",
+            "norm_l2": 5664.06396484375,
+            "numel": 196608,
+            "shape": [
+              1,
+              128,
+              1536
+            ],
+            "std": 12.774019241333008
+          },
+          "injection_equation_check": {
+            "bf16_atol": 0.02,
+            "dtype": "torch.bfloat16",
+            "equation": "h <- exp(-dt*a)*h + dt*(W e)",
+            "max_abs_err_bf16_roundtrip": 0.0,
+            "max_abs_err_vs_recomposed": 0.0,
+            "max_abs_err_vs_ref_diagonal_injection": 0.0,
+            "ok": true
+          },
+          "iteration": 1,
+          "retained_contribution": {
+            "abs_mean": 0.718266487121582,
+            "dtype": "torch.bfloat16",
+            "max": 2960.0,
+            "mean": -0.009912346489727497,
+            "min": -64.5,
+            "name": "retained_state_contribution",
+            "norm_l2": 3076.05615234375,
+            "numel": 196608,
+            "shape": [
+              1,
+              128,
+              1536
+            ],
+            "std": 6.937342643737793
+          },
+          "retained_to_injected_norm_ratio": 0.5430828767889112,
+          "state_after_injection": {
+            "abs_mean": 0.9781841039657593,
+            "dtype": "torch.bfloat16",
+            "max": 8384.0,
+            "mean": -0.007021181285381317,
+            "min": -118.0,
+            "name": "after_injection",
+            "norm_l2": 8704.0390625,
+            "numel": 196608,
+            "shape": [
+              1,
+              128,
+              1536
+            ],
+            "std": 19.62999725341797
+          }
+        },
+        {
+          "carried_before": {
+            "abs_mean": 2.743773937225342,
+            "dtype": "torch.bfloat16",
+            "max": 8576.0,
+            "mean": -0.03359954059123993,
+            "min": -207.0,
+            "name": "before_injection",
+            "norm_l2": 9044.2939453125,
+            "numel": 196608,
+            "shape": [
+              1,
+              128,
+              1536
+            ],
+            "std": 20.397340774536133
+          },
+          "injected_contribution": {
+            "abs_mean": 0.4570523500442505,
+            "dtype": "torch.bfloat16",
+            "max": 5440.0,
+            "mean": 0.0029422759544104338,
+            "min": -82.5,
+            "name": "injected_input_contribution",
+            "norm_l2": 5664.06396484375,
+            "numel": 196608,
+            "shape": [
+              1,
+              128,
+              1536
+            ],
+            "std": 12.774019241333008
+          },
+          "injection_equation_check": {
+            "bf16_atol": 0.02,
+            "dtype": "torch.bfloat16",
+            "equation": "h <- exp(-dt*a)*h + dt*(W e)",
+            "max_abs_err_bf16_roundtrip": 0.0,
+            "max_abs_err_vs_recomposed": 0.0,
+            "max_abs_err_vs_ref_diagonal_injection": 0.0,
+            "ok": true
+          },
+          "iteration": 2,
+          "retained_contribution": {
+            "abs_mean": 1.0392725467681885,
+            "dtype": "torch.bfloat16",
+            "max": 4480.0,
+            "mean": -0.010499882511794567,
+            "min": -84.5,
+            "name": "retained_state_contribution",
+            "norm_l2": 4629.77099609375,
+            "numel": 196608,
+            "shape": [
+              1,
+              128,
+              1536
+            ],
+            "std": 10.441398620605469
+          },
+          "retained_to_injected_norm_ratio": 0.8173938403291793,
+          "state_after_injection": {
+            "abs_mean": 1.2755672931671143,
+            "dtype": "torch.bfloat16",
+            "max": 9920.0,
+            "mean": -0.007511715404689312,
+            "min": -136.0,
+            "name": "after_injection",
+            "norm_l2": 10268.564453125,
+            "numel": 196608,
+            "shape": [
+              1,
+              128,
+              1536
+            ],
+            "std": 23.15843391418457
+          }
+        },
+        {
+          "carried_before": {
+            "abs_mean": 3.192308187484741,
+            "dtype": "torch.bfloat16",
+            "max": 10112.0,
+            "mean": -0.054753344506025314,
+            "min": -390.0,
+            "name": "before_injection",
+            "norm_l2": 10629.9697265625,
+            "numel": 196608,
+            "shape": [
+              1,
+              128,
+              1536
+            ],
+            "std": 23.973438262939453
+          },
+          "injected_contribution": {
+            "abs_mean": 0.4570523500442505,
+            "dtype": "torch.bfloat16",
+            "max": 5440.0,
+            "mean": 0.0029422759544104338,
+            "min": -82.5,
+            "name": "injected_input_contribution",
+            "norm_l2": 5664.06396484375,
+            "numel": 196608,
+            "shape": [
+              1,
+              128,
+              1536
+            ],
+            "std": 12.774019241333008
+          },
+          "injection_equation_check": {
+            "bf16_atol": 0.02,
+            "dtype": "torch.bfloat16",
+            "equation": "h <- exp(-dt*a)*h + dt*(W e)",
+            "max_abs_err_bf16_roundtrip": 0.0,
+            "max_abs_err_vs_recomposed": 0.0,
+            "max_abs_err_vs_ref_diagonal_injection": 0.0,
+            "ok": true
+          },
+          "iteration": 3,
+          "retained_contribution": {
+            "abs_mean": 1.210327386856079,
+            "dtype": "torch.bfloat16",
+            "max": 5280.0,
+            "mean": -0.017624298110604286,
+            "min": -159.0,
+            "name": "retained_state_contribution",
+            "norm_l2": 5446.68798828125,
+            "numel": 196608,
+            "shape": [
+              1,
+              128,
+              1536
+            ],
+            "std": 12.28376293182373
+          },
+          "retained_to_injected_norm_ratio": 0.9616219064770931,
+          "state_after_injection": {
+            "abs_mean": 1.4369529485702515,
+            "dtype": "torch.bfloat16",
+            "max": 10752.0,
+            "mean": -0.014552908949553967,
+            "min": -209.0,
+            "name": "after_injection",
+            "norm_l2": 11109.0390625,
+            "numel": 196608,
+            "shape": [
+              1,
+              128,
+              1536
+            ],
+            "std": 25.05392837524414
+          }
+        },
+        {
+          "carried_before": {
+            "abs_mean": 3.2550485134124756,
+            "dtype": "torch.bfloat16",
+            "max": 10944.0,
+            "mean": -0.06252960860729218,
+            "min": -243.0,
+            "name": "before_injection",
+            "norm_l2": 11463.0712890625,
+            "numel": 196608,
+            "shape": [
+              1,
+              128,
+              1536
+            ],
+            "std": 25.852296829223633
+          },
+          "injected_contribution": {
+            "abs_mean": 0.4570523500442505,
+            "dtype": "torch.bfloat16",
+            "max": 5440.0,
+            "mean": 0.0029422759544104338,
+            "min": -82.5,
+            "name": "injected_input_contribution",
+            "norm_l2": 5664.06396484375,
+            "numel": 196608,
+            "shape": [
+              1,
+              128,
+              1536
+            ],
+            "std": 12.774019241333008
+          },
+          "injection_equation_check": {
+            "bf16_atol": 0.02,
+            "dtype": "torch.bfloat16",
+            "equation": "h <- exp(-dt*a)*h + dt*(W e)",
+            "max_abs_err_bf16_roundtrip": 0.0,
+            "max_abs_err_vs_recomposed": 0.0,
+            "max_abs_err_vs_ref_diagonal_injection": 0.0,
+            "ok": true
+          },
+          "iteration": 4,
+          "retained_contribution": {
+            "abs_mean": 1.2357953786849976,
+            "dtype": "torch.bfloat16",
+            "max": 5728.0,
+            "mean": -0.019957657903432846,
+            "min": -99.0,
+            "name": "retained_state_contribution",
+            "norm_l2": 5894.90087890625,
+            "numel": 196608,
+            "shape": [
+              1,
+              128,
+              1536
+            ],
+            "std": 13.294602394104004
+          },
+          "retained_to_injected_norm_ratio": 1.0407546446324194,
+          "state_after_injection": {
+            "abs_mean": 1.4581564664840698,
+            "dtype": "torch.bfloat16",
+            "max": 11136.0,
+            "mean": -0.01722152903676033,
+            "min": -151.0,
+            "name": "after_injection",
+            "norm_l2": 11493.6220703125,
+            "numel": 196608,
+            "shape": [
+              1,
+              128,
+              1536
+            ],
+            "std": 25.9212703704834
+          }
+        },
+        {
+          "carried_before": {
+            "abs_mean": 3.4304540157318115,
+            "dtype": "torch.bfloat16",
+            "max": 11328.0,
+            "mean": -0.07669951021671295,
+            "min": -215.0,
+            "name": "before_injection",
+            "norm_l2": 11880.4716796875,
+            "numel": 196608,
+            "shape": [
+              1,
+              128,
+              1536
+            ],
+            "std": 26.79361343383789
+          },
+          "injected_contribution": {
+            "abs_mean": 0.4570523500442505,
+            "dtype": "torch.bfloat16",
+            "max": 5440.0,
+            "mean": 0.0029422759544104338,
+            "min": -82.5,
+            "name": "injected_input_contribution",
+            "norm_l2": 5664.06396484375,
+            "numel": 196608,
+            "shape": [
+              1,
+              128,
+              1536
+            ],
+            "std": 12.774019241333008
+          },
+          "injection_equation_check": {
+            "bf16_atol": 0.02,
+            "dtype": "torch.bfloat16",
+            "equation": "h <- exp(-dt*a)*h + dt*(W e)",
+            "max_abs_err_bf16_roundtrip": 0.0,
+            "max_abs_err_vs_recomposed": 0.0,
+            "max_abs_err_vs_ref_diagonal_injection": 0.0,
+            "ok": true
+          },
+          "iteration": 5,
+          "retained_contribution": {
+            "abs_mean": 1.302827000617981,
+            "dtype": "torch.bfloat16",
+            "max": 5920.0,
+            "mean": -0.025323204696178436,
+            "min": -88.0,
+            "name": "retained_state_contribution",
+            "norm_l2": 6098.60205078125,
+            "numel": 196608,
+            "shape": [
+              1,
+              128,
+              1536
+            ],
+            "std": 13.753996849060059
+          },
+          "retained_to_injected_norm_ratio": 1.0767184284348892,
+          "state_after_injection": {
+            "abs_mean": 1.5289138555526733,
+            "dtype": "torch.bfloat16",
+            "max": 11392.0,
+            "mean": -0.022204358130693436,
+            "min": -153.0,
+            "name": "after_injection",
+            "norm_l2": 11759.1435546875,
+            "numel": 196608,
+            "shape": [
+              1,
+              128,
+              1536
+            ],
+            "std": 26.520090103149414
+          }
+        },
+        {
+          "carried_before": {
+            "abs_mean": 3.343667507171631,
+            "dtype": "torch.bfloat16",
+            "max": 11584.0,
+            "mean": -0.07366910576820374,
+            "min": -210.0,
+            "name": "before_injection",
+            "norm_l2": 12140.453125,
+            "numel": 196608,
+            "shape": [
+              1,
+              128,
+              1536
+            ],
+            "std": 27.37994956970215
+          },
+          "injected_contribution": {
+            "abs_mean": 0.4570523500442505,
+            "dtype": "torch.bfloat16",
+            "max": 5440.0,
+            "mean": 0.0029422759544104338,
+            "min": -82.5,
+            "name": "injected_input_contribution",
+            "norm_l2": 5664.06396484375,
+            "numel": 196608,
+            "shape": [
+              1,
+              128,
+              1536
+            ],
+            "std": 12.774019241333008
+          },
+          "injection_equation_check": {
+            "bf16_atol": 0.02,
+            "dtype": "torch.bfloat16",
+            "equation": "h <- exp(-dt*a)*h + dt*(W e)",
+            "max_abs_err_bf16_roundtrip": 0.0,
+            "max_abs_err_vs_recomposed": 0.0,
+            "max_abs_err_vs_ref_diagonal_injection": 0.0,
+            "ok": true
+          },
+          "iteration": 6,
+          "retained_contribution": {
+            "abs_mean": 1.271573543548584,
+            "dtype": "torch.bfloat16",
+            "max": 6048.0,
+            "mean": -0.023125555366277695,
+            "min": -85.5,
+            "name": "retained_state_contribution",
+            "norm_l2": 6227.7587890625,
+            "numel": 196608,
+            "shape": [
+              1,
+              128,
+              1536
+            ],
+            "std": 14.045287132263184
+          },
+          "retained_to_injected_norm_ratio": 1.0995212673651895,
+          "state_after_injection": {
+            "abs_mean": 1.498828649520874,
+            "dtype": "torch.bfloat16",
+            "max": 11520.0,
+            "mean": -0.020068887621164322,
+            "min": -154.0,
+            "name": "after_injection",
+            "norm_l2": 11886.591796875,
+            "numel": 196608,
+            "shape": [
+              1,
+              128,
+              1536
+            ],
+            "std": 26.807519912719727
+          }
+        },
+        {
+          "carried_before": {
+            "abs_mean": 2.9383628368377686,
+            "dtype": "torch.bfloat16",
+            "max": 11712.0,
+            "mean": -0.024250654503703117,
+            "min": -198.0,
+            "name": "before_injection",
+            "norm_l2": 12227.779296875,
+            "numel": 196608,
+            "shape": [
+              1,
+              128,
+              1536
+            ],
+            "std": 27.576995849609375
+          },
+          "injected_contribution": {
+            "abs_mean": 0.4570523500442505,
+            "dtype": "torch.bfloat16",
+            "max": 5440.0,
+            "mean": 0.0029422759544104338,
+            "min": -82.5,
+            "name": "injected_input_contribution",
+            "norm_l2": 5664.06396484375,
+            "numel": 196608,
+            "shape": [
+              1,
+              128,
+              1536
+            ],
+            "std": 12.774019241333008
+          },
+          "injection_equation_check": {
+            "bf16_atol": 0.02,
+            "dtype": "torch.bfloat16",
+            "equation": "h <- exp(-dt*a)*h + dt*(W e)",
+            "max_abs_err_bf16_roundtrip": 0.0,
+            "max_abs_err_vs_recomposed": 0.0,
+            "max_abs_err_vs_ref_diagonal_injection": 0.0,
+            "ok": true
+          },
+          "iteration": 7,
+          "retained_contribution": {
+            "abs_mean": 1.1212475299835205,
+            "dtype": "torch.bfloat16",
+            "max": 6144.0,
+            "mean": -0.004235061816871166,
+            "min": -81.0,
+            "name": "retained_state_contribution",
+            "norm_l2": 6311.14111328125,
+            "numel": 196608,
+            "shape": [
+              1,
+              128,
+              1536
+            ],
+            "std": 14.233356475830078
+          },
+          "retained_to_injected_norm_ratio": 1.1142425566614078,
+          "state_after_injection": {
+            "abs_mean": 1.3541624546051025,
+            "dtype": "torch.bfloat16",
+            "max": 11584.0,
+            "mean": -0.001331426203250885,
+            "min": -154.0,
+            "name": "after_injection",
+            "norm_l2": 11942.5107421875,
+            "numel": 196608,
+            "shape": [
+              1,
+              128,
+              1536
+            ],
+            "std": 26.933639526367188
+          }
+        }
+      ],
+      "n_injection_boundaries": 8,
+      "seq_len": 128
+    },
+    {
+      "iterations": [
+        {
+          "carried_before": {
+            "abs_mean": 0.020426832139492035,
+            "dtype": "torch.bfloat16",
+            "max": 0.09375,
+            "mean": -0.0003045239136554301,
+            "min": -0.12109375,
+            "name": "before_injection",
+            "norm_l2": 16.227750778198242,
+            "numel": 393216,
+            "shape": [
+              1,
+              256,
+              1536
+            ],
+            "std": 0.025876924395561218
+          },
+          "injected_contribution": {
+            "abs_mean": 0.41384920477867126,
+            "dtype": "torch.bfloat16",
+            "max": 5408.0,
+            "mean": -0.01569204591214657,
+            "min": -82.0,
+            "name": "injected_input_contribution",
+            "norm_l2": 5644.4599609375,
+            "numel": 393216,
+            "shape": [
+              1,
+              256,
+              1536
+            ],
+            "std": 9.00131893157959
+          },
+          "injection_equation_check": {
+            "bf16_atol": 0.02,
+            "dtype": "torch.bfloat16",
+            "equation": "h <- exp(-dt*a)*h + dt*(W e)",
+            "max_abs_err_bf16_roundtrip": 0.0,
+            "max_abs_err_vs_recomposed": 0.0,
+            "max_abs_err_vs_ref_diagonal_injection": 0.0,
+            "ok": true
+          },
+          "iteration": 0,
+          "retained_contribution": {
+            "abs_mean": 0.007607665844261646,
+            "dtype": "torch.bfloat16",
+            "max": 0.04443359375,
+            "mean": -0.00011265897774137557,
+            "min": -0.068359375,
+            "name": "retained_state_contribution",
+            "norm_l2": 6.055592060089111,
+            "numel": 393216,
+            "shape": [
+              1,
+              256,
+              1536
+            ],
+            "std": 0.009656316600739956
+          },
+          "retained_to_injected_norm_ratio": 0.0010728381637919043,
+          "state_after_injection": {
+            "abs_mean": 0.41393452882766724,
+            "dtype": "torch.bfloat16",
+            "max": 5408.0,
+            "mean": -0.015806108713150024,
+            "min": -82.0,
+            "name": "after_injection",
+            "norm_l2": 5644.46337890625,
+            "numel": 393216,
+            "shape": [
+              1,
+              256,
+              1536
+            ],
+            "std": 9.001323699951172
+          }
+        },
+        {
+          "carried_before": {
+            "abs_mean": 1.8423349857330322,
+            "dtype": "torch.bfloat16",
+            "max": 5632.0,
+            "mean": -0.026025965809822083,
+            "min": -158.0,
+            "name": "before_injection",
+            "norm_l2": 6128.107421875,
+            "numel": 393216,
+            "shape": [
+              1,
+              256,
+              1536
+            ],
+            "std": 9.77258014678955
+          },
+          "injected_contribution": {
+            "abs_mean": 0.41384920477867126,
+            "dtype": "torch.bfloat16",
+            "max": 5408.0,
+            "mean": -0.01569204591214657,
+            "min": -82.0,
+            "name": "injected_input_contribution",
+            "norm_l2": 5644.4599609375,
+            "numel": 393216,
+            "shape": [
+              1,
+              256,
+              1536
+            ],
+            "std": 9.00131893157959
+          },
+          "injection_equation_check": {
+            "bf16_atol": 0.02,
+            "dtype": "torch.bfloat16",
+            "equation": "h <- exp(-dt*a)*h + dt*(W e)",
+            "max_abs_err_bf16_roundtrip": 0.0,
+            "max_abs_err_vs_recomposed": 0.0,
+            "max_abs_err_vs_ref_diagonal_injection": 0.0,
+            "ok": true
+          },
+          "iteration": 1,
+          "retained_contribution": {
+            "abs_mean": 0.6948463320732117,
+            "dtype": "torch.bfloat16",
+            "max": 2944.0,
+            "mean": -0.011068690568208694,
+            "min": -64.5,
+            "name": "retained_state_contribution",
+            "norm_l2": 3101.610107421875,
+            "numel": 393216,
+            "shape": [
+              1,
+              256,
+              1536
+            ],
+            "std": 4.9461870193481445
+          },
+          "retained_to_injected_norm_ratio": 0.5494963431199045,
+          "state_after_injection": {
+            "abs_mean": 0.9156553149223328,
+            "dtype": "torch.bfloat16",
+            "max": 8320.0,
+            "mean": -0.02684149704873562,
+            "min": -117.0,
+            "name": "after_injection",
+            "norm_l2": 8675.87109375,
+            "numel": 393216,
+            "shape": [
+              1,
+              256,
+              1536
+            ],
+            "std": 13.835556030273438
+          }
+        },
+        {
+          "carried_before": {
+            "abs_mean": 2.6642487049102783,
+            "dtype": "torch.bfloat16",
+            "max": 8512.0,
+            "mean": -0.040855586528778076,
+            "min": -206.0,
+            "name": "before_injection",
+            "norm_l2": 9146.2373046875,
+            "numel": 393216,
+            "shape": [
+              1,
+              256,
+              1536
+            ],
+            "std": 14.5856294631958
+          },
+          "injected_contribution": {
+            "abs_mean": 0.41384920477867126,
+            "dtype": "torch.bfloat16",
+            "max": 5408.0,
+            "mean": -0.01569204591214657,
+            "min": -82.0,
+            "name": "injected_input_contribution",
+            "norm_l2": 5644.4599609375,
+            "numel": 393216,
+            "shape": [
+              1,
+              256,
+              1536
+            ],
+            "std": 9.00131893157959
+          },
+          "injection_equation_check": {
+            "bf16_atol": 0.02,
+            "dtype": "torch.bfloat16",
+            "equation": "h <- exp(-dt*a)*h + dt*(W e)",
+            "max_abs_err_bf16_roundtrip": 0.0,
+            "max_abs_err_vs_recomposed": 0.0,
+            "max_abs_err_vs_ref_diagonal_injection": 0.0,
+            "ok": true
+          },
+          "iteration": 2,
+          "retained_contribution": {
+            "abs_mean": 1.006360411643982,
+            "dtype": "torch.bfloat16",
+            "max": 4448.0,
+            "mean": -0.01771104522049427,
+            "min": -84.0,
+            "name": "retained_state_contribution",
+            "norm_l2": 4650.109375,
+            "numel": 393216,
+            "shape": [
+              1,
+              256,
+              1536
+            ],
+            "std": 7.4156012535095215
+          },
+          "retained_to_injected_norm_ratio": 0.8238360103855983,
+          "state_after_injection": {
+            "abs_mean": 1.2042179107666016,
+            "dtype": "torch.bfloat16",
+            "max": 9856.0,
+            "mean": -0.03339076042175293,
+            "min": -136.0,
+            "name": "after_injection",
+            "norm_l2": 10248.06640625,
+            "numel": 393216,
+            "shape": [
+              1,
+              256,
+              1536
+            ],
+            "std": 16.342761993408203
+          }
+        },
+        {
+          "carried_before": {
+            "abs_mean": 3.131049633026123,
+            "dtype": "torch.bfloat16",
+            "max": 10048.0,
+            "mean": -0.06848647445440292,
+            "min": -392.0,
+            "name": "before_injection",
+            "norm_l2": 10765.921875,
+            "numel": 393216,
+            "shape": [
+              1,
+              256,
+              1536
+            ],
+            "std": 17.16849136352539
+          },
+          "injected_contribution": {
+            "abs_mean": 0.41384920477867126,
+            "dtype": "torch.bfloat16",
+            "max": 5408.0,
+            "mean": -0.01569204591214657,
+            "min": -82.0,
+            "name": "injected_input_contribution",
+            "norm_l2": 5644.4599609375,
+            "numel": 393216,
+            "shape": [
+              1,
+              256,
+              1536
+            ],
+            "std": 9.00131893157959
+          },
+          "injection_equation_check": {
+            "bf16_atol": 0.02,
+            "dtype": "torch.bfloat16",
+            "equation": "h <- exp(-dt*a)*h + dt*(W e)",
+            "max_abs_err_bf16_roundtrip": 0.0,
+            "max_abs_err_vs_recomposed": 0.0,
+            "max_abs_err_vs_ref_diagonal_injection": 0.0,
+            "ok": true
+          },
+          "iteration": 3,
+          "retained_contribution": {
+            "abs_mean": 1.183917760848999,
+            "dtype": "torch.bfloat16",
+            "max": 5248.0,
+            "mean": -0.028096720576286316,
+            "min": -160.0,
+            "name": "retained_state_contribution",
+            "norm_l2": 5477.2578125,
+            "numel": 393216,
+            "shape": [
+              1,
+              256,
+              1536
+            ],
+            "std": 8.734644889831543
+          },
+          "retained_to_injected_norm_ratio": 0.9703776535586003,
+          "state_after_injection": {
+            "abs_mean": 1.3706454038619995,
+            "dtype": "torch.bfloat16",
+            "max": 10624.0,
+            "mean": -0.043873291462659836,
+            "min": -210.0,
+            "name": "after_injection",
+            "norm_l2": 11035.34375,
+            "numel": 393216,
+            "shape": [
+              1,
+              256,
+              1536
+            ],
+            "std": 17.59822654724121
+          }
+        },
+        {
+          "carried_before": {
+            "abs_mean": 3.205195903778076,
+            "dtype": "torch.bfloat16",
+            "max": 10816.0,
+            "mean": -0.08316649496555328,
+            "min": -242.0,
+            "name": "before_injection",
+            "norm_l2": 11538.4833984375,
+            "numel": 393216,
+            "shape": [
+              1,
+              256,
+              1536
+            ],
+            "std": 18.40045928955078
+          },
+          "injected_contribution": {
+            "abs_mean": 0.41384920477867126,
+            "dtype": "torch.bfloat16",
+            "max": 5408.0,
+            "mean": -0.01569204591214657,
+            "min": -82.0,
+            "name": "injected_input_contribution",
+            "norm_l2": 5644.4599609375,
+            "numel": 393216,
+            "shape": [
+              1,
+              256,
+              1536
+            ],
+            "std": 9.00131893157959
+          },
+          "injection_equation_check": {
+            "bf16_atol": 0.02,
+            "dtype": "torch.bfloat16",
+            "equation": "h <- exp(-dt*a)*h + dt*(W e)",
+            "max_abs_err_bf16_roundtrip": 0.0,
+            "max_abs_err_vs_recomposed": 0.0,
+            "max_abs_err_vs_ref_diagonal_injection": 0.0,
+            "ok": true
+          },
+          "iteration": 4,
+          "retained_contribution": {
+            "abs_mean": 1.213395357131958,
+            "dtype": "torch.bfloat16",
+            "max": 5664.0,
+            "mean": -0.03327273949980736,
+            "min": -99.0,
+            "name": "retained_state_contribution",
+            "norm_l2": 5895.4892578125,
+            "numel": 393216,
+            "shape": [
+              1,
+              256,
+              1536
+            ],
+            "std": 9.401595115661621
+          },
+          "retained_to_injected_norm_ratio": 1.044473572071066,
+          "state_after_injection": {
+            "abs_mean": 1.3955862522125244,
+            "dtype": "torch.bfloat16",
+            "max": 11072.0,
+            "mean": -0.04895657300949097,
+            "min": -150.0,
+            "name": "after_injection",
+            "norm_l2": 11486.3955078125,
+            "numel": 393216,
+            "shape": [
+              1,
+              256,
+              1536
+            ],
+            "std": 18.31751823425293
+          }
+        },
+        {
+          "carried_before": {
+            "abs_mean": 3.2811217308044434,
+            "dtype": "torch.bfloat16",
+            "max": 11264.0,
+            "mean": -0.08149246126413345,
+            "min": -213.0,
+            "name": "before_injection",
+            "norm_l2": 12025.2197265625,
+            "numel": 393216,
+            "shape": [
+              1,
+              256,
+              1536
+            ],
+            "std": 19.176681518554688
+          },
+          "injected_contribution": {
+            "abs_mean": 0.41384920477867126,
+            "dtype": "torch.bfloat16",
+            "max": 5408.0,
+            "mean": -0.01569204591214657,
+            "min": -82.0,
+            "name": "injected_input_contribution",
+            "norm_l2": 5644.4599609375,
+            "numel": 393216,
+            "shape": [
+              1,
+              256,
+              1536
+            ],
+            "std": 9.00131893157959
+          },
+          "injection_equation_check": {
+            "bf16_atol": 0.02,
+            "dtype": "torch.bfloat16",
+            "equation": "h <- exp(-dt*a)*h + dt*(W e)",
+            "max_abs_err_bf16_roundtrip": 0.0,
+            "max_abs_err_vs_recomposed": 0.0,
+            "max_abs_err_vs_ref_diagonal_injection": 0.0,
+            "ok": true
+          },
+          "iteration": 5,
+          "retained_contribution": {
+            "abs_mean": 1.2432852983474731,
+            "dtype": "torch.bfloat16",
+            "max": 5888.0,
+            "mean": -0.03223232179880142,
+            "min": -87.0,
+            "name": "retained_state_contribution",
+            "norm_l2": 6133.08544921875,
+            "numel": 393216,
+            "shape": [
+              1,
+              256,
+              1536
+            ],
+            "std": 9.780499458312988
+          },
+          "retained_to_injected_norm_ratio": 1.086567269794238,
+          "state_after_injection": {
+            "abs_mean": 1.4286401271820068,
+            "dtype": "torch.bfloat16",
+            "max": 11264.0,
+            "mean": -0.04797542095184326,
+            "min": -152.0,
+            "name": "after_injection",
+            "norm_l2": 11692.9970703125,
+            "numel": 393216,
+            "shape": [
+              1,
+              256,
+              1536
+            ],
+            "std": 18.646995544433594
+          }
+        },
+        {
+          "carried_before": {
+            "abs_mean": 3.1450157165527344,
+            "dtype": "torch.bfloat16",
+            "max": 11456.0,
+            "mean": -0.06876859068870544,
+            "min": -210.0,
+            "name": "before_injection",
+            "norm_l2": 12212.623046875,
+            "numel": 393216,
+            "shape": [
+              1,
+              256,
+              1536
+            ],
+            "std": 19.4755916595459
+          },
+          "injected_contribution": {
+            "abs_mean": 0.41384920477867126,
+            "dtype": "torch.bfloat16",
+            "max": 5408.0,
+            "mean": -0.01569204591214657,
+            "min": -82.0,
+            "name": "injected_input_contribution",
+            "norm_l2": 5644.4599609375,
+            "numel": 393216,
+            "shape": [
+              1,
+              256,
+              1536
+            ],
+            "std": 9.00131893157959
+          },
+          "injection_equation_check": {
+            "bf16_atol": 0.02,
+            "dtype": "torch.bfloat16",
+            "equation": "h <- exp(-dt*a)*h + dt*(W e)",
+            "max_abs_err_bf16_roundtrip": 0.0,
+            "max_abs_err_vs_recomposed": 0.0,
+            "max_abs_err_vs_ref_diagonal_injection": 0.0,
+            "ok": true
+          },
+          "iteration": 6,
+          "retained_contribution": {
+            "abs_mean": 1.1935358047485352,
+            "dtype": "torch.bfloat16",
+            "max": 5984.0,
+            "mean": -0.025866538286209106,
+            "min": -85.5,
+            "name": "retained_state_contribution",
+            "norm_l2": 6228.0625,
+            "numel": 393216,
+            "shape": [
+              1,
+              256,
+              1536
+            ],
+            "std": 9.93198299407959
+          },
+          "retained_to_injected_norm_ratio": 1.1033938663931222,
+          "state_after_injection": {
+            "abs_mean": 1.3805747032165527,
+            "dtype": "torch.bfloat16",
+            "max": 11392.0,
+            "mean": -0.041565123945474625,
+            "min": -153.0,
+            "name": "after_injection",
+            "norm_l2": 11819.4228515625,
+            "numel": 393216,
+            "shape": [
+              1,
+              256,
+              1536
+            ],
+            "std": 18.848621368408203
+          }
+        },
+        {
+          "carried_before": {
+            "abs_mean": 2.747002124786377,
+            "dtype": "torch.bfloat16",
+            "max": 11584.0,
+            "mean": -0.032726820558309555,
+            "min": -198.0,
+            "name": "before_injection",
+            "norm_l2": 12252.71875,
+            "numel": 393216,
+            "shape": [
+              1,
+              256,
+              1536
+            ],
+            "std": 19.539623260498047
+          },
+          "injected_contribution": {
+            "abs_mean": 0.41384920477867126,
+            "dtype": "torch.bfloat16",
+            "max": 5408.0,
+            "mean": -0.01569204591214657,
+            "min": -82.0,
+            "name": "injected_input_contribution",
+            "norm_l2": 5644.4599609375,
+            "numel": 393216,
+            "shape": [
+              1,
+              256,
+              1536
+            ],
+            "std": 9.00131893157959
+          },
+          "injection_equation_check": {
+            "bf16_atol": 0.02,
+            "dtype": "torch.bfloat16",
+            "equation": "h <- exp(-dt*a)*h + dt*(W e)",
+            "max_abs_err_bf16_roundtrip": 0.0,
+            "max_abs_err_vs_recomposed": 0.0,
+            "max_abs_err_vs_ref_diagonal_injection": 0.0,
+            "ok": true
+          },
+          "iteration": 7,
+          "retained_contribution": {
+            "abs_mean": 1.0448319911956787,
+            "dtype": "torch.bfloat16",
+            "max": 6048.0,
+            "mean": -0.011577896773815155,
+            "min": -81.0,
+            "name": "retained_state_contribution",
+            "norm_l2": 6265.19482421875,
+            "numel": 393216,
+            "shape": [
+              1,
+              256,
+              1536
+            ],
+            "std": 9.991222381591797
+          },
+          "retained_to_injected_norm_ratio": 1.1099724096861432,
+          "state_after_injection": {
+            "abs_mean": 1.2421889305114746,
+            "dtype": "torch.bfloat16",
+            "max": 11456.0,
+            "mean": -0.027271196246147156,
+            "min": -154.0,
+            "name": "after_injection",
+            "norm_l2": 11865.421875,
+            "numel": 393216,
+            "shape": [
+              1,
+              256,
+              1536
+            ],
+            "std": 18.92200469970703
+          }
+        }
+      ],
+      "n_injection_boundaries": 8,
+      "seq_len": 256
+    }
+  ],
+  "perturbation_retention_diagnostic": {
+    "interpretation_boundary": "Linear retention diagnostic only; do not interpret as a prediction of the complete nonlinear trajectory after reinjection.",
+    "n_trials_total": 24,
+    "ratio_max": 0.3734627962112427,
+    "ratio_mean": 0.37319812178611755,
+    "ratio_min": 0.3730100691318512,
+    "ratio_std": 0.00011907712178071961,
+    "trials": [
+      {
+        "norm_Ddelta": 82.75395202636719,
+        "norm_delta": 221.66554260253906,
+        "ratio_Ddelta_over_delta": 0.3733279925006228,
+        "shape": [
+          1,
+          32,
+          1536
+        ],
+        "trial": 0
+      },
+      {
+        "norm_Ddelta": 82.99464416503906,
+        "norm_delta": 222.45191955566406,
+        "ratio_Ddelta_over_delta": 0.37309025847390515,
+        "shape": [
+          1,
+          32,
+          1536
+        ],
+        "trial": 1
+      },
+      {
+        "norm_Ddelta": 82.50703430175781,
+        "norm_delta": 220.9981689453125,
+        "ratio_Ddelta_over_delta": 0.3733380900643333,
+        "shape": [
+          1,
+          32,
+          1536
+        ],
+        "trial": 2
+      },
+      {
+        "norm_Ddelta": 82.80806732177734,
+        "norm_delta": 221.81085205078125,
+        "ratio_Ddelta_over_delta": 0.373327393841034,
+        "shape": [
+          1,
+          32,
+          1536
+        ],
+        "trial": 3
+      },
+      {
+        "norm_Ddelta": 82.8709487915039,
+        "norm_delta": 222.11407470703125,
+        "ratio_Ddelta_over_delta": 0.3731008442432601,
+        "shape": [
+          1,
+          32,
+          1536
+        ],
+        "trial": 4
+      },
+      {
+        "norm_Ddelta": 82.67240142822266,
+        "norm_delta": 221.4141082763672,
+        "ratio_Ddelta_over_delta": 0.3733836207267862,
+        "shape": [
+          1,
+          32,
+          1536
+        ],
+        "trial": 5
+      },
+      {
+        "norm_Ddelta": 82.80211639404297,
+        "norm_delta": 221.94505310058594,
+        "ratio_Ddelta_over_delta": 0.3730748454957313,
+        "shape": [
+          1,
+          32,
+          1536
+        ],
+        "trial": 6
+      },
+      {
+        "norm_Ddelta": 82.87982177734375,
+        "norm_delta": 222.06912231445312,
+        "ratio_Ddelta_over_delta": 0.37321632523041504,
+        "shape": [
+          1,
+          32,
+          1536
+        ],
+        "trial": 7
+      },
+      {
+        "norm_Ddelta": 165.57994079589844,
+        "norm_delta": 443.36395263671875,
+        "ratio_Ddelta_over_delta": 0.37346279464350246,
+        "shape": [
+          1,
+          128,
+          1536
+        ],
+        "trial": 0
+      },
+      {
+        "norm_Ddelta": 165.21505737304688,
+        "norm_delta": 442.6601257324219,
+        "ratio_Ddelta_over_delta": 0.3732323011919887,
+        "shape": [
+          1,
+          128,
+          1536
+        ],
+        "trial": 1
+      },
+      {
+        "norm_Ddelta": 165.5042724609375,
+        "norm_delta": 443.5734558105469,
+        "ratio_Ddelta_over_delta": 0.3731158172179389,
+        "shape": [
+          1,
+          128,
+          1536
+        ],
+        "trial": 2
+      },
+      {
+        "norm_Ddelta": 165.38095092773438,
+        "norm_delta": 443.1588134765625,
+        "ratio_Ddelta_over_delta": 0.3731866452803402,
+        "shape": [
+          1,
+          128,
+          1536
+        ],
+        "trial": 3
+      },
+      {
+        "norm_Ddelta": 165.22183227539062,
+        "norm_delta": 442.8760070800781,
+        "ratio_Ddelta_over_delta": 0.3730656654098587,
+        "shape": [
+          1,
+          128,
+          1536
+        ],
+        "trial": 4
+      },
+      {
+        "norm_Ddelta": 165.46469116210938,
+        "norm_delta": 443.34405517578125,
+        "ratio_Ddelta_over_delta": 0.37321960051207714,
+        "shape": [
+          1,
+          128,
+          1536
+        ],
+        "trial": 5
+      },
+      {
+        "norm_Ddelta": 165.30587768554688,
+        "norm_delta": 443.13995361328125,
+        "ratio_Ddelta_over_delta": 0.3730331159212193,
+        "shape": [
+          1,
+          128,
+          1536
+        ],
+        "trial": 6
+      },
+      {
+        "norm_Ddelta": 165.75015258789062,
+        "norm_delta": 444.30810546875,
+        "ratio_Ddelta_over_delta": 0.3730522818462255,
+        "shape": [
+          1,
+          128,
+          1536
+        ],
+        "trial": 7
+      },
+      {
+        "norm_Ddelta": 234.25975036621094,
+        "norm_delta": 627.727294921875,
+        "ratio_Ddelta_over_delta": 0.3731871343835163,
+        "shape": [
+          1,
+          256,
+          1536
+        ],
+        "trial": 0
+      },
+      {
+        "norm_Ddelta": 233.79685974121094,
+        "norm_delta": 626.2161865234375,
+        "ratio_Ddelta_over_delta": 0.3733484773671857,
+        "shape": [
+          1,
+          256,
+          1536
+        ],
+        "trial": 1
+      },
+      {
+        "norm_Ddelta": 233.44090270996094,
+        "norm_delta": 625.8300170898438,
+        "ratio_Ddelta_over_delta": 0.3730100767545132,
+        "shape": [
+          1,
+          256,
+          1536
+        ],
+        "trial": 2
+      },
+      {
+        "norm_Ddelta": 234.02957153320312,
+        "norm_delta": 627.1943969726562,
+        "ratio_Ddelta_over_delta": 0.3731372165676507,
+        "shape": [
+          1,
+          256,
+          1536
+        ],
+        "trial": 3
+      },
+      {
+        "norm_Ddelta": 234.17254638671875,
+        "norm_delta": 627.3784790039062,
+        "ratio_Ddelta_over_delta": 0.3732556251507325,
+        "shape": [
+          1,
+          256,
+          1536
+        ],
+        "trial": 4
+      },
+      {
+        "norm_Ddelta": 233.97157287597656,
+        "norm_delta": 626.83056640625,
+        "ratio_Ddelta_over_delta": 0.37326126933691867,
+        "shape": [
+          1,
+          256,
+          1536
+        ],
+        "trial": 5
+      },
+      {
+        "norm_Ddelta": 233.87442016601562,
+        "norm_delta": 626.7366943359375,
+        "ratio_Ddelta_over_delta": 0.37316216248327155,
+        "shape": [
+          1,
+          256,
+          1536
+        ],
+        "trial": 6
+      },
+      {
+        "norm_Ddelta": 233.98794555664062,
+        "norm_delta": 627.0357055664062,
+        "ratio_Ddelta_over_delta": 0.3731652655174995,
+        "shape": [
+          1,
+          256,
+          1536
+        ],
+        "trial": 7
+      }
+    ]
+  }
+}

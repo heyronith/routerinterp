@@ -1,0 +1,29 @@
+{
+  "checkpoint_id": "checkpoint_0119210",
+  "end_of_core_layer_19_ok": true,
+  "git_commit_sha": "09aafeac7d696cc6d2e288eba157e779778dffc0",
+  "hub_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+  "intervention_batching_enabled": false,
+  "logical_112_ok": true,
+  "no_H1_H3_tests": true,
+  "no_T007": true,
+  "no_sealed_dataset": true,
+  "ok": true,
+  "peak_gpu_memory_bytes": 18009137664,
+  "policy_enforcement_ok": true,
+  "policy_id": "ITR-01-R3-path-C-locked",
+  "prefix_cache_adoption": true,
+  "prefix_cache_all_exact": true,
+  "prefix_cache_remains_disabled": false,
+  "reachability_only_causal_influence_not_demonstrated": true,
+  "reinjection_ok": true,
+  "router_trace_ok": true,
+  "sandwich_ok": true,
+  "sequence_lengths": [
+    32,
+    128,
+    256
+  ],
+  "task_id": "T006",
+  "wall_seconds": 10.333352329000004
+}
