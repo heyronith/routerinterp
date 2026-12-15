@@ -1,0 +1,17 @@
+{
+  "ci_run_url": "https://github.com/heyronith/routerinterp/actions/runs/49590728177",
+  "ci_conclusion": "success",
+  "prepare_commit": "1c56d5699e887383be75e3e99cce9519172541e5",
+  "campaign_ceiling_usd": 10.0,
+  "sum_estimates_usd": 9.6974824,
+  "rows_activated": [
+    "ITR-01-R4-cpu-preflight",
+    "ITR-01-R4-l40s-path-c-full-behavioral"
+  ],
+  "requires_cpu_preflight_before_gpu": true,
+  "no_automatic_retries": true,
+  "no_stock_xllm_install": true,
+  "no_T006": true,
+  "task_id": "ITR-01-R4",
+  "status": "active"
+}
