@@ -1,0 +1,51 @@
+{
+  "apps_stopped": true,
+  "behavioral_carryover_completed": true,
+  "campaign_ceiling_usd": 3.0,
+  "cpu_preflight_app_id": "ap-JvLs5o7BHFvjFFd87xw8sp",
+  "gpu_app_id": "ap-kLR2IYx25tzLf3ahaymUeB",
+  "ledger_consumed": {
+    "ITR-01-R3-A-cpu-preflight": 0.0389028,
+    "ITR-01-R3-A-l40s-path-c-behavioral": 2.0914156
+  },
+  "ledger_consumed_total_usd": 2.1303183999999997,
+  "ledger_vs_billed_note": "Ledger amounts are preflight authorization estimates consumed at launch. Modal workspace billing statements remain the authoritative actual billed expenditure.",
+  "no_T006": true,
+  "no_automatic_retries": true,
+  "no_stock_xllm_install": true,
+  "no_threshold_relaxation": true,
+  "ok": false,
+  "scientific_gates": {
+    "agreement_min": 0.99,
+    "all_passed": false,
+    "enforce_separately": true,
+    "gates": {
+      "arc_easy_frozen": {
+        "n": 150,
+        "n_agree": 145,
+        "ok": false,
+        "rate": 0.9666666666666667,
+        "threshold": 0.99
+      },
+      "arc_easy_natural": {
+        "n": 150,
+        "n_agree": 145,
+        "ok": false,
+        "rate": 0.9666666666666667,
+        "threshold": 0.99
+      },
+      "hellaswag": {
+        "n": 350,
+        "n_agree": 345,
+        "ok": false,
+        "rate": 0.9857142857142858,
+        "threshold": 0.99
+      }
+    },
+    "ok": false
+  },
+  "scientific_ok": false,
+  "stop_reason": "Path-C B=1 archived-agreement gates failed separately: HellaSwag rate=0.985714, ARC natural=0.966667, ARC frozen=0.966667 (threshold 0.99). Coverage complete (500/500). No automatic retry / threshold relaxation / T006.",
+  "task_id": "ITR-01-R3-A",
+  "within_campaign_ceiling": true
+}

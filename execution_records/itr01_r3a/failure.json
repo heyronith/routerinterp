@@ -1,0 +1,11 @@
+{
+  "app_id": "ap-kLR2IYx25tzLf3ahaymUeB",
+  "error": "verified termination gate failed: {'ok': False, 'state': '', 'verified': False, 'app_id_matched': True, 'app_id': 'ap-kLR2IYx25tzLf3ahaymUeB', 'require_verified_termination': True}",
+  "error_type": "PreflightError",
+  "git_commit_sha": "b7107fa8e0f2439b6e5014155ad453eb812181a3",
+  "no_automatic_retries": true,
+  "ok": false,
+  "operation": "path_c_b1_behavioral_carryover",
+  "run_id": "ITR-01-R3-A-l40s-path-c-behavioral",
+  "status": "failed"
+}

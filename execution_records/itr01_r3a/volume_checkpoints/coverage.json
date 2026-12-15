@@ -1,0 +1,38 @@
+{
+  "benchmark": "itr01_r3a_path_c_b1_carryover",
+  "binding_fingerprint": "1edad5861e499ecfd676879b42e8b0b697c44b1ca77290fa4e8d22261d3eb3e9",
+  "complete_dataset_coverage": true,
+  "finite_scores": true,
+  "index_key": "item_key",
+  "manifest": {
+    "benchmark": "itr01_r3a_path_c_b1_carryover",
+    "dataset_sha256": "f23a4db0e25ea8c4108c5a4015eec73c3970011a6b7b705b9fef411be8f9fcd1",
+    "deterministic_order": "sorted_item_key",
+    "execution_provenance": {
+      "batch_size": 1,
+      "path_id": "C",
+      "pinned_torch_cuda": "2.6.0+cu124",
+      "policy_id": "ITR-01-R3-path-C-locked",
+      "row_index": 0
+    },
+    "freeze_expert_identities": null,
+    "git_commit_sha": "b7107fa8e0f2439b6e5014155ad453eb812181a3",
+    "item_id_field": "item_key",
+    "model_checkpoint_id": "checkpoint_0119210",
+    "model_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+    "n_expected": 500,
+    "protocol_id": "ITR-01-R3-A-path-C-B1-v1",
+    "run_id": "ITR-01-R3-A-l40s-path-c-behavioral",
+    "scoring_protocol": "path_c_b1_per_choice",
+    "seed": 20261214,
+    "split": "subset"
+  },
+  "missing_item_ids_sample": [],
+  "n_completed": 500,
+  "n_expected": 500,
+  "n_missing": 0,
+  "n_unexpected": 0,
+  "ok": true,
+  "results_sha256": "437ba201e033c637a7fba8166f60ad58071bb6470e9000f773eaf2a4537f86d2",
+  "unexpected_item_ids_sample": []
+}

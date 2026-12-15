@@ -1,0 +1,29 @@
+{
+  "agreement_min": 0.99,
+  "all_passed": false,
+  "enforce_separately": true,
+  "gates": {
+    "arc_easy_frozen": {
+      "n": 150,
+      "n_agree": 145,
+      "ok": false,
+      "rate": 0.9666666666666667,
+      "threshold": 0.99
+    },
+    "arc_easy_natural": {
+      "n": 150,
+      "n_agree": 145,
+      "ok": false,
+      "rate": 0.9666666666666667,
+      "threshold": 0.99
+    },
+    "hellaswag": {
+      "n": 350,
+      "n_agree": 345,
+      "ok": false,
+      "rate": 0.9857142857142858,
+      "threshold": 0.99
+    }
+  },
+  "ok": false
+}

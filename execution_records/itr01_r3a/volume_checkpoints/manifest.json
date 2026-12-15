@@ -1,0 +1,23 @@
+{
+  "benchmark": "itr01_r3a_path_c_b1_carryover",
+  "dataset_sha256": "f23a4db0e25ea8c4108c5a4015eec73c3970011a6b7b705b9fef411be8f9fcd1",
+  "deterministic_order": "sorted_item_key",
+  "execution_provenance": {
+    "batch_size": 1,
+    "path_id": "C",
+    "pinned_torch_cuda": "2.6.0+cu124",
+    "policy_id": "ITR-01-R3-path-C-locked",
+    "row_index": 0
+  },
+  "freeze_expert_identities": null,
+  "git_commit_sha": "b7107fa8e0f2439b6e5014155ad453eb812181a3",
+  "item_id_field": "item_key",
+  "model_checkpoint_id": "checkpoint_0119210",
+  "model_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+  "n_expected": 500,
+  "protocol_id": "ITR-01-R3-A-path-C-B1-v1",
+  "run_id": "ITR-01-R3-A-l40s-path-c-behavioral",
+  "scoring_protocol": "path_c_b1_per_choice",
+  "seed": 20261214,
+  "split": "subset"
+}
