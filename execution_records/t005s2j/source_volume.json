@@ -1,0 +1,5 @@
+{
+  "arc_easy_paired": "eval_checkpoints/t005s2h/arc_easy_paired_full",
+  "hellaswag": "eval_checkpoints/t005s2h/hellaswag_full",
+  "volume": "routerinterp-models"
+}

@@ -4,6 +4,13 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T005-S2-J — Final evidence archival (2026-12-14)
+
+- CPU-only retrieve of S2-I HellaSwag / paired ARC-Easy item checkpoints from Modal volume; coverage `results_sha256` verified.
+- Independent recomputation of accuracy, paired Δ, coverage, finite-score checks; paired ARC 95% CI + exact McNemar; remaining Appendix C scoring-normalization ambiguity documented.
+- Raw predictions + manifests archived under `execution_records/t005s2j/`; ROADMAP updated (numerical + behavioral validation complete; interim review pending).
+- No GPU / no benchmark rerun / no T006. Stop for independent audit.
+
 ### T005-S2-I — Full behavioral fidelity execution (2026-12-14)
 
 - Activate separate HS ($8) / ARC ($5) authorizations; runtime envelopes include checkpoint commit overhead.

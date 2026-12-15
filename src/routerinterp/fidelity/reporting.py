@@ -114,14 +114,65 @@ def verify_paired_item_alignment(
     }
 
 
+def _binom_pmf(n: int, k: int) -> float:
+    """Binomial(n, 0.5) PMF without SciPy."""
+    if k < 0 or k > n:
+        return 0.0
+    # C(n,k) / 2^n via multiplicative formula
+    if k > n - k:
+        k = n - k
+    num = 1.0
+    for i in range(k):
+        num *= (n - i) / (i + 1)
+    return num / (2.0**n)
+
+
+def mcnemar_exact_two_sided(b_only: int, t_only: int) -> dict[str, Any]:
+    """Exact two-sided McNemar (binomial mid-null on discordant pairs).
+
+    Under H0 of equal marginal correctness, discordant outcomes are fair coin
+    flips. Uses the standard two-sided exact binomial sum over outcomes at
+    least as extreme as the observed split.
+    """
+    if b_only < 0 or t_only < 0:
+        raise ValueError("discordant counts must be non-negative")
+    n_disc = b_only + t_only
+    if n_disc == 0:
+        return {
+            "n_discordant": 0,
+            "baseline_only": b_only,
+            "treatment_only": t_only,
+            "statistic_chi2_continuity": None,
+            "p_exact_two_sided": 1.0,
+            "method": "exact_binomial_discordant",
+            "note": "no_discordant_pairs",
+        }
+    # Continuity-corrected McNemar chi-square (Edwards 1948).
+    chi2 = (abs(b_only - t_only) - 1) ** 2 / n_disc
+    # Exact two-sided McNemar: 2 * sum_{k=0}^{min(b,c)} Binom(n, k) / 2^n.
+    k_min = min(b_only, t_only)
+    tail = sum(_binom_pmf(n_disc, k) for k in range(k_min + 1))
+    p_value = min(1.0, 2.0 * tail)
+    return {
+        "n_discordant": n_disc,
+        "baseline_only": b_only,
+        "treatment_only": t_only,
+        "statistic_chi2_continuity": chi2,
+        "p_exact_two_sided": p_value,
+        "method": "exact_binomial_discordant",
+        "chi2_method": "edwards_continuity_correction",
+    }
+
+
 def paired_intervention_effects(
     baseline_details: Sequence[dict[str, Any]],
     treatment_details: Sequence[dict[str, Any]],
 ) -> dict[str, Any]:
     """Paired item-level baseline vs treatment (e.g. ARC-Easy frozen).
 
-    Reports McNemar discordant counts and a Wilson CI on the paired accuracy
-    delta treated as a mean of per-item {−100,0,+100} changes (approximate).
+    Reports McNemar discordant counts / exact test and a normal-approx CI on
+    the paired accuracy delta treated as a mean of per-item {−100,0,+100}
+    changes.
     """
     if len(baseline_details) != len(treatment_details):
         raise ValueError("baseline/treatment length mismatch")
@@ -148,21 +199,25 @@ def paired_intervention_effects(
     var = sum((x - mean) ** 2 for x in item_deltas) / max(n - 1, 1)
     se = math.sqrt(var / n)
     z = 1.96
+    mcnemar = {
+        "both_correct": both,
+        "neither_correct": neither,
+        "baseline_only": b_only,
+        "treatment_only": t_only,
+        "test": mcnemar_exact_two_sided(b_only, t_only),
+    }
     return {
         "n": n,
         "baseline_acc_pp": baseline_acc,
         "treatment_acc_pp": treatment_acc,
         "delta_pp": delta_pp,
-        "mcnemar": {
-            "both_correct": both,
-            "neither_correct": neither,
-            "baseline_only": b_only,
-            "treatment_only": t_only,
-        },
+        "mcnemar": mcnemar,
         "delta_ci_95_pp": {
             "low": mean - z * se,
             "high": mean + z * se,
             "method": "normal_approx_paired_item_deltas",
+            "se_pp": se,
+            "mean_pp": mean,
         },
         "item_deltas_pp": item_deltas,
     }

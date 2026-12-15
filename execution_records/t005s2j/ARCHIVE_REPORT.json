@@ -1,0 +1,348 @@
+{
+  "appendix_c_scoring_normalization_ambiguity": {
+    "ok": true,
+    "paper_reference": "Appendix C (arXiv 2610.23036)",
+    "prior_resolution_record": {
+      "ambiguity_ids": [
+        "choice_key_alphabet",
+        "variable_choice_count",
+        "label_to_index",
+        "delta_definition",
+        "paired_alignment"
+      ],
+      "ok": true,
+      "task_id": "T005-S2-I-ARC-AMBIGUITY"
+    },
+    "remaining": [
+      {
+        "detail": "Appendix C reports a \u22129.6 pp ARC-Easy effect from freezing route identities but does not fully specify whether continuation scoring uses raw sum NLL (Acc) versus length-/token-normalized NLL (acc_norm / acc_token).",
+        "id": "scoring_normalization_raw_sum_nll_vs_length_norm",
+        "not_silently_reinterpreted": true,
+        "our_lock": "Executable protocol uses raw Acc = argmin sum NLL over choices (same lock as S2-E / S2-I). This matches the local Appendix C wiring, not lm-eval ARC-Challenge acc_token.",
+        "why_remaining": "Without an explicit Appendix C scoring-normalization formula, absolute accuracy levels could shift under an alternate normalization while the signed freeze delta might still be similar. Auditors must treat Acc as the locked metric for this repository's B2 claim."
+      },
+      {
+        "detail": "Hub ARC-Easy mixes letter and numeric choice keys with variable cardinality; Appendix C does not prescribe key ordering.",
+        "id": "choice_key_and_cardinality_underspecification",
+        "not_silently_reinterpreted": true,
+        "our_lock": "order_arc_choice_keys + score all present choices (documented in S2-I arc_scoring_ambiguity.json).",
+        "why_remaining": "Paper text alone does not uniquely determine the Hub shard collation; the executable resolution remains a protocol lock, not a paper quote."
+      }
+    ],
+    "silent_reinterpretation": false,
+    "status": "remaining_ambiguity_documented",
+    "task_id": "T005-S2-J-APPENDIX-C-SCORING-NORMALIZATION"
+  },
+  "baseline_sha": "3121b69279f042861ec04c6c26f3b70e52f8e833",
+  "coverage_from_volume": {
+    "arc_easy_paired": {
+      "benchmark": "arc_easy_paired_frozen",
+      "binding_fingerprint": "6fc6c8634505177e624c6e356cade3b076657683554b6a9d7915b7576a74fd5e",
+      "complete_dataset_coverage": true,
+      "finite_scores": true,
+      "index_key": "item_id",
+      "manifest": {
+        "benchmark": "arc_easy_paired_frozen",
+        "dataset_sha256": "76484354ec2e5e63cb4536113ed31d054111be8631578aea1d0009e26413dcb5",
+        "deterministic_order": "dataset_index_ascending",
+        "execution_provenance": {
+          "code_commit": "755c7b3a91081fe0f83500eabd53bd2490b8b745",
+          "dataset_sha256": "76484354ec2e5e63cb4536113ed31d054111be8631578aea1d0009e26413dcb5",
+          "git_commit_sha": "f5a76a2ec746dd5f9422c66ee85f2b305eef5501",
+          "hub_id": "IFM/LoopedLM-P1-moe-huginn-500b",
+          "model_checkpoint_id": "checkpoint_0119210",
+          "model_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+          "run_id": "T005-S2-H-l40s-arc-easy-paired-full",
+          "scoring_protocol": "appendix_c_paired_baseline_vs_frozen"
+        },
+        "freeze_expert_identities": true,
+        "git_commit_sha": "f5a76a2ec746dd5f9422c66ee85f2b305eef5501",
+        "item_id_field": "item_id",
+        "model_checkpoint_id": "checkpoint_0119210",
+        "model_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+        "n_expected": 2376,
+        "protocol_id": "appendix_c_paired_baseline_vs_frozen",
+        "run_id": "T005-S2-H-l40s-arc-easy-paired-full",
+        "scoring_protocol": "appendix_c_paired_baseline_vs_frozen",
+        "seed": 0,
+        "split": "test"
+      },
+      "missing_item_ids_sample": [],
+      "n_completed": 2376,
+      "n_expected": 2376,
+      "n_missing": 0,
+      "n_unexpected": 0,
+      "ok": true,
+      "results_sha256": "e63b0de9f6127622c31edaf96e772f5c0bb47d36eb43bfbdb50eb1b2da5720c4",
+      "unexpected_item_ids_sample": []
+    },
+    "hellaswag": {
+      "benchmark": "hellaswag",
+      "binding_fingerprint": "5dcabc1207656ef0a1e4fccd7ca0b535e88a9ebf4da8ae802fc734542ea152fc",
+      "complete_dataset_coverage": true,
+      "finite_scores": true,
+      "index_key": "index",
+      "manifest": {
+        "benchmark": "hellaswag",
+        "dataset_sha256": "10ffe00e9792ec01d6f9528374ea92e77fc5fe50eee21f2b4464db9db9cd6696",
+        "deterministic_order": "dataset_index_ascending",
+        "execution_provenance": {
+          "code_commit": "755c7b3a91081fe0f83500eabd53bd2490b8b745",
+          "dataset_sha256": "10ffe00e9792ec01d6f9528374ea92e77fc5fe50eee21f2b4464db9db9cd6696",
+          "git_commit_sha": "f5a76a2ec746dd5f9422c66ee85f2b305eef5501",
+          "hub_id": "IFM/LoopedLM-P1-moe-huginn-500b",
+          "model_checkpoint_id": "checkpoint_0119210",
+          "model_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+          "run_id": "T005-S2-H-l40s-hellaswag-full",
+          "scoring_protocol": "hellaswag_native_acc_max_text_len_256"
+        },
+        "freeze_expert_identities": null,
+        "git_commit_sha": "f5a76a2ec746dd5f9422c66ee85f2b305eef5501",
+        "item_id_field": "index",
+        "model_checkpoint_id": "checkpoint_0119210",
+        "model_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+        "n_expected": 10042,
+        "protocol_id": "hellaswag_native_acc_max_text_len_256",
+        "run_id": "T005-S2-H-l40s-hellaswag-full",
+        "scoring_protocol": "hellaswag_native_acc_max_text_len_256",
+        "seed": 0,
+        "split": "validation"
+      },
+      "missing_item_ids_sample": [],
+      "n_completed": 10042,
+      "n_expected": 10042,
+      "n_missing": 0,
+      "n_unexpected": 0,
+      "ok": true,
+      "results_sha256": "e464d309b7d0dd968b2e88d8b07f9e55eab87a1d95c632707b1479bb8ea07c89",
+      "unexpected_item_ids_sample": []
+    }
+  },
+  "generated_at_utc": "2026-12-15T02:17:33.583521+00:00",
+  "git_commit_sha": "3121b69279f042861ec04c6c26f3b70e52f8e833",
+  "hash_verification": {
+    "arc_easy_paired": {
+      "complete_dataset_coverage": true,
+      "computed_sha256": "e63b0de9f6127622c31edaf96e772f5c0bb47d36eb43bfbdb50eb1b2da5720c4",
+      "coverage_ok": true,
+      "coverage_results_sha256": "e63b0de9f6127622c31edaf96e772f5c0bb47d36eb43bfbdb50eb1b2da5720c4",
+      "match": true,
+      "n_completed": 2376,
+      "n_expected": 2376,
+      "path": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t005s2j/arc_easy_paired/item_results.jsonl"
+    },
+    "hellaswag": {
+      "complete_dataset_coverage": true,
+      "computed_sha256": "e464d309b7d0dd968b2e88d8b07f9e55eab87a1d95c632707b1479bb8ea07c89",
+      "coverage_ok": true,
+      "coverage_results_sha256": "e464d309b7d0dd968b2e88d8b07f9e55eab87a1d95c632707b1479bb8ea07c89",
+      "match": true,
+      "n_completed": 10042,
+      "n_expected": 10042,
+      "path": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t005s2j/hellaswag/item_results.jsonl"
+    },
+    "ok": true
+  },
+  "manifests": {
+    "arc_easy_paired": {
+      "benchmark": "arc_easy_paired_frozen",
+      "dataset_sha256": "76484354ec2e5e63cb4536113ed31d054111be8631578aea1d0009e26413dcb5",
+      "deterministic_order": "dataset_index_ascending",
+      "execution_provenance": {
+        "code_commit": "755c7b3a91081fe0f83500eabd53bd2490b8b745",
+        "dataset_sha256": "76484354ec2e5e63cb4536113ed31d054111be8631578aea1d0009e26413dcb5",
+        "git_commit_sha": "f5a76a2ec746dd5f9422c66ee85f2b305eef5501",
+        "hub_id": "IFM/LoopedLM-P1-moe-huginn-500b",
+        "model_checkpoint_id": "checkpoint_0119210",
+        "model_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+        "run_id": "T005-S2-H-l40s-arc-easy-paired-full",
+        "scoring_protocol": "appendix_c_paired_baseline_vs_frozen"
+      },
+      "freeze_expert_identities": true,
+      "git_commit_sha": "f5a76a2ec746dd5f9422c66ee85f2b305eef5501",
+      "item_id_field": "item_id",
+      "model_checkpoint_id": "checkpoint_0119210",
+      "model_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+      "n_expected": 2376,
+      "protocol_id": "appendix_c_paired_baseline_vs_frozen",
+      "run_id": "T005-S2-H-l40s-arc-easy-paired-full",
+      "scoring_protocol": "appendix_c_paired_baseline_vs_frozen",
+      "seed": 0,
+      "split": "test"
+    },
+    "hellaswag": {
+      "benchmark": "hellaswag",
+      "dataset_sha256": "10ffe00e9792ec01d6f9528374ea92e77fc5fe50eee21f2b4464db9db9cd6696",
+      "deterministic_order": "dataset_index_ascending",
+      "execution_provenance": {
+        "code_commit": "755c7b3a91081fe0f83500eabd53bd2490b8b745",
+        "dataset_sha256": "10ffe00e9792ec01d6f9528374ea92e77fc5fe50eee21f2b4464db9db9cd6696",
+        "git_commit_sha": "f5a76a2ec746dd5f9422c66ee85f2b305eef5501",
+        "hub_id": "IFM/LoopedLM-P1-moe-huginn-500b",
+        "model_checkpoint_id": "checkpoint_0119210",
+        "model_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+        "run_id": "T005-S2-H-l40s-hellaswag-full",
+        "scoring_protocol": "hellaswag_native_acc_max_text_len_256"
+      },
+      "freeze_expert_identities": null,
+      "git_commit_sha": "f5a76a2ec746dd5f9422c66ee85f2b305eef5501",
+      "item_id_field": "index",
+      "model_checkpoint_id": "checkpoint_0119210",
+      "model_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+      "n_expected": 10042,
+      "protocol_id": "hellaswag_native_acc_max_text_len_256",
+      "run_id": "T005-S2-H-l40s-hellaswag-full",
+      "scoring_protocol": "hellaswag_native_acc_max_text_len_256",
+      "seed": 0,
+      "split": "validation"
+    }
+  },
+  "match_s2i_summary": {
+    "arc_easy_delta_pp": {
+      "match": true,
+      "recomputed": -9.806397306397315,
+      "s2i_summary": -9.806397306397315
+    },
+    "hellaswag_acc_pp": {
+      "match": true,
+      "recomputed": 55.58653654650468,
+      "s2i_summary": 55.58653654650468
+    },
+    "ok": true,
+    "s2i_summary_path": "execution_records/t005s2i/SUMMARY.json"
+  },
+  "no_T006": true,
+  "no_benchmark_rerun": true,
+  "no_gpu": true,
+  "ok": true,
+  "recomputed": {
+    "arc_easy_paired": {
+      "baseline_acc_pp": 81.06060606060606,
+      "baseline_wilson_ci_95": {
+        "acc_pp": 81.06060606060606,
+        "method": "wilson",
+        "n": 2376,
+        "n_correct": 1926,
+        "wilson_ci_95_pp": {
+          "high": 82.58550210736678,
+          "low": 79.43543239516481
+        }
+      },
+      "behavioral": {
+        "absolute_tolerance_pp": 1.5,
+        "acceptance_range_pp": [
+          -11.1,
+          -8.1
+        ],
+        "measured_delta_pp": -9.806397306397315,
+        "metric": "B2_arc_easy_frozen_expert",
+        "ok": true,
+        "published_delta_pp": -9.6,
+        "sign_must_match_published": true,
+        "sign_ok": true,
+        "thresholds_relaxed": false
+      },
+      "coverage": {
+        "complete_dataset_coverage": true,
+        "finite_scores": true,
+        "index_contiguous_from_0": true,
+        "n_completed": 2376,
+        "n_expected": 2376,
+        "n_unique_resume_keys": 2376,
+        "ok": true,
+        "paired_item_alignment_ok": true,
+        "resume_key_field": "item_id"
+      },
+      "delta_pp": -9.806397306397315,
+      "frozen_acc_pp": 71.25420875420875,
+      "frozen_wilson_ci_95": {
+        "acc_pp": 71.25420875420876,
+        "method": "wilson",
+        "n": 2376,
+        "n_correct": 1693,
+        "wilson_ci_95_pp": {
+          "high": 73.0385605952226,
+          "low": 69.40123875949075
+        }
+      },
+      "n": 2376,
+      "paired_intervention": {
+        "baseline_acc_pp": 81.06060606060606,
+        "delta_ci_95_pp": {
+          "high": -8.280202353996838,
+          "low": -11.332592258797774,
+          "mean_pp": -9.806397306397306,
+          "method": "normal_approx_paired_item_deltas",
+          "se_pp": 0.7786708940818714
+        },
+        "delta_pp": -9.806397306397315,
+        "mcnemar": {
+          "baseline_only": 299,
+          "both_correct": 1627,
+          "neither_correct": 384,
+          "test": {
+            "baseline_only": 299,
+            "chi2_method": "edwards_continuity_correction",
+            "method": "exact_binomial_discordant",
+            "n_discordant": 365,
+            "p_exact_two_sided": 1.5401019670342176e-36,
+            "statistic_chi2_continuity": 147.46301369863014,
+            "treatment_only": 66
+          },
+          "treatment_only": 66
+        },
+        "n": 2376,
+        "treatment_acc_pp": 71.25420875420875
+      },
+      "paired_item_alignment": {
+        "mismatches": [],
+        "n": 2376,
+        "n_mismatches": 0,
+        "ok": true
+      }
+    },
+    "hellaswag": {
+      "acc_pp": 55.58653654650468,
+      "behavioral": {
+        "absolute_tolerance_pp": 1.0,
+        "acceptance_range_pp": [
+          54.1,
+          56.1
+        ],
+        "measured_acc_pp": 55.58653654650468,
+        "metric": "B1_hellaswag_val_0shot_acc",
+        "ok": true,
+        "published_target_pp": 55.1,
+        "thresholds_relaxed": false
+      },
+      "coverage": {
+        "complete_dataset_coverage": true,
+        "finite_scores": true,
+        "index_contiguous_from_0": true,
+        "n_completed": 10042,
+        "n_expected": 10042,
+        "n_unique_resume_keys": 10042,
+        "ok": true,
+        "resume_key_field": "index"
+      },
+      "n": 10042,
+      "n_correct": 5582,
+      "wilson_ci_95": {
+        "acc_pp": 55.58653654650468,
+        "method": "wilson",
+        "n": 10042,
+        "n_correct": 5582,
+        "wilson_ci_95_pp": {
+          "high": 56.556041784557856,
+          "low": 54.612758647254644
+        }
+      }
+    }
+  },
+  "source_volume": {
+    "arc_easy_paired": "eval_checkpoints/t005s2h/arc_easy_paired_full",
+    "hellaswag": "eval_checkpoints/t005s2h/hellaswag_full",
+    "volume": "routerinterp-models"
+  },
+  "task_id": "T005-S2-J"
+}

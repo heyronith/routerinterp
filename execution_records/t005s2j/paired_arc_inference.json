@@ -1,0 +1,28 @@
+{
+  "baseline_acc_pp": 81.06060606060606,
+  "delta_ci_95_pp": {
+    "high": -8.280202353996838,
+    "low": -11.332592258797774,
+    "mean_pp": -9.806397306397306,
+    "method": "normal_approx_paired_item_deltas",
+    "se_pp": 0.7786708940818714
+  },
+  "delta_pp": -9.806397306397315,
+  "mcnemar": {
+    "baseline_only": 299,
+    "both_correct": 1627,
+    "neither_correct": 384,
+    "test": {
+      "baseline_only": 299,
+      "chi2_method": "edwards_continuity_correction",
+      "method": "exact_binomial_discordant",
+      "n_discordant": 365,
+      "p_exact_two_sided": 1.5401019670342176e-36,
+      "statistic_chi2_continuity": 147.46301369863014,
+      "treatment_only": 66
+    },
+    "treatment_only": 66
+  },
+  "n": 2376,
+  "treatment_acc_pp": 71.25420875420875
+}

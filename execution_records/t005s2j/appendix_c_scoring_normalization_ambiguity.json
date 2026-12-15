@@ -1,0 +1,34 @@
+{
+  "ok": true,
+  "paper_reference": "Appendix C (arXiv 2610.23036)",
+  "prior_resolution_record": {
+    "ambiguity_ids": [
+      "choice_key_alphabet",
+      "variable_choice_count",
+      "label_to_index",
+      "delta_definition",
+      "paired_alignment"
+    ],
+    "ok": true,
+    "task_id": "T005-S2-I-ARC-AMBIGUITY"
+  },
+  "remaining": [
+    {
+      "detail": "Appendix C reports a \u22129.6 pp ARC-Easy effect from freezing route identities but does not fully specify whether continuation scoring uses raw sum NLL (Acc) versus length-/token-normalized NLL (acc_norm / acc_token).",
+      "id": "scoring_normalization_raw_sum_nll_vs_length_norm",
+      "not_silently_reinterpreted": true,
+      "our_lock": "Executable protocol uses raw Acc = argmin sum NLL over choices (same lock as S2-E / S2-I). This matches the local Appendix C wiring, not lm-eval ARC-Challenge acc_token.",
+      "why_remaining": "Without an explicit Appendix C scoring-normalization formula, absolute accuracy levels could shift under an alternate normalization while the signed freeze delta might still be similar. Auditors must treat Acc as the locked metric for this repository's B2 claim."
+    },
+    {
+      "detail": "Hub ARC-Easy mixes letter and numeric choice keys with variable cardinality; Appendix C does not prescribe key ordering.",
+      "id": "choice_key_and_cardinality_underspecification",
+      "not_silently_reinterpreted": true,
+      "our_lock": "order_arc_choice_keys + score all present choices (documented in S2-I arc_scoring_ambiguity.json).",
+      "why_remaining": "Paper text alone does not uniquely determine the Hub shard collation; the executable resolution remains a protocol lock, not a paper quote."
+    }
+  ],
+  "silent_reinterpretation": false,
+  "status": "remaining_ambiguity_documented",
+  "task_id": "T005-S2-J-APPENDIX-C-SCORING-NORMALIZATION"
+}

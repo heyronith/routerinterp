@@ -1,0 +1,125 @@
+{
+  "arc_easy_paired": {
+    "baseline_acc_pp": 81.06060606060606,
+    "behavioral": {
+      "absolute_tolerance_pp": 1.5,
+      "acceptance_range_pp": [
+        -11.1,
+        -8.1
+      ],
+      "measured_delta_pp": -9.806397306397315,
+      "metric": "B2_arc_easy_frozen_expert",
+      "ok": true,
+      "published_delta_pp": -9.6,
+      "sign_must_match_published": true,
+      "sign_ok": true,
+      "thresholds_relaxed": false
+    },
+    "coverage": {
+      "complete_dataset_coverage": true,
+      "finite_scores": true,
+      "index_contiguous_from_0": true,
+      "n_completed": 2376,
+      "n_expected": 2376,
+      "n_unique_resume_keys": 2376,
+      "ok": true,
+      "paired_item_alignment_ok": true,
+      "resume_key_field": "item_id"
+    },
+    "delta_pp": -9.806397306397315,
+    "frozen_acc_pp": 71.25420875420875,
+    "n": 2376,
+    "paired_intervention": {
+      "baseline_acc_pp": 81.06060606060606,
+      "delta_ci_95_pp": {
+        "high": -8.280202353996838,
+        "low": -11.332592258797774,
+        "mean_pp": -9.806397306397306,
+        "method": "normal_approx_paired_item_deltas",
+        "se_pp": 0.7786708940818714
+      },
+      "delta_pp": -9.806397306397315,
+      "mcnemar": {
+        "baseline_only": 299,
+        "both_correct": 1627,
+        "neither_correct": 384,
+        "test": {
+          "baseline_only": 299,
+          "chi2_method": "edwards_continuity_correction",
+          "method": "exact_binomial_discordant",
+          "n_discordant": 365,
+          "p_exact_two_sided": 1.5401019670342176e-36,
+          "statistic_chi2_continuity": 147.46301369863014,
+          "treatment_only": 66
+        },
+        "treatment_only": 66
+      },
+      "n": 2376,
+      "treatment_acc_pp": 71.25420875420875
+    },
+    "results_sha256": "e63b0de9f6127622c31edaf96e772f5c0bb47d36eb43bfbdb50eb1b2da5720c4"
+  },
+  "baseline_sha": "3121b69279f042861ec04c6c26f3b70e52f8e833",
+  "generated_at_utc": "2026-12-15T02:17:33.583521+00:00",
+  "hash_verification_ok": true,
+  "hellaswag": {
+    "acc_pp": 55.58653654650468,
+    "behavioral": {
+      "absolute_tolerance_pp": 1.0,
+      "acceptance_range_pp": [
+        54.1,
+        56.1
+      ],
+      "measured_acc_pp": 55.58653654650468,
+      "metric": "B1_hellaswag_val_0shot_acc",
+      "ok": true,
+      "published_target_pp": 55.1,
+      "thresholds_relaxed": false
+    },
+    "coverage": {
+      "complete_dataset_coverage": true,
+      "finite_scores": true,
+      "index_contiguous_from_0": true,
+      "n_completed": 10042,
+      "n_expected": 10042,
+      "n_unique_resume_keys": 10042,
+      "ok": true,
+      "resume_key_field": "index"
+    },
+    "n": 10042,
+    "results_sha256": "e464d309b7d0dd968b2e88d8b07f9e55eab87a1d95c632707b1479bb8ea07c89",
+    "wilson_ci_95": {
+      "acc_pp": 55.58653654650468,
+      "method": "wilson",
+      "n": 10042,
+      "n_correct": 5582,
+      "wilson_ci_95_pp": {
+        "high": 56.556041784557856,
+        "low": 54.612758647254644
+      }
+    }
+  },
+  "match_s2i_summary": {
+    "arc_easy_delta_pp": {
+      "match": true,
+      "recomputed": -9.806397306397315,
+      "s2i_summary": -9.806397306397315
+    },
+    "hellaswag_acc_pp": {
+      "match": true,
+      "recomputed": 55.58653654650468,
+      "s2i_summary": 55.58653654650468
+    },
+    "ok": true,
+    "s2i_summary_path": "execution_records/t005s2i/SUMMARY.json"
+  },
+  "no_T006": true,
+  "no_gpu": true,
+  "ok": true,
+  "source_volume": {
+    "arc_easy_paired": "eval_checkpoints/t005s2h/arc_easy_paired_full",
+    "hellaswag": "eval_checkpoints/t005s2h/hellaswag_full",
+    "volume": "routerinterp-models"
+  },
+  "task_id": "T005-S2-J"
+}

@@ -1,0 +1,124 @@
+{
+  "arc_easy_paired": {
+    "baseline_acc_pp": 81.06060606060606,
+    "baseline_wilson_ci_95": {
+      "acc_pp": 81.06060606060606,
+      "method": "wilson",
+      "n": 2376,
+      "n_correct": 1926,
+      "wilson_ci_95_pp": {
+        "high": 82.58550210736678,
+        "low": 79.43543239516481
+      }
+    },
+    "behavioral": {
+      "absolute_tolerance_pp": 1.5,
+      "acceptance_range_pp": [
+        -11.1,
+        -8.1
+      ],
+      "measured_delta_pp": -9.806397306397315,
+      "metric": "B2_arc_easy_frozen_expert",
+      "ok": true,
+      "published_delta_pp": -9.6,
+      "sign_must_match_published": true,
+      "sign_ok": true,
+      "thresholds_relaxed": false
+    },
+    "coverage": {
+      "complete_dataset_coverage": true,
+      "finite_scores": true,
+      "index_contiguous_from_0": true,
+      "n_completed": 2376,
+      "n_expected": 2376,
+      "n_unique_resume_keys": 2376,
+      "ok": true,
+      "paired_item_alignment_ok": true,
+      "resume_key_field": "item_id"
+    },
+    "delta_pp": -9.806397306397315,
+    "frozen_acc_pp": 71.25420875420875,
+    "frozen_wilson_ci_95": {
+      "acc_pp": 71.25420875420876,
+      "method": "wilson",
+      "n": 2376,
+      "n_correct": 1693,
+      "wilson_ci_95_pp": {
+        "high": 73.0385605952226,
+        "low": 69.40123875949075
+      }
+    },
+    "n": 2376,
+    "paired_intervention": {
+      "baseline_acc_pp": 81.06060606060606,
+      "delta_ci_95_pp": {
+        "high": -8.280202353996838,
+        "low": -11.332592258797774,
+        "mean_pp": -9.806397306397306,
+        "method": "normal_approx_paired_item_deltas",
+        "se_pp": 0.7786708940818714
+      },
+      "delta_pp": -9.806397306397315,
+      "mcnemar": {
+        "baseline_only": 299,
+        "both_correct": 1627,
+        "neither_correct": 384,
+        "test": {
+          "baseline_only": 299,
+          "chi2_method": "edwards_continuity_correction",
+          "method": "exact_binomial_discordant",
+          "n_discordant": 365,
+          "p_exact_two_sided": 1.5401019670342176e-36,
+          "statistic_chi2_continuity": 147.46301369863014,
+          "treatment_only": 66
+        },
+        "treatment_only": 66
+      },
+      "n": 2376,
+      "treatment_acc_pp": 71.25420875420875
+    },
+    "paired_item_alignment": {
+      "mismatches": [],
+      "n": 2376,
+      "n_mismatches": 0,
+      "ok": true
+    }
+  },
+  "hellaswag": {
+    "acc_pp": 55.58653654650468,
+    "behavioral": {
+      "absolute_tolerance_pp": 1.0,
+      "acceptance_range_pp": [
+        54.1,
+        56.1
+      ],
+      "measured_acc_pp": 55.58653654650468,
+      "metric": "B1_hellaswag_val_0shot_acc",
+      "ok": true,
+      "published_target_pp": 55.1,
+      "thresholds_relaxed": false
+    },
+    "coverage": {
+      "complete_dataset_coverage": true,
+      "finite_scores": true,
+      "index_contiguous_from_0": true,
+      "n_completed": 10042,
+      "n_expected": 10042,
+      "n_unique_resume_keys": 10042,
+      "ok": true,
+      "resume_key_field": "index"
+    },
+    "n": 10042,
+    "n_correct": 5582,
+    "wilson_ci_95": {
+      "acc_pp": 55.58653654650468,
+      "method": "wilson",
+      "n": 10042,
+      "n_correct": 5582,
+      "wilson_ci_95_pp": {
+        "high": 56.556041784557856,
+        "low": 54.612758647254644
+      }
+    }
+  }
+}

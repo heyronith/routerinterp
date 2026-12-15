@@ -1,0 +1,20 @@
+{
+  "directory": "execution_records/t005s2j",
+  "n_files": 14,
+  "sha256": {
+    "ARCHIVE_REPORT.json": "ed6345ecbe2b904983faca53a65c257f0ca0d14830e46e0835079632bf6d17de",
+    "SUMMARY.json": "306fde8e8b964b44f7fc541f14245ff495c33e21ba48eb50c30027209ef234d5",
+    "appendix_c_scoring_normalization_ambiguity.json": "802453b7888a214a5c443d2a04277ab8ecbbbc8844ad41ebe267457b8ab10829",
+    "arc_easy_paired/coverage.json": "8a22ec855e725265ece32472e3123125c555bc021b0b3c64a8032fe36fc15510",
+    "arc_easy_paired/item_results.jsonl": "e63b0de9f6127622c31edaf96e772f5c0bb47d36eb43bfbdb50eb1b2da5720c4",
+    "arc_easy_paired/manifest.json": "9cf934c2de23d1df301f027f141dad6b38b7bc1ba31bbdd0b90c39f2608b2414",
+    "baseline_sha.txt": "5e9ee1690b6f921031408eaecdc8c03687445fa7ded2b313fbd2978c6c93239e",
+    "hash_verification.json": "17e0e6fda94ab86610978a592680ddb686bc87160def2dc65be72d7d53928712",
+    "hellaswag/coverage.json": "82bee536125c5dbd1baf5d688ff239b33031258e115cc7fd3ea59914c6ea9a5d",
+    "hellaswag/item_results.jsonl": "e464d309b7d0dd968b2e88d8b07f9e55eab87a1d95c632707b1479bb8ea07c89",
+    "hellaswag/manifest.json": "269a09ce484b839c941964d541c5409e244385c3f6ebf11cce82c4cbcacd62de",
+    "paired_arc_inference.json": "95c1d68e18f6d2163c3c352e1c7e6a538ff0a2e209b56e266d58a6a5bd2782e8",
+    "recomputed_statistics.json": "4ac1e4731674aaed29509ab36d266bf5d16b83d714accb1d84f5dd44749a4043",
+    "source_volume.json": "0a8f051155d0108435fb827f7f29af86b90fbb5a607b7de7923c0df5f9f36e2d"
+  }
+}

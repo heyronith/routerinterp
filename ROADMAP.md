@@ -1,6 +1,6 @@
 # Roadmap
 
-**Status:** Phase 1 **complete**. IPR-01 **CLEARED**. **T005-A** family approved through R3. **T005-B** volume/download OK; image-builds R1–R4 failed/terminated (FA3/xLLM compile path). **T005-P** / **T005-P-R1** specs; **T005-M** family runtime ($0); **T005-S0** prepare/guard/readiness; **T005-S1** L40S smoke passed; **T005-S2-A** fidelity prep ($0); **T005-S2-B** executable fidelity ($0); **T005-S2-B-R1** calibration readiness ($0, proposed ≤$2 auth) — pending audit before activation. **T005** incomplete.  
+**Status:** Phase 1 **complete**. IPR-01 **CLEARED**. Pretrained path through **T005-S2-J**: numerical fidelity (S2-G) and full behavioral fidelity (S2-I) **executed**; item-level evidence archived (S2-J). **Pending interim independent review** before T006. **T005** incomplete until fidelity path independently approved.  
 
 **Budget (T005-P-R1 / T005-M):** project target **$100** (≤$30 credits; overrun needs explicit user approval, not auto-abandon); personal max **$70**; conservative planning **$55** (historical platform ≈**$5.06** + phase ceilings). Ledger auth ≈**$13.05** ≠ platform billed. Fail-closed authorizations preserved. Huginn-500B only; replication deferred. H1 confirmatory (power-gated); H2 confirmatory gated on H1; H3 pre-registered exploratory.
 
@@ -80,9 +80,13 @@ May proceed after IPR-01 clearance. T005-A is the authorized local preparation; 
 | T005-S2-C | Pretrained throughput calibration (L40S; ≤$2) | Audited baseline for S2-D |
 | T005-S2-D / R1 | Behavioral pilot prepare + integration ($0) | Audited → S2-E |
 | T005-S2-E | Behavioral fidelity pilot execution (HS/ARC N=100; ≤$2) | Audited baseline for S2-F (`e244833…`) |
-| T005-S2-F | Independent pretrained numerical fidelity (prepare; proposed ≤$2) | **Impl — launch audit** (`tasks/T005-S2-F.md`, `execution_records/t005s2f/`) |
-| T005 | Huginn-500B integration (complete only after runtime + fidelity gate) | **Incomplete — not independently approved** |
-| T006 | Architecture mapping (empirical 8/12/8 map; cross-iteration routers; site verification) | Not started — blocked until T005 fidelity path |
+| T005-S2-F / F-R1 | Independent pretrained numerical fidelity prepare + integration | Audited → S2-G |
+| T005-S2-G | Pretrained numerical fidelity execution (L40S; ≤$2) | **Complete** — gates ok; evidence `execution_records/t005s2g/` |
+| T005-S2-H / H-R1 | Full behavioral validation prepare + execution integration | Audited → S2-I |
+| T005-S2-I | Full behavioral fidelity execution (HS 10,042 + ARC 2,376 paired; ≤$8+$5) | **Complete** — B1/B2 ok; evidence `execution_records/t005s2i/` (`3121b69…`) |
+| T005-S2-J | Final evidence archival (CPU; volume retrieve; McNemar/CI; Appendix C ambiguity) | **Complete** — evidence `execution_records/t005s2j/`; **pending interim independent review** |
+| T005 | Huginn-500B integration (complete only after runtime + fidelity gate) | **Incomplete — numerical + behavioral validation done; interim review pending** |
+| T006 | Architecture mapping (empirical 8/12/8 map; cross-iteration routers; site verification) | Not started — blocked until interim review clears fidelity path |
 | T007 | Instrumentation (hooks; injection records; clamp/replay; `tokens_per_expert`) | Not started |
 | T008 | Instrumentation validation (hooked=unhooked; flip floor; identity; engineering positive control; throughput) | Not started |
 | IPR-02 | Phase 2 external review | Pending (after T008) |

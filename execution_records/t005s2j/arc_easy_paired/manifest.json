@@ -1,0 +1,26 @@
+{
+  "benchmark": "arc_easy_paired_frozen",
+  "dataset_sha256": "76484354ec2e5e63cb4536113ed31d054111be8631578aea1d0009e26413dcb5",
+  "deterministic_order": "dataset_index_ascending",
+  "execution_provenance": {
+    "code_commit": "755c7b3a91081fe0f83500eabd53bd2490b8b745",
+    "dataset_sha256": "76484354ec2e5e63cb4536113ed31d054111be8631578aea1d0009e26413dcb5",
+    "git_commit_sha": "f5a76a2ec746dd5f9422c66ee85f2b305eef5501",
+    "hub_id": "IFM/LoopedLM-P1-moe-huginn-500b",
+    "model_checkpoint_id": "checkpoint_0119210",
+    "model_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+    "run_id": "T005-S2-H-l40s-arc-easy-paired-full",
+    "scoring_protocol": "appendix_c_paired_baseline_vs_frozen"
+  },
+  "freeze_expert_identities": true,
+  "git_commit_sha": "f5a76a2ec746dd5f9422c66ee85f2b305eef5501",
+  "item_id_field": "item_id",
+  "model_checkpoint_id": "checkpoint_0119210",
+  "model_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+  "n_expected": 2376,
+  "protocol_id": "appendix_c_paired_baseline_vs_frozen",
+  "run_id": "T005-S2-H-l40s-arc-easy-paired-full",
+  "scoring_protocol": "appendix_c_paired_baseline_vs_frozen",
+  "seed": 0,
+  "split": "test"
+}
