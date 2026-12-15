@@ -1,10 +1,10 @@
 {
-  "app_id": "ap-xeNQjxvsB25Xbjjq8BTmo3",
+  "app_id": "ap-RaHbthI0tNcBOMHrTXmuUn",
   "estimated_cost_usd": 0.0389028,
-  "git_commit_sha": "b18f4cfeaa89c48aa7e3dd774f412c5f80d16d36",
+  "git_commit_sha": "521f4b0d8b32efa1f7692a83ca28151d46c00d01",
   "gpu_allocated": false,
   "no_automatic_retries": true,
-  "ok": false,
+  "ok": true,
   "operation": "cpu_preflight",
   "resource_spec": {
     "cpu_cores": 2.0,
@@ -23,7 +23,7 @@
   "result": {
     "campaign_cost_plan": {
       "campaign_ceiling_usd": 3.0,
-      "combined_estimate_usd": 1.6717024,
+      "combined_estimate_usd": 1.7106052,
       "cpu_preflight": {
         "ceiling_usd": 0.15,
         "estimate_usd": 0.0389028,
@@ -51,8 +51,35 @@
         "within_ceiling": true,
         "workspace_id": "ronithworks"
       },
+      "cpu_preflight_cont": {
+        "ceiling_usd": 0.15,
+        "estimate_usd": 0.0389028,
+        "gpu": null,
+        "pinned_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+        "pinned_torch_cuda": "2.6.0+cu124",
+        "resource_spec": {
+          "cpu_cores": 2.0,
+          "gpu": null,
+          "max_containers": 1,
+          "max_runtime_seconds": 300.0,
+          "memory_gib": 8.0,
+          "min_containers": 0,
+          "network_egress_gib": 0.5,
+          "retries": 0,
+          "scaledown_window_seconds": 10.0,
+          "startup_overhead_seconds": 60.0,
+          "startup_timeout_seconds": 120.0,
+          "storage_gib_months": 0.0
+        },
+        "run_id": "T006-cpu-preflight-cont",
+        "scope": "cpu_preflight_continuation_after_first_consume",
+        "task_id": "T006",
+        "watchdog_seconds": 430.0,
+        "within_ceiling": true,
+        "workspace_id": "ronithworks"
+      },
       "gpu": {
-        "ceiling_usd": 2.85,
+        "ceiling_usd": 2.7,
         "estimate_usd": 1.6327996,
         "gpu": "L40S",
         "intervention_batching": false,
@@ -95,11 +122,14 @@
     },
     "checkpoint_records": {
       "checkpoint_id": "checkpoint_0119210",
-      "ok": false,
+      "ok": true,
       "pinned_hub_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
       "pinned_manifest_sha256": "9737e9164c83537845fc809a1f5217655f7587e3e0c29b632c77ff02dc33b421",
+      "pins_ok": true,
       "record_keys": null,
-      "record_path": null
+      "record_path": null,
+      "record_present": false,
+      "remote_note": "execution_records not mounted on remote image; pins verified; host assert_checkpoint_acquired required before GPU"
     },
     "dependencies": {
       "errors": {},
@@ -130,7 +160,7 @@
       }
     },
     "function_qualname": "cpu_preflight_remote_job",
-    "git_commit_sha": "b18f4cfeaa89c48aa7e3dd774f412c5f80d16d36",
+    "git_commit_sha": "521f4b0d8b32efa1f7692a83ca28151d46c00d01",
     "gpu_allocated": false,
     "locked_policy": {
       "assert_rmsnorm_param_dtype_bf16": true,
@@ -155,10 +185,10 @@
     },
     "no_intervention_batching": true,
     "no_sealed_dataset_access": true,
-    "ok": false,
+    "ok": true,
     "pinned_image_id": "im-9L567yuhHDNcr53kiOtBEC",
     "policy_id": "ITR-01-R3-path-C-locked",
-    "report_sha256": "277cfe8cae94bebfa0f73483c92b0842e0e24cfbbf668badc24333fb94eda74d",
+    "report_sha256": "ac64d07e6a3b9062f4b8b12c15074fbff1474298dcda0e06a408eeee12b3e759",
     "schedule_cpu_check": {
       "end_of_core_layer": {
         "description": "Carried state at the end of the recurrent core, before the next iteration's input injection (output of physical layer 19)",
@@ -183,7 +213,7 @@
       128,
       256
     ],
-    "status": "preflight_failed",
+    "status": "ok",
     "task_id": "T006",
     "tokenizer": {
       "ok": true,
@@ -200,21 +230,18 @@
       "torch_version": "2.6.0+cu124"
     }
   },
-  "run_id": "T006-cpu-preflight",
-  "status": "preflight_failed",
+  "run_id": "T006-cpu-preflight-cont",
+  "status": "ok",
   "termination_evidence": {
-    "app_id": "ap-xeNQjxvsB25Xbjjq8BTmo3",
-    "cli_fallback": "modal app stop -y ap-xeNQjxvsB25Xbjjq8BTmo3",
-    "error": "termination not verified within poll budget",
-    "last_state": {
-      "app_id": "ap-xeNQjxvsB25Xbjjq8BTmo3",
-      "state": "STOPPING",
-      "stopped_at": null,
-      "stopped_by": "ronithworks",
-      "version": null
-    },
+    "app_id": "ap-RaHbthI0tNcBOMHrTXmuUn",
+    "app_id_matched": true,
+    "evidence_app_id": "ap-RaHbthI0tNcBOMHrTXmuUn",
     "method": "app.stop+info",
-    "ok": false,
-    "verified": false
+    "ok": true,
+    "state": "STOPPED",
+    "stopped_at": "2026-12-15 21:16:48.114893+00:00",
+    "stopped_by": "ronithworks",
+    "verified": true,
+    "version": null
   }
 }
