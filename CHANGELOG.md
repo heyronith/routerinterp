@@ -8,7 +8,8 @@ All notable repository changes are recorded here. Experimental results are not e
 
 - Activate separate HS ($8) / ARC ($5) authorizations; runtime envelopes include checkpoint commit overhead.
 - Detached Modal unattended sequential orchestrator; remote git-SHA validation; observable volume commits; L40S/BF16 before scoring; archived dataset hash verify; ARC ambiguity documented; raw preserved on threshold miss.
-- Evidence: `execution_records/t005s2i/`. No automatic retries / threshold relaxation / T006.
+- Campaign `ap-sthTQrFdov34oVJBZx9fdA` completed: HellaSwag 55.5865% (n=10042, B1 ok); ARC-Easy Δ −9.806 pp (n=2376 paired, B2 ok); full coverage; verified STOPPED termination; ledger consume $9.93 / ephemeral metered ≈$8.62; billed $0.
+- Evidence: `execution_records/t005s2i/`. Stop for independent audit. No automatic retries / threshold relaxation / T006.
 
 ### T005-S2-H-R1 — Full benchmark execution integration (2026-12-14)
 

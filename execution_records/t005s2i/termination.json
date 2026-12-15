@@ -1,0 +1,22 @@
+{
+  "stop": {
+    "app_id": "ap-sthTQrFdov34oVJBZx9fdA",
+    "app_id_matched": true,
+    "evidence_app_id": "ap-sthTQrFdov34oVJBZx9fdA",
+    "method": "app.stop+info",
+    "ok": true,
+    "state": "STOPPED",
+    "stopped_at": "2026-12-15 01:28:16.590830+00:00",
+    "stopped_by": null,
+    "verified": true,
+    "version": null
+  },
+  "verification": {
+    "app_id": "ap-sthTQrFdov34oVJBZx9fdA",
+    "app_id_matched": true,
+    "ok": true,
+    "require_verified_termination": true,
+    "state": "STOPPED",
+    "verified": true
+  }
+}
