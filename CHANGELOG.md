@@ -10,7 +10,7 @@ All notable repository changes are recorded here. Experimental results are not e
 - Prospectively retire per-site 2× criterion without rewriting historical failures; schedule pooled statistical preregistration before T008.
 - Lock Path-C numerical policy (param-dtype RMSNorm, exclusive FLASH, BF16, B=1/row 0, pinned 2.6.0+cu124/L40S image); reject mismatched contrast geometry/policies.
 - Bounded fidelity claim: no stock-kernel equivalence; distinguish batch-geometry sensitivity; forbid universal 6% MDE.
-- Path-C B=1 behavioral carryover (≤$3): 350 HS + 150 ARC natural/frozen; ≥99% archived agreement; stop on gate failure.
+- Path-C B=1 behavioral carryover (≤$3): prepared and launched; campaign headroom exhausted after two aborted launches (Modal image layer order; S2-J archive mount path). Apps STOPPED. Carryover gates not completed — additional spend needs new authorization.
 - Escalate F6 to Major; record N2; stock event = failed FA2 dependency probe; ledger≠billed.
 - Evidence `execution_records/itr01_r3/`. No stock install / differential rerun / retries / T006.
 

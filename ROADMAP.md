@@ -90,7 +90,7 @@ May proceed after IPR-01 clearance. T005-A is the authorized local preparation; 
 | ITR-01-R1-A | Differential study execution readiness ($0) | **Prepare complete** — path D / FLASH / harness / floor / carryover / cost / Modal; evidence `execution_records/itr01_r1a/`; **no GPU yet** |
 | ITR-01-R1-B | Final differential execution integration ($0) | **Prepare complete** — executable Modal body, Modal FA2 feasibility, floor/activation gates, CI tokenizer, CPU orchestration; evidence `execution_records/itr01_r1b/`; **auth proposed** |
 | ITR-01-R2 / R2-A | Paid differential + offline evidence analysis | **Complete** — C-vs-D exact-zero vs fallback; stock FA2 = failed dependency probe; evidence `execution_records/itr01_r2/` + `itr01_r2_a/` |
-| ITR-01-R3 | Final numerical policy + Path-C behavioral validation (≤$3) | **In progress** — policy lock + carryover; evidence `execution_records/itr01_r3/` |
+| ITR-01-R3 | Final numerical policy + Path-C behavioral validation (≤$3) | **Policy locked; behavioral incomplete** — ≤$3 headroom exhausted on aborted launches; evidence `execution_records/itr01_r3/` |
 | T005 | Huginn-500B integration (complete only after runtime + fidelity gate) | **Incomplete — ITR-01 A.7 not yet cleared** |
 | T006 | Architecture mapping (empirical 8/12/8 map; cross-iteration routers; site verification) | Not started — **blocked until ITR-01 clears** |
 
