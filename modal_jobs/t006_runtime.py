@@ -14,6 +14,7 @@ from routerinterp.architecture.t006_estimate import (
     CPU_PREFLIGHT_RUN_ID,
     CPU_PREFLIGHT_RUN_ID_CONT,
     GPU_RUN_ID,
+    GPU_RUN_ID_CONT,
     ORCHESTRATOR_TIMEOUT_SECONDS,
     PINNED_IMAGE_ID,
     TASK_ID,
@@ -21,6 +22,7 @@ from routerinterp.architecture.t006_estimate import (
     cpu_preflight_cost_plan,
     cpu_preflight_spec,
     gpu_t006_cost_plan,
+    l40s_t006_cont_spec,
     l40s_t006_spec,
 )
 from routerinterp.architecture.t006_job import run_t006_characterization, write_json
@@ -92,8 +94,10 @@ WORKSPACE_ID = REQUIRED_WORKSPACE_ID
 
 CPU_SPEC = cpu_preflight_spec()
 GPU_SPEC = l40s_t006_spec()
+GPU_CONT_SPEC = l40s_t006_cont_spec()
 CPU_KWARGS = function_kwargs_from_spec(CPU_SPEC)
 GPU_KWARGS = function_kwargs_from_spec(GPU_SPEC)
+GPU_CONT_KWARGS = function_kwargs_from_spec(GPU_CONT_SPEC)
 
 _cpu_runtime: dict[str, Any] | None = None
 _gpu_runtime: dict[str, Any] | None = None
@@ -274,20 +278,22 @@ def get_cpu_runtime(*, run_id: str = CPU_PREFLIGHT_RUN_ID) -> dict[str, Any]:
     return _cpu_runtime
 
 
-def get_gpu_runtime() -> dict[str, Any]:
+def get_gpu_runtime(*, run_id: str = GPU_RUN_ID) -> dict[str, Any]:
     global _gpu_runtime
     if _gpu_runtime is not None:
         return _gpu_runtime
     if modal is None:
         raise RuntimeError("modal SDK is not installed")
-    require_active_auth(GPU_RUN_ID)
+    require_active_auth(run_id)
     volume = modal.Volume.from_name(MODELS_VOLUME, create_if_missing=False)
     image = _build_image(with_volume_mounts=True)
     app = modal.App(name=GPU_APP_NAME)
+    spec = GPU_CONT_SPEC if run_id == GPU_RUN_ID_CONT else GPU_SPEC
+    kwargs = GPU_CONT_KWARGS if run_id == GPU_RUN_ID_CONT else GPU_KWARGS
     registered = app.function(
         image=image,
         volumes={VOLUME_MOUNT: volume},
-        **GPU_KWARGS,
+        **kwargs,
     )(gpu_t006_remote_job)
     _gpu_runtime = {
         "app": app,
@@ -295,8 +301,8 @@ def get_gpu_runtime() -> dict[str, Any]:
         "image_id": PINNED_IMAGE_ID,
         "models_volume": volume,
         "job": registered,
-        "kwargs": dict(GPU_KWARGS),
-        "resource_spec": GPU_SPEC.__dict__,
+        "kwargs": dict(kwargs),
+        "resource_spec": spec.__dict__,
     }
     return _gpu_runtime
 
@@ -383,9 +389,13 @@ def execute_gpu_t006(
     authorization: Authorization | None = None,
     *,
     require_cpu_preflight_ok: bool = True,
+    run_id: str | None = None,
 ) -> dict[str, Any]:
     if authorization is None:
         raise PreflightError("GPU T006 refused: authorization missing")
+    gpu_run_id = run_id or authorization.run_id or GPU_RUN_ID
+    if gpu_run_id not in {GPU_RUN_ID, GPU_RUN_ID_CONT}:
+        raise PreflightError(f"unexpected GPU run_id {gpu_run_id!r}")
     evidence = _evidence_dir()
     if require_cpu_preflight_ok:
         pre_path = evidence / "cpu_preflight_result.json"
@@ -398,7 +408,7 @@ def execute_gpu_t006(
             raise PreflightError(
                 "CPU remote preflight failed; refusing GPU allocation"
             )
-    require_active_auth(authorization.run_id)
+    require_active_auth(gpu_run_id)
     assert_checkpoint_acquired()
 
     git_sha = _git_sha()
@@ -419,8 +429,9 @@ def execute_gpu_t006(
         heartbeat_seconds=15.0,
     )
     app_holder: dict[str, Any] = {"app": None, "app_id": None}
+    watchdog_spec = GPU_CONT_SPEC if gpu_run_id == GPU_RUN_ID_CONT else GPU_SPEC
     watchdog = AggregateWatchdog(
-        limit_seconds=aggregate_watchdog_seconds(GPU_SPEC),
+        limit_seconds=aggregate_watchdog_seconds(watchdog_spec),
         stop_fn=lambda: _stop_fn(app_holder["app"], app_id=app_holder.get("app_id")),
     )
     watchdog.start()
@@ -435,14 +446,16 @@ def execute_gpu_t006(
             {
                 "status": "inflight",
                 "operation": "architecture_reinjection_prefix_cache",
-                "run_id": authorization.run_id,
+                "run_id": gpu_run_id,
                 "git_commit_sha": git_sha,
                 "policy_id": POLICY_ID,
             },
         )
-        spec, estimated = consume_auth(authorization, run_id=GPU_RUN_ID, spec=GPU_SPEC)
+        gpu_spec = GPU_CONT_SPEC if gpu_run_id == GPU_RUN_ID_CONT else GPU_SPEC
+        spec, estimated = consume_auth(authorization, run_id=gpu_run_id, spec=gpu_spec)
         watchdog.mark_stage("authorization_consumed", detail=str(estimated))
-        runtime = get_gpu_runtime()
+        reset_t006_runtime()
+        runtime = get_gpu_runtime(run_id=gpu_run_id)
         app = runtime["app"]
         app_holder["app"] = app
         volume = runtime["models_volume"]
@@ -486,7 +499,7 @@ def execute_gpu_t006(
             payload = {
                 "status": "ok" if gate_ok else "failed",
                 "operation": "architecture_reinjection_prefix_cache",
-                "run_id": authorization.run_id,
+                "run_id": gpu_run_id,
                 "git_commit_sha": git_sha,
                 "estimated_cost_usd": estimated,
                 "ledger_consumed_usd": estimated,

@@ -21,11 +21,16 @@ CPU_PREFLIGHT_RUN_ID_CONT = "T006-cpu-preflight-cont"
 CPU_PREFLIGHT_CEILING_USD = 0.15
 
 GPU_RUN_ID = "T006-l40s-architecture-characterization"
-GPU_CEILING_USD = 2.70
+# Fresh run_id after first GPU consume failed mid-job (device mismatch in
+# linear retention diagnostic). Sized to remaining ≤$3 campaign headroom.
+GPU_RUN_ID_CONT = "T006-l40s-architecture-characterization-cont"
+GPU_CEILING_USD = 2.50
+GPU_CONT_CEILING_USD = 1.20
 
 # Architecture map + reinjection + H1/H2 cache at 32/128/256 with throughput.
-# Conservative wall with load + Path-C forwards; headroom under $2.85.
 GPU_MAX_RUNTIME_SECONDS = 1800.0
+# Cont: shorter envelope so ledger sum stays ≤ $3 after prior consumes.
+GPU_CONT_MAX_RUNTIME_SECONDS = 900.0
 ORCHESTRATOR_TIMEOUT_SECONDS = GPU_MAX_RUNTIME_SECONDS
 
 SEQUENCE_LENGTHS: tuple[int, ...] = (32, 128, 256)
@@ -54,6 +59,23 @@ def l40s_t006_spec() -> ResourceSpec:
         memory_gib=48.0,
         gpu=GPU,
         max_runtime_seconds=GPU_MAX_RUNTIME_SECONDS,
+        startup_overhead_seconds=300.0,
+        scaledown_window_seconds=10.0,
+        startup_timeout_seconds=300.0,
+        storage_gib_months=0.0,
+        network_egress_gib=0.5,
+        max_containers=1,
+        min_containers=0,
+        retries=0,
+    )
+
+
+def l40s_t006_cont_spec() -> ResourceSpec:
+    return ResourceSpec(
+        cpu_cores=8.0,
+        memory_gib=48.0,
+        gpu=GPU,
+        max_runtime_seconds=GPU_CONT_MAX_RUNTIME_SECONDS,
         startup_overhead_seconds=300.0,
         scaledown_window_seconds=10.0,
         startup_timeout_seconds=300.0,
@@ -116,6 +138,24 @@ def gpu_t006_cost_plan() -> dict[str, Any]:
             "no_sealed_dataset": True,
             "no_H1_H3_hypothesis_tests": True,
             "no_T007": True,
+        },
+    )
+
+
+def gpu_t006_cont_cost_plan() -> dict[str, Any]:
+    return _plan(
+        run_id=GPU_RUN_ID_CONT,
+        ceiling=GPU_CONT_CEILING_USD,
+        spec=l40s_t006_cont_spec(),
+        scope="path_c_architecture_reinjection_prefix_cache_cont",
+        extra={
+            "sequence_lengths": list(SEQUENCE_LENGTHS),
+            "intervention_batching": False,
+            "prefix_cache_adoption_requires_exact": True,
+            "no_sealed_dataset": True,
+            "no_H1_H3_hypothesis_tests": True,
+            "no_T007": True,
+            "continuation_after_failed_gpu_consume": True,
         },
     )
 

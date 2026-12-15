@@ -136,13 +136,15 @@ def perturbation_retention_diagnostic(
         shapes = [(1, 32, int(d.numel())), (1, 128, int(d.numel()))]
     g = torch.Generator(device="cpu")
     g.manual_seed(seed)
+    # Linear diagnostic is CPU-only engineering math (D may live on CUDA).
+    d_cpu = d.detach().float().reshape(-1).to("cpu")
     trials: list[dict[str, Any]] = []
     ratios: list[float] = []
     for shape in shapes:
         for trial in range(n_trials):
             delta = torch.randn(shape, generator=g, dtype=torch.float32)
             # Broadcast D over batch/seq
-            d_b = d.detach().float().reshape(1, 1, -1)
+            d_b = d_cpu.reshape(1, 1, -1)
             retained = delta * d_b
             num = float(torch.linalg.vector_norm(retained).item())
             den = float(torch.linalg.vector_norm(delta).item())

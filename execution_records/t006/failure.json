@@ -1,0 +1,11 @@
+{
+  "app_id": "ap-T90SLb0wHd3WAyK3iMST45",
+  "error": "Expected all tensors to be on the same device, but found at least two devices, cuda:0 and cpu!",
+  "error_type": "RuntimeError",
+  "git_commit_sha": "f2b8920eb029ce5beec2af09a14352c52727bba6",
+  "no_automatic_retries": true,
+  "ok": false,
+  "operation": "architecture_reinjection_prefix_cache",
+  "run_id": "T006-l40s-architecture-characterization",
+  "status": "failed"
+}
