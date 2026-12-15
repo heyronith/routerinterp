@@ -108,13 +108,12 @@ def aggregate_site_floor_results(
         1 for r in site_results.values() if r.get("status") == "inconclusive"
     )
     coverage_ok = expected_n_sites is None or n == int(expected_n_sites)
-    all_passed = (
-        n > 0
-        and n_pass == n
-        and n_fail == 0
-        and n_inconclusive == 0
-        and coverage_ok
+    # Scientific gates are independent of dataset / site-count coverage (ITR-01-R2).
+    ok_scientific = (
+        n > 0 and n_pass == n and n_fail == 0 and n_inconclusive == 0
     )
+    ok_coverage = coverage_ok
+    all_passed = ok_scientific and ok_coverage
     return {
         "n_sites": n,
         "expected_n_sites": expected_n_sites,
@@ -123,6 +122,8 @@ def aggregate_site_floor_results(
         "n_failed": n_fail,
         "n_inconclusive": n_inconclusive,
         "all_sites_passed": all_passed,
+        "ok_scientific": ok_scientific,
+        "ok_coverage": ok_coverage,
         "post_hoc_threshold_adjustment_forbidden": True,
         "ok": all_passed,
     }

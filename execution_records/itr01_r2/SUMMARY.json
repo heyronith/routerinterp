@@ -1,0 +1,8 @@
+{
+  "baseline_sha": "0515510f30c6a72143b3cd10cd832e3bfee7bc54",
+  "ok": true,
+  "paid_execution": false,
+  "selection_sha256": "a825d266ea1f50b4ce50bc139d64833b746c45674bc1c7e1c6483e6a3e498ff4",
+  "status": "preflight_ready_pending_ci_and_activation",
+  "task_id": "ITR-01-R2"
+}

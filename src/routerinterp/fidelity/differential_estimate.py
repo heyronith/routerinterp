@@ -13,8 +13,8 @@ from routerinterp.models.s0_estimate import watchdog_seconds_for_spec
 WORKSPACE_ID = "ronithworks"
 DIFFERENTIAL_CEILING_USD = 5.0
 DIFFERENTIAL_GPU = "L40S"
-DIFFERENTIAL_RUN_ID = "ITR-01-R1-A-l40s-differential"
-DIFFERENTIAL_TASK_ID = "ITR-01-R1-A"
+DIFFERENTIAL_RUN_ID = "ITR-01-R2-l40s-differential"
+DIFFERENTIAL_TASK_ID = "ITR-01-R2"
 PINNED_IMAGE_ID = PINNED_EXISTING_IMAGE_ID
 
 
