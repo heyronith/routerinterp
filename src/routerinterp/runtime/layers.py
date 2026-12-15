@@ -54,10 +54,16 @@ class TransformerMoEBlock(nn.Module):
         *,
         return_routing: bool = False,
         fixed_indices: Tensor | None = None,
+        fixed_scores: Tensor | None = None,
     ) -> Tensor | tuple[Tensor, RoutingTrace]:
         y = self.attention(x, freqs_cis)
-        if return_routing or fixed_indices is not None:
-            out, trace = self.moe(y, return_trace=True, fixed_indices=fixed_indices)
+        if return_routing or fixed_indices is not None or fixed_scores is not None:
+            out, trace = self.moe(
+                y,
+                return_trace=True,
+                fixed_indices=fixed_indices,
+                fixed_scores=fixed_scores,
+            )
             if return_routing:
                 return out, trace
             return out

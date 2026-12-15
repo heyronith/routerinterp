@@ -160,7 +160,9 @@ class HuginnMinimal(nn.Module):
         iteration: int = 0,
         routing: dict[RoutingIndex, RoutingTrace] | None = None,
         fixed_indices_by_layer: dict[int, Tensor] | None = None,
+        fixed_scores_by_layer: dict[int, Tensor] | None = None,
         capture_indices_by_layer: dict[int, Tensor] | None = None,
+        state_trajectory: dict[RoutingIndex, Tensor] | None = None,
     ) -> Tensor:
         for layer_id in layer_ids:
             layer = self.layers[layer_id]
@@ -170,10 +172,17 @@ class HuginnMinimal(nn.Module):
                 if fixed_indices_by_layer is not None
                 else None
             )
+            fixed_scores = (
+                fixed_scores_by_layer.get(lid)
+                if fixed_scores_by_layer is not None
+                else None
+            )
             need_trace = (
                 routing is not None
                 or capture_indices_by_layer is not None
+                or state_trajectory is not None
                 or fixed is not None
+                or fixed_scores is not None
             )
             if need_trace:
                 if routing is not None and stage is None:
@@ -183,6 +192,7 @@ class HuginnMinimal(nn.Module):
                     freqs_cis,
                     return_routing=True,
                     fixed_indices=fixed,
+                    fixed_scores=fixed_scores,
                 )
                 if routing is not None:
                     assert stage is not None
@@ -195,6 +205,9 @@ class HuginnMinimal(nn.Module):
                     routing[key] = trace
                 if capture_indices_by_layer is not None:
                     capture_indices_by_layer[lid] = trace.indices.detach().clone()
+                if state_trajectory is not None:
+                    assert stage is not None
+                    state_trajectory[(stage, iteration, lid)] = hidden.detach().clone()
             else:
                 hidden = layer(hidden, freqs_cis)
         return hidden
@@ -211,7 +224,9 @@ class HuginnMinimal(nn.Module):
         routing: dict[RoutingIndex, RoutingTrace] | None = None,
         record_boundaries: list[InjectionBoundary] | None = None,
         fixed_indices_by_layer: dict[int, Tensor] | None = None,
+        fixed_scores_by_layer: dict[int, Tensor] | None = None,
         capture_indices_by_layer: dict[int, Tensor] | None = None,
+        state_trajectory: dict[RoutingIndex, Tensor] | None = None,
     ) -> Tensor:
         start = self.cfg.loop_start_layer if start is None else start
         end = self.cfg.loop_end_layer if end is None else end
@@ -233,7 +248,9 @@ class HuginnMinimal(nn.Module):
             iteration=iteration,
             routing=routing,
             fixed_indices_by_layer=fixed_indices_by_layer,
+            fixed_scores_by_layer=fixed_scores_by_layer,
             capture_indices_by_layer=capture_indices_by_layer,
+            state_trajectory=state_trajectory,
         )
 
     def forward(

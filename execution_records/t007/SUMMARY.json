@@ -1,0 +1,38 @@
+{
+  "task": "T007",
+  "title": "Causal Instrumentation",
+  "baseline": "9d1fcc6edcf99ae2dc32bb90aa36b160a9b77e12",
+  "authorization_usd": 0,
+  "paid_execution": false,
+  "ok": true,
+  "implementation": [
+    "src/routerinterp/instrumentation/",
+    "src/routerinterp/runtime/moe.py",
+    "src/routerinterp/runtime/layers.py",
+    "src/routerinterp/runtime/huginn.py",
+    "src/routerinterp/fidelity/numerical_policy.py"
+  ],
+  "docs": [
+    "docs/INSTRUMENTATION.md",
+    "tasks/T007.md"
+  ],
+  "tests": [
+    "tests/test_t007.py"
+  ],
+  "t006_followup": {
+    "diagonal_retention_vector": "execution_records/t006/diagonal_retention_vector.json",
+    "injection_equation_verify": "routerinterp.instrumentation.hooks.verify_injection_against_captured",
+    "prefix_cache_blanket_allowed": false,
+    "prefix_cache_validated_configs_only": true
+  },
+  "positive_control_prepared": "T008-eng-router-logit-bias-v1",
+  "positive_control_executed": false,
+  "bans_honored": [
+    "no_paid_execution",
+    "no_intervention_batching",
+    "no_scientific_dataset",
+    "no_affect_direction_estimation",
+    "no_H1_H3",
+    "no_T008_execution"
+  ]
+}

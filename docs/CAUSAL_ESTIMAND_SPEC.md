@@ -120,7 +120,7 @@ Scientific causal work uses the locked Path-C numerical policy (BF16, kernel-par
 | Within-policy numerical variability | Characterized under Path-C differential / R4 | Benign floor for routing comparisons under locked B=1 |
 | Batch-geometry sensitivity (ITR-01-F6) | **Major**; distinct from within-policy noise | No batched intervention data until T008 flip-floor |
 | Stock xLLM CUDA kernel equivalence | **Not established**; **not blocking** | Bounded fidelity claim; do not assert universal kernel identity |
-| Prefix-cache optimization | Disabled until exact Path-C revalidation adopts it | T006 gate; else remain disabled |
+| Prefix-cache optimization | Blanket flag **disabled**; T006 exact H1/H2 configs may use cache only via validated-config gate | Restricted until T008 expanded equivalence |
 
 Architectural reachability of cross-iteration routers (layers 8–19, iterations ≥1) is **not** demonstrated causal influence; interventions remain later tasks.
 10. **Input-dependence diagnostics:**
@@ -258,11 +258,16 @@ These requirements bind later tasks when authorized. This document does **not** 
 
 ### T007 — Instrumentation
 
+**Implemented** locally (`docs/INSTRUMENTATION.md`; `src/routerinterp/instrumentation/`).
+
 - Record carried state before/after injection, diagonal retention factors, injected contribution, router decisions, and state trajectories.
 - Implement clamp/replay hooks that recompute `tokens_per_expert`.
 - Support primary (indices+weights) and secondary (indices-only) clamp modes.
 - Record window coverage of intervention-induced routing-weight change.
 - Support identity checks (clamp-to-self, replay-to-self).
+- Verify injection equation against captured post-injection states; archive full diagonal `D`.
+- Restrict prefix-cache adoption to T006-validated configurations until T008.
+- Prepare (do not execute) the predetermined engineering positive control for T008.
 
 ### T008 — Instrumentation validation
 
@@ -333,5 +338,5 @@ These requirements bind later tasks when authorized. This document does **not** 
 
 **Finalized principle:** Distinguish **batch-geometry sensitivity** from numerical variability within the locked policy. Do not treat a universal 6% minimum detectable effect as a scientific floor.
 
-**Finalized principle:** Do not enable intervention batching or prefix-cache optimizations for confirmatory work until equivalence to the locked B=1 runtime is validated and recorded.
+**Finalized principle:** Do not enable intervention batching for confirmatory work until equivalence to the locked B=1 runtime is validated and recorded. Prefix-cache remains blanket-disabled; only T006-validated `(kind, completed_recurrences, seq_len)` tuples may use cache pending T008 expanded equivalence.
 

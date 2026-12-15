@@ -48,17 +48,45 @@ class LockedNumericalPolicy:
     identical_sequence_geometry_required: bool = True
     identical_recurrent_initialization_required: bool = True
     intervention_batching_allowed: bool = False
-    # T006 Path-C H1/H2 exact revalidation adopted prefix cache (seq 32/128/256).
-    prefix_cache_optimization_allowed: bool = True
+    # Blanket flag remains False until T008 expands equivalence. T006 exact
+    # agreement covers only the validated configurations below.
+    prefix_cache_optimization_allowed: bool = False
     stock_xllm_kernel_equivalence_established: bool = False
     universal_detectable_effect_floor_pp: None = None  # no universal 6% MDE
 
 
 LOCKED_POLICY = LockedNumericalPolicy()
 
+# T006 Path-C exact H1/H2 revalidation scope (restrict adoption until T008).
+PREFIX_CACHE_VALIDATED_CONFIGS: tuple[dict[str, Any], ...] = (
+    {
+        "kind": "h1_three_layer",
+        "completed_recurrences": 4,
+        "sequence_lengths": (32, 128, 256),
+    },
+    {
+        "kind": "h2_full_tail",
+        "completed_recurrences": 4,
+        "sequence_lengths": (32, 128, 256),
+    },
+)
+
 
 def locked_policy_dict() -> dict[str, Any]:
-    return asdict(LOCKED_POLICY)
+    body = asdict(LOCKED_POLICY)
+    body["prefix_cache_validated_configs"] = [
+        {
+            **cfg,
+            "sequence_lengths": list(cfg["sequence_lengths"]),
+        }
+        for cfg in PREFIX_CACHE_VALIDATED_CONFIGS
+    ]
+    body["prefix_cache_adoption_note"] = (
+        "Prefix cache may be used only for validated (kind, completed_recurrences, "
+        "seq_len) tuples from T006 until expanded equivalence testing in T008. "
+        "The blanket prefix_cache_optimization_allowed flag remains False."
+    )
+    return body
 
 
 def bounded_fidelity_claim() -> dict[str, Any]:
@@ -132,6 +160,35 @@ def path_c_runtime_config() -> HuginnRuntimeConfig:
 
 class NumericalPolicyMismatchError(ValueError):
     """Raised when a contrast violates the locked numerical / geometry contract."""
+
+
+def assert_prefix_cache_config_allowed(
+    *,
+    kind: str,
+    completed_recurrences: int,
+    seq_len: int,
+    context: str = "prefix_cache",
+) -> dict[str, Any]:
+    """Allow cache only for T006-validated configurations."""
+    for cfg in PREFIX_CACHE_VALIDATED_CONFIGS:
+        if (
+            kind == cfg["kind"]
+            and int(completed_recurrences) == int(cfg["completed_recurrences"])
+            and int(seq_len) in cfg["sequence_lengths"]
+        ):
+            return {
+                "ok": True,
+                "kind": kind,
+                "completed_recurrences": completed_recurrences,
+                "seq_len": seq_len,
+                "validated": True,
+                "policy_id": POLICY_ID,
+            }
+    raise NumericalPolicyMismatchError(
+        f"{context}: prefix-cache config kind={kind!r} "
+        f"completed_recurrences={completed_recurrences} seq_len={seq_len} "
+        f"is outside T006-validated set; await T008 expanded equivalence"
+    )
 
 
 def _batch_size(tokens: Tensor) -> int:
@@ -238,8 +295,9 @@ def assert_optimizations_disabled(
 ) -> dict[str, Any]:
     """Enforce optimization gates under the locked numerical policy.
 
-    Intervention batching remains forbidden. Prefix-cache is allowed after
-    T006 Path-C exact H1/H2 revalidation (``prefix_cache_optimization_allowed``).
+    Intervention batching remains forbidden. Blanket prefix-cache remains
+    disabled; use ``assert_prefix_cache_config_allowed`` for T006-validated
+    configurations only until T008.
     """
     if intervention_batching:
         raise NumericalPolicyMismatchError(
@@ -248,8 +306,9 @@ def assert_optimizations_disabled(
         )
     if prefix_cache and not LOCKED_POLICY.prefix_cache_optimization_allowed:
         raise NumericalPolicyMismatchError(
-            f"{context}: prefix-cache optimization is forbidden until validated "
-            f"against locked policy {POLICY_ID}"
+            f"{context}: blanket prefix-cache optimization is disabled; "
+            f"restrict to T006-validated configs via "
+            f"assert_prefix_cache_config_allowed (policy {POLICY_ID})"
         )
     return {
         "ok": True,
@@ -257,5 +316,12 @@ def assert_optimizations_disabled(
         "prefix_cache_optimization_allowed": (
             LOCKED_POLICY.prefix_cache_optimization_allowed
         ),
+        "prefix_cache_validated_configs": [
+            {
+                **cfg,
+                "sequence_lengths": list(cfg["sequence_lengths"]),
+            }
+            for cfg in PREFIX_CACHE_VALIDATED_CONFIGS
+        ],
         "policy_id": POLICY_ID,
     }

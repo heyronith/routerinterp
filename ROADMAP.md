@@ -1,6 +1,6 @@
 # Roadmap
 
-**Status:** Phase 1 **complete**. IPR-01 **CLEARED**. Pretrained path through **T005-S2-J** executed/archived. **ITR-01** remediations through **R4** archived; research-lead clearance **PASS WITH NON-BLOCKING RECOMMENDATIONS** (stock-kernel equivalence **not blocking**). **T005 complete**. **T006 authorized** (architecture mapping + reinjection + Path-C prefix-cache; ≤$3). External interim/final remediation review text not supplied — placeholders archived.  
+**Status:** Phase 1 **complete**. IPR-01 **CLEARED**. Pretrained path through **T005-S2-J** executed/archived. **ITR-01** remediations through **R4** archived; research-lead clearance **PASS WITH NON-BLOCKING RECOMMENDATIONS** (stock-kernel equivalence **not blocking**). **T005 complete**. **T006 complete**. **T007** causal instrumentation implemented locally (`$0`); awaiting research-lead audit. External interim/final remediation review text not supplied — placeholders archived.  
 
 
 **Budget (T005-P-R1 / T005-M):** project target **$100** (≤$30 credits; overrun needs explicit user approval, not auto-abandon); personal max **$70**; conservative planning **$55** (historical platform ≈**$5.06** + phase ceilings). Ledger auth ≈**$13.05** ≠ platform billed. Fail-closed authorizations preserved. Huginn-500B only; replication deferred. H1 confirmatory (power-gated); H2 confirmatory gated on H1; H3 pre-registered exploratory.
@@ -105,13 +105,13 @@ May proceed after IPR-01 clearance. T005-A is the authorized local preparation; 
 | Pooled statistical criterion | Preregister replacement for prospectively retired per-site 2× floor | Before **T008** |
 | N2 | Isolated pretrained RMSNorm correction effect not quantified (record only) | Recorded in `execution_records/itr01_r3/outstanding_findings.json` |
 | ITR-01-F7 | Intervention API: per-(iteration, layer) identity replay + weight clamping | **T008** |
-| ITR-01-F8 | Characterize reinjection decay (`exp(−dt·a)`, retained vs injected norms) | **T006** (in progress) |
+| ITR-01-F8 | Characterize reinjection decay (`exp(−dt·a)`, retained vs injected norms) | **T006** complete; full `D` archived; equation verify in T007 hooks |
 | ITR-01-F9 | Align CI torch to production CPU pin; mark network tests skippable offline | **T006** housekeeping |
 | ITR-01-F10 | Bind HellaSwag identity to (`index`, `ind`, `source_id`) | **T006** closeout (`hellaswag_identity`) |
 | Stock-kernel equivalence | Exact stock xLLM CUDA kernel equivalence | **Not blocking** — remains undocumented as established; bounded fidelity claim applies |
 | ITR-01-F11 | Budget accounting note (monthly credits) | Planning only — no code deadline |
-| T007 | Instrumentation (hooks; injection records; clamp/replay; `tokens_per_expert`) | Not started |
-| T008 | Instrumentation validation (hooked=unhooked; flip floor; identity; engineering positive control; throughput) | Not started |
+| T007 | Instrumentation (hooks; injection records; clamp/replay; `tokens_per_expert`) | **Implemented** (`$0` local) — docs `docs/INSTRUMENTATION.md`; tests `tests/test_t007.py`; awaiting research-lead audit |
+| T008 | Instrumentation validation (hooked=unhooked; flip floor; identity; engineering positive control; throughput) | Not started (engineering positive-control recipe prepared in T007) |
 | IPR-02 | Phase 2 external review | Pending (after T008) |
 
 ## Phase 3 — Representations

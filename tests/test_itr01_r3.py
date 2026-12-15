@@ -37,8 +37,9 @@ def test_locked_policy_path_c_contract() -> None:
     assert p["scientific_batch_size"] == 1
     assert p["scientific_row_index"] == 0
     assert p["intervention_batching_allowed"] is False
-    # T006 Path-C exact H1/H2 revalidation adopted prefix cache.
-    assert p["prefix_cache_optimization_allowed"] is True
+    # Blanket cache flag stays False; T006 validated configs are listed separately.
+    assert p["prefix_cache_optimization_allowed"] is False
+    assert "prefix_cache_validated_configs" in p
     assert p["stock_xllm_kernel_equivalence_established"] is False
     assert p["universal_detectable_effect_floor_pp"] is None
 
@@ -85,12 +86,22 @@ def test_reject_non_scientific_batch() -> None:
 
 
 def test_reject_optimizations_until_validated() -> None:
+    from routerinterp.fidelity.numerical_policy import (
+        assert_prefix_cache_config_allowed,
+    )
+
     with pytest.raises(NumericalPolicyMismatchError, match="intervention batching"):
         assert_optimizations_disabled(intervention_batching=True)
-    # Prefix cache adopted under T006 Path-C exact revalidation.
-    allowed = assert_optimizations_disabled(prefix_cache=True)
-    assert allowed["prefix_cache_optimization_allowed"] is True
-    assert allowed["intervention_batching_allowed"] is False
+    with pytest.raises(NumericalPolicyMismatchError, match="prefix-cache"):
+        assert_optimizations_disabled(prefix_cache=True)
+    ok = assert_prefix_cache_config_allowed(
+        kind="h1_three_layer", completed_recurrences=4, seq_len=128
+    )
+    assert ok["validated"] is True
+    with pytest.raises(NumericalPolicyMismatchError, match="outside T006-validated"):
+        assert_prefix_cache_config_allowed(
+            kind="h1_three_layer", completed_recurrences=4, seq_len=64
+        )
 
 
 def test_behavioral_cost_within_campaign_headroom() -> None:

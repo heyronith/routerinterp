@@ -26,17 +26,28 @@ def topk_sigmoid_route(
     n_experts: int,
     topk: int,
     fixed_indices: Tensor | None = None,
+    fixed_scores: Tensor | None = None,
 ) -> RoutingTrace:
     """Match xLLM TopKRouting forward (TP=1, no bias, no scaling).
 
-    When ``fixed_indices`` is provided (Appendix C frozen-identity path), reuse
-    those expert identities and **recompute + renormalize** sigmoid scores from
-    the *current* hidden state — do not reuse frozen scores.
+    Override modes (T007 / ITR-01-F7):
+
+    - ``fixed_indices`` only (secondary / Appendix C): reuse identities;
+      **recompute + renormalize** sigmoid scores from the *current* hidden state.
+    - ``fixed_indices`` + ``fixed_scores`` (primary clamp): reuse identities and
+      the provided (already normalized) weights. ``tokens_per_expert`` is always
+      recomputed from the active indices after any override.
     """
     logits = F.linear(x, weight).to(torch.float32)
     scores = torch.sigmoid(logits)
     if fixed_indices is None:
+        if fixed_scores is not None:
+            raise ValueError("fixed_scores requires fixed_indices")
         indices = torch.topk(scores, topk, dim=-1).indices
+        gathered = torch.gather(scores, dim=-1, index=indices)
+        if topk > 1:
+            gathered = gathered / gathered.sum(dim=-1, keepdim=True)
+        gathered = gathered.to(dtype=x.dtype)
     else:
         if fixed_indices.shape != (*x.shape[:-1], topk):
             raise ValueError(
@@ -44,10 +55,19 @@ def topk_sigmoid_route(
                 f"{(*x.shape[:-1], topk)}, got {tuple(fixed_indices.shape)}"
             )
         indices = fixed_indices.to(device=x.device, dtype=torch.long)
-    gathered = torch.gather(scores, dim=-1, index=indices)
-    if topk > 1:
-        gathered = gathered / gathered.sum(dim=-1, keepdim=True)
-    gathered = gathered.to(dtype=x.dtype)
+        if fixed_scores is None:
+            gathered = torch.gather(scores, dim=-1, index=indices)
+            if topk > 1:
+                gathered = gathered / gathered.sum(dim=-1, keepdim=True)
+            gathered = gathered.to(dtype=x.dtype)
+        else:
+            if fixed_scores.shape != indices.shape:
+                raise ValueError(
+                    "fixed_scores must match fixed_indices shape "
+                    f"{tuple(indices.shape)}, got {tuple(fixed_scores.shape)}"
+                )
+            gathered = fixed_scores.to(device=x.device, dtype=x.dtype)
+    # Always recompute dispatch counts from the active identities.
     tokens_per_expert = torch.bincount(indices.reshape(-1), minlength=n_experts)
     return RoutingTrace(
         scores=gathered,
@@ -131,6 +151,7 @@ class NormalizedMoE(nn.Module):
         *,
         return_trace: bool = False,
         fixed_indices: Tensor | None = None,
+        fixed_scores: Tensor | None = None,
     ) -> Tensor | tuple[Tensor, RoutingTrace]:
         residual = x
         x = self.norm(x)
@@ -141,6 +162,7 @@ class NormalizedMoE(nn.Module):
             n_experts=self.n_experts,
             topk=self.topk,
             fixed_indices=fixed_indices,
+            fixed_scores=fixed_scores,
         )
         flat = x.reshape(bsz * slen, dim)
         indices_flat = trace.indices.reshape(-1)
