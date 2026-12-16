@@ -209,7 +209,7 @@ def test_templates_do_not_name_feasibility_or_reveal_answers() -> None:
         for token in title_banned:
             assert token not in lowered
     spec = supplementary_specification()
-    assert spec["final_prompts_generated"] is False
+    assert spec["final_prompts_generated"] is True
     assert spec["n_families"] == 16
     assert spec["target_prompt_count"] == 96
     assert spec["response_instruction_identical_across_cells"] is True
@@ -327,7 +327,7 @@ def test_execution_flags_from_verified_context() -> None:
     )
     flags_p = execution_flags_for_model(pretrained_like, executed=True)  # type: ignore[arg-type]
     assert flags_p["cpu_fixture_executed"] is False
-    assert flags_p["pretrained_t008_validation_executed"] is True
+    assert flags_p["pretrained_t008_validation_executed"] is False
     verified = verified_pretrained_t008_execution()
     assert verified["pretrained_t008_validation_executed"] is True
     spec = engineering_positive_control_spec(model)

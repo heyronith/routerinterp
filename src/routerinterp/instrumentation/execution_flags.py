@@ -6,7 +6,11 @@ import json
 from pathlib import Path
 from typing import Any
 
-from routerinterp.instrumentation.geometry import is_cpu_fixture_model
+from routerinterp.fidelity.numerical_policy import NumericalPolicyMismatchError
+from routerinterp.instrumentation.geometry import (
+    assert_pretrained_execution_gates,
+    is_cpu_fixture_model,
+)
 from routerinterp.runtime.huginn import HuginnMinimal
 
 
@@ -52,10 +56,51 @@ def verified_pretrained_t008_execution(
     }
 
 
+def verify_pretrained_runtime(
+    model: HuginnMinimal,
+    *,
+    load_meta: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Require checkpoint provenance and Path-C runtime gates.
+
+    Architecture dimensions alone are insufficient.
+    """
+    if is_cpu_fixture_model(model):
+        return {
+            "ok": False,
+            "reason": "cpu_fixture_model",
+            "checkpoint_verified": False,
+            "runtime_verified": False,
+        }
+    try:
+        gates = assert_pretrained_execution_gates(
+            model,
+            load_meta=load_meta,
+            require_cuda_torch_build=False,
+        )
+    except (NumericalPolicyMismatchError, AttributeError, TypeError) as exc:
+        return {
+            "ok": False,
+            "reason": str(exc),
+            "checkpoint_verified": False,
+            "runtime_verified": False,
+        }
+    provenance = gates.get("checkpoint_provenance") or {}
+    return {
+        "ok": True,
+        "reason": "checkpoint_and_runtime_verified",
+        "checkpoint_verified": bool(provenance.get("ok")),
+        "runtime_verified": bool(gates.get("path_c_enforced")),
+        "checkpoint_id": provenance.get("checkpoint_id"),
+        "manifest_sha256": provenance.get("manifest_sha256"),
+    }
+
+
 def execution_flags_for_model(
     model: HuginnMinimal | None,
     *,
     executed: bool,
+    load_meta: dict[str, Any] | None = None,
 ) -> dict[str, bool]:
     """CPU-fixture vs pretrained flags for a completed control execution."""
     if model is None:
@@ -66,8 +111,13 @@ def execution_flags_for_model(
                 verified["pretrained_t008_validation_executed"]
             ),
         }
-    fixture = is_cpu_fixture_model(model)
+    if is_cpu_fixture_model(model):
+        return {
+            "cpu_fixture_executed": bool(executed),
+            "pretrained_t008_validation_executed": False,
+        }
+    verified = verify_pretrained_runtime(model, load_meta=load_meta)
     return {
-        "cpu_fixture_executed": bool(executed and fixture),
-        "pretrained_t008_validation_executed": bool(executed and not fixture),
+        "cpu_fixture_executed": False,
+        "pretrained_t008_validation_executed": bool(executed and verified["ok"]),
     }

@@ -331,7 +331,7 @@ Architecture mapping of which routers can receive cross-iteration input remains 
 - Assess whether affective projections retain explanatory information after controlling for lexical features.
 - Do **not** interpret probe superiority alone as proof of a functional state.
 - Specify valence–arousal measurement, discriminant comparisons, and residualized representation analyses.
-- **Provisional valence–arousal rating source (IPR-01-F-N6; finalize before T010):** [NRC VAD Lexicon v2](https://arxiv.org/abs/2503.23547) (Mohammad 2025). Alternative sources require a written amendment before use.
+- **Provisional valence–arousal rating source (IPR-01-F-N6; finalize before T010):** [NRC VAD Lexicon v2](https://arxiv.org/abs/2503.23547) (Mohammad 2025). Alternative sources require a written amendment before use. T009-B documents the proposed methodology in `docs/T009_B_VALENCE_AROUSAL.md` for research-lead approval before T010.
 - A wider auxiliary emotion sample for estimating the valence–arousal subspace **may be considered** during T010–T011. Do **not** automatically expand the dataset.
 - If affect-specific information cannot be distinguished from lexical content or generic affect dimensions, **narrow the resulting claims** accordingly (including calmness vs relaxation narrowing in §2).
 

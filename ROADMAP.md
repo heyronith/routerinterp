@@ -1,6 +1,6 @@
 # Roadmap
 
-**Status:** Phase 1 **complete**. IPR-01 **CLEARED**. **T005–T008 complete**. **IPR-02 CLEARED** (research-lead PASS WITH NON-BLOCKING RECOMMENDATIONS at `c5124cd…`). **T009-A** executed; **T009-A-R1** remediation executed (`$0`); awaiting research-lead audit. T010 not started.  
+**Status:** Phase 1 **complete**. IPR-01 **CLEARED**. **T005–T008 complete**. **IPR-02 CLEARED** (research-lead PASS WITH NON-BLOCKING RECOMMENDATIONS at `c5124cd…`). **T009-A** and **T009-A-R1** accepted with conditions; **T009-B** dataset finalization executed (`$0`); awaiting research-lead audit. T010 not started.  
 
 
 **Budget (T005-P-R1 / T005-M):** project target **$100** (≤$30 credits; overrun needs explicit user approval, not auto-abandon); personal max **$70**; conservative planning **$55** (historical platform ≈**$5.06** + phase ceilings). Ledger auth ≈**$13.05** ≠ platform billed. Fail-closed authorizations preserved. Huginn-500B only; replication deferred. H1 confirmatory (power-gated); H2 confirmatory gated on H1; H3 pre-registered exploratory.
@@ -14,7 +14,7 @@ Paid compute is not authorized until a later task and explicit user approval. No
 | Gate | After | Focus | Status |
 | --- | --- | --- | --- |
 | IPR-01 | T004 | Novelty, methodology, dataset design, and feasibility | **CLEARED** (final re-review `reviews/IPR-01-FINAL.md`; original FAIL preserved in `reviews/IPR-01.md` Section A) |
-| IPR-02 | T008 | Architecture mapping, instrumentation, and measurement correctness | **CLEARED** (research-lead disposition; verbatim report placeholder `reviews/IPR-02.md`) |
+| IPR-02 | T008 | Architecture mapping, instrumentation, and measurement correctness | **CLEARED** (verbatim review `reviews/IPR-02.md`; response `reviews/IPR-02-RESPONSE.md`) |
 | IPR-03 | T012 | Representation validity and confounding variables | Pending |
 | IPR-04 | T017 | Causal evidence, statistical validity, confirmatory protocol lock, and scaling justification | Pending |
 | IPR-05 | T022 | Replication, robustness, and alternative explanations | Pending |
@@ -28,7 +28,7 @@ No publication release occurs until IPR-06 is cleared.
 | --- | --- | --- |
 | F-N2 | Distinguish routing **magnitude** superiority (vs random + semantic) from **discriminant-pattern** specificity; match natural contrasts to intervention window/iteration/token policy | Before **T013** |
 | F-N3 | Specify replay fidelity metrics; state H3 readout orientation and +k = amplification | Before **T016** and the **T017** lock |
-| F-N6 | Finalize valence–arousal rating source use; keep Ye et al. / H200 attributions accurate | Before **T010** |
+| F-N6 | Finalize valence–arousal rating source use; keep Ye et al. / H200 attributions accurate. T009-B proposal: `docs/T009_B_VALENCE_AROUSAL.md` | Before **T010** |
 
 F-N1, F-N4, and F-N5 are resolved in the clearance record.
 
@@ -120,13 +120,14 @@ May proceed after IPR-01 clearance. T005-A is the authorized local preparation; 
 
 ## Phase 3 — Representations
 
-IPR-02 cleared. T009-A-R1 is the authorized `$0` remediation of T009-A. T010 remains unauthorized.
+IPR-02 cleared. T009-B is the authorized `$0` dataset-finalization task. T010 remains unauthorized.
 
 | ID | Task | Status |
 | --- | --- | --- |
 | T009-A | Dataset preparation and IPR-02 clearance record (`$0`) | **Executed** — evidence `execution_records/t009_a/` |
-| T009-A-R1 | Dataset preparation remediation (`$0`) | **Executed** — evidence `execution_records/t009_a_r1/`; awaiting research-lead audit |
-| T009 | Dataset preparation | **T009-A / R1 executed**; audit pending |
+| T009-A-R1 | Dataset preparation remediation (`$0`) | **Accepted with conditions** — evidence `execution_records/t009_a_r1/` |
+| T009-B | Dataset finalization (`$0`) | **Executed** — evidence `execution_records/t009_b/`; awaiting research-lead audit |
+| T009 | Dataset preparation | **T009-B executed**; audit pending |
 | T010 | Representation extraction (F-N6 due before start) | Not started |
 | T011 | Representation validation (end-of-core decodability gate) | Not started |
 | T012 | Router visibility | Not started |

@@ -7,6 +7,7 @@ Local datasets and caches belong here. They are gitignored except specification 
 - Test narratives are stored only in `data/prepared/test_sealed/` and must not be loaded by discovery or calibration code.
 - Manifests and hashes without test text: `execution_records/t009_a/`.
 - T009-A-R1 integrity and remediation evidence: `execution_records/t009_a_r1/`.
+- T009-B supplementary scenarios, annotation workflow, and integrity terminology: `execution_records/t009_b/`.
 - Development loaders are discovery-only by default. Test isolation is procedural, not cryptographic.
 
 Human annotation execution and T010 remain unauthorized. No paid annotation is authorized.

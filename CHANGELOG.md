@@ -4,6 +4,16 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T009-B — Dataset finalization (2026-12-15)
+
+- Archived the supplied IPR-02 review verbatim and registered findings, severities, deadlines, and acceptance criteria.
+- Generated 96 supplementary scenarios with deterministic validation, hashes, and family-grouped isolation. Primary hashes unchanged.
+- Prepared annotation instructions, distribution-ready development packets, and a rating import/score CLI. Ratings remain uncollected.
+- Integrity reports distinguish candidate pairs, size-prefiltered pairs, and exact Jaccard calculations.
+- Verified R1 hashes against the accepted baseline. Pretrained flags now require checkpoint and runtime verification.
+- Documented proposed F-N6 valence–arousal methodology for research-lead approval before T010.
+- `$0`. Evidence `execution_records/t009_b/`. No T010.
+
 ### T009-A-R1 — Dataset preparation remediation (2026-12-15)
 
 - Undefined Krippendorff α when expected disagreement is zero; stratified annotation sample; rating validation; threshold checks; rating overwrite protection.

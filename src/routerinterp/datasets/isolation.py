@@ -34,6 +34,14 @@ def test_path() -> Path:
     return prepared_root() / "test_sealed" / "records.jsonl"
 
 
+def supplementary_development_path() -> Path:
+    return prepared_root() / "supplementary" / "development.jsonl"
+
+
+def supplementary_test_path() -> Path:
+    return prepared_root() / "supplementary" / "test_sealed.jsonl"
+
+
 def _read_jsonl(path: Path) -> list[dict[str, Any]]:
     rows: list[dict[str, Any]] = []
     with path.open(encoding="utf-8") as handle:
@@ -83,6 +91,52 @@ def load_denoising_neutrals(
                 raise ValueError(
                     "denoising neutral topic is outside discovery topics"
                 )
+    return rows
+
+
+def load_supplementary_development(
+    *, include_validation: bool = False
+) -> list[dict[str, Any]]:
+    """Load discovery supplementary scenarios by default. Never test."""
+    rows = _read_jsonl(supplementary_development_path())
+    allowed = {"discovery", "validation"} if include_validation else {"discovery"}
+    out = []
+    family_partition: dict[str, str] = {}
+    for row in rows:
+        if row.get("pool") != "supplementary":
+            raise ValueError(
+                "supplementary development file has a non-supplementary row"
+            )
+        part = row.get("partition")
+        if part == "test":
+            raise TestPartitionSealedError(
+                "supplementary development file contained a test-partition record"
+            )
+        family = str(row.get("topic_or_scenario_family"))
+        previous = family_partition.get(family)
+        if previous is not None and previous != part:
+            raise ValueError("supplementary family crossed partitions")
+        family_partition[family] = str(part)
+        if part in allowed:
+            out.append(row)
+    return out
+
+
+def load_supplementary_test(*, allow_test: bool = False) -> list[dict[str, Any]]:
+    env_ok = os.environ.get("ROUTERINTERP_ALLOW_TEST_PARTITION") == "1"
+    if not (allow_test and env_ok):
+        raise TestPartitionSealedError(
+            "supplementary test partition is sealed until T017/IPR-04 lock "
+            "and T020 access"
+        )
+    rows = _read_jsonl(supplementary_test_path())
+    for row in rows:
+        if row.get("partition") != "test":
+            raise PartitionSealedError(
+                "supplementary test file contained a non-test record"
+            )
+        if row.get("pool") != "supplementary":
+            raise ValueError("supplementary test file has a non-supplementary row")
     return rows
 
 

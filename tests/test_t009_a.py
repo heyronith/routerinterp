@@ -319,7 +319,7 @@ def test_supplementary_design_not_generated() -> None:
     spec = supplementary_specification()
     assert spec["n_families"] == 16
     assert spec["target_prompt_count"] == 96
-    assert spec["final_prompts_generated"] is False
+    assert spec["final_prompts_generated"] is True
     assert spec["safety"]["do_not_assume_induces_desperation_or_calmness"] is True
     assert len(spec["factorial_cells"]) == 6
     assert spec["stimulus_must_not_name_feasibility_class"] is True

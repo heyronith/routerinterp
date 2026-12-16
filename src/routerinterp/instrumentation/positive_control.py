@@ -435,7 +435,7 @@ def run_engineering_positive_control(
         "control_id": ENGINEERING_POSITIVE_CONTROL_ID,
         "spec": spec,
         "t008_acceptance_criteria": criteria,
-        **execution_flags_for_model(model, executed=True),
+        **execution_flags_for_model(model, executed=True, load_meta=load_meta),
         "target_expert_id": expert_id,
         "logit_bias": bias_val,
         "measurement_layers": layers,

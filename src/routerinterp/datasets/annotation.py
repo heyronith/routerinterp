@@ -32,6 +32,13 @@ RESPONSE_SET = (
 )
 PARTITIONS = ("discovery", "validation", "test")
 PRIMARY_STRICT = ("desperation", "calmness", "relaxation")
+ANNOTATION_INSTRUCTIONS = (
+    "Assign exactly one label from the response set to each narrative. "
+    "Use only the narrative text. Do not use source labels, filenames, "
+    "or model outputs. If two categories are jointly present and neither "
+    "dominates, use blend_ambiguous. Submit a complete rating for every "
+    "blind_id. Do not skip items."
+)
 
 
 class RatingValidationError(ValueError):
@@ -136,6 +143,7 @@ def write_packets(
             "record_id": r["record_id"],
             "source_label": r["research_category"],
             "partition": r["partition"],
+            "topic_or_scenario_family": r.get("topic_or_scenario_family"),
         }
         for r in dev_rows
     }
@@ -144,16 +152,14 @@ def write_packets(
             "record_id": r["record_id"],
             "source_label": r["research_category"],
             "partition": r["partition"],
+            "topic_or_scenario_family": r.get("topic_or_scenario_family"),
         }
         for r in test_rows
     }
 
     def _write_packet(path: Path, items: list[dict[str, str]]) -> None:
         payload = {
-            "instructions": (
-                "Assign exactly one label from the response set. "
-                "Do not use source labels or model outputs."
-            ),
+            "instructions": ANNOTATION_INSTRUCTIONS,
             "response_set": list(RESPONSE_SET),
             "n_items": len(items),
             "items": items,
@@ -241,7 +247,7 @@ def _category_exact_agreement(
         "n_either_rater": n,
         "both_category": hits,
         "rate": hits / n if n else None,
-        "wilson_95": wilson_interval(hits, n),
+        "wilson_95": _descriptive_wilson(hits, n),
     }
 
 
@@ -269,6 +275,81 @@ def wilson_interval(successes: int, n: int, z: float = 1.96) -> dict[str, float]
         "low": max(0.0, (centre - margin) / denom),
         "high": min(1.0, (centre + margin) / denom),
         "n": float(n),
+    }
+
+
+def _descriptive_wilson(successes: int, n: int) -> dict[str, Any] | None:
+    interval = wilson_interval(successes, n)
+    if interval is None:
+        return None
+    return {
+        **interval,
+        "interpretation": "descriptive_not_inferential",
+        "assumes_independent_narratives": True,
+    }
+
+
+def topic_clustered_bootstrap(
+    ratings_a: dict[str, str],
+    ratings_b: dict[str, str],
+    source_key: dict[str, dict[str, str]],
+    *,
+    n_boot: int = 2000,
+    seed: int = 20261213,
+) -> dict[str, Any]:
+    """Topic-resampled percentile intervals. Inferential uncertainty method."""
+    import numpy as np
+
+    topics: dict[str, list[str]] = defaultdict(list)
+    missing_topic = 0
+    for blind_id, meta in source_key.items():
+        topic = meta.get("topic_or_scenario_family")
+        if not topic:
+            missing_topic += 1
+            topic = f"missing:{blind_id}"
+        topics[str(topic)].append(blind_id)
+    topic_ids = sorted(topics)
+    rng = np.random.Generator(np.random.PCG64(seed))
+    stats_src_a: list[float] = []
+    stats_src_b: list[float] = []
+    stats_agree: list[float] = []
+    for _ in range(n_boot):
+        draw = rng.choice(topic_ids, size=len(topic_ids), replace=True)
+        ids = [blind for topic in draw for blind in topics[str(topic)]]
+        if not ids:
+            continue
+        src_a = sum(
+            ratings_a[i] == source_key[i]["source_label"] for i in ids
+        ) / len(ids)
+        src_b = sum(
+            ratings_b[i] == source_key[i]["source_label"] for i in ids
+        ) / len(ids)
+        agree = sum(ratings_a[i] == ratings_b[i] for i in ids) / len(ids)
+        stats_src_a.append(float(src_a))
+        stats_src_b.append(float(src_b))
+        stats_agree.append(float(agree))
+
+    def _pct(values: list[float]) -> dict[str, float] | None:
+        if not values:
+            return None
+        arr = np.asarray(values, dtype=float)
+        return {
+            "low": float(np.quantile(arr, 0.025)),
+            "high": float(np.quantile(arr, 0.975)),
+            "n_boot": float(len(values)),
+        }
+
+    return {
+        "method": "topic_clustered_bootstrap_percentile",
+        "cluster_unit": "topic_or_scenario_family",
+        "n_topics": len(topic_ids),
+        "n_items_missing_topic": missing_topic,
+        "seed": seed,
+        "n_boot": n_boot,
+        "source_agreement_rater_a": _pct(stats_src_a),
+        "source_agreement_rater_b": _pct(stats_src_b),
+        "rater_exact_agreement": _pct(stats_agree),
+        "interpretation": "inferential_accounts_for_topic_dependence",
     }
 
 
@@ -367,9 +448,9 @@ def score_ratings(
             "n": n,
             "agree": hits,
             "rate": hits / n if n else None,
-            "wilson_95": wilson_interval(hits, n),
+            "wilson_95": _descriptive_wilson(hits, n),
             "ambiguity_rate": amb / n if n else None,
-            "ambiguity_wilson_95": wilson_interval(amb, n),
+            "ambiguity_wilson_95": _descriptive_wilson(amb, n),
             "category_specific_rate": cat_rates,
             "category_counts": by_category,
         }
@@ -403,10 +484,16 @@ def score_ratings(
             "positive iff rater label equals category; blend_ambiguous is negative"
         ),
         "source_label_agreement_both_raters": both / n if n else None,
-        "source_label_agreement_both_raters_wilson_95": wilson_interval(both, n),
+        "source_label_agreement_both_raters_wilson_95": _descriptive_wilson(
+            both, n
+        ),
         "per_rater_source_label_agreement": {"a": source_a, "b": source_b},
         "ambiguity_rate": amb_either / n if n else None,
-        "ambiguity_wilson_95": wilson_interval(amb_either, n),
+        "ambiguity_wilson_95": _descriptive_wilson(amb_either, n),
+        "wilson_intervals_are_descriptive": True,
+        "inferential_uncertainty": topic_clustered_bootstrap(
+            ratings_a, ratings_b, source_key
+        ),
         "confusion_rater_a_vs_b": _confusion(pairs),
         "confusion_rater_a_vs_source": _confusion(
             [(ratings_a[i], source_key[i]["source_label"]) for i in ids]

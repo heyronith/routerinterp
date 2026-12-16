@@ -202,9 +202,25 @@ def verify_selected_narratives(
         "n_primary": len(primary),
         "n_denoising": len(denoising),
         "n_selected": len(records),
+        "n_candidate_pairs": stats["n_pairs_compared"],
+        "n_size_prefiltered_pairs": stats["n_size_prefilter_skips"],
+        "n_exact_jaccard_calculations": (
+            stats["n_pairs_compared"] - stats["n_size_prefilter_skips"]
+        ),
         "n_pairs_compared": stats["n_pairs_compared"],
         "n_size_prefilter_skips": stats["n_size_prefilter_skips"],
         "max_jaccard": stats["max_jaccard"],
+        "pair_count_terminology": {
+            "n_candidate_pairs": "all unordered selected-narrative pairs",
+            "n_size_prefiltered_pairs": (
+                "candidate pairs skipped because n-gram set sizes cannot "
+                "reach the Jaccard threshold"
+            ),
+            "n_exact_jaccard_calculations": (
+                "candidate pairs that received an exact character 5-gram "
+                "Jaccard computation"
+            ),
+        },
         "threshold": threshold,
         "algorithm": "exhaustive_character_5gram_jaccard",
         "minhash_retained_for_acquisition_screening": True,

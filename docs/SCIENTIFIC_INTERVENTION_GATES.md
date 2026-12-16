@@ -16,4 +16,6 @@ Locked Path-C runtime and batch-size-one policy remain in force.
 | Path C | Locked numerical policy |
 | Batch size | B=1 / row 0 until batched invariance is separately validated |
 
-T009-A and T009-A-R1 do not execute scientific interventions.
+T009-A, T009-A-R1, and T009-B do not execute scientific interventions.
+
+P2-F1 and P2-F2 acceptance criteria are those in the archived IPR-02 review.
