@@ -123,10 +123,9 @@ def budget_status() -> dict[str, Any]:
     return {
         "task": TASK_LABEL,
         "authorized_expenditure_usd": AUTHORIZED_EXPENDITURE_USD,
-        "gpu_jobs_authorized": bool(r2_active and AUTHORIZED_EXPENDITURE_USD > 0),
-        "pretrained_extraction_authorized": bool(
-            r2_active and AUTHORIZED_EXPENDITURE_USD > 0
-        ),
+        "gpu_jobs_authorized": False,
+        "pretrained_extraction_authorized": False,
+        "additional_paid_execution_authorized": False,
         "r2_smoke_authorized": bool(r2_active),
         "original_smoke_authorized": bool(
             any(

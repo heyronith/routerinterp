@@ -4,6 +4,15 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T010-R3 — Execution readiness correction (2026-12-16)
+
+- Made NRC lexicon staging idempotent: reuse a matching remote file and reject mismatches.
+- Isolated monitor directories, extraction outputs, and evidence by unique execution-attempt ID.
+- Inspected the production launch path against the live Modal environment without GPU execution.
+- Moved feasible non-compute preflight ahead of authorization consumption.
+- Preserved historical billing, ledger records, and scientific acceptance criteria.
+- Additional paid execution remains unauthorized. Evidence `execution_records/t010_r3/`. T011 not started.
+
 ### T010-R2 — Pretrained smoke execution (2026-12-16)
 
 - Preserved the original T010 smoke ledger consume and authorized one additional smoke run ID.

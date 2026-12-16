@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import json
-import tempfile
 import time
 from collections.abc import Callable
 from pathlib import Path
@@ -51,6 +50,12 @@ from routerinterp.representations.extract import (
     extract_one,
 )
 from routerinterp.representations.identity import TOKENIZER_JSON_SHA256
+from routerinterp.representations.readiness import (
+    monitor_root_for_attempt,
+    new_attempt_id,
+    production_noncompute_preflight,
+    volume_output_subdir_for_attempt,
+)
 from routerinterp.representations.runtime import verify_pretrained_checkpoint
 from routerinterp.representations.spec import (
     AUTHORIZED_EXPENDITURE_USD,
@@ -69,6 +74,7 @@ from routerinterp.representations.spec import (
     SMOKE_RUN_ID,
     SMOKE_RUN_IDS,
     SMOKE_STORAGE_GIB_MONTHS,
+    T010_R3_ADDITIONAL_PAID_EXECUTION_AUTHORIZED,
     TASK_ID,
     TASK_LABEL,
 )
@@ -1037,6 +1043,16 @@ def execute_extraction_lifecycle(
         authorized_budget_usd=active.authorized_usd,
         gpu_authorized=active.gpu_authorized,
     )
+    attempt_id = new_attempt_id()
+    if active.approvals is None and not T010_R3_ADDITIONAL_PAID_EXECUTION_AUTHORIZED:
+        raise PreflightError(
+            "T010-R3 additional paid execution is not authorized"
+        )
+    if active.allow_modal_contact:
+        production_noncompute_preflight(
+            contact_modal=True,
+            attempt_id=attempt_id,
+        )
     estimated = _consume_gate_authorization(
         gate=active,
         run_id=run_id,
@@ -1070,13 +1086,18 @@ def execute_extraction_lifecycle(
     error: BaseException | None = None
     mocked = isinstance(selected, MockModalExtractionBackend)
     if mocked:
-        monitor_root = Path(output_dir or Path("/tmp/routerinterp_t010_monitor"))
+        monitor_root = Path(
+            output_dir or monitor_root_for_attempt(attempt_id)
+        )
         remote_output = Path(
-            output_dir or Path(VOLUME_MOUNT) / STATUS_VOLUME_SUBDIR
+            output_dir
+            or Path(VOLUME_MOUNT) / volume_output_subdir_for_attempt(attempt_id)
         )
     else:
-        monitor_root = Path(tempfile.gettempdir()) / "routerinterp_t010_monitor"
-        remote_output = Path(VOLUME_MOUNT) / STATUS_VOLUME_SUBDIR
+        monitor_root = monitor_root_for_attempt(attempt_id)
+        remote_output = Path(VOLUME_MOUNT) / volume_output_subdir_for_attempt(
+            attempt_id
+        )
     monitor = IndependentExtractionMonitor(
         runtime_dir=monitor_root / "runtime",
         final_dir=monitor_root / "final",
@@ -1095,6 +1116,7 @@ def execute_extraction_lifecycle(
     )
     payload_body = {
         "run_id": run_id,
+        "attempt_id": attempt_id,
         "git_commit_sha": git_commit_sha or "",
         "artifact_dir": str(
             artifact_dir or Path(VOLUME_MOUNT) / DEFAULT_ARTIFACT_SUBDIR
@@ -1199,6 +1221,7 @@ def execute_extraction_lifecycle(
             "ok" if error is None and result_ok and term_ok else "failed"
         ),
         "run_id": run_id,
+        "attempt_id": attempt_id,
         "git_commit_sha": git_commit_sha,
         "estimated_cost_usd": estimated,
         "ledger_consumed_usd": estimated,
@@ -1259,6 +1282,10 @@ def launch_modal_pretrained_extraction(
     active = gate or production_extraction_gate()
     if active.approvals is None:
         require_explicit_t010_execute()
+        if not T010_R3_ADDITIONAL_PAID_EXECUTION_AUTHORIZED:
+            raise PreflightError(
+                "T010-R3 additional paid execution is not authorized"
+            )
     require_pretrained_extraction_authorization(run_id, gate=active)
     gate = active
     return execute_extraction_lifecycle(

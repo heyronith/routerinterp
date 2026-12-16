@@ -1,0 +1,95 @@
+{
+  "checkpoint": {
+    "artifact_subdir": "moe_huginn/500b",
+    "expected_tokenizer_json_sha256": "e0046eb3a1adc60249aa5310d1adfdb7ae5159f4a22126ac44b260fb424ac944",
+    "hub_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+    "manifest_sha256": "9737e9164c83537845fc809a1f5217655f7587e3e0c29b632c77ff02dc33b421",
+    "missing": [],
+    "ok": true,
+    "present": [
+      "moe_huginn/500b/artifact_manifest.json",
+      "moe_huginn/500b/config.json",
+      "moe_huginn/500b/model.safetensors.index.json",
+      "moe_huginn/500b/model-00001-of-00004.safetensors",
+      "moe_huginn/500b/model-00002-of-00004.safetensors",
+      "moe_huginn/500b/model-00003-of-00004.safetensors",
+      "moe_huginn/500b/model-00004-of-00004.safetensors",
+      "moe_huginn/500b/tokenizer/tokenizer.json",
+      "moe_huginn/500b/tokenizer/tokenizer_config.json",
+      "moe_huginn/500b/tokenizer/special_tokens_map.json"
+    ],
+    "tokenizer_json_sha256": "e0046eb3a1adc60249aa5310d1adfdb7ae5159f4a22126ac44b260fb424ac944",
+    "volume_name": "routerinterp-models"
+  },
+  "gpu_jobs_executed": false,
+  "image_lookup": {
+    "image_id": "im-9L567yuhHDNcr53kiOtBEC",
+    "object_id": "im-9L567yuhHDNcr53kiOtBEC",
+    "ok": true
+  },
+  "launch_sdk": {
+    "batch_upload_force_default": true,
+    "ok": true,
+    "required_tokens": {
+      "App.run": "detach",
+      "Image.from_id": "image_id",
+      "Volume.batch_upload": "force",
+      "Volume.from_name": "create_if_missing",
+      "Volume.listdir": "path",
+      "Volume.read_file": "path"
+    },
+    "sdk_version": "1.7.0",
+    "signatures": {
+      "App.run": "(self, *, name: str | None = None, client: modal.client._Client | None = None, detach: bool = False, interactive: bool = False, environment_name: str | None = None) -> AsyncContextManager[ForwardRef('_App')]",
+      "Image.from_id": "(cls, image_id: str, client: 'modal.client.Client | None' = None) -> Self",
+      "Volume.batch_upload": "(self, force: bool = False) -> AsyncContextManager[ForwardRef('_AbstractVolumeUploadContextManager')]",
+      "Volume.from_name": "(name: str, *, environment_name: str | None = None, create_if_missing: bool = False, version: 'modal_proto.api_pb2.VolumeFsVersion.ValueType | None' = None, create_options: 'VolumeCreateOptions | None' = None, client: modal.client._Client | None = None) -> '_Volume'",
+      "Volume.hydrate": "(self, client: modal.client._Client | None = None) -> Self",
+      "Volume.info": "(self) -> modal.types.VolumeInfo",
+      "Volume.listdir": "(self, path: str, *, recursive: bool = False) -> list[modal.types.FileEntry]",
+      "Volume.read_file": "(self, path: str) -> collections.abc.AsyncGenerator[bytes, None]"
+    }
+  },
+  "lexicon": {
+    "expected_sha256": "42c718817fc91d5c133581b24b0bb31d2b14a0b16edb19bc6ce6ab70343e5a45",
+    "local_ok": true,
+    "local_sha256": "42c718817fc91d5c133581b24b0bb31d2b14a0b16edb19bc6ce6ab70343e5a45",
+    "ok": true,
+    "remote_exists": true,
+    "remote_sha256": "42c718817fc91d5c133581b24b0bb31d2b14a0b16edb19bc6ce6ab70343e5a45",
+    "reuse_if_present": true
+  },
+  "models_volume_present": true,
+  "paid_execution": false,
+  "sdk": {
+    "App.info": "(self, refresh: bool = False) -> modal.types.AppInfo",
+    "App.lookup": "(name: str, *, client: modal.client._Client | None = None, environment_name: str | None = None, create_if_missing: bool = False) -> '_App'",
+    "App.stop": "(self, *, client: modal.client._Client | None = None) -> None",
+    "cli_info": "modal app info --json <app_id>",
+    "cli_stop": "modal app stop -y <app_id>",
+    "interfaces": {
+      "App.info": "App.info(refresh: bool = False) -> AppInfo",
+      "App.lookup": "App.lookup(name: str, *, client=None, environment_name=None, create_if_missing=False) -> App",
+      "App.stop": "App.stop(*, client: Client | None = None) -> None",
+      "cli_info": "modal app info --json <app_id>",
+      "cli_stop": "modal app stop -y <app_id>",
+      "sdk_version_required": "1.7.0"
+    },
+    "ok": true,
+    "sdk_version": "1.7.0"
+  },
+  "t010_listing": {
+    "cmd": [
+      "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/.venv/bin/modal",
+      "volume",
+      "ls",
+      "routerinterp-models",
+      "t010"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "t010/nrc-vad\n"
+  },
+  "volume_info": "VolumeInfo(name='routerinterp-models', created_at=datetime.datetime(2026, 12, 14, 10, 55, 34, 85310, tzinfo=datetime.timezone(datetime.timedelta(days=-1, seconds=64800), 'CST')), created_by='ronithworks')",
+  "workspace": "ronithworks"
+}

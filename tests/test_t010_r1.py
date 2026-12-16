@@ -76,7 +76,7 @@ class _FakeOrchestrator:
 
 def test_r1_baseline_zero_additional_spend_and_preserved_science() -> None:
     assert T010_R1_BASELINE == "070a0ed51b59178b313fbe15ac1a2e43daf333ac"
-    assert BASELINE == "dd217055ca3926253c2fdc03d7b08cd13fa9b6a7"
+    assert BASELINE == "09cbb25b59ab5394b0dd0c3e4a4fc2f55ad701d5"
     assert T010_BASELINE == "69dfe4437914d1c4ba8e3dbd4513140cf20c3143"
     assert T010_R1_ADDITIONAL_EXPENDITURE_USD == 0.00
     assert AUTHORIZED_EXPENDITURE_USD == 2.00
@@ -105,14 +105,22 @@ def test_spawn_rejected_outside_running_application_context(
     monkeypatch.setattr(t010_runtime, "repo_root", lambda: tmp_path)
     with pytest.raises(PreflightError, match="running application context"):
         t010_runtime.spawn_detached_extraction(
-            {"run_id": SMOKE_RUN_ID, "git_commit_sha": BASELINE}
+            {
+                "run_id": SMOKE_RUN_ID,
+                "git_commit_sha": BASELINE,
+                "attempt_id": "r1attempt01",
+            }
         )
     assert orchestrator.spawned == []
 
     t010_runtime.open_detached_app_context(app)
     assert t010_runtime.app_run_context_is_active() is True
     launch = t010_runtime.spawn_detached_extraction(
-        {"run_id": SMOKE_RUN_ID, "git_commit_sha": BASELINE}
+        {
+            "run_id": SMOKE_RUN_ID,
+            "git_commit_sha": BASELINE,
+            "attempt_id": "r1attempt01",
+        }
     )
     assert launch["function_call_id"] == "fc-t010r1context01"
     assert orchestrator.spawned
@@ -120,7 +128,11 @@ def test_spawn_rejected_outside_running_application_context(
     assert t010_runtime.app_run_context_is_active() is False
     with pytest.raises(PreflightError, match="running application context"):
         t010_runtime.spawn_detached_extraction(
-            {"run_id": SMOKE_RUN_ID, "git_commit_sha": BASELINE}
+            {
+                "run_id": SMOKE_RUN_ID,
+                "git_commit_sha": BASELINE,
+                "attempt_id": "r1attempt01",
+            }
         )
     t010_runtime.reset_t010_runtime()
 

@@ -1,7 +1,7 @@
 """T010 pretrained extraction: T008 detached Modal lifecycle.
 
-    The smoke run is authorized under the revised `$2` cumulative ceiling.
-    Full extraction remains disabled.
+Additional paid execution is not authorized under T010-R3.
+Full extraction remains disabled.
 Lifecycle registration, monitor acknowledgment, and verified termination
 are required before a paid job is declared successful.
 """
@@ -14,7 +14,6 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from routerinterp.datasets.vad import EXPECTED_LEXICON_SHA256, extracted_root
 from routerinterp.execution.approvals import load_approvals, lookup_approval
 from routerinterp.execution.budget import (
     Authorization,
@@ -43,10 +42,13 @@ from routerinterp.representations.authorization import (
     require_pretrained_extraction_authorization,
 )
 from routerinterp.representations.job import (
-    STATUS_VOLUME_SUBDIR,
     VOLUME_MOUNT,
     run_pretrained_extraction_body,
     smoke_resource_spec,
+)
+from routerinterp.representations.readiness import (
+    stage_verified_lexicon,
+    volume_output_subdir_for_attempt,
 )
 from routerinterp.representations.spec import (
     AUTHORIZED_EXPENDITURE_USD,
@@ -56,6 +58,7 @@ from routerinterp.representations.spec import (
     R2_SMOKE_RUN_ID,
     SMOKE_AGGREGATE_WATCHDOG_SECONDS,
     SMOKE_RUN_IDS,
+    T010_R3_ADDITIONAL_PAID_EXECUTION_AUTHORIZED,
     TASK_ID,
 )
 
@@ -174,7 +177,10 @@ def t010_extraction_orchestrator(payload: dict[str, Any]) -> dict[str, Any]:
     artifact = Path(str(payload.get("artifact_dir") or ""))
     if not artifact.is_dir():
         artifact = Path(VOLUME_MOUNT) / ARTIFACT_SUBDIR
-    default_out = Path(VOLUME_MOUNT) / STATUS_VOLUME_SUBDIR
+    attempt_id = str(payload.get("attempt_id") or "")
+    if not attempt_id:
+        raise PreflightError("execution-attempt ID required")
+    default_out = Path(VOLUME_MOUNT) / volume_output_subdir_for_attempt(attempt_id)
     output = Path(str(payload.get("output_dir") or default_out))
     output.mkdir(parents=True, exist_ok=True)
     lexicon_path = Path(VOLUME_MOUNT) / "t010" / "nrc-vad" / (
@@ -235,27 +241,8 @@ def get_gpu_runtime(*, run_id: str = R2_SMOKE_RUN_ID) -> dict[str, Any]:
 
 
 def _upload_verified_lexicon(volume: Any) -> dict[str, Any]:
-    """Place the locally verified NRC lexicon on the models volume."""
-    import hashlib
-
-    from routerinterp.datasets.vad import verify_local_lexicon
-
-    report = verify_local_lexicon(download=False)
-    if not report.get("ok"):
-        raise PreflightError("NRC VAD lexicon verification failed before launch")
-    local = extracted_root() / "NRC-VAD-Lexicon-v2.1.txt"
-    digest = hashlib.sha256(local.read_bytes()).hexdigest()
-    if digest != EXPECTED_LEXICON_SHA256:
-        raise PreflightError("NRC VAD lexicon SHA-256 mismatch before launch")
-    remote = "t010/nrc-vad/NRC-VAD-Lexicon-v2.1.txt"
-    with volume.batch_upload() as batch:
-        batch.put_file(str(local), remote)
-    return {
-        "ok": True,
-        "local_path": str(local),
-        "remote_path": remote,
-        "sha256": digest,
-    }
+    """Reuse a matching remote lexicon; reject mismatches; upload only if absent."""
+    return stage_verified_lexicon(volume)
 
 
 def create_detached_app(payload: dict[str, Any]) -> dict[str, Any]:
@@ -263,6 +250,10 @@ def create_detached_app(payload: dict[str, Any]) -> dict[str, Any]:
     run_id = str(payload.get("run_id") or "")
     if run_id == FULL_RUN_ID and FULL_RUN_DISABLED:
         raise PreflightError("T010 full pretrained extraction remains disabled")
+    if not T010_R3_ADDITIONAL_PAID_EXECUTION_AUTHORIZED:
+        raise PreflightError(
+            "T010-R3 additional paid execution is not authorized"
+        )
     require_pretrained_extraction_authorization(run_id)
     require_active_auth(run_id)
     assert_checkpoint_acquired()
@@ -337,8 +328,12 @@ def spawn_detached_extraction(payload: dict[str, Any]) -> dict[str, Any]:
         "full_run_disabled": True,
         "contacted_modal": True,
     }
-    evidence_name = "t010_r2" if run_id == R2_SMOKE_RUN_ID else "t010"
-    evidence = repo_root() / "execution_records" / evidence_name
+    attempt_id = str(payload.get("attempt_id") or "")
+    if not attempt_id:
+        raise PreflightError("execution-attempt ID required")
+    evidence = (
+        repo_root() / "execution_records" / "t010_r3" / attempt_id
+    )
     evidence.mkdir(parents=True, exist_ok=True)
     (evidence / "detached_launch.json").write_text(
         json.dumps(launch, indent=2, sort_keys=True) + "\n",

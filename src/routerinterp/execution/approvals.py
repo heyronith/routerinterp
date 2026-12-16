@@ -12,7 +12,7 @@ import os
 import tomllib
 from collections.abc import Iterator
 from contextlib import contextmanager
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -260,20 +260,22 @@ def is_expired(record: ApprovalRecord, now: datetime | None = None) -> bool:
 class Ledger:
     reserved: dict[str, float]
     consumed: dict[str, float]
+    source_path: Path | None = field(default=None, repr=False, compare=False)
 
     @classmethod
     def load(cls, path: Path | None = None) -> Ledger:
         target = path or ledger_path()
         if not target.exists():
-            return cls(reserved={}, consumed={})
+            return cls(reserved={}, consumed={}, source_path=target)
         data = json.loads(target.read_text())
         return cls(
             reserved={str(k): float(v) for k, v in data.get("reserved", {}).items()},
             consumed={str(k): float(v) for k, v in data.get("consumed", {}).items()},
+            source_path=target,
         )
 
     def save(self, path: Path | None = None) -> None:
-        target = path or ledger_path()
+        target = path or self.source_path or ledger_path()
         target.parent.mkdir(parents=True, exist_ok=True)
         payload = {
             "reserved": self.reserved,

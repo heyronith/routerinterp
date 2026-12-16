@@ -46,6 +46,7 @@ from routerinterp.representations.spec import (
     PROPOSED_SMOKE_CEILING_USD,
     R2_SMOKE_RUN_ID,
     SMOKE_RUN_ID,
+    T010_R3_ADDITIONAL_PAID_EXECUTION_AUTHORIZED,
     TASK_ID,
     locked_extraction_policy,
 )
@@ -393,6 +394,10 @@ def execute() -> dict[str, Any]:
         }
         _write(evidence / "preflight_failure.json", failure)
         raise
+    if not T010_R3_ADDITIONAL_PAID_EXECUTION_AUTHORIZED:
+        raise PreflightError(
+            "T010-R3 additional paid execution is not authorized"
+        )
     os.environ[EXECUTE_ENV] = "1"
     lifecycle: dict[str, Any] | None = None
     error: BaseException | None = None
