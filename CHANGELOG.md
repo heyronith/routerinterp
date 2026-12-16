@@ -4,6 +4,13 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T009-A — Dataset preparation and IPR-02 clearance record (2026-12-15)
+
+- Recorded research-lead T008 approval and IPR-02 clearance disposition. Verbatim IPR-02 source was not available; placeholder preserved.
+- Froze QC, acquired pinned narrative/neutral parquet, sampled 1,400 primary narratives plus 120 denoising neutrals.
+- Sealed test partition; prepared blinded annotation infrastructure without ratings. Supplementary specification only.
+- `$0`. Evidence `execution_records/t009_a/`. No T010.
+
 ### T008-B — Pretrained instrumentation validation (2026-12-15)
 
 - Executed committed T008 campaign: CPU preflight then detached L40S Path-C; 32 prompts × 5 stability repeats; frozen positive/negative controls; 24 prefix-cache comparisons.

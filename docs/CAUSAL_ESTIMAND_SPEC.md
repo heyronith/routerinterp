@@ -340,3 +340,5 @@ These requirements bind later tasks when authorized. This document does **not** 
 
 **Finalized principle:** Do not enable intervention batching for confirmatory work until equivalence to the locked B=1 runtime is validated and recorded. Prefix-cache remains blanket-disabled; only T006-validated `(kind, completed_recurrences, seq_len)` tuples may use cache pending T008 expanded equivalence.
 
+**T009-A / IPR-02 documentation:** Route-mediated effects refer to **recurrent-core routing**. The deterministic repeated-forward numerical floor is an instrumentation bound, **not** a scientific null distribution. P2-F1 and P2-F2 are mandatory gates before scientific intervention execution (`docs/SCIENTIFIC_INTERVENTION_GATES.md`). Path C and B=1 remain locked.
+

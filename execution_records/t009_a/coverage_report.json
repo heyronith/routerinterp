@@ -1,0 +1,21 @@
+{
+  "eligible_shared_topics": 100,
+  "raw_mapped_category_rows": {
+    "anxiety": 1200,
+    "calmness": 1200,
+    "desperation": 1200,
+    "fear": 1200,
+    "frustration": 1200,
+    "neutral": 1200,
+    "relaxation": 1200
+  },
+  "source_affective_rows": 205200,
+  "source_emotions": 171,
+  "source_neutral_rows": 1200,
+  "source_topics": 100,
+  "topics_by_partition": {
+    "discovery": 60,
+    "test": 20,
+    "validation": 20
+  }
+}

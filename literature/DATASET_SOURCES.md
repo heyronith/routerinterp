@@ -49,6 +49,10 @@ Related labels (`peaceful`, `serene`, `content`, etc.) are not auto-merged.
 | Full parquet row audit | **Not performed** (no bulk download) |
 | transformer-circuits full-page fetch | Payload too large for automated fetch; arXiv HTML / Anthropic summary inspected |
 
+## T009-A acquisition
+
+Re-verified license, pinned revision, LFS OIDs, schemas, and row counts at download. Deflection files were not retrieved. Evidence: `execution_records/t009_a/source_provenance.json`.
+
 ## Supplementary scenario literature (provisional adaptation pool)
 
 Prefer licensed, citable vignettes over large original benchmarks. Concrete prompt text is deferred to later authorized tasks. Factorial design (IPR-01-R2): 16 families × (solvable / infeasible / ambiguous) × (low / high pressure) = 96 prompts.

@@ -1,6 +1,6 @@
 # Roadmap
 
-**Status:** Phase 1 **complete**. IPR-01 **CLEARED**. Pretrained path through **T005-S2-J** executed/archived. **ITR-01** remediations through **R4** archived; research-lead clearance **PASS WITH NON-BLOCKING RECOMMENDATIONS** (stock-kernel equivalence **not blocking**). **T005 complete**. **T006 complete**. **T007** family complete (`$0`). **T008-A** family preparation complete. **T008-B** pretrained instrumentation validation executed; awaiting research-lead audit.  
+**Status:** Phase 1 **complete**. IPR-01 **CLEARED**. **T005–T008 complete**. **IPR-02 CLEARED** (research-lead PASS WITH NON-BLOCKING RECOMMENDATIONS at `c5124cd…`). **T009-A** dataset preparation executed (`$0`); awaiting research-lead audit. T010 not started.  
 
 
 **Budget (T005-P-R1 / T005-M):** project target **$100** (≤$30 credits; overrun needs explicit user approval, not auto-abandon); personal max **$70**; conservative planning **$55** (historical platform ≈**$5.06** + phase ceilings). Ledger auth ≈**$13.05** ≠ platform billed. Fail-closed authorizations preserved. Huginn-500B only; replication deferred. H1 confirmatory (power-gated); H2 confirmatory gated on H1; H3 pre-registered exploratory.
@@ -14,7 +14,7 @@ Paid compute is not authorized until a later task and explicit user approval. No
 | Gate | After | Focus | Status |
 | --- | --- | --- | --- |
 | IPR-01 | T004 | Novelty, methodology, dataset design, and feasibility | **CLEARED** (final re-review `reviews/IPR-01-FINAL.md`; original FAIL preserved in `reviews/IPR-01.md` Section A) |
-| IPR-02 | T008 | Architecture mapping, instrumentation, and measurement correctness | Pending |
+| IPR-02 | T008 | Architecture mapping, instrumentation, and measurement correctness | **CLEARED** (research-lead disposition; verbatim report placeholder `reviews/IPR-02.md`) |
 | IPR-03 | T012 | Representation validity and confounding variables | Pending |
 | IPR-04 | T017 | Causal evidence, statistical validity, confirmatory protocol lock, and scaling justification | Pending |
 | IPR-05 | T022 | Replication, robustness, and alternative explanations | Pending |
@@ -114,17 +114,18 @@ May proceed after IPR-01 clearance. T005-A is the authorized local preparation; 
 | T008-A | Instrumentation validation preparation (preflight, campaign, prereg, Modal readiness; $0) | **Prepare complete** — evidence `execution_records/t008_a/` (preserved) |
 | T008-A-R1 | Execution readiness corrections (32-prompt catalog, pooled math, detached Modal, stop-on-fail; $0) | **Prepare complete** — evidence `execution_records/t008_a_r1/` (preserved); **no GPU yet** |
 | T008-A-R2 | Final launch readiness (5 stability repeats, observed floor, catalog SHA pin, termination/watchdog, suite N; $0) | **Prepare complete** — evidence `execution_records/t008_a_r2/`; **no GPU yet** |
-| T008-B | Pretrained instrumentation validation execution (32 prompts; Path-C L40S; $8 ceiling) | **Executed** — evidence `execution_records/t008_b/`; awaiting research-lead audit |
-| T008 | Instrumentation validation (hooked=unhooked; identity; engineering positive control; throughput; expanded prefix-cache) | **T008-B executed**; audit pending; IPR-02 not started |
-| IPR-02 | Phase 2 external review | Pending (after T008) |
+| T008-B | Pretrained instrumentation validation execution (32 prompts; Path-C L40S; $8 ceiling) | **Complete** — evidence `execution_records/t008_b/` |
+| T008 | Instrumentation validation (hooked=unhooked; identity; engineering positive control; throughput; expanded prefix-cache) | **Complete** |
+| IPR-02 | Phase 2 external review | **CLEARED** — PASS WITH NON-BLOCKING RECOMMENDATIONS; P2-F1/F2 gates before scientific interventions |
 
 ## Phase 3 — Representations
 
-Does not begin until IPR-02 is cleared.
+IPR-02 cleared. T009-A is the authorized `$0` dataset-preparation task. T010 remains unauthorized.
 
 | ID | Task | Status |
 | --- | --- | --- |
-| T009 | Dataset preparation | Not started |
+| T009-A | Dataset preparation and IPR-02 clearance record (`$0`) | **Executed** — evidence `execution_records/t009_a/`; awaiting research-lead audit |
+| T009 | Dataset preparation | **T009-A executed**; audit pending |
 | T010 | Representation extraction (F-N6 due before start) | Not started |
 | T011 | Representation validation (end-of-core decodability gate) | Not started |
 | T012 | Router visibility | Not started |

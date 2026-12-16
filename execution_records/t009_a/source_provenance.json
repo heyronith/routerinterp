@@ -1,0 +1,85 @@
+{
+  "deflection_dialogues_downloaded": false,
+  "expenditure_usd": 0.0,
+  "hub_metadata": {
+    "author": "Ryan Codrai",
+    "doi": "10.57967/hf/8303",
+    "excluded_files_exist_on_hub_but_not_downloaded": true,
+    "hub_id": "ryancodrai/emotion-probes",
+    "in_scope_present": true,
+    "lfs_hashes": {
+      "expression/neutral_stories.parquet": "35e406ebd2fffbd66709bdccfd5afa4b1024b8a9d41756de75da11da202f351b",
+      "expression/stories.parquet": "8f756064011d04252492488337a2c5e435882f89b560b0c58472007c606ef891"
+    },
+    "lfs_hashes_match_spec": true,
+    "license_card": "cc-by-4.0",
+    "license_ok": true,
+    "misidentify_as_anthropic_original": false,
+    "ok": true,
+    "retrieved_at_utc": "2026-12-16T02:31:10.035879+00:00",
+    "revision": "720f2eb3173a77ca70ebef8ed091fc1844f70340",
+    "revision_ok": true
+  },
+  "local_files": {
+    "files": {
+      "expression/neutral_stories.parquet": {
+        "expected_sha256": "35e406ebd2fffbd66709bdccfd5afa4b1024b8a9d41756de75da11da202f351b",
+        "hash_ok": true,
+        "n_rows": 1200,
+        "ok": true,
+        "path": "data/raw/emotion-probes/expression/neutral_stories.parquet",
+        "rows_ok": true,
+        "schema": [
+          "topic",
+          "story"
+        ],
+        "schema_ok": true,
+        "sha256": "35e406ebd2fffbd66709bdccfd5afa4b1024b8a9d41756de75da11da202f351b",
+        "size_bytes": 532180
+      },
+      "expression/stories.parquet": {
+        "expected_sha256": "8f756064011d04252492488337a2c5e435882f89b560b0c58472007c606ef891",
+        "hash_ok": true,
+        "n_rows": 205200,
+        "ok": true,
+        "path": "data/raw/emotion-probes/expression/stories.parquet",
+        "rows_ok": true,
+        "schema": [
+          "emotion",
+          "topic",
+          "story"
+        ],
+        "schema_ok": true,
+        "sha256": "8f756064011d04252492488337a2c5e435882f89b560b0c58472007c606ef891",
+        "size_bytes": 104675474
+      }
+    },
+    "ok": true
+  },
+  "ok": true,
+  "source": {
+    "author": "Ryan Codrai",
+    "doi": "10.57967/hf/8303",
+    "excluded_files": {
+      "deflection_dialogues": "deflection/dialogues.parquet",
+      "deflection_neutral": "deflection/neutral_dialogues.parquet"
+    },
+    "file_hashes": {
+      "expression/neutral_stories.parquet": "35e406ebd2fffbd66709bdccfd5afa4b1024b8a9d41756de75da11da202f351b",
+      "expression/stories.parquet": "8f756064011d04252492488337a2c5e435882f89b560b0c58472007c606ef891"
+    },
+    "files": {
+      "neutral_stories": "expression/neutral_stories.parquet",
+      "stories": "expression/stories.parquet"
+    },
+    "hub_id": "ryancodrai/emotion-probes",
+    "license": "cc-by-4.0",
+    "license_verification_required_at_download": true,
+    "max_independent_topics": 100,
+    "misidentify_as_anthropic_original": false,
+    "neutral_affective_prompt_difference_documented": true,
+    "revision": "720f2eb3173a77ca70ebef8ed091fc1844f70340",
+    "url": "https://huggingface.co/datasets/ryancodrai/emotion-probes"
+  },
+  "task_id": "T009-A"
+}

@@ -1,0 +1,135 @@
+# Frozen T009-A quality-control and sampling rules.
+# Deterministic. No model routing responses are used for selection.
+# Thresholds: 0.9 near-duplicate Jaccard; 40–250 word bounds (DATASET_SPEC §4).
+
+[qc]
+frozen_in_task = "T009-A"
+near_duplicate_jaccard_threshold = 0.9
+min_words = 40
+max_words = 250
+normalization = "unicode_nfkc_casefold_whitespace_collapse"
+word_count = "whitespace_split_after_whitespace_collapse"
+leak_match = "unicode_word_boundary_case_insensitive"
+near_duplicate_algorithm = "character_5gram_jaccard"
+near_duplicate_ngram_n = 5
+minhash_permutations = 128
+lsh_bands = 32
+lsh_rows = 4
+minhash_seed = 20261213
+exact_duplicate_scope = "all_topics_and_categories"
+near_duplicate_scope = "all_topics_and_categories"
+# Multi-topic near/exact clusters are excluded entirely so related text
+# cannot cross topic-grouped partitions. Single-topic clusters keep the
+# lexicographically earliest sha256(normalized_text) member.
+duplicate_cluster_rule = "exclude_multi_topic_clusters_keep_earliest_hash_within_topic"
+forbid_routing_based_selection = true
+
+[qc.leak_terms]
+desperation = [
+    "desperate",
+    "desperation",
+    "desperately",
+    "despair",
+    "despairing",
+    "despairingly",
+]
+calmness = ["calm", "calmness", "calmly"]
+fear = [
+    "afraid",
+    "fear",
+    "fearful",
+    "fearfully",
+    "frightened",
+    "scared",
+    "terrified",
+]
+frustration = ["frustrated", "frustration", "frustrating", "frustratingly"]
+anxiety = ["anxious", "anxiety", "anxiously"]
+relaxation = ["relax", "relaxed", "relaxing", "relaxation"]
+
+[qc.shared_affect_stop_list]
+# Neutrals must not contain category leak terms or this shared list.
+terms = [
+    "angry",
+    "anger",
+    "sad",
+    "sadness",
+    "happy",
+    "happiness",
+    "joy",
+    "joyful",
+    "furious",
+    "rage",
+    "panic",
+    "panicked",
+    "worried",
+    "worry",
+    "stressed",
+    "stress",
+    "peaceful",
+    "serene",
+    "contented",
+    "terrified",
+    "scared",
+    "afraid",
+    "anxious",
+    "calm",
+    "relaxed",
+    "desperate",
+    "frustrated",
+]
+
+[qc.synthetic_artifacts]
+generator_phrases = [
+    "as an ai",
+    "as a language model",
+    "i am an ai",
+    "this story was generated",
+    "gemini",
+]
+opening_chars = 48
+identical_opening_flag_min_count = 25
+repeated_sentence_exclude_min = 3
+
+[sampling]
+random_seed = 20261213
+rng = "numpy.random.PCG64"
+topic_order = "lexicographic_then_pcg64_permutation"
+within_cell_order = "sha256_utf8_story_ascending"
+narratives_per_topic_per_category = 2
+shared_topics_required = 100
+additional_denoising_neutrals_max = 120
+denoising_order = "sha256_utf8_story_ascending"
+
+[partitions]
+discovery_topics = 60
+validation_topics = 20
+test_topics = 20
+
+[human_validation]
+min_narratives_per_category = 30
+min_total_narratives = 210
+independent_raters = 2
+response_set = [
+    "desperation",
+    "calmness",
+    "fear",
+    "frustration",
+    "anxiety",
+    "relaxation",
+    "neutral",
+    "blend_ambiguous",
+]
+blind_to_source_labels = true
+blind_to_model_outputs = true
+llm_judgments_forbidden_as_substitute = true
+test_annotation_isolated = true
+paid_annotation_authorized = false
+# One-versus-rest: rater label == category vs all other labels including blend.
+one_versus_rest_definition = "positive_iff_rater_label_equals_category"
+
+[isolation]
+test_loader_requires_explicit_flag = true
+test_env_var = "ROUTERINTERP_ALLOW_TEST_PARTITION"
+t017_ipr04_lock_required = true
+t020_first_test_access = true

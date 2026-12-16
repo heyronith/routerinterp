@@ -1,0 +1,126 @@
+{
+  "block_reason": null,
+  "dialogue_counts": {
+    "anxiety": 517,
+    "calmness": 619,
+    "desperation": 974,
+    "fear": 507,
+    "frustration": 794,
+    "neutral": 1089,
+    "relaxation": 450
+  },
+  "duplicate_stats": {
+    "n_exact_duplicate_extras": 0,
+    "n_lsh_candidate_pairs_checked": 9115,
+    "n_multi_topic_cluster_exclusions": 0,
+    "n_near_duplicate_pairs_verified": 0,
+    "n_within_topic_near_duplicate_exclusions": 0
+  },
+  "exclusion_reason_counts": {
+    "emotion_or_synonym_leakage": 8,
+    "generator_self_reference": 1,
+    "repeated_sentence_template": 55
+  },
+  "flag_counts": {
+    "leak": 8
+  },
+  "include_by_category": {
+    "anxiety": 1196,
+    "calmness": 1199,
+    "desperation": 1194,
+    "fear": 1196,
+    "frustration": 1186,
+    "neutral": 1168,
+    "relaxation": 1199
+  },
+  "n_candidates": 8400,
+  "n_eligible_topics": 100,
+  "n_include_after_qc": 8338,
+  "perspective_by_category": {
+    "anxiety": {
+      "first": 600,
+      "third": 600
+    },
+    "calmness": {
+      "first": 600,
+      "third": 600
+    },
+    "desperation": {
+      "first": 604,
+      "mixed": 7,
+      "third": 589
+    },
+    "fear": {
+      "first": 599,
+      "third": 601
+    },
+    "frustration": {
+      "first": 600,
+      "third": 600
+    },
+    "neutral": {
+      "first": 535,
+      "mixed": 22,
+      "third": 643
+    },
+    "relaxation": {
+      "first": 599,
+      "mixed": 1,
+      "third": 600
+    }
+  },
+  "raw_category_coverage": {
+    "anxiety": 1200,
+    "calmness": 1200,
+    "desperation": 1200,
+    "fear": 1200,
+    "frustration": 1200,
+    "neutral": 1200,
+    "relaxation": 1200
+  },
+  "sampling_blocked": false,
+  "word_count_by_category": {
+    "anxiety": {
+      "max": 157,
+      "mean": 142.0425,
+      "min": 112,
+      "n": 1200
+    },
+    "calmness": {
+      "max": 153,
+      "mean": 139.92,
+      "min": 113,
+      "n": 1200
+    },
+    "desperation": {
+      "max": 154,
+      "mean": 141.56,
+      "min": 105,
+      "n": 1200
+    },
+    "fear": {
+      "max": 156,
+      "mean": 141.12083333333334,
+      "min": 119,
+      "n": 1200
+    },
+    "frustration": {
+      "max": 154,
+      "mean": 142.38583333333332,
+      "min": 118,
+      "n": 1200
+    },
+    "neutral": {
+      "max": 150,
+      "mean": 134.96,
+      "min": 111,
+      "n": 1200
+    },
+    "relaxation": {
+      "max": 153,
+      "mean": 139.84416666666667,
+      "min": 119,
+      "n": 1200
+    }
+  }
+}

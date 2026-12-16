@@ -1,0 +1,35 @@
+{
+  "human_rater_availability": "unresolved",
+  "independent_raters": 2,
+  "llm_judgments_used": false,
+  "n_by_category": {
+    "anxiety": 30,
+    "calmness": 30,
+    "desperation": 30,
+    "fear": 30,
+    "frustration": 30,
+    "neutral": 30,
+    "relaxation": 30
+  },
+  "n_by_partition": {
+    "discovery": 123,
+    "test": 48,
+    "validation": 39
+  },
+  "n_development_items": 162,
+  "n_test_items": 48,
+  "n_total": 210,
+  "paid_annotation_authorized": false,
+  "ratings": {
+    "human_rater_availability": "unresolved",
+    "llm_substitution_forbidden": true,
+    "missing_or_empty": [
+      "development/ratings_rater_a.csv:empty",
+      "development/ratings_rater_b.csv:empty",
+      "test_sealed/ratings_rater_a.csv:empty",
+      "test_sealed/ratings_rater_b.csv:empty"
+    ],
+    "ratings_available": false
+  },
+  "ratings_collected": false
+}

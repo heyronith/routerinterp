@@ -92,7 +92,7 @@ max_words = 250
 forbid_routing_based_selection = true
 freeze_qc_before_model_analysis = true
 # Duplicate-cluster vs topic-partition conflict: predetermined rule required before T009.
-partition_conflict_rule = "predetermined_exclude_or_group_before_t009"
+partition_conflict_rule = "exclude_multi_topic_clusters_keep_earliest_hash_within_topic"
 
 [human_label_validation]
 # Specification only; no paid annotation authorized; do not execute in R2.

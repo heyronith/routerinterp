@@ -4,7 +4,7 @@ Research repository for investigating whether high-level affective representatio
 
 Primary candidates: desperation and calmness.
 
-Scientific methodology is documented in `RESEARCH_PROTOCOL.md`. Causal estimands: `docs/CAUSAL_ESTIMAND_SPEC.md`. Dataset plan: `data/DATASET_SPEC.md` (no download). Model strategy: `docs/MODEL_SPEC.md` (Huginn-500B; no weight download). Compute feasibility: `docs/COMPUTE_FEASIBILITY.md`. Related work: `literature/RELATED_WORK.md`. Task sequencing and IPR gates: `ROADMAP.md`. T003 local Modal infrastructure; **remote execution is not authorized**. Phase 1 is complete; IPR-01 is **CLEARED**. **T005-A** (local Huginn integration prep) is implemented pending research-lead audit; **T005** remains incomplete until authorized T005-B smoke succeeds. No paid compute or paid annotation is authorized.
+Scientific methodology is documented in `RESEARCH_PROTOCOL.md`. Causal estimands: `docs/CAUSAL_ESTIMAND_SPEC.md`. Dataset plan: `data/DATASET_SPEC.md`. Model strategy: `docs/MODEL_SPEC.md` (Huginn-500B). Compute feasibility: `docs/COMPUTE_FEASIBILITY.md`. Related work: `literature/RELATED_WORK.md`. Task sequencing and IPR gates: `ROADMAP.md`. Phase 1 is complete; IPR-01 is **CLEARED**. T005–T008 are complete; IPR-02 is **CLEARED** under the T009-A research-lead disposition. T009-A prepared the pinned narrative subset locally; test text remains sealed. No paid annotation is authorized. T010 is not authorized.
 
 ## Roles
 

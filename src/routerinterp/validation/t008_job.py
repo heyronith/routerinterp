@@ -103,6 +103,7 @@ def run_t008_validation_campaign(
     tokens_by_len: dict[int, Tensor] | None = None,
     on_durable_flush: Callable[[], None] | None = None,
     stop_on_gate_failure: bool = True,
+    paid_execution_authorized: bool = False,
 ) -> dict[str, Any]:
     """Full pretrained 32-prompt validation with durable per-prompt checkpoints."""
     del tokens_by_len  # catalog-driven; retained for API compatibility
@@ -311,7 +312,7 @@ def run_t008_validation_campaign(
         "no_sealed_dataset": True,
         "no_H1_H3_tests": True,
         "no_T009": True,
-        "paid_execution_authorized": False,
+        "paid_execution_authorized": bool(paid_execution_authorized),
     }
     write_json(out_dir / "summary.json", summary)
     if on_durable_flush:

@@ -1,8 +1,8 @@
 # Dataset specification (T004 + IPR-01-R2)
 
-**Status:** T004 foundation approved at `9395445daed6a7f2cad2db6e267cceaac202e9df`. IPR-01-R1/R2/R3 approved. IPR-01 **CLEARED** at `308b13fd0039367561d3b571fc5e0687851dec4c`. Phase 1 complete.
+**Status:** T004 foundation approved at `9395445daed6a7f2cad2db6e267cceaac202e9df`. IPR-01-R1/R2/R3 approved. IPR-01 **CLEARED** at `308b13fd0039367561d3b571fc5e0687851dec4c`. Phase 1 complete. T009-A freezes QC lists, near-duplicate procedure, and the duplicate-cluster partition rule in `configs/dataset_qc.toml`.
 
-**Scope:** Specification only. This document does **not** authorize bulk download, final dataset generation, human annotation execution, model downloads, Modal runs, or experiments. No paid annotation is authorized.
+**Scope:** T004/IPR-01-R2 remain specification. T009-A executes pinned acquisition, frozen QC, and deterministic sampling at `$0`. Human annotation execution, model inference, and T010 remain unauthorized. No paid annotation is authorized.
 
 **Consistency with `RESEARCH_PROTOCOL.md`:** Sampling, grouping, QC, supplementary design, and construct-validity requirements are authorized under IPR-01-R2. Hypotheses H1–H3 and causal conditions A–D are unchanged. Distinctions between **provisional numerical thresholds** and empirically validated settings are mandatory.
 
@@ -72,7 +72,9 @@ Related source emotions (`frightened`, `scared`, `terrified`, `stressed`, `worri
 
 If calmness cannot be distinguished empirically from relaxation under the representation-validity tests in §8, **restrict claims** to the validated broader construct (e.g. low-arousal positive affect). Do **not** present that outcome as successful validation of calmness-specific representations.
 
-### Provisional synonym / leakage lists (freeze before T009 analysis)
+### Frozen synonym / leakage lists (T009-A)
+
+Exact lists are frozen in `configs/dataset_qc.toml`. Planning seeds:
 
 Exact lists are frozen in code before discovery extraction. Planning seeds (not yet empirically validated):
 
@@ -379,8 +381,8 @@ Implementation: T010–T012; not authorized here.
 
 ## 10. Unresolved scientific decisions
 
-- Exact synonym lists and near-duplicate threshold (provisional 0.9) pending freeze at T009 start.
-- Predetermined duplicate-cluster vs topic-partition conflict resolution rule (must be written before T009 execution).
+- Exact synonym lists and near-duplicate threshold 0.9: **frozen in T009-A** (`configs/dataset_qc.toml`, `docs/T009_QC_FREEZE.md`).
+- Duplicate-cluster rule: **exclude multi-topic clusters; keep earliest hash within topic** (T009-A).
 - Whether optional automated semantic-consistency models are used.
 - Final list of ~96 supplementary prompts, templates, answer keys, and source licenses (generation deferred).
 - Which held-out diagnostic prompts carry which functional metrics.
@@ -398,7 +400,7 @@ Implementation: T010–T012; not authorized here.
 | Step | Task | Authorized now? |
 | --- | --- | --- |
 | This specification (T004 + R2 amendments) | T004 / IPR-01-R2 | Yes (docs only) |
-| Download / prepare subset | T009 | No |
+| Download / prepare subset | T009-A | Yes (`$0`; this task) |
 | Human annotation execution | T009+ | No (and no paid annotation authorized) |
 | Representation extraction / lexical baselines | T010–T011 | No |
 | External phase review | IPR-01 | **CLEARED** (final re-review at `308b13f`; see `reviews/IPR-01-FINAL.md`) |

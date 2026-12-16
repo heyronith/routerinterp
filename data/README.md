@@ -2,7 +2,9 @@
 
 Local datasets and caches belong here. They are gitignored except specification docs.
 
-- `DATASET_SPEC.md` — T004 sampling, QC, and provenance specification (no download).
-- Actual parquet/JSONL artifacts are **not** committed.
+- `DATASET_SPEC.md` — T004 sampling, QC, and provenance specification.
+- T009-A acquires the pinned narrative files locally under `data/raw/` and writes prepared partitions under `data/prepared/`. Those artifacts are **not** committed.
+- Test narratives are stored only in `data/prepared/test_sealed/` and must not be loaded by discovery or calibration code.
+- Manifests and hashes without test text: `execution_records/t009_a/`.
 
-Do not bulk-download or generate the final dataset until an authorized later task (T009).
+Human annotation execution and T010 remain unauthorized. No paid annotation is authorized.

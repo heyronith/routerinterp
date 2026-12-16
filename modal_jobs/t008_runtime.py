@@ -229,6 +229,7 @@ def t008_validation_orchestrator(git_commit_sha: str) -> dict[str, Any]:
         catalog=catalog,
         on_durable_flush=_flush,
         stop_on_gate_failure=True,
+        paid_execution_authorized=True,
     )
     payload = {
         **summary,

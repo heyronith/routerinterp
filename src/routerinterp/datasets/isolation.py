@@ -1,0 +1,74 @@
+"""Test-partition isolation for T009-A.
+
+Discovery and calibration code must load development records only.
+Test narratives stay sealed until the T017/IPR-04 lock and T020 access.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+from pathlib import Path
+from typing import Any
+
+from routerinterp.datasets.paths import prepared_root
+
+
+class PartitionSealedError(RuntimeError):
+    """Raised when sealed test narratives are requested during development."""
+
+
+# Backward-compatible alias used by callers.
+TestPartitionSealedError = PartitionSealedError
+
+
+def development_path() -> Path:
+    return prepared_root() / "development" / "records.jsonl"
+
+
+def denoising_path() -> Path:
+    return prepared_root() / "development" / "denoising_neutrals.jsonl"
+
+
+def test_path() -> Path:
+    return prepared_root() / "test_sealed" / "records.jsonl"
+
+
+def _read_jsonl(path: Path) -> list[dict[str, Any]]:
+    rows: list[dict[str, Any]] = []
+    with path.open(encoding="utf-8") as handle:
+        for line in handle:
+            line = line.strip()
+            if line:
+                rows.append(json.loads(line))
+    return rows
+
+
+def load_development_records(
+    *, include_validation: bool = True
+) -> list[dict[str, Any]]:
+    """Load discovery (and optionally validation) narratives. Never test."""
+    rows = _read_jsonl(development_path())
+    allowed = {"discovery", "validation"} if include_validation else {"discovery"}
+    out = []
+    for row in rows:
+        if row.get("partition") == "test":
+            raise TestPartitionSealedError(
+                "development file contained a test-partition record"
+            )
+        if row.get("partition") in allowed:
+            out.append(row)
+    return out
+
+
+def load_denoising_neutrals() -> list[dict[str, Any]]:
+    return _read_jsonl(denoising_path())
+
+
+def load_test_records(*, allow_test: bool = False) -> list[dict[str, Any]]:
+    env_ok = os.environ.get("ROUTERINTERP_ALLOW_TEST_PARTITION") == "1"
+    if not (allow_test and env_ok):
+        raise TestPartitionSealedError(
+            "test partition is sealed until T017/IPR-04 lock and T020 access"
+        )
+    return _read_jsonl(test_path())

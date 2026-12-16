@@ -434,7 +434,7 @@ def campaign_suite_plan() -> dict[str, Any]:
     """Declare the full validation suite for research-lead approval."""
     return {
         "task_id": "T008",
-        "prepare_task_id": "T008-A",
+        "prepare_task_id": "T008-A-R2",
         "policy_id": POLICY_ID,
         "tests": [
             "hooked_vs_unhooked_equality",

@@ -1,0 +1,101 @@
+{
+  "annotation": {
+    "human_rater_availability": "unresolved",
+    "independent_raters": 2,
+    "llm_judgments_used": false,
+    "n_by_category": {
+      "anxiety": 30,
+      "calmness": 30,
+      "desperation": 30,
+      "fear": 30,
+      "frustration": 30,
+      "neutral": 30,
+      "relaxation": 30
+    },
+    "n_by_partition": {
+      "discovery": 123,
+      "test": 48,
+      "validation": 39
+    },
+    "n_development_items": 162,
+    "n_test_items": 48,
+    "n_total": 210,
+    "paid_annotation_authorized": false,
+    "ratings_collected": false
+  },
+  "expenditure_usd": 0.0,
+  "git_commit_sha_at_prepare": "c5124cdb34362a384a0423d37b63ec4e7c72d207",
+  "no_gpu": true,
+  "no_modal": true,
+  "no_model_inference": true,
+  "no_t010": true,
+  "ok": true,
+  "prepared_at_utc": "2026-12-16T02:31:19.007553+00:00",
+  "prepared_root": "data/prepared",
+  "qc": {
+    "exclusion_reason_counts": {
+      "emotion_or_synonym_leakage": 8,
+      "generator_self_reference": 1,
+      "repeated_sentence_template": 55
+    },
+    "n_eligible_topics": 100,
+    "n_include_after_qc": 8338
+  },
+  "sampling": {
+    "category_by_partition": {
+      "discovery": {
+        "anxiety": 120,
+        "calmness": 120,
+        "desperation": 120,
+        "fear": 120,
+        "frustration": 120,
+        "neutral": 120,
+        "relaxation": 120
+      },
+      "test": {
+        "anxiety": 40,
+        "calmness": 40,
+        "desperation": 40,
+        "fear": 40,
+        "frustration": 40,
+        "neutral": 40,
+        "relaxation": 40
+      },
+      "validation": {
+        "anxiety": 40,
+        "calmness": 40,
+        "desperation": 40,
+        "fear": 40,
+        "frustration": 40,
+        "neutral": 40,
+        "relaxation": 40
+      }
+    },
+    "hashes": {
+      "denoising_hash": "48944f4796088f66aa042bd2af83082e31c34823c20174132432da279f039460",
+      "development_hash": "61d0e0e0a40914ef4faa18cfa042866ea05880344739c35dcdb5e4d9067f22a1",
+      "joint_primary_and_denoising_hash": "0fedc7f5ec2220304728cabe69e10ae61ac43a32ee73fdd63d6464e75220755e",
+      "primary_dataset_hash": "e3af965e0abb1abc54a3816ddb5c1b1422ad7d171650d1a2d0a59f525adf01ce",
+      "test_hash": "7edf947bd0d367b884acc720b5513bdbf5318ed24126a536d5a3251c93781ec9"
+    },
+    "n_denoising": 120,
+    "n_eligible_topics": 100,
+    "n_primary": 1400,
+    "n_topics_by_partition": {
+      "discovery": 60,
+      "test": 20,
+      "validation": 20
+    },
+    "partition_counts": {
+      "discovery": 840,
+      "test": 280,
+      "validation": 280
+    },
+    "seed": 20261213,
+    "test_text_omitted_from_this_report": true
+  },
+  "source_revision": "720f2eb3173a77ca70ebef8ed091fc1844f70340",
+  "supplementary_final_prompts_generated": false,
+  "task_id": "T009-A",
+  "test_partition_sealed": true
+}

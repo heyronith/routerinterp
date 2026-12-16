@@ -1,0 +1,18 @@
+{
+  "correction_id": "T009-A-P2-F3",
+  "finding_id": "P2-F3",
+  "historical_artifacts_preserved": true,
+  "historical_commit": "c5124cdb34362a384a0423d37b63ec4e7c72d207",
+  "observed_historical_fields": {
+    "execution_records/t008_b/summary.json:paid_execution_authorized": false,
+    "execution_records/t008_b/summary.json:prepare_task_id": "T008-A-R2",
+    "execution_records/t008_b/summary.json:campaign_plan.prepare_task_id": "T008-A"
+  },
+  "producing_code_correction": {
+    "src/routerinterp/validation/t008_campaign.py:campaign_suite_plan.prepare_task_id": "T008-A-R2",
+    "src/routerinterp/validation/t008_job.py:paid_execution_authorized": "caller-supplied; paid GPU path passes true",
+    "modal_jobs/t008_runtime.py:paid_execution_authorized": true
+  },
+  "note": "Historical T008-B JSON files were not rewritten. This record documents the metadata correction in producing code only.",
+  "task_id": "T009-A"
+}
