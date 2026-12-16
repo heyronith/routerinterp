@@ -1,0 +1,16 @@
+{
+  "apply_at": "recurrent_routers_in_measurement_window",
+  "bias_magnitude_may_not_change_without_new_prereg": true,
+  "control_id": "T008-eng-router-logit-bias-v1",
+  "end_of_core_physical_layer": 19,
+  "independent_of_scientific_dataset": true,
+  "logit_bias": 5.0,
+  "measurement_layers": [
+    8,
+    9,
+    10
+  ],
+  "parameters_frozen": true,
+  "target_expert_id": 0,
+  "window_description": "Single-shot engineering router-logit bias is applied on recurrent iterations after the intervention boundary at the end-of-core site (physical layer 19). Routing and downstream hidden-state effects are measured on primary window layers 8\u201310 in subsequent iterations. Identity reproduction uses A\u2194C (clean) and B\u2194D (engineered) under indices_and_weights clamping."
+}

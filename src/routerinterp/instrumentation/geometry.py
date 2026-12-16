@@ -129,19 +129,34 @@ def assert_pretrained_bf16_placement(model: HuginnMinimal) -> dict[str, Any]:
 def assert_runtime_version_pin(
     *,
     require_cuda_build: bool = False,
+    require_exact_match: bool | None = None,
 ) -> dict[str, Any]:
-    """Require the locked torch version pin for pretrained causal work."""
+    """Require the locked torch version pin for pretrained causal work.
+
+    Production Path-C (``require_cuda_build=True``) demands the exact pinned
+    string ``2.6.0+cu124`` (T008-A-R1). CPU fixtures may match the version
+    prefix only when exact match is not required.
+    """
     ver = str(torch.__version__)
     pinned = PINNED_TORCH_CUDA
-    # Accept exact pin or wheel with matching major.minor.patch prefix.
     pinned_prefix = pinned.split("+")[0]
-    if not (ver == pinned or ver.startswith(pinned_prefix)):
-        raise NumericalPolicyMismatchError(
-            f"torch version {ver!r} does not match locked pin {pinned!r}"
-        )
+    exact = (
+        bool(require_cuda_build)
+        if require_exact_match is None
+        else bool(require_exact_match)
+    )
     if require_cuda_build and "+cu" not in ver:
         raise NumericalPolicyMismatchError(
             f"pretrained Path-C expects CUDA torch build {pinned!r}, got {ver!r}"
+        )
+    if exact:
+        if ver != pinned:
+            raise NumericalPolicyMismatchError(
+                f"torch version {ver!r} does not exactly match pinned {pinned!r}"
+            )
+    elif not (ver == pinned or ver.startswith(pinned_prefix)):
+        raise NumericalPolicyMismatchError(
+            f"torch version {ver!r} does not match locked pin {pinned!r}"
         )
     return {
         "ok": True,
@@ -149,11 +164,17 @@ def assert_runtime_version_pin(
         "pinned_torch_cuda": pinned,
         "matched_prefix": pinned_prefix,
         "require_cuda_build": require_cuda_build,
+        "require_exact_match": exact,
+        "exact_match": ver == pinned,
     }
 
 
 def assert_checkpoint_provenance(
     provenance: dict[str, Any] | None,
+    *,
+    expected_manifest_sha256: str | None = None,
+    expected_checkpoint_id: str | None = None,
+    expected_hub_revision: str | None = None,
 ) -> dict[str, Any]:
     """Require checkpoint provenance for pretrained causal executions."""
     if provenance is None:
@@ -171,11 +192,29 @@ def assert_checkpoint_provenance(
         raise NumericalPolicyMismatchError(
             "provenance.checkpoint_id must be a non-empty string"
         )
+    if expected_manifest_sha256 is not None and manifest != expected_manifest_sha256:
+        raise NumericalPolicyMismatchError(
+            f"manifest_sha256 {manifest!r} != expected {expected_manifest_sha256!r}"
+        )
+    if expected_checkpoint_id is not None and ckpt != expected_checkpoint_id:
+        raise NumericalPolicyMismatchError(
+            f"checkpoint_id {ckpt!r} != expected {expected_checkpoint_id!r}"
+        )
+    hub_rev = provenance.get("hub_revision")
+    if expected_hub_revision is not None:
+        if hub_rev is not None and hub_rev != expected_hub_revision:
+            raise NumericalPolicyMismatchError(
+                f"hub_revision {hub_rev!r} != expected {expected_hub_revision!r}"
+            )
     return {
         "ok": True,
         "manifest_sha256": manifest,
         "checkpoint_id": ckpt,
+        "hub_revision": hub_rev,
         "keys_present": sorted(provenance.keys()),
+        "pins_enforced": bool(
+            expected_manifest_sha256 or expected_checkpoint_id or expected_hub_revision
+        ),
     }
 
 
@@ -249,12 +288,19 @@ def assert_causal_runtime_policy(
         )
 
     bf16 = assert_pretrained_bf16_placement(model)
-    # CPU CI may run 2.6.0+cpu; production Path-C uses the CUDA pin.
+    # Production Path-C requires the exact CUDA pin (T008-A-R1).
     version = assert_runtime_version_pin(
-        require_cuda_build=require_cuda_torch_build
+        require_cuda_build=require_cuda_torch_build,
+        require_exact_match=require_cuda_torch_build,
     )
+    from routerinterp.models.pins import load_huginn_pins
+
+    pins = load_huginn_pins()
     provenance = assert_checkpoint_provenance(
-        resolve_load_provenance(model, load_meta)
+        resolve_load_provenance(model, load_meta),
+        expected_manifest_sha256=pins.manifest_sha256,
+        expected_checkpoint_id=pins.checkpoint_id,
+        expected_hub_revision=pins.hub_revision,
     )
     assert_optimizations_disabled(
         intervention_batching=False,

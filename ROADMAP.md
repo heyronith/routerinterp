@@ -111,8 +111,9 @@ May proceed after IPR-01 clearance. T005-A is the authorized local preparation; 
 | Stock-kernel equivalence | Exact stock xLLM CUDA kernel equivalence | **Not blocking** — remains undocumented as established; bounded fidelity claim applies |
 | ITR-01-F11 | Budget accounting note (monthly credits) | Planning only — no code deadline |
 | T007 | Instrumentation (hooks; injection records; clamp/replay; `tokens_per_expert`) | **Implemented**; **T007-R1** + **T007-R2** (`$0`) — live module Path-C enforcement, downstream positive control, T008 acceptance criteria; reports `docs/T007_R1_CORRECTION_REPORT.md`, `docs/T007_R2_CORRECTION_REPORT.md` |
-| T008-A | Instrumentation validation preparation (preflight, campaign, prereg, Modal readiness; $0) | **Prepare complete** — evidence `execution_records/t008_a/`; **no GPU yet**; awaiting expenditure approval |
-| T008 | Instrumentation validation execution (hooked=unhooked; identity; engineering positive control; throughput; expanded prefix-cache) | Prepared in T008-A; **not launched** |
+| T008-A | Instrumentation validation preparation (preflight, campaign, prereg, Modal readiness; $0) | **Prepare complete** — evidence `execution_records/t008_a/` (preserved) |
+| T008-A-R1 | Execution readiness corrections (32-prompt catalog, pooled math, detached Modal, stop-on-fail; $0) | **Prepare complete** — evidence `execution_records/t008_a_r1/`; **no GPU yet** |
+| T008 | Instrumentation validation execution (hooked=unhooked; identity; engineering positive control; throughput; expanded prefix-cache) | Prepared in T008-A-R1; **not launched** |
 | IPR-02 | Phase 2 external review | Pending (after T008) |
 
 ## Phase 3 — Representations

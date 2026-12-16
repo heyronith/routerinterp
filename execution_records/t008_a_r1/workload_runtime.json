@@ -1,0 +1,20 @@
+{
+  "base_total": 674,
+  "billable_seconds": 427.1759654015338,
+  "gpu_memory_gib": 48.0,
+  "identity_forwards": 480,
+  "instrumentation_overhead_factor": 1.15,
+  "instrumented_total": 775.0999999999999,
+  "intervention_batching_enabled": false,
+  "marginal_gpu_seconds": 127.17596540153379,
+  "n_prompts": 32,
+  "peak_parameter_memory_gib": 16.360081672668457,
+  "per_prompt_identity_forwards": 15,
+  "positive_control_forwards": 12,
+  "prefix_cache_forwards": 48,
+  "sec_per_full_forward_measured": 0.16407684866666727,
+  "single_allocation_required": true,
+  "stability_extra_forwards": 128,
+  "startup_seconds": 300.0,
+  "throughput_forwards": 6
+}

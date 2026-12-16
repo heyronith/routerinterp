@@ -1,6 +1,6 @@
-"""T008 instrumentation-validation resource estimate (prepare only; $0).
+"""T008 instrumentation-validation resource estimate (T008-A-R1).
 
-Proposed campaign ceiling for research-lead approval. No paid launch in T008-A.
+Recalculated for the actual 32-prompt workload. Prepare-only; no paid launch.
 """
 
 from __future__ import annotations
@@ -8,11 +8,19 @@ from __future__ import annotations
 from typing import Any
 
 from routerinterp.execution.budget import ResourceSpec, estimate_cost
+from routerinterp.fidelity.eval_plans import MEASURED_FULL_FORWARD_SECONDS
 from routerinterp.models.calib_estimate import PINNED_EXISTING_IMAGE_ID
+from routerinterp.models.compute_cost import load_pricing
 from routerinterp.models.s0_estimate import watchdog_seconds_for_spec
+from routerinterp.validation.t008_preregistration import (
+    COMPLETED_RECURRENCES_SET,
+    N_PROMPTS,
+    N_REPEATS_ROUTING_STABILITY,
+    SEQUENCE_LENGTHS,
+)
 
 WORKSPACE_ID = "ronithworks"
-CAMPAIGN_CEILING_USD = 5.0
+CAMPAIGN_CEILING_USD = 8.0
 TASK_ID = "T008"
 GPU = "L40S"
 PINNED_IMAGE_ID = PINNED_EXISTING_IMAGE_ID
@@ -22,14 +30,68 @@ CPU_PREFLIGHT_RUN_ID = "T008-cpu-preflight"
 CPU_PREFLIGHT_CEILING_USD = 0.15
 
 GPU_RUN_ID = "T008-l40s-instrumentation-validation"
-GPU_CEILING_USD = 4.50
+GPU_CEILING_USD = 7.50
 
-GPU_MAX_RUNTIME_SECONDS = 2400.0
+STARTUP_SECONDS = 300.0
+
+
+def workload_forward_counts(*, n_prompts: int = N_PROMPTS) -> dict[str, Any]:
+    """Count full forwards for the preregistered 32-prompt campaign."""
+    # Per prompt: hooked+unhooked originals (~3), causal A (1), stability repeats,
+    # clamp/replay (~3), A–D pack (4), reinjection (1) ≈ 3+1+3+3+4+1 = 15
+    per_prompt_identity = 15
+    identity_forwards = n_prompts * per_prompt_identity
+    # Stability repeats beyond the first original forward already counted above.
+    stability_extra = n_prompts * max(0, N_REPEATS_ROUTING_STABILITY - 1)
+    # Positive control A–D + zero-bias A–D + 4 random B ≈ 4+4+4 = 12
+    positive_control = 12
+    # Prefix-cache: 4 lengths × 3 recurrence boundaries × 2 kinds × ~2 (cached+uncached)
+    prefix = len(SEQUENCE_LENGTHS) * len(COMPLETED_RECURRENCES_SET) * 2 * 2
+    # Throughput timed hooked+unhooked
+    throughput = 6
+    base = identity_forwards + stability_extra + positive_control + prefix + throughput
+    instrumented = base * 1.15
+    return {
+        "n_prompts": n_prompts,
+        "per_prompt_identity_forwards": per_prompt_identity,
+        "identity_forwards": identity_forwards,
+        "stability_extra_forwards": stability_extra,
+        "positive_control_forwards": positive_control,
+        "prefix_cache_forwards": prefix,
+        "throughput_forwards": throughput,
+        "base_total": base,
+        "instrumentation_overhead_factor": 1.15,
+        "instrumented_total": instrumented,
+        "sec_per_full_forward_measured": MEASURED_FULL_FORWARD_SECONDS,
+    }
+
+
+def workload_runtime_seconds(*, n_prompts: int = N_PROMPTS) -> dict[str, Any]:
+    counts = workload_forward_counts(n_prompts=n_prompts)
+    marginal = float(counts["instrumented_total"]) * MEASURED_FULL_FORWARD_SECONDS
+    billable = marginal + STARTUP_SECONDS
+    # Memory: single BF16 allocation + activation headroom on L40S 48 GiB.
+    peak_param_gib = 8_783_251_968 * 2 / (1024**3)
+    return {
+        **counts,
+        "startup_seconds": STARTUP_SECONDS,
+        "marginal_gpu_seconds": marginal,
+        "billable_seconds": billable,
+        "peak_parameter_memory_gib": peak_param_gib,
+        "gpu_memory_gib": 48.0,
+        "single_allocation_required": True,
+        "intervention_batching_enabled": False,
+    }
+
+
+def recommended_gpu_max_runtime_seconds() -> float:
+    rt = workload_runtime_seconds()
+    # 2× headroom over billable estimate, minimum 3600s for 32-prompt suite.
+    return max(3600.0, float(rt["billable_seconds"]) * 2.0)
+
+
+GPU_MAX_RUNTIME_SECONDS = recommended_gpu_max_runtime_seconds()
 ORCHESTRATOR_TIMEOUT_SECONDS = GPU_MAX_RUNTIME_SECONDS
-
-# Prefix-cache + hooked/unhooked + positive control across natural-text bins.
-SEQUENCE_LENGTHS: tuple[int, ...] = (32, 64, 128, 256)
-COMPLETED_RECURRENCES_SET: tuple[int, ...] = (2, 4, 6)
 
 
 def cpu_preflight_spec() -> ResourceSpec:
@@ -107,14 +169,27 @@ def cpu_preflight_cost_plan() -> dict[str, Any]:
 
 
 def gpu_t008_cost_plan() -> dict[str, Any]:
+    workload = workload_runtime_seconds()
+    pricing = load_pricing()
+    billable = float(workload["billable_seconds"])
+    # Cross-check ResourceSpec estimate against measured-forward bottom-up.
+    bottom_up = (
+        billable * float(pricing["gpu_usd_per_sec"]["L40S"])
+        + billable * 8.0 * float(pricing["cpu_usd_per_core_per_sec"])
+        + billable * 48.0 * float(pricing["memory_usd_per_gib_per_sec"])
+    )
     return _plan(
         run_id=GPU_RUN_ID,
         ceiling=GPU_CEILING_USD,
         spec=l40s_t008_spec(),
-        scope="instrumentation_validation_campaign",
+        scope="instrumentation_validation_32_prompt_campaign",
         extra={
             "sequence_lengths": list(SEQUENCE_LENGTHS),
             "completed_recurrences": list(COMPLETED_RECURRENCES_SET),
+            "n_prompts": N_PROMPTS,
+            "prompts_per_bin": 8,
+            "workload": workload,
+            "bottom_up_estimate_usd": bottom_up,
             "intervention_batching": False,
             "cpu_fixture_allowance": False,
             "no_sealed_dataset": True,
@@ -123,7 +198,9 @@ def gpu_t008_cost_plan() -> dict[str, Any]:
             "no_T009": True,
             "requires_prior_cpu_preflight_ok": True,
             "detached_modal": True,
-            "durable_checkpoints": True,
+            "genuinely_detached_r4_pattern": True,
+            "durable_per_prompt_checkpoints": True,
+            "stop_on_mandatory_gate_failure": True,
             "termination_verification_required": True,
         },
     )
@@ -133,23 +210,30 @@ def campaign_cost_plan() -> dict[str, Any]:
     cpu = cpu_preflight_cost_plan()
     gpu = gpu_t008_cost_plan()
     total = float(cpu["estimate_usd"]) + float(gpu["estimate_usd"])
+    bottom_up = float(gpu.get("bottom_up_estimate_usd") or 0.0)
+    combined_bottom = float(cpu["estimate_usd"]) + bottom_up
     return {
         "task_id": TASK_ID,
-        "prepare_task_id": "T008-A",
+        "prepare_task_id": "T008-A-R1",
         "campaign_ceiling_usd": CAMPAIGN_CEILING_USD,
         "cpu_preflight": cpu,
         "gpu": gpu,
         "combined_estimate_usd": total,
-        "within_campaign_ceiling": total <= CAMPAIGN_CEILING_USD + 1e-9,
+        "combined_bottom_up_usd": combined_bottom,
+        "within_campaign_ceiling": (
+            max(total, combined_bottom) <= CAMPAIGN_CEILING_USD + 1e-9
+        ),
         "requires_expenditure_approval": True,
         "paid_launch_in_t008_a": False,
+        "paid_launch_in_t008_a_r1": False,
         "ledger_note": (
             "Authorization ledger consumption is not Modal billed expenditure."
         ),
         "intervention_batching_enabled": False,
+        "workload_n_prompts": N_PROMPTS,
         "ok": (
             bool(cpu["within_ceiling"])
             and bool(gpu["within_ceiling"])
-            and total <= CAMPAIGN_CEILING_USD + 1e-9
+            and max(total, combined_bottom) <= CAMPAIGN_CEILING_USD + 1e-9
         ),
     }

@@ -1,14 +1,14 @@
-"""T008: CPU preflight then L40S instrumentation validation.
+"""T008: CPU preflight then genuinely detached L40S instrumentation validation.
 
-T008-A is prepare-only ($0). Detached Modal execution paths are wired for
-research-lead approval but refuse launch without activatable authorization.
+T008-A-R1 is prepare-only ($0). Follows the R4 orchestrator pattern:
+``app.run(detach=True)`` + ``Function.spawn`` + reconnect/finalize.
 No sealed dataset, affect directions, H1–H3 tests, or T009.
 """
 
 from __future__ import annotations
 
 import json
-import os
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -36,7 +36,6 @@ from routerinterp.execution.s0_records import (
     promote_execution_record,
     write_runtime_record,
 )
-from routerinterp.execution.watchdog import AggregateWatchdog
 from routerinterp.fidelity.calibration_runtime import (
     ATTACHED_SOURCE_MODULES,
     attach_current_source_to_existing_image,
@@ -44,13 +43,9 @@ from routerinterp.fidelity.calibration_runtime import (
 from routerinterp.fidelity.differential_job import load_pretrained_shared_model
 from routerinterp.fidelity.monitored_launch import (
     monitored_launch_protocol,
-    start_numerical_monitor,
-    stop_numerical_monitor,
     verify_termination_evidence,
-    wait_for_monitor_heartbeats,
 )
 from routerinterp.fidelity.numerical_policy import POLICY_ID, locked_policy_dict
-from routerinterp.fidelity.tokenizer_prompts import ensure_pinned_tokenizer
 from routerinterp.models.checkpoint import (
     DEFAULT_ARTIFACT_SUBDIR,
     DEFAULT_MODELS_VOLUME,
@@ -61,21 +56,26 @@ from routerinterp.validation.t008_estimate import (
     GPU_RUN_ID,
     ORCHESTRATOR_TIMEOUT_SECONDS,
     PINNED_IMAGE_ID,
-    SEQUENCE_LENGTHS,
     TASK_ID,
+    campaign_cost_plan,
     cpu_preflight_spec,
     l40s_t008_spec,
 )
 from routerinterp.validation.t008_job import run_t008_validation_campaign, write_json
 from routerinterp.validation.t008_preflight import (
+    EXPECTED_CHECKPOINT_ID,
+    EXPECTED_HUB_REVISION,
+    EXPECTED_MANIFEST_SHA256,
     build_cpu_preflight_report,
     finalize_preflight_report,
 )
 from routerinterp.validation.t008_prepare import construct_execution_plan
 from routerinterp.validation.t008_preregistration import statistical_preregistration
+from routerinterp.validation.t008_prompts import build_prompt_catalog
 
 EVIDENCE_DIR = Path("execution_records/t008")
 STATUS_VOLUME_SUBDIR = "t008/status"
+CHECKPOINT_VOLUME_SUBDIR = "t008/prompt_checkpoints"
 
 try:
     import modal
@@ -96,29 +96,6 @@ GPU_KWARGS = function_kwargs_from_spec(GPU_SPEC)
 
 _cpu_runtime: dict[str, Any] | None = None
 _gpu_runtime: dict[str, Any] | None = None
-
-# Natural-text seed paragraphs for tokenizer-length bins (not sealed dataset).
-_NATURAL_TEXTS: tuple[str, ...] = (
-    "The quiet harbor reflected the late afternoon light as fishermen "
-    "mended their nets and talked about weather patterns along the coast. "
-    "Children collected shells near the wooden pier while gulls circled "
-    "above the market stalls selling fruit, bread, and fresh fish. "
-    "A small ferry crossed the channel every hour, carrying workers and "
-    "visitors between the island villages and the mainland town square.",
-    "Scientists carefully documented each observation in their field notes, "
-    "comparing measurements across seasons and writing clear summaries so "
-    "that later teams could reproduce the study without ambiguity. "
-    "They recorded temperature, humidity, and wind direction at regular "
-    "intervals and photographed the sampling sites from multiple angles.",
-    "In the library reading room, sunlight filtered through tall windows "
-    "onto oak tables stacked with notebooks, maps, and annotated volumes. "
-    "Students whispered about upcoming exams while a librarian sorted "
-    "returns and updated the catalog with new arrivals from distant archives.",
-    "The mountain trail climbed through pine forests into open meadows "
-    "where wildflowers marked the edges of ancient stone walls. Hikers "
-    "paused at a ridge overlook to watch clouds drift across the valley "
-    "and share water before continuing toward the alpine lake.",
-)
 
 
 def reset_t008_runtime() -> None:
@@ -158,27 +135,6 @@ def _build_image() -> Any:
     return image
 
 
-def _build_tokens_by_len(device: Any) -> dict[int, Any]:
-    import torch
-
-    tok = ensure_pinned_tokenizer()
-    out: dict[int, Any] = {}
-    text = " ".join(_NATURAL_TEXTS)
-    ids_full = tok.encode(text, add_bos=True, add_eos=False)
-    for seq_len in SEQUENCE_LENGTHS:
-        if len(ids_full) < seq_len:
-            # Repeat natural text until the bin is fillable.
-            reps = (seq_len // max(1, len(ids_full))) + 2
-            ids_full = tok.encode(
-                (" ".join(_NATURAL_TEXTS) + " ") * reps,
-                add_bos=True,
-                add_eos=False,
-            )
-        clipped = ids_full[:seq_len]
-        out[seq_len] = torch.tensor([clipped], dtype=torch.long, device=device)
-    return out
-
-
 def cpu_preflight_remote_job(git_commit_sha: str) -> dict[str, Any]:
     if not git_commit_sha:
         raise RuntimeError("execution Git SHA required")
@@ -192,7 +148,8 @@ def cpu_preflight_remote_job(git_commit_sha: str) -> dict[str, Any]:
     return report
 
 
-def gpu_t008_remote_job(git_commit_sha: str) -> dict[str, Any]:
+def t008_validation_orchestrator(git_commit_sha: str) -> dict[str, Any]:
+    """Remote L40S orchestrator: 32-prompt campaign with durable checkpoints."""
     import modal as modal_mod
     import torch
 
@@ -219,7 +176,8 @@ def gpu_t008_remote_job(git_commit_sha: str) -> dict[str, Any]:
         artifact, device=device, dtype=dtype
     )
     pins = load_huginn_pins()
-    loaded_manifest = (load_meta or {}).get("manifest_sha256")
+    meta = dict(load_meta or {})
+    loaded_manifest = meta.get("manifest_sha256")
     if not loaded_manifest:
         raise RuntimeError("checkpoint load_meta missing manifest_sha256")
     if loaded_manifest != pins.manifest_sha256:
@@ -227,22 +185,34 @@ def gpu_t008_remote_job(git_commit_sha: str) -> dict[str, Any]:
             f"checkpoint manifest_sha256 {loaded_manifest!r} != "
             f"pinned {pins.manifest_sha256!r}"
         )
-    if pins.hub_revision != "f1321d5272a11348d5093ad7ab1d310eb9de2e11":
+    if pins.hub_revision != EXPECTED_HUB_REVISION:
         raise RuntimeError(f"unexpected hub_revision {pins.hub_revision!r}")
-    if pins.checkpoint_id != "checkpoint_0119210":
+    if pins.checkpoint_id != EXPECTED_CHECKPOINT_ID:
         raise RuntimeError(f"unexpected checkpoint_id {pins.checkpoint_id!r}")
+    if pins.manifest_sha256 != EXPECTED_MANIFEST_SHA256:
+        raise RuntimeError("manifest pin mismatch")
+    # Propagate verified pins into load_meta for every causal condition.
+    meta["hub_revision"] = pins.hub_revision
+    meta["checkpoint_id"] = pins.checkpoint_id
+    meta["manifest_sha256"] = pins.manifest_sha256
 
-    tokens_by_len = _build_tokens_by_len(device)
+    catalog = build_prompt_catalog()
     out_root = Path(VOLUME_MOUNT) / STATUS_VOLUME_SUBDIR
     out_root.mkdir(parents=True, exist_ok=True)
+    write_json(out_root / "prompt_catalog_sha256.json", {
+        "catalog_sha256": catalog["catalog_sha256"],
+        "n_prompts": catalog["n_prompts"],
+    })
+    _flush()
     summary = run_t008_validation_campaign(
         model,
-        tokens_by_len=tokens_by_len,
         device=device,
-        load_meta=load_meta or {},
+        load_meta=meta,
         out_dir=out_root,
         git_commit_sha=git_commit_sha,
+        catalog=catalog,
         on_durable_flush=_flush,
+        stop_on_gate_failure=True,
     )
     payload = {
         **summary,
@@ -257,19 +227,24 @@ def gpu_t008_remote_job(git_commit_sha: str) -> dict[str, Any]:
             )
             if k in pre
         },
-        "load_meta": load_meta,
+        "load_meta": meta,
         "volume_status_root": str(out_root),
-        "function_qualname": gpu_t008_remote_job.__qualname__,
+        "function_qualname": t008_validation_orchestrator.__qualname__,
         "retries": 0,
         "locked_policy": locked_policy_dict(),
         "policy_id": POLICY_ID,
         "preregistration": statistical_preregistration(),
         "status": "ok" if summary.get("ok") else "failed",
         "orchestrator_timeout_seconds": ORCHESTRATOR_TIMEOUT_SECONDS,
+        "genuinely_detached": True,
     }
     write_json(out_root / "remote_payload.json", payload)
     _flush()
     return payload
+
+
+# Backward-compatible alias.
+gpu_t008_remote_job = t008_validation_orchestrator
 
 
 def consume_auth(
@@ -338,18 +313,21 @@ def get_gpu_runtime(*, run_id: str = GPU_RUN_ID) -> dict[str, Any]:
     volume = modal.Volume.from_name(MODELS_VOLUME, create_if_missing=False)
     image = _build_image()
     app = modal.App(name=GPU_APP_NAME)
+    orch_kwargs = dict(GPU_KWARGS)
+    orch_kwargs["timeout"] = int(ORCHESTRATOR_TIMEOUT_SECONDS)
     registered = app.function(
         image=image,
         volumes={VOLUME_MOUNT: volume},
-        **GPU_KWARGS,
-    )(gpu_t008_remote_job)
+        **orch_kwargs,
+    )(t008_validation_orchestrator)
     _gpu_runtime = {
         "app": app,
         "image": image,
         "image_id": PINNED_IMAGE_ID,
         "models_volume": volume,
+        "orchestrator": registered,
         "job": registered,
-        "kwargs": dict(GPU_KWARGS),
+        "kwargs": orch_kwargs,
         "resource_spec": GPU_SPEC.__dict__,
     }
     return _gpu_runtime
@@ -433,12 +411,32 @@ def execute_cpu_preflight(
                 pass
 
 
-def execute_gpu_t008(
+def reconnect_commands(app_id: str, function_call_id: str) -> dict[str, str]:
+    return {
+        "function_call_get": (
+            "python -c \"from modal.functions import FunctionCall; "
+            f"r=FunctionCall.from_id({function_call_id!r}).get(timeout=0); "
+            "print(r if r is not None else 'pending')\""
+        ),
+        "function_call_wait": (
+            "python -c \"from modal.functions import FunctionCall; "
+            f"print(FunctionCall.from_id({function_call_id!r}).get())\""
+        ),
+        "modal_app_list": "modal app list",
+        "modal_app_logs": f"modal app logs {app_id}",
+        "volume_status_hint": (
+            f"Status JSON under volume {MODELS_VOLUME}:/{STATUS_VOLUME_SUBDIR}/"
+        ),
+    }
+
+
+def launch_detached_t008(
     authorization: Authorization | None = None,
     *,
     require_cpu_preflight_ok: bool = True,
     run_id: str | None = None,
 ) -> dict[str, Any]:
+    """Genuinely detached Modal launch (R4 pattern): detach=True + spawn."""
     if authorization is None:
         raise PreflightError("GPU T008 refused: authorization missing")
     gpu_run_id = run_id or authorization.run_id or GPU_RUN_ID
@@ -456,156 +454,134 @@ def execute_gpu_t008(
             raise PreflightError(
                 "CPU remote preflight failed; refusing GPU allocation"
             )
+    campaign = campaign_cost_plan()
+    if not campaign.get("ok"):
+        raise PreflightError("campaign cost plan not ok; refusing GPU allocation")
     require_active_auth(gpu_run_id)
     assert_checkpoint_acquired()
-
     git_sha = _git_sha()
-    runtime_dir = Path(
-        os.environ.get("ROUTERINTERP_S0_RUNTIME_DIR", "/tmp/routerinterp_s0_runtime")
-    ).expanduser().resolve()
-    final_dir = Path(
-        os.environ.get(
-            "ROUTERINTERP_S0_FINAL_RECORDS_DIR", "/tmp/routerinterp_s0_final"
-        )
-    ).expanduser().resolve()
-    runtime_dir.mkdir(parents=True, exist_ok=True)
-    final_dir.mkdir(parents=True, exist_ok=True)
-    monitor_meta = start_numerical_monitor(
-        runtime_dir=runtime_dir,
-        final_dir=final_dir,
-        poll_seconds=5.0,
-        heartbeat_seconds=15.0,
-    )
-    app_holder: dict[str, Any] = {"app": None, "app_id": None}
-    watchdog = AggregateWatchdog(
-        limit_seconds=aggregate_watchdog_seconds(GPU_SPEC),
-        stop_fn=lambda: _stop_fn(app_holder["app"], app_id=app_holder.get("app_id")),
-    )
-    watchdog.start()
-    poller = watchdog.start_background_poller(interval_seconds=5.0)
-    try:
-        watchdog.mark_stage("watchdog_armed_pre_remote")
-        watchdog.mark_stage(
-            "monitor_detached_started", detail=str(monitor_meta.get("pid"))
-        )
-        write_runtime_record(
-            "t008_inflight.json",
-            {
-                "status": "inflight",
-                "operation": "instrumentation_validation",
-                "run_id": gpu_run_id,
-                "git_commit_sha": git_sha,
-                "policy_id": POLICY_ID,
-            },
-        )
-        spec, estimated = consume_auth(
-            authorization, run_id=gpu_run_id, spec=GPU_SPEC
-        )
-        watchdog.mark_stage("authorization_consumed", detail=str(estimated))
-        reset_t008_runtime()
-        runtime = get_gpu_runtime(run_id=gpu_run_id)
-        app = runtime["app"]
-        app_holder["app"] = app
-        volume = runtime["models_volume"]
-        volume.hydrate()
-        volume.info()
-        watchdog.mark_stage("volumes_hydrated")
-        with app.run():
-            captured = getattr(app, "app_id", None)
-            if captured:
-                app_holder["app_id"] = str(captured)
-            heartbeat = wait_for_monitor_heartbeats(
-                final_dir, min_heartbeats=1, timeout_seconds=60.0
-            )
-            if not heartbeat.get("ok"):
-                raise PreflightError(f"monitor heartbeat gate failed: {heartbeat!r}")
-            watchdog.mark_stage(
-                "monitor_heartbeat_verified",
-                detail=str(heartbeat.get("heartbeats")),
-            )
-            remote = runtime["job"].remote(git_commit_sha=git_sha)
-            write_json(evidence / "raw_remote.json", remote or {})
-            stop_evidence = _stop_fn(app, app_id=app_holder.get("app_id"))
-            term = verify_termination_evidence(
-                {
-                    **(stop_evidence or {}),
-                    "app_id": app_holder.get("app_id"),
-                    "evidence_app_id": (stop_evidence or {}).get("app_id")
-                    or app_holder.get("app_id"),
-                    "verified": bool(
-                        (stop_evidence or {}).get("verified")
-                        or (stop_evidence or {}).get("terminal_verified")
-                    ),
-                    "state": (stop_evidence or {}).get("state")
-                    or (stop_evidence or {}).get("status"),
-                }
-            )
-            if not term.get("ok"):
-                raise PreflightError(f"verified termination gate failed: {term!r}")
-            gate_ok = bool((remote or {}).get("ok"))
-            payload = {
-                "status": "ok" if gate_ok else "failed",
-                "operation": "instrumentation_validation",
-                "run_id": gpu_run_id,
-                "git_commit_sha": git_sha,
-                "estimated_cost_usd": estimated,
-                "ledger_consumed_usd": estimated,
-                "ledger_vs_billed_note": (
-                    "Ledger consumption is the preflight authorization estimate; "
-                    "Modal billing statements are authoritative for billed spend."
-                ),
-                "app_id": app_holder.get("app_id"),
-                "image_id": runtime.get("image_id"),
-                "resource_spec": spec.__dict__,
-                "watchdog_stages": list(watchdog.stages),
-                "monitor_launch": monitor_meta,
-                "monitor_heartbeats": heartbeat,
-                "termination_evidence": stop_evidence,
-                "termination_verification": term,
-                "result": remote,
-                "no_automatic_retries": True,
-                "no_sealed_dataset": True,
-                "no_H1_H3_tests": True,
-                "no_T009": True,
-                "intervention_batching_enabled": False,
-                "ok": gate_ok and bool(term.get("ok")),
-            }
-            write_json(evidence / "execute_result.json", payload)
-            promote_execution_record("t008_execute_result.json", payload)
-            return payload
-    except BaseException as exc:
-        failure = {
-            "status": "failed",
-            "operation": "instrumentation_validation",
-            "run_id": authorization.run_id,
+    spec, estimated = consume_auth(authorization, run_id=gpu_run_id, spec=GPU_SPEC)
+    reset_t008_runtime()
+    runtime = get_gpu_runtime(run_id=gpu_run_id)
+    app = runtime["app"]
+    volume = runtime["models_volume"]
+    volume.hydrate()
+    volume.info()
+    with app.run(detach=True):
+        app_id = str(getattr(app, "app_id", "") or "")
+        if not is_modal_app_id(app_id):
+            raise RuntimeError(f"missing Modal app_id after detach: {app_id!r}")
+        call = runtime["orchestrator"].spawn(git_sha)
+        call_id = str(call.object_id)
+        launch = {
+            "status": "detached_running",
+            "task_id": TASK_ID,
+            "run_id": gpu_run_id,
+            "app_id": app_id,
+            "app_name": GPU_APP_NAME,
+            "function_call_id": call_id,
             "git_commit_sha": git_sha,
-            "app_id": app_holder.get("app_id"),
-            "error_type": type(exc).__name__,
-            "error": str(exc),
-            "ok": False,
+            "detached": True,
+            "genuinely_detached": True,
+            "estimated_cost_usd": estimated,
+            "ledger_consumed_usd": estimated,
+            "ledger_vs_billed_note": (
+                "Ledger consumption is the preflight authorization estimate; "
+                "Modal billing statements are authoritative for billed spend."
+            ),
+            "resource_spec": spec.__dict__,
+            "image_id": runtime.get("image_id"),
+            "policy_id": POLICY_ID,
+            "campaign": campaign,
+            "aggregate_watchdog_seconds": aggregate_watchdog_seconds(spec),
+            "reconnect": reconnect_commands(app_id, call_id),
+            "volume_status_dir": f"{MODELS_VOLUME}:/{STATUS_VOLUME_SUBDIR}",
+            "volume_checkpoint_subdir": CHECKPOINT_VOLUME_SUBDIR,
+            "launched_at_utc": datetime.now(UTC).isoformat(),
             "no_automatic_retries": True,
+            "no_sealed_dataset": True,
+            "no_H1_H3_tests": True,
+            "no_T009": True,
+            "intervention_batching_enabled": False,
+            "stop_on_mandatory_gate_failure": True,
         }
-        write_json(evidence / "failure.json", failure)
-        promote_execution_record("t008_failure.json", failure)
-        raise
-    finally:
-        try:
-            stop_numerical_monitor(final_dir)
-        except Exception:  # noqa: BLE001
-            pass
-        try:
-            poller.stop()
-        except Exception:  # noqa: BLE001
-            pass
-        try:
-            watchdog.stop()
-        except Exception:  # noqa: BLE001
-            pass
-        if app_holder.get("app") is not None or app_holder.get("app_id"):
-            try:
-                _stop_fn(app_holder.get("app"), app_id=app_holder.get("app_id"))
-            except Exception:  # noqa: BLE001
-                pass
+        write_runtime_record("t008_detached_launch.json", launch)
+        promote_execution_record("t008_detached_launch.json", launch)
+        write_json(evidence / "detached_launch.json", launch)
+        write_json(evidence / "reconnect_commands.json", launch["reconnect"])
+    return launch
+
+
+def poll_function_call(
+    function_call_id: str,
+    *,
+    timeout_seconds: float | None = None,
+) -> Any:
+    from modal.functions import FunctionCall
+
+    return FunctionCall.from_id(function_call_id).get(timeout=timeout_seconds)
+
+
+def finalize_detached_run(
+    *,
+    app_id: str,
+    function_call_id: str,
+    poll_timeout_seconds: float | None = None,
+) -> dict[str, Any]:
+    """Wait for orchestrator result, verify termination, archive slim evidence."""
+    evidence = _evidence_dir()
+    result = poll_function_call(
+        function_call_id, timeout_seconds=poll_timeout_seconds
+    )
+    write_json(evidence / "orchestrator_result_slim.json", result or {})
+    stop_evidence = stop_and_verify_by_app_id(app_id)
+    term = verify_termination_evidence(
+        {
+            **(stop_evidence or {}),
+            "app_id": app_id,
+            "evidence_app_id": (stop_evidence or {}).get("app_id") or app_id,
+            "verified": bool(
+                (stop_evidence or {}).get("verified")
+                or (stop_evidence or {}).get("terminal_verified")
+            ),
+            "state": (stop_evidence or {}).get("state")
+            or (stop_evidence or {}).get("status"),
+        }
+    )
+    gate_ok = bool((result or {}).get("ok")) if isinstance(result, dict) else False
+    payload = {
+        "status": "ok" if gate_ok and term.get("ok") else "failed",
+        "operation": "instrumentation_validation_detached",
+        "app_id": app_id,
+        "function_call_id": function_call_id,
+        "result": result,
+        "termination_evidence": stop_evidence,
+        "termination_verification": term,
+        "ok": gate_ok and bool(term.get("ok")),
+        "genuinely_detached": True,
+        "no_automatic_retries": True,
+        "no_sealed_dataset": True,
+        "no_H1_H3_tests": True,
+        "no_T009": True,
+        "intervention_batching_enabled": False,
+    }
+    write_json(evidence / "finalize_result.json", payload)
+    promote_execution_record("t008_finalize_result.json", payload)
+    return payload
+
+
+def execute_gpu_t008(
+    authorization: Authorization | None = None,
+    *,
+    require_cpu_preflight_ok: bool = True,
+    run_id: str | None = None,
+) -> dict[str, Any]:
+    """Launch genuinely detached T008 validation (does not block on completion)."""
+    return launch_detached_t008(
+        authorization,
+        require_cpu_preflight_ok=require_cpu_preflight_ok,
+        run_id=run_id,
+    )
 
 
 def construct_pipeline_locally() -> dict[str, Any]:
@@ -617,17 +593,19 @@ def construct_pipeline_locally() -> dict[str, Any]:
         "monitor_protocol": monitored_launch_protocol(),
         "modal_sdk_available": modal is not None,
         "execute_entrypoints_ready": True,
-        "paid_launch_in_t008_a_forbidden": True,
+        "launch_entrypoint": "launch_detached_t008",
+        "finalize_entrypoint": "finalize_detached_run",
+        "genuinely_detached_r4_pattern": True,
+        "paid_launch_in_t008_a_r1_forbidden": True,
     }
 
 
 def write_prepare_report(out_dir: Path | None = None) -> dict[str, Any]:
     from routerinterp.validation.t008_prepare import write_prepare_artifacts
 
-    # Durable prepare artifacts under execution_records/t008_a.
+    # Durable prepare artifacts under execution_records/t008_a_r1.
     summary = write_prepare_artifacts(out_dir)
-    # Also mirror modal prepare JSON under the same tree when custom out_dir.
-    out = out_dir or (repo_root() / "execution_records" / "t008_a")
+    out = out_dir or (repo_root() / "execution_records" / "t008_a_r1")
     report = construct_pipeline_locally()
     write_json(out / "modal_detached_prepare.json", report)
     return {**summary, "modal_prepare_ok": bool(report.get("ok"))}

@@ -4,6 +4,14 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T008-A-R1 — Execution readiness corrections (2026-12-15)
+
+- Implement preregistered 32-prompt catalog (8/bin) with archived identities and token hashes.
+- Executable prompt-clustered pooled disagreement, floor comparison, zero-denominator handling.
+- Hooked causal vs original runtime equality (logits, hidden, indices, weights); exact torch/checkpoint pins with load_meta on every condition.
+- Genuinely detached Modal (R4 `detach=True`+spawn); stop-on-fail; durable per-prompt checkpoints; coverage verification.
+- Recalculated 32-prompt workload (proposed ≤$8). Historical `t008_a/` preserved. Evidence `execution_records/t008_a_r1/`. No paid launch.
+
 ### T008-A — Instrumentation validation preparation (2026-12-15)
 
 - Production preflight: exact checkpoint pins; torch `2.6.0+cu124` / L40S / BF16 / exclusive FlashAttention; Path-C cfg metadata refresh after in-place switch; pretrained fixture allowance disabled; complete finite measurement records; mandatory unbypassable zero-bias control.

@@ -1,0 +1,8 @@
+{
+  "catalog_sha256": "054f062c9f28cc95b8ec1014caf5c57bd222b1552dea87619af28ccdf0277082",
+  "errors": [],
+  "n_prompts": 32,
+  "ok": true,
+  "prereg_id": "T008-instrumentation-validation-prereg-v1",
+  "prompts_per_bin": 8
+}

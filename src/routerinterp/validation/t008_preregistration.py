@@ -14,15 +14,13 @@ from routerinterp.instrumentation.positive_control import (
     T008_ACCEPTANCE_CRITERIA,
     engineering_positive_control_spec,
 )
-from routerinterp.validation.t008_estimate import (
-    COMPLETED_RECURRENCES_SET,
-    SEQUENCE_LENGTHS,
-)
 
 PREREG_ID = "T008-instrumentation-validation-prereg-v1"
 STUDY_SEED = 20261215
 N_PROMPTS = 32
 N_REPEATS_ROUTING_STABILITY = 5
+SEQUENCE_LENGTHS: tuple[int, ...] = (32, 64, 128, 256)
+COMPLETED_RECURRENCES_SET: tuple[int, ...] = (2, 4, 6)
 SEQ_BINS = SEQUENCE_LENGTHS
 
 
@@ -189,17 +187,21 @@ def failure_and_stopping_rules() -> dict[str, Any]:
 
 
 def prompt_selection_spec() -> dict[str, Any]:
+    per_bin = N_PROMPTS // len(SEQ_BINS)
     return {
         "n_prompts": N_PROMPTS,
         "seed": STUDY_SEED,
         "seq_bins": list(SEQ_BINS),
+        "prompts_per_bin": per_bin,
         "source": (
-            "diverse natural-text English paragraphs / public-benchmark "
-            "natural contexts (not the sealed scientific affect dataset)"
+            "diverse natural-text English paragraphs "
+            "(not the sealed scientific affect dataset)"
         ),
         "tokenizer": "pinned Huginn tokenizer",
         "scientific_dataset_access": False,
-        "per_bin_minimum": max(1, N_PROMPTS // len(SEQ_BINS)),
+        "per_bin_minimum": per_bin,
+        "require_distinct_prompts_per_bin": True,
+        "archive_prompt_identities_and_token_hashes": True,
         "routing_stability_repeats": N_REPEATS_ROUTING_STABILITY,
         "completed_recurrences_for_prefix_cache": list(COMPLETED_RECURRENCES_SET),
     }

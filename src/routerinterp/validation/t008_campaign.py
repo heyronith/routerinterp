@@ -18,6 +18,7 @@ from routerinterp.fidelity.numerical_policy import POLICY_ID
 from routerinterp.instrumentation.conditions import (
     clamp_to_self_identity,
     replay_to_self_identity,
+    run_causal_condition,
     run_causal_pack,
 )
 from routerinterp.instrumentation.hooks import (
@@ -46,23 +47,96 @@ def hooked_vs_unhooked_equality(
     tokens: Tensor,
     *,
     identical_batch_init: bool = True,
+    allow_cpu_fixture: bool = True,
+    load_meta: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """Compare hooked (intermediates) vs unhooked forward numerical equality."""
-    unhooked = model(tokens, return_intermediates=False)
-    hooked = model(tokens, return_intermediates=True)
-    assert isinstance(unhooked, Tensor)
-    assert isinstance(hooked, dict)
-    logits_h = hooked["logits"]
-    logits_eq = bool(torch.equal(unhooked, logits_h))
-    max_abs = _max_abs(unhooked, logits_h)
-    # Routing presence only on hooked path; equality is logits identity.
+    """Compare hooked causal execution against the original runtime.
+
+    Original runtime: ``model(..., return_intermediates=True)``.
+    Hooked causal: condition-A instrumentation path.
+    Compares logits, final hidden, routing identities, and normalized weights.
+    Also checks unhooked logits match both paths.
+    """
+    unhooked_logits = model(tokens, return_intermediates=False)
+    original = model(tokens, return_intermediates=True)
+    assert isinstance(unhooked_logits, Tensor)
+    assert isinstance(original, dict)
+    causal = run_causal_condition(
+        model,
+        tokens,
+        condition="A",
+        intervention_iteration=0,
+        identical_batch_init=identical_batch_init,
+        allow_cpu_fixture=allow_cpu_fixture,
+        load_meta=load_meta,
+    )
+
+    logits_orig = original["logits"]
+    logits_causal = causal.logits
+    assert logits_causal is not None
+    logits_vs_unhooked = bool(torch.equal(unhooked_logits, logits_orig))
+    logits_causal_eq = bool(torch.equal(logits_orig, logits_causal))
+
+    orig_routing = original["routing"]
+    indices_exact = True
+    weights_exact = True
+    if set(orig_routing.keys()) != set(causal.routing.keys()):
+        indices_exact = False
+        weights_exact = False
+    else:
+        for key in orig_routing:
+            if not torch.equal(orig_routing[key].indices, causal.routing[key].indices):
+                indices_exact = False
+            if not torch.equal(orig_routing[key].scores, causal.routing[key].scores):
+                weights_exact = False
+
+    # Hidden: end-of-core vs post-recurrence state; coda hidden vs original hidden.
+    state_after = original.get("state_after_recurrences")
+    eoc_max_abs = 0.0
+    eoc_eq = False
+    if state_after is not None and causal.end_of_core_states:
+        last_it = max(causal.end_of_core_states)
+        eoc = causal.end_of_core_states[last_it]
+        if eoc.shape == state_after.shape:
+            eoc_max_abs = _max_abs(eoc, state_after)
+            eoc_eq = eoc_max_abs == 0.0
+    causal_final = causal.extras.get("final_hidden")
+    orig_final = original.get("hidden")
+    final_max_abs = 0.0
+    final_eq = False
+    if causal_final is not None and orig_final is not None:
+        if causal_final.shape == orig_final.shape:
+            final_max_abs = _max_abs(causal_final, orig_final)
+            final_eq = final_max_abs == 0.0
+    hidden_eq = eoc_eq and final_eq
+
+    ok = (
+        logits_vs_unhooked
+        and logits_causal_eq
+        and indices_exact
+        and weights_exact
+        and hidden_eq
+        and _max_abs(unhooked_logits, logits_causal) == 0.0
+    )
     return {
-        "ok": logits_eq and max_abs == 0.0,
-        "logits_exact_equal": logits_eq,
-        "logits_max_abs": max_abs,
+        "ok": ok,
+        "logits_unhooked_vs_original_exact": logits_vs_unhooked,
+        "logits_causal_vs_original_exact": logits_causal_eq,
+        "logits_max_abs_causal_vs_unhooked": _max_abs(unhooked_logits, logits_causal),
+        "routing_indices_exact": indices_exact,
+        "routing_normalized_weights_exact": weights_exact,
+        "hidden_states_exact": hidden_eq,
+        "end_of_core_vs_state_after_max_abs": eoc_max_abs,
+        "final_hidden_max_abs": final_max_abs,
+        "n_routing_sites": len(causal.routing),
         "identical_batch_init": identical_batch_init,
-        "hooked_has_routing": "routing" in hooked,
-        "n_routing_sites_hooked": len(hooked.get("routing") or {}),
+        "load_meta_propagated": load_meta is not None,
+        "compared_fields": [
+            "logits",
+            "hidden_states",
+            "routing_indices",
+            "normalized_weights",
+        ],
     }
 
 
@@ -124,17 +198,28 @@ def clamp_and_replay_identity(
     tokens: Tensor,
     *,
     intervention_iteration: int = 0,
+    allow_cpu_fixture: bool = True,
+    load_meta: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     clamp = clamp_to_self_identity(
-        model, tokens, intervention_iteration=intervention_iteration
+        model,
+        tokens,
+        intervention_iteration=intervention_iteration,
+        allow_cpu_fixture=allow_cpu_fixture,
+        load_meta=load_meta,
     )
     replay = replay_to_self_identity(
-        model, tokens, intervention_iteration=intervention_iteration
+        model,
+        tokens,
+        intervention_iteration=intervention_iteration,
+        allow_cpu_fixture=allow_cpu_fixture,
+        load_meta=load_meta,
     )
     return {
         "ok": bool(clamp.get("ok")) and bool(replay.get("ok")),
         "clamp_to_self": clamp,
         "replay_to_self": replay,
+        "load_meta_propagated": load_meta is not None,
     }
 
 
@@ -144,6 +229,8 @@ def complete_abcd_causal_execution(
     tokens: Tensor,
     *,
     intervention_iteration: int = 0,
+    allow_cpu_fixture: bool = True,
+    load_meta: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     delta = engineering_representation_delta(model, scale=0.05, seed=1)
     pack = run_causal_pack(
@@ -151,6 +238,8 @@ def complete_abcd_causal_execution(
         tokens,
         intervention_iteration=intervention_iteration,
         representation_delta=delta,
+        allow_cpu_fixture=allow_cpu_fixture,
+        load_meta=load_meta,
     )
     records_ok = True
     record_reports: dict[str, Any] = {}
@@ -161,11 +250,16 @@ def complete_abcd_causal_execution(
         )
         record_reports[label] = report
         records_ok = records_ok and bool(report["ok"])
+    load_ok = all(
+        bool(pack["conditions"][lab].extras.get("load_meta_propagated"))
+        for lab in ("A", "B", "C", "D")
+    ) or load_meta is None
     return {
-        "ok": bool(pack.get("ok", True)) and records_ok,
+        "ok": bool(pack.get("ok", True)) and records_ok and load_ok,
         "estimands_present": list(pack.get("estimands_available") or []),
         "measurement_records": record_reports,
         "complete_finite_records": records_ok,
+        "load_meta_propagated_all_conditions": load_ok,
     }
 
 
@@ -201,6 +295,8 @@ def predetermined_positive_control(
     tokens: Tensor,
     *,
     intervention_iteration: int = 0,
+    allow_cpu_fixture: bool = True,
+    load_meta: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Run frozen expert-0 / +5 bias control (CPU fixture or pretrained)."""
     result = run_engineering_positive_control(
@@ -210,6 +306,8 @@ def predetermined_positive_control(
         target_expert_id=0,
         logit_bias=5.0,
         run_zero_bias_control=True,
+        allow_cpu_fixture=allow_cpu_fixture,
+        load_meta=load_meta,
     )
     window = engineering_intervention_window_doc()
     return {
@@ -388,4 +486,168 @@ def run_cpu_fixture_campaign_smoke(
             "CPU-fixture smoke only; pretrained Path-C campaign requires "
             "authorized L40S execution after research-lead approval."
         ),
+    }
+
+
+class MandatoryGateFailure(RuntimeError):
+    """Raised to stop the campaign immediately on a failed mandatory gate."""
+
+    def __init__(self, gate: str, detail: dict[str, Any]):
+        self.gate = gate
+        self.detail = detail
+        super().__init__(f"mandatory gate failed: {gate}")
+
+
+def verify_prompt_coverage(
+    catalog: dict[str, Any],
+    completed_prompt_ids: list[str],
+) -> dict[str, Any]:
+    """Require complete coverage of the preregistered 32-prompt catalog."""
+    expected = [p["prompt_id"] for p in catalog["prompts"]]
+    got = list(completed_prompt_ids)
+    missing = sorted(set(expected) - set(got))
+    extra = sorted(set(got) - set(expected))
+    by_bin: dict[int, int] = {}
+    for p in catalog["prompts"]:
+        if p["prompt_id"] in got:
+            by_bin[int(p["seq_bin"])] = by_bin.get(int(p["seq_bin"]), 0) + 1
+    ok = not missing and not extra and len(got) == len(expected)
+    return {
+        "ok": ok,
+        "n_expected": len(expected),
+        "n_completed": len(got),
+        "missing": missing,
+        "extra": extra,
+        "coverage_by_bin": {str(k): v for k, v in sorted(by_bin.items())},
+        "complete": ok,
+    }
+
+
+@torch.inference_mode()
+def run_prompt_validation_cell(
+    model: HuginnMinimal,
+    prompt: dict[str, Any],
+    tokens: Tensor,
+    *,
+    allow_cpu_fixture: bool,
+    load_meta: dict[str, Any] | None,
+    stop_on_gate_failure: bool = True,
+) -> dict[str, Any]:
+    """Run per-prompt mandatory gates; optionally stop immediately on failure."""
+    from routerinterp.validation.t008_pooled import (
+        compare_to_numerical_floor,
+        pool_routing_disagreement_within_prompt,
+    )
+
+    cell: dict[str, Any] = {
+        "prompt_id": prompt["prompt_id"],
+        "seq_bin": prompt["seq_bin"],
+        "text_sha256": prompt["text_sha256"],
+        "token_ids_sha256": prompt["token_ids_sha256"],
+    }
+    hooked = hooked_vs_unhooked_equality(
+        model,
+        tokens,
+        allow_cpu_fixture=allow_cpu_fixture,
+        load_meta=load_meta,
+    )
+    cell["hooked_vs_original"] = hooked
+    if stop_on_gate_failure and not hooked.get("ok"):
+        raise MandatoryGateFailure("hooked_vs_original", hooked)
+
+    # Identity pooled disagreement: original vs causal A must be exact zero.
+    original = model(tokens, return_intermediates=True)
+    assert isinstance(original, dict)
+    causal = run_causal_condition(
+        model,
+        tokens,
+        condition="A",
+        allow_cpu_fixture=allow_cpu_fixture,
+        load_meta=load_meta,
+    )
+    pooled = pool_routing_disagreement_within_prompt(
+        original["routing"], causal.routing
+    )
+    floor_cmp = compare_to_numerical_floor(
+        treatment_pooled_rate=pooled.get("pooled_rate"),
+        floor_pooled_rate=0.0,
+        treatment_denominator=pooled.get("pooled_denominator"),
+        floor_denominator=pooled.get("pooled_denominator"),
+        identity_contrast=True,
+    )
+    cell["pooled_identity"] = {"pool": pooled, "floor_comparison": floor_cmp}
+    if stop_on_gate_failure and not floor_cmp.get("passed"):
+        raise MandatoryGateFailure("pooled_identity", cell["pooled_identity"])
+
+    stability = routing_stability_b1(model, tokens, n_repeats=3)
+    cell["routing_stability_b1"] = stability
+    if stop_on_gate_failure and not stability.get("ok"):
+        raise MandatoryGateFailure("routing_stability_b1", stability)
+
+    clamp = clamp_and_replay_identity(
+        model,
+        tokens,
+        allow_cpu_fixture=allow_cpu_fixture,
+        load_meta=load_meta,
+    )
+    cell["clamp_replay"] = clamp
+    if stop_on_gate_failure and not clamp.get("ok"):
+        raise MandatoryGateFailure("clamp_replay", clamp)
+
+    abcd = complete_abcd_causal_execution(
+        model,
+        tokens,
+        allow_cpu_fixture=allow_cpu_fixture,
+        load_meta=load_meta,
+    )
+    cell["abcd"] = abcd
+    if stop_on_gate_failure and not abcd.get("ok"):
+        raise MandatoryGateFailure("abcd", abcd)
+
+    reinj = reinjection_equation_verification(model, tokens)
+    cell["reinjection"] = reinj
+    if stop_on_gate_failure and not reinj.get("ok"):
+        raise MandatoryGateFailure("reinjection", reinj)
+
+    cell["ok"] = True
+    return cell
+
+
+def assert_campaign_matches_preregistration(
+    catalog: dict[str, Any],
+    prereg: dict[str, Any],
+) -> dict[str, Any]:
+    """Integration check: executable catalog matches locked prereg."""
+    sel = prereg["prompt_selection"]
+    errors: list[str] = []
+    if int(catalog["n_prompts"]) != int(sel["n_prompts"]):
+        errors.append("n_prompts mismatch")
+    if list(catalog["seq_bins"]) != list(sel["seq_bins"]):
+        errors.append("seq_bins mismatch")
+    if int(catalog["seed"]) != int(sel["seed"]):
+        errors.append("seed mismatch")
+    per_bin = int(catalog["prompts_per_bin"])
+    expected_per_bin = int(sel.get("prompts_per_bin") or sel["per_bin_minimum"])
+    if per_bin != expected_per_bin:
+        errors.append(
+            f"prompts_per_bin mismatch: catalog={per_bin} prereg={expected_per_bin}"
+        )
+    for b in catalog["seq_bins"]:
+        n = sum(1 for p in catalog["prompts"] if int(p["seq_bin"]) == int(b))
+        if n != per_bin:
+            errors.append(f"bin {b} has {n} prompts; expected {per_bin}")
+    if prereg.get("retired_per_site_2x_criterion_reinstated") is not False:
+        errors.append("2x reinstated")
+    if prereg.get("universal_6pct_detection_floor_imposed") is not False:
+        errors.append("6pct floor imposed")
+    pos = prereg["positive_control_acceptance"]
+    if int(pos["target_expert_id"]) != 0 or float(pos["logit_bias"]) != 5.0:
+        errors.append("positive control params drifted")
+    return {
+        "ok": not errors,
+        "errors": errors,
+        "catalog_sha256": catalog.get("catalog_sha256"),
+        "prereg_id": prereg.get("prereg_id"),
+        "n_prompts": catalog.get("n_prompts"),
+        "prompts_per_bin": per_bin,
     }

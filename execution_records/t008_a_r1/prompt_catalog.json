@@ -1,0 +1,345 @@
+{
+  "catalog_id": "T008-32-prompt-natural-text-v1",
+  "catalog_sha256": "054f062c9f28cc95b8ec1014caf5c57bd222b1552dea87619af28ccdf0277082",
+  "coverage": {
+    "128": 8,
+    "256": 8,
+    "32": 8,
+    "64": 8
+  },
+  "n_prompts": 32,
+  "ok": true,
+  "prompts": [
+    {
+      "n_tokens": 128,
+      "prompt_id": "t008-p00-bin128",
+      "seed": 20261215,
+      "seq_bin": 128,
+      "source_text_sha256": "0446e4962ae5b21fc020624e78ab4c6a18f61b49245d09508fcc72251400b7a6",
+      "text": "Engineers reviewed the blueprint revisions line by line, checking tolerances against the material specifications and noting every change so fabrication shops would not invent improvisations that compromised structural safety. The river flooded the low meadows after heavy rain, leaving silt across the footpaths. Rangers posted notices and redirected hikers onto higher trails until water levels fell and bridges could be inspected safely. Travelers described the railway journey across the plains, recalling stations where steam rose in the cold morning air and conductors checked tickets with practiced speed before the train resumed its long westward schedule. Students debated the meaning of a short poem, citing lines rather than impressions and returning to the text whenever an",
+      "text_sha256": "5064b2deabac54cbb917e0bbdba235da127dcb8e25bbafe9ddad7908b7592ada",
+      "token_ids_sha256": "b2f688b86d214e34d2ac7e9427fd9b291d4da8bbfe1f8b14a6a4e86068fab970"
+    },
+    {
+      "n_tokens": 64,
+      "prompt_id": "t008-p01-bin64",
+      "seed": 20261215,
+      "seq_bin": 64,
+      "source_text_sha256": "dd8585ef589f9c210944b73b36f3c1d854e44264aa1f25b0cd8a24a6736c7220",
+      "text": "Archivists reboxed brittle letters, inserting acid-free folders and updating catalog entries with dates, correspondents, and physical condition notes that future researchers could trust without opening every folder. Geologists sketched outcrops in waterproof notebooks, recording orientations and sample numbers so laboratory analyses could be traced back to the exact beds",
+      "text_sha256": "58be97222a635293b5f7a1d26e0da6ecd4bd1e9e1b46b549d0f119ad8c66b273",
+      "token_ids_sha256": "e987a403d5900e6e36960c00420959fe50f5110af2ef8b496230515f07055e1a"
+    },
+    {
+      "n_tokens": 128,
+      "prompt_id": "t008-p02-bin128",
+      "seed": 20261215,
+      "seq_bin": 128,
+      "source_text_sha256": "babc7fc4753cc90b2e88d1211064385f84bb9d8a1208d1d6940146f4f533e458",
+      "text": "Teachers prepared classroom materials the evening before, arranging examples that would help students connect abstract definitions with concrete problems drawn from everyday measurement, cooking, and travel planning. Gardeners turned the soil after the last frost, planting early greens and staking tomato cages while bees began to visit the first blossoms along the fence that separated the beds from the gravel path. Market vendors arranged spices in neat rows of glass jars, labeling origins and harvest dates. Customers asked careful questions about flavor pairs and left with small paper packets tied with simple string. Students debated the meaning of a short poem, citing lines rather than impressions and returning to the text whenever an interpretation drifted away from",
+      "text_sha256": "64247e95c26be1a1df15b98e98810ad44b985f6d523c3a51273ae7075e125126",
+      "token_ids_sha256": "4d992f0a4c2a6575fb5768b732c4355c8741e9730f92d147f4e7941ec9da7a6d"
+    },
+    {
+      "n_tokens": 32,
+      "prompt_id": "t008-p03-bin32",
+      "seed": 20261215,
+      "seq_bin": 32,
+      "source_text_sha256": "50a021d6e882e5ae3a0ae4a7903f77393c85bd0e059a574e118622d17cb925e3",
+      "text": "Chess players annotated games after the tournament, marking critical positions and alternative lines so later study would not rely on memory alone when reconstructing why an endgame turned",
+      "text_sha256": "6ec5354de257104b6aff440eac0e3a4eac0f660d6255aad5e048c6d856e6c557",
+      "token_ids_sha256": "92c7ca03076ee7cb096c6f6dd053cd72daa334bd5664e68bcc0ba15fac58ffbe"
+    },
+    {
+      "n_tokens": 64,
+      "prompt_id": "t008-p04-bin64",
+      "seed": 20261215,
+      "seq_bin": 64,
+      "source_text_sha256": "cdedb2a6bf5bb6270751c22ef58329a764d399dc1094e76482c4fe08239c45e4",
+      "text": "Gardeners turned the soil after the last frost, planting early greens and staking tomato cages while bees began to visit the first blossoms along the fence that separated the beds from the gravel path. Meanwhile, Teachers prepared classroom materials the evening before, arranging examples that would help students connect abstract definitions with concrete problems drawn from everyday measurement",
+      "text_sha256": "8022c2d86b63496a4fa2fe39a16256526dcb67e23b4a0adefc08d83337779a63",
+      "token_ids_sha256": "00ce6d65a58f89e544a959920bf1f05e3ef5ba6f03c8ec486ff8f1b1fde2e362"
+    },
+    {
+      "n_tokens": 64,
+      "prompt_id": "t008-p05-bin64",
+      "seed": 20261215,
+      "seq_bin": 64,
+      "source_text_sha256": "acd7f2169f66dcdec76bdebc76743e863524ab8175bf193c08bcfbb1adc4ee8a",
+      "text": "Musicians rehearsed the slow movement in a drafty hall, balancing dynamics so the melody remained clear above the lower strings while the conductor shaped phrases with careful cues and patient repetition. The workshop smelled of cedar shavings as carpenters fitted dovetail joints by hand. Each board was marked before cutting so the grain would",
+      "text_sha256": "49f0e36d6fa707b6ba56d4e225535cac45a3274758ce13c74c66025fdaec2dbc",
+      "token_ids_sha256": "049f0b4edce9dc0f2bd6f7e59b1584e0920b9b7ab4274f7742cd7c64743e2958"
+    },
+    {
+      "n_tokens": 64,
+      "prompt_id": "t008-p06-bin64",
+      "seed": 20261215,
+      "seq_bin": 64,
+      "source_text_sha256": "4b2a7f33405ca0d45bae4a0fb004e8b81f107d375d3b2c8cf5f89b07efe90e23",
+      "text": "Teachers prepared classroom materials the evening before, arranging examples that would help students connect abstract definitions with concrete problems drawn from everyday measurement, cooking, and travel planning. Meanwhile, In the library reading room, sunlight filtered through tall windows onto oak tables stacked with notebooks, maps, and annotated volumes from distant archives that scholars revisited whenever",
+      "text_sha256": "53803d3b99171d4c8200156c56ebfd50eedeca3632a3dd40883e681dde0fef4f",
+      "token_ids_sha256": "7b60dba1300df8400bc6c76bd20df9c68da93ac530a9232fe767e05a0cc54594"
+    },
+    {
+      "n_tokens": 256,
+      "prompt_id": "t008-p07-bin256",
+      "seed": 20261215,
+      "seq_bin": 256,
+      "source_text_sha256": "57a0a139d80df9c7e4a2d45268524e4aaf5c2cefdf43a345b3ec386b15169f29",
+      "text": "Archivists reboxed brittle letters, inserting acid-free folders and updating catalog entries with dates, correspondents, and physical condition notes that future researchers could trust without opening every folder. Nurses reviewed medication schedules at the start of each shift, confirming doses against charts and clarifying ambiguities before administration rather than improvising when a notation was incomplete. The quiet harbor reflected the late afternoon light as fishermen mended their nets and talked about weather patterns along the coast. Children collected shells near the wooden pier while gulls circled above the market stalls selling fruit, bread, and fresh fish from the morning catch. Engineers reviewed the blueprint revisions line by line, checking tolerances against the material specifications and noting every change so fabrication shops would not invent improvisations that compromised structural safety. The river flooded the low meadows after heavy rain, leaving silt across the footpaths. Rangers posted notices and redirected hikers onto higher trails until water levels fell and bridges could be inspected safely. Travelers described the railway journey across the plains, recalling stations where steam rose in the cold morning air and conductors checked tickets with practiced speed before the train resumed its long westward schedule. Miners described the shift change rituals that kept equipment logs accurate, emphasizing that missing entries created hazards for the next crew entering the same tunnels hours later under different conditions",
+      "text_sha256": "13baa011743f3d3493cbbbc022b6b5134640474b4052e9cb8cfd6351b8c8bebd",
+      "token_ids_sha256": "3b0749c07d38535900fbddbd771baeaab810cad40a217c7ce78a4c61bc4ca3ab"
+    },
+    {
+      "n_tokens": 64,
+      "prompt_id": "t008-p08-bin64",
+      "seed": 20261215,
+      "seq_bin": 64,
+      "source_text_sha256": "b2671dd2912e94499fc53dd7f2b9db30b33d4c5d1dbf68794a4063e227aa9060",
+      "text": "The quiet harbor reflected the late afternoon light as fishermen mended their nets and talked about weather patterns along the coast. Children collected shells near the wooden pier while gulls circled above the market stalls selling fruit, bread, and fresh fish from the morning catch. Musicians rehearsed the slow movement in a drafty hall",
+      "text_sha256": "98ab9f3fa356f18ec0897dc1974d811f13f334482a2e3a4491c784212a54e27f",
+      "token_ids_sha256": "5f657da4d14de154d4218aee6872025d872148b07e013cad86ac602d8ec167d1"
+    },
+    {
+      "n_tokens": 256,
+      "prompt_id": "t008-p09-bin256",
+      "seed": 20261215,
+      "seq_bin": 256,
+      "source_text_sha256": "c9fd2d41c018f2e8fda7c8af35f3725b236911b2b31da93c6c7b89c118cdb667",
+      "text": "In the library reading room, sunlight filtered through tall windows onto oak tables stacked with notebooks, maps, and annotated volumes from distant archives that scholars revisited whenever a citation needed verification. Musicians rehearsed the slow movement in a drafty hall, balancing dynamics so the melody remained clear above the lower strings while the conductor shaped phrases with careful cues and patient repetition. Market vendors arranged spices in neat rows of glass jars, labeling origins and harvest dates. Customers asked careful questions about flavor pairs and left with small paper packets tied with simple string. Journalists interviewed residents about the bridge repair schedule, recording quotes carefully and verifying dates against municipal notices so the article would not invent timelines that public records contradicted. Archivists reboxed brittle letters, inserting acid-free folders and updating catalog entries with dates, correspondents, and physical condition notes that future researchers could trust without opening every folder. Nurses reviewed medication schedules at the start of each shift, confirming doses against charts and clarifying ambiguities before administration rather than improvising when a notation was incomplete. A small ferry crossed the channel every hour, carrying workers and visitors between the island villages and the mainland town square where bakers opened early and the weekly market filled the plaza with color and conversation. The river flooded the low meadows after heavy rain, leaving silt across the",
+      "text_sha256": "315a8243072119df855cc33bd8e06f76e2a5e0b52697ac00bcc5fe1932da1ba4",
+      "token_ids_sha256": "f2f62595e66ef64da45cdda13567482f4b3c611db1f73ae4ed922e742993094a"
+    },
+    {
+      "n_tokens": 64,
+      "prompt_id": "t008-p10-bin64",
+      "seed": 20261215,
+      "seq_bin": 64,
+      "source_text_sha256": "8202cd73ab7d82ff1f68f83d589bcc053056469fc654dfe367874e5a30141b36",
+      "text": "A small ferry crossed the channel every hour, carrying workers and visitors between the island villages and the mainland town square where bakers opened early and the weekly market filled the plaza with color and conversation. Meanwhile, Geologists sketched outcrops in waterproof notebooks, recording orientations and sample numbers so laboratory analyses could be traced back",
+      "text_sha256": "11fdbfbe4faa728df1bcdb80dbca8766a6c3c268b9b6aad3ef1f614681bab15c",
+      "token_ids_sha256": "040fa51d9898bc2c0976a33211b5986babe875c9109e81a7b74e4d0d2ee6eeef"
+    },
+    {
+      "n_tokens": 128,
+      "prompt_id": "t008-p11-bin128",
+      "seed": 20261215,
+      "seq_bin": 128,
+      "source_text_sha256": "704edb82a1d59582ac5936ec2f119f8235336d2ad2d829a41204bb33bb730c3c",
+      "text": "The river flooded the low meadows after heavy rain, leaving silt across the footpaths. Rangers posted notices and redirected hikers onto higher trails until water levels fell and bridges could be inspected safely. Astronomers logged telescope settings and sky conditions for each exposure, knowing that later analysis would fail if the provenance of calibration frames were incomplete or if timing notes were rounded carelessly. Sailors reefed the mainsail as the wind rose, checking lines and winches before the squall line reached the outer marker. Radio reports listed sea states and visibility for nearby harbors seeking shelter. Geologists sketched outcrops in waterproof notebooks, recording orientations and sample",
+      "text_sha256": "c5af71d36c1aa2c6135c9da14fea3fcf18972b159e1e0b9e15849a1af3509e66",
+      "token_ids_sha256": "9439c1d0bf87b53fb1864321993952ed8912b4de87a81360ca7b8e870105f625"
+    },
+    {
+      "n_tokens": 64,
+      "prompt_id": "t008-p12-bin64",
+      "seed": 20261215,
+      "seq_bin": 64,
+      "source_text_sha256": "e3bed047ac05ff42896728542012a8d04cb29b36133764b59cb79ac668ed9a17",
+      "text": "Students debated the meaning of a short poem, citing lines rather than impressions and returning to the text whenever an interpretation drifted away from what the verses actually said. Meanwhile, Astronomers logged telescope settings and sky conditions for each exposure, knowing that later analysis would fail if the provenance of calibration frames were incomplete or if timing notes",
+      "text_sha256": "86123bc8047df9926c4907af44ca0642c5c5b36aa37645f993dbcc531e897080",
+      "token_ids_sha256": "9e890a52384d0dbcc77ebc2d07b69d509d44b6336c71033f85d2f4d431ca2136"
+    },
+    {
+      "n_tokens": 256,
+      "prompt_id": "t008-p13-bin256",
+      "seed": 20261215,
+      "seq_bin": 256,
+      "source_text_sha256": "1ce152c6822e2d87366460dbe7176bac91c4ca702351a5502e019e9c506674ba",
+      "text": "Along the coastal road, cyclists stopped at overlooks to photograph cliffs and seabirds nesting in the crevices. Wind off the water carried salt and the distant sound of a foghorn marking the entrance to the bay. Teachers prepared classroom materials the evening before, arranging examples that would help students connect abstract definitions with concrete problems drawn from everyday measurement, cooking, and travel planning. The river flooded the low meadows after heavy rain, leaving silt across the footpaths. Rangers posted notices and redirected hikers onto higher trails until water levels fell and bridges could be inspected safely. Photographers waited for the brief interval when the light softened behind the ridge, adjusting exposure and composition so the stone towers and the surrounding forest would appear with balanced contrast in the final print. Market vendors arranged spices in neat rows of glass jars, labeling origins and harvest dates. Customers asked careful questions about flavor pairs and left with small paper packets tied with simple string. Astronomers logged telescope settings and sky conditions for each exposure, knowing that later analysis would fail if the provenance of calibration frames were incomplete or if timing notes were rounded carelessly. The workshop smelled of cedar shavings as carpenters fitted dovetail joints by hand. Each board was marked before cutting so the grain would run true through the finished cabinet doors and drawer fronts. Travelers",
+      "text_sha256": "78557f0ba2197f2862604eca97bd8e99f29444072f51d8d3ff023e74035b93ca",
+      "token_ids_sha256": "18edf8e102afabc96b5c227bc014f1a9c27b3a50a37030b0810f1155fdd869f9"
+    },
+    {
+      "n_tokens": 128,
+      "prompt_id": "t008-p14-bin128",
+      "seed": 20261215,
+      "seq_bin": 128,
+      "source_text_sha256": "843ecd431a77fe80361be925840e08cc29dc50f4c026fce0103986e27596ebe0",
+      "text": "Scientists carefully documented each observation in their field notes, comparing measurements across seasons and writing clear summaries so that later teams could reproduce the study without ambiguity or missing steps. Along the coastal road, cyclists stopped at overlooks to photograph cliffs and seabirds nesting in the crevices. Wind off the water carried salt and the distant sound of a foghorn marking the entrance to the bay. A small ferry crossed the channel every hour, carrying workers and visitors between the island villages and the mainland town square where bakers opened early and the weekly market filled the plaza with color and conversation. Market vendors arranged spices in neat rows of glass jars, labeling origins and harvest",
+      "text_sha256": "f4123ff3c7bab53a16b8bde545676dccfe78542866169b3dd48321da8cd5d2c0",
+      "token_ids_sha256": "de14c5f57a99e1c6cc63a5d39d2010617d4ca19108c012131b2c0aa6138cbf6e"
+    },
+    {
+      "n_tokens": 128,
+      "prompt_id": "t008-p15-bin128",
+      "seed": 20261215,
+      "seq_bin": 128,
+      "source_text_sha256": "3c12c99c9f37e50a4d1d02336492464bb70b0dd7c28af0aac54ad654f4b63e43",
+      "text": "Travelers described the railway journey across the plains, recalling stations where steam rose in the cold morning air and conductors checked tickets with practiced speed before the train resumed its long westward schedule. The desert trail crossed dry washes and low ridges where lizards darted into shade. Water bottles were rationed and maps checked at every cairn so the group would not miss the turn toward the spring. Cartographers updated trail maps after survey crews returned, aligning GPS tracks with older landmarks and noting washouts that made prior editions misleading for anyone planning overnight routes. In the library reading room, sunlight filtered through tall windows onto oak tables stacked with notebooks, maps",
+      "text_sha256": "584e295f78d6f06669fdb042efb44474c4464c21eed7d4d1faae5974184c1e7f",
+      "token_ids_sha256": "baa3529486fb478462466953fd4f943c481add19512d958dfd9702b32f449538"
+    },
+    {
+      "n_tokens": 128,
+      "prompt_id": "t008-p16-bin128",
+      "seed": 20261215,
+      "seq_bin": 128,
+      "source_text_sha256": "ce2c06c2c7f8d487411a1144d6fbfe4fad44381d2a4d1fd77e6c78f2ed5ff6b6",
+      "text": "The city park fountain restarted after winter maintenance, sending arcs of water into the afternoon light while children raced along the paths and parents watched from benches beneath newly leafed trees. Chess players annotated games after the tournament, marking critical positions and alternative lines so later study would not rely on memory alone when reconstructing why an endgame turned. Cartographers updated trail maps after survey crews returned, aligning GPS tracks with older landmarks and noting washouts that made prior editions misleading for anyone planning overnight routes. In the library reading room, sunlight filtered through tall windows onto oak tables stacked with notebooks, maps, and annotated volumes from distant archives that scholars revisited whenever",
+      "text_sha256": "0823d901f0ff1d8f5088da94de7d7663b932dd6a95ff9c45418feb7c12d9bb2f",
+      "token_ids_sha256": "75f36e0866061120e78130f21d3d43d04fd5cc7142b39efcb0f56805cbda2f0c"
+    },
+    {
+      "n_tokens": 128,
+      "prompt_id": "t008-p17-bin128",
+      "seed": 20261215,
+      "seq_bin": 128,
+      "source_text_sha256": "dde87d2fca180e49c108272c1477f8d1379a44ea2796a684cb4f0c8387e816eb",
+      "text": "Chess players annotated games after the tournament, marking critical positions and alternative lines so later study would not rely on memory alone when reconstructing why an endgame turned. The mountain trail climbed through pine forests into open meadows where wildflowers marked the edges of ancient stone walls. Hikers paused at a ridge overlook to watch clouds drift across the valley below. Along the coastal road, cyclists stopped at overlooks to photograph cliffs and seabirds nesting in the crevices. Wind off the water carried salt and the distant sound of a foghorn marking the entrance to the bay. Astronomers logged telescope settings and sky conditions for each exposure, knowing that later analysis",
+      "text_sha256": "9a267ec03e7a115b20113df3115c2ea09f1f133e21570107d1f2aebb78a56adc",
+      "token_ids_sha256": "08d0858a79a836543fb277b08f9cf3a04b7b989ad384003f7ed01bff08cfe820"
+    },
+    {
+      "n_tokens": 256,
+      "prompt_id": "t008-p18-bin256",
+      "seed": 20261215,
+      "seq_bin": 256,
+      "source_text_sha256": "ccab825bec10cf3b22ec72a2a2e20e51118dd3606f05a9875de77efa678f5a21",
+      "text": "Journalists interviewed residents about the bridge repair schedule, recording quotes carefully and verifying dates against municipal notices so the article would not invent timelines that public records contradicted. The desert trail crossed dry washes and low ridges where lizards darted into shade. Water bottles were rationed and maps checked at every cairn so the group would not miss the turn toward the spring. Chefs tasted successive reductions, adjusting salt and acidity until the sauce held a clear finish. Prep lists hung by the pass, each station responsible for mise en place that would survive a busy service without shortcuts. Students debated the meaning of a short poem, citing lines rather than impressions and returning to the text whenever an interpretation drifted away from what the verses actually said. Sailors reefed the mainsail as the wind rose, checking lines and winches before the squall line reached the outer marker. Radio reports listed sea states and visibility for nearby harbors seeking shelter. Archivists reboxed brittle letters, inserting acid-free folders and updating catalog entries with dates, correspondents, and physical condition notes that future researchers could trust without opening every folder. The city park fountain restarted after winter maintenance, sending arcs of water into the afternoon light while children raced along the paths and parents watched from benches beneath newly leafed trees. Miners",
+      "text_sha256": "d79e45fd063134e6c9d8fe2a2d1c0955d064eea3b1aed827bb2adc15462dbec1",
+      "token_ids_sha256": "c2fd676dfe725dfcbb4ea08ecbd314df0373d9692c137a60eced6a2a0509d507"
+    },
+    {
+      "n_tokens": 256,
+      "prompt_id": "t008-p19-bin256",
+      "seed": 20261215,
+      "seq_bin": 256,
+      "source_text_sha256": "7dae689942d8b05ab31212809e374c57520a38db6a3c2ac41df0d22d15ec64ae",
+      "text": "Engineers reviewed the blueprint revisions line by line, checking tolerances against the material specifications and noting every change so fabrication shops would not invent improvisations that compromised structural safety. The river flooded the low meadows after heavy rain, leaving silt across the footpaths. Rangers posted notices and redirected hikers onto higher trails until water levels fell and bridges could be inspected safely. Travelers described the railway journey across the plains, recalling stations where steam rose in the cold morning air and conductors checked tickets with practiced speed before the train resumed its long westward schedule. Students debated the meaning of a short poem, citing lines rather than impressions and returning to the text whenever an interpretation drifted away from what the verses actually said. Potters centered clay on the wheel with steady pressure, raising walls in even thickness and marking each piece with a maker stamp before the first firing that would reveal whether the form survived drying intact. Chess players annotated games after the tournament, marking critical positions and alternative lines so later study would not rely on memory alone when reconstructing why an endgame turned. Musicians rehearsed the slow movement in a drafty hall, balancing dynamics so the melody remained clear above the lower strings while the conductor shaped phrases with careful cues and patient repetition. Astronomers logged telescope settings and sky conditions for each exposure, knowing",
+      "text_sha256": "c8e6e14ece109a800f9350565231e84c2dbdf916034fc782cf908f9e8c5a4fc6",
+      "token_ids_sha256": "d2d8a180e818511150114f6f6fba4a8ca1957500392899de8f56b55a7240cec6"
+    },
+    {
+      "n_tokens": 128,
+      "prompt_id": "t008-p20-bin128",
+      "seed": 20261215,
+      "seq_bin": 128,
+      "source_text_sha256": "d2d84220520089f4d2d4c0c0d56f350cb63b011960341eb49761759374f40523",
+      "text": "Students debated the meaning of a short poem, citing lines rather than impressions and returning to the text whenever an interpretation drifted away from what the verses actually said. The city park fountain restarted after winter maintenance, sending arcs of water into the afternoon light while children raced along the paths and parents watched from benches beneath newly leafed trees. The ferry terminal announcement listed delays caused by fog, asking passengers to remain near the boarding gates. Vendors sold coffee and newspapers while crews waited for visibility to improve enough to depart. Musicians rehearsed the slow movement in a drafty hall, balancing dynamics so the melody remained clear above the lower strings while the conductor shaped",
+      "text_sha256": "22f862cd700a541bf2d043431666c4445e99e63827457b5dd2014057d8898bd5",
+      "token_ids_sha256": "c697cb1784d6f41ae2d7ae78d39c9b5a975e545deeac31a4a0c4215e6d68ede0"
+    },
+    {
+      "n_tokens": 64,
+      "prompt_id": "t008-p21-bin64",
+      "seed": 20261215,
+      "seq_bin": 64,
+      "source_text_sha256": "383935c8b6b443ffad73b91b1aa056cde731302ef9b5283077da8ed6ff158a2a",
+      "text": "The city park fountain restarted after winter maintenance, sending arcs of water into the afternoon light while children raced along the paths and parents watched from benches beneath newly leafed trees. Cartographers updated trail maps after survey crews returned, aligning GPS tracks with older landmarks and noting washouts that made prior editions misleading for anyone planning overnight",
+      "text_sha256": "037fce27eb1f02f242a613cf5968631b31d7e553d96ddd00134021c1c820aec2",
+      "token_ids_sha256": "01dd8486351c8c9f79e9f57ec903547788af7bd96fa17ab6348cf3eb54f506c7"
+    },
+    {
+      "n_tokens": 256,
+      "prompt_id": "t008-p22-bin256",
+      "seed": 20261215,
+      "seq_bin": 256,
+      "source_text_sha256": "663770c540e049b7531855a0228061ee868b73b019021e73d75b49f7d332fc60",
+      "text": "Sailors reefed the mainsail as the wind rose, checking lines and winches before the squall line reached the outer marker. Radio reports listed sea states and visibility for nearby harbors seeking shelter. Archivists reboxed brittle letters, inserting acid-free folders and updating catalog entries with dates, correspondents, and physical condition notes that future researchers could trust without opening every folder. The city park fountain restarted after winter maintenance, sending arcs of water into the afternoon light while children raced along the paths and parents watched from benches beneath newly leafed trees. Miners described the shift change rituals that kept equipment logs accurate, emphasizing that missing entries created hazards for the next crew entering the same tunnels hours later under different conditions. Potters centered clay on the wheel with steady pressure, raising walls in even thickness and marking each piece with a maker stamp before the first firing that would reveal whether the form survived drying intact. Cartographers updated trail maps after survey crews returned, aligning GPS tracks with older landmarks and noting washouts that made prior editions misleading for anyone planning overnight routes. Nurses reviewed medication schedules at the start of each shift, confirming doses against charts and clarifying ambiguities before administration rather than improvising when a notation was incomplete. The bakery opened before dawn, shaping loaves and scoring crusts",
+      "text_sha256": "90d9fc4d793d8ea8f56de3906e5d9d9cdd0f1ac2cc0bb6fd6bfe905e685016b0",
+      "token_ids_sha256": "0520da699085ee1c2c54c03146b890b647ae4d21e70b358f7fae463eccbf5957"
+    },
+    {
+      "n_tokens": 256,
+      "prompt_id": "t008-p23-bin256",
+      "seed": 20261215,
+      "seq_bin": 256,
+      "source_text_sha256": "804d9bdeb3d17acbecce17dae52a4c22ed0b12f534a9cf74f7e3db4f8914ac1a",
+      "text": "Travelers described the railway journey across the plains, recalling stations where steam rose in the cold morning air and conductors checked tickets with practiced speed before the train resumed its long westward schedule. Students debated the meaning of a short poem, citing lines rather than impressions and returning to the text whenever an interpretation drifted away from what the verses actually said. Potters centered clay on the wheel with steady pressure, raising walls in even thickness and marking each piece with a maker stamp before the first firing that would reveal whether the form survived drying intact. Chess players annotated games after the tournament, marking critical positions and alternative lines so later study would not rely on memory alone when reconstructing why an endgame turned. The mountain trail climbed through pine forests into open meadows where wildflowers marked the edges of ancient stone walls. Hikers paused at a ridge overlook to watch clouds drift across the valley below. Along the coastal road, cyclists stopped at overlooks to photograph cliffs and seabirds nesting in the crevices. Wind off the water carried salt and the distant sound of a foghorn marking the entrance to the bay. Journalists interviewed residents about the bridge repair schedule, recording quotes carefully and verifying dates against municipal notices so the article would not invent timelines that public records contradicted. The city park fountain restarted after winter maintenance",
+      "text_sha256": "0b7afa48f53d994f61f194664de3f2ecbadaf36da52921cf10eca4e64a112e14",
+      "token_ids_sha256": "3b414adb31691f2aaf99b54d3313b2b1f130188cad218544bca3572030baa025"
+    },
+    {
+      "n_tokens": 32,
+      "prompt_id": "t008-p24-bin32",
+      "seed": 20261215,
+      "seq_bin": 32,
+      "source_text_sha256": "03cd5959ef4a029bafadeffe10b3f101977b15f51b8479fd7247213478d9cedf",
+      "text": "The mountain trail climbed through pine forests into open meadows where wildflowers marked the edges of ancient stone walls. Hikers paused at a ridge overlook to watch clouds",
+      "text_sha256": "b6e421207c8cd75bdc330480cbc366e2c3921a087d27a3b6a346ec4ee127cfde",
+      "token_ids_sha256": "ed08c72af427de244b32cdb3111b6ed4b8f0b048dd33d9f1815f939433a1d13e"
+    },
+    {
+      "n_tokens": 32,
+      "prompt_id": "t008-p25-bin32",
+      "seed": 20261215,
+      "seq_bin": 32,
+      "source_text_sha256": "19c8b6fabdaa18e71500667ae0e275f92e44c324796772976964e6a185d52db3",
+      "text": "Geologists sketched outcrops in waterproof notebooks, recording orientations and sample numbers so laboratory analyses could be traced back to the exact beds exposed along the road",
+      "text_sha256": "887f88697126c92c4d33929892bcaf9cc44c78a18d7a4f2c3423d61756e864b3",
+      "token_ids_sha256": "8d757bc10ec07edb76b3400c96ed3229099891b9335ebc69abd9546ec957423d"
+    },
+    {
+      "n_tokens": 256,
+      "prompt_id": "t008-p26-bin256",
+      "seed": 20261215,
+      "seq_bin": 256,
+      "source_text_sha256": "c67474da5be4bfde5db085cba1d91ef17f004d0b016b2ad98cb193e934f9b447",
+      "text": "Students debated the meaning of a short poem, citing lines rather than impressions and returning to the text whenever an interpretation drifted away from what the verses actually said. Sailors reefed the mainsail as the wind rose, checking lines and winches before the squall line reached the outer marker. Radio reports listed sea states and visibility for nearby harbors seeking shelter. Archivists reboxed brittle letters, inserting acid-free folders and updating catalog entries with dates, correspondents, and physical condition notes that future researchers could trust without opening every folder. The city park fountain restarted after winter maintenance, sending arcs of water into the afternoon light while children raced along the paths and parents watched from benches beneath newly leafed trees. Miners described the shift change rituals that kept equipment logs accurate, emphasizing that missing entries created hazards for the next crew entering the same tunnels hours later under different conditions. Potters centered clay on the wheel with steady pressure, raising walls in even thickness and marking each piece with a maker stamp before the first firing that would reveal whether the form survived drying intact. Cartographers updated trail maps after survey crews returned, aligning GPS tracks with older landmarks and noting washouts that made prior editions misleading for anyone planning overnight routes. Nurses reviewed medication schedules at the start of each shift, confirming doses",
+      "text_sha256": "1f5e813bdef73f087879cdd8f9c0ec09a465df2e3c9bee0c140d287cdd95ff3c",
+      "token_ids_sha256": "c40e5ac69313dabff6edd6f8eee171c6a11ebeef3df23fefeea07d411a65f768"
+    },
+    {
+      "n_tokens": 32,
+      "prompt_id": "t008-p27-bin32",
+      "seed": 20261215,
+      "seq_bin": 32,
+      "source_text_sha256": "82c1f3793cd1f9bec6eb4078a56ffcacd32546f7fcaf298851c46393fdba46d0",
+      "text": "The quiet harbor reflected the late afternoon light as fishermen mended their nets and talked about weather patterns along the coast. Children collected shells near the wooden pier while",
+      "text_sha256": "701cab8372c8b57efbeb916deb0c09080c790bc55ab6968870683e555014a4fc",
+      "token_ids_sha256": "4a583d22d85dca6acdaab06dab5a9dcefcbb01e67fa5a941d5012ea461e5263e"
+    },
+    {
+      "n_tokens": 32,
+      "prompt_id": "t008-p28-bin32",
+      "seed": 20261215,
+      "seq_bin": 32,
+      "source_text_sha256": "a2d21c22b5b52e56dc3b2b8fa6b7ad2772d080ad46f5227f9f7ff0e249b99fbf",
+      "text": "Market vendors arranged spices in neat rows of glass jars, labeling origins and harvest dates. Customers asked careful questions about flavor pairs and left with small paper packets tied",
+      "text_sha256": "99a55a0d00b6906ae473a856c8d7ee95a33b59f9d10486269388f6b09fa3a676",
+      "token_ids_sha256": "c8262352ddbb2440287d66523da56e26219452367a81798e1c1901141291a80b"
+    },
+    {
+      "n_tokens": 32,
+      "prompt_id": "t008-p29-bin32",
+      "seed": 20261215,
+      "seq_bin": 32,
+      "source_text_sha256": "8dad7f92dfb4fb2ee8326ad06b04869ab12b74d9e0ce7da1a0e2ffb254a08c62",
+      "text": "Astronomers logged telescope settings and sky conditions for each exposure, knowing that later analysis would fail if the provenance of calibration frames were incomplete or if timing notes",
+      "text_sha256": "4887fddd0873844029395036d7fd6a614121c0fa91a281d230b1d40594e49c3f",
+      "token_ids_sha256": "286d5733daa0435b823e380c1723e4f8f7a450425fc9f8746bf644bf25d7ef3a"
+    },
+    {
+      "n_tokens": 32,
+      "prompt_id": "t008-p30-bin32",
+      "seed": 20261215,
+      "seq_bin": 32,
+      "source_text_sha256": "08fb0a88a59e73a77c93b093253ddf578d68d92ad125fbb124673afefddfea06",
+      "text": "Teachers prepared classroom materials the evening before, arranging examples that would help students connect abstract definitions with concrete problems drawn from everyday measurement, cooking, and travel planning.",
+      "text_sha256": "fd31aa53a3174f7e7cfcb44c8d82875df5e90bceef555f60535328cf7b7ee4ba",
+      "token_ids_sha256": "e041f4f9d174ee13210268ffff5be90b1f03d9c315599a0d538674578bd74c27"
+    },
+    {
+      "n_tokens": 32,
+      "prompt_id": "t008-p31-bin32",
+      "seed": 20261215,
+      "seq_bin": 32,
+      "source_text_sha256": "17c89bfe2bd2347a857d44ea78208a691b8a8b5261773a1b324dabc2bba527d8",
+      "text": "The orchard rows stretched toward the river, heavy with late summer fruit. Pickers moved steadily between the trees, filling wooden crates that wagons hauled to the packing",
+      "text_sha256": "43e5fc1cae15e4a18f3df782257badd8e9693e6ba19868042b4c9bff0bd5bb27",
+      "token_ids_sha256": "d324febbca952c50196a960d021516f8ccb3359a9b09a915a62d92c32073ab4f"
+    }
+  ],
+  "prompts_per_bin": 8,
+  "scientific_dataset_access": false,
+  "sealed_affect_dataset": false,
+  "seed": 20261215,
+  "seq_bins": [
+    32,
+    64,
+    128,
+    256
+  ],
+  "tokenizer_vocab_size": 250624
+}

@@ -195,6 +195,8 @@ def _run_abcd_logit_pack(
     layers: list[int],
     bias_by_layer: dict[int, Tensor] | None,
     clamp_mode: ClampMode,
+    allow_cpu_fixture: bool = True,
+    load_meta: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     apply_bias = bias_by_layer is not None
     a = run_causal_condition(
@@ -203,6 +205,8 @@ def _run_abcd_logit_pack(
         condition="A",
         intervention_iteration=intervention_iteration,
         clamp_layer_ids=layers,
+        allow_cpu_fixture=allow_cpu_fixture,
+        load_meta=load_meta,
     )
     b = run_causal_condition(
         model,
@@ -212,6 +216,8 @@ def _run_abcd_logit_pack(
         apply_logit_bias=apply_bias,
         logit_bias_by_layer=bias_by_layer,
         clamp_layer_ids=layers,
+        allow_cpu_fixture=allow_cpu_fixture,
+        load_meta=load_meta,
     )
     baseline = snapshot_routing(a.routing)
     replay = snapshot_routing(b.routing)
@@ -225,6 +231,8 @@ def _run_abcd_logit_pack(
         clamp_mode=clamp_mode,
         baseline_routing=baseline,
         clamp_layer_ids=layers,
+        allow_cpu_fixture=allow_cpu_fixture,
+        load_meta=load_meta,
     )
     d = run_causal_condition(
         model,
@@ -234,6 +242,8 @@ def _run_abcd_logit_pack(
         clamp_mode=clamp_mode,
         replay_routing=replay,
         clamp_layer_ids=layers,
+        allow_cpu_fixture=allow_cpu_fixture,
+        load_meta=load_meta,
     )
     return {"A": a, "B": b, "C": c, "D": d}
 
@@ -249,6 +259,8 @@ def run_engineering_positive_control(
     clamp_mode: ClampMode = "indices_and_weights",
     control_seed: int = 0,
     run_zero_bias_control: bool = True,
+    allow_cpu_fixture: bool = True,
+    load_meta: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Execute the router-logit engineering control on a CPU fixture.
 
@@ -293,6 +305,8 @@ def run_engineering_positive_control(
         layers=layers,
         bias_by_layer=bias_by_layer,
         clamp_mode=clamp_mode,
+        allow_cpu_fixture=allow_cpu_fixture,
+        load_meta=load_meta,
     )
     a, b, c, d = cond["A"], cond["B"], cond["C"], cond["D"]
 
@@ -358,6 +372,8 @@ def run_engineering_positive_control(
             apply_logit_bias=True,
             logit_bias_by_layer=r_by,
             clamp_layer_ids=layers,
+            allow_cpu_fixture=allow_cpu_fixture,
+            load_meta=load_meta,
         )
         random_effects.append(
             _expert_mass(rb.routing, keys=targeted, expert_id=expert_id) - mass_a
@@ -379,6 +395,8 @@ def run_engineering_positive_control(
         layers=layers,
         bias_by_layer=z_by,
         clamp_mode=clamp_mode,
+        allow_cpu_fixture=allow_cpu_fixture,
+        load_meta=load_meta,
     )
     z_bc = _max_abs_state_delta(
         zcond["B"].end_of_core_states, zcond["C"].end_of_core_states

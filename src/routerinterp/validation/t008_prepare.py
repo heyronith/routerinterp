@@ -26,7 +26,8 @@ from routerinterp.validation.t008_preregistration import (
     statistical_preregistration,
 )
 
-EVIDENCE_DIR = Path("execution_records/t008_a")
+EVIDENCE_DIR = Path("execution_records/t008_a_r1")
+HISTORICAL_T008_A_DIR = Path("execution_records/t008_a")
 
 
 def _write_json(path: Path, payload: dict[str, Any]) -> None:
@@ -39,14 +40,26 @@ def _write_json(path: Path, payload: dict[str, Any]) -> None:
 
 def construct_execution_plan() -> dict[str, Any]:
     """Complete execution plan for research-lead approval (no launch)."""
+    from routerinterp.validation.t008_estimate import workload_runtime_seconds
+    from routerinterp.validation.t008_prompts import build_prompt_catalog
+
     campaign = campaign_cost_plan()
     local_pre = finalize_preflight_report(build_cpu_preflight_report())
     prereg = statistical_preregistration()
+    catalog = build_prompt_catalog()
     return {
         "task_id": TASK_ID,
-        "prepare_task_id": "T008-A",
+        "prepare_task_id": "T008-A-R1",
         "status": "prepared_awaiting_research_lead_approval",
         "paid_launch_authorized": False,
+        "historical_t008_a_preserved": str(HISTORICAL_T008_A_DIR),
+        "prompt_catalog_sha256": catalog["catalog_sha256"],
+        "n_prompts": catalog["n_prompts"],
+        "prompts_per_bin": catalog["prompts_per_bin"],
+        "workload": workload_runtime_seconds(),
+        "genuinely_detached_modal": True,
+        "stop_on_mandatory_gate_failure": True,
+        "durable_per_prompt_checkpoints": True,
         "cpu_app_name": "routerinterp-cpu-t008-preflight",
         "gpu_app_name": "routerinterp-pytorch-l40s-t008",
         "existing_image_id": PINNED_IMAGE_ID,
@@ -94,14 +107,27 @@ def construct_execution_plan() -> dict[str, Any]:
 
 
 def write_prepare_artifacts(out_dir: Path | None = None) -> dict[str, Any]:
+    from routerinterp.validation.t008_campaign import (
+        assert_campaign_matches_preregistration,
+    )
+    from routerinterp.validation.t008_estimate import workload_runtime_seconds
+    from routerinterp.validation.t008_prompts import (
+        archive_prompt_catalog,
+        build_prompt_catalog,
+    )
+
     out = out_dir or (repo_root() / EVIDENCE_DIR)
     out.mkdir(parents=True, exist_ok=True)
     plan = construct_execution_plan()
     campaign = campaign_cost_plan()
     preflight = finalize_preflight_report(build_cpu_preflight_report())
     prereg = statistical_preregistration()
+    catalog = build_prompt_catalog()
+    archived = archive_prompt_catalog(out, catalog=catalog)
+    match = assert_campaign_matches_preregistration(catalog, prereg)
     _write_json(out / "execution_plan.json", plan)
     _write_json(out / "campaign_cost_plan.json", campaign)
+    _write_json(out / "workload_runtime.json", workload_runtime_seconds())
     _write_json(out / "local_cpu_preflight.json", preflight)
     _write_json(out / "statistical_preregistration.json", prereg)
     _write_json(out / "campaign_suite_plan.json", campaign_suite_plan())
@@ -111,19 +137,30 @@ def write_prepare_artifacts(out_dir: Path | None = None) -> dict[str, Any]:
     )
     _write_json(out / "locked_numerical_policy.json", locked_policy_dict())
     _write_json(out / "monitor_protocol.json", monitored_launch_protocol())
+    _write_json(out / "campaign_matches_preregistration.json", match)
     summary = {
-        "task_id": "T008-A",
+        "task_id": "T008-A-R1",
         "status": "prepare_complete",
         "paid_launch_authorized": False,
-        "ok": bool(plan.get("ok")),
+        "ok": (
+            bool(plan.get("ok"))
+            and bool(match.get("ok"))
+            and bool(archived.get("ok"))
+        ),
         "campaign_ceiling_usd": campaign["campaign_ceiling_usd"],
         "campaign_within_ceiling": bool(campaign.get("within_campaign_ceiling")),
         "requires_expenditure_approval": True,
         "prereg_id": prereg["prereg_id"],
+        "prompt_catalog_sha256": catalog["catalog_sha256"],
+        "n_prompts": catalog["n_prompts"],
+        "prompts_per_bin": catalog["prompts_per_bin"],
         "positive_control_id": engineering_intervention_window_doc()["control_id"],
         "target_expert_id": 0,
         "logit_bias": 5.0,
+        "historical_t008_a_preserved": True,
         "intervention_batching_enabled": False,
+        "genuinely_detached_modal": True,
+        "stop_on_mandatory_gate_failure": True,
         "no_sealed_dataset": True,
         "no_H1_H3_tests": True,
         "no_T009": True,

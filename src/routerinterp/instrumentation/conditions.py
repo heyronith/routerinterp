@@ -287,6 +287,9 @@ def run_causal_condition(
             "overrides_applied_sites": sorted(overrides_applied_sites),
             "apply_logit_bias": apply_logit_bias,
             "application_count": application_count,
+            "load_meta": load_meta,
+            "load_meta_propagated": load_meta is not None,
+            "final_hidden": hidden.detach().clone(),
         },
     )
     return record
@@ -334,6 +337,7 @@ def run_causal_pack(
     clamp_layer_ids: list[int] | None = None,
     identical_batch_init: bool = True,
     allow_cpu_fixture: bool = True,
+    load_meta: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Execute A→B→C→D with matched encoding and shared intervention delta."""
     matched = assert_matched_causal_inputs(
@@ -353,6 +357,7 @@ def run_causal_pack(
         identical_batch_init=identical_batch_init,
         clamp_layer_ids=layers,
         allow_cpu_fixture=allow_cpu_fixture,
+        load_meta=load_meta,
     )
     b = run_causal_condition(
         model,
@@ -364,6 +369,7 @@ def run_causal_pack(
         identical_batch_init=identical_batch_init,
         clamp_layer_ids=layers,
         allow_cpu_fixture=allow_cpu_fixture,
+        load_meta=load_meta,
     )
     baseline = snapshot_routing(a.routing)
     replay = snapshot_routing(b.routing)
@@ -379,6 +385,7 @@ def run_causal_pack(
         clamp_layer_ids=layers,
         identical_batch_init=identical_batch_init,
         allow_cpu_fixture=allow_cpu_fixture,
+        load_meta=load_meta,
     )
     d = run_causal_condition(
         model,
@@ -390,6 +397,7 @@ def run_causal_pack(
         clamp_layer_ids=layers,
         identical_batch_init=identical_batch_init,
         allow_cpu_fixture=allow_cpu_fixture,
+        load_meta=load_meta,
     )
 
     shared = assert_abcd_shared_encoding({"A": a, "B": b, "C": c, "D": d})
@@ -560,6 +568,8 @@ def clamp_to_self_identity(
     *,
     intervention_iteration: int = 0,
     clamp_mode: ClampMode = "indices_and_weights",
+    allow_cpu_fixture: bool = True,
+    load_meta: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Baseline clamp-to-self across all routing keys and hidden checkpoints."""
     zero = torch.zeros(
@@ -568,7 +578,12 @@ def clamp_to_self_identity(
         dtype=next(model.parameters()).dtype,
     )
     pack_a = run_causal_condition(
-        model, tokens, condition="A", intervention_iteration=intervention_iteration
+        model,
+        tokens,
+        condition="A",
+        intervention_iteration=intervention_iteration,
+        allow_cpu_fixture=allow_cpu_fixture,
+        load_meta=load_meta,
     )
     c = run_causal_condition(
         model,
@@ -578,6 +593,8 @@ def clamp_to_self_identity(
         representation_delta=zero,
         clamp_mode=clamp_mode,
         baseline_routing=snapshot_routing(pack_a.routing),
+        allow_cpu_fixture=allow_cpu_fixture,
+        load_meta=load_meta,
     )
     routing_cmp = _compare_routing_maps(pack_a.routing, c.routing, mode=clamp_mode)
     eoc_cmp = _compare_state_maps(pack_a.end_of_core_states, c.end_of_core_states)
@@ -609,10 +626,17 @@ def replay_to_self_identity(
     *,
     intervention_iteration: int = 0,
     clamp_mode: ClampMode = "indices_and_weights",
+    allow_cpu_fixture: bool = True,
+    load_meta: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Replay-to-self across all routing keys and hidden-state checkpoints."""
     a = run_causal_condition(
-        model, tokens, condition="A", intervention_iteration=intervention_iteration
+        model,
+        tokens,
+        condition="A",
+        intervention_iteration=intervention_iteration,
+        allow_cpu_fixture=allow_cpu_fixture,
+        load_meta=load_meta,
     )
     d = run_causal_condition(
         model,
@@ -621,6 +645,8 @@ def replay_to_self_identity(
         intervention_iteration=intervention_iteration,
         clamp_mode=clamp_mode,
         replay_routing=snapshot_routing(a.routing),
+        allow_cpu_fixture=allow_cpu_fixture,
+        load_meta=load_meta,
     )
     routing_cmp = _compare_routing_maps(a.routing, d.routing, mode=clamp_mode)
     eoc_cmp = _compare_state_maps(a.end_of_core_states, d.end_of_core_states)
