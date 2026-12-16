@@ -33,7 +33,9 @@ from routerinterp.instrumentation.positive_control import (
 )
 from routerinterp.runtime.huginn import HuginnMinimal
 from routerinterp.validation.t008_preregistration import (
+    N_REPEATS_ROUTING_STABILITY,
     engineering_intervention_window_doc,
+    suite_sample_sizes,
 )
 
 
@@ -150,6 +152,8 @@ def routing_stability_b1(
     """Repeated B=1 forwards must yield identical routing decisions."""
     if tokens.shape[0] != 1:
         raise ValueError("routing stability requires B=1")
+    from routerinterp.validation.t008_pooled import pool_observed_repeat_floor
+
     refs: list[dict[Any, Any]] = []
     for _ in range(n_repeats):
         out = model(tokens, return_intermediates=True)
@@ -183,12 +187,15 @@ def routing_stability_b1(
                 "n_tokens": n_tok,
             }
         )
+    observed_floor = pool_observed_repeat_floor(refs)
     return {
-        "ok": all_exact,
+        "ok": all_exact and bool(observed_floor.get("ok")),
         "n_repeats": n_repeats,
         "batch_size": 1,
         "per_repeat": per_repeat,
+        "observed_floor": observed_floor,
         "require_exact_identity": True,
+        "preregistered_repeats": N_REPEATS_ROUTING_STABILITY,
     }
 
 
@@ -448,6 +455,8 @@ def campaign_suite_plan() -> dict[str, Any]:
         "intervention_batching_enabled": False,
         "cpu_fixture_allowance_in_pretrained": False,
         "paid_execution_in_t008_a": False,
+        "routing_stability_repeats": N_REPEATS_ROUTING_STABILITY,
+        "suite_sample_sizes": suite_sample_sizes(),
         "ok": True,
     }
 
@@ -461,7 +470,7 @@ def run_cpu_fixture_campaign_smoke(
     results: dict[str, Any] = {}
     results["hooked_vs_unhooked"] = hooked_vs_unhooked_equality(model, tokens)
     results["routing_stability_b1"] = routing_stability_b1(
-        model, tokens, n_repeats=3
+        model, tokens, n_repeats=N_REPEATS_ROUTING_STABILITY
     )
     results["clamp_replay"] = clamp_and_replay_identity(model, tokens)
     results["abcd"] = complete_abcd_causal_execution(model, tokens)
@@ -538,6 +547,9 @@ def run_prompt_validation_cell(
         compare_to_numerical_floor,
         pool_routing_disagreement_within_prompt,
     )
+    from routerinterp.validation.t008_preregistration import (
+        N_REPEATS_ROUTING_STABILITY as _N_REPEATS,
+    )
 
     cell: dict[str, Any] = {
         "prompt_id": prompt["prompt_id"],
@@ -568,21 +580,48 @@ def run_prompt_validation_cell(
     pooled = pool_routing_disagreement_within_prompt(
         original["routing"], causal.routing
     )
-    floor_cmp = compare_to_numerical_floor(
+    # Exact-zero identity gate is independent of the observed numerical floor.
+    identity_cmp = compare_to_numerical_floor(
         treatment_pooled_rate=pooled.get("pooled_rate"),
         floor_pooled_rate=0.0,
         treatment_denominator=pooled.get("pooled_denominator"),
         floor_denominator=pooled.get("pooled_denominator"),
         identity_contrast=True,
     )
-    cell["pooled_identity"] = {"pool": pooled, "floor_comparison": floor_cmp}
-    if stop_on_gate_failure and not floor_cmp.get("passed"):
+    cell["pooled_identity"] = {"pool": pooled, "identity_comparison": identity_cmp}
+    if stop_on_gate_failure and not identity_cmp.get("passed"):
         raise MandatoryGateFailure("pooled_identity", cell["pooled_identity"])
 
-    stability = routing_stability_b1(model, tokens, n_repeats=3)
+    stability = routing_stability_b1(
+        model, tokens, n_repeats=_N_REPEATS
+    )
     cell["routing_stability_b1"] = stability
     if stop_on_gate_failure and not stability.get("ok"):
         raise MandatoryGateFailure("routing_stability_b1", stability)
+    if stop_on_gate_failure and int(stability.get("n_repeats") or 0) != _N_REPEATS:
+        raise MandatoryGateFailure(
+            "routing_stability_repeats",
+            {"n_repeats": stability.get("n_repeats"), "required": _N_REPEATS},
+        )
+
+    observed_floor = stability.get("observed_floor") or {}
+    floor_cmp = compare_to_numerical_floor(
+        treatment_pooled_rate=pooled.get("pooled_rate"),
+        floor_pooled_rate=observed_floor.get("pooled_rate"),
+        treatment_denominator=pooled.get("pooled_denominator"),
+        floor_denominator=observed_floor.get("pooled_denominator"),
+        identity_contrast=False,
+    )
+    cell["observed_numerical_floor"] = {
+        "floor": observed_floor,
+        "treatment_pool": pooled,
+        "floor_comparison": floor_cmp,
+        "synthetic_zero_floor": False,
+    }
+    if stop_on_gate_failure and not floor_cmp.get("passed"):
+        raise MandatoryGateFailure(
+            "observed_numerical_floor", cell["observed_numerical_floor"]
+        )
 
     clamp = clamp_and_replay_identity(
         model,
@@ -643,6 +682,18 @@ def assert_campaign_matches_preregistration(
     pos = prereg["positive_control_acceptance"]
     if int(pos["target_expert_id"]) != 0 or float(pos["logit_bias"]) != 5.0:
         errors.append("positive control params drifted")
+    repeats = int(sel.get("routing_stability_repeats") or 0)
+    if repeats != N_REPEATS_ROUTING_STABILITY:
+        errors.append("routing_stability_repeats mismatch")
+    sizes = prereg.get("suite_sample_sizes") or {}
+    if int(sizes.get("per_prompt_identity_prompts") or 0) != int(sel["n_prompts"]):
+        errors.append("suite identity sample size mismatch")
+    pos_n = int((sizes.get("positive_control") or {}).get("n_prompts") or 0)
+    cache_n = int((sizes.get("prefix_cache_validation") or {}).get("n_prompts") or 0)
+    if pos_n < 1:
+        errors.append("positive-control sample size undocumented")
+    if cache_n < 1:
+        errors.append("cache-validation sample size undocumented")
     return {
         "ok": not errors,
         "errors": errors,
@@ -650,4 +701,6 @@ def assert_campaign_matches_preregistration(
         "prereg_id": prereg.get("prereg_id"),
         "n_prompts": catalog.get("n_prompts"),
         "prompts_per_bin": per_bin,
+        "routing_stability_repeats": repeats,
+        "suite_sample_sizes": sizes,
     }

@@ -24,10 +24,12 @@ from routerinterp.validation.t008_preflight import (
 from routerinterp.validation.t008_preregistration import (
     engineering_intervention_window_doc,
     statistical_preregistration,
+    suite_sample_sizes,
 )
 
-EVIDENCE_DIR = Path("execution_records/t008_a_r1")
+EVIDENCE_DIR = Path("execution_records/t008_a_r2")
 HISTORICAL_T008_A_DIR = Path("execution_records/t008_a")
+HISTORICAL_T008_A_R1_DIR = Path("execution_records/t008_a_r1")
 
 
 def _write_json(path: Path, payload: dict[str, Any]) -> None:
@@ -49,15 +51,23 @@ def construct_execution_plan() -> dict[str, Any]:
     catalog = build_prompt_catalog()
     return {
         "task_id": TASK_ID,
-        "prepare_task_id": "T008-A-R1",
+        "prepare_task_id": "T008-A-R2",
         "status": "prepared_awaiting_research_lead_approval",
         "paid_launch_authorized": False,
         "historical_t008_a_preserved": str(HISTORICAL_T008_A_DIR),
+        "historical_t008_a_r1_preserved": str(HISTORICAL_T008_A_R1_DIR),
         "prompt_catalog_sha256": catalog["catalog_sha256"],
         "n_prompts": catalog["n_prompts"],
         "prompts_per_bin": catalog["prompts_per_bin"],
+        "suite_sample_sizes": suite_sample_sizes(),
         "workload": workload_runtime_seconds(),
         "genuinely_detached_modal": True,
+        "independent_watchdog": True,
+        "termination_verification_on_exceptions": True,
+        "catalog_sha256_verified_before_scoring": True,
+        "routing_stability_repeats": 5,
+        "observed_repeat_floor": True,
+        "identity_exact_zero_gate_preserved": True,
         "stop_on_mandatory_gate_failure": True,
         "durable_per_prompt_checkpoints": True,
         "cpu_app_name": "routerinterp-cpu-t008-preflight",
@@ -114,6 +124,7 @@ def write_prepare_artifacts(out_dir: Path | None = None) -> dict[str, Any]:
     from routerinterp.validation.t008_prompts import (
         archive_prompt_catalog,
         build_prompt_catalog,
+        verify_catalog_against_committed,
     )
 
     out = out_dir or (repo_root() / EVIDENCE_DIR)
@@ -123,6 +134,7 @@ def write_prepare_artifacts(out_dir: Path | None = None) -> dict[str, Any]:
     preflight = finalize_preflight_report(build_cpu_preflight_report())
     prereg = statistical_preregistration()
     catalog = build_prompt_catalog()
+    catalog_check = verify_catalog_against_committed(catalog)
     archived = archive_prompt_catalog(out, catalog=catalog)
     match = assert_campaign_matches_preregistration(catalog, prereg)
     _write_json(out / "execution_plan.json", plan)
@@ -138,14 +150,17 @@ def write_prepare_artifacts(out_dir: Path | None = None) -> dict[str, Any]:
     _write_json(out / "locked_numerical_policy.json", locked_policy_dict())
     _write_json(out / "monitor_protocol.json", monitored_launch_protocol())
     _write_json(out / "campaign_matches_preregistration.json", match)
+    _write_json(out / "catalog_sha256_verification.json", catalog_check)
+    _write_json(out / "suite_sample_sizes.json", suite_sample_sizes())
     summary = {
-        "task_id": "T008-A-R1",
+        "task_id": "T008-A-R2",
         "status": "prepare_complete",
         "paid_launch_authorized": False,
         "ok": (
             bool(plan.get("ok"))
             and bool(match.get("ok"))
             and bool(archived.get("ok"))
+            and bool(catalog_check.get("ok"))
         ),
         "campaign_ceiling_usd": campaign["campaign_ceiling_usd"],
         "campaign_within_ceiling": bool(campaign.get("within_campaign_ceiling")),
@@ -158,8 +173,15 @@ def write_prepare_artifacts(out_dir: Path | None = None) -> dict[str, Any]:
         "target_expert_id": 0,
         "logit_bias": 5.0,
         "historical_t008_a_preserved": True,
+        "historical_t008_a_r1_preserved": True,
         "intervention_batching_enabled": False,
         "genuinely_detached_modal": True,
+        "independent_watchdog": True,
+        "termination_verification_on_exceptions": True,
+        "catalog_sha256_verified_before_scoring": True,
+        "routing_stability_repeats": 5,
+        "observed_repeat_floor": True,
+        "identity_exact_zero_gate_preserved": True,
         "stop_on_mandatory_gate_failure": True,
         "no_sealed_dataset": True,
         "no_H1_H3_tests": True,

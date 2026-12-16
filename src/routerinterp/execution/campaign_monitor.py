@@ -126,11 +126,13 @@ def default_operation_limits() -> dict[str, float]:
     from routerinterp.models.numerical_estimate import l40s_numerical_spec
     from routerinterp.models.pilot_estimate import l40s_pilot_spec
     from routerinterp.models.s0_estimate import watchdog_seconds_for_spec
+    from routerinterp.validation.t008_estimate import l40s_t008_spec
 
     pilot_watchdog = float(watchdog_seconds_for_spec(l40s_pilot_spec()))
     numerical_watchdog = float(watchdog_seconds_for_spec(l40s_numerical_spec()))
     hs_full_watchdog = float(watchdog_seconds_for_spec(l40s_hellaswag_full_spec()))
     arc_full_watchdog = float(watchdog_seconds_for_spec(l40s_arc_easy_full_spec()))
+    t008_watchdog = float(watchdog_seconds_for_spec(l40s_t008_spec()))
     return {
         "image_create": 780.0,
         "volume_create": 180.0,
@@ -149,6 +151,9 @@ def default_operation_limits() -> dict[str, float]:
         "hellaswag_full": hs_full_watchdog,
         "arc_easy": arc_full_watchdog,
         "arc_easy_paired_full": arc_full_watchdog,
+        # T008 instrumentation validation (independent detached watchdog).
+        "t008_instrumentation_validation": t008_watchdog,
+        "instrumentation_validation": t008_watchdog,
     }
 
 
@@ -242,7 +247,7 @@ def run_monitor_loop(
     limits: dict[str, float] | None = None,
     cancel_lookup: Callable[[str], dict[str, Any]] | None = None,
     cancel_fn: Callable[[str], dict[str, Any]] | None = None,
-    inflight_glob: str = "t005*_inflight.json",
+    inflight_glob: str = "*_inflight.json",
 ) -> None:
     """Foreground monitor loop with heartbeats, deadlines, and Modal cancel."""
     runtime_dir = runtime_dir.expanduser().resolve()

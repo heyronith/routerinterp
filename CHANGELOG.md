@@ -4,6 +4,15 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T008-A-R2 — Final launch readiness (2026-12-15)
+
+- Execute all five preregistered routing-stability repeats per prompt.
+- Matched numerical-floor comparisons use observed repeated-forward disagreement counts/denominators; exact-zero identity gate preserved.
+- Remote catalogs verified against the committed catalog SHA-256 before scoring.
+- Termination verification on terminal execution exceptions; independent detached watchdog/monitor retained.
+- Suite sample sizes documented (positive-control and cache-validation subsets). Workload recalculated (proposed ≤$8).
+- Historical `t008_a/` and `t008_a_r1/` preserved. Evidence `execution_records/t008_a_r2/`. No paid launch.
+
 ### T008-A-R1 — Execution readiness corrections (2026-12-15)
 
 - Implement preregistered 32-prompt catalog (8/bin) with archived identities and token hashes.

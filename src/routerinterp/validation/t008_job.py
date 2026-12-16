@@ -1,4 +1,4 @@
-"""T008 pretrained validation job body (T008-A-R1 readiness)."""
+"""T008 pretrained validation job body (T008-A-R2 launch readiness)."""
 
 from __future__ import annotations
 
@@ -44,6 +44,7 @@ from routerinterp.validation.t008_preregistration import statistical_preregistra
 from routerinterp.validation.t008_prompts import (
     build_prompt_catalog,
     tokens_for_prompt,
+    verify_catalog_against_committed,
 )
 
 
@@ -110,12 +111,23 @@ def run_t008_validation_campaign(
         model, load_meta=load_meta, device=device, dtype=dtype
     )
     cat = catalog or build_prompt_catalog()
+    catalog_check = verify_catalog_against_committed(cat)
+    write_json(out_dir / "catalog_sha256_verification.json", catalog_check)
+    if on_durable_flush:
+        on_durable_flush()
+    if not catalog_check.get("ok"):
+        raise RuntimeError(
+            "remote prompt catalog does not match committed SHA-256; "
+            f"refusing to score: {catalog_check}"
+        )
     ckpt_root = out_dir / "prompt_checkpoints"
     ckpt_root.mkdir(parents=True, exist_ok=True)
 
     completed: list[str] = []
     prompt_rows: list[dict[str, Any]] = []
     identity_pools: list[dict[str, Any]] = []
+    floor_rows: list[dict[str, Any]] = []
+    treatment_floor_rows: list[dict[str, Any]] = []
     stopped: dict[str, Any] | None = None
 
     try:
@@ -138,6 +150,27 @@ def run_t008_validation_campaign(
                     "prompt_id": prompt["prompt_id"],
                     "pooled_rate": pool.get("pooled_rate"),
                     "pooled_denominator": pool.get("pooled_denominator"),
+                    "pooled_disagreements": pool.get("pooled_disagreements"),
+                    "status": pool.get("status"),
+                }
+            )
+            obs = (cell.get("observed_numerical_floor") or {}).get("floor") or {}
+            floor_rows.append(
+                {
+                    "prompt_id": prompt["prompt_id"],
+                    "pooled_rate": obs.get("pooled_rate"),
+                    "pooled_denominator": obs.get("pooled_denominator"),
+                    "pooled_disagreements": obs.get("pooled_disagreements"),
+                    "status": obs.get("status"),
+                    "synthetic_zero_floor": False,
+                }
+            )
+            treatment_floor_rows.append(
+                {
+                    "prompt_id": prompt["prompt_id"],
+                    "pooled_rate": pool.get("pooled_rate"),
+                    "pooled_denominator": pool.get("pooled_denominator"),
+                    "pooled_disagreements": pool.get("pooled_disagreements"),
                     "status": pool.get("status"),
                 }
             )
@@ -210,25 +243,27 @@ def run_t008_validation_campaign(
             out_dir / "throughput_memory.json", suite_results["throughput_memory"]
         )
 
-    zero_floor_rows = [
-        {
-            "prompt_id": r["prompt_id"],
-            "pooled_rate": 0.0,
-            "pooled_denominator": r.get("pooled_denominator") or 1,
-            "status": "evaluated",
-        }
-        for r in identity_pools
-        if r.get("pooled_denominator")
-    ]
     pooled_agg = aggregate_prompt_clustered_rates(identity_pools)
-    clustered = prompt_clustered_floor_comparison(
+    clustered_identity = prompt_clustered_floor_comparison(
         identity_pools,
-        zero_floor_rows,
+        identity_pools,
         identity_contrast=True,
+    )
+    clustered_floor = prompt_clustered_floor_comparison(
+        treatment_floor_rows,
+        floor_rows,
+        identity_contrast=False,
     )
     write_json(
         out_dir / "pooled_routing_disagreement.json",
-        {"aggregate": pooled_agg, "clustered_identity": clustered},
+        {
+            "aggregate": pooled_agg,
+            "clustered_identity": clustered_identity,
+            "clustered_observed_floor": clustered_floor,
+            "synthetic_zero_floor": False,
+            "numerical_floor_source": "observed_repeated_forward_disagreement",
+            "identity_exact_zero_gate_preserved": True,
+        },
     )
     if on_durable_flush:
         on_durable_flush()
@@ -236,26 +271,34 @@ def run_t008_validation_campaign(
     ok = (
         stopped is None
         and bool(coverage.get("ok"))
-        and bool(clustered.get("ok"))
+        and bool(clustered_identity.get("ok"))
+        and bool(clustered_floor.get("ok"))
+        and bool(catalog_check.get("ok"))
         and bool(runtime["ok"])
         and all(bool(v.get("ok", True)) for v in suite_results.values())
     )
     summary = {
         "task_id": "T008",
-        "prepare_task_id": "T008-A-R1",
+        "prepare_task_id": "T008-A-R2",
         "ok": ok,
         "git_commit_sha": git_commit_sha,
         "policy_id": POLICY_ID,
         "locked_policy": locked_policy_dict(),
         "runtime_enforcement": runtime,
         "catalog_sha256": cat.get("catalog_sha256"),
+        "catalog_sha256_verification": catalog_check,
         "n_prompts": cat.get("n_prompts"),
         "coverage": coverage,
         "stopped": stopped,
         "pooled_aggregate": pooled_agg,
         "clustered_identity": {
-            "ok": clustered.get("ok"),
-            "n_passed": clustered.get("n_passed"),
+            "ok": clustered_identity.get("ok"),
+            "n_passed": clustered_identity.get("n_passed"),
+        },
+        "clustered_observed_floor": {
+            "ok": clustered_floor.get("ok"),
+            "n_passed": clustered_floor.get("n_passed"),
+            "synthetic_zero_floor": False,
         },
         "suite": {k: {"ok": v.get("ok")} for k, v in suite_results.items()},
         "campaign_plan": campaign_suite_plan(),

@@ -260,6 +260,82 @@ def prompt_clustered_floor_comparison(
     }
 
 
+def pool_observed_repeat_floor(
+    routing_repeats: list[dict[RoutingIndex, RoutingTrace]],
+) -> dict[str, Any]:
+    """Pool observed repeated-forward disagreements against the first forward.
+
+    The numerical floor is the observed repeat-vs-baseline disagreement count
+    and token-site denominator. Synthetic zero floors are not substituted.
+    """
+    if len(routing_repeats) < 2:
+        return {
+            "ok": False,
+            "status": "inconclusive",
+            "reason": "insufficient_repeats_for_observed_floor",
+            "n_repeats": len(routing_repeats),
+            "pooled_disagreements": None,
+            "pooled_denominator": None,
+            "pooled_rate": None,
+            "synthetic_zero_floor": False,
+        }
+    base = routing_repeats[0]
+    n_dis = 0
+    n_tok = 0
+    per_repeat: list[dict[str, Any]] = []
+    for i, routing in enumerate(routing_repeats[1:], start=1):
+        pool = pool_routing_disagreement_within_prompt(base, routing)
+        if pool.get("status") != "evaluated":
+            return {
+                "ok": False,
+                "status": "inconclusive",
+                "reason": pool.get("reason") or "repeat_pool_inconclusive",
+                "n_repeats": len(routing_repeats),
+                "failed_repeat": i,
+                "pooled_disagreements": None,
+                "pooled_denominator": None,
+                "pooled_rate": None,
+                "synthetic_zero_floor": False,
+                "per_repeat": per_repeat + [{"repeat": i, "pool": pool}],
+            }
+        n_dis += int(pool["pooled_disagreements"])
+        n_tok += int(pool["pooled_denominator"])
+        per_repeat.append(
+            {
+                "repeat": i,
+                "pooled_disagreements": int(pool["pooled_disagreements"]),
+                "pooled_denominator": int(pool["pooled_denominator"]),
+                "pooled_rate": pool["pooled_rate"],
+            }
+        )
+    if n_tok == 0:
+        return {
+            "ok": False,
+            "status": "inconclusive",
+            "reason": "zero_denominator",
+            "n_repeats": len(routing_repeats),
+            "pooled_disagreements": n_dis,
+            "pooled_denominator": 0,
+            "pooled_rate": None,
+            "per_repeat": per_repeat,
+            "synthetic_zero_floor": False,
+            "zero_denominator_policy": zero_denominator_policy(),
+        }
+    return {
+        "ok": True,
+        "status": "evaluated",
+        "n_repeats": len(routing_repeats),
+        "n_pairwise_vs_baseline": len(routing_repeats) - 1,
+        "pooled_disagreements": n_dis,
+        "pooled_denominator": n_tok,
+        "pooled_rate": n_dis / n_tok,
+        "per_repeat": per_repeat,
+        "synthetic_zero_floor": False,
+        "source": "observed_repeated_forward_disagreement",
+        "analysis": pooled_routing_disagreement_analysis()["within_prompt"],
+    }
+
+
 def pooled_disagreement_from_index_tensors(
     indices_a: Tensor,
     indices_b: Tensor,

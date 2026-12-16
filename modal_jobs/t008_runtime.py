@@ -1,13 +1,15 @@
 """T008: CPU preflight then genuinely detached L40S instrumentation validation.
 
-T008-A-R1 is prepare-only ($0). Follows the R4 orchestrator pattern:
+T008-A-R2 is prepare-only ($0). Follows the R4 orchestrator pattern:
 ``app.run(detach=True)`` + ``Function.spawn`` + reconnect/finalize.
+Independent detached monitor/watchdog covers hung detached execution.
 No sealed dataset, affect directions, H1–H3 tests, or T009.
 """
 
 from __future__ import annotations
 
 import json
+import os
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -36,6 +38,7 @@ from routerinterp.execution.s0_records import (
     promote_execution_record,
     write_runtime_record,
 )
+from routerinterp.execution.watchdog import AggregateWatchdog
 from routerinterp.fidelity.calibration_runtime import (
     ATTACHED_SOURCE_MODULES,
     attach_current_source_to_existing_image,
@@ -43,7 +46,10 @@ from routerinterp.fidelity.calibration_runtime import (
 from routerinterp.fidelity.differential_job import load_pretrained_shared_model
 from routerinterp.fidelity.monitored_launch import (
     monitored_launch_protocol,
+    start_numerical_monitor,
+    stop_numerical_monitor,
     verify_termination_evidence,
+    wait_for_monitor_heartbeats,
 )
 from routerinterp.fidelity.numerical_policy import POLICY_ID, locked_policy_dict
 from routerinterp.models.checkpoint import (
@@ -71,7 +77,10 @@ from routerinterp.validation.t008_preflight import (
 )
 from routerinterp.validation.t008_prepare import construct_execution_plan
 from routerinterp.validation.t008_preregistration import statistical_preregistration
-from routerinterp.validation.t008_prompts import build_prompt_catalog
+from routerinterp.validation.t008_prompts import (
+    build_prompt_catalog,
+    verify_catalog_against_committed,
+)
 
 EVIDENCE_DIR = Path("execution_records/t008")
 STATUS_VOLUME_SUBDIR = "t008/status"
@@ -197,13 +206,20 @@ def t008_validation_orchestrator(git_commit_sha: str) -> dict[str, Any]:
     meta["manifest_sha256"] = pins.manifest_sha256
 
     catalog = build_prompt_catalog()
+    catalog_check = verify_catalog_against_committed(catalog)
     out_root = Path(VOLUME_MOUNT) / STATUS_VOLUME_SUBDIR
     out_root.mkdir(parents=True, exist_ok=True)
     write_json(out_root / "prompt_catalog_sha256.json", {
         "catalog_sha256": catalog["catalog_sha256"],
         "n_prompts": catalog["n_prompts"],
+        "verification": catalog_check,
     })
     _flush()
+    if not catalog_check.get("ok"):
+        raise RuntimeError(
+            "remote prompt catalog SHA-256 mismatch before scoring: "
+            f"{catalog_check}"
+        )
     summary = run_t008_validation_campaign(
         model,
         device=device,
@@ -234,6 +250,7 @@ def t008_validation_orchestrator(git_commit_sha: str) -> dict[str, Any]:
         "locked_policy": locked_policy_dict(),
         "policy_id": POLICY_ID,
         "preregistration": statistical_preregistration(),
+        "catalog_sha256_verification": catalog_check,
         "status": "ok" if summary.get("ok") else "failed",
         "orchestrator_timeout_seconds": ORCHESTRATOR_TIMEOUT_SECONDS,
         "genuinely_detached": True,
@@ -344,6 +361,63 @@ def _stop_fn(app: Any, *, app_id: str | None) -> dict[str, Any]:
     return stop_and_verify_app(app, app_id=str(app_id))
 
 
+def _monitor_dirs() -> tuple[Path, Path]:
+    runtime_dir = Path(
+        os.environ.get("ROUTERINTERP_S0_RUNTIME_DIR", "/tmp/routerinterp_s0_runtime")
+    ).expanduser().resolve()
+    final_dir = Path(
+        os.environ.get(
+            "ROUTERINTERP_S0_FINAL_RECORDS_DIR", "/tmp/routerinterp_s0_final"
+        )
+    ).expanduser().resolve()
+    runtime_dir.mkdir(parents=True, exist_ok=True)
+    final_dir.mkdir(parents=True, exist_ok=True)
+    return runtime_dir, final_dir
+
+
+def _termination_record(
+    stop_evidence: dict[str, Any] | None,
+    *,
+    app_id: str | None,
+) -> dict[str, Any]:
+    evidence = dict(stop_evidence or {})
+    return verify_termination_evidence(
+        {
+            **evidence,
+            "app_id": app_id,
+            "evidence_app_id": evidence.get("app_id") or app_id,
+            "verified": bool(
+                evidence.get("verified") or evidence.get("terminal_verified")
+            ),
+            "state": evidence.get("state") or evidence.get("status"),
+        }
+    )
+
+
+def start_independent_detached_watchdog(
+    *,
+    spec: ResourceSpec,
+) -> dict[str, Any]:
+    """Start an independent detached monitor before detached Modal spawn."""
+    runtime_dir, final_dir = _monitor_dirs()
+    monitor_meta = start_numerical_monitor(
+        runtime_dir=runtime_dir,
+        final_dir=final_dir,
+        poll_seconds=5.0,
+        heartbeat_seconds=15.0,
+    )
+    return {
+        "ok": True,
+        "independent_watchdog": True,
+        "detached_monitor": True,
+        "monitor_launch": monitor_meta,
+        "runtime_dir": str(runtime_dir),
+        "final_dir": str(final_dir),
+        "aggregate_watchdog_seconds": aggregate_watchdog_seconds(spec),
+        "operation": "t008_instrumentation_validation",
+    }
+
+
 def execute_cpu_preflight(
     authorization: Authorization | None = None,
     *,
@@ -390,6 +464,19 @@ def execute_cpu_preflight(
             promote_execution_record("t008_cpu_preflight_result.json", payload)
             return payload
     except BaseException as exc:
+        stop_evidence: dict[str, Any] | None = None
+        term: dict[str, Any] | None = None
+        if app_holder.get("app") is not None or app_holder.get("app_id"):
+            try:
+                stop_evidence = _stop_fn(
+                    app_holder.get("app"), app_id=app_holder.get("app_id")
+                )
+                term = _termination_record(
+                    stop_evidence, app_id=app_holder.get("app_id")
+                )
+            except Exception as stop_exc:  # noqa: BLE001
+                stop_evidence = {"error": str(stop_exc), "ok": False}
+                term = {"ok": False, "error": str(stop_exc)}
         failure = {
             "status": "failed",
             "operation": "cpu_preflight",
@@ -398,6 +485,8 @@ def execute_cpu_preflight(
             "app_id": app_holder.get("app_id"),
             "error_type": type(exc).__name__,
             "error": str(exc),
+            "termination_evidence": stop_evidence,
+            "termination_verification": term,
             "ok": False,
         }
         write_json(evidence / "cpu_preflight_failure.json", failure)
@@ -460,6 +549,8 @@ def launch_detached_t008(
     require_active_auth(gpu_run_id)
     assert_checkpoint_acquired()
     git_sha = _git_sha()
+    watchdog_arm = start_independent_detached_watchdog(spec=GPU_SPEC)
+    runtime_dir, final_dir = _monitor_dirs()
     spec, estimated = consume_auth(authorization, run_id=gpu_run_id, spec=GPU_SPEC)
     reset_t008_runtime()
     runtime = get_gpu_runtime(run_id=gpu_run_id)
@@ -467,49 +558,102 @@ def launch_detached_t008(
     volume = runtime["models_volume"]
     volume.hydrate()
     volume.info()
-    with app.run(detach=True):
-        app_id = str(getattr(app, "app_id", "") or "")
-        if not is_modal_app_id(app_id):
-            raise RuntimeError(f"missing Modal app_id after detach: {app_id!r}")
-        call = runtime["orchestrator"].spawn(git_sha)
-        call_id = str(call.object_id)
-        launch = {
-            "status": "detached_running",
-            "task_id": TASK_ID,
+    app_id = ""
+    call_id = ""
+    try:
+        with app.run(detach=True):
+            app_id = str(getattr(app, "app_id", "") or "")
+            if not is_modal_app_id(app_id):
+                raise RuntimeError(f"missing Modal app_id after detach: {app_id!r}")
+            heartbeat = wait_for_monitor_heartbeats(
+                final_dir, min_heartbeats=1, timeout_seconds=60.0
+            )
+            if not heartbeat.get("ok"):
+                raise PreflightError(
+                    f"independent monitor heartbeat gate failed: {heartbeat!r}"
+                )
+            inflight = {
+                "status": "inflight",
+                "operation": "t008_instrumentation_validation",
+                "run_id": gpu_run_id,
+                "app_id": app_id,
+                "git_commit_sha": git_sha,
+            }
+            write_json(
+                runtime_dir / "t008_instrumentation_validation_inflight.json",
+                inflight,
+            )
+            call = runtime["orchestrator"].spawn(git_sha)
+            call_id = str(call.object_id)
+            launch = {
+                "status": "detached_running",
+                "task_id": TASK_ID,
+                "run_id": gpu_run_id,
+                "app_id": app_id,
+                "app_name": GPU_APP_NAME,
+                "function_call_id": call_id,
+                "git_commit_sha": git_sha,
+                "detached": True,
+                "genuinely_detached": True,
+                "estimated_cost_usd": estimated,
+                "ledger_consumed_usd": estimated,
+                "ledger_vs_billed_note": (
+                    "Ledger consumption is the preflight authorization estimate; "
+                    "Modal billing statements are authoritative for billed spend."
+                ),
+                "resource_spec": spec.__dict__,
+                "image_id": runtime.get("image_id"),
+                "policy_id": POLICY_ID,
+                "campaign": campaign,
+                "aggregate_watchdog_seconds": aggregate_watchdog_seconds(spec),
+                "independent_watchdog": watchdog_arm,
+                "monitor_heartbeats": heartbeat,
+                "reconnect": reconnect_commands(app_id, call_id),
+                "volume_status_dir": f"{MODELS_VOLUME}:/{STATUS_VOLUME_SUBDIR}",
+                "volume_checkpoint_subdir": CHECKPOINT_VOLUME_SUBDIR,
+                "launched_at_utc": datetime.now(UTC).isoformat(),
+                "no_automatic_retries": True,
+                "no_sealed_dataset": True,
+                "no_H1_H3_tests": True,
+                "no_T009": True,
+                "intervention_batching_enabled": False,
+                "stop_on_mandatory_gate_failure": True,
+                "catalog_sha256_verified_before_scoring": True,
+            }
+            write_runtime_record("t008_detached_launch.json", launch)
+            promote_execution_record("t008_detached_launch.json", launch)
+            write_json(evidence / "detached_launch.json", launch)
+            write_json(evidence / "reconnect_commands.json", launch["reconnect"])
+        return launch
+    except BaseException as exc:
+        stop_evidence = None
+        term = None
+        if app_id:
+            try:
+                stop_evidence = stop_and_verify_by_app_id(app_id)
+                term = _termination_record(stop_evidence, app_id=app_id)
+            except Exception as stop_exc:  # noqa: BLE001
+                stop_evidence = {"error": str(stop_exc), "ok": False}
+                term = {"ok": False, "error": str(stop_exc)}
+        failure = {
+            "status": "failed",
+            "operation": "instrumentation_validation_detached_launch",
             "run_id": gpu_run_id,
-            "app_id": app_id,
-            "app_name": GPU_APP_NAME,
-            "function_call_id": call_id,
-            "git_commit_sha": git_sha,
-            "detached": True,
-            "genuinely_detached": True,
-            "estimated_cost_usd": estimated,
-            "ledger_consumed_usd": estimated,
-            "ledger_vs_billed_note": (
-                "Ledger consumption is the preflight authorization estimate; "
-                "Modal billing statements are authoritative for billed spend."
-            ),
-            "resource_spec": spec.__dict__,
-            "image_id": runtime.get("image_id"),
-            "policy_id": POLICY_ID,
-            "campaign": campaign,
-            "aggregate_watchdog_seconds": aggregate_watchdog_seconds(spec),
-            "reconnect": reconnect_commands(app_id, call_id),
-            "volume_status_dir": f"{MODELS_VOLUME}:/{STATUS_VOLUME_SUBDIR}",
-            "volume_checkpoint_subdir": CHECKPOINT_VOLUME_SUBDIR,
-            "launched_at_utc": datetime.now(UTC).isoformat(),
-            "no_automatic_retries": True,
-            "no_sealed_dataset": True,
-            "no_H1_H3_tests": True,
-            "no_T009": True,
-            "intervention_batching_enabled": False,
-            "stop_on_mandatory_gate_failure": True,
+            "app_id": app_id or None,
+            "function_call_id": call_id or None,
+            "error_type": type(exc).__name__,
+            "error": str(exc),
+            "termination_evidence": stop_evidence,
+            "termination_verification": term,
+            "ok": False,
         }
-        write_runtime_record("t008_detached_launch.json", launch)
-        promote_execution_record("t008_detached_launch.json", launch)
-        write_json(evidence / "detached_launch.json", launch)
-        write_json(evidence / "reconnect_commands.json", launch["reconnect"])
-    return launch
+        write_json(evidence / "detached_launch_failure.json", failure)
+        promote_execution_record("t008_detached_launch_failure.json", failure)
+        try:
+            stop_numerical_monitor(final_dir)
+        except Exception:  # noqa: BLE001
+            pass
+        raise
 
 
 def poll_function_call(
@@ -527,37 +671,79 @@ def finalize_detached_run(
     app_id: str,
     function_call_id: str,
     poll_timeout_seconds: float | None = None,
+    poll_fn: Any | None = None,
+    stop_fn: Any | None = None,
 ) -> dict[str, Any]:
-    """Wait for orchestrator result, verify termination, archive slim evidence."""
+    """Wait for orchestrator result, then always verify termination.
+
+    Terminal poll exceptions still stop the app and record verified
+    termination evidence. An independent AggregateWatchdog covers a hung
+    poll while the detached monitor remains armed from launch.
+    """
     evidence = _evidence_dir()
-    result = poll_function_call(
-        function_call_id, timeout_seconds=poll_timeout_seconds
+    _runtime_dir, final_dir = _monitor_dirs()
+    result: Any = None
+    poll_error: BaseException | None = None
+    stop_evidence: dict[str, Any] | None = None
+    term: dict[str, Any] | None = None
+    watchdog = AggregateWatchdog(
+        limit_seconds=aggregate_watchdog_seconds(GPU_SPEC),
+        stop_fn=lambda: (stop_fn or stop_and_verify_by_app_id)(app_id),
     )
-    write_json(evidence / "orchestrator_result_slim.json", result or {})
-    stop_evidence = stop_and_verify_by_app_id(app_id)
-    term = verify_termination_evidence(
-        {
-            **(stop_evidence or {}),
-            "app_id": app_id,
-            "evidence_app_id": (stop_evidence or {}).get("app_id") or app_id,
-            "verified": bool(
-                (stop_evidence or {}).get("verified")
-                or (stop_evidence or {}).get("terminal_verified")
-            ),
-            "state": (stop_evidence or {}).get("state")
-            or (stop_evidence or {}).get("status"),
-        }
-    )
+    watchdog.start()
+    poller = watchdog.start_background_poller(interval_seconds=5.0)
+    try:
+        watchdog.mark_stage("finalize_poll_start")
+        getter = poll_fn or poll_function_call
+        result = getter(function_call_id, timeout_seconds=poll_timeout_seconds)
+        write_json(evidence / "orchestrator_result_slim.json", result or {})
+        watchdog.mark_stage("finalize_poll_complete")
+    except BaseException as exc:
+        poll_error = exc
+        write_json(
+            evidence / "orchestrator_poll_failure.json",
+            {
+                "status": "poll_exception",
+                "error_type": type(exc).__name__,
+                "error": str(exc),
+                "app_id": app_id,
+                "function_call_id": function_call_id,
+            },
+        )
+    finally:
+        try:
+            watchdog.stop_background_poller(poller)
+        except Exception:  # noqa: BLE001
+            pass
+        watchdog.stopped = True
+        stopper = stop_fn or stop_and_verify_by_app_id
+        try:
+            stop_evidence = stopper(app_id)
+        except Exception as stop_exc:  # noqa: BLE001
+            stop_evidence = {"error": str(stop_exc), "ok": False, "app_id": app_id}
+        term = _termination_record(stop_evidence, app_id=app_id)
+        try:
+            stop_numerical_monitor(final_dir)
+        except Exception:  # noqa: BLE001
+            pass
     gate_ok = bool((result or {}).get("ok")) if isinstance(result, dict) else False
     payload = {
-        "status": "ok" if gate_ok and term.get("ok") else "failed",
+        "status": (
+            "ok"
+            if gate_ok and bool((term or {}).get("ok")) and poll_error is None
+            else "failed"
+        ),
         "operation": "instrumentation_validation_detached",
         "app_id": app_id,
         "function_call_id": function_call_id,
         "result": result,
+        "poll_error_type": type(poll_error).__name__ if poll_error else None,
+        "poll_error": str(poll_error) if poll_error else None,
         "termination_evidence": stop_evidence,
         "termination_verification": term,
-        "ok": gate_ok and bool(term.get("ok")),
+        "termination_verified_on_exception": poll_error is not None,
+        "independent_watchdog": True,
+        "ok": gate_ok and bool((term or {}).get("ok")) and poll_error is None,
         "genuinely_detached": True,
         "no_automatic_retries": True,
         "no_sealed_dataset": True,
@@ -597,15 +783,19 @@ def construct_pipeline_locally() -> dict[str, Any]:
         "finalize_entrypoint": "finalize_detached_run",
         "genuinely_detached_r4_pattern": True,
         "paid_launch_in_t008_a_r1_forbidden": True,
+        "paid_launch_in_t008_a_r2_forbidden": True,
+        "independent_watchdog": True,
+        "termination_verification_on_exceptions": True,
+        "catalog_sha256_verified_before_scoring": True,
     }
 
 
 def write_prepare_report(out_dir: Path | None = None) -> dict[str, Any]:
     from routerinterp.validation.t008_prepare import write_prepare_artifacts
 
-    # Durable prepare artifacts under execution_records/t008_a_r1.
+    # Durable prepare artifacts under execution_records/t008_a_r2.
     summary = write_prepare_artifacts(out_dir)
-    out = out_dir or (repo_root() / "execution_records" / "t008_a_r1")
+    out = out_dir or (repo_root() / "execution_records" / "t008_a_r2")
     report = construct_pipeline_locally()
     write_json(out / "modal_detached_prepare.json", report)
     return {**summary, "modal_prepare_ok": bool(report.get("ok"))}

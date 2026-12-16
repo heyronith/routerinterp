@@ -1,0 +1,45 @@
+{
+  "per_prompt_identity_prompts": 32,
+  "positive_control": {
+    "engineered_abcd_forwards": 4,
+    "n_prompts": 1,
+    "random_control_B_forwards": 4,
+    "selection": "first catalog prompt with seq_bin == 128",
+    "total_forwards": 12,
+    "zero_bias_abcd_forwards": 4
+  },
+  "prefix_cache_validation": {
+    "completed_recurrences": [
+      2,
+      4,
+      6
+    ],
+    "forwards_per_comparison_cached_plus_uncached": 2,
+    "kinds": [
+      "h1_three_layer",
+      "h2_full_tail"
+    ],
+    "n_comparisons": 24,
+    "n_length_bins": 4,
+    "n_prompts": 4,
+    "prompts_per_bin": 1,
+    "selection": "first catalog prompt in each sequence-length bin",
+    "total_forwards": 48
+  },
+  "prompt_clustered_pooled_disagreement": {
+    "identity_contrast": "exact_zero",
+    "n_prompts": 32,
+    "numerical_floor": "observed_repeated_forward_disagreement",
+    "unit_of_analysis": "prompt"
+  },
+  "routing_stability_repeats_per_prompt": 5,
+  "routing_stability_total_forwards": 160,
+  "throughput_memory": {
+    "hooked_and_unhooked": true,
+    "n_prompts": 1,
+    "selection": "first catalog prompt with seq_bin == 128",
+    "timed": 2,
+    "total_forwards": 6,
+    "warmup": 1
+  }
+}

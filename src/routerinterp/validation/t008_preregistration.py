@@ -207,6 +207,57 @@ def prompt_selection_spec() -> dict[str, Any]:
     }
 
 
+def suite_sample_sizes() -> dict[str, Any]:
+    """Document executable suite-level sample sizes (locked before GPU)."""
+    n_cache_prompts_per_bin = 1
+    n_cache_bins = len(SEQ_BINS)
+    n_cache_cr = len(COMPLETED_RECURRENCES_SET)
+    n_cache_kinds = 2
+    n_cache_comparisons = (
+        n_cache_bins * n_cache_prompts_per_bin * n_cache_cr * n_cache_kinds
+    )
+    return {
+        "per_prompt_identity_prompts": N_PROMPTS,
+        "routing_stability_repeats_per_prompt": N_REPEATS_ROUTING_STABILITY,
+        "routing_stability_total_forwards": (
+            N_PROMPTS * N_REPEATS_ROUTING_STABILITY
+        ),
+        "positive_control": {
+            "n_prompts": 1,
+            "selection": "first catalog prompt with seq_bin == 128",
+            "engineered_abcd_forwards": 4,
+            "random_control_B_forwards": 4,
+            "zero_bias_abcd_forwards": 4,
+            "total_forwards": 12,
+        },
+        "prefix_cache_validation": {
+            "n_length_bins": n_cache_bins,
+            "prompts_per_bin": n_cache_prompts_per_bin,
+            "n_prompts": n_cache_bins * n_cache_prompts_per_bin,
+            "selection": "first catalog prompt in each sequence-length bin",
+            "completed_recurrences": list(COMPLETED_RECURRENCES_SET),
+            "kinds": ["h1_three_layer", "h2_full_tail"],
+            "n_comparisons": n_cache_comparisons,
+            "forwards_per_comparison_cached_plus_uncached": 2,
+            "total_forwards": n_cache_comparisons * 2,
+        },
+        "throughput_memory": {
+            "n_prompts": 1,
+            "selection": "first catalog prompt with seq_bin == 128",
+            "warmup": 1,
+            "timed": 2,
+            "hooked_and_unhooked": True,
+            "total_forwards": 6,
+        },
+        "prompt_clustered_pooled_disagreement": {
+            "n_prompts": N_PROMPTS,
+            "unit_of_analysis": "prompt",
+            "identity_contrast": "exact_zero",
+            "numerical_floor": "observed_repeated_forward_disagreement",
+        },
+    }
+
+
 def statistical_preregistration() -> dict[str, Any]:
     """Full preregistration artifact — lock before any GPU execution."""
     return {
@@ -220,6 +271,9 @@ def statistical_preregistration() -> dict[str, Any]:
         "exact_identity_requirements": identity_requirements(),
         "pooled_routing_disagreement_analysis": pooled_routing_disagreement_analysis(),
         "zero_denominator_handling": zero_denominator_policy(),
+        "suite_sample_sizes": suite_sample_sizes(),
+        "numerical_floor_source": "observed_repeated_forward_disagreement",
+        "identity_exact_zero_gate_preserved": True,
         "positive_control_acceptance": positive_control_acceptance(),
         "engineering_intervention_window": engineering_intervention_window_doc(),
         "failure_and_stopping_rules": failure_and_stopping_rules(),

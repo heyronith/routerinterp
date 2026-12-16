@@ -26,6 +26,14 @@ from routerinterp.validation.t008_preregistration import (
 PROMPTS_PER_BIN = 8
 assert N_PROMPTS == PROMPTS_PER_BIN * len(SEQ_BINS)
 
+# Committed catalog pin from T008-A-R1 archive (do not silently retarget).
+COMMITTED_PROMPT_CATALOG_SHA256 = (
+    "054f062c9f28cc95b8ec1014caf5c57bd222b1552dea87619af28ccdf0277082"
+)
+COMMITTED_CATALOG_EVIDENCE = Path(
+    "execution_records/t008_a_r1/prompt_catalog.json"
+)
+
 # Diverse natural-English source paragraphs (not sealed scientific dataset).
 _NATURAL_CORPUS: tuple[str, ...] = (
     "The quiet harbor reflected the late afternoon light as fishermen mended "
@@ -279,8 +287,8 @@ def archive_prompt_catalog(
     *,
     catalog: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """Write prompt identities and token hashes under t008_a_r1 evidence."""
-    out = out_dir or (repo_root() / "execution_records" / "t008_a_r1")
+    """Write prompt identities and token hashes under the prepare evidence dir."""
+    out = out_dir or (repo_root() / "execution_records" / "t008_a_r2")
     out.mkdir(parents=True, exist_ok=True)
     cat = catalog or build_prompt_catalog()
     path = out / "prompt_catalog.json"
@@ -318,6 +326,48 @@ def archive_prompt_catalog(
         "catalog_sha256": cat["catalog_sha256"],
         "n_prompts": cat["n_prompts"],
         "coverage": cat["coverage"],
+    }
+
+
+def committed_catalog_sha256() -> str:
+    """Return the committed catalog SHA-256; prefer archived evidence when present."""
+    evidence = repo_root() / COMMITTED_CATALOG_EVIDENCE
+    if evidence.is_file():
+        archived = json.loads(evidence.read_text(encoding="utf-8"))
+        sha = archived.get("catalog_sha256")
+        if isinstance(sha, str) and len(sha) == 64:
+            if sha != COMMITTED_PROMPT_CATALOG_SHA256:
+                raise RuntimeError(
+                    "archived prompt catalog SHA-256 drifted from the pinned "
+                    f"commit value {COMMITTED_PROMPT_CATALOG_SHA256}"
+                )
+            return sha
+    return COMMITTED_PROMPT_CATALOG_SHA256
+
+
+def verify_catalog_against_committed(
+    catalog: dict[str, Any],
+    *,
+    expected_sha256: str | None = None,
+) -> dict[str, Any]:
+    """Fail closed unless the live/remote catalog matches the committed SHA-256."""
+    expected = expected_sha256 or committed_catalog_sha256()
+    live = catalog.get("catalog_sha256")
+    errors: list[str] = []
+    if not isinstance(live, str) or len(live) != 64:
+        errors.append("live catalog missing catalog_sha256")
+    elif live != expected:
+        errors.append(
+            f"catalog_sha256 {live!r} != committed {expected!r}"
+        )
+    if int(catalog.get("n_prompts") or 0) != N_PROMPTS:
+        errors.append("n_prompts mismatch vs committed 32-prompt catalog")
+    return {
+        "ok": not errors,
+        "errors": errors,
+        "live_catalog_sha256": live,
+        "committed_catalog_sha256": expected,
+        "verified_before_scoring": True,
     }
 
 

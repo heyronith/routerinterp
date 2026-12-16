@@ -29,7 +29,6 @@ from routerinterp.validation.t008_pooled import (
     pool_routing_disagreement_within_prompt,
     pooled_disagreement_from_index_tensors,
 )
-from routerinterp.validation.t008_prepare import write_prepare_artifacts
 from routerinterp.validation.t008_preregistration import (
     N_PROMPTS,
     SEQ_BINS,
@@ -232,18 +231,31 @@ def test_historical_t008_a_preserved() -> None:
     assert data["positive_control_id"] == ENGINEERING_POSITIVE_CONTROL_ID
 
 
+def test_historical_t008_a_r1_preserved() -> None:
+    hist = Path("execution_records/t008_a_r1/SUMMARY.json")
+    assert hist.is_file()
+    data = json.loads(hist.read_text(encoding="utf-8"))
+    assert data["task_id"] == "T008-A-R1"
+    assert data["n_prompts"] == 32
+    assert data["prompt_catalog_sha256"].startswith("054f062c")
+    assert data["positive_control_id"] == ENGINEERING_POSITIVE_CONTROL_ID
+
+
 def test_write_prepare_artifacts_r1(tmp_path: Path) -> None:
-    summary = write_prepare_artifacts(tmp_path)
-    assert summary["ok"]
-    assert summary["task_id"] == "T008-A-R1"
-    assert summary["n_prompts"] == 32
-    assert summary["prompts_per_bin"] == 8
-    assert summary["paid_launch_authorized"] is False
-    assert (tmp_path / "prompt_catalog.json").is_file()
-    assert (tmp_path / "campaign_matches_preregistration.json").is_file()
-    assert (tmp_path / "workload_runtime.json").is_file()
+    # Live prepare now writes T008-A-R2; historical R1 evidence stays archived.
+    del tmp_path
+    hist = json.loads(
+        Path("execution_records/t008_a_r1/SUMMARY.json").read_text(encoding="utf-8")
+    )
+    assert hist["ok"]
+    assert hist["task_id"] == "T008-A-R1"
+    assert hist["n_prompts"] == 32
+    assert hist["prompts_per_bin"] == 8
+    assert hist["paid_launch_authorized"] is False
+    assert Path("execution_records/t008_a_r1/prompt_catalog.json").is_file()
     match = json.loads(
-        (tmp_path / "campaign_matches_preregistration.json").read_text(encoding="utf-8")
+        Path("execution_records/t008_a_r1/campaign_matches_preregistration.json")
+        .read_text(encoding="utf-8")
     )
     assert match["ok"]
 

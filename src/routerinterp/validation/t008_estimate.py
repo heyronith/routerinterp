@@ -1,6 +1,7 @@
-"""T008 instrumentation-validation resource estimate (T008-A-R1).
+"""T008 instrumentation-validation resource estimate (T008-A-R2).
 
-Recalculated for the actual 32-prompt workload. Prepare-only; no paid launch.
+Recalculated for five routing-stability repeats and documented suite subsets.
+Prepare-only; no paid launch.
 """
 
 from __future__ import annotations
@@ -17,6 +18,7 @@ from routerinterp.validation.t008_preregistration import (
     N_PROMPTS,
     N_REPEATS_ROUTING_STABILITY,
     SEQUENCE_LENGTHS,
+    suite_sample_sizes,
 )
 
 WORKSPACE_ID = "ronithworks"
@@ -37,25 +39,36 @@ STARTUP_SECONDS = 300.0
 
 def workload_forward_counts(*, n_prompts: int = N_PROMPTS) -> dict[str, Any]:
     """Count full forwards for the preregistered 32-prompt campaign."""
-    # Per prompt: hooked+unhooked originals (~3), causal A (1), stability repeats,
-    # clamp/replay (~3), A–D pack (4), reinjection (1) ≈ 3+1+3+3+4+1 = 15
-    per_prompt_identity = 15
-    identity_forwards = n_prompts * per_prompt_identity
-    # Stability repeats beyond the first original forward already counted above.
-    stability_extra = n_prompts * max(0, N_REPEATS_ROUTING_STABILITY - 1)
-    # Positive control A–D + zero-bias A–D + 4 random B ≈ 4+4+4 = 12
-    positive_control = 12
-    # Prefix-cache: 4 lengths × 3 recurrence boundaries × 2 kinds × ~2 (cached+uncached)
-    prefix = len(SEQUENCE_LENGTHS) * len(COMPLETED_RECURRENCES_SET) * 2 * 2
-    # Throughput timed hooked+unhooked
-    throughput = 6
-    base = identity_forwards + stability_extra + positive_control + prefix + throughput
+    sizes = suite_sample_sizes()
+    # Per prompt executable cell:
+    # hooked vs original: unhooked + original + causal A = 3
+    # identity pool extras: original + causal A = 2
+    # clamp-to-self: A+C = 2; replay-to-self: A+D = 2
+    # A–D pack = 4; reinjection original = 1
+    per_prompt_non_stability = 3 + 2 + 2 + 2 + 4 + 1
+    per_prompt_stability = N_REPEATS_ROUTING_STABILITY
+    per_prompt_identity = per_prompt_non_stability + per_prompt_stability
+    identity_forwards = n_prompts * per_prompt_non_stability
+    stability_forwards = n_prompts * per_prompt_stability
+    positive_control = int(sizes["positive_control"]["total_forwards"])
+    prefix = int(sizes["prefix_cache_validation"]["total_forwards"])
+    throughput = int(sizes["throughput_memory"]["total_forwards"])
+    base = (
+        identity_forwards
+        + stability_forwards
+        + positive_control
+        + prefix
+        + throughput
+    )
     instrumented = base * 1.15
     return {
         "n_prompts": n_prompts,
+        "per_prompt_non_stability_forwards": per_prompt_non_stability,
+        "per_prompt_stability_forwards": per_prompt_stability,
         "per_prompt_identity_forwards": per_prompt_identity,
         "identity_forwards": identity_forwards,
-        "stability_extra_forwards": stability_extra,
+        "stability_forwards": stability_forwards,
+        "stability_extra_forwards": n_prompts * max(0, per_prompt_stability - 1),
         "positive_control_forwards": positive_control,
         "prefix_cache_forwards": prefix,
         "throughput_forwards": throughput,
@@ -63,6 +76,8 @@ def workload_forward_counts(*, n_prompts: int = N_PROMPTS) -> dict[str, Any]:
         "instrumentation_overhead_factor": 1.15,
         "instrumented_total": instrumented,
         "sec_per_full_forward_measured": MEASURED_FULL_FORWARD_SECONDS,
+        "suite_sample_sizes": sizes,
+        "routing_stability_repeats": N_REPEATS_ROUTING_STABILITY,
     }
 
 
@@ -188,8 +203,15 @@ def gpu_t008_cost_plan() -> dict[str, Any]:
             "completed_recurrences": list(COMPLETED_RECURRENCES_SET),
             "n_prompts": N_PROMPTS,
             "prompts_per_bin": 8,
+            "routing_stability_repeats": N_REPEATS_ROUTING_STABILITY,
+            "suite_sample_sizes": suite_sample_sizes(),
             "workload": workload,
             "bottom_up_estimate_usd": bottom_up,
+            "catalog_sha256_verified_before_scoring": True,
+            "observed_repeat_floor": True,
+            "identity_exact_zero_gate_preserved": True,
+            "independent_watchdog": True,
+            "termination_verification_on_exceptions": True,
             "intervention_batching": False,
             "cpu_fixture_allowance": False,
             "no_sealed_dataset": True,
@@ -214,7 +236,7 @@ def campaign_cost_plan() -> dict[str, Any]:
     combined_bottom = float(cpu["estimate_usd"]) + bottom_up
     return {
         "task_id": TASK_ID,
-        "prepare_task_id": "T008-A-R1",
+        "prepare_task_id": "T008-A-R2",
         "campaign_ceiling_usd": CAMPAIGN_CEILING_USD,
         "cpu_preflight": cpu,
         "gpu": gpu,
@@ -226,6 +248,7 @@ def campaign_cost_plan() -> dict[str, Any]:
         "requires_expenditure_approval": True,
         "paid_launch_in_t008_a": False,
         "paid_launch_in_t008_a_r1": False,
+        "paid_launch_in_t008_a_r2": False,
         "ledger_note": (
             "Authorization ledger consumption is not Modal billed expenditure."
         ),

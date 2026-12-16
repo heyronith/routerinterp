@@ -1,0 +1,69 @@
+{
+  "base_total": 674,
+  "billable_seconds": 427.1759654015338,
+  "gpu_memory_gib": 48.0,
+  "identity_forwards": 448,
+  "instrumentation_overhead_factor": 1.15,
+  "instrumented_total": 775.0999999999999,
+  "intervention_batching_enabled": false,
+  "marginal_gpu_seconds": 127.17596540153379,
+  "n_prompts": 32,
+  "peak_parameter_memory_gib": 16.360081672668457,
+  "per_prompt_identity_forwards": 19,
+  "per_prompt_non_stability_forwards": 14,
+  "per_prompt_stability_forwards": 5,
+  "positive_control_forwards": 12,
+  "prefix_cache_forwards": 48,
+  "routing_stability_repeats": 5,
+  "sec_per_full_forward_measured": 0.16407684866666727,
+  "single_allocation_required": true,
+  "stability_extra_forwards": 128,
+  "stability_forwards": 160,
+  "startup_seconds": 300.0,
+  "suite_sample_sizes": {
+    "per_prompt_identity_prompts": 32,
+    "positive_control": {
+      "engineered_abcd_forwards": 4,
+      "n_prompts": 1,
+      "random_control_B_forwards": 4,
+      "selection": "first catalog prompt with seq_bin == 128",
+      "total_forwards": 12,
+      "zero_bias_abcd_forwards": 4
+    },
+    "prefix_cache_validation": {
+      "completed_recurrences": [
+        2,
+        4,
+        6
+      ],
+      "forwards_per_comparison_cached_plus_uncached": 2,
+      "kinds": [
+        "h1_three_layer",
+        "h2_full_tail"
+      ],
+      "n_comparisons": 24,
+      "n_length_bins": 4,
+      "n_prompts": 4,
+      "prompts_per_bin": 1,
+      "selection": "first catalog prompt in each sequence-length bin",
+      "total_forwards": 48
+    },
+    "prompt_clustered_pooled_disagreement": {
+      "identity_contrast": "exact_zero",
+      "n_prompts": 32,
+      "numerical_floor": "observed_repeated_forward_disagreement",
+      "unit_of_analysis": "prompt"
+    },
+    "routing_stability_repeats_per_prompt": 5,
+    "routing_stability_total_forwards": 160,
+    "throughput_memory": {
+      "hooked_and_unhooked": true,
+      "n_prompts": 1,
+      "selection": "first catalog prompt with seq_bin == 128",
+      "timed": 2,
+      "total_forwards": 6,
+      "warmup": 1
+    }
+  },
+  "throughput_forwards": 6
+}

@@ -1,0 +1,419 @@
+{
+  "campaign_cost_plan": {
+    "campaign_ceiling_usd": 8.0,
+    "combined_bottom_up_usd": 0.3654190209143164,
+    "combined_estimate_usd": 3.0475504,
+    "cpu_preflight": {
+      "authorization_status": "proposed_pending_research_lead_approval",
+      "ceiling_usd": 0.15,
+      "estimate_usd": 0.0389028,
+      "gpu": null,
+      "paid_execution_authorized": false,
+      "pinned_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+      "pinned_torch_cuda": "2.6.0+cu124",
+      "resource_spec": {
+        "cpu_cores": 2.0,
+        "gpu": null,
+        "max_containers": 1,
+        "max_runtime_seconds": 300.0,
+        "memory_gib": 8.0,
+        "min_containers": 0,
+        "network_egress_gib": 0.5,
+        "retries": 0,
+        "scaledown_window_seconds": 10.0,
+        "startup_overhead_seconds": 60.0,
+        "startup_timeout_seconds": 120.0,
+        "storage_gib_months": 0.0
+      },
+      "run_id": "T008-cpu-preflight",
+      "scope": "cpu_preflight_pins_path_c_torch_fa_bf16",
+      "task_id": "T008",
+      "watchdog_seconds": 430.0,
+      "within_ceiling": true,
+      "workspace_id": "ronithworks"
+    },
+    "gpu": {
+      "authorization_status": "proposed_pending_research_lead_approval",
+      "bottom_up_estimate_usd": 0.32651622091431637,
+      "catalog_sha256_verified_before_scoring": true,
+      "ceiling_usd": 7.5,
+      "completed_recurrences": [
+        2,
+        4,
+        6
+      ],
+      "cpu_fixture_allowance": false,
+      "detached_modal": true,
+      "durable_per_prompt_checkpoints": true,
+      "estimate_usd": 3.0086476,
+      "genuinely_detached_r4_pattern": true,
+      "gpu": "L40S",
+      "identity_exact_zero_gate_preserved": true,
+      "independent_watchdog": true,
+      "intervention_batching": false,
+      "n_prompts": 32,
+      "no_H1_H3_hypothesis_tests": true,
+      "no_T009": true,
+      "no_affect_direction_estimation": true,
+      "no_sealed_dataset": true,
+      "observed_repeat_floor": true,
+      "paid_execution_authorized": false,
+      "pinned_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+      "pinned_torch_cuda": "2.6.0+cu124",
+      "prompts_per_bin": 8,
+      "requires_prior_cpu_preflight_ok": true,
+      "resource_spec": {
+        "cpu_cores": 8.0,
+        "gpu": "L40S",
+        "max_containers": 1,
+        "max_runtime_seconds": 3600.0,
+        "memory_gib": 48.0,
+        "min_containers": 0,
+        "network_egress_gib": 0.5,
+        "retries": 0,
+        "scaledown_window_seconds": 10.0,
+        "startup_overhead_seconds": 300.0,
+        "startup_timeout_seconds": 300.0,
+        "storage_gib_months": 0.0
+      },
+      "routing_stability_repeats": 5,
+      "run_id": "T008-l40s-instrumentation-validation",
+      "scope": "instrumentation_validation_32_prompt_campaign",
+      "sequence_lengths": [
+        32,
+        64,
+        128,
+        256
+      ],
+      "stop_on_mandatory_gate_failure": true,
+      "suite_sample_sizes": {
+        "per_prompt_identity_prompts": 32,
+        "positive_control": {
+          "engineered_abcd_forwards": 4,
+          "n_prompts": 1,
+          "random_control_B_forwards": 4,
+          "selection": "first catalog prompt with seq_bin == 128",
+          "total_forwards": 12,
+          "zero_bias_abcd_forwards": 4
+        },
+        "prefix_cache_validation": {
+          "completed_recurrences": [
+            2,
+            4,
+            6
+          ],
+          "forwards_per_comparison_cached_plus_uncached": 2,
+          "kinds": [
+            "h1_three_layer",
+            "h2_full_tail"
+          ],
+          "n_comparisons": 24,
+          "n_length_bins": 4,
+          "n_prompts": 4,
+          "prompts_per_bin": 1,
+          "selection": "first catalog prompt in each sequence-length bin",
+          "total_forwards": 48
+        },
+        "prompt_clustered_pooled_disagreement": {
+          "identity_contrast": "exact_zero",
+          "n_prompts": 32,
+          "numerical_floor": "observed_repeated_forward_disagreement",
+          "unit_of_analysis": "prompt"
+        },
+        "routing_stability_repeats_per_prompt": 5,
+        "routing_stability_total_forwards": 160,
+        "throughput_memory": {
+          "hooked_and_unhooked": true,
+          "n_prompts": 1,
+          "selection": "first catalog prompt with seq_bin == 128",
+          "timed": 2,
+          "total_forwards": 6,
+          "warmup": 1
+        }
+      },
+      "task_id": "T008",
+      "termination_verification_on_exceptions": true,
+      "termination_verification_required": true,
+      "watchdog_seconds": 3910.0,
+      "within_ceiling": true,
+      "workload": {
+        "base_total": 674,
+        "billable_seconds": 427.1759654015338,
+        "gpu_memory_gib": 48.0,
+        "identity_forwards": 448,
+        "instrumentation_overhead_factor": 1.15,
+        "instrumented_total": 775.0999999999999,
+        "intervention_batching_enabled": false,
+        "marginal_gpu_seconds": 127.17596540153379,
+        "n_prompts": 32,
+        "peak_parameter_memory_gib": 16.360081672668457,
+        "per_prompt_identity_forwards": 19,
+        "per_prompt_non_stability_forwards": 14,
+        "per_prompt_stability_forwards": 5,
+        "positive_control_forwards": 12,
+        "prefix_cache_forwards": 48,
+        "routing_stability_repeats": 5,
+        "sec_per_full_forward_measured": 0.16407684866666727,
+        "single_allocation_required": true,
+        "stability_extra_forwards": 128,
+        "stability_forwards": 160,
+        "startup_seconds": 300.0,
+        "suite_sample_sizes": {
+          "per_prompt_identity_prompts": 32,
+          "positive_control": {
+            "engineered_abcd_forwards": 4,
+            "n_prompts": 1,
+            "random_control_B_forwards": 4,
+            "selection": "first catalog prompt with seq_bin == 128",
+            "total_forwards": 12,
+            "zero_bias_abcd_forwards": 4
+          },
+          "prefix_cache_validation": {
+            "completed_recurrences": [
+              2,
+              4,
+              6
+            ],
+            "forwards_per_comparison_cached_plus_uncached": 2,
+            "kinds": [
+              "h1_three_layer",
+              "h2_full_tail"
+            ],
+            "n_comparisons": 24,
+            "n_length_bins": 4,
+            "n_prompts": 4,
+            "prompts_per_bin": 1,
+            "selection": "first catalog prompt in each sequence-length bin",
+            "total_forwards": 48
+          },
+          "prompt_clustered_pooled_disagreement": {
+            "identity_contrast": "exact_zero",
+            "n_prompts": 32,
+            "numerical_floor": "observed_repeated_forward_disagreement",
+            "unit_of_analysis": "prompt"
+          },
+          "routing_stability_repeats_per_prompt": 5,
+          "routing_stability_total_forwards": 160,
+          "throughput_memory": {
+            "hooked_and_unhooked": true,
+            "n_prompts": 1,
+            "selection": "first catalog prompt with seq_bin == 128",
+            "timed": 2,
+            "total_forwards": 6,
+            "warmup": 1
+          }
+        },
+        "throughput_forwards": 6
+      },
+      "workspace_id": "ronithworks"
+    },
+    "intervention_batching_enabled": false,
+    "ledger_note": "Authorization ledger consumption is not Modal billed expenditure.",
+    "ok": true,
+    "paid_launch_in_t008_a": false,
+    "paid_launch_in_t008_a_r1": false,
+    "paid_launch_in_t008_a_r2": false,
+    "prepare_task_id": "T008-A-R2",
+    "requires_expenditure_approval": true,
+    "task_id": "T008",
+    "within_campaign_ceiling": true,
+    "workload_n_prompts": 32
+  },
+  "checkpoint_pins": {
+    "checks": {
+      "checkpoint_id": true,
+      "hub_revision": true,
+      "manifest_sha256": true
+    },
+    "expected": {
+      "checkpoint_id": "checkpoint_0119210",
+      "hub_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+      "manifest_sha256": "9737e9164c83537845fc809a1f5217655f7587e3e0c29b632c77ff02dc33b421"
+    },
+    "ok": true,
+    "pinned": {
+      "checkpoint_id": "checkpoint_0119210",
+      "hub_id": "IFM/LoopedLM-P1-moe-huginn-500b",
+      "hub_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+      "manifest_sha256": "9737e9164c83537845fc809a1f5217655f7587e3e0c29b632c77ff02dc33b421"
+    },
+    "record_keys": [
+      "app_id",
+      "artifact_dir",
+      "git_commit_sha",
+      "manifest_sha256",
+      "manifest_verified",
+      "operation",
+      "run_id",
+      "status",
+      "workspace_id"
+    ],
+    "record_path": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t006/t005s0_checkpoint_download_success.json",
+    "record_present": true,
+    "remote_note": null
+  },
+  "cpu_fixture_allowance_in_pretrained": false,
+  "dependencies": {
+    "errors": {},
+    "ok": true,
+    "required": [
+      "torch",
+      "safetensors",
+      "tokenizers",
+      "numpy"
+    ],
+    "results": {
+      "numpy": {
+        "ok": true,
+        "version": "2.5.5"
+      },
+      "safetensors": {
+        "ok": true,
+        "version": "0.8.0"
+      },
+      "tokenizers": {
+        "ok": true,
+        "version": "0.23.3"
+      },
+      "torch": {
+        "ok": true,
+        "version": "2.15.0"
+      }
+    }
+  },
+  "locked_policy": {
+    "assert_rmsnorm_param_dtype_bf16": true,
+    "attention_backend": "sdpa_flash",
+    "attention_enforcement": "SDPBackend.FLASH_ATTENTION_only_fail_closed",
+    "dtype_name": "bfloat16",
+    "gpu": "L40S",
+    "identical_recurrent_initialization_required": true,
+    "identical_sequence_geometry_required": true,
+    "intervention_batching_allowed": false,
+    "path_id": "C",
+    "pinned_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+    "policy_id": "ITR-01-R3-path-C-locked",
+    "prefix_cache_adoption_note": "Prefix cache may be used only for validated (kind, completed_recurrences, seq_len) tuples from T006 until expanded equivalence testing in T008. The blanket prefix_cache_optimization_allowed flag remains False.",
+    "prefix_cache_optimization_allowed": false,
+    "prefix_cache_validated_configs": [
+      {
+        "completed_recurrences": 4,
+        "kind": "h1_three_layer",
+        "sequence_lengths": [
+          32,
+          128,
+          256
+        ]
+      },
+      {
+        "completed_recurrences": 4,
+        "kind": "h2_full_tail",
+        "sequence_lengths": [
+          32,
+          128,
+          256
+        ]
+      }
+    ],
+    "pretrained_weights_bf16": true,
+    "rmsnorm_affine_gain_mode": "kernel_param_dtype",
+    "scientific_batch_size": 1,
+    "scientific_row_index": 0,
+    "stock_xllm_kernel_equivalence_established": false,
+    "torch_cuda_pin": "2.6.0+cu124",
+    "universal_detectable_effect_floor_pp": null
+  },
+  "no_H1_H3_hypothesis_tests": true,
+  "no_T009": true,
+  "no_affect_direction_estimation": true,
+  "no_intervention_batching": true,
+  "no_sealed_dataset_access": true,
+  "ok": true,
+  "paid_launch_authorized": false,
+  "pinned_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+  "policy_id": "ITR-01-R3-path-C-locked",
+  "positive_control_recipe": {
+    "acceptance_criteria": {
+      "clamp_mode_primary": "indices_and_weights",
+      "control_id": "T008-eng-router-logit-bias-v1",
+      "downstream_representation_effect": {
+        "B_minus_C_min": 1e-06,
+        "D_minus_A_min": 1e-06,
+        "metric": "max_abs_end_of_core_hidden_delta",
+        "zero_bias_max_abs": 0.0
+      },
+      "expert_mass_effect": {
+        "B_minus_C_min": 0.0,
+        "D_minus_A_min": 0.0,
+        "require_exceed_random_controls": true
+      },
+      "pretrained_execution_authorized_in_t007_r2": false,
+      "require_AC_hidden_state_identity": true,
+      "require_AC_logits_identity": true,
+      "require_BD_hidden_state_identity": true,
+      "require_BD_logits_identity": true,
+      "zero_bias_negative_control_required": true
+    },
+    "control_id": "T008-eng-router-logit-bias-v1",
+    "logit_bias": 5.0,
+    "ok": true,
+    "target_expert_id": 0
+  },
+  "prepare_task_id": "T008-A",
+  "production_gates": {
+    "attention": "SDPBackend.FLASH_ATTENTION_only_fail_closed",
+    "cfg_metadata_must_match_live_modules_after_path_c_switch": true,
+    "complete_finite_measurement_records_required": true,
+    "cpu_fixture_allowance": false,
+    "dtype": "bfloat16",
+    "exact_torch": "2.6.0+cu124",
+    "gpu": "L40S",
+    "intervention_batching": false,
+    "ok": true,
+    "path_id": "C",
+    "zero_bias_bypass_forbidden": true,
+    "zero_bias_negative_control_mandatory": true
+  },
+  "report_sha256": "71e79528d13d0d73600b072e2a8e90d4e7a758135d4de11d8a01c932feecea26",
+  "schedule_cpu_check": {
+    "end_of_core_layer": {
+      "description": "Carried state at the end of the recurrent core, before the next iteration's input injection (output of physical layer 19)",
+      "physical_layer": 19,
+      "verified": true
+    },
+    "logical_layer_applications": 112,
+    "primary_window": {
+      "description": "Physical layers 8\u201310 of the immediately following recurrent iteration after end-of-core carried-state intervention",
+      "physical_layers": [
+        8,
+        9,
+        10
+      ],
+      "stage": "recurrent",
+      "verified_equals_first_three_recurrent": true
+    },
+    "sandwich_ok": true
+  },
+  "sequence_lengths": [
+    32,
+    64,
+    128,
+    256
+  ],
+  "statistical_preregistration_id": "T008-instrumentation-validation-prereg-v1",
+  "task_id": "T008",
+  "tokenizer": {
+    "ok": true,
+    "tokenizer_dir": "/tmp/itr01_tokenizer/tokenizer",
+    "vocab_size": 250624
+  },
+  "torch": {
+    "cuda_available": false,
+    "exact_pin_match": null,
+    "note": null,
+    "ok": true,
+    "pinned_torch_cuda": "2.6.0+cu124",
+    "require_exact_cuda_pin": false,
+    "torch_version": "2.15.0"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "cpu_fixture_allowance_in_pretrained": false,
+  "intervention_batching_enabled": false,
+  "ok": true,
+  "paid_execution_in_t008_a": false,
+  "policy_id": "ITR-01-R3-path-C-locked",
+  "positive_control": {
+    "control_id": "T008-eng-router-logit-bias-v1",
+    "logit_bias": 5.0,
+    "target_expert_id": 0,
+    "window": {
+      "apply_at": "recurrent_routers_in_measurement_window",
+      "bias_magnitude_may_not_change_without_new_prereg": true,
+      "control_id": "T008-eng-router-logit-bias-v1",
+      "end_of_core_physical_layer": 19,
+      "independent_of_scientific_dataset": true,
+      "logit_bias": 5.0,
+      "measurement_layers": [
+        8,
+        9,
+        10
+      ],
+      "parameters_frozen": true,
+      "target_expert_id": 0,
+      "window_description": "Single-shot engineering router-logit bias is applied on recurrent iterations after the intervention boundary at the end-of-core site (physical layer 19). Routing and downstream hidden-state effects are measured on primary window layers 8\u201310 in subsequent iterations. Identity reproduction uses A\u2194C (clean) and B\u2194D (engineered) under indices_and_weights clamping."
+    }
+  },
+  "prepare_task_id": "T008-A",
+  "routing_stability_repeats": 5,
+  "suite_sample_sizes": {
+    "per_prompt_identity_prompts": 32,
+    "positive_control": {
+      "engineered_abcd_forwards": 4,
+      "n_prompts": 1,
+      "random_control_B_forwards": 4,
+      "selection": "first catalog prompt with seq_bin == 128",
+      "total_forwards": 12,
+      "zero_bias_abcd_forwards": 4
+    },
+    "prefix_cache_validation": {
+      "completed_recurrences": [
+        2,
+        4,
+        6
+      ],
+      "forwards_per_comparison_cached_plus_uncached": 2,
+      "kinds": [
+        "h1_three_layer",
+        "h2_full_tail"
+      ],
+      "n_comparisons": 24,
+      "n_length_bins": 4,
+      "n_prompts": 4,
+      "prompts_per_bin": 1,
+      "selection": "first catalog prompt in each sequence-length bin",
+      "total_forwards": 48
+    },
+    "prompt_clustered_pooled_disagreement": {
+      "identity_contrast": "exact_zero",
+      "n_prompts": 32,
+      "numerical_floor": "observed_repeated_forward_disagreement",
+      "unit_of_analysis": "prompt"
+    },
+    "routing_stability_repeats_per_prompt": 5,
+    "routing_stability_total_forwards": 160,
+    "throughput_memory": {
+      "hooked_and_unhooked": true,
+      "n_prompts": 1,
+      "selection": "first catalog prompt with seq_bin == 128",
+      "timed": 2,
+      "total_forwards": 6,
+      "warmup": 1
+    }
+  },
+  "task_id": "T008",
+  "tests": [
+    "hooked_vs_unhooked_equality",
+    "routing_stability_b1",
+    "clamp_and_replay_identity",
+    "complete_abcd_causal_execution",
+    "reinjection_equation_verification",
+    "predetermined_positive_control",
+    "prefix_cache_equivalence",
+    "throughput_and_peak_memory"
+  ]
+}
