@@ -10,7 +10,7 @@ from pathlib import Path
 import pytest
 
 from routerinterp.datasets.vad import EXPECTED_LEXICON_SHA256, extracted_root
-from routerinterp.execution.approvals import Ledger
+from routerinterp.execution.approvals import Ledger, ledger_path
 from routerinterp.execution.budget import PreflightError
 from routerinterp.representations.authorization import (
     budget_status,
@@ -198,7 +198,13 @@ def test_noncompute_preflight_does_not_consume_ledger() -> None:
 def test_mocked_lifecycle_uses_isolated_attempt_and_preserves_live_ledger(
     tmp_path: Path,
 ) -> None:
-    before = Path("results/budget_ledger.json").read_text(encoding="utf-8")
+    live = ledger_path()
+    existed = live.is_file()
+    before_bytes = live.read_bytes() if existed else None
+    before = {
+        "consumed": dict(Ledger.load().consumed),
+        "reserved": dict(Ledger.load().reserved),
+    }
     model = build_tiny_huginn(seed=0, cfg=tiny_fixture_config(loop_times=4))
     tokenizer = FixtureCharTokenizer(vocab_size=model.cfg.vocab_size)
     backend = MockModalExtractionBackend(model=model, tokenizer=tokenizer)
@@ -214,7 +220,15 @@ def test_mocked_lifecycle_uses_isolated_attempt_and_preserves_live_ledger(
     )
     assert result["ok"] is True
     assert result["attempt_id"]
-    assert Path("results/budget_ledger.json").read_text(encoding="utf-8") == before
+    after = {
+        "consumed": dict(Ledger.load().consumed),
+        "reserved": dict(Ledger.load().reserved),
+    }
+    assert after == before
+    if existed:
+        assert live.read_bytes() == before_bytes
+    else:
+        assert not live.is_file()
     tmp_ledger = json.loads((tmp_path / "ledger.json").read_text(encoding="utf-8"))
     assert SMOKE_RUN_ID in tmp_ledger["consumed"]
     assert R2_SMOKE_RUN_ID not in tmp_ledger["consumed"]
