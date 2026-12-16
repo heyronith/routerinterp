@@ -1,6 +1,7 @@
 """T010 pretrained extraction: T008 detached Modal lifecycle.
 
-The smoke run is authorized at `$1`. Full extraction remains disabled.
+    The smoke run is authorized under the revised `$2` cumulative ceiling.
+    Full extraction remains disabled.
 Lifecycle registration, monitor acknowledgment, and verified termination
 are required before a paid job is declared successful.
 """
@@ -52,8 +53,9 @@ from routerinterp.representations.spec import (
     FULL_RUN_DISABLED,
     FULL_RUN_ID,
     PINNED_IMAGE_ID,
+    R2_SMOKE_RUN_ID,
     SMOKE_AGGREGATE_WATCHDOG_SECONDS,
-    SMOKE_RUN_ID,
+    SMOKE_RUN_IDS,
     TASK_ID,
 )
 
@@ -159,6 +161,8 @@ def t010_extraction_orchestrator(payload: dict[str, Any]) -> dict[str, Any]:
     run_id = str(payload.get("run_id") or "")
     if run_id == FULL_RUN_ID and FULL_RUN_DISABLED:
         raise PreflightError("full extraction run is disabled")
+    if run_id not in SMOKE_RUN_IDS:
+        raise PreflightError(f"T010 executes only the smoke run, got {run_id}")
     if not torch.cuda.is_available():
         raise RuntimeError("T010 remote extraction requires CUDA")
 
@@ -202,7 +206,7 @@ def t010_extraction_orchestrator(payload: dict[str, Any]) -> dict[str, Any]:
     return body
 
 
-def get_gpu_runtime(*, run_id: str = SMOKE_RUN_ID) -> dict[str, Any]:
+def get_gpu_runtime(*, run_id: str = R2_SMOKE_RUN_ID) -> dict[str, Any]:
     global _gpu_runtime
     if _gpu_runtime is not None:
         return _gpu_runtime
@@ -304,7 +308,7 @@ def spawn_detached_extraction(payload: dict[str, Any]) -> dict[str, Any]:
     require_running_app_context()
     if not _detached_app_id:
         raise PreflightError("cannot spawn before Modal app creation")
-    run_id = str(payload.get("run_id") or SMOKE_RUN_ID)
+    run_id = str(payload.get("run_id") or R2_SMOKE_RUN_ID)
     runtime = get_gpu_runtime(run_id=run_id)
     app_id = _detached_app_id
     try:
@@ -333,7 +337,8 @@ def spawn_detached_extraction(payload: dict[str, Any]) -> dict[str, Any]:
         "full_run_disabled": True,
         "contacted_modal": True,
     }
-    evidence = repo_root() / "execution_records" / "t010"
+    evidence_name = "t010_r2" if run_id == R2_SMOKE_RUN_ID else "t010"
+    evidence = repo_root() / "execution_records" / evidence_name
     evidence.mkdir(parents=True, exist_ok=True)
     (evidence / "detached_launch.json").write_text(
         json.dumps(launch, indent=2, sort_keys=True) + "\n",

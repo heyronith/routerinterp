@@ -20,14 +20,16 @@ from routerinterp.representations.spec import (
     FULL_RUN_DISABLED,
     FULL_RUN_ID,
     PROPOSED_SMOKE_CEILING_USD,
+    R2_SMOKE_RUN_ID,
     SMOKE_MAX_RUNTIME_SECONDS,
     SMOKE_RUN_ID,
+    SMOKE_RUN_IDS,
     SMOKE_STORAGE_GIB_MONTHS,
     TASK_ID,
     TASK_LABEL,
 )
 
-PRETRAINED_RUN_IDS = frozenset({SMOKE_RUN_ID, FULL_RUN_ID})
+PRETRAINED_RUN_IDS = frozenset({*SMOKE_RUN_IDS, FULL_RUN_ID})
 
 
 @dataclass(frozen=True)
@@ -112,8 +114,8 @@ def budget_status() -> dict[str, Any]:
         for row in rows
         if row.task_id == TASK_ID
     ]
-    smoke_active = any(
-        row["run_id"] == SMOKE_RUN_ID and row["activatable"] for row in t010
+    r2_active = any(
+        row["run_id"] == R2_SMOKE_RUN_ID and row["activatable"] for row in t010
     )
     full_active = any(
         row["run_id"] == FULL_RUN_ID and row["activatable"] for row in t010
@@ -121,11 +123,19 @@ def budget_status() -> dict[str, Any]:
     return {
         "task": TASK_LABEL,
         "authorized_expenditure_usd": AUTHORIZED_EXPENDITURE_USD,
-        "gpu_jobs_authorized": bool(smoke_active and AUTHORIZED_EXPENDITURE_USD > 0),
+        "gpu_jobs_authorized": bool(r2_active and AUTHORIZED_EXPENDITURE_USD > 0),
         "pretrained_extraction_authorized": bool(
-            smoke_active and AUTHORIZED_EXPENDITURE_USD > 0
+            r2_active and AUTHORIZED_EXPENDITURE_USD > 0
+        ),
+        "r2_smoke_authorized": bool(r2_active),
+        "original_smoke_authorized": bool(
+            any(
+                row["run_id"] == SMOKE_RUN_ID and row["activatable"]
+                for row in t010
+            )
         ),
         "full_run_authorized": bool(full_active),
+        "cumulative_ceiling_usd": AUTHORIZED_EXPENDITURE_USD,
         "full_run_disabled": FULL_RUN_DISABLED,
         "fail_closed": True,
         "execute_env": EXECUTE_ENV,

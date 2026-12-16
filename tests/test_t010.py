@@ -64,8 +64,8 @@ def smoke_fixture_rows() -> dict[str, list[dict]]:
 
 def test_t010_baseline_ceiling_and_smoke_only_authorization() -> None:
     assert T010_BASELINE == "69dfe4437914d1c4ba8e3dbd4513140cf20c3143"
-    assert BASELINE == "070a0ed51b59178b313fbe15ac1a2e43daf333ac"
-    assert AUTHORIZED_EXPENDITURE_USD == 1.00
+    assert BASELINE == "dd217055ca3926253c2fdc03d7b08cd13fa9b6a7"
+    assert AUTHORIZED_EXPENDITURE_USD == 2.00
     assert PROPOSED_SMOKE_CEILING_USD == 1.00
     assert FULL_RUN_DISABLED is True
     envelope = smoke_resource_envelope()

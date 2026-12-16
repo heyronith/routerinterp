@@ -27,6 +27,7 @@ from routerinterp.representations.spec import (
     SMOKE_RUN_ID,
     T010_BASELINE,
     T010_R1_ADDITIONAL_EXPENDITURE_USD,
+    T010_R1_BASELINE,
 )
 from routerinterp.representations.tokenize import FixtureCharTokenizer
 from routerinterp.representations.verify import _denoising_row, _primary_row
@@ -74,10 +75,11 @@ class _FakeOrchestrator:
 
 
 def test_r1_baseline_zero_additional_spend_and_preserved_science() -> None:
-    assert BASELINE == "070a0ed51b59178b313fbe15ac1a2e43daf333ac"
+    assert T010_R1_BASELINE == "070a0ed51b59178b313fbe15ac1a2e43daf333ac"
+    assert BASELINE == "dd217055ca3926253c2fdc03d7b08cd13fa9b6a7"
     assert T010_BASELINE == "69dfe4437914d1c4ba8e3dbd4513140cf20c3143"
     assert T010_R1_ADDITIONAL_EXPENDITURE_USD == 0.00
-    assert AUTHORIZED_EXPENDITURE_USD == 1.00
+    assert AUTHORIZED_EXPENDITURE_USD == 2.00
     assert PROPOSED_SMOKE_CEILING_USD == 1.00
     assert FULL_RUN_DISABLED is True
     assert FAILED_T010_APP_ID == "ap-6QgHwZbZK9Nlpm9n4zxAhA"

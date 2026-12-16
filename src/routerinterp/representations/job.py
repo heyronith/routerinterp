@@ -67,6 +67,7 @@ from routerinterp.representations.spec import (
     SMOKE_AGGREGATE_WATCHDOG_SECONDS,
     SMOKE_MAX_RUNTIME_SECONDS,
     SMOKE_RUN_ID,
+    SMOKE_RUN_IDS,
     SMOKE_STORAGE_GIB_MONTHS,
     TASK_ID,
     TASK_LABEL,
@@ -196,7 +197,7 @@ def full_resource_envelope() -> dict[str, Any]:
 
 
 def spec_for_run(run_id: str) -> ResourceSpec:
-    if run_id == SMOKE_RUN_ID:
+    if run_id in SMOKE_RUN_IDS:
         return smoke_resource_spec()
     if run_id == FULL_RUN_ID:
         return full_resource_spec()
@@ -594,7 +595,7 @@ def run_pretrained_extraction_body(
         )
     if run_id == FULL_RUN_ID and FULL_RUN_DISABLED:
         raise PreflightError("full extraction run is disabled")
-    if run_id != SMOKE_RUN_ID:
+    if run_id not in SMOKE_RUN_IDS:
         raise PreflightError(f"T010 executes only the smoke run, got {run_id}")
     started = time.monotonic()
     output_dir = Path(output_dir)
@@ -1228,6 +1229,7 @@ def execute_extraction_lifecycle(
         "mocked_backend": mocked,
     }
     if error is not None:
+        error.lifecycle_payload = payload  # type: ignore[attr-defined]
         raise error
     if not term_ok:
         raise PreflightError(

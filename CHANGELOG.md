@@ -4,6 +4,13 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T010-R2 — Pretrained smoke execution (2026-12-16)
+
+- Preserved the original T010 smoke ledger consume and authorized one additional smoke run ID.
+- Raised the revised cumulative ceiling to `$2.00`, with reasonable overruns permitted only where scientific integrity requires.
+- Production execution uses the T010-R1 corrected detached launcher, pinned Huginn checkpoint, and locked numerical policy.
+- Full extraction remains disabled. T011 not started. No automatic retries.
+
 ### T010-R1 — Targeted launch correction (2026-12-16)
 
 - Kept detached app creation, monitor registration, app-ID acknowledgment, and `Function.spawn` inside one active `app.run(detach=True)` context.
