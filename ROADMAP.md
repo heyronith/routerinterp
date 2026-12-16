@@ -110,7 +110,7 @@ May proceed after IPR-01 clearance. T005-A is the authorized local preparation; 
 | ITR-01-F10 | Bind HellaSwag identity to (`index`, `ind`, `source_id`) | **T006** closeout (`hellaswag_identity`) |
 | Stock-kernel equivalence | Exact stock xLLM CUDA kernel equivalence | **Not blocking** — remains undocumented as established; bounded fidelity claim applies |
 | ITR-01-F11 | Budget accounting note (monthly credits) | Planning only — no code deadline |
-| T007 | Instrumentation (hooks; injection records; clamp/replay; `tokens_per_expert`) | **Implemented** at `6aadcf4…`; **T007-R1 corrections** (`$0`) — fail-closed overrides, Path-C/fixture split, positive-control CPU exec; report `docs/T007_R1_CORRECTION_REPORT.md` |
+| T007 | Instrumentation (hooks; injection records; clamp/replay; `tokens_per_expert`) | **Implemented**; **T007-R1** + **T007-R2** (`$0`) — live module Path-C enforcement, downstream positive control, T008 acceptance criteria; reports `docs/T007_R1_CORRECTION_REPORT.md`, `docs/T007_R2_CORRECTION_REPORT.md` |
 | T008 | Instrumentation validation (hooked=unhooked; flip floor; identity; engineering positive control; throughput) | Not started (engineering positive-control recipe prepared in T007) |
 | IPR-02 | Phase 2 external review | Pending (after T008) |
 

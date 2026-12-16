@@ -1,9 +1,10 @@
-"""Matched geometry / policy / window enforcement for causal packs (T007-R1)."""
+"""Matched geometry / policy / window enforcement for causal packs (T007-R2)."""
 
 from __future__ import annotations
 
 from typing import Any, Literal
 
+import torch
 from torch import Tensor
 
 from routerinterp.architecture.mapping import (
@@ -12,6 +13,7 @@ from routerinterp.architecture.mapping import (
 )
 from routerinterp.fidelity.numerical_policy import (
     LOCKED_POLICY,
+    PINNED_TORCH_CUDA,
     POLICY_ID,
     NumericalPolicyMismatchError,
     assert_matched_contrast_geometry,
@@ -19,7 +21,9 @@ from routerinterp.fidelity.numerical_policy import (
     assert_scientific_batch_geometry,
     locked_policy_dict,
 )
+from routerinterp.runtime.attention import CausalAttention
 from routerinterp.runtime.huginn import HuginnMinimal, hashed_normal_state
+from routerinterp.runtime.norms import GroupRMSNorm
 
 RuntimeMode = Literal["cpu_fixture", "pretrained_path_c"]
 
@@ -36,12 +40,168 @@ def is_cpu_fixture_model(model: HuginnMinimal) -> bool:
     )
 
 
+def inspect_actual_module_settings(model: HuginnMinimal) -> dict[str, Any]:
+    """Read attention / RMSNorm settings from live modules (not just cfg)."""
+    attn_backends: list[str] = []
+    rms_modes: list[str] = []
+    for module in model.modules():
+        if isinstance(module, CausalAttention):
+            attn_backends.append(str(module.attention_backend))
+        if isinstance(module, GroupRMSNorm) and module.weight is not None:
+            rms_modes.append(str(module.affine_gain_mode))
+    unique_attn = sorted(set(attn_backends))
+    unique_rms = sorted(set(rms_modes))
+    return {
+        "n_attention_modules": len(attn_backends),
+        "n_rmsnorm_affine_modules": len(rms_modes),
+        "attention_backends": unique_attn,
+        "rmsnorm_affine_gain_modes": unique_rms,
+        "cfg_attention_backend": model.cfg.attention_backend,
+        "cfg_rmsnorm_affine_gain_mode": model.cfg.rmsnorm_affine_gain_mode,
+        "cfg_path_label": getattr(model.cfg, "path_label", None),
+    }
+
+
+def assert_cfg_matches_actual_modules(model: HuginnMinimal) -> dict[str, Any]:
+    """Reject discrepancies between model.cfg metadata and live modules."""
+    inspected = inspect_actual_module_settings(model)
+    if inspected["n_attention_modules"] < 1:
+        raise NumericalPolicyMismatchError("no CausalAttention modules found")
+    if inspected["n_rmsnorm_affine_modules"] < 1:
+        raise NumericalPolicyMismatchError("no GroupRMSNorm affine modules found")
+    cfg_attn = str(model.cfg.attention_backend)
+    cfg_rms = str(model.cfg.rmsnorm_affine_gain_mode)
+    if inspected["attention_backends"] != [cfg_attn]:
+        raise NumericalPolicyMismatchError(
+            f"attention backend discrepancy: cfg={cfg_attn!r} "
+            f"modules={inspected['attention_backends']!r}"
+        )
+    if inspected["rmsnorm_affine_gain_modes"] != [cfg_rms]:
+        raise NumericalPolicyMismatchError(
+            f"rmsnorm affine_gain_mode discrepancy: cfg={cfg_rms!r} "
+            f"modules={inspected['rmsnorm_affine_gain_modes']!r}"
+        )
+    return {"ok": True, **inspected}
+
+
+def inspect_parameter_dtypes(model: HuginnMinimal) -> dict[str, Any]:
+    """Summarize floating-parameter dtypes on the live module."""
+    counts: dict[str, int] = {}
+    rmsnorm_non_bf16: list[str] = []
+    for name, module in model.named_modules():
+        if isinstance(module, GroupRMSNorm) and module.weight is not None:
+            dt = str(module.weight.dtype).replace("torch.", "")
+            if module.weight.dtype != torch.bfloat16:
+                rmsnorm_non_bf16.append(f"{name}.weight:{dt}")
+        for pname, param in module.named_parameters(recurse=False):
+            if not param.is_floating_point():
+                continue
+            key = str(param.dtype).replace("torch.", "")
+            counts[key] = counts.get(key, 0) + 1
+    return {
+        "floating_dtype_counts": counts,
+        "rmsnorm_non_bf16": rmsnorm_non_bf16,
+        "all_rmsnorm_affine_bf16": len(rmsnorm_non_bf16) == 0,
+    }
+
+
+def assert_pretrained_bf16_placement(model: HuginnMinimal) -> dict[str, Any]:
+    """Require BF16 placement for pretrained Path-C parameters."""
+    dtype_info = inspect_parameter_dtypes(model)
+    if not dtype_info["all_rmsnorm_affine_bf16"]:
+        raise NumericalPolicyMismatchError(
+            "pretrained Path-C requires BF16 GroupRMSNorm affine weights; "
+            f"found {dtype_info['rmsnorm_non_bf16'][:5]}"
+        )
+    counts = dtype_info["floating_dtype_counts"]
+    if "bfloat16" not in counts:
+        raise NumericalPolicyMismatchError(
+            "pretrained Path-C requires bfloat16 floating parameters"
+        )
+    non_bf16 = {k: v for k, v in counts.items() if k != "bfloat16"}
+    if non_bf16:
+        raise NumericalPolicyMismatchError(
+            f"pretrained Path-C forbids non-BF16 floating params: {non_bf16}"
+        )
+    return {"ok": True, **dtype_info}
+
+
+def assert_runtime_version_pin(
+    *,
+    require_cuda_build: bool = False,
+) -> dict[str, Any]:
+    """Require the locked torch version pin for pretrained causal work."""
+    ver = str(torch.__version__)
+    pinned = PINNED_TORCH_CUDA
+    # Accept exact pin or wheel with matching major.minor.patch prefix.
+    pinned_prefix = pinned.split("+")[0]
+    if not (ver == pinned or ver.startswith(pinned_prefix)):
+        raise NumericalPolicyMismatchError(
+            f"torch version {ver!r} does not match locked pin {pinned!r}"
+        )
+    if require_cuda_build and "+cu" not in ver:
+        raise NumericalPolicyMismatchError(
+            f"pretrained Path-C expects CUDA torch build {pinned!r}, got {ver!r}"
+        )
+    return {
+        "ok": True,
+        "torch_version": ver,
+        "pinned_torch_cuda": pinned,
+        "matched_prefix": pinned_prefix,
+        "require_cuda_build": require_cuda_build,
+    }
+
+
+def assert_checkpoint_provenance(
+    provenance: dict[str, Any] | None,
+) -> dict[str, Any]:
+    """Require checkpoint provenance for pretrained causal executions."""
+    if provenance is None:
+        raise NumericalPolicyMismatchError(
+            "pretrained causal execution requires checkpoint provenance "
+            "(manifest_sha256 / checkpoint_id); attach via load_meta"
+        )
+    manifest = provenance.get("manifest_sha256")
+    ckpt = provenance.get("checkpoint_id")
+    if not isinstance(manifest, str) or len(manifest) != 64:
+        raise NumericalPolicyMismatchError(
+            "provenance.manifest_sha256 must be a 64-char hex digest"
+        )
+    if not isinstance(ckpt, str) or not ckpt:
+        raise NumericalPolicyMismatchError(
+            "provenance.checkpoint_id must be a non-empty string"
+        )
+    return {
+        "ok": True,
+        "manifest_sha256": manifest,
+        "checkpoint_id": ckpt,
+        "keys_present": sorted(provenance.keys()),
+    }
+
+
+def resolve_load_provenance(
+    model: HuginnMinimal,
+    load_meta: dict[str, Any] | None = None,
+) -> dict[str, Any] | None:
+    """Prefer explicit load_meta; else model.load_meta / _load_provenance."""
+    if load_meta is not None:
+        return load_meta
+    for attr in ("load_meta", "_load_provenance", "checkpoint_provenance"):
+        value = getattr(model, attr, None)
+        if isinstance(value, dict):
+            return value
+    return None
+
+
 def assert_causal_runtime_policy(
     model: HuginnMinimal,
     *,
     allow_cpu_fixture: bool = True,
+    load_meta: dict[str, Any] | None = None,
+    require_cuda_torch_build: bool = False,
 ) -> dict[str, Any]:
-    """Enforce locked Path-C for pretrained causal work; keep fixtures separate."""
+    """Enforce locked Path-C using live modules + provenance (not cfg alone)."""
+    cfg_consistency = assert_cfg_matches_actual_modules(model)
     if is_cpu_fixture_model(model):
         if not allow_cpu_fixture:
             raise NumericalPolicyMismatchError(
@@ -53,6 +213,7 @@ def assert_causal_runtime_policy(
             "path_c_enforced": False,
             "path_label": getattr(model.cfg, "path_label", None),
             "attention_backend": model.cfg.attention_backend,
+            "module_inspection": cfg_consistency,
             "policy_id": POLICY_ID,
             "note": (
                 "CPU fixtures remain explicitly separate from pretrained "
@@ -60,31 +221,52 @@ def assert_causal_runtime_policy(
             ),
         }
 
-    # Pretrained Huginn-500B causal executions must use locked Path-C.
+    inspected = inspect_actual_module_settings(model)
+    # Actual modules must implement locked Path-C (cfg already matched above).
+    if inspected["attention_backends"] != [LOCKED_POLICY.attention_backend]:
+        raise NumericalPolicyMismatchError(
+            "pretrained modules attention_backend must be "
+            f"{LOCKED_POLICY.attention_backend!r}, got "
+            f"{inspected['attention_backends']!r}"
+        )
+    if inspected["rmsnorm_affine_gain_modes"] != [
+        LOCKED_POLICY.rmsnorm_affine_gain_mode
+    ]:
+        raise NumericalPolicyMismatchError(
+            "pretrained modules rmsnorm_affine_gain_mode must be "
+            f"{LOCKED_POLICY.rmsnorm_affine_gain_mode!r}, got "
+            f"{inspected['rmsnorm_affine_gain_modes']!r}"
+        )
     if model.cfg.path_label != "C":
         raise NumericalPolicyMismatchError(
             f"pretrained causal execution requires path_label='C', "
             f"got {model.cfg.path_label!r}"
         )
-    if model.cfg.attention_backend != LOCKED_POLICY.attention_backend:
-        raise NumericalPolicyMismatchError(
-            f"pretrained causal execution requires attention_backend="
-            f"{LOCKED_POLICY.attention_backend!r}, got "
-            f"{model.cfg.attention_backend!r}"
-        )
-    if model.cfg.rmsnorm_affine_gain_mode != LOCKED_POLICY.rmsnorm_affine_gain_mode:
-        raise NumericalPolicyMismatchError(
-            "pretrained causal execution requires "
-            f"rmsnorm_affine_gain_mode={LOCKED_POLICY.rmsnorm_affine_gain_mode!r}"
-        )
+
+    bf16 = assert_pretrained_bf16_placement(model)
+    # CPU CI may run 2.6.0+cpu; production Path-C uses the CUDA pin.
+    version = assert_runtime_version_pin(
+        require_cuda_build=require_cuda_torch_build
+    )
+    provenance = assert_checkpoint_provenance(
+        resolve_load_provenance(model, load_meta)
+    )
+    assert_optimizations_disabled(
+        intervention_batching=False,
+        prefix_cache=False,
+        context="pretrained_causal_runtime",
+    )
     return {
         "ok": True,
         "runtime_mode": "pretrained_path_c",
         "path_c_enforced": True,
         "path_label": model.cfg.path_label,
-        "attention_backend": model.cfg.attention_backend,
-        "rmsnorm_affine_gain_mode": model.cfg.rmsnorm_affine_gain_mode,
+        "module_inspection": cfg_consistency,
+        "bf16_placement": bf16,
+        "runtime_version": version,
+        "checkpoint_provenance": provenance,
         "policy_id": POLICY_ID,
+        "locked_policy": locked_policy_dict(),
     }
 
 

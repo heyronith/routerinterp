@@ -1,0 +1,19 @@
+{
+  "task": "T007-R2",
+  "title": "Final Instrumentation Corrections",
+  "baseline": "c1fd066cded681bde2ef5de4f7e826aa1b0ed7be",
+  "authorization_usd": 0,
+  "paid_execution": false,
+  "ok": true,
+  "correction_report": "docs/T007_R2_CORRECTION_REPORT.md",
+  "t008_acceptance_criteria_module": "routerinterp.instrumentation.positive_control.T008_ACCEPTANCE_CRITERIA",
+  "pretrained_t008_validation_executed": false,
+  "historical_records_modified": false,
+  "bans_honored": [
+    "no_paid_execution",
+    "no_scientific_dataset",
+    "no_intervention_batching",
+    "no_H1_H3",
+    "no_pretrained_T008_execution"
+  ]
+}

@@ -10,16 +10,20 @@ from routerinterp.instrumentation.conditions import (
 )
 from routerinterp.instrumentation.hooks import InstrumentationRecord
 from routerinterp.instrumentation.positive_control import (
+    ENGINEERING_POSITIVE_CONTROL_ID,
+    T008_ACCEPTANCE_CRITERIA,
     engineering_positive_control_spec,
     run_engineering_positive_control,
 )
 from routerinterp.instrumentation.routing_override import RoutingOverrideError
 
 __all__ = [
+    "ENGINEERING_POSITIVE_CONTROL_ID",
     "CausalCondition",
     "ClampMode",
     "InstrumentationRecord",
     "RoutingOverrideError",
+    "T008_ACCEPTANCE_CRITERIA",
     "clamp_to_self_identity",
     "engineering_positive_control_spec",
     "replay_to_self_identity",

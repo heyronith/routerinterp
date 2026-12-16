@@ -114,10 +114,13 @@ def run_causal_condition(
     apply_logit_bias: bool = False,
     logit_bias_by_layer: dict[int, Tensor] | None = None,
     allow_cpu_fixture: bool = True,
+    load_meta: dict[str, Any] | None = None,
 ) -> InstrumentationRecord:
     """Run one causal condition with full instrumentation hooks."""
     runtime = assert_causal_runtime_policy(
-        model, allow_cpu_fixture=allow_cpu_fixture
+        model,
+        allow_cpu_fixture=allow_cpu_fixture,
+        load_meta=load_meta,
     )
     window = assert_intervention_window(
         model, intervention_iteration=intervention_iteration
@@ -423,22 +426,71 @@ def run_causal_pack(
     coverage = clamp_coverage(
         baseline=baseline, intervened=replay, clamp_keys=targeted
     )
-    inj_checks = [
-        verify_injection_against_captured(model, rec, a.input_embeds)
-        for rec in a.injection_records
-    ]
+    inj_checks_by_condition = {
+        name: [
+            verify_injection_against_captured(model, rec, rec_obj.input_embeds)
+            for rec in rec_obj.injection_records
+        ]
+        for name, rec_obj in (("A", a), ("B", b), ("C", c), ("D", d))
+    }
+    injection_ok = all(
+        chk["ok"]
+        for checks in inj_checks_by_condition.values()
+        for chk in checks
+    )
     routing_complete = all(
         r.extras["n_routing_keys"] == model.logical_layer_count()
         for r in (a, b, c, d)
     )
+
+    # Intervention semantics required for B and C (representation pack).
+    app_b = int(b.extras.get("application_count", 0))
+    app_c = int(c.extras.get("application_count", 0))
+    application_count_ok = app_b == 1 and app_c == 1
+    meta_b = b.extras.get("intervention_meta") or {}
+    meta_c = c.extras.get("intervention_meta") or {}
+    isolation_ok = bool(meta_b.get("selected_token_isolation")) and bool(
+        meta_c.get("selected_token_isolation")
+    )
+    pre_a = a.extras["end_of_core_pre_intervention"][intervention_iteration]
+    pre_b = b.extras["end_of_core_pre_intervention"][intervention_iteration]
+    pre_c = c.extras["end_of_core_pre_intervention"][intervention_iteration]
+    pre_intervention_equality = {
+        "A_vs_B": bool(torch.equal(pre_a, pre_b)),
+        "A_vs_C": bool(torch.equal(pre_a, pre_c)),
+        "ok": bool(torch.equal(pre_a, pre_b) and torch.equal(pre_a, pre_c)),
+    }
+    intervention_checks = {
+        "application_count": {
+            "B": app_b,
+            "C": app_c,
+            "ok": application_count_ok,
+        },
+        "selected_token_isolation": {
+            "B": bool(meta_b.get("selected_token_isolation")),
+            "C": bool(meta_c.get("selected_token_isolation")),
+            "ok": isolation_ok,
+        },
+        "pre_intervention_equality": pre_intervention_equality,
+        "injection_verification_all_conditions": {
+            "ok": injection_ok,
+            "by_condition": {
+                k: all(c["ok"] for c in v)
+                for k, v in inj_checks_by_condition.items()
+            },
+        },
+    }
     ok = (
         routing_complete
-        and all(chk["ok"] for chk in inj_checks)
+        and injection_ok
         and c_repro["ok"]
         and d_repro["ok"]
         and free_check["ok"]
         and free_check_d["ok"]
         and shared["ok"]
+        and application_count_ok
+        and isolation_ok
+        and pre_intervention_equality["ok"]
     )
     return {
         "ok": ok,
@@ -447,7 +499,9 @@ def run_causal_pack(
         "conditions": {"A": a, "B": b, "C": c, "D": d},
         "clamp_coverage": coverage,
         "clamp_mode": clamp_mode,
-        "injection_equation_checks": inj_checks,
+        "injection_equation_checks": inj_checks_by_condition["A"],
+        "injection_equation_checks_by_condition": inj_checks_by_condition,
+        "intervention_checks": intervention_checks,
         "route_reproduction": {"C_vs_A": c_repro, "D_vs_B": d_repro},
         "untargeted_free": {"C": free_check, "D": free_check_d},
         "estimands_available": ["B-A", "C-A", "B-C", "D-A", "(B-C)-(D-A)"],

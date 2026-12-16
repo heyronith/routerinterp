@@ -1,7 +1,7 @@
-"""Executable engineering router-logit positive control (T007-R1).
+"""Executable engineering router-logit positive control (T007-R2).
 
 Independent of the sealed scientific dataset. Deterministic CPU-fixture
-execution is authorized in T007-R1; pretrained T008 validation is not.
+execution is authorized; pretrained T008 validation is not.
 """
 
 from __future__ import annotations
@@ -24,11 +24,34 @@ from routerinterp.runtime.moe import RoutingTrace
 
 ENGINEERING_POSITIVE_CONTROL_ID = "T008-eng-router-logit-bias-v1"
 
+# Quantitative T008 acceptance criteria (pretrained execution not run in T007-R2).
+T008_ACCEPTANCE_CRITERIA: dict[str, Any] = {
+    "control_id": ENGINEERING_POSITIVE_CONTROL_ID,
+    "clamp_mode_primary": "indices_and_weights",
+    "require_AC_hidden_state_identity": True,
+    "require_BD_hidden_state_identity": True,
+    "require_AC_logits_identity": True,
+    "require_BD_logits_identity": True,
+    "downstream_representation_effect": {
+        "metric": "max_abs_end_of_core_hidden_delta",
+        "B_minus_C_min": 1e-6,
+        "D_minus_A_min": 1e-6,
+        "zero_bias_max_abs": 0.0,
+    },
+    "expert_mass_effect": {
+        "B_minus_C_min": 0.0,
+        "D_minus_A_min": 0.0,
+        "require_exceed_random_controls": True,
+    },
+    "zero_bias_negative_control_required": True,
+    "pretrained_execution_authorized_in_t007_r2": False,
+}
+
 
 def engineering_positive_control_spec(
     model: HuginnMinimal | None = None,
 ) -> dict[str, Any]:
-    """Freeze the engineering control recipe."""
+    """Freeze the predetermined engineering control recipe (unchanged id/params)."""
     dim = int(model.cfg.model_dim) if model is not None else 1536
     n_experts = int(model.cfg.num_experts) if model is not None else 25
     if model is not None:
@@ -44,6 +67,7 @@ def engineering_positive_control_spec(
         "task_ready_for": "T008",
         "executed_in_t007": False,
         "executable_in_t007_r1_cpu_fixture": True,
+        "executable_in_t007_r2_cpu_fixture": True,
         "pretrained_t008_validation_executed": False,
         "kind": "router_logit_bias",
         "description": (
@@ -69,7 +93,12 @@ def engineering_positive_control_spec(
             "require_BC_detection": True,
             "require_DA_detection": True,
             "compare_against_matched_random_controls": True,
+            "require_downstream_hidden_state_effect": True,
+            "require_AC_clean_reproduction": True,
+            "require_BD_engineered_reproduction": True,
+            "require_zero_bias_negative_control": True,
         },
+        "t008_acceptance_criteria": dict(T008_ACCEPTANCE_CRITERIA),
         "independent_of_scientific_dataset": True,
         "ok": True,
     }
@@ -127,6 +156,88 @@ def _expert_mass(
     return total
 
 
+def _max_abs_state_delta(
+    left: dict[int, Tensor],
+    right: dict[int, Tensor],
+) -> float:
+    if set(left) != set(right):
+        raise ValueError("end_of_core key mismatch in state delta")
+    err = 0.0
+    for key in left:
+        err = max(
+            err,
+            float((left[key].float() - right[key].float()).abs().max().item()),
+        )
+    return err
+
+
+def _max_abs_traj_delta(
+    left: dict[RoutingIndex, Tensor],
+    right: dict[RoutingIndex, Tensor],
+) -> float:
+    keys = set(left) | set(right)
+    err = 0.0
+    for key in keys:
+        if key not in left or key not in right:
+            return float("inf")
+        err = max(
+            err,
+            float((left[key].float() - right[key].float()).abs().max().item()),
+        )
+    return err
+
+
+def _run_abcd_logit_pack(
+    model: HuginnMinimal,
+    tokens: Tensor,
+    *,
+    intervention_iteration: int,
+    layers: list[int],
+    bias_by_layer: dict[int, Tensor] | None,
+    clamp_mode: ClampMode,
+) -> dict[str, Any]:
+    apply_bias = bias_by_layer is not None
+    a = run_causal_condition(
+        model,
+        tokens,
+        condition="A",
+        intervention_iteration=intervention_iteration,
+        clamp_layer_ids=layers,
+    )
+    b = run_causal_condition(
+        model,
+        tokens,
+        condition="B",
+        intervention_iteration=intervention_iteration,
+        apply_logit_bias=apply_bias,
+        logit_bias_by_layer=bias_by_layer,
+        clamp_layer_ids=layers,
+    )
+    baseline = snapshot_routing(a.routing)
+    replay = snapshot_routing(b.routing)
+    c = run_causal_condition(
+        model,
+        tokens,
+        condition="C",
+        intervention_iteration=intervention_iteration,
+        apply_logit_bias=apply_bias,
+        logit_bias_by_layer=bias_by_layer,
+        clamp_mode=clamp_mode,
+        baseline_routing=baseline,
+        clamp_layer_ids=layers,
+    )
+    d = run_causal_condition(
+        model,
+        tokens,
+        condition="D",
+        intervention_iteration=intervention_iteration,
+        clamp_mode=clamp_mode,
+        replay_routing=replay,
+        clamp_layer_ids=layers,
+    )
+    return {"A": a, "B": b, "C": c, "D": d}
+
+
 @torch.inference_mode()
 def run_engineering_positive_control(
     model: HuginnMinimal,
@@ -137,14 +248,23 @@ def run_engineering_positive_control(
     logit_bias: float | None = None,
     clamp_mode: ClampMode = "indices_and_weights",
     control_seed: int = 0,
+    run_zero_bias_control: bool = True,
 ) -> dict[str, Any]:
     """Execute the router-logit engineering control on a CPU fixture.
 
-    Does **not** run pretrained T008 validation. Uses logit bias on primary
-    measurement layers for iterations after ``intervention_iteration``.
+    For primary ``indices_and_weights`` clamping, verifies:
+    - A and C reproduce the clean computation (hidden states + logits)
+    - B and D reproduce the engineered computation
+    - B−C and D−A detect a nonzero downstream representation effect
     """
+    if clamp_mode != "indices_and_weights":
+        raise ValueError(
+            "T007-R2 positive control primary demonstration requires "
+            "clamp_mode='indices_and_weights'"
+        )
     spec = engineering_positive_control_spec(model)
     params = spec["parameters"]
+    criteria = dict(T008_ACCEPTANCE_CRITERIA)
     expert_id = (
         int(params["target_expert_id"])
         if target_expert_id is None
@@ -160,44 +280,15 @@ def run_engineering_positive_control(
     )
     bias_by_layer = {int(lid): bias_vec for lid in layers}
 
-    a = run_causal_condition(
+    cond = _run_abcd_logit_pack(
         model,
         tokens,
-        condition="A",
         intervention_iteration=intervention_iteration,
-        clamp_layer_ids=layers,
-    )
-    b = run_causal_condition(
-        model,
-        tokens,
-        condition="B",
-        intervention_iteration=intervention_iteration,
-        apply_logit_bias=True,
-        logit_bias_by_layer=bias_by_layer,
-        clamp_layer_ids=layers,
-    )
-    baseline = snapshot_routing(a.routing)
-    replay = snapshot_routing(b.routing)
-    c = run_causal_condition(
-        model,
-        tokens,
-        condition="C",
-        intervention_iteration=intervention_iteration,
-        apply_logit_bias=True,
-        logit_bias_by_layer=bias_by_layer,
+        layers=layers,
+        bias_by_layer=bias_by_layer,
         clamp_mode=clamp_mode,
-        baseline_routing=baseline,
-        clamp_layer_ids=layers,
     )
-    d = run_causal_condition(
-        model,
-        tokens,
-        condition="D",
-        intervention_iteration=intervention_iteration,
-        clamp_mode=clamp_mode,
-        replay_routing=replay,
-        clamp_layer_ids=layers,
-    )
+    a, b, c, d = cond["A"], cond["B"], cond["C"], cond["D"]
 
     targeted: list[RoutingIndex] = []
     for it in range(intervention_iteration + 1, model.cfg.loop_times):
@@ -205,20 +296,40 @@ def run_engineering_positive_control(
             targeted.append(("recurrent", it, int(lid)))
 
     c_repro = verify_targeted_route_reproduction(
-        observed=c.routing, source=baseline, targeted_keys=targeted, mode=clamp_mode
+        observed=c.routing, source=snapshot_routing(a.routing),
+        targeted_keys=targeted, mode=clamp_mode,
     )
     d_repro = verify_targeted_route_reproduction(
-        observed=d.routing, source=replay, targeted_keys=targeted, mode=clamp_mode
+        observed=d.routing, source=snapshot_routing(b.routing),
+        targeted_keys=targeted, mode=clamp_mode,
     )
+
+    # Clean / engineered computation reproduction via downstream states.
+    ac_hidden = _max_abs_state_delta(a.end_of_core_states, c.end_of_core_states)
+    bd_hidden = _max_abs_state_delta(b.end_of_core_states, d.end_of_core_states)
+    ac_traj = _max_abs_traj_delta(a.state_trajectory, c.state_trajectory)
+    bd_traj = _max_abs_traj_delta(b.state_trajectory, d.state_trajectory)
+    ac_logits = float((a.logits.float() - c.logits.float()).abs().max().item())
+    bd_logits = float((b.logits.float() - d.logits.float()).abs().max().item())
+    ac_clean = ac_hidden == 0.0 and ac_traj == 0.0 and ac_logits == 0.0
+    bd_engineered = bd_hidden == 0.0 and bd_traj == 0.0 and bd_logits == 0.0
+
+    # Downstream representation effects (not merely expert mass).
+    bc_hidden = _max_abs_state_delta(b.end_of_core_states, c.end_of_core_states)
+    da_hidden = _max_abs_state_delta(d.end_of_core_states, a.end_of_core_states)
+    bc_traj = _max_abs_traj_delta(b.state_trajectory, c.state_trajectory)
+    da_traj = _max_abs_traj_delta(d.state_trajectory, a.state_trajectory)
+    floor = float(criteria["downstream_representation_effect"]["B_minus_C_min"])
+    detected_bc_hidden = bc_hidden > floor and bc_traj > 0.0
+    detected_da_hidden = da_hidden > floor and da_traj > 0.0
 
     mass_a = _expert_mass(a.routing, keys=targeted, expert_id=expert_id)
     mass_b = _expert_mass(b.routing, keys=targeted, expert_id=expert_id)
     mass_c = _expert_mass(c.routing, keys=targeted, expert_id=expert_id)
     mass_d = _expert_mass(d.routing, keys=targeted, expert_id=expert_id)
-    bc = mass_b - mass_c
-    da = mass_d - mass_a
+    bc_mass = mass_b - mass_c
+    da_mass = mass_d - mass_a
 
-    # Norm-matched random controls: same L2 bias norm, random expert axis.
     g = torch.Generator(device="cpu")
     g.manual_seed(control_seed)
     random_effects: list[float] = []
@@ -245,42 +356,103 @@ def run_engineering_positive_control(
         random_effects.append(
             _expert_mass(rb.routing, keys=targeted, expert_id=expert_id) - mass_a
         )
-
-    detected_bc = bc > 0.0
-    detected_da = da > 0.0
-    # Engineered effect on the target expert should exceed random-control mean.
     random_mean = float(sum(random_effects) / max(len(random_effects), 1))
     exceeds_random = (mass_b - mass_a) > random_mean
+
+    zero_bias = None
+    if run_zero_bias_control:
+        zvec = router_logit_bias_vector(
+            n_experts=model.cfg.num_experts,
+            target_expert_id=expert_id,
+            logit_bias=0.0,
+            device=tokens.device,
+        )
+        z_by = {int(lid): zvec for lid in layers}
+        zcond = _run_abcd_logit_pack(
+            model,
+            tokens,
+            intervention_iteration=intervention_iteration,
+            layers=layers,
+            bias_by_layer=z_by,
+            clamp_mode=clamp_mode,
+        )
+        z_bc = _max_abs_state_delta(
+            zcond["B"].end_of_core_states, zcond["C"].end_of_core_states
+        )
+        z_da = _max_abs_state_delta(
+            zcond["D"].end_of_core_states, zcond["A"].end_of_core_states
+        )
+        z_ba = _max_abs_state_delta(
+            zcond["B"].end_of_core_states, zcond["A"].end_of_core_states
+        )
+        zero_bias = {
+            "ok": z_bc == 0.0 and z_da == 0.0 and z_ba == 0.0,
+            "B_minus_C_hidden_max_abs": z_bc,
+            "D_minus_A_hidden_max_abs": z_da,
+            "B_minus_A_hidden_max_abs": z_ba,
+            "note": "zero-bias negative control must leave downstream states unchanged",
+        }
 
     ok = (
         c_repro["ok"]
         and d_repro["ok"]
-        and detected_bc
-        and detected_da
+        and ac_clean
+        and bd_engineered
+        and detected_bc_hidden
+        and detected_da_hidden
+        and bc_mass > 0.0
+        and da_mass > 0.0
         and exceeds_random
-        and mass_b > mass_a
+        and (zero_bias is None or zero_bias["ok"])
     )
     return {
         "ok": ok,
         "control_id": ENGINEERING_POSITIVE_CONTROL_ID,
         "spec": spec,
+        "t008_acceptance_criteria": criteria,
         "pretrained_t008_validation_executed": False,
         "cpu_fixture_executed": True,
         "target_expert_id": expert_id,
         "logit_bias": bias_val,
         "measurement_layers": layers,
+        "clamp_mode": clamp_mode,
+        "computation_reproduction": {
+            "A_C_clean": {
+                "ok": ac_clean,
+                "end_of_core_max_abs": ac_hidden,
+                "trajectory_max_abs": ac_traj,
+                "logits_max_abs": ac_logits,
+            },
+            "B_D_engineered": {
+                "ok": bd_engineered,
+                "end_of_core_max_abs": bd_hidden,
+                "trajectory_max_abs": bd_traj,
+                "logits_max_abs": bd_logits,
+            },
+        },
+        "downstream_representation_effects": {
+            "B_minus_C_hidden_max_abs": bc_hidden,
+            "D_minus_A_hidden_max_abs": da_hidden,
+            "B_minus_C_trajectory_max_abs": bc_traj,
+            "D_minus_A_trajectory_max_abs": da_traj,
+            "detected_BC": detected_bc_hidden,
+            "detected_DA": detected_da_hidden,
+        },
         "expert_mass": {"A": mass_a, "B": mass_b, "C": mass_c, "D": mass_d},
         "effects": {
-            "B_minus_A": mass_b - mass_a,
-            "B_minus_C": bc,
-            "D_minus_A": da,
+            "B_minus_A_mass": mass_b - mass_a,
+            "B_minus_C_mass": bc_mass,
+            "D_minus_A_mass": da_mass,
             "random_control_mean_B_minus_A_on_target": random_mean,
         },
         "detection": {
-            "BC": detected_bc,
-            "DA": detected_da,
+            "BC_hidden": detected_bc_hidden,
+            "DA_hidden": detected_da_hidden,
+            "BC_mass": bc_mass > 0.0,
+            "DA_mass": da_mass > 0.0,
             "exceeds_random_controls": exceeds_random,
         },
+        "zero_bias_negative_control": zero_bias,
         "route_reproduction": {"C_vs_A": c_repro, "D_vs_B": d_repro},
-        "conditions": {"A": a, "B": b, "C": c, "D": d},
+        "conditions": cond,
     }

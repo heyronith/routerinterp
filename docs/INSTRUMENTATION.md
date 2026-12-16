@@ -1,6 +1,6 @@
 # Causal instrumentation (T007)
 
-Local, `$0` implementation of precisely indexed hooks, single-shot end-of-core interventions, and causal conditions A–D. **T007-R1** adds fail-closed routing overrides, Path-C vs CPU-fixture separation, strengthened identity/single-shot checks, and an executable CPU-fixture router-logit positive control. No paid execution, no scientific dataset access, no H1–H3 testing, and no pretrained T008 validation runs. See `docs/T007_R1_CORRECTION_REPORT.md`.
+Local, `$0` implementation of precisely indexed hooks, single-shot end-of-core interventions, and causal conditions A–D. **T007-R1** adds fail-closed routing overrides and fixture/Path-C separation. **T007-R2** enforces live module backends / BF16 / provenance (not cfg alone), extends the engineering positive control to downstream hidden-state effects with zero-bias negatives and frozen T008 acceptance criteria, and strengthens causal-pack acceptance. No paid execution, no scientific dataset access, no H1–H3 testing, and no pretrained T008 validation runs. See `docs/T007_R1_CORRECTION_REPORT.md` and `docs/T007_R2_CORRECTION_REPORT.md`.
 
 ## Module map
 

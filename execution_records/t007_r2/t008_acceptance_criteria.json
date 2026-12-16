@@ -1,0 +1,21 @@
+{
+  "control_id": "T008-eng-router-logit-bias-v1",
+  "clamp_mode_primary": "indices_and_weights",
+  "require_AC_hidden_state_identity": true,
+  "require_BD_hidden_state_identity": true,
+  "require_AC_logits_identity": true,
+  "require_BD_logits_identity": true,
+  "downstream_representation_effect": {
+    "metric": "max_abs_end_of_core_hidden_delta",
+    "B_minus_C_min": 1e-06,
+    "D_minus_A_min": 1e-06,
+    "zero_bias_max_abs": 0.0
+  },
+  "expert_mass_effect": {
+    "B_minus_C_min": 0.0,
+    "D_minus_A_min": 0.0,
+    "require_exceed_random_controls": true
+  },
+  "zero_bias_negative_control_required": true,
+  "pretrained_execution_authorized_in_t007_r2": false
+}

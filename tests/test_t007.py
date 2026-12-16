@@ -23,13 +23,17 @@ from routerinterp.instrumentation.conditions import (
 )
 from routerinterp.instrumentation.geometry import (
     assert_causal_runtime_policy,
+    assert_cfg_matches_actual_modules,
+    assert_checkpoint_provenance,
     assert_matched_causal_inputs,
+    assert_runtime_version_pin,
     is_cpu_fixture_model,
 )
 from routerinterp.instrumentation.hooks import verify_injection_against_captured
 from routerinterp.instrumentation.intervention import apply_end_of_core_intervention
 from routerinterp.instrumentation.positive_control import (
     ENGINEERING_POSITIVE_CONTROL_ID,
+    T008_ACCEPTANCE_CRITERIA,
     engineering_positive_control_spec,
     engineering_representation_delta,
     run_engineering_positive_control,
@@ -39,6 +43,7 @@ from routerinterp.instrumentation.routing_override import (
     override_dicts_for_iteration,
     recompute_tokens_per_expert,
 )
+from routerinterp.runtime.attention import CausalAttention
 from routerinterp.runtime.config import tiny_fixture_config
 from routerinterp.runtime.fixtures import build_tiny_huginn
 from routerinterp.runtime.moe import topk_sigmoid_route
@@ -163,6 +168,17 @@ def test_causal_pack_abcd_route_reproduction() -> None:
     assert pack["untargeted_free"]["C"]["ok"]
     assert pack["untargeted_free"]["D"]["ok"]
     assert all(chk["ok"] for chk in pack["injection_equation_checks"])
+    checks = pack["intervention_checks"]
+    assert checks["application_count"]["ok"]
+    assert checks["selected_token_isolation"]["ok"]
+    assert checks["pre_intervention_equality"]["ok"]
+    assert checks["injection_verification_all_conditions"]["ok"]
+    assert checks["injection_verification_all_conditions"]["by_condition"] == {
+        "A": True,
+        "B": True,
+        "C": True,
+        "D": True,
+    }
 
 
 def test_tokens_per_expert_recomputed_on_override() -> None:
@@ -303,13 +319,24 @@ def test_positive_control_executable_on_cpu_fixture() -> None:
     spec = engineering_positive_control_spec(model)
     assert spec["control_id"] == ENGINEERING_POSITIVE_CONTROL_ID
     assert spec["executable_in_t007_r1_cpu_fixture"] is True
+    assert spec["executable_in_t007_r2_cpu_fixture"] is True
     assert spec["pretrained_t008_validation_executed"] is False
+    assert spec["parameters"]["target_expert_id"] == 0
+    assert spec["parameters"]["logit_bias"] == 5.0
+    assert "t008_acceptance_criteria" in spec
+    assert T008_ACCEPTANCE_CRITERIA["require_AC_hidden_state_identity"] is True
     result = run_engineering_positive_control(
         model, tokens, intervention_iteration=0, logit_bias=8.0
     )
     assert result["ok"], result
-    assert result["detection"]["BC"] is True
-    assert result["detection"]["DA"] is True
+    assert result["computation_reproduction"]["A_C_clean"]["ok"]
+    assert result["computation_reproduction"]["B_D_engineered"]["ok"]
+    assert result["detection"]["BC_hidden"] is True
+    assert result["detection"]["DA_hidden"] is True
+    assert result["downstream_representation_effects"]["B_minus_C_hidden_max_abs"] > 0
+    assert result["downstream_representation_effects"]["D_minus_A_hidden_max_abs"] > 0
+    assert result["zero_bias_negative_control"] is not None
+    assert result["zero_bias_negative_control"]["ok"]
     assert result["pretrained_t008_validation_executed"] is False
     assert result["cpu_fixture_executed"] is True
 
@@ -319,16 +346,58 @@ def test_fixture_runtime_policy_separate_from_path_c() -> None:
     meta = assert_causal_runtime_policy(model)
     assert meta["runtime_mode"] == "cpu_fixture"
     assert meta["path_c_enforced"] is False
+    assert meta["module_inspection"]["ok"] is True
+    assert_cfg_matches_actual_modules(model)
 
-    from types import SimpleNamespace
 
-    from routerinterp.runtime.config import HuginnRuntimeConfig
+def test_cfg_module_backend_discrepancy_rejected() -> None:
+    model, _ = _tiny()
+    mutated = False
+    for module in model.modules():
+        if isinstance(module, CausalAttention):
+            module.attention_backend = "sdpa_flash"
+            mutated = True
+            break
+    assert mutated
+    with pytest.raises(NumericalPolicyMismatchError, match="discrepancy"):
+        assert_cfg_matches_actual_modules(model)
 
-    # Pretrained-shaped config without Path-C must fail closed (no weight alloc).
-    bad_cfg = HuginnRuntimeConfig(path_label="default", attention_backend="eager")
-    bad = SimpleNamespace(cfg=bad_cfg)
-    with pytest.raises(NumericalPolicyMismatchError, match="path_label"):
-        assert_causal_runtime_policy(bad, allow_cpu_fixture=False)  # type: ignore[arg-type]
+
+def test_pretrained_policy_rejects_fixture_backends(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    model, _ = _tiny()
+    monkeypatch.setattr(
+        "routerinterp.instrumentation.geometry.is_cpu_fixture_model",
+        lambda _m: False,
+    )
+    with pytest.raises(NumericalPolicyMismatchError, match="attention_backend"):
+        assert_causal_runtime_policy(model, allow_cpu_fixture=False)
+
+
+def test_checkpoint_provenance_and_version_gates(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    with pytest.raises(NumericalPolicyMismatchError, match="provenance"):
+        assert_checkpoint_provenance(None)
+    with pytest.raises(NumericalPolicyMismatchError, match="manifest_sha256"):
+        assert_checkpoint_provenance({"checkpoint_id": "x", "manifest_sha256": "abc"})
+    ok = assert_checkpoint_provenance(
+        {
+            "checkpoint_id": "moe_huginn_f1321d5",
+            "manifest_sha256": "a" * 64,
+        }
+    )
+    assert ok["ok"] is True
+    monkeypatch.setattr(torch, "__version__", "2.6.0+cu124")
+    assert_runtime_version_pin(require_cuda_build=True)
+    monkeypatch.setattr(torch, "__version__", "2.6.0+cpu")
+    assert_runtime_version_pin(require_cuda_build=False)
+    with pytest.raises(NumericalPolicyMismatchError, match="CUDA"):
+        assert_runtime_version_pin(require_cuda_build=True)
+    monkeypatch.setattr(torch, "__version__", "2.5.0+cu124")
+    with pytest.raises(NumericalPolicyMismatchError, match="torch version"):
+        assert_runtime_version_pin(require_cuda_build=False)
 
 
 def test_t006_diagonal_retention_vector_archived_fp32_distinct_from_bf16() -> None:
