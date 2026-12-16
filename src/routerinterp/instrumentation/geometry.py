@@ -200,12 +200,17 @@ def assert_causal_runtime_policy(
     load_meta: dict[str, Any] | None = None,
     require_cuda_torch_build: bool = False,
 ) -> dict[str, Any]:
-    """Enforce locked Path-C using live modules + provenance (not cfg alone)."""
+    """Enforce locked Path-C using live modules + provenance (not cfg alone).
+
+    Pretrained Path-C executions must pass ``allow_cpu_fixture=False`` so
+    fixture models cannot silently substitute for production validation (T008-A).
+    """
     cfg_consistency = assert_cfg_matches_actual_modules(model)
     if is_cpu_fixture_model(model):
         if not allow_cpu_fixture:
             raise NumericalPolicyMismatchError(
-                "cpu fixture model rejected (allow_cpu_fixture=False)"
+                "cpu fixture model rejected (allow_cpu_fixture=False); "
+                "pretrained execution disables fixture allowances"
             )
         return {
             "ok": True,
@@ -267,7 +272,23 @@ def assert_causal_runtime_policy(
         "checkpoint_provenance": provenance,
         "policy_id": POLICY_ID,
         "locked_policy": locked_policy_dict(),
+        "cpu_fixture_allowance_disabled": True,
     }
+
+
+def assert_pretrained_execution_gates(
+    model: HuginnMinimal,
+    *,
+    load_meta: dict[str, Any] | None = None,
+    require_cuda_torch_build: bool = True,
+) -> dict[str, Any]:
+    """Fail-closed pretrained gates: no fixtures, exact torch pin, Path-C live."""
+    return assert_causal_runtime_policy(
+        model,
+        allow_cpu_fixture=False,
+        load_meta=load_meta,
+        require_cuda_torch_build=require_cuda_torch_build,
+    )
 
 
 def assert_intervention_window(

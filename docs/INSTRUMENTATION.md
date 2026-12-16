@@ -1,6 +1,6 @@
 # Causal instrumentation (T007)
 
-Local, `$0` implementation of precisely indexed hooks, single-shot end-of-core interventions, and causal conditions A–D. **T007-R1** adds fail-closed routing overrides and fixture/Path-C separation. **T007-R2** enforces live module backends / BF16 / provenance (not cfg alone), extends the engineering positive control to downstream hidden-state effects with zero-bias negatives and frozen T008 acceptance criteria, and strengthens causal-pack acceptance. No paid execution, no scientific dataset access, no H1–H3 testing, and no pretrained T008 validation runs. See `docs/T007_R1_CORRECTION_REPORT.md` and `docs/T007_R2_CORRECTION_REPORT.md`.
+Local, `$0` implementation of precisely indexed hooks, single-shot end-of-core interventions, and causal conditions A–D. **T007-R1** adds fail-closed routing overrides and fixture/Path-C separation. **T007-R2** enforces live module backends / BF16 / provenance (not cfg alone), extends the engineering positive control to downstream hidden-state effects with zero-bias negatives and frozen T008 acceptance criteria, and strengthens causal-pack acceptance. **T008-A** prepares pretrained validation (production preflight, campaign suite, statistical preregistration, Modal readiness) without paid launch. See `docs/T007_R1_CORRECTION_REPORT.md`, `docs/T007_R2_CORRECTION_REPORT.md`, and `docs/T008_A_PREPARE.md`.
 
 ## Module map
 
@@ -11,7 +11,9 @@ Local, `$0` implementation of precisely indexed hooks, single-shot end-of-core i
 | `src/routerinterp/instrumentation/routing_override.py` | Primary (`indices_and_weights`) and secondary (`indices_only`) clamps; `tokens_per_expert` recompute helpers |
 | `src/routerinterp/instrumentation/conditions.py` | Conditions A–D; causal pack; clamp-to-self / replay-to-self identity checks |
 | `src/routerinterp/instrumentation/geometry.py` | Matched input encoding, tensor geometry, recurrent init, numerical-policy and intervention-window gates |
-| `src/routerinterp/instrumentation/positive_control.py` | Predetermined T008 engineering positive-control recipe (prepared, not executed) |
+| `src/routerinterp/instrumentation/positive_control.py` | Predetermined T008 engineering positive-control recipe (expert 0 / +5; mandatory zero-bias) |
+| `src/routerinterp/validation/` | T008-A preflight, campaign, preregistration, estimate, prepare |
+| `modal_jobs/t008_runtime.py` | Detached CPU preflight + L40S validation (wired; not launched in T008-A) |
 | `src/routerinterp/runtime/moe.py` | `fixed_indices` / `fixed_scores` overrides; recomputes `tokens_per_expert` after every override |
 | `src/routerinterp/runtime/huginn.py` | Layer loop hooks for routing overrides and representation trajectories |
 
@@ -67,18 +69,24 @@ Causal packs enforce:
 
 ## Prefix-cache adoption (T006 follow-up)
 
-Blanket `prefix_cache_optimization_allowed = False`. Cache may be used only for T006-validated `(kind, completed_recurrences, seq_len)` tuples via `assert_prefix_cache_config_allowed`. Expanded equivalence remains T008.
+Blanket `prefix_cache_optimization_allowed = False`. Cache may be used only for T006-validated `(kind, completed_recurrences, seq_len)` tuples via `assert_prefix_cache_config_allowed`. Expanded equivalence across diverse natural-text inputs and multiple recurrence boundaries is prepared in T008-A for authorized execution.
 
-Validated kinds: `h1_three_layer` and `h2_full_tail` at `completed_recurrences=4` and sequence lengths `{32, 128, 256}`.
+Validated kinds (T006): `h1_three_layer` and `h2_full_tail` at `completed_recurrences=4` and sequence lengths `{32, 128, 256}`.
 
-## T008 engineering positive control (prepared only)
+## T008 engineering positive control
 
-`engineering_positive_control_spec()` freezes control id `T008-eng-router-logit-bias-v1`: a fixed router-logit bias on a chosen expert inside the primary measurement window, requiring detectable `B−C` and `D−A` recovery against matched random controls. **Not executed in T007.**
+`engineering_positive_control_spec()` freezes control id `T008-eng-router-logit-bias-v1`: expert **0**, logit bias **+5**, primary measurement window layers 8–10 after the end-of-core (layer 19) intervention boundary. Zero-bias negative control is mandatory. CPU-fixture execution is available; pretrained Path-C validation awaits authorized T008 launch.
+
+## T008-A statistical preregistration
+
+Prompt-clustered pooled routing-disagreement analysis replaces the prospectively retired per-site 2× floor. Zero-denominator ⇒ exact-zero disagreement. No universal 6% detection floor. See `execution_records/t008_a/statistical_preregistration.json`.
 
 ## Tests
 
 `tests/test_t007.py` (CPU fixtures): hook correctness, injection-equation verify, single-shot semantics, clamp-to-self, replay-to-self, A–D pack, `tokens_per_expert` recompute, invalid overrides, mismatched geometry, cache isolation / validated-config gate, archived diagonal `D`, positive-control prep metadata.
 
-## Explicit non-goals (T007)
+`tests/test_t008_a.py`: Path-C cfg refresh, mandatory zero-bias, complete records, pretrained fixture rejection, preregistration, campaign smoke, Modal prepare (no launch).
 
-Paid Modal / GPU execution; intervention batching; sealed scientific dataset; affect-direction estimation; H1–H3 hypothesis tests; T008 hooked=unhooked / flip-floor / positive-control execution.
+## Explicit non-goals (T007 / T008-A)
+
+Paid Modal / GPU execution (T008-A); intervention batching; sealed scientific dataset; affect-direction estimation; H1–H3 hypothesis tests; T009.

@@ -10,6 +10,7 @@ allocation is therefore mandatory for production.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from typing import Any
 
 import torch
@@ -45,7 +46,15 @@ def apply_computational_path(model: HuginnMinimal, path_id: str) -> dict[str, An
         if isinstance(module, CausalAttention):
             module.attention_backend = cfg.attention_backend
             n_attn += 1
-    # HuginnRuntimeConfig is frozen; module-level mutation is the switching surface.
+    # Refresh frozen cfg metadata so cfg and live modules stay consistent
+    # after in-place Path-C switching (T008-A).
+    prior_label = getattr(model.cfg, "path_label", None)
+    model.cfg = replace(
+        model.cfg,
+        path_label=path_id,  # type: ignore[arg-type]
+        rmsnorm_affine_gain_mode=cfg.rmsnorm_affine_gain_mode,
+        attention_backend=cfg.attention_backend,
+    )
     return {
         "path_id": path_id,
         "rmsnorm_affine_gain_mode": cfg.rmsnorm_affine_gain_mode,
@@ -53,6 +62,11 @@ def apply_computational_path(model: HuginnMinimal, path_id: str) -> dict[str, An
         "n_rmsnorm_modules": n_norm,
         "n_attention_modules": n_attn,
         "weights_copied": False,
+        "cfg_metadata_refreshed": True,
+        "prior_path_label": prior_label,
+        "cfg_path_label": model.cfg.path_label,
+        "cfg_attention_backend": model.cfg.attention_backend,
+        "cfg_rmsnorm_affine_gain_mode": model.cfg.rmsnorm_affine_gain_mode,
     }
 
 

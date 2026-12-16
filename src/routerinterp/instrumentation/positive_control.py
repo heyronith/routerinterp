@@ -256,7 +256,13 @@ def run_engineering_positive_control(
     - A and C reproduce the clean computation (hidden states + logits)
     - B and D reproduce the engineered computation
     - B−C and D−A detect a nonzero downstream representation effect
+
+    The zero-bias negative control is mandatory and cannot be bypassed (T008-A).
     """
+    if not run_zero_bias_control:
+        raise ValueError(
+            "zero-bias negative control is mandatory and cannot be bypassed"
+        )
     if clamp_mode != "indices_and_weights":
         raise ValueError(
             "T007-R2 positive control primary demonstration requires "
@@ -359,39 +365,39 @@ def run_engineering_positive_control(
     random_mean = float(sum(random_effects) / max(len(random_effects), 1))
     exceeds_random = (mass_b - mass_a) > random_mean
 
-    zero_bias = None
-    if run_zero_bias_control:
-        zvec = router_logit_bias_vector(
-            n_experts=model.cfg.num_experts,
-            target_expert_id=expert_id,
-            logit_bias=0.0,
-            device=tokens.device,
-        )
-        z_by = {int(lid): zvec for lid in layers}
-        zcond = _run_abcd_logit_pack(
-            model,
-            tokens,
-            intervention_iteration=intervention_iteration,
-            layers=layers,
-            bias_by_layer=z_by,
-            clamp_mode=clamp_mode,
-        )
-        z_bc = _max_abs_state_delta(
-            zcond["B"].end_of_core_states, zcond["C"].end_of_core_states
-        )
-        z_da = _max_abs_state_delta(
-            zcond["D"].end_of_core_states, zcond["A"].end_of_core_states
-        )
-        z_ba = _max_abs_state_delta(
-            zcond["B"].end_of_core_states, zcond["A"].end_of_core_states
-        )
-        zero_bias = {
-            "ok": z_bc == 0.0 and z_da == 0.0 and z_ba == 0.0,
-            "B_minus_C_hidden_max_abs": z_bc,
-            "D_minus_A_hidden_max_abs": z_da,
-            "B_minus_A_hidden_max_abs": z_ba,
-            "note": "zero-bias negative control must leave downstream states unchanged",
-        }
+    zvec = router_logit_bias_vector(
+        n_experts=model.cfg.num_experts,
+        target_expert_id=expert_id,
+        logit_bias=0.0,
+        device=tokens.device,
+    )
+    z_by = {int(lid): zvec for lid in layers}
+    zcond = _run_abcd_logit_pack(
+        model,
+        tokens,
+        intervention_iteration=intervention_iteration,
+        layers=layers,
+        bias_by_layer=z_by,
+        clamp_mode=clamp_mode,
+    )
+    z_bc = _max_abs_state_delta(
+        zcond["B"].end_of_core_states, zcond["C"].end_of_core_states
+    )
+    z_da = _max_abs_state_delta(
+        zcond["D"].end_of_core_states, zcond["A"].end_of_core_states
+    )
+    z_ba = _max_abs_state_delta(
+        zcond["B"].end_of_core_states, zcond["A"].end_of_core_states
+    )
+    zero_bias = {
+        "ok": z_bc == 0.0 and z_da == 0.0 and z_ba == 0.0,
+        "mandatory": True,
+        "bypass_forbidden": True,
+        "B_minus_C_hidden_max_abs": z_bc,
+        "D_minus_A_hidden_max_abs": z_da,
+        "B_minus_A_hidden_max_abs": z_ba,
+        "note": "zero-bias negative control must leave downstream states unchanged",
+    }
 
     ok = (
         c_repro["ok"]
@@ -403,7 +409,7 @@ def run_engineering_positive_control(
         and bc_mass > 0.0
         and da_mass > 0.0
         and exceeds_random
-        and (zero_bias is None or zero_bias["ok"])
+        and zero_bias["ok"]
     )
     return {
         "ok": ok,

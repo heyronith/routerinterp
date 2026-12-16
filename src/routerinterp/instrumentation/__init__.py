@@ -8,7 +8,13 @@ from routerinterp.instrumentation.conditions import (
     run_causal_condition,
     run_causal_pack,
 )
-from routerinterp.instrumentation.hooks import InstrumentationRecord
+from routerinterp.instrumentation.geometry import (
+    assert_pretrained_execution_gates,
+)
+from routerinterp.instrumentation.hooks import (
+    InstrumentationRecord,
+    assert_complete_measurement_records,
+)
 from routerinterp.instrumentation.positive_control import (
     ENGINEERING_POSITIVE_CONTROL_ID,
     T008_ACCEPTANCE_CRITERIA,
@@ -24,6 +30,8 @@ __all__ = [
     "InstrumentationRecord",
     "RoutingOverrideError",
     "T008_ACCEPTANCE_CRITERIA",
+    "assert_complete_measurement_records",
+    "assert_pretrained_execution_gates",
     "clamp_to_self_identity",
     "engineering_positive_control_spec",
     "replay_to_self_identity",

@@ -1,6 +1,6 @@
 # Roadmap
 
-**Status:** Phase 1 **complete**. IPR-01 **CLEARED**. Pretrained path through **T005-S2-J** executed/archived. **ITR-01** remediations through **R4** archived; research-lead clearance **PASS WITH NON-BLOCKING RECOMMENDATIONS** (stock-kernel equivalence **not blocking**). **T005 complete**. **T006 complete**. **T007** causal instrumentation implemented locally (`$0`); awaiting research-lead audit. External interim/final remediation review text not supplied — placeholders archived.  
+**Status:** Phase 1 **complete**. IPR-01 **CLEARED**. Pretrained path through **T005-S2-J** executed/archived. **ITR-01** remediations through **R4** archived; research-lead clearance **PASS WITH NON-BLOCKING RECOMMENDATIONS** (stock-kernel equivalence **not blocking**). **T005 complete**. **T006 complete**. **T007** family complete (`$0`). **T008-A** instrumentation validation preparation complete (`$0`; no paid launch); awaiting research-lead approval of execution plan.  
 
 
 **Budget (T005-P-R1 / T005-M):** project target **$100** (≤$30 credits; overrun needs explicit user approval, not auto-abandon); personal max **$70**; conservative planning **$55** (historical platform ≈**$5.06** + phase ceilings). Ledger auth ≈**$13.05** ≠ platform billed. Fail-closed authorizations preserved. Huginn-500B only; replication deferred. H1 confirmatory (power-gated); H2 confirmatory gated on H1; H3 pre-registered exploratory.
@@ -102,7 +102,7 @@ May proceed after IPR-01 clearance. T005-A is the authorized local preparation; 
 | ID | Requirement | Deadline |
 | --- | --- | --- |
 | ITR-01-F6 | GPU batch invariance of batched intervention path (B=1 vs B∈{2,8,32} flip floor); **severity escalated to Major** (ITR-01-R3) | Before **any batched T008 data** / with T008 flip-floor |
-| Pooled statistical criterion | Preregister replacement for prospectively retired per-site 2× floor | Before **T008** |
+| Pooled statistical criterion | Preregister replacement for prospectively retired per-site 2× floor | **T008-A** preregistered (`T008-instrumentation-validation-prereg-v1`) |
 | N2 | Isolated pretrained RMSNorm correction effect not quantified (record only) | Recorded in `execution_records/itr01_r3/outstanding_findings.json` |
 | ITR-01-F7 | Intervention API: per-(iteration, layer) identity replay + weight clamping | **T008** |
 | ITR-01-F8 | Characterize reinjection decay (`exp(−dt·a)`, retained vs injected norms) | **T006** complete; full `D` archived; equation verify in T007 hooks |
@@ -111,7 +111,8 @@ May proceed after IPR-01 clearance. T005-A is the authorized local preparation; 
 | Stock-kernel equivalence | Exact stock xLLM CUDA kernel equivalence | **Not blocking** — remains undocumented as established; bounded fidelity claim applies |
 | ITR-01-F11 | Budget accounting note (monthly credits) | Planning only — no code deadline |
 | T007 | Instrumentation (hooks; injection records; clamp/replay; `tokens_per_expert`) | **Implemented**; **T007-R1** + **T007-R2** (`$0`) — live module Path-C enforcement, downstream positive control, T008 acceptance criteria; reports `docs/T007_R1_CORRECTION_REPORT.md`, `docs/T007_R2_CORRECTION_REPORT.md` |
-| T008 | Instrumentation validation (hooked=unhooked; flip floor; identity; engineering positive control; throughput) | Not started (engineering positive-control recipe prepared in T007) |
+| T008-A | Instrumentation validation preparation (preflight, campaign, prereg, Modal readiness; $0) | **Prepare complete** — evidence `execution_records/t008_a/`; **no GPU yet**; awaiting expenditure approval |
+| T008 | Instrumentation validation execution (hooked=unhooked; identity; engineering positive control; throughput; expanded prefix-cache) | Prepared in T008-A; **not launched** |
 | IPR-02 | Phase 2 external review | Pending (after T008) |
 
 ## Phase 3 — Representations

@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass, field
 from typing import Any
 
+import torch
 import torch.nn.functional as F
 from torch import Tensor
 
@@ -131,3 +133,81 @@ def snapshot_routing(
             router_logits=tr.router_logits.detach().clone(),
         )
     return out
+
+
+def assert_complete_measurement_records(
+    record: InstrumentationRecord,
+    *,
+    expected_routing_sites: int | None = None,
+    require_logits: bool = True,
+    context: str = "measurement",
+) -> dict[str, Any]:
+    """Require complete, finite instrumentation tensors (T008-A).
+
+    Rejects missing routing sites, non-finite values, empty end-of-core
+    captures, or incomplete injection records before scientific use.
+    """
+    errors: list[str] = []
+
+    def _finite(name: str, tensor: Tensor | None) -> None:
+        if tensor is None:
+            errors.append(f"{name}: missing")
+            return
+        if not bool(torch.isfinite(tensor.detach().float()).all().item()):
+            errors.append(f"{name}: non-finite")
+
+    _finite("input_embeds", record.input_embeds)
+    _finite("recurrent_init", record.recurrent_init)
+    if require_logits:
+        _finite("logits", record.logits)
+
+    if not record.end_of_core_states:
+        errors.append("end_of_core_states: empty")
+    for it, state in record.end_of_core_states.items():
+        _finite(f"end_of_core_states[{it}]", state)
+
+    if not record.injection_records:
+        errors.append("injection_records: empty")
+    for inj in record.injection_records:
+        prefix = f"injection[{inj.iteration}]"
+        _finite(f"{prefix}.before", inj.before_injection)
+        _finite(f"{prefix}.after", inj.after_injection)
+        _finite(f"{prefix}.retained", inj.retained_contribution)
+        _finite(f"{prefix}.injected", inj.injected_contribution)
+        _finite(f"{prefix}.D", inj.diagonal_retention_D)
+
+    n_routing = len(record.routing)
+    if expected_routing_sites is not None and n_routing != int(expected_routing_sites):
+        errors.append(
+            f"routing sites {n_routing} != expected {expected_routing_sites}"
+        )
+    if n_routing < 1:
+        errors.append("routing: empty")
+    for key, tr in record.routing.items():
+        label = f"routing[{key}]"
+        _finite(f"{label}.scores", tr.scores)
+        _finite(f"{label}.indices", tr.indices.float())
+        _finite(f"{label}.tokens_per_expert", tr.tokens_per_expert.float())
+        _finite(f"{label}.router_logits", tr.router_logits)
+
+    for key, state in record.state_trajectory.items():
+        _finite(f"trajectory[{key}]", state)
+
+    ok = not errors
+    if not ok:
+        raise ValueError(
+            f"{context}: incomplete/non-finite measurement records: "
+            + "; ".join(errors[:8])
+            + (f" (+{len(errors) - 8} more)" if len(errors) > 8 else "")
+        )
+    return {
+        "ok": True,
+        "n_routing_sites": n_routing,
+        "n_end_of_core_states": len(record.end_of_core_states),
+        "n_injection_records": len(record.injection_records),
+        "n_trajectory_sites": len(record.state_trajectory),
+        "logits_present": record.logits is not None,
+        "all_finite": True,
+        "complete": True,
+        "math_constants_ok": math.isfinite(float(n_routing)),
+    }

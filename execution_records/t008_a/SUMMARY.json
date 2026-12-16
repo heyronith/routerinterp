@@ -1,0 +1,29 @@
+{
+  "artifacts": [
+    "SUMMARY.json",
+    "campaign_cost_plan.json",
+    "campaign_suite_plan.json",
+    "engineering_intervention_window.json",
+    "execution_plan.json",
+    "local_cpu_preflight.json",
+    "locked_numerical_policy.json",
+    "modal_detached_prepare.json",
+    "monitor_protocol.json",
+    "statistical_preregistration.json"
+  ],
+  "campaign_ceiling_usd": 5.0,
+  "campaign_within_ceiling": true,
+  "intervention_batching_enabled": false,
+  "logit_bias": 5.0,
+  "no_H1_H3_tests": true,
+  "no_T009": true,
+  "no_sealed_dataset": true,
+  "ok": true,
+  "paid_launch_authorized": false,
+  "positive_control_id": "T008-eng-router-logit-bias-v1",
+  "prereg_id": "T008-instrumentation-validation-prereg-v1",
+  "requires_expenditure_approval": true,
+  "status": "prepare_complete",
+  "target_expert_id": 0,
+  "task_id": "T008-A"
+}

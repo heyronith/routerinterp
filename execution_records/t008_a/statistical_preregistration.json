@@ -1,0 +1,207 @@
+{
+  "engineering_intervention_window": {
+    "apply_at": "recurrent_routers_in_measurement_window",
+    "bias_magnitude_may_not_change_without_new_prereg": true,
+    "control_id": "T008-eng-router-logit-bias-v1",
+    "end_of_core_physical_layer": 19,
+    "independent_of_scientific_dataset": true,
+    "logit_bias": 5.0,
+    "measurement_layers": [
+      8,
+      9,
+      10
+    ],
+    "parameters_frozen": true,
+    "target_expert_id": 0,
+    "window_description": "Single-shot engineering router-logit bias is applied on recurrent iterations after the intervention boundary at the end-of-core site (physical layer 19). Routing and downstream hidden-state effects are measured on primary window layers 8\u201310 in subsequent iterations. Identity reproduction uses A\u2194C (clean) and B\u2194D (engineered) under indices_and_weights clamping."
+  },
+  "exact_identity_requirements": {
+    "A_C_clean_reproduction": "exact_hidden_and_logits",
+    "B_D_engineered_reproduction": "exact_hidden_and_logits",
+    "clamp_to_self": "exact",
+    "hooked_equals_unhooked": "bit_identical_or_exact_tensor_equality",
+    "prefix_cache_vs_uncached": "exact_indices_weights_logits_hidden",
+    "replay_to_self": "exact",
+    "routing_stability_repeats": "exact_indices_and_scores",
+    "zero_bias_negative_control": "exact_zero_downstream_hidden_delta"
+  },
+  "failure_and_stopping_rules": {
+    "do_not_reinterpret_historical_2x_failures": true,
+    "intervention_batching_remains_disabled": true,
+    "no_automatic_retries": true,
+    "no_post_hoc_threshold_adjustment": true,
+    "on_stop": "persist durable failure evidence; verify Modal termination; do not launch T009 or H1\u2013H3",
+    "stop_on": [
+      "preflight_fail",
+      "non_finite_measurement_record",
+      "identity_contrast_nonzero_disagreement",
+      "zero_bias_negative_control_fail",
+      "positive_control_undetected",
+      "prefix_cache_nonexact_on_expanded_configs",
+      "L40S_or_BF16_or_FlashAttention_gate_fail",
+      "checkpoint_pin_mismatch",
+      "authorization_or_termination_gate_fail"
+    ]
+  },
+  "gpu_execution_authorized_in_t008_a": false,
+  "intervention_batching_enabled": false,
+  "locked_before_gpu_execution": true,
+  "ok": true,
+  "pooled_routing_disagreement_analysis": {
+    "acceptance": {
+      "identity_contrasts": "pooled_rate_must_be_exactly_0",
+      "no_per_site_2x_multiplier": true,
+      "no_universal_6pct_floor": true,
+      "numerical_floor_contrasts": "treatment_pooled_rate <= floor_pooled_rate when floor > 0; exact 0 when floor == 0 (see zero_denominator_policy)"
+    },
+    "across_prompts": {
+      "clustering": "prompt_id",
+      "dispersion": "prompt_level_sd_and_percentile_band",
+      "primary_test": "prompt-clustered comparison of treatment pooled rate vs matched numerical-floor pooled rate",
+      "summary": "mean_of_prompt_pooled_rates"
+    },
+    "analysis_id": "T008-prompt-clustered-pooled-routing-disagreement-v1",
+    "historical_2x_results_unchanged": true,
+    "replaces": "ITR-01-F2-2x-benign-floor (prospectively retired)",
+    "unit_of_analysis": "prompt",
+    "within_prompt": {
+      "denominator": "sum_token_site_observations_over_routing_sites",
+      "pool": "sum_unordered_top2_disagreements_over_routing_sites",
+      "rate": "pooled_disagreements / pooled_denominator",
+      "zero_denominator": "inconclusive_for_that_prompt"
+    }
+  },
+  "positive_control_acceptance": {
+    "control_id": "T008-eng-router-logit-bias-v1",
+    "criteria": {
+      "clamp_mode_primary": "indices_and_weights",
+      "control_id": "T008-eng-router-logit-bias-v1",
+      "downstream_representation_effect": {
+        "B_minus_C_min": 1e-06,
+        "D_minus_A_min": 1e-06,
+        "metric": "max_abs_end_of_core_hidden_delta",
+        "zero_bias_max_abs": 0.0
+      },
+      "expert_mass_effect": {
+        "B_minus_C_min": 0.0,
+        "D_minus_A_min": 0.0,
+        "require_exceed_random_controls": true
+      },
+      "pretrained_execution_authorized_in_t007_r2": false,
+      "require_AC_hidden_state_identity": true,
+      "require_AC_logits_identity": true,
+      "require_BD_hidden_state_identity": true,
+      "require_BD_logits_identity": true,
+      "zero_bias_negative_control_required": true
+    },
+    "logit_bias": 5.0,
+    "require_downstream_hidden_state_effect": true,
+    "require_exceed_matched_random_controls": true,
+    "require_zero_bias_negative_control": true,
+    "target_expert_id": 0,
+    "zero_bias_bypass_forbidden": true
+  },
+  "prepare_task_id": "T008-A",
+  "prereg_id": "T008-instrumentation-validation-prereg-v1",
+  "primary_measurement_metrics": {
+    "causal_pack_A_D": {
+      "estimands": [
+        "B-A",
+        "C-A",
+        "B-C",
+        "D-A",
+        "(B-C)-(D-A)"
+      ],
+      "require_complete_finite_records": true
+    },
+    "clamp_replay_identity": {
+      "clamp_to_self": "hidden_and_logits_exact",
+      "replay_to_self": "hidden_and_logits_exact"
+    },
+    "engineering_positive_control": {
+      "clamp_mode_primary": "indices_and_weights",
+      "control_id": "T008-eng-router-logit-bias-v1",
+      "downstream_representation_effect": {
+        "B_minus_C_min": 1e-06,
+        "D_minus_A_min": 1e-06,
+        "metric": "max_abs_end_of_core_hidden_delta",
+        "zero_bias_max_abs": 0.0
+      },
+      "expert_mass_effect": {
+        "B_minus_C_min": 0.0,
+        "D_minus_A_min": 0.0,
+        "require_exceed_random_controls": true
+      },
+      "pretrained_execution_authorized_in_t007_r2": false,
+      "require_AC_hidden_state_identity": true,
+      "require_AC_logits_identity": true,
+      "require_BD_hidden_state_identity": true,
+      "require_BD_logits_identity": true,
+      "zero_bias_negative_control_required": true
+    },
+    "hooked_vs_unhooked": {
+      "hidden_max_abs": "exact_identity_required",
+      "logits_max_abs": "exact_identity_required",
+      "routing_indices_equal": true,
+      "routing_scores_equal": true
+    },
+    "prefix_cache": {
+      "diverse_natural_text": true,
+      "kinds": [
+        "h1_three_layer",
+        "h2_full_tail"
+      ],
+      "multiple_recurrence_boundaries": [
+        2,
+        4,
+        6
+      ],
+      "require_exact_agreement": true
+    },
+    "reinjection_equation": {
+      "equation": "h' = exp(-dt*a)*h + dt*(W e)",
+      "metric": "max_abs_err_vs_captured_after"
+    },
+    "routing_stability_B1": {
+      "metric": "unordered_top2_disagreement_rate_across_repeats",
+      "require_exact_identity_across_repeats": true
+    },
+    "throughput_memory": {
+      "hooked_tokens_per_sec": true,
+      "peak_gpu_memory_gib": true,
+      "unhooked_tokens_per_sec": true
+    }
+  },
+  "prompt_selection": {
+    "completed_recurrences_for_prefix_cache": [
+      2,
+      4,
+      6
+    ],
+    "n_prompts": 32,
+    "per_bin_minimum": 8,
+    "routing_stability_repeats": 5,
+    "scientific_dataset_access": false,
+    "seed": 20261215,
+    "seq_bins": [
+      32,
+      64,
+      128,
+      256
+    ],
+    "source": "diverse natural-text English paragraphs / public-benchmark natural contexts (not the sealed scientific affect dataset)",
+    "tokenizer": "pinned Huginn tokenizer"
+  },
+  "retired_per_site_2x_criterion_reinstated": false,
+  "task_id": "T008",
+  "universal_6pct_detection_floor_imposed": false,
+  "zero_denominator_handling": {
+    "no_epsilon_cushion": true,
+    "no_post_hoc_threshold_relaxation": true,
+    "retired_per_site_2x_not_reinstated": true,
+    "rule_id": "T008-zero-denominator-exact-zero",
+    "universal_6pct_detection_floor_forbidden": true,
+    "when_floor_rate_is_zero": "observed_disagreement_rate must be exactly 0.0",
+    "when_token_count_is_zero": "inconclusive_do_not_pass"
+  }
+}

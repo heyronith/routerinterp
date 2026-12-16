@@ -4,6 +4,13 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T008-A — Instrumentation validation preparation (2026-12-15)
+
+- Production preflight: exact checkpoint pins; torch `2.6.0+cu124` / L40S / BF16 / exclusive FlashAttention; Path-C cfg metadata refresh after in-place switch; pretrained fixture allowance disabled; complete finite measurement records; mandatory unbypassable zero-bias control.
+- Executable campaign suite prepared (hooked=unhooked, B=1 stability, clamp/replay identity, A–D, reinjection verify, engineering positive control expert 0 / +5, prefix-cache expansion, throughput/memory).
+- Statistical preregistration: prompt-clustered pooled routing disagreement; zero-denominator exact-zero rule; no retired 2× reinstatement; no universal 6% floor.
+- Modal detached CPU+L40S pipeline wired; proposed ≤$5 campaign; **no paid launch**. Evidence `execution_records/t008_a/`.
+
 ### ITR-01-R3 — Final numerical policy and behavioral validation (2026-12-15)
 
 - Archive remediations re-review status + research-lead disposition (`reviews/ITR-01-REREVIEW.md`, `ITR-01-RESPONSE-R3.md`).
