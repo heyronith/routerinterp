@@ -1,0 +1,49 @@
+{
+  "baseline": "570d33fb6570249ab593f811a9126a9d25536671",
+  "commands": [
+    ".venv/bin/python -m routerinterp.datasets.t009b",
+    ".venv/bin/python -m routerinterp.datasets.annotation_cli status",
+    ".venv/bin/ruff check .",
+    ".venv/bin/pytest"
+  ],
+  "dependencies": {
+    "huggingface_hub": "2.7.0",
+    "numpy": "2.5.5",
+    "pyarrow": "26.0.1",
+    "pytest": "9.2.0",
+    "ruff": "0.17.7",
+    "tokenizers": "0.23.3",
+    "torch": "2.15.0"
+  },
+  "execution_commit": "7484f3d93055d0524c08cde33ee07e47faefe4c3",
+  "expenditure_usd": 0.0,
+  "human_ratings_fabricated": false,
+  "implementation_sha256": {
+    "configs/dataset.toml": "453cb64d2111c6abf06124b0d95463e4b6021db65e289f2034b2ed0c078c1ca4",
+    "configs/dataset_qc.toml": "8cf9d3441334a116b9e72bdb29bb3bcfb118ce8f2d877347aac2a9e6545abf26",
+    "reviews/IPR-02.md": "750d955eae5c9323603c1a89b8edde7d4dc353216d4c5b4287fa5d429a0c1b55",
+    "src/routerinterp/datasets/annotation.py": "296ef79f398ed0b5376cb962411aebbb696caaadd47704ecc2845804f71bfebc",
+    "src/routerinterp/datasets/annotation_cli.py": "4d2f02cb3c3ad819ba66a95d0a3e2760fd78789a93a900c7ba1b15ce83c9e2b2",
+    "src/routerinterp/datasets/integrity.py": "fc7772e0509b771126bf2da9f2e02864f96fdf3aed36d761319dabdc790e3d26",
+    "src/routerinterp/datasets/isolation.py": "735830c28310782b4c7b40380c900e9ab245c4cd3d46e02265e4483824428d4f",
+    "src/routerinterp/datasets/prepare.py": "63bf9af10c627c4b2d88c99bab6f86156250902989a3ae2d2ed03189da43ed39",
+    "src/routerinterp/datasets/qc.py": "ac9bf26a711e5c1d4dd5c058b787947ec8100fa3494591792857b956f79dbf06",
+    "src/routerinterp/datasets/r1.py": "0b00ebe44a7d35bb4d85e02ca4e251688e6769f66a55c0b8c932fc3ed851cc99",
+    "src/routerinterp/datasets/sample.py": "ed5a898d5e1c86edf3cb83f3034e8220628d28abbe0c55e6a6afb085302e0116",
+    "src/routerinterp/datasets/scenarios.py": "5ceb4346f462c7433d54f9ecda77d56930662e386bee12e2ae09f162721d3737",
+    "src/routerinterp/datasets/supplementary.py": "603411bfe3103441856e6f8a56415f97e59f36e7ff229de87ed916747274698f",
+    "src/routerinterp/datasets/t009b.py": "f5abc8a25e29006566cea04372365eb43e038461bf6ef4ca97ecaa594474a408",
+    "src/routerinterp/instrumentation/execution_flags.py": "f8b400068ec70b7dcb507872b798e0281ca4fc5df85054cf8c9d7b12a838951b",
+    "src/routerinterp/instrumentation/positive_control.py": "f81f442cb218b33b6dc37c0c8fe4fd7c95e745443e88991be3d22d9b99c496a0",
+    "tests/test_t009_a.py": "b64746e09ab88405875ad50664252dc23cea04f54fb3c5c82ddab04bb5e0f147",
+    "tests/test_t009_a_r1.py": "9008e4b72dd738c4685301d91087fff4edf9e6a4cd8e0c9b138c935cc5dddd82"
+  },
+  "platform": "macOS-26.5.2-arm64-arm-64bit",
+  "primary_dataset_unchanged": true,
+  "python": "3.12.13 (main, Mar  3 2026, 12:39:30) [Clang 21.0.0 (clang-2100.0.123.102)]",
+  "recorded_at_utc": "2026-12-16T03:15:04.321151+00:00",
+  "require_clean_committed_tree": true,
+  "task_id": "T009-B",
+  "test_text_omitted": true,
+  "working_tree_clean": true
+}

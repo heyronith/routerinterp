@@ -1,0 +1,93 @@
+{
+  "baseline": "570d33fb6570249ab593f811a9126a9d25536671",
+  "files": [
+    {
+      "baseline_committed_sha256": "453cb64d2111c6abf06124b0d95463e4b6021db65e289f2034b2ed0c078c1ca4",
+      "match": true,
+      "path": "configs/dataset.toml",
+      "r1_recorded_sha256": "453cb64d2111c6abf06124b0d95463e4b6021db65e289f2034b2ed0c078c1ca4"
+    },
+    {
+      "baseline_committed_sha256": "8cf9d3441334a116b9e72bdb29bb3bcfb118ce8f2d877347aac2a9e6545abf26",
+      "match": true,
+      "path": "configs/dataset_qc.toml",
+      "r1_recorded_sha256": "8cf9d3441334a116b9e72bdb29bb3bcfb118ce8f2d877347aac2a9e6545abf26"
+    },
+    {
+      "baseline_committed_sha256": "c4128c866b6f80b5800534f623211294bdaf04f4efd510ecb6f0fb4e5fb76817",
+      "match": true,
+      "path": "src/routerinterp/datasets/annotation.py",
+      "r1_recorded_sha256": "c4128c866b6f80b5800534f623211294bdaf04f4efd510ecb6f0fb4e5fb76817"
+    },
+    {
+      "baseline_committed_sha256": "0532a4ebcef60dc23d2f9af99ad1f6278cd071d9098057c6998fcc72d1da3d3c",
+      "match": true,
+      "path": "src/routerinterp/datasets/integrity.py",
+      "r1_recorded_sha256": "0532a4ebcef60dc23d2f9af99ad1f6278cd071d9098057c6998fcc72d1da3d3c"
+    },
+    {
+      "baseline_committed_sha256": "f665e51d945fe19e8bce18c8350f5566013b4126b82f7e72e9b80dbfa8f2451d",
+      "match": true,
+      "path": "src/routerinterp/datasets/isolation.py",
+      "r1_recorded_sha256": "f665e51d945fe19e8bce18c8350f5566013b4126b82f7e72e9b80dbfa8f2451d"
+    },
+    {
+      "baseline_committed_sha256": "63bf9af10c627c4b2d88c99bab6f86156250902989a3ae2d2ed03189da43ed39",
+      "match": true,
+      "path": "src/routerinterp/datasets/prepare.py",
+      "r1_recorded_sha256": "63bf9af10c627c4b2d88c99bab6f86156250902989a3ae2d2ed03189da43ed39"
+    },
+    {
+      "baseline_committed_sha256": "ac9bf26a711e5c1d4dd5c058b787947ec8100fa3494591792857b956f79dbf06",
+      "match": true,
+      "path": "src/routerinterp/datasets/qc.py",
+      "r1_recorded_sha256": "ac9bf26a711e5c1d4dd5c058b787947ec8100fa3494591792857b956f79dbf06"
+    },
+    {
+      "baseline_committed_sha256": "0b00ebe44a7d35bb4d85e02ca4e251688e6769f66a55c0b8c932fc3ed851cc99",
+      "match": true,
+      "path": "src/routerinterp/datasets/r1.py",
+      "r1_recorded_sha256": "0b00ebe44a7d35bb4d85e02ca4e251688e6769f66a55c0b8c932fc3ed851cc99"
+    },
+    {
+      "baseline_committed_sha256": "ed5a898d5e1c86edf3cb83f3034e8220628d28abbe0c55e6a6afb085302e0116",
+      "match": true,
+      "path": "src/routerinterp/datasets/sample.py",
+      "r1_recorded_sha256": "ed5a898d5e1c86edf3cb83f3034e8220628d28abbe0c55e6a6afb085302e0116"
+    },
+    {
+      "baseline_committed_sha256": "2f762479c4164190566be4d63c55ce5a5ac06bbee844dc9628eee70caeb934ff",
+      "match": true,
+      "path": "src/routerinterp/datasets/supplementary.py",
+      "r1_recorded_sha256": "2f762479c4164190566be4d63c55ce5a5ac06bbee844dc9628eee70caeb934ff"
+    },
+    {
+      "baseline_committed_sha256": "8a19418657e141a187a7eeed963e7ab927f25906b17e03096dc8376292d57a8e",
+      "match": true,
+      "path": "src/routerinterp/instrumentation/execution_flags.py",
+      "r1_recorded_sha256": "8a19418657e141a187a7eeed963e7ab927f25906b17e03096dc8376292d57a8e"
+    },
+    {
+      "baseline_committed_sha256": "f00f434ba3827afe2ee08f3a33ba61b9d0ba58aebc532d1f20823906a2b4ef06",
+      "match": true,
+      "path": "src/routerinterp/instrumentation/positive_control.py",
+      "r1_recorded_sha256": "f00f434ba3827afe2ee08f3a33ba61b9d0ba58aebc532d1f20823906a2b4ef06"
+    },
+    {
+      "baseline_committed_sha256": "540be25162752cd5a5474483692f2cdb718b92f95af04201c9f85a3807fffe66",
+      "match": true,
+      "path": "tests/test_t009_a.py",
+      "r1_recorded_sha256": "540be25162752cd5a5474483692f2cdb718b92f95af04201c9f85a3807fffe66"
+    },
+    {
+      "baseline_committed_sha256": "34c796f12ffad6a2d345c7a4d771dca8bf6338c0db0ece0fdd6aefd99018715e",
+      "match": true,
+      "path": "tests/test_t009_a_r1.py",
+      "r1_recorded_sha256": "34c796f12ffad6a2d345c7a4d771dca8bf6338c0db0ece0fdd6aefd99018715e"
+    }
+  ],
+  "future_execution_requires_clean_committed_tree": true,
+  "n_files": 14,
+  "n_match": 14,
+  "ok": true
+}

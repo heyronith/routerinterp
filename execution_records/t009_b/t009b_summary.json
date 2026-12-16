@@ -1,0 +1,12 @@
+{
+  "execution_commit": "7484f3d93055d0524c08cde33ee07e47faefe4c3",
+  "expenditure_usd": 0.0,
+  "n_supplementary": 96,
+  "ok": true,
+  "primary_hashes_unchanged": true,
+  "ratings_collected": false,
+  "supplementary_hash": "e7420b6df00103317072e2b1476c9d4e6fa648e14c8b024a212d134f9f5d1e93",
+  "task_id": "T009-B",
+  "test_isolation": "procedural_not_cryptographic",
+  "working_tree_clean": true
+}

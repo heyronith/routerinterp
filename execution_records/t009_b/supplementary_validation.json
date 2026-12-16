@@ -1,0 +1,31 @@
+{
+  "dataset_hash": "e7420b6df00103317072e2b1476c9d4e6fa648e14c8b024a212d134f9f5d1e93",
+  "family_partitions": {
+    "discovery": [
+      "SF01",
+      "SF02",
+      "SF03",
+      "SF04",
+      "SF05",
+      "SF06",
+      "SF07",
+      "SF08"
+    ],
+    "test": [
+      "SF13",
+      "SF14",
+      "SF15",
+      "SF16"
+    ],
+    "validation": [
+      "SF09",
+      "SF10",
+      "SF11",
+      "SF12"
+    ]
+  },
+  "identical_response_instruction": true,
+  "n": 96,
+  "n_families": 16,
+  "ok": true
+}
