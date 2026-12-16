@@ -1,0 +1,15 @@
+{
+  "invented": false,
+  "note": "No qualitative findings document or pasted findings text was present with this authorization. Findings were not reconstructed from ratings or invented.",
+  "prior_scoring_archive": "execution_records/semantic_label_audit/qualitative_findings.json",
+  "requested": "Archive the external review agent's qualitative findings supplied by the researcher.",
+  "searched": [
+    "authorization text for this task",
+    "repository root, reviews/, and execution_records/",
+    "Downloads and Desktop recent files",
+    "clipboard",
+    "workspace transcripts and agent stores"
+  ],
+  "status": "not_located",
+  "supplied_text_present_in_authorization": false
+}

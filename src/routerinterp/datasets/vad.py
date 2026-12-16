@@ -7,10 +7,13 @@ checksum verification, remain under gitignored data/raw/nrc-vad/.
 from __future__ import annotations
 
 import hashlib
+import re
 import zipfile
 from pathlib import Path
 from typing import Any
 from urllib.request import urlretrieve
+
+import numpy as np
 
 from routerinterp.datasets.paths import repo_root
 
@@ -215,6 +218,22 @@ def lookup_term(
     return lexicon.get(term) or lexicon.get(term.casefold())
 
 
+WORD_RE = re.compile(r"[A-Za-z]+(?:'[A-Za-z]+)?")
+
+
+class VadResidualizationError(ValueError):
+    """Raised when residualization would use a non-discovery partition."""
+
+
+def tokenize_words(text: str) -> list[str]:
+    """Word-level tokenization for NRC VAD matching.
+
+    Words are alphabetic tokens, with internal apostrophes retained.
+    Matching is case-insensitive. This is not the Huginn subword tokenizer.
+    """
+    return WORD_RE.findall(text)
+
+
 def map_tokens_mwe_first(
     tokens: list[str], lexicon: dict[str, tuple[float, float, float]]
 ) -> dict[str, Any]:
@@ -264,7 +283,10 @@ def map_tokens_mwe_first(
             )
         i += 1
     scored = [row for row in mapped if row.get("term")]
-    coverage = len(scored) / len(mapped) if mapped else None
+    n_words = len(tokens)
+    n_covered_words = sum(len(row["span"]) for row in scored)
+    span_coverage = len(scored) / len(mapped) if mapped else None
+    word_coverage = n_covered_words / n_words if n_words else None
     def _mean(key: str) -> float | None:
         if not scored:
             return None
@@ -273,14 +295,67 @@ def map_tokens_mwe_first(
     return {
         "n_spans": len(mapped),
         "n_scored": len(scored),
-        "coverage": coverage,
+        "n_words": n_words,
+        "n_covered_words": n_covered_words,
+        "span_coverage": span_coverage,
+        "coverage": word_coverage,
+        "coverage_definition": (
+            "word_coverage = covered word tokens / word tokens; "
+            "an MWE span covers every word in the span"
+        ),
         "mean_valence": _mean("valence"),
         "mean_arousal": _mean("arousal"),
         "mean_dominance": _mean("dominance"),
         "score_range": list(SCORE_RANGE),
         "rescaled_to_unit_interval": False,
-        "mapping": "longest_mwe_then_unigram",
+        "mapping": "word_level_longest_mwe_then_unigram",
+        "token_unit": "word",
         "spans": mapped,
+    }
+
+
+def map_narrative_words(
+    text: str, lexicon: dict[str, tuple[float, float, float]]
+) -> dict[str, Any]:
+    return map_tokens_mwe_first(tokenize_words(text), lexicon)
+
+
+def residualize_discovery_only(
+    targets: list[float] | np.ndarray,
+    covariates: list[list[float]] | np.ndarray,
+    partitions: list[str],
+) -> dict[str, Any]:
+    """OLS residualization of representation scores on VAD covariates.
+
+    Fit uses discovery rows only. Validation and test rows are rejected.
+    """
+    if any(part != "discovery" for part in partitions):
+        raise VadResidualizationError(
+            "VAD residualization is discovery-only; "
+            "validation and test partitions are rejected"
+        )
+    y = np.asarray(targets, dtype=float)
+    x = np.asarray(covariates, dtype=float)
+    if y.ndim != 1:
+        raise VadResidualizationError("targets must be a 1-d discovery vector")
+    if x.ndim != 2 or x.shape[0] != y.shape[0] or len(partitions) != y.shape[0]:
+        raise VadResidualizationError("covariate rows must match discovery targets")
+    if y.shape[0] < x.shape[1] + 1:
+        raise VadResidualizationError("insufficient discovery rows for residualization")
+    design = np.column_stack([np.ones(y.shape[0]), x])
+    beta, *_ = np.linalg.lstsq(design, y, rcond=None)
+    fitted = design @ beta
+    residual = y - fitted
+    return {
+        "n_discovery": int(y.shape[0]),
+        "n_covariates": int(x.shape[1]),
+        "intercept": float(beta[0]),
+        "coefficients": [float(v) for v in beta[1:]],
+        "residuals": [float(v) for v in residual],
+        "fit_partition": "discovery",
+        "validation_used": False,
+        "test_used": False,
+        "method": "ols_with_intercept",
     }
 
 
@@ -298,14 +373,19 @@ def methodology_record() -> dict[str, Any]:
         "attribution_required": True,
         "no_redistribution": True,
         "use": [
-            "Tokenize discovery-partition narratives with the pinned tokenizer.",
+            "Tokenize narratives at word level, not with the Huginn subword tokenizer.",
             "Match longest MWE entries first, then unigrams.",
             "Keep scores on the distributed [-1, 1] scale; do not silently rescale.",
+            "Coverage is covered words divided by word tokens.",
             "Aggregate narrative-level means and coverage.",
             "Use scores only as lexical valence-arousal covariates.",
+            "Fit residualization on discovery narratives only.",
             "Do not treat lexicon scores as emotion labels or human ratings.",
             "Do not expand the dataset unless a later task authorizes it.",
             "Restrict mapping to discovery narratives for model-development work.",
         ],
+        "word_level_matching": True,
+        "coverage_definition": "covered_words / word_tokens",
+        "residualization_partition": "discovery_only",
         "t010_execution_authorized": False,
     }

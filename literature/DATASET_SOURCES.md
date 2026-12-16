@@ -13,7 +13,9 @@ Notes for T004 and IPR-01-R2. Public documentation inspected 2026-12-13. No bulk
 - **Independent topics:** at most 100 (source design).
 - **Generation prompts:** affective and neutral narratives use different system prompts (source card). Prefer affect-versus-affect contrasts for primary directions; keep denoising neutrals disjoint from evaluation neutrals.
 
-## Category labels in use (IPR-01-R2)
+## Category labels in use (IPR-01-R2; roles amended in T009)
+
+Primary representations after the T009 construct amendment: desperation and relaxation. Calmness is the same-quadrant discriminant. Source labels themselves are unchanged.
 
 | Research category | Source label |
 | --- | --- |

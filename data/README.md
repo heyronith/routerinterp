@@ -10,4 +10,4 @@ Local datasets and caches belong here. They are gitignored except specification 
 - T009-B supplementary scenarios, annotation workflow, and integrity terminology: `execution_records/t009_b/`.
 - Development loaders are discovery-only by default. Test isolation is procedural, not cryptographic.
 
-Human annotation execution and T010 remain unauthorized. No paid annotation is authorized.
+Human annotation execution and T010 remain unauthorized. No paid annotation is authorized. AI-based annotation is not human validation. Primary representations after the T009 construct amendment are desperation and relaxation.

@@ -1,6 +1,6 @@
 # Roadmap
 
-**Status:** Phase 1 **complete**. IPR-01 **CLEARED**. **T005–T008 complete**. **IPR-02 CLEARED** (research-lead PASS WITH NON-BLOCKING RECOMMENDATIONS at `c5124cd…`). **T009-A** and **T009-A-R1** accepted with conditions; **T009-B** executed; **T009-B-R1** scientific dataset remediation executed (`$0`); awaiting research-lead audit. T010 not started.  
+**Status:** Phase 1 **complete**. IPR-01 **CLEARED**. **T005–T008 complete**. **IPR-02 CLEARED** (research-lead PASS WITH NON-BLOCKING RECOMMENDATIONS at `c5124cd…`). **T009-A** and **T009-A-R1** accepted with conditions; **T009-B** executed; **T009-B-R1** executed; **T009 construct-selection amendment and T010 readiness** executed (`$0`); awaiting independent audit. T010 not started.  
 
 
 **Budget (T005-P-R1 / T005-M):** project target **$100** (≤$30 credits; overrun needs explicit user approval, not auto-abandon); personal max **$70**; conservative planning **$55** (historical platform ≈**$5.06** + phase ceilings). Ledger auth ≈**$13.05** ≠ platform billed. Fail-closed authorizations preserved. Huginn-500B only; replication deferred. H1 confirmatory (power-gated); H2 confirmatory gated on H1; H3 pre-registered exploratory.
@@ -28,7 +28,7 @@ No publication release occurs until IPR-06 is cleared.
 | --- | --- | --- |
 | F-N2 | Distinguish routing **magnitude** superiority (vs random + semantic) from **discriminant-pattern** specificity; match natural contrasts to intervention window/iteration/token policy | Before **T013** |
 | F-N3 | Specify replay fidelity metrics; state H3 readout orientation and +k = amplification | Before **T016** and the **T017** lock |
-| F-N6 | Finalize valence–arousal rating source use; keep Ye et al. / H200 attributions accurate. T009-B proposal: `docs/T009_B_VALENCE_AROUSAL.md` | Before **T010** |
+| F-N6 | Word-level NRC VAD v2.1 matching, coverage, and discovery-only residualization finalized in `docs/T009_VAD_WORD_LEVEL.md`; Ye et al. / H200 attributions unchanged. T010 still unauthorized. | Before **T010** |
 
 F-N1, F-N4, and F-N5 are resolved in the clearance record.
 
@@ -120,17 +120,18 @@ May proceed after IPR-01 clearance. T005-A is the authorized local preparation; 
 
 ## Phase 3 — Representations
 
-IPR-02 cleared. T009-B is the authorized `$0` dataset-finalization task. T010 remains unauthorized.
+IPR-02 cleared. T009 construct-selection amendment and T010 readiness are executed at `$0`. T010 remains unauthorized.
 
 | ID | Task | Status |
 | --- | --- | --- |
 | T009-A | Dataset preparation and IPR-02 clearance record (`$0`) | **Executed** — evidence `execution_records/t009_a/` |
 | T009-A-R1 | Dataset preparation remediation (`$0`) | **Accepted with conditions** — evidence `execution_records/t009_a_r1/` |
 | T009-B | Dataset finalization (`$0`) | **Executed** — evidence `execution_records/t009_b/` |
-| T009-B-R1 | Scientific dataset remediation (`$0`) | **Executed** — evidence `execution_records/t009_b_r1/`; awaiting research-lead audit |
-| T009 | Dataset preparation | **T009-B-R1 executed**; audit pending |
-| T010 | Representation extraction (F-N6 due before start) | Not started |
-| T011 | Representation validation (end-of-core decodability gate) | Not started |
+| T009-B-R1 | Scientific dataset remediation (`$0`) | **Executed** — evidence `execution_records/t009_b_r1/` |
+| T009 construct amendment | Replace calmness with relaxation as second primary; T010 readiness (`$0`) | **Executed** — evidence `execution_records/t009_construct_amendment/`; awaiting independent audit |
+| T009 | Dataset preparation | **Construct amendment executed**; audit pending |
+| T010 | Representation extraction (F-N6 finalized; execution unauthorized) | Not started — spec `docs/T010_PREPARE.md` |
+| T011 | Representation validation (end-of-core decodability; lexical, stylistic, topic, VAD, discriminant controls) | Not started |
 | T012 | Router visibility | Not started |
 | IPR-03 | Phase 3 external review | Pending (after T012) |
 

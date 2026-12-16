@@ -38,7 +38,7 @@ Reproduce from `RESEARCH_PROTOCOL.md`. Evaluate each separately. The complete fe
 
 ## Representations
 
-- **Primary candidates:** desperation and calmness. Treat them as independently validated representations, not necessarily opposite directions.
+- **Primary candidates:** desperation and relaxation. Treat them as independently validated representations, not necessarily opposite directions. Calmness is the same-quadrant discriminant.
 - **Secondary exploratory:** fear.
 - **Controls (non-affective and discriminant):** uncertainty, task difficulty, frustration, anxiety, ordinary semantic concepts, and matched random directions.
 

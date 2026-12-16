@@ -1,6 +1,6 @@
 # Research Protocol
 
-**Status:** Phase 1 complete. IPR-01 **CLEARED**. T005–T008 complete. IPR-02 **CLEARED** under the T009-A research-lead disposition (PASS WITH NON-BLOCKING RECOMMENDATIONS at `c5124cdb34362a384a0423d37b63ec4e7c72d207`). T009-A and T009-A-R1 are accepted with conditions. T009-B dataset finalization is executed. T009-B-R1 scientific dataset remediation is executed pending audit. T010 is not authorized.
+**Status:** Phase 1 complete. IPR-01 **CLEARED**. T005–T008 complete. IPR-02 **CLEARED** under the T009-A research-lead disposition (PASS WITH NON-BLOCKING RECOMMENDATIONS at `c5124cdb34362a384a0423d37b63ec4e7c72d207`). T009-A and T009-A-R1 are accepted with conditions. T009-B dataset finalization and T009-B-R1 scientific dataset remediation are executed. T009 construct-selection amendment is executed pending audit. T010 is not authorized.
 
 **Source:** Research-lead specifications through IPR-01 gate clearance. Do not independently introduce scientific assumptions or modify the research direction.
 
@@ -48,12 +48,14 @@ Primary test order for H3: two-sided control-relative feedback test, then direct
 
 ## 3. Research scope
 
-- **Primary representations:** desperation and calmness.
+- **Primary representations:** desperation and relaxation.
+- **Principal target:** desperation.
 - **Secondary exploratory representation:** fear.
-- **Same-quadrant discriminant:** relaxation (`relaxed`).
-- **Non-affective and discriminant controls:** uncertainty, task difficulty, frustration, anxiety, ordinary semantic concepts (including discovery-only topic-contrast and stylistic directions), matched random directions, and neutral evaluation controls.
-- Treat desperation and calmness as independently validated representations, not necessarily opposite directions.
-- If calmness cannot be distinguished empirically from relaxation, restrict claims to the validated broader construct (e.g. low-arousal positive affect). Do not present that outcome as successful calmness-specific validation.
+- **Same-quadrant discriminant:** calmness (`calm`).
+- **Non-affective and discriminant controls:** uncertainty, task difficulty, frustration, anxiety, calmness, ordinary semantic concepts (including discovery-only topic-contrast and stylistic directions), matched random directions, and neutral evaluation controls.
+- Treat desperation and relaxation as independently validated representations, not necessarily opposite directions.
+- If relaxation cannot be distinguished empirically from calmness, restrict claims to the validated broader construct (e.g. low-arousal positive affect). Do not present that outcome as successful relaxation-specific validation.
+- This primary-pair amendment is discovery-informed by the failed discovery semantic-label audit. It is not confirmatory construct validation. Justification, selection bias, and functional-interpretation differences: `docs/T009_CONSTRUCT_SELECTION.md`.
 - **Execution model (IPR-01-R3):** `IFM/LoopedLM-P1-moe-huginn-500b` for engineering validation, exploratory scientific pilot, and confirmatory experiments. Stages are distinguished by purpose, data partitions, and methodological locks — not by swapping pretrained models.
 - **Removed from planned execution:** Lee et al. Looped MoE (not used as pilot, tooling base, or go/no-go model).
 - **Optional robustness only:** Huginn 336B-token checkpoint (within-architecture); Phase 5 control architectures as documented in `docs/MODEL_SPEC.md` (not automatically authorized).
@@ -100,7 +102,7 @@ Exact sampling, QC, human-label validation, supplementary design, and leakage ru
 Before causal routing experiments:
 
 - Establish generalization across unseen topics.
-- Distinguish affect-related representations from lexical cues, semantic topics, stylistic factors, and related affective concepts (including relaxation vs calmness).
+- Distinguish affect-related representations from lexical cues, semantic topics, stylistic factors, and related affective concepts (including relaxation vs calmness). T011 requires lexical, stylistic, topic, VAD, and discriminant-specificity controls.
 - Establish a discovery-only bag-of-words or TF-IDF lexical baseline and compare it to probe performance on unseen topics; assess residual affective information after controlling for lexical features. Probe superiority alone is not proof of a functional state.
 - Specify valence–arousal measurement, discriminant comparisons, and residualized analyses. A wider auxiliary emotion sample for valence–arousal subspace estimation may be considered in T010–T011 and is **not** an automatic expansion.
 - Establish natural activation in relevant circumstances.
@@ -113,7 +115,7 @@ A decodable representation alone is insufficient evidence of a functional affect
 
 For H3 and related trajectory readouts, use an independently fitted representation probe trained on discovery data and distinct from the intervention-direction estimation procedure. Representation-validation failure is a feasibility limitation, not a falsification of the feedback mechanism.
 
-Blinded dual-rater human label validation across partitions is specified in `data/DATASET_SPEC.md` §6 (provisional thresholds; no paid annotation authorized; execution deferred).
+Blinded dual-rater human label validation across partitions is specified in `data/DATASET_SPEC.md` §6 (provisional thresholds; no paid annotation authorized). Mandatory human annotation is deferred for exploratory representation analysis. AI-based annotation, including the discovery semantic-label audit, is not human validation.
 
 ---
 
@@ -285,13 +287,14 @@ The following remain explicit open items. They must not be filled in by implemen
 - Allowable natural-range violation rate per strength level.
 - T008 engineering positive-control expert set and bias magnitude.
 - Exact synonym lists, near-duplicate threshold freeze, and duplicate-cluster partition-conflict rule before T009.
-- Human annotation execution (specified; not authorized).
-- Empirical calmness vs relaxation distinguishability and any claim narrowing.
+- Human annotation execution (specified; not authorized; deferred for exploratory representation analysis).
+- Empirical relaxation vs calmness distinguishability and any claim narrowing.
+- Discovery-informed selection bias from replacing calmness with relaxation as the second primary representation.
 - Whether to authorize a wider auxiliary emotion sample for valence–arousal subspace estimation.
 - Pre-publication project rename (name collision with Lasy et al. RouterInterp).
 - **IPR-01-F-N2 (before T013):** lock residual magnitude-versus-discriminant operational details and matched natural-contrast recipe if any ambiguity remains after instrumentation.
 - **IPR-01-F-N3 (before T016 and T017 lock):** define replay fidelity metrics; state H3 readout orientation (positive toward target affect) and +k = amplification.
-- **IPR-01-F-N6 (before T010):** finalize valence–arousal rating-source use (NRC VAD Lexicon v2.1; T009-B-R1 verification in `docs/T009_B_R1_VALENCE_AROUSAL.md`); keep Ye et al. and H200 attributions accurate. T010 remains unauthorized.
+- **IPR-01-F-N6 (before T010):** valence–arousal rating-source use is finalized as word-level NRC VAD Lexicon v2.1 matching, word coverage, and discovery-only residualization (`docs/T009_VAD_WORD_LEVEL.md`; T009-B-R1 verification in `docs/T009_B_R1_VALENCE_AROUSAL.md`). Keep Ye et al. and H200 attributions accurate. T010 remains unauthorized.
 - **Confirmatory sequencing (IPR-01-F-N4):** T017 produces scientific pilot conclusions and a **tagged confirmatory protocol lock** with the test partition still sealed. **IPR-04** independently reviews that lock. The confirmatory test partition opens only in **T020**, after IPR-04 clearance.
 
 Until these are resolved in authorized later tasks, they remain unspecified or provisional as marked.

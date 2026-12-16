@@ -1,0 +1,11 @@
+{
+  "baseline": "06920b2010b60c98f8f87cec1902b7e64dfd7e15",
+  "dataset_modified": false,
+  "expenditure_usd": 0.0,
+  "gpu_jobs_executed": false,
+  "ok": true,
+  "qualitative_findings_status": "not_located",
+  "t010_executed": false,
+  "task": "T009_construct_selection_amendment_and_T010_readiness",
+  "test_narratives_accessed": false
+}

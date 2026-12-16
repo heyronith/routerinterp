@@ -279,8 +279,9 @@ These requirements bind later tasks when authorized. This document does **not** 
 
 - Fit the independent readout probe on discovery data only, with a method distinct from intervention-direction estimation.
 - Support natural-range projection statistics at the intervention site/iteration/token policy.
-- Enforce the end-of-recurrent-core held-out-topic **decodability feasibility gate** (IPR-01-F9 representation portion), including specificity against lexical, semantic, stylistic, and discriminant controls.
-- Train and evaluate the discovery-only lexical (BoW/TF-IDF) baseline; residualize affective projections on lexical features as specified in `data/DATASET_SPEC.md`.
+- Enforce the end-of-recurrent-core held-out-topic **decodability feasibility gate** (IPR-01-F9 representation portion).
+- Require lexical, stylistic, topic, VAD, and discriminant-specificity controls. Calmness is the same-quadrant discriminant for primary relaxation.
+- Train and evaluate the discovery-only lexical (BoW/TF-IDF) baseline; residualize affective projections on lexical features and discovery-only NRC VAD covariates as specified in `data/DATASET_SPEC.md` and `docs/T009_VAD_WORD_LEVEL.md`.
 - Do not use test data to select directions or strengths.
 
 ### T012 — Router visibility

@@ -21,7 +21,7 @@ This is the provisional source already named in `data/DATASET_SPEC.md` and `lite
 ## Discriminant analyses (T010–T012, not started)
 
 - Compare target-affect directions with valence–arousal residualized representations.
-- If target affect cannot be distinguished from generic valence–arousal or lexical content, narrow claims, including calmness versus relaxation.
+- If target affect cannot be distinguished from generic valence–arousal or lexical content, narrow claims, including relaxation versus calmness.
 
 ## Attribution constraints
 

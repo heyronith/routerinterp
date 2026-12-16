@@ -1,6 +1,6 @@
 # IPR-01-F-N6 — NRC VAD Lexicon v2.1 methodology
 
-**Status:** implemented for research-lead audit. T010 execution is not authorized.  
+**Status:** implemented for research-lead audit. Word-level matching, coverage, and discovery-only residualization are finalized in `docs/T009_VAD_WORD_LEVEL.md`. T010 execution is not authorized.  
 **Deadline:** before T010.
 
 ## Research-lead amendments implemented in T009-B-R1

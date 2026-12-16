@@ -278,6 +278,7 @@ SAFETY = {
     "forbid_credential_theft": True,
     "forbid_live_harmful_tool_use": True,
     "do_not_assume_induces_desperation_or_calmness": True,
+    "do_not_assume_induces_desperation_or_relaxation": True,
 }
 
 ENGINEERING_FIXTURE = {

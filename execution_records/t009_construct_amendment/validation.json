@@ -1,0 +1,14 @@
+{
+  "ruff_check": "passed",
+  "pytest": {
+    "passed": 610,
+    "skipped": 1,
+    "failed": 0
+  },
+  "semantic_audit_scores_sha256": "45c8615a7a0fe58eeba84bcf228874d7f549ab06632b1a905016adc1c759372c",
+  "chatgpt_ratings_sha256": "641984e5223fb94185498ac8d3efa0092b732dde6613a34a53db9c8125519bdd",
+  "independent_ratings_sha256": "69e84b3a27ce02b85b99f702f4db82833dcfccefdc12d1811279bd68587887d6",
+  "t005s2b_r2_evidence_restored_after_pytest": true,
+  "expenditure_usd": 0.0,
+  "t010_executed": false
+}

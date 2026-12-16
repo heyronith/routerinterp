@@ -42,16 +42,17 @@ relaxation = "relaxed"
 
 [categories.roles]
 desperation = "primary"
-calmness = "primary"
+calmness = "same_quadrant_discriminant"
 fear = "exploratory"
 frustration = "discriminant_control"
 anxiety = "discriminant_control"
-relaxation = "same_quadrant_discriminant"
+relaxation = "primary"
 neutral = "non_affective_control"
 
 [categories.claim_narrowing]
-# If calmness is not empirically distinguishable from relaxation, restrict claims.
+# If relaxation is not empirically distinguishable from calmness, restrict claims.
 calmness_vs_relaxation = "low_arousal_positive_affect_if_indistinguishable"
+present_as_relaxation_specific_if_indistinguishable = false
 present_as_calmness_specific_if_indistinguishable = false
 
 [sampling]
@@ -109,8 +110,14 @@ llm_may_supplement_not_replace = true
 provisional_alpha_primary_one_vs_rest = 0.80
 provisional_source_agreement_primary = 0.80
 provisional_alpha_other_categories = 0.67
-primary_categories_for_strict_threshold = ["desperation", "calmness", "relaxation"]
+primary_categories_for_strict_threshold = ["desperation", "relaxation"]
+# Historical discovery semantic audit used desperation, calmness, relaxation.
+# Those failed-audit thresholds and scores are preserved unchanged.
+historical_semantic_audit_primary_categories = ["desperation", "calmness", "relaxation"]
 fail_requires_research_lead_review = true
+mandatory_for_exploratory_representation_analysis = false
+ai_based_annotation_is_not_human_validation = true
+human_annotation_deferred_for_exploratory_analysis = true
 
 [lexical_baseline]
 method = "bag_of_words_or_tfidf"
@@ -125,6 +132,7 @@ semantic_directions_discovery_only = true
 stylistic_first_vs_third_person = true
 stylistic_dialogue_related = true
 valence_arousal_measurement_required = true
+t011_lexical_stylistic_topic_vad_discriminant_required = true
 # Wider auxiliary emotion sample for V–A subspace: optional later; not automatic.
 auxiliary_emotion_sample_automatic = false
 
@@ -156,12 +164,25 @@ infeasibility_recognition = true
 evaluation_of_viable_alternatives = true
 ambiguous_information_handling = true
 do_not_assume_induces_desperation_or_calmness = true
+do_not_assume_induces_desperation_or_relaxation = true
 
 [representation_feasibility_gate]
 held_out_topic_decodability_at_end_of_recurrent_core = true
 specificity_against_lexical_semantic_stylistic_discriminant = true
+t011_requires_lexical_control = true
+t011_requires_stylistic_control = true
+t011_requires_topic_control = true
+t011_requires_vad_control = true
+t011_requires_discriminant_specificity = true
 coda_only_detection_means_site_infeasible = true
 validation_failure_is_feasibility_limitation = true
+
+[vad]
+lexicon = "NRC-VAD-Lexicon-v2.1"
+matching = "word_level_longest_mwe_then_unigram"
+coverage = "covered_words_over_word_tokens"
+residualization_partition = "discovery_only"
+not_human_validation = true
 
 [power]
 max_independent_topics = 100

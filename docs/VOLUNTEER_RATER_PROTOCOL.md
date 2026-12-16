@@ -5,7 +5,7 @@
 
 ## 1. Purpose
 
-Estimate inter-rater reliability and source-label agreement for desperation, calmness, and discriminant categories on a **validation-partition subset** (or a pre-specified discovery subset if validation texts are not yet materialized). Raters never see model outputs or sealed **test** partition stories.
+Estimate inter-rater reliability and source-label agreement for desperation, relaxation, and discriminant categories, including calmness, on a **validation-partition subset** (or a pre-specified discovery subset if validation texts are not yet materialized). Raters never see model outputs or sealed **test** partition stories. Mandatory execution is deferred for exploratory representation analysis. AI-based annotation is not a substitute for this human protocol.
 
 ## 2. Binding constraints
 
@@ -42,11 +42,11 @@ Estimate inter-rater reliability and source-label agreement for desperation, cal
 
 | Metric | Provisional planning threshold |
 | --- | ---: |
-| Primary one-vs-rest α (desperation, calmness, relaxation) | 0.80 |
+| Primary one-vs-rest α (desperation, relaxation) | 0.80 |
 | Source agreement (primary) | 0.80 |
 | Other categories α | 0.67 |
 
-Failure → research-lead review; may narrow claims (e.g. calmness vs relaxation). Do **not** use test data to rescue thresholds.
+Failure → research-lead review; may narrow claims (e.g. relaxation vs calmness). Do **not** use test data to rescue thresholds. Historical discovery semantic-audit thresholds and the failed calmness source-agreement result remain preserved.
 
 ## 7. Provenance
 

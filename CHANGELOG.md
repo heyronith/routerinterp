@@ -4,6 +4,17 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T009 — Construct selection amendment and T010 readiness (2026-12-15)
+
+- Replaced calmness with relaxation as the second primary representation. Desperation remains the principal target. Calmness is the same-quadrant discriminant.
+- Documented discovery-informed justification, selection bias, and functional-interpretation differences from the failed discovery semantic-label audit.
+- Preserved original labels, hashes, partitions, numeric thresholds, and failed audit evidence.
+- Deferred mandatory human annotation for exploratory representation analysis. AI-based annotation is not human validation.
+- Required T011 lexical, stylistic, topic, VAD, and discriminant-specificity controls.
+- Finalized word-level NRC VAD v2.1 matching, word coverage, and discovery-only residualization.
+- Prepared T010 specifications and planning estimates. T010 not executed.
+- `$0`. Evidence `execution_records/t009_construct_amendment/`.
+
 ### T009-B-R1 — Scientific dataset remediation (2026-12-15)
 
 - Preserved the T009-B assignment-puzzle set as an engineering fixture, not a functional validation benchmark.

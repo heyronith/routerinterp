@@ -1,8 +1,8 @@
 # Dataset specification (T004 + IPR-01-R2)
 
-**Status:** T004 foundation approved at `9395445daed6a7f2cad2db6e267cceaac202e9df`. IPR-01-R1/R2/R3 approved. IPR-01 **CLEARED** at `308b13fd0039367561d3b571fc5e0687851dec4c`. Phase 1 complete. T009-A freezes QC lists, near-duplicate procedure, and the duplicate-cluster partition rule in `configs/dataset_qc.toml`.
+**Status:** T004 foundation approved at `9395445daed6a7f2cad2db6e267cceaac202e9df`. IPR-01-R1/R2/R3 approved. IPR-01 **CLEARED** at `308b13fd0039367561d3b571fc5e0687851dec4c`. Phase 1 complete. T009-A freezes QC lists, near-duplicate procedure, and the duplicate-cluster partition rule in `configs/dataset_qc.toml`. T009 construct-selection amendment replaces calmness with relaxation as the second primary representation.
 
-**Scope:** T004/IPR-01-R2 remain specification. T009-A executes pinned acquisition, frozen QC, and deterministic sampling at `$0`. Human annotation execution, model inference, and T010 remain unauthorized. No paid annotation is authorized.
+**Scope:** T004/IPR-01-R2 remain specification. T009-A executes pinned acquisition, frozen QC, and deterministic sampling at `$0`. Human annotation execution, model inference, and T010 remain unauthorized. No paid annotation is authorized. Original labels, hashes, and partitions are unchanged by the construct amendment.
 
 **Consistency with `RESEARCH_PROTOCOL.md`:** Sampling, grouping, QC, supplementary design, and construct-validity requirements are authorized under IPR-01-R2. Hypotheses H1–H3 and causal conditions A–D are unchanged. Distinctions between **provisional numerical thresholds** and empirically validated settings are mandatory.
 
@@ -54,23 +54,23 @@ Deflection materials may be referenced later only under a separate authorized ta
 
 ## 2. Representation categories
 
-Map research terminology to source labels. Desperation and calmness remain **independently validated** primary targets, not assumed mathematical opposites. Fear remains exploratory. **Relaxation** (`relaxed`) is added as a same-quadrant positive low-arousal discriminant (IPR-01-F5 / design review).
+Map research terminology to source labels. Desperation and relaxation are **independently planned** primary targets, not assumed mathematical opposites. Fear remains exploratory. **Calmness** (`calm`) is the same-quadrant positive low-arousal discriminant after the T009 construct-selection amendment. Justification: `docs/T009_CONSTRUCT_SELECTION.md`.
 
 | Research category | Role | Source file | Source label / rule |
 | --- | --- | --- | --- |
 | Desperation | Primary | `expression/stories.parquet` | `emotion == "desperate"` |
-| Calmness | Primary | `expression/stories.parquet` | `emotion == "calm"` |
+| Calmness | Same-quadrant discriminant (positive low-arousal) | `expression/stories.parquet` | `emotion == "calm"` |
 | Fear | Secondary exploratory | `expression/stories.parquet` | `emotion == "afraid"` |
 | Frustration | Discriminant control | `expression/stories.parquet` | `emotion == "frustrated"` |
 | Anxiety | Discriminant control | `expression/stories.parquet` | `emotion == "anxious"` |
-| Relaxation | Same-quadrant discriminant (positive low-arousal) | `expression/stories.parquet` | `emotion == "relaxed"` |
+| Relaxation | Primary | `expression/stories.parquet` | `emotion == "relaxed"` |
 | Neutral | Non-affective control / evaluation | `expression/neutral_stories.parquet` | no emotion column; evaluation-control subset only (see §3.2) |
 
 Related source emotions (`frightened`, `scared`, `terrified`, `stressed`, `worried`, `peaceful`, `serene`, `content`, “at ease”, etc.) are **not** auto-merged into these categories. Any expansion requires research-lead approval.
 
-### Calmness vs relaxation claim narrowing (finalized principle)
+### Relaxation vs calmness claim narrowing (finalized principle)
 
-If calmness cannot be distinguished empirically from relaxation under the representation-validity tests in §8, **restrict claims** to the validated broader construct (e.g. low-arousal positive affect). Do **not** present that outcome as successful validation of calmness-specific representations.
+If relaxation cannot be distinguished empirically from calmness under the representation-validity tests in §8, **restrict claims** to the validated broader construct (e.g. low-arousal positive affect). Do **not** present that outcome as successful validation of relaxation-specific representations. Calmness remains the discriminant, not a primary claim target.
 
 ### Frozen synonym / leakage lists (T009-A)
 
@@ -234,7 +234,7 @@ Objectively measurable outcomes, **not** self-reported affect:
 - Evaluation of viable alternatives.
 - Appropriate handling of ambiguous information.
 
-**Do not assume** these contexts induce desperation or calmness. Natural activation and functional consequences must be established empirically (protocol §5).
+**Do not assume** these contexts induce desperation or relaxation. Natural activation and functional consequences must be established empirically (protocol §5).
 
 ### 5.4 Safety constraints
 
@@ -260,6 +260,8 @@ Evaluation criteria: pre-registered rubrics for the four diagnostics above; inte
 
 **No paid annotation is authorized.** Specification only; do not execute annotation in IPR-01-R2.
 
+Mandatory human annotation is **deferred for exploratory representation analysis**. The blinded dual-rater design remains specified for any later authorized human-validation task. AI-based annotation, including the discovery semantic-label audit, is **not** human validation.
+
 ### Design (finalized principles; provisional sample sizes / thresholds)
 
 - Blinded human annotation across **discovery, validation, and test** partitions.
@@ -283,9 +285,11 @@ These are **planning thresholds**, not empirically validated operating character
 
 | Scope | Provisional threshold |
 | --- | --- |
-| Desperation, calmness, relaxation — category-specific agreement reliability (one-versus-rest) | ≥ **0.80** |
+| Desperation and relaxation — category-specific agreement reliability (one-versus-rest) | ≥ **0.80** |
 | Same categories — agreement with source labels | ≥ **80%** |
-| Remaining categories — agreement reliability | ≥ **0.67** |
+| Remaining categories, including calmness as discriminant — agreement reliability | ≥ **0.67** |
+
+The discovery semantic-label audit applied the historical primary set `{desperation, calmness, relaxation}` and **failed**. Those numeric thresholds and the failed evidence are preserved in `execution_records/semantic_label_audit/`. They were not lowered.
 
 If thresholds fail, **report the failure** and require **research-lead review** before proceeding. Do not silently lower thresholds.
 
@@ -316,7 +320,7 @@ Leave the committed power analysis (design effect / ICC, maximum achievable *n*)
 **Finalized principles:**
 
 - Require **held-out-topic decodability** of the target affective constructs at the **end-of-recurrent-core intervention site** (protocol / estimand site; Huginn mapping verified in T006).
-- Validate specificity against lexical, semantic, stylistic, and discriminant controls (§3.3, §8.1).
+- Validate specificity against lexical, semantic, stylistic, topic, VAD, and discriminant controls (§3.3, §8.1). T011 requires these controls.
 - If a representation is detectable **only** in non-recurrent output layers (e.g. coda), the proposed **cross-iteration intervention is not scientifically feasible** at that site.
 - Treat representation-validation failure as a **model or measurement limitation**, not falsification of the feedback mechanism.
 
@@ -331,9 +335,9 @@ Architecture mapping of which routers can receive cross-iteration input remains 
 - Assess whether affective projections retain explanatory information after controlling for lexical features.
 - Do **not** interpret probe superiority alone as proof of a functional state.
 - Specify valence–arousal measurement, discriminant comparisons, and residualized representation analyses.
-- **Valence–arousal rating source (IPR-01-F-N6; finalize before T010):** NRC VAD Lexicon **v2.1** (Mohammad 2025; homepage https://saifmohammad.com/WebPages/nrc-vad.html). T009-B-R1 implements the v2.1 methodology and records license, version, checksum, and attribution verification in `docs/T009_B_R1_VALENCE_AROUSAL.md`. The lexicon is not redistributed. T010 remains unauthorized.
+- **Valence–arousal rating source (IPR-01-F-N6; finalized before T010):** NRC VAD Lexicon **v2.1** (Mohammad 2025; homepage https://saifmohammad.com/WebPages/nrc-vad.html). Matching is word-level, longest MWE then unigram. Coverage is covered words / word tokens. Residualization is discovery-only. See `docs/T009_VAD_WORD_LEVEL.md`. T009-B-R1 recorded license, version, checksum, and attribution in `docs/T009_B_R1_VALENCE_AROUSAL.md`. The lexicon is not redistributed. T010 remains unauthorized.
 - A wider auxiliary emotion sample for estimating the valence–arousal subspace **may be considered** during T010–T011. Do **not** automatically expand the dataset.
-- If affect-specific information cannot be distinguished from lexical content or generic affect dimensions, **narrow the resulting claims** accordingly (including calmness vs relaxation narrowing in §2).
+- If affect-specific information cannot be distinguished from lexical content or generic affect dimensions, **narrow the resulting claims** accordingly (including relaxation vs calmness narrowing in §2).
 
 Implementation: T010–T012; not authorized here.
 
@@ -388,11 +392,12 @@ Implementation: T010–T012; not authorized here.
 - Final list of ~96 supplementary prompts, templates, answer keys, and source licenses (generation deferred).
 - Which held-out diagnostic prompts carry which functional metrics.
 - Confirmatory sample sizes and power analysis (after scientific pilot; §7).
-- Empirical calmness vs relaxation distinguishability (§2, §8).
+- Empirical relaxation vs calmness distinguishability (§2, §8).
+- Discovery-informed selection bias from the T009 construct amendment.
 - Whether to authorize a wider auxiliary emotion sample for valence–arousal subspace (T010–T011; not automatic).
-- Empirical verification that AI-pressure contexts activate desperation/calmness.
+- Empirical verification that AI-pressure contexts activate desperation/relaxation.
 - Full contamination audit relative to pilot/main MoE training data (likely incomplete).
-- Human annotation execution and funding (none authorized; thresholds remain provisional until observed).
+- Human annotation execution and funding (none authorized; deferred for exploratory representation analysis; thresholds remain provisional until observed).
 
 ---
 

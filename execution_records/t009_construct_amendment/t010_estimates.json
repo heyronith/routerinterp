@@ -1,0 +1,40 @@
+{
+  "artifact_policy": "summary_first_no_full_activation_dump",
+  "authorized_expenditure_usd": 0.0,
+  "compute_usd_gpu_only": 0.2023025753439886,
+  "compute_usd_with_overhead": 0.8092103013759544,
+  "discovery_length_stats": {
+    "n_denoising_neutrals": 120,
+    "n_discovery": 840,
+    "test_narratives_accessed": false,
+    "word_max": 157,
+    "word_mean": 140.35714285714286,
+    "word_median": 142,
+    "word_min": 111
+  },
+  "discovery_only": true,
+  "dtype": "bf16",
+  "execution_authorized": false,
+  "gpu_jobs_executed": false,
+  "l40s_usd_per_hour": 1.99,
+  "model_dim": 1536,
+  "n_extract_narratives": 960,
+  "phase3_planning_ceiling_usd": 7.0,
+  "planning_tokens_per_narrative": 256,
+  "proposed_ceiling_usd": 2.0,
+  "runtime_estimate_s": 365.9745081599794,
+  "runtime_with_overhead_s": 1463.8980326399176,
+  "storage_bytes": {
+    "all_core_layers_last_token": 283115520,
+    "full_token_tensors": "not_planned",
+    "last_token_end_of_core": 2949120,
+    "per_iteration_end_of_core_last_token": 23592960
+  },
+  "task": "T010",
+  "throughput_basis": {
+    "class": "measured_T008_B",
+    "gpu": "L40S",
+    "hooked_tokens_per_sec": 671.5221812459415,
+    "source": "execution_records/t008_b/throughput_memory.json"
+  }
+}

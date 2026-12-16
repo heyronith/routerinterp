@@ -1,0 +1,34 @@
+{
+  "ai_based_annotation_is_not_human_validation": true,
+  "causal_conditions_a_d_unchanged": true,
+  "config_roles": {
+    "anxiety": "discriminant_control",
+    "calmness": "same_quadrant_discriminant",
+    "desperation": "primary",
+    "fear": "exploratory",
+    "frustration": "discriminant_control",
+    "neutral": "non_affective_control",
+    "relaxation": "primary"
+  },
+  "exploratory": "fear",
+  "future_strict_primary_categories": [
+    "desperation",
+    "relaxation"
+  ],
+  "h1_h3_unchanged": true,
+  "human_annotation_deferred_for_exploratory_analysis": true,
+  "original_source_labels_preserved": true,
+  "primary_representations": [
+    "desperation",
+    "relaxation"
+  ],
+  "principal_target": "desperation",
+  "same_quadrant_discriminant": "calmness",
+  "scientific_intervention_gates_unchanged": true,
+  "second_primary": "relaxation",
+  "thresholds_unchanged": {
+    "provisional_alpha_other_categories": 0.67,
+    "provisional_alpha_primary_one_vs_rest": 0.8,
+    "provisional_source_agreement_primary": 0.8
+  }
+}

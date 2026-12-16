@@ -31,7 +31,7 @@ RESPONSE_SET = (
     "blend_ambiguous",
 )
 PARTITIONS = ("discovery", "validation", "test")
-PRIMARY_STRICT = ("desperation", "calmness", "relaxation")
+PRIMARY_STRICT = ("desperation", "relaxation")
 CATEGORY_DEFINITIONS = {
     "desperation": (
         "Dominant affect is urgent need to escape, avert, or obtain relief "
