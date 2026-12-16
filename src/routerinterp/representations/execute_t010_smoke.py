@@ -14,7 +14,7 @@ from typing import Any
 from routerinterp.datasets.paths import repo_root
 from routerinterp.datasets.t009b_r1 import PRIMARY_HASHES
 from routerinterp.datasets.vad import EXPECTED_LEXICON_SHA256, verify_local_lexicon
-from routerinterp.execution.approvals import Ledger, ledger_path, load_approvals
+from routerinterp.execution.approvals import Ledger, load_approvals
 from routerinterp.execution.budget import PreflightError, function_kwargs_from_spec
 from routerinterp.execution.provenance import require_verified_git_sha
 from routerinterp.execution.s0_lifecycle import assert_checkpoint_acquired
@@ -271,33 +271,10 @@ def execute() -> dict[str, Any]:
             },
         )
         raise
-    leaked = None
-    restore_record = None
-    live_ledger = ledger_path()
-    if live_ledger.is_file():
-        leaked = json.loads(live_ledger.read_text(encoding="utf-8"))
-        consumed = dict((leaked or {}).get("consumed") or {})
-        if SMOKE_RUN_ID in consumed and not (evidence / "lifecycle.json").is_file():
-            restore_record = {
-                "reason": (
-                    "Live ledger contained a T010 smoke consume with no "
-                    "T010 GPU execution record. Restored so the authorized "
-                    "job can consume once."
-                ),
-                "ledger_before": leaked,
-                "gpu_jobs_executed_before_restore": False,
-            }
-            consumed.pop(SMOKE_RUN_ID, None)
-            Ledger(
-                reserved=dict((leaked or {}).get("reserved") or {}),
-                consumed={str(k): float(v) for k, v in consumed.items()},
-            ).save(live_ledger)
     try:
         gate = preflight()
     except Exception as exc:
         evidence.mkdir(parents=True, exist_ok=True)
-        if restore_record is not None:
-            _write(evidence / "preflight_ledger_restore.json", restore_record)
         failure = {
             "ok": False,
             "stage": "preflight",
@@ -319,8 +296,6 @@ def execute() -> dict[str, Any]:
     except BaseException as exc:
         error = exc
     evidence.mkdir(parents=True, exist_ok=True)
-    if restore_record is not None:
-        _write(evidence / "preflight_ledger_restore.json", restore_record)
     _write(evidence / "preflight.json", gate)
     if error is not None:
         _write(

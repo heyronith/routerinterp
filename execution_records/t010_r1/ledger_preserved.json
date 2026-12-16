@@ -1,0 +1,10 @@
+{
+  "consumed": {
+    "T010-A-pretrained-extraction-smoke": 0.8055675999999999
+  },
+  "consumed_usd": 0.8055675999999999,
+  "note": "T010-R1 does not reset authorization ledger consumption. This snapshot preserves the T010 consume recorded after the failed spawn.",
+  "reserved": {},
+  "reserved_usd": 0,
+  "reset": false
+}

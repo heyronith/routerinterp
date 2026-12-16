@@ -70,12 +70,54 @@ GPU_KWARGS = function_kwargs_from_spec(GPU_SPEC)
 
 _gpu_runtime: dict[str, Any] | None = None
 _detached_app_id: str | None = None
+_app_run_cm: Any | None = None
+_app_run_active = False
 
 
 def reset_t010_runtime() -> None:
+    close_detached_app_context()
     global _gpu_runtime, _detached_app_id
     _gpu_runtime = None
     _detached_app_id = None
+
+
+def app_run_context_is_active() -> bool:
+    return bool(_app_run_active)
+
+
+def require_running_app_context() -> None:
+    """Refuse Function.spawn unless the detached app.run context is still open."""
+    if not app_run_context_is_active():
+        raise PreflightError(
+            "Function.spawn is refused outside the running application context"
+        )
+
+
+def open_detached_app_context(app: Any) -> str:
+    """Enter ``app.run(detach=True)`` and keep that context active."""
+    global _app_run_cm, _app_run_active, _detached_app_id
+    if app_run_context_is_active():
+        raise PreflightError("detached app.run context is already active")
+    cm = app.run(detach=True)
+    cm.__enter__()
+    _app_run_cm = cm
+    _app_run_active = True
+    app_id = str(getattr(app, "app_id", "") or "")
+    if not is_modal_app_id(app_id):
+        close_detached_app_context()
+        raise RuntimeError(f"missing Modal app_id after detach: {app_id!r}")
+    _detached_app_id = app_id
+    return app_id
+
+
+def close_detached_app_context() -> None:
+    """Exit the held ``app.run(detach=True)`` context without stopping the app."""
+    global _app_run_cm, _app_run_active
+    cm = _app_run_cm
+    _app_run_cm = None
+    _app_run_active = False
+    if cm is not None:
+        cm.__exit__(None, None, None)
 
 
 def require_active_auth(run_id: str) -> None:
@@ -213,8 +255,7 @@ def _upload_verified_lexicon(volume: Any) -> dict[str, Any]:
 
 
 def create_detached_app(payload: dict[str, Any]) -> dict[str, Any]:
-    """Create the detached Modal app and return its app ID. Does not spawn."""
-    global _detached_app_id
+    """Create the detached Modal app and keep ``app.run(detach=True)`` open."""
     run_id = str(payload.get("run_id") or "")
     if run_id == FULL_RUN_ID and FULL_RUN_DISABLED:
         raise PreflightError("T010 full pretrained extraction remains disabled")
@@ -241,29 +282,26 @@ def create_detached_app(payload: dict[str, Any]) -> dict[str, Any]:
     _upload_verified_lexicon(volume)
     app_id = ""
     try:
-        with app.run(detach=True):
-            app_id = str(getattr(app, "app_id", "") or "")
-            if not is_modal_app_id(app_id):
-                raise RuntimeError(
-                    f"missing Modal app_id after detach: {app_id!r}"
-                )
+        app_id = open_detached_app_context(app)
     except BaseException:
+        close_detached_app_context()
         if app_id and is_modal_app_id(app_id):
             stop_and_verify_by_app_id(app_id)
         raise
-    _detached_app_id = app_id
     return {
         "app_id": app_id,
         "app_name": GPU_APP_NAME,
         "git_commit_sha": git_sha,
         "detached": True,
         "contacted_modal": True,
+        "app_run_context_active": True,
         "aggregate_watchdog_seconds": SMOKE_AGGREGATE_WATCHDOG_SECONDS,
     }
 
 
 def spawn_detached_extraction(payload: dict[str, Any]) -> dict[str, Any]:
-    """Spawn the extraction function after the app ID is registered."""
+    """Spawn only while the detached app.run context remains active."""
+    require_running_app_context()
     if not _detached_app_id:
         raise PreflightError("cannot spawn before Modal app creation")
     run_id = str(payload.get("run_id") or SMOKE_RUN_ID)
@@ -273,6 +311,7 @@ def spawn_detached_extraction(payload: dict[str, Any]) -> dict[str, Any]:
         call = runtime["orchestrator"].spawn(payload)
         call_id = str(call.object_id)
     except BaseException:
+        close_detached_app_context()
         stop_and_verify_by_app_id(app_id)
         raise
     launch = {

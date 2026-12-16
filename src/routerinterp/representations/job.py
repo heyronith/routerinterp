@@ -910,9 +910,15 @@ class ProductionT010ModalBackend:
         return created
 
     def spawn(self, payload: dict[str, Any]) -> dict[str, Any]:
-        from modal_jobs.t010_runtime import spawn_detached_extraction
+        from modal_jobs.t010_runtime import (
+            close_detached_app_context,
+            spawn_detached_extraction,
+        )
 
-        return spawn_detached_extraction(payload)
+        try:
+            return spawn_detached_extraction(payload)
+        finally:
+            close_detached_app_context()
 
     def submit(self, payload: dict[str, Any]) -> dict[str, Any]:
         created = self.create_app(payload)
@@ -932,6 +938,9 @@ class ProductionT010ModalBackend:
         )
 
     def stop(self, app_id: str | None) -> dict[str, Any]:
+        from modal_jobs.t010_runtime import close_detached_app_context
+
+        close_detached_app_context()
         if not app_id:
             return {
                 "ok": True,
@@ -1102,6 +1111,17 @@ def execute_extraction_lifecycle(
         app_id = app_id or None
         if not app_id:
             raise PreflightError("Modal app_id missing after app creation")
+        if bool(getattr(selected, "contacted_modal", False)):
+            from modal_jobs.t010_runtime import (
+                app_run_context_is_active,
+                require_running_app_context,
+            )
+
+            require_running_app_context()
+            if not app_run_context_is_active():
+                raise PreflightError(
+                    "monitor registration requires the running application context"
+                )
         monitor.register_app_id(app_id, run_id=run_id)
         heartbeat = monitor.wait_for_heartbeats()
         if not heartbeat.get("ok"):
@@ -1118,6 +1138,10 @@ def execute_extraction_lifecycle(
                 f"Modal app ID: {acknowledgment!r}"
             )
         watchdog.mark_stage("app_registered")
+        if bool(getattr(selected, "contacted_modal", False)):
+            from modal_jobs.t010_runtime import require_running_app_context
+
+            require_running_app_context()
         launch = selected.spawn(payload_body)
         call_id = str(launch.get("function_call_id") or "") or None
         watchdog.mark_stage("submitted")

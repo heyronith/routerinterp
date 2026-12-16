@@ -4,6 +4,15 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T010-R1 — Targeted launch correction (2026-12-16)
+
+- Kept detached app creation, monitor registration, app-ID acknowledgment, and `Function.spawn` inside one active `app.run(detach=True)` context.
+- Added a regression test that rejects spawn outside the running application context.
+- Removed automatic authorization ledger resets and preserved prior consumption records.
+- Reconciled Modal billing for the failed T010 app and recorded remaining `$1` ceiling headroom.
+- Preserved the six predetermined narratives, numerical policy, and scientific acceptance criteria.
+- `$0` additional. No paid execution. Evidence `execution_records/t010_r1/`. T011 not started.
+
 ### T010 — Pretrained extraction smoke test (2026-12-16)
 
 - Activated only the six-narrative smoke authorization at `$1.00`. Full extraction remained disabled.

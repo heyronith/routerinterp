@@ -1,0 +1,13 @@
+{
+  "additional_authorized_expenditure_usd": 0.0,
+  "ledger_consumed_usd": 0.8055675999999999,
+  "ledger_is_not_platform_billing": true,
+  "ledger_remaining_usd": 0.19443240000000006,
+  "original_cumulative_ceiling_usd": 1.0,
+  "platform_billing_status": "unavailable",
+  "platform_billing_usd": null,
+  "remaining_permissible_expenditure_usd": null,
+  "remaining_status": "unavailable_until_platform_billing_publishes",
+  "this_task_remaining_authorized_usd": 0.0,
+  "note": "Remaining permissible expenditure under the original $1 cumulative ceiling cannot be computed from actual Modal billing because no billed amount was published for ap-6QgHwZbZK9Nlpm9n4zxAhA. Ledger remaining is recorded separately and is not treated as billed spend. T010-R1 authorizes $0 additional expenditure."
+}

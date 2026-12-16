@@ -1,0 +1,19 @@
+{
+  "additional_authorized_expenditure_usd": 0.0,
+  "app_id": "ap-6QgHwZbZK9Nlpm9n4zxAhA",
+  "automatic_retry": false,
+  "baseline": "070a0ed51b59178b313fbe15ac1a2e43daf333ac",
+  "full_run_disabled": true,
+  "gpu_jobs_executed": false,
+  "ledger_reset": false,
+  "numerical_policy_preserved": true,
+  "ok": true,
+  "paid_execution": false,
+  "platform_billing_status": "unavailable",
+  "remaining_permissible_expenditure_usd": null,
+  "scientific_acceptance_criteria_preserved": true,
+  "six_predetermined_narratives_preserved": true,
+  "spawn_requires_running_app_context": true,
+  "t011_started": false,
+  "task": "T010-R1"
+}

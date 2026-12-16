@@ -31,6 +31,7 @@ from routerinterp.representations.spec import (
     SMOKE_AGGREGATE_WATCHDOG_SECONDS,
     SMOKE_PRIMARY_CATEGORIES,
     SMOKE_RUN_ID,
+    T010_BASELINE,
 )
 from routerinterp.representations.tokenize import FixtureCharTokenizer
 from routerinterp.representations.verify import _denoising_row, _primary_row
@@ -62,7 +63,8 @@ def smoke_fixture_rows() -> dict[str, list[dict]]:
 
 
 def test_t010_baseline_ceiling_and_smoke_only_authorization() -> None:
-    assert BASELINE == "69dfe4437914d1c4ba8e3dbd4513140cf20c3143"
+    assert T010_BASELINE == "69dfe4437914d1c4ba8e3dbd4513140cf20c3143"
+    assert BASELINE == "070a0ed51b59178b313fbe15ac1a2e43daf333ac"
     assert AUTHORIZED_EXPENDITURE_USD == 1.00
     assert PROPOSED_SMOKE_CEILING_USD == 1.00
     assert FULL_RUN_DISABLED is True
