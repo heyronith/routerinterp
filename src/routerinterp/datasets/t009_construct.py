@@ -21,6 +21,8 @@ from routerinterp.datasets.config import (
     load_dataset_config,
 )
 from routerinterp.datasets.isolation import (
+    denoising_path,
+    development_path,
     load_denoising_neutrals,
     load_development_records,
 )
@@ -72,7 +74,24 @@ def _pkg_version(name: str) -> str | None:
         return None
 
 
+ARCHIVED_DISCOVERY_LENGTH_STATS = {
+    "n_discovery": 840,
+    "n_denoising_neutrals": 120,
+    "word_min": 111,
+    "word_median": 142,
+    "word_max": 157,
+    "word_mean": 140.35714285714286,
+    "test_narratives_accessed": False,
+    "source": "local_discovery_measurement_archived_for_planning",
+}
+
+
 def discovery_length_stats() -> dict[str, Any]:
+    if not development_path().is_file() or not denoising_path().is_file():
+        return {
+            **ARCHIVED_DISCOVERY_LENGTH_STATS,
+            "local_records_present": False,
+        }
     rows = load_development_records()
     words = [len(str(row["raw_text"]).split()) for row in rows]
     denoising = load_denoising_neutrals()
@@ -84,6 +103,8 @@ def discovery_length_stats() -> dict[str, Any]:
         "word_max": max(words),
         "word_mean": sum(words) / len(words),
         "test_narratives_accessed": False,
+        "local_records_present": True,
+        "source": "local_discovery_records",
     }
 
 

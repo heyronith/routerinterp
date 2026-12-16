@@ -105,4 +105,5 @@ def test_t010_estimates_are_planning_only() -> None:
     assert estimates["n_extract_narratives"] == 960
     assert estimates["proposed_ceiling_usd"] == 2.0
     assert estimates["discovery_length_stats"]["test_narratives_accessed"] is False
+    assert estimates["discovery_length_stats"]["n_discovery"] == 840
     assert estimates["storage_bytes"]["full_token_tensors"] == "not_planned"

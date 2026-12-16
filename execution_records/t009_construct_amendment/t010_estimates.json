@@ -4,8 +4,10 @@
   "compute_usd_gpu_only": 0.2023025753439886,
   "compute_usd_with_overhead": 0.8092103013759544,
   "discovery_length_stats": {
+    "local_records_present": true,
     "n_denoising_neutrals": 120,
     "n_discovery": 840,
+    "source": "local_discovery_records",
     "test_narratives_accessed": false,
     "word_max": 157,
     "word_mean": 140.35714285714286,

@@ -6,11 +6,11 @@
     "pytest": "9.2.0",
     "ruff": "0.17.7"
   },
-  "execution_commit": "06920b2010b60c98f8f87cec1902b7e64dfd7e15",
+  "execution_commit": "91587d27a374823be11ccb5cf25ea8181676e911",
   "expenditure_usd": 0.0,
   "platform": "macOS-26.5.2-arm64-arm-64bit",
   "python": "3.12.13 (main, Mar  3 2026, 12:39:30) [Clang 21.0.0 (clang-2100.0.123.102)]",
-  "recorded_at_utc": "2026-12-16T04:46:01.950662+00:00",
+  "recorded_at_utc": "2026-12-16T04:50:53.815318+00:00",
   "t010_executed": false,
   "task_id": "T009_construct_selection_amendment",
   "test_narratives_accessed": false,
@@ -46,5 +46,5 @@
     "version": "2.1",
     "word_level_matching": true
   },
-  "working_tree_status": "M CHANGELOG.md\n M README.md\n M RESEARCH_PROTOCOL.md\n M ROADMAP.md\n M configs/dataset.toml\n M data/DATASET_SPEC.md\n M data/README.md\n M docs/CAUSAL_ESTIMAND_SPEC.md\n M docs/SCIENTIFIC_INTERVENTION_GATES.md\n M docs/T009_B_R1_VALENCE_AROUSAL.md\n M docs/T009_B_VALENCE_AROUSAL.md\n M docs/VOLUNTEER_RATER_PROTOCOL.md\n M literature/DATASET_SOURCES.md\n M reviews/REVIEWER_BRIEF.md\n M src/routerinterp/datasets/annotation.py\n M src/routerinterp/datasets/config.py\n M src/routerinterp/datasets/supplementary.py\n M src/routerinterp/datasets/vad.py\n M tests/test_t009_a.py\n?? docs/T009_CONSTRUCT_SELECTION.md\n?? docs/T009_VAD_WORD_LEVEL.md\n?? docs/T010_PREPARE.md\n?? research_log/2026-12-15-T009-construct-amendment.md\n?? reviews/semantic_label_audit/\n?? src/routerinterp/datasets/semantic_audit.py\n?? src/routerinterp/datasets/t009_construct.py\n?? tasks/T009-construct-amendment.md\n?? tests/test_semantic_audit.py\n?? tests/test_t009_construct.py"
+  "working_tree_status": "M src/routerinterp/datasets/t009_construct.py\n M tests/test_t009_construct.py\n?? reviews/semantic_label_audit/\n?? src/routerinterp/datasets/semantic_audit.py\n?? tests/test_semantic_audit.py"
 }
