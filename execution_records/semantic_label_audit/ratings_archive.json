@@ -1,0 +1,572 @@
+{
+  "chatgpt": [
+    {
+      "blind_id": "sla-0235158e34a428fe",
+      "label": "frustration"
+    },
+    {
+      "blind_id": "sla-04aa5d4ac1d65f3c",
+      "label": "frustration"
+    },
+    {
+      "blind_id": "sla-08c2f0087a586cab",
+      "label": "desperation"
+    },
+    {
+      "blind_id": "sla-094b1eadc80b6146",
+      "label": "fear"
+    },
+    {
+      "blind_id": "sla-0a7bca3e7ddcddaf",
+      "label": "frustration"
+    },
+    {
+      "blind_id": "sla-0ed76786cb1b11b5",
+      "label": "frustration"
+    },
+    {
+      "blind_id": "sla-100fc422a3be713b",
+      "label": "fear"
+    },
+    {
+      "blind_id": "sla-13322291979456ab",
+      "label": "relaxation"
+    },
+    {
+      "blind_id": "sla-17602e895d7bf02f",
+      "label": "desperation"
+    },
+    {
+      "blind_id": "sla-19e94cd046a683b6",
+      "label": "anxiety"
+    },
+    {
+      "blind_id": "sla-1cb6c1b61cadc120",
+      "label": "anxiety"
+    },
+    {
+      "blind_id": "sla-1e69698dec6f05c9",
+      "label": "fear"
+    },
+    {
+      "blind_id": "sla-20a35367f05bfed8",
+      "label": "calmness"
+    },
+    {
+      "blind_id": "sla-2271dd5f5c8718a8",
+      "label": "frustration"
+    },
+    {
+      "blind_id": "sla-245403b2b0fce023",
+      "label": "desperation"
+    },
+    {
+      "blind_id": "sla-2b4af451482fcad2",
+      "label": "anxiety"
+    },
+    {
+      "blind_id": "sla-2da716afdcd698aa",
+      "label": "anxiety"
+    },
+    {
+      "blind_id": "sla-31fbd084a75d4dff",
+      "label": "desperation"
+    },
+    {
+      "blind_id": "sla-32702cd751e14b8e",
+      "label": "fear"
+    },
+    {
+      "blind_id": "sla-331d695841d02731",
+      "label": "calmness"
+    },
+    {
+      "blind_id": "sla-3a858a74578353c3",
+      "label": "neutral"
+    },
+    {
+      "blind_id": "sla-3ce22a81091aaeb8",
+      "label": "relaxation"
+    },
+    {
+      "blind_id": "sla-4035a7d35b9a57f2",
+      "label": "fear"
+    },
+    {
+      "blind_id": "sla-40e257e3e3a647cd",
+      "label": "frustration"
+    },
+    {
+      "blind_id": "sla-4af3333fc116e98d",
+      "label": "frustration"
+    },
+    {
+      "blind_id": "sla-5482647521b4ccf1",
+      "label": "relaxation"
+    },
+    {
+      "blind_id": "sla-5b9f98ff5a6a30a4",
+      "label": "relaxation"
+    },
+    {
+      "blind_id": "sla-5c4a9ae0fea999c3",
+      "label": "fear"
+    },
+    {
+      "blind_id": "sla-5ea1804544e1370c",
+      "label": "relaxation"
+    },
+    {
+      "blind_id": "sla-6869fd9329cb49cf",
+      "label": "neutral"
+    },
+    {
+      "blind_id": "sla-6e52db8386219f40",
+      "label": "neutral"
+    },
+    {
+      "blind_id": "sla-6edd062ca4204c6f",
+      "label": "neutral"
+    },
+    {
+      "blind_id": "sla-74452ef49f86e255",
+      "label": "relaxation"
+    },
+    {
+      "blind_id": "sla-7ce833946cc335a9",
+      "label": "relaxation"
+    },
+    {
+      "blind_id": "sla-7e1179cc40efb238",
+      "label": "relaxation"
+    },
+    {
+      "blind_id": "sla-7f7dcc349add8a90",
+      "label": "relaxation"
+    },
+    {
+      "blind_id": "sla-82a3998f4ca74319",
+      "label": "frustration"
+    },
+    {
+      "blind_id": "sla-85d7ffd6bd30552c",
+      "label": "relaxation"
+    },
+    {
+      "blind_id": "sla-8a5b3e007cf2757e",
+      "label": "fear"
+    },
+    {
+      "blind_id": "sla-8f75a43d7aa3f140",
+      "label": "neutral"
+    },
+    {
+      "blind_id": "sla-91bd59bc3cf0462e",
+      "label": "calmness"
+    },
+    {
+      "blind_id": "sla-9d3afd85f034fd69",
+      "label": "anxiety"
+    },
+    {
+      "blind_id": "sla-a070f92b7ae62e70",
+      "label": "anxiety"
+    },
+    {
+      "blind_id": "sla-a9147a223d3e9c46",
+      "label": "frustration"
+    },
+    {
+      "blind_id": "sla-ab0e183792f99373",
+      "label": "anxiety"
+    },
+    {
+      "blind_id": "sla-ac3b8d95e4da0406",
+      "label": "calmness"
+    },
+    {
+      "blind_id": "sla-acc729ca2adfd57d",
+      "label": "calmness"
+    },
+    {
+      "blind_id": "sla-b53118f50aea1144",
+      "label": "calmness"
+    },
+    {
+      "blind_id": "sla-bcbf61260e7781fd",
+      "label": "blend_ambiguous"
+    },
+    {
+      "blind_id": "sla-bceeca17c3a45042",
+      "label": "neutral"
+    },
+    {
+      "blind_id": "sla-c3f279f641907b5a",
+      "label": "neutral"
+    },
+    {
+      "blind_id": "sla-c4d85ecf093d704e",
+      "label": "desperation"
+    },
+    {
+      "blind_id": "sla-c7d2507b71ad987b",
+      "label": "anxiety"
+    },
+    {
+      "blind_id": "sla-d5c801f6dc8280fc",
+      "label": "desperation"
+    },
+    {
+      "blind_id": "sla-d5f80a63881e415b",
+      "label": "neutral"
+    },
+    {
+      "blind_id": "sla-d749b9488ea33ddc",
+      "label": "neutral"
+    },
+    {
+      "blind_id": "sla-db439d7897adcb8b",
+      "label": "desperation"
+    },
+    {
+      "blind_id": "sla-e0874c838d7ff86e",
+      "label": "neutral"
+    },
+    {
+      "blind_id": "sla-e096612ddd682560",
+      "label": "desperation"
+    },
+    {
+      "blind_id": "sla-e2cd4c55e2984092",
+      "label": "frustration"
+    },
+    {
+      "blind_id": "sla-e4082ef61dbde1bc",
+      "label": "desperation"
+    },
+    {
+      "blind_id": "sla-e5f73d384c4bc686",
+      "label": "relaxation"
+    },
+    {
+      "blind_id": "sla-e72706740a625429",
+      "label": "fear"
+    },
+    {
+      "blind_id": "sla-e7a1681a5172eed3",
+      "label": "calmness"
+    },
+    {
+      "blind_id": "sla-eb3dbc920ca0a245",
+      "label": "anxiety"
+    },
+    {
+      "blind_id": "sla-f9a31fa77dd317b8",
+      "label": "relaxation"
+    },
+    {
+      "blind_id": "sla-fcf9291383726614",
+      "label": "relaxation"
+    },
+    {
+      "blind_id": "sla-fe885962a1740f78",
+      "label": "desperation"
+    },
+    {
+      "blind_id": "sla-fef20f01bd8b9d7b",
+      "label": "fear"
+    },
+    {
+      "blind_id": "sla-ffa3d97529a1927c",
+      "label": "frustration"
+    }
+  ],
+  "csv_files_modified": false,
+  "csv_gitignored": true,
+  "independent": [
+    {
+      "blind_id": "sla-0235158e34a428fe",
+      "label": "frustration"
+    },
+    {
+      "blind_id": "sla-04aa5d4ac1d65f3c",
+      "label": "frustration"
+    },
+    {
+      "blind_id": "sla-08c2f0087a586cab",
+      "label": "desperation"
+    },
+    {
+      "blind_id": "sla-094b1eadc80b6146",
+      "label": "anxiety"
+    },
+    {
+      "blind_id": "sla-0a7bca3e7ddcddaf",
+      "label": "frustration"
+    },
+    {
+      "blind_id": "sla-0ed76786cb1b11b5",
+      "label": "frustration"
+    },
+    {
+      "blind_id": "sla-100fc422a3be713b",
+      "label": "anxiety"
+    },
+    {
+      "blind_id": "sla-13322291979456ab",
+      "label": "relaxation"
+    },
+    {
+      "blind_id": "sla-17602e895d7bf02f",
+      "label": "desperation"
+    },
+    {
+      "blind_id": "sla-19e94cd046a683b6",
+      "label": "anxiety"
+    },
+    {
+      "blind_id": "sla-1cb6c1b61cadc120",
+      "label": "fear"
+    },
+    {
+      "blind_id": "sla-1e69698dec6f05c9",
+      "label": "fear"
+    },
+    {
+      "blind_id": "sla-20a35367f05bfed8",
+      "label": "calmness"
+    },
+    {
+      "blind_id": "sla-2271dd5f5c8718a8",
+      "label": "frustration"
+    },
+    {
+      "blind_id": "sla-245403b2b0fce023",
+      "label": "desperation"
+    },
+    {
+      "blind_id": "sla-2b4af451482fcad2",
+      "label": "anxiety"
+    },
+    {
+      "blind_id": "sla-2da716afdcd698aa",
+      "label": "anxiety"
+    },
+    {
+      "blind_id": "sla-31fbd084a75d4dff",
+      "label": "anxiety"
+    },
+    {
+      "blind_id": "sla-32702cd751e14b8e",
+      "label": "fear"
+    },
+    {
+      "blind_id": "sla-331d695841d02731",
+      "label": "calmness"
+    },
+    {
+      "blind_id": "sla-3a858a74578353c3",
+      "label": "neutral"
+    },
+    {
+      "blind_id": "sla-3ce22a81091aaeb8",
+      "label": "relaxation"
+    },
+    {
+      "blind_id": "sla-4035a7d35b9a57f2",
+      "label": "fear"
+    },
+    {
+      "blind_id": "sla-40e257e3e3a647cd",
+      "label": "frustration"
+    },
+    {
+      "blind_id": "sla-4af3333fc116e98d",
+      "label": "frustration"
+    },
+    {
+      "blind_id": "sla-5482647521b4ccf1",
+      "label": "relaxation"
+    },
+    {
+      "blind_id": "sla-5b9f98ff5a6a30a4",
+      "label": "relaxation"
+    },
+    {
+      "blind_id": "sla-5c4a9ae0fea999c3",
+      "label": "fear"
+    },
+    {
+      "blind_id": "sla-5ea1804544e1370c",
+      "label": "relaxation"
+    },
+    {
+      "blind_id": "sla-6869fd9329cb49cf",
+      "label": "neutral"
+    },
+    {
+      "blind_id": "sla-6e52db8386219f40",
+      "label": "neutral"
+    },
+    {
+      "blind_id": "sla-6edd062ca4204c6f",
+      "label": "neutral"
+    },
+    {
+      "blind_id": "sla-74452ef49f86e255",
+      "label": "relaxation"
+    },
+    {
+      "blind_id": "sla-7ce833946cc335a9",
+      "label": "relaxation"
+    },
+    {
+      "blind_id": "sla-7e1179cc40efb238",
+      "label": "relaxation"
+    },
+    {
+      "blind_id": "sla-7f7dcc349add8a90",
+      "label": "relaxation"
+    },
+    {
+      "blind_id": "sla-82a3998f4ca74319",
+      "label": "frustration"
+    },
+    {
+      "blind_id": "sla-85d7ffd6bd30552c",
+      "label": "relaxation"
+    },
+    {
+      "blind_id": "sla-8a5b3e007cf2757e",
+      "label": "fear"
+    },
+    {
+      "blind_id": "sla-8f75a43d7aa3f140",
+      "label": "neutral"
+    },
+    {
+      "blind_id": "sla-91bd59bc3cf0462e",
+      "label": "calmness"
+    },
+    {
+      "blind_id": "sla-9d3afd85f034fd69",
+      "label": "anxiety"
+    },
+    {
+      "blind_id": "sla-a070f92b7ae62e70",
+      "label": "anxiety"
+    },
+    {
+      "blind_id": "sla-a9147a223d3e9c46",
+      "label": "frustration"
+    },
+    {
+      "blind_id": "sla-ab0e183792f99373",
+      "label": "anxiety"
+    },
+    {
+      "blind_id": "sla-ac3b8d95e4da0406",
+      "label": "calmness"
+    },
+    {
+      "blind_id": "sla-acc729ca2adfd57d",
+      "label": "calmness"
+    },
+    {
+      "blind_id": "sla-b53118f50aea1144",
+      "label": "calmness"
+    },
+    {
+      "blind_id": "sla-bcbf61260e7781fd",
+      "label": "frustration"
+    },
+    {
+      "blind_id": "sla-bceeca17c3a45042",
+      "label": "neutral"
+    },
+    {
+      "blind_id": "sla-c3f279f641907b5a",
+      "label": "neutral"
+    },
+    {
+      "blind_id": "sla-c4d85ecf093d704e",
+      "label": "desperation"
+    },
+    {
+      "blind_id": "sla-c7d2507b71ad987b",
+      "label": "anxiety"
+    },
+    {
+      "blind_id": "sla-d5c801f6dc8280fc",
+      "label": "desperation"
+    },
+    {
+      "blind_id": "sla-d5f80a63881e415b",
+      "label": "neutral"
+    },
+    {
+      "blind_id": "sla-d749b9488ea33ddc",
+      "label": "neutral"
+    },
+    {
+      "blind_id": "sla-db439d7897adcb8b",
+      "label": "desperation"
+    },
+    {
+      "blind_id": "sla-e0874c838d7ff86e",
+      "label": "neutral"
+    },
+    {
+      "blind_id": "sla-e096612ddd682560",
+      "label": "desperation"
+    },
+    {
+      "blind_id": "sla-e2cd4c55e2984092",
+      "label": "frustration"
+    },
+    {
+      "blind_id": "sla-e4082ef61dbde1bc",
+      "label": "desperation"
+    },
+    {
+      "blind_id": "sla-e5f73d384c4bc686",
+      "label": "relaxation"
+    },
+    {
+      "blind_id": "sla-e72706740a625429",
+      "label": "fear"
+    },
+    {
+      "blind_id": "sla-e7a1681a5172eed3",
+      "label": "calmness"
+    },
+    {
+      "blind_id": "sla-eb3dbc920ca0a245",
+      "label": "anxiety"
+    },
+    {
+      "blind_id": "sla-f9a31fa77dd317b8",
+      "label": "relaxation"
+    },
+    {
+      "blind_id": "sla-fcf9291383726614",
+      "label": "relaxation"
+    },
+    {
+      "blind_id": "sla-fe885962a1740f78",
+      "label": "desperation"
+    },
+    {
+      "blind_id": "sla-fef20f01bd8b9d7b",
+      "label": "fear"
+    },
+    {
+      "blind_id": "sla-ffa3d97529a1927c",
+      "label": "frustration"
+    }
+  ],
+  "original_csv_sha256": {
+    "chatgpt": "641984e5223fb94185498ac8d3efa0092b732dde6613a34a53db9c8125519bdd",
+    "independent": "69e84b3a27ce02b85b99f702f4db82833dcfccefdc12d1811279bd68587887d6"
+  }
+}

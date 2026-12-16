@@ -1,0 +1,63 @@
+{
+  "baseline_commit": "df999a18a2614d8fec277dfacf89bed6ce8ee8cf",
+  "commands": [
+    ".venv/bin/python -m routerinterp.datasets.semantic_audit_score",
+    ".venv/bin/ruff check .",
+    ".venv/bin/pytest"
+  ],
+  "dataset_modified": false,
+  "dependencies": {
+    "numpy": "2.5.5",
+    "pytest": "9.2.0",
+    "ruff": "0.17.7"
+  },
+  "execution_commit": "df999a18a2614d8fec277dfacf89bed6ce8ee8cf",
+  "expenditure_usd": 0.0,
+  "implementation_sha256": {
+    "src/routerinterp/datasets/annotation.py": "bfc50c063b9f28d8f8d8089a13e8352c40f2d5f25b6bd7ff6732e66d4041d704",
+    "src/routerinterp/datasets/semantic_audit_score.py": "c7287d75a6d325461f55285d6ff5a9c7e5dbfb48db967e6096077c5df5f6497e"
+  },
+  "inputs": {
+    "chatgpt_ratings": "chatgpt_semantic_audit_ratings.csv",
+    "chatgpt_sha256": "641984e5223fb94185498ac8d3efa0092b732dde6613a34a53db9c8125519bdd",
+    "independent_ratings": "independent_semantic_audit_ratings.csv",
+    "independent_sha256": "69e84b3a27ce02b85b99f702f4db82833dcfccefdc12d1811279bd68587887d6",
+    "packet": "reviews/semantic_label_audit/blinded_packet.json",
+    "packet_sha256": "61e45cf72ac8c993c063524b03ca34929c7d35aec23789e531b96bcc5527b474",
+    "source_key": "data/prepared/annotation/semantic_audit/source_key.json",
+    "source_key_sha256": "7d1072db7501f0c0f9e6efe9c5dda434ea175611560d9c38eb1ab1ce3d1f59d8"
+  },
+  "narrative_text_omitted_from_committed_evidence": true,
+  "narratives_relabeled": false,
+  "platform": "macOS-26.5.2-arm64-arm-64bit",
+  "python": "3.12.13 (main, Mar  3 2026, 12:39:30) [Clang 21.0.0 (clang-2100.0.123.102)]",
+  "rater_mapping": {
+    "a": "chatgpt",
+    "b": "independent_review_agent"
+  },
+  "recorded_at_utc": "2026-12-16T04:13:20.131680+00:00",
+  "scoring": {
+    "bootstrap_seed": 20261213,
+    "category_specific_alpha": "one_versus_rest",
+    "engine": "routerinterp.datasets.annotation.score_ratings",
+    "n_boot": 2000,
+    "one_versus_rest_definition": "positive iff rater label equals category; blend_ambiguous is negative",
+    "uncertainty": "topic_clustered_bootstrap_percentile"
+  },
+  "t010_started": false,
+  "task_id": "semantic_label_audit_final_scoring",
+  "test_narratives_accessed": false,
+  "thresholds": {
+    "fail_requires_research_lead_review": true,
+    "lowered": false,
+    "primary_categories_for_strict_threshold": [
+      "desperation",
+      "calmness",
+      "relaxation"
+    ],
+    "provisional_alpha_other_categories": 0.67,
+    "provisional_alpha_primary_one_vs_rest": 0.8,
+    "provisional_source_agreement_primary": 0.8
+  },
+  "working_tree_status": "?? execution_records/semantic_label_audit/\n?? reviews/semantic_label_audit/\n?? src/routerinterp/datasets/semantic_audit.py\n?? src/routerinterp/datasets/semantic_audit_score.py\n?? tests/test_semantic_audit.py\n?? tests/test_semantic_audit_score.py"
+}

@@ -1,0 +1,744 @@
+{
+  "acceptance": {
+    "checks": {
+      "anxiety_one_versus_rest_alpha": {
+        "ok": true,
+        "threshold": 0.67,
+        "undefined": false,
+        "value": 0.7683333333333333
+      },
+      "calmness_one_versus_rest_alpha": {
+        "ok": true,
+        "threshold": 0.8,
+        "undefined": false,
+        "value": 1.0
+      },
+      "calmness_source_agreement_rater_a": {
+        "ok": false,
+        "threshold": 0.8,
+        "value": 0.6
+      },
+      "calmness_source_agreement_rater_b": {
+        "ok": false,
+        "threshold": 0.8,
+        "value": 0.6
+      },
+      "desperation_one_versus_rest_alpha": {
+        "ok": true,
+        "threshold": 0.8,
+        "undefined": false,
+        "value": 0.939538929969552
+      },
+      "desperation_source_agreement_rater_a": {
+        "ok": true,
+        "threshold": 0.8,
+        "value": 0.9
+      },
+      "desperation_source_agreement_rater_b": {
+        "ok": true,
+        "threshold": 0.8,
+        "value": 0.9
+      },
+      "fear_one_versus_rest_alpha": {
+        "ok": true,
+        "threshold": 0.67,
+        "undefined": false,
+        "value": 0.8005738880918221
+      },
+      "frustration_one_versus_rest_alpha": {
+        "ok": true,
+        "threshold": 0.67,
+        "undefined": false,
+        "value": 0.9483463396506875
+      },
+      "neutral_one_versus_rest_alpha": {
+        "ok": true,
+        "threshold": 0.67,
+        "undefined": false,
+        "value": 1.0
+      },
+      "relaxation_one_versus_rest_alpha": {
+        "ok": true,
+        "threshold": 0.8,
+        "undefined": false,
+        "value": 1.0
+      },
+      "relaxation_source_agreement_rater_a": {
+        "ok": true,
+        "threshold": 0.8,
+        "value": 0.9
+      },
+      "relaxation_source_agreement_rater_b": {
+        "ok": true,
+        "threshold": 0.8,
+        "value": 0.9
+      }
+    },
+    "fail_requires_research_lead_review": true,
+    "ok": false,
+    "thresholds_silently_lowered": false
+  },
+  "ambiguity_rate": 0.014285714285714285,
+  "ambiguity_wilson_95": {
+    "assumes_independent_narratives": true,
+    "high": 0.07658369703926908,
+    "interpretation": "descriptive_not_inferential",
+    "low": 0.002526181403234866,
+    "n": 70.0
+  },
+  "category_specific_exact_agreement": {
+    "anxiety": {
+      "both_category": 8,
+      "n_either_rater": 12,
+      "rate": 0.6666666666666666,
+      "wilson_95": {
+        "assumes_independent_narratives": true,
+        "high": 0.8618821601026386,
+        "interpretation": "descriptive_not_inferential",
+        "low": 0.3906175873976139,
+        "n": 12.0
+      }
+    },
+    "calmness": {
+      "both_category": 7,
+      "n_either_rater": 7,
+      "rate": 1.0,
+      "wilson_95": {
+        "assumes_independent_narratives": true,
+        "high": 1.0,
+        "interpretation": "descriptive_not_inferential",
+        "low": 0.6456611570247934,
+        "n": 7.0
+      }
+    },
+    "desperation": {
+      "both_category": 9,
+      "n_either_rater": 10,
+      "rate": 0.9,
+      "wilson_95": {
+        "assumes_independent_narratives": true,
+        "high": 0.9821242504842789,
+        "interpretation": "descriptive_not_inferential",
+        "low": 0.5958436145024277,
+        "n": 10.0
+      }
+    },
+    "fear": {
+      "both_category": 7,
+      "n_either_rater": 10,
+      "rate": 0.7,
+      "wilson_95": {
+        "assumes_independent_narratives": true,
+        "high": 0.892210712513788,
+        "interpretation": "descriptive_not_inferential",
+        "low": 0.3967732199795652,
+        "n": 10.0
+      }
+    },
+    "frustration": {
+      "both_category": 11,
+      "n_either_rater": 12,
+      "rate": 0.9166666666666666,
+      "wilson_95": {
+        "assumes_independent_narratives": true,
+        "high": 0.9851352905492264,
+        "interpretation": "descriptive_not_inferential",
+        "low": 0.6461140782014047,
+        "n": 12.0
+      }
+    },
+    "neutral": {
+      "both_category": 10,
+      "n_either_rater": 10,
+      "rate": 1.0,
+      "wilson_95": {
+        "assumes_independent_narratives": true,
+        "high": 1.0,
+        "interpretation": "descriptive_not_inferential",
+        "low": 0.7224598312333834,
+        "n": 10.0
+      }
+    },
+    "relaxation": {
+      "both_category": 13,
+      "n_either_rater": 13,
+      "rate": 1.0,
+      "wilson_95": {
+        "assumes_independent_narratives": true,
+        "high": 1.0,
+        "interpretation": "descriptive_not_inferential",
+        "low": 0.7718981569447084,
+        "n": 13.0
+      }
+    }
+  },
+  "category_specific_one_versus_rest_alpha": {
+    "anxiety": 0.7683333333333333,
+    "calmness": 1.0,
+    "desperation": 0.939538929969552,
+    "fear": 0.8005738880918221,
+    "frustration": 0.9483463396506875,
+    "neutral": 1.0,
+    "relaxation": 1.0
+  },
+  "confusion_rater_a_vs_b": {
+    "anxiety": {
+      "anxiety": 8,
+      "blend_ambiguous": 0,
+      "calmness": 0,
+      "desperation": 0,
+      "fear": 1,
+      "frustration": 0,
+      "neutral": 0,
+      "relaxation": 0
+    },
+    "blend_ambiguous": {
+      "anxiety": 0,
+      "blend_ambiguous": 0,
+      "calmness": 0,
+      "desperation": 0,
+      "fear": 0,
+      "frustration": 1,
+      "neutral": 0,
+      "relaxation": 0
+    },
+    "calmness": {
+      "anxiety": 0,
+      "blend_ambiguous": 0,
+      "calmness": 7,
+      "desperation": 0,
+      "fear": 0,
+      "frustration": 0,
+      "neutral": 0,
+      "relaxation": 0
+    },
+    "desperation": {
+      "anxiety": 1,
+      "blend_ambiguous": 0,
+      "calmness": 0,
+      "desperation": 9,
+      "fear": 0,
+      "frustration": 0,
+      "neutral": 0,
+      "relaxation": 0
+    },
+    "fear": {
+      "anxiety": 2,
+      "blend_ambiguous": 0,
+      "calmness": 0,
+      "desperation": 0,
+      "fear": 7,
+      "frustration": 0,
+      "neutral": 0,
+      "relaxation": 0
+    },
+    "frustration": {
+      "anxiety": 0,
+      "blend_ambiguous": 0,
+      "calmness": 0,
+      "desperation": 0,
+      "fear": 0,
+      "frustration": 11,
+      "neutral": 0,
+      "relaxation": 0
+    },
+    "neutral": {
+      "anxiety": 0,
+      "blend_ambiguous": 0,
+      "calmness": 0,
+      "desperation": 0,
+      "fear": 0,
+      "frustration": 0,
+      "neutral": 10,
+      "relaxation": 0
+    },
+    "relaxation": {
+      "anxiety": 0,
+      "blend_ambiguous": 0,
+      "calmness": 0,
+      "desperation": 0,
+      "fear": 0,
+      "frustration": 0,
+      "neutral": 0,
+      "relaxation": 13
+    }
+  },
+  "confusion_rater_a_vs_source": {
+    "anxiety": {
+      "anxiety": 6,
+      "blend_ambiguous": 0,
+      "calmness": 0,
+      "desperation": 0,
+      "fear": 3,
+      "frustration": 0,
+      "neutral": 0,
+      "relaxation": 0
+    },
+    "blend_ambiguous": {
+      "anxiety": 0,
+      "blend_ambiguous": 0,
+      "calmness": 0,
+      "desperation": 1,
+      "fear": 0,
+      "frustration": 0,
+      "neutral": 0,
+      "relaxation": 0
+    },
+    "calmness": {
+      "anxiety": 0,
+      "blend_ambiguous": 0,
+      "calmness": 6,
+      "desperation": 0,
+      "fear": 0,
+      "frustration": 0,
+      "neutral": 0,
+      "relaxation": 1
+    },
+    "desperation": {
+      "anxiety": 1,
+      "blend_ambiguous": 0,
+      "calmness": 0,
+      "desperation": 9,
+      "fear": 0,
+      "frustration": 0,
+      "neutral": 0,
+      "relaxation": 0
+    },
+    "fear": {
+      "anxiety": 2,
+      "blend_ambiguous": 0,
+      "calmness": 0,
+      "desperation": 0,
+      "fear": 7,
+      "frustration": 0,
+      "neutral": 0,
+      "relaxation": 0
+    },
+    "frustration": {
+      "anxiety": 1,
+      "blend_ambiguous": 0,
+      "calmness": 0,
+      "desperation": 0,
+      "fear": 0,
+      "frustration": 10,
+      "neutral": 0,
+      "relaxation": 0
+    },
+    "neutral": {
+      "anxiety": 0,
+      "blend_ambiguous": 0,
+      "calmness": 0,
+      "desperation": 0,
+      "fear": 0,
+      "frustration": 0,
+      "neutral": 10,
+      "relaxation": 0
+    },
+    "relaxation": {
+      "anxiety": 0,
+      "blend_ambiguous": 0,
+      "calmness": 4,
+      "desperation": 0,
+      "fear": 0,
+      "frustration": 0,
+      "neutral": 0,
+      "relaxation": 9
+    }
+  },
+  "confusion_rater_b_vs_source": {
+    "anxiety": {
+      "anxiety": 8,
+      "blend_ambiguous": 0,
+      "calmness": 0,
+      "desperation": 0,
+      "fear": 3,
+      "frustration": 0,
+      "neutral": 0,
+      "relaxation": 0
+    },
+    "blend_ambiguous": {
+      "anxiety": 0,
+      "blend_ambiguous": 0,
+      "calmness": 0,
+      "desperation": 0,
+      "fear": 0,
+      "frustration": 0,
+      "neutral": 0,
+      "relaxation": 0
+    },
+    "calmness": {
+      "anxiety": 0,
+      "blend_ambiguous": 0,
+      "calmness": 6,
+      "desperation": 0,
+      "fear": 0,
+      "frustration": 0,
+      "neutral": 0,
+      "relaxation": 1
+    },
+    "desperation": {
+      "anxiety": 0,
+      "blend_ambiguous": 0,
+      "calmness": 0,
+      "desperation": 9,
+      "fear": 0,
+      "frustration": 0,
+      "neutral": 0,
+      "relaxation": 0
+    },
+    "fear": {
+      "anxiety": 1,
+      "blend_ambiguous": 0,
+      "calmness": 0,
+      "desperation": 0,
+      "fear": 7,
+      "frustration": 0,
+      "neutral": 0,
+      "relaxation": 0
+    },
+    "frustration": {
+      "anxiety": 1,
+      "blend_ambiguous": 0,
+      "calmness": 0,
+      "desperation": 1,
+      "fear": 0,
+      "frustration": 10,
+      "neutral": 0,
+      "relaxation": 0
+    },
+    "neutral": {
+      "anxiety": 0,
+      "blend_ambiguous": 0,
+      "calmness": 0,
+      "desperation": 0,
+      "fear": 0,
+      "frustration": 0,
+      "neutral": 10,
+      "relaxation": 0
+    },
+    "relaxation": {
+      "anxiety": 0,
+      "blend_ambiguous": 0,
+      "calmness": 4,
+      "desperation": 0,
+      "fear": 0,
+      "frustration": 0,
+      "neutral": 0,
+      "relaxation": 9
+    }
+  },
+  "inferential_uncertainty": {
+    "category_specific_exact_agreement": {
+      "anxiety": {
+        "high": 0.9090909090909091,
+        "low": 0.44427083333333334,
+        "n_boot": 2000.0
+      },
+      "calmness": {
+        "high": 1.0,
+        "low": 1.0,
+        "n_boot": 1998.0
+      },
+      "desperation": {
+        "high": 1.0,
+        "low": 0.6923076923076923,
+        "n_boot": 2000.0
+      },
+      "fear": {
+        "high": 1.0,
+        "low": 0.3333333333333333,
+        "n_boot": 1998.0
+      },
+      "frustration": {
+        "high": 1.0,
+        "low": 0.726948051948052,
+        "n_boot": 2000.0
+      },
+      "neutral": {
+        "high": 1.0,
+        "low": 1.0,
+        "n_boot": 2000.0
+      },
+      "relaxation": {
+        "high": 1.0,
+        "low": 1.0,
+        "n_boot": 2000.0
+      }
+    },
+    "category_specific_one_versus_rest_alpha": {
+      "anxiety": {
+        "high": 0.9443777511004402,
+        "low": 0.5694886870489011,
+        "n_boot": 2000.0
+      },
+      "calmness": {
+        "high": 1.0,
+        "low": 1.0,
+        "n_boot": 1998.0
+      },
+      "desperation": {
+        "high": 1.0,
+        "low": 0.787850935828877,
+        "n_boot": 2000.0
+      },
+      "fear": {
+        "high": 1.0,
+        "low": 0.47901342975206607,
+        "n_boot": 1998.0
+      },
+      "frustration": {
+        "high": 1.0,
+        "low": 0.817525299850075,
+        "n_boot": 2000.0
+      },
+      "neutral": {
+        "high": 1.0,
+        "low": 1.0,
+        "n_boot": 2000.0
+      },
+      "relaxation": {
+        "high": 1.0,
+        "low": 1.0,
+        "n_boot": 2000.0
+      }
+    },
+    "category_specific_source_agreement_rater_a": {
+      "anxiety": {
+        "high": 1.0,
+        "low": 0.2727272727272727,
+        "n_boot": 2000.0
+      },
+      "calmness": {
+        "high": 0.9,
+        "low": 0.2857142857142857,
+        "n_boot": 2000.0
+      },
+      "desperation": {
+        "high": 1.0,
+        "low": 0.6666666666666666,
+        "n_boot": 2000.0
+      },
+      "fear": {
+        "high": 1.0,
+        "low": 0.3333333333333333,
+        "n_boot": 1998.0
+      },
+      "frustration": {
+        "high": 1.0,
+        "low": 1.0,
+        "n_boot": 1999.0
+      },
+      "neutral": {
+        "high": 1.0,
+        "low": 1.0,
+        "n_boot": 2000.0
+      },
+      "relaxation": {
+        "high": 1.0,
+        "low": 0.6666666666666666,
+        "n_boot": 2000.0
+      }
+    },
+    "category_specific_source_agreement_rater_b": {
+      "anxiety": {
+        "high": 1.0,
+        "low": 0.5714285714285714,
+        "n_boot": 2000.0
+      },
+      "calmness": {
+        "high": 0.9,
+        "low": 0.2857142857142857,
+        "n_boot": 2000.0
+      },
+      "desperation": {
+        "high": 1.0,
+        "low": 0.6666666666666666,
+        "n_boot": 2000.0
+      },
+      "fear": {
+        "high": 1.0,
+        "low": 0.3333333333333333,
+        "n_boot": 1998.0
+      },
+      "frustration": {
+        "high": 1.0,
+        "low": 1.0,
+        "n_boot": 1999.0
+      },
+      "neutral": {
+        "high": 1.0,
+        "low": 1.0,
+        "n_boot": 2000.0
+      },
+      "relaxation": {
+        "high": 1.0,
+        "low": 0.6666666666666666,
+        "n_boot": 2000.0
+      }
+    },
+    "cluster_unit": "topic_or_scenario_family",
+    "interpretation": "inferential_accounts_for_topic_dependence",
+    "method": "topic_clustered_bootstrap_percentile",
+    "missing_topic_identifiers_rejected": true,
+    "n_boot": 2000,
+    "n_items_missing_topic": 0,
+    "n_topics": 43,
+    "overall_nominal_krippendorff_alpha": {
+      "high": 0.9835387888507707,
+      "low": 0.8303100455998669,
+      "n_boot": 2000.0
+    },
+    "rater_exact_agreement": {
+      "high": 0.9861111111111112,
+      "low": 0.855072463768116,
+      "n_boot": 2000.0
+    },
+    "seed": 20261213,
+    "source_agreement_rater_a": {
+      "high": 0.9193709677419354,
+      "low": 0.7058634992458522,
+      "n_boot": 2000.0
+    },
+    "source_agreement_rater_b": {
+      "high": 0.9268403547671841,
+      "low": 0.7534202099270593,
+      "n_boot": 2000.0
+    }
+  },
+  "n_scored": 70,
+  "one_versus_rest_definition": "positive iff rater label equals category; blend_ambiguous is negative",
+  "overall_nominal_krippendorff_alpha": 0.9170050155242417,
+  "partition_counts": {
+    "discovery": 70
+  },
+  "per_rater_source_label_agreement": {
+    "a": {
+      "agree": 57,
+      "ambiguity_rate": 0.014285714285714285,
+      "ambiguity_wilson_95": {
+        "assumes_independent_narratives": true,
+        "high": 0.07658369703926908,
+        "interpretation": "descriptive_not_inferential",
+        "low": 0.002526181403234866,
+        "n": 70.0
+      },
+      "category_counts": {
+        "anxiety": {
+          "agree": 6,
+          "n": 10
+        },
+        "calmness": {
+          "agree": 6,
+          "n": 10
+        },
+        "desperation": {
+          "agree": 9,
+          "n": 10
+        },
+        "fear": {
+          "agree": 7,
+          "n": 10
+        },
+        "frustration": {
+          "agree": 10,
+          "n": 10
+        },
+        "neutral": {
+          "agree": 10,
+          "n": 10
+        },
+        "relaxation": {
+          "agree": 9,
+          "n": 10
+        }
+      },
+      "category_specific_rate": {
+        "anxiety": 0.6,
+        "calmness": 0.6,
+        "desperation": 0.9,
+        "fear": 0.7,
+        "frustration": 1.0,
+        "neutral": 1.0,
+        "relaxation": 0.9
+      },
+      "n": 70,
+      "rate": 0.8142857142857143,
+      "wilson_95": {
+        "assumes_independent_narratives": true,
+        "high": 0.888128053081779,
+        "interpretation": "descriptive_not_inferential",
+        "low": 0.7077420255730713,
+        "n": 70.0
+      }
+    },
+    "b": {
+      "agree": 59,
+      "ambiguity_rate": 0.0,
+      "ambiguity_wilson_95": {
+        "assumes_independent_narratives": true,
+        "high": 0.05202487486728348,
+        "interpretation": "descriptive_not_inferential",
+        "low": 0.0,
+        "n": 70.0
+      },
+      "category_counts": {
+        "anxiety": {
+          "agree": 8,
+          "n": 10
+        },
+        "calmness": {
+          "agree": 6,
+          "n": 10
+        },
+        "desperation": {
+          "agree": 9,
+          "n": 10
+        },
+        "fear": {
+          "agree": 7,
+          "n": 10
+        },
+        "frustration": {
+          "agree": 10,
+          "n": 10
+        },
+        "neutral": {
+          "agree": 10,
+          "n": 10
+        },
+        "relaxation": {
+          "agree": 9,
+          "n": 10
+        }
+      },
+      "category_specific_rate": {
+        "anxiety": 0.8,
+        "calmness": 0.6,
+        "desperation": 0.9,
+        "fear": 0.7,
+        "frustration": 1.0,
+        "neutral": 1.0,
+        "relaxation": 0.9
+      },
+      "n": 70,
+      "rate": 0.8428571428571429,
+      "wilson_95": {
+        "assumes_independent_narratives": true,
+        "high": 0.9099247172401133,
+        "interpretation": "descriptive_not_inferential",
+        "low": 0.7401153685651781,
+        "n": 70.0
+      }
+    }
+  },
+  "ratings_complete": true,
+  "source_label_agreement_both_raters": 0.8,
+  "source_label_agreement_both_raters_wilson_95": {
+    "assumes_independent_narratives": true,
+    "high": 0.8769537219705008,
+    "interpretation": "descriptive_not_inferential",
+    "low": 0.6918313531091291,
+    "n": 70.0
+  },
+  "wilson_intervals_are_descriptive": true
+}

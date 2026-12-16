@@ -1,0 +1,16 @@
+{
+  "invented": false,
+  "note": "No qualitative findings document from the independent review agent was present with the completed rating files. Quantitative calmness-versus-relaxation results are archived separately. Findings were not reconstructed or invented.",
+  "rating_files_contain_only_blind_id_and_label": true,
+  "requested": "Archive the review agent's qualitative findings regarding lexical and stylistic confounds.",
+  "searched": [
+    "repository root and reviews/",
+    "chatgpt_semantic_audit_ratings.csv",
+    "independent_semantic_audit_ratings.csv",
+    "Downloads copies of both rating CSVs and recent Downloads files",
+    "agent transcripts for this workspace",
+    "current and personal agent stores",
+    "REVIEW_INSTRUCTIONS.md (ratings only; no findings file requested there)"
+  ],
+  "status": "not_located"
+}

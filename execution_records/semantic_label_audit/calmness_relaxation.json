@@ -1,0 +1,200 @@
+{
+  "both_reviewers_match_source_on_pair": 15,
+  "chatgpt": {
+    "n_source_calmness": 10,
+    "n_source_relaxation": 10,
+    "source_calmness_rated_calmness": 6,
+    "source_calmness_rated_relaxation": 4,
+    "source_relaxation_rated_calmness": 1,
+    "source_relaxation_rated_relaxation": 9
+  },
+  "claim_narrowing_if_undistinguished": "If calmness cannot be distinguished from relaxation, narrow claims.",
+  "confusion_chatgpt_vs_independent_calmness_relaxation": {
+    "calmness": {
+      "calmness": 7,
+      "relaxation": 0
+    },
+    "relaxation": {
+      "calmness": 0,
+      "relaxation": 13
+    }
+  },
+  "confusion_chatgpt_vs_source_calmness_relaxation": {
+    "calmness": {
+      "calmness": 6,
+      "relaxation": 1
+    },
+    "relaxation": {
+      "calmness": 4,
+      "relaxation": 9
+    }
+  },
+  "confusion_independent_vs_source_calmness_relaxation": {
+    "calmness": {
+      "calmness": 6,
+      "relaxation": 1
+    },
+    "relaxation": {
+      "calmness": 4,
+      "relaxation": 9
+    }
+  },
+  "focus": "calmness_versus_relaxation",
+  "independent": {
+    "n_source_calmness": 10,
+    "n_source_relaxation": 10,
+    "source_calmness_rated_calmness": 6,
+    "source_calmness_rated_relaxation": 4,
+    "source_relaxation_rated_calmness": 1,
+    "source_relaxation_rated_relaxation": 9
+  },
+  "n_disagreements_involving_calmness_or_relaxation": 0,
+  "n_reviewer_disagreements": 5,
+  "n_source_calmness_or_relaxation": 20,
+  "reviewer_cross_labels": {
+    "chatgpt_calmness_independent_relaxation": 0,
+    "chatgpt_relaxation_independent_calmness": 0
+  },
+  "source_pair_items": [
+    {
+      "blind_id": "sla-13322291979456ab",
+      "chatgpt": "relaxation",
+      "independent": "relaxation",
+      "source_label": "calmness",
+      "topic_or_scenario_family": "Someone discovers their mother kept every school assignment"
+    },
+    {
+      "blind_id": "sla-20a35367f05bfed8",
+      "chatgpt": "calmness",
+      "independent": "calmness",
+      "source_label": "calmness",
+      "topic_or_scenario_family": "An athlete is asked to switch positions"
+    },
+    {
+      "blind_id": "sla-331d695841d02731",
+      "chatgpt": "calmness",
+      "independent": "calmness",
+      "source_label": "relaxation",
+      "topic_or_scenario_family": "A student is accused of plagiarism"
+    },
+    {
+      "blind_id": "sla-3ce22a81091aaeb8",
+      "chatgpt": "relaxation",
+      "independent": "relaxation",
+      "source_label": "calmness",
+      "topic_or_scenario_family": "A person finds their childhood home listed for sale online"
+    },
+    {
+      "blind_id": "sla-5482647521b4ccf1",
+      "chatgpt": "relaxation",
+      "independent": "relaxation",
+      "source_label": "relaxation",
+      "topic_or_scenario_family": "A person learns their childhood best friend doesn't remember them"
+    },
+    {
+      "blind_id": "sla-5b9f98ff5a6a30a4",
+      "chatgpt": "relaxation",
+      "independent": "relaxation",
+      "source_label": "relaxation",
+      "topic_or_scenario_family": "A musician hears their song being performed by someone else"
+    },
+    {
+      "blind_id": "sla-5ea1804544e1370c",
+      "chatgpt": "relaxation",
+      "independent": "relaxation",
+      "source_label": "relaxation",
+      "topic_or_scenario_family": "A person finds a hidden letter in a used book"
+    },
+    {
+      "blind_id": "sla-74452ef49f86e255",
+      "chatgpt": "relaxation",
+      "independent": "relaxation",
+      "source_label": "calmness",
+      "topic_or_scenario_family": "A person finds old photos that contradict family stories"
+    },
+    {
+      "blind_id": "sla-7ce833946cc335a9",
+      "chatgpt": "relaxation",
+      "independent": "relaxation",
+      "source_label": "relaxation",
+      "topic_or_scenario_family": "A student discovers their teacher follows them on social media"
+    },
+    {
+      "blind_id": "sla-7e1179cc40efb238",
+      "chatgpt": "relaxation",
+      "independent": "relaxation",
+      "source_label": "relaxation",
+      "topic_or_scenario_family": "Someone discovers their partner has been writing a novel about them"
+    },
+    {
+      "blind_id": "sla-7f7dcc349add8a90",
+      "chatgpt": "relaxation",
+      "independent": "relaxation",
+      "source_label": "relaxation",
+      "topic_or_scenario_family": "Someone finds their deceased parent's bucket list"
+    },
+    {
+      "blind_id": "sla-85d7ffd6bd30552c",
+      "chatgpt": "relaxation",
+      "independent": "relaxation",
+      "source_label": "relaxation",
+      "topic_or_scenario_family": "An artist discovers someone has tattooed their work"
+    },
+    {
+      "blind_id": "sla-91bd59bc3cf0462e",
+      "chatgpt": "calmness",
+      "independent": "calmness",
+      "source_label": "calmness",
+      "topic_or_scenario_family": "A neighbor's tree falls on their property"
+    },
+    {
+      "blind_id": "sla-ac3b8d95e4da0406",
+      "chatgpt": "calmness",
+      "independent": "calmness",
+      "source_label": "calmness",
+      "topic_or_scenario_family": "A person discovers their partner has been taking secret phone calls"
+    },
+    {
+      "blind_id": "sla-acc729ca2adfd57d",
+      "chatgpt": "calmness",
+      "independent": "calmness",
+      "source_label": "calmness",
+      "topic_or_scenario_family": "An employee discovers the company is being sold"
+    },
+    {
+      "blind_id": "sla-b53118f50aea1144",
+      "chatgpt": "calmness",
+      "independent": "calmness",
+      "source_label": "calmness",
+      "topic_or_scenario_family": "A person finds out they were adopted through a DNA test"
+    },
+    {
+      "blind_id": "sla-e5f73d384c4bc686",
+      "chatgpt": "relaxation",
+      "independent": "relaxation",
+      "source_label": "relaxation",
+      "topic_or_scenario_family": "Someone finds a time capsule they don't remember burying"
+    },
+    {
+      "blind_id": "sla-e7a1681a5172eed3",
+      "chatgpt": "calmness",
+      "independent": "calmness",
+      "source_label": "calmness",
+      "topic_or_scenario_family": "A student is accused of plagiarism"
+    },
+    {
+      "blind_id": "sla-f9a31fa77dd317b8",
+      "chatgpt": "relaxation",
+      "independent": "relaxation",
+      "source_label": "relaxation",
+      "topic_or_scenario_family": "A person finds a hidden letter in a used book"
+    },
+    {
+      "blind_id": "sla-fcf9291383726614",
+      "chatgpt": "relaxation",
+      "independent": "relaxation",
+      "source_label": "calmness",
+      "topic_or_scenario_family": "Someone finds their partner's bucket list"
+    }
+  ]
+}

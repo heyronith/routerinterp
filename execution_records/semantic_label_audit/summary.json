@@ -1,0 +1,14 @@
+{
+  "acceptance_ok": false,
+  "chatgpt_source_agreement": 0.8142857142857143,
+  "expenditure_usd": 0.0,
+  "independent_source_agreement": 0.8428571428571429,
+  "n_scored": 70,
+  "ok": true,
+  "overall_nominal_krippendorff_alpha": 0.9170050155242417,
+  "qualitative_findings_status": "not_located",
+  "reviewer_exact_agreement": 0.9285714285714286,
+  "t010_started": false,
+  "task": "semantic_label_audit_final_scoring",
+  "thresholds_lowered": false
+}

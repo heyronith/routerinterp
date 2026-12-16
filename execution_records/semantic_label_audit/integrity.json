@@ -1,0 +1,41 @@
+{
+  "category_counts": {
+    "anxiety": 10,
+    "calmness": 10,
+    "desperation": 10,
+    "fear": 10,
+    "frustration": 10,
+    "neutral": 10,
+    "relaxation": 10
+  },
+  "chatgpt_sha256": "641984e5223fb94185498ac8d3efa0092b732dde6613a34a53db9c8125519bdd",
+  "csv_header": [
+    "blind_id",
+    "label"
+  ],
+  "dataset_modified": false,
+  "ids_match_source_key_and_packet": true,
+  "independent_sha256": "69e84b3a27ce02b85b99f702f4db82833dcfccefdc12d1811279bd68587887d6",
+  "labels_in_response_set": true,
+  "n_items": 70,
+  "narratives_relabeled": false,
+  "ok": true,
+  "packet_sha256": "61e45cf72ac8c993c063524b03ca34929c7d35aec23789e531b96bcc5527b474",
+  "partitions": {
+    "discovery": 70
+  },
+  "rating_files_unchanged": true,
+  "response_set": [
+    "desperation",
+    "calmness",
+    "fear",
+    "frustration",
+    "anxiety",
+    "relaxation",
+    "neutral",
+    "blend_ambiguous"
+  ],
+  "source_key_sha256": "7d1072db7501f0c0f9e6efe9c5dda434ea175611560d9c38eb1ab1ce3d1f59d8",
+  "test_narratives_accessed": false,
+  "thresholds_lowered": false
+}

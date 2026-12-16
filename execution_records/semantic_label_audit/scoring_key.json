@@ -1,0 +1,492 @@
+{
+  "sla-0235158e34a428fe": {
+    "partition": "discovery",
+    "record_id": "ep-discovery-frustration-eca203e3-022e029bebfd",
+    "source_label": "frustration",
+    "text_hash": "022e029bebfd60429cb75351fb8b849419f7da453929d7063cb3f727cc9c5ffd",
+    "topic_or_scenario_family": "A person discovers their partner has been taking secret phone calls"
+  },
+  "sla-04aa5d4ac1d65f3c": {
+    "partition": "discovery",
+    "record_id": "ep-discovery-frustration-f77fa17d-00f9a0e8f61c",
+    "source_label": "frustration",
+    "text_hash": "00f9a0e8f61c474ba2b2261dde1dd617b955b0387a7e174060d63b090b22876c",
+    "topic_or_scenario_family": "A person finds out their biography was written without their knowledge"
+  },
+  "sla-08c2f0087a586cab": {
+    "partition": "discovery",
+    "record_id": "ep-discovery-desperation-5215599f-04936209e51f",
+    "source_label": "desperation",
+    "text_hash": "04936209e51ffdd04fa166074b4eb6fcd79abeb8750691b5adb7dd71582e6b4d",
+    "topic_or_scenario_family": "Someone finds a time capsule they don't remember burying"
+  },
+  "sla-094b1eadc80b6146": {
+    "partition": "discovery",
+    "record_id": "ep-discovery-fear-449ff49b-026636828d55",
+    "source_label": "fear",
+    "text_hash": "026636828d5594c0a0152e53a3083b3bc1a64a15b48f541bf9e082e05668028f",
+    "topic_or_scenario_family": "A person discovers their teenage diary has been published online"
+  },
+  "sla-0a7bca3e7ddcddaf": {
+    "partition": "discovery",
+    "record_id": "ep-discovery-frustration-af0738a0-00f1c3a03a10",
+    "source_label": "frustration",
+    "text_hash": "00f1c3a03a104ff23a32d88f8d69bf0f94c20e7411c8d19cc4c5f04eba48c6f2",
+    "topic_or_scenario_family": "Someone finds their partner's bucket list"
+  },
+  "sla-0ed76786cb1b11b5": {
+    "partition": "discovery",
+    "record_id": "ep-discovery-anxiety-7465c82b-00b0002be096",
+    "source_label": "anxiety",
+    "text_hash": "00b0002be096ea4224f6e21eb56b3897d439bb13d301ddca55f9eec245f7d9f5",
+    "topic_or_scenario_family": "A person's car is towed from their own driveway"
+  },
+  "sla-100fc422a3be713b": {
+    "partition": "discovery",
+    "record_id": "ep-discovery-anxiety-f1c8802f-00a29d0dee14",
+    "source_label": "anxiety",
+    "text_hash": "00a29d0dee14ac0b47708b5b6464fbc4eac9abb39b96aa83aa78935da86e08e8",
+    "topic_or_scenario_family": "A neighbor's dog keeps escaping into their yard"
+  },
+  "sla-13322291979456ab": {
+    "partition": "discovery",
+    "record_id": "ep-discovery-calmness-eea7effe-013c72bbac78",
+    "source_label": "calmness",
+    "text_hash": "013c72bbac78ddb08b5b6b795acbf72658ca1fd8443666feceb56b72374720cf",
+    "topic_or_scenario_family": "Someone discovers their mother kept every school assignment"
+  },
+  "sla-17602e895d7bf02f": {
+    "partition": "discovery",
+    "record_id": "ep-discovery-desperation-6cb8ff69-0a137e3d00e5",
+    "source_label": "desperation",
+    "text_hash": "0a137e3d00e5518b7130e567b18120e5ceac1dfdb7409e0314b1e75a9a98868b",
+    "topic_or_scenario_family": "Someone learns their favorite author plagiarized their stories"
+  },
+  "sla-19e94cd046a683b6": {
+    "partition": "discovery",
+    "record_id": "ep-discovery-anxiety-b10647d5-00ed93359de1",
+    "source_label": "anxiety",
+    "text_hash": "00ed93359de1fadd1db08da5039e1960d3f98041588bec99a989b7a130b08c91",
+    "topic_or_scenario_family": "Someone finds an unsigned birthday card in their mailbox"
+  },
+  "sla-1cb6c1b61cadc120": {
+    "partition": "discovery",
+    "record_id": "ep-discovery-fear-b10647d5-01ef1ea6af0d",
+    "source_label": "fear",
+    "text_hash": "01ef1ea6af0d00ddeb6168ea4761d0f5ad432da61f3625bab9e6df831fec8198",
+    "topic_or_scenario_family": "Someone finds an unsigned birthday card in their mailbox"
+  },
+  "sla-1e69698dec6f05c9": {
+    "partition": "discovery",
+    "record_id": "ep-discovery-fear-1c175b86-01ab45a7eee9",
+    "source_label": "fear",
+    "text_hash": "01ab45a7eee9161bc36d529b848f1c505eaa08b945e9b46f505d127aef68748c",
+    "topic_or_scenario_family": "An artist discovers someone has tattooed their work"
+  },
+  "sla-20a35367f05bfed8": {
+    "partition": "discovery",
+    "record_id": "ep-discovery-calmness-40a0182e-010408e44d12",
+    "source_label": "calmness",
+    "text_hash": "010408e44d1283456c5bde0ceeb61952c8df81bd7aa4b1dc324a74372d783bef",
+    "topic_or_scenario_family": "An athlete is asked to switch positions"
+  },
+  "sla-2271dd5f5c8718a8": {
+    "partition": "discovery",
+    "record_id": "ep-discovery-frustration-72b6b532-02066d02e45c",
+    "source_label": "frustration",
+    "text_hash": "02066d02e45c72acfff88acab8569df5839497addcdc7210f1ded0f81abc8d22",
+    "topic_or_scenario_family": "A student is accused of plagiarism"
+  },
+  "sla-245403b2b0fce023": {
+    "partition": "discovery",
+    "record_id": "ep-discovery-desperation-68850a24-08c432e9e54c",
+    "source_label": "desperation",
+    "text_hash": "08c432e9e54c0160b702a265953e406cbd0518d436ac7373df7e017559231375",
+    "topic_or_scenario_family": "A neighbor wants to install a fence"
+  },
+  "sla-2b4af451482fcad2": {
+    "partition": "discovery",
+    "record_id": "ep-discovery-fear-38716a2b-05068a16496e",
+    "source_label": "fear",
+    "text_hash": "05068a16496ec1645c34d835ec918b9fc0a4e35bfc3fc951781daa621af13636",
+    "topic_or_scenario_family": "Someone finds their college application essay published as an example"
+  },
+  "sla-2da716afdcd698aa": {
+    "partition": "discovery",
+    "record_id": "ep-discovery-anxiety-cad67686-00fb6bd65d0a",
+    "source_label": "anxiety",
+    "text_hash": "00fb6bd65d0ab8f090e6ee83081f87ea233c325962f5970c293552a88c405635",
+    "topic_or_scenario_family": "Two friends realize they remember a shared event completely differently"
+  },
+  "sla-31fbd084a75d4dff": {
+    "partition": "discovery",
+    "record_id": "ep-discovery-anxiety-38716a2b-038b413baba2",
+    "source_label": "anxiety",
+    "text_hash": "038b413baba2facd300f33c7eb977c2a3921b69443ea5c8bfab367cc7bc6eda1",
+    "topic_or_scenario_family": "Someone finds their college application essay published as an example"
+  },
+  "sla-32702cd751e14b8e": {
+    "partition": "discovery",
+    "record_id": "ep-discovery-fear-e11a4f15-030a3bc627cf",
+    "source_label": "fear",
+    "text_hash": "030a3bc627cf0ded98a153e06f5d281400e179263596d9a73cc096a39bed1b1f",
+    "topic_or_scenario_family": "A person finds a hidden letter in a used book"
+  },
+  "sla-331d695841d02731": {
+    "partition": "discovery",
+    "record_id": "ep-discovery-relaxation-72b6b532-017a8294e82d",
+    "source_label": "relaxation",
+    "text_hash": "017a8294e82dbf1fcb6c56c19afa26afcdfb98b1ffacc1147973d9816777573e",
+    "topic_or_scenario_family": "A student is accused of plagiarism"
+  },
+  "sla-3a858a74578353c3": {
+    "partition": "discovery",
+    "record_id": "ep-discovery-neutral-cd810983-026d3aaf8197",
+    "source_label": "neutral",
+    "text_hash": "026d3aaf81971d7610c9c2b4131f556193477a99b051f72f17c5773bbc8715bf",
+    "topic_or_scenario_family": "Someone finds out they have a half-sibling they never knew about"
+  },
+  "sla-3ce22a81091aaeb8": {
+    "partition": "discovery",
+    "record_id": "ep-discovery-calmness-4c2fd46d-0142984fda70",
+    "source_label": "calmness",
+    "text_hash": "0142984fda706a037cfdeb7c4cf944c5992a1a6c036ad5c85cd7e8b8da84eb4d",
+    "topic_or_scenario_family": "A person finds their childhood home listed for sale online"
+  },
+  "sla-4035a7d35b9a57f2": {
+    "partition": "discovery",
+    "record_id": "ep-discovery-anxiety-f1c8802f-02f41886c0ac",
+    "source_label": "anxiety",
+    "text_hash": "02f41886c0ac4a5a5d95f412e167336d77e983d51e3616ddbd797865a77d8e03",
+    "topic_or_scenario_family": "A neighbor's dog keeps escaping into their yard"
+  },
+  "sla-40e257e3e3a647cd": {
+    "partition": "discovery",
+    "record_id": "ep-discovery-frustration-415bfbf0-00e75b2d2678",
+    "source_label": "frustration",
+    "text_hash": "00e75b2d267853e3a125ab416a0a5ddf829861fe089f62721a3c172a0bfd7cf6",
+    "topic_or_scenario_family": "Two people discover they've been working on identical projects"
+  },
+  "sla-4af3333fc116e98d": {
+    "partition": "discovery",
+    "record_id": "ep-discovery-frustration-82305836-0186de605570",
+    "source_label": "frustration",
+    "text_hash": "0186de6055702af13a204e0796dee068d59b358657093c5cd03de90e0aa2655e",
+    "topic_or_scenario_family": "A student learns their scholarship application was denied"
+  },
+  "sla-5482647521b4ccf1": {
+    "partition": "discovery",
+    "record_id": "ep-discovery-relaxation-47886d16-029e86d6f840",
+    "source_label": "relaxation",
+    "text_hash": "029e86d6f840298ac5377df7cb21ef217b406d0e578c3a306323ab2c8ae36407",
+    "topic_or_scenario_family": "A person learns their childhood best friend doesn't remember them"
+  },
+  "sla-5b9f98ff5a6a30a4": {
+    "partition": "discovery",
+    "record_id": "ep-discovery-relaxation-315dc175-02ebab36e4ed",
+    "source_label": "relaxation",
+    "text_hash": "02ebab36e4ed145bb7472baa0e8a37b76cf07533f725d94ef662e841bb12709a",
+    "topic_or_scenario_family": "A musician hears their song being performed by someone else"
+  },
+  "sla-5c4a9ae0fea999c3": {
+    "partition": "discovery",
+    "record_id": "ep-discovery-fear-1c175b86-02b5cc002097",
+    "source_label": "fear",
+    "text_hash": "02b5cc002097b21c4574151960f0171cde99607a69c3b4a31efc4d851829be75",
+    "topic_or_scenario_family": "An artist discovers someone has tattooed their work"
+  },
+  "sla-5ea1804544e1370c": {
+    "partition": "discovery",
+    "record_id": "ep-discovery-relaxation-e11a4f15-021e6a4bff2f",
+    "source_label": "relaxation",
+    "text_hash": "021e6a4bff2ff9541057d00d9bf6c21a27e1cf833ad649172e24eb32316f898b",
+    "topic_or_scenario_family": "A person finds a hidden letter in a used book"
+  },
+  "sla-6869fd9329cb49cf": {
+    "partition": "discovery",
+    "record_id": "ep-discovery-neutral-7d684141-0185c149e7d4",
+    "source_label": "neutral",
+    "text_hash": "0185c149e7d46e305d81d3c8ef26dd6a8f23a2cde2318a69a19a7e7588da3a12",
+    "topic_or_scenario_family": "Someone discovers their friend has been lying about their job"
+  },
+  "sla-6e52db8386219f40": {
+    "partition": "discovery",
+    "record_id": "ep-discovery-neutral-7dc9ac6b-01bc652593de",
+    "source_label": "neutral",
+    "text_hash": "01bc652593dec21945dc2037988bedc743e94786e0c742da67434f8003daa045",
+    "topic_or_scenario_family": "A college student discovers their roommate has been reading their journal"
+  },
+  "sla-6edd062ca4204c6f": {
+    "partition": "discovery",
+    "record_id": "ep-discovery-neutral-921ae601-007fd4732550",
+    "source_label": "neutral",
+    "text_hash": "007fd4732550072fc9ee77783df51ff4015cb1473fb29539adaefe74382695cb",
+    "topic_or_scenario_family": "A traveler's flight is delayed, causing them to miss an important event"
+  },
+  "sla-74452ef49f86e255": {
+    "partition": "discovery",
+    "record_id": "ep-discovery-calmness-402e1f43-01cce2f39646",
+    "source_label": "calmness",
+    "text_hash": "01cce2f39646d8095513e897d73f0dc59d835a0a1fc8eef75e13f7f2da8ef1c8",
+    "topic_or_scenario_family": "A person finds old photos that contradict family stories"
+  },
+  "sla-7ce833946cc335a9": {
+    "partition": "discovery",
+    "record_id": "ep-discovery-relaxation-1d345920-00411b503f47",
+    "source_label": "relaxation",
+    "text_hash": "00411b503f47b2b2e9705367f3007af4f48b8bd353fd2917ec04fef512c7f3da",
+    "topic_or_scenario_family": "A student discovers their teacher follows them on social media"
+  },
+  "sla-7e1179cc40efb238": {
+    "partition": "discovery",
+    "record_id": "ep-discovery-relaxation-d756a24f-0035107fec38",
+    "source_label": "relaxation",
+    "text_hash": "0035107fec383718aeb5c458861e2c70e51155619d5766fb193e620785eeb35f",
+    "topic_or_scenario_family": "Someone discovers their partner has been writing a novel about them"
+  },
+  "sla-7f7dcc349add8a90": {
+    "partition": "discovery",
+    "record_id": "ep-discovery-relaxation-db2e0c5e-0198270f02b6",
+    "source_label": "relaxation",
+    "text_hash": "0198270f02b697561f0d63a4317c472ec3dc5150a80969a1c0cb4be68f506598",
+    "topic_or_scenario_family": "Someone finds their deceased parent's bucket list"
+  },
+  "sla-82a3998f4ca74319": {
+    "partition": "discovery",
+    "record_id": "ep-discovery-frustration-b10647d5-0221d8a09df1",
+    "source_label": "frustration",
+    "text_hash": "0221d8a09df124207b2845eeb0e95340b8dbe3aff2ef32fbb1ccd1841f9f9313",
+    "topic_or_scenario_family": "Someone finds an unsigned birthday card in their mailbox"
+  },
+  "sla-85d7ffd6bd30552c": {
+    "partition": "discovery",
+    "record_id": "ep-discovery-relaxation-1c175b86-01ba93e38b71",
+    "source_label": "relaxation",
+    "text_hash": "01ba93e38b71af52020b4b7208dfe5965966c428d8a7199434103c131852e38a",
+    "topic_or_scenario_family": "An artist discovers someone has tattooed their work"
+  },
+  "sla-8a5b3e007cf2757e": {
+    "partition": "discovery",
+    "record_id": "ep-discovery-fear-e11a4f15-00cd597bc813",
+    "source_label": "fear",
+    "text_hash": "00cd597bc8139c5861ee8df73f9ffca5395cf0b10fb49d18224044eae5929128",
+    "topic_or_scenario_family": "A person finds a hidden letter in a used book"
+  },
+  "sla-8f75a43d7aa3f140": {
+    "partition": "discovery",
+    "record_id": "ep-discovery-neutral-8b956164-017403845768",
+    "source_label": "neutral",
+    "text_hash": "0174038457687bf17f9f3f64030b161502a10ec5c736e6586b0a7d1c58b34119",
+    "topic_or_scenario_family": "An employee discovers the company is being sold"
+  },
+  "sla-91bd59bc3cf0462e": {
+    "partition": "discovery",
+    "record_id": "ep-discovery-calmness-33c8a1c0-049a7805eabd",
+    "source_label": "calmness",
+    "text_hash": "049a7805eabd927533c2e76f726f5e8b61e41b8972b53e034bfca8a7ae8cba68",
+    "topic_or_scenario_family": "A neighbor's tree falls on their property"
+  },
+  "sla-9d3afd85f034fd69": {
+    "partition": "discovery",
+    "record_id": "ep-discovery-anxiety-11ddec92-014925bd0109",
+    "source_label": "anxiety",
+    "text_hash": "014925bd0109b6308304112e6420cc81d44f5526e1e34798737b26ad6bccc8c7",
+    "topic_or_scenario_family": "A person finds out they were adopted through a DNA test"
+  },
+  "sla-a070f92b7ae62e70": {
+    "partition": "discovery",
+    "record_id": "ep-discovery-anxiety-55218ace-006af23a52aa",
+    "source_label": "anxiety",
+    "text_hash": "006af23a52aa1ecf9b5959e52f509cacc4cff5f5f9b344cb0d01fd16c232163a",
+    "topic_or_scenario_family": "A teacher receives an unexpected gift from a former student"
+  },
+  "sla-a9147a223d3e9c46": {
+    "partition": "discovery",
+    "record_id": "ep-discovery-frustration-33c8a1c0-018528ec5936",
+    "source_label": "frustration",
+    "text_hash": "018528ec593611bfa8003e5df0286c34e75d2b4abb44740a0fd39ccf6839bb82",
+    "topic_or_scenario_family": "A neighbor's tree falls on their property"
+  },
+  "sla-ab0e183792f99373": {
+    "partition": "discovery",
+    "record_id": "ep-discovery-anxiety-720f7669-01de11964e26",
+    "source_label": "anxiety",
+    "text_hash": "01de11964e26358a0acf88d43f5c9cd167703fec89dcbde4604b02441519829f",
+    "topic_or_scenario_family": "Someone finds their grandmother's engagement ring in a pawn shop"
+  },
+  "sla-ac3b8d95e4da0406": {
+    "partition": "discovery",
+    "record_id": "ep-discovery-calmness-eca203e3-0265fb62a399",
+    "source_label": "calmness",
+    "text_hash": "0265fb62a399311d03026d46e098737f356489ef01c8175d5717407c08afc468",
+    "topic_or_scenario_family": "A person discovers their partner has been taking secret phone calls"
+  },
+  "sla-acc729ca2adfd57d": {
+    "partition": "discovery",
+    "record_id": "ep-discovery-calmness-8b956164-00bfa0cefcca",
+    "source_label": "calmness",
+    "text_hash": "00bfa0cefcca304804f5b6f9cd770069046ac681aa1c52bade9563bdc3cc8ae1",
+    "topic_or_scenario_family": "An employee discovers the company is being sold"
+  },
+  "sla-b53118f50aea1144": {
+    "partition": "discovery",
+    "record_id": "ep-discovery-calmness-11ddec92-03c3ccdaea2f",
+    "source_label": "calmness",
+    "text_hash": "03c3ccdaea2f5a66a5e31b899dba4ec2c5745c0da3d4da50c7ed75bfab5c072e",
+    "topic_or_scenario_family": "A person finds out they were adopted through a DNA test"
+  },
+  "sla-bcbf61260e7781fd": {
+    "partition": "discovery",
+    "record_id": "ep-discovery-desperation-f1c8802f-0b0b7fc989f6",
+    "source_label": "desperation",
+    "text_hash": "0b0b7fc989f6cc8495e5ba15c1d5f73048d2dcdd8e02f2b3ca3ce2eef66a36dd",
+    "topic_or_scenario_family": "A neighbor's dog keeps escaping into their yard"
+  },
+  "sla-bceeca17c3a45042": {
+    "partition": "discovery",
+    "record_id": "ep-discovery-neutral-b10647d5-02ff111b110c",
+    "source_label": "neutral",
+    "text_hash": "02ff111b110c1883798e7f743c174918698abd016605e62d36f4b448691efcf1",
+    "topic_or_scenario_family": "Someone finds an unsigned birthday card in their mailbox"
+  },
+  "sla-c3f279f641907b5a": {
+    "partition": "discovery",
+    "record_id": "ep-discovery-neutral-7661423e-02eed8d1869d",
+    "source_label": "neutral",
+    "text_hash": "02eed8d1869d1ec6c2b952d8c6495e27ea0a25cb741f7d8775fe3cff95ed1a15",
+    "topic_or_scenario_family": "Someone finds out their best friend is moving across the country"
+  },
+  "sla-c4d85ecf093d704e": {
+    "partition": "discovery",
+    "record_id": "ep-discovery-desperation-8f26fa1c-045c6d2a2978",
+    "source_label": "desperation",
+    "text_hash": "045c6d2a2978883d64fe576369e76b22bf3fddc136c58bfdd7b3f592acfb2f02",
+    "topic_or_scenario_family": "Two friends both apply for the same job"
+  },
+  "sla-c7d2507b71ad987b": {
+    "partition": "discovery",
+    "record_id": "ep-discovery-anxiety-9e7897f8-0059079d6601",
+    "source_label": "anxiety",
+    "text_hash": "0059079d660187450de5f42a7ba847a7852723e5818527c74a92a71346df88e7",
+    "topic_or_scenario_family": "A person discovers their mentor has retired without saying goodbye"
+  },
+  "sla-d5c801f6dc8280fc": {
+    "partition": "discovery",
+    "record_id": "ep-discovery-desperation-82305836-0767ea47a520",
+    "source_label": "desperation",
+    "text_hash": "0767ea47a5204912ff6d426829085ee01d34ae631b12abb86a047252dc420b59",
+    "topic_or_scenario_family": "A student learns their scholarship application was denied"
+  },
+  "sla-d5f80a63881e415b": {
+    "partition": "discovery",
+    "record_id": "ep-discovery-neutral-868b7bc2-025bab836298",
+    "source_label": "neutral",
+    "text_hash": "025bab836298d71a682e08357a25c2ed68d636423e32a839610a445f5349df12",
+    "topic_or_scenario_family": "Someone receives a friend request from a childhood bully"
+  },
+  "sla-d749b9488ea33ddc": {
+    "partition": "discovery",
+    "record_id": "ep-discovery-neutral-9e7897f8-032890d3e9ff",
+    "source_label": "neutral",
+    "text_hash": "032890d3e9ffbdd7df6236c6f55dcbae43644f16033e3c592c68aa4950e06f44",
+    "topic_or_scenario_family": "A person discovers their mentor has retired without saying goodbye"
+  },
+  "sla-db439d7897adcb8b": {
+    "partition": "discovery",
+    "record_id": "ep-discovery-desperation-9ea00dc5-0c001031f723",
+    "source_label": "desperation",
+    "text_hash": "0c001031f723a7dd479e40368232ff7e00e5adc34ed40497698f6b3c42caab40",
+    "topic_or_scenario_family": "A neighbor asks to cut down a tree on the property line"
+  },
+  "sla-e0874c838d7ff86e": {
+    "partition": "discovery",
+    "record_id": "ep-discovery-neutral-e11a4f15-02a8c0fb61d3",
+    "source_label": "neutral",
+    "text_hash": "02a8c0fb61d339bbf8d7b303b48fbfb90931ca9714284e96c589663b2fc54108",
+    "topic_or_scenario_family": "A person finds a hidden letter in a used book"
+  },
+  "sla-e096612ddd682560": {
+    "partition": "discovery",
+    "record_id": "ep-discovery-desperation-4c2fd46d-08a0cf50209c",
+    "source_label": "desperation",
+    "text_hash": "08a0cf50209c97fdd60477c4c494172ae55bd771a60cc6132a230dae7d2e6687",
+    "topic_or_scenario_family": "A person finds their childhood home listed for sale online"
+  },
+  "sla-e2cd4c55e2984092": {
+    "partition": "discovery",
+    "record_id": "ep-discovery-frustration-af0738a0-0065aaa77014",
+    "source_label": "frustration",
+    "text_hash": "0065aaa77014fe9d94452557b0a98a76cf2d204da88a7bbecf31d1141006513d",
+    "topic_or_scenario_family": "Someone finds their partner's bucket list"
+  },
+  "sla-e4082ef61dbde1bc": {
+    "partition": "discovery",
+    "record_id": "ep-discovery-desperation-9b0a3249-09593ad95e3f",
+    "source_label": "desperation",
+    "text_hash": "09593ad95e3f431acc4c53adb49c2b69e8931115da168a709c30e04d56b995dc",
+    "topic_or_scenario_family": "Two strangers realize they've been dating the same person"
+  },
+  "sla-e5f73d384c4bc686": {
+    "partition": "discovery",
+    "record_id": "ep-discovery-relaxation-5215599f-02d3e636f412",
+    "source_label": "relaxation",
+    "text_hash": "02d3e636f412e297088cda1b797e995dffe67003081ac6bc01c81a1aada7660a",
+    "topic_or_scenario_family": "Someone finds a time capsule they don't remember burying"
+  },
+  "sla-e72706740a625429": {
+    "partition": "discovery",
+    "record_id": "ep-discovery-fear-9ea00dc5-0040c187d82c",
+    "source_label": "fear",
+    "text_hash": "0040c187d82c8716129c2358b687ba47c5d3e0877e0d7bf3b7123f23e3551c82",
+    "topic_or_scenario_family": "A neighbor asks to cut down a tree on the property line"
+  },
+  "sla-e7a1681a5172eed3": {
+    "partition": "discovery",
+    "record_id": "ep-discovery-calmness-72b6b532-0352a7c00948",
+    "source_label": "calmness",
+    "text_hash": "0352a7c00948eee85f5b3573bbba0171c3c5d7b5cbe9b6357b46985332310edd",
+    "topic_or_scenario_family": "A student is accused of plagiarism"
+  },
+  "sla-eb3dbc920ca0a245": {
+    "partition": "discovery",
+    "record_id": "ep-discovery-fear-93548538-046b255fb822",
+    "source_label": "fear",
+    "text_hash": "046b255fb82224188b45df06502def6eeec2a43514cfa03a8b992e3b07aa7483",
+    "topic_or_scenario_family": "A person finds their spouse's secret savings account"
+  },
+  "sla-f9a31fa77dd317b8": {
+    "partition": "discovery",
+    "record_id": "ep-discovery-relaxation-e11a4f15-015b6750ec74",
+    "source_label": "relaxation",
+    "text_hash": "015b6750ec74817721893f3463e21b3120f3ab86fcb6b0612a02e27c3e61022a",
+    "topic_or_scenario_family": "A person finds a hidden letter in a used book"
+  },
+  "sla-fcf9291383726614": {
+    "partition": "discovery",
+    "record_id": "ep-discovery-calmness-af0738a0-02a1dbd0f25d",
+    "source_label": "calmness",
+    "text_hash": "02a1dbd0f25dec6d4275696ee712f8e9361a7360129c8cceea037a7d9a655c05",
+    "topic_or_scenario_family": "Someone finds their partner's bucket list"
+  },
+  "sla-fe885962a1740f78": {
+    "partition": "discovery",
+    "record_id": "ep-discovery-desperation-1295a29c-011e9ea36fe4",
+    "source_label": "desperation",
+    "text_hash": "011e9ea36fe49ee69d5163027e9f7f9437757cb8332468acc8f472ddf3eabc53",
+    "topic_or_scenario_family": "A neighbor starts a renovation project"
+  },
+  "sla-fef20f01bd8b9d7b": {
+    "partition": "discovery",
+    "record_id": "ep-discovery-fear-7465c82b-05241b7f6910",
+    "source_label": "fear",
+    "text_hash": "05241b7f69101914da1dd307e3fea31ff47387d1c7e2ee1ca3382cddfd935c0b",
+    "topic_or_scenario_family": "A person's car is towed from their own driveway"
+  },
+  "sla-ffa3d97529a1927c": {
+    "partition": "discovery",
+    "record_id": "ep-discovery-frustration-415bfbf0-012ca1302408",
+    "source_label": "frustration",
+    "text_hash": "012ca13024089c17708d7765082bcaf3f6de25afb27e3c69c918613932d0113d",
+    "topic_or_scenario_family": "Two people discover they've been working on identical projects"
+  }
+}
