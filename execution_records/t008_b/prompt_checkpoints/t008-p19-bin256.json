@@ -1,0 +1,1603 @@
+{
+  "abcd": {
+    "complete_finite_records": true,
+    "estimands_present": [
+      "B-A",
+      "C-A",
+      "B-C",
+      "D-A",
+      "(B-C)-(D-A)"
+    ],
+    "load_meta_propagated_all_conditions": true,
+    "measurement_records": {
+      "A": {
+        "all_finite": true,
+        "complete": true,
+        "logits_present": true,
+        "math_constants_ok": true,
+        "n_end_of_core_states": 8,
+        "n_injection_records": 8,
+        "n_routing_sites": 112,
+        "n_trajectory_sites": 24,
+        "ok": true
+      },
+      "B": {
+        "all_finite": true,
+        "complete": true,
+        "logits_present": true,
+        "math_constants_ok": true,
+        "n_end_of_core_states": 8,
+        "n_injection_records": 8,
+        "n_routing_sites": 112,
+        "n_trajectory_sites": 24,
+        "ok": true
+      },
+      "C": {
+        "all_finite": true,
+        "complete": true,
+        "logits_present": true,
+        "math_constants_ok": true,
+        "n_end_of_core_states": 8,
+        "n_injection_records": 8,
+        "n_routing_sites": 112,
+        "n_trajectory_sites": 24,
+        "ok": true
+      },
+      "D": {
+        "all_finite": true,
+        "complete": true,
+        "logits_present": true,
+        "math_constants_ok": true,
+        "n_end_of_core_states": 8,
+        "n_injection_records": 8,
+        "n_routing_sites": 112,
+        "n_trajectory_sites": 24,
+        "ok": true
+      }
+    },
+    "ok": true
+  },
+  "clamp_replay": {
+    "clamp_to_self": {
+      "clamp_mode": "indices_and_weights",
+      "end_of_core_states": {
+        "max_abs_err": 0.0,
+        "n_keys": 8,
+        "ok": true
+      },
+      "logits_max_abs_err": 0.0,
+      "note": "zero-delta clamp-to-self identity over all keys/checkpoints",
+      "ok": true,
+      "routing": {
+        "n_keys": 112,
+        "n_mismatches": 0,
+        "ok": true
+      },
+      "state_trajectory": {
+        "max_abs_err": 0.0,
+        "n_keys": 24,
+        "ok": true
+      }
+    },
+    "load_meta_propagated": true,
+    "ok": true,
+    "replay_to_self": {
+      "clamp_mode": "indices_and_weights",
+      "end_of_core_states": {
+        "max_abs_err": 0.0,
+        "n_keys": 8,
+        "ok": true
+      },
+      "logits_max_abs_err": 0.0,
+      "note": "replay-to-self identity (D replays A) over all keys/checkpoints",
+      "ok": true,
+      "routing": {
+        "n_keys": 112,
+        "n_mismatches": 0,
+        "ok": true
+      },
+      "state_trajectory": {
+        "max_abs_err": 0.0,
+        "n_keys": 24,
+        "ok": true
+      }
+    }
+  },
+  "hooked_vs_original": {
+    "compared_fields": [
+      "logits",
+      "hidden_states",
+      "routing_indices",
+      "normalized_weights"
+    ],
+    "end_of_core_vs_state_after_max_abs": 0.0,
+    "final_hidden_max_abs": 0.0,
+    "hidden_states_exact": true,
+    "identical_batch_init": true,
+    "load_meta_propagated": true,
+    "logits_causal_vs_original_exact": true,
+    "logits_max_abs_causal_vs_unhooked": 0.0,
+    "logits_unhooked_vs_original_exact": true,
+    "n_routing_sites": 112,
+    "ok": true,
+    "routing_indices_exact": true,
+    "routing_normalized_weights_exact": true
+  },
+  "observed_numerical_floor": {
+    "floor": {
+      "analysis": {
+        "denominator": "sum_token_site_observations_over_routing_sites",
+        "pool": "sum_unordered_top2_disagreements_over_routing_sites",
+        "rate": "pooled_disagreements / pooled_denominator",
+        "zero_denominator": "inconclusive_for_that_prompt"
+      },
+      "n_pairwise_vs_baseline": 4,
+      "n_repeats": 5,
+      "ok": true,
+      "per_repeat": [
+        {
+          "pooled_denominator": 28672,
+          "pooled_disagreements": 0,
+          "pooled_rate": 0.0,
+          "repeat": 1
+        },
+        {
+          "pooled_denominator": 28672,
+          "pooled_disagreements": 0,
+          "pooled_rate": 0.0,
+          "repeat": 2
+        },
+        {
+          "pooled_denominator": 28672,
+          "pooled_disagreements": 0,
+          "pooled_rate": 0.0,
+          "repeat": 3
+        },
+        {
+          "pooled_denominator": 28672,
+          "pooled_disagreements": 0,
+          "pooled_rate": 0.0,
+          "repeat": 4
+        }
+      ],
+      "pooled_denominator": 114688,
+      "pooled_disagreements": 0,
+      "pooled_rate": 0.0,
+      "source": "observed_repeated_forward_disagreement",
+      "status": "evaluated",
+      "synthetic_zero_floor": false
+    },
+    "floor_comparison": {
+      "floor_pooled_rate": 0.0,
+      "passed": true,
+      "per_site_2x_multiplier_applied": false,
+      "reason": "zero_floor_requires_exact_zero_disagreement",
+      "rule": "treatment_rate == 0 when floor_rate == 0",
+      "status": "evaluated",
+      "threshold": 0.0,
+      "treatment_pooled_rate": 0.0,
+      "universal_6pct_floor_applied": false,
+      "zero_denominator_policy": {
+        "no_epsilon_cushion": true,
+        "no_post_hoc_threshold_relaxation": true,
+        "retired_per_site_2x_not_reinstated": true,
+        "rule_id": "T008-zero-denominator-exact-zero",
+        "universal_6pct_detection_floor_forbidden": true,
+        "when_floor_rate_is_zero": "observed_disagreement_rate must be exactly 0.0",
+        "when_token_count_is_zero": "inconclusive_do_not_pass"
+      }
+    },
+    "synthetic_zero_floor": false,
+    "treatment_pool": {
+      "analysis": {
+        "denominator": "sum_token_site_observations_over_routing_sites",
+        "pool": "sum_unordered_top2_disagreements_over_routing_sites",
+        "rate": "pooled_disagreements / pooled_denominator",
+        "zero_denominator": "inconclusive_for_that_prompt"
+      },
+      "n_sites": 112,
+      "ok": true,
+      "per_site": {
+        "coda|0|20": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "coda|0|21": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "coda|0|22": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "coda|0|23": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "coda|0|24": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "coda|0|25": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "coda|0|26": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "coda|0|27": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "prelude|0|0": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "prelude|0|1": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "prelude|0|2": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "prelude|0|3": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "prelude|0|4": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "prelude|0|5": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "prelude|0|6": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "prelude|0|7": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|0|10": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|0|11": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|0|12": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|0|13": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|0|14": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|0|15": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|0|16": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|0|17": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|0|18": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|0|19": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|0|8": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|0|9": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|1|10": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|1|11": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|1|12": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|1|13": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|1|14": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|1|15": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|1|16": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|1|17": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|1|18": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|1|19": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|1|8": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|1|9": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|2|10": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|2|11": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|2|12": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|2|13": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|2|14": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|2|15": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|2|16": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|2|17": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|2|18": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|2|19": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|2|8": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|2|9": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|3|10": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|3|11": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|3|12": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|3|13": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|3|14": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|3|15": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|3|16": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|3|17": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|3|18": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|3|19": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|3|8": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|3|9": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|4|10": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|4|11": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|4|12": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|4|13": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|4|14": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|4|15": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|4|16": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|4|17": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|4|18": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|4|19": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|4|8": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|4|9": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|5|10": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|5|11": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|5|12": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|5|13": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|5|14": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|5|15": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|5|16": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|5|17": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|5|18": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|5|19": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|5|8": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|5|9": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|6|10": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|6|11": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|6|12": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|6|13": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|6|14": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|6|15": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|6|16": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|6|17": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|6|18": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|6|19": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|6|8": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|6|9": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|7|10": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|7|11": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|7|12": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|7|13": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|7|14": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|7|15": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|7|16": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|7|17": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|7|18": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|7|19": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|7|8": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|7|9": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        }
+      },
+      "pooled_denominator": 28672,
+      "pooled_disagreements": 0,
+      "pooled_rate": 0.0,
+      "status": "evaluated"
+    }
+  },
+  "ok": true,
+  "pooled_identity": {
+    "identity_comparison": {
+      "floor_pooled_rate": 0.0,
+      "passed": true,
+      "per_site_2x_multiplier_applied": false,
+      "reason": "identity_requires_exact_zero",
+      "rule": "identity_pooled_rate == 0",
+      "status": "evaluated",
+      "threshold": 0.0,
+      "treatment_pooled_rate": 0.0,
+      "universal_6pct_floor_applied": false
+    },
+    "pool": {
+      "analysis": {
+        "denominator": "sum_token_site_observations_over_routing_sites",
+        "pool": "sum_unordered_top2_disagreements_over_routing_sites",
+        "rate": "pooled_disagreements / pooled_denominator",
+        "zero_denominator": "inconclusive_for_that_prompt"
+      },
+      "n_sites": 112,
+      "ok": true,
+      "per_site": {
+        "coda|0|20": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "coda|0|21": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "coda|0|22": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "coda|0|23": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "coda|0|24": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "coda|0|25": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "coda|0|26": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "coda|0|27": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "prelude|0|0": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "prelude|0|1": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "prelude|0|2": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "prelude|0|3": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "prelude|0|4": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "prelude|0|5": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "prelude|0|6": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "prelude|0|7": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|0|10": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|0|11": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|0|12": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|0|13": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|0|14": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|0|15": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|0|16": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|0|17": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|0|18": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|0|19": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|0|8": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|0|9": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|1|10": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|1|11": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|1|12": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|1|13": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|1|14": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|1|15": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|1|16": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|1|17": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|1|18": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|1|19": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|1|8": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|1|9": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|2|10": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|2|11": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|2|12": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|2|13": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|2|14": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|2|15": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|2|16": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|2|17": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|2|18": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|2|19": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|2|8": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|2|9": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|3|10": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|3|11": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|3|12": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|3|13": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|3|14": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|3|15": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|3|16": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|3|17": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|3|18": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|3|19": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|3|8": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|3|9": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|4|10": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|4|11": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|4|12": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|4|13": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|4|14": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|4|15": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|4|16": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|4|17": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|4|18": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|4|19": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|4|8": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|4|9": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|5|10": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|5|11": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|5|12": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|5|13": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|5|14": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|5|15": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|5|16": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|5|17": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|5|18": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|5|19": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|5|8": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|5|9": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|6|10": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|6|11": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|6|12": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|6|13": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|6|14": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|6|15": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|6|16": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|6|17": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|6|18": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|6|19": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|6|8": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|6|9": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|7|10": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|7|11": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|7|12": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|7|13": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|7|14": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|7|15": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|7|16": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|7|17": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|7|18": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|7|19": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|7|8": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        },
+        "recurrent|7|9": {
+          "n_disagree": 0,
+          "n_tokens": 256,
+          "rate": 0.0
+        }
+      },
+      "pooled_denominator": 28672,
+      "pooled_disagreements": 0,
+      "pooled_rate": 0.0,
+      "status": "evaluated"
+    }
+  },
+  "prompt_id": "t008-p19-bin256",
+  "reinjection": {
+    "boundaries": [
+      {
+        "captured": {
+          "atol": 0.02,
+          "equation": "h <- exp(-dt*a)*h + dt*(W e)",
+          "iteration": 0,
+          "max_abs_err_retained_plus_injected": 0.0,
+          "max_abs_err_vs_captured_after": 0.0,
+          "ok": true
+        },
+        "iteration": 0,
+        "live": {
+          "bf16_atol": 0.02,
+          "dtype": "torch.bfloat16",
+          "equation": "h <- exp(-dt*a)*h + dt*(W e)",
+          "max_abs_err_bf16_roundtrip": 0.0,
+          "max_abs_err_vs_recomposed": 0.0,
+          "max_abs_err_vs_ref_diagonal_injection": 0.0,
+          "ok": true
+        }
+      },
+      {
+        "captured": {
+          "atol": 0.02,
+          "equation": "h <- exp(-dt*a)*h + dt*(W e)",
+          "iteration": 1,
+          "max_abs_err_retained_plus_injected": 0.0,
+          "max_abs_err_vs_captured_after": 0.0,
+          "ok": true
+        },
+        "iteration": 1,
+        "live": {
+          "bf16_atol": 0.02,
+          "dtype": "torch.bfloat16",
+          "equation": "h <- exp(-dt*a)*h + dt*(W e)",
+          "max_abs_err_bf16_roundtrip": 0.0,
+          "max_abs_err_vs_recomposed": 0.0,
+          "max_abs_err_vs_ref_diagonal_injection": 0.0,
+          "ok": true
+        }
+      },
+      {
+        "captured": {
+          "atol": 0.02,
+          "equation": "h <- exp(-dt*a)*h + dt*(W e)",
+          "iteration": 2,
+          "max_abs_err_retained_plus_injected": 0.0,
+          "max_abs_err_vs_captured_after": 0.0,
+          "ok": true
+        },
+        "iteration": 2,
+        "live": {
+          "bf16_atol": 0.02,
+          "dtype": "torch.bfloat16",
+          "equation": "h <- exp(-dt*a)*h + dt*(W e)",
+          "max_abs_err_bf16_roundtrip": 0.0,
+          "max_abs_err_vs_recomposed": 0.0,
+          "max_abs_err_vs_ref_diagonal_injection": 0.0,
+          "ok": true
+        }
+      },
+      {
+        "captured": {
+          "atol": 0.02,
+          "equation": "h <- exp(-dt*a)*h + dt*(W e)",
+          "iteration": 3,
+          "max_abs_err_retained_plus_injected": 0.0,
+          "max_abs_err_vs_captured_after": 0.0,
+          "ok": true
+        },
+        "iteration": 3,
+        "live": {
+          "bf16_atol": 0.02,
+          "dtype": "torch.bfloat16",
+          "equation": "h <- exp(-dt*a)*h + dt*(W e)",
+          "max_abs_err_bf16_roundtrip": 0.0,
+          "max_abs_err_vs_recomposed": 0.0,
+          "max_abs_err_vs_ref_diagonal_injection": 0.0,
+          "ok": true
+        }
+      },
+      {
+        "captured": {
+          "atol": 0.02,
+          "equation": "h <- exp(-dt*a)*h + dt*(W e)",
+          "iteration": 4,
+          "max_abs_err_retained_plus_injected": 0.0,
+          "max_abs_err_vs_captured_after": 0.0,
+          "ok": true
+        },
+        "iteration": 4,
+        "live": {
+          "bf16_atol": 0.02,
+          "dtype": "torch.bfloat16",
+          "equation": "h <- exp(-dt*a)*h + dt*(W e)",
+          "max_abs_err_bf16_roundtrip": 0.0,
+          "max_abs_err_vs_recomposed": 0.0,
+          "max_abs_err_vs_ref_diagonal_injection": 0.0,
+          "ok": true
+        }
+      },
+      {
+        "captured": {
+          "atol": 0.02,
+          "equation": "h <- exp(-dt*a)*h + dt*(W e)",
+          "iteration": 5,
+          "max_abs_err_retained_plus_injected": 0.0,
+          "max_abs_err_vs_captured_after": 0.0,
+          "ok": true
+        },
+        "iteration": 5,
+        "live": {
+          "bf16_atol": 0.02,
+          "dtype": "torch.bfloat16",
+          "equation": "h <- exp(-dt*a)*h + dt*(W e)",
+          "max_abs_err_bf16_roundtrip": 0.0,
+          "max_abs_err_vs_recomposed": 0.0,
+          "max_abs_err_vs_ref_diagonal_injection": 0.0,
+          "ok": true
+        }
+      },
+      {
+        "captured": {
+          "atol": 0.02,
+          "equation": "h <- exp(-dt*a)*h + dt*(W e)",
+          "iteration": 6,
+          "max_abs_err_retained_plus_injected": 0.0,
+          "max_abs_err_vs_captured_after": 0.0,
+          "ok": true
+        },
+        "iteration": 6,
+        "live": {
+          "bf16_atol": 0.02,
+          "dtype": "torch.bfloat16",
+          "equation": "h <- exp(-dt*a)*h + dt*(W e)",
+          "max_abs_err_bf16_roundtrip": 0.0,
+          "max_abs_err_vs_recomposed": 0.0,
+          "max_abs_err_vs_ref_diagonal_injection": 0.0,
+          "ok": true
+        }
+      },
+      {
+        "captured": {
+          "atol": 0.02,
+          "equation": "h <- exp(-dt*a)*h + dt*(W e)",
+          "iteration": 7,
+          "max_abs_err_retained_plus_injected": 0.0,
+          "max_abs_err_vs_captured_after": 0.0,
+          "ok": true
+        },
+        "iteration": 7,
+        "live": {
+          "bf16_atol": 0.02,
+          "dtype": "torch.bfloat16",
+          "equation": "h <- exp(-dt*a)*h + dt*(W e)",
+          "max_abs_err_bf16_roundtrip": 0.0,
+          "max_abs_err_vs_recomposed": 0.0,
+          "max_abs_err_vs_ref_diagonal_injection": 0.0,
+          "ok": true
+        }
+      }
+    ],
+    "ok": true
+  },
+  "routing_stability_b1": {
+    "batch_size": 1,
+    "n_repeats": 5,
+    "observed_floor": {
+      "analysis": {
+        "denominator": "sum_token_site_observations_over_routing_sites",
+        "pool": "sum_unordered_top2_disagreements_over_routing_sites",
+        "rate": "pooled_disagreements / pooled_denominator",
+        "zero_denominator": "inconclusive_for_that_prompt"
+      },
+      "n_pairwise_vs_baseline": 4,
+      "n_repeats": 5,
+      "ok": true,
+      "per_repeat": [
+        {
+          "pooled_denominator": 28672,
+          "pooled_disagreements": 0,
+          "pooled_rate": 0.0,
+          "repeat": 1
+        },
+        {
+          "pooled_denominator": 28672,
+          "pooled_disagreements": 0,
+          "pooled_rate": 0.0,
+          "repeat": 2
+        },
+        {
+          "pooled_denominator": 28672,
+          "pooled_disagreements": 0,
+          "pooled_rate": 0.0,
+          "repeat": 3
+        },
+        {
+          "pooled_denominator": 28672,
+          "pooled_disagreements": 0,
+          "pooled_rate": 0.0,
+          "repeat": 4
+        }
+      ],
+      "pooled_denominator": 114688,
+      "pooled_disagreements": 0,
+      "pooled_rate": 0.0,
+      "source": "observed_repeated_forward_disagreement",
+      "status": "evaluated",
+      "synthetic_zero_floor": false
+    },
+    "ok": true,
+    "per_repeat": [
+      {
+        "n_disagree": 0,
+        "n_tokens": 28672,
+        "ok": true,
+        "repeat": 1
+      },
+      {
+        "n_disagree": 0,
+        "n_tokens": 28672,
+        "ok": true,
+        "repeat": 2
+      },
+      {
+        "n_disagree": 0,
+        "n_tokens": 28672,
+        "ok": true,
+        "repeat": 3
+      },
+      {
+        "n_disagree": 0,
+        "n_tokens": 28672,
+        "ok": true,
+        "repeat": 4
+      }
+    ],
+    "preregistered_repeats": 5,
+    "require_exact_identity": true
+  },
+  "seq_bin": 256,
+  "text_sha256": "c8e6e14ece109a800f9350565231e84c2dbdf916034fc782cf908f9e8c5a4fc6",
+  "token_ids_sha256": "d2d8a180e818511150114f6f6fba4a8ca1957500392899de8f56b55a7240cec6"
+}

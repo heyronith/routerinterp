@@ -1,6 +1,6 @@
 # Roadmap
 
-**Status:** Phase 1 **complete**. IPR-01 **CLEARED**. Pretrained path through **T005-S2-J** executed/archived. **ITR-01** remediations through **R4** archived; research-lead clearance **PASS WITH NON-BLOCKING RECOMMENDATIONS** (stock-kernel equivalence **not blocking**). **T005 complete**. **T006 complete**. **T007** family complete (`$0`). **T008-A** / **T008-A-R1** / **T008-A-R2** instrumentation validation preparation complete (`$0`; no paid launch); awaiting research-lead approval of execution plan.  
+**Status:** Phase 1 **complete**. IPR-01 **CLEARED**. Pretrained path through **T005-S2-J** executed/archived. **ITR-01** remediations through **R4** archived; research-lead clearance **PASS WITH NON-BLOCKING RECOMMENDATIONS** (stock-kernel equivalence **not blocking**). **T005 complete**. **T006 complete**. **T007** family complete (`$0`). **T008-A** family preparation complete. **T008-B** pretrained instrumentation validation executed; awaiting research-lead audit.  
 
 
 **Budget (T005-P-R1 / T005-M):** project target **$100** (≤$30 credits; overrun needs explicit user approval, not auto-abandon); personal max **$70**; conservative planning **$55** (historical platform ≈**$5.06** + phase ceilings). Ledger auth ≈**$13.05** ≠ platform billed. Fail-closed authorizations preserved. Huginn-500B only; replication deferred. H1 confirmatory (power-gated); H2 confirmatory gated on H1; H3 pre-registered exploratory.
@@ -114,7 +114,8 @@ May proceed after IPR-01 clearance. T005-A is the authorized local preparation; 
 | T008-A | Instrumentation validation preparation (preflight, campaign, prereg, Modal readiness; $0) | **Prepare complete** — evidence `execution_records/t008_a/` (preserved) |
 | T008-A-R1 | Execution readiness corrections (32-prompt catalog, pooled math, detached Modal, stop-on-fail; $0) | **Prepare complete** — evidence `execution_records/t008_a_r1/` (preserved); **no GPU yet** |
 | T008-A-R2 | Final launch readiness (5 stability repeats, observed floor, catalog SHA pin, termination/watchdog, suite N; $0) | **Prepare complete** — evidence `execution_records/t008_a_r2/`; **no GPU yet** |
-| T008 | Instrumentation validation execution (hooked=unhooked; identity; engineering positive control; throughput; expanded prefix-cache) | Prepared in T008-A-R2; **not launched** |
+| T008-B | Pretrained instrumentation validation execution (32 prompts; Path-C L40S; $8 ceiling) | **Executed** — evidence `execution_records/t008_b/`; awaiting research-lead audit |
+| T008 | Instrumentation validation (hooked=unhooked; identity; engineering positive control; throughput; expanded prefix-cache) | **T008-B executed**; audit pending; IPR-02 not started |
 | IPR-02 | Phase 2 external review | Pending (after T008) |
 
 ## Phase 3 — Representations

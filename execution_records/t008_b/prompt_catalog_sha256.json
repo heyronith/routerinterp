@@ -1,0 +1,11 @@
+{
+  "catalog_sha256": "054f062c9f28cc95b8ec1014caf5c57bd222b1552dea87619af28ccdf0277082",
+  "n_prompts": 32,
+  "verification": {
+    "committed_catalog_sha256": "054f062c9f28cc95b8ec1014caf5c57bd222b1552dea87619af28ccdf0277082",
+    "errors": [],
+    "live_catalog_sha256": "054f062c9f28cc95b8ec1014caf5c57bd222b1552dea87619af28ccdf0277082",
+    "ok": true,
+    "verified_before_scoring": true
+  }
+}

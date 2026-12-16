@@ -1,0 +1,58 @@
+[
+  {
+    "object_id": "ap-VYgQyYMm4tiQn2nQqDWiza",
+    "description": "routerinterp-cpu-t008-preflight",
+    "environment": "main",
+    "interval_start": "2026-12-16T01:00:00",
+    "resource": "Network Egress",
+    "cost": "0.00000145"
+  },
+  {
+    "object_id": "ap-VYgQyYMm4tiQn2nQqDWiza",
+    "description": "routerinterp-cpu-t008-preflight",
+    "environment": "main",
+    "interval_start": "2026-12-16T01:00:00",
+    "resource": "CPU",
+    "cost": "0.00021021"
+  },
+  {
+    "object_id": "ap-VYgQyYMm4tiQn2nQqDWiza",
+    "description": "routerinterp-cpu-t008-preflight",
+    "environment": "main",
+    "interval_start": "2026-12-16T01:00:00",
+    "resource": "Memory",
+    "cost": "0.00014221"
+  },
+  {
+    "object_id": "ap-hTY7REq7GhngXzYRSvp0A2",
+    "description": "routerinterp-pytorch-l40s-t008",
+    "environment": "main",
+    "interval_start": "2026-12-16T01:00:00",
+    "resource": "Memory",
+    "cost": "0.04743957"
+  },
+  {
+    "object_id": "ap-hTY7REq7GhngXzYRSvp0A2",
+    "description": "routerinterp-pytorch-l40s-t008",
+    "environment": "main",
+    "interval_start": "2026-12-16T01:00:00",
+    "resource": "Network Egress",
+    "cost": "0.00000235"
+  },
+  {
+    "object_id": "ap-hTY7REq7GhngXzYRSvp0A2",
+    "description": "routerinterp-pytorch-l40s-t008",
+    "environment": "main",
+    "interval_start": "2026-12-16T01:00:00",
+    "resource": "CPU",
+    "cost": "0.04674774"
+  },
+  {
+    "object_id": "ap-hTY7REq7GhngXzYRSvp0A2",
+    "description": "routerinterp-pytorch-l40s-t008",
+    "environment": "main",
+    "interval_start": "2026-12-16T01:00:00",
+    "resource": "L40S",
+    "cost": "0.24584570"
+  }
+]

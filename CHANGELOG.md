@@ -4,6 +4,12 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T008-B — Pretrained instrumentation validation (2026-12-15)
+
+- Executed committed T008 campaign: CPU preflight then detached L40S Path-C; 32 prompts × 5 stability repeats; frozen positive/negative controls; 24 prefix-cache comparisons.
+- Archived per-prompt checkpoints, empirical floors, throughput/memory, termination verification, and expenditure reconciliation.
+- Ledger `$3.0475504` / Modal billed `$0.34038923` within `$8`. Evidence `execution_records/t008_b/`. Awaiting research-lead audit. No T009.
+
 ### T008-A-R2 — Final launch readiness (2026-12-15)
 
 - Execute all five preregistered routing-stability repeats per prompt.

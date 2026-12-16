@@ -1,0 +1,38 @@
+{
+  "cpu_app_id": "ap-VYgQyYMm4tiQn2nQqDWiza",
+  "cpu_termination": {
+    "app_id": "ap-VYgQyYMm4tiQn2nQqDWiza",
+    "app_id_matched": true,
+    "evidence_app_id": "ap-VYgQyYMm4tiQn2nQqDWiza",
+    "method": "app.stop+info",
+    "ok": true,
+    "state": "STOPPED",
+    "stopped_at": "2026-12-16 01:38:57.438451+00:00",
+    "stopped_by": "ronithworks",
+    "verified": true,
+    "version": null
+  },
+  "gpu_app_id": "ap-hTY7REq7GhngXzYRSvp0A2",
+  "gpu_function_call_id": "fc-01M9Y81Z7TWGW1HY7D0SJRWJ4G",
+  "gpu_termination_evidence": {
+    "app_id": "ap-hTY7REq7GhngXzYRSvp0A2",
+    "app_id_matched": true,
+    "evidence_app_id": "ap-hTY7REq7GhngXzYRSvp0A2",
+    "method": "app.stop+info",
+    "ok": true,
+    "state": "STOPPED",
+    "stopped_at": "2026-12-16 01:46:51.056200+00:00",
+    "stopped_by": "ronithworks",
+    "verified": true,
+    "version": null
+  },
+  "gpu_termination_verification": {
+    "app_id": "ap-hTY7REq7GhngXzYRSvp0A2",
+    "app_id_matched": true,
+    "ok": true,
+    "require_verified_termination": true,
+    "state": "STOPPED",
+    "verified": true
+  },
+  "ok": true
+}

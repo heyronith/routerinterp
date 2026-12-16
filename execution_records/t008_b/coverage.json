@@ -1,0 +1,14 @@
+{
+  "complete": true,
+  "coverage_by_bin": {
+    "128": 8,
+    "256": 8,
+    "32": 8,
+    "64": 8
+  },
+  "extra": [],
+  "missing": [],
+  "n_completed": 32,
+  "n_expected": 32,
+  "ok": true
+}

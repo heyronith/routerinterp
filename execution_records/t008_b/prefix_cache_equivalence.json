@@ -1,0 +1,324 @@
+{
+  "comparisons": [
+    {
+      "completed_recurrences": 2,
+      "detail": {
+        "exact_agreement": true,
+        "expert_identities_and_weights_ok": true,
+        "hidden_exact": true,
+        "logits_exact": true,
+        "ok": true
+      },
+      "exact_agreement": true,
+      "kind": "h1_three_layer",
+      "seq_len": 32
+    },
+    {
+      "completed_recurrences": 2,
+      "detail": {
+        "exact_agreement": true,
+        "expert_identities_and_weights_ok": true,
+        "hidden_exact": true,
+        "logits_exact": true,
+        "ok": true
+      },
+      "exact_agreement": true,
+      "kind": "h2_full_tail",
+      "seq_len": 32
+    },
+    {
+      "completed_recurrences": 2,
+      "detail": {
+        "exact_agreement": true,
+        "expert_identities_and_weights_ok": true,
+        "hidden_exact": true,
+        "logits_exact": true,
+        "ok": true
+      },
+      "exact_agreement": true,
+      "kind": "h1_three_layer",
+      "seq_len": 64
+    },
+    {
+      "completed_recurrences": 2,
+      "detail": {
+        "exact_agreement": true,
+        "expert_identities_and_weights_ok": true,
+        "hidden_exact": true,
+        "logits_exact": true,
+        "ok": true
+      },
+      "exact_agreement": true,
+      "kind": "h2_full_tail",
+      "seq_len": 64
+    },
+    {
+      "completed_recurrences": 2,
+      "detail": {
+        "exact_agreement": true,
+        "expert_identities_and_weights_ok": true,
+        "hidden_exact": true,
+        "logits_exact": true,
+        "ok": true
+      },
+      "exact_agreement": true,
+      "kind": "h1_three_layer",
+      "seq_len": 128
+    },
+    {
+      "completed_recurrences": 2,
+      "detail": {
+        "exact_agreement": true,
+        "expert_identities_and_weights_ok": true,
+        "hidden_exact": true,
+        "logits_exact": true,
+        "ok": true
+      },
+      "exact_agreement": true,
+      "kind": "h2_full_tail",
+      "seq_len": 128
+    },
+    {
+      "completed_recurrences": 2,
+      "detail": {
+        "exact_agreement": true,
+        "expert_identities_and_weights_ok": true,
+        "hidden_exact": true,
+        "logits_exact": true,
+        "ok": true
+      },
+      "exact_agreement": true,
+      "kind": "h1_three_layer",
+      "seq_len": 256
+    },
+    {
+      "completed_recurrences": 2,
+      "detail": {
+        "exact_agreement": true,
+        "expert_identities_and_weights_ok": true,
+        "hidden_exact": true,
+        "logits_exact": true,
+        "ok": true
+      },
+      "exact_agreement": true,
+      "kind": "h2_full_tail",
+      "seq_len": 256
+    },
+    {
+      "completed_recurrences": 4,
+      "detail": {
+        "exact_agreement": true,
+        "expert_identities_and_weights_ok": true,
+        "hidden_exact": true,
+        "logits_exact": true,
+        "ok": true
+      },
+      "exact_agreement": true,
+      "kind": "h1_three_layer",
+      "seq_len": 32
+    },
+    {
+      "completed_recurrences": 4,
+      "detail": {
+        "exact_agreement": true,
+        "expert_identities_and_weights_ok": true,
+        "hidden_exact": true,
+        "logits_exact": true,
+        "ok": true
+      },
+      "exact_agreement": true,
+      "kind": "h2_full_tail",
+      "seq_len": 32
+    },
+    {
+      "completed_recurrences": 4,
+      "detail": {
+        "exact_agreement": true,
+        "expert_identities_and_weights_ok": true,
+        "hidden_exact": true,
+        "logits_exact": true,
+        "ok": true
+      },
+      "exact_agreement": true,
+      "kind": "h1_three_layer",
+      "seq_len": 64
+    },
+    {
+      "completed_recurrences": 4,
+      "detail": {
+        "exact_agreement": true,
+        "expert_identities_and_weights_ok": true,
+        "hidden_exact": true,
+        "logits_exact": true,
+        "ok": true
+      },
+      "exact_agreement": true,
+      "kind": "h2_full_tail",
+      "seq_len": 64
+    },
+    {
+      "completed_recurrences": 4,
+      "detail": {
+        "exact_agreement": true,
+        "expert_identities_and_weights_ok": true,
+        "hidden_exact": true,
+        "logits_exact": true,
+        "ok": true
+      },
+      "exact_agreement": true,
+      "kind": "h1_three_layer",
+      "seq_len": 128
+    },
+    {
+      "completed_recurrences": 4,
+      "detail": {
+        "exact_agreement": true,
+        "expert_identities_and_weights_ok": true,
+        "hidden_exact": true,
+        "logits_exact": true,
+        "ok": true
+      },
+      "exact_agreement": true,
+      "kind": "h2_full_tail",
+      "seq_len": 128
+    },
+    {
+      "completed_recurrences": 4,
+      "detail": {
+        "exact_agreement": true,
+        "expert_identities_and_weights_ok": true,
+        "hidden_exact": true,
+        "logits_exact": true,
+        "ok": true
+      },
+      "exact_agreement": true,
+      "kind": "h1_three_layer",
+      "seq_len": 256
+    },
+    {
+      "completed_recurrences": 4,
+      "detail": {
+        "exact_agreement": true,
+        "expert_identities_and_weights_ok": true,
+        "hidden_exact": true,
+        "logits_exact": true,
+        "ok": true
+      },
+      "exact_agreement": true,
+      "kind": "h2_full_tail",
+      "seq_len": 256
+    },
+    {
+      "completed_recurrences": 6,
+      "detail": {
+        "exact_agreement": true,
+        "expert_identities_and_weights_ok": true,
+        "hidden_exact": true,
+        "logits_exact": true,
+        "ok": true
+      },
+      "exact_agreement": true,
+      "kind": "h1_three_layer",
+      "seq_len": 32
+    },
+    {
+      "completed_recurrences": 6,
+      "detail": {
+        "exact_agreement": true,
+        "expert_identities_and_weights_ok": true,
+        "hidden_exact": true,
+        "logits_exact": true,
+        "ok": true
+      },
+      "exact_agreement": true,
+      "kind": "h2_full_tail",
+      "seq_len": 32
+    },
+    {
+      "completed_recurrences": 6,
+      "detail": {
+        "exact_agreement": true,
+        "expert_identities_and_weights_ok": true,
+        "hidden_exact": true,
+        "logits_exact": true,
+        "ok": true
+      },
+      "exact_agreement": true,
+      "kind": "h1_three_layer",
+      "seq_len": 64
+    },
+    {
+      "completed_recurrences": 6,
+      "detail": {
+        "exact_agreement": true,
+        "expert_identities_and_weights_ok": true,
+        "hidden_exact": true,
+        "logits_exact": true,
+        "ok": true
+      },
+      "exact_agreement": true,
+      "kind": "h2_full_tail",
+      "seq_len": 64
+    },
+    {
+      "completed_recurrences": 6,
+      "detail": {
+        "exact_agreement": true,
+        "expert_identities_and_weights_ok": true,
+        "hidden_exact": true,
+        "logits_exact": true,
+        "ok": true
+      },
+      "exact_agreement": true,
+      "kind": "h1_three_layer",
+      "seq_len": 128
+    },
+    {
+      "completed_recurrences": 6,
+      "detail": {
+        "exact_agreement": true,
+        "expert_identities_and_weights_ok": true,
+        "hidden_exact": true,
+        "logits_exact": true,
+        "ok": true
+      },
+      "exact_agreement": true,
+      "kind": "h2_full_tail",
+      "seq_len": 128
+    },
+    {
+      "completed_recurrences": 6,
+      "detail": {
+        "exact_agreement": true,
+        "expert_identities_and_weights_ok": true,
+        "hidden_exact": true,
+        "logits_exact": true,
+        "ok": true
+      },
+      "exact_agreement": true,
+      "kind": "h1_three_layer",
+      "seq_len": 256
+    },
+    {
+      "completed_recurrences": 6,
+      "detail": {
+        "exact_agreement": true,
+        "expert_identities_and_weights_ok": true,
+        "hidden_exact": true,
+        "logits_exact": true,
+        "ok": true
+      },
+      "exact_agreement": true,
+      "kind": "h2_full_tail",
+      "seq_len": 256
+    }
+  ],
+  "diverse_natural_text_inputs": true,
+  "multiple_recurrence_boundaries": [
+    2,
+    4,
+    6
+  ],
+  "n_comparisons": 24,
+  "ok": true
+}
