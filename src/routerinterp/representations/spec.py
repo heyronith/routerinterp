@@ -15,13 +15,21 @@ from routerinterp.fidelity.numerical_policy import (
 from routerinterp.models.pins import load_huginn_pins
 
 TASK_ID = "T010"
-TASK_LABEL = "T010-A"
-BASELINE = "32607af924125331b89025ab18fbf09e06437ad8"
+TASK_LABEL = "T010-A-R1"
+T010_A_BASELINE = "32607af924125331b89025ab18fbf09e06437ad8"
+BASELINE = "d3a9e8e5babff78e77f0a40294aac3a78bf47202"
 AUTHORIZED_EXPENDITURE_USD = 0.0
 PROPOSED_SMOKE_CEILING_USD = 0.50
 PROPOSED_FULL_RUN_CEILING_USD = 2.00
 SMOKE_RUN_ID = "T010-A-pretrained-extraction-smoke"
 FULL_RUN_ID = "T010-B-pretrained-extraction-full"
+FULL_RUN_DISABLED = True
+SMOKE_PRIMARY_CATEGORIES = (
+    "desperation",
+    "relaxation",
+    "calmness",
+    "anxiety",
+)
 
 N_PRIMARY_DISCOVERY = 840
 N_DENOISING_NEUTRALS = 120
@@ -122,6 +130,11 @@ def locked_extraction_policy() -> dict[str, object]:
         "validation_narratives_forbidden": True,
         "direction_estimation_forbidden": True,
         "t011_forbidden": True,
+        "full_run_disabled": FULL_RUN_DISABLED,
+        "special_token_policy": "bos_no_eos",
+        "inference_mode_required": True,
+        "atomic_writes_required": True,
+        "identity_bound_resume": True,
         "pins": pretrained_pins_record(),
         "dataset_hashes": PRIMARY_HASHES,
     }

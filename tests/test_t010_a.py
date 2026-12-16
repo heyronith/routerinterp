@@ -36,10 +36,10 @@ from routerinterp.representations.extract import (
 )
 from routerinterp.representations.spec import (
     AUTHORIZED_EXPENDITURE_USD,
-    BASELINE,
     DENOISING_POOL,
     PRIMARY_POOL,
     SMOKE_RUN_ID,
+    T010_A_BASELINE,
     locked_extraction_policy,
 )
 from routerinterp.representations.tokenize import (
@@ -63,7 +63,7 @@ def _model():
 
 def test_locked_policy_and_baseline() -> None:
     policy = locked_extraction_policy()
-    assert BASELINE == "32607af924125331b89025ab18fbf09e06437ad8"
+    assert T010_A_BASELINE == "32607af924125331b89025ab18fbf09e06437ad8"
     assert policy["policy_id"] == POLICY_ID
     assert policy["batch_size"] == SCIENTIFIC_BATCH_SIZE == 1
     assert policy["dtype"] == "bfloat16"
@@ -83,6 +83,9 @@ def test_extraction_geometry_and_iteration_indexing() -> None:
         tokenizer,
         max_positions=model.cfg.max_positions,
         tokenizer_id="cpu_fixture_char",
+        special_token_policy="cpu_fixture_char",
+        add_bos=False,
+        add_eos=False,
     )
     capture = capture_end_of_core(
         model,
@@ -112,6 +115,9 @@ def test_hook_correctness_matches_instrumentation() -> None:
         tokenizer,
         max_positions=model.cfg.max_positions,
         tokenizer_id="cpu_fixture_char",
+        special_token_policy="cpu_fixture_char",
+        add_bos=False,
+        add_eos=False,
     )
     capture = capture_end_of_core(
         model,
@@ -142,6 +148,9 @@ def test_silent_truncation_is_rejected() -> None:
             tokenizer,
             max_positions=model.cfg.max_positions,
             tokenizer_id="cpu_fixture_char",
+            special_token_policy="cpu_fixture_char",
+            add_bos=False,
+            add_eos=False,
         )
 
 
@@ -152,6 +161,9 @@ def test_batch_size_not_one_is_rejected() -> None:
         tokenizer,
         max_positions=model.cfg.max_positions,
         tokenizer_id="cpu_fixture_char",
+        special_token_policy="cpu_fixture_char",
+        add_bos=False,
+        add_eos=False,
     )
     tokens = torch.tensor(
         [list(tokenized.token_ids), list(tokenized.token_ids)], dtype=torch.long

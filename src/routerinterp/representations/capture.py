@@ -16,6 +16,12 @@ from routerinterp.instrumentation.conditions import run_causal_condition
 from routerinterp.instrumentation.geometry import is_cpu_fixture_model
 from routerinterp.instrumentation.hooks import InstrumentationRecord
 from routerinterp.representations.errors import ExtractionError
+from routerinterp.representations.runtime import (
+    assert_inference_mode,
+    assert_tokens_on_model_device,
+    place_tokens,
+    verify_pretrained_checkpoint,
+)
 from routerinterp.representations.spec import CAPTURE_SITE, LAST_TOKEN_POLICY
 from routerinterp.runtime.huginn import HuginnMinimal
 
@@ -28,6 +34,17 @@ def end_of_core_physical_layer(model: HuginnMinimal) -> int:
             "pretrained extraction requires physical end-of-core layer 19"
         )
     return END_OF_CORE_PHYSICAL_LAYER
+
+
+def assert_finite_tensor(tensor: Tensor, *, context: str) -> None:
+    if not bool(torch.isfinite(tensor).all()):
+        raise ExtractionError(f"non-finite activation values in {context}")
+
+
+def assert_finite_values(values: list[float], *, context: str) -> None:
+    for value in values:
+        if value != value or value in {float("inf"), float("-inf")}:
+            raise ExtractionError(f"non-finite activation values in {context}")
 
 
 def _tensor_sha256(tensor: Tensor) -> str:
@@ -87,6 +104,8 @@ def assert_capture_geometry(
                 f"state of iteration {it + 1}"
             )
     last = record.end_of_core_states[loop_times - 1]
+    for it, state in record.end_of_core_states.items():
+        assert_finite_tensor(state, context=f"end_of_core[{it}]")
     if last_token_index != n_tokens - 1:
         raise ExtractionError("last-token index must be n_tokens - 1")
     return {
@@ -104,6 +123,7 @@ def assert_capture_geometry(
     }
 
 
+@torch.inference_mode()
 def capture_end_of_core(
     model: HuginnMinimal,
     token_ids: list[int] | tuple[int, ...],
@@ -115,7 +135,11 @@ def capture_end_of_core(
     """Run unmodified condition A and capture last-token end-of-core states."""
     if not token_ids:
         raise ExtractionError("token_ids must be non-empty")
-    tokens = torch.tensor([list(token_ids)], dtype=torch.long)
+    inference = assert_inference_mode()
+    if not allow_cpu_fixture:
+        verify_pretrained_checkpoint(model, load_meta)
+    tokens = place_tokens(token_ids, model=model)
+    placement = assert_tokens_on_model_device(tokens, model)
     assert_scientific_batch_geometry(tokens, context="t010_extraction")
     n_tokens = int(tokens.shape[1])
     if last_token_index != n_tokens - 1:
@@ -142,6 +166,9 @@ def capture_end_of_core(
     for it in range(int(model.cfg.loop_times)):
         state = record.end_of_core_states[it]
         vector = last_token_vector(state, last_token_index=last_token_index)
+        assert_finite_tensor(vector, context=f"last_token[{it}]")
+        values = [float(v) for v in vector.float().tolist()]
+        assert_finite_values(values, context=f"last_token_values[{it}]")
         iterations.append(
             {
                 "recurrent_iteration": it,
@@ -152,7 +179,7 @@ def capture_end_of_core(
                 "n_tokens": n_tokens,
                 "model_dim": int(vector.numel()),
                 "dtype": str(vector.dtype).replace("torch.", ""),
-                "last_token_values": [float(v) for v in vector.float().tolist()],
+                "last_token_values": values,
                 "last_token_sha256": _tensor_sha256(vector),
                 "full_state_sha256": _tensor_sha256(state),
             }
@@ -165,4 +192,7 @@ def capture_end_of_core(
         "iterations": iterations,
         "n_iterations": len(iterations),
         "full_activation_dump": False,
+        "inference_mode": inference,
+        "token_placement": placement,
+        "finite_activations": True,
     }

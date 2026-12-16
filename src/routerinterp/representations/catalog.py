@@ -35,14 +35,14 @@ def assert_discovery_row(row: dict[str, Any], *, pool: str) -> None:
         raise PartitionIsolationError(
             f"extraction refuses partition {part!r}; discovery only"
         )
+    observed_pool = row.get("pool")
     if pool == PRIMARY_POOL:
-        if row.get("pool") not in {None, PRIMARY_POOL, "primary"}:
-            if row.get("pool") == DENOISING_POOL:
-                raise PartitionIsolationError(
-                    "primary catalog received a denoising-neutral row"
-                )
+        if observed_pool != PRIMARY_POOL:
+            raise PartitionIsolationError(
+                f"primary extraction requires pool 'primary', got {observed_pool!r}"
+            )
     elif pool == DENOISING_POOL:
-        if row.get("pool") != DENOISING_POOL:
+        if observed_pool != DENOISING_POOL:
             raise PartitionIsolationError(
                 "denoising catalog received a non-denoising row"
             )

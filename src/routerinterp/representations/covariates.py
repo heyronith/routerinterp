@@ -2,17 +2,21 @@
 
 from __future__ import annotations
 
+import hashlib
 from pathlib import Path
 from typing import Any
 
 from routerinterp.datasets.normalize import word_count
 from routerinterp.datasets.qc import QCEngine
 from routerinterp.datasets.vad import (
+    EXPECTED_LEXICON_SHA256,
     extracted_root,
     map_narrative_words,
     parse_lexicon,
     tokenize_words,
+    verify_local_lexicon,
 )
+from routerinterp.representations.errors import ExtractionError
 
 MISSING_LEXICON_REASON = "nrc_vad_lexicon_absent_or_unverified"
 EMPTY_WORD_REASON = "no_word_tokens"
@@ -22,12 +26,29 @@ def _lexicon_path() -> Path:
     return extracted_root() / "NRC-VAD-Lexicon-v2.1.txt"
 
 
-def load_local_lexicon_or_none() -> dict[str, tuple[float, float, float]] | None:
-    """Load a local lexicon if present. Never download during T010-A."""
+def load_verified_lexicon_or_none() -> dict[str, tuple[float, float, float]] | None:
+    """Load the local lexicon only after checksum verification. Never download."""
     path = _lexicon_path()
     if not path.is_file():
         return None
+    report = verify_local_lexicon(download=False)
+    if not report.get("ok"):
+        raise ExtractionError("NRC VAD lexicon checksum verification failed")
+    checksums = report.get("checksums") or {}
+    if checksums.get("lexicon_sha256") != EXPECTED_LEXICON_SHA256:
+        raise ExtractionError("NRC VAD lexicon SHA-256 does not match the pin")
+    verified = extracted_root() / "NRC-VAD-Lexicon-v2.1.txt"
+    if path.resolve() != verified.resolve():
+        raise ExtractionError("NRC VAD lexicon path is not the verified artifact")
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    if digest != EXPECTED_LEXICON_SHA256:
+        raise ExtractionError("NRC VAD lexicon SHA-256 does not match the pin")
     return parse_lexicon(path)
+
+
+def load_local_lexicon_or_none() -> dict[str, tuple[float, float, float]] | None:
+    """Compatibility wrapper that now requires checksum verification."""
+    return load_verified_lexicon_or_none()
 
 
 def _mean_word_length(words: list[str]) -> float | None:

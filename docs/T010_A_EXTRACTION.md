@@ -1,6 +1,6 @@
 # T010-A representation extraction implementation
 
-**Status:** implemented for independent audit. Pretrained extraction is **not executed**.  
+**Status:** T010-A implementation record. T010-A-R1 readiness corrections are in `docs/T010_A_R1_READINESS.md`. Pretrained extraction is **not executed**.  
 **Baseline:** `32607af924125331b89025ab18fbf09e06437ad8`  
 **Expenditure:** `$0`. GPU jobs were not launched.
 

@@ -1,6 +1,6 @@
 # Roadmap
 
-**Status:** Phase 1 **complete**. IPR-01 **CLEARED**. **T005–T008 complete**. **IPR-02 CLEARED** (research-lead PASS WITH NON-BLOCKING RECOMMENDATIONS at `c5124cd…`). **T009-A** and **T009-A-R1** accepted with conditions; **T009-B** executed; **T009-B-R1** executed; **T009 construct-selection amendment and T010 readiness** executed (`$0`); awaiting independent audit. **T010-A** representation-extraction implementation executed (`$0`); pretrained extraction not executed; awaiting independent audit. T011 not started.  
+**Status:** Phase 1 **complete**. IPR-01 **CLEARED**. **T005–T008 complete**. **IPR-02 CLEARED** (research-lead PASS WITH NON-BLOCKING RECOMMENDATIONS at `c5124cd…`). **T009-A** and **T009-A-R1** accepted with conditions; **T009-B** executed; **T009-B-R1** executed; **T009 construct-selection amendment and T010 readiness** executed (`$0`); awaiting independent audit. **T010-A** representation-extraction implementation executed (`$0`); **T010-A-R1** pretrained extraction readiness executed (`$0`); GPU extraction not executed; awaiting independent audit. T011 not started.  
 
 
 **Budget (T005-P-R1 / T005-M):** project target **$100** (≤$30 credits; overrun needs explicit user approval, not auto-abandon); personal max **$70**; conservative planning **$55** (historical platform ≈**$5.06** + phase ceilings). Ledger auth ≈**$13.05** ≠ platform billed. Fail-closed authorizations preserved. Huginn-500B only; replication deferred. H1 confirmatory (power-gated); H2 confirmatory gated on H1; H3 pre-registered exploratory.
@@ -120,7 +120,7 @@ May proceed after IPR-01 clearance. T005-A is the authorized local preparation; 
 
 ## Phase 3 — Representations
 
-IPR-02 cleared. T009 construct-selection amendment and T010 readiness are executed at `$0`. T010-A implemented extraction infrastructure at `$0`. Pretrained T010 extraction remains unauthorized.
+IPR-02 cleared. T009 construct-selection amendment and T010 readiness are executed at `$0`. T010-A implemented extraction infrastructure and T010-A-R1 prepared pretrained extraction at `$0`. Pretrained T010 extraction remains unauthorized.
 
 | ID | Task | Status |
 | --- | --- | --- |
@@ -131,7 +131,8 @@ IPR-02 cleared. T009 construct-selection amendment and T010 readiness are execut
 | T009 construct amendment | Replace calmness with relaxation as second primary; T010 readiness (`$0`) | **Executed** — evidence `execution_records/t009_construct_amendment/`; awaiting independent audit |
 | T009 | Dataset preparation | **Construct amendment executed**; audit pending |
 | T010-A | Representation extraction implementation (`$0`; pretrained run unauthorized) | **Executed** — evidence `execution_records/t010_a/`; awaiting independent audit |
-| T010 | Representation extraction (F-N6 finalized; pretrained execution unauthorized) | Implementation complete; GPU extraction not started |
+| T010-A-R1 | Pretrained extraction readiness (`$0`; GPU run unauthorized) | **Executed** — evidence `execution_records/t010_a_r1/`; awaiting independent audit |
+| T010 | Representation extraction (F-N6 finalized; pretrained execution unauthorized) | Readiness complete; GPU extraction not started; full run disabled |
 | T011 | Representation validation (end-of-core decodability; lexical, stylistic, topic, VAD, discriminant controls) | Not started |
 | T012 | Router visibility | Not started |
 | IPR-03 | Phase 3 external review | Pending (after T012) |

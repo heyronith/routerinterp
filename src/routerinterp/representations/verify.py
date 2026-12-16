@@ -91,6 +91,9 @@ def run_cpu_fixture_verification() -> dict[str, Any]:
         tokenizer,
         max_positions=model.cfg.max_positions,
         tokenizer_id="cpu_fixture_char",
+        special_token_policy="cpu_fixture_char",
+        add_bos=False,
+        add_eos=False,
     )
     capture = capture_end_of_core(
         model,
@@ -115,6 +118,9 @@ def run_cpu_fixture_verification() -> dict[str, Any]:
             tokenizer,
             max_positions=model.cfg.max_positions,
             tokenizer_id="cpu_fixture_char",
+            special_token_policy="cpu_fixture_char",
+            add_bos=False,
+            add_eos=False,
         )
     except SilentTruncationError:
         truncated_rejected = True

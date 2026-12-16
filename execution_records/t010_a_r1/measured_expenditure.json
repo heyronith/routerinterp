@@ -1,0 +1,13 @@
+{
+  "authorized_expenditure_usd": 0.0,
+  "cpu_usd_estimated": 0.221128,
+  "estimated_total_usd": 1.7227996,
+  "gpu_jobs_executed": false,
+  "gpu_usd_estimated": 1.16683,
+  "measured_usd": 0.0,
+  "memory_usd_estimated": 0.2248416,
+  "run_id": "T010-A-pretrained-extraction-smoke",
+  "startup_included": true,
+  "storage_usd_estimated": 0.09,
+  "wall_seconds": 0.0
+}

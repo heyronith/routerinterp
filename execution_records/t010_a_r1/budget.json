@@ -1,0 +1,26 @@
+{
+  "any_activatable_t010_row": false,
+  "authorized_expenditure_usd": 0.0,
+  "fail_closed": true,
+  "gpu_jobs_authorized": false,
+  "pretrained_extraction_authorized": false,
+  "t010_authorization_rows": [
+    {
+      "activatable": false,
+      "disabled": true,
+      "max_budget_usd": 0.5,
+      "run_id": "T010-A-pretrained-extraction-smoke",
+      "status": "proposed",
+      "task_id": "T010"
+    },
+    {
+      "activatable": false,
+      "disabled": true,
+      "max_budget_usd": 2.0,
+      "run_id": "T010-B-pretrained-extraction-full",
+      "status": "proposed",
+      "task_id": "T010"
+    }
+  ],
+  "task": "T010-A-R1"
+}

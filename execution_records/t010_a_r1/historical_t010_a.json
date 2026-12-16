@@ -1,0 +1,15 @@
+{
+  "files": [
+    "budget.json",
+    "cost_estimates.json",
+    "cpu_fixture_verification.json",
+    "policy.json",
+    "provenance.json",
+    "report.md",
+    "smoke_plan.json",
+    "summary.json"
+  ],
+  "path": "execution_records/t010_a",
+  "preserved": true,
+  "rewritten": false
+}

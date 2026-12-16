@@ -4,6 +4,19 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T010-A-R1 — Pretrained extraction readiness (2026-12-15)
+
+- Bound checkpoint/resume integrity to model revision, checkpoint hash, tokenizer revision, dataset hash, extraction policy, and record text hashes.
+- Implemented atomic artifact and checkpoint writes and rejected non-finite activation values.
+- Enforced discovery-only partition and pool checks at every extraction entry point.
+- Verified NRC VAD lexicon checksums before use.
+- Implemented the Modal pretrained extraction runner with fail-closed authorization, runtime limits, cancellation controls, and measured-expenditure logging.
+- Verified token-device placement, inference mode, special-token policy, and pretrained checkpoint verification.
+- Improved smoke-test sampling to include desperation, relaxation, calmness, anxiety, and two denoising neutrals.
+- Calculated the complete smoke-test resource envelope, including startup, CPU, memory, GPU, and storage.
+- Preserved historical T010-A evidence. The full extraction run remains disabled.
+- `$0`. Evidence `execution_records/t010_a_r1/`. T011 not started.
+
 ### T010-A — Representation extraction implementation (2026-12-15)
 
 - Implemented discovery-only representation extraction for 840 primary narratives and 120 denoising neutrals.

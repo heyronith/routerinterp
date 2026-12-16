@@ -16,17 +16,25 @@ from routerinterp.representations.artifacts import (
 )
 from routerinterp.representations.capture import capture_end_of_core
 from routerinterp.representations.catalog import (
+    assert_discovery_row,
     load_extraction_catalogs,
     narrative_text,
 )
 from routerinterp.representations.covariates import (
-    load_local_lexicon_or_none,
+    load_verified_lexicon_or_none,
     narrative_covariates,
 )
 from routerinterp.representations.errors import (
     ExtractionError,
     ExtractionTerminated,
 )
+from routerinterp.representations.identity import (
+    bind_identity,
+    fixture_identity,
+    pretrained_identity,
+    sha256_text,
+)
+from routerinterp.representations.runtime import assert_special_token_policy
 from routerinterp.representations.spec import (
     DENOISING_POOL,
     PRIMARY_POOL,
@@ -34,6 +42,7 @@ from routerinterp.representations.spec import (
 )
 from routerinterp.representations.tokenize import TokenizerLike, tokenize_narrative
 from routerinterp.runtime.huginn import HuginnMinimal
+from routerinterp.runtime.tokenizer import CheckpointTokenizer
 
 
 def pool_directory(root: Path, pool: str) -> Path:
@@ -42,6 +51,27 @@ def pool_directory(root: Path, pool: str) -> Path:
     path = root / pool
     path.mkdir(parents=True, exist_ok=True)
     return path
+
+
+def resolve_identity(
+    *,
+    pool: str,
+    rows: list[dict[str, Any]],
+    allow_cpu_fixture: bool,
+    identity: dict[str, Any] | None,
+    model: HuginnMinimal,
+) -> dict[str, Any]:
+    if identity is None:
+        if allow_cpu_fixture:
+            identity = fixture_identity(
+                pool=pool,
+                rows=rows,
+                loop_times=int(model.cfg.loop_times),
+                model_dim=int(model.cfg.model_dim),
+            )
+        else:
+            identity = pretrained_identity(pool=pool)
+    return bind_identity(identity, rows)
 
 
 def extract_one(
@@ -56,12 +86,22 @@ def extract_one(
     allow_cpu_fixture: bool,
     load_meta: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
+    assert_discovery_row(row, pool=pool)
     text = narrative_text(row)
+    special_policy = "cpu_fixture_char" if allow_cpu_fixture else "bos_no_eos"
     tokenized = tokenize_narrative(
         text,
         tokenizer,
         max_positions=int(model.cfg.max_positions),
         tokenizer_id=tokenizer_id,
+        special_token_policy=special_policy,
+        add_bos=False if allow_cpu_fixture else True,
+        add_eos=False,
+    )
+    specials = assert_special_token_policy(
+        tokenized.token_ids,
+        tokenizer=tokenizer,
+        pretrained=not allow_cpu_fixture,
     )
     capture = capture_end_of_core(
         model,
@@ -77,21 +117,16 @@ def extract_one(
         "partition": "discovery",
         "research_category": row.get("research_category"),
         "topic_or_scenario_family": row.get("topic_or_scenario_family"),
-        "text_sha256": _sha256_text(text),
+        "text_sha256": sha256_text(text),
         "token_metadata": tokenized.as_dict(),
         "n_tokens": tokenized.n_tokens,
         "last_token_index": tokenized.last_token_index,
         "truncated": False,
+        "special_token_policy": specials,
         "capture": capture,
         "covariates": covariates,
         "direction_estimated": False,
     }
-
-
-def _sha256_text(text: str) -> str:
-    import hashlib
-
-    return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
 def extract_pool(
@@ -108,17 +143,37 @@ def extract_pool(
     allow_cpu_fixture: bool = True,
     load_meta: dict[str, Any] | None = None,
     lexicon: dict[str, tuple[float, float, float]] | None = None,
+    identity: dict[str, Any] | None = None,
+    cancel_requested: bool = False,
 ) -> dict[str, Any]:
+    for row in rows:
+        assert_discovery_row(row, pool=pool)
+        narrative_text(row)
     directory = pool_directory(output_root, pool)
-    if stop_requested:
+    bound = resolve_identity(
+        pool=pool,
+        rows=rows,
+        allow_cpu_fixture=allow_cpu_fixture,
+        identity=identity,
+        model=model,
+    )
+    if stop_requested or cancel_requested:
         checkpoint = load_checkpoint(directory, pool=pool)
         checkpoint["terminated"] = True
-        checkpoint["termination_reason"] = "stop_requested"
+        checkpoint["termination_reason"] = (
+            "cancel_requested" if cancel_requested else "stop_requested"
+        )
+        checkpoint["identity"] = bound
         write_checkpoint(directory, checkpoint)
-        raise ExtractionTerminated("stop_requested")
-    completed = resume_completed_ids(directory, pool=pool) if resume else {}
+        raise ExtractionTerminated(checkpoint["termination_reason"])
+    completed = (
+        resume_completed_ids(directory, pool=pool, identity=bound) if resume else {}
+    )
     engine = QCEngine()
-    lex = load_local_lexicon_or_none() if lexicon is None else lexicon
+    if lexicon is None:
+        lex = load_verified_lexicon_or_none()
+    else:
+        lex = lexicon
     hashes = dict(completed)
     written = 0
     skipped = 0
@@ -146,6 +201,7 @@ def extract_pool(
             "completed": hashes,
             "terminated": False,
             "termination_reason": None,
+            "identity": bound,
         }
         write_checkpoint(directory, checkpoint)
         if terminate_after is not None and written >= terminate_after:
@@ -167,6 +223,7 @@ def extract_pool(
         artifact_sha256=hashes,
         extra={
             "policy": locked_extraction_policy(),
+            "identity": bound,
             "n_written": written,
             "n_resumed": skipped,
         },
@@ -179,6 +236,7 @@ def extract_pool(
         "n_resumed": skipped,
         "manifest": manifest,
         "record_ids": record_ids,
+        "identity": bound,
     }
 
 
@@ -196,11 +254,18 @@ def extract_discovery_partitions(
     load_meta: dict[str, Any] | None = None,
     lexicon: dict[str, tuple[float, float, float]] | None = None,
 ) -> dict[str, Any]:
+    if not allow_cpu_fixture and not isinstance(tokenizer, CheckpointTokenizer):
+        raise ExtractionError(
+            "pretrained extraction requires the pinned CheckpointTokenizer"
+        )
     catalogs = load_extraction_catalogs(
         primary_rows=primary_rows,
         denoising_rows=denoising_rows,
         require_full_count=require_full_count,
     )
+    for pool, rows in catalogs.items():
+        for row in rows:
+            assert_discovery_row(row, pool=pool)
     primary = extract_pool(
         model,
         catalogs[PRIMARY_POOL],

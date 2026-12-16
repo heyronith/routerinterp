@@ -15,6 +15,10 @@ from routerinterp.representations.catalog import (
     load_primary_discovery_catalog,
     narrative_text,
 )
+from routerinterp.representations.job import (
+    full_resource_envelope,
+    smoke_resource_envelope,
+)
 from routerinterp.representations.spec import (
     AUTHORIZED_EXPENDITURE_USD,
     HOOKED_TOKENS_PER_SEC,
@@ -28,6 +32,7 @@ from routerinterp.representations.spec import (
     PROPOSED_SMOKE_CEILING_USD,
     SMOKE_N_DENOISING,
     SMOKE_N_PRIMARY,
+    SMOKE_PRIMARY_CATEGORIES,
     SMOKE_RUN_ID,
     TASK_LABEL,
 )
@@ -83,6 +88,53 @@ def measure_discovery_token_lengths(tokenizer: Any) -> dict[str, Any] | None:
         "n_denoising": len(denoising_len),
         "primary_record_ids": [str(row["record_id"]) for row in primary],
         "denoising_record_ids": [str(row["record_id"]) for row in denoising],
+        "primary_rows": [
+            {
+                "record_id": str(row["record_id"]),
+                "research_category": row.get("research_category"),
+                "n_tokens": n_tok,
+            }
+            for row, n_tok in zip(primary, primary_len, strict=True)
+        ],
+        "denoising_rows": [
+            {
+                "record_id": str(row["record_id"]),
+                "n_tokens": n_tok,
+            }
+            for row, n_tok in zip(denoising, denoising_len, strict=True)
+        ],
+    }
+
+
+def select_smoke_sample(
+    primary_rows: list[dict[str, Any]],
+    denoising_rows: list[dict[str, Any]],
+) -> dict[str, Any]:
+    """Deterministic smoke set covering required discovery categories."""
+    chosen: list[dict[str, Any]] = []
+    for category in SMOKE_PRIMARY_CATEGORIES:
+        matches = [
+            row
+            for row in primary_rows
+            if row.get("research_category") == category
+        ]
+        if not matches:
+            raise ValueError(f"smoke sample missing category {category}")
+        matches = sorted(matches, key=lambda row: str(row["record_id"]))
+        chosen.append(matches[0])
+    denoising = sorted(denoising_rows, key=lambda row: str(row["record_id"]))
+    if len(denoising) < SMOKE_N_DENOISING:
+        raise ValueError("smoke sample requires two denoising neutrals")
+    return {
+        "primary": chosen,
+        "denoising": denoising[:SMOKE_N_DENOISING],
+        "primary_record_ids": [str(row["record_id"]) for row in chosen],
+        "denoising_record_ids": [
+            str(row["record_id"]) for row in denoising[:SMOKE_N_DENOISING]
+        ],
+        "primary_categories": [row.get("research_category") for row in chosen],
+        "n_primary": len(chosen),
+        "n_denoising": SMOKE_N_DENOISING,
     }
 
 
@@ -117,25 +169,28 @@ def extraction_resource_spec(*, max_runtime_seconds: float) -> ResourceSpec:
 
 
 def smoke_token_budget(token_lengths: dict[str, Any] | None) -> dict[str, Any]:
+    envelope = smoke_resource_envelope()
     if token_lengths is None:
         n = SMOKE_N_PRIMARY + SMOKE_N_DENOISING
         tokens = n * PLANNING_TOKENS_PER_NARRATIVE
         source = "planning_256_tokens"
-        primary_ids = []
-        denoising_ids = []
+        primary_ids: list[str] = []
+        denoising_ids: list[str] = []
+        categories: list[str] = list(SMOKE_PRIMARY_CATEGORIES)
     else:
-        primary_ids = list(token_lengths["primary_record_ids"][:SMOKE_N_PRIMARY])
-        denoising_ids = list(
-            token_lengths["denoising_record_ids"][:SMOKE_N_DENOISING]
+        sample = select_smoke_sample(
+            token_lengths["primary_rows"],
+            token_lengths["denoising_rows"],
         )
-        # Conservative planning tokens when exact smoke lengths are not stored.
-        tokens = (SMOKE_N_PRIMARY + SMOKE_N_DENOISING) * int(
-            max(
-                token_lengths["primary"]["max"],
-                token_lengths["denoising"]["max"],
-            )
-        )
-        source = "max_observed_discovery_tokens_times_smoke_n"
+        primary_ids = list(sample["primary_record_ids"])
+        denoising_ids = list(sample["denoising_record_ids"])
+        categories = list(sample["primary_categories"])
+        length_by_id = {
+            str(row["record_id"]): int(row["n_tokens"])
+            for row in token_lengths["primary_rows"] + token_lengths["denoising_rows"]
+        }
+        tokens = sum(length_by_id[rid] for rid in primary_ids + denoising_ids)
+        source = "sampled_discovery_token_lengths_bos_no_eos"
     cost = _usd_from_tokens(tokens)
     return {
         "run_id": SMOKE_RUN_ID,
@@ -143,9 +198,14 @@ def smoke_token_budget(token_lengths: dict[str, Any] | None) -> dict[str, Any]:
         "n_denoising": SMOKE_N_DENOISING,
         "primary_record_ids": primary_ids,
         "denoising_record_ids": denoising_ids,
+        "primary_categories": categories,
         "token_source": source,
         "planning_tokens": tokens,
         **cost,
+        "resource_envelope": envelope,
+        "complete_envelope_usd": envelope["total_usd"],
+        "within_proposed_ceiling": float(envelope["total_usd"])
+        <= PROPOSED_SMOKE_CEILING_USD + 1e-12,
         "executed": False,
         "gpu_jobs_executed": False,
         "proposed_ceiling_usd": PROPOSED_SMOKE_CEILING_USD,
@@ -205,15 +265,17 @@ def updated_full_run_estimate(
         "proposed_ceiling_usd": PROPOSED_FULL_RUN_CEILING_USD,
         "l40s_usd_per_hour": L40S_USD_PER_HOUR,
         "overhead_multiplier": OVERHEAD_MULTIPLIER,
-        "full_authorized_runtime_envelope": {
+        "full_authorized_runtime_envelope": full_resource_envelope(),
+        "legacy_token_envelope": {
             "max_runtime_seconds": spec.max_runtime_seconds,
             "estimated_total_usd": envelope.total_usd,
             "gpu": spec.gpu,
             "batch_size": 1,
         },
         "smoke": smoke_token_budget(token_lengths),
+        "full_run_disabled": True,
         "note": (
-            "Updated planning estimate only. T010-A does not execute the "
+            "Updated planning estimate only. T010-A-R1 does not execute the "
             "smoke test or the full pretrained extraction."
         ),
     }

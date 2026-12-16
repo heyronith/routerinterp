@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 from pathlib import Path
 from typing import Any
 
@@ -32,11 +33,26 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
-def write_canonical_json(path: Path, payload: Any) -> str:
+def atomic_write_bytes(path: Path, data: bytes) -> None:
+    """Write via a sibling temp file and replace the destination atomically."""
     path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(path.name + ".tmp")
+    with tmp.open("wb") as handle:
+        handle.write(data)
+        handle.flush()
+        os.fsync(handle.fileno())
+    os.replace(tmp, path)
+    if tmp.exists():
+        raise ExtractionError(f"temporary artifact remained after replace: {tmp}")
+
+
+def write_canonical_json(path: Path, payload: Any) -> str:
     data = canonical_json_bytes(payload)
-    path.write_bytes(data)
-    return sha256_bytes(data)
+    atomic_write_bytes(path, data)
+    digest = sha256_file(path)
+    if digest != sha256_bytes(data):
+        raise ExtractionError(f"atomic write hash mismatch for {path.name}")
+    return digest
 
 
 def read_json(path: Path) -> Any:
@@ -71,12 +87,15 @@ def verify_record_artifact(path: Path, *, expected_sha256: str | None = None) ->
     return digest
 
 
-def empty_checkpoint(*, pool: str) -> dict[str, Any]:
+def empty_checkpoint(
+    *, pool: str, identity: dict[str, Any] | None = None
+) -> dict[str, Any]:
     return {
         "pool": pool,
         "completed": {},
         "terminated": False,
         "termination_reason": None,
+        "identity": identity,
     }
 
 
@@ -100,17 +119,30 @@ def resume_completed_ids(
     directory: Path,
     *,
     pool: str,
+    identity: dict[str, Any],
 ) -> dict[str, str]:
+    from routerinterp.representations.identity import assert_identity_match
+
     checkpoint = load_checkpoint(directory, pool=pool)
     if checkpoint.get("terminated"):
         raise ExtractionError(
             "checkpoint is terminated; resume requires an explicit reset"
         )
+    if checkpoint.get("completed"):
+        assert_identity_match(identity, checkpoint.get("identity"))
     completed = dict(checkpoint.get("completed") or {})
     verified: dict[str, str] = {}
+    expected_hashes = dict(identity.get("record_text_hashes") or {})
     for record_id, digest in completed.items():
         path = directory / record_artifact_name(str(record_id))
         verify_record_artifact(path, expected_sha256=str(digest))
+        payload = read_json(path)
+        text_hash = payload.get("text_sha256")
+        bound = expected_hashes.get(str(record_id))
+        if bound is None or text_hash != bound:
+            raise ExtractionError(
+                f"resume text-hash mismatch for {record_id}"
+            )
         verified[str(record_id)] = str(digest)
     return verified
 
