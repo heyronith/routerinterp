@@ -1,0 +1,286 @@
+"""T010 pretrained extraction: T008 detached Modal lifecycle.
+
+T010-A-R2 implements the executable runner. Production launch remains
+fail-closed at $0. Tests demonstrate the authorized branch with mocked
+Modal services and CPU fixtures. No GPU job is submitted by this task.
+"""
+
+from __future__ import annotations
+
+import json
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
+
+from routerinterp.execution.approvals import load_approvals, lookup_approval
+from routerinterp.execution.budget import (
+    Authorization,
+    PreflightError,
+    function_kwargs_from_spec,
+)
+from routerinterp.execution.budget_types import repo_root
+from routerinterp.execution.modal_cancel import (
+    is_modal_app_id,
+)
+from routerinterp.execution.provenance import require_verified_git_sha
+from routerinterp.execution.s0_lifecycle import (
+    aggregate_watchdog_seconds,
+    assert_checkpoint_acquired,
+)
+from routerinterp.fidelity.calibration_runtime import (
+    attach_current_source_to_existing_image,
+)
+from routerinterp.fidelity.monitored_launch import (
+    start_numerical_monitor,
+    wait_for_monitor_heartbeats,
+)
+from routerinterp.fidelity.numerical_policy import POLICY_ID
+from routerinterp.models.checkpoint import (
+    DEFAULT_ARTIFACT_SUBDIR,
+    DEFAULT_MODELS_VOLUME,
+)
+from routerinterp.representations.authorization import (
+    require_pretrained_extraction_authorization,
+)
+from routerinterp.representations.job import (
+    STATUS_VOLUME_SUBDIR,
+    VOLUME_MOUNT,
+    run_pretrained_extraction_body,
+    smoke_resource_spec,
+)
+from routerinterp.representations.spec import (
+    AUTHORIZED_EXPENDITURE_USD,
+    FULL_RUN_DISABLED,
+    FULL_RUN_ID,
+    PINNED_IMAGE_ID,
+    SMOKE_RUN_ID,
+    TASK_ID,
+)
+
+try:
+    import modal
+except ImportError:  # pragma: no cover
+    modal = None  # type: ignore[assignment]
+
+GPU_APP_NAME = "routerinterp-pytorch-l40s-t010-extraction"
+MODELS_VOLUME = DEFAULT_MODELS_VOLUME
+ARTIFACT_SUBDIR = DEFAULT_ARTIFACT_SUBDIR
+GPU_SPEC = smoke_resource_spec()
+GPU_KWARGS = function_kwargs_from_spec(GPU_SPEC)
+
+_gpu_runtime: dict[str, Any] | None = None
+
+
+def reset_t010_runtime() -> None:
+    global _gpu_runtime
+    _gpu_runtime = None
+
+
+def require_active_auth(run_id: str) -> None:
+    if AUTHORIZED_EXPENDITURE_USD <= 0.0:
+        raise PreflightError(
+            "T010-A authorized expenditure is $0; pretrained extraction "
+            "and GPU jobs are refused"
+        )
+    matches = [
+        row
+        for row in load_approvals()
+        if row.task_id == TASK_ID and row.run_id == run_id
+    ]
+    if len(matches) != 1:
+        raise PreflightError(f"expected one approval for {TASK_ID}/{run_id}")
+    from routerinterp.execution.approvals import is_activatable
+
+    if not is_activatable(matches[0]):
+        raise PreflightError(f"approval not activatable: {TASK_ID}/{run_id}")
+    lookup_approval(TASK_ID, run_id)
+
+
+def _build_image() -> Any:
+    if modal is None:
+        raise RuntimeError("modal SDK is not installed")
+    image = modal.Image.from_id(PINNED_IMAGE_ID)
+    image = attach_current_source_to_existing_image(image)
+    return image
+
+
+def t010_extraction_orchestrator(payload: dict[str, Any]) -> dict[str, Any]:
+    """Remote L40S extraction: verified checkpoint, smoke sample, artifacts."""
+    import modal as modal_mod
+    import torch
+
+    git_commit_sha = str(payload.get("git_commit_sha") or "")
+    if not git_commit_sha:
+        raise RuntimeError("execution Git SHA required")
+    run_id = str(payload.get("run_id") or "")
+    if run_id == FULL_RUN_ID and FULL_RUN_DISABLED:
+        raise PreflightError("full extraction run is disabled")
+    if not torch.cuda.is_available():
+        raise RuntimeError("T010 remote extraction requires CUDA")
+
+    volume = modal_mod.Volume.from_name(MODELS_VOLUME, create_if_missing=False)
+
+    def _flush() -> None:
+        volume.commit()
+
+    artifact = Path(str(payload.get("artifact_dir") or ""))
+    if not artifact.is_dir():
+        artifact = Path(VOLUME_MOUNT) / ARTIFACT_SUBDIR
+    default_out = Path(VOLUME_MOUNT) / STATUS_VOLUME_SUBDIR
+    output = Path(str(payload.get("output_dir") or default_out))
+    output.mkdir(parents=True, exist_ok=True)
+    primary_rows = payload.get("primary_rows")
+    denoising_rows = payload.get("denoising_rows")
+    body = run_pretrained_extraction_body(
+        run_id=run_id,
+        artifact_dir=artifact,
+        output_dir=output,
+        git_commit_sha=git_commit_sha,
+        paid_execution_authorized=True,
+        allow_cpu_fixture=False,
+        primary_rows=list(primary_rows) if primary_rows else None,
+        denoising_rows=list(denoising_rows) if denoising_rows else None,
+    )
+    body["function_qualname"] = t010_extraction_orchestrator.__qualname__
+    body["policy_id"] = POLICY_ID
+    body["volume_status_root"] = str(output)
+    body["genuinely_detached"] = True
+    (output / "remote_payload.json").write_text(
+        json.dumps(body, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+    _flush()
+    return body
+
+
+def get_gpu_runtime(*, run_id: str = SMOKE_RUN_ID) -> dict[str, Any]:
+    global _gpu_runtime
+    if _gpu_runtime is not None:
+        return _gpu_runtime
+    if modal is None:
+        raise RuntimeError("modal SDK is not installed")
+    require_active_auth(run_id)
+    volume = modal.Volume.from_name(MODELS_VOLUME, create_if_missing=False)
+    image = _build_image()
+    app = modal.App(name=GPU_APP_NAME)
+    registered = app.function(
+        image=image,
+        volumes={VOLUME_MOUNT: volume},
+        **GPU_KWARGS,
+    )(t010_extraction_orchestrator)
+    _gpu_runtime = {
+        "app": app,
+        "image": image,
+        "image_id": PINNED_IMAGE_ID,
+        "models_volume": volume,
+        "orchestrator": registered,
+        "job": registered,
+        "kwargs": dict(GPU_KWARGS),
+        "resource_spec": GPU_SPEC.__dict__,
+    }
+    return _gpu_runtime
+
+
+def submit_detached_extraction(payload: dict[str, Any]) -> dict[str, Any]:
+    """Genuinely detached Modal submit using the T008 spawn pattern."""
+    run_id = str(payload.get("run_id") or "")
+    if run_id == FULL_RUN_ID and FULL_RUN_DISABLED:
+        raise PreflightError("T010 full pretrained extraction remains disabled")
+    require_pretrained_extraction_authorization(run_id)
+    require_active_auth(run_id)
+    assert_checkpoint_acquired()
+    git_sha, _tree = require_verified_git_sha(allow_dirty=False)
+    payload_sha = str(payload.get("git_commit_sha") or "")
+    if payload_sha and payload_sha != git_sha:
+        raise PreflightError("payload Git SHA does not match verified HEAD")
+    payload = dict(payload)
+    payload["git_commit_sha"] = git_sha
+    if modal is None:
+        raise RuntimeError("modal SDK is not installed")
+    runtime_dir = Path("/tmp/routerinterp_s0_runtime")
+    final_dir = Path("/tmp/routerinterp_s0_final")
+    runtime_dir.mkdir(parents=True, exist_ok=True)
+    final_dir.mkdir(parents=True, exist_ok=True)
+    monitor_meta = start_numerical_monitor(
+        runtime_dir=runtime_dir,
+        final_dir=final_dir,
+        poll_seconds=5.0,
+        heartbeat_seconds=15.0,
+    )
+    reset_t010_runtime()
+    runtime = get_gpu_runtime(run_id=run_id)
+    app = runtime["app"]
+    volume = runtime["models_volume"]
+    volume.hydrate()
+    volume.info()
+    app_id = ""
+    call_id = ""
+    with app.run(detach=True):
+        app_id = str(getattr(app, "app_id", "") or "")
+        if not is_modal_app_id(app_id):
+            raise RuntimeError(f"missing Modal app_id after detach: {app_id!r}")
+        heartbeat = wait_for_monitor_heartbeats(
+            final_dir, min_heartbeats=1, timeout_seconds=60.0
+        )
+        if not heartbeat.get("ok"):
+            raise PreflightError(
+                f"independent monitor heartbeat gate failed: {heartbeat!r}"
+            )
+        call = runtime["orchestrator"].spawn(payload)
+        call_id = str(call.object_id)
+    launch = {
+        "status": "detached_running",
+        "task_id": TASK_ID,
+        "run_id": run_id,
+        "app_id": app_id,
+        "app_name": GPU_APP_NAME,
+        "function_call_id": call_id,
+        "git_commit_sha": git_sha,
+        "detached": True,
+        "genuinely_detached": True,
+        "image_id": runtime.get("image_id"),
+        "policy_id": POLICY_ID,
+        "aggregate_watchdog_seconds": aggregate_watchdog_seconds(GPU_SPEC),
+        "independent_watchdog": {
+            "ok": True,
+            "independent_watchdog": True,
+            "monitor_launch": monitor_meta,
+        },
+        "monitor_heartbeats": heartbeat,
+        "resource_spec": GPU_SPEC.__dict__,
+        "launched_at_utc": datetime.now(UTC).isoformat(),
+        "no_automatic_retries": True,
+        "full_run_disabled": True,
+        "contacted_modal": True,
+    }
+    evidence = repo_root() / "execution_records" / "t010_a_r2"
+    evidence.mkdir(parents=True, exist_ok=True)
+    (evidence / "detached_launch.json").write_text(
+        json.dumps(launch, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+    return launch
+
+
+def poll_function_call(
+    function_call_id: str,
+    *,
+    timeout_seconds: float | None = None,
+) -> Any:
+    from modal.functions import FunctionCall
+
+    return FunctionCall.from_id(function_call_id).get(timeout=timeout_seconds)
+
+
+def launch_detached_t010(
+    authorization: Authorization | None = None,
+    *,
+    payload: dict[str, Any] | None = None,
+    run_id: str | None = None,
+) -> dict[str, Any]:
+    if authorization is None:
+        raise PreflightError("GPU T010 refused: authorization missing")
+    gpu_run_id = run_id or authorization.run_id or SMOKE_RUN_ID
+    body = dict(payload or {})
+    body.setdefault("run_id", gpu_run_id)
+    return submit_detached_extraction(body)

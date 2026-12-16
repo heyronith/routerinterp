@@ -1,0 +1,56 @@
+{
+  "budget": {
+    "any_activatable_t010_row": false,
+    "authorized_expenditure_usd": 0.0,
+    "fail_closed": true,
+    "gpu_jobs_authorized": false,
+    "pretrained_extraction_authorized": false,
+    "t010_authorization_rows": [
+      {
+        "activatable": false,
+        "disabled": true,
+        "max_budget_usd": 1.0,
+        "run_id": "T010-A-pretrained-extraction-smoke",
+        "status": "proposed",
+        "task_id": "T010"
+      },
+      {
+        "activatable": false,
+        "disabled": true,
+        "max_budget_usd": 2.0,
+        "run_id": "T010-B-pretrained-extraction-full",
+        "status": "proposed",
+        "task_id": "T010"
+      }
+    ],
+    "task": "T010-A-R2"
+  },
+  "checks": {
+    "budget_fail_closed": true,
+    "cpu_fixture_model": true,
+    "deterministic_reproduction": true,
+    "direction_estimated": false,
+    "geometry_ok": true,
+    "gpu_jobs_executed": false,
+    "hook_match": true,
+    "iteration_indexing": true,
+    "no_silent_truncation": true,
+    "ok": true,
+    "partition_isolation": true,
+    "pre_reinjection_aligned": true,
+    "record_id_alignment": true,
+    "resume_skips_completed": true,
+    "sha256_verification": true,
+    "termination_control": true,
+    "test_narratives_accessed": false,
+    "vad_missing_explicit": true
+  },
+  "fixture": {
+    "end_of_core_physical_layer": 4,
+    "last_token_index": 43,
+    "loop_times": 4,
+    "model_dim": 64,
+    "n_tokens": 44,
+    "runtime_mode": "cpu_fixture"
+  }
+}

@@ -15,15 +15,20 @@ from routerinterp.fidelity.numerical_policy import (
 from routerinterp.models.pins import load_huginn_pins
 
 TASK_ID = "T010"
-TASK_LABEL = "T010-A-R1"
+TASK_LABEL = "T010-A-R2"
 T010_A_BASELINE = "32607af924125331b89025ab18fbf09e06437ad8"
-BASELINE = "d3a9e8e5babff78e77f0a40294aac3a78bf47202"
+T010_A_R1_BASELINE = "d3a9e8e5babff78e77f0a40294aac3a78bf47202"
+BASELINE = "27f121af8aabbc1e4ed85f47f219d3cc3a43a2c8"
 AUTHORIZED_EXPENDITURE_USD = 0.0
-PROPOSED_SMOKE_CEILING_USD = 0.50
+PROPOSED_SMOKE_CEILING_USD = 1.00
 PROPOSED_FULL_RUN_CEILING_USD = 2.00
 SMOKE_RUN_ID = "T010-A-pretrained-extraction-smoke"
 FULL_RUN_ID = "T010-B-pretrained-extraction-full"
 FULL_RUN_DISABLED = True
+SMOKE_MAX_RUNTIME_SECONDS = 600.0
+FULL_MAX_RUNTIME_SECONDS = 3600.0
+SMOKE_STORAGE_GIB_MONTHS = 1.0
+FULL_STORAGE_GIB_MONTHS = 1.0
 SMOKE_PRIMARY_CATEGORIES = (
     "desperation",
     "relaxation",
@@ -58,7 +63,10 @@ __all__ = [
     "CAPTURE_SITE",
     "DENOISING_POOL",
     "END_OF_CORE_PHYSICAL_LAYER",
+    "FULL_MAX_RUNTIME_SECONDS",
+    "FULL_RUN_DISABLED",
     "FULL_RUN_ID",
+    "FULL_STORAGE_GIB_MONTHS",
     "HOOKED_TOKENS_PER_SEC",
     "L40S_USD_PER_HOUR",
     "LAST_TOKEN_POLICY",
@@ -80,9 +88,13 @@ __all__ = [
     "PROPOSED_SMOKE_CEILING_USD",
     "SCIENTIFIC_BATCH_SIZE",
     "SCIENTIFIC_ROW_INDEX",
+    "SMOKE_MAX_RUNTIME_SECONDS",
     "SMOKE_N_DENOISING",
     "SMOKE_N_PRIMARY",
     "SMOKE_RUN_ID",
+    "SMOKE_STORAGE_GIB_MONTHS",
+    "T010_A_BASELINE",
+    "T010_A_R1_BASELINE",
     "TASK_ID",
     "TASK_LABEL",
     "locked_extraction_policy",
@@ -131,6 +143,11 @@ def locked_extraction_policy() -> dict[str, object]:
         "direction_estimation_forbidden": True,
         "t011_forbidden": True,
         "full_run_disabled": FULL_RUN_DISABLED,
+        "smoke_max_runtime_seconds": SMOKE_MAX_RUNTIME_SECONDS,
+        "proposed_smoke_ceiling_usd": PROPOSED_SMOKE_CEILING_USD,
+        "caller_supplied_lexicon_forbidden_on_pretrained": True,
+        "vad_provenance_bound_to_identity": True,
+        "execution_config_bound_to_identity": True,
         "special_token_policy": "bos_no_eos",
         "inference_mode_required": True,
         "atomic_writes_required": True,

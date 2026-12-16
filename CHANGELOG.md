@@ -4,6 +4,17 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T010-A-R2 — Executable Modal runner (2026-12-15)
+
+- Implemented executable Modal submission and the remote extraction body on the T008 detached lifecycle.
+- Connected authorization, watchdog, cancellation, and expenditure reporting to the execution lifecycle.
+- Demonstrated the authorized branch with mocked Modal services and CPU fixtures. No remote submission.
+- Reduced the proposed smoke runtime to 600 seconds and recalculated the complete envelope against a proposed `$1` ceiling.
+- Refused unverified caller-supplied lexicons during pretrained extraction. Bound VAD provenance and execution configuration to checkpoint identity.
+- Verified artifact completeness, finite values, reproducibility, and record alignment.
+- Preserved historical T010-A and T010-A-R1 evidence. The full extraction run remains disabled.
+- `$0`. Evidence `execution_records/t010_a_r2/`. T011 not started.
+
 ### T010-A-R1 — Pretrained extraction readiness (2026-12-15)
 
 - Bound checkpoint/resume integrity to model revision, checkpoint hash, tokenizer revision, dataset hash, extraction policy, and record text hashes.

@@ -1,0 +1,21 @@
+{
+  "baseline": "27f121af8aabbc1e4ed85f47f219d3cc3a43a2c8",
+  "complete_envelope_usd": 0.8055675999999999,
+  "cpu_fixture_ok": true,
+  "direction_estimated": false,
+  "expenditure_usd": 0.0,
+  "full_run_disabled": true,
+  "gpu_jobs_executed": false,
+  "historical_t010_a_preserved": true,
+  "historical_t010_a_r1_preserved": true,
+  "mocked_authorized_branch_executed": true,
+  "ok": true,
+  "pretrained_extraction_executed": false,
+  "proposed_smoke_ceiling_usd": 1.0,
+  "smoke_max_runtime_seconds": 600.0,
+  "smoke_test_executed": false,
+  "t011_started": false,
+  "task": "T010-A-R2",
+  "test_narratives_accessed": false,
+  "within_proposed_ceiling": true
+}

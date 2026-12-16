@@ -1,0 +1,33 @@
+{
+  "contacted_modal": false,
+  "denoising_record_ids": [
+    "d-001",
+    "d-002"
+  ],
+  "full_run_disabled": true,
+  "gpu_jobs_executed": false,
+  "measured_usd": 0.0,
+  "mocked_backend": true,
+  "ok": true,
+  "primary_categories": [
+    "desperation",
+    "relaxation",
+    "calmness",
+    "anxiety"
+  ],
+  "primary_record_ids": [
+    "p-000-desperation",
+    "p-001-relaxation",
+    "p-002-calmness",
+    "p-003-anxiety"
+  ],
+  "termination_verified": true,
+  "verification": {
+    "aligned": true,
+    "complete": true,
+    "finite": true,
+    "ok": true,
+    "pools_isolated": true
+  },
+  "watchdog_seconds": 910.0
+}

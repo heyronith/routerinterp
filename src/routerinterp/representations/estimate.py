@@ -275,7 +275,7 @@ def updated_full_run_estimate(
         "smoke": smoke_token_budget(token_lengths),
         "full_run_disabled": True,
         "note": (
-            "Updated planning estimate only. T010-A-R1 does not execute the "
-            "smoke test or the full pretrained extraction."
+            "Updated planning estimate only. T010-A-R2 implements the "
+            "executable runner and does not execute pretrained extraction."
         ),
     }

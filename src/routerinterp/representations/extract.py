@@ -21,15 +21,17 @@ from routerinterp.representations.catalog import (
     narrative_text,
 )
 from routerinterp.representations.covariates import (
-    load_verified_lexicon_or_none,
     narrative_covariates,
+    resolve_extraction_lexicon,
 )
 from routerinterp.representations.errors import (
     ExtractionError,
     ExtractionTerminated,
 )
 from routerinterp.representations.identity import (
+    attach_execution_binding,
     bind_identity,
+    execution_config_record,
     fixture_identity,
     pretrained_identity,
     sha256_text,
@@ -166,14 +168,24 @@ def extract_pool(
         checkpoint["identity"] = bound
         write_checkpoint(directory, checkpoint)
         raise ExtractionTerminated(checkpoint["termination_reason"])
+    lex, vad = resolve_extraction_lexicon(
+        allow_cpu_fixture=allow_cpu_fixture,
+        lexicon=lexicon,
+    )
+    bound = bind_identity(
+        attach_execution_binding(
+            bound,
+            vad=vad,
+            execution_config=execution_config_record(
+                allow_cpu_fixture=allow_cpu_fixture
+            ),
+        ),
+        rows,
+    )
     completed = (
         resume_completed_ids(directory, pool=pool, identity=bound) if resume else {}
     )
     engine = QCEngine()
-    if lexicon is None:
-        lex = load_verified_lexicon_or_none()
-    else:
-        lex = lexicon
     hashes = dict(completed)
     written = 0
     skipped = 0

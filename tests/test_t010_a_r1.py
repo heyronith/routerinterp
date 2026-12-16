@@ -48,7 +48,6 @@ from routerinterp.representations.runtime import (
 )
 from routerinterp.representations.spec import (
     AUTHORIZED_EXPENDITURE_USD,
-    BASELINE,
     DENOISING_POOL,
     FULL_RUN_DISABLED,
     FULL_RUN_ID,
@@ -56,6 +55,7 @@ from routerinterp.representations.spec import (
     SMOKE_PRIMARY_CATEGORIES,
     SMOKE_RUN_ID,
     T010_A_BASELINE,
+    T010_A_R1_BASELINE,
 )
 from routerinterp.representations.tokenize import (
     FixtureCharTokenizer,
@@ -74,7 +74,7 @@ def _model():
 
 
 def test_r1_baseline_and_full_run_disabled() -> None:
-    assert BASELINE == "d3a9e8e5babff78e77f0a40294aac3a78bf47202"
+    assert T010_A_R1_BASELINE == "d3a9e8e5babff78e77f0a40294aac3a78bf47202"
     assert T010_A_BASELINE == "32607af924125331b89025ab18fbf09e06437ad8"
     assert FULL_RUN_DISABLED is True
     assert AUTHORIZED_EXPENDITURE_USD == 0.0
@@ -328,7 +328,7 @@ def test_modal_runner_fail_closed_and_cancellation() -> None:
             run_id=SMOKE_RUN_ID,
             artifact_dir=Path("."),
             output_dir=Path("."),
-            git_commit_sha=BASELINE,
+            git_commit_sha=T010_A_R1_BASELINE,
             paid_execution_authorized=False,
         )
     cancelled = cancel_extraction_run(

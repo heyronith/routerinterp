@@ -51,6 +51,40 @@ def load_local_lexicon_or_none() -> dict[str, tuple[float, float, float]] | None
     return load_verified_lexicon_or_none()
 
 
+def resolve_extraction_lexicon(
+    *,
+    allow_cpu_fixture: bool,
+    lexicon: dict[str, tuple[float, float, float]] | None,
+) -> tuple[dict[str, tuple[float, float, float]] | None, dict[str, str]]:
+    """Load VAD scores with pretrained caller-lexicon refusal."""
+    from routerinterp.representations.identity import vad_provenance
+
+    if not allow_cpu_fixture:
+        if lexicon is not None:
+            raise ExtractionError(
+                "pretrained extraction refuses caller-supplied lexicons; "
+                "load the verified NRC VAD artifact"
+            )
+        loaded = load_verified_lexicon_or_none()
+        return loaded, vad_provenance(
+            allow_cpu_fixture=False,
+            caller_lexicon=None,
+            loaded_lexicon=loaded,
+        )
+    if lexicon is not None:
+        return lexicon, vad_provenance(
+            allow_cpu_fixture=True,
+            caller_lexicon=lexicon,
+            loaded_lexicon=None,
+        )
+    loaded = load_verified_lexicon_or_none()
+    return loaded, vad_provenance(
+        allow_cpu_fixture=True,
+        caller_lexicon=None,
+        loaded_lexicon=loaded,
+    )
+
+
 def _mean_word_length(words: list[str]) -> float | None:
     if not words:
         return None

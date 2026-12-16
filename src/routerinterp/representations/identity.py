@@ -3,14 +3,25 @@
 from __future__ import annotations
 
 import hashlib
+import json
 from typing import Any
 
 from routerinterp.datasets.normalize import original_story_hash
 from routerinterp.datasets.t009b_r1 import PRIMARY_HASHES
+from routerinterp.datasets.vad import EXPECTED_LEXICON_SHA256
 from routerinterp.fidelity.numerical_policy import POLICY_ID
 from routerinterp.models.pins import load_huginn_pins
 from routerinterp.representations.errors import ExtractionError
-from routerinterp.representations.spec import DENOISING_POOL, PRIMARY_POOL
+from routerinterp.representations.spec import (
+    DENOISING_POOL,
+    PINNED_GPU,
+    PINNED_IMAGE_ID,
+    PINNED_TORCH_CUDA,
+    PRIMARY_POOL,
+    SCIENTIFIC_BATCH_SIZE,
+    SMOKE_MAX_RUNTIME_SECONDS,
+    locked_extraction_policy,
+)
 
 TOKENIZER_JSON_SHA256 = (
     "e0046eb3a1adc60249aa5310d1adfdb7ae5159f4a22126ac44b260fb424ac944"
@@ -23,11 +34,23 @@ IDENTITY_KEYS = (
     "dataset_hash",
     "extraction_policy_id",
     "pool",
+    "vad_lexicon_sha256",
+    "vad_lexicon_status",
+    "execution_config_sha256",
 )
+ABSENT_LEXICON_SHA256 = "absent"
 
 
 def sha256_text(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def sha256_canonical(payload: Any) -> str:
+    data = (
+        json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
+        + "\n"
+    ).encode("utf-8")
+    return hashlib.sha256(data).hexdigest()
 
 
 def record_text_hash(row: dict[str, Any]) -> str:
@@ -52,6 +75,91 @@ def fixture_checkpoint_hash(*, seed: int, loop_times: int, model_dim: int) -> st
     return hashlib.sha256(payload).hexdigest()
 
 
+def fixture_lexicon_fingerprint(
+    lexicon: dict[str, tuple[float, float, float]] | None,
+) -> str:
+    if lexicon is None:
+        return ABSENT_LEXICON_SHA256
+    items = [
+        [term, float(vals[0]), float(vals[1]), float(vals[2])]
+        for term, vals in sorted(lexicon.items())
+    ]
+    return sha256_canonical(items)
+
+
+def vad_provenance(
+    *,
+    allow_cpu_fixture: bool,
+    caller_lexicon: dict[str, tuple[float, float, float]] | None,
+    loaded_lexicon: dict[str, tuple[float, float, float]] | None,
+) -> dict[str, str]:
+    if allow_cpu_fixture and caller_lexicon is not None:
+        return {
+            "vad_lexicon_status": "cpu_fixture",
+            "vad_lexicon_sha256": fixture_lexicon_fingerprint(caller_lexicon),
+        }
+    if loaded_lexicon is None:
+        return {
+            "vad_lexicon_status": "absent",
+            "vad_lexicon_sha256": ABSENT_LEXICON_SHA256,
+        }
+    return {
+        "vad_lexicon_status": "verified",
+        "vad_lexicon_sha256": EXPECTED_LEXICON_SHA256,
+    }
+
+
+def execution_config_record(*, allow_cpu_fixture: bool) -> dict[str, Any]:
+    policy = locked_extraction_policy()
+    if allow_cpu_fixture:
+        return {
+            "runtime_mode": "cpu_fixture",
+            "policy_id": POLICY_ID,
+            "dtype": "float32",
+            "batch_size": SCIENTIFIC_BATCH_SIZE,
+            "special_token_policy": "cpu_fixture_char",
+            "add_bos": False,
+            "add_eos": False,
+            "gpu": None,
+            "pinned_image_id": PINNED_IMAGE_ID,
+            "torch_cuda_pin": PINNED_TORCH_CUDA,
+            "capture_site": policy["capture_site"],
+            "inference_mode_required": True,
+        }
+    return {
+        "runtime_mode": "pretrained_path_c",
+        "policy_id": POLICY_ID,
+        "path_id": policy["path_id"],
+        "dtype": policy["dtype"],
+        "batch_size": SCIENTIFIC_BATCH_SIZE,
+        "special_token_policy": "bos_no_eos",
+        "add_bos": True,
+        "add_eos": False,
+        "gpu": PINNED_GPU,
+        "pinned_image_id": PINNED_IMAGE_ID,
+        "torch_cuda_pin": PINNED_TORCH_CUDA,
+        "capture_site": policy["capture_site"],
+        "physical_layer": policy["physical_layer"],
+        "n_recurrences": policy["n_recurrences"],
+        "inference_mode_required": True,
+        "smoke_max_runtime_seconds": SMOKE_MAX_RUNTIME_SECONDS,
+    }
+
+
+def attach_execution_binding(
+    identity: dict[str, Any],
+    *,
+    vad: dict[str, str],
+    execution_config: dict[str, Any],
+) -> dict[str, Any]:
+    bound = dict(identity)
+    bound["vad_lexicon_status"] = vad["vad_lexicon_status"]
+    bound["vad_lexicon_sha256"] = vad["vad_lexicon_sha256"]
+    bound["execution_config"] = dict(execution_config)
+    bound["execution_config_sha256"] = sha256_canonical(execution_config)
+    return bound
+
+
 def pretrained_identity(*, pool: str) -> dict[str, Any]:
     pins = load_huginn_pins()
     if pool == PRIMARY_POOL:
@@ -60,7 +168,7 @@ def pretrained_identity(*, pool: str) -> dict[str, Any]:
         dataset_hash = PRIMARY_HASHES["denoising_hash"]
     else:
         raise ExtractionError(f"unknown pool {pool!r}")
-    return {
+    identity = {
         "model_revision": pins.hub_revision,
         "checkpoint_hash": pins.manifest_sha256,
         "checkpoint_id": pins.checkpoint_id,
@@ -71,6 +179,15 @@ def pretrained_identity(*, pool: str) -> dict[str, Any]:
         "pool": pool,
         "runtime_mode": "pretrained_path_c",
     }
+    return attach_execution_binding(
+        identity,
+        vad=vad_provenance(
+            allow_cpu_fixture=False,
+            caller_lexicon=None,
+            loaded_lexicon=None,
+        ),
+        execution_config=execution_config_record(allow_cpu_fixture=False),
+    )
 
 
 def fixture_identity(
@@ -80,10 +197,12 @@ def fixture_identity(
     seed: int = 0,
     loop_times: int = 4,
     model_dim: int = 64,
+    lexicon: dict[str, tuple[float, float, float]] | None = None,
 ) -> dict[str, Any]:
     hashes = catalog_text_hashes(rows)
     joined = "\n".join(f"{rid}:{hashes[rid]}" for rid in sorted(hashes))
-    return {
+    caller = {} if lexicon is None else lexicon
+    identity = {
         "model_revision": "cpu_fixture",
         "checkpoint_hash": fixture_checkpoint_hash(
             seed=seed, loop_times=loop_times, model_dim=model_dim
@@ -97,6 +216,15 @@ def fixture_identity(
         "runtime_mode": "cpu_fixture",
         "record_text_hashes": hashes,
     }
+    return attach_execution_binding(
+        identity,
+        vad=vad_provenance(
+            allow_cpu_fixture=True,
+            caller_lexicon=caller,
+            loaded_lexicon=None,
+        ),
+        execution_config=execution_config_record(allow_cpu_fixture=True),
+    )
 
 
 def bind_identity(
