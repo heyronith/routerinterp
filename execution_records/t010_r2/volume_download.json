@@ -1,0 +1,29 @@
+{
+  "dest": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t010_r2/artifacts",
+  "get": {
+    "cmd": [
+      "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/.venv/bin/modal",
+      "volume",
+      "get",
+      "--force",
+      "routerinterp-models",
+      "t010/extraction",
+      "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t010_r2/artifacts"
+    ],
+    "returncode": 1,
+    "stderr": "Error: No such file or directory\n",
+    "stdout": ""
+  },
+  "listing": {
+    "cmd": [
+      "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/.venv/bin/modal",
+      "volume",
+      "ls",
+      "routerinterp-models",
+      "t010/extraction"
+    ],
+    "returncode": 1,
+    "stderr": "Error: No such file or directory\n",
+    "stdout": ""
+  }
+}

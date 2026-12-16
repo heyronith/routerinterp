@@ -1,0 +1,7 @@
+{
+  "error": "/t010/nrc-vad/NRC-VAD-Lexicon-v2.1.txt: already exists",
+  "error_type": "FileExistsError",
+  "lifecycle_recovered": true,
+  "ok": false,
+  "started_at_utc": "2026-12-16T17:08:42.577173+00:00"
+}

@@ -1,0 +1,18 @@
+{
+  "authorized_expenditure_usd": 2.0,
+  "cpu_usd_estimated": 0.095368,
+  "estimated_total_usd": 0.8055675999999999,
+  "gpu_jobs_executed": false,
+  "gpu_usd_estimated": 0.50323,
+  "ledger_consumed_usd": 0.8055675999999999,
+  "ledger_is_not_platform_billing": true,
+  "measured_cost_status": "unavailable",
+  "measured_usd": null,
+  "memory_usd_estimated": 0.0969696,
+  "platform_billing_status": "unavailable",
+  "platform_billing_usd": null,
+  "run_id": "T010-R2-pretrained-extraction-smoke",
+  "startup_included": true,
+  "storage_usd_estimated": 0.09,
+  "wall_seconds": 0.6966812500031665
+}

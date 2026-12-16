@@ -1,0 +1,110 @@
+{
+  "app_id": null,
+  "authorized_expenditure_usd": 2.0,
+  "contacted_modal": false,
+  "envelope": {
+    "billable_seconds": 910.0,
+    "cpu_cores": 8.0,
+    "cpu_usd": 0.095368,
+    "gpu": "L40S",
+    "gpu_usd": 0.50323,
+    "memory_gib": 48.0,
+    "memory_usd": 0.0969696,
+    "network_usd": 0.02,
+    "pinned_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+    "pinned_torch_cuda": "2.6.0+cu124",
+    "pricing_retrieved_date": "2026-12-13",
+    "pricing_source_url": "https://modal.com/pricing",
+    "resource_spec": {
+      "cpu_cores": 8.0,
+      "gpu": "L40S",
+      "max_containers": 1,
+      "max_runtime_seconds": 600.0,
+      "memory_gib": 48.0,
+      "min_containers": 0,
+      "network_egress_gib": 0.5,
+      "retries": 0,
+      "scaledown_window_seconds": 10.0,
+      "startup_overhead_seconds": 300.0,
+      "startup_timeout_seconds": 300.0,
+      "storage_gib_months": 1.0
+    },
+    "retries": 0,
+    "scaledown_window_seconds": 10.0,
+    "startup_included": true,
+    "startup_overhead_seconds": 300.0,
+    "startup_timeout_seconds": 300.0,
+    "storage_gib_months": 1.0,
+    "storage_usd": 0.09,
+    "total_usd": 0.8055675999999999,
+    "watchdog_seconds": 910.0
+  },
+  "error": "/t010/nrc-vad/NRC-VAD-Lexicon-v2.1.txt: already exists",
+  "error_type": "FileExistsError",
+  "estimated_cost_usd": 0.8055675999999999,
+  "full_run_disabled": true,
+  "function_call_id": null,
+  "gate_authorized_usd": 2.0,
+  "git_commit_sha": "4d1f9309c8b644e10a14af0a08284ca270dc0ff3",
+  "gpu_jobs_executed": false,
+  "independent_monitor": {
+    "acknowledged_app_id": null,
+    "aggregate_watchdog_seconds": 910.0,
+    "registered_app_id": null,
+    "started": true,
+    "stop": {
+      "monitor_left_armed": true,
+      "reason": "termination_not_verified",
+      "stopped": false
+    },
+    "stopped": false
+  },
+  "ledger_consumed_usd": 0.8055675999999999,
+  "measured_expenditure": {
+    "authorized_expenditure_usd": 2.0,
+    "cpu_usd_estimated": 0.095368,
+    "estimated_total_usd": 0.8055675999999999,
+    "gpu_jobs_executed": false,
+    "gpu_usd_estimated": 0.50323,
+    "ledger_consumed_usd": 0.8055675999999999,
+    "ledger_is_not_platform_billing": true,
+    "measured_cost_status": "unavailable",
+    "measured_usd": null,
+    "memory_usd_estimated": 0.0969696,
+    "platform_billing_status": "unavailable",
+    "platform_billing_usd": null,
+    "run_id": "T010-R2-pretrained-extraction-smoke",
+    "startup_included": true,
+    "storage_usd_estimated": 0.09,
+    "wall_seconds": 0.6966812500031665
+  },
+  "mocked_backend": false,
+  "ok": false,
+  "result": null,
+  "run_id": "T010-R2-pretrained-extraction-smoke",
+  "status": "failed",
+  "termination_evidence": {
+    "app_id": null,
+    "note": "no remote app was launched",
+    "ok": true,
+    "state": "STOPPED",
+    "verified": true
+  },
+  "termination_verification": {
+    "app_id": null,
+    "app_id_matched": false,
+    "ok": false,
+    "require_verified_termination": true,
+    "state": "STOPPED",
+    "verified": true
+  },
+  "watchdog_seconds": 910.0,
+  "watchdog_stages": [
+    {
+      "detail": null,
+      "elapsed_seconds": 0.011939082993194461,
+      "remaining_seconds": 909.9880597500596,
+      "stage": "authorization_consumed"
+    }
+  ]
+}

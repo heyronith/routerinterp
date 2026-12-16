@@ -1,0 +1,14 @@
+{
+  "app_id": null,
+  "historical_t010_app_id": "ap-6QgHwZbZK9Nlpm9n4zxAhA",
+  "historical_t010_platform_billing_status": "unavailable",
+  "historical_t010_platform_billing_usd": null,
+  "platform_billing_status": "unavailable",
+  "platform_billing_usd": null,
+  "reason": "No R2 Modal app was created, so no R2 billing object exists. Unavailable billing is not reported as $0.",
+  "recorded_at_utc": "2026-12-16T17:09:52.854704+00:00",
+  "today_object_ids": [
+    "ap-VYgQyYMm4tiQn2nQqDWiza",
+    "ap-hTY7REq7GhngXzYRSvp0A2"
+  ]
+}

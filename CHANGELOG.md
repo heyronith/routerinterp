@@ -10,6 +10,7 @@ All notable repository changes are recorded here. Experimental results are not e
 - Raised the revised cumulative ceiling to `$2.00`, with reasonable overruns permitted only where scientific integrity requires.
 - Production execution uses the T010-R1 corrected detached launcher, pinned Huginn checkpoint, and locked numerical policy.
 - Full extraction remains disabled. T011 not started. No automatic retries.
+- One additional smoke launch was attempted and failed before detached app creation because the previously uploaded NRC lexicon already existed on the models volume. No activation vectors were extracted. Evidence `execution_records/t010_r2/`.
 
 ### T010-R1 — Targeted launch correction (2026-12-16)
 

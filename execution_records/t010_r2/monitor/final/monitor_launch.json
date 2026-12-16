@@ -1,0 +1,9 @@
+{
+  "pid": 67459,
+  "runtime_dir": "/private/var/folders/8g/l5nm356n3kz0qlghrlwq_9yh0000gn/T/routerinterp_t010_monitor/runtime",
+  "final_dir": "/private/var/folders/8g/l5nm356n3kz0qlghrlwq_9yh0000gn/T/routerinterp_t010_monitor/final",
+  "stop_path": "/private/var/folders/8g/l5nm356n3kz0qlghrlwq_9yh0000gn/T/routerinterp_t010_monitor/final/monitor_stop",
+  "detached": true,
+  "heartbeat_seconds": 15.0,
+  "poll_seconds": 5.0
+}

@@ -1,0 +1,11 @@
+{
+  "as_executed_summary_app_id": "ap-6QgHwZbZK9Nlpm9n4zxAhA",
+  "corrected_summary_app_id": null,
+  "preserved_as_executed_files": [
+    "summary_as_executed.json",
+    "billing_as_executed.json",
+    "termination_verification_as_executed.json"
+  ],
+  "reason": "App-id recovery read a leftover T010 monitor inflight file from the shared tempfile monitor directory. That ID belongs to the failed original T010 launch, not T010-R2.",
+  "recorded_at_utc": "2026-12-16T17:09:52.854704+00:00"
+}

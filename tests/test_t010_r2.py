@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import inspect
+import json
+from pathlib import Path
 
 import pytest
 
@@ -91,3 +93,15 @@ def test_execute_preserves_prior_ledger_and_uses_r2_run_id() -> None:
     assert "already consumed" in preflight_source
     assert "previous T010 smoke ledger consumption is missing" in preflight_source
     assert "tempfile.gettempdir()" in inspect.getsource(execute_t010_smoke)
+
+
+def test_r2_failed_execution_evidence_is_archived() -> None:
+    root = Path("execution_records/t010_r2")
+    summary = json.loads((root / "summary.json").read_text(encoding="utf-8"))
+    assert summary["ok"] is False
+    assert summary["app_id"] is None
+    assert summary["n_activation_vectors"] == 0
+    assert summary["automatic_retry"] is False
+    assert summary["scientific_acceptance_met"] is False
+    assert Path("execution_records/t010/summary.json").is_file()
+    assert Path("execution_records/t010_r1/summary.json").is_file()

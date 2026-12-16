@@ -1,0 +1,30 @@
+{
+  "app_id": "ap-6QgHwZbZK9Nlpm9n4zxAhA",
+  "independent_monitor": {
+    "acknowledged_app_id": null,
+    "aggregate_watchdog_seconds": 910.0,
+    "registered_app_id": null,
+    "started": true,
+    "stop": {
+      "monitor_left_armed": true,
+      "reason": "termination_not_verified",
+      "stopped": false
+    },
+    "stopped": false
+  },
+  "termination_evidence": {
+    "app_id": null,
+    "note": "no remote app was launched",
+    "ok": true,
+    "state": "STOPPED",
+    "verified": true
+  },
+  "termination_verification": {
+    "app_id": null,
+    "app_id_matched": false,
+    "ok": false,
+    "require_verified_termination": true,
+    "state": "STOPPED",
+    "verified": true
+  }
+}

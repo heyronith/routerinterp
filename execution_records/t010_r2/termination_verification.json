@@ -1,0 +1,17 @@
+{
+  "app_id": null,
+  "historical_t010_app": {
+    "app_id": "ap-6QgHwZbZK9Nlpm9n4zxAhA",
+    "state": "stopped",
+    "stopped_at": "2026-12-16 09:37:13-06:00",
+    "tasks": "0"
+  },
+  "local_monitor_pid": 67459,
+  "local_monitor_stopped": true,
+  "note": "No R2 Modal app was created. Historical T010 app ap-6QgHwZbZK9Nlpm9n4zxAhA remained stopped. The independent monitor was stopped locally after the failed launch.",
+  "ok": true,
+  "r2_app_created": false,
+  "r2_termination_required": false,
+  "recorded_at_utc": "2026-12-16T17:09:52.854704+00:00",
+  "verified": true
+}
