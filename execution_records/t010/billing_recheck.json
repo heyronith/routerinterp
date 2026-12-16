@@ -1,0 +1,7 @@
+{
+  "checked_at_utc": "2026-12-16T15:38:09.903503+00:00",
+  "note": "Hourly Modal billing had not yet published rows for this app ID at recheck time. Unavailable billing is not reported as $0.",
+  "platform_billing_status": "unavailable",
+  "platform_billing_usd": null,
+  "rows": []
+}

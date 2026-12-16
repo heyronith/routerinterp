@@ -4,6 +4,15 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T010 — Pretrained extraction smoke test (2026-12-16)
+
+- Activated only the six-narrative smoke authorization at `$1.00`. Full extraction remained disabled.
+- Required monitor acknowledgment of the registered Modal app ID and termination verification against that original ID.
+- Preflight confirmed the complete smoke envelope and expenditure controls.
+- Detached app `ap-6QgHwZbZK9Nlpm9n4zxAhA` was created and acknowledged, then spawn failed because the App context was no longer running.
+- No pretrained activation vectors were extracted. No automatic retry.
+- Platform billing for this app ID was unavailable at query time. Evidence `execution_records/t010/`. T011 not started.
+
 ### T010-A-R3 — Production lifecycle safety (2026-12-15)
 
 - Registered the Modal app ID with the independent monitor after app creation and before function submission.

@@ -1,0 +1,12 @@
+{
+  "gpu_jobs_executed_before_restore": false,
+  "ledger_before": {
+    "consumed": {
+      "T010-A-pretrained-extraction-smoke": 0.8055675999999999
+    },
+    "consumed_usd": 0.8055675999999999,
+    "reserved": {},
+    "reserved_usd": 0
+  },
+  "reason": "Live ledger contained a T010 smoke consume with no T010 GPU execution record. Restored so the authorized job can consume once."
+}

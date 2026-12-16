@@ -1,0 +1,12 @@
+{
+  "artifact_storage_bytes": 0,
+  "elapsed_seconds": null,
+  "gpu_function_spawned": false,
+  "n_activation_vectors": 0,
+  "n_narratives_extracted": 0,
+  "n_tokens": 0,
+  "peak_gpu_memory_gib": null,
+  "runtime_seconds_wall": 14.439,
+  "tokens_per_sec": null,
+  "unavailable_reason": "The remote extraction function was never spawned, so pretrained throughput, peak GPU memory, and activation artifacts were not produced."
+}

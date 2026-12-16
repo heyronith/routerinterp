@@ -1,0 +1,49 @@
+{
+  "app_id_matched": true,
+  "bound_termination_evidence": {
+    "app_id": "ap-6QgHwZbZK9Nlpm9n4zxAhA",
+    "app_id_matched": true,
+    "evidence_app_id": "ap-6QgHwZbZK9Nlpm9n4zxAhA",
+    "method": "app.stop+info",
+    "ok": true,
+    "original_app_id": "ap-6QgHwZbZK9Nlpm9n4zxAhA",
+    "state": "STOPPED",
+    "stopped_at": "2026-12-16 15:37:13.611159+00:00",
+    "stopped_by": null,
+    "verified": true,
+    "version": null
+  },
+  "extraction_artifacts_present": false,
+  "gpu_function_spawned": false,
+  "independent_stop_evidence": {
+    "app_id": "ap-6QgHwZbZK9Nlpm9n4zxAhA",
+    "app_id_matched": true,
+    "evidence_app_id": "ap-6QgHwZbZK9Nlpm9n4zxAhA",
+    "method": "app.stop+info",
+    "ok": true,
+    "state": "STOPPED",
+    "stopped_at": "2026-12-16 15:37:13.611159+00:00",
+    "stopped_by": null,
+    "verified": true,
+    "version": null
+  },
+  "monitor_ack_events": [
+    {
+      "app_id": "ap-6QgHwZbZK9Nlpm9n4zxAhA",
+      "at_utc": "2026-12-16T15:37:16.193073+00:00",
+      "operation": "t010_pretrained_extraction_smoke",
+      "type": "app_id_captured"
+    }
+  ],
+  "monitor_acknowledged_app_id": "ap-6QgHwZbZK9Nlpm9n4zxAhA",
+  "original_app_id": "ap-6QgHwZbZK9Nlpm9n4zxAhA",
+  "termination_verification": {
+    "app_id": "ap-6QgHwZbZK9Nlpm9n4zxAhA",
+    "app_id_matched": true,
+    "ok": true,
+    "require_verified_termination": true,
+    "state": "STOPPED",
+    "verified": true
+  },
+  "verified_at_utc": "2026-12-16T15:38:09.902686+00:00"
+}

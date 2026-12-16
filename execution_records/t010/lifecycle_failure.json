@@ -1,0 +1,6 @@
+{
+  "error": "Function has not been hydrated with the metadata it needs to run on Modal, because the App it is defined on is not running.",
+  "error_type": "ExecutionError",
+  "ok": false,
+  "started_at_utc": "2026-12-16T15:37:05.354995+00:00"
+}

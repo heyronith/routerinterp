@@ -1,6 +1,6 @@
 # Roadmap
 
-**Status:** Phase 1 **complete**. IPR-01 **CLEARED**. **T005–T008 complete**. **IPR-02 CLEARED** (research-lead PASS WITH NON-BLOCKING RECOMMENDATIONS at `c5124cd…`). **T009-A** and **T009-A-R1** accepted with conditions; **T009-B** executed; **T009-B-R1** executed; **T009 construct-selection amendment and T010 readiness** executed (`$0`); awaiting independent audit. **T010-A** representation-extraction implementation executed (`$0`); **T010-A-R1** pretrained extraction readiness executed (`$0`); **T010-A-R2** executable Modal runner executed (`$0`); **T010-A-R3** production lifecycle safety executed (`$0`); GPU extraction not executed; awaiting independent audit. T011 not started.  
+**Status:** Phase 1 **complete**. IPR-01 **CLEARED**. **T005–T008 complete**. **IPR-02 CLEARED** (research-lead PASS WITH NON-BLOCKING RECOMMENDATIONS at `c5124cd…`). **T009-A** and **T009-A-R1** accepted with conditions; **T009-B** executed; **T009-B-R1** executed; **T009 construct-selection amendment and T010 readiness** executed (`$0`); awaiting independent audit. **T010-A** representation-extraction implementation executed (`$0`); **T010-A-R1** pretrained extraction readiness executed (`$0`); **T010-A-R2** executable Modal runner executed (`$0`); **T010-A-R3** production lifecycle safety executed (`$0`); **T010** pretrained extraction smoke test attempted at the authorized `$1` ceiling and failed before extraction; awaiting independent audit. T011 not started.  
 
 
 **Budget (T005-P-R1 / T005-M):** project target **$100** (≤$30 credits; overrun needs explicit user approval, not auto-abandon); personal max **$70**; conservative planning **$55** (historical platform ≈**$5.06** + phase ceilings). Ledger auth ≈**$13.05** ≠ platform billed. Fail-closed authorizations preserved. Huginn-500B only; replication deferred. H1 confirmatory (power-gated); H2 confirmatory gated on H1; H3 pre-registered exploratory.
@@ -120,7 +120,7 @@ May proceed after IPR-01 clearance. T005-A is the authorized local preparation; 
 
 ## Phase 3 — Representations
 
-IPR-02 cleared. T009 construct-selection amendment and T010 readiness are executed at `$0`. T010-A implemented extraction infrastructure, T010-A-R1 prepared pretrained extraction, T010-A-R2 implemented the executable Modal runner, and T010-A-R3 hardened production lifecycle safety at `$0`. Pretrained T010 extraction remains unauthorized.
+IPR-02 cleared. T009 construct-selection amendment and T010 readiness are executed at `$0`. T010-A implemented extraction infrastructure, T010-A-R1 prepared pretrained extraction, T010-A-R2 implemented the executable Modal runner, and T010-A-R3 hardened production lifecycle safety at `$0`. T010 attempted the authorized smoke extraction and failed before the six narratives were extracted. Full extraction remains disabled.
 
 | ID | Task | Status |
 | --- | --- | --- |
@@ -134,7 +134,7 @@ IPR-02 cleared. T009 construct-selection amendment and T010 readiness are execut
 | T010-A-R1 | Pretrained extraction readiness (`$0`; GPU run unauthorized) | **Executed** — evidence `execution_records/t010_a_r1/`; awaiting independent audit |
 | T010-A-R2 | Executable Modal runner (`$0`; GPU run unauthorized) | **Executed** — evidence `execution_records/t010_a_r2/`; awaiting independent audit |
 | T010-A-R3 | Production lifecycle safety (`$0`; GPU run unauthorized) | **Executed** — evidence `execution_records/t010_a_r3/`; awaiting independent audit |
-| T010 | Representation extraction (F-N6 finalized; pretrained execution unauthorized) | Lifecycle hardened; GPU extraction not started; full run disabled |
+| T010 | Representation extraction smoke test (`$1` authorized; full run disabled) | **Attempted** — app created and terminated; spawn failed before extraction; evidence `execution_records/t010/`; awaiting independent audit |
 | T011 | Representation validation (end-of-core decodability; lexical, stylistic, topic, VAD, discriminant controls) | Not started |
 | T012 | Router visibility | Not started |
 | IPR-03 | Phase 3 external review | Pending (after T012) |

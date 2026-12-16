@@ -1,0 +1,15 @@
+Building image im-00l0c8fFMPznAdYtaeOJOs
+
+=> Step 0: FROM base
+
+=> Step 1: COPY . /
+Saving image...
+Image saved, took 1.29s
+
+Built image im-00l0c8fFMPznAdYtaeOJOs in 2.77s
+
+
+Stopping app - user stopped from SDK.
+Stopping app - user stopped from SDK.
+Stopping app - user stopped from SDK.
+Stopping app - user stopped from SDK.
