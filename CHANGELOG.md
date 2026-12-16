@@ -10,6 +10,7 @@ All notable repository changes are recorded here. Experimental results are not e
 - Froze QC, acquired pinned narrative/neutral parquet, sampled 1,400 primary narratives plus 120 denoising neutrals.
 - Sealed test partition; prepared blinded annotation infrastructure without ratings. Supplementary specification only.
 - `$0`. Evidence `execution_records/t009_a/`. No T010.
+- CI pin: `tokenizers==0.23.3` (matches production pin) after PyPI `1.0.0` broke `get_vocab_size`.
 
 ### T008-B — Pretrained instrumentation validation (2026-12-15)
 

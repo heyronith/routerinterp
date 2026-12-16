@@ -25,7 +25,7 @@ huginn-planning = [
 #   pip install torch --index-url https://download.pytorch.org/whl/cpu
 runtime-cpu = [
     "safetensors>=0.4.5",
-    "tokenizers>=0.20",
+    "tokenizers==0.23.3",
     "numpy>=1.26",
 ]
 dev = [
@@ -36,7 +36,7 @@ dev = [
     "hf_xet",
     "pyarrow>=15",
     "safetensors>=0.4.5",
-    "tokenizers>=0.20",
+    "tokenizers==0.23.3",
     "numpy>=1.26",
 ]
 
