@@ -1,0 +1,85 @@
+{
+  "baseline": "4c6d04bbf5fa3f30a66fe5f69603955561a89c30",
+  "files": [
+    {
+      "baseline_committed_sha256": "fc7772e0509b771126bf2da9f2e02864f96fdf3aed36d761319dabdc790e3d26",
+      "current_sha256": "fc7772e0509b771126bf2da9f2e02864f96fdf3aed36d761319dabdc790e3d26",
+      "match": true,
+      "path": "src/routerinterp/datasets/integrity.py",
+      "t009b_recorded_sha256": "fc7772e0509b771126bf2da9f2e02864f96fdf3aed36d761319dabdc790e3d26"
+    },
+    {
+      "baseline_committed_sha256": "63bf9af10c627c4b2d88c99bab6f86156250902989a3ae2d2ed03189da43ed39",
+      "current_sha256": "63bf9af10c627c4b2d88c99bab6f86156250902989a3ae2d2ed03189da43ed39",
+      "match": true,
+      "path": "src/routerinterp/datasets/prepare.py",
+      "t009b_recorded_sha256": "63bf9af10c627c4b2d88c99bab6f86156250902989a3ae2d2ed03189da43ed39"
+    },
+    {
+      "baseline_committed_sha256": "ac9bf26a711e5c1d4dd5c058b787947ec8100fa3494591792857b956f79dbf06",
+      "current_sha256": "ac9bf26a711e5c1d4dd5c058b787947ec8100fa3494591792857b956f79dbf06",
+      "match": true,
+      "path": "src/routerinterp/datasets/qc.py",
+      "t009b_recorded_sha256": "ac9bf26a711e5c1d4dd5c058b787947ec8100fa3494591792857b956f79dbf06"
+    },
+    {
+      "baseline_committed_sha256": "0b00ebe44a7d35bb4d85e02ca4e251688e6769f66a55c0b8c932fc3ed851cc99",
+      "current_sha256": "0b00ebe44a7d35bb4d85e02ca4e251688e6769f66a55c0b8c932fc3ed851cc99",
+      "match": true,
+      "path": "src/routerinterp/datasets/r1.py",
+      "t009b_recorded_sha256": "0b00ebe44a7d35bb4d85e02ca4e251688e6769f66a55c0b8c932fc3ed851cc99"
+    },
+    {
+      "baseline_committed_sha256": "ed5a898d5e1c86edf3cb83f3034e8220628d28abbe0c55e6a6afb085302e0116",
+      "current_sha256": "ed5a898d5e1c86edf3cb83f3034e8220628d28abbe0c55e6a6afb085302e0116",
+      "match": true,
+      "path": "src/routerinterp/datasets/sample.py",
+      "t009b_recorded_sha256": "ed5a898d5e1c86edf3cb83f3034e8220628d28abbe0c55e6a6afb085302e0116"
+    },
+    {
+      "baseline_committed_sha256": "f5abc8a25e29006566cea04372365eb43e038461bf6ef4ca97ecaa594474a408",
+      "current_sha256": "f5abc8a25e29006566cea04372365eb43e038461bf6ef4ca97ecaa594474a408",
+      "match": true,
+      "path": "src/routerinterp/datasets/t009b.py",
+      "t009b_recorded_sha256": "f5abc8a25e29006566cea04372365eb43e038461bf6ef4ca97ecaa594474a408"
+    },
+    {
+      "baseline_committed_sha256": "f8b400068ec70b7dcb507872b798e0281ca4fc5df85054cf8c9d7b12a838951b",
+      "current_sha256": "f8b400068ec70b7dcb507872b798e0281ca4fc5df85054cf8c9d7b12a838951b",
+      "match": true,
+      "path": "src/routerinterp/instrumentation/execution_flags.py",
+      "t009b_recorded_sha256": "f8b400068ec70b7dcb507872b798e0281ca4fc5df85054cf8c9d7b12a838951b"
+    },
+    {
+      "baseline_committed_sha256": "f81f442cb218b33b6dc37c0c8fe4fd7c95e745443e88991be3d22d9b99c496a0",
+      "current_sha256": "f81f442cb218b33b6dc37c0c8fe4fd7c95e745443e88991be3d22d9b99c496a0",
+      "match": true,
+      "path": "src/routerinterp/instrumentation/positive_control.py",
+      "t009b_recorded_sha256": "f81f442cb218b33b6dc37c0c8fe4fd7c95e745443e88991be3d22d9b99c496a0"
+    },
+    {
+      "baseline_committed_sha256": "750d955eae5c9323603c1a89b8edde7d4dc353216d4c5b4287fa5d429a0c1b55",
+      "current_sha256": "750d955eae5c9323603c1a89b8edde7d4dc353216d4c5b4287fa5d429a0c1b55",
+      "match": true,
+      "path": "reviews/IPR-02.md",
+      "t009b_recorded_sha256": "750d955eae5c9323603c1a89b8edde7d4dc353216d4c5b4287fa5d429a0c1b55"
+    },
+    {
+      "baseline_committed_sha256": "453cb64d2111c6abf06124b0d95463e4b6021db65e289f2034b2ed0c078c1ca4",
+      "current_sha256": "453cb64d2111c6abf06124b0d95463e4b6021db65e289f2034b2ed0c078c1ca4",
+      "match": true,
+      "path": "configs/dataset.toml",
+      "t009b_recorded_sha256": "453cb64d2111c6abf06124b0d95463e4b6021db65e289f2034b2ed0c078c1ca4"
+    },
+    {
+      "baseline_committed_sha256": "8cf9d3441334a116b9e72bdb29bb3bcfb118ce8f2d877347aac2a9e6545abf26",
+      "current_sha256": "8cf9d3441334a116b9e72bdb29bb3bcfb118ce8f2d877347aac2a9e6545abf26",
+      "match": true,
+      "path": "configs/dataset_qc.toml",
+      "t009b_recorded_sha256": "8cf9d3441334a116b9e72bdb29bb3bcfb118ce8f2d877347aac2a9e6545abf26"
+    }
+  ],
+  "n_files": 11,
+  "n_match": 11,
+  "ok": true
+}

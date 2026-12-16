@@ -1,0 +1,18 @@
+{
+  "ruff_check": {
+    "command": ".venv/bin/ruff check .",
+    "ok": true
+  },
+  "pytest": {
+    "command": ".venv/bin/pytest",
+    "passed": 601,
+    "skipped": 1,
+    "failed": 0,
+    "ok": true
+  },
+  "annotation_cli_status": {
+    "ratings_available": false,
+    "ratings_fabricated": false
+  },
+  "expenditure_usd": 0.0
+}

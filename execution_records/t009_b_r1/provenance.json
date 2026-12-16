@@ -1,0 +1,50 @@
+{
+  "baseline": "4c6d04bbf5fa3f30a66fe5f69603955561a89c30",
+  "commands": [
+    ".venv/bin/python -m routerinterp.datasets.t009b_r1",
+    ".venv/bin/python -m routerinterp.datasets.annotation_cli status",
+    ".venv/bin/ruff check .",
+    ".venv/bin/pytest"
+  ],
+  "dependencies": {
+    "huggingface_hub": "2.7.0",
+    "numpy": "2.5.5",
+    "pyarrow": "26.0.1",
+    "pytest": "9.2.0",
+    "ruff": "0.17.7",
+    "tokenizers": "0.23.3",
+    "torch": "2.15.0"
+  },
+  "execution_commit": "2e973d12e70e0a9207f2c2ca247efebd5de2f9c1",
+  "expenditure_usd": 0.0,
+  "human_ratings_fabricated": false,
+  "implementation_sha256": {
+    "docs/T009_B_R1_ANNOTATION_INSTRUCTIONS.md": "eb0053ceafd0cbded0baa4894d7d8e2be7016ca7c8670511b91dc901314a1107",
+    "docs/T009_B_R1_CUSTODIAN.md": "fec086d6405767e183b050389ec639bce07c3dfb140ece2523d1173d382566df",
+    "docs/T009_B_R1_REMEDIATION.md": "ec9f433e105207427e3c0558a64091d05774b0d5478061bc911b292eb1a72a9e",
+    "docs/T009_B_R1_VALENCE_AROUSAL.md": "61d6ff2974c44e8fd02b9e5f63e4ecc7c37b430ca7027d62b49a788b8e79eed9",
+    "src/routerinterp/datasets/annotation.py": "bfc50c063b9f28d8f8d8089a13e8352c40f2d5f25b6bd7ff6732e66d4041d704",
+    "src/routerinterp/datasets/annotation_cli.py": "4d2f02cb3c3ad819ba66a95d0a3e2760fd78789a93a900c7ba1b15ce83c9e2b2",
+    "src/routerinterp/datasets/annotation_custodian.py": "a9ab1b0d7ac0c9e5f983b0e7dd8524c76710a72d3ed1d498c12e1d0cc565fd9f",
+    "src/routerinterp/datasets/engineering_fixture.py": "8c8d8f38f4f6827aa3fbd90b47c948fd05c5370dc17ef1bc16425e5461361ab7",
+    "src/routerinterp/datasets/isolation.py": "8f663f9cb43788bc98a125c080b7bbdb3bf046e1e84391fa6185b7af9e2ba3e6",
+    "src/routerinterp/datasets/scenario_families.py": "db6bd34abd380b89c0c32b1bba7b82c7d66d3b50ea158ecbdf201338e933bb43",
+    "src/routerinterp/datasets/scenarios.py": "f7d6a511d9c00f7ccaa23a5038d10db4a2f42dfbd3b626566f56fec88e1bbf42",
+    "src/routerinterp/datasets/supplementary.py": "5467edda2fbcc0d6ab0007a3dd286300a64e9abe8b7e05887168f78aa9013670",
+    "src/routerinterp/datasets/t009b_r1.py": "d7ee6be3fc98c1722f93a5306fdff8ad453df75a94607fe554ffa3b09bd6dd33",
+    "src/routerinterp/datasets/vad.py": "4f7a81cac168a5ca21090cd4ccaa8a47a56201f8f6375d15eb56f89ecb99bed8",
+    "tests/test_t009_b_r1.py": "096ed19c10f3d88f0cbf0d5bc898aae48ee326bbf42eb2785ad44b7c41a52887"
+  },
+  "model_inference_executed": false,
+  "nrc_vad_lexicon_committed": false,
+  "platform": "macOS-26.5.2-arm64-arm-64bit",
+  "primary_dataset_unchanged": true,
+  "python": "3.12.13 (main, Mar  3 2026, 12:39:30) [Clang 21.0.0 (clang-2100.0.123.102)]",
+  "recorded_at_utc": "2026-12-16T03:32:16.495835+00:00",
+  "require_clean_committed_tree": true,
+  "t010_started": false,
+  "task_id": "T009-B-R1",
+  "test_answer_keys_omitted_from_evidence": true,
+  "test_text_omitted": true,
+  "working_tree_clean": true
+}

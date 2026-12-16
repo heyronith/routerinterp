@@ -1,0 +1,14 @@
+{
+  "engineering_fixture_preserved": true,
+  "execution_commit": "2e973d12e70e0a9207f2c2ca247efebd5de2f9c1",
+  "expenditure_usd": 0.0,
+  "n_supplementary": 96,
+  "ok": true,
+  "primary_hashes_unchanged": true,
+  "ratings_collected": false,
+  "supplementary_hash": "66740730832ee9582b2b1b95873daaa1c5c4af4b1709ed04d95191b5ea719a31",
+  "task_id": "T009-B-R1",
+  "test_isolation": "procedural_not_cryptographic",
+  "vad_v2_1_verified": true,
+  "working_tree_clean": true
+}

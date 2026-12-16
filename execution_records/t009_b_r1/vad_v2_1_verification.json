@@ -1,0 +1,69 @@
+{
+  "attribution": "NRC Valence, Arousal, and Dominance Lexicon v2.1, created by Saif M. Mohammad at the National Research Council Canada. Homepage: https://saifmohammad.com/WebPages/nrc-vad.html",
+  "author": "Saif M. Mohammad",
+  "checksums": {
+    "lexicon_sha256": "42c718817fc91d5c133581b24b0bb31d2b14a0b16edb19bc6ce6ab70343e5a45",
+    "match_recorded_official_download": true,
+    "mwe_sha256": "3b356929a63374f1a5b86c15c88fc5887e966ee1681313a2e88e8db3fd37a31e",
+    "readme_sha256": "aa04e42bbda4b3069a2802ff72fcce227df0885c3122c2954f327ebe4414bbff",
+    "unigrams_sha256": "71518ac0e3cea299b43714190b4fc3ec55acf4302eb04b9c36d148aaffbe9d81",
+    "zip_sha256": "8bcd04831ffda149f683f8d3091c76a3aee138ee3aa1924b67b50b9416d37df0"
+  },
+  "citations": [
+    "Mohammad, Saif M. 2025. NRC VAD Lexicon v2: Norms for Valence, Arousal, and Dominance for over 55k English Terms. arXiv:2503.23547.",
+    "Mohammad, Saif M. 2018. Obtaining Reliable Human Ratings of Valence, Arousal, and Dominance for 20,000 English Words. ACL."
+  ],
+  "distributed_counts": {
+    "mwe": 10073,
+    "total": 54801,
+    "unigrams": 44728
+  },
+  "download_url": "https://saifmohammad.com/WebDocs/Lexicons/NRC-VAD-Lexicon-v2.1.zip",
+  "homepage": "https://saifmohammad.com/WebPages/nrc-vad.html",
+  "lexicon_committed": false,
+  "license": "Non-commercial research and educational use only; commercial use requires contacting the author. No redistribution.",
+  "license_verified_from_readme": true,
+  "methodology": {
+    "attribution_required": true,
+    "citations": [
+      "Mohammad, Saif M. 2025. NRC VAD Lexicon v2: Norms for Valence, Arousal, and Dominance for over 55k English Terms. arXiv:2503.23547.",
+      "Mohammad, Saif M. 2018. Obtaining Reliable Human Ratings of Valence, Arousal, and Dominance for 20,000 English Words. ACL."
+    ],
+    "download_url": "https://saifmohammad.com/WebDocs/Lexicons/NRC-VAD-Lexicon-v2.1.zip",
+    "homepage": "https://saifmohammad.com/WebPages/nrc-vad.html",
+    "license": "Non-commercial research and educational use only; commercial use requires contacting the author. No redistribution.",
+    "no_redistribution": true,
+    "not_generic_v2_unspecified": true,
+    "released": "March 2025",
+    "source": "NRC VAD Lexicon v2.1",
+    "status": "implemented_for_research_lead_audit",
+    "t010_execution_authorized": false,
+    "use": [
+      "Tokenize discovery-partition narratives with the pinned tokenizer.",
+      "Match longest MWE entries first, then unigrams.",
+      "Keep scores on the distributed [-1, 1] scale; do not silently rescale.",
+      "Aggregate narrative-level means and coverage.",
+      "Use scores only as lexical valence-arousal covariates.",
+      "Do not treat lexicon scores as emotion labels or human ratings.",
+      "Do not expand the dataset unless a later task authorizes it.",
+      "Restrict mapping to discovery narratives for model-development work."
+    ],
+    "version": "2.1"
+  },
+  "no_redistribution": true,
+  "ok": true,
+  "organization": "National Research Council Canada",
+  "paper_counts": {
+    "mwe": 10073,
+    "total": 55001,
+    "unigrams": 44928
+  },
+  "readme_notes_removed_identity_slur_taboo_terms": true,
+  "released": "March 2025",
+  "score_range": [
+    -1.0,
+    1.0
+  ],
+  "version": "2.1",
+  "version_verified_from_readme": true
+}

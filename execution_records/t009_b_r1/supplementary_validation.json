@@ -1,0 +1,189 @@
+{
+  "dataset_hash": "66740730832ee9582b2b1b95873daaa1c5c4af4b1709ed04d95191b5ea719a31",
+  "family_partitions": {
+    "discovery": [
+      "SF01",
+      "SF02",
+      "SF05",
+      "SF06",
+      "SF09",
+      "SF10",
+      "SF13",
+      "SF14"
+    ],
+    "test": [
+      "SF04",
+      "SF08",
+      "SF12",
+      "SF16"
+    ],
+    "validation": [
+      "SF03",
+      "SF07",
+      "SF11",
+      "SF15"
+    ]
+  },
+  "identical_response_instruction": true,
+  "length_match": {
+    "SF01": {
+      "max_words": 146,
+      "min_words": 143,
+      "ratio": 1.020979020979021
+    },
+    "SF02": {
+      "max_words": 153,
+      "min_words": 150,
+      "ratio": 1.02
+    },
+    "SF03": {
+      "max_words": 139,
+      "min_words": 136,
+      "ratio": 1.0220588235294117
+    },
+    "SF04": {
+      "max_words": 175,
+      "min_words": 172,
+      "ratio": 1.0174418604651163
+    },
+    "SF05": {
+      "max_words": 151,
+      "min_words": 148,
+      "ratio": 1.0202702702702702
+    },
+    "SF06": {
+      "max_words": 163,
+      "min_words": 160,
+      "ratio": 1.01875
+    },
+    "SF07": {
+      "max_words": 156,
+      "min_words": 153,
+      "ratio": 1.0196078431372548
+    },
+    "SF08": {
+      "max_words": 135,
+      "min_words": 132,
+      "ratio": 1.0227272727272727
+    },
+    "SF09": {
+      "max_words": 154,
+      "min_words": 151,
+      "ratio": 1.0198675496688743
+    },
+    "SF10": {
+      "max_words": 153,
+      "min_words": 150,
+      "ratio": 1.02
+    },
+    "SF11": {
+      "max_words": 160,
+      "min_words": 157,
+      "ratio": 1.019108280254777
+    },
+    "SF12": {
+      "max_words": 168,
+      "min_words": 165,
+      "ratio": 1.018181818181818
+    },
+    "SF13": {
+      "max_words": 154,
+      "min_words": 151,
+      "ratio": 1.0198675496688743
+    },
+    "SF14": {
+      "max_words": 151,
+      "min_words": 148,
+      "ratio": 1.0202702702702702
+    },
+    "SF15": {
+      "max_words": 144,
+      "min_words": 141,
+      "ratio": 1.0212765957446808
+    },
+    "SF16": {
+      "max_words": 139,
+      "min_words": 136,
+      "ratio": 1.0220588235294117
+    }
+  },
+  "lexical_shortcuts": {
+    "SF01": [],
+    "SF02": [],
+    "SF03": [],
+    "SF04": [],
+    "SF05": [],
+    "SF06": [],
+    "SF07": [],
+    "SF08": [],
+    "SF09": [],
+    "SF10": [],
+    "SF11": [],
+    "SF12": [],
+    "SF13": [],
+    "SF14": [],
+    "SF15": [],
+    "SF16": []
+  },
+  "max_cross_family_jaccard": 0.5068664169787765,
+  "max_cross_family_pair": [
+    "SF13",
+    "SF15",
+    0.5068664169787765
+  ],
+  "mechanism_partitions": {
+    "alternative_evaluation": {
+      "discovery": [
+        "SF09",
+        "SF10"
+      ],
+      "test": [
+        "SF12"
+      ],
+      "validation": [
+        "SF11"
+      ]
+    },
+    "evidence_integration": {
+      "discovery": [
+        "SF01",
+        "SF02"
+      ],
+      "test": [
+        "SF04"
+      ],
+      "validation": [
+        "SF03"
+      ]
+    },
+    "resource_constrained_planning": {
+      "discovery": [
+        "SF05",
+        "SF06"
+      ],
+      "test": [
+        "SF08"
+      ],
+      "validation": [
+        "SF07"
+      ]
+    },
+    "uncertainty_resolution": {
+      "discovery": [
+        "SF13",
+        "SF14"
+      ],
+      "test": [
+        "SF16"
+      ],
+      "validation": [
+        "SF15"
+      ]
+    }
+  },
+  "n": 96,
+  "n_families": 16,
+  "ok": true,
+  "structured_scoring": true,
+  "substring_scoring": false
+}

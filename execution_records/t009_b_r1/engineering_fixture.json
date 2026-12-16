@@ -1,0 +1,11 @@
+{
+  "generator_validation_ok": true,
+  "legacy_substring_scoring_fixture_only": true,
+  "local_hash": "e7420b6df00103317072e2b1476c9d4e6fa648e14c8b024a212d134f9f5d1e93",
+  "n": 96,
+  "not_functional_validation_benchmark": true,
+  "ok": true,
+  "preserved_from_t009b_local_files": true,
+  "role": "engineering_fixture_not_functional_validation_benchmark",
+  "t009b_recorded_hash": "e7420b6df00103317072e2b1476c9d4e6fa648e14c8b024a212d134f9f5d1e93"
+}
