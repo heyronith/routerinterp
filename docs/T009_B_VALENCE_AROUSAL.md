@@ -1,6 +1,6 @@
 # IPR-01-F-N6 — proposed valence–arousal rating methodology
 
-**Status:** proposed for research-lead approval. Not authorized for T010 execution.  
+**Status:** T009-B proposal retained for provenance. T009-B-R1 implements the v2.1 amendments in `docs/T009_B_R1_VALENCE_AROUSAL.md`. T010 execution is not authorized.  
 **Deadline:** before T010.
 
 ## Proposed source

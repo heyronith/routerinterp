@@ -4,6 +4,16 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T009-B-R1 — Scientific dataset remediation (2026-12-15)
+
+- Preserved the T009-B assignment-puzzle set as an engineering fixture, not a functional validation benchmark.
+- Constructed 16 original scientific families across evidence integration, resource-constrained planning, alternative evaluation, and uncertainty resolution.
+- Replaced substring scoring with strict structured-response validation. Test instances and answer keys stay outside model-development materials.
+- Added operational annotation definitions, rejected missing topic identifiers, and added topic-clustered uncertainty for category agreement and Krippendorff α.
+- Prepared an independent custodian workflow for sealed test annotations.
+- Implemented NRC VAD v2.1 methodology and verified license, version, checksum, and attribution. Lexicon not redistributed.
+- `$0`. Evidence `execution_records/t009_b_r1/`. No T010.
+
 ### T009-B — Dataset finalization (2026-12-15)
 
 - Archived the supplied IPR-02 review verbatim and registered findings, severities, deadlines, and acceptance criteria.

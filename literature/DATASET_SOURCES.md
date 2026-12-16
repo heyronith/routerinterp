@@ -36,7 +36,7 @@ Related labels (`peaceful`, `serene`, `content`, etc.) are not auto-merged.
 
 ## Lexical / valence–arousal references (optional later use)
 
-- **Mohammad (2025), NRC VAD Lexicon v2** — https://arxiv.org/abs/2503.23547 — optional aid for valence–arousal residualization if a wider auxiliary emotion sample is later authorized (T010–T011). Not an automatic dataset expansion.
+- **Mohammad (2025), NRC VAD Lexicon v2.1** — https://arxiv.org/abs/2503.23547; homepage https://saifmohammad.com/WebPages/nrc-vad.html — lexical valence–arousal covariates if later authorized (T010–T011). Non-commercial research use; no redistribution. T009-B-R1 records license, version, checksum, and attribution. Not an automatic dataset expansion.
 
 ## Verification performed in T004 (unchanged; no re-download in R2)
 

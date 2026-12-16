@@ -1,6 +1,6 @@
 # Roadmap
 
-**Status:** Phase 1 **complete**. IPR-01 **CLEARED**. **T005–T008 complete**. **IPR-02 CLEARED** (research-lead PASS WITH NON-BLOCKING RECOMMENDATIONS at `c5124cd…`). **T009-A** and **T009-A-R1** accepted with conditions; **T009-B** dataset finalization executed (`$0`); awaiting research-lead audit. T010 not started.  
+**Status:** Phase 1 **complete**. IPR-01 **CLEARED**. **T005–T008 complete**. **IPR-02 CLEARED** (research-lead PASS WITH NON-BLOCKING RECOMMENDATIONS at `c5124cd…`). **T009-A** and **T009-A-R1** accepted with conditions; **T009-B** executed; **T009-B-R1** scientific dataset remediation executed (`$0`); awaiting research-lead audit. T010 not started.  
 
 
 **Budget (T005-P-R1 / T005-M):** project target **$100** (≤$30 credits; overrun needs explicit user approval, not auto-abandon); personal max **$70**; conservative planning **$55** (historical platform ≈**$5.06** + phase ceilings). Ledger auth ≈**$13.05** ≠ platform billed. Fail-closed authorizations preserved. Huginn-500B only; replication deferred. H1 confirmatory (power-gated); H2 confirmatory gated on H1; H3 pre-registered exploratory.
@@ -126,8 +126,9 @@ IPR-02 cleared. T009-B is the authorized `$0` dataset-finalization task. T010 re
 | --- | --- | --- |
 | T009-A | Dataset preparation and IPR-02 clearance record (`$0`) | **Executed** — evidence `execution_records/t009_a/` |
 | T009-A-R1 | Dataset preparation remediation (`$0`) | **Accepted with conditions** — evidence `execution_records/t009_a_r1/` |
-| T009-B | Dataset finalization (`$0`) | **Executed** — evidence `execution_records/t009_b/`; awaiting research-lead audit |
-| T009 | Dataset preparation | **T009-B executed**; audit pending |
+| T009-B | Dataset finalization (`$0`) | **Executed** — evidence `execution_records/t009_b/` |
+| T009-B-R1 | Scientific dataset remediation (`$0`) | **Executed** — evidence `execution_records/t009_b_r1/`; awaiting research-lead audit |
+| T009 | Dataset preparation | **T009-B-R1 executed**; audit pending |
 | T010 | Representation extraction (F-N6 due before start) | Not started |
 | T011 | Representation validation (end-of-core decodability gate) | Not started |
 | T012 | Router visibility | Not started |

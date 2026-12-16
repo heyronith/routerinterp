@@ -42,6 +42,18 @@ def supplementary_test_path() -> Path:
     return prepared_root() / "supplementary" / "test_sealed.jsonl"
 
 
+def supplementary_test_keys_path() -> Path:
+    return prepared_root() / "supplementary" / "test_sealed_keys.json"
+
+
+def engineering_fixture_development_path() -> Path:
+    return prepared_root() / "supplementary_engineering_fixture" / "development.jsonl"
+
+
+def engineering_fixture_test_path() -> Path:
+    return prepared_root() / "supplementary_engineering_fixture" / "test_sealed.jsonl"
+
+
 def _read_jsonl(path: Path) -> list[dict[str, Any]]:
     rows: list[dict[str, Any]] = []
     with path.open(encoding="utf-8") as handle:
@@ -137,7 +149,22 @@ def load_supplementary_test(*, allow_test: bool = False) -> list[dict[str, Any]]
             )
         if row.get("pool") != "supplementary":
             raise ValueError("supplementary test file has a non-supplementary row")
+        if "answer_key" in row:
+            raise PartitionSealedError(
+                "supplementary test instances must not carry answer keys"
+            )
     return rows
+
+
+def load_supplementary_test_keys(*, allow_test: bool = False) -> dict[str, Any]:
+    env_ok = os.environ.get("ROUTERINTERP_ALLOW_TEST_PARTITION") == "1"
+    if not (allow_test and env_ok):
+        raise TestPartitionSealedError(
+            "supplementary test answer keys are sealed until T017/IPR-04 lock "
+            "and T020 access"
+        )
+    path = supplementary_test_keys_path()
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 def load_test_records(*, allow_test: bool = False) -> list[dict[str, Any]]:

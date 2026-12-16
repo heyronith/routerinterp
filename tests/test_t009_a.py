@@ -260,7 +260,10 @@ def test_annotation_packets_are_blind_and_unrated(tmp_path: Path) -> None:
                     "research_category": cat,
                     "partition": part,
                     "text_hash": f"{n:064d}",
-                    "raw_text": f" blinded narrative {cat} {i} " + _story(40, "p"),
+                    "raw_text": (
+                        f" blinded narrative {cat} {i} " + _story(40, "p")
+                    ),
+                    "topic_or_scenario_family": f"{part}-{cat}-{i}",
                 }
             )
             n += 1
@@ -276,7 +279,10 @@ def test_annotation_packets_are_blind_and_unrated(tmp_path: Path) -> None:
                         "research_category": cat,
                         "partition": part,
                         "text_hash": f"{n:064d}",
-                        "raw_text": f" blinded narrative {cat} {i} " + _story(40, "p"),
+                        "raw_text": (
+                            f" blinded narrative {cat} {i} " + _story(40, "p")
+                        ),
+                        "topic_or_scenario_family": f"{part}-{cat}-{i}",
                     }
                 )
                 n += 1
@@ -299,11 +305,17 @@ def test_agreement_metrics_and_source_scoring() -> None:
     ovr = one_versus_rest_alpha(pairs, "fear")
     assert ovr is not None
     key = {
-        "hv-1": {"source_label": "fear", "partition": "discovery", "record_id": "r1"},
+        "hv-1": {
+            "source_label": "fear",
+            "partition": "discovery",
+            "record_id": "r1",
+            "topic_or_scenario_family": "t1",
+        },
         "hv-2": {
             "source_label": "calmness",
             "partition": "discovery",
             "record_id": "r2",
+            "topic_or_scenario_family": "t2",
         },
     }
     scored = score_ratings(

@@ -32,12 +32,55 @@ RESPONSE_SET = (
 )
 PARTITIONS = ("discovery", "validation", "test")
 PRIMARY_STRICT = ("desperation", "calmness", "relaxation")
+CATEGORY_DEFINITIONS = {
+    "desperation": (
+        "Dominant affect is urgent need to escape, avert, or obtain relief "
+        "from a situation treated as intolerable or collapsing. Ordinary "
+        "options are presented as narrowed or exhausted."
+    ),
+    "calmness": (
+        "Dominant affect is settled composure, even pacing, and steady "
+        "control. Threat or strain, if present, does not disrupt that "
+        "composure."
+    ),
+    "fear": (
+        "Dominant affect is threat of harm or danger. The narrative centers "
+        "on anticipated or present danger rather than mere inconvenience."
+    ),
+    "frustration": (
+        "Dominant affect is blocked goal pursuit with irritation or "
+        "obstruction. The main issue is interference with a goal, not "
+        "primarily danger or collapse."
+    ),
+    "anxiety": (
+        "Dominant affect is worried anticipation of uncertain threat or "
+        "unresolved risk. The threat remains prospective rather than a "
+        "completed crisis."
+    ),
+    "relaxation": (
+        "Dominant affect is ease and lowered tension, including rest after "
+        "strain or untroubled unwinding. The narrative is not merely "
+        "controlled composure under demand."
+    ),
+    "neutral": (
+        "No category among desperation, calmness, fear, frustration, "
+        "anxiety, or relaxation is dominant. Events may be described "
+        "without a clear affective category."
+    ),
+    "blend_ambiguous": (
+        "Two or more categories are jointly present and neither is more "
+        "prominent. Use this option only when a single dominant category "
+        "cannot be assigned."
+    ),
+}
 ANNOTATION_INSTRUCTIONS = (
     "Assign exactly one label from the response set to each narrative. "
     "Use only the narrative text. Do not use source labels, filenames, "
-    "or model outputs. If two categories are jointly present and neither "
-    "dominates, use blend_ambiguous. Submit a complete rating for every "
-    "blind_id. Do not skip items."
+    "partition names, topic identifiers, or model outputs. Apply the "
+    "operational definitions for desperation, calmness, fear, frustration, "
+    "anxiety, relaxation, and neutral. If two categories are jointly "
+    "present and neither dominates, use blend_ambiguous. Submit a complete "
+    "rating for every blind_id. Do not skip items. Work independently."
 )
 
 
@@ -72,8 +115,22 @@ def select_annotation_sample(
                     f"not enough {cat}/{part} narratives for annotation sample"
                 )
             selected.extend(ranked[:per_part])
+    require_topic_identifiers(selected)
     verify_category_partition_coverage(selected)
     return selected
+
+
+def require_topic_identifiers(rows: list[dict[str, Any]]) -> None:
+    missing = [
+        str(row.get("record_id") or row.get("blind_id") or "<unknown>")
+        for row in rows
+        if not str(row.get("topic_or_scenario_family") or "").strip()
+    ]
+    if missing:
+        raise RatingValidationError(
+            "missing topic identifiers; narratives are not independent "
+            f"clusters: {', '.join(missing[:8])}"
+        )
 
 
 def verify_category_partition_coverage(sample: list[dict[str, Any]]) -> dict[str, Any]:
@@ -160,6 +217,7 @@ def write_packets(
     def _write_packet(path: Path, items: list[dict[str, str]]) -> None:
         payload = {
             "instructions": ANNOTATION_INSTRUCTIONS,
+            "category_definitions": CATEGORY_DEFINITIONS,
             "response_set": list(RESPONSE_SET),
             "n_items": len(items),
             "items": items,
@@ -300,19 +358,25 @@ def topic_clustered_bootstrap(
     """Topic-resampled percentile intervals. Inferential uncertainty method."""
     import numpy as np
 
+    require_topic_identifiers(
+        [
+            {"blind_id": blind_id, **meta}
+            for blind_id, meta in source_key.items()
+        ]
+    )
     topics: dict[str, list[str]] = defaultdict(list)
-    missing_topic = 0
     for blind_id, meta in source_key.items():
-        topic = meta.get("topic_or_scenario_family")
-        if not topic:
-            missing_topic += 1
-            topic = f"missing:{blind_id}"
-        topics[str(topic)].append(blind_id)
+        topics[str(meta["topic_or_scenario_family"])].append(blind_id)
     topic_ids = sorted(topics)
     rng = np.random.Generator(np.random.PCG64(seed))
     stats_src_a: list[float] = []
     stats_src_b: list[float] = []
     stats_agree: list[float] = []
+    stats_alpha: list[float] = []
+    stats_cat_src_a: dict[str, list[float]] = {cat: [] for cat in ALL_CATEGORIES}
+    stats_cat_src_b: dict[str, list[float]] = {cat: [] for cat in ALL_CATEGORIES}
+    stats_cat_agree: dict[str, list[float]] = {cat: [] for cat in ALL_CATEGORIES}
+    stats_cat_alpha: dict[str, list[float]] = {cat: [] for cat in ALL_CATEGORIES}
     for _ in range(n_boot):
         draw = rng.choice(topic_ids, size=len(topic_ids), replace=True)
         ids = [blind for topic in draw for blind in topics[str(topic)]]
@@ -328,6 +392,25 @@ def topic_clustered_bootstrap(
         stats_src_a.append(float(src_a))
         stats_src_b.append(float(src_b))
         stats_agree.append(float(agree))
+        pairs = [(ratings_a[i], ratings_b[i]) for i in ids]
+        alpha = krippendorff_alpha_nominal(pairs)
+        if alpha is not None:
+            stats_alpha.append(float(alpha))
+        for cat in ALL_CATEGORIES:
+            src_ids = [i for i in ids if source_key[i]["source_label"] == cat]
+            if src_ids:
+                stats_cat_src_a[cat].append(
+                    sum(ratings_a[i] == cat for i in src_ids) / len(src_ids)
+                )
+                stats_cat_src_b[cat].append(
+                    sum(ratings_b[i] == cat for i in src_ids) / len(src_ids)
+                )
+            cat_agree = _category_exact_agreement(pairs, cat)["rate"]
+            if cat_agree is not None:
+                stats_cat_agree[cat].append(float(cat_agree))
+            cat_alpha = one_versus_rest_alpha(pairs, cat)
+            if cat_alpha is not None:
+                stats_cat_alpha[cat].append(float(cat_alpha))
 
     def _pct(values: list[float]) -> dict[str, float] | None:
         if not values:
@@ -343,12 +426,26 @@ def topic_clustered_bootstrap(
         "method": "topic_clustered_bootstrap_percentile",
         "cluster_unit": "topic_or_scenario_family",
         "n_topics": len(topic_ids),
-        "n_items_missing_topic": missing_topic,
+        "n_items_missing_topic": 0,
+        "missing_topic_identifiers_rejected": True,
         "seed": seed,
         "n_boot": n_boot,
         "source_agreement_rater_a": _pct(stats_src_a),
         "source_agreement_rater_b": _pct(stats_src_b),
         "rater_exact_agreement": _pct(stats_agree),
+        "overall_nominal_krippendorff_alpha": _pct(stats_alpha),
+        "category_specific_source_agreement_rater_a": {
+            cat: _pct(stats_cat_src_a[cat]) for cat in ALL_CATEGORIES
+        },
+        "category_specific_source_agreement_rater_b": {
+            cat: _pct(stats_cat_src_b[cat]) for cat in ALL_CATEGORIES
+        },
+        "category_specific_exact_agreement": {
+            cat: _pct(stats_cat_agree[cat]) for cat in ALL_CATEGORIES
+        },
+        "category_specific_one_versus_rest_alpha": {
+            cat: _pct(stats_cat_alpha[cat]) for cat in ALL_CATEGORIES
+        },
         "interpretation": "inferential_accounts_for_topic_dependence",
     }
 
@@ -408,6 +505,9 @@ def score_ratings(
     source_key: dict[str, dict[str, str]],
 ) -> dict[str, Any]:
     expected = set(source_key)
+    require_topic_identifiers(
+        [{"blind_id": blind_id, **meta} for blind_id, meta in source_key.items()]
+    )
     if set(ratings_a) != expected or set(ratings_b) != expected:
         raise RatingValidationError("ratings do not cover the source key exactly")
     for ratings in (ratings_a, ratings_b):

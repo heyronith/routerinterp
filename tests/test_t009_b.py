@@ -14,18 +14,22 @@ from routerinterp.datasets.annotation import (
     write_packets,
 )
 from routerinterp.datasets.annotation_cli import import_ratings, score_split
+from routerinterp.datasets.engineering_fixture import (
+    RESPONSE_INSTRUCTION,
+    score_response,
+)
+from routerinterp.datasets.engineering_fixture import (
+    generate_engineering_fixture_scenarios as generate_supplementary_scenarios,
+)
+from routerinterp.datasets.engineering_fixture import (
+    validate_engineering_fixture_scenarios as validate_generated_scenarios,
+)
 from routerinterp.datasets.integrity import verify_selected_narratives
 from routerinterp.datasets.isolation import (
     PartitionSealedError,
     load_supplementary_development,
     load_supplementary_test,
 )
-from routerinterp.datasets.scenarios import (
-    generate_supplementary_scenarios,
-    score_response,
-    validate_generated_scenarios,
-)
-from routerinterp.datasets.supplementary import RESPONSE_INSTRUCTION
 from routerinterp.datasets.t009b import verify_r1_hashes_against_baseline
 from routerinterp.instrumentation.execution_flags import (
     execution_flags_for_model,

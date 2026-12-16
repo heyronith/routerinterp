@@ -1,6 +1,6 @@
 # Research Protocol
 
-**Status:** Phase 1 complete. IPR-01 **CLEARED**. T005–T008 complete. IPR-02 **CLEARED** under the T009-A research-lead disposition (PASS WITH NON-BLOCKING RECOMMENDATIONS at `c5124cdb34362a384a0423d37b63ec4e7c72d207`). T009-A and T009-A-R1 are accepted with conditions. T009-B dataset finalization is executed pending audit. T010 is not authorized.
+**Status:** Phase 1 complete. IPR-01 **CLEARED**. T005–T008 complete. IPR-02 **CLEARED** under the T009-A research-lead disposition (PASS WITH NON-BLOCKING RECOMMENDATIONS at `c5124cdb34362a384a0423d37b63ec4e7c72d207`). T009-A and T009-A-R1 are accepted with conditions. T009-B dataset finalization is executed. T009-B-R1 scientific dataset remediation is executed pending audit. T010 is not authorized.
 
 **Source:** Research-lead specifications through IPR-01 gate clearance. Do not independently introduce scientific assumptions or modify the research direction.
 
@@ -291,7 +291,7 @@ The following remain explicit open items. They must not be filled in by implemen
 - Pre-publication project rename (name collision with Lasy et al. RouterInterp).
 - **IPR-01-F-N2 (before T013):** lock residual magnitude-versus-discriminant operational details and matched natural-contrast recipe if any ambiguity remains after instrumentation.
 - **IPR-01-F-N3 (before T016 and T017 lock):** define replay fidelity metrics; state H3 readout orientation (positive toward target affect) and +k = amplification.
-- **IPR-01-F-N6 (before T010):** finalize valence–arousal rating-source use (provisional: NRC VAD v2); keep Ye et al. and H200 attributions accurate.
+- **IPR-01-F-N6 (before T010):** finalize valence–arousal rating-source use (NRC VAD Lexicon v2.1; T009-B-R1 verification in `docs/T009_B_R1_VALENCE_AROUSAL.md`); keep Ye et al. and H200 attributions accurate. T010 remains unauthorized.
 - **Confirmatory sequencing (IPR-01-F-N4):** T017 produces scientific pilot conclusions and a **tagged confirmatory protocol lock** with the test partition still sealed. **IPR-04** independently reviews that lock. The confirmatory test partition opens only in **T020**, after IPR-04 clearance.
 
 Until these are resolved in authorized later tasks, they remain unspecified or provisional as marked.

@@ -196,7 +196,7 @@ All QC is performed **without** using the target experimental model’s routing 
 
 **Target size:** approximately **96** prompts (within the approved 80–160 range). Prefer adaptation of existing research scenarios over creating a large original benchmark.
 
-**Status:** strategy, factorial design, scoring rules, and provenance requirements only. **Do not generate** the final prompts here.
+**Status:** T009-B generated an assignment-puzzle set now retained as an engineering fixture. T009-B-R1 generates the scientific 96-prompt set from 16 original computational families. Test instances and answer keys stay outside model-development materials.
 
 ### 5.1 Factorial design (finalized structure; provisional family counts)
 
@@ -331,7 +331,7 @@ Architecture mapping of which routers can receive cross-iteration input remains 
 - Assess whether affective projections retain explanatory information after controlling for lexical features.
 - Do **not** interpret probe superiority alone as proof of a functional state.
 - Specify valence–arousal measurement, discriminant comparisons, and residualized representation analyses.
-- **Provisional valence–arousal rating source (IPR-01-F-N6; finalize before T010):** [NRC VAD Lexicon v2](https://arxiv.org/abs/2503.23547) (Mohammad 2025). Alternative sources require a written amendment before use. T009-B documents the proposed methodology in `docs/T009_B_VALENCE_AROUSAL.md` for research-lead approval before T010.
+- **Valence–arousal rating source (IPR-01-F-N6; finalize before T010):** NRC VAD Lexicon **v2.1** (Mohammad 2025; homepage https://saifmohammad.com/WebPages/nrc-vad.html). T009-B-R1 implements the v2.1 methodology and records license, version, checksum, and attribution verification in `docs/T009_B_R1_VALENCE_AROUSAL.md`. The lexicon is not redistributed. T010 remains unauthorized.
 - A wider auxiliary emotion sample for estimating the valence–arousal subspace **may be considered** during T010–T011. Do **not** automatically expand the dataset.
 - If affect-specific information cannot be distinguished from lexical content or generic affect dimensions, **narrow the resulting claims** accordingly (including calmness vs relaxation narrowing in §2).
 

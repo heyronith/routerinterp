@@ -125,11 +125,13 @@ def test_score_ratings_reports_acceptance_and_uncertainty() -> None:
             "source_label": "desperation",
             "partition": "discovery",
             "record_id": "r1",
+            "topic_or_scenario_family": "t1",
         },
         "hv-2": {
             "source_label": "calmness",
             "partition": "validation",
             "record_id": "r2",
+            "topic_or_scenario_family": "t2",
         },
     }
     scored = score_ratings(
