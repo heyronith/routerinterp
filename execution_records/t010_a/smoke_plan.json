@@ -1,0 +1,42 @@
+{
+  "authorized_expenditure_usd": 0.0,
+  "capture": {
+    "iterations": 8,
+    "last_token": true,
+    "physical_layer": 19,
+    "site": "end_of_core_carried_state_before_input_reinjection"
+  },
+  "cost": {
+    "compute_usd_with_overhead": 0.003970978285560714,
+    "planning_tokens": 1206,
+    "proposed_ceiling_usd": 0.5
+  },
+  "denoising_record_ids": [
+    "ep-discovery-neutral-11ddec92-506e85b33302",
+    "ep-discovery-neutral-11ddec92-54cda25decba"
+  ],
+  "discovery_only": true,
+  "executed": false,
+  "full_run_id": "T010-B-pretrained-extraction-full",
+  "gpu_jobs_executed": false,
+  "launch_control": "fail_closed_until_explicit_authorization",
+  "n_denoising": 2,
+  "n_primary": 4,
+  "primary_record_ids": [
+    "ep-discovery-anxiety-11ddec92-014925bd0109",
+    "ep-discovery-anxiety-11ddec92-0b074fd9b37c",
+    "ep-discovery-anxiety-1295a29c-1e65478ae871",
+    "ep-discovery-anxiety-1295a29c-2f10cbd43e16"
+  ],
+  "run_id": "T010-A-pretrained-extraction-smoke",
+  "runtime": {
+    "batch_size": 1,
+    "dtype": "bfloat16",
+    "gpu": "L40S",
+    "path": "C",
+    "policy_id": "ITR-01-R3-path-C-locked"
+  },
+  "status": "prepared_not_executed",
+  "task": "T010-A",
+  "test_narratives_forbidden": true
+}

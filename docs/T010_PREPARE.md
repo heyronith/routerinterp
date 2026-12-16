@@ -1,6 +1,6 @@
 # T010 representation extraction — implementation specification
 
-**Status:** specification and planning only. T010 is **not authorized**.  
+**Status:** specification and planning only. Pretrained T010 extraction is **not authorized**. T010-A implements the extraction infrastructure; see `docs/T010_A_EXTRACTION.md`.  
 **Expenditure for this prepare task:** `$0`. No GPU jobs.
 
 ## Scope when later authorized

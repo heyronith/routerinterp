@@ -1,0 +1,14 @@
+{
+  "baseline": "32607af924125331b89025ab18fbf09e06437ad8",
+  "cpu_fixture_ok": true,
+  "direction_estimated": false,
+  "expenditure_usd": 0.0,
+  "gpu_jobs_executed": false,
+  "implementation_complete": true,
+  "ok": true,
+  "pretrained_extraction_executed": false,
+  "smoke_test_executed": false,
+  "t011_started": false,
+  "task": "T010-A",
+  "test_narratives_accessed": false
+}

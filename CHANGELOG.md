@@ -4,6 +4,18 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T010-A — Representation extraction implementation (2026-12-15)
+
+- Implemented discovery-only representation extraction for 840 primary narratives and 120 denoising neutrals.
+- Captured last-token carried state at the end of recurrent-core layer 19, before input reinjection, across every recurrent iteration.
+- Recorded actual token lengths without silent truncation and preserved token-position metadata.
+- Locked Path-C, BF16, batch size 1, checkpoint verification, deterministic serialization, checkpoint/resume, record-ID alignment, and SHA-256 verification.
+- Generated narrative-level lexical, stylistic, and NRC VAD covariates with explicit missing values.
+- Kept primary narratives and denoising neutrals in separate artifact partitions.
+- Added fail-closed expenditure authorization and execution termination controls.
+- Prepared a pretrained extraction smoke-test plan and an updated full-run cost estimate. Neither was executed.
+- `$0`. Evidence `execution_records/t010_a/`. T011 not started.
+
 ### T009 — Construct selection amendment and T010 readiness (2026-12-15)
 
 - Replaced calmness with relaxation as the second primary representation. Desperation remains the principal target. Calmness is the same-quadrant discriminant.

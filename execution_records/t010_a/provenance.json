@@ -1,0 +1,28 @@
+{
+  "baseline_commit": "32607af924125331b89025ab18fbf09e06437ad8",
+  "dataset_hashes": {
+    "denoising_hash": "48944f4796088f66aa042bd2af83082e31c34823c20174132432da279f039460",
+    "development_hash": "61d0e0e0a40914ef4faa18cfa042866ea05880344739c35dcdb5e4d9067f22a1",
+    "joint_primary_and_denoising_hash": "0fedc7f5ec2220304728cabe69e10ae61ac43a32ee73fdd63d6464e75220755e",
+    "primary_dataset_hash": "e3af965e0abb1abc54a3816ddb5c1b1422ad7d171650d1a2d0a59f525adf01ce",
+    "test_hash": "7edf947bd0d367b884acc720b5513bdbf5318ed24126a536d5a3251c93781ec9"
+  },
+  "dependencies": {
+    "numpy": "2.5.5",
+    "pytest": "9.2.0",
+    "ruff": "0.17.7",
+    "tokenizers": "0.23.3",
+    "torch": "2.15.0"
+  },
+  "execution_commit": "32607af924125331b89025ab18fbf09e06437ad8",
+  "expenditure_usd": 0.0,
+  "gpu_jobs_executed": false,
+  "platform": "macOS-26.5.2-arm64-arm-64bit",
+  "pretrained_extraction_executed": false,
+  "python": "3.12.13 (main, Mar  3 2026, 12:39:30) [Clang 21.0.0 (clang-2100.0.123.102)]",
+  "recorded_at_utc": "2026-12-16T05:10:09.817348+00:00",
+  "smoke_test_executed": false,
+  "task_id": "T010-A",
+  "test_narratives_accessed": false,
+  "working_tree_status": "M CHANGELOG.md\n M README.md\n M RESEARCH_PROTOCOL.md\n M ROADMAP.md\n M configs/authorizations.toml\n M docs/T010_PREPARE.md\n M src/routerinterp/representations/__init__.py\n?? docs/T010_A_EXTRACTION.md\n?? execution_records/t010_a/\n?? research_log/2026-12-15-T010-A.md\n?? reviews/semantic_label_audit/\n?? src/routerinterp/datasets/semantic_audit.py\n?? src/routerinterp/representations/artifacts.py\n?? src/routerinterp/representations/authorization.py\n?? src/routerinterp/representations/capture.py\n?? src/routerinterp/representations/catalog.py\n?? src/routerinterp/representations/covariates.py\n?? src/routerinterp/representations/errors.py\n?? src/routerinterp/representations/estimate.py\n?? src/routerinterp/representations/extract.py\n?? src/routerinterp/representations/prepare.py\n?? src/routerinterp/representations/spec.py\n?? src/routerinterp/representations/tokenize.py\n?? src/routerinterp/representations/verify.py\n?? tasks/T010-A.md\n?? tests/test_semantic_audit.py\n?? tests/test_t010_a.py"
+}

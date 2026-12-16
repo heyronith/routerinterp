@@ -1,0 +1,127 @@
+"""T010-A representation-extraction constants. Implementation only; $0."""
+
+from __future__ import annotations
+
+from routerinterp.datasets.t009b_r1 import PRIMARY_HASHES
+from routerinterp.fidelity.numerical_policy import (
+    LOCKED_POLICY,
+    PINNED_GPU,
+    PINNED_IMAGE_ID,
+    PINNED_TORCH_CUDA,
+    POLICY_ID,
+    SCIENTIFIC_BATCH_SIZE,
+    SCIENTIFIC_ROW_INDEX,
+)
+from routerinterp.models.pins import load_huginn_pins
+
+TASK_ID = "T010"
+TASK_LABEL = "T010-A"
+BASELINE = "32607af924125331b89025ab18fbf09e06437ad8"
+AUTHORIZED_EXPENDITURE_USD = 0.0
+PROPOSED_SMOKE_CEILING_USD = 0.50
+PROPOSED_FULL_RUN_CEILING_USD = 2.00
+SMOKE_RUN_ID = "T010-A-pretrained-extraction-smoke"
+FULL_RUN_ID = "T010-B-pretrained-extraction-full"
+
+N_PRIMARY_DISCOVERY = 840
+N_DENOISING_NEUTRALS = 120
+N_EXTRACT_TOTAL = N_PRIMARY_DISCOVERY + N_DENOISING_NEUTRALS
+SMOKE_N_PRIMARY = 4
+SMOKE_N_DENOISING = 2
+
+PLANNING_TOKENS_PER_NARRATIVE = 256
+HOOKED_TOKENS_PER_SEC = 671.5221812459415
+L40S_USD_PER_HOUR = 1.99
+OVERHEAD_MULTIPLIER = 4.0
+MODEL_DIM = 1536
+N_RECURRENCES = 8
+END_OF_CORE_PHYSICAL_LAYER = 19
+BF16_BYTES = 2
+LAST_TOKEN_POLICY = "last_non_truncated_token"
+CAPTURE_SITE = "end_of_core_carried_state_before_input_reinjection"
+
+PRIMARY_POOL = "primary"
+DENOISING_POOL = "denoising_neutral"
+
+__all__ = [
+    "AUTHORIZED_EXPENDITURE_USD",
+    "BASELINE",
+    "BF16_BYTES",
+    "CAPTURE_SITE",
+    "DENOISING_POOL",
+    "END_OF_CORE_PHYSICAL_LAYER",
+    "FULL_RUN_ID",
+    "HOOKED_TOKENS_PER_SEC",
+    "L40S_USD_PER_HOUR",
+    "LAST_TOKEN_POLICY",
+    "LOCKED_POLICY",
+    "MODEL_DIM",
+    "N_DENOISING_NEUTRALS",
+    "N_EXTRACT_TOTAL",
+    "N_PRIMARY_DISCOVERY",
+    "N_RECURRENCES",
+    "OVERHEAD_MULTIPLIER",
+    "PINNED_GPU",
+    "PINNED_IMAGE_ID",
+    "PINNED_TORCH_CUDA",
+    "PLANNING_TOKENS_PER_NARRATIVE",
+    "POLICY_ID",
+    "PRIMARY_HASHES",
+    "PRIMARY_POOL",
+    "PROPOSED_FULL_RUN_CEILING_USD",
+    "PROPOSED_SMOKE_CEILING_USD",
+    "SCIENTIFIC_BATCH_SIZE",
+    "SCIENTIFIC_ROW_INDEX",
+    "SMOKE_N_DENOISING",
+    "SMOKE_N_PRIMARY",
+    "SMOKE_RUN_ID",
+    "TASK_ID",
+    "TASK_LABEL",
+    "locked_extraction_policy",
+    "pretrained_pins_record",
+]
+
+
+def pretrained_pins_record() -> dict[str, object]:
+    pins = load_huginn_pins()
+    return {
+        "hub_id": pins.hub_id,
+        "hub_revision": pins.hub_revision,
+        "checkpoint_id": pins.checkpoint_id,
+        "manifest_sha256": pins.manifest_sha256,
+        "loop_times": pins.loop_times,
+        "model_dim": pins.model_dim,
+        "num_layers": pins.num_layers,
+        "prelude_layers": pins.huginn_prelude_layers,
+        "recurrent_layers": pins.huginn_recurrent_layers,
+        "coda_layers": pins.huginn_coda_layers,
+    }
+
+
+def locked_extraction_policy() -> dict[str, object]:
+    return {
+        "task": TASK_LABEL,
+        "authorized_expenditure_usd": AUTHORIZED_EXPENDITURE_USD,
+        "policy_id": POLICY_ID,
+        "path_id": LOCKED_POLICY.path_id,
+        "dtype": LOCKED_POLICY.dtype_name,
+        "batch_size": SCIENTIFIC_BATCH_SIZE,
+        "row_index": SCIENTIFIC_ROW_INDEX,
+        "gpu": PINNED_GPU,
+        "torch_cuda_pin": PINNED_TORCH_CUDA,
+        "pinned_image_id": PINNED_IMAGE_ID,
+        "rmsnorm_affine_gain_mode": LOCKED_POLICY.rmsnorm_affine_gain_mode,
+        "attention_backend": LOCKED_POLICY.attention_backend,
+        "capture_site": CAPTURE_SITE,
+        "physical_layer": END_OF_CORE_PHYSICAL_LAYER,
+        "n_recurrences": N_RECURRENCES,
+        "last_token_policy": LAST_TOKEN_POLICY,
+        "silent_truncation_forbidden": True,
+        "discovery_only": True,
+        "test_narratives_forbidden": True,
+        "validation_narratives_forbidden": True,
+        "direction_estimation_forbidden": True,
+        "t011_forbidden": True,
+        "pins": pretrained_pins_record(),
+        "dataset_hashes": PRIMARY_HASHES,
+    }
