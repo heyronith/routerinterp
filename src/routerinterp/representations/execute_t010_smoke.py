@@ -252,26 +252,41 @@ def _billing_for_app(app_id: str | None) -> dict[str, Any]:
 
 def execute() -> dict[str, Any]:
     evidence = repo_root() / "execution_records" / "t010"
-    evidence.mkdir(parents=True, exist_ok=True)
     started = datetime.now(UTC).isoformat()
+    # Provenance binding requires a clean tree at launch. Archive writes happen
+    # only after SHA verification, and after the detached app is created.
+    try:
+        require_verified_git_sha(allow_dirty=False)
+    except Exception as exc:
+        evidence.mkdir(parents=True, exist_ok=True)
+        _write(
+            evidence / "preflight_failure.json",
+            {
+                "ok": False,
+                "stage": "preflight",
+                "error_type": type(exc).__name__,
+                "error": str(exc),
+                "gpu_jobs_executed": False,
+                "started_at_utc": started,
+            },
+        )
+        raise
     leaked = None
+    restore_record = None
     live_ledger = ledger_path()
     if live_ledger.is_file():
         leaked = json.loads(live_ledger.read_text(encoding="utf-8"))
         consumed = dict((leaked or {}).get("consumed") or {})
         if SMOKE_RUN_ID in consumed and not (evidence / "lifecycle.json").is_file():
-            _write(
-                evidence / "preflight_ledger_restore.json",
-                {
-                    "reason": (
-                        "Live ledger contained a T010 smoke consume with no "
-                        "T010 GPU execution record. Restored so the authorized "
-                        "job can consume once."
-                    ),
-                    "ledger_before": leaked,
-                    "gpu_jobs_executed_before_restore": False,
-                },
-            )
+            restore_record = {
+                "reason": (
+                    "Live ledger contained a T010 smoke consume with no "
+                    "T010 GPU execution record. Restored so the authorized "
+                    "job can consume once."
+                ),
+                "ledger_before": leaked,
+                "gpu_jobs_executed_before_restore": False,
+            }
             consumed.pop(SMOKE_RUN_ID, None)
             Ledger(
                 reserved=dict((leaked or {}).get("reserved") or {}),
@@ -280,6 +295,9 @@ def execute() -> dict[str, Any]:
     try:
         gate = preflight()
     except Exception as exc:
+        evidence.mkdir(parents=True, exist_ok=True)
+        if restore_record is not None:
+            _write(evidence / "preflight_ledger_restore.json", restore_record)
         failure = {
             "ok": False,
             "stage": "preflight",
@@ -290,7 +308,6 @@ def execute() -> dict[str, Any]:
         }
         _write(evidence / "preflight_failure.json", failure)
         raise
-    _write(evidence / "preflight.json", gate)
     os.environ[EXECUTE_ENV] = "1"
     lifecycle: dict[str, Any] | None = None
     error: BaseException | None = None
@@ -301,12 +318,17 @@ def execute() -> dict[str, Any]:
         )
     except BaseException as exc:
         error = exc
+    evidence.mkdir(parents=True, exist_ok=True)
+    if restore_record is not None:
+        _write(evidence / "preflight_ledger_restore.json", restore_record)
+    _write(evidence / "preflight.json", gate)
+    if error is not None:
         _write(
             evidence / "lifecycle_failure.json",
             {
                 "ok": False,
-                "error_type": type(exc).__name__,
-                "error": str(exc),
+                "error_type": type(error).__name__,
+                "error": str(error),
                 "started_at_utc": started,
             },
         )
