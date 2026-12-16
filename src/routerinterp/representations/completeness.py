@@ -7,13 +7,20 @@ from typing import Any
 
 from routerinterp.representations.artifacts import (
     aligned_last_token_index,
+    canonical_json_bytes,
     read_json,
+    sha256_bytes,
     sha256_file,
     verify_record_artifact,
 )
 from routerinterp.representations.capture import assert_finite_values
 from routerinterp.representations.errors import ExtractionError
-from routerinterp.representations.spec import DENOISING_POOL, PRIMARY_POOL
+from routerinterp.representations.spec import (
+    DENOISING_POOL,
+    MODEL_DIM,
+    N_RECURRENCES,
+    PRIMARY_POOL,
+)
 
 
 def _load_pool_artifacts(
@@ -26,6 +33,10 @@ def _load_pool_artifacts(
     record_ids = list(manifest.get("record_ids") or [])
     if record_ids != sorted(record_ids):
         raise ExtractionError("manifest record_ids are not sorted")
+    unsigned = {k: v for k, v in manifest.items() if k != "manifest_sha256"}
+    expected_manifest = sha256_bytes(canonical_json_bytes(unsigned))
+    if manifest.get("manifest_sha256") != expected_manifest:
+        raise ExtractionError("manifest checksum mismatch")
     artifacts: dict[str, dict[str, Any]] = {}
     for record_id in record_ids:
         path = directory / f"{record_id}.json"
@@ -44,14 +55,59 @@ def _load_pool_artifacts(
     return manifest, artifacts
 
 
-def _assert_finite_artifact(payload: dict[str, Any]) -> None:
-    iterations = payload.get("capture", {}).get("iterations") or []
-    if not iterations:
+def _expected_geometry(
+    identity: dict[str, Any],
+    artifacts: dict[str, dict[str, Any]],
+) -> tuple[int, int]:
+    runtime_mode = str(identity.get("runtime_mode") or "")
+    if runtime_mode == "pretrained_path_c":
+        return N_RECURRENCES, MODEL_DIM
+    if not artifacts:
+        raise ExtractionError("cannot infer fixture geometry from empty artifacts")
+    sample = next(iter(artifacts.values()))
+    capture = sample.get("capture") or {}
+    n_iterations = int(capture.get("n_iterations") or 0)
+    if n_iterations <= 0:
+        raise ExtractionError("fixture capture is missing iteration count")
+    first = (capture.get("iterations") or [{}])[0]
+    model_dim = int(first.get("model_dim") or len(first.get("last_token_values") or []))
+    if model_dim <= 0:
+        raise ExtractionError("fixture capture is missing model dimension")
+    return n_iterations, model_dim
+
+
+def _assert_capture_geometry(
+    payload: dict[str, Any],
+    *,
+    n_iterations: int,
+    model_dim: int,
+) -> None:
+    capture = payload.get("capture") or {}
+    iterations = list(capture.get("iterations") or [])
+    if int(capture.get("n_iterations") or 0) != n_iterations:
         raise ExtractionError(
-            f"{payload.get('record_id')!r} is missing captured iterations"
+            f"{payload.get('record_id')!r} n_iterations "
+            f"{capture.get('n_iterations')!r} != {n_iterations}"
+        )
+    if len(iterations) != n_iterations:
+        raise ExtractionError(
+            f"{payload.get('record_id')!r} captured {len(iterations)} "
+            f"iterations, expected {n_iterations}"
+        )
+    observed = [int(row.get("recurrent_iteration")) for row in iterations]
+    if observed != list(range(n_iterations)):
+        raise ExtractionError(
+            f"{payload.get('record_id')!r} iterations {observed} "
+            f"!= {list(range(n_iterations))}"
         )
     for row in iterations:
         values = list(row.get("last_token_values") or [])
+        if int(row.get("model_dim") or 0) != model_dim or len(values) != model_dim:
+            raise ExtractionError(
+                f"{payload.get('record_id')!r} iteration "
+                f"{row.get('recurrent_iteration')} dim "
+                f"{row.get('model_dim')!r}/{len(values)} != {model_dim}"
+            )
         assert_finite_values(
             values,
             context=f"{payload.get('record_id')} iteration "
@@ -77,19 +133,33 @@ def verify_pool_artifacts(
             raise ExtractionError(
                 f"{pool} record_ids {record_ids} != expected {expected}"
             )
+    identity = manifest.get("identity") or {}
+    n_iterations, model_dim = _expected_geometry(identity, artifacts)
     for payload in artifacts.values():
         if payload.get("pool") != pool:
             raise ExtractionError("artifact pool is not aligned")
         if payload.get("partition") != "discovery":
             raise ExtractionError("artifact partition is not discovery")
-        _assert_finite_artifact(payload)
+        _assert_capture_geometry(
+            payload, n_iterations=n_iterations, model_dim=model_dim
+        )
         if payload.get("direction_estimated") is not False:
             raise ExtractionError("extraction artifacts must not estimate directions")
     if record_ids:
-        stacked = aligned_last_token_index(manifest, artifacts, iteration=0)
-        if len(stacked) != len(record_ids):
-            raise ExtractionError("stacked representations are not record-aligned")
-    identity = manifest.get("identity") or {}
+        for iteration in range(n_iterations):
+            stacked = aligned_last_token_index(
+                manifest, artifacts, iteration=iteration
+            )
+            if len(stacked) != len(record_ids):
+                raise ExtractionError(
+                    "stacked representations are not record-aligned"
+                )
+            for vector in stacked:
+                if len(vector) != model_dim:
+                    raise ExtractionError(
+                        f"iteration {iteration} stacked dim "
+                        f"{len(vector)} != {model_dim}"
+                    )
     return {
         "ok": True,
         "pool": pool,
@@ -98,6 +168,9 @@ def verify_pool_artifacts(
         "finite": True,
         "aligned": True,
         "complete": True,
+        "n_iterations": n_iterations,
+        "model_dim": model_dim,
+        "manifest_checksum_verified": True,
         "identity": identity,
         "manifest_sha256": manifest.get("manifest_sha256"),
         "artifact_sha256": dict(manifest.get("artifact_sha256") or {}),
@@ -130,6 +203,9 @@ def verify_extraction_output(
         "aligned": True,
         "pools_isolated": True,
         "direction_estimated": False,
+        "n_iterations": primary["n_iterations"],
+        "model_dim": primary["model_dim"],
+        "manifest_checksum_verified": True,
         PRIMARY_POOL: primary,
         DENOISING_POOL: denoising,
     }

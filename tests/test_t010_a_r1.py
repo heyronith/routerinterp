@@ -347,8 +347,12 @@ def test_modal_runner_fail_closed_and_cancellation() -> None:
         run_id=SMOKE_RUN_ID,
         estimated=smoke_resource_envelope(),
         measured_usd=0.0,
+        ledger_consumed_usd=0.0,
     )
-    assert log["measured_usd"] == 0.0
+    assert log["measured_usd"] is None
+    assert log["platform_billing_status"] == "unavailable"
+    assert log["ledger_consumed_usd"] == 0.0
+    assert log["estimated_total_usd"] == smoke_resource_envelope()["total_usd"]
     assert log["gpu_jobs_executed"] is False
     assert log["startup_included"] is True
 

@@ -4,6 +4,18 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T010-A-R3 — Production lifecycle safety (2026-12-15)
+
+- Registered the Modal app ID with the independent monitor after app creation and before function submission.
+- Enforced the 910-second aggregate watchdog and kept cancellation effective after app creation.
+- Required verified terminal Modal state and a matching app ID before declaring success.
+- Distinguished estimated cost, ledger consumption, and platform billing. Marked unavailable billing explicitly.
+- Stopped the independent monitor after verified termination.
+- Strengthened completeness checks for recurrent iterations, pretrained vector width, and manifest checksums.
+- Tested failed termination and timeout with mocked Modal services.
+- Preserved the `$1` proposed smoke ceiling, locked numerical policy, and historical evidence.
+- `$0`. Evidence `execution_records/t010_a_r3/`. Full extraction remains disabled. T011 not started.
+
 ### T010-A-R2 — Executable Modal runner (2026-12-15)
 
 - Implemented executable Modal submission and the remote extraction body on the T008 detached lifecycle.

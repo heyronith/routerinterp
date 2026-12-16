@@ -1,6 +1,6 @@
 # T010-A representation extraction implementation
 
-**Status:** T010-A implementation record. T010-A-R1 readiness corrections are in `docs/T010_A_R1_READINESS.md`. T010-A-R2 executable runner is in `docs/T010_A_R2_RUNNER.md`. Pretrained extraction is **not executed**.  
+**Status:** T010-A implementation record. T010-A-R1 readiness corrections are in `docs/T010_A_R1_READINESS.md`. T010-A-R2 executable runner is in `docs/T010_A_R2_RUNNER.md`. T010-A-R3 lifecycle safety is in `docs/T010_A_R3_LIFECYCLE.md`. Pretrained extraction is **not executed**.  
 **Baseline:** `32607af924125331b89025ab18fbf09e06437ad8`  
 **Expenditure:** `$0`. GPU jobs were not launched.
 

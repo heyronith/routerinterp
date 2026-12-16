@@ -38,7 +38,6 @@ from routerinterp.representations.job import (
 )
 from routerinterp.representations.spec import (
     AUTHORIZED_EXPENDITURE_USD,
-    BASELINE,
     DENOISING_POOL,
     FULL_RUN_DISABLED,
     FULL_RUN_ID,
@@ -48,6 +47,7 @@ from routerinterp.representations.spec import (
     SMOKE_PRIMARY_CATEGORIES,
     SMOKE_RUN_ID,
     T010_A_R1_BASELINE,
+    T010_A_R2_BASELINE,
 )
 from routerinterp.representations.tokenize import FixtureCharTokenizer
 from routerinterp.representations.verify import _denoising_row, _primary_row
@@ -79,7 +79,7 @@ def smoke_fixture_rows() -> dict[str, list[dict]]:
 
 
 def test_r2_baseline_runtime_and_ceiling() -> None:
-    assert BASELINE == "27f121af8aabbc1e4ed85f47f219d3cc3a43a2c8"
+    assert T010_A_R2_BASELINE == "27f121af8aabbc1e4ed85f47f219d3cc3a43a2c8"
     assert T010_A_R1_BASELINE == "d3a9e8e5babff78e77f0a40294aac3a78bf47202"
     assert FULL_RUN_DISABLED is True
     assert AUTHORIZED_EXPENDITURE_USD == 0.0
@@ -111,7 +111,7 @@ def test_production_launch_remains_fail_closed() -> None:
             run_id=SMOKE_RUN_ID,
             artifact_dir=Path("."),
             output_dir=Path("."),
-            git_commit_sha=BASELINE,
+            git_commit_sha=T010_A_R2_BASELINE,
             paid_execution_authorized=False,
         )
     with pytest.raises(PreflightError):
@@ -119,7 +119,7 @@ def test_production_launch_remains_fail_closed() -> None:
             run_id=FULL_RUN_ID,
             artifact_dir=Path("."),
             output_dir=Path("."),
-            git_commit_sha=BASELINE,
+            git_commit_sha=T010_A_R2_BASELINE,
             paid_execution_authorized=True,
             allow_cpu_fixture=True,
         )
@@ -137,7 +137,7 @@ def test_authorized_mocked_lifecycle_executes_cpu_fixture(tmp_path: Path) -> Non
         primary_rows=rows[PRIMARY_POOL],
         denoising_rows=rows[DENOISING_POOL],
         output_dir=tmp_path / "extract",
-        git_commit_sha=BASELINE,
+        git_commit_sha=T010_A_R2_BASELINE,
     )
     assert result["ok"] is True
     assert result["mocked_backend"] is True
@@ -148,7 +148,11 @@ def test_authorized_mocked_lifecycle_executes_cpu_fixture(tmp_path: Path) -> Non
     assert backend.submitted
     assert backend.stopped
     assert result["termination_evidence"]["verified"] is True
-    assert result["measured_expenditure"]["measured_usd"] == 0.0
+    assert result["measured_expenditure"]["measured_usd"] is None
+    assert result["measured_expenditure"]["platform_billing_status"] == "unavailable"
+    assert result["termination_verification"]["ok"] is True
+    assert result["independent_monitor"]["registered_app_id"] == backend.app_id
+    assert result["independent_monitor"]["stopped"] is True
     body = result["result"]
     assert body["ok"] is True
     assert len(body["primary_record_ids"]) == 4
@@ -245,7 +249,7 @@ def test_mocked_lifecycle_cancels_on_submit_failure(tmp_path: Path) -> None:
             primary_rows=rows[PRIMARY_POOL],
             denoising_rows=rows[DENOISING_POOL],
             output_dir=tmp_path / "extract",
-            git_commit_sha=BASELINE,
+            git_commit_sha=T010_A_R2_BASELINE,
         )
     assert backend.stopped
     assert backend.stopped[-1]["verified"] is True

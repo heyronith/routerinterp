@@ -1,6 +1,6 @@
 # T010 representation extraction — implementation specification
 
-**Status:** specification and planning only. Pretrained T010 extraction is **not authorized**. T010-A implements the extraction infrastructure; T010-A-R2 implements the executable runner. See `docs/T010_A_EXTRACTION.md` and `docs/T010_A_R2_RUNNER.md`.  
+**Status:** specification and planning only. Pretrained T010 extraction is **not authorized**. T010-A implements the extraction infrastructure; T010-A-R2 implements the executable runner; T010-A-R3 hardens production lifecycle safety. See `docs/T010_A_EXTRACTION.md`, `docs/T010_A_R2_RUNNER.md` and `docs/T010_A_R3_LIFECYCLE.md`.  
 **Expenditure for this prepare task:** `$0`. No GPU jobs.
 
 ## Scope when later authorized

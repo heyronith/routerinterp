@@ -1,6 +1,6 @@
 # T010-A-R2 executable Modal runner
 
-**Status:** implemented for independent audit. GPU jobs were not launched.  
+**Status:** T010-A-R2 implementation record. T010-A-R3 lifecycle safety is in `docs/T010_A_R3_LIFECYCLE.md`. GPU jobs were not launched.  
 **Baseline:** `27f121af8aabbc1e4ed85f47f219d3cc3a43a2c8`  
 **Expenditure:** `$0`.
 

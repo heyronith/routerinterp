@@ -1,0 +1,58 @@
+{
+  "t010_a": {
+    "files": [
+      "budget.json",
+      "cost_estimates.json",
+      "cpu_fixture_verification.json",
+      "policy.json",
+      "provenance.json",
+      "report.md",
+      "smoke_plan.json",
+      "summary.json"
+    ],
+    "path": "execution_records/t010_a",
+    "preserved": true,
+    "rewritten": false
+  },
+  "t010_a_r1": {
+    "files": [
+      "budget.json",
+      "cost_estimates.json",
+      "cpu_fixture_verification.json",
+      "full_envelope.json",
+      "historical_t010_a.json",
+      "measured_expenditure.json",
+      "modal_dry_run.json",
+      "policy.json",
+      "provenance.json",
+      "report.md",
+      "smoke_envelope.json",
+      "smoke_plan.json",
+      "summary.json"
+    ],
+    "path": "execution_records/t010_a_r1",
+    "preserved": true,
+    "rewritten": false
+  },
+  "t010_a_r2": {
+    "files": [
+      "budget.json",
+      "cost_estimates.json",
+      "cpu_fixture_verification.json",
+      "full_envelope.json",
+      "historical_evidence.json",
+      "measured_expenditure.json",
+      "mocked_authorized_lifecycle.json",
+      "modal_dry_run.json",
+      "policy.json",
+      "provenance.json",
+      "report.md",
+      "smoke_envelope.json",
+      "smoke_plan.json",
+      "summary.json"
+    ],
+    "path": "execution_records/t010_a_r2",
+    "preserved": true,
+    "rewritten": false
+  }
+}

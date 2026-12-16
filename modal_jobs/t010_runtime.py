@@ -1,6 +1,6 @@
 """T010 pretrained extraction: T008 detached Modal lifecycle.
 
-T010-A-R2 implements the executable runner. Production launch remains
+T010-A-R3 hardens production lifecycle safety. Production launch remains
 fail-closed at $0. Tests demonstrate the authorized branch with mocked
 Modal services and CPU fixtures. No GPU job is submitted by this task.
 """
@@ -21,6 +21,7 @@ from routerinterp.execution.budget import (
 from routerinterp.execution.budget_types import repo_root
 from routerinterp.execution.modal_cancel import (
     is_modal_app_id,
+    stop_and_verify_by_app_id,
 )
 from routerinterp.execution.provenance import require_verified_git_sha
 from routerinterp.execution.s0_lifecycle import (
@@ -29,10 +30,6 @@ from routerinterp.execution.s0_lifecycle import (
 )
 from routerinterp.fidelity.calibration_runtime import (
     attach_current_source_to_existing_image,
-)
-from routerinterp.fidelity.monitored_launch import (
-    start_numerical_monitor,
-    wait_for_monitor_heartbeats,
 )
 from routerinterp.fidelity.numerical_policy import POLICY_ID
 from routerinterp.models.checkpoint import (
@@ -53,6 +50,7 @@ from routerinterp.representations.spec import (
     FULL_RUN_DISABLED,
     FULL_RUN_ID,
     PINNED_IMAGE_ID,
+    SMOKE_AGGREGATE_WATCHDOG_SECONDS,
     SMOKE_RUN_ID,
     TASK_ID,
 )
@@ -69,11 +67,13 @@ GPU_SPEC = smoke_resource_spec()
 GPU_KWARGS = function_kwargs_from_spec(GPU_SPEC)
 
 _gpu_runtime: dict[str, Any] | None = None
+_detached_app_id: str | None = None
 
 
 def reset_t010_runtime() -> None:
-    global _gpu_runtime
+    global _gpu_runtime, _detached_app_id
     _gpu_runtime = None
+    _detached_app_id = None
 
 
 def require_active_auth(run_id: str) -> None:
@@ -181,8 +181,9 @@ def get_gpu_runtime(*, run_id: str = SMOKE_RUN_ID) -> dict[str, Any]:
     return _gpu_runtime
 
 
-def submit_detached_extraction(payload: dict[str, Any]) -> dict[str, Any]:
-    """Genuinely detached Modal submit using the T008 spawn pattern."""
+def create_detached_app(payload: dict[str, Any]) -> dict[str, Any]:
+    """Create the detached Modal app and return its app ID. Does not spawn."""
+    global _detached_app_id
     run_id = str(payload.get("run_id") or "")
     if run_id == FULL_RUN_ID and FULL_RUN_DISABLED:
         raise PreflightError("T010 full pretrained extraction remains disabled")
@@ -193,20 +194,13 @@ def submit_detached_extraction(payload: dict[str, Any]) -> dict[str, Any]:
     payload_sha = str(payload.get("git_commit_sha") or "")
     if payload_sha and payload_sha != git_sha:
         raise PreflightError("payload Git SHA does not match verified HEAD")
-    payload = dict(payload)
-    payload["git_commit_sha"] = git_sha
     if modal is None:
         raise RuntimeError("modal SDK is not installed")
-    runtime_dir = Path("/tmp/routerinterp_s0_runtime")
-    final_dir = Path("/tmp/routerinterp_s0_final")
-    runtime_dir.mkdir(parents=True, exist_ok=True)
-    final_dir.mkdir(parents=True, exist_ok=True)
-    monitor_meta = start_numerical_monitor(
-        runtime_dir=runtime_dir,
-        final_dir=final_dir,
-        poll_seconds=5.0,
-        heartbeat_seconds=15.0,
-    )
+    watchdog = aggregate_watchdog_seconds(GPU_SPEC)
+    if abs(watchdog - SMOKE_AGGREGATE_WATCHDOG_SECONDS) > 1e-9:
+        raise PreflightError(
+            "T010 smoke aggregate watchdog must be 910 seconds"
+        )
     reset_t010_runtime()
     runtime = get_gpu_runtime(run_id=run_id)
     app = runtime["app"]
@@ -214,20 +208,41 @@ def submit_detached_extraction(payload: dict[str, Any]) -> dict[str, Any]:
     volume.hydrate()
     volume.info()
     app_id = ""
-    call_id = ""
-    with app.run(detach=True):
-        app_id = str(getattr(app, "app_id", "") or "")
-        if not is_modal_app_id(app_id):
-            raise RuntimeError(f"missing Modal app_id after detach: {app_id!r}")
-        heartbeat = wait_for_monitor_heartbeats(
-            final_dir, min_heartbeats=1, timeout_seconds=60.0
-        )
-        if not heartbeat.get("ok"):
-            raise PreflightError(
-                f"independent monitor heartbeat gate failed: {heartbeat!r}"
-            )
+    try:
+        with app.run(detach=True):
+            app_id = str(getattr(app, "app_id", "") or "")
+            if not is_modal_app_id(app_id):
+                raise RuntimeError(
+                    f"missing Modal app_id after detach: {app_id!r}"
+                )
+    except BaseException:
+        if app_id and is_modal_app_id(app_id):
+            stop_and_verify_by_app_id(app_id)
+        raise
+    _detached_app_id = app_id
+    return {
+        "app_id": app_id,
+        "app_name": GPU_APP_NAME,
+        "git_commit_sha": git_sha,
+        "detached": True,
+        "contacted_modal": True,
+        "aggregate_watchdog_seconds": SMOKE_AGGREGATE_WATCHDOG_SECONDS,
+    }
+
+
+def spawn_detached_extraction(payload: dict[str, Any]) -> dict[str, Any]:
+    """Spawn the extraction function after the app ID is registered."""
+    if not _detached_app_id:
+        raise PreflightError("cannot spawn before Modal app creation")
+    run_id = str(payload.get("run_id") or SMOKE_RUN_ID)
+    runtime = get_gpu_runtime(run_id=run_id)
+    app_id = _detached_app_id
+    try:
         call = runtime["orchestrator"].spawn(payload)
         call_id = str(call.object_id)
+    except BaseException:
+        stop_and_verify_by_app_id(app_id)
+        raise
     launch = {
         "status": "detached_running",
         "task_id": TASK_ID,
@@ -235,31 +250,34 @@ def submit_detached_extraction(payload: dict[str, Any]) -> dict[str, Any]:
         "app_id": app_id,
         "app_name": GPU_APP_NAME,
         "function_call_id": call_id,
-        "git_commit_sha": git_sha,
+        "git_commit_sha": str(payload.get("git_commit_sha") or ""),
         "detached": True,
         "genuinely_detached": True,
         "image_id": runtime.get("image_id"),
         "policy_id": POLICY_ID,
-        "aggregate_watchdog_seconds": aggregate_watchdog_seconds(GPU_SPEC),
-        "independent_watchdog": {
-            "ok": True,
-            "independent_watchdog": True,
-            "monitor_launch": monitor_meta,
-        },
-        "monitor_heartbeats": heartbeat,
+        "aggregate_watchdog_seconds": SMOKE_AGGREGATE_WATCHDOG_SECONDS,
         "resource_spec": GPU_SPEC.__dict__,
         "launched_at_utc": datetime.now(UTC).isoformat(),
         "no_automatic_retries": True,
         "full_run_disabled": True,
         "contacted_modal": True,
     }
-    evidence = repo_root() / "execution_records" / "t010_a_r2"
+    evidence = repo_root() / "execution_records" / "t010_a_r3"
     evidence.mkdir(parents=True, exist_ok=True)
     (evidence / "detached_launch.json").write_text(
         json.dumps(launch, indent=2, sort_keys=True) + "\n",
         encoding="utf-8",
     )
     return launch
+
+
+def submit_detached_extraction(payload: dict[str, Any]) -> dict[str, Any]:
+    """Refuse unmonitored submission. Lifecycle registers the app ID first."""
+    del payload
+    raise PreflightError(
+        "T010 submission requires execute_extraction_lifecycle so the "
+        "independent monitor registers the Modal app ID before spawn"
+    )
 
 
 def poll_function_call(
@@ -278,9 +296,8 @@ def launch_detached_t010(
     payload: dict[str, Any] | None = None,
     run_id: str | None = None,
 ) -> dict[str, Any]:
-    if authorization is None:
-        raise PreflightError("GPU T010 refused: authorization missing")
-    gpu_run_id = run_id or authorization.run_id or SMOKE_RUN_ID
-    body = dict(payload or {})
-    body.setdefault("run_id", gpu_run_id)
-    return submit_detached_extraction(body)
+    del authorization, payload, run_id
+    raise PreflightError(
+        "T010 launch requires execute_extraction_lifecycle so the "
+        "independent monitor registers the Modal app ID before spawn"
+    )

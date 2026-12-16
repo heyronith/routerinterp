@@ -154,6 +154,9 @@ def default_operation_limits() -> dict[str, float]:
         # T008 instrumentation validation (independent detached watchdog).
         "t008_instrumentation_validation": t008_watchdog,
         "instrumentation_validation": t008_watchdog,
+        # T010 smoke extraction: 600s runtime + 300s startup + 10s scaledown.
+        "t010_pretrained_extraction_smoke": 910.0,
+        "pretrained_extraction_smoke": 910.0,
     }
 
 

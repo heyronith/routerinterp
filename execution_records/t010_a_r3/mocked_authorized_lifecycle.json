@@ -1,0 +1,41 @@
+{
+  "app_id_registered": "ap-t010r3mock01",
+  "contacted_modal": false,
+  "denoising_record_ids": [
+    "d-001",
+    "d-002"
+  ],
+  "estimated_cost_usd": 0.8055675999999999,
+  "full_run_disabled": true,
+  "gpu_jobs_executed": false,
+  "ledger_consumed_usd": 0.8055675999999999,
+  "measured_usd": null,
+  "mocked_backend": true,
+  "monitor_stopped": true,
+  "ok": true,
+  "platform_billing_status": "unavailable",
+  "primary_categories": [
+    "desperation",
+    "relaxation",
+    "calmness",
+    "anxiety"
+  ],
+  "primary_record_ids": [
+    "p-000-desperation",
+    "p-001-relaxation",
+    "p-002-calmness",
+    "p-003-anxiety"
+  ],
+  "termination_verified": true,
+  "verification": {
+    "aligned": true,
+    "complete": true,
+    "finite": true,
+    "manifest_checksum_verified": true,
+    "model_dim": 64,
+    "n_iterations": 4,
+    "ok": true,
+    "pools_isolated": true
+  },
+  "watchdog_seconds": 910.0
+}

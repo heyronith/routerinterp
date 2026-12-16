@@ -15,10 +15,11 @@ from routerinterp.fidelity.numerical_policy import (
 from routerinterp.models.pins import load_huginn_pins
 
 TASK_ID = "T010"
-TASK_LABEL = "T010-A-R2"
+TASK_LABEL = "T010-A-R3"
 T010_A_BASELINE = "32607af924125331b89025ab18fbf09e06437ad8"
 T010_A_R1_BASELINE = "d3a9e8e5babff78e77f0a40294aac3a78bf47202"
-BASELINE = "27f121af8aabbc1e4ed85f47f219d3cc3a43a2c8"
+T010_A_R2_BASELINE = "27f121af8aabbc1e4ed85f47f219d3cc3a43a2c8"
+BASELINE = "d026e0eee36254889a5f99badafea554f7fb6c4b"
 AUTHORIZED_EXPENDITURE_USD = 0.0
 PROPOSED_SMOKE_CEILING_USD = 1.00
 PROPOSED_FULL_RUN_CEILING_USD = 2.00
@@ -26,7 +27,9 @@ SMOKE_RUN_ID = "T010-A-pretrained-extraction-smoke"
 FULL_RUN_ID = "T010-B-pretrained-extraction-full"
 FULL_RUN_DISABLED = True
 SMOKE_MAX_RUNTIME_SECONDS = 600.0
+SMOKE_AGGREGATE_WATCHDOG_SECONDS = 910.0
 FULL_MAX_RUNTIME_SECONDS = 3600.0
+MONITOR_OPERATION = "t010_pretrained_extraction_smoke"
 SMOKE_STORAGE_GIB_MONTHS = 1.0
 FULL_STORAGE_GIB_MONTHS = 1.0
 SMOKE_PRIMARY_CATEGORIES = (
@@ -88,6 +91,8 @@ __all__ = [
     "PROPOSED_SMOKE_CEILING_USD",
     "SCIENTIFIC_BATCH_SIZE",
     "SCIENTIFIC_ROW_INDEX",
+    "MONITOR_OPERATION",
+    "SMOKE_AGGREGATE_WATCHDOG_SECONDS",
     "SMOKE_MAX_RUNTIME_SECONDS",
     "SMOKE_N_DENOISING",
     "SMOKE_N_PRIMARY",
@@ -95,6 +100,7 @@ __all__ = [
     "SMOKE_STORAGE_GIB_MONTHS",
     "T010_A_BASELINE",
     "T010_A_R1_BASELINE",
+    "T010_A_R2_BASELINE",
     "TASK_ID",
     "TASK_LABEL",
     "locked_extraction_policy",
@@ -148,6 +154,9 @@ def locked_extraction_policy() -> dict[str, object]:
         "caller_supplied_lexicon_forbidden_on_pretrained": True,
         "vad_provenance_bound_to_identity": True,
         "execution_config_bound_to_identity": True,
+        "smoke_aggregate_watchdog_seconds": SMOKE_AGGREGATE_WATCHDOG_SECONDS,
+        "verified_termination_required": True,
+        "platform_billing_required_for_measured_cost": True,
         "special_token_policy": "bos_no_eos",
         "inference_mode_required": True,
         "atomic_writes_required": True,

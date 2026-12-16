@@ -23,6 +23,12 @@ from routerinterp.execution.budget import (
 from routerinterp.execution.modal_cancel import stop_and_verify_by_app_id
 from routerinterp.execution.watchdog import AggregateWatchdog
 from routerinterp.fidelity.differential_job import load_pretrained_shared_model
+from routerinterp.fidelity.monitored_launch import (
+    start_numerical_monitor,
+    stop_numerical_monitor,
+    verify_termination_evidence,
+    wait_for_monitor_heartbeats,
+)
 from routerinterp.fidelity.numerical_policy import apply_locked_path_c
 from routerinterp.models.checkpoint import DEFAULT_ARTIFACT_SUBDIR
 from routerinterp.models.s0_estimate import watchdog_seconds_for_spec
@@ -48,10 +54,12 @@ from routerinterp.representations.spec import (
     FULL_RUN_DISABLED,
     FULL_RUN_ID,
     FULL_STORAGE_GIB_MONTHS,
+    MONITOR_OPERATION,
     PINNED_IMAGE_ID,
     PINNED_TORCH_CUDA,
     PRIMARY_POOL,
     PROPOSED_SMOKE_CEILING_USD,
+    SMOKE_AGGREGATE_WATCHDOG_SECONDS,
     SMOKE_MAX_RUNTIME_SECONDS,
     SMOKE_RUN_ID,
     SMOKE_STORAGE_GIB_MONTHS,
@@ -68,6 +76,11 @@ STATUS_VOLUME_SUBDIR = "t010/extraction"
 
 class ModalExtractionBackend(Protocol):
     contacted_modal: bool
+    app_id: str | None
+
+    def create_app(self, payload: dict[str, Any]) -> dict[str, Any]: ...
+
+    def spawn(self, payload: dict[str, Any]) -> dict[str, Any]: ...
 
     def submit(self, payload: dict[str, Any]) -> dict[str, Any]: ...
 
@@ -171,7 +184,7 @@ def full_resource_envelope() -> dict[str, Any]:
             "executed": False,
             "gpu_jobs_executed": False,
             "full_run_disabled": True,
-            "disabled_reason": "T010-A-R2 keeps the full extraction run disabled",
+            "disabled_reason": "T010-A-R3 keeps the full extraction run disabled",
         }
     )
     return envelope
@@ -212,14 +225,37 @@ def measured_expenditure_log(
     *,
     run_id: str,
     estimated: dict[str, Any],
-    measured_usd: float = 0.0,
+    measured_usd: float | None = None,
     wall_seconds: float = 0.0,
     gpu_jobs_executed: bool = False,
+    ledger_consumed_usd: float | None = None,
+    platform_billing_usd: float | None = None,
 ) -> dict[str, Any]:
+    billing_available = platform_billing_usd is not None
+    measured_status = (
+        "platform_billing" if billing_available else "unavailable"
+    )
+    # Unavailable platform billing cannot be reported as a measured dollar
+    # amount. Caller-supplied measured_usd, including a hardcoded 0.0, is
+    # ignored unless platform billing is present.
+    del measured_usd
+    measured_value: float | None = (
+        float(platform_billing_usd) if billing_available else None
+    )
     return {
         "run_id": run_id,
         "estimated_total_usd": estimated.get("total_usd"),
-        "measured_usd": float(measured_usd),
+        "ledger_consumed_usd": (
+            None if ledger_consumed_usd is None else float(ledger_consumed_usd)
+        ),
+        "platform_billing_usd": (
+            None if platform_billing_usd is None else float(platform_billing_usd)
+        ),
+        "platform_billing_status": (
+            "available" if billing_available else "unavailable"
+        ),
+        "measured_usd": measured_value,
+        "measured_cost_status": measured_status,
         "wall_seconds": float(wall_seconds),
         "gpu_jobs_executed": bool(gpu_jobs_executed),
         "authorized_expenditure_usd": AUTHORIZED_EXPENDITURE_USD,
@@ -228,6 +264,7 @@ def measured_expenditure_log(
         "gpu_usd_estimated": estimated.get("gpu_usd"),
         "storage_usd_estimated": estimated.get("storage_usd"),
         "startup_included": True,
+        "ledger_is_not_platform_billing": True,
     }
 
 
@@ -269,11 +306,117 @@ def extraction_watchdog(
     spec: ResourceSpec,
     *,
     stop_fn: Callable[[], Any],
+    limit_seconds: float | None = None,
 ) -> AggregateWatchdog:
+    computed = float(watchdog_seconds_for_spec(spec))
+    if (
+        spec.max_runtime_seconds == SMOKE_MAX_RUNTIME_SECONDS
+        and abs(computed - SMOKE_AGGREGATE_WATCHDOG_SECONDS) > 1e-9
+    ):
+        raise PreflightError(
+            "smoke aggregate watchdog must equal "
+            f"{SMOKE_AGGREGATE_WATCHDOG_SECONDS} seconds"
+        )
     return AggregateWatchdog(
-        limit_seconds=watchdog_seconds_for_spec(spec),
+        limit_seconds=(
+            computed if limit_seconds is None else float(limit_seconds)
+        ),
         stop_fn=stop_fn,
     )
+
+
+class IndependentExtractionMonitor:
+    """Independent detached monitor plus app-id registration."""
+
+    def __init__(
+        self,
+        *,
+        runtime_dir: Path,
+        final_dir: Path,
+        mocked: bool = False,
+    ) -> None:
+        self.runtime_dir = Path(runtime_dir)
+        self.final_dir = Path(final_dir)
+        self.mocked = mocked
+        self.started = False
+        self.stopped = False
+        self.registered_app_id: str | None = None
+        self.launch_meta: dict[str, Any] | None = None
+        self.inflight_path = (
+            self.runtime_dir / f"{MONITOR_OPERATION}_inflight.json"
+        )
+
+    def start(self) -> dict[str, Any]:
+        self.runtime_dir.mkdir(parents=True, exist_ok=True)
+        self.final_dir.mkdir(parents=True, exist_ok=True)
+        if self.mocked:
+            self.launch_meta = {
+                "ok": True,
+                "mocked": True,
+                "independent_watchdog": True,
+                "aggregate_watchdog_seconds": SMOKE_AGGREGATE_WATCHDOG_SECONDS,
+            }
+        else:
+            self.launch_meta = start_numerical_monitor(
+                runtime_dir=self.runtime_dir,
+                final_dir=self.final_dir,
+                poll_seconds=5.0,
+                heartbeat_seconds=15.0,
+            )
+            limits_path = self.final_dir / "monitor_limits.json"
+            limits = {}
+            if limits_path.is_file():
+                limits = json.loads(limits_path.read_text(encoding="utf-8"))
+            limits[MONITOR_OPERATION] = SMOKE_AGGREGATE_WATCHDOG_SECONDS
+            limits["pretrained_extraction_smoke"] = (
+                SMOKE_AGGREGATE_WATCHDOG_SECONDS
+            )
+            limits_path.write_text(
+                json.dumps(limits, indent=2, sort_keys=True) + "\n",
+                encoding="utf-8",
+            )
+        self.started = True
+        return dict(self.launch_meta or {})
+
+    def register_app_id(self, app_id: str, *, run_id: str) -> dict[str, Any]:
+        if not self.started:
+            raise PreflightError("independent monitor is not started")
+        if not isinstance(app_id, str) or not app_id.startswith("ap-"):
+            raise PreflightError(f"invalid Modal app_id {app_id!r}")
+        payload = {
+            "status": "inflight",
+            "operation": MONITOR_OPERATION,
+            "run_id": run_id,
+            "app_id": app_id,
+            "aggregate_watchdog_seconds": SMOKE_AGGREGATE_WATCHDOG_SECONDS,
+        }
+        self.inflight_path.write_text(
+            json.dumps(payload, indent=2, sort_keys=True) + "\n",
+            encoding="utf-8",
+        )
+        self.registered_app_id = app_id
+        return payload
+
+    def wait_for_heartbeats(self) -> dict[str, Any]:
+        if self.mocked:
+            return {"ok": True, "heartbeats": 1, "mocked": True}
+        return wait_for_monitor_heartbeats(
+            self.final_dir, min_heartbeats=1, timeout_seconds=60.0
+        )
+
+    def stop_after_verified_termination(
+        self, termination: dict[str, Any]
+    ) -> dict[str, Any]:
+        if not termination.get("ok"):
+            return {
+                "stopped": False,
+                "reason": "termination_not_verified",
+                "monitor_left_armed": True,
+            }
+        if not self.mocked:
+            stop_numerical_monitor(self.final_dir)
+        self.stopped = True
+        return {"stopped": True, "monitor_left_armed": False}
 
 
 def load_pinned_checkpoint_tokenizer(artifact_dir: Path) -> CheckpointTokenizer:
@@ -358,7 +501,7 @@ def run_pretrained_extraction_body(
     if run_id == FULL_RUN_ID and FULL_RUN_DISABLED:
         raise PreflightError("full extraction run is disabled")
     if run_id != SMOKE_RUN_ID:
-        raise PreflightError(f"T010-A-R2 executes only the smoke run, got {run_id}")
+        raise PreflightError(f"T010-A-R3 executes only the smoke run, got {run_id}")
     started = time.monotonic()
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -459,24 +602,45 @@ class MockModalExtractionBackend:
         model: HuginnMinimal,
         tokenizer: Any,
         fail: bool = False,
-        app_id: str = "ap-t010r2mock01",
+        fail_after_app_create: bool = False,
+        fail_termination: bool = False,
+        hang_seconds: float = 0.0,
+        app_id: str = "ap-t010r3mock01",
     ) -> None:
         self.model = model
         self.tokenizer = tokenizer
         self.fail = fail
+        self.fail_after_app_create = fail_after_app_create or fail
+        self.fail_termination = fail_termination
+        self.hang_seconds = float(hang_seconds)
         self.app_id = app_id
+        self.app_created = False
         self.submitted: list[dict[str, Any]] = []
         self.stopped: list[dict[str, Any]] = []
         self._result: dict[str, Any] | None = None
+        self._payload: dict[str, Any] | None = None
 
-    def submit(self, payload: dict[str, Any]) -> dict[str, Any]:
+    def create_app(self, payload: dict[str, Any]) -> dict[str, Any]:
+        del payload
+        self.app_created = True
+        return {
+            "app_id": self.app_id,
+            "app_created": True,
+            "mocked": True,
+            "contacted_modal": False,
+        }
+
+    def spawn(self, payload: dict[str, Any]) -> dict[str, Any]:
         recorded = {
             key: value
             for key, value in payload.items()
             if key not in {"model", "tokenizer"}
         }
         self.submitted.append(recorded)
-        if self.fail:
+        self._payload = recorded
+        if not self.app_created:
+            raise RuntimeError("mocked spawn before app creation")
+        if self.fail_after_app_create:
             raise RuntimeError("mocked Modal submission failed")
         result = run_pretrained_extraction_body(
             run_id=str(payload["run_id"]),
@@ -493,7 +657,7 @@ class MockModalExtractionBackend:
         self._result = result
         return {
             "app_id": self.app_id,
-            "function_call_id": "fc-t010r2mock01",
+            "function_call_id": "fc-t010r3mock01",
             "detached": True,
             "genuinely_detached": False,
             "mocked": True,
@@ -501,25 +665,49 @@ class MockModalExtractionBackend:
             "result": result,
         }
 
+    def submit(self, payload: dict[str, Any]) -> dict[str, Any]:
+        created = self.create_app(payload)
+        spawned = self.spawn(payload)
+        return {**created, **spawned}
+
     def wait(
         self,
         function_call_id: str,
         *,
         timeout_seconds: float | None = None,
     ) -> Any:
-        del function_call_id, timeout_seconds
+        del function_call_id
+        if self.hang_seconds > 0:
+            deadline = time.monotonic() + self.hang_seconds
+            while time.monotonic() < deadline:
+                if (
+                    timeout_seconds is not None
+                    and timeout_seconds <= 0
+                ):
+                    break
+                time.sleep(0.05)
         if self._result is None:
             raise RuntimeError("mocked function call has no result")
         return self._result
 
     def stop(self, app_id: str | None) -> dict[str, Any]:
-        evidence = {
-            "ok": True,
-            "verified": True,
-            "app_id": app_id or self.app_id,
-            "state": "STOPPED",
-            "mocked": True,
-        }
+        matched = app_id or self.app_id
+        if self.fail_termination:
+            evidence = {
+                "ok": False,
+                "verified": False,
+                "app_id": matched,
+                "state": "RUNNING",
+                "mocked": True,
+            }
+        else:
+            evidence = {
+                "ok": True,
+                "verified": True,
+                "app_id": matched,
+                "state": "STOPPED",
+                "mocked": True,
+            }
         self.stopped.append(evidence)
         return evidence
 
@@ -528,13 +716,25 @@ class ProductionT010ModalBackend:
     """T008 detached Modal backend. Constructed only after authorization."""
 
     contacted_modal = False
+    app_id: str | None = None
+
+    def create_app(self, payload: dict[str, Any]) -> dict[str, Any]:
+        from modal_jobs.t010_runtime import create_detached_app
+
+        created = create_detached_app(payload)
+        self.app_id = str(created.get("app_id") or "") or None
+        self.contacted_modal = True
+        return created
+
+    def spawn(self, payload: dict[str, Any]) -> dict[str, Any]:
+        from modal_jobs.t010_runtime import spawn_detached_extraction
+
+        return spawn_detached_extraction(payload)
 
     def submit(self, payload: dict[str, Any]) -> dict[str, Any]:
-        from modal_jobs.t010_runtime import submit_detached_extraction
-
-        launched = submit_detached_extraction(payload)
-        self.contacted_modal = True
-        return launched
+        created = self.create_app(payload)
+        spawned = self.spawn(payload)
+        return {**created, **spawned}
 
     def wait(
         self,
@@ -626,6 +826,8 @@ def execute_extraction_lifecycle(
     output_dir: Path | None = None,
     artifact_dir: Path | None = None,
     git_commit_sha: str | None = None,
+    watchdog_limit_seconds: float | None = None,
+    poller_interval_seconds: float = 5.0,
 ) -> dict[str, Any]:
     """Authorized extraction lifecycle: auth, watchdog, submit, cancel, spend."""
     active = gate or production_extraction_gate()
@@ -669,46 +871,72 @@ def execute_extraction_lifecycle(
     app_id: str | None = None
     call_id: str | None = None
     stop_evidence: dict[str, Any] | None = None
+    termination: dict[str, Any] | None = None
+    monitor_stop: dict[str, Any] | None = None
     result: Any = None
     error: BaseException | None = None
+    mocked = isinstance(selected, MockModalExtractionBackend)
+    monitor_root = Path(
+        output_dir or Path("/tmp/routerinterp_t010_monitor")
+    )
+    monitor = IndependentExtractionMonitor(
+        runtime_dir=monitor_root / "runtime",
+        final_dir=monitor_root / "final",
+        mocked=mocked or not bool(getattr(selected, "contacted_modal", False)),
+    )
+    if not mocked and active.allow_modal_contact:
+        monitor.mocked = False
     watchdog = extraction_watchdog(
         spec,
-        stop_fn=lambda: selected.stop(app_id),
+        stop_fn=lambda: selected.stop(app_id or getattr(selected, "app_id", None)),
+        limit_seconds=watchdog_limit_seconds,
     )
     watchdog.start()
-    poller = watchdog.start_background_poller(interval_seconds=5.0)
+    poller = watchdog.start_background_poller(
+        interval_seconds=float(poller_interval_seconds)
+    )
+    payload_body = {
+        "run_id": run_id,
+        "git_commit_sha": git_commit_sha or "",
+        "artifact_dir": str(
+            artifact_dir or Path(VOLUME_MOUNT) / DEFAULT_ARTIFACT_SUBDIR
+        ),
+        "output_dir": str(
+            output_dir or Path(VOLUME_MOUNT) / STATUS_VOLUME_SUBDIR
+        ),
+        "primary_rows": primary_rows,
+        "denoising_rows": denoising_rows,
+        "paid_execution_authorized": True,
+    }
     try:
+        monitor.start()
         watchdog.mark_stage("authorization_consumed")
-        launch = selected.submit(
-            {
-                "run_id": run_id,
-                "git_commit_sha": git_commit_sha or "",
-                "artifact_dir": str(
-                    artifact_dir
-                    or Path(VOLUME_MOUNT) / DEFAULT_ARTIFACT_SUBDIR
-                ),
-                "output_dir": str(
-                    output_dir or Path(VOLUME_MOUNT) / STATUS_VOLUME_SUBDIR
-                ),
-                "primary_rows": primary_rows,
-                "denoising_rows": denoising_rows,
-                "paid_execution_authorized": True,
-            }
-        )
-        app_id = str(launch.get("app_id") or "") or None
+        created = selected.create_app(payload_body)
+        app_id = str(created.get("app_id") or getattr(selected, "app_id", "") or "")
+        app_id = app_id or None
+        if not app_id:
+            raise PreflightError("Modal app_id missing after app creation")
+        monitor.register_app_id(app_id, run_id=run_id)
+        heartbeat = monitor.wait_for_heartbeats()
+        if not heartbeat.get("ok"):
+            raise PreflightError(
+                f"independent monitor heartbeat gate failed: {heartbeat!r}"
+            )
+        watchdog.mark_stage("app_registered")
+        launch = selected.spawn(payload_body)
         call_id = str(launch.get("function_call_id") or "") or None
         watchdog.mark_stage("submitted")
-        if launch.get("result") is not None and not call_id:
-            result = launch["result"]
-        elif call_id:
+        if call_id:
             result = selected.wait(
                 call_id, timeout_seconds=watchdog.remaining()
             )
         else:
             result = launch.get("result")
+        watchdog.raise_if_failed()
         watchdog.mark_stage("completed")
     except BaseException as exc:
         error = exc
+        app_id = app_id or getattr(selected, "app_id", None)
         cancel_extraction_run(
             app_id=app_id,
             stop_fn=lambda: selected.stop(app_id),
@@ -720,6 +948,7 @@ def execute_extraction_lifecycle(
         except Exception:  # noqa: BLE001
             pass
         watchdog.stopped = True
+        app_id = app_id or getattr(selected, "app_id", None)
         try:
             stop_evidence = selected.stop(app_id)
         except Exception as stop_exc:  # noqa: BLE001
@@ -729,29 +958,47 @@ def execute_extraction_lifecycle(
                 "error": str(stop_exc),
                 "app_id": app_id,
             }
+        termination = verify_termination_evidence(
+            {
+                **(stop_evidence or {}),
+                "app_id": (stop_evidence or {}).get("app_id") or app_id,
+                "evidence_app_id": (stop_evidence or {}).get("app_id") or app_id,
+            }
+        )
+        monitor_stop = monitor.stop_after_verified_termination(termination)
     wall = time.monotonic() - started
     measured = measured_expenditure_log(
         run_id=run_id,
         estimated=envelope,
-        measured_usd=0.0,
+        ledger_consumed_usd=estimated,
+        platform_billing_usd=None,
         wall_seconds=wall,
         gpu_jobs_executed=bool(getattr(selected, "contacted_modal", False)),
     )
+    result_ok = bool((result or {}).get("ok")) if isinstance(result, dict) else False
+    term_ok = bool((termination or {}).get("ok"))
     payload = {
-        "ok": error is None and bool((result or {}).get("ok")),
+        "ok": error is None and result_ok and term_ok,
         "status": (
-            "ok"
-            if error is None and bool((result or {}).get("ok"))
-            else "failed"
+            "ok" if error is None and result_ok and term_ok else "failed"
         ),
         "run_id": run_id,
         "git_commit_sha": git_commit_sha,
         "estimated_cost_usd": estimated,
+        "ledger_consumed_usd": estimated,
         "envelope": envelope,
         "measured_expenditure": measured,
         "watchdog_seconds": watchdog.limit_seconds,
         "watchdog_stages": list(watchdog.stages),
         "termination_evidence": stop_evidence,
+        "termination_verification": termination,
+        "independent_monitor": {
+            "started": monitor.started,
+            "registered_app_id": monitor.registered_app_id,
+            "stopped": monitor.stopped,
+            "stop": monitor_stop,
+            "aggregate_watchdog_seconds": SMOKE_AGGREGATE_WATCHDOG_SECONDS,
+        },
         "app_id": app_id,
         "function_call_id": call_id,
         "result": result,
@@ -762,10 +1009,15 @@ def execute_extraction_lifecycle(
         "full_run_disabled": True,
         "authorized_expenditure_usd": AUTHORIZED_EXPENDITURE_USD,
         "gate_authorized_usd": active.authorized_usd,
-        "mocked_backend": isinstance(selected, MockModalExtractionBackend),
+        "mocked_backend": mocked,
     }
     if error is not None:
         raise error
+    if not term_ok:
+        raise PreflightError(
+            "execution success requires verified terminal Modal state "
+            f"and matching app ID: {termination!r}"
+        )
     if not payload["ok"]:
         raise PreflightError(f"extraction lifecycle failed: {payload}")
     return payload
@@ -808,7 +1060,8 @@ def write_runner_plan(path: Path) -> dict[str, Any]:
         "measured_expenditure": measured_expenditure_log(
             run_id=SMOKE_RUN_ID,
             estimated=smoke_resource_envelope(),
-            measured_usd=0.0,
+            ledger_consumed_usd=0.0,
+            platform_billing_usd=None,
             gpu_jobs_executed=False,
         ),
         "gpu_jobs_executed": False,
