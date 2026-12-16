@@ -37,6 +37,7 @@ from routerinterp.representations.extract import (
 from routerinterp.representations.spec import (
     AUTHORIZED_EXPENDITURE_USD,
     DENOISING_POOL,
+    FULL_RUN_ID,
     PRIMARY_POOL,
     SMOKE_RUN_ID,
     T010_A_BASELINE,
@@ -70,8 +71,8 @@ def test_locked_policy_and_baseline() -> None:
     assert policy["physical_layer"] == 19
     assert policy["n_recurrences"] == 8
     assert policy["silent_truncation_forbidden"] is True
-    assert policy["authorized_expenditure_usd"] == 0.0
-    assert AUTHORIZED_EXPENDITURE_USD == 0.0
+    assert policy["authorized_expenditure_usd"] == 1.00
+    assert AUTHORIZED_EXPENDITURE_USD == 1.00
 
 
 def test_extraction_geometry_and_iteration_indexing() -> None:
@@ -313,20 +314,23 @@ def test_partition_isolation_and_pool_separation(tmp_path: Path) -> None:
 
 def test_budget_enforcement_fail_closed() -> None:
     status = budget_status()
-    assert status["authorized_expenditure_usd"] == 0.0
-    assert status["gpu_jobs_authorized"] is False
+    assert status["authorized_expenditure_usd"] == 1.00
+    assert status["gpu_jobs_authorized"] is True
+    assert status["full_run_authorized"] is False
+    assert status["full_run_disabled"] is True
     assert status["fail_closed"] is True
-    with pytest.raises(PreflightError):
-        require_pretrained_extraction_authorization(SMOKE_RUN_ID)
+    require_pretrained_extraction_authorization(SMOKE_RUN_ID)
     with pytest.raises(PreflightError):
         launch_pretrained_extraction(SMOKE_RUN_ID)
+    with pytest.raises(PreflightError):
+        launch_pretrained_extraction(FULL_RUN_ID)
 
 
 def test_updated_estimate_does_not_execute() -> None:
     estimate = updated_full_run_estimate(None)
     assert estimate["gpu_jobs_executed"] is False
     assert estimate["execution_authorized"] is False
-    assert estimate["authorized_expenditure_usd"] == 0.0
+    assert estimate["authorized_expenditure_usd"] == 1.00
     assert estimate["n_extract_narratives"] == 960
     assert estimate["smoke"]["executed"] is False
     assert estimate["smoke"]["gpu_jobs_executed"] is False

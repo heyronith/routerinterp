@@ -17,6 +17,7 @@ from routerinterp.representations.capture import assert_finite_values
 from routerinterp.representations.errors import ExtractionError
 from routerinterp.representations.spec import (
     DENOISING_POOL,
+    END_OF_CORE_PHYSICAL_LAYER,
     MODEL_DIM,
     N_RECURRENCES,
     PRIMARY_POOL,
@@ -113,6 +114,40 @@ def _assert_capture_geometry(
             context=f"{payload.get('record_id')} iteration "
             f"{row.get('recurrent_iteration')}",
         )
+        token_index = row.get("token_index")
+        n_tokens = payload.get("n_tokens")
+        last_token_index = payload.get("last_token_index")
+        if last_token_index is not None and n_tokens is not None:
+            if int(last_token_index) != int(n_tokens) - 1:
+                raise ExtractionError("last-token index is not aligned to n_tokens")
+            if token_index is not None and int(token_index) != int(last_token_index):
+                raise ExtractionError("iteration token_index is not last-token aligned")
+        metadata = payload.get("token_metadata") or {}
+        if metadata and n_tokens is not None:
+            if int(metadata.get("n_tokens") or 0) != int(n_tokens):
+                raise ExtractionError("token_metadata n_tokens is not aligned")
+            if int(metadata.get("last_token_index") or -1) != int(
+                last_token_index if last_token_index is not None else n_tokens - 1
+            ):
+                raise ExtractionError("token_metadata last_token_index is not aligned")
+
+
+def _assert_pretrained_geometry(payload: dict[str, Any]) -> None:
+    capture = payload.get("capture") or {}
+    geometry = capture.get("geometry") or {}
+    if geometry.get("ok") is not True:
+        raise ExtractionError("pretrained capture geometry is not verified")
+    if int(geometry.get("physical_layer") or 0) != END_OF_CORE_PHYSICAL_LAYER:
+        raise ExtractionError("pretrained physical end-of-core layer is not 19")
+    if geometry.get("pre_reinjection_aligned") is not True:
+        raise ExtractionError("pretrained pre-reinjection alignment failed")
+    if int(geometry.get("model_dim") or 0) != MODEL_DIM:
+        raise ExtractionError("pretrained geometry model_dim is not 1536")
+    if int(geometry.get("loop_times") or 0) != N_RECURRENCES:
+        raise ExtractionError("pretrained geometry does not cover eight recurrences")
+    for row in capture.get("iterations") or []:
+        if int(row.get("physical_layer") or 0) != END_OF_CORE_PHYSICAL_LAYER:
+            raise ExtractionError("pretrained iteration physical_layer is not 19")
 
 
 def verify_pool_artifacts(
@@ -143,6 +178,8 @@ def verify_pool_artifacts(
         _assert_capture_geometry(
             payload, n_iterations=n_iterations, model_dim=model_dim
         )
+        if str(identity.get("runtime_mode") or "") == "pretrained_path_c":
+            _assert_pretrained_geometry(payload)
         if payload.get("direction_estimated") is not False:
             raise ExtractionError("extraction artifacts must not estimate directions")
     if record_ids:

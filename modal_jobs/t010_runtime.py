@@ -1,17 +1,19 @@
 """T010 pretrained extraction: T008 detached Modal lifecycle.
 
-T010-A-R3 hardens production lifecycle safety. Production launch remains
-fail-closed at $0. Tests demonstrate the authorized branch with mocked
-Modal services and CPU fixtures. No GPU job is submitted by this task.
+The smoke run is authorized at `$1`. Full extraction remains disabled.
+Lifecycle registration, monitor acknowledgment, and verified termination
+are required before a paid job is declared successful.
 """
 
 from __future__ import annotations
 
 import json
+import os
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+from routerinterp.datasets.vad import EXPECTED_LEXICON_SHA256, extracted_root
 from routerinterp.execution.approvals import load_approvals, lookup_approval
 from routerinterp.execution.budget import (
     Authorization,
@@ -129,6 +131,11 @@ def t010_extraction_orchestrator(payload: dict[str, Any]) -> dict[str, Any]:
     default_out = Path(VOLUME_MOUNT) / STATUS_VOLUME_SUBDIR
     output = Path(str(payload.get("output_dir") or default_out))
     output.mkdir(parents=True, exist_ok=True)
+    lexicon_path = Path(VOLUME_MOUNT) / "t010" / "nrc-vad" / (
+        "NRC-VAD-Lexicon-v2.1.txt"
+    )
+    if lexicon_path.is_file():
+        os.environ["ROUTERINTERP_VAD_LEXICON"] = str(lexicon_path)
     primary_rows = payload.get("primary_rows")
     denoising_rows = payload.get("denoising_rows")
     body = run_pretrained_extraction_body(
@@ -181,6 +188,30 @@ def get_gpu_runtime(*, run_id: str = SMOKE_RUN_ID) -> dict[str, Any]:
     return _gpu_runtime
 
 
+def _upload_verified_lexicon(volume: Any) -> dict[str, Any]:
+    """Place the locally verified NRC lexicon on the models volume."""
+    import hashlib
+
+    from routerinterp.datasets.vad import verify_local_lexicon
+
+    report = verify_local_lexicon(download=False)
+    if not report.get("ok"):
+        raise PreflightError("NRC VAD lexicon verification failed before launch")
+    local = extracted_root() / "NRC-VAD-Lexicon-v2.1.txt"
+    digest = hashlib.sha256(local.read_bytes()).hexdigest()
+    if digest != EXPECTED_LEXICON_SHA256:
+        raise PreflightError("NRC VAD lexicon SHA-256 mismatch before launch")
+    remote = "t010/nrc-vad/NRC-VAD-Lexicon-v2.1.txt"
+    with volume.batch_upload() as batch:
+        batch.put_file(str(local), remote)
+    return {
+        "ok": True,
+        "local_path": str(local),
+        "remote_path": remote,
+        "sha256": digest,
+    }
+
+
 def create_detached_app(payload: dict[str, Any]) -> dict[str, Any]:
     """Create the detached Modal app and return its app ID. Does not spawn."""
     global _detached_app_id
@@ -207,6 +238,7 @@ def create_detached_app(payload: dict[str, Any]) -> dict[str, Any]:
     volume = runtime["models_volume"]
     volume.hydrate()
     volume.info()
+    _upload_verified_lexicon(volume)
     app_id = ""
     try:
         with app.run(detach=True):
@@ -262,7 +294,7 @@ def spawn_detached_extraction(payload: dict[str, Any]) -> dict[str, Any]:
         "full_run_disabled": True,
         "contacted_modal": True,
     }
-    evidence = repo_root() / "execution_records" / "t010_a_r3"
+    evidence = repo_root() / "execution_records" / "t010"
     evidence.mkdir(parents=True, exist_ok=True)
     (evidence / "detached_launch.json").write_text(
         json.dumps(launch, indent=2, sort_keys=True) + "\n",

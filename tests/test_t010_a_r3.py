@@ -38,6 +38,7 @@ from routerinterp.representations.spec import (
     SMOKE_PRIMARY_CATEGORIES,
     SMOKE_RUN_ID,
     T010_A_R2_BASELINE,
+    T010_A_R3_BASELINE,
 )
 from routerinterp.representations.tokenize import FixtureCharTokenizer
 from routerinterp.representations.verify import _denoising_row, _primary_row
@@ -84,10 +85,11 @@ def _lifecycle(tmp_path: Path, backend: MockModalExtractionBackend, **kwargs):
 
 
 def test_r3_baseline_ceiling_and_watchdog() -> None:
-    assert BASELINE == "d026e0eee36254889a5f99badafea554f7fb6c4b"
+    assert T010_A_R3_BASELINE == "d026e0eee36254889a5f99badafea554f7fb6c4b"
+    assert BASELINE == "69dfe4437914d1c4ba8e3dbd4513140cf20c3143"
     assert T010_A_R2_BASELINE == "27f121af8aabbc1e4ed85f47f219d3cc3a43a2c8"
     assert FULL_RUN_DISABLED is True
-    assert AUTHORIZED_EXPENDITURE_USD == 0.0
+    assert AUTHORIZED_EXPENDITURE_USD == 1.00
     assert PROPOSED_SMOKE_CEILING_USD == 1.00
     assert SMOKE_AGGREGATE_WATCHDOG_SECONDS == 910.0
     envelope = smoke_resource_envelope()
@@ -234,6 +236,8 @@ def _write_pretrained_pool(
         iterations.append(
             {
                 "recurrent_iteration": it,
+                "physical_layer": 19,
+                "token_index": 7,
                 "model_dim": model_dim,
                 "last_token_values": values,
             }
@@ -243,8 +247,18 @@ def _write_pretrained_pool(
         "pool": pool,
         "partition": "discovery",
         "direction_estimated": False,
+        "n_tokens": 8,
+        "last_token_index": 7,
+        "token_metadata": {"n_tokens": 8, "last_token_index": 7},
         "capture": {
             "n_iterations": n_iterations,
+            "geometry": {
+                "ok": True,
+                "physical_layer": 19,
+                "pre_reinjection_aligned": True,
+                "model_dim": model_dim,
+                "loop_times": n_iterations,
+            },
             "iterations": iterations,
         },
     }

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -15,6 +16,7 @@ from routerinterp.execution.approvals import (
 from routerinterp.execution.budget import PreflightError
 from routerinterp.representations.spec import (
     AUTHORIZED_EXPENDITURE_USD,
+    EXECUTE_ENV,
     FULL_RUN_DISABLED,
     FULL_RUN_ID,
     PROPOSED_SMOKE_CEILING_USD,
@@ -41,13 +43,22 @@ class ExtractionGate:
 
 
 def production_extraction_gate() -> ExtractionGate:
+    smoke_authorized = AUTHORIZED_EXPENDITURE_USD > 0.0
     return ExtractionGate(
         authorized_usd=AUTHORIZED_EXPENDITURE_USD,
         approvals=None,
-        gpu_authorized=False,
+        gpu_authorized=smoke_authorized,
         consume_ledger=True,
-        allow_modal_contact=False,
+        allow_modal_contact=smoke_authorized,
     )
+
+
+def require_explicit_t010_execute() -> None:
+    """Keep pytest and accidental imports from launching the paid smoke job."""
+    if os.environ.get(EXECUTE_ENV) != "1":
+        raise PreflightError(
+            "T010 GPU launch requires ROUTERINTERP_T010_EXECUTE=1"
+        )
 
 
 def synthetic_smoke_approval() -> ApprovalRecord:
@@ -101,12 +112,23 @@ def budget_status() -> dict[str, Any]:
         for row in rows
         if row.task_id == TASK_ID
     ]
+    smoke_active = any(
+        row["run_id"] == SMOKE_RUN_ID and row["activatable"] for row in t010
+    )
+    full_active = any(
+        row["run_id"] == FULL_RUN_ID and row["activatable"] for row in t010
+    )
     return {
         "task": TASK_LABEL,
         "authorized_expenditure_usd": AUTHORIZED_EXPENDITURE_USD,
-        "gpu_jobs_authorized": False,
-        "pretrained_extraction_authorized": False,
+        "gpu_jobs_authorized": bool(smoke_active and AUTHORIZED_EXPENDITURE_USD > 0),
+        "pretrained_extraction_authorized": bool(
+            smoke_active and AUTHORIZED_EXPENDITURE_USD > 0
+        ),
+        "full_run_authorized": bool(full_active),
+        "full_run_disabled": FULL_RUN_DISABLED,
         "fail_closed": True,
+        "execute_env": EXECUTE_ENV,
         "t010_authorization_rows": t010,
         "any_activatable_t010_row": any(row["activatable"] for row in t010),
     }

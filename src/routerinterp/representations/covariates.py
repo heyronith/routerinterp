@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import os
 from pathlib import Path
 from typing import Any
 
@@ -23,6 +24,9 @@ EMPTY_WORD_REASON = "no_word_tokens"
 
 
 def _lexicon_path() -> Path:
+    override = os.environ.get("ROUTERINTERP_VAD_LEXICON")
+    if override:
+        return Path(override)
     return extracted_root() / "NRC-VAD-Lexicon-v2.1.txt"
 
 
@@ -31,6 +35,12 @@ def load_verified_lexicon_or_none() -> dict[str, tuple[float, float, float]] | N
     path = _lexicon_path()
     if not path.is_file():
         return None
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    if digest != EXPECTED_LEXICON_SHA256:
+        raise ExtractionError("NRC VAD lexicon SHA-256 does not match the pin")
+    override = os.environ.get("ROUTERINTERP_VAD_LEXICON")
+    if override:
+        return parse_lexicon(path)
     report = verify_local_lexicon(download=False)
     if not report.get("ok"):
         raise ExtractionError("NRC VAD lexicon checksum verification failed")
@@ -40,9 +50,6 @@ def load_verified_lexicon_or_none() -> dict[str, tuple[float, float, float]] | N
     verified = extracted_root() / "NRC-VAD-Lexicon-v2.1.txt"
     if path.resolve() != verified.resolve():
         raise ExtractionError("NRC VAD lexicon path is not the verified artifact")
-    digest = hashlib.sha256(path.read_bytes()).hexdigest()
-    if digest != EXPECTED_LEXICON_SHA256:
-        raise ExtractionError("NRC VAD lexicon SHA-256 does not match the pin")
     return parse_lexicon(path)
 
 

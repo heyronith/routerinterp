@@ -1,8 +1,9 @@
-"""Executable Modal pretrained extraction runner. Production $0 fail-closed."""
+"""Executable Modal pretrained extraction runner. Full extraction disabled."""
 
 from __future__ import annotations
 
 import json
+import tempfile
 import time
 from collections.abc import Callable
 from pathlib import Path
@@ -36,6 +37,7 @@ from routerinterp.representations.artifacts import sha256_file
 from routerinterp.representations.authorization import (
     ExtractionGate,
     production_extraction_gate,
+    require_explicit_t010_execute,
     require_pretrained_extraction_authorization,
 )
 from routerinterp.representations.catalog import (
@@ -44,7 +46,10 @@ from routerinterp.representations.catalog import (
 )
 from routerinterp.representations.completeness import verify_extraction_output
 from routerinterp.representations.errors import ExtractionError
-from routerinterp.representations.extract import extract_discovery_partitions
+from routerinterp.representations.extract import (
+    extract_discovery_partitions,
+    extract_one,
+)
 from routerinterp.representations.identity import TOKENIZER_JSON_SHA256
 from routerinterp.representations.runtime import verify_pretrained_checkpoint
 from routerinterp.representations.spec import (
@@ -268,6 +273,24 @@ def measured_expenditure_log(
     }
 
 
+def bind_termination_evidence(
+    stop_evidence: dict[str, Any] | None,
+    *,
+    original_app_id: str | None,
+) -> dict[str, Any]:
+    """Keep the original Modal app ID distinct from reported evidence IDs."""
+    evidence = dict(stop_evidence or {})
+    reported = evidence.get("evidence_app_id")
+    if reported in (None, ""):
+        reported = evidence.get("app_id")
+    return {
+        **evidence,
+        "app_id": original_app_id,
+        "evidence_app_id": reported,
+        "original_app_id": original_app_id,
+    }
+
+
 def cancel_extraction_run(
     *,
     app_id: str | None,
@@ -341,6 +364,7 @@ class IndependentExtractionMonitor:
         self.started = False
         self.stopped = False
         self.registered_app_id: str | None = None
+        self.acknowledged_app_id: str | None = None
         self.launch_meta: dict[str, Any] | None = None
         self.inflight_path = (
             self.runtime_dir / f"{MONITOR_OPERATION}_inflight.json"
@@ -403,6 +427,76 @@ class IndependentExtractionMonitor:
         return wait_for_monitor_heartbeats(
             self.final_dir, min_heartbeats=1, timeout_seconds=60.0
         )
+
+    def wait_for_app_id_acknowledgment(
+        self, *, timeout_seconds: float = 60.0
+    ) -> dict[str, Any]:
+        expected = self.registered_app_id
+        if not expected:
+            return {
+                "ok": False,
+                "error": "app_id_not_registered",
+                "acknowledged_app_id": None,
+            }
+        if self.mocked:
+            self.acknowledged_app_id = expected
+            state_path = self.final_dir / "monitor_state.json"
+            state_path.write_text(
+                json.dumps(
+                    {
+                        "seen_app_ids": {MONITOR_OPERATION: expected},
+                        "events": [
+                            {
+                                "type": "app_id_captured",
+                                "operation": MONITOR_OPERATION,
+                                "app_id": expected,
+                            }
+                        ],
+                    },
+                    indent=2,
+                    sort_keys=True,
+                )
+                + "\n",
+                encoding="utf-8",
+            )
+            return {
+                "ok": True,
+                "mocked": True,
+                "registered_app_id": expected,
+                "acknowledged_app_id": expected,
+            }
+        state_path = self.final_dir / "monitor_state.json"
+        deadline = time.time() + float(timeout_seconds)
+        last: dict[str, Any] = {}
+        while time.time() < deadline:
+            if state_path.is_file():
+                last = json.loads(state_path.read_text(encoding="utf-8"))
+                seen = dict(last.get("seen_app_ids") or {})
+                observed = seen.get(MONITOR_OPERATION)
+                events = [
+                    event
+                    for event in list(last.get("events") or [])
+                    if event.get("type") == "app_id_captured"
+                    and event.get("app_id") == expected
+                ]
+                if observed == expected and events:
+                    self.acknowledged_app_id = expected
+                    return {
+                        "ok": True,
+                        "registered_app_id": expected,
+                        "acknowledged_app_id": observed,
+                        "state_path": str(state_path),
+                    }
+            time.sleep(0.2)
+        return {
+            "ok": False,
+            "error": "monitor_app_id_ack_timeout",
+            "registered_app_id": expected,
+            "acknowledged_app_id": (last.get("seen_app_ids") or {}).get(
+                MONITOR_OPERATION
+            ),
+            "state_path": str(state_path),
+        }
 
     def stop_after_verified_termination(
         self, termination: dict[str, Any]
@@ -501,7 +595,7 @@ def run_pretrained_extraction_body(
     if run_id == FULL_RUN_ID and FULL_RUN_DISABLED:
         raise PreflightError("full extraction run is disabled")
     if run_id != SMOKE_RUN_ID:
-        raise PreflightError(f"T010-A-R3 executes only the smoke run, got {run_id}")
+        raise PreflightError(f"T010 executes only the smoke run, got {run_id}")
     started = time.monotonic()
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -540,6 +634,8 @@ def run_pretrained_extraction_body(
     else:
         smoke = _sorted_smoke_rows(primary_rows, denoising_rows)
 
+    if not allow_cpu_fixture and torch.cuda.is_available():
+        torch.cuda.reset_peak_memory_stats()
     extracted = extract_discovery_partitions(
         model,
         tokenizer,
@@ -558,9 +654,33 @@ def run_pretrained_extraction_body(
         expected_primary_ids=smoke["primary_record_ids"],
         expected_denoising_ids=smoke["denoising_record_ids"],
     )
+    reproduction = _repeat_one_narrative(
+        model,
+        tokenizer,
+        smoke[PRIMARY_POOL][0],
+        output_dir=output_dir,
+        tokenizer_id=tokenizer_id,
+        allow_cpu_fixture=allow_cpu_fixture,
+        load_meta=load_meta,
+        lexicon=fixture_lexicon,
+    )
+    elapsed = time.monotonic() - started
+    n_tokens = 0
+    for pool in (PRIMARY_POOL, DENOISING_POOL):
+        for record_id in extracted[pool]["record_ids"]:
+            payload = json.loads(
+                (output_dir / pool / f"{record_id}.json").read_text(encoding="utf-8")
+            )
+            n_tokens += int(payload.get("n_tokens") or 0)
+    artifact_bytes = _directory_nbytes(output_dir)
+    peak_mem = None
+    if not allow_cpu_fixture and torch.cuda.is_available():
+        peak_mem = float(torch.cuda.max_memory_allocated()) / float(1024**3)
+    throughput = (float(n_tokens) / elapsed) if elapsed > 0 else None
+    ok = bool(verification["ok"] and reproduction["ok"])
     return {
-        "ok": bool(verification["ok"]),
-        "status": "ok" if verification["ok"] else "failed",
+        "ok": ok,
+        "status": "ok" if ok else "failed",
         "run_id": run_id,
         "git_commit_sha": git_commit_sha,
         "paid_execution_authorized": True,
@@ -585,9 +705,72 @@ def run_pretrained_extraction_body(
             },
         },
         "verification": verification,
+        "reproduction": reproduction,
+        "metrics": {
+            "n_narratives": 6,
+            "n_activation_vectors": 48 if not allow_cpu_fixture else None,
+            "n_tokens": n_tokens,
+            "elapsed_seconds": elapsed,
+            "tokens_per_sec": throughput,
+            "peak_gpu_memory_gib": peak_mem,
+            "artifact_storage_bytes": artifact_bytes,
+        },
         "output_dir": str(output_dir),
-        "elapsed_seconds": time.monotonic() - started,
+        "elapsed_seconds": elapsed,
         "artifact_dir": str(artifact_dir),
+    }
+
+
+def _directory_nbytes(root: Path) -> int:
+    total = 0
+    for path in Path(root).rglob("*"):
+        if path.is_file():
+            total += path.stat().st_size
+    return total
+
+
+def _repeat_one_narrative(
+    model: HuginnMinimal,
+    tokenizer: Any,
+    row: dict[str, Any],
+    *,
+    output_dir: Path,
+    tokenizer_id: str,
+    allow_cpu_fixture: bool,
+    load_meta: dict[str, Any] | None,
+    lexicon: dict[str, tuple[float, float, float]] | None,
+) -> dict[str, Any]:
+    from routerinterp.datasets.qc import QCEngine
+    from routerinterp.representations.artifacts import read_json
+
+    original = read_json(output_dir / PRIMARY_POOL / f"{row['record_id']}.json")
+    repeated = extract_one(
+        model,
+        row,
+        tokenizer,
+        pool=PRIMARY_POOL,
+        tokenizer_id=tokenizer_id,
+        lexicon=lexicon,
+        engine=QCEngine(),
+        allow_cpu_fixture=allow_cpu_fixture,
+        load_meta=load_meta,
+    )
+    original_hashes = [
+        item.get("last_token_sha256")
+        for item in (original.get("capture") or {}).get("iterations") or []
+    ]
+    repeated_hashes = [
+        item.get("last_token_sha256")
+        for item in (repeated.get("capture") or {}).get("iterations") or []
+    ]
+    matched = original_hashes == repeated_hashes and bool(original_hashes)
+    return {
+        "ok": matched,
+        "record_id": str(row["record_id"]),
+        "n_iterations": len(repeated_hashes),
+        "original_last_token_sha256": original_hashes,
+        "repeated_last_token_sha256": repeated_hashes,
+        "matched": matched,
     }
 
 
@@ -876,9 +1059,14 @@ def execute_extraction_lifecycle(
     result: Any = None
     error: BaseException | None = None
     mocked = isinstance(selected, MockModalExtractionBackend)
-    monitor_root = Path(
-        output_dir or Path("/tmp/routerinterp_t010_monitor")
-    )
+    if mocked:
+        monitor_root = Path(output_dir or Path("/tmp/routerinterp_t010_monitor"))
+        remote_output = Path(
+            output_dir or Path(VOLUME_MOUNT) / STATUS_VOLUME_SUBDIR
+        )
+    else:
+        monitor_root = Path(tempfile.gettempdir()) / "routerinterp_t010_monitor"
+        remote_output = Path(VOLUME_MOUNT) / STATUS_VOLUME_SUBDIR
     monitor = IndependentExtractionMonitor(
         runtime_dir=monitor_root / "runtime",
         final_dir=monitor_root / "final",
@@ -901,9 +1089,7 @@ def execute_extraction_lifecycle(
         "artifact_dir": str(
             artifact_dir or Path(VOLUME_MOUNT) / DEFAULT_ARTIFACT_SUBDIR
         ),
-        "output_dir": str(
-            output_dir or Path(VOLUME_MOUNT) / STATUS_VOLUME_SUBDIR
-        ),
+        "output_dir": str(remote_output),
         "primary_rows": primary_rows,
         "denoising_rows": denoising_rows,
         "paid_execution_authorized": True,
@@ -921,6 +1107,15 @@ def execute_extraction_lifecycle(
         if not heartbeat.get("ok"):
             raise PreflightError(
                 f"independent monitor heartbeat gate failed: {heartbeat!r}"
+            )
+        acknowledgment = monitor.wait_for_app_id_acknowledgment()
+        if (
+            not acknowledgment.get("ok")
+            or acknowledgment.get("acknowledged_app_id") != app_id
+        ):
+            raise PreflightError(
+                "independent monitor did not acknowledge the registered "
+                f"Modal app ID: {acknowledgment!r}"
             )
         watchdog.mark_stage("app_registered")
         launch = selected.spawn(payload_body)
@@ -959,11 +1154,7 @@ def execute_extraction_lifecycle(
                 "app_id": app_id,
             }
         termination = verify_termination_evidence(
-            {
-                **(stop_evidence or {}),
-                "app_id": (stop_evidence or {}).get("app_id") or app_id,
-                "evidence_app_id": (stop_evidence or {}).get("app_id") or app_id,
-            }
+            bind_termination_evidence(stop_evidence, original_app_id=app_id)
         )
         monitor_stop = monitor.stop_after_verified_termination(termination)
     wall = time.monotonic() - started
@@ -995,6 +1186,7 @@ def execute_extraction_lifecycle(
         "independent_monitor": {
             "started": monitor.started,
             "registered_app_id": monitor.registered_app_id,
+            "acknowledged_app_id": monitor.acknowledged_app_id,
             "stopped": monitor.stopped,
             "stop": monitor_stop,
             "aggregate_watchdog_seconds": SMOKE_AGGREGATE_WATCHDOG_SECONDS,
@@ -1033,12 +1225,16 @@ def launch_modal_pretrained_extraction(
     output_dir: Path | None = None,
     git_commit_sha: str | None = None,
 ) -> dict[str, Any]:
-    """Launch extraction. Production $0 refuses before Modal contact."""
+    """Launch extraction. Full extraction remains disabled."""
     if run_id == FULL_RUN_ID and FULL_RUN_DISABLED:
         raise PreflightError(
             "T010 full pretrained extraction remains disabled"
         )
-    require_pretrained_extraction_authorization(run_id, gate=gate)
+    active = gate or production_extraction_gate()
+    if active.approvals is None:
+        require_explicit_t010_execute()
+    require_pretrained_extraction_authorization(run_id, gate=active)
+    gate = active
     return execute_extraction_lifecycle(
         run_id,
         gate=gate,

@@ -172,6 +172,10 @@ def extract_pool(
         allow_cpu_fixture=allow_cpu_fixture,
         lexicon=lexicon,
     )
+    if not allow_cpu_fixture and vad.get("vad_lexicon_status") != "verified":
+        raise ExtractionError(
+            "pretrained extraction requires the verified NRC VAD lexicon"
+        )
     bound = bind_identity(
         attach_execution_binding(
             bound,

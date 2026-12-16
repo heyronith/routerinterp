@@ -1,4 +1,4 @@
-"""T010-A representation-extraction constants. Implementation only; $0."""
+"""T010 representation-extraction constants. Smoke execution is authorized."""
 
 from __future__ import annotations
 
@@ -15,12 +15,14 @@ from routerinterp.fidelity.numerical_policy import (
 from routerinterp.models.pins import load_huginn_pins
 
 TASK_ID = "T010"
-TASK_LABEL = "T010-A-R3"
+TASK_LABEL = "T010"
 T010_A_BASELINE = "32607af924125331b89025ab18fbf09e06437ad8"
 T010_A_R1_BASELINE = "d3a9e8e5babff78e77f0a40294aac3a78bf47202"
 T010_A_R2_BASELINE = "27f121af8aabbc1e4ed85f47f219d3cc3a43a2c8"
-BASELINE = "d026e0eee36254889a5f99badafea554f7fb6c4b"
-AUTHORIZED_EXPENDITURE_USD = 0.0
+T010_A_R3_BASELINE = "d026e0eee36254889a5f99badafea554f7fb6c4b"
+BASELINE = "69dfe4437914d1c4ba8e3dbd4513140cf20c3143"
+AUTHORIZED_EXPENDITURE_USD = 1.00
+EXECUTE_ENV = "ROUTERINTERP_T010_EXECUTE"
 PROPOSED_SMOKE_CEILING_USD = 1.00
 PROPOSED_FULL_RUN_CEILING_USD = 2.00
 SMOKE_RUN_ID = "T010-A-pretrained-extraction-smoke"
@@ -99,8 +101,10 @@ __all__ = [
     "SMOKE_RUN_ID",
     "SMOKE_STORAGE_GIB_MONTHS",
     "T010_A_BASELINE",
+    "EXECUTE_ENV",
     "T010_A_R1_BASELINE",
     "T010_A_R2_BASELINE",
+    "T010_A_R3_BASELINE",
     "TASK_ID",
     "TASK_LABEL",
     "locked_extraction_policy",
