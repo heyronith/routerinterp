@@ -1,4 +1,4 @@
-"""Blinded human-validation packet and agreement infrastructure (T009-A).
+"""Blinded human-validation packet and agreement infrastructure (T009-A-R1).
 
 Does not collect, fabricate, or substitute LLM ratings.
 """
@@ -8,11 +8,16 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
-from collections import defaultdict
+import math
+from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 
-from routerinterp.datasets.config import ALL_CATEGORIES, load_qc_config
+from routerinterp.datasets.config import (
+    ALL_CATEGORIES,
+    load_dataset_config,
+    load_qc_config,
+)
 from routerinterp.datasets.paths import prepared_root
 
 RESPONSE_SET = (
@@ -25,6 +30,12 @@ RESPONSE_SET = (
     "neutral",
     "blend_ambiguous",
 )
+PARTITIONS = ("discovery", "validation", "test")
+PRIMARY_STRICT = ("desperation", "calmness", "relaxation")
+
+
+class RatingValidationError(ValueError):
+    """Invalid, incomplete, duplicate, or unknown rating submission."""
 
 
 def _blind_id(record_id: str, salt: str) -> str:
@@ -35,16 +46,62 @@ def _blind_id(record_id: str, salt: str) -> str:
 def select_annotation_sample(
     primary: list[dict[str, Any]], *, per_category: int = 30
 ) -> list[dict[str, Any]]:
-    by_cat: dict[str, list[dict[str, Any]]] = defaultdict(list)
-    for row in primary:
-        by_cat[row["research_category"]].append(row)
+    if per_category % 3 != 0:
+        raise RuntimeError(
+            "per-category annotation count must divide across partitions"
+        )
+    per_part = per_category // 3
     selected: list[dict[str, Any]] = []
     for cat in ALL_CATEGORIES:
-        ranked = sorted(by_cat[cat], key=lambda r: r["text_hash"])
-        if len(ranked) < per_category:
-            raise RuntimeError(f"not enough {cat} narratives for annotation sample")
-        selected.extend(ranked[:per_category])
+        for part in PARTITIONS:
+            cell = [
+                row
+                for row in primary
+                if row["research_category"] == cat and row["partition"] == part
+            ]
+            ranked = sorted(cell, key=lambda r: r["text_hash"])
+            if len(ranked) < per_part:
+                raise RuntimeError(
+                    f"not enough {cat}/{part} narratives for annotation sample"
+                )
+            selected.extend(ranked[:per_part])
+    verify_category_partition_coverage(selected)
     return selected
+
+
+def verify_category_partition_coverage(sample: list[dict[str, Any]]) -> dict[str, Any]:
+    counts: dict[str, dict[str, int]] = {
+        cat: {part: 0 for part in PARTITIONS} for cat in ALL_CATEGORIES
+    }
+    for row in sample:
+        counts[row["research_category"]][row["partition"]] += 1
+    missing = [
+        f"{cat}/{part}"
+        for cat in ALL_CATEGORIES
+        for part in PARTITIONS
+        if counts[cat][part] < 1
+    ]
+    if missing:
+        raise RuntimeError(
+            "annotation sample missing category-partition cells: " + ",".join(missing)
+        )
+    return {"ok": True, "counts": counts}
+
+
+def _ratings_have_data(path: Path) -> bool:
+    if not path.is_file():
+        return False
+    with path.open(encoding="utf-8") as handle:
+        rows = list(csv.DictReader(handle))
+    return any((row.get("label") or "").strip() for row in rows)
+
+
+def collected_ratings_present(root: Path) -> bool:
+    for folder in ("development", "test_sealed"):
+        for rater in ("a", "b"):
+            if _ratings_have_data(root / folder / f"ratings_rater_{rater}.csv"):
+                return True
+    return False
 
 
 def write_packets(
@@ -59,6 +116,7 @@ def write_packets(
     test_dir = root / "test_sealed"
     dev_dir.mkdir(parents=True, exist_ok=True)
     test_dir.mkdir(parents=True, exist_ok=True)
+    preserve_ratings = collected_ratings_present(root)
 
     def _items(rows: list[dict[str, Any]]) -> list[dict[str, str]]:
         items = []
@@ -102,40 +160,43 @@ def write_packets(
         }
         path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n")
 
-    _write_packet(dev_dir / "packet_rater_a.json", _items(dev_rows))
-    _write_packet(dev_dir / "packet_rater_b.json", _items(dev_rows))
-    _write_packet(test_dir / "packet_rater_a.json", _items(test_rows))
-    _write_packet(test_dir / "packet_rater_b.json", _items(test_rows))
-    (dev_dir / "source_key.json").write_text(
-        json.dumps(key_dev, indent=2, sort_keys=True) + "\n"
-    )
-    (test_dir / "source_key.json").write_text(
-        json.dumps(key_test, indent=2, sort_keys=True) + "\n"
-    )
-
-    header = ["blind_id", "rater_id", "label"]
-    for folder, name in ((dev_dir, "development"), (test_dir, "test_sealed")):
-        for rater in ("a", "b"):
-            with (folder / f"ratings_rater_{rater}.csv").open(
-                "w", encoding="utf-8", newline=""
-            ) as handle:
-                writer = csv.writer(handle)
-                writer.writerow(header)
-        _ = name
+    if not preserve_ratings:
+        _write_packet(dev_dir / "packet_rater_a.json", _items(dev_rows))
+        _write_packet(dev_dir / "packet_rater_b.json", _items(dev_rows))
+        _write_packet(test_dir / "packet_rater_a.json", _items(test_rows))
+        _write_packet(test_dir / "packet_rater_b.json", _items(test_rows))
+        (dev_dir / "source_key.json").write_text(
+            json.dumps(key_dev, indent=2, sort_keys=True) + "\n"
+        )
+        (test_dir / "source_key.json").write_text(
+            json.dumps(key_test, indent=2, sort_keys=True) + "\n"
+        )
+        header = ["blind_id", "rater_id", "label"]
+        for folder in (dev_dir, test_dir):
+            for rater in ("a", "b"):
+                path = folder / f"ratings_rater_{rater}.csv"
+                if _ratings_have_data(path):
+                    continue
+                with path.open("w", encoding="utf-8", newline="") as handle:
+                    writer = csv.writer(handle)
+                    writer.writerow(header)
 
     n_by_part: dict[str, int] = defaultdict(int)
     n_by_cat: dict[str, int] = defaultdict(int)
     for row in sample:
         n_by_part[row["partition"]] += 1
         n_by_cat[row["research_category"]] += 1
+    coverage = verify_category_partition_coverage(sample)
     return {
         "n_total": len(sample),
         "n_by_partition": dict(n_by_part),
         "n_by_category": dict(n_by_cat),
+        "category_partition_coverage": coverage["counts"],
         "n_development_items": len(dev_rows),
         "n_test_items": len(test_rows),
         "independent_raters": 2,
-        "ratings_collected": False,
+        "ratings_collected": preserve_ratings,
+        "ratings_preserved_on_regeneration": True,
         "llm_judgments_used": False,
         "human_rater_availability": "unresolved",
         "paid_annotation_authorized": False,
@@ -143,18 +204,14 @@ def write_packets(
 
 
 def krippendorff_alpha_nominal(pairs: list[tuple[str, str]]) -> float | None:
-    """Nominal Krippendorff's alpha for two raters, complete pairs."""
+    """Nominal Krippendorff's alpha for two raters.
+
+    Returns None when undefined, including expected disagreement of zero.
+    """
     if not pairs:
         return None
     n = len(pairs)
     labels = sorted({a for a, _ in pairs} | {b for _, b in pairs})
-    # Coincidence matrix for two coders.
-    coinc: dict[tuple[str, str], float] = defaultdict(float)
-    for a, b in pairs:
-        coinc[(a, b)] += 1.0
-        coinc[(b, a)] += 1.0
-    n_units = 2 * n
-    # Observed disagreement
     do = 0.0
     for a, b in pairs:
         if a != b:
@@ -164,17 +221,28 @@ def krippendorff_alpha_nominal(pairs: list[tuple[str, str]]) -> float | None:
     for a, b in pairs:
         marg[a] += 1.0
         marg[b] += 1.0
-    de = 0.0
-    total = float(n_units)
-    for i, lab_i in enumerate(labels):
-        for lab_j in labels[i + 1 :]:
-            de += (marg[lab_i] * marg[lab_j]) / (total * (total - 1) / 2.0) * n
-    # Standard two-coder form: De = 1 - sum n_c(n_c-1)/(N(N-1))
+    total = float(2 * n)
+    if total <= 1:
+        return None
     sum_nc = sum(v * (v - 1) for v in marg.values())
     de = 1.0 - (sum_nc / (total * (total - 1)))
     if de == 0:
-        return 1.0 if do == 0 else 0.0
+        return None
     return 1.0 - (do / de)
+
+
+def _category_exact_agreement(
+    pairs: list[tuple[str, str]], category: str
+) -> dict[str, Any]:
+    relevant = [(a, b) for a, b in pairs if a == category or b == category]
+    hits = sum(1 for a, b in relevant if a == b == category)
+    n = len(relevant)
+    return {
+        "n_either_rater": n,
+        "both_category": hits,
+        "rate": hits / n if n else None,
+        "wilson_95": wilson_interval(hits, n),
+    }
 
 
 def one_versus_rest_alpha(
@@ -190,45 +258,214 @@ def one_versus_rest_alpha(
     return krippendorff_alpha_nominal(binary)
 
 
+def wilson_interval(successes: int, n: int, z: float = 1.96) -> dict[str, float] | None:
+    if n <= 0:
+        return None
+    phat = successes / n
+    denom = 1.0 + z * z / n
+    centre = phat + z * z / (2 * n)
+    margin = z * math.sqrt((phat * (1 - phat) + z * z / (4 * n)) / n)
+    return {
+        "low": max(0.0, (centre - margin) / denom),
+        "high": min(1.0, (centre + margin) / denom),
+        "n": float(n),
+    }
+
+
+def parse_rating_rows(
+    rows: list[dict[str, str]],
+    *,
+    expected_ids: set[str],
+    rater_id: str,
+) -> dict[str, str]:
+    seen: dict[str, str] = {}
+    for row in rows:
+        blind_id = (row.get("blind_id") or "").strip()
+        label = (row.get("label") or "").strip()
+        submitted_rater = (row.get("rater_id") or "").strip()
+        if not blind_id:
+            raise RatingValidationError("rating row missing blind_id")
+        if blind_id not in expected_ids:
+            raise RatingValidationError(f"unknown blind_id: {blind_id}")
+        if blind_id in seen:
+            raise RatingValidationError(f"duplicate rating for {blind_id}")
+        if label not in RESPONSE_SET:
+            raise RatingValidationError(f"invalid label: {label}")
+        if submitted_rater and submitted_rater != rater_id:
+            raise RatingValidationError(
+                f"rater_id {submitted_rater} does not match {rater_id}"
+            )
+        seen[blind_id] = label
+    missing = sorted(expected_ids - set(seen))
+    if missing:
+        raise RatingValidationError(
+            f"incomplete submission; missing {len(missing)} ids"
+        )
+    return seen
+
+
+def load_ratings_csv(
+    path: Path, *, expected_ids: set[str], rater_id: str
+) -> dict[str, str]:
+    with path.open(encoding="utf-8") as handle:
+        rows = list(csv.DictReader(handle))
+    return parse_rating_rows(rows, expected_ids=expected_ids, rater_id=rater_id)
+
+
+def _confusion(pairs: list[tuple[str, str]]) -> dict[str, dict[str, int]]:
+    matrix: dict[str, dict[str, int]] = {
+        a: {b: 0 for b in RESPONSE_SET} for a in RESPONSE_SET
+    }
+    for left, right in pairs:
+        matrix[left][right] += 1
+    return matrix
+
+
 def score_ratings(
     ratings_a: dict[str, str],
     ratings_b: dict[str, str],
     source_key: dict[str, dict[str, str]],
 ) -> dict[str, Any]:
-    ids = sorted(set(ratings_a) & set(ratings_b) & set(source_key))
+    expected = set(source_key)
+    if set(ratings_a) != expected or set(ratings_b) != expected:
+        raise RatingValidationError("ratings do not cover the source key exactly")
+    for ratings in (ratings_a, ratings_b):
+        for blind_id, label in ratings.items():
+            if label not in RESPONSE_SET:
+                raise RatingValidationError(f"invalid label: {label}")
+            if blind_id not in expected:
+                raise RatingValidationError(f"unknown blind_id: {blind_id}")
+    ids = sorted(expected)
     pairs = [(ratings_a[i], ratings_b[i]) for i in ids]
     overall = krippendorff_alpha_nominal(pairs)
-    by_cat = {
-        cat: one_versus_rest_alpha(pairs, cat) for cat in ALL_CATEGORIES
-    }
-    agree_source = 0
-    compared = 0
-    amb = 0
+    by_cat = {cat: one_versus_rest_alpha(pairs, cat) for cat in ALL_CATEGORIES}
+
+    def _source_agree(ratings: dict[str, str]) -> dict[str, Any]:
+        hits = 0
+        by_category: dict[str, dict[str, int]] = {
+            cat: {"n": 0, "agree": 0} for cat in ALL_CATEGORIES
+        }
+        amb = 0
+        for i in ids:
+            src = source_key[i]["source_label"]
+            by_category[src]["n"] += 1
+            if ratings[i] == src:
+                hits += 1
+                by_category[src]["agree"] += 1
+            if ratings[i] == "blend_ambiguous":
+                amb += 1
+        n = len(ids)
+        cat_rates = {
+            cat: (
+                by_category[cat]["agree"] / by_category[cat]["n"]
+                if by_category[cat]["n"]
+                else None
+            )
+            for cat in ALL_CATEGORIES
+        }
+        return {
+            "n": n,
+            "agree": hits,
+            "rate": hits / n if n else None,
+            "wilson_95": wilson_interval(hits, n),
+            "ambiguity_rate": amb / n if n else None,
+            "ambiguity_wilson_95": wilson_interval(amb, n),
+            "category_specific_rate": cat_rates,
+            "category_counts": by_category,
+        }
+
+    source_a = _source_agree(ratings_a)
+    source_b = _source_agree(ratings_b)
+    both = 0
+    amb_either = 0
+    part_counts: dict[str, int] = Counter(source_key[i]["partition"] for i in ids)
     for i in ids:
-        compared += 1
-        if ratings_a[i] == "blend_ambiguous" or ratings_b[i] == "blend_ambiguous":
-            amb += 1
-        # Source agreement uses rater A/B majority vs source when they agree.
         if ratings_a[i] == ratings_b[i] == source_key[i]["source_label"]:
-            agree_source += 1
+            both += 1
+        if "blend_ambiguous" in {ratings_a[i], ratings_b[i]}:
+            amb_either += 1
+    n = len(ids)
+    cfg = load_dataset_config()["human_label_validation"]
+    acceptance = acceptance_checks(
+        by_cat=by_cat,
+        source_a=source_a,
+        source_b=source_b,
+        cfg=cfg,
+    )
     return {
-        "n_scored": len(ids),
+        "n_scored": n,
         "overall_nominal_krippendorff_alpha": overall,
         "category_specific_one_versus_rest_alpha": by_cat,
+        "category_specific_exact_agreement": {
+            cat: _category_exact_agreement(pairs, cat) for cat in ALL_CATEGORIES
+        },
         "one_versus_rest_definition": (
             "positive iff rater label equals category; blend_ambiguous is negative"
         ),
-        "source_label_agreement_both_raters": (
-            agree_source / compared if compared else None
+        "source_label_agreement_both_raters": both / n if n else None,
+        "source_label_agreement_both_raters_wilson_95": wilson_interval(both, n),
+        "per_rater_source_label_agreement": {"a": source_a, "b": source_b},
+        "ambiguity_rate": amb_either / n if n else None,
+        "ambiguity_wilson_95": wilson_interval(amb_either, n),
+        "confusion_rater_a_vs_b": _confusion(pairs),
+        "confusion_rater_a_vs_source": _confusion(
+            [(ratings_a[i], source_key[i]["source_label"]) for i in ids]
         ),
-        "ambiguity_rate": amb / compared if compared else None,
-        "ratings_complete": len(ids) == len(source_key) and len(ids) > 0,
+        "confusion_rater_b_vs_source": _confusion(
+            [(ratings_b[i], source_key[i]["source_label"]) for i in ids]
+        ),
+        "partition_counts": dict(part_counts),
+        "acceptance": acceptance,
+        "ratings_complete": True,
+    }
+
+
+def acceptance_checks(
+    *,
+    by_cat: dict[str, float | None],
+    source_a: dict[str, Any],
+    source_b: dict[str, Any],
+    cfg: dict[str, Any],
+) -> dict[str, Any]:
+    primary = list(cfg["primary_categories_for_strict_threshold"])
+    alpha_primary = float(cfg["provisional_alpha_primary_one_vs_rest"])
+    alpha_other = float(cfg["provisional_alpha_other_categories"])
+    source_min = float(cfg["provisional_source_agreement_primary"])
+    checks: dict[str, Any] = {}
+    ok = True
+    for cat in ALL_CATEGORIES:
+        alpha = by_cat.get(cat)
+        need = alpha_primary if cat in primary else alpha_other
+        alpha_ok = alpha is not None and alpha >= need
+        checks[f"{cat}_one_versus_rest_alpha"] = {
+            "value": alpha,
+            "threshold": need,
+            "ok": alpha_ok,
+            "undefined": alpha is None,
+        }
+        ok = ok and alpha_ok
+        if cat in primary:
+            for rater, block in (("a", source_a), ("b", source_b)):
+                rate = block["category_specific_rate"].get(cat)
+                rate_ok = rate is not None and rate >= source_min
+                checks[f"{cat}_source_agreement_rater_{rater}"] = {
+                    "value": rate,
+                    "threshold": source_min,
+                    "ok": rate_ok,
+                }
+                ok = ok and rate_ok
+    return {
+        "ok": ok,
+        "fail_requires_research_lead_review": True,
+        "thresholds_silently_lowered": False,
+        "checks": checks,
     }
 
 
 def ratings_status(root: Path | None = None) -> dict[str, Any]:
     base = root or (prepared_root() / "annotation")
     missing = []
+    collected = collected_ratings_present(base)
     for folder in ("development", "test_sealed"):
         for rater in ("a", "b"):
             path = base / folder / f"ratings_rater_{rater}.csv"
@@ -240,8 +477,11 @@ def ratings_status(root: Path | None = None) -> dict[str, Any]:
             if not rows:
                 missing.append(f"{folder}/ratings_rater_{rater}.csv:empty")
     return {
-        "ratings_available": not missing,
+        "ratings_available": collected and not missing,
         "missing_or_empty": missing,
-        "human_rater_availability": "unresolved" if missing else "ratings_present",
+        "human_rater_availability": (
+            "unresolved" if not collected else "ratings_present"
+        ),
         "llm_substitution_forbidden": True,
+        "collected_ratings_present": collected,
     }

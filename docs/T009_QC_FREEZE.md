@@ -22,6 +22,8 @@ Unicode word-boundary, case-insensitive matches against the frozen category list
 
 Character 5-gram Jaccard on normalized text. Threshold **0.9**. Candidate pairs are proposed by 128-permutation MinHash / LSH (32 bands × 4 rows, PCG64 seed 20261213, BLAKE2b n-gram hashes) and verified with exact Jaccard.
 
+T009-A-R1 retains MinHash for acquisition screening and adds exhaustive exact 5-gram Jaccard verification across the selected primary and denoising narratives. Violations are corrected with the frozen cluster rule above.
+
 ## Cluster rule
 
 - If a near-duplicate cluster contains more than one topic, **exclude the entire cluster**.

@@ -31,4 +31,5 @@ Test text is not reproduced here.
 - Human-rater availability and annotation execution.
 - Supplementary prompt generation (separate review).
 - Verbatim IPR-02 source report not filed.
+- T009-A-R1 remediations: `docs/T009_A_R1_REMEDIATION.md`.
 - T017/IPR-04 lock and T020 remain the first authorized test-text evaluation access.

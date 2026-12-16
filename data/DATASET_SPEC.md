@@ -376,6 +376,7 @@ Implementation: T010–T012; not authorized here.
 - Validation-only for methodological choices.
 - Test partition sealed until locked evaluation; no peeking for direction choice, intervention strength, or QC threshold changes.
 - Access log recommendation: record who/what opened test files after unsealing.
+- Isolation is **procedural**: sealed files remain on disk and are gated by loader policy. It is not cryptographic. Default development loaders return discovery rows only.
 
 ---
 

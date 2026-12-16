@@ -45,9 +45,14 @@ def _read_jsonl(path: Path) -> list[dict[str, Any]]:
 
 
 def load_development_records(
-    *, include_validation: bool = True
+    *, include_validation: bool = False
 ) -> list[dict[str, Any]]:
-    """Load discovery (and optionally validation) narratives. Never test."""
+    """Load discovery narratives by default. Never test.
+
+    Validation rows are returned only when ``include_validation=True``.
+    Isolation is procedural: sealed files remain on disk and are gated by
+    loader policy, not by cryptography.
+    """
     rows = _read_jsonl(development_path())
     allowed = {"discovery", "validation"} if include_validation else {"discovery"}
     out = []
@@ -61,8 +66,24 @@ def load_development_records(
     return out
 
 
-def load_denoising_neutrals() -> list[dict[str, Any]]:
-    return _read_jsonl(denoising_path())
+def load_denoising_neutrals(
+    *, discovery_topics: set[str] | None = None
+) -> list[dict[str, Any]]:
+    rows = _read_jsonl(denoising_path())
+    for row in rows:
+        if row.get("partition") != "discovery":
+            raise PartitionSealedError(
+                "denoising neutrals must remain discovery-partition only"
+            )
+        if row.get("pool") != "denoising_neutral":
+            raise ValueError("denoising file contained a non-denoising pool row")
+        if discovery_topics is not None:
+            topic = str(row.get("topic_or_scenario_family"))
+            if topic not in discovery_topics:
+                raise ValueError(
+                    "denoising neutral topic is outside discovery topics"
+                )
+    return rows
 
 
 def load_test_records(*, allow_test: bool = False) -> list[dict[str, Any]]:

@@ -1,6 +1,6 @@
 # Research Protocol
 
-**Status:** Phase 1 complete. IPR-01 **CLEARED**. T005–T008 complete. IPR-02 **CLEARED** under the T009-A research-lead disposition (PASS WITH NON-BLOCKING RECOMMENDATIONS at `c5124cdb34362a384a0423d37b63ec4e7c72d207`). T009-A dataset preparation is executed pending audit. T010 is not authorized.
+**Status:** Phase 1 complete. IPR-01 **CLEARED**. T005–T008 complete. IPR-02 **CLEARED** under the T009-A research-lead disposition (PASS WITH NON-BLOCKING RECOMMENDATIONS at `c5124cdb34362a384a0423d37b63ec4e7c72d207`). T009-A dataset preparation is executed. T009-A-R1 remediation is executed pending audit. T010 is not authorized.
 
 **Source:** Research-lead specifications through IPR-01 gate clearance. Do not independently introduce scientific assumptions or modify the research direction.
 

@@ -9,7 +9,7 @@ Do not create fictional completed reviews. Reports `reviews/IPR-01.md` through `
 | Gate | After task | Phase | Review focus | Status |
 | --- | --- | --- | --- | --- |
 | IPR-01 | T004 | 1 Foundation | Novelty, methodology, dataset design, and feasibility | **CLEARED** (final PASS in `IPR-01-FINAL.md`; original FAIL preserved in `IPR-01.md` Section A) |
-| IPR-02 | T008 | 2 Instrumentation | Architecture mapping, instrumentation, and measurement correctness | **CLEARED** (research-lead disposition; verbatim source not filed — `reviews/IPR-02.md`) |
+| IPR-02 | T008 | 2 Instrumentation | Architecture mapping, instrumentation, and measurement correctness | **CLEARED** (research-lead disposition; verbatim source still not filed — `reviews/IPR-02.md`) |
 | IPR-03 | T012 | 3 Representations | Representation validity and confounding variables | Pending |
 | IPR-04 | T017 | 4 Causal experiments | Causal evidence, statistical validity, and scaling justification | Pending |
 | IPR-05 | T022 | 5 Replication | Replication, robustness, and alternative explanations | Pending |

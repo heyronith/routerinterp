@@ -13,6 +13,7 @@ from torch import Tensor
 
 from routerinterp.architecture.mapping import PRIMARY_ROUTING_MEASUREMENT_LAYERS
 from routerinterp.instrumentation.conditions import run_causal_condition
+from routerinterp.instrumentation.execution_flags import execution_flags_for_model
 from routerinterp.instrumentation.geometry import assert_intervention_window
 from routerinterp.instrumentation.hooks import snapshot_routing
 from routerinterp.instrumentation.routing_override import (
@@ -68,7 +69,7 @@ def engineering_positive_control_spec(
         "executed_in_t007": False,
         "executable_in_t007_r1_cpu_fixture": True,
         "executable_in_t007_r2_cpu_fixture": True,
-        "pretrained_t008_validation_executed": False,
+        **execution_flags_for_model(model, executed=model is None),
         "kind": "router_logit_bias",
         "description": (
             "Add a fixed bias to a chosen expert’s router logits inside the "
@@ -434,8 +435,7 @@ def run_engineering_positive_control(
         "control_id": ENGINEERING_POSITIVE_CONTROL_ID,
         "spec": spec,
         "t008_acceptance_criteria": criteria,
-        "pretrained_t008_validation_executed": False,
-        "cpu_fixture_executed": True,
+        **execution_flags_for_model(model, executed=True),
         "target_expert_id": expert_id,
         "logit_bias": bias_val,
         "measurement_layers": layers,

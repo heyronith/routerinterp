@@ -1,0 +1,8 @@
+{
+  "gpu_app_id": "ap-hTY7REq7GhngXzYRSvp0A2",
+  "gpu_git_commit_sha": "d28bbe98cba44542114886b964028ca04dfcfb46",
+  "ok": true,
+  "path": "execution_records/t008_b/execution_summary.json",
+  "pretrained_t008_validation_executed": true,
+  "reason": "verified_t008_b_summary"
+}

@@ -264,7 +264,23 @@ def test_annotation_packets_are_blind_and_unrated(tmp_path: Path) -> None:
                 }
             )
             n += 1
-    sample = select_annotation_sample(primary)
+    # Expand fixture so each category/partition cell can supply 10 items.
+    expanded = []
+    n = 0
+    for cat in cats:
+        for part, count in (("discovery", 12), ("validation", 10), ("test", 10)):
+            for i in range(count):
+                expanded.append(
+                    {
+                        "record_id": f"ep-{part}-{cat}-{i:08d}-{'a'*12}",
+                        "research_category": cat,
+                        "partition": part,
+                        "text_hash": f"{n:064d}",
+                        "raw_text": f" blinded narrative {cat} {i} " + _story(40, "p"),
+                    }
+                )
+                n += 1
+    sample = select_annotation_sample(expanded)
     assert len(sample) == 210
     info = write_packets(sample, out_dir=tmp_path)
     assert info["ratings_collected"] is False
@@ -306,6 +322,7 @@ def test_supplementary_design_not_generated() -> None:
     assert spec["final_prompts_generated"] is False
     assert spec["safety"]["do_not_assume_induces_desperation_or_calmness"] is True
     assert len(spec["factorial_cells"]) == 6
+    assert spec["stimulus_must_not_name_feasibility_class"] is True
 
 
 def test_p2_f3_campaign_plan_prepare_id() -> None:

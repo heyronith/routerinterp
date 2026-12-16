@@ -22,6 +22,7 @@ from routerinterp.datasets.annotation import (
     write_packets,
 )
 from routerinterp.datasets.config import load_dataset_config
+from routerinterp.datasets.integrity import verify_selected_narratives
 from routerinterp.datasets.isolation import (
     denoising_path,
     development_path,
@@ -206,6 +207,11 @@ def run_prepare(*, download: bool = True) -> dict[str, Any]:
         )
         for part in ("discovery", "validation", "test")
     }
+    integrity = verify_selected_narratives(primary, denoising)
+    if not integrity["ok"]:
+        raise RuntimeError(
+            "exhaustive selected-set near-duplicate verification failed"
+        )
     hashes = {
         "primary_dataset_hash": canonical_jsonl_hash(primary),
         "development_hash": canonical_jsonl_hash(development),
@@ -274,6 +280,8 @@ def run_prepare(*, download: bool = True) -> dict[str, Any]:
         "annotation": packet_info,
         "supplementary_final_prompts_generated": False,
         "test_partition_sealed": True,
+        "test_isolation": "procedural_not_cryptographic",
+        "exhaustive_selected_near_duplicate_ok": True,
         "no_gpu": True,
         "no_modal": True,
         "no_model_inference": True,

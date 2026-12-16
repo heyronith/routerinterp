@@ -1,6 +1,6 @@
 # Roadmap
 
-**Status:** Phase 1 **complete**. IPR-01 **CLEARED**. **T005–T008 complete**. **IPR-02 CLEARED** (research-lead PASS WITH NON-BLOCKING RECOMMENDATIONS at `c5124cd…`). **T009-A** dataset preparation executed (`$0`); awaiting research-lead audit. T010 not started.  
+**Status:** Phase 1 **complete**. IPR-01 **CLEARED**. **T005–T008 complete**. **IPR-02 CLEARED** (research-lead PASS WITH NON-BLOCKING RECOMMENDATIONS at `c5124cd…`). **T009-A** executed; **T009-A-R1** remediation executed (`$0`); awaiting research-lead audit. T010 not started.  
 
 
 **Budget (T005-P-R1 / T005-M):** project target **$100** (≤$30 credits; overrun needs explicit user approval, not auto-abandon); personal max **$70**; conservative planning **$55** (historical platform ≈**$5.06** + phase ceilings). Ledger auth ≈**$13.05** ≠ platform billed. Fail-closed authorizations preserved. Huginn-500B only; replication deferred. H1 confirmatory (power-gated); H2 confirmatory gated on H1; H3 pre-registered exploratory.
@@ -120,12 +120,13 @@ May proceed after IPR-01 clearance. T005-A is the authorized local preparation; 
 
 ## Phase 3 — Representations
 
-IPR-02 cleared. T009-A is the authorized `$0` dataset-preparation task. T010 remains unauthorized.
+IPR-02 cleared. T009-A-R1 is the authorized `$0` remediation of T009-A. T010 remains unauthorized.
 
 | ID | Task | Status |
 | --- | --- | --- |
-| T009-A | Dataset preparation and IPR-02 clearance record (`$0`) | **Executed** — evidence `execution_records/t009_a/`; awaiting research-lead audit |
-| T009 | Dataset preparation | **T009-A executed**; audit pending |
+| T009-A | Dataset preparation and IPR-02 clearance record (`$0`) | **Executed** — evidence `execution_records/t009_a/` |
+| T009-A-R1 | Dataset preparation remediation (`$0`) | **Executed** — evidence `execution_records/t009_a_r1/`; awaiting research-lead audit |
+| T009 | Dataset preparation | **T009-A / R1 executed**; audit pending |
 | T010 | Representation extraction (F-N6 due before start) | Not started |
 | T011 | Representation validation (end-of-core decodability gate) | Not started |
 | T012 | Router visibility | Not started |

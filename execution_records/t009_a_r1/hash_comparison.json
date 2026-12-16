@@ -1,0 +1,19 @@
+{
+  "changed": {},
+  "n_changed": 0,
+  "original_t009a_hashes": {
+    "denoising_hash": "48944f4796088f66aa042bd2af83082e31c34823c20174132432da279f039460",
+    "development_hash": "61d0e0e0a40914ef4faa18cfa042866ea05880344739c35dcdb5e4d9067f22a1",
+    "joint_primary_and_denoising_hash": "0fedc7f5ec2220304728cabe69e10ae61ac43a32ee73fdd63d6464e75220755e",
+    "primary_dataset_hash": "e3af965e0abb1abc54a3816ddb5c1b1422ad7d171650d1a2d0a59f525adf01ce",
+    "test_hash": "7edf947bd0d367b884acc720b5513bdbf5318ed24126a536d5a3251c93781ec9"
+  },
+  "r1_hashes": {
+    "denoising_hash": "48944f4796088f66aa042bd2af83082e31c34823c20174132432da279f039460",
+    "development_hash": "61d0e0e0a40914ef4faa18cfa042866ea05880344739c35dcdb5e4d9067f22a1",
+    "joint_primary_and_denoising_hash": "0fedc7f5ec2220304728cabe69e10ae61ac43a32ee73fdd63d6464e75220755e",
+    "primary_dataset_hash": "e3af965e0abb1abc54a3816ddb5c1b1422ad7d171650d1a2d0a59f525adf01ce",
+    "test_hash": "7edf947bd0d367b884acc720b5513bdbf5318ed24126a536d5a3251c93781ec9"
+  },
+  "test_text_omitted": true
+}

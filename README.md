@@ -4,7 +4,7 @@ Research repository for investigating whether high-level affective representatio
 
 Primary candidates: desperation and calmness.
 
-Scientific methodology is documented in `RESEARCH_PROTOCOL.md`. Causal estimands: `docs/CAUSAL_ESTIMAND_SPEC.md`. Dataset plan: `data/DATASET_SPEC.md`. Model strategy: `docs/MODEL_SPEC.md` (Huginn-500B). Compute feasibility: `docs/COMPUTE_FEASIBILITY.md`. Related work: `literature/RELATED_WORK.md`. Task sequencing and IPR gates: `ROADMAP.md`. Phase 1 is complete; IPR-01 is **CLEARED**. T005–T008 are complete; IPR-02 is **CLEARED** under the T009-A research-lead disposition. T009-A prepared the pinned narrative subset locally; test text remains sealed. No paid annotation is authorized. T010 is not authorized.
+Scientific methodology is documented in `RESEARCH_PROTOCOL.md`. Causal estimands: `docs/CAUSAL_ESTIMAND_SPEC.md`. Dataset plan: `data/DATASET_SPEC.md`. Model strategy: `docs/MODEL_SPEC.md` (Huginn-500B). Compute feasibility: `docs/COMPUTE_FEASIBILITY.md`. Related work: `literature/RELATED_WORK.md`. Task sequencing and IPR gates: `ROADMAP.md`. Phase 1 is complete; IPR-01 is **CLEARED**. T005–T008 are complete; IPR-02 is **CLEARED** under the T009-A research-lead disposition. T009-A prepared the pinned narrative subset locally; T009-A-R1 remediates annotation, supplementary templates, integrity verification, and P2-F3 flags. Test text remains sealed. No paid annotation is authorized. T010 is not authorized.
 
 ## Roles
 

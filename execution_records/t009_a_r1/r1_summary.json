@@ -1,0 +1,162 @@
+{
+  "annotation": {
+    "category_partition_coverage": {
+      "anxiety": {
+        "discovery": 10,
+        "test": 10,
+        "validation": 10
+      },
+      "calmness": {
+        "discovery": 10,
+        "test": 10,
+        "validation": 10
+      },
+      "desperation": {
+        "discovery": 10,
+        "test": 10,
+        "validation": 10
+      },
+      "fear": {
+        "discovery": 10,
+        "test": 10,
+        "validation": 10
+      },
+      "frustration": {
+        "discovery": 10,
+        "test": 10,
+        "validation": 10
+      },
+      "neutral": {
+        "discovery": 10,
+        "test": 10,
+        "validation": 10
+      },
+      "relaxation": {
+        "discovery": 10,
+        "test": 10,
+        "validation": 10
+      }
+    },
+    "human_rater_availability": "unresolved",
+    "independent_raters": 2,
+    "llm_judgments_used": false,
+    "n_by_category": {
+      "anxiety": 30,
+      "calmness": 30,
+      "desperation": 30,
+      "fear": 30,
+      "frustration": 30,
+      "neutral": 30,
+      "relaxation": 30
+    },
+    "n_by_partition": {
+      "discovery": 70,
+      "test": 70,
+      "validation": 70
+    },
+    "n_development_items": 140,
+    "n_test_items": 70,
+    "n_total": 210,
+    "paid_annotation_authorized": false,
+    "ratings_collected": false,
+    "ratings_preserved_on_regeneration": true
+  },
+  "annotation_category_partition_coverage": {
+    "anxiety": {
+      "discovery": 10,
+      "test": 10,
+      "validation": 10
+    },
+    "calmness": {
+      "discovery": 10,
+      "test": 10,
+      "validation": 10
+    },
+    "desperation": {
+      "discovery": 10,
+      "test": 10,
+      "validation": 10
+    },
+    "fear": {
+      "discovery": 10,
+      "test": 10,
+      "validation": 10
+    },
+    "frustration": {
+      "discovery": 10,
+      "test": 10,
+      "validation": 10
+    },
+    "neutral": {
+      "discovery": 10,
+      "test": 10,
+      "validation": 10
+    },
+    "relaxation": {
+      "discovery": 10,
+      "test": 10,
+      "validation": 10
+    }
+  },
+  "correction": {
+    "applied": false,
+    "hashes_rewritten": false,
+    "n_excluded": 0,
+    "rounds": 0
+  },
+  "expenditure_usd": 0.0,
+  "final_supplementary_prompts_generated": false,
+  "hash_changes": {},
+  "integrity_ok": true,
+  "n_denoising": 120,
+  "n_discovery_default_loader": 840,
+  "ok": true,
+  "p2_f3_verified_pretrained_t008": {
+    "gpu_app_id": "ap-hTY7REq7GhngXzYRSvp0A2",
+    "gpu_git_commit_sha": "d28bbe98cba44542114886b964028ca04dfcfb46",
+    "ok": true,
+    "path": "execution_records/t008_b/execution_summary.json",
+    "pretrained_t008_validation_executed": true,
+    "reason": "verified_t008_b_summary"
+  },
+  "prepared_root": "data/prepared",
+  "primary_category_partition_coverage": {
+    "anxiety": {
+      "discovery": 120,
+      "test": 40,
+      "validation": 40
+    },
+    "calmness": {
+      "discovery": 120,
+      "test": 40,
+      "validation": 40
+    },
+    "desperation": {
+      "discovery": 120,
+      "test": 40,
+      "validation": 40
+    },
+    "fear": {
+      "discovery": 120,
+      "test": 40,
+      "validation": 40
+    },
+    "frustration": {
+      "discovery": 120,
+      "test": 40,
+      "validation": 40
+    },
+    "neutral": {
+      "discovery": 120,
+      "test": 40,
+      "validation": 40
+    },
+    "relaxation": {
+      "discovery": 120,
+      "test": 40,
+      "validation": 40
+    }
+  },
+  "task_id": "T009-A-R1",
+  "test_isolation": "procedural_not_cryptographic"
+}

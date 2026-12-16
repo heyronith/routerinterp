@@ -1,0 +1,27 @@
+{
+  "correction_id": "T009-A-R1-P2-F3",
+  "finding_id": "P2-F3",
+  "historical_artifacts_preserved": true,
+  "historical_commit": "c5124cdb34362a384a0423d37b63ec4e7c72d207",
+  "prior_t009a_correction_record_preserved": "execution_records/t008_b/P2_F3_CORRECTION.json",
+  "observed_historical_fields": {
+    "execution_records/t008_b/positive_control.json:result.cpu_fixture_executed": true,
+    "execution_records/t008_b/positive_control.json:result.pretrained_t008_validation_executed": false,
+    "execution_records/t008_b/positive_control.json:result.spec.pretrained_t008_validation_executed": false
+  },
+  "producing_code_correction": {
+    "src/routerinterp/instrumentation/execution_flags.py": "derive flags from verified execution context",
+    "cpu_fixture_executed": "true only when a completed control ran on a CPU fixture model",
+    "pretrained_t008_validation_executed": "true only when a completed control ran on a non-fixture Path-C model, or when archived T008-B execution_summary.json verifies ok/gpu_ok/cpu_preflight_ok/termination_verified"
+  },
+  "verified_t008_b_context": {
+    "task_id": "T008-B",
+    "ok": true,
+    "gpu_ok": true,
+    "cpu_preflight_ok": true,
+    "termination_verified": true,
+    "gpu_app_id": "ap-hTY7REq7GhngXzYRSvp0A2"
+  },
+  "note": "Historical T008-B JSON files were not rewritten. T009-A guessed different metadata fields; this R1 record corrects the reviewer-identified positive-control execution flags.",
+  "task_id": "T009-A-R1"
+}

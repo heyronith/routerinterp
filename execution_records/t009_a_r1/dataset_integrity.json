@@ -1,0 +1,21 @@
+{
+  "algorithm": "exhaustive_character_5gram_jaccard",
+  "frozen_exclusion_would_drop": 0,
+  "isolation": "procedural_not_cryptographic",
+  "max_jaccard": 0.19077196095829635,
+  "minhash_retained_for_acquisition_screening": true,
+  "n_clusters": 0,
+  "n_cross_partition_clusters": 0,
+  "n_denoising": 120,
+  "n_multi_topic_clusters": 0,
+  "n_near_duplicate_pairs": 0,
+  "n_pairs_compared": 1154440,
+  "n_primary": 1400,
+  "n_selected": 1520,
+  "n_size_prefilter_skips": 335921,
+  "ok": true,
+  "pair_identities_omitted": true,
+  "qc_threshold_matches_engine": true,
+  "test_text_omitted": true,
+  "threshold": 0.9
+}

@@ -1,0 +1,44 @@
+{
+  "baseline": "483365ec0b1c0b7473ca284116dfac0ccc3bc0ca",
+  "commands": [
+    ".venv/bin/python -m routerinterp.datasets.r1",
+    ".venv/bin/ruff check .",
+    ".venv/bin/pytest"
+  ],
+  "dependencies": {
+    "huggingface_hub": "2.7.0",
+    "numpy": "2.5.5",
+    "pyarrow": "26.0.1",
+    "pytest": "9.2.0",
+    "ruff": "0.17.7",
+    "tokenizers": "0.23.3",
+    "torch": "2.15.0"
+  },
+  "execution_commit_at_record": "483365ec0b1c0b7473ca284116dfac0ccc3bc0ca",
+  "expenditure_usd": 0.0,
+  "implementation_and_config_sha256": {
+    "configs/dataset.toml": "453cb64d2111c6abf06124b0d95463e4b6021db65e289f2034b2ed0c078c1ca4",
+    "configs/dataset_qc.toml": "8cf9d3441334a116b9e72bdb29bb3bcfb118ce8f2d877347aac2a9e6545abf26",
+    "src/routerinterp/datasets/annotation.py": "c4128c866b6f80b5800534f623211294bdaf04f4efd510ecb6f0fb4e5fb76817",
+    "src/routerinterp/datasets/integrity.py": "0532a4ebcef60dc23d2f9af99ad1f6278cd071d9098057c6998fcc72d1da3d3c",
+    "src/routerinterp/datasets/isolation.py": "f665e51d945fe19e8bce18c8350f5566013b4126b82f7e72e9b80dbfa8f2451d",
+    "src/routerinterp/datasets/prepare.py": "63bf9af10c627c4b2d88c99bab6f86156250902989a3ae2d2ed03189da43ed39",
+    "src/routerinterp/datasets/qc.py": "ac9bf26a711e5c1d4dd5c058b787947ec8100fa3494591792857b956f79dbf06",
+    "src/routerinterp/datasets/r1.py": "0b00ebe44a7d35bb4d85e02ca4e251688e6769f66a55c0b8c932fc3ed851cc99",
+    "src/routerinterp/datasets/sample.py": "ed5a898d5e1c86edf3cb83f3034e8220628d28abbe0c55e6a6afb085302e0116",
+    "src/routerinterp/datasets/supplementary.py": "2f762479c4164190566be4d63c55ce5a5ac06bbee844dc9628eee70caeb934ff",
+    "src/routerinterp/instrumentation/execution_flags.py": "8a19418657e141a187a7eeed963e7ab927f25906b17e03096dc8376292d57a8e",
+    "src/routerinterp/instrumentation/positive_control.py": "f00f434ba3827afe2ee08f3a33ba61b9d0ba58aebc532d1f20823906a2b4ef06",
+    "tests/test_t009_a.py": "540be25162752cd5a5474483692f2cdb718b92f95af04201c9f85a3807fffe66",
+    "tests/test_t009_a_r1.py": "34c796f12ffad6a2d345c7a4d771dca8bf6338c0db0ece0fdd6aefd99018715e"
+  },
+  "note": "T009-A prepare_summary recorded HEAD before the T009-A commit. This R1 record does not reconstruct missing original fields.",
+  "original_t009a_provenance_not_invented": true,
+  "original_t009a_recorded_prepare_sha": "c5124cdb34362a384a0423d37b63ec4e7c72d207",
+  "platform": "macOS-26.5.2-arm64-arm-64bit",
+  "python": "3.12.13 (main, Mar  3 2026, 12:39:30) [Clang 21.0.0 (clang-2100.0.123.102)]",
+  "recorded_at_utc": "2026-12-16T03:04:49.531776+00:00",
+  "task_id": "T009-A-R1",
+  "working_tree_clean": false,
+  "working_tree_porcelain": "M CHANGELOG.md\n M README.md\n M RESEARCH_PROTOCOL.md\n M ROADMAP.md\n M data/DATASET_SPEC.md\n M data/README.md\n M docs/SCIENTIFIC_INTERVENTION_GATES.md\n M docs/T009_A_PREPARE.md\n M docs/T009_QC_FREEZE.md\n M reviews/IPR-02-RESPONSE.md\n M reviews/IPR-02.md\n M reviews/README.md\n M src/routerinterp/datasets/annotation.py\n M src/routerinterp/datasets/isolation.py\n M src/routerinterp/datasets/prepare.py\n M src/routerinterp/datasets/supplementary.py\n M src/routerinterp/instrumentation/positive_control.py\n M tasks/T009-A.md\n M tests/test_t009_a.py\n?? docs/T009_A_R1_REMEDIATION.md\n?? execution_records/t008_b/P2_F3_CORRECTION_R1.json\n?? execution_records/t009_a_r1/\n?? research_log/2026-12-15-T009-A-R1.md\n?? src/routerinterp/datasets/integrity.py\n?? src/routerinterp/datasets/r1.py\n?? src/routerinterp/instrumentation/execution_flags.py\n?? tasks/T009-A-R1.md\n?? tests/test_t009_a_r1.py"
+}

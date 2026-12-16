@@ -1,0 +1,74 @@
+{
+  "category_partition_coverage": {
+    "anxiety": {
+      "discovery": 10,
+      "test": 10,
+      "validation": 10
+    },
+    "calmness": {
+      "discovery": 10,
+      "test": 10,
+      "validation": 10
+    },
+    "desperation": {
+      "discovery": 10,
+      "test": 10,
+      "validation": 10
+    },
+    "fear": {
+      "discovery": 10,
+      "test": 10,
+      "validation": 10
+    },
+    "frustration": {
+      "discovery": 10,
+      "test": 10,
+      "validation": 10
+    },
+    "neutral": {
+      "discovery": 10,
+      "test": 10,
+      "validation": 10
+    },
+    "relaxation": {
+      "discovery": 10,
+      "test": 10,
+      "validation": 10
+    }
+  },
+  "human_rater_availability": "unresolved",
+  "independent_raters": 2,
+  "llm_judgments_used": false,
+  "n_by_category": {
+    "anxiety": 30,
+    "calmness": 30,
+    "desperation": 30,
+    "fear": 30,
+    "frustration": 30,
+    "neutral": 30,
+    "relaxation": 30
+  },
+  "n_by_partition": {
+    "discovery": 70,
+    "test": 70,
+    "validation": 70
+  },
+  "n_development_items": 140,
+  "n_test_items": 70,
+  "n_total": 210,
+  "paid_annotation_authorized": false,
+  "ratings": {
+    "collected_ratings_present": false,
+    "human_rater_availability": "unresolved",
+    "llm_substitution_forbidden": true,
+    "missing_or_empty": [
+      "development/ratings_rater_a.csv:empty",
+      "development/ratings_rater_b.csv:empty",
+      "test_sealed/ratings_rater_a.csv:empty",
+      "test_sealed/ratings_rater_b.csv:empty"
+    ],
+    "ratings_available": false
+  },
+  "ratings_collected": false,
+  "ratings_preserved_on_regeneration": true
+}

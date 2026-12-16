@@ -4,6 +4,15 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T009-A-R1 — Dataset preparation remediation (2026-12-15)
+
+- Undefined Krippendorff α when expected disagreement is zero; stratified annotation sample; rating validation; threshold checks; rating overwrite protection.
+- Supplementary templates revised for review without generating the 96 prompts.
+- Exhaustive selected-set 5-gram Jaccard verification; T009-A hashes unchanged. Isolation documented as procedural.
+- P2-F3 producing-code correction for `cpu_fixture_executed` and `pretrained_t008_validation_executed`. Historical T008-B JSON preserved.
+- Verbatim IPR-02 source still not available; no fictional review filed.
+- `$0`. Evidence `execution_records/t009_a_r1/`. No T010.
+
 ### T009-A — Dataset preparation and IPR-02 clearance record (2026-12-15)
 
 - Recorded research-lead T008 approval and IPR-02 clearance disposition. Verbatim IPR-02 source was not available; placeholder preserved.

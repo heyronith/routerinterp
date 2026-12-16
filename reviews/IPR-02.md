@@ -1,9 +1,9 @@
 # IPR-02 independent phase review — archive status
 
-**Status at T009-A:** the external IPR-02 report source artifact was **not
-present** in the authorizing user message, workspace, Downloads, Desktop,
-Documents, agent store, or local ChatGPT/Claude conversation files at reviewed
-commit `c5124cdb34362a384a0423d37b63ec4e7c72d207`.
+**Status at T009-A-R1:** the external IPR-02 report source artifact was **not
+present** in the T009-A or T009-A-R1 authorizing messages, workspace, Downloads,
+Desktop, Documents, clipboard, agent stores, GitHub issues/PRs, or prior
+transcripts. Downloads contains IPR-01 and ITR-01 reviews only.
 
 This placeholder does **not** invent the external reviewer’s prose, findings
 table, or verdict text. `AGENTS.md` forbids fictional completed review reports.
