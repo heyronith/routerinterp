@@ -4,6 +4,12 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T010-R8 — Pretrained smoke execution (2026-12-16)
+
+- Registered a fresh `T010-R8-pretrained-extraction-smoke` authorization under a `$5` cumulative planning budget.
+- Reused the R7 remote packaging and path-resolution pipeline. Historical original, R2, R4, and R6 ledger consumes remain recorded.
+- GPU smoke execution is authorized for one six-narrative pretrained run. Full extraction and T011 remain disabled.
+
 ### T010-R7 — Remote integration validation (2026-12-16)
 
 - Corrected remote repository-path resolution so Modal overlays locate required configs without a fixed parent offset.

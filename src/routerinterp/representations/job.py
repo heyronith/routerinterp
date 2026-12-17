@@ -77,7 +77,7 @@ from routerinterp.representations.spec import (
     SMOKE_RUN_ID,
     SMOKE_RUN_IDS,
     SMOKE_STORAGE_GIB_MONTHS,
-    T010_R7_GPU_PAID_EXECUTION_AUTHORIZED,
+    T010_R8_PAID_EXECUTION_AUTHORIZED,
     TASK_ID,
     TASK_LABEL,
 )
@@ -1051,9 +1051,9 @@ def execute_extraction_lifecycle(
         gpu_authorized=active.gpu_authorized,
     )
     attempt_id = attempt_id or new_attempt_id()
-    if active.approvals is None and not T010_R7_GPU_PAID_EXECUTION_AUTHORIZED:
+    if active.approvals is None and not T010_R8_PAID_EXECUTION_AUTHORIZED:
         raise PreflightError(
-            "T010-R7 GPU paid execution is not authorized"
+            "T010-R8 paid execution is not authorized"
         )
     if active.allow_modal_contact:
         production_noncompute_preflight(
@@ -1290,9 +1290,9 @@ def launch_modal_pretrained_extraction(
     active = gate or production_extraction_gate()
     if active.approvals is None:
         require_explicit_t010_execute()
-        if not T010_R7_GPU_PAID_EXECUTION_AUTHORIZED:
+        if not T010_R8_PAID_EXECUTION_AUTHORIZED:
             raise PreflightError(
-                "T010-R7 GPU paid execution is not authorized"
+                "T010-R8 paid execution is not authorized"
             )
     require_pretrained_extraction_authorization(run_id, gate=active)
     gate = active

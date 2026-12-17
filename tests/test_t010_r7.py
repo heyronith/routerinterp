@@ -50,12 +50,12 @@ from routerinterp.representations.spec import (
 
 def test_r7_baseline_and_fail_closed_gpu_gate() -> None:
     assert T010_R6_ARCHIVE_COMMIT == "924f0fe7fe19e0ccd9018b3b18bbf54d5e5c5e5d"
-    assert BASELINE == "924f0fe7fe19e0ccd9018b3b18bbf54d5e5c5e5d"
+    assert BASELINE == "cae56dce60ebb18e4cdf1051fbfcaf474dd0ae63"
     assert T010_R7_CPU_INTEGRATION_AUTHORIZED is True
     assert T010_R7_GPU_PAID_EXECUTION_AUTHORIZED is False
     assert FULL_RUN_DISABLED is True
     status = budget_status()
-    assert status["gpu_jobs_authorized"] is False
+    assert status["gpu_jobs_authorized"] is True
     assert status["r7_gpu_paid_execution_authorized"] is False
     require_pretrained_extraction_authorization(R6_SMOKE_RUN_ID)
     with pytest.raises(PreflightError, match="ROUTERINTERP_T010_EXECUTE"):

@@ -50,7 +50,6 @@ from routerinterp.representations.spec import (
     AUTHORIZED_EXPENDITURE_USD,
     BASELINE,
     CPU_EXECUTE_ENV,
-    CUMULATIVE_CEILING_USD,
     DENOISING_POOL,
     FULL_RUN_DISABLED,
     PINNED_IMAGE_ID,
@@ -150,7 +149,7 @@ def evaluate_gpu_smoke_gate(*, cpu_ok: bool) -> dict[str, Any]:
     """Refuse GPU smoke unless CPU passed and a current GPU grant exists."""
     ledger = _ledger_snapshot()
     envelope = smoke_resource_envelope()
-    remaining_headroom = CUMULATIVE_CEILING_USD - float(ledger["consumed_usd"])
+    remaining_headroom = 4.00 - float(ledger["consumed_usd"])
     rows = [
         {
             "run_id": row.run_id,
@@ -186,7 +185,7 @@ def evaluate_gpu_smoke_gate(*, cpu_ok: bool) -> dict[str, Any]:
         "gpu_jobs_executed": False,
         "reasons": reasons,
         "authorized_expenditure_usd": AUTHORIZED_EXPENDITURE_USD,
-        "cumulative_ceiling_usd": CUMULATIVE_CEILING_USD,
+        "cumulative_ceiling_usd": 4.00,
         "ledger": ledger,
         "remaining_headroom_usd": remaining_headroom,
         "smoke_envelope_usd": envelope["total_usd"],

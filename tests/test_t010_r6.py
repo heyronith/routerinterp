@@ -45,11 +45,11 @@ from routerinterp.representations.spec import (
 
 def test_r6_baseline_budget_and_fresh_authorization() -> None:
     assert T010_R5_ARCHIVE_COMMIT == "810f01fe1b4ac332b5af258b8f79a5fed94638ba"
-    assert BASELINE == "924f0fe7fe19e0ccd9018b3b18bbf54d5e5c5e5d"
+    assert BASELINE == "cae56dce60ebb18e4cdf1051fbfcaf474dd0ae63"
     assert T010_R5_PAID_EXECUTION_AUTHORIZED is False
     assert T010_R6_PAID_EXECUTION_AUTHORIZED is True
-    assert AUTHORIZED_EXPENDITURE_USD == 4.00
-    assert CUMULATIVE_CEILING_USD == 4.00
+    assert AUTHORIZED_EXPENDITURE_USD == 5.00
+    assert CUMULATIVE_CEILING_USD == 5.00
     assert PROPOSED_SMOKE_CEILING_USD == 1.00
     assert FULL_RUN_DISABLED is True
     assert R6_SMOKE_RUN_ID != SMOKE_RUN_ID
@@ -77,8 +77,8 @@ def test_r6_baseline_budget_and_fresh_authorization() -> None:
     assert is_activatable(full) is False
     status = budget_status()
     assert status["r6_smoke_authorized"] is True
-    assert status["gpu_jobs_authorized"] is False
-    assert status["additional_paid_execution_authorized"] is False
+    assert status["gpu_jobs_authorized"] is True
+    assert status["additional_paid_execution_authorized"] is True
     assert status["r5_paid_execution_authorized"] is False
     assert status["full_run_authorized"] is False
     require_pretrained_extraction_authorization(R6_SMOKE_RUN_ID)
@@ -95,12 +95,13 @@ def test_r6_execute_preserves_historical_ledger_and_uses_r6_paths() -> None:
     assert "consumed.pop" not in source
     assert "preflight_ledger_restore" not in source
     assert "R6_SMOKE_RUN_ID" in source
-    assert 'EVIDENCE_DIRNAME = "t010_r6"' in module_source
+    assert 'EVIDENCE_DIRNAME = "t010_r8"' in module_source
     assert "verify_fixture_artifact_retrieval" in source
     assert "already consumed" in preflight_source
     assert "previous T010 smoke ledger consumption is missing" in preflight_source
     assert "previous T010-R2 smoke ledger consumption is missing" in preflight_source
     assert "previous T010-R4 smoke ledger consumption is missing" in preflight_source
+    assert "previous T010-R6 smoke ledger consumption is missing" in preflight_source
     assert "bind_verified_checkpoint_provenance" in inspect.getsource(
         run_pretrained_extraction_body
     )
@@ -110,7 +111,7 @@ def test_r6_execute_preserves_historical_ledger_and_uses_r6_paths() -> None:
     assert report["gpu_jobs_executed"] is False
     attempt = new_attempt_id()
     evidence = evidence_dir_for_attempt(attempt, root=Path("/tmp"))
-    assert evidence == Path("/tmp") / "execution_records" / "t010_r6" / attempt
+    assert evidence == Path("/tmp") / "execution_records" / "t010_r8" / attempt
 
 
 def test_historical_r4_and_r5_evidence_preserved() -> None:

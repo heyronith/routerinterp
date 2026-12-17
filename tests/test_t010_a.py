@@ -71,8 +71,8 @@ def test_locked_policy_and_baseline() -> None:
     assert policy["physical_layer"] == 19
     assert policy["n_recurrences"] == 8
     assert policy["silent_truncation_forbidden"] is True
-    assert policy["authorized_expenditure_usd"] == 4.00
-    assert AUTHORIZED_EXPENDITURE_USD == 4.00
+    assert policy["authorized_expenditure_usd"] == 5.00
+    assert AUTHORIZED_EXPENDITURE_USD == 5.00
 
 
 def test_extraction_geometry_and_iteration_indexing() -> None:
@@ -314,8 +314,8 @@ def test_partition_isolation_and_pool_separation(tmp_path: Path) -> None:
 
 def test_budget_enforcement_fail_closed() -> None:
     status = budget_status()
-    assert status["authorized_expenditure_usd"] == 4.00
-    assert status["gpu_jobs_authorized"] is False
+    assert status["authorized_expenditure_usd"] == 5.00
+    assert status["gpu_jobs_authorized"] is True
     assert status["full_run_authorized"] is False
     assert status["full_run_disabled"] is True
     assert status["fail_closed"] is True
@@ -330,7 +330,7 @@ def test_updated_estimate_does_not_execute() -> None:
     estimate = updated_full_run_estimate(None)
     assert estimate["gpu_jobs_executed"] is False
     assert estimate["execution_authorized"] is False
-    assert estimate["authorized_expenditure_usd"] == 4.00
+    assert estimate["authorized_expenditure_usd"] == 5.00
     assert estimate["n_extract_narratives"] == 960
     assert estimate["smoke"]["executed"] is False
     assert estimate["smoke"]["gpu_jobs_executed"] is False
