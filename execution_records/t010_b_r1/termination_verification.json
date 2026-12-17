@@ -1,0 +1,63 @@
+{
+  "app_id": "ap-olkhzl0H73jqnWuVdvAuiv",
+  "independent_monitor": {
+    "acknowledged_app_id": "ap-olkhzl0H73jqnWuVdvAuiv",
+    "aggregate_watchdog_seconds": 7510.0,
+    "live_limits": {
+      "expected_seconds": 7510.0,
+      "limits": {
+        "arc_easy": 4600.0,
+        "arc_easy_n100": 1210.0,
+        "arc_easy_paired_full": 4600.0,
+        "behavioral_pilot": 1210.0,
+        "checkpoint_download": 2520.0,
+        "hellaswag": 8290.0,
+        "hellaswag_full": 8290.0,
+        "hellaswag_n100": 1210.0,
+        "image_create": 780.0,
+        "independent_numerical_fidelity": 1210.0,
+        "instrumentation_validation": 3910.0,
+        "l40s_smoke": 1200.0,
+        "numerical_fidelity": 1210.0,
+        "pretrained_extraction_full": 7510.0,
+        "pretrained_extraction_smoke": 7510.0,
+        "t008_instrumentation_validation": 3910.0,
+        "t010_pretrained_extraction_smoke": 7510.0,
+        "throughput_calibration": 1800.0,
+        "volume_create": 180.0
+      },
+      "observed_seconds": 7510.0,
+      "ok": true,
+      "pretrained_extraction_smoke_seconds": 7510.0,
+      "state_path": "/var/folders/8g/l5nm356n3kz0qlghrlwq_9yh0000gn/T/routerinterp_t010_monitor/8f6b29e3d1074fd3b9b917b284687efd/final/monitor_state.json"
+    },
+    "monitor_watchdog_seconds": 7510.0,
+    "registered_app_id": "ap-olkhzl0H73jqnWuVdvAuiv",
+    "started": true,
+    "stop": {
+      "monitor_left_armed": false,
+      "stopped": true
+    },
+    "stopped": true
+  },
+  "termination_evidence": {
+    "app_id": "ap-olkhzl0H73jqnWuVdvAuiv",
+    "app_id_matched": true,
+    "evidence_app_id": "ap-olkhzl0H73jqnWuVdvAuiv",
+    "method": "app.stop+info",
+    "ok": true,
+    "state": "STOPPED",
+    "stopped_at": "2026-12-17 04:38:35.831057+00:00",
+    "stopped_by": "ronithworks",
+    "verified": true,
+    "version": null
+  },
+  "termination_verification": {
+    "app_id": "ap-olkhzl0H73jqnWuVdvAuiv",
+    "app_id_matched": true,
+    "ok": true,
+    "require_verified_termination": true,
+    "state": "STOPPED",
+    "verified": true
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "attempt_id": "8f6b29e3d1074fd3b9b917b284687efd",
+  "baseline_commit": "a702058328c6b1e47325adbc477249584db101fa",
+  "dataset_hashes": {
+    "denoising_hash": "48944f4796088f66aa042bd2af83082e31c34823c20174132432da279f039460",
+    "development_hash": "61d0e0e0a40914ef4faa18cfa042866ea05880344739c35dcdb5e4d9067f22a1",
+    "joint_primary_and_denoising_hash": "0fedc7f5ec2220304728cabe69e10ae61ac43a32ee73fdd63d6464e75220755e",
+    "primary_dataset_hash": "e3af965e0abb1abc54a3816ddb5c1b1422ad7d171650d1a2d0a59f525adf01ce",
+    "test_hash": "7edf947bd0d367b884acc720b5513bdbf5318ed24126a536d5a3251c93781ec9"
+  },
+  "execution_commit": "256b6e269f0c470af5050fc30c227b981c83f789",
+  "expected_smoke_denoising_ids": [
+    "ep-discovery-neutral-11ddec92-506e85b33302",
+    "ep-discovery-neutral-11ddec92-54cda25decba"
+  ],
+  "expected_smoke_primary_ids": [
+    "ep-discovery-anxiety-11ddec92-014925bd0109",
+    "ep-discovery-calmness-11ddec92-03c3ccdaea2f",
+    "ep-discovery-desperation-11ddec92-0c6f837bacf8",
+    "ep-discovery-relaxation-11ddec92-1109482ac003"
+  ],
+  "gpu_jobs_executed": true,
+  "model_dim": 1536,
+  "model_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+  "n_expected_records": 960,
+  "n_expected_values": 11796480,
+  "n_expected_vectors": 7680,
+  "n_recovered_primary": 590,
+  "n_recurrences": 8,
+  "policy_id": "ITR-01-R3-path-C-locked",
+  "python": "3.12.13 (main, Mar  3 2026, 12:39:30) [Clang 21.0.0 (clang-2100.0.123.102)]",
+  "recorded_at_utc": "2026-12-17T04:38:49.665953+00:00",
+  "run_id": "T010-B-R1-pretrained-extraction-resume",
+  "task_id": "T010-B-R1"
+}

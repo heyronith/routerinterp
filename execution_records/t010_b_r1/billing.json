@@ -1,0 +1,34 @@
+{
+  "app_id": "ap-olkhzl0H73jqnWuVdvAuiv",
+  "platform_billing_status": "available",
+  "platform_billing_usd": 0.4434424,
+  "raw_available": true,
+  "report_returncode": 0,
+  "report_stderr": "",
+  "rows": [
+    {
+      "cost": "0.06186669",
+      "description": "routerinterp-pytorch-l40s-t010-extraction",
+      "environment": "main",
+      "interval_start": "2026-12-17T04:00:00",
+      "object_id": "ap-olkhzl0H73jqnWuVdvAuiv",
+      "resource": "Memory"
+    },
+    {
+      "cost": "0.32061124",
+      "description": "routerinterp-pytorch-l40s-t010-extraction",
+      "environment": "main",
+      "interval_start": "2026-12-17T04:00:00",
+      "object_id": "ap-olkhzl0H73jqnWuVdvAuiv",
+      "resource": "L40S"
+    },
+    {
+      "cost": "0.06096447",
+      "description": "routerinterp-pytorch-l40s-t010-extraction",
+      "environment": "main",
+      "interval_start": "2026-12-17T04:00:00",
+      "object_id": "ap-olkhzl0H73jqnWuVdvAuiv",
+      "resource": "CPU"
+    }
+  ]
+}

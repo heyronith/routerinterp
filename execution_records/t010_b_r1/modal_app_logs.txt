@@ -1,0 +1,100 @@
+Building image im-pyjTAR8Bb5YMmwDgKSd3mr
+
+=> Step 0: FROM base
+
+=> Step 1: COPY . /
+Saving image...
+Image saved, took 1.17s
+
+Built image im-pyjTAR8Bb5YMmwDgKSd3mr in 1.93s
+
+
+Building image im-9vzaABoOTjC7Zj7u9287FL
+
+=> Step 0: FROM base
+
+=> Step 1: COPY . /
+Saving image...
+Image saved, took 737.54ms
+
+Built image im-9vzaABoOTjC7Zj7u9287FL in 2.52s
+
+
+Building image im-YwJd91fmjWVyokrbSNJdhl
+
+=> Step 0: FROM base
+
+=> Step 1: COPY . /
+Saving image...
+Image saved, took 1.14s
+
+Built image im-YwJd91fmjWVyokrbSNJdhl in 2.31s
+
+
+Building image im-0P6C5Hsd82omB9lhl06JB6
+
+=> Step 0: FROM base
+
+=> Step 1: COPY . /
+Saving image...
+Image saved, took 632.75ms
+
+Built image im-0P6C5Hsd82omB9lhl06JB6 in 1.75s
+
+
+Building image im-uUZ90r0bD1sKIcZl1nNjSP
+
+=> Step 0: FROM base
+
+=> Step 1: COPY . /
+Saving image...
+Image saved, took 943.30ms
+
+Built image im-uUZ90r0bD1sKIcZl1nNjSP in 2.24s
+
+
+Building image im-jQEJcam14jNTwj2rk1gdfv
+
+=> Step 0: FROM base
+
+=> Step 1: COPY . /
+Saving image...
+Image saved, took 722.65ms
+
+Built image im-jQEJcam14jNTwj2rk1gdfv in 1.67s
+
+
+Building image im-G9nQEZumHANupeQgbDptOx
+
+=> Step 0: FROM base
+
+=> Step 1: COPY . /
+Saving image...
+Image saved, took 855.92ms
+
+Built image im-G9nQEZumHANupeQgbDptOx in 1.88s
+
+
+Building image im-Sxp6AbXneH4p5oEpAROag6
+
+=> Step 0: FROM base
+
+=> Step 1: COPY . /
+Saving image...
+Image saved, took 775.45ms
+
+Built image im-Sxp6AbXneH4p5oEpAROag6 in 2.56s
+
+
+Building image im-4anMkqeAlCmiPNY2vimkGN
+
+=> Step 0: FROM base
+
+=> Step 1: COPY . /
+Saving image...
+Image saved, took 896.32ms
+
+Built image im-4anMkqeAlCmiPNY2vimkGN in 2.35s
+
+
+Stopping app - user stopped from SDK.

@@ -1,0 +1,13 @@
+{
+  "aggregate_watchdog_seconds": 7510.0,
+  "fits_function_runtime": true,
+  "function_runtime_seconds": 7200.0,
+  "mean_tokens_per_recovered_record": 174.8864406779661,
+  "projected_extract_plus_r8_reproduction_seconds": 1807.3232497854299,
+  "projected_extract_seconds": 1779.49288459243,
+  "projected_remaining_tokens": 64707.98305084746,
+  "recovered_n_tokens": 103183,
+  "remaining_records": 370,
+  "source": "execution_records/t010_b recovered primary artifacts",
+  "tokens_per_sec": 36.363159196148175
+}

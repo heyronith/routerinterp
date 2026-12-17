@@ -1,0 +1,17 @@
+{
+  "checkpoint_sha256": "0256928aa66a56131f05d941f41e30e1cdfb6d7a6bcef8abaff912da77d320eb",
+  "first_record_id": "ep-discovery-anxiety-11ddec92-014925bd0109",
+  "identity_bound": true,
+  "last_record_id": "ep-discovery-frustration-ec0770c9-1d7618b9c81e",
+  "n_activation_values": 7249920,
+  "n_activation_vectors": 4720,
+  "n_nonfinite_values": 0,
+  "n_recovered_primary": 590,
+  "n_remaining_denoising": 120,
+  "n_remaining_primary": 250,
+  "n_tokens": 103183,
+  "next_unfinished_primary_record_id": "ep-discovery-frustration-eca203e3-022e029bebfd",
+  "ok": true,
+  "original_artifacts_preserved": true,
+  "recovered_dir": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t010_b/artifacts/extraction/primary"
+}

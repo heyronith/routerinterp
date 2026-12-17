@@ -1,0 +1,9 @@
+{
+  "imputation_forbidden": true,
+  "imputed": 0,
+  "lexicon_verified_pools": 2,
+  "missing_reasons": {},
+  "n_records": 960,
+  "n_vad_missing": 0,
+  "ok": true
+}

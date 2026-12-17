@@ -1,0 +1,18 @@
+{
+  "authorized_expenditure_usd": 7.0,
+  "cpu_usd_estimated": 0.787048,
+  "estimated_total_usd": 5.8503436,
+  "gpu_jobs_executed": true,
+  "gpu_usd_estimated": 4.15303,
+  "ledger_consumed_usd": 5.8503436,
+  "ledger_is_not_platform_billing": true,
+  "measured_cost_status": "platform_billing",
+  "measured_usd": 0.4434424,
+  "memory_usd_estimated": 0.8002656,
+  "platform_billing_status": "available",
+  "platform_billing_usd": 0.4434424,
+  "run_id": "T010-B-R1-pretrained-extraction-resume",
+  "startup_included": true,
+  "storage_usd_estimated": 0.09,
+  "wall_seconds": 663.2619695001049
+}
