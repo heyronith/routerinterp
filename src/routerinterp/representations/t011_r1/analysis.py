@@ -138,6 +138,42 @@ def run_priority_contrast(
     batch_runner: Any | None = None,
     safeguard_check: Any | None = None,
 ) -> dict[str, Any]:
+    # Fast path: all iteration checkpoints present → skip recomputation.
+    preloaded: dict[str, Any] = {}
+    all_present = True
+    for iteration in range(N_RECURRENCES):
+        ckpt = _checkpoint_path(checkpoint_root, name, iteration)
+        if not ckpt.is_file():
+            all_present = False
+            break
+        verify_iteration_checkpoint(ckpt)
+        preloaded[str(iteration)] = json.loads(ckpt.read_text())
+    if all_present:
+        print(f"T011-R1 {name}: resume all iterations from checkpoints", flush=True)
+        if safeguard_check is not None:
+            safeguard_check(f"{name}.fully_resumed")
+        end = preloaded[str(END_OF_CORE_ITERATION)]
+        return {
+            "name": name,
+            "status": "corrected",
+            "n": int(labels.shape[0]),
+            "n_positive": int(labels.sum()),
+            "category_counts": dict(
+                Counter(rec["research_category"] for rec in records)
+            ),
+            "n_vad_missing": int(vad_matrix(records)[1].sum()),
+            "shared_outer_folds": True,
+            "outer_fold_seed": OUTER_FOLD_SEED,
+            "iterations": preloaded,
+            "end_of_core_feasibility": feasibility_statement(end["probe"]),
+            "probe_exceeds_tfidf_end_of_core": bool(
+                (end["probe"]["auroc"] or 0) > (end["lexical_tfidf"]["auroc"] or 0)
+            ),
+            "probe_exceeds_bow_end_of_core": bool(
+                (end["probe"]["auroc"] or 0) > (end["lexical_bow"]["auroc"] or 0)
+            ),
+            "fully_resumed_from_checkpoints": True,
+        }
     folds = shared_outer_folds(topics)
     vad_values, vad_missing = vad_matrix(records)
     style = stylistic_matrix(records)

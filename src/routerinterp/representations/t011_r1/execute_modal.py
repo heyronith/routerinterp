@@ -5,7 +5,6 @@ from __future__ import annotations
 import json
 import os
 import platform
-import shutil
 import subprocess
 import sys
 import time
@@ -26,7 +25,6 @@ from routerinterp.execution.provenance import require_verified_git_sha
 from routerinterp.representations.t011.figures import write_figures
 from routerinterp.representations.t011.io import refuse_test_path_open
 from routerinterp.representations.t011_r1.checkpoints import (
-    load_completed_permutations,
     sha256_file,
     verify_iteration_checkpoint,
 )
@@ -40,6 +38,9 @@ from routerinterp.representations.t011_r1.execute import (
     _split_payload,
     _write,
     original_t011_hashes,
+)
+from routerinterp.representations.t011_r1.expenditure import (
+    reconcile_t011_r1_expenditure,
 )
 from routerinterp.representations.t011_r1.nested import _permutation_job
 from routerinterp.representations.t011_r1.planning import evaluate_modal_cpu_configs
@@ -55,6 +56,7 @@ from routerinterp.representations.t011_r1.spec import (
     PAID_MODAL_EXECUTION_AUTHORIZED,
     PRESERVED_DESPERATION_ITERATION_SHA256,
     PRESERVED_ITERATION0_SHA256,
+    PRESERVED_RELAXATION_ITERATION_SHA256,
     SELECTED_MODAL_CORES,
     SPEC_NOTES,
     TASK_ID,
@@ -62,13 +64,12 @@ from routerinterp.representations.t011_r1.spec import (
 )
 from routerinterp.representations.t011_r1.volume_store import (
     VOLUME_NAME,
-    inventory_iteration_checkpoints,
     local_seed_dir,
     stage_local_seed,
 )
 
-# After desperation 0-7 and relaxation 0: 15 iteration blocks remain.
-REMAINING_AFTER_RECOVERY = 15
+# Only relaxation_versus_calmness iterations 0-7 remain.
+REMAINING_AFTER_RECOVERY = 8
 CONSERVATIVE_SERIAL_SECONDS = 1800.0
 
 
@@ -81,7 +82,9 @@ def require_paid_modal_authorization() -> None:
         )
 
 
-def projected_plan(*, remaining_iteration_blocks: int = REMAINING_AFTER_RECOVERY) -> dict[str, Any]:
+def projected_plan(
+    *, remaining_iteration_blocks: int = REMAINING_AFTER_RECOVERY
+) -> dict[str, Any]:
     return evaluate_modal_cpu_configs(
         seconds_per_permutation=MEASURED_SECONDS_PER_PERMUTATION,
         serial_seconds_per_iteration=CONSERVATIVE_SERIAL_SECONDS,
@@ -149,30 +152,35 @@ def verify_local_desperation_checkpoints(root: Path) -> dict[str, Any]:
     return reports
 
 
-def verify_local_relaxation_progress(root: Path) -> dict[str, Any]:
+def verify_local_relaxation_checkpoints(root: Path) -> dict[str, Any]:
     evidence = root / "execution_records" / EVIDENCE_DIRNAME
-    iteration_path = (
-        evidence
-        / "checkpoints"
-        / "relaxation_versus_other_affect"
-        / "iteration_0.json"
-    )
-    if iteration_path.is_file():
-        report = verify_iteration_checkpoint(iteration_path)
-        return {
-            "complete_iteration_json": True,
-            "sha256": report["sha256"],
-            "n_bytes": report["n_bytes"],
-            "n_permutations": 200,
-        }
-    rows = load_completed_permutations(
-        evidence, "relaxation_versus_other_affect", 0
-    )
+    live = evidence / "checkpoints" / "relaxation_versus_other_affect"
+    reports = {}
+    for iteration, expected in PRESERVED_RELAXATION_ITERATION_SHA256.items():
+        path = live / f"iteration_{iteration}.json"
+        report = verify_iteration_checkpoint(path)
+        if report["sha256"] != expected:
+            raise RuntimeError(
+                f"relaxation iteration_{iteration} hash mismatch: "
+                f"{report['sha256']} != {expected}"
+            )
+        reports[str(iteration)] = report
+    return reports
+
+
+def verify_sixteen_completed_checkpoints(root: Path) -> dict[str, Any]:
+    desperation = verify_local_desperation_checkpoints(root)
+    relaxation = verify_local_relaxation_checkpoints(root)
+    if len(desperation) != 8 or len(relaxation) != 8:
+        raise RuntimeError(
+            f"expected 16 completed checkpoints, got "
+            f"{len(desperation)} + {len(relaxation)}"
+        )
     return {
-        "complete_iteration_json": False,
-        "n_permutations": len(rows),
-        "complete": len(rows) == 200,
-        "indices": sorted(rows),
+        "desperation_versus_other_affect": desperation,
+        "relaxation_versus_other_affect": relaxation,
+        "n_complete_iterations": 16,
+        "n_permutation_replicates": 3200,
     }
 
 
@@ -516,16 +524,19 @@ def launch_detached_modal_cpu(
     refuse_test_path_open()
     sha, tree = require_verified_git_sha(allow_dirty=False)
     root = repo_root()
-    recovered = verify_local_desperation_checkpoints(root)
-    relax = verify_local_relaxation_progress(root)
+    recovered_sixteen = verify_sixteen_completed_checkpoints(root)
+    recovered = recovered_sixteen["desperation_versus_other_affect"]
+    relax = recovered_sixteen["relaxation_versus_other_affect"]
     plan = projected_plan(remaining_iteration_blocks=remaining_iteration_blocks)
-    # Incremental projected cost of remaining work, not counting prior spend.
+    # Incremental projected cost of remaining RVC work only.
     refuse_projected_exceedance(plan)
-    remaining_ceiling = MODAL_PLANNING_CEILING_USD - already_spent_usd
-    if float(plan["selected"]["expected_usd"]) > remaining_ceiling:
+    # Cumulative ceiling stays $30; historical spend is not subtracted twice.
+    remaining_headroom = MODAL_PLANNING_CEILING_USD - already_spent_usd
+    if float(plan["selected"]["expected_usd"]) > remaining_headroom:
         raise PreflightError(
-            f"projected remaining ${plan['selected']['expected_usd']:.4f} exceeds "
-            f"remaining ceiling ${remaining_ceiling:.4f} after prior ${already_spent_usd:.4f}"
+            f"projected remaining ${plan['selected']['expected_usd']:.4f} "
+            f"exceeds headroom ${remaining_headroom:.4f} after prior "
+            f"${already_spent_usd:.4f}"
         )
     from modal_jobs.t011_r1_cpu import (
         build_app,
@@ -545,6 +556,11 @@ def launch_detached_modal_cpu(
     seed_manifest = stage_and_upload_volume_seed(
         root, already_spent_usd=already_spent_usd
     )
+    if len(seed_manifest["iteration_checkpoints"]) != 16:
+        raise RuntimeError(
+            "volume seed must contain all 16 completed iteration checkpoints, "
+            f"got {len(seed_manifest['iteration_checkpoints'])}"
+        )
     detach_report = run_detach_survival_integration()
     integration = run_integration_equivalence()
     if not integration.get("ok"):
@@ -560,15 +576,24 @@ def launch_detached_modal_cpu(
             "coordinator_preflight_usd": coord_estimate.total_usd,
             "planning_ceiling_usd": MODAL_PLANNING_CEILING_USD,
             "already_spent_usd": already_spent_usd,
-            "remaining_ceiling_usd": remaining_ceiling,
+            "remaining_headroom_usd": remaining_headroom,
+            "accounting": "phase_aware_cumulative_ceiling",
+            "double_count_historical": False,
             "projected_exceedance": False,
+            "rvc_only_remaining_blocks": remaining_iteration_blocks,
             "recovered_desperation": {
                 key: value["sha256"] for key, value in recovered.items()
             },
-            "recovered_relaxation": relax,
+            "recovered_relaxation": {
+                key: value["sha256"] for key, value in relax.items()
+            },
             "seed_manifest": {
-                "n_iteration_checkpoints": len(seed_manifest["iteration_checkpoints"]),
-                "relaxation_seed": seed_manifest.get("relaxation_permutation_seed"),
+                "n_iteration_checkpoints": len(
+                    seed_manifest["iteration_checkpoints"]
+                ),
+                "relaxation_seed": seed_manifest.get(
+                    "relaxation_permutation_seed"
+                ),
             },
             "volume_name": VOLUME_NAME,
             "detach_ok": detach_report["ok"],
@@ -580,9 +605,10 @@ def launch_detached_modal_cpu(
     app = build_app(integration=False)
     with app.run(detach=True):
         app_id = _app_id(app)
+        # Pass cumulative ceiling ($30), never remaining headroom as ceiling.
         call = app.run_remaining_analysis.spawn(
             already_spent_usd,
-            remaining_ceiling,
+            MODAL_PLANNING_CEILING_USD,
         )
         call_id = getattr(call, "object_id", None) or str(call)
         launch_payload = {
@@ -592,12 +618,17 @@ def launch_detached_modal_cpu(
             "detached": True,
             "volume_name": VOLUME_NAME,
             "volume_mount": MODAL_VOLUME_MOUNT,
-            "recovered_desperation_iterations": sorted(int(k) for k in recovered),
-            "recovered_relaxation": relax,
+            "recovered_desperation_iterations": sorted(
+                int(k) for k in recovered
+            ),
+            "recovered_relaxation_iterations": sorted(int(k) for k in relax),
+            "n_complete_iterations_seeded": 16,
+            "remaining_contrast": "relaxation_versus_calmness",
             "projected_usd": plan["selected"]["expected_usd"],
             "projected_wall_hours": plan["selected"]["projected_wall_hours"],
             "already_spent_usd": already_spent_usd,
-            "remaining_ceiling_usd": remaining_ceiling,
+            "planning_ceiling_usd": MODAL_PLANNING_CEILING_USD,
+            "remaining_headroom_usd": remaining_headroom,
             "laptop_shutdown_safe": True,
             "started_at_utc": started,
             "git_commit_sha": sha,
@@ -632,7 +663,20 @@ def launch_detached_modal_cpu(
 
 
 def main() -> None:
-    already = float(os.environ.get("T011_R1_ALREADY_SPENT_USD", "0") or 0.0)
+    root = repo_root()
+    reconciliation = reconcile_t011_r1_expenditure(root, use_live_billing=True)
+    _write(
+        root
+        / "execution_records"
+        / EVIDENCE_DIRNAME
+        / "expenditure_reconciliation.json",
+        reconciliation,
+    )
+    env_already = os.environ.get("T011_R1_ALREADY_SPENT_USD")
+    if env_already is not None and env_already != "":
+        already = float(env_already)
+    else:
+        already = float(reconciliation["cumulative_spent_usd"])
     remaining = int(
         os.environ.get("T011_R1_REMAINING_BLOCKS", str(REMAINING_AFTER_RECOVERY))
     )

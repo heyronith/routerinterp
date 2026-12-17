@@ -53,33 +53,58 @@ def test_paid_modal_launch_requires_execute_env(
     assert "stage_and_upload_volume_seed" in source
 
 
-def test_volume_seed_stages_all_desperation_checkpoints(tmp_path: Path) -> None:
+def test_volume_seed_stages_all_sixteen_checkpoints(tmp_path: Path) -> None:
     from routerinterp.representations.t011_r1 import volume_store
     from routerinterp.representations.t011_r1.spec import (
         PRESERVED_DESPERATION_ITERATION_SHA256,
+        PRESERVED_RELAXATION_ITERATION_SHA256,
     )
 
     desperation = tmp_path / "desperation"
+    relaxation = tmp_path / "relaxation"
     desperation.mkdir()
-    # Minimal structurally valid checkpoint stubs are not enough for verify;
-    # copy from live recovered files when present, else skip.
-    live = (
-        Path("execution_records/t011_r1/checkpoints/desperation_versus_other_affect")
+    relaxation.mkdir()
+    live_d = Path(
+        "execution_records/t011_r1/checkpoints/desperation_versus_other_affect"
     )
-    if not (live / "iteration_0.json").is_file():
+    live_r = Path(
+        "execution_records/t011_r1/checkpoints/relaxation_versus_other_affect"
+    )
+    if not (live_d / "iteration_0.json").is_file():
         pytest.skip("live recovered checkpoints unavailable")
+    if not (live_r / "iteration_0.json").is_file():
+        pytest.skip("live relaxation checkpoints unavailable")
     for iteration in PRESERVED_DESPERATION_ITERATION_SHA256:
-        src = live / f"iteration_{iteration}.json"
+        src = live_d / f"iteration_{iteration}.json"
         if not src.is_file():
-            pytest.skip(f"missing iteration_{iteration}.json")
+            pytest.skip(f"missing desperation iteration_{iteration}.json")
         shutil.copy2(src, desperation / src.name)
+    for iteration in PRESERVED_RELAXATION_ITERATION_SHA256:
+        src = live_r / f"iteration_{iteration}.json"
+        if not src.is_file():
+            pytest.skip(f"missing relaxation iteration_{iteration}.json")
+        shutil.copy2(src, relaxation / src.name)
     repo = tmp_path / "repo"
     (repo / "execution_records" / "t011_r1").mkdir(parents=True)
-    manifest = volume_store.stage_local_seed(repo, desperation_dir=desperation)
-    assert len(manifest["iteration_checkpoints"]) == 8
-    assert {row["sha256"] for row in manifest["iteration_checkpoints"]} == set(
-        PRESERVED_DESPERATION_ITERATION_SHA256.values()
+    manifest = volume_store.stage_local_seed(
+        repo,
+        desperation_dir=desperation,
+        relaxation_dir=relaxation,
     )
+    assert len(manifest["iteration_checkpoints"]) == 16
+    hashes = {row["sha256"] for row in manifest["iteration_checkpoints"]}
+    assert hashes == set(PRESERVED_DESPERATION_ITERATION_SHA256.values()) | set(
+        PRESERVED_RELAXATION_ITERATION_SHA256.values()
+    )
+
+
+def test_launch_passes_cumulative_ceiling_not_headroom() -> None:
+    source = inspect.getsource(execute_modal.launch_detached_modal_cpu)
+    assert "MODAL_PLANNING_CEILING_USD" in source
+    assert "run_remaining_analysis.spawn" in source
+    assert "remaining_ceiling," not in source
+    assert "phase_aware" in source or "double_count_historical" in source
+    assert execute_modal.REMAINING_AFTER_RECOVERY == 8
 
 
 def test_local_modal_kernel_equivalence() -> None:

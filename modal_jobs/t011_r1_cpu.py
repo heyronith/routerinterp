@@ -173,6 +173,10 @@ if modal is not None:
             SafeguardConfig,
             SafeguardStop,
         )
+        from routerinterp.representations.t011_r1.spec import (
+            MODAL_PLANNING_CEILING_USD,
+            SELECTED_MODAL_CORES,
+        )
         from routerinterp.representations.t011_r1.volume_store import (
             inventory_iteration_checkpoints,
             inventory_permutation_progress,
@@ -190,6 +194,11 @@ if modal is not None:
         evidence = volume_checkpoint_root(MODAL_VOLUME_MOUNT)
         evidence.mkdir(parents=True, exist_ok=True)
         recovered = inventory_iteration_checkpoints(evidence)
+        if len(recovered) < 16:
+            raise RuntimeError(
+                "expected >=16 recovered iteration checkpoints on Volume, "
+                f"got {len(recovered)}"
+            )
         perm_progress = inventory_permutation_progress(evidence)
         write_status(
             evidence,
@@ -199,6 +208,8 @@ if modal is not None:
                     key: value["sha256"] for key, value in recovered.items()
                 },
                 "permutation_progress": perm_progress,
+                "already_spent_usd": float(already_spent_usd),
+                "ceiling_usd": float(ceiling_usd),
             },
         )
 
@@ -206,10 +217,11 @@ if modal is not None:
         if not solver.get("ok"):
             raise RuntimeError("solver equivalence check failed")
 
+        # Cumulative planning ceiling; historical spend is never re-accrued.
         safeguards = CloudSafeguards(
             evidence,
             SafeguardConfig(
-                ceiling_usd=float(ceiling_usd),
+                ceiling_usd=float(ceiling_usd or MODAL_PLANNING_CEILING_USD),
                 already_spent_usd=float(already_spent_usd),
             ),
         )
@@ -226,13 +238,22 @@ if modal is not None:
 
         def batch_runner(pending: list[dict[str, Any]]) -> list[dict[str, Any]]:
             payloads = [job_to_payload(job) for job in pending]
+            n_workers = float(min(len(payloads), SELECTED_MODAL_CORES))
+            safeguards.begin_phase(
+                "permutation_map",
+                n_workers=n_workers,
+            )
+            safeguards.check(stage="permutation_map")
             rows: list[dict[str, Any]] = []
-            for row in permutation_worker.map(payloads, order_outputs=False):
-                rows.append(row)
-                print(
-                    f"T011-R1 Modal permutation {len(rows)}/{len(payloads)}",
-                    flush=True,
-                )
+            try:
+                for row in permutation_worker.map(payloads, order_outputs=False):
+                    rows.append(row)
+                    print(
+                        f"T011-R1 Modal permutation {len(rows)}/{len(payloads)}",
+                        flush=True,
+                    )
+            finally:
+                safeguards.begin_phase("serial", n_workers=0.0)
             volume.commit()
             return rows
 

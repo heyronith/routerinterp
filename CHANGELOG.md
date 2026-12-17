@@ -4,6 +4,12 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T011-R1 — Complete remaining analysis (continuation) (2026-12-17)
+
+- Phase-aware cloud spend accounting: workers billed only while allocated; historical Modal spend counted once against the cumulative `$30` ceiling (no double-count).
+- Resume path preserves and re-seeds all 16 completed iteration checkpoints; only `relaxation_versus_calmness` 0–7 (1,600 perms) remains.
+- Ruff CI fixes and safeguard regression tests. Detached Modal CPU launch requires green CI. No automatic retries, T012, or sealed-test access.
+
 ### T011-R1 — Detached closeout: incomplete (safeguard stop) (2026-12-17)
 
 - Detached app `ap-KyacsEo4vM8wtrTjMUPIyM` stopped after completing desperation 0–7 and relaxation 0–7. Cloud safeguard halted before `relaxation_versus_calmness` because the conservative full-allocation estimator projected `$28.16` over the remaining `$25.32` ceiling.
