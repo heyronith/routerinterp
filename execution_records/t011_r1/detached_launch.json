@@ -3,10 +3,12 @@
   "already_spent_usd": 4.681494,
   "app_state_after_detach": "ephemeral (detached)",
   "detached": true,
-  "function_call_id": "fc-01MA2V5YV862NS2BY0AZEK1V9S",
-  "git_commit_sha": "236b2791703bb60cdbe10cda0087d571b0880eb8",
+  "function_call_id": "fc-01MA36T4WNTR6NGMTXNNTG6SS8",
+  "git_commit_sha": "67820c942479745da3d6231a2d8ac71703dbf751",
   "laptop_shutdown_safe": true,
-  "modal_app_id": "ap-KyacsEo4vM8wtrTjMUPIyM",
+  "modal_app_id": "ap-ojwmgu9YJaXNX1Gd9oTf8i",
+  "n_complete_iterations_seeded": 16,
+  "planning_ceiling_usd": 30.0,
   "projected_usd": 13.851253370747873,
   "projected_wall_hours": 9.320767027433613,
   "recovered_desperation_iterations": [
@@ -19,15 +21,20 @@
     6,
     7
   ],
-  "recovered_relaxation": {
-    "complete_iteration_json": true,
-    "n_bytes": 1370889,
-    "n_permutations": 200,
-    "sha256": "045816ada41ce66e6b4ea590fa1927a86f5311cc2ee036b9c25827addbbf1254"
-  },
-  "remaining_ceiling_usd": 25.318506,
-  "started_at_utc": "2026-12-17T20:30:24.647033+00:00",
-  "tasks_after_detach": "0",
+  "recovered_relaxation_iterations": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "remaining_contrast": "relaxation_versus_calmness",
+  "remaining_headroom_usd": 25.318506,
+  "started_at_utc": "2026-12-17T23:53:41.400795+00:00",
+  "tasks_after_detach": "1",
   "volume_mount": "/vol/t011_r1",
   "volume_name": "routerinterp-t011-r1"
 }

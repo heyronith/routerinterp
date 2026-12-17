@@ -525,8 +525,12 @@ def launch_detached_modal_cpu(
     sha, tree = require_verified_git_sha(allow_dirty=False)
     root = repo_root()
     reconciliation = reconcile_t011_r1_expenditure(root, use_live_billing=True)
+    reconciled = float(reconciliation["cumulative_spent_usd"])
+    # Never understate historical spend via a stale env override.
     if already_spent_usd is None:
-        already_spent_usd = float(reconciliation["cumulative_spent_usd"])
+        already_spent_usd = reconciled
+    else:
+        already_spent_usd = max(float(already_spent_usd), reconciled)
     evidence = root / "execution_records" / EVIDENCE_DIRNAME
     _write(evidence / "expenditure_reconciliation.json", reconciliation)
     recovered_sixteen = verify_sixteen_completed_checkpoints(root)

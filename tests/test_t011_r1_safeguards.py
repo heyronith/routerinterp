@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import inspect
 from pathlib import Path
 
 import pytest
@@ -132,6 +133,16 @@ def test_stop_flag_and_runtime_still_fire(tmp_path: Path) -> None:
     stop_flag_path(tmp_path).write_text("stop\n", encoding="utf-8")
     with pytest.raises(SafeguardStop, match="stop flag"):
         sg2.check(stage="stop")
+
+
+def test_launch_never_understates_reconciled_spend() -> None:
+    source = inspect.getsource(
+        __import__(
+            "routerinterp.representations.t011_r1.execute_modal",
+            fromlist=["launch_detached_modal_cpu"],
+        ).launch_detached_modal_cpu
+    )
+    assert "max(float(already_spent_usd), reconciled)" in source
 
 
 def test_expenditure_reconciliation_no_double_count_flag() -> None:

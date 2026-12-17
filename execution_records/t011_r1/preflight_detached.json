@@ -1,8 +1,10 @@
 {
+  "accounting": "phase_aware_cumulative_ceiling",
   "already_spent_usd": 4.681494,
   "coordinator_preflight_usd": 7.9235736,
   "detach_ok": true,
-  "git_commit_sha": "236b2791703bb60cdbe10cda0087d571b0880eb8",
+  "double_count_historical": false,
+  "git_commit_sha": "67820c942479745da3d6231a2d8ac71703dbf751",
   "plan": {
     "configs": [
       {
@@ -95,19 +97,24 @@
     "7": "c45b611b29712af0cb75d699ab39883d9b685479a9b0191f713c016ad75152ed"
   },
   "recovered_relaxation": {
-    "complete_iteration_json": true,
-    "n_bytes": 1370889,
-    "n_permutations": 200,
-    "sha256": "045816ada41ce66e6b4ea590fa1927a86f5311cc2ee036b9c25827addbbf1254"
+    "0": "045816ada41ce66e6b4ea590fa1927a86f5311cc2ee036b9c25827addbbf1254",
+    "1": "78dfecf00a3033106b4678f8fba67382eee460bdaf26cf12a6558ed019d08051",
+    "2": "a75930c48cf94bfe6f995c5e095f6da10b8ab0d2f352635ce35a3d687ec49dcb",
+    "3": "9753b7e4ba9644334868486eff9dc7b8b144954d3fe3c03841fe25bfb8efb08e",
+    "4": "ce02923a4d6a420eb11ac2d7116ba41790f09652dc9faecc5b6072c19742754e",
+    "5": "8d59124e8778cd3bf1e23098752163013d299a963169d3903c8d429bb1a39cc9",
+    "6": "3bd05894f8797e11ddf081a362b2c2663e26c081a1c9bc44eb4585ad08332909",
+    "7": "12ebcd02b6b1b3b46e989b34e50e85aa808f0d38dfd89309923bc39e22fd38da"
   },
-  "remaining_ceiling_usd": 25.318506,
+  "remaining_headroom_usd": 25.318506,
+  "rvc_only_remaining_blocks": 15,
   "seed_manifest": {
-    "n_iteration_checkpoints": 9,
+    "n_iteration_checkpoints": 16,
     "relaxation_seed": {
       "complete_iteration_json": true,
       "contrast": "relaxation_versus_other_affect",
-      "iteration": 0,
-      "sha256": "045816ada41ce66e6b4ea590fa1927a86f5311cc2ee036b9c25827addbbf1254"
+      "iteration": 7,
+      "sha256": "12ebcd02b6b1b3b46e989b34e50e85aa808f0d38dfd89309923bc39e22fd38da"
     }
   },
   "volume_name": "routerinterp-t011-r1",

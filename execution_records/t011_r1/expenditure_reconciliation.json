@@ -1,0 +1,22 @@
+{
+  "by_app_usd": {
+    "ap-C8fSBb00RhthSqjRFi0aPS": 0.000208,
+    "ap-KyacsEo4vM8wtrTjMUPIyM": 4.199515,
+    "ap-LOuBvmuMCTu0pyX3eoYdDa": 0.088139,
+    "ap-UMTa6BGbQYmQgA84sOhDFq": 0.000152,
+    "ap-cdALqVNJNxlMoeCTbi6GRW": 0.00041,
+    "ap-daTmiLRCmgUlvbVOMOMKPY": 1.3e-05,
+    "ap-jMdAcqvKTomxK4ZjYLJuCo": 4.725187,
+    "ap-rTx8gOPRpsp2X4Gjd6EnL8": 0.000324,
+    "ap-ujh2LI6lJnUDKT6G2ECtVG": 0.000842
+  },
+  "cumulative_spent_usd": 9.01479,
+  "double_count_into_phase_accrual": false,
+  "note": "Historical Modal billing is recorded once as already_spent_usd. Phase-aware safeguards accrue only the current run on top.",
+  "planning_ceiling_usd": 30.0,
+  "remaining_headroom_usd": 20.98521,
+  "run_id": "T011-R1-modal-cpu-corrected-analysis",
+  "scientific_completion_required_for_ledger": true,
+  "source": "modal_billing_today",
+  "task_id": "T011-R1"
+}
