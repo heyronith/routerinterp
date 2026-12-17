@@ -45,13 +45,13 @@ from routerinterp.representations.spec import (
 
 def test_r6_baseline_budget_and_fresh_authorization() -> None:
     assert T010_R5_ARCHIVE_COMMIT == "810f01fe1b4ac332b5af258b8f79a5fed94638ba"
-    assert BASELINE == "cae56dce60ebb18e4cdf1051fbfcaf474dd0ae63"
+    assert BASELINE == "a3c6a683d94af9c55ab1402b307c7ece729250e1"
     assert T010_R5_PAID_EXECUTION_AUTHORIZED is False
     assert T010_R6_PAID_EXECUTION_AUTHORIZED is True
-    assert AUTHORIZED_EXPENDITURE_USD == 5.00
-    assert CUMULATIVE_CEILING_USD == 5.00
+    assert AUTHORIZED_EXPENDITURE_USD == 7.00
+    assert CUMULATIVE_CEILING_USD == 12.00
     assert PROPOSED_SMOKE_CEILING_USD == 1.00
-    assert FULL_RUN_DISABLED is True
+    assert FULL_RUN_DISABLED is False
     assert R6_SMOKE_RUN_ID != SMOKE_RUN_ID
     assert R6_SMOKE_RUN_ID != R2_SMOKE_RUN_ID
     assert R6_SMOKE_RUN_ID != R4_SMOKE_RUN_ID
@@ -74,16 +74,15 @@ def test_r6_baseline_budget_and_fresh_authorization() -> None:
     assert float(r6.max_budget_usd) == 4.00
     assert int(r6.retries) == 0
     assert r6.gpu == "L40S"
-    assert is_activatable(full) is False
+    assert is_activatable(full) is True
     status = budget_status()
     assert status["r6_smoke_authorized"] is True
     assert status["gpu_jobs_authorized"] is True
     assert status["additional_paid_execution_authorized"] is True
     assert status["r5_paid_execution_authorized"] is False
-    assert status["full_run_authorized"] is False
+    assert status["full_run_authorized"] is True
     require_pretrained_extraction_authorization(R6_SMOKE_RUN_ID)
-    with pytest.raises(PreflightError):
-        require_pretrained_extraction_authorization(FULL_RUN_ID)
+    require_pretrained_extraction_authorization(FULL_RUN_ID)
     with pytest.raises(PreflightError, match="ROUTERINTERP_T010_EXECUTE"):
         launch_modal_pretrained_extraction(R6_SMOKE_RUN_ID)
 
@@ -111,7 +110,7 @@ def test_r6_execute_preserves_historical_ledger_and_uses_r6_paths() -> None:
     assert report["gpu_jobs_executed"] is False
     attempt = new_attempt_id()
     evidence = evidence_dir_for_attempt(attempt, root=Path("/tmp"))
-    assert evidence == Path("/tmp") / "execution_records" / "t010_r8" / attempt
+    assert evidence == Path("/tmp") / "execution_records" / "t010_b" / attempt
 
 
 def test_historical_r4_and_r5_evidence_preserved() -> None:

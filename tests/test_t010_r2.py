@@ -41,11 +41,11 @@ from routerinterp.representations.spec import (
 def test_r2_baseline_cumulative_ceiling_and_additional_smoke_row() -> None:
     assert T010_R1_BASELINE == "070a0ed51b59178b313fbe15ac1a2e43daf333ac"
     assert T010_R2_BASELINE == "dd217055ca3926253c2fdc03d7b08cd13fa9b6a7"
-    assert BASELINE == "cae56dce60ebb18e4cdf1051fbfcaf474dd0ae63"
-    assert AUTHORIZED_EXPENDITURE_USD == 5.00
-    assert CUMULATIVE_CEILING_USD == 5.00
+    assert BASELINE == "a3c6a683d94af9c55ab1402b307c7ece729250e1"
+    assert AUTHORIZED_EXPENDITURE_USD == 7.00
+    assert CUMULATIVE_CEILING_USD == 12.00
     assert PROPOSED_SMOKE_CEILING_USD == 1.00
-    assert FULL_RUN_DISABLED is True
+    assert FULL_RUN_DISABLED is False
     assert FAILED_T010_APP_ID == "ap-6QgHwZbZK9Nlpm9n4zxAhA"
     assert R2_SMOKE_RUN_ID != SMOKE_RUN_ID
     assert SMOKE_PRIMARY_CATEGORIES == (
@@ -66,14 +66,13 @@ def test_r2_baseline_cumulative_ceiling_and_additional_smoke_row() -> None:
     assert is_activatable(r2) is True
     assert float(r2.max_budget_usd) == 2.00
     assert int(r2.retries) == 0
-    assert is_activatable(full) is False
+    assert is_activatable(full) is True
     status = budget_status()
     assert status["pretrained_extraction_authorized"] is True
     assert status["r2_smoke_authorized"] is True
-    assert status["full_run_authorized"] is False
+    assert status["full_run_authorized"] is True
     require_pretrained_extraction_authorization(R2_SMOKE_RUN_ID)
-    with pytest.raises(PreflightError):
-        require_pretrained_extraction_authorization(FULL_RUN_ID)
+    require_pretrained_extraction_authorization(FULL_RUN_ID)
     with pytest.raises(PreflightError, match="ROUTERINTERP_T010_EXECUTE"):
         launch_modal_pretrained_extraction(R2_SMOKE_RUN_ID)
 

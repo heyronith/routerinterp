@@ -45,12 +45,12 @@ from routerinterp.representations.spec import (
 
 def test_r4_baseline_budget_and_fresh_authorization() -> None:
     assert T010_R3_ARCHIVE_COMMIT == "526e20848e1d935da33d30d19393807f3215a33b"
-    assert BASELINE == "cae56dce60ebb18e4cdf1051fbfcaf474dd0ae63"
+    assert BASELINE == "a3c6a683d94af9c55ab1402b307c7ece729250e1"
     assert T010_R4_PAID_EXECUTION_AUTHORIZED is True
-    assert AUTHORIZED_EXPENDITURE_USD == 5.00
-    assert CUMULATIVE_CEILING_USD == 5.00
+    assert AUTHORIZED_EXPENDITURE_USD == 7.00
+    assert CUMULATIVE_CEILING_USD == 12.00
     assert PROPOSED_SMOKE_CEILING_USD == 1.00
-    assert FULL_RUN_DISABLED is True
+    assert FULL_RUN_DISABLED is False
     assert R4_SMOKE_RUN_ID != SMOKE_RUN_ID
     assert R4_SMOKE_RUN_ID != R2_SMOKE_RUN_ID
     envelope = smoke_resource_envelope()
@@ -67,15 +67,14 @@ def test_r4_baseline_budget_and_fresh_authorization() -> None:
     assert float(r4.max_budget_usd) == 3.00
     assert int(r4.retries) == 0
     assert r4.gpu == "L40S"
-    assert is_activatable(full) is False
+    assert is_activatable(full) is True
     status = budget_status()
     assert status["r4_smoke_authorized"] is True
     assert status["gpu_jobs_authorized"] is True
     assert status["additional_paid_execution_authorized"] is True
-    assert status["full_run_authorized"] is False
+    assert status["full_run_authorized"] is True
     require_pretrained_extraction_authorization(R4_SMOKE_RUN_ID)
-    with pytest.raises(PreflightError):
-        require_pretrained_extraction_authorization(FULL_RUN_ID)
+    require_pretrained_extraction_authorization(FULL_RUN_ID)
     with pytest.raises(PreflightError, match="ROUTERINTERP_T010_EXECUTE"):
         launch_modal_pretrained_extraction(R4_SMOKE_RUN_ID)
 
@@ -130,7 +129,7 @@ def test_fixture_retrieval_round_trip_without_modal(tmp_path: Path) -> None:
         new_attempt_id()
     )
     evidence = evidence_dir_for_attempt(attempt, root=tmp_path)
-    assert evidence == tmp_path / "execution_records" / "t010_r8" / attempt
+    assert evidence == tmp_path / "execution_records" / "t010_b" / attempt
 
 
 def test_historical_t010_evidence_preserved() -> None:

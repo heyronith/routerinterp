@@ -86,10 +86,10 @@ def _write_tiny_artifact(tmp_path: Path, seed: int = 4) -> Path:
 
 def test_r5_baseline_and_no_additional_paid_execution() -> None:
     assert T010_R4_ARCHIVE_COMMIT == "9593fcbf9546f38886407e1ff42e440951aef125"
-    assert BASELINE == "cae56dce60ebb18e4cdf1051fbfcaf474dd0ae63"
+    assert BASELINE == "a3c6a683d94af9c55ab1402b307c7ece729250e1"
     assert T010_R4_PAID_EXECUTION_AUTHORIZED is True
     assert T010_R5_PAID_EXECUTION_AUTHORIZED is False
-    assert FULL_RUN_DISABLED is True
+    assert FULL_RUN_DISABLED is False
     assert POLICY_ID == "ITR-01-R3-path-C-locked"
     assert LOCKED_POLICY.dtype_name == "bfloat16"
     status = budget_status()

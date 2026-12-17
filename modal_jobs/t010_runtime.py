@@ -1,7 +1,6 @@
 """T010 pretrained extraction: T008 detached Modal lifecycle.
 
-T010-R8 reuses the R7 remote packaging and executes one pretrained smoke.
-Full extraction remains disabled.
+T010-B reuses the R8 pretrained extraction pipeline for the full discovery run.
 Lifecycle registration, monitor acknowledgment, and verified termination
 are required before a paid job is declared successful.
 """
@@ -48,8 +47,9 @@ from routerinterp.representations.cpu_integration import (
 )
 from routerinterp.representations.job import (
     VOLUME_MOUNT,
+    full_resource_spec,
     run_pretrained_extraction_body,
-    smoke_resource_spec,
+    spec_for_run,
 )
 from routerinterp.representations.readiness import (
     stage_verified_lexicon,
@@ -62,15 +62,15 @@ from routerinterp.representations.remote_fs import (
 )
 from routerinterp.representations.spec import (
     AUTHORIZED_EXPENDITURE_USD,
+    FULL_AGGREGATE_WATCHDOG_SECONDS,
     FULL_RUN_DISABLED,
     FULL_RUN_ID,
     PINNED_IMAGE_ID,
     R7_CPU_RUN_ID,
-    R8_SMOKE_RUN_ID,
     SMOKE_AGGREGATE_WATCHDOG_SECONDS,
     SMOKE_RUN_IDS,
+    T010_B_PAID_EXECUTION_AUTHORIZED,
     T010_R7_CPU_INTEGRATION_AUTHORIZED,
-    T010_R8_PAID_EXECUTION_AUTHORIZED,
     TASK_ID,
 )
 
@@ -83,7 +83,7 @@ GPU_APP_NAME = "routerinterp-pytorch-l40s-t010-extraction"
 CPU_APP_NAME = "routerinterp-cpu-t010-r7-integration"
 MODELS_VOLUME = DEFAULT_MODELS_VOLUME
 ARTIFACT_SUBDIR = DEFAULT_ARTIFACT_SUBDIR
-GPU_SPEC = smoke_resource_spec()
+GPU_SPEC = full_resource_spec()
 GPU_KWARGS = function_kwargs_from_spec(GPU_SPEC)
 CPU_SPEC = ResourceSpec(
     cpu_cores=4.0,
@@ -186,7 +186,7 @@ def _build_image() -> Any:
 
 
 def t010_extraction_orchestrator(payload: dict[str, Any]) -> dict[str, Any]:
-    """Remote L40S extraction: verified checkpoint, smoke sample, artifacts."""
+    """Remote L40S extraction: verified checkpoint, discovery catalogs, artifacts."""
     import modal as modal_mod
     import torch
 
@@ -198,8 +198,8 @@ def t010_extraction_orchestrator(payload: dict[str, Any]) -> dict[str, Any]:
     run_id = str(payload.get("run_id") or "")
     if run_id == FULL_RUN_ID and FULL_RUN_DISABLED:
         raise PreflightError("full extraction run is disabled")
-    if run_id not in SMOKE_RUN_IDS:
-        raise PreflightError(f"T010 executes only the smoke run, got {run_id}")
+    if run_id not in SMOKE_RUN_IDS and run_id != FULL_RUN_ID:
+        raise PreflightError(f"T010 refuses unapproved extraction run {run_id}")
     if not torch.cuda.is_available():
         raise RuntimeError("T010 remote extraction requires CUDA")
 
@@ -233,6 +233,7 @@ def t010_extraction_orchestrator(payload: dict[str, Any]) -> dict[str, Any]:
         allow_cpu_fixture=False,
         primary_rows=list(primary_rows) if primary_rows else None,
         denoising_rows=list(denoising_rows) if denoising_rows else None,
+        persist_fn=_flush,
     )
     body["function_qualname"] = t010_extraction_orchestrator.__qualname__
     body["policy_id"] = POLICY_ID
@@ -246,20 +247,22 @@ def t010_extraction_orchestrator(payload: dict[str, Any]) -> dict[str, Any]:
     return body
 
 
-def get_gpu_runtime(*, run_id: str = R8_SMOKE_RUN_ID) -> dict[str, Any]:
+def get_gpu_runtime(*, run_id: str = FULL_RUN_ID) -> dict[str, Any]:
     global _gpu_runtime
     if _gpu_runtime is not None:
         return _gpu_runtime
     if modal is None:
         raise RuntimeError("modal SDK is not installed")
     require_active_auth(run_id)
+    spec = spec_for_run(run_id)
+    kwargs = function_kwargs_from_spec(spec)
     volume = modal.Volume.from_name(MODELS_VOLUME, create_if_missing=False)
     image = _build_image()
     app = modal.App(name=GPU_APP_NAME)
     registered = app.function(
         image=image,
         volumes={VOLUME_MOUNT: volume},
-        **GPU_KWARGS,
+        **kwargs,
     )(t010_extraction_orchestrator)
     _gpu_runtime = {
         "app": app,
@@ -268,8 +271,9 @@ def get_gpu_runtime(*, run_id: str = R8_SMOKE_RUN_ID) -> dict[str, Any]:
         "models_volume": volume,
         "orchestrator": registered,
         "job": registered,
-        "kwargs": dict(GPU_KWARGS),
-        "resource_spec": GPU_SPEC.__dict__,
+        "kwargs": dict(kwargs),
+        "resource_spec": spec.__dict__,
+        "run_id": run_id,
     }
     return _gpu_runtime
 
@@ -284,9 +288,9 @@ def create_detached_app(payload: dict[str, Any]) -> dict[str, Any]:
     run_id = str(payload.get("run_id") or "")
     if run_id == FULL_RUN_ID and FULL_RUN_DISABLED:
         raise PreflightError("T010 full pretrained extraction remains disabled")
-    if not T010_R8_PAID_EXECUTION_AUTHORIZED:
+    if not T010_B_PAID_EXECUTION_AUTHORIZED:
         raise PreflightError(
-            "T010-R8 paid execution is not authorized"
+            "T010-B paid execution is not authorized"
         )
     require_pretrained_extraction_authorization(run_id)
     require_active_auth(run_id)
@@ -297,10 +301,16 @@ def create_detached_app(payload: dict[str, Any]) -> dict[str, Any]:
         raise PreflightError("payload Git SHA does not match verified HEAD")
     if modal is None:
         raise RuntimeError("modal SDK is not installed")
-    watchdog = aggregate_watchdog_seconds(GPU_SPEC)
-    if abs(watchdog - SMOKE_AGGREGATE_WATCHDOG_SECONDS) > 1e-9:
+    spec = spec_for_run(run_id)
+    watchdog = aggregate_watchdog_seconds(spec)
+    expected = (
+        FULL_AGGREGATE_WATCHDOG_SECONDS
+        if run_id == FULL_RUN_ID
+        else SMOKE_AGGREGATE_WATCHDOG_SECONDS
+    )
+    if abs(watchdog - expected) > 1e-9:
         raise PreflightError(
-            "T010 smoke aggregate watchdog must be 910 seconds"
+            f"T010 aggregate watchdog must be {expected} seconds"
         )
     reset_t010_runtime()
     runtime = get_gpu_runtime(run_id=run_id)
@@ -324,7 +334,9 @@ def create_detached_app(payload: dict[str, Any]) -> dict[str, Any]:
         "detached": True,
         "contacted_modal": True,
         "app_run_context_active": True,
-        "aggregate_watchdog_seconds": SMOKE_AGGREGATE_WATCHDOG_SECONDS,
+        "aggregate_watchdog_seconds": watchdog,
+        "resource_spec": spec.__dict__,
+        "function_kwargs": function_kwargs_from_spec(spec),
     }
 
 
@@ -333,7 +345,7 @@ def spawn_detached_extraction(payload: dict[str, Any]) -> dict[str, Any]:
     require_running_app_context()
     if not _detached_app_id:
         raise PreflightError("cannot spawn before Modal app creation")
-    run_id = str(payload.get("run_id") or R8_SMOKE_RUN_ID)
+    run_id = str(payload.get("run_id") or FULL_RUN_ID)
     runtime = get_gpu_runtime(run_id=run_id)
     app_id = _detached_app_id
     try:
@@ -355,18 +367,23 @@ def spawn_detached_extraction(payload: dict[str, Any]) -> dict[str, Any]:
         "genuinely_detached": True,
         "image_id": runtime.get("image_id"),
         "policy_id": POLICY_ID,
-        "aggregate_watchdog_seconds": SMOKE_AGGREGATE_WATCHDOG_SECONDS,
-        "resource_spec": GPU_SPEC.__dict__,
+        "aggregate_watchdog_seconds": (
+            FULL_AGGREGATE_WATCHDOG_SECONDS
+            if run_id == FULL_RUN_ID
+            else SMOKE_AGGREGATE_WATCHDOG_SECONDS
+        ),
+        "resource_spec": runtime.get("resource_spec"),
+        "function_kwargs": runtime.get("kwargs"),
         "launched_at_utc": datetime.now(UTC).isoformat(),
         "no_automatic_retries": True,
-        "full_run_disabled": True,
+        "full_run_disabled": FULL_RUN_DISABLED,
         "contacted_modal": True,
     }
     attempt_id = str(payload.get("attempt_id") or "")
     if not attempt_id:
         raise PreflightError("execution-attempt ID required")
     evidence = (
-        repo_root() / "execution_records" / "t010_r8" / attempt_id
+        repo_root() / "execution_records" / "t010_b" / attempt_id
     )
     evidence.mkdir(parents=True, exist_ok=True)
     (evidence / "detached_launch.json").write_text(

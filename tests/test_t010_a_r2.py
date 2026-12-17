@@ -81,8 +81,8 @@ def smoke_fixture_rows() -> dict[str, list[dict]]:
 def test_r2_baseline_runtime_and_ceiling() -> None:
     assert T010_A_R2_BASELINE == "27f121af8aabbc1e4ed85f47f219d3cc3a43a2c8"
     assert T010_A_R1_BASELINE == "d3a9e8e5babff78e77f0a40294aac3a78bf47202"
-    assert FULL_RUN_DISABLED is True
-    assert AUTHORIZED_EXPENDITURE_USD == 5.00
+    assert FULL_RUN_DISABLED is False
+    assert AUTHORIZED_EXPENDITURE_USD == 7.00
     assert SMOKE_MAX_RUNTIME_SECONDS == 600.0
     assert PROPOSED_SMOKE_CEILING_USD == 1.00
     spec = smoke_resource_spec()
@@ -119,8 +119,7 @@ def test_production_launch_remains_fail_closed() -> None:
             artifact_dir=Path("."),
             output_dir=Path("."),
             git_commit_sha=T010_A_R2_BASELINE,
-            paid_execution_authorized=True,
-            allow_cpu_fixture=True,
+            paid_execution_authorized=False,
         )
 
 
@@ -142,7 +141,7 @@ def test_authorized_mocked_lifecycle_executes_cpu_fixture(tmp_path: Path) -> Non
     assert result["mocked_backend"] is True
     assert result["contacted_modal"] is False
     assert result["gpu_jobs_executed"] is False
-    assert result["full_run_disabled"] is True
+    assert result["full_run_disabled"] is False
     assert backend.contacted_modal is False
     assert backend.submitted
     assert backend.stopped

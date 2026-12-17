@@ -1,4 +1,4 @@
-"""T010 execution-readiness checks used by the R8 smoke launch path."""
+"""T010 execution-readiness checks used by the T010-B full launch path."""
 
 from __future__ import annotations
 
@@ -44,7 +44,7 @@ from routerinterp.representations.spec import (
     R6_SMOKE_RUN_ID,
     R8_SMOKE_RUN_ID,
     SMOKE_RUN_ID,
-    T010_R8_PAID_EXECUTION_AUTHORIZED,
+    T010_B_PAID_EXECUTION_AUTHORIZED,
     locked_extraction_policy,
 )
 
@@ -88,7 +88,7 @@ def evidence_dir_for_attempt(attempt_id: str, *, root: Path | None = None) -> Pa
     if not attempt_id or "/" in attempt_id or ".." in attempt_id:
         raise PreflightError(f"invalid execution-attempt ID: {attempt_id!r}")
     base = root if root is not None else Path.cwd()
-    return base / "execution_records" / "t010_r8" / attempt_id
+    return base / "execution_records" / "t010_b" / attempt_id
 
 
 def volume_file_sha256(volume: Any, remote_path: str) -> str:
@@ -320,7 +320,7 @@ def inspect_production_launch_path() -> dict[str, Any]:
     create_app = inspect.getsource(t010_runtime.create_detached_app)
     upload = inspect.getsource(t010_runtime._upload_verified_lexicon)
     spawn = inspect.getsource(t010_runtime.spawn_detached_extraction)
-    refuse_at = lifecycle.index("T010_R8_PAID_EXECUTION_AUTHORIZED")
+    refuse_at = lifecycle.index("T010_B_PAID_EXECUTION_AUTHORIZED")
     preflight_at = lifecycle.index("production_noncompute_preflight")
     consume_at = lifecycle.index("_consume_gate_authorization")
     create_at = lifecycle.index("create_app")
@@ -335,7 +335,7 @@ def inspect_production_launch_path() -> dict[str, Any]:
             and "open_detached_app_context" in create_app
             and "attempt_id" in spawn
             and "execution_records" in spawn
-            and "t010_r8" in spawn
+            and "t010_b" in spawn
         ),
         "order": [
             "refuse_if_additional_paid_execution_unauthorized",
@@ -348,9 +348,9 @@ def inspect_production_launch_path() -> dict[str, Any]:
             "spawn_detached_extraction",
         ],
         "lexicon_staging_idempotent": staging_ok,
-        "attempt_isolated_evidence": "t010_r8" in spawn and "attempt_id" in spawn,
+        "attempt_isolated_evidence": "t010_b" in spawn and "attempt_id" in spawn,
         "additional_paid_execution_authorized": (
-            T010_R8_PAID_EXECUTION_AUTHORIZED
+            T010_B_PAID_EXECUTION_AUTHORIZED
         ),
     }
 
@@ -473,12 +473,12 @@ def production_noncompute_preflight(
     if not launch_path.get("ok"):
         raise PreflightError(f"production launch path preflight failed: {launch_path}")
     from routerinterp.representations.job import (
-        smoke_resource_envelope,
-        smoke_resource_spec,
+        full_resource_envelope,
+        full_resource_spec,
     )
 
-    envelope = smoke_resource_envelope()
-    kwargs = function_kwargs_from_spec(smoke_resource_spec())
+    envelope = full_resource_envelope()
+    kwargs = function_kwargs_from_spec(full_resource_spec())
     destinations = {
         "attempt_id": attempt,
         "monitor_root": str(monitor_root_for_attempt(attempt)),
@@ -506,7 +506,7 @@ def production_noncompute_preflight(
         "gpu_jobs_executed": False,
         "paid_execution": False,
         "additional_paid_execution_authorized": (
-            T010_R8_PAID_EXECUTION_AUTHORIZED
+            T010_B_PAID_EXECUTION_AUTHORIZED
         ),
         "authorization_consumed": False,
         "ledger_before": ledger_before,
@@ -578,7 +578,7 @@ def write_readiness_evidence(payload: dict[str, Any], dest: Path) -> Path:
 
 def main() -> None:
     report = production_noncompute_preflight(contact_modal=True)
-    dest = repo_root() / "execution_records" / "t010_r8" / "readiness"
+    dest = repo_root() / "execution_records" / "t010_b" / "readiness"
     write_readiness_evidence(report, dest)
     print(
         json.dumps(

@@ -28,6 +28,7 @@ from routerinterp.representations.spec import (
     SMOKE_RUN_ID,
     SMOKE_RUN_IDS,
     SMOKE_STORAGE_GIB_MONTHS,
+    T010_B_PAID_EXECUTION_AUTHORIZED,
     T010_R4_PAID_EXECUTION_AUTHORIZED,
     T010_R5_PAID_EXECUTION_AUTHORIZED,
     T010_R6_PAID_EXECUTION_AUTHORIZED,
@@ -53,15 +54,15 @@ class ExtractionGate:
 
 
 def production_extraction_gate() -> ExtractionGate:
-    smoke_authorized = bool(
-        T010_R8_PAID_EXECUTION_AUTHORIZED and AUTHORIZED_EXPENDITURE_USD > 0.0
+    paid_authorized = bool(
+        T010_B_PAID_EXECUTION_AUTHORIZED and AUTHORIZED_EXPENDITURE_USD > 0.0
     )
     return ExtractionGate(
         authorized_usd=AUTHORIZED_EXPENDITURE_USD,
         approvals=None,
-        gpu_authorized=smoke_authorized,
+        gpu_authorized=paid_authorized,
         consume_ledger=True,
-        allow_modal_contact=smoke_authorized,
+        allow_modal_contact=paid_authorized,
     )
 
 
@@ -139,13 +140,13 @@ def budget_status() -> dict[str, Any]:
     full_active = any(
         row["run_id"] == FULL_RUN_ID and row["activatable"] for row in t010
     )
-    smoke_paid = bool(T010_R8_PAID_EXECUTION_AUTHORIZED and r8_active)
+    full_paid = bool(T010_B_PAID_EXECUTION_AUTHORIZED and full_active)
     return {
         "task": TASK_LABEL,
         "authorized_expenditure_usd": AUTHORIZED_EXPENDITURE_USD,
-        "gpu_jobs_authorized": smoke_paid,
-        "pretrained_extraction_authorized": smoke_paid,
-        "additional_paid_execution_authorized": smoke_paid,
+        "gpu_jobs_authorized": full_paid,
+        "pretrained_extraction_authorized": full_paid,
+        "additional_paid_execution_authorized": full_paid,
         "r2_smoke_authorized": bool(r2_active),
         "r4_smoke_authorized": bool(r4_active),
         "r6_smoke_authorized": bool(r6_active),
@@ -157,6 +158,7 @@ def budget_status() -> dict[str, Any]:
             T010_R7_GPU_PAID_EXECUTION_AUTHORIZED
         ),
         "r8_paid_execution_authorized": bool(T010_R8_PAID_EXECUTION_AUTHORIZED),
+        "t010_b_paid_execution_authorized": bool(T010_B_PAID_EXECUTION_AUTHORIZED),
         "original_smoke_authorized": bool(
             any(
                 row["run_id"] == SMOKE_RUN_ID and row["activatable"]

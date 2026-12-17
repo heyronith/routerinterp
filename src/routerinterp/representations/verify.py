@@ -257,8 +257,8 @@ def run_cpu_fixture_verification() -> dict[str, Any]:
         "vad_missing_explicit": vad_missing,
         "termination_control": termination_ok,
         "budget_fail_closed": launch_blocked
-        and budget["full_run_disabled"] is True
-        and budget["full_run_authorized"] is False,
+        and budget["full_run_disabled"] is False
+        and budget["full_run_authorized"] is True,
         "direction_estimated": False,
         "gpu_jobs_executed": False,
         "test_narratives_accessed": False,

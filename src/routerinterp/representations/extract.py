@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -147,6 +148,7 @@ def extract_pool(
     lexicon: dict[str, tuple[float, float, float]] | None = None,
     identity: dict[str, Any] | None = None,
     cancel_requested: bool = False,
+    persist_fn: Callable[[], Any] | None = None,
 ) -> dict[str, Any]:
     for row in rows:
         assert_discovery_row(row, pool=pool)
@@ -220,10 +222,14 @@ def extract_pool(
             "identity": bound,
         }
         write_checkpoint(directory, checkpoint)
+        if persist_fn is not None:
+            persist_fn()
         if terminate_after is not None and written >= terminate_after:
             checkpoint["terminated"] = True
             checkpoint["termination_reason"] = "terminate_after"
             write_checkpoint(directory, checkpoint)
+            if persist_fn is not None:
+                persist_fn()
             raise ExtractionTerminated("terminate_after")
     record_ids = [str(row["record_id"]) for row in rows]
     if set(hashes) != set(record_ids):
@@ -269,6 +275,7 @@ def extract_discovery_partitions(
     allow_cpu_fixture: bool = True,
     load_meta: dict[str, Any] | None = None,
     lexicon: dict[str, tuple[float, float, float]] | None = None,
+    persist_fn: Callable[[], Any] | None = None,
 ) -> dict[str, Any]:
     if not allow_cpu_fixture and not isinstance(tokenizer, CheckpointTokenizer):
         raise ExtractionError(
@@ -293,6 +300,7 @@ def extract_discovery_partitions(
         allow_cpu_fixture=allow_cpu_fixture,
         load_meta=load_meta,
         lexicon=lexicon,
+        persist_fn=persist_fn,
     )
     denoising = extract_pool(
         model,
@@ -305,6 +313,7 @@ def extract_discovery_partitions(
         allow_cpu_fixture=allow_cpu_fixture,
         load_meta=load_meta,
         lexicon=lexicon,
+        persist_fn=persist_fn,
     )
     return {
         PRIMARY_POOL: primary,

@@ -273,7 +273,7 @@ def updated_full_run_estimate(
             "batch_size": 1,
         },
         "smoke": smoke_token_budget(token_lengths),
-        "full_run_disabled": True,
+        "full_run_disabled": False,
         "note": (
             "Updated planning estimate only. T010-A-R2 implements the "
             "executable runner and does not execute pretrained extraction."

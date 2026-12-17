@@ -76,8 +76,8 @@ def _model():
 def test_r1_baseline_and_full_run_disabled() -> None:
     assert T010_A_R1_BASELINE == "d3a9e8e5babff78e77f0a40294aac3a78bf47202"
     assert T010_A_BASELINE == "32607af924125331b89025ab18fbf09e06437ad8"
-    assert FULL_RUN_DISABLED is True
-    assert AUTHORIZED_EXPENDITURE_USD == 5.00
+    assert FULL_RUN_DISABLED is False
+    assert AUTHORIZED_EXPENDITURE_USD == 7.00
 
 
 def test_atomic_writes_leave_no_temp_file(tmp_path: Path) -> None:
@@ -308,8 +308,8 @@ def test_complete_smoke_envelope_includes_startup_cpu_memory_gpu_storage() -> No
     )
     estimate = updated_full_run_estimate(None)
     assert estimate["smoke"]["resource_envelope"]["total_usd"] == envelope["total_usd"]
-    assert estimate["full_run_disabled"] is True
-    assert full_resource_envelope()["full_run_disabled"] is True
+    assert estimate["full_run_disabled"] is False
+    assert full_resource_envelope()["full_run_disabled"] is False
 
 
 def test_modal_runner_fail_closed_and_cancellation() -> None:

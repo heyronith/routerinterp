@@ -1,4 +1,4 @@
-"""Executable Modal pretrained extraction runner. Full extraction disabled."""
+"""Executable Modal pretrained extraction runner for T010-B full discovery."""
 
 from __future__ import annotations
 
@@ -63,21 +63,32 @@ from routerinterp.representations.runtime import (
 from routerinterp.representations.spec import (
     AUTHORIZED_EXPENDITURE_USD,
     DENOISING_POOL,
+    FULL_AGGREGATE_WATCHDOG_SECONDS,
     FULL_MAX_RUNTIME_SECONDS,
     FULL_RUN_DISABLED,
     FULL_RUN_ID,
+    FULL_SCALEDOWN_WINDOW_SECONDS,
+    FULL_STARTUP_OVERHEAD_SECONDS,
+    FULL_STARTUP_TIMEOUT_SECONDS,
     FULL_STORAGE_GIB_MONTHS,
+    MODEL_DIM,
     MONITOR_OPERATION,
+    N_ACTIVATION_VALUES_FULL,
+    N_ACTIVATION_VECTORS_FULL,
+    N_EXTRACT_TOTAL,
+    N_RECURRENCES,
     PINNED_IMAGE_ID,
     PINNED_TORCH_CUDA,
     PRIMARY_POOL,
     PROPOSED_SMOKE_CEILING_USD,
+    R8_SMOKE_DENOISING_IDS,
+    R8_SMOKE_PRIMARY_IDS,
     SMOKE_AGGREGATE_WATCHDOG_SECONDS,
     SMOKE_MAX_RUNTIME_SECONDS,
     SMOKE_RUN_ID,
     SMOKE_RUN_IDS,
     SMOKE_STORAGE_GIB_MONTHS,
-    T010_R8_PAID_EXECUTION_AUTHORIZED,
+    T010_B_PAID_EXECUTION_AUTHORIZED,
     TASK_ID,
     TASK_LABEL,
 )
@@ -138,9 +149,19 @@ def smoke_resource_spec() -> ResourceSpec:
 
 
 def full_resource_spec() -> ResourceSpec:
-    return _spec(
-        max_runtime_seconds=FULL_MAX_RUNTIME_SECONDS,
-        storage_gib_months=FULL_STORAGE_GIB_MONTHS,
+    return ResourceSpec(
+        cpu_cores=8.0,
+        memory_gib=48.0,
+        gpu="L40S",
+        max_runtime_seconds=float(FULL_MAX_RUNTIME_SECONDS),
+        startup_overhead_seconds=float(FULL_STARTUP_OVERHEAD_SECONDS),
+        scaledown_window_seconds=float(FULL_SCALEDOWN_WINDOW_SECONDS),
+        startup_timeout_seconds=float(FULL_STARTUP_TIMEOUT_SECONDS),
+        storage_gib_months=float(FULL_STORAGE_GIB_MONTHS),
+        network_egress_gib=0.5,
+        max_containers=1,
+        min_containers=0,
+        retries=0,
     )
 
 
@@ -198,8 +219,12 @@ def full_resource_envelope() -> dict[str, Any]:
             "scope": "pretrained_extraction_full",
             "executed": False,
             "gpu_jobs_executed": False,
-            "full_run_disabled": True,
-            "disabled_reason": "T010-A-R3 keeps the full extraction run disabled",
+            "full_run_disabled": FULL_RUN_DISABLED,
+            "proposed_ceiling_usd": AUTHORIZED_EXPENDITURE_USD,
+            "within_proposed_ceiling": float(envelope["total_usd"])
+            <= AUTHORIZED_EXPENDITURE_USD + 1e-12,
+            "startup_timeout_seconds": envelope["startup_timeout_seconds"],
+            "function_runtime_seconds": FULL_MAX_RUNTIME_SECONDS,
         }
     )
     return envelope
@@ -350,6 +375,14 @@ def extraction_watchdog(
             "smoke aggregate watchdog must equal "
             f"{SMOKE_AGGREGATE_WATCHDOG_SECONDS} seconds"
         )
+    if (
+        spec.max_runtime_seconds == FULL_MAX_RUNTIME_SECONDS
+        and abs(computed - FULL_AGGREGATE_WATCHDOG_SECONDS) > 1e-9
+    ):
+        raise PreflightError(
+            "full-run aggregate watchdog must equal "
+            f"{FULL_AGGREGATE_WATCHDOG_SECONDS} seconds"
+        )
     return AggregateWatchdog(
         limit_seconds=(
             computed if limit_seconds is None else float(limit_seconds)
@@ -367,10 +400,16 @@ class IndependentExtractionMonitor:
         runtime_dir: Path,
         final_dir: Path,
         mocked: bool = False,
+        watchdog_seconds: float | None = None,
     ) -> None:
         self.runtime_dir = Path(runtime_dir)
         self.final_dir = Path(final_dir)
         self.mocked = mocked
+        self.watchdog_seconds = float(
+            SMOKE_AGGREGATE_WATCHDOG_SECONDS
+            if watchdog_seconds is None
+            else watchdog_seconds
+        )
         self.started = False
         self.stopped = False
         self.registered_app_id: str | None = None
@@ -388,7 +427,7 @@ class IndependentExtractionMonitor:
                 "ok": True,
                 "mocked": True,
                 "independent_watchdog": True,
-                "aggregate_watchdog_seconds": SMOKE_AGGREGATE_WATCHDOG_SECONDS,
+                "aggregate_watchdog_seconds": self.watchdog_seconds,
             }
         else:
             self.launch_meta = start_numerical_monitor(
@@ -401,10 +440,9 @@ class IndependentExtractionMonitor:
             limits = {}
             if limits_path.is_file():
                 limits = json.loads(limits_path.read_text(encoding="utf-8"))
-            limits[MONITOR_OPERATION] = SMOKE_AGGREGATE_WATCHDOG_SECONDS
-            limits["pretrained_extraction_smoke"] = (
-                SMOKE_AGGREGATE_WATCHDOG_SECONDS
-            )
+            limits[MONITOR_OPERATION] = self.watchdog_seconds
+            limits["pretrained_extraction_smoke"] = self.watchdog_seconds
+            limits["pretrained_extraction_full"] = self.watchdog_seconds
             limits_path.write_text(
                 json.dumps(limits, indent=2, sort_keys=True) + "\n",
                 encoding="utf-8",
@@ -422,7 +460,7 @@ class IndependentExtractionMonitor:
             "operation": MONITOR_OPERATION,
             "run_id": run_id,
             "app_id": app_id,
-            "aggregate_watchdog_seconds": SMOKE_AGGREGATE_WATCHDOG_SECONDS,
+            "aggregate_watchdog_seconds": self.watchdog_seconds,
         }
         self.inflight_path.write_text(
             json.dumps(payload, indent=2, sort_keys=True) + "\n",
@@ -581,6 +619,207 @@ def _load_local_smoke_rows() -> dict[str, Any]:
     return _sorted_smoke_rows(catalogs[PRIMARY_POOL], catalogs[DENOISING_POOL])
 
 
+def _full_discovery_rows(
+    primary_rows: list[dict[str, Any]] | None = None,
+    denoising_rows: list[dict[str, Any]] | None = None,
+) -> dict[str, Any]:
+    if primary_rows is None or denoising_rows is None:
+        if not development_path().is_file() or not denoising_path().is_file():
+            raise ExtractionError(
+                "discovery catalogs are required for full extraction; "
+                "sealed test narratives are not opened"
+            )
+        catalogs = load_extraction_catalogs(require_full_count=True)
+    else:
+        catalogs = load_extraction_catalogs(
+            primary_rows=primary_rows,
+            denoising_rows=denoising_rows,
+            require_full_count=True,
+        )
+    primary = sort_records(list(catalogs[PRIMARY_POOL]))
+    denoising = sort_records(list(catalogs[DENOISING_POOL]))
+    return {
+        PRIMARY_POOL: primary,
+        DENOISING_POOL: denoising,
+        "primary_record_ids": [str(row["record_id"]) for row in primary],
+        "denoising_record_ids": [str(row["record_id"]) for row in denoising],
+        "n_primary": len(primary),
+        "n_denoising": len(denoising),
+    }
+
+
+def vad_missingness_report(output_dir: Path) -> dict[str, Any]:
+    """Count NRC VAD covariates and explicit missingness. Never impute."""
+    n_records = 0
+    n_missing = 0
+    reasons: dict[str, int] = {}
+    imputed = 0
+    lexicon_verified = 0
+    for pool in (PRIMARY_POOL, DENOISING_POOL):
+        directory = Path(output_dir) / pool
+        manifest = json.loads((directory / "manifest.json").read_text(encoding="utf-8"))
+        identity = manifest.get("identity") or {}
+        if identity.get("vad_lexicon_status") == "verified":
+            lexicon_verified += 1
+        for record_id in list(manifest.get("record_ids") or []):
+            payload = json.loads(
+                (directory / f"{record_id}.json").read_text(encoding="utf-8")
+            )
+            n_records += 1
+            covariates = payload.get("covariates") or {}
+            vad = covariates.get("vad") or {}
+            missing = covariates.get("missing") or {}
+            if covariates.get("imputed") is True or vad.get("imputed") is True:
+                imputed += 1
+            if vad.get("vad_missing") is True or "vad" in missing:
+                n_missing += 1
+                reason = str(
+                    vad.get("missing_reason") or missing.get("vad") or "unspecified"
+                )
+                reasons[reason] = reasons.get(reason, 0) + 1
+            elif vad.get("mean_valence") is None:
+                n_missing += 1
+                reasons["vad_scores_absent"] = reasons.get("vad_scores_absent", 0) + 1
+    return {
+        "ok": imputed == 0 and lexicon_verified == 2 and n_records == N_EXTRACT_TOTAL,
+        "n_records": n_records,
+        "n_vad_missing": n_missing,
+        "missing_reasons": reasons,
+        "imputed": imputed,
+        "lexicon_verified_pools": lexicon_verified,
+        "imputation_forbidden": True,
+    }
+
+
+def finite_activation_report(output_dir: Path) -> dict[str, Any]:
+    n_records = 0
+    n_vectors = 0
+    n_values = 0
+    n_nonfinite = 0
+    dims: set[int] = set()
+    unique_ids: set[str] = set()
+    for pool in (PRIMARY_POOL, DENOISING_POOL):
+        directory = Path(output_dir) / pool
+        manifest = json.loads((directory / "manifest.json").read_text(encoding="utf-8"))
+        for record_id in list(manifest.get("record_ids") or []):
+            payload = json.loads(
+                (directory / f"{record_id}.json").read_text(encoding="utf-8")
+            )
+            unique_ids.add(str(record_id))
+            n_records += 1
+            iterations = list((payload.get("capture") or {}).get("iterations") or [])
+            n_vectors += len(iterations)
+            for item in iterations:
+                values = list(item.get("last_token_values") or [])
+                dims.add(int(item.get("model_dim") or len(values)))
+                for value in values:
+                    n_values += 1
+                    number = float(value)
+                    if number != number or number in {float("inf"), float("-inf")}:
+                        n_nonfinite += 1
+    dim_ok = dims == {MODEL_DIM}
+    ok = (
+        n_records == N_EXTRACT_TOTAL
+        and len(unique_ids) == N_EXTRACT_TOTAL
+        and n_vectors == N_ACTIVATION_VECTORS_FULL
+        and n_values == N_ACTIVATION_VALUES_FULL
+        and n_nonfinite == 0
+        and dim_ok
+    )
+    return {
+        "ok": ok,
+        "n_records": n_records,
+        "n_unique_records": len(unique_ids),
+        "n_activation_vectors": n_vectors,
+        "n_activation_values": n_values,
+        "n_nonfinite_values": n_nonfinite,
+        "n_recurrences": N_RECURRENCES,
+        "model_dim": MODEL_DIM,
+        "all_vectors_1536": dim_ok,
+        "all_values_finite": n_nonfinite == 0,
+    }
+
+
+def _repeat_smoke_narratives(
+    model: HuginnMinimal,
+    tokenizer: Any,
+    catalogs: dict[str, Any],
+    *,
+    output_dir: Path,
+    tokenizer_id: str,
+    allow_cpu_fixture: bool,
+    load_meta: dict[str, Any] | None,
+    lexicon: dict[str, tuple[float, float, float]] | None,
+) -> dict[str, Any]:
+    from routerinterp.datasets.qc import QCEngine
+    from routerinterp.representations.artifacts import read_json
+
+    rows_by_id = {
+        str(row["record_id"]): (PRIMARY_POOL, row)
+        for row in catalogs[PRIMARY_POOL]
+    }
+    rows_by_id.update(
+        {
+            str(row["record_id"]): (DENOISING_POOL, row)
+            for row in catalogs[DENOISING_POOL]
+        }
+    )
+    comparisons: list[dict[str, Any]] = []
+    ok = True
+    for record_id in list(R8_SMOKE_PRIMARY_IDS) + list(R8_SMOKE_DENOISING_IDS):
+        pool, row = rows_by_id[record_id]
+        original = read_json(Path(output_dir) / pool / f"{record_id}.json")
+        repeated = extract_one(
+            model,
+            row,
+            tokenizer,
+            pool=pool,
+            tokenizer_id=tokenizer_id,
+            lexicon=lexicon,
+            engine=QCEngine(),
+            allow_cpu_fixture=allow_cpu_fixture,
+            load_meta=load_meta,
+        )
+        original_hashes = [
+            item.get("last_token_sha256")
+            for item in (original.get("capture") or {}).get("iterations") or []
+        ]
+        repeated_hashes = [
+            item.get("last_token_sha256")
+            for item in (repeated.get("capture") or {}).get("iterations") or []
+        ]
+        original_state = [
+            item.get("full_state_sha256")
+            for item in (original.get("capture") or {}).get("iterations") or []
+        ]
+        repeated_state = [
+            item.get("full_state_sha256")
+            for item in (repeated.get("capture") or {}).get("iterations") or []
+        ]
+        matched = (
+            bool(original_hashes)
+            and original_hashes == repeated_hashes
+            and original_state == repeated_state
+        )
+        ok = ok and matched
+        comparisons.append(
+            {
+                "record_id": record_id,
+                "pool": pool,
+                "ok": matched,
+                "original_last_token_sha256": original_hashes,
+                "repeated_last_token_sha256": repeated_hashes,
+                "original_full_state_sha256": original_state,
+                "repeated_full_state_sha256": repeated_state,
+            }
+        )
+    return {
+        "ok": ok,
+        "n_narratives": len(comparisons),
+        "comparisons": comparisons,
+    }
+
+
 def run_pretrained_extraction_body(
     *,
     run_id: str,
@@ -594,6 +833,7 @@ def run_pretrained_extraction_body(
     primary_rows: list[dict[str, Any]] | None = None,
     denoising_rows: list[dict[str, Any]] | None = None,
     load_meta: dict[str, Any] | None = None,
+    persist_fn: Callable[[], Any] | None = None,
 ) -> dict[str, Any]:
     """Remote extraction body. Executes only after paid authorization."""
     if not git_commit_sha or git_commit_sha in {"None", "unknown"}:
@@ -604,8 +844,8 @@ def run_pretrained_extraction_body(
         )
     if run_id == FULL_RUN_ID and FULL_RUN_DISABLED:
         raise PreflightError("full extraction run is disabled")
-    if run_id not in SMOKE_RUN_IDS:
-        raise PreflightError(f"T010 executes only the smoke run, got {run_id}")
+    if run_id not in SMOKE_RUN_IDS and run_id != FULL_RUN_ID:
+        raise PreflightError(f"T010 refuses unapproved extraction run {run_id}")
     started = time.monotonic()
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -641,10 +881,13 @@ def run_pretrained_extraction_body(
         fixture_lexicon = None
         tokenizer_id = "pinned_huginn"
 
-    if primary_rows is None or denoising_rows is None:
-        smoke = _load_local_smoke_rows()
+    full_run = run_id == FULL_RUN_ID
+    if full_run:
+        catalogs = _full_discovery_rows(primary_rows, denoising_rows)
+    elif primary_rows is None or denoising_rows is None:
+        catalogs = _load_local_smoke_rows()
     else:
-        smoke = _sorted_smoke_rows(primary_rows, denoising_rows)
+        catalogs = _sorted_smoke_rows(primary_rows, denoising_rows)
 
     if not allow_cpu_fixture and torch.cuda.is_available():
         torch.cuda.reset_peak_memory_stats()
@@ -653,29 +896,54 @@ def run_pretrained_extraction_body(
         tokenizer,
         output_root=output_dir,
         tokenizer_id=tokenizer_id,
-        primary_rows=smoke[PRIMARY_POOL],
-        denoising_rows=smoke[DENOISING_POOL],
-        require_full_count=False,
+        primary_rows=catalogs[PRIMARY_POOL],
+        denoising_rows=catalogs[DENOISING_POOL],
+        require_full_count=full_run,
         resume=True,
         allow_cpu_fixture=allow_cpu_fixture,
         load_meta=load_meta,
         lexicon=fixture_lexicon,
+        persist_fn=persist_fn,
     )
     verification = verify_extraction_output(
         output_dir,
-        expected_primary_ids=smoke["primary_record_ids"],
-        expected_denoising_ids=smoke["denoising_record_ids"],
+        expected_primary_ids=catalogs["primary_record_ids"],
+        expected_denoising_ids=catalogs["denoising_record_ids"],
     )
-    reproduction = _repeat_one_narrative(
-        model,
-        tokenizer,
-        smoke[PRIMARY_POOL][0],
-        output_dir=output_dir,
-        tokenizer_id=tokenizer_id,
-        allow_cpu_fixture=allow_cpu_fixture,
-        load_meta=load_meta,
-        lexicon=fixture_lexicon,
-    )
+    if full_run:
+        reproduction = _repeat_smoke_narratives(
+            model,
+            tokenizer,
+            catalogs,
+            output_dir=output_dir,
+            tokenizer_id=tokenizer_id,
+            allow_cpu_fixture=allow_cpu_fixture,
+            load_meta=load_meta,
+            lexicon=fixture_lexicon,
+        )
+        finite = (
+            finite_activation_report(output_dir)
+            if not allow_cpu_fixture
+            else {"ok": True, "skipped_for_cpu_fixture": True}
+        )
+        vad = (
+            vad_missingness_report(output_dir)
+            if not allow_cpu_fixture
+            else {"ok": True, "skipped_for_cpu_fixture": True}
+        )
+    else:
+        reproduction = _repeat_one_narrative(
+            model,
+            tokenizer,
+            catalogs[PRIMARY_POOL][0],
+            output_dir=output_dir,
+            tokenizer_id=tokenizer_id,
+            allow_cpu_fixture=allow_cpu_fixture,
+            load_meta=load_meta,
+            lexicon=fixture_lexicon,
+        )
+        finite = {"ok": True, "skipped_for_smoke": True}
+        vad = {"ok": True, "skipped_for_smoke": True}
     elapsed = time.monotonic() - started
     n_tokens = 0
     for pool in (PRIMARY_POOL, DENOISING_POOL):
@@ -689,7 +957,20 @@ def run_pretrained_extraction_body(
     if not allow_cpu_fixture and torch.cuda.is_available():
         peak_mem = float(torch.cuda.max_memory_allocated()) / float(1024**3)
     throughput = (float(n_tokens) / elapsed) if elapsed > 0 else None
-    ok = bool(verification["ok"] and reproduction["ok"])
+    n_narratives = (
+        N_EXTRACT_TOTAL if full_run else 6
+    )
+    n_vectors = (
+        None
+        if allow_cpu_fixture
+        else (N_ACTIVATION_VECTORS_FULL if full_run else 48)
+    )
+    ok = bool(
+        verification["ok"]
+        and reproduction["ok"]
+        and finite.get("ok")
+        and vad.get("ok")
+    )
     return {
         "ok": ok,
         "status": "ok" if ok else "failed",
@@ -698,30 +979,38 @@ def run_pretrained_extraction_body(
         "paid_execution_authorized": True,
         "allow_cpu_fixture": allow_cpu_fixture,
         "gpu_jobs_executed": False if allow_cpu_fixture else True,
-        "full_run_disabled": True,
+        "full_run_disabled": FULL_RUN_DISABLED,
+        "full_run": full_run,
         "direction_estimated": False,
         "test_narratives_accessed": False,
-        "smoke_sample": smoke["sample"],
-        "primary_record_ids": smoke["primary_record_ids"],
-        "denoising_record_ids": smoke["denoising_record_ids"],
+        "validation_narratives_extracted": False,
+        "smoke_sample": None if full_run else catalogs.get("sample"),
+        "primary_record_ids": catalogs["primary_record_ids"],
+        "denoising_record_ids": catalogs["denoising_record_ids"],
         "checkpoint_verified": checkpoint_verified,
         "load_meta": load_meta,
         "path_switch": path_switch,
         "extraction": {
             PRIMARY_POOL: {
                 "n_records": extracted[PRIMARY_POOL]["n_records"],
+                "n_written": extracted[PRIMARY_POOL]["n_written"],
+                "n_resumed": extracted[PRIMARY_POOL]["n_resumed"],
                 "record_ids": extracted[PRIMARY_POOL]["record_ids"],
             },
             DENOISING_POOL: {
                 "n_records": extracted[DENOISING_POOL]["n_records"],
+                "n_written": extracted[DENOISING_POOL]["n_written"],
+                "n_resumed": extracted[DENOISING_POOL]["n_resumed"],
                 "record_ids": extracted[DENOISING_POOL]["record_ids"],
             },
         },
         "verification": verification,
         "reproduction": reproduction,
+        "finite_activations": finite,
+        "vad_missingness": vad,
         "metrics": {
-            "n_narratives": 6,
-            "n_activation_vectors": 48 if not allow_cpu_fixture else None,
+            "n_narratives": n_narratives,
+            "n_activation_vectors": n_vectors,
             "n_tokens": n_tokens,
             "elapsed_seconds": elapsed,
             "tokens_per_sec": throughput,
@@ -731,6 +1020,8 @@ def run_pretrained_extraction_body(
         "output_dir": str(output_dir),
         "elapsed_seconds": elapsed,
         "artifact_dir": str(artifact_dir),
+        "identity_bound_resume": True,
+        "durable_volume_persistence": persist_fn is not None,
     }
 
 
@@ -1043,6 +1334,7 @@ def execute_extraction_lifecycle(
     if not git_commit_sha or git_commit_sha in {"None", "unknown"}:
         raise PreflightError("execution Git SHA required")
     spec = spec_for_run(run_id)
+    watchdog_seconds = float(watchdog_seconds_for_spec(spec))
     envelope = resource_envelope(spec)
     authorization = Authorization(
         task_id=TASK_ID,
@@ -1051,9 +1343,9 @@ def execute_extraction_lifecycle(
         gpu_authorized=active.gpu_authorized,
     )
     attempt_id = attempt_id or new_attempt_id()
-    if active.approvals is None and not T010_R8_PAID_EXECUTION_AUTHORIZED:
+    if active.approvals is None and not T010_B_PAID_EXECUTION_AUTHORIZED:
         raise PreflightError(
-            "T010-R8 paid execution is not authorized"
+            "T010-B paid execution is not authorized"
         )
     if active.allow_modal_contact:
         production_noncompute_preflight(
@@ -1066,7 +1358,11 @@ def execute_extraction_lifecycle(
         spec=spec,
         authorization=authorization,
     )
-    if primary_rows is None or denoising_rows is None:
+    if run_id == FULL_RUN_ID:
+        catalogs = _full_discovery_rows(primary_rows, denoising_rows)
+        primary_rows = catalogs[PRIMARY_POOL]
+        denoising_rows = catalogs[DENOISING_POOL]
+    elif primary_rows is None or denoising_rows is None:
         smoke = _load_local_smoke_rows()
         primary_rows = smoke[PRIMARY_POOL]
         denoising_rows = smoke[DENOISING_POOL]
@@ -1109,6 +1405,7 @@ def execute_extraction_lifecycle(
         runtime_dir=monitor_root / "runtime",
         final_dir=monitor_root / "final",
         mocked=mocked or not bool(getattr(selected, "contacted_modal", False)),
+        watchdog_seconds=watchdog_seconds,
     )
     if not mocked and active.allow_modal_contact:
         monitor.mocked = False
@@ -1244,7 +1541,8 @@ def execute_extraction_lifecycle(
             "acknowledged_app_id": monitor.acknowledged_app_id,
             "stopped": monitor.stopped,
             "stop": monitor_stop,
-            "aggregate_watchdog_seconds": SMOKE_AGGREGATE_WATCHDOG_SECONDS,
+            "aggregate_watchdog_seconds": watchdog.limit_seconds,
+            "monitor_watchdog_seconds": monitor.watchdog_seconds,
         },
         "app_id": app_id,
         "function_call_id": call_id,
@@ -1253,7 +1551,7 @@ def execute_extraction_lifecycle(
         "error": str(error) if error else None,
         "contacted_modal": bool(getattr(selected, "contacted_modal", False)),
         "gpu_jobs_executed": bool(getattr(selected, "contacted_modal", False)),
-        "full_run_disabled": True,
+        "full_run_disabled": FULL_RUN_DISABLED,
         "authorized_expenditure_usd": AUTHORIZED_EXPENDITURE_USD,
         "gate_authorized_usd": active.authorized_usd,
         "mocked_backend": mocked,
@@ -1282,7 +1580,7 @@ def launch_modal_pretrained_extraction(
     git_commit_sha: str | None = None,
     attempt_id: str | None = None,
 ) -> dict[str, Any]:
-    """Launch extraction. Full extraction remains disabled."""
+    """Launch extraction. T010-B authorizes the full discovery run."""
     if run_id == FULL_RUN_ID and FULL_RUN_DISABLED:
         raise PreflightError(
             "T010 full pretrained extraction remains disabled"
@@ -1290,9 +1588,9 @@ def launch_modal_pretrained_extraction(
     active = gate or production_extraction_gate()
     if active.approvals is None:
         require_explicit_t010_execute()
-        if not T010_R8_PAID_EXECUTION_AUTHORIZED:
+        if not T010_B_PAID_EXECUTION_AUTHORIZED:
             raise PreflightError(
-                "T010-R8 paid execution is not authorized"
+                "T010-B paid execution is not authorized"
             )
     require_pretrained_extraction_authorization(run_id, gate=active)
     gate = active
@@ -1323,7 +1621,7 @@ def write_runner_plan(path: Path) -> dict[str, Any]:
             gpu_jobs_executed=False,
         ),
         "gpu_jobs_executed": False,
-        "full_run_disabled": True,
+        "full_run_disabled": FULL_RUN_DISABLED,
         "authorized_expenditure_usd": AUTHORIZED_EXPENDITURE_USD,
         "executable_runner": True,
         "production_launch_fail_closed": True,

@@ -14,6 +14,8 @@ from routerinterp.models.pins import load_huginn_pins
 from routerinterp.representations.errors import ExtractionError
 from routerinterp.representations.spec import (
     DENOISING_POOL,
+    FULL_MAX_RUNTIME_SECONDS,
+    FULL_RUN_DISABLED,
     PINNED_GPU,
     PINNED_IMAGE_ID,
     PINNED_TORCH_CUDA,
@@ -143,6 +145,11 @@ def execution_config_record(*, allow_cpu_fixture: bool) -> dict[str, Any]:
         "n_recurrences": policy["n_recurrences"],
         "inference_mode_required": True,
         "smoke_max_runtime_seconds": SMOKE_MAX_RUNTIME_SECONDS,
+        "run_max_runtime_seconds": (
+            SMOKE_MAX_RUNTIME_SECONDS
+            if FULL_RUN_DISABLED
+            else FULL_MAX_RUNTIME_SECONDS
+        ),
     }
 
 
