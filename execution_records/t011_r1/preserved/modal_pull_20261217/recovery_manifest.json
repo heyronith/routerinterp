@@ -1,0 +1,265 @@
+{
+  "recovered_at_local": "2026-12-17Tlocal",
+  "source_app_id": "ap-jMdAcqvKTomxK4ZjYLJuCo",
+  "source_container_id": "ta-01MA2HYCZNM5G7NHHV9RNMQJNR",
+  "contrast": "desperation_versus_other_affect",
+  "iterations": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "method": "modal container exec --no-pty; gzip+base64 4500B chunks",
+  "app_not_terminated": true,
+  "checksums": {
+    "0": "278af81386e93b71b93391b81533983af082fac302a2b58305c1358b6ea1ebef",
+    "1": "c1ec7dd3cf9628fa9c91927213d724030a25fc8ba9db1daf6b0eff9492b9a155",
+    "2": "e13e58e390d1cdb889bcbf7d44fbfc72ed9331f62c674b08797b50bf64b97320",
+    "3": "bf9f807368b076e57f550263c9e5d40a6dd53e32cb96cfe0097acca07e224fe0",
+    "4": "564688d62e724a64b8482604c043d39abef8ba23f21da9fad47b37c7d23edc38",
+    "5": "ceb117d62bb26f4cbb2bcf7bbef52b20e4b308cdd57ada677120a58090182eb2",
+    "6": "4f54357fb7f4768638464d4efce7544952e794894f10a83c4073226c4885c938",
+    "7": "c45b611b29712af0cb75d699ab39883d9b685479a9b0191f713c016ad75152ed"
+  },
+  "verified_copies": [
+    {
+      "location": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t011_r1/preserved/modal_pull_20261217/desperation_versus_other_affect",
+      "iteration": 0,
+      "sha256": "278af81386e93b71b93391b81533983af082fac302a2b58305c1358b6ea1ebef",
+      "nbytes": 1368538,
+      "verified": true
+    },
+    {
+      "location": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t011_r1/preserved/modal_pull_20261217/desperation_versus_other_affect",
+      "iteration": 1,
+      "sha256": "c1ec7dd3cf9628fa9c91927213d724030a25fc8ba9db1daf6b0eff9492b9a155",
+      "nbytes": 1365999,
+      "verified": true
+    },
+    {
+      "location": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t011_r1/preserved/modal_pull_20261217/desperation_versus_other_affect",
+      "iteration": 2,
+      "sha256": "e13e58e390d1cdb889bcbf7d44fbfc72ed9331f62c674b08797b50bf64b97320",
+      "nbytes": 1366081,
+      "verified": true
+    },
+    {
+      "location": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t011_r1/preserved/modal_pull_20261217/desperation_versus_other_affect",
+      "iteration": 3,
+      "sha256": "bf9f807368b076e57f550263c9e5d40a6dd53e32cb96cfe0097acca07e224fe0",
+      "nbytes": 1365400,
+      "verified": true
+    },
+    {
+      "location": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t011_r1/preserved/modal_pull_20261217/desperation_versus_other_affect",
+      "iteration": 4,
+      "sha256": "564688d62e724a64b8482604c043d39abef8ba23f21da9fad47b37c7d23edc38",
+      "nbytes": 1365305,
+      "verified": true
+    },
+    {
+      "location": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t011_r1/preserved/modal_pull_20261217/desperation_versus_other_affect",
+      "iteration": 5,
+      "sha256": "ceb117d62bb26f4cbb2bcf7bbef52b20e4b308cdd57ada677120a58090182eb2",
+      "nbytes": 1364510,
+      "verified": true
+    },
+    {
+      "location": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t011_r1/preserved/modal_pull_20261217/desperation_versus_other_affect",
+      "iteration": 6,
+      "sha256": "4f54357fb7f4768638464d4efce7544952e794894f10a83c4073226c4885c938",
+      "nbytes": 1361492,
+      "verified": true
+    },
+    {
+      "location": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t011_r1/preserved/modal_pull_20261217/desperation_versus_other_affect",
+      "iteration": 7,
+      "sha256": "c45b611b29712af0cb75d699ab39883d9b685479a9b0191f713c016ad75152ed",
+      "nbytes": 1364808,
+      "verified": true
+    },
+    {
+      "location": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t011_r1/preserved/desperation_versus_other_affect_iterations",
+      "iteration": 0,
+      "sha256": "278af81386e93b71b93391b81533983af082fac302a2b58305c1358b6ea1ebef",
+      "nbytes": 1368538,
+      "verified": true
+    },
+    {
+      "location": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t011_r1/preserved/desperation_versus_other_affect_iterations",
+      "iteration": 1,
+      "sha256": "c1ec7dd3cf9628fa9c91927213d724030a25fc8ba9db1daf6b0eff9492b9a155",
+      "nbytes": 1365999,
+      "verified": true
+    },
+    {
+      "location": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t011_r1/preserved/desperation_versus_other_affect_iterations",
+      "iteration": 2,
+      "sha256": "e13e58e390d1cdb889bcbf7d44fbfc72ed9331f62c674b08797b50bf64b97320",
+      "nbytes": 1366081,
+      "verified": true
+    },
+    {
+      "location": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t011_r1/preserved/desperation_versus_other_affect_iterations",
+      "iteration": 3,
+      "sha256": "bf9f807368b076e57f550263c9e5d40a6dd53e32cb96cfe0097acca07e224fe0",
+      "nbytes": 1365400,
+      "verified": true
+    },
+    {
+      "location": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t011_r1/preserved/desperation_versus_other_affect_iterations",
+      "iteration": 4,
+      "sha256": "564688d62e724a64b8482604c043d39abef8ba23f21da9fad47b37c7d23edc38",
+      "nbytes": 1365305,
+      "verified": true
+    },
+    {
+      "location": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t011_r1/preserved/desperation_versus_other_affect_iterations",
+      "iteration": 5,
+      "sha256": "ceb117d62bb26f4cbb2bcf7bbef52b20e4b308cdd57ada677120a58090182eb2",
+      "nbytes": 1364510,
+      "verified": true
+    },
+    {
+      "location": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t011_r1/preserved/desperation_versus_other_affect_iterations",
+      "iteration": 6,
+      "sha256": "4f54357fb7f4768638464d4efce7544952e794894f10a83c4073226c4885c938",
+      "nbytes": 1361492,
+      "verified": true
+    },
+    {
+      "location": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t011_r1/preserved/desperation_versus_other_affect_iterations",
+      "iteration": 7,
+      "sha256": "c45b611b29712af0cb75d699ab39883d9b685479a9b0191f713c016ad75152ed",
+      "nbytes": 1364808,
+      "verified": true
+    },
+    {
+      "location": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t011_r1/checkpoints/desperation_versus_other_affect",
+      "iteration": 0,
+      "sha256": "278af81386e93b71b93391b81533983af082fac302a2b58305c1358b6ea1ebef",
+      "nbytes": 1368538,
+      "verified": true
+    },
+    {
+      "location": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t011_r1/checkpoints/desperation_versus_other_affect",
+      "iteration": 1,
+      "sha256": "c1ec7dd3cf9628fa9c91927213d724030a25fc8ba9db1daf6b0eff9492b9a155",
+      "nbytes": 1365999,
+      "verified": true
+    },
+    {
+      "location": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t011_r1/checkpoints/desperation_versus_other_affect",
+      "iteration": 2,
+      "sha256": "e13e58e390d1cdb889bcbf7d44fbfc72ed9331f62c674b08797b50bf64b97320",
+      "nbytes": 1366081,
+      "verified": true
+    },
+    {
+      "location": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t011_r1/checkpoints/desperation_versus_other_affect",
+      "iteration": 3,
+      "sha256": "bf9f807368b076e57f550263c9e5d40a6dd53e32cb96cfe0097acca07e224fe0",
+      "nbytes": 1365400,
+      "verified": true
+    },
+    {
+      "location": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t011_r1/checkpoints/desperation_versus_other_affect",
+      "iteration": 4,
+      "sha256": "564688d62e724a64b8482604c043d39abef8ba23f21da9fad47b37c7d23edc38",
+      "nbytes": 1365305,
+      "verified": true
+    },
+    {
+      "location": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t011_r1/checkpoints/desperation_versus_other_affect",
+      "iteration": 5,
+      "sha256": "ceb117d62bb26f4cbb2bcf7bbef52b20e4b308cdd57ada677120a58090182eb2",
+      "nbytes": 1364510,
+      "verified": true
+    },
+    {
+      "location": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t011_r1/checkpoints/desperation_versus_other_affect",
+      "iteration": 6,
+      "sha256": "4f54357fb7f4768638464d4efce7544952e794894f10a83c4073226c4885c938",
+      "nbytes": 1361492,
+      "verified": true
+    },
+    {
+      "location": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t011_r1/checkpoints/desperation_versus_other_affect",
+      "iteration": 7,
+      "sha256": "c45b611b29712af0cb75d699ab39883d9b685479a9b0191f713c016ad75152ed",
+      "nbytes": 1364808,
+      "verified": true
+    },
+    {
+      "location": "/tmp/routerinterp_t011_r1_modal_recovery_20261217/modal_pull_20261217/desperation_versus_other_affect",
+      "iteration": 0,
+      "sha256": "278af81386e93b71b93391b81533983af082fac302a2b58305c1358b6ea1ebef",
+      "nbytes": 1368538,
+      "verified": true
+    },
+    {
+      "location": "/tmp/routerinterp_t011_r1_modal_recovery_20261217/modal_pull_20261217/desperation_versus_other_affect",
+      "iteration": 1,
+      "sha256": "c1ec7dd3cf9628fa9c91927213d724030a25fc8ba9db1daf6b0eff9492b9a155",
+      "nbytes": 1365999,
+      "verified": true
+    },
+    {
+      "location": "/tmp/routerinterp_t011_r1_modal_recovery_20261217/modal_pull_20261217/desperation_versus_other_affect",
+      "iteration": 2,
+      "sha256": "e13e58e390d1cdb889bcbf7d44fbfc72ed9331f62c674b08797b50bf64b97320",
+      "nbytes": 1366081,
+      "verified": true
+    },
+    {
+      "location": "/tmp/routerinterp_t011_r1_modal_recovery_20261217/modal_pull_20261217/desperation_versus_other_affect",
+      "iteration": 3,
+      "sha256": "bf9f807368b076e57f550263c9e5d40a6dd53e32cb96cfe0097acca07e224fe0",
+      "nbytes": 1365400,
+      "verified": true
+    },
+    {
+      "location": "/tmp/routerinterp_t011_r1_modal_recovery_20261217/modal_pull_20261217/desperation_versus_other_affect",
+      "iteration": 4,
+      "sha256": "564688d62e724a64b8482604c043d39abef8ba23f21da9fad47b37c7d23edc38",
+      "nbytes": 1365305,
+      "verified": true
+    },
+    {
+      "location": "/tmp/routerinterp_t011_r1_modal_recovery_20261217/modal_pull_20261217/desperation_versus_other_affect",
+      "iteration": 5,
+      "sha256": "ceb117d62bb26f4cbb2bcf7bbef52b20e4b308cdd57ada677120a58090182eb2",
+      "nbytes": 1364510,
+      "verified": true
+    },
+    {
+      "location": "/tmp/routerinterp_t011_r1_modal_recovery_20261217/modal_pull_20261217/desperation_versus_other_affect",
+      "iteration": 6,
+      "sha256": "4f54357fb7f4768638464d4efce7544952e794894f10a83c4073226c4885c938",
+      "nbytes": 1361492,
+      "verified": true
+    },
+    {
+      "location": "/tmp/routerinterp_t011_r1_modal_recovery_20261217/modal_pull_20261217/desperation_versus_other_affect",
+      "iteration": 7,
+      "sha256": "c45b611b29712af0cb75d699ab39883d9b685479a9b0191f713c016ad75152ed",
+      "nbytes": 1364808,
+      "verified": true
+    }
+  ],
+  "recovered_at_utc": "2026-12-17T20:18:59.212314+00:00",
+  "incomplete_on_remote_at_pull": {
+    "relaxation_versus_other_affect": {
+      "iteration_0_json": false,
+      "permutation_files": 200,
+      "note": "perm map complete; residual/observed not yet checkpointed as iteration_0.json"
+    },
+    "relaxation_versus_calmness": null
+  },
+  "detached_resume_ready_without_code_change": false,
+  "current_app_terminated": false
+}

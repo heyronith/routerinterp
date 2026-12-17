@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import inspect
+import shutil
 from pathlib import Path
 
 import numpy as np
@@ -44,10 +45,41 @@ def test_paid_modal_launch_requires_execute_env(
 ) -> None:
     monkeypatch.delenv("T011_R1_MODAL_PAID_EXECUTE", raising=False)
     with pytest.raises(PreflightError, match="T011_R1_MODAL_PAID_EXECUTE"):
-        execute_modal.launch_paid_modal_cpu()
-    source = inspect.getsource(execute_modal.launch_paid_modal_cpu)
+        execute_modal.launch_detached_modal_cpu(already_spent_usd=0.0)
+    source = inspect.getsource(execute_modal.launch_detached_modal_cpu)
     assert "require_paid_modal_authorization" in source
     assert "refuse_projected_exceedance" in source
+    assert "detach=True" in source
+    assert "stage_and_upload_volume_seed" in source
+
+
+def test_volume_seed_stages_all_desperation_checkpoints(tmp_path: Path) -> None:
+    from routerinterp.representations.t011_r1 import volume_store
+    from routerinterp.representations.t011_r1.spec import (
+        PRESERVED_DESPERATION_ITERATION_SHA256,
+    )
+
+    desperation = tmp_path / "desperation"
+    desperation.mkdir()
+    # Minimal structurally valid checkpoint stubs are not enough for verify;
+    # copy from live recovered files when present, else skip.
+    live = (
+        Path("execution_records/t011_r1/checkpoints/desperation_versus_other_affect")
+    )
+    if not (live / "iteration_0.json").is_file():
+        pytest.skip("live recovered checkpoints unavailable")
+    for iteration in PRESERVED_DESPERATION_ITERATION_SHA256:
+        src = live / f"iteration_{iteration}.json"
+        if not src.is_file():
+            pytest.skip(f"missing iteration_{iteration}.json")
+        shutil.copy2(src, desperation / src.name)
+    repo = tmp_path / "repo"
+    (repo / "execution_records" / "t011_r1").mkdir(parents=True)
+    manifest = volume_store.stage_local_seed(repo, desperation_dir=desperation)
+    assert len(manifest["iteration_checkpoints"]) == 8
+    assert {row["sha256"] for row in manifest["iteration_checkpoints"]} == set(
+        PRESERVED_DESPERATION_ITERATION_SHA256.values()
+    )
 
 
 def test_local_modal_kernel_equivalence() -> None:

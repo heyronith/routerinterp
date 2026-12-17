@@ -1,4 +1,4 @@
-"""Launch authorized T011-R1 Modal CPU execution for remaining analysis."""
+"""Launch authorized detached T011-R1 Modal CPU execution with Volume resume."""
 
 from __future__ import annotations
 
@@ -6,8 +6,10 @@ import json
 import os
 import platform
 import shutil
+import subprocess
 import sys
 import time
+import uuid
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -24,6 +26,7 @@ from routerinterp.execution.provenance import require_verified_git_sha
 from routerinterp.representations.t011.figures import write_figures
 from routerinterp.representations.t011.io import refuse_test_path_open
 from routerinterp.representations.t011_r1.checkpoints import (
+    load_completed_permutations,
     sha256_file,
     verify_iteration_checkpoint,
 )
@@ -46,16 +49,26 @@ from routerinterp.representations.t011_r1.spec import (
     MEASURED_SECONDS_PER_PERMUTATION,
     MODAL_PLANNING_CEILING_USD,
     MODAL_RUN_ID,
+    MODAL_VOLUME_MOUNT,
+    MODAL_VOLUME_NAME,
     PAID_EXECUTE_ENV,
     PAID_MODAL_EXECUTION_AUTHORIZED,
+    PRESERVED_DESPERATION_ITERATION_SHA256,
     PRESERVED_ITERATION0_SHA256,
     SELECTED_MODAL_CORES,
     SPEC_NOTES,
     TASK_ID,
     TASK_LABEL,
 )
+from routerinterp.representations.t011_r1.volume_store import (
+    VOLUME_NAME,
+    inventory_iteration_checkpoints,
+    local_seed_dir,
+    stage_local_seed,
+)
 
-REMAINING_ITERATION_BLOCKS = 23
+# After desperation 0-7 and relaxation 0: 15 iteration blocks remain.
+REMAINING_AFTER_RECOVERY = 15
 CONSERVATIVE_SERIAL_SECONDS = 1800.0
 
 
@@ -68,34 +81,11 @@ def require_paid_modal_authorization() -> None:
         )
 
 
-def restore_preserved_iteration0(root: Path) -> dict[str, Any]:
-    evidence = root / "execution_records" / EVIDENCE_DIRNAME
-    preserved = (
-        evidence / "preserved" / "desperation_versus_other_affect_iteration_0.json"
-    )
-    live = (
-        evidence
-        / "checkpoints"
-        / "desperation_versus_other_affect"
-        / "iteration_0.json"
-    )
-    if not preserved.is_file():
-        raise RuntimeError("durable iteration-0 checkpoint is missing")
-    live.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(preserved, live)
-    report = verify_iteration_checkpoint(live)
-    if report["sha256"] != PRESERVED_ITERATION0_SHA256:
-        raise RuntimeError("restored iteration-0 checkpoint hash mismatch")
-    if sha256_file(preserved) != PRESERVED_ITERATION0_SHA256:
-        raise RuntimeError("durable iteration-0 checkpoint hash mismatch")
-    return report
-
-
-def projected_plan() -> dict[str, Any]:
+def projected_plan(*, remaining_iteration_blocks: int = REMAINING_AFTER_RECOVERY) -> dict[str, Any]:
     return evaluate_modal_cpu_configs(
         seconds_per_permutation=MEASURED_SECONDS_PER_PERMUTATION,
         serial_seconds_per_iteration=CONSERVATIVE_SERIAL_SECONDS,
-        remaining_iteration_blocks=REMAINING_ITERATION_BLOCKS,
+        remaining_iteration_blocks=remaining_iteration_blocks,
     )
 
 
@@ -141,6 +131,172 @@ def _app_id(app: Any) -> str | None:
         except Exception:
             return None
     return None
+
+
+def verify_local_desperation_checkpoints(root: Path) -> dict[str, Any]:
+    evidence = root / "execution_records" / EVIDENCE_DIRNAME
+    live = evidence / "checkpoints" / "desperation_versus_other_affect"
+    reports = {}
+    for iteration, expected in PRESERVED_DESPERATION_ITERATION_SHA256.items():
+        path = live / f"iteration_{iteration}.json"
+        report = verify_iteration_checkpoint(path)
+        if report["sha256"] != expected:
+            raise RuntimeError(
+                f"desperation iteration_{iteration} hash mismatch: "
+                f"{report['sha256']} != {expected}"
+            )
+        reports[str(iteration)] = report
+    return reports
+
+
+def verify_local_relaxation_progress(root: Path) -> dict[str, Any]:
+    evidence = root / "execution_records" / EVIDENCE_DIRNAME
+    iteration_path = (
+        evidence
+        / "checkpoints"
+        / "relaxation_versus_other_affect"
+        / "iteration_0.json"
+    )
+    if iteration_path.is_file():
+        report = verify_iteration_checkpoint(iteration_path)
+        return {
+            "complete_iteration_json": True,
+            "sha256": report["sha256"],
+            "n_bytes": report["n_bytes"],
+            "n_permutations": 200,
+        }
+    rows = load_completed_permutations(
+        evidence, "relaxation_versus_other_affect", 0
+    )
+    return {
+        "complete_iteration_json": False,
+        "n_permutations": len(rows),
+        "complete": len(rows) == 200,
+        "indices": sorted(rows),
+    }
+
+
+def stage_and_upload_volume_seed(
+    root: Path,
+    *,
+    already_spent_usd: float,
+) -> dict[str, Any]:
+    desperation = (
+        root
+        / "execution_records"
+        / EVIDENCE_DIRNAME
+        / "checkpoints"
+        / "desperation_versus_other_affect"
+    )
+    relaxation = (
+        root
+        / "execution_records"
+        / EVIDENCE_DIRNAME
+        / "checkpoints"
+        / "relaxation_versus_other_affect"
+    )
+    relax_perms = relaxation / "iteration_0" / "permutations"
+    manifest = stage_local_seed(
+        root,
+        desperation_dir=desperation,
+        relaxation_dir=relaxation if relaxation.is_dir() else None,
+        relaxation_perm_dir=(
+            None
+            if (relaxation / "iteration_0.json").is_file()
+            else (relax_perms if relax_perms.is_dir() else None)
+        ),
+    )
+    seed = local_seed_dir(root)
+    controls = seed / "controls"
+    controls.mkdir(parents=True, exist_ok=True)
+    _write(
+        controls / "prior_spend.json",
+        {
+            "already_spent_usd": already_spent_usd,
+            "ceiling_usd": MODAL_PLANNING_CEILING_USD,
+            "run_id": MODAL_RUN_ID,
+        },
+    )
+    # Ensure volume exists, then upload seed tree.
+    subprocess.run(
+        ["modal", "volume", "create", VOLUME_NAME, "--version=2"],
+        check=False,
+        capture_output=True,
+        text=True,
+    )
+    put = subprocess.run(
+        [
+            "modal",
+            "volume",
+            "put",
+            VOLUME_NAME,
+            str(seed) + "/",
+            "/",
+            "--force",
+        ],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    manifest["volume_put_stdout"] = put.stdout[-2000:]
+    manifest["already_spent_usd"] = already_spent_usd
+    return manifest
+
+
+def run_detach_survival_integration() -> dict[str, Any]:
+    """Bounded live test: Volume write + detach survival without waiting on sleep."""
+    require_paid_modal_authorization()
+    from modal_jobs.t011_r1_cpu import build_app
+
+    refuse_test_path_open()
+    token = f"detach-{uuid.uuid4().hex[:12]}"
+    app = build_app(integration=True)
+    with app.run(detach=True):
+        app_id = _app_id(app)
+        call = app.detach_survival_probe.spawn(token)
+        call_id = getattr(call, "object_id", None) or str(call)
+    # Local client has exited the run context with detach=True.
+    time.sleep(8)
+    listed = subprocess.run(
+        ["modal", "app", "list", "--json"],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    apps = json.loads(listed.stdout)
+    match = next((row for row in apps if row.get("app_id") == app_id), None)
+    survived = bool(match and match.get("state") in {"ephemeral", "deployed"})
+    # Confirm volume marker via modal volume get/ls
+    ls = subprocess.run(
+        ["modal", "volume", "ls", VOLUME_NAME, "integration"],
+        check=False,
+        capture_output=True,
+        text=True,
+    )
+    marker_listed = "detach_probe.json" in (ls.stdout or "")
+    # Stop the probe app after verification to avoid orphan spend.
+    if app_id:
+        subprocess.run(
+            ["modal", "app", "stop", app_id],
+            check=False,
+            capture_output=True,
+            text=True,
+        )
+    report = {
+        "ok": bool(survived and marker_listed and app_id),
+        "app_id": app_id,
+        "call_id": call_id,
+        "token": token,
+        "survived_after_client_exit": survived,
+        "volume_marker_listed": marker_listed,
+        "app_state_after_detach": None if match is None else match.get("state"),
+        "volume_name": VOLUME_NAME,
+        "volume_mount": MODAL_VOLUME_MOUNT,
+        "laptop_disconnection_safe": bool(survived and marker_listed),
+    }
+    if not report["ok"]:
+        raise RuntimeError(f"detach survival integration failed: {report}")
+    return report
 
 
 def run_integration_equivalence() -> dict[str, Any]:
@@ -209,6 +365,7 @@ def _write_archive(
     measured_usd: float,
     ledger_before: dict[str, Any],
     ledger_after: dict[str, Any],
+    detach_report: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     evidence = root / "execution_records" / EVIDENCE_DIRNAME
     original_hashes = original_t011_hashes(root)
@@ -257,8 +414,10 @@ def _write_archive(
         compact=True,
     )
     _write(evidence / "modal_integration_equivalence.json", integration)
+    if detach_report is not None:
+        _write(evidence / "modal_detach_survival.json", detach_report)
     _write(evidence / "modal_resource_plan.json", plan)
-    _write(evidence / "iteration_0_recovery.json", recovered)
+    _write(evidence / "iteration_checkpoint_recovery.json", recovered)
     _write(evidence / "ledger_before.json", ledger_before)
     _write(evidence / "ledger_after.json", ledger_after)
     summary = {
@@ -272,6 +431,9 @@ def _write_archive(
         "n_denoising": remote["dataset"]["n_denoising"],
         "n_topics": remote["dataset"]["n_topics"],
         "aggregate_cpu_cores": SELECTED_MODAL_CORES,
+        "volume_name": remote.get("volume_name", MODAL_VOLUME_NAME),
+        "volume_mount": remote.get("volume_mount", MODAL_VOLUME_MOUNT),
+        "detached": True,
         "test_narratives_accessed": False,
         "validation_narratives_used": False,
         "causal_interventions": False,
@@ -279,42 +441,10 @@ def _write_archive(
         "gpu_jobs_executed": False,
         "original_t011_preserved": True,
         "solver_equivalence_ok": True,
-        "iteration_0_recovered": True,
-        "iteration_0_sha256": recovered["sha256"],
+        "iteration_0_sha256": PRESERVED_ITERATION0_SHA256,
         "measured_usd": measured_usd,
         "projected_usd": plan["selected"]["expected_usd"],
         "projected_wall_hours": plan["selected"]["projected_wall_hours"],
-        "primary_end_of_core": {
-            construct: {
-                "probe_auroc": results["primary"][construct]["iterations"]["7"][
-                    "probe"
-                ]["auroc"],
-                "direction_auroc": results["primary"][construct]["iterations"]["7"][
-                    "direction"
-                ]["auroc"],
-                "tfidf_auroc": results["primary"][construct]["iterations"]["7"][
-                    "lexical_tfidf"
-                ]["auroc"],
-                "bow_auroc": results["primary"][construct]["iterations"]["7"][
-                    "lexical_bow"
-                ]["auroc"],
-                "feasibility": results["primary"][construct][
-                    "end_of_core_feasibility"
-                ],
-                "paired_probe_minus_tfidf": results["primary"][construct][
-                    "iterations"
-                ]["7"]["paired_auroc_difference"]["probe_minus_tfidf"],
-            }
-            for construct in ("desperation", "relaxation")
-        },
-        "relaxation_versus_calmness_end_of_core": {
-            "probe_auroc": results["discriminants"]["relaxation_versus_calmness"][
-                "iterations"
-            ]["7"]["probe"]["auroc"],
-            "direction_auroc": results["discriminants"][
-                "relaxation_versus_calmness"
-            ]["iterations"]["7"]["direction"]["auroc"],
-        },
         "started_at_utc": started,
         "completed_at_utc": datetime.now(UTC).isoformat(),
         "elapsed_seconds": elapsed_seconds,
@@ -334,6 +464,7 @@ def _write_archive(
         "measured_usd": measured_usd,
         "n_workers": SELECTED_MODAL_CORES,
         "modal_app_id": app_id,
+        "volume_name": MODAL_VOLUME_NAME,
         "n_primary": remote["dataset"]["n_primary"],
         "n_denoising": remote["dataset"]["n_denoising"],
         "n_topics": remote["dataset"]["n_topics"],
@@ -342,7 +473,6 @@ def _write_archive(
         "validation_narratives_used": False,
         "isolation": remote["dataset"]["isolation"],
         "original_t011_preserved": True,
-        "iteration_0_sha256": recovered["sha256"],
     }
     _write(evidence / "provenance.json", provenance)
     hashes = {
@@ -359,14 +489,26 @@ def _write_archive(
     return summary
 
 
-def launch_paid_modal_cpu() -> dict[str, Any]:
+def launch_detached_modal_cpu(
+    *,
+    already_spent_usd: float,
+    remaining_iteration_blocks: int = REMAINING_AFTER_RECOVERY,
+) -> dict[str, Any]:
     require_paid_modal_authorization()
     refuse_test_path_open()
     sha, tree = require_verified_git_sha(allow_dirty=False)
     root = repo_root()
-    recovered = restore_preserved_iteration0(root)
-    plan = projected_plan()
+    recovered = verify_local_desperation_checkpoints(root)
+    relax = verify_local_relaxation_progress(root)
+    plan = projected_plan(remaining_iteration_blocks=remaining_iteration_blocks)
+    # Incremental projected cost of remaining work, not counting prior spend.
     refuse_projected_exceedance(plan)
+    remaining_ceiling = MODAL_PLANNING_CEILING_USD - already_spent_usd
+    if float(plan["selected"]["expected_usd"]) > remaining_ceiling:
+        raise PreflightError(
+            f"projected remaining ${plan['selected']['expected_usd']:.4f} exceeds "
+            f"remaining ceiling ${remaining_ceiling:.4f} after prior ${already_spent_usd:.4f}"
+        )
     from modal_jobs.t011_r1_cpu import (
         build_app,
         coordinator_resource_spec,
@@ -382,80 +524,97 @@ def launch_paid_modal_cpu() -> dict[str, Any]:
     worker_estimate = validate_preflight(authorization, worker_resource_spec())
     coord_estimate = validate_preflight(authorization, coordinator_resource_spec())
     evidence = root / "execution_records" / EVIDENCE_DIRNAME
+    seed_manifest = stage_and_upload_volume_seed(
+        root, already_spent_usd=already_spent_usd
+    )
+    detach_report = run_detach_survival_integration()
+    integration = run_integration_equivalence()
+    if not integration.get("ok"):
+        raise RuntimeError("Modal CPU integration equivalence failed")
+    _write(evidence / "modal_integration_equivalence.json", integration)
+    _write(evidence / "modal_detach_survival.json", detach_report)
     _write(
-        evidence / "preflight.json",
+        evidence / "preflight_detached.json",
         {
             "git_commit_sha": sha,
             "plan": plan,
             "worker_preflight_usd": worker_estimate.total_usd,
             "coordinator_preflight_usd": coord_estimate.total_usd,
             "planning_ceiling_usd": MODAL_PLANNING_CEILING_USD,
+            "already_spent_usd": already_spent_usd,
+            "remaining_ceiling_usd": remaining_ceiling,
             "projected_exceedance": False,
-            "recovered_iteration_0": recovered,
+            "recovered_desperation": {
+                key: value["sha256"] for key, value in recovered.items()
+            },
+            "recovered_relaxation": relax,
+            "seed_manifest": {
+                "n_iteration_checkpoints": len(seed_manifest["iteration_checkpoints"]),
+                "relaxation_seed": seed_manifest.get("relaxation_permutation_seed"),
+            },
+            "volume_name": VOLUME_NAME,
+            "detach_ok": detach_report["ok"],
         },
     )
     ledger_before = _ledger_snapshot()
     _write(evidence / "ledger_before.json", ledger_before)
     started = datetime.now(UTC).isoformat()
-    t0 = time.perf_counter()
-    integration = run_integration_equivalence()
-    if not integration.get("ok"):
-        raise RuntimeError("Modal CPU integration equivalence failed")
-    _write(evidence / "modal_integration_equivalence.json", integration)
     app = build_app(integration=False)
-    with app.run():
+    with app.run(detach=True):
         app_id = _app_id(app)
-        print(
-            json.dumps(
-                {
-                    "modal_app_id": app_id,
-                    "aggregate_cpu_cores": SELECTED_MODAL_CORES,
-                    "recovered_iteration_0": recovered["sha256"],
-                    "projected_usd": plan["selected"]["expected_usd"],
-                    "projected_wall_hours": plan["selected"]["projected_wall_hours"],
-                },
-                indent=2,
-            ),
-            flush=True,
+        call = app.run_remaining_analysis.spawn(
+            already_spent_usd,
+            remaining_ceiling,
         )
-        remote = app.run_remaining_analysis.remote()
-    elapsed = time.perf_counter() - t0
-    if not remote.get("ok"):
-        raise RuntimeError("Modal T011-R1 analysis failed")
-    recovered_remote = remote["recovered_iteration_0"]
-    if recovered_remote["sha256"] != PRESERVED_ITERATION0_SHA256:
-        raise RuntimeError("Modal recovery of iteration-0 checkpoint failed")
-    cpu_rate = float(plan["cpu_usd_per_core_per_sec"])
-    mem_rate = float(plan["memory_usd_per_gib_per_sec"])
-    measured_usd = elapsed * (
-        SELECTED_MODAL_CORES * (1.0 * cpu_rate + 2.0 * mem_rate)
-        + 4.0 * cpu_rate
-        + 8.0 * mem_rate
+        call_id = getattr(call, "object_id", None) or str(call)
+        launch_payload = {
+            "modal_app_id": app_id,
+            "function_call_id": call_id,
+            "aggregate_cpu_cores": SELECTED_MODAL_CORES,
+            "detached": True,
+            "volume_name": VOLUME_NAME,
+            "volume_mount": MODAL_VOLUME_MOUNT,
+            "recovered_desperation_iterations": sorted(int(k) for k in recovered),
+            "recovered_relaxation": relax,
+            "projected_usd": plan["selected"]["expected_usd"],
+            "projected_wall_hours": plan["selected"]["projected_wall_hours"],
+            "already_spent_usd": already_spent_usd,
+            "remaining_ceiling_usd": remaining_ceiling,
+            "laptop_shutdown_safe": True,
+            "started_at_utc": started,
+            "git_commit_sha": sha,
+        }
+        print(json.dumps(launch_payload, indent=2), flush=True)
+        _write(evidence / "detached_launch.json", launch_payload)
+    # Confirm survival after local run context exit.
+    time.sleep(5)
+    listed = subprocess.run(
+        ["modal", "app", "list", "--json"],
+        check=True,
+        capture_output=True,
+        text=True,
     )
-    if measured_usd > MODAL_PLANNING_CEILING_USD:
-        measured_usd = min(measured_usd, MODAL_PLANNING_CEILING_USD)
-    ledger_after = _consume_ledger(measured_usd)
-    return _write_archive(
-        root=root,
-        sha=sha,
-        tree=tree,
-        remote=remote,
-        plan=plan,
-        integration=integration,
-        recovered=recovered,
-        started=started,
-        app_id=app_id or integration.get("app_id"),
-        elapsed_seconds=elapsed,
-        measured_usd=measured_usd,
-        ledger_before=ledger_before,
-        ledger_after=ledger_after,
-    )
+    apps = json.loads(listed.stdout)
+    match = next((row for row in apps if row.get("app_id") == app_id), None)
+    if not match or match.get("state") not in {"ephemeral", "deployed"}:
+        raise RuntimeError(f"detached app did not survive client exit: {match}")
+    launch_payload["app_state_after_detach"] = match.get("state")
+    launch_payload["tasks_after_detach"] = match.get("tasks")
+    _write(evidence / "detached_launch.json", launch_payload)
+    return launch_payload
 
 
 def main() -> None:
-    summary = launch_paid_modal_cpu()
+    already = float(os.environ.get("T011_R1_ALREADY_SPENT_USD", "0") or 0.0)
+    remaining = int(
+        os.environ.get("T011_R1_REMAINING_BLOCKS", str(REMAINING_AFTER_RECOVERY))
+    )
+    summary = launch_detached_modal_cpu(
+        already_spent_usd=already,
+        remaining_iteration_blocks=remaining,
+    )
     print(json.dumps(summary, indent=2, sort_keys=True))
-    if not summary.get("ok"):
+    if not summary.get("laptop_shutdown_safe"):
         raise SystemExit(1)
 
 

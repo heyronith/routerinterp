@@ -136,10 +136,13 @@ def run_priority_contrast(
     n_workers: int = N_WORKERS,
     profile: dict[str, Any],
     batch_runner: Any | None = None,
+    safeguard_check: Any | None = None,
 ) -> dict[str, Any]:
     folds = shared_outer_folds(topics)
     vad_values, vad_missing = vad_matrix(records)
     style = stylistic_matrix(records)
+    if safeguard_check is not None:
+        safeguard_check(f"{name}.start")
     t0 = time.perf_counter()
     print(f"T011-R1 {name}: lexical/style baselines", flush=True)
     bow = nested_logistic(
@@ -152,6 +155,8 @@ def run_priority_contrast(
     profile[f"{name}.lexical_style_seconds"] = time.perf_counter() - t0
     iterations: dict[str, Any] = {}
     for iteration in range(N_RECURRENCES):
+        if safeguard_check is not None:
+            safeguard_check(f"{name}.iteration_{iteration}.enter")
         ckpt = _checkpoint_path(checkpoint_root, name, iteration)
         if ckpt.is_file():
             print(f"T011-R1 {name}: resume iteration {iteration}", flush=True)
@@ -325,6 +330,8 @@ def run_priority_contrast(
         profile[f"{name}.iteration_{iteration}.seconds"] = (
             time.perf_counter() - t_iter
         )
+        if safeguard_check is not None:
+            safeguard_check(f"{name}.iteration_{iteration}.complete")
         if stop_flag_path(checkpoint_root).is_file():
             raise CheckpointBoundaryStop(
                 f"stop at complete checkpoint {name} iteration {iteration}"
@@ -365,6 +372,7 @@ def run_corrected_analysis(
     checkpoint_root: Path,
     n_workers: int = N_WORKERS,
     batch_runner: Any | None = None,
+    safeguard_check: Any | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     records = dataset["primary_records"]
     activations = dataset["primary_activations"]
@@ -398,6 +406,7 @@ def run_corrected_analysis(
             n_workers=n_workers,
             profile=profile,
             batch_runner=batch_runner,
+            safeguard_check=safeguard_check,
         )
     mask, labels = _subset_labels(
         categories, positive="relaxation", negatives=("calmness",)
@@ -410,11 +419,12 @@ def run_corrected_analysis(
         topics=[topics[j] for j in np.flatnonzero(mask)],
         texts=[texts[j] for j in np.flatnonzero(mask)],
         records=subset_records,
-            checkpoint_root=checkpoint_root,
-            n_workers=n_workers,
-            profile=profile,
-            batch_runner=batch_runner,
-        )
+        checkpoint_root=checkpoint_root,
+        n_workers=n_workers,
+        profile=profile,
+        batch_runner=batch_runner,
+        safeguard_check=safeguard_check,
+    )
     results["awaiting_corrected_computation"] = {
         "fear": awaiting_block(original_results.get("exploratory", {}).get("fear")),
         "other_discriminants": {

@@ -36,6 +36,15 @@ def atomic_write_json(path: Path, payload: Any, *, compact: bool = False) -> Non
     tmp = path.with_name(path.name + ".tmp")
     tmp.write_text(encoded, encoding="utf-8")
     tmp.replace(path)
+    try:
+        from routerinterp.representations.t011_r1.volume_store import (
+            run_commit_hooks,
+        )
+
+        run_commit_hooks()
+    except Exception:
+        # Commit hooks are best-effort durability aids; write already succeeded.
+        pass
 
 
 def iteration_checkpoint_path(root: Path, name: str, iteration: int) -> Path:

@@ -1,38 +1,37 @@
 # T011-R1 Modal CPU migration
 
-**Status:** paid Modal CPU execution authorized under a `$30` incremental planning ceiling.  
-**Baseline correction:** T011-R1 statistical validity controls remain frozen.  
+**Status:** detached Modal CPU execution with durable Volume checkpoints.  
+**Authorization:** `T011-R1-modal-cpu-corrected-analysis` under a `$30` incremental planning ceiling.  
 **Original T011 archive:** `execution_records/t011/` is preserved unchanged.
 
-This note records the Modal CPU migration procedure. It does not change constructs, the 200-permutation schedule, nested folds, hyperparameter selection, `alpha = 0.05`, or chance AUROC `0.5`. Sealed test data remain closed.
+## Detached execution
 
-## Completed local work
+Paid analysis launches with `app.run(detach=True)` and `run_remaining_analysis.spawn(...)`. The ephemeral app survives laptop shutdown, network loss, and Cursor termination. Monitor with:
 
-The local T011-R1 process continues until a later checkpoint-boundary stop is explicitly confirmed. Completed iteration checkpoints are verified and copied before any stop.
+```bash
+modal app logs <app_id>
+modal volume ls routerinterp-t011-r1 checkpoints
+```
 
-## Checkpoint-boundary stop
+## Durable storage
 
-A safe stop occurs only after a complete iteration checkpoint is on disk. In-flight permutation work is not a stop point.
+Modal Volume `routerinterp-t011-r1` (v2) mounts at `/vol/t011_r1`.
 
-Procedure:
+- Iteration checkpoints: `/vol/t011_r1/checkpoints/*/iteration_*.json`
+- Permutation checkpoints: `/vol/t011_r1/checkpoints/*/iteration_*/permutations/`
+- Final artifacts: `/vol/t011_r1/artifacts/`
+- Controls / spend estimates: `/vol/t011_r1/controls/`
+- Stop flag: `/vol/t011_r1/STOP_AT_CHECKPOINT`
 
-1. Verify existing iteration checkpoints.
-2. Leave the live process running during preparation.
-3. Wait for the next complete `iteration_*.json`.
-4. Stop the live process only with an explicit `--confirm-stop` after that boundary.
-5. Resume from verified checkpoints. Resume still requires a verified git SHA. Source edits fail closed. Runtime files under `execution_records/t011_r1/` may be present.
+Volume commits run after checkpoint writes. Seed the Volume from verified local recoveries before cutover.
 
-## Modal CPU execution
+## Resume rules
 
-Independent permutation replicates are the parallel unit. Contrast-iterations remain sequential at the coordinator so nested residualization, bootstrap, and shared outer folds stay intact.
+Complete `iteration_*.json` files are skipped. Incomplete iterations resume from verified permutation checkpoints. Statistical methodology, nested folds, and 200 permutations are unchanged.
 
-Workers call the same `_permutation_job` kernel as local execution. Payloads are JSON-serialized arrays. Each completed replicate is written as a permutation checkpoint. Progress is recorded after every completed replicate.
+## Safeguards
 
-Paid launch requires the registered run `T011-R1-modal-cpu-corrected-analysis` and `T011_R1_MODAL_PAID_EXECUTE=1`. Projected expenditure above `$30` is refused before launch.
-
-## Resource planning
-
-Configurations of 32, 64, and 128 aggregate CPU cores are evaluated from measured one-core permutation throughput. Modal CPU Functions support at most 64 cores per container, so aggregate parallelism uses 1-core workers. The selected configuration is the shortest projected wall clock; expected expenditure is nearly occupancy-invariant because billing follows requested CPU and memory.
+Cloud-side checks enforce the planning ceiling (including prior spend), coordinator timeout, and stop-flag termination at iteration boundaries.
 
 ## Out of scope
 

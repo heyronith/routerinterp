@@ -4,6 +4,12 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T011-R1 — Detached Modal Volume migration (2026-12-17)
+
+- Migrated remaining corrected analysis to `app.run(detach=True)` with Modal Volume `routerinterp-t011-r1` for durable iteration/permutation checkpoints and artifacts.
+- Recovered and resumed all completed desperation iterations 0–7 plus relaxation iteration-0 permutation checkpoints. Cloud-side spend/runtime/stop safeguards enabled.
+- Laptop disconnection survival verified by bounded detach integration before cutover. Thresholds unchanged. No sealed-test access or T012.
+
 ### T011-R1 — Modal CPU execution authorization (2026-12-17)
 
 - Preserved the verified desperation iteration-0 checkpoint and terminated the unfinished local analysis. Unfinished iteration-1 permutations were discarded by authorization.
