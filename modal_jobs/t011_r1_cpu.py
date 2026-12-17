@@ -75,15 +75,39 @@ def integration_worker_spec() -> ResourceSpec:
     )
 
 
-def build_image(*, include_discovery: bool = False) -> Any:
+def build_image() -> Any:
     if modal is None:
         raise RuntimeError("modal is not installed")
-    image = (
+    return (
         modal.Image.debian_slim(python_version="3.11")
         .pip_install("numpy==2.5.5")
         .add_local_dir("src", remote_path="/root/src")
         .add_local_dir("configs", remote_path="/root/configs")
         .add_local_file("pyproject.toml", remote_path="/root/pyproject.toml")
+        .add_local_dir(
+            "execution_records/t010_b_r1/artifacts",
+            remote_path="/root/execution_records/t010_b_r1/artifacts",
+        )
+        .add_local_file(
+            "execution_records/t011/results.json",
+            remote_path="/root/execution_records/t011/results.json",
+        )
+        .add_local_file(
+            "data/prepared/development/records.jsonl",
+            remote_path="/root/data/prepared/development/records.jsonl",
+        )
+        .add_local_file(
+            "data/prepared/development/denoising_neutrals.jsonl",
+            remote_path="/root/data/prepared/development/denoising_neutrals.jsonl",
+        )
+        .add_local_file(
+            "execution_records/t011_r1/preserved/"
+            "desperation_versus_other_affect_iteration_0.json",
+            remote_path=(
+                "/root/execution_records/t011_r1/preserved/"
+                "desperation_versus_other_affect_iteration_0.json"
+            ),
+        )
         .env(
             {
                 "PYTHONPATH": "/root/src",
@@ -94,57 +118,17 @@ def build_image(*, include_discovery: bool = False) -> Any:
             }
         )
     )
-    if include_discovery:
-        image = (
-            image.add_local_dir(
-                "execution_records/t010_b_r1/artifacts",
-                remote_path="/root/execution_records/t010_b_r1/artifacts",
-            )
-            .add_local_file(
-                "execution_records/t011/results.json",
-                remote_path="/root/execution_records/t011/results.json",
-            )
-            .add_local_file(
-                "data/prepared/development/records.jsonl",
-                remote_path="/root/data/prepared/development/records.jsonl",
-            )
-            .add_local_file(
-                "data/prepared/development/denoising_neutrals.jsonl",
-                remote_path=(
-                    "/root/data/prepared/development/denoising_neutrals.jsonl"
-                ),
-            )
-            .add_local_file(
-                "execution_records/t011_r1/preserved/"
-                "desperation_versus_other_affect_iteration_0.json",
-                remote_path=(
-                    "/root/execution_records/t011_r1/preserved/"
-                    "desperation_versus_other_affect_iteration_0.json"
-                ),
-            )
-        )
-    return image
 
 
-def build_app(
-    *,
-    max_containers: int = SELECTED_MODAL_CORES,
-    include_discovery: bool = False,
-    integration: bool = False,
-) -> Any:
-    if modal is None:
-        raise RuntimeError("modal is not installed")
-    image = build_image(include_discovery=include_discovery)
+if modal is not None:
     app = modal.App(APP_NAME)
-    worker_spec = (
-        integration_worker_spec()
-        if integration
-        else worker_resource_spec(max_containers=max_containers)
-    )
-    worker_kwargs = function_kwargs_from_spec(worker_spec)
-    worker_kwargs["image"] = image
+    _IMAGE = build_image()
+    _WORKER_KWARGS = function_kwargs_from_spec(worker_resource_spec())
+    _WORKER_KWARGS["image"] = _IMAGE
+    _COORD_KWARGS = function_kwargs_from_spec(coordinator_resource_spec())
+    _COORD_KWARGS["image"] = _IMAGE
 
-    @app.function(**worker_kwargs)
+    @app.function(**_WORKER_KWARGS)
     def permutation_worker(payload: dict[str, Any]) -> dict[str, Any]:
         from routerinterp.representations.t011.io import refuse_test_path_open
         from routerinterp.representations.t011_r1.equivalence import payload_to_job
@@ -153,10 +137,7 @@ def build_app(
         refuse_test_path_open()
         return _permutation_job(payload_to_job(payload))
 
-    coord_kwargs = function_kwargs_from_spec(coordinator_resource_spec())
-    coord_kwargs["image"] = image
-
-    @app.function(**coord_kwargs)
+    @app.function(**_COORD_KWARGS)
     def run_remaining_analysis() -> dict[str, Any]:
         import json
         import shutil
@@ -258,4 +239,23 @@ def build_app(
 
     app.permutation_worker = permutation_worker  # type: ignore[attr-defined]
     app.run_remaining_analysis = run_remaining_analysis  # type: ignore[attr-defined]
+else:  # pragma: no cover
+    app = None
+    permutation_worker = None
+    run_remaining_analysis = None
+
+
+def build_app(
+    *,
+    max_containers: int = SELECTED_MODAL_CORES,
+    include_discovery: bool = False,
+    integration: bool = False,
+) -> Any:
+    del max_containers, include_discovery
+    if modal is None or app is None:
+        raise RuntimeError("modal is not installed")
+    worker = permutation_worker
+    if integration:
+        worker = permutation_worker.with_options(timeout=900, max_containers=8)
+    app.permutation_worker = worker  # type: ignore[attr-defined]
     return app

@@ -161,7 +161,7 @@ def run_integration_equivalence() -> dict[str, Any]:
         gpu_authorized=False,
     )
     estimate = validate_preflight(authorization, spec)
-    app = build_app(max_containers=8, include_discovery=False, integration=True)
+    app = build_app(integration=True)
     started = time.perf_counter()
     with app.run():
         app_id = _app_id(app)
@@ -402,11 +402,7 @@ def launch_paid_modal_cpu() -> dict[str, Any]:
     if not integration.get("ok"):
         raise RuntimeError("Modal CPU integration equivalence failed")
     _write(evidence / "modal_integration_equivalence.json", integration)
-    app = build_app(
-        max_containers=SELECTED_MODAL_CORES,
-        include_discovery=True,
-        integration=False,
-    )
+    app = build_app(integration=False)
     with app.run():
         app_id = _app_id(app)
         print(
