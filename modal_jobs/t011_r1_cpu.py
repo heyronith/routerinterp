@@ -81,6 +81,15 @@ def build_image() -> Any:
     return (
         modal.Image.debian_slim(python_version="3.12")
         .pip_install("numpy==2.5.5")
+        .env(
+            {
+                "PYTHONPATH": "/root/src",
+                "ROUTERINTERP_ROOT": "/root",
+                "OMP_NUM_THREADS": "1",
+                "OPENBLAS_NUM_THREADS": "1",
+                "MKL_NUM_THREADS": "1",
+            }
+        )
         .add_local_dir("src", remote_path="/root/src")
         .add_local_dir("configs", remote_path="/root/configs")
         .add_local_file("pyproject.toml", remote_path="/root/pyproject.toml")
@@ -107,15 +116,6 @@ def build_image() -> Any:
                 "/root/execution_records/t011_r1/preserved/"
                 "desperation_versus_other_affect_iteration_0.json"
             ),
-        )
-        .env(
-            {
-                "PYTHONPATH": "/root/src",
-                "ROUTERINTERP_ROOT": "/root",
-                "OMP_NUM_THREADS": "1",
-                "OPENBLAS_NUM_THREADS": "1",
-                "MKL_NUM_THREADS": "1",
-            }
         )
     )
 
