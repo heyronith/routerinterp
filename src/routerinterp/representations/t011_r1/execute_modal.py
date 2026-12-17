@@ -517,13 +517,18 @@ def _write_archive(
 
 def launch_detached_modal_cpu(
     *,
-    already_spent_usd: float,
+    already_spent_usd: float | None = None,
     remaining_iteration_blocks: int = REMAINING_AFTER_RECOVERY,
 ) -> dict[str, Any]:
     require_paid_modal_authorization()
     refuse_test_path_open()
     sha, tree = require_verified_git_sha(allow_dirty=False)
     root = repo_root()
+    reconciliation = reconcile_t011_r1_expenditure(root, use_live_billing=True)
+    if already_spent_usd is None:
+        already_spent_usd = float(reconciliation["cumulative_spent_usd"])
+    evidence = root / "execution_records" / EVIDENCE_DIRNAME
+    _write(evidence / "expenditure_reconciliation.json", reconciliation)
     recovered_sixteen = verify_sixteen_completed_checkpoints(root)
     recovered = recovered_sixteen["desperation_versus_other_affect"]
     relax = recovered_sixteen["relaxation_versus_other_affect"]
@@ -552,7 +557,6 @@ def launch_detached_modal_cpu(
     )
     worker_estimate = validate_preflight(authorization, worker_resource_spec())
     coord_estimate = validate_preflight(authorization, coordinator_resource_spec())
-    evidence = root / "execution_records" / EVIDENCE_DIRNAME
     seed_manifest = stage_and_upload_volume_seed(
         root, already_spent_usd=already_spent_usd
     )
@@ -663,20 +667,12 @@ def launch_detached_modal_cpu(
 
 
 def main() -> None:
-    root = repo_root()
-    reconciliation = reconcile_t011_r1_expenditure(root, use_live_billing=True)
-    _write(
-        root
-        / "execution_records"
-        / EVIDENCE_DIRNAME
-        / "expenditure_reconciliation.json",
-        reconciliation,
-    )
     env_already = os.environ.get("T011_R1_ALREADY_SPENT_USD")
+    already: float | None
     if env_already is not None and env_already != "":
         already = float(env_already)
     else:
-        already = float(reconciliation["cumulative_spent_usd"])
+        already = None
     remaining = int(
         os.environ.get("T011_R1_REMAINING_BLOCKS", str(REMAINING_AFTER_RECOVERY))
     )
