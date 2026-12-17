@@ -1,0 +1,286 @@
+{
+  "attempt_id": "8652dd2236544f789adb8178d13e1592",
+  "checksums_matched": true,
+  "contact_modal": true,
+  "evidence_dir": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t010_r6/8652dd2236544f789adb8178d13e1592",
+  "get": {
+    "cmd": [
+      "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/.venv/bin/modal",
+      "volume",
+      "get",
+      "--force",
+      "routerinterp-models",
+      "t010/attempts/8652dd2236544f789adb8178d13e1592/retrieval_fixture",
+      "/var/folders/8g/l5nm356n3kz0qlghrlwq_9yh0000gn/T/routerinterp_t010_r6_ovvotywx/retrieval/retrieved"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "\u2713 Finished downloading files to local!\n"
+  },
+  "gpu_jobs_executed": false,
+  "listing": {
+    "cmd": [
+      "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/.venv/bin/modal",
+      "volume",
+      "ls",
+      "routerinterp-models",
+      "t010/attempts/8652dd2236544f789adb8178d13e1592/retrieval_fixture"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "t010/attempts/8652dd2236544f789adb8178d13e1592/retrieval_fixture/denoising_neutral\nt010/attempts/8652dd2236544f789adb8178d13e1592/retrieval_fixture/primary\n"
+  },
+  "local": {
+    "denoising_record_ids": [
+      "d-001"
+    ],
+    "ok": true,
+    "primary_record_ids": [
+      "p-001",
+      "p-002"
+    ],
+    "root": "/var/folders/8g/l5nm356n3kz0qlghrlwq_9yh0000gn/T/routerinterp_t010_r6_ovvotywx/retrieval/local_fixture",
+    "verification": {
+      "aligned": true,
+      "complete": true,
+      "denoising_neutral": {
+        "aligned": true,
+        "artifact_sha256": {
+          "d-001": "a8bb830b14ece4db690bda0b33d818aa5160ee1efc91cb445001e9b177606651"
+        },
+        "complete": true,
+        "finite": true,
+        "identity": {
+          "checkpoint_hash": "035a9ad5f213bbab0db1fb48fdbdcc9c790e128cae5bee454ac361af53d9e9db",
+          "checkpoint_id": "cpu_fixture",
+          "dataset_hash": "411475270dad174692fd3a40a3761e413c03599278a00108db0cca6e20734e8e",
+          "execution_config": {
+            "add_bos": false,
+            "add_eos": false,
+            "batch_size": 1,
+            "capture_site": "end_of_core_carried_state_before_input_reinjection",
+            "dtype": "float32",
+            "gpu": null,
+            "inference_mode_required": true,
+            "pinned_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+            "policy_id": "ITR-01-R3-path-C-locked",
+            "runtime_mode": "cpu_fixture",
+            "special_token_policy": "cpu_fixture_char",
+            "torch_cuda_pin": "2.6.0+cu124"
+          },
+          "execution_config_sha256": "fa46ca22f5bd765f6de6b445c46a0e16c9825f97fe2a90b874fb1e1d5162b36e",
+          "extraction_policy_id": "ITR-01-R3-path-C-locked",
+          "model_revision": "cpu_fixture",
+          "pool": "denoising_neutral",
+          "record_text_hashes": {
+            "d-001": "bb96eb5a05eabf4f92589602fd216c1cc6720c365f269871a23488bc209aa16b"
+          },
+          "runtime_mode": "cpu_fixture",
+          "tokenizer_json_sha256": "2d3bc956b4bb25951e29eb96ab8d6fd61603495a6371685927a5a46713f04d2d",
+          "tokenizer_revision": "cpu_fixture_char",
+          "vad_lexicon_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "vad_lexicon_status": "cpu_fixture"
+        },
+        "manifest_checksum_verified": true,
+        "manifest_sha256": "fff6ab354e4ac942b771f8205a06303bca77be32da47db511d31e018dbd999fe",
+        "model_dim": 64,
+        "n_iterations": 4,
+        "n_records": 1,
+        "ok": true,
+        "pool": "denoising_neutral",
+        "record_ids": [
+          "d-001"
+        ]
+      },
+      "direction_estimated": false,
+      "finite": true,
+      "manifest_checksum_verified": true,
+      "model_dim": 64,
+      "n_iterations": 4,
+      "ok": true,
+      "pools_isolated": true,
+      "primary": {
+        "aligned": true,
+        "artifact_sha256": {
+          "p-001": "ab31b408ea630189f22ad80af6b7724f76c5df9961994a58e71025796f41fc5a",
+          "p-002": "ffb4774941e423804c7427e780add827a5750825029ce96000e4c4774e811403"
+        },
+        "complete": true,
+        "finite": true,
+        "identity": {
+          "checkpoint_hash": "035a9ad5f213bbab0db1fb48fdbdcc9c790e128cae5bee454ac361af53d9e9db",
+          "checkpoint_id": "cpu_fixture",
+          "dataset_hash": "88fe79905d1a389ecb051d3b6afd7be87c57704ee8ec38bcb8ab9c9df4475bbc",
+          "execution_config": {
+            "add_bos": false,
+            "add_eos": false,
+            "batch_size": 1,
+            "capture_site": "end_of_core_carried_state_before_input_reinjection",
+            "dtype": "float32",
+            "gpu": null,
+            "inference_mode_required": true,
+            "pinned_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+            "policy_id": "ITR-01-R3-path-C-locked",
+            "runtime_mode": "cpu_fixture",
+            "special_token_policy": "cpu_fixture_char",
+            "torch_cuda_pin": "2.6.0+cu124"
+          },
+          "execution_config_sha256": "fa46ca22f5bd765f6de6b445c46a0e16c9825f97fe2a90b874fb1e1d5162b36e",
+          "extraction_policy_id": "ITR-01-R3-path-C-locked",
+          "model_revision": "cpu_fixture",
+          "pool": "primary",
+          "record_text_hashes": {
+            "p-001": "fad871ff37d3668d9db644de227761ece6f162d25a1263aa5855b85221eeec64",
+            "p-002": "e5d711f895c38ccc64a5df03fff22d39f7a57a24526ae9ed538a51f314e56be7"
+          },
+          "runtime_mode": "cpu_fixture",
+          "tokenizer_json_sha256": "2d3bc956b4bb25951e29eb96ab8d6fd61603495a6371685927a5a46713f04d2d",
+          "tokenizer_revision": "cpu_fixture_char",
+          "vad_lexicon_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "vad_lexicon_status": "cpu_fixture"
+        },
+        "manifest_checksum_verified": true,
+        "manifest_sha256": "e734e849ac5f8b587fb628b08d2cd238872efef84ad7169a3ebf5115f05ea7c0",
+        "model_dim": 64,
+        "n_iterations": 4,
+        "n_records": 2,
+        "ok": true,
+        "pool": "primary",
+        "record_ids": [
+          "p-001",
+          "p-002"
+        ]
+      }
+    }
+  },
+  "monitor_root": "/var/folders/8g/l5nm356n3kz0qlghrlwq_9yh0000gn/T/routerinterp_t010_monitor/8652dd2236544f789adb8178d13e1592",
+  "ok": true,
+  "put": {
+    "cmd": [
+      "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/.venv/bin/modal",
+      "volume",
+      "put",
+      "routerinterp-models",
+      "/var/folders/8g/l5nm356n3kz0qlghrlwq_9yh0000gn/T/routerinterp_t010_r6_ovvotywx/retrieval/local_fixture",
+      "t010/attempts/8652dd2236544f789adb8178d13e1592/retrieval_fixture"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "\u2713 Uploaded directory \n'/var/folders/8g/l5nm356n3kz0qlghrlwq_9yh0000gn/T/routerinterp_t010_r6_ovvotywx/\nretrieval/local_fixture' to \n't010/attempts/8652dd2236544f789adb8178d13e1592/retrieval_fixture'\n"
+  },
+  "remote_path": "t010/attempts/8652dd2236544f789adb8178d13e1592/retrieval_fixture",
+  "retrieved": {
+    "aligned": true,
+    "complete": true,
+    "denoising_neutral": {
+      "aligned": true,
+      "artifact_sha256": {
+        "d-001": "a8bb830b14ece4db690bda0b33d818aa5160ee1efc91cb445001e9b177606651"
+      },
+      "complete": true,
+      "finite": true,
+      "identity": {
+        "checkpoint_hash": "035a9ad5f213bbab0db1fb48fdbdcc9c790e128cae5bee454ac361af53d9e9db",
+        "checkpoint_id": "cpu_fixture",
+        "dataset_hash": "411475270dad174692fd3a40a3761e413c03599278a00108db0cca6e20734e8e",
+        "execution_config": {
+          "add_bos": false,
+          "add_eos": false,
+          "batch_size": 1,
+          "capture_site": "end_of_core_carried_state_before_input_reinjection",
+          "dtype": "float32",
+          "gpu": null,
+          "inference_mode_required": true,
+          "pinned_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+          "policy_id": "ITR-01-R3-path-C-locked",
+          "runtime_mode": "cpu_fixture",
+          "special_token_policy": "cpu_fixture_char",
+          "torch_cuda_pin": "2.6.0+cu124"
+        },
+        "execution_config_sha256": "fa46ca22f5bd765f6de6b445c46a0e16c9825f97fe2a90b874fb1e1d5162b36e",
+        "extraction_policy_id": "ITR-01-R3-path-C-locked",
+        "model_revision": "cpu_fixture",
+        "pool": "denoising_neutral",
+        "record_text_hashes": {
+          "d-001": "bb96eb5a05eabf4f92589602fd216c1cc6720c365f269871a23488bc209aa16b"
+        },
+        "runtime_mode": "cpu_fixture",
+        "tokenizer_json_sha256": "2d3bc956b4bb25951e29eb96ab8d6fd61603495a6371685927a5a46713f04d2d",
+        "tokenizer_revision": "cpu_fixture_char",
+        "vad_lexicon_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "vad_lexicon_status": "cpu_fixture"
+      },
+      "manifest_checksum_verified": true,
+      "manifest_sha256": "fff6ab354e4ac942b771f8205a06303bca77be32da47db511d31e018dbd999fe",
+      "model_dim": 64,
+      "n_iterations": 4,
+      "n_records": 1,
+      "ok": true,
+      "pool": "denoising_neutral",
+      "record_ids": [
+        "d-001"
+      ]
+    },
+    "direction_estimated": false,
+    "finite": true,
+    "manifest_checksum_verified": true,
+    "model_dim": 64,
+    "n_iterations": 4,
+    "ok": true,
+    "pools_isolated": true,
+    "primary": {
+      "aligned": true,
+      "artifact_sha256": {
+        "p-001": "ab31b408ea630189f22ad80af6b7724f76c5df9961994a58e71025796f41fc5a",
+        "p-002": "ffb4774941e423804c7427e780add827a5750825029ce96000e4c4774e811403"
+      },
+      "complete": true,
+      "finite": true,
+      "identity": {
+        "checkpoint_hash": "035a9ad5f213bbab0db1fb48fdbdcc9c790e128cae5bee454ac361af53d9e9db",
+        "checkpoint_id": "cpu_fixture",
+        "dataset_hash": "88fe79905d1a389ecb051d3b6afd7be87c57704ee8ec38bcb8ab9c9df4475bbc",
+        "execution_config": {
+          "add_bos": false,
+          "add_eos": false,
+          "batch_size": 1,
+          "capture_site": "end_of_core_carried_state_before_input_reinjection",
+          "dtype": "float32",
+          "gpu": null,
+          "inference_mode_required": true,
+          "pinned_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+          "policy_id": "ITR-01-R3-path-C-locked",
+          "runtime_mode": "cpu_fixture",
+          "special_token_policy": "cpu_fixture_char",
+          "torch_cuda_pin": "2.6.0+cu124"
+        },
+        "execution_config_sha256": "fa46ca22f5bd765f6de6b445c46a0e16c9825f97fe2a90b874fb1e1d5162b36e",
+        "extraction_policy_id": "ITR-01-R3-path-C-locked",
+        "model_revision": "cpu_fixture",
+        "pool": "primary",
+        "record_text_hashes": {
+          "p-001": "fad871ff37d3668d9db644de227761ece6f162d25a1263aa5855b85221eeec64",
+          "p-002": "e5d711f895c38ccc64a5df03fff22d39f7a57a24526ae9ed538a51f314e56be7"
+        },
+        "runtime_mode": "cpu_fixture",
+        "tokenizer_json_sha256": "2d3bc956b4bb25951e29eb96ab8d6fd61603495a6371685927a5a46713f04d2d",
+        "tokenizer_revision": "cpu_fixture_char",
+        "vad_lexicon_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "vad_lexicon_status": "cpu_fixture"
+      },
+      "manifest_checksum_verified": true,
+      "manifest_sha256": "e734e849ac5f8b587fb628b08d2cd238872efef84ad7169a3ebf5115f05ea7c0",
+      "model_dim": 64,
+      "n_iterations": 4,
+      "n_records": 2,
+      "ok": true,
+      "pool": "primary",
+      "record_ids": [
+        "p-001",
+        "p-002"
+      ]
+    }
+  },
+  "retrieved_root": "/var/folders/8g/l5nm356n3kz0qlghrlwq_9yh0000gn/T/routerinterp_t010_r6_ovvotywx/retrieval/retrieved/retrieval_fixture",
+  "volume_output_subdir": "t010/attempts/8652dd2236544f789adb8178d13e1592/extraction"
+}

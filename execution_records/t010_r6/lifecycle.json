@@ -1,0 +1,127 @@
+{
+  "app_id": "ap-kyhW5hqIvsQQmbOKYSwY43",
+  "attempt_id": "8652dd2236544f789adb8178d13e1592",
+  "authorized_expenditure_usd": 4.0,
+  "contacted_modal": true,
+  "envelope": {
+    "billable_seconds": 910.0,
+    "cpu_cores": 8.0,
+    "cpu_usd": 0.095368,
+    "gpu": "L40S",
+    "gpu_usd": 0.50323,
+    "memory_gib": 48.0,
+    "memory_usd": 0.0969696,
+    "network_usd": 0.02,
+    "pinned_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+    "pinned_torch_cuda": "2.6.0+cu124",
+    "pricing_retrieved_date": "2026-12-13",
+    "pricing_source_url": "https://modal.com/pricing",
+    "resource_spec": {
+      "cpu_cores": 8.0,
+      "gpu": "L40S",
+      "max_containers": 1,
+      "max_runtime_seconds": 600.0,
+      "memory_gib": 48.0,
+      "min_containers": 0,
+      "network_egress_gib": 0.5,
+      "retries": 0,
+      "scaledown_window_seconds": 10.0,
+      "startup_overhead_seconds": 300.0,
+      "startup_timeout_seconds": 300.0,
+      "storage_gib_months": 1.0
+    },
+    "retries": 0,
+    "scaledown_window_seconds": 10.0,
+    "startup_included": true,
+    "startup_overhead_seconds": 300.0,
+    "startup_timeout_seconds": 300.0,
+    "storage_gib_months": 1.0,
+    "storage_usd": 0.09,
+    "total_usd": 0.8055675999999999,
+    "watchdog_seconds": 910.0
+  },
+  "error": "[Errno 2] No such file or directory: '/configs/dataset_qc.toml'",
+  "error_type": "FileNotFoundError",
+  "estimated_cost_usd": 0.8055675999999999,
+  "full_run_disabled": true,
+  "function_call_id": "fc-01MA0WKPNVHR5RPTVRJZ9324HQ",
+  "gate_authorized_usd": 4.0,
+  "git_commit_sha": "de4f1d77f3997ec71f07f85b769f7c876e80dd46",
+  "gpu_jobs_executed": true,
+  "independent_monitor": {
+    "acknowledged_app_id": "ap-kyhW5hqIvsQQmbOKYSwY43",
+    "aggregate_watchdog_seconds": 910.0,
+    "registered_app_id": "ap-kyhW5hqIvsQQmbOKYSwY43",
+    "started": true,
+    "stop": {
+      "monitor_left_armed": false,
+      "stopped": true
+    },
+    "stopped": true
+  },
+  "ledger_consumed_usd": 0.8055675999999999,
+  "measured_expenditure": {
+    "authorized_expenditure_usd": 4.0,
+    "cpu_usd_estimated": 0.095368,
+    "estimated_total_usd": 0.8055675999999999,
+    "gpu_jobs_executed": true,
+    "gpu_usd_estimated": 0.50323,
+    "ledger_consumed_usd": 0.8055675999999999,
+    "ledger_is_not_platform_billing": true,
+    "measured_cost_status": "unavailable",
+    "measured_usd": null,
+    "memory_usd_estimated": 0.0969696,
+    "platform_billing_status": "unavailable",
+    "platform_billing_usd": null,
+    "run_id": "T010-R6-pretrained-extraction-smoke",
+    "startup_included": true,
+    "storage_usd_estimated": 0.09,
+    "wall_seconds": 43.89729462494142
+  },
+  "mocked_backend": false,
+  "ok": false,
+  "result": null,
+  "run_id": "T010-R6-pretrained-extraction-smoke",
+  "status": "failed",
+  "termination_evidence": {
+    "app_id": "ap-kyhW5hqIvsQQmbOKYSwY43",
+    "app_id_matched": true,
+    "evidence_app_id": "ap-kyhW5hqIvsQQmbOKYSwY43",
+    "method": "app.stop+info",
+    "ok": true,
+    "state": "STOPPED",
+    "stopped_at": "2026-12-17 02:17:31.727902+00:00",
+    "stopped_by": "ronithworks",
+    "verified": true,
+    "version": null
+  },
+  "termination_verification": {
+    "app_id": "ap-kyhW5hqIvsQQmbOKYSwY43",
+    "app_id_matched": true,
+    "ok": true,
+    "require_verified_termination": true,
+    "state": "STOPPED",
+    "verified": true
+  },
+  "watchdog_seconds": 910.0,
+  "watchdog_stages": [
+    {
+      "detail": null,
+      "elapsed_seconds": 0.010034583043307066,
+      "remaining_seconds": 909.9899630829459,
+      "stage": "authorization_consumed"
+    },
+    {
+      "detail": null,
+      "elapsed_seconds": 10.626384292030707,
+      "remaining_seconds": 899.3735984999221,
+      "stage": "app_registered"
+    },
+    {
+      "detail": null,
+      "elapsed_seconds": 11.111428292002529,
+      "remaining_seconds": 898.8885701670079,
+      "stage": "submitted"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "attempt_id": "8652dd2236544f789adb8178d13e1592",
+  "baseline_commit": "810f01fe1b4ac332b5af258b8f79a5fed94638ba",
+  "dataset_hashes": {
+    "denoising_hash": "48944f4796088f66aa042bd2af83082e31c34823c20174132432da279f039460",
+    "development_hash": "61d0e0e0a40914ef4faa18cfa042866ea05880344739c35dcdb5e4d9067f22a1",
+    "joint_primary_and_denoising_hash": "0fedc7f5ec2220304728cabe69e10ae61ac43a32ee73fdd63d6464e75220755e",
+    "primary_dataset_hash": "e3af965e0abb1abc54a3816ddb5c1b1422ad7d171650d1a2d0a59f525adf01ce",
+    "test_hash": "7edf947bd0d367b884acc720b5513bdbf5318ed24126a536d5a3251c93781ec9"
+  },
+  "execution_commit": "de4f1d77f3997ec71f07f85b769f7c876e80dd46",
+  "gpu_jobs_executed": true,
+  "model_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+  "original_smoke_run_id": "T010-A-pretrained-extraction-smoke",
+  "policy_id": "ITR-01-R3-path-C-locked",
+  "python": "3.12.13 (main, Mar  3 2026, 12:39:30) [Clang 21.0.0 (clang-2100.0.123.102)]",
+  "r2_smoke_run_id": "T010-R2-pretrained-extraction-smoke",
+  "r4_smoke_run_id": "T010-R4-pretrained-extraction-smoke",
+  "recorded_at_utc": "2026-12-17T02:17:34.722061+00:00",
+  "run_id": "T010-R6-pretrained-extraction-smoke",
+  "task_id": "T010-R6"
+}

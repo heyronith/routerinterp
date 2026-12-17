@@ -1,0 +1,22 @@
+{
+  "attempt_id": "8652dd2236544f789adb8178d13e1592",
+  "entries": [
+    {
+      "created_modified": "2026-12-16 20:16:41-06:00",
+      "filename": "t010/attempts/8652dd2236544f789adb8178d13e1592/retrieval_fixture",
+      "size": 4096,
+      "type": "dir"
+    },
+    {
+      "created_modified": "2026-12-16 20:17:28-06:00",
+      "filename": "t010/attempts/8652dd2236544f789adb8178d13e1592/extraction",
+      "size": 7,
+      "type": "dir"
+    }
+  ],
+  "extraction_listing": [
+    "t010/attempts/8652dd2236544f789adb8178d13e1592/extraction/primary"
+  ],
+  "n_activation_vectors": 0,
+  "volume": "routerinterp-models"
+}

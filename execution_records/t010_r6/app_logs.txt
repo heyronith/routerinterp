@@ -1,0 +1,47 @@
+Building image im-cLqM1s85sVjWx6bycxc05d
+
+=> Step 0: FROM base
+
+=> Step 1: COPY . /
+Saving image...
+Image saved, took 662.19ms
+
+Built image im-cLqM1s85sVjWx6bycxc05d in 2.12s
+
+
+Traceback (most recent call last):
+  File "/pkg/modal/_runtime/container_io_manager.py", line 1000, in handle_input_exception
+    yield
+  File "/pkg/modal/_container_entrypoint.py", line 189, in run_input_sync
+    values = io_context.call_function_sync()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/pkg/modal/_runtime/container_io_manager.py", line 275, in call_function_sync
+    expected_value_or_values = self.finalized_function.callable(*args, **kwargs)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/modal_jobs/t010_runtime.py", line 193, in t010_extraction_orchestrator
+    body = run_pretrained_extraction_body(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/routerinterp/representations/job.py", line 651, in run_pretrained_extraction_body
+    extracted = extract_discovery_partitions(
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/routerinterp/representations/extract.py", line 285, in extract_discovery_partitions
+    primary = extract_pool(
+              ^^^^^^^^^^^^^
+  File "/root/routerinterp/representations/extract.py", line 192, in extract_pool
+    engine = QCEngine()
+             ^^^^^^^^^^
+  File "/root/routerinterp/datasets/qc.py", line 56, in __init__
+    self.cfg = cfg or load_qc_config()
+                      ^^^^^^^^^^^^^^^^
+  File "/root/routerinterp/datasets/config.py", line 22, in load_qc_config
+    return load_toml(repo_root() / "configs" / "dataset_qc.toml")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/routerinterp/datasets/config.py", line 13, in load_toml
+    with path.open("rb") as handle:
+         ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/pathlib.py", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/configs/dataset_qc.toml'
+Stopping app - user stopped from SDK.
+Stopping app - user stopped from SDK.

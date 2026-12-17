@@ -1,0 +1,11 @@
+{
+  "app_id": "ap-6QgHwZbZK9Nlpm9n4zxAhA",
+  "app_name": "routerinterp-pytorch-l40s-t010-extraction",
+  "created": "2026-12-16 09:37 CST",
+  "function": "t010_extraction_orchestrator",
+  "function_id": "fu-DKUyQ2BiCyyQfSo16OMquT",
+  "gpu": "1 x L40S GPU",
+  "independent_query": "modal app info",
+  "state": "stopped",
+  "stopped": "2026-12-16 09:37 CST"
+}

@@ -1,0 +1,8 @@
+{
+  "attempt_id": "8652dd2236544f789adb8178d13e1592",
+  "error": "[Errno 2] No such file or directory: '/configs/dataset_qc.toml'",
+  "error_type": "FileNotFoundError",
+  "lifecycle_recovered": true,
+  "ok": false,
+  "started_at_utc": "2026-12-17T02:16:32.693513+00:00"
+}

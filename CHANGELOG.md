@@ -8,8 +8,10 @@ All notable repository changes are recorded here. Experimental results are not e
 
 - Registered a fresh `T010-R6-pretrained-extraction-smoke` authorization under the `$4` cumulative planning budget.
 - Preserved historical original, R2, and R4 ledger consumes.
-- Pointed the execution entry at the R5 provenance-corrected pretrained extraction path.
-- One smoke execution is authorized. Full extraction, direction estimation, sealed test access, and T011 remain disabled.
+- Executed one pretrained smoke run on the R5 provenance-corrected path.
+- The L40S job reached extraction after checkpoint provenance verification and failed because remote `QCEngine` could not open `/configs/dataset_qc.toml`.
+- Activation vectors extracted: `0`. Scientific acceptance criteria were not met. No automatic retry.
+- Ledger consume `$3.2222704`. Immediate platform billing unavailable, not `$0`. Later recheck reports `$0.02273997`. Evidence `execution_records/t010_r6/`. T011 not started.
 
 ### T010-R5 — Checkpoint provenance correction (2026-12-16)
 

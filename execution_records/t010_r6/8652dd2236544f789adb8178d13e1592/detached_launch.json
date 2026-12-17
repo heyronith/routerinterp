@@ -1,0 +1,32 @@
+{
+  "aggregate_watchdog_seconds": 910.0,
+  "app_id": "ap-kyhW5hqIvsQQmbOKYSwY43",
+  "app_name": "routerinterp-pytorch-l40s-t010-extraction",
+  "contacted_modal": true,
+  "detached": true,
+  "full_run_disabled": true,
+  "function_call_id": "fc-01MA0WKPNVHR5RPTVRJZ9324HQ",
+  "genuinely_detached": true,
+  "git_commit_sha": "de4f1d77f3997ec71f07f85b769f7c876e80dd46",
+  "image_id": "im-9L567yuhHDNcr53kiOtBEC",
+  "launched_at_utc": "2026-12-17T02:16:59.243066+00:00",
+  "no_automatic_retries": true,
+  "policy_id": "ITR-01-R3-path-C-locked",
+  "resource_spec": {
+    "cpu_cores": 8.0,
+    "gpu": "L40S",
+    "max_containers": 1,
+    "max_runtime_seconds": 600.0,
+    "memory_gib": 48.0,
+    "min_containers": 0,
+    "network_egress_gib": 0.5,
+    "retries": 0,
+    "scaledown_window_seconds": 10.0,
+    "startup_overhead_seconds": 300.0,
+    "startup_timeout_seconds": 300.0,
+    "storage_gib_months": 1.0
+  },
+  "run_id": "T010-R6-pretrained-extraction-smoke",
+  "status": "detached_running",
+  "task_id": "T010"
+}

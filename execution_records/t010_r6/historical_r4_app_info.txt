@@ -1,0 +1,9 @@
+App:                            routerinterp-pytorch-l40s-t010-extraction
+App ID:                         ap-dnes2C9ezErxedm2YnXudz                
+State:                          stopped                                  
+Stopped:                        2026-12-16 18:34 CST · ronithworks       
+Created:                        2026-12-16 18:33 CST · ronithworks       
+
+Functions (1):
+  t010_extraction_orchestrator  fu-hHiGCDgvKiVHtjVdNtisFY 
+    1 × L40S GPU

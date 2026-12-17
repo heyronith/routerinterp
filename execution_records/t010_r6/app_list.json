@@ -1,0 +1,18 @@
+[
+  {
+    "app_id": "ap-kyhW5hqIvsQQmbOKYSwY43",
+    "description": "routerinterp-pytorch-l40s-t010-extraction",
+    "state": "stopped",
+    "tasks": "0",
+    "created_at": "2026-12-16 20:16:49-06:00",
+    "stopped_at": "2026-12-16 20:17:31-06:00"
+  },
+  {
+    "app_id": "ap-dnes2C9ezErxedm2YnXudz",
+    "description": "routerinterp-pytorch-l40s-t010-extraction",
+    "state": "stopped",
+    "tasks": "0",
+    "created_at": "2026-12-16 18:33:16-06:00",
+    "stopped_at": "2026-12-16 18:34:01-06:00"
+  }
+]
