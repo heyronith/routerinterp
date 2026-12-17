@@ -1,0 +1,3 @@
+t010/attempts/a3b9fc6821884416a8c82d45c6566fc0/extraction/remote_payload.json
+t010/attempts/a3b9fc6821884416a8c82d45c6566fc0/extraction/primary
+t010/attempts/a3b9fc6821884416a8c82d45c6566fc0/extraction/denoising_neutral

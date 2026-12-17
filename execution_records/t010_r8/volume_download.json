@@ -1,0 +1,31 @@
+{
+  "attempt_id": "a3b9fc6821884416a8c82d45c6566fc0",
+  "dest": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t010_r8/artifacts",
+  "get": {
+    "cmd": [
+      "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/.venv/bin/modal",
+      "volume",
+      "get",
+      "--force",
+      "routerinterp-models",
+      "t010/attempts/a3b9fc6821884416a8c82d45c6566fc0/extraction",
+      "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t010_r8/artifacts"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "\u2713 Finished downloading files to local!\n"
+  },
+  "listing": {
+    "cmd": [
+      "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/.venv/bin/modal",
+      "volume",
+      "ls",
+      "routerinterp-models",
+      "t010/attempts/a3b9fc6821884416a8c82d45c6566fc0/extraction"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "t010/attempts/a3b9fc6821884416a8c82d45c6566fc0/extraction/remote_payload.json\nt010/attempts/a3b9fc6821884416a8c82d45c6566fc0/extraction/primary\nt010/attempts/a3b9fc6821884416a8c82d45c6566fc0/extraction/denoising_neutral\n"
+  },
+  "remote": "t010/attempts/a3b9fc6821884416a8c82d45c6566fc0/extraction"
+}

@@ -1,0 +1,35 @@
+{
+  "geometry_checked_by_verify_extraction_output": true,
+  "independent_of_execute_summary": true,
+  "ok": true,
+  "vector_count": {
+    "all_vectors_1536": true,
+    "model_dim": 1536,
+    "n_activation_vectors": 48,
+    "n_records": 6,
+    "n_recurrences": 8,
+    "ok": true
+  },
+  "verify_extraction_output": {
+    "aligned": true,
+    "complete": true,
+    "denoising_n_records": 2,
+    "finite": true,
+    "manifest_checksum_verified": true,
+    "model_dim": 1536,
+    "n_iterations": 8,
+    "ok": true,
+    "pools_isolated": true,
+    "primary_identity": {
+      "checkpoint_id": "checkpoint_0119210",
+      "dtype": "bfloat16",
+      "gpu": "L40S",
+      "model_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+      "path_id": "C",
+      "runtime_mode": "pretrained_path_c",
+      "special_token_policy": "bos_no_eos",
+      "vad_lexicon_status": "verified"
+    },
+    "primary_n_records": 4
+  }
+}

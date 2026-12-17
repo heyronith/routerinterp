@@ -1,0 +1,784 @@
+{
+  "attempt_id": "a3b9fc6821884416a8c82d45c6566fc0",
+  "baseline": "cae56dce60ebb18e4cdf1051fbfcaf474dd0ae63",
+  "budget": {
+    "additional_paid_execution_authorized": true,
+    "any_activatable_t010_row": true,
+    "authorized_expenditure_usd": 5.0,
+    "cumulative_ceiling_usd": 5.0,
+    "execute_env": "ROUTERINTERP_T010_EXECUTE",
+    "fail_closed": true,
+    "full_run_authorized": false,
+    "full_run_disabled": true,
+    "gpu_jobs_authorized": true,
+    "original_smoke_authorized": true,
+    "pretrained_extraction_authorized": true,
+    "r2_smoke_authorized": true,
+    "r4_paid_execution_authorized": true,
+    "r4_smoke_authorized": true,
+    "r5_paid_execution_authorized": false,
+    "r6_paid_execution_authorized": true,
+    "r6_smoke_authorized": true,
+    "r7_gpu_paid_execution_authorized": false,
+    "r8_paid_execution_authorized": true,
+    "r8_smoke_authorized": true,
+    "t010_authorization_rows": [
+      {
+        "activatable": true,
+        "disabled": false,
+        "max_budget_usd": 1.0,
+        "run_id": "T010-A-pretrained-extraction-smoke",
+        "status": "active",
+        "task_id": "T010"
+      },
+      {
+        "activatable": true,
+        "disabled": false,
+        "max_budget_usd": 2.0,
+        "run_id": "T010-R2-pretrained-extraction-smoke",
+        "status": "active",
+        "task_id": "T010"
+      },
+      {
+        "activatable": true,
+        "disabled": false,
+        "max_budget_usd": 3.0,
+        "run_id": "T010-R4-pretrained-extraction-smoke",
+        "status": "active",
+        "task_id": "T010"
+      },
+      {
+        "activatable": true,
+        "disabled": false,
+        "max_budget_usd": 4.0,
+        "run_id": "T010-R6-pretrained-extraction-smoke",
+        "status": "active",
+        "task_id": "T010"
+      },
+      {
+        "activatable": true,
+        "disabled": false,
+        "max_budget_usd": 5.0,
+        "run_id": "T010-R8-pretrained-extraction-smoke",
+        "status": "active",
+        "task_id": "T010"
+      },
+      {
+        "activatable": false,
+        "disabled": true,
+        "max_budget_usd": 2.0,
+        "run_id": "T010-B-pretrained-extraction-full",
+        "status": "proposed",
+        "task_id": "T010"
+      }
+    ],
+    "task": "T010-R8"
+  },
+  "checkpoint": {
+    "app_id": "ap-ZU2XOgvWOtqeryd4fADGGE",
+    "artifact_dir": "/models/moe_huginn/500b",
+    "git_commit_sha": "13a1f88af247d44048f3921aa40da7cdbe7c0832",
+    "manifest_sha256": "9737e9164c83537845fc809a1f5217655f7587e3e0c29b632c77ff02dc33b421",
+    "manifest_verified": true,
+    "operation": "checkpoint_download",
+    "run_id": "T005-S0-checkpoint-download",
+    "status": "verified",
+    "workspace_id": "ronithworks"
+  },
+  "dataset_hashes": {
+    "denoising_hash": "48944f4796088f66aa042bd2af83082e31c34823c20174132432da279f039460",
+    "development_hash": "61d0e0e0a40914ef4faa18cfa042866ea05880344739c35dcdb5e4d9067f22a1",
+    "joint_primary_and_denoising_hash": "0fedc7f5ec2220304728cabe69e10ae61ac43a32ee73fdd63d6464e75220755e",
+    "primary_dataset_hash": "e3af965e0abb1abc54a3816ddb5c1b1422ad7d171650d1a2d0a59f525adf01ce",
+    "test_hash": "7edf947bd0d367b884acc720b5513bdbf5318ed24126a536d5a3251c93781ec9"
+  },
+  "dry_run": {
+    "authorized_expenditure_usd": 5.0,
+    "dry_run": {
+      "billable_seconds": 910.0,
+      "blocked_reason": null,
+      "estimate_breakdown_usd": {
+        "cpu": 0.095368,
+        "gpu": 0.50323,
+        "memory": 0.0969696,
+        "network": 0.02,
+        "storage": 0.09
+      },
+      "estimate_usd": 0.8055675999999999,
+      "notes": "Application-side estimate only; not a Modal billing cap. Includes requested runtime, conservative startup overhead, scaledown window, max_containers, and retries. Plan credits are not authorization.",
+      "pricing_retrieved_date": "2026-12-13",
+      "pricing_source_url": "https://modal.com/pricing",
+      "resource": {
+        "cpu_cores": 8.0,
+        "gpu": "L40S",
+        "max_containers": 1,
+        "max_runtime_seconds": 600.0,
+        "memory_gib": 48.0,
+        "min_containers": 0,
+        "network_egress_gib": 0.5,
+        "retries": 0,
+        "scaledown_window_seconds": 10.0,
+        "startup_overhead_seconds": 300.0,
+        "startup_timeout_seconds": 300.0,
+        "storage_gib_months": 1.0
+      },
+      "submission_allowed": true,
+      "would_contact_modal": false
+    },
+    "envelope": {
+      "billable_seconds": 910.0,
+      "cpu_cores": 8.0,
+      "cpu_usd": 0.095368,
+      "gpu": "L40S",
+      "gpu_usd": 0.50323,
+      "memory_gib": 48.0,
+      "memory_usd": 0.0969696,
+      "network_usd": 0.02,
+      "pinned_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+      "pinned_torch_cuda": "2.6.0+cu124",
+      "pricing_retrieved_date": "2026-12-13",
+      "pricing_source_url": "https://modal.com/pricing",
+      "resource_spec": {
+        "cpu_cores": 8.0,
+        "gpu": "L40S",
+        "max_containers": 1,
+        "max_runtime_seconds": 600.0,
+        "memory_gib": 48.0,
+        "min_containers": 0,
+        "network_egress_gib": 0.5,
+        "retries": 0,
+        "scaledown_window_seconds": 10.0,
+        "startup_overhead_seconds": 300.0,
+        "startup_timeout_seconds": 300.0,
+        "storage_gib_months": 1.0
+      },
+      "retries": 0,
+      "scaledown_window_seconds": 10.0,
+      "startup_included": true,
+      "startup_overhead_seconds": 300.0,
+      "startup_timeout_seconds": 300.0,
+      "storage_gib_months": 1.0,
+      "storage_usd": 0.09,
+      "total_usd": 0.8055675999999999,
+      "watchdog_seconds": 910.0
+    },
+    "full_run_disabled": false,
+    "gpu_jobs_executed": false,
+    "run_id": "T010-R8-pretrained-extraction-smoke",
+    "submission_allowed": false,
+    "task": "T010-R8",
+    "would_contact_modal": false
+  },
+  "enforceable": {
+    "authorization_ceiling_usd": 5.0,
+    "authorized_expenditure_usd": 5.0,
+    "cumulative_ceiling_usd": 5.0,
+    "estimate_within_original_smoke_ceiling": true,
+    "full_run_disabled": true,
+    "gpu": "L40S",
+    "ledger_before": {
+      "consumed": {
+        "T010-A-pretrained-extraction-smoke": 0.8055675999999999,
+        "T010-R2-pretrained-extraction-smoke": 0.8055675999999999,
+        "T010-R4-pretrained-extraction-smoke": 0.8055675999999999,
+        "T010-R6-pretrained-extraction-smoke": 0.8055675999999999
+      },
+      "consumed_usd": 3.2222703999999998,
+      "reserved": {},
+      "reserved_usd": 0
+    },
+    "ledger_remaining_usd": 5.0,
+    "max_containers": 1,
+    "original_smoke_run_id": "T010-A-pretrained-extraction-smoke",
+    "prior_ledger_consumed_usd": 3.2222703999999998,
+    "prior_platform_billing_status": "unavailable",
+    "prior_platform_billing_usd": null,
+    "projected_cumulative_usd": 4.027838,
+    "projected_within_cumulative_ceiling": true,
+    "r2_smoke_run_id": "T010-R2-pretrained-extraction-smoke",
+    "r4_platform_billing_status": "available",
+    "r4_platform_billing_usd": 0.02364569,
+    "r4_smoke_run_id": "T010-R4-pretrained-extraction-smoke",
+    "r6_platform_billing_status": "available",
+    "r6_platform_billing_usd": 0.022739969999999998,
+    "r6_smoke_run_id": "T010-R6-pretrained-extraction-smoke",
+    "r8_smoke_run_id": "T010-R8-pretrained-extraction-smoke",
+    "retries": 0,
+    "smoke_only": true,
+    "timeout_seconds": 600,
+    "watchdog_seconds": 910.0
+  },
+  "envelope": {
+    "billable_seconds": 910.0,
+    "cpu_cores": 8.0,
+    "cpu_usd": 0.095368,
+    "executed": false,
+    "full_run_disabled": true,
+    "gpu": "L40S",
+    "gpu_jobs_executed": false,
+    "gpu_usd": 0.50323,
+    "memory_gib": 48.0,
+    "memory_usd": 0.0969696,
+    "network_usd": 0.02,
+    "pinned_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+    "pinned_torch_cuda": "2.6.0+cu124",
+    "pricing_retrieved_date": "2026-12-13",
+    "pricing_source_url": "https://modal.com/pricing",
+    "proposed_ceiling_usd": 1.0,
+    "resource_spec": {
+      "cpu_cores": 8.0,
+      "gpu": "L40S",
+      "max_containers": 1,
+      "max_runtime_seconds": 600.0,
+      "memory_gib": 48.0,
+      "min_containers": 0,
+      "network_egress_gib": 0.5,
+      "retries": 0,
+      "scaledown_window_seconds": 10.0,
+      "startup_overhead_seconds": 300.0,
+      "startup_timeout_seconds": 300.0,
+      "storage_gib_months": 1.0
+    },
+    "retries": 0,
+    "run_id": "T010-R8-pretrained-extraction-smoke",
+    "scaledown_window_seconds": 10.0,
+    "scope": "pretrained_extraction_smoke",
+    "startup_included": true,
+    "startup_overhead_seconds": 300.0,
+    "startup_timeout_seconds": 300.0,
+    "storage_gib_months": 1.0,
+    "storage_usd": 0.09,
+    "total_usd": 0.8055675999999999,
+    "watchdog_seconds": 910.0,
+    "within_proposed_ceiling": true
+  },
+  "evidence_dir": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t010_r8/a3b9fc6821884416a8c82d45c6566fc0",
+  "failed_r4_billing": {
+    "app_id": "ap-dnes2C9ezErxedm2YnXudz",
+    "platform_billing_status": "available",
+    "platform_billing_usd": 0.02364569,
+    "raw_available": true,
+    "report_returncode": 0,
+    "report_stderr": "",
+    "rows": [
+      {
+        "cost": "0.00329892",
+        "description": "routerinterp-pytorch-l40s-t010-extraction",
+        "environment": "main",
+        "interval_start": "2026-12-17T00:00:00",
+        "object_id": "ap-dnes2C9ezErxedm2YnXudz",
+        "resource": "Memory"
+      },
+      {
+        "cost": "0.01709596",
+        "description": "routerinterp-pytorch-l40s-t010-extraction",
+        "environment": "main",
+        "interval_start": "2026-12-17T00:00:00",
+        "object_id": "ap-dnes2C9ezErxedm2YnXudz",
+        "resource": "L40S"
+      },
+      {
+        "cost": "0.00325081",
+        "description": "routerinterp-pytorch-l40s-t010-extraction",
+        "environment": "main",
+        "interval_start": "2026-12-17T00:00:00",
+        "object_id": "ap-dnes2C9ezErxedm2YnXudz",
+        "resource": "CPU"
+      }
+    ]
+  },
+  "failed_r6_billing": {
+    "app_id": "ap-kyhW5hqIvsQQmbOKYSwY43",
+    "platform_billing_status": "available",
+    "platform_billing_usd": 0.022739969999999998,
+    "raw_available": true,
+    "report_returncode": 0,
+    "report_stderr": "",
+    "rows": [
+      {
+        "cost": "0.00312629",
+        "description": "routerinterp-pytorch-l40s-t010-extraction",
+        "environment": "main",
+        "interval_start": "2026-12-17T02:00:00",
+        "object_id": "ap-kyhW5hqIvsQQmbOKYSwY43",
+        "resource": "CPU"
+      },
+      {
+        "cost": "0.00317256",
+        "description": "routerinterp-pytorch-l40s-t010-extraction",
+        "environment": "main",
+        "interval_start": "2026-12-17T02:00:00",
+        "object_id": "ap-kyhW5hqIvsQQmbOKYSwY43",
+        "resource": "Memory"
+      },
+      {
+        "cost": "0.01644112",
+        "description": "routerinterp-pytorch-l40s-t010-extraction",
+        "environment": "main",
+        "interval_start": "2026-12-17T02:00:00",
+        "object_id": "ap-kyhW5hqIvsQQmbOKYSwY43",
+        "resource": "L40S"
+      }
+    ]
+  },
+  "failed_t010_billing": {
+    "app_id": "ap-6QgHwZbZK9Nlpm9n4zxAhA",
+    "platform_billing_status": "unavailable",
+    "platform_billing_usd": null,
+    "raw_available": true,
+    "report_returncode": 0,
+    "report_stderr": "",
+    "rows": []
+  },
+  "git_commit_sha": "a8f3ec134993f7e1104d62fe6eef14ed0c619eae",
+  "kwargs": {
+    "cpu": 8.0,
+    "gpu": "L40S",
+    "max_containers": 1,
+    "memory": 49152,
+    "min_containers": 0,
+    "retries": 0,
+    "scaledown_window": 10,
+    "startup_timeout": 300,
+    "timeout": 600
+  },
+  "lexicon_ok": true,
+  "lexicon_sha256": "42c718817fc91d5c133581b24b0bb31d2b14a0b16edb19bc6ce6ab70343e5a45",
+  "locked_policy": {
+    "atomic_writes_required": true,
+    "attention_backend": "sdpa_flash",
+    "authorized_expenditure_usd": 5.0,
+    "batch_size": 1,
+    "caller_supplied_lexicon_forbidden_on_pretrained": true,
+    "capture_site": "end_of_core_carried_state_before_input_reinjection",
+    "dataset_hashes": {
+      "denoising_hash": "48944f4796088f66aa042bd2af83082e31c34823c20174132432da279f039460",
+      "development_hash": "61d0e0e0a40914ef4faa18cfa042866ea05880344739c35dcdb5e4d9067f22a1",
+      "joint_primary_and_denoising_hash": "0fedc7f5ec2220304728cabe69e10ae61ac43a32ee73fdd63d6464e75220755e",
+      "primary_dataset_hash": "e3af965e0abb1abc54a3816ddb5c1b1422ad7d171650d1a2d0a59f525adf01ce",
+      "test_hash": "7edf947bd0d367b884acc720b5513bdbf5318ed24126a536d5a3251c93781ec9"
+    },
+    "direction_estimation_forbidden": true,
+    "discovery_only": true,
+    "dtype": "bfloat16",
+    "execution_config_bound_to_identity": true,
+    "full_run_disabled": true,
+    "gpu": "L40S",
+    "identity_bound_resume": true,
+    "inference_mode_required": true,
+    "last_token_policy": "last_non_truncated_token",
+    "n_recurrences": 8,
+    "path_id": "C",
+    "physical_layer": 19,
+    "pinned_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+    "pins": {
+      "checkpoint_id": "checkpoint_0119210",
+      "coda_layers": 8,
+      "hub_id": "IFM/LoopedLM-P1-moe-huginn-500b",
+      "hub_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+      "loop_times": 8,
+      "manifest_sha256": "9737e9164c83537845fc809a1f5217655f7587e3e0c29b632c77ff02dc33b421",
+      "model_dim": 1536,
+      "num_layers": 28,
+      "prelude_layers": 8,
+      "recurrent_layers": 12
+    },
+    "platform_billing_required_for_measured_cost": true,
+    "policy_id": "ITR-01-R3-path-C-locked",
+    "proposed_smoke_ceiling_usd": 1.0,
+    "rmsnorm_affine_gain_mode": "kernel_param_dtype",
+    "row_index": 0,
+    "silent_truncation_forbidden": true,
+    "smoke_aggregate_watchdog_seconds": 910.0,
+    "smoke_max_runtime_seconds": 600.0,
+    "special_token_policy": "bos_no_eos",
+    "t011_forbidden": true,
+    "task": "T010-R8",
+    "test_narratives_forbidden": true,
+    "torch_cuda_pin": "2.6.0+cu124",
+    "vad_provenance_bound_to_identity": true,
+    "validation_narratives_forbidden": true,
+    "verified_termination_required": true
+  },
+  "monitor_root": "/var/folders/8g/l5nm356n3kz0qlghrlwq_9yh0000gn/T/routerinterp_t010_monitor/a3b9fc6821884416a8c82d45c6566fc0",
+  "ok": true,
+  "pinned_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+  "policy_id": "ITR-01-R3-path-C-locked",
+  "readiness": {
+    "additional_paid_execution_authorized": true,
+    "attempt_id": "a3b9fc6821884416a8c82d45c6566fc0",
+    "authorization_consumed": false,
+    "authorized_expenditure_usd": 5.0,
+    "baseline": "cae56dce60ebb18e4cdf1051fbfcaf474dd0ae63",
+    "budget": {
+      "additional_paid_execution_authorized": true,
+      "any_activatable_t010_row": true,
+      "authorized_expenditure_usd": 5.0,
+      "cumulative_ceiling_usd": 5.0,
+      "execute_env": "ROUTERINTERP_T010_EXECUTE",
+      "fail_closed": true,
+      "full_run_authorized": false,
+      "full_run_disabled": true,
+      "gpu_jobs_authorized": true,
+      "original_smoke_authorized": true,
+      "pretrained_extraction_authorized": true,
+      "r2_smoke_authorized": true,
+      "r4_paid_execution_authorized": true,
+      "r4_smoke_authorized": true,
+      "r5_paid_execution_authorized": false,
+      "r6_paid_execution_authorized": true,
+      "r6_smoke_authorized": true,
+      "r7_gpu_paid_execution_authorized": false,
+      "r8_paid_execution_authorized": true,
+      "r8_smoke_authorized": true,
+      "t010_authorization_rows": [
+        {
+          "activatable": true,
+          "disabled": false,
+          "max_budget_usd": 1.0,
+          "run_id": "T010-A-pretrained-extraction-smoke",
+          "status": "active",
+          "task_id": "T010"
+        },
+        {
+          "activatable": true,
+          "disabled": false,
+          "max_budget_usd": 2.0,
+          "run_id": "T010-R2-pretrained-extraction-smoke",
+          "status": "active",
+          "task_id": "T010"
+        },
+        {
+          "activatable": true,
+          "disabled": false,
+          "max_budget_usd": 3.0,
+          "run_id": "T010-R4-pretrained-extraction-smoke",
+          "status": "active",
+          "task_id": "T010"
+        },
+        {
+          "activatable": true,
+          "disabled": false,
+          "max_budget_usd": 4.0,
+          "run_id": "T010-R6-pretrained-extraction-smoke",
+          "status": "active",
+          "task_id": "T010"
+        },
+        {
+          "activatable": true,
+          "disabled": false,
+          "max_budget_usd": 5.0,
+          "run_id": "T010-R8-pretrained-extraction-smoke",
+          "status": "active",
+          "task_id": "T010"
+        },
+        {
+          "activatable": false,
+          "disabled": true,
+          "max_budget_usd": 2.0,
+          "run_id": "T010-B-pretrained-extraction-full",
+          "status": "proposed",
+          "task_id": "T010"
+        }
+      ],
+      "task": "T010-R8"
+    },
+    "checkpoint_record": {
+      "app_id": "ap-ZU2XOgvWOtqeryd4fADGGE",
+      "artifact_dir": "/models/moe_huginn/500b",
+      "git_commit_sha": "13a1f88af247d44048f3921aa40da7cdbe7c0832",
+      "manifest_sha256": "9737e9164c83537845fc809a1f5217655f7587e3e0c29b632c77ff02dc33b421",
+      "manifest_verified": true,
+      "operation": "checkpoint_download",
+      "run_id": "T005-S0-checkpoint-download",
+      "status": "verified",
+      "workspace_id": "ronithworks"
+    },
+    "contact_modal": true,
+    "cumulative_ceiling_usd": 5.0,
+    "destinations": {
+      "attempt_id": "a3b9fc6821884416a8c82d45c6566fc0",
+      "evidence_dir": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t010_r8/a3b9fc6821884416a8c82d45c6566fc0",
+      "legacy_shared_monitor_forbidden": true,
+      "legacy_shared_output_forbidden": true,
+      "monitor_root": "/var/folders/8g/l5nm356n3kz0qlghrlwq_9yh0000gn/T/routerinterp_t010_monitor/a3b9fc6821884416a8c82d45c6566fc0",
+      "volume_output_subdir": "t010/attempts/a3b9fc6821884416a8c82d45c6566fc0/extraction"
+    },
+    "envelope_total_usd": 0.8055675999999999,
+    "full_run_disabled": true,
+    "gpu": "L40S",
+    "gpu_jobs_executed": false,
+    "launch_path": {
+      "additional_paid_execution_authorized": true,
+      "attempt_isolated_evidence": true,
+      "lexicon_staging_idempotent": true,
+      "ok": true,
+      "order": [
+        "refuse_if_additional_paid_execution_unauthorized",
+        "production_noncompute_preflight",
+        "consume_authorization",
+        "create_detached_app",
+        "stage_verified_lexicon",
+        "open_detached_app_context",
+        "monitor_register_and_ack",
+        "spawn_detached_extraction"
+      ]
+    },
+    "launch_sdk": {
+      "batch_upload_force_default": true,
+      "ok": true,
+      "required_tokens": {
+        "App.run": "detach",
+        "Image.from_id": "image_id",
+        "Volume.batch_upload": "force",
+        "Volume.from_name": "create_if_missing",
+        "Volume.listdir": "path",
+        "Volume.read_file": "path"
+      },
+      "sdk_version": "1.7.0",
+      "signatures": {
+        "App.run": "(self, *, name: str | None = None, client: modal.client._Client | None = None, detach: bool = False, interactive: bool = False, environment_name: str | None = None) -> AsyncContextManager[ForwardRef('_App')]",
+        "Image.from_id": "(cls, image_id: str, client: 'modal.client.Client | None' = None) -> Self",
+        "Volume.batch_upload": "(self, force: bool = False) -> AsyncContextManager[ForwardRef('_AbstractVolumeUploadContextManager')]",
+        "Volume.from_name": "(name: str, *, environment_name: str | None = None, create_if_missing: bool = False, version: 'modal_proto.api_pb2.VolumeFsVersion.ValueType | None' = None, create_options: 'VolumeCreateOptions | None' = None, client: modal.client._Client | None = None) -> '_Volume'",
+        "Volume.hydrate": "(self, client: modal.client._Client | None = None) -> Self",
+        "Volume.info": "(self) -> modal.types.VolumeInfo",
+        "Volume.listdir": "(self, path: str, *, recursive: bool = False) -> list[modal.types.FileEntry]",
+        "Volume.read_file": "(self, path: str) -> collections.abc.AsyncGenerator[bytes, None]"
+      }
+    },
+    "ledger_after": {
+      "consumed": {
+        "T010-A-pretrained-extraction-smoke": 0.8055675999999999,
+        "T010-R2-pretrained-extraction-smoke": 0.8055675999999999,
+        "T010-R4-pretrained-extraction-smoke": 0.8055675999999999,
+        "T010-R6-pretrained-extraction-smoke": 0.8055675999999999
+      },
+      "reserved": {}
+    },
+    "ledger_before": {
+      "consumed": {
+        "T010-A-pretrained-extraction-smoke": 0.8055675999999999,
+        "T010-R2-pretrained-extraction-smoke": 0.8055675999999999,
+        "T010-R4-pretrained-extraction-smoke": 0.8055675999999999,
+        "T010-R6-pretrained-extraction-smoke": 0.8055675999999999
+      },
+      "reserved": {}
+    },
+    "ledger_preserved": true,
+    "lexicon_local_ok": true,
+    "locked_policy": {
+      "atomic_writes_required": true,
+      "attention_backend": "sdpa_flash",
+      "authorized_expenditure_usd": 5.0,
+      "batch_size": 1,
+      "caller_supplied_lexicon_forbidden_on_pretrained": true,
+      "capture_site": "end_of_core_carried_state_before_input_reinjection",
+      "dataset_hashes": {
+        "denoising_hash": "48944f4796088f66aa042bd2af83082e31c34823c20174132432da279f039460",
+        "development_hash": "61d0e0e0a40914ef4faa18cfa042866ea05880344739c35dcdb5e4d9067f22a1",
+        "joint_primary_and_denoising_hash": "0fedc7f5ec2220304728cabe69e10ae61ac43a32ee73fdd63d6464e75220755e",
+        "primary_dataset_hash": "e3af965e0abb1abc54a3816ddb5c1b1422ad7d171650d1a2d0a59f525adf01ce",
+        "test_hash": "7edf947bd0d367b884acc720b5513bdbf5318ed24126a536d5a3251c93781ec9"
+      },
+      "direction_estimation_forbidden": true,
+      "discovery_only": true,
+      "dtype": "bfloat16",
+      "execution_config_bound_to_identity": true,
+      "full_run_disabled": true,
+      "gpu": "L40S",
+      "identity_bound_resume": true,
+      "inference_mode_required": true,
+      "last_token_policy": "last_non_truncated_token",
+      "n_recurrences": 8,
+      "path_id": "C",
+      "physical_layer": 19,
+      "pinned_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+      "pins": {
+        "checkpoint_id": "checkpoint_0119210",
+        "coda_layers": 8,
+        "hub_id": "IFM/LoopedLM-P1-moe-huginn-500b",
+        "hub_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+        "loop_times": 8,
+        "manifest_sha256": "9737e9164c83537845fc809a1f5217655f7587e3e0c29b632c77ff02dc33b421",
+        "model_dim": 1536,
+        "num_layers": 28,
+        "prelude_layers": 8,
+        "recurrent_layers": 12
+      },
+      "platform_billing_required_for_measured_cost": true,
+      "policy_id": "ITR-01-R3-path-C-locked",
+      "proposed_smoke_ceiling_usd": 1.0,
+      "rmsnorm_affine_gain_mode": "kernel_param_dtype",
+      "row_index": 0,
+      "silent_truncation_forbidden": true,
+      "smoke_aggregate_watchdog_seconds": 910.0,
+      "smoke_max_runtime_seconds": 600.0,
+      "special_token_policy": "bos_no_eos",
+      "t011_forbidden": true,
+      "task": "T010-R8",
+      "test_narratives_forbidden": true,
+      "torch_cuda_pin": "2.6.0+cu124",
+      "vad_provenance_bound_to_identity": true,
+      "validation_narratives_forbidden": true,
+      "verified_termination_required": true
+    },
+    "modal_environment": {
+      "apps": {
+        "cmd": [
+          "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/.venv/bin/modal",
+          "app",
+          "list",
+          "--json"
+        ],
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "[\n  {\n    \"app_id\": \"ap-AYa487KslVJdxXvUff5qlC\",\n    \"description\": \"routerinterp-cpu-t010-r7-integration\",\n    \"state\": \"stopped\",\n    \"tasks\": \"0\",\n    \"created_at\": \"2026-12-16 20:53:01-06:00\",\n    \"stopped_at\": \"2026-12-16 20:53:59-06:00\"\n  },\n  {\n    \"app_id\": \"ap-kyhW5hqIvsQQmbOKYSwY43\",\n    \"description\": \"routerinterp-pytorch-l40s-t010-extraction\",\n    \"state\": \"stopped\",\n    \"tasks\": \"0\",\n    \"created_at\": \"2026-12-16 20:16:49-06:00\",\n    \"stopped_at\": \"2026-12-16 20:17:31-06:00\"\n  }\n]\n"
+      },
+      "billing": {
+        "raw_available": true,
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "[\n  {\n    \"object_id\": \"ap-dnes2C9ezErxedm2YnXudz\",\n    \"description\": \"routerinterp-pytorch-l40s-t010-extraction\",\n    \"environment\": \"main\",\n    \"interval_start\": \"2026-12-17T00:00:00\",\n    \"resource\": \"CPU\",\n    \"cost\": \"0.00325081\"\n  },\n  {\n    \"object_id\": \"ap-dnes2C9ezErxedm2YnXudz\",\n    \"description\": \"routerinterp-pytorch-l40s-t010-extraction\",\n    \"environment\": \"main\",\n    \"interval_start\": \"2026-12-17T00:00:00\",\n    \"resource\": \"L40S\",\n    \"cost\": \"0.01709596\"\n  },\n  {\n    \"object_id\": \"ap-dnes2C9ezErxedm2YnXudz\",\n    \"description\": \"routerinterp-pytorch-l40s-t010-extraction\",\n    \"environment\": \"main\",\n    \"interval_start\": \"2026-12-17T00:00:00\",\n    \"resource\": \"Memory\",\n    \"cost\": \"0.00329892\"\n  },\n  {\n    \"object_id\": \"ap-AYa487KslVJdxXvUff5qlC\",\n    \"description\": \"routerinterp-cpu-t010-r7-integration\",\n    \"environment\": \"main\",\n    \"interval_start\": \"2026-12-17T02:00:00\",\n    \"resource\": \"CPU\",\n    \"cost\": \"0.00058440\"\n  },\n  {\n    \"object_id\": \"ap-AYa487KslVJdxXvUff5qlC\",\n    \"description\": \"routerinterp-cpu-t010-r7-integration\",\n    \"environment\": \"main\",\n    \"interval_start\": \"2026-12-17T02:00:00\",\n    \"resource\": \"Memory\",\n    \"cost\": \"0.00036549\"\n  },\n  {\n    \"object_id\": \"ap-kyhW5hqIvsQQmbOKYSwY43\",\n    \"description\": \"routerinterp-pytorch-l40s-t010-extraction\",\n    \"environment\": \"main\",\n    \"interval_start\": \"2026-12-17T02:00:00\",\n    \"resource\": \"CPU\",\n    \"cost\": \"0.00312629\"\n  },\n  {\n    \"object_id\": \"ap-kyhW5hqIvsQQmbOKYSwY43\",\n    \"description\": \"routerinterp-pytorch-l40s-t010-extraction\",\n    \"environment\": \"main\",\n    \"interval_start\": \"2026-12-17T02:00:00\",\n    \"resource\": \"L40S\",\n    \"cost\": \"0.01644112\"\n  },\n  {\n    \"object_id\": \"ap-kyhW5hqIvsQQmbOKYSwY43\",\n    \"description\": \"routerinterp-pytorch-l40s-t010-extraction\",\n    \"environment\": \"main\",\n    \"interval_start\": \"2026-12-17T02:00:00\",\n    \"resource\": \"Memory\",\n    \"cost\": \"0.00317256\"\n  }\n]\n"
+      },
+      "checkpoint": {
+        "artifact_subdir": "moe_huginn/500b",
+        "expected_tokenizer_json_sha256": "e0046eb3a1adc60249aa5310d1adfdb7ae5159f4a22126ac44b260fb424ac944",
+        "hub_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+        "manifest_sha256": "9737e9164c83537845fc809a1f5217655f7587e3e0c29b632c77ff02dc33b421",
+        "missing": [],
+        "ok": true,
+        "present": [
+          "moe_huginn/500b/artifact_manifest.json",
+          "moe_huginn/500b/config.json",
+          "moe_huginn/500b/model.safetensors.index.json",
+          "moe_huginn/500b/model-00001-of-00004.safetensors",
+          "moe_huginn/500b/model-00002-of-00004.safetensors",
+          "moe_huginn/500b/model-00003-of-00004.safetensors",
+          "moe_huginn/500b/model-00004-of-00004.safetensors",
+          "moe_huginn/500b/tokenizer/tokenizer.json",
+          "moe_huginn/500b/tokenizer/tokenizer_config.json",
+          "moe_huginn/500b/tokenizer/special_tokens_map.json"
+        ],
+        "tokenizer_json_sha256": "e0046eb3a1adc60249aa5310d1adfdb7ae5159f4a22126ac44b260fb424ac944",
+        "volume_name": "routerinterp-models"
+      },
+      "gpu_jobs_executed": false,
+      "image_lookup": {
+        "image_id": "im-9L567yuhHDNcr53kiOtBEC",
+        "object_id": "im-9L567yuhHDNcr53kiOtBEC",
+        "ok": true
+      },
+      "launch_sdk": {
+        "batch_upload_force_default": true,
+        "ok": true,
+        "required_tokens": {
+          "App.run": "detach",
+          "Image.from_id": "image_id",
+          "Volume.batch_upload": "force",
+          "Volume.from_name": "create_if_missing",
+          "Volume.listdir": "path",
+          "Volume.read_file": "path"
+        },
+        "sdk_version": "1.7.0",
+        "signatures": {
+          "App.run": "(self, *, name: str | None = None, client: modal.client._Client | None = None, detach: bool = False, interactive: bool = False, environment_name: str | None = None) -> AsyncContextManager[ForwardRef('_App')]",
+          "Image.from_id": "(cls, image_id: str, client: 'modal.client.Client | None' = None) -> Self",
+          "Volume.batch_upload": "(self, force: bool = False) -> AsyncContextManager[ForwardRef('_AbstractVolumeUploadContextManager')]",
+          "Volume.from_name": "(name: str, *, environment_name: str | None = None, create_if_missing: bool = False, version: 'modal_proto.api_pb2.VolumeFsVersion.ValueType | None' = None, create_options: 'VolumeCreateOptions | None' = None, client: modal.client._Client | None = None) -> '_Volume'",
+          "Volume.hydrate": "(self, client: modal.client._Client | None = None) -> Self",
+          "Volume.info": "(self) -> modal.types.VolumeInfo",
+          "Volume.listdir": "(self, path: str, *, recursive: bool = False) -> list[modal.types.FileEntry]",
+          "Volume.read_file": "(self, path: str) -> collections.abc.AsyncGenerator[bytes, None]"
+        }
+      },
+      "legacy_shared_monitor_dir": "/var/folders/8g/l5nm356n3kz0qlghrlwq_9yh0000gn/T/routerinterp_t010_monitor",
+      "legacy_shared_monitor_exists": true,
+      "lexicon": {
+        "expected_sha256": "42c718817fc91d5c133581b24b0bb31d2b14a0b16edb19bc6ce6ab70343e5a45",
+        "local_ok": true,
+        "local_sha256": "42c718817fc91d5c133581b24b0bb31d2b14a0b16edb19bc6ce6ab70343e5a45",
+        "ok": true,
+        "remote_exists": true,
+        "remote_sha256": "42c718817fc91d5c133581b24b0bb31d2b14a0b16edb19bc6ce6ab70343e5a45",
+        "reuse_if_present": true
+      },
+      "models_volume_present": true,
+      "ok": true,
+      "paid_execution": false,
+      "pinned_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+      "pinned_torch_cuda": "2.6.0+cu124",
+      "sdk": {
+        "App.info": "(self, refresh: bool = False) -> modal.types.AppInfo",
+        "App.lookup": "(name: str, *, client: modal.client._Client | None = None, environment_name: str | None = None, create_if_missing: bool = False) -> '_App'",
+        "App.stop": "(self, *, client: modal.client._Client | None = None) -> None",
+        "cli_info": "modal app info --json <app_id>",
+        "cli_stop": "modal app stop -y <app_id>",
+        "interfaces": {
+          "App.info": "App.info(refresh: bool = False) -> AppInfo",
+          "App.lookup": "App.lookup(name: str, *, client=None, environment_name=None, create_if_missing=False) -> App",
+          "App.stop": "App.stop(*, client: Client | None = None) -> None",
+          "cli_info": "modal app info --json <app_id>",
+          "cli_stop": "modal app stop -y <app_id>",
+          "sdk_version_required": "1.7.0"
+        },
+        "ok": true,
+        "sdk_version": "1.7.0"
+      },
+      "t010_listing": {
+        "cmd": [
+          "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/.venv/bin/modal",
+          "volume",
+          "ls",
+          "routerinterp-models",
+          "t010"
+        ],
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "t010/nrc-vad\nt010/attempts\n"
+      },
+      "volume_info": "VolumeInfo(name='routerinterp-models', created_at=datetime.datetime(2026, 12, 14, 10, 55, 34, 85310, tzinfo=datetime.timezone(datetime.timedelta(days=-1, seconds=64800), 'CST')), created_by='ronithworks')",
+      "volume_list": {
+        "cmd": [
+          "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/.venv/bin/modal",
+          "volume",
+          "list"
+        ],
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Name                                    \u2503 Created at           \u2503 Created by  \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502 routerinterp-models                     \u2502 2026-12-14 10:55 CST \u2502 ronithworks \u2502\n\u2502 phase27-extreme-roleplay-grading-resul\u2026 \u2502 2026-10-02 18:19 CST \u2502 ronithworks \u2502\n\u2502 phase27-extreme-roleplay-results        \u2502 2026-10-02 17:19 CST \u2502 ronithworks \u2502\n\u2502 phase26c-primary-results                \u2502 2026-10-02 13:52 CST \u2502 ronithworks \u2502\n\u2502 pre-output-physiology-phase24g-r2       \u2502 2026-09-30 21:25 CST \u2502 ronithworks \u2502\n\u2502 preoutput-gemma4-cache                  \u2502 2026-09-30 12:28 CST \u2502 ronithworks \u2502\n\u2502 preoutput-open-grader-cache             \u2502 2026-09-29 13:22 CST \u2502 ronithworks \u2502\n\u2502 preoutput-phase5-artifacts              \u2502 2026-09-25 13:49 CST \u2502 ronithworks \u2502\n\u2502 preoutput-phase3-artifacts              \u2502 2026-09-25 08:43 CST \u2502 ronithworks \u2502\n\u2502 preoutput-mistral-cache                 \u2502 2026-09-24 22:00 CST \u2502 ronithworks \u2502\n\u2502 trencher-baseline-artifacts-v1          \u2502 2026-09-05 14:04 CST \u2502 ronithworks \u2502\n\u2502 trencher-world-model-v1                 \u2502 2026-09-05 14:04 CST \u2502 ronithworks \u2502\n\u2502 reaper-wp7-research-v1                  \u2502 2026-08-31 14:31 CST \u2502 ronithworks \u2502\n\u2502 ccpt-authoritative-data-vol             \u2502 2026-08-23 16:27 CST \u2502 ronithworks \u2502\n\u2502 ccpt-data-task4-vol                     \u2502 2026-08-23 16:27 CST \u2502 ronithworks \u2502\n\u2502 ccpt-runs-vol                           \u2502 2026-08-23 16:27 CST \u2502 ronithworks \u2502\n\u2502 ccpt-authoritative-data                 \u2502 2026-08-22 14:48 CST \u2502 ronithworks \u2502\n\u2502 ccpt-authoritative-runs                 \u2502 2026-08-22 14:48 CST \u2502 ronithworks \u2502\n\u2502 ccpt-task7-data                         \u2502 2026-08-21 14:55 CST \u2502 ronithworks \u2502\n\u2502 ccpt-stage6-data                        \u2502 2026-08-21 09:55 CST \u2502 ronithworks \u2502\n\u2502 ccpt-runs                               \u2502 2026-08-21 08:08 CST \u2502 ronithworks \u2502\n\u2502 ccpt-data                               \u2502 2026-08-20 22:20 CST \u2502 ronithworks \u2502\n\u2502 sycophancy-slm-model-cache              \u2502 2026-07-21 14:38 CST \u2502 ronithworks \u2502\n\u2502 recipient_sycophancy_outputs            \u2502 2026-06-28 12:27 CST \u2502 ronithworks \u2502\n\u2502 rh-interp-runs                          \u2502 2026-06-22 17:06 CST \u2502 ronithworks \u2502\n\u2502 rh-interp-hf-cache                      \u2502 2026-06-22 17:06 CST \u2502 ronithworks \u2502\n\u2502 gemma-model-cache                       \u2502 2026-06-18 14:16 CST \u2502 ronithworks \u2502\n\u2502 doubtbench-vllm-cache                   \u2502 2026-05-30 10:13 CST \u2502 ronithworks \u2502\n\u2502 doubtbench-hf-cache                     \u2502 2026-05-30 10:12 CST \u2502 ronithworks \u2502\n\u2502 it-fda-storage                          \u2502 2026-05-14 17:03 CST \u2502 ronithworks \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n"
+      },
+      "workspace": "ronithworks"
+    },
+    "ok": true,
+    "original_smoke_run_id": "T010-A-pretrained-extraction-smoke",
+    "paid_execution": false,
+    "policy_id": "ITR-01-R3-path-C-locked",
+    "r2_smoke_run_id": "T010-R2-pretrained-extraction-smoke",
+    "r4_smoke_run_id": "T010-R4-pretrained-extraction-smoke",
+    "r6_smoke_run_id": "T010-R6-pretrained-extraction-smoke",
+    "r8_smoke_run_id": "T010-R8-pretrained-extraction-smoke",
+    "retries": 0,
+    "scientific_acceptance_criteria_preserved": true,
+    "sdk": {
+      "App.info": "(self, refresh: bool = False) -> modal.types.AppInfo",
+      "App.lookup": "(name: str, *, client: modal.client._Client | None = None, environment_name: str | None = None, create_if_missing: bool = False) -> '_App'",
+      "App.stop": "(self, *, client: modal.client._Client | None = None) -> None",
+      "cli_info": "modal app info --json <app_id>",
+      "cli_stop": "modal app stop -y <app_id>",
+      "interfaces": {
+        "App.info": "App.info(refresh: bool = False) -> AppInfo",
+        "App.lookup": "App.lookup(name: str, *, client=None, environment_name=None, create_if_missing=False) -> App",
+        "App.stop": "App.stop(*, client: Client | None = None) -> None",
+        "cli_info": "modal app info --json <app_id>",
+        "cli_stop": "modal app stop -y <app_id>",
+        "sdk_version_required": "1.7.0"
+      },
+      "ok": true,
+      "sdk_version": "1.7.0"
+    },
+    "timeout_seconds": 600
+  },
+  "volume_output_subdir": "t010/attempts/a3b9fc6821884416a8c82d45c6566fc0/extraction",
+  "working_tree": "clean"
+}

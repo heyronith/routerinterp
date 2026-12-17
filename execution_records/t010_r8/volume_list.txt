@@ -1,0 +1,34 @@
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━┓
+┃ Name                                    ┃ Created at           ┃ Created by  ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━┩
+│ routerinterp-models                     │ 2026-12-14 10:55 CST │ ronithworks │
+│ phase27-extreme-roleplay-grading-resul… │ 2026-10-02 18:19 CST │ ronithworks │
+│ phase27-extreme-roleplay-results        │ 2026-10-02 17:19 CST │ ronithworks │
+│ phase26c-primary-results                │ 2026-10-02 13:52 CST │ ronithworks │
+│ pre-output-physiology-phase24g-r2       │ 2026-09-30 21:25 CST │ ronithworks │
+│ preoutput-gemma4-cache                  │ 2026-09-30 12:28 CST │ ronithworks │
+│ preoutput-open-grader-cache             │ 2026-09-29 13:22 CST │ ronithworks │
+│ preoutput-phase5-artifacts              │ 2026-09-25 13:49 CST │ ronithworks │
+│ preoutput-phase3-artifacts              │ 2026-09-25 08:43 CST │ ronithworks │
+│ preoutput-mistral-cache                 │ 2026-09-24 22:00 CST │ ronithworks │
+│ trencher-baseline-artifacts-v1          │ 2026-09-05 14:04 CST │ ronithworks │
+│ trencher-world-model-v1                 │ 2026-09-05 14:04 CST │ ronithworks │
+│ reaper-wp7-research-v1                  │ 2026-08-31 14:31 CST │ ronithworks │
+│ ccpt-authoritative-data-vol             │ 2026-08-23 16:27 CST │ ronithworks │
+│ ccpt-data-task4-vol                     │ 2026-08-23 16:27 CST │ ronithworks │
+│ ccpt-runs-vol                           │ 2026-08-23 16:27 CST │ ronithworks │
+│ ccpt-authoritative-data                 │ 2026-08-22 14:48 CST │ ronithworks │
+│ ccpt-authoritative-runs                 │ 2026-08-22 14:48 CST │ ronithworks │
+│ ccpt-task7-data                         │ 2026-08-21 14:55 CST │ ronithworks │
+│ ccpt-stage6-data                        │ 2026-08-21 09:55 CST │ ronithworks │
+│ ccpt-runs                               │ 2026-08-21 08:08 CST │ ronithworks │
+│ ccpt-data                               │ 2026-08-20 22:20 CST │ ronithworks │
+│ sycophancy-slm-model-cache              │ 2026-07-21 14:38 CST │ ronithworks │
+│ recipient_sycophancy_outputs            │ 2026-06-28 12:27 CST │ ronithworks │
+│ rh-interp-runs                          │ 2026-06-22 17:06 CST │ ronithworks │
+│ rh-interp-hf-cache                      │ 2026-06-22 17:06 CST │ ronithworks │
+│ gemma-model-cache                       │ 2026-06-18 14:16 CST │ ronithworks │
+│ doubtbench-vllm-cache                   │ 2026-05-30 10:13 CST │ ronithworks │
+│ doubtbench-hf-cache                     │ 2026-05-30 10:12 CST │ ronithworks │
+│ it-fda-storage                          │ 2026-05-14 17:03 CST │ ronithworks │
+└─────────────────────────────────────────┴──────────────────────┴─────────────┘

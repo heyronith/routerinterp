@@ -8,7 +8,8 @@ All notable repository changes are recorded here. Experimental results are not e
 
 - Registered a fresh `T010-R8-pretrained-extraction-smoke` authorization under a `$5` cumulative planning budget.
 - Reused the R7 remote packaging and path-resolution pipeline. Historical original, R2, R4, and R6 ledger consumes remain recorded.
-- GPU smoke execution is authorized for one six-narrative pretrained run. Full extraction and T011 remain disabled.
+- Executed one pretrained smoke run on the actual Huginn checkpoint. Six discovery narratives produced 48 activation vectors of dimension 1,536. Independent reproduction matched. Scientific acceptance criteria were met.
+- Ledger consume `$4.027838`. Immediate platform billing listed only CPU and Memory at `$0.00001152`. Later recheck reports R8 platform billing `$0.02709309`. Evidence `execution_records/t010_r8/`. T011 not started.
 
 ### T010-R7 — Remote integration validation (2026-12-16)
 

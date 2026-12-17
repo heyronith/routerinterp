@@ -1,0 +1,9 @@
+{
+  "artifact_storage_bytes": 727605,
+  "elapsed_seconds": 27.830365193,
+  "n_activation_vectors": 48,
+  "n_narratives": 6,
+  "n_tokens": 1012,
+  "peak_gpu_memory_gib": 16.75359058380127,
+  "tokens_per_sec": 36.363159196148175
+}

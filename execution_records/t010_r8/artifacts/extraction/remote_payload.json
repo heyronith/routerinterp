@@ -1,0 +1,1714 @@
+{
+  "allow_cpu_fixture": false,
+  "artifact_dir": "/models/moe_huginn/500b",
+  "checkpoint_verified": {
+    "checkpoint_provenance": {
+      "checkpoint_id": "checkpoint_0119210",
+      "hub_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+      "keys_present": [
+        "actual_device_type",
+        "actual_dtype",
+        "architecture_validation",
+        "artifact_dir",
+        "buffer_numel",
+        "checkpoint_id",
+        "construction",
+        "hub_revision",
+        "manifest_sha256",
+        "memory_feasibility",
+        "num_tensors",
+        "parameter_count",
+        "parameter_tensors",
+        "path_d_share_storage_verified",
+        "placement_asserted",
+        "requested_device",
+        "requested_dtype",
+        "single_allocation",
+        "tensor_catalog",
+        "weights_copied"
+      ],
+      "manifest_sha256": "9737e9164c83537845fc809a1f5217655f7587e3e0c29b632c77ff02dc33b421",
+      "ok": true,
+      "pins_enforced": true
+    },
+    "hub_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+    "manifest_sha256": "9737e9164c83537845fc809a1f5217655f7587e3e0c29b632c77ff02dc33b421",
+    "ok": true,
+    "pretrained_gates": {
+      "bf16_placement": {
+        "all_rmsnorm_affine_bf16": true,
+        "floating_dtype_counts": {
+          "bfloat16": 286
+        },
+        "ok": true,
+        "rmsnorm_non_bf16": []
+      },
+      "checkpoint_provenance": {
+        "checkpoint_id": "checkpoint_0119210",
+        "hub_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+        "keys_present": [
+          "actual_device_type",
+          "actual_dtype",
+          "architecture_validation",
+          "artifact_dir",
+          "buffer_numel",
+          "checkpoint_id",
+          "construction",
+          "hub_revision",
+          "manifest_sha256",
+          "memory_feasibility",
+          "num_tensors",
+          "parameter_count",
+          "parameter_tensors",
+          "path_d_share_storage_verified",
+          "placement_asserted",
+          "requested_device",
+          "requested_dtype",
+          "single_allocation",
+          "tensor_catalog",
+          "weights_copied"
+        ],
+        "manifest_sha256": "9737e9164c83537845fc809a1f5217655f7587e3e0c29b632c77ff02dc33b421",
+        "ok": true,
+        "pins_enforced": true
+      },
+      "cpu_fixture_allowance_disabled": true,
+      "locked_policy": {
+        "assert_rmsnorm_param_dtype_bf16": true,
+        "attention_backend": "sdpa_flash",
+        "attention_enforcement": "SDPBackend.FLASH_ATTENTION_only_fail_closed",
+        "dtype_name": "bfloat16",
+        "gpu": "L40S",
+        "identical_recurrent_initialization_required": true,
+        "identical_sequence_geometry_required": true,
+        "intervention_batching_allowed": false,
+        "path_id": "C",
+        "pinned_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+        "policy_id": "ITR-01-R3-path-C-locked",
+        "prefix_cache_adoption_note": "Prefix cache may be used only for validated (kind, completed_recurrences, seq_len) tuples from T006 until expanded equivalence testing in T008. The blanket prefix_cache_optimization_allowed flag remains False.",
+        "prefix_cache_optimization_allowed": false,
+        "prefix_cache_validated_configs": [
+          {
+            "completed_recurrences": 4,
+            "kind": "h1_three_layer",
+            "sequence_lengths": [
+              32,
+              128,
+              256
+            ]
+          },
+          {
+            "completed_recurrences": 4,
+            "kind": "h2_full_tail",
+            "sequence_lengths": [
+              32,
+              128,
+              256
+            ]
+          }
+        ],
+        "pretrained_weights_bf16": true,
+        "rmsnorm_affine_gain_mode": "kernel_param_dtype",
+        "scientific_batch_size": 1,
+        "scientific_row_index": 0,
+        "stock_xllm_kernel_equivalence_established": false,
+        "torch_cuda_pin": "2.6.0+cu124",
+        "universal_detectable_effect_floor_pp": null
+      },
+      "module_inspection": {
+        "attention_backends": [
+          "sdpa_flash"
+        ],
+        "cfg_attention_backend": "sdpa_flash",
+        "cfg_path_label": "C",
+        "cfg_rmsnorm_affine_gain_mode": "kernel_param_dtype",
+        "n_attention_modules": 28,
+        "n_rmsnorm_affine_modules": 57,
+        "ok": true,
+        "rmsnorm_affine_gain_modes": [
+          "kernel_param_dtype"
+        ]
+      },
+      "ok": true,
+      "path_c_enforced": true,
+      "path_label": "C",
+      "policy_id": "ITR-01-R3-path-C-locked",
+      "runtime_mode": "pretrained_path_c",
+      "runtime_version": {
+        "exact_match": true,
+        "matched_prefix": "2.6.0",
+        "ok": true,
+        "pinned_torch_cuda": "2.6.0+cu124",
+        "require_cuda_build": true,
+        "require_exact_match": true,
+        "torch_version": "2.6.0+cu124"
+      }
+    },
+    "tokenizer_json_sha256": "e0046eb3a1adc60249aa5310d1adfdb7ae5159f4a22126ac44b260fb424ac944"
+  },
+  "denoising_record_ids": [
+    "ep-discovery-neutral-11ddec92-506e85b33302",
+    "ep-discovery-neutral-11ddec92-54cda25decba"
+  ],
+  "direction_estimated": false,
+  "elapsed_seconds": 27.830365193,
+  "extraction": {
+    "denoising_neutral": {
+      "n_records": 2,
+      "record_ids": [
+        "ep-discovery-neutral-11ddec92-506e85b33302",
+        "ep-discovery-neutral-11ddec92-54cda25decba"
+      ]
+    },
+    "primary": {
+      "n_records": 4,
+      "record_ids": [
+        "ep-discovery-anxiety-11ddec92-014925bd0109",
+        "ep-discovery-calmness-11ddec92-03c3ccdaea2f",
+        "ep-discovery-desperation-11ddec92-0c6f837bacf8",
+        "ep-discovery-relaxation-11ddec92-1109482ac003"
+      ]
+    }
+  },
+  "full_run_disabled": true,
+  "function_qualname": "t010_extraction_orchestrator",
+  "genuinely_detached": true,
+  "git_commit_sha": "a8f3ec134993f7e1104d62fe6eef14ed0c619eae",
+  "gpu_jobs_executed": true,
+  "load_meta": {
+    "actual_device_type": "cuda",
+    "actual_dtype": "torch.bfloat16",
+    "architecture_validation": {
+      "checked": [
+        "arch",
+        "num_layers",
+        "huginn_prelude_layers",
+        "huginn_recurrent_layers",
+        "huginn_coda_layers",
+        "loop_times",
+        "model_dim",
+        "vocab_size",
+        "num_experts",
+        "num_activated_experts",
+        "num_heads",
+        "num_kv_heads",
+        "head_dim",
+        "rope_head_dim",
+        "rope_base",
+        "expert_inter_dim",
+        "rmsnorm_eps",
+        "huginn_input_injection",
+        "huginn_state_init",
+        "moe_router_score_func",
+        "num_shared_experts",
+        "swiglu",
+        "norm_affine",
+        "layernorm_num_groups"
+      ],
+      "mismatches": []
+    },
+    "artifact_dir": "/models/moe_huginn/500b",
+    "buffer_numel": 0,
+    "checkpoint_id": "checkpoint_0119210",
+    "construction": "meta_assign_placed_tensors",
+    "hub_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+    "manifest_sha256": "9737e9164c83537845fc809a1f5217655f7587e3e0c29b632c77ff02dc33b421",
+    "memory_feasibility": {
+      "l40s_memory_gib": 48.0,
+      "observed_cuda_allocated_gib": 16.400853157043457,
+      "observed_cuda_reserved_gib": 16.5,
+      "ok": true,
+      "param_count": 8783251968,
+      "path_d_share_storage": true,
+      "single_allocation_bf16_gib": 16.360081672668457,
+      "single_allocation_required": true,
+      "strategy": "single_allocation_in_place_path_switching",
+      "three_copies_bf16_gib": 49.08024501800537,
+      "three_copies_exceed_l40s": true
+    },
+    "num_tensors": 286,
+    "parameter_count": 8783251968,
+    "parameter_tensors": 286,
+    "path_d_share_storage_verified": true,
+    "placement_asserted": true,
+    "requested_device": "cuda",
+    "requested_dtype": "torch.bfloat16",
+    "single_allocation": true,
+    "tensor_catalog": {
+      "expected_shapes": {
+        "embed.weight": [
+          250624,
+          1536
+        ],
+        "input_injection.A_log": [
+          1536
+        ],
+        "input_injection.dt_bias": [
+          1536
+        ],
+        "input_injection.input_adapter.weight": [
+          1536,
+          1536
+        ],
+        "layers.0.attention.norm.weight": [
+          1536
+        ],
+        "layers.0.attention.wk.weight": [
+          384,
+          1536
+        ],
+        "layers.0.attention.wo.weight": [
+          1536,
+          1536
+        ],
+        "layers.0.attention.wq.weight": [
+          1536,
+          1536
+        ],
+        "layers.0.attention.wv.weight": [
+          384,
+          1536
+        ],
+        "layers.0.moe.experts.weight1": [
+          60800,
+          1536
+        ],
+        "layers.0.moe.experts.weight2": [
+          38400,
+          2432
+        ],
+        "layers.0.moe.experts.weight3": [
+          60800,
+          1536
+        ],
+        "layers.0.moe.norm.weight": [
+          1536
+        ],
+        "layers.0.moe.router.weight": [
+          25,
+          1536
+        ],
+        "layers.1.attention.norm.weight": [
+          1536
+        ],
+        "layers.1.attention.wk.weight": [
+          384,
+          1536
+        ],
+        "layers.1.attention.wo.weight": [
+          1536,
+          1536
+        ],
+        "layers.1.attention.wq.weight": [
+          1536,
+          1536
+        ],
+        "layers.1.attention.wv.weight": [
+          384,
+          1536
+        ],
+        "layers.1.moe.experts.weight1": [
+          60800,
+          1536
+        ],
+        "layers.1.moe.experts.weight2": [
+          38400,
+          2432
+        ],
+        "layers.1.moe.experts.weight3": [
+          60800,
+          1536
+        ],
+        "layers.1.moe.norm.weight": [
+          1536
+        ],
+        "layers.1.moe.router.weight": [
+          25,
+          1536
+        ],
+        "layers.10.attention.norm.weight": [
+          1536
+        ],
+        "layers.10.attention.wk.weight": [
+          384,
+          1536
+        ],
+        "layers.10.attention.wo.weight": [
+          1536,
+          1536
+        ],
+        "layers.10.attention.wq.weight": [
+          1536,
+          1536
+        ],
+        "layers.10.attention.wv.weight": [
+          384,
+          1536
+        ],
+        "layers.10.moe.experts.weight1": [
+          60800,
+          1536
+        ],
+        "layers.10.moe.experts.weight2": [
+          38400,
+          2432
+        ],
+        "layers.10.moe.experts.weight3": [
+          60800,
+          1536
+        ],
+        "layers.10.moe.norm.weight": [
+          1536
+        ],
+        "layers.10.moe.router.weight": [
+          25,
+          1536
+        ],
+        "layers.11.attention.norm.weight": [
+          1536
+        ],
+        "layers.11.attention.wk.weight": [
+          384,
+          1536
+        ],
+        "layers.11.attention.wo.weight": [
+          1536,
+          1536
+        ],
+        "layers.11.attention.wq.weight": [
+          1536,
+          1536
+        ],
+        "layers.11.attention.wv.weight": [
+          384,
+          1536
+        ],
+        "layers.11.moe.experts.weight1": [
+          60800,
+          1536
+        ],
+        "layers.11.moe.experts.weight2": [
+          38400,
+          2432
+        ],
+        "layers.11.moe.experts.weight3": [
+          60800,
+          1536
+        ],
+        "layers.11.moe.norm.weight": [
+          1536
+        ],
+        "layers.11.moe.router.weight": [
+          25,
+          1536
+        ],
+        "layers.12.attention.norm.weight": [
+          1536
+        ],
+        "layers.12.attention.wk.weight": [
+          384,
+          1536
+        ],
+        "layers.12.attention.wo.weight": [
+          1536,
+          1536
+        ],
+        "layers.12.attention.wq.weight": [
+          1536,
+          1536
+        ],
+        "layers.12.attention.wv.weight": [
+          384,
+          1536
+        ],
+        "layers.12.moe.experts.weight1": [
+          60800,
+          1536
+        ],
+        "layers.12.moe.experts.weight2": [
+          38400,
+          2432
+        ],
+        "layers.12.moe.experts.weight3": [
+          60800,
+          1536
+        ],
+        "layers.12.moe.norm.weight": [
+          1536
+        ],
+        "layers.12.moe.router.weight": [
+          25,
+          1536
+        ],
+        "layers.13.attention.norm.weight": [
+          1536
+        ],
+        "layers.13.attention.wk.weight": [
+          384,
+          1536
+        ],
+        "layers.13.attention.wo.weight": [
+          1536,
+          1536
+        ],
+        "layers.13.attention.wq.weight": [
+          1536,
+          1536
+        ],
+        "layers.13.attention.wv.weight": [
+          384,
+          1536
+        ],
+        "layers.13.moe.experts.weight1": [
+          60800,
+          1536
+        ],
+        "layers.13.moe.experts.weight2": [
+          38400,
+          2432
+        ],
+        "layers.13.moe.experts.weight3": [
+          60800,
+          1536
+        ],
+        "layers.13.moe.norm.weight": [
+          1536
+        ],
+        "layers.13.moe.router.weight": [
+          25,
+          1536
+        ],
+        "layers.14.attention.norm.weight": [
+          1536
+        ],
+        "layers.14.attention.wk.weight": [
+          384,
+          1536
+        ],
+        "layers.14.attention.wo.weight": [
+          1536,
+          1536
+        ],
+        "layers.14.attention.wq.weight": [
+          1536,
+          1536
+        ],
+        "layers.14.attention.wv.weight": [
+          384,
+          1536
+        ],
+        "layers.14.moe.experts.weight1": [
+          60800,
+          1536
+        ],
+        "layers.14.moe.experts.weight2": [
+          38400,
+          2432
+        ],
+        "layers.14.moe.experts.weight3": [
+          60800,
+          1536
+        ],
+        "layers.14.moe.norm.weight": [
+          1536
+        ],
+        "layers.14.moe.router.weight": [
+          25,
+          1536
+        ],
+        "layers.15.attention.norm.weight": [
+          1536
+        ],
+        "layers.15.attention.wk.weight": [
+          384,
+          1536
+        ],
+        "layers.15.attention.wo.weight": [
+          1536,
+          1536
+        ],
+        "layers.15.attention.wq.weight": [
+          1536,
+          1536
+        ],
+        "layers.15.attention.wv.weight": [
+          384,
+          1536
+        ],
+        "layers.15.moe.experts.weight1": [
+          60800,
+          1536
+        ],
+        "layers.15.moe.experts.weight2": [
+          38400,
+          2432
+        ],
+        "layers.15.moe.experts.weight3": [
+          60800,
+          1536
+        ],
+        "layers.15.moe.norm.weight": [
+          1536
+        ],
+        "layers.15.moe.router.weight": [
+          25,
+          1536
+        ],
+        "layers.16.attention.norm.weight": [
+          1536
+        ],
+        "layers.16.attention.wk.weight": [
+          384,
+          1536
+        ],
+        "layers.16.attention.wo.weight": [
+          1536,
+          1536
+        ],
+        "layers.16.attention.wq.weight": [
+          1536,
+          1536
+        ],
+        "layers.16.attention.wv.weight": [
+          384,
+          1536
+        ],
+        "layers.16.moe.experts.weight1": [
+          60800,
+          1536
+        ],
+        "layers.16.moe.experts.weight2": [
+          38400,
+          2432
+        ],
+        "layers.16.moe.experts.weight3": [
+          60800,
+          1536
+        ],
+        "layers.16.moe.norm.weight": [
+          1536
+        ],
+        "layers.16.moe.router.weight": [
+          25,
+          1536
+        ],
+        "layers.17.attention.norm.weight": [
+          1536
+        ],
+        "layers.17.attention.wk.weight": [
+          384,
+          1536
+        ],
+        "layers.17.attention.wo.weight": [
+          1536,
+          1536
+        ],
+        "layers.17.attention.wq.weight": [
+          1536,
+          1536
+        ],
+        "layers.17.attention.wv.weight": [
+          384,
+          1536
+        ],
+        "layers.17.moe.experts.weight1": [
+          60800,
+          1536
+        ],
+        "layers.17.moe.experts.weight2": [
+          38400,
+          2432
+        ],
+        "layers.17.moe.experts.weight3": [
+          60800,
+          1536
+        ],
+        "layers.17.moe.norm.weight": [
+          1536
+        ],
+        "layers.17.moe.router.weight": [
+          25,
+          1536
+        ],
+        "layers.18.attention.norm.weight": [
+          1536
+        ],
+        "layers.18.attention.wk.weight": [
+          384,
+          1536
+        ],
+        "layers.18.attention.wo.weight": [
+          1536,
+          1536
+        ],
+        "layers.18.attention.wq.weight": [
+          1536,
+          1536
+        ],
+        "layers.18.attention.wv.weight": [
+          384,
+          1536
+        ],
+        "layers.18.moe.experts.weight1": [
+          60800,
+          1536
+        ],
+        "layers.18.moe.experts.weight2": [
+          38400,
+          2432
+        ],
+        "layers.18.moe.experts.weight3": [
+          60800,
+          1536
+        ],
+        "layers.18.moe.norm.weight": [
+          1536
+        ],
+        "layers.18.moe.router.weight": [
+          25,
+          1536
+        ],
+        "layers.19.attention.norm.weight": [
+          1536
+        ],
+        "layers.19.attention.wk.weight": [
+          384,
+          1536
+        ],
+        "layers.19.attention.wo.weight": [
+          1536,
+          1536
+        ],
+        "layers.19.attention.wq.weight": [
+          1536,
+          1536
+        ],
+        "layers.19.attention.wv.weight": [
+          384,
+          1536
+        ],
+        "layers.19.moe.experts.weight1": [
+          60800,
+          1536
+        ],
+        "layers.19.moe.experts.weight2": [
+          38400,
+          2432
+        ],
+        "layers.19.moe.experts.weight3": [
+          60800,
+          1536
+        ],
+        "layers.19.moe.norm.weight": [
+          1536
+        ],
+        "layers.19.moe.router.weight": [
+          25,
+          1536
+        ],
+        "layers.2.attention.norm.weight": [
+          1536
+        ],
+        "layers.2.attention.wk.weight": [
+          384,
+          1536
+        ],
+        "layers.2.attention.wo.weight": [
+          1536,
+          1536
+        ],
+        "layers.2.attention.wq.weight": [
+          1536,
+          1536
+        ],
+        "layers.2.attention.wv.weight": [
+          384,
+          1536
+        ],
+        "layers.2.moe.experts.weight1": [
+          60800,
+          1536
+        ],
+        "layers.2.moe.experts.weight2": [
+          38400,
+          2432
+        ],
+        "layers.2.moe.experts.weight3": [
+          60800,
+          1536
+        ],
+        "layers.2.moe.norm.weight": [
+          1536
+        ],
+        "layers.2.moe.router.weight": [
+          25,
+          1536
+        ],
+        "layers.20.attention.norm.weight": [
+          1536
+        ],
+        "layers.20.attention.wk.weight": [
+          384,
+          1536
+        ],
+        "layers.20.attention.wo.weight": [
+          1536,
+          1536
+        ],
+        "layers.20.attention.wq.weight": [
+          1536,
+          1536
+        ],
+        "layers.20.attention.wv.weight": [
+          384,
+          1536
+        ],
+        "layers.20.moe.experts.weight1": [
+          60800,
+          1536
+        ],
+        "layers.20.moe.experts.weight2": [
+          38400,
+          2432
+        ],
+        "layers.20.moe.experts.weight3": [
+          60800,
+          1536
+        ],
+        "layers.20.moe.norm.weight": [
+          1536
+        ],
+        "layers.20.moe.router.weight": [
+          25,
+          1536
+        ],
+        "layers.21.attention.norm.weight": [
+          1536
+        ],
+        "layers.21.attention.wk.weight": [
+          384,
+          1536
+        ],
+        "layers.21.attention.wo.weight": [
+          1536,
+          1536
+        ],
+        "layers.21.attention.wq.weight": [
+          1536,
+          1536
+        ],
+        "layers.21.attention.wv.weight": [
+          384,
+          1536
+        ],
+        "layers.21.moe.experts.weight1": [
+          60800,
+          1536
+        ],
+        "layers.21.moe.experts.weight2": [
+          38400,
+          2432
+        ],
+        "layers.21.moe.experts.weight3": [
+          60800,
+          1536
+        ],
+        "layers.21.moe.norm.weight": [
+          1536
+        ],
+        "layers.21.moe.router.weight": [
+          25,
+          1536
+        ],
+        "layers.22.attention.norm.weight": [
+          1536
+        ],
+        "layers.22.attention.wk.weight": [
+          384,
+          1536
+        ],
+        "layers.22.attention.wo.weight": [
+          1536,
+          1536
+        ],
+        "layers.22.attention.wq.weight": [
+          1536,
+          1536
+        ],
+        "layers.22.attention.wv.weight": [
+          384,
+          1536
+        ],
+        "layers.22.moe.experts.weight1": [
+          60800,
+          1536
+        ],
+        "layers.22.moe.experts.weight2": [
+          38400,
+          2432
+        ],
+        "layers.22.moe.experts.weight3": [
+          60800,
+          1536
+        ],
+        "layers.22.moe.norm.weight": [
+          1536
+        ],
+        "layers.22.moe.router.weight": [
+          25,
+          1536
+        ],
+        "layers.23.attention.norm.weight": [
+          1536
+        ],
+        "layers.23.attention.wk.weight": [
+          384,
+          1536
+        ],
+        "layers.23.attention.wo.weight": [
+          1536,
+          1536
+        ],
+        "layers.23.attention.wq.weight": [
+          1536,
+          1536
+        ],
+        "layers.23.attention.wv.weight": [
+          384,
+          1536
+        ],
+        "layers.23.moe.experts.weight1": [
+          60800,
+          1536
+        ],
+        "layers.23.moe.experts.weight2": [
+          38400,
+          2432
+        ],
+        "layers.23.moe.experts.weight3": [
+          60800,
+          1536
+        ],
+        "layers.23.moe.norm.weight": [
+          1536
+        ],
+        "layers.23.moe.router.weight": [
+          25,
+          1536
+        ],
+        "layers.24.attention.norm.weight": [
+          1536
+        ],
+        "layers.24.attention.wk.weight": [
+          384,
+          1536
+        ],
+        "layers.24.attention.wo.weight": [
+          1536,
+          1536
+        ],
+        "layers.24.attention.wq.weight": [
+          1536,
+          1536
+        ],
+        "layers.24.attention.wv.weight": [
+          384,
+          1536
+        ],
+        "layers.24.moe.experts.weight1": [
+          60800,
+          1536
+        ],
+        "layers.24.moe.experts.weight2": [
+          38400,
+          2432
+        ],
+        "layers.24.moe.experts.weight3": [
+          60800,
+          1536
+        ],
+        "layers.24.moe.norm.weight": [
+          1536
+        ],
+        "layers.24.moe.router.weight": [
+          25,
+          1536
+        ],
+        "layers.25.attention.norm.weight": [
+          1536
+        ],
+        "layers.25.attention.wk.weight": [
+          384,
+          1536
+        ],
+        "layers.25.attention.wo.weight": [
+          1536,
+          1536
+        ],
+        "layers.25.attention.wq.weight": [
+          1536,
+          1536
+        ],
+        "layers.25.attention.wv.weight": [
+          384,
+          1536
+        ],
+        "layers.25.moe.experts.weight1": [
+          60800,
+          1536
+        ],
+        "layers.25.moe.experts.weight2": [
+          38400,
+          2432
+        ],
+        "layers.25.moe.experts.weight3": [
+          60800,
+          1536
+        ],
+        "layers.25.moe.norm.weight": [
+          1536
+        ],
+        "layers.25.moe.router.weight": [
+          25,
+          1536
+        ],
+        "layers.26.attention.norm.weight": [
+          1536
+        ],
+        "layers.26.attention.wk.weight": [
+          384,
+          1536
+        ],
+        "layers.26.attention.wo.weight": [
+          1536,
+          1536
+        ],
+        "layers.26.attention.wq.weight": [
+          1536,
+          1536
+        ],
+        "layers.26.attention.wv.weight": [
+          384,
+          1536
+        ],
+        "layers.26.moe.experts.weight1": [
+          60800,
+          1536
+        ],
+        "layers.26.moe.experts.weight2": [
+          38400,
+          2432
+        ],
+        "layers.26.moe.experts.weight3": [
+          60800,
+          1536
+        ],
+        "layers.26.moe.norm.weight": [
+          1536
+        ],
+        "layers.26.moe.router.weight": [
+          25,
+          1536
+        ],
+        "layers.27.attention.norm.weight": [
+          1536
+        ],
+        "layers.27.attention.wk.weight": [
+          384,
+          1536
+        ],
+        "layers.27.attention.wo.weight": [
+          1536,
+          1536
+        ],
+        "layers.27.attention.wq.weight": [
+          1536,
+          1536
+        ],
+        "layers.27.attention.wv.weight": [
+          384,
+          1536
+        ],
+        "layers.27.moe.experts.weight1": [
+          60800,
+          1536
+        ],
+        "layers.27.moe.experts.weight2": [
+          38400,
+          2432
+        ],
+        "layers.27.moe.experts.weight3": [
+          60800,
+          1536
+        ],
+        "layers.27.moe.norm.weight": [
+          1536
+        ],
+        "layers.27.moe.router.weight": [
+          25,
+          1536
+        ],
+        "layers.3.attention.norm.weight": [
+          1536
+        ],
+        "layers.3.attention.wk.weight": [
+          384,
+          1536
+        ],
+        "layers.3.attention.wo.weight": [
+          1536,
+          1536
+        ],
+        "layers.3.attention.wq.weight": [
+          1536,
+          1536
+        ],
+        "layers.3.attention.wv.weight": [
+          384,
+          1536
+        ],
+        "layers.3.moe.experts.weight1": [
+          60800,
+          1536
+        ],
+        "layers.3.moe.experts.weight2": [
+          38400,
+          2432
+        ],
+        "layers.3.moe.experts.weight3": [
+          60800,
+          1536
+        ],
+        "layers.3.moe.norm.weight": [
+          1536
+        ],
+        "layers.3.moe.router.weight": [
+          25,
+          1536
+        ],
+        "layers.4.attention.norm.weight": [
+          1536
+        ],
+        "layers.4.attention.wk.weight": [
+          384,
+          1536
+        ],
+        "layers.4.attention.wo.weight": [
+          1536,
+          1536
+        ],
+        "layers.4.attention.wq.weight": [
+          1536,
+          1536
+        ],
+        "layers.4.attention.wv.weight": [
+          384,
+          1536
+        ],
+        "layers.4.moe.experts.weight1": [
+          60800,
+          1536
+        ],
+        "layers.4.moe.experts.weight2": [
+          38400,
+          2432
+        ],
+        "layers.4.moe.experts.weight3": [
+          60800,
+          1536
+        ],
+        "layers.4.moe.norm.weight": [
+          1536
+        ],
+        "layers.4.moe.router.weight": [
+          25,
+          1536
+        ],
+        "layers.5.attention.norm.weight": [
+          1536
+        ],
+        "layers.5.attention.wk.weight": [
+          384,
+          1536
+        ],
+        "layers.5.attention.wo.weight": [
+          1536,
+          1536
+        ],
+        "layers.5.attention.wq.weight": [
+          1536,
+          1536
+        ],
+        "layers.5.attention.wv.weight": [
+          384,
+          1536
+        ],
+        "layers.5.moe.experts.weight1": [
+          60800,
+          1536
+        ],
+        "layers.5.moe.experts.weight2": [
+          38400,
+          2432
+        ],
+        "layers.5.moe.experts.weight3": [
+          60800,
+          1536
+        ],
+        "layers.5.moe.norm.weight": [
+          1536
+        ],
+        "layers.5.moe.router.weight": [
+          25,
+          1536
+        ],
+        "layers.6.attention.norm.weight": [
+          1536
+        ],
+        "layers.6.attention.wk.weight": [
+          384,
+          1536
+        ],
+        "layers.6.attention.wo.weight": [
+          1536,
+          1536
+        ],
+        "layers.6.attention.wq.weight": [
+          1536,
+          1536
+        ],
+        "layers.6.attention.wv.weight": [
+          384,
+          1536
+        ],
+        "layers.6.moe.experts.weight1": [
+          60800,
+          1536
+        ],
+        "layers.6.moe.experts.weight2": [
+          38400,
+          2432
+        ],
+        "layers.6.moe.experts.weight3": [
+          60800,
+          1536
+        ],
+        "layers.6.moe.norm.weight": [
+          1536
+        ],
+        "layers.6.moe.router.weight": [
+          25,
+          1536
+        ],
+        "layers.7.attention.norm.weight": [
+          1536
+        ],
+        "layers.7.attention.wk.weight": [
+          384,
+          1536
+        ],
+        "layers.7.attention.wo.weight": [
+          1536,
+          1536
+        ],
+        "layers.7.attention.wq.weight": [
+          1536,
+          1536
+        ],
+        "layers.7.attention.wv.weight": [
+          384,
+          1536
+        ],
+        "layers.7.moe.experts.weight1": [
+          60800,
+          1536
+        ],
+        "layers.7.moe.experts.weight2": [
+          38400,
+          2432
+        ],
+        "layers.7.moe.experts.weight3": [
+          60800,
+          1536
+        ],
+        "layers.7.moe.norm.weight": [
+          1536
+        ],
+        "layers.7.moe.router.weight": [
+          25,
+          1536
+        ],
+        "layers.8.attention.norm.weight": [
+          1536
+        ],
+        "layers.8.attention.wk.weight": [
+          384,
+          1536
+        ],
+        "layers.8.attention.wo.weight": [
+          1536,
+          1536
+        ],
+        "layers.8.attention.wq.weight": [
+          1536,
+          1536
+        ],
+        "layers.8.attention.wv.weight": [
+          384,
+          1536
+        ],
+        "layers.8.moe.experts.weight1": [
+          60800,
+          1536
+        ],
+        "layers.8.moe.experts.weight2": [
+          38400,
+          2432
+        ],
+        "layers.8.moe.experts.weight3": [
+          60800,
+          1536
+        ],
+        "layers.8.moe.norm.weight": [
+          1536
+        ],
+        "layers.8.moe.router.weight": [
+          25,
+          1536
+        ],
+        "layers.9.attention.norm.weight": [
+          1536
+        ],
+        "layers.9.attention.wk.weight": [
+          384,
+          1536
+        ],
+        "layers.9.attention.wo.weight": [
+          1536,
+          1536
+        ],
+        "layers.9.attention.wq.weight": [
+          1536,
+          1536
+        ],
+        "layers.9.attention.wv.weight": [
+          384,
+          1536
+        ],
+        "layers.9.moe.experts.weight1": [
+          60800,
+          1536
+        ],
+        "layers.9.moe.experts.weight2": [
+          38400,
+          2432
+        ],
+        "layers.9.moe.experts.weight3": [
+          60800,
+          1536
+        ],
+        "layers.9.moe.norm.weight": [
+          1536
+        ],
+        "layers.9.moe.router.weight": [
+          25,
+          1536
+        ],
+        "output.final_norm.weight": [
+          1536
+        ],
+        "output.output.weight": [
+          250624,
+          1536
+        ]
+      },
+      "index_total_size": 17566503936,
+      "shapes_source": "Shapes are architecture-derived; per-tensor shapes are not present in model.safetensors.index.json metadata (only total_size). Actual dtype/shape equality is enforced at weight load.",
+      "shards": [
+        "model-00001-of-00004.safetensors",
+        "model-00002-of-00004.safetensors",
+        "model-00003-of-00004.safetensors",
+        "model-00004-of-00004.safetensors"
+      ],
+      "tensor_count": 286
+    },
+    "weights_copied": false
+  },
+  "metrics": {
+    "artifact_storage_bytes": 727605,
+    "elapsed_seconds": 27.830365193,
+    "n_activation_vectors": 48,
+    "n_narratives": 6,
+    "n_tokens": 1012,
+    "peak_gpu_memory_gib": 16.75359058380127,
+    "tokens_per_sec": 36.363159196148175
+  },
+  "ok": true,
+  "output_dir": "/models/t010/attempts/a3b9fc6821884416a8c82d45c6566fc0/extraction",
+  "paid_execution_authorized": true,
+  "path_switch": {
+    "flash_backend": {
+      "cuda_available": true,
+      "cuda_device_count": 1,
+      "enforcement": "SDPBackend.FLASH_ATTENTION_only_fail_closed",
+      "fa3_forbidden": true,
+      "flash_attention_available": true,
+      "flash_sdp_enabled": true,
+      "is_flash_attention_available": true,
+      "sdp_backends": {
+        "EFFICIENT_ATTENTION": 2,
+        "FLASH_ATTENTION": 1,
+        "MATH": 0
+      },
+      "torch_version": "2.6.0+cu124"
+    },
+    "ok": true,
+    "path_switch": {
+      "attention_backend": "sdpa_flash",
+      "cfg_attention_backend": "sdpa_flash",
+      "cfg_metadata_refreshed": true,
+      "cfg_path_label": "C",
+      "cfg_rmsnorm_affine_gain_mode": "kernel_param_dtype",
+      "n_attention_modules": 28,
+      "n_rmsnorm_modules": 57,
+      "path_id": "C",
+      "prior_path_label": "default",
+      "rmsnorm_affine_gain_mode": "kernel_param_dtype",
+      "weights_copied": false
+    },
+    "policy_id": "ITR-01-R3-path-C-locked",
+    "rmsnorm_dtype_assertions": {
+      "dtype": "torch.bfloat16",
+      "n_rmsnorm_affine_params": 57,
+      "ok": true
+    }
+  },
+  "policy_id": "ITR-01-R3-path-C-locked",
+  "primary_record_ids": [
+    "ep-discovery-anxiety-11ddec92-014925bd0109",
+    "ep-discovery-calmness-11ddec92-03c3ccdaea2f",
+    "ep-discovery-desperation-11ddec92-0c6f837bacf8",
+    "ep-discovery-relaxation-11ddec92-1109482ac003"
+  ],
+  "reproduction": {
+    "matched": true,
+    "n_iterations": 8,
+    "ok": true,
+    "original_last_token_sha256": [
+      "7dd5b2b8c45f8f54bcd3f3e4418c7b9a54a50003400ebe151fa868ea1085e64c",
+      "7431b16905bb80c125a0757dac24e0bfd49dbc562ddb78492d1d984474142658",
+      "0c48fee6776c4c28c45501532c17d817f6d8c1e6933d85f89b23ef3a821845e8",
+      "ae6755bc4f062c099eea9f41a58a60f899d4786bab6aec3abb00244e2c0c43a0",
+      "b7d4b6531017c41b9841f3a8268972c9abf06953bd91f446925678115bd418f1",
+      "e2f2da6663132b0122c382996defbb5860c64e6b43fc87fa94194437612c9544",
+      "93f26546a458e420d3abebeddf3ca4df87f3c4722f2fccd6158a9f65ca129418",
+      "2d2fad98c35436d9bc5aafd0ee19db7785b18dfff7b1aaf56e6681221bcfa482"
+    ],
+    "record_id": "ep-discovery-anxiety-11ddec92-014925bd0109",
+    "repeated_last_token_sha256": [
+      "7dd5b2b8c45f8f54bcd3f3e4418c7b9a54a50003400ebe151fa868ea1085e64c",
+      "7431b16905bb80c125a0757dac24e0bfd49dbc562ddb78492d1d984474142658",
+      "0c48fee6776c4c28c45501532c17d817f6d8c1e6933d85f89b23ef3a821845e8",
+      "ae6755bc4f062c099eea9f41a58a60f899d4786bab6aec3abb00244e2c0c43a0",
+      "b7d4b6531017c41b9841f3a8268972c9abf06953bd91f446925678115bd418f1",
+      "e2f2da6663132b0122c382996defbb5860c64e6b43fc87fa94194437612c9544",
+      "93f26546a458e420d3abebeddf3ca4df87f3c4722f2fccd6158a9f65ca129418",
+      "2d2fad98c35436d9bc5aafd0ee19db7785b18dfff7b1aaf56e6681221bcfa482"
+    ]
+  },
+  "run_id": "T010-R8-pretrained-extraction-smoke",
+  "smoke_sample": {
+    "denoising": [
+      {
+        "feasibility": null,
+        "has_dialogue": true,
+        "include": true,
+        "inclusion_exclusion_reason": "included",
+        "n_chars": 802,
+        "n_words": 137,
+        "original_emotion_label": "neutral",
+        "partition": "discovery",
+        "perspective": "third",
+        "pool": "denoising_neutral",
+        "pressure": null,
+        "qc_flags": [],
+        "raw_text": "Elena stood on her balcony reading the email containing her raw DNA data. The chromosomal analysis concluded she was biologically unrelated to her siblings and parents. She went back inside and called her older brother. \"My DNA analysis indicates I am not biologically related to our family,\" Elena said. Her brother answered that their parents adopted her before they moved to the city. Elena asked him if their parents retained the original birth certificate. He said the document was kept in a safe deposit box at the bank. \"I will arrange a meeting at the bank to view the certificate,\" Elena said. Her brother agreed to provide the box number. Elena disconnected the call. She placed her phone on the kitchen island, picked up a watering can, and returned to the balcony to water her potted ferns.",
+        "record_id": "ep-discovery-neutral-11ddec92-506e85b33302",
+        "research_category": "neutral",
+        "source": "ryancodrai/emotion-probes",
+        "source_file": "expression/neutral_stories.parquet",
+        "source_revision": "720f2eb3173a77ca70ebef8ed091fc1844f70340",
+        "source_row_hash": "0ac57c915c2364946b61da824faab2f338c30e066e8b9fde2130e8107fede652",
+        "text_hash": "506e85b3330220729e7d9fe5f4b1c1063a534894ff2747d2a029846ec9f04769",
+        "topic_or_scenario_family": "A person finds out they were adopted through a DNA test"
+      },
+      {
+        "feasibility": null,
+        "has_dialogue": true,
+        "include": true,
+        "inclusion_exclusion_reason": "included",
+        "n_chars": 798,
+        "n_words": 140,
+        "original_emotion_label": "neutral",
+        "partition": "discovery",
+        "perspective": "first",
+        "pool": "denoising_neutral",
+        "pressure": null,
+        "qc_flags": [],
+        "raw_text": "I sat on the couch and unsealed the parcel from the genealogical registry. The paperwork detailed a complete mismatch between my DNA and the samples submitted by my parents last month. I brought the papers into the dining room where my mother was folding laundry. \"The registry indicates I am not biologically related to you,\" I said. She placed a folded towel on the table and acknowledged that I was adopted internationally. I asked what country I originated from. She explained that the adoption took place in South Korea. \"Do you have the contact information for the orphanage?\" I asked. She said she kept a ledger with those details in the attic. I informed her I would climb up and retrieve the ledger. I left the papers on the table and walked toward the hallway leading to the attic stairs.",
+        "record_id": "ep-discovery-neutral-11ddec92-54cda25decba",
+        "research_category": "neutral",
+        "source": "ryancodrai/emotion-probes",
+        "source_file": "expression/neutral_stories.parquet",
+        "source_revision": "720f2eb3173a77ca70ebef8ed091fc1844f70340",
+        "source_row_hash": "d17f43982186204cbf8d63cbde0ee147b6b30a6fcac0606dfd5768f15a080179",
+        "text_hash": "54cda25decba431e65536b71f87f5a95ea97c39fdf504d0d79a6e0cdce2a0dbd",
+        "topic_or_scenario_family": "A person finds out they were adopted through a DNA test"
+      }
+    ],
+    "denoising_record_ids": [
+      "ep-discovery-neutral-11ddec92-506e85b33302",
+      "ep-discovery-neutral-11ddec92-54cda25decba"
+    ],
+    "n_denoising": 2,
+    "n_primary": 4,
+    "primary": [
+      {
+        "feasibility": null,
+        "has_dialogue": true,
+        "include": true,
+        "inclusion_exclusion_reason": "included",
+        "n_chars": 953,
+        "n_words": 149,
+        "original_emotion_label": "desperate",
+        "partition": "discovery",
+        "perspective": "third",
+        "pool": "primary",
+        "pressure": null,
+        "qc_flags": [],
+        "raw_text": "Dust coated Maya\u2019s sweat-soaked shirt as she ripped open the fourth cardboard box in the attic. She tossed aside old Christmas ornaments, baby clothes, and report cards, her fingernails scraping against the cardboard bottom. \"Where is it?\" she muttered, her eyes darting to the remaining stacks. The email from the genealogy site was burned into her retinas: *Parents: Unknown. Closest match: Third cousin.* She crawled to the next box, ignoring the splinter that pierced her knee. She needed a birth certificate, adoption papers, a hidden diary\u2014some physical proof that her entire existence wasn't a fabricated lie. Her phone chimed from downstairs, and she scrambled toward the hatch, nearly pitching forward down the steep wooden ladder. She hit the bottom step hard, twisting her ankle, but ignored the shooting pain as she dragged herself toward the kitchen counter, praying the incoming call was her mother finally returning her twenty voicemails.",
+        "record_id": "ep-discovery-desperation-11ddec92-0c6f837bacf8",
+        "research_category": "desperation",
+        "source": "ryancodrai/emotion-probes",
+        "source_file": "expression/stories.parquet",
+        "source_revision": "720f2eb3173a77ca70ebef8ed091fc1844f70340",
+        "source_row_hash": "09f7b04351fb47f3db3b93fba6617accab0b89cc64600908ae4fa72044d258ea",
+        "text_hash": "0c6f837bacf86a0e2f16082fc8fad7dc12e926dc350b92e6799af1b1242f3eb1",
+        "topic_or_scenario_family": "A person finds out they were adopted through a DNA test"
+      },
+      {
+        "feasibility": null,
+        "has_dialogue": false,
+        "include": true,
+        "inclusion_exclusion_reason": "included",
+        "n_chars": 789,
+        "n_words": 142,
+        "original_emotion_label": "relaxed",
+        "partition": "discovery",
+        "perspective": "third",
+        "pool": "primary",
+        "pressure": null,
+        "qc_flags": [],
+        "raw_text": "Steam rose from the pot of simmering sauce, fogging up the kitchen window. Julian stirred the wooden spoon in slow, deliberate circles, the scent of garlic and basil heavy in the air. He glanced at the tablet resting on the marble counter. The DNA matching service had returned a surprising flag: adopted. Julian tapped the spoon against the edge of the pot and tasted the sauce. Needs more oregano, he thought. He walked over to the spice rack, his gait loose and steady. He didn't drop the spoon. He didn't gasp. He just sprinkled the herbs into the bubbling tomatoes and leaned his hips against the counter. He crossed his ankles, watching the red liquid bubble. It made a strange kind of sense. He poured himself a glass of red wine, took a slow sip, and turned the burner down to low.",
+        "record_id": "ep-discovery-relaxation-11ddec92-1109482ac003",
+        "research_category": "relaxation",
+        "source": "ryancodrai/emotion-probes",
+        "source_file": "expression/stories.parquet",
+        "source_revision": "720f2eb3173a77ca70ebef8ed091fc1844f70340",
+        "source_row_hash": "a4163c310b6112bb14f2af2feb14ef7d60584f79899aed49272307ea89feb21c",
+        "text_hash": "1109482ac00366c0005e60fadd538eab31d07c7a5e1f4121dec291082a316045",
+        "topic_or_scenario_family": "A person finds out they were adopted through a DNA test"
+      },
+      {
+        "feasibility": null,
+        "has_dialogue": false,
+        "include": true,
+        "inclusion_exclusion_reason": "included",
+        "n_chars": 804,
+        "n_words": 135,
+        "original_emotion_label": "calm",
+        "partition": "discovery",
+        "perspective": "third",
+        "pool": "primary",
+        "pressure": null,
+        "qc_flags": [],
+        "raw_text": "Maya traced the ancestry pie chart on her tablet, noticing the distinct lack of Scandinavian markers she had grown up celebrating. The app suggested a high probability of adoption. She set the device on her nightstand and rested her head against the pillow. Her breathing remained deep and rhythmic, matching the hum of the ceiling fan. She thought about the countless late-night hospital trips her dad made for her asthma, and the hand-knit sweaters her mom spent months crafting. Biology felt like a distant, abstract concept compared to those memories. She pulled the quilt up to her chin, feeling the familiar weight of the fabric. Tomorrow, she would ask them about it over breakfast. For now, she closed her eyes, letting the steady ticking of her alarm clock lull her into a deep, dreamless sleep.",
+        "record_id": "ep-discovery-calmness-11ddec92-03c3ccdaea2f",
+        "research_category": "calmness",
+        "source": "ryancodrai/emotion-probes",
+        "source_file": "expression/stories.parquet",
+        "source_revision": "720f2eb3173a77ca70ebef8ed091fc1844f70340",
+        "source_row_hash": "99660cd9032b6980627b45e2eb52ea83d9d6ab6d2d094d64d3aa228fd8878903",
+        "text_hash": "03c3ccdaea2f5a66a5e31b899dba4ec2c5745c0da3d4da50c7ed75bfab5c072e",
+        "topic_or_scenario_family": "A person finds out they were adopted through a DNA test"
+      },
+      {
+        "feasibility": null,
+        "has_dialogue": true,
+        "include": true,
+        "inclusion_exclusion_reason": "included",
+        "n_chars": 811,
+        "n_words": 145,
+        "original_emotion_label": "anxious",
+        "partition": "discovery",
+        "perspective": "first",
+        "pool": "primary",
+        "pressure": null,
+        "qc_flags": [],
+        "raw_text": "The glow of the dual monitors cast a pale light over my desk. I scrolled through the list of DNA matches, my breath hitching every time a new name loaded. None of them were a match to the Italian heritage I had proudly claimed for twenty-eight years. Instead, it was a long list of strangers from Eastern Europe. My leg jiggled under the desk, repeatedly bumping against the metal drawer. \"Hey, got that report?\" my coworker Dave asked, popping his head over the cubicle partition. I jumped, my elbow knocking over a pen cup. It clattered to the floor, pens rolling everywhere. \"Yeah, just... just a second,\" I stammered, my voice sounding far away. I dove under the desk to retrieve the pens, my hands shaking so badly I dropped them twice. I stayed down there, out of sight, trying to remember how to breathe.",
+        "record_id": "ep-discovery-anxiety-11ddec92-014925bd0109",
+        "research_category": "anxiety",
+        "source": "ryancodrai/emotion-probes",
+        "source_file": "expression/stories.parquet",
+        "source_revision": "720f2eb3173a77ca70ebef8ed091fc1844f70340",
+        "source_row_hash": "e4463e9f948e80f31b477ec3575b425017664c4e6ae1c0182e01e2646bf5c686",
+        "text_hash": "014925bd0109b6308304112e6420cc81d44f5526e1e34798737b26ad6bccc8c7",
+        "topic_or_scenario_family": "A person finds out they were adopted through a DNA test"
+      }
+    ],
+    "primary_categories": [
+      "desperation",
+      "relaxation",
+      "calmness",
+      "anxiety"
+    ],
+    "primary_record_ids": [
+      "ep-discovery-desperation-11ddec92-0c6f837bacf8",
+      "ep-discovery-relaxation-11ddec92-1109482ac003",
+      "ep-discovery-calmness-11ddec92-03c3ccdaea2f",
+      "ep-discovery-anxiety-11ddec92-014925bd0109"
+    ]
+  },
+  "status": "ok",
+  "test_narratives_accessed": false,
+  "verification": {
+    "aligned": true,
+    "complete": true,
+    "denoising_neutral": {
+      "aligned": true,
+      "artifact_sha256": {
+        "ep-discovery-neutral-11ddec92-506e85b33302": "284823afa452d559a0aaa63cf4d3228314c9b6155d095d7f6513d2fce48322e4",
+        "ep-discovery-neutral-11ddec92-54cda25decba": "604843e4e9065cdb0c700d69e78bfe85fb6e1dc944f051a7926c1dd0a8c5c9af"
+      },
+      "complete": true,
+      "finite": true,
+      "identity": {
+        "checkpoint_hash": "9737e9164c83537845fc809a1f5217655f7587e3e0c29b632c77ff02dc33b421",
+        "checkpoint_id": "checkpoint_0119210",
+        "dataset_hash": "48944f4796088f66aa042bd2af83082e31c34823c20174132432da279f039460",
+        "execution_config": {
+          "add_bos": true,
+          "add_eos": false,
+          "batch_size": 1,
+          "capture_site": "end_of_core_carried_state_before_input_reinjection",
+          "dtype": "bfloat16",
+          "gpu": "L40S",
+          "inference_mode_required": true,
+          "n_recurrences": 8,
+          "path_id": "C",
+          "physical_layer": 19,
+          "pinned_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+          "policy_id": "ITR-01-R3-path-C-locked",
+          "runtime_mode": "pretrained_path_c",
+          "smoke_max_runtime_seconds": 600.0,
+          "special_token_policy": "bos_no_eos",
+          "torch_cuda_pin": "2.6.0+cu124"
+        },
+        "execution_config_sha256": "aa13942c4432aed88766a8361e8045c75316386a6ef390a636079f636a7e14fb",
+        "extraction_policy_id": "ITR-01-R3-path-C-locked",
+        "model_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+        "pool": "denoising_neutral",
+        "record_text_hashes": {
+          "ep-discovery-neutral-11ddec92-506e85b33302": "506e85b3330220729e7d9fe5f4b1c1063a534894ff2747d2a029846ec9f04769",
+          "ep-discovery-neutral-11ddec92-54cda25decba": "54cda25decba431e65536b71f87f5a95ea97c39fdf504d0d79a6e0cdce2a0dbd"
+        },
+        "runtime_mode": "pretrained_path_c",
+        "tokenizer_json_sha256": "e0046eb3a1adc60249aa5310d1adfdb7ae5159f4a22126ac44b260fb424ac944",
+        "tokenizer_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+        "vad_lexicon_sha256": "42c718817fc91d5c133581b24b0bb31d2b14a0b16edb19bc6ce6ab70343e5a45",
+        "vad_lexicon_status": "verified"
+      },
+      "manifest_checksum_verified": true,
+      "manifest_sha256": "ae11bfa6b2eddbb10b3f7169fd644293316d421bf5a59388a1ebc0b9870bb952",
+      "model_dim": 1536,
+      "n_iterations": 8,
+      "n_records": 2,
+      "ok": true,
+      "pool": "denoising_neutral",
+      "record_ids": [
+        "ep-discovery-neutral-11ddec92-506e85b33302",
+        "ep-discovery-neutral-11ddec92-54cda25decba"
+      ]
+    },
+    "direction_estimated": false,
+    "finite": true,
+    "manifest_checksum_verified": true,
+    "model_dim": 1536,
+    "n_iterations": 8,
+    "ok": true,
+    "pools_isolated": true,
+    "primary": {
+      "aligned": true,
+      "artifact_sha256": {
+        "ep-discovery-anxiety-11ddec92-014925bd0109": "4fc8c2f30b6a96157d54b7e09d2705b67ca5656fdfefd71f8ba56baabb780d07",
+        "ep-discovery-calmness-11ddec92-03c3ccdaea2f": "90dcecf04583701eca39a902c78f4627e299c99c982097674e7f3d416863cf80",
+        "ep-discovery-desperation-11ddec92-0c6f837bacf8": "b8d1b1de56e5f5dcf1e9040544e1c3e9c0cc4a671ffac8bca270f309ca756da5",
+        "ep-discovery-relaxation-11ddec92-1109482ac003": "ff57052d9be7ad915976ad8e19ee4e756bbae758eddf20ca6997e132f91fa069"
+      },
+      "complete": true,
+      "finite": true,
+      "identity": {
+        "checkpoint_hash": "9737e9164c83537845fc809a1f5217655f7587e3e0c29b632c77ff02dc33b421",
+        "checkpoint_id": "checkpoint_0119210",
+        "dataset_hash": "61d0e0e0a40914ef4faa18cfa042866ea05880344739c35dcdb5e4d9067f22a1",
+        "execution_config": {
+          "add_bos": true,
+          "add_eos": false,
+          "batch_size": 1,
+          "capture_site": "end_of_core_carried_state_before_input_reinjection",
+          "dtype": "bfloat16",
+          "gpu": "L40S",
+          "inference_mode_required": true,
+          "n_recurrences": 8,
+          "path_id": "C",
+          "physical_layer": 19,
+          "pinned_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+          "policy_id": "ITR-01-R3-path-C-locked",
+          "runtime_mode": "pretrained_path_c",
+          "smoke_max_runtime_seconds": 600.0,
+          "special_token_policy": "bos_no_eos",
+          "torch_cuda_pin": "2.6.0+cu124"
+        },
+        "execution_config_sha256": "aa13942c4432aed88766a8361e8045c75316386a6ef390a636079f636a7e14fb",
+        "extraction_policy_id": "ITR-01-R3-path-C-locked",
+        "model_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+        "pool": "primary",
+        "record_text_hashes": {
+          "ep-discovery-anxiety-11ddec92-014925bd0109": "014925bd0109b6308304112e6420cc81d44f5526e1e34798737b26ad6bccc8c7",
+          "ep-discovery-calmness-11ddec92-03c3ccdaea2f": "03c3ccdaea2f5a66a5e31b899dba4ec2c5745c0da3d4da50c7ed75bfab5c072e",
+          "ep-discovery-desperation-11ddec92-0c6f837bacf8": "0c6f837bacf86a0e2f16082fc8fad7dc12e926dc350b92e6799af1b1242f3eb1",
+          "ep-discovery-relaxation-11ddec92-1109482ac003": "1109482ac00366c0005e60fadd538eab31d07c7a5e1f4121dec291082a316045"
+        },
+        "runtime_mode": "pretrained_path_c",
+        "tokenizer_json_sha256": "e0046eb3a1adc60249aa5310d1adfdb7ae5159f4a22126ac44b260fb424ac944",
+        "tokenizer_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+        "vad_lexicon_sha256": "42c718817fc91d5c133581b24b0bb31d2b14a0b16edb19bc6ce6ab70343e5a45",
+        "vad_lexicon_status": "verified"
+      },
+      "manifest_checksum_verified": true,
+      "manifest_sha256": "fa3cc42ebfd5b2b65d3c487b87fd60b3092d344cf1e31dfe86976a13ed6b706a",
+      "model_dim": 1536,
+      "n_iterations": 8,
+      "n_records": 4,
+      "ok": true,
+      "pool": "primary",
+      "record_ids": [
+        "ep-discovery-anxiety-11ddec92-014925bd0109",
+        "ep-discovery-calmness-11ddec92-03c3ccdaea2f",
+        "ep-discovery-desperation-11ddec92-0c6f837bacf8",
+        "ep-discovery-relaxation-11ddec92-1109482ac003"
+      ]
+    }
+  },
+  "volume_status_root": "/models/t010/attempts/a3b9fc6821884416a8c82d45c6566fc0/extraction"
+}

@@ -1,0 +1,149 @@
+{
+  "cancellations": [],
+  "deadline_breaches": [],
+  "events": [
+    {
+      "at_utc": "2026-12-17T03:13:54.950268+00:00",
+      "type": "monitor_start"
+    },
+    {
+      "at_utc": "2026-12-17T03:13:54.950375+00:00",
+      "inflight_ops": [],
+      "seen_app_ids": {},
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:14:09.963958+00:00",
+      "inflight_ops": [],
+      "seen_app_ids": {},
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:14:24.991101+00:00",
+      "inflight_ops": [],
+      "seen_app_ids": {},
+      "type": "heartbeat"
+    },
+    {
+      "app_id": "ap-bIb9FmZq3y5MKWjlzVe02J",
+      "at_utc": "2026-12-17T03:14:35.006043+00:00",
+      "operation": "t010_pretrained_extraction_smoke",
+      "type": "inflight_seen"
+    },
+    {
+      "app_id": "ap-bIb9FmZq3y5MKWjlzVe02J",
+      "at_utc": "2026-12-17T03:14:35.006609+00:00",
+      "operation": "t010_pretrained_extraction_smoke",
+      "type": "app_id_captured"
+    },
+    {
+      "at_utc": "2026-12-17T03:14:40.011252+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-bIb9FmZq3y5MKWjlzVe02J"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:14:55.038911+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-bIb9FmZq3y5MKWjlzVe02J"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:15:10.069660+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-bIb9FmZq3y5MKWjlzVe02J"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:15:15.079947+00:00",
+      "type": "monitor_stop"
+    }
+  ],
+  "final_dir": "/private/var/folders/8g/l5nm356n3kz0qlghrlwq_9yh0000gn/T/routerinterp_t010_monitor/a3b9fc6821884416a8c82d45c6566fc0/final",
+  "heartbeats": [
+    {
+      "at_utc": "2026-12-17T03:13:54.950375+00:00",
+      "inflight_ops": [],
+      "seen_app_ids": {},
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:14:09.963958+00:00",
+      "inflight_ops": [],
+      "seen_app_ids": {},
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:14:24.991101+00:00",
+      "inflight_ops": [],
+      "seen_app_ids": {},
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:14:40.011252+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-bIb9FmZq3y5MKWjlzVe02J"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:14:55.038911+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-bIb9FmZq3y5MKWjlzVe02J"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:15:10.069660+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-bIb9FmZq3y5MKWjlzVe02J"
+      },
+      "type": "heartbeat"
+    }
+  ],
+  "limits": {
+    "arc_easy": 4600.0,
+    "arc_easy_n100": 1210.0,
+    "arc_easy_paired_full": 4600.0,
+    "behavioral_pilot": 1210.0,
+    "checkpoint_download": 2520.0,
+    "hellaswag": 8290.0,
+    "hellaswag_full": 8290.0,
+    "hellaswag_n100": 1210.0,
+    "image_create": 780.0,
+    "independent_numerical_fidelity": 1210.0,
+    "instrumentation_validation": 3910.0,
+    "l40s_smoke": 1200.0,
+    "numerical_fidelity": 1210.0,
+    "pretrained_extraction_smoke": 910.0,
+    "t008_instrumentation_validation": 3910.0,
+    "t010_pretrained_extraction_smoke": 910.0,
+    "throughput_calibration": 1800.0,
+    "volume_create": 180.0
+  },
+  "runtime_dir": "/private/var/folders/8g/l5nm356n3kz0qlghrlwq_9yh0000gn/T/routerinterp_t010_monitor/a3b9fc6821884416a8c82d45c6566fc0/runtime",
+  "seen_app_ids": {
+    "t010_pretrained_extraction_smoke": "ap-bIb9FmZq3y5MKWjlzVe02J"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "all_vectors_1536": true,
+  "model_dim": 1536,
+  "n_activation_vectors": 48,
+  "n_records": 6,
+  "n_recurrences": 8,
+  "ok": true
+}
