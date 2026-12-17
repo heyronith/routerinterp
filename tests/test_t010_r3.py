@@ -102,11 +102,11 @@ def test_r3_baseline_no_additional_paid_execution() -> None:
     assert T010_R2_ARCHIVE_COMMIT == "09cbb25b59ab5394b0dd0c3e4a4fc2f55ad701d5"
     assert T010_R3_BASELINE == "09cbb25b59ab5394b0dd0c3e4a4fc2f55ad701d5"
     assert T010_R3_ARCHIVE_COMMIT == "526e20848e1d935da33d30d19393807f3215a33b"
-    assert BASELINE == "9593fcbf9546f38886407e1ff42e440951aef125"
+    assert BASELINE == "810f01fe1b4ac332b5af258b8f79a5fed94638ba"
     assert T010_R3_ADDITIONAL_PAID_EXECUTION_AUTHORIZED is False
     assert T010_R4_PAID_EXECUTION_AUTHORIZED is True
-    assert AUTHORIZED_EXPENDITURE_USD == 3.00
-    assert CUMULATIVE_CEILING_USD == 3.00
+    assert AUTHORIZED_EXPENDITURE_USD == 4.00
+    assert CUMULATIVE_CEILING_USD == 4.00
     assert FULL_RUN_DISABLED is True
     assert SMOKE_PRIMARY_CATEGORIES == (
         "desperation",
@@ -115,8 +115,8 @@ def test_r3_baseline_no_additional_paid_execution() -> None:
         "anxiety",
     )
     status = budget_status()
-    assert status["gpu_jobs_authorized"] is False
-    assert status["additional_paid_execution_authorized"] is False
+    assert status["gpu_jobs_authorized"] is True
+    assert status["additional_paid_execution_authorized"] is True
     with pytest.raises(PreflightError, match="ROUTERINTERP_T010_EXECUTE"):
         launch_modal_pretrained_extraction(R2_SMOKE_RUN_ID)
 
@@ -131,7 +131,7 @@ def test_attempt_ids_isolate_monitor_output_and_evidence(tmp_path: Path) -> None
     assert volume_output_subdir_for_attempt(first) == expected
     assert volume_output_subdir_for_attempt(first) != "t010/extraction"
     evidence = evidence_dir_for_attempt(first, root=tmp_path)
-    assert evidence == tmp_path / "execution_records" / "t010_r4" / first
+    assert evidence == tmp_path / "execution_records" / "t010_r6" / first
 
 
 def test_lexicon_staging_reuses_matching_remote_file() -> None:
@@ -178,7 +178,7 @@ def test_launch_sdk_and_production_path_are_compatible() -> None:
     assert path["ok"] is True
     assert path["lexicon_staging_idempotent"] is True
     assert path["attempt_isolated_evidence"] is True
-    assert path["additional_paid_execution_authorized"] is False
+    assert path["additional_paid_execution_authorized"] is True
 
 
 def test_noncompute_preflight_does_not_consume_ledger() -> None:

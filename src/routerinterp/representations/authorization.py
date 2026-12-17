@@ -22,12 +22,14 @@ from routerinterp.representations.spec import (
     PROPOSED_SMOKE_CEILING_USD,
     R2_SMOKE_RUN_ID,
     R4_SMOKE_RUN_ID,
+    R6_SMOKE_RUN_ID,
     SMOKE_MAX_RUNTIME_SECONDS,
     SMOKE_RUN_ID,
     SMOKE_RUN_IDS,
     SMOKE_STORAGE_GIB_MONTHS,
     T010_R4_PAID_EXECUTION_AUTHORIZED,
     T010_R5_PAID_EXECUTION_AUTHORIZED,
+    T010_R6_PAID_EXECUTION_AUTHORIZED,
     TASK_ID,
     TASK_LABEL,
 )
@@ -49,7 +51,7 @@ class ExtractionGate:
 
 def production_extraction_gate() -> ExtractionGate:
     smoke_authorized = bool(
-        T010_R5_PAID_EXECUTION_AUTHORIZED and AUTHORIZED_EXPENDITURE_USD > 0.0
+        T010_R6_PAID_EXECUTION_AUTHORIZED and AUTHORIZED_EXPENDITURE_USD > 0.0
     )
     return ExtractionGate(
         authorized_usd=AUTHORIZED_EXPENDITURE_USD,
@@ -125,10 +127,13 @@ def budget_status() -> dict[str, Any]:
     r4_active = any(
         row["run_id"] == R4_SMOKE_RUN_ID and row["activatable"] for row in t010
     )
+    r6_active = any(
+        row["run_id"] == R6_SMOKE_RUN_ID and row["activatable"] for row in t010
+    )
     full_active = any(
         row["run_id"] == FULL_RUN_ID and row["activatable"] for row in t010
     )
-    smoke_paid = bool(T010_R5_PAID_EXECUTION_AUTHORIZED and r4_active)
+    smoke_paid = bool(T010_R6_PAID_EXECUTION_AUTHORIZED and r6_active)
     return {
         "task": TASK_LABEL,
         "authorized_expenditure_usd": AUTHORIZED_EXPENDITURE_USD,
@@ -137,8 +142,10 @@ def budget_status() -> dict[str, Any]:
         "additional_paid_execution_authorized": smoke_paid,
         "r2_smoke_authorized": bool(r2_active),
         "r4_smoke_authorized": bool(r4_active),
+        "r6_smoke_authorized": bool(r6_active),
         "r4_paid_execution_authorized": bool(T010_R4_PAID_EXECUTION_AUTHORIZED),
         "r5_paid_execution_authorized": bool(T010_R5_PAID_EXECUTION_AUTHORIZED),
+        "r6_paid_execution_authorized": bool(T010_R6_PAID_EXECUTION_AUTHORIZED),
         "original_smoke_authorized": bool(
             any(
                 row["run_id"] == SMOKE_RUN_ID and row["activatable"]

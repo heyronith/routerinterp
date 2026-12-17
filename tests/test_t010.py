@@ -64,8 +64,8 @@ def smoke_fixture_rows() -> dict[str, list[dict]]:
 
 def test_t010_baseline_ceiling_and_smoke_only_authorization() -> None:
     assert T010_BASELINE == "69dfe4437914d1c4ba8e3dbd4513140cf20c3143"
-    assert BASELINE == "9593fcbf9546f38886407e1ff42e440951aef125"
-    assert AUTHORIZED_EXPENDITURE_USD == 3.00
+    assert BASELINE == "810f01fe1b4ac332b5af258b8f79a5fed94638ba"
+    assert AUTHORIZED_EXPENDITURE_USD == 4.00
     assert PROPOSED_SMOKE_CEILING_USD == 1.00
     assert FULL_RUN_DISABLED is True
     envelope = smoke_resource_envelope()
@@ -79,8 +79,8 @@ def test_t010_baseline_ceiling_and_smoke_only_authorization() -> None:
     assert int(smoke.retries) == 0
     assert is_activatable(full) is False
     status = budget_status()
-    assert status["pretrained_extraction_authorized"] is False
-    assert status["additional_paid_execution_authorized"] is False
+    assert status["pretrained_extraction_authorized"] is True
+    assert status["additional_paid_execution_authorized"] is True
     assert status["full_run_authorized"] is False
     require_pretrained_extraction_authorization(SMOKE_RUN_ID)
     with pytest.raises(PreflightError):

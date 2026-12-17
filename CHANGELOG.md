@@ -4,6 +4,13 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T010-R6 — Pretrained smoke execution (2026-12-16)
+
+- Registered a fresh `T010-R6-pretrained-extraction-smoke` authorization under the `$4` cumulative planning budget.
+- Preserved historical original, R2, and R4 ledger consumes.
+- Pointed the execution entry at the R5 provenance-corrected pretrained extraction path.
+- One smoke execution is authorized. Full extraction, direction estimation, sealed test access, and T011 remain disabled.
+
 ### T010-R5 — Checkpoint provenance correction (2026-12-16)
 
 - Bound pinned `checkpoint_id` and `hub_revision` into extraction load metadata only after verified manifest match.

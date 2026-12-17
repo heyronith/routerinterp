@@ -77,7 +77,7 @@ def test_r1_baseline_and_full_run_disabled() -> None:
     assert T010_A_R1_BASELINE == "d3a9e8e5babff78e77f0a40294aac3a78bf47202"
     assert T010_A_BASELINE == "32607af924125331b89025ab18fbf09e06437ad8"
     assert FULL_RUN_DISABLED is True
-    assert AUTHORIZED_EXPENDITURE_USD == 3.00
+    assert AUTHORIZED_EXPENDITURE_USD == 4.00
 
 
 def test_atomic_writes_leave_no_temp_file(tmp_path: Path) -> None:

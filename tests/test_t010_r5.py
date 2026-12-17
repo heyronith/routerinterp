@@ -34,7 +34,6 @@ from routerinterp.representations.runtime import (
 )
 from routerinterp.representations.spec import (
     BASELINE,
-    EXECUTE_ENV,
     FULL_RUN_DISABLED,
     R4_SMOKE_RUN_ID,
     T010_R4_ARCHIVE_COMMIT,
@@ -85,24 +84,21 @@ def _write_tiny_artifact(tmp_path: Path, seed: int = 4) -> Path:
     return tmp_path
 
 
-def test_r5_baseline_and_no_additional_paid_execution(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
+def test_r5_baseline_and_no_additional_paid_execution() -> None:
     assert T010_R4_ARCHIVE_COMMIT == "9593fcbf9546f38886407e1ff42e440951aef125"
-    assert BASELINE == "9593fcbf9546f38886407e1ff42e440951aef125"
+    assert BASELINE == "810f01fe1b4ac332b5af258b8f79a5fed94638ba"
     assert T010_R4_PAID_EXECUTION_AUTHORIZED is True
     assert T010_R5_PAID_EXECUTION_AUTHORIZED is False
     assert FULL_RUN_DISABLED is True
     assert POLICY_ID == "ITR-01-R3-path-C-locked"
     assert LOCKED_POLICY.dtype_name == "bfloat16"
     status = budget_status()
-    assert status["gpu_jobs_authorized"] is False
-    assert status["additional_paid_execution_authorized"] is False
+    assert status["gpu_jobs_authorized"] is True
+    assert status["additional_paid_execution_authorized"] is True
     assert status["r5_paid_execution_authorized"] is False
-    monkeypatch.setenv(EXECUTE_ENV, "1")
-    with pytest.raises(PreflightError, match="T010-R5 paid execution"):
+    with pytest.raises(PreflightError, match="ROUTERINTERP_T010_EXECUTE"):
         launch_modal_pretrained_extraction(R4_SMOKE_RUN_ID)
-    assert "T010-R5 paid execution is not authorized" in inspect.getsource(
+    assert "T010-R6 paid execution is not authorized" in inspect.getsource(
         execute_t010_smoke.preflight
     )
 

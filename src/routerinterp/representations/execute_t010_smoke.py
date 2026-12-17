@@ -1,4 +1,4 @@
-"""Execute the authorized T010-R4 pretrained extraction smoke job."""
+"""Execute the authorized T010-R6 pretrained extraction smoke job."""
 
 from __future__ import annotations
 
@@ -47,6 +47,7 @@ from routerinterp.representations.spec import (
     CUMULATIVE_CEILING_USD,
     DENOISING_POOL,
     EXECUTE_ENV,
+    FAILED_R4_APP_ID,
     FAILED_T010_APP_ID,
     FULL_RUN_DISABLED,
     MODEL_DIM,
@@ -56,8 +57,9 @@ from routerinterp.representations.spec import (
     PROPOSED_SMOKE_CEILING_USD,
     R2_SMOKE_RUN_ID,
     R4_SMOKE_RUN_ID,
+    R6_SMOKE_RUN_ID,
     SMOKE_RUN_ID,
-    T010_R5_PAID_EXECUTION_AUTHORIZED,
+    T010_R6_PAID_EXECUTION_AUTHORIZED,
     TASK_ID,
     locked_extraction_policy,
 )
@@ -76,7 +78,7 @@ EXPECTED_DENOISING_IDS = [
     "ep-discovery-neutral-11ddec92-506e85b33302",
     "ep-discovery-neutral-11ddec92-54cda25decba",
 ]
-EVIDENCE_DIRNAME = "t010_r4"
+EVIDENCE_DIRNAME = "t010_r6"
 FIXTURE_PRIMARY_IDS = ["p-001", "p-002"]
 FIXTURE_DENOISING_IDS = ["d-001"]
 
@@ -323,11 +325,11 @@ def verify_fixture_artifact_retrieval(
 def preflight(*, attempt_id: str | None = None) -> dict[str, Any]:
     sha, tree = require_verified_git_sha(allow_dirty=False)
     envelope = smoke_resource_envelope()
-    envelope = {**envelope, "run_id": R4_SMOKE_RUN_ID}
+    envelope = {**envelope, "run_id": R6_SMOKE_RUN_ID}
     spec = smoke_resource_spec()
     kwargs = function_kwargs_from_spec(spec)
     status = budget_status()
-    require_pretrained_extraction_authorization(R4_SMOKE_RUN_ID)
+    require_pretrained_extraction_authorization(R6_SMOKE_RUN_ID)
     checkpoint = assert_checkpoint_acquired()
     lexicon = verify_local_lexicon(download=False)
     ledger_before = _ledger_snapshot()
@@ -339,9 +341,13 @@ def preflight(*, attempt_id: str | None = None) -> dict[str, Any]:
         raise PreflightError(
             "previous T010-R2 smoke ledger consumption is missing; refusing launch"
         )
-    if R4_SMOKE_RUN_ID in ledger_before["consumed"]:
+    if R4_SMOKE_RUN_ID not in ledger_before["consumed"]:
         raise PreflightError(
-            "T010-R4 smoke authorization already consumed; automatic retry "
+            "previous T010-R4 smoke ledger consumption is missing; refusing launch"
+        )
+    if R6_SMOKE_RUN_ID in ledger_before["consumed"]:
+        raise PreflightError(
+            "T010-R6 smoke authorization already consumed; automatic retry "
             "is forbidden"
         )
     original_rows = [
@@ -359,28 +365,44 @@ def preflight(*, attempt_id: str | None = None) -> dict[str, Any]:
         for row in load_approvals()
         if row.task_id == TASK_ID and row.run_id == R4_SMOKE_RUN_ID
     ]
+    r6_rows = [
+        row
+        for row in load_approvals()
+        if row.task_id == TASK_ID and row.run_id == R6_SMOKE_RUN_ID
+    ]
     if len(original_rows) != 1:
         raise PreflightError("expected one original T010 smoke authorization row")
     if len(r2_rows) != 1:
         raise PreflightError("expected one T010-R2 smoke authorization row")
     if len(r4_rows) != 1:
         raise PreflightError("expected one T010-R4 smoke authorization row")
+    if len(r6_rows) != 1:
+        raise PreflightError("expected one T010-R6 smoke authorization row")
     ledger = Ledger.load()
-    remaining = ledger.remaining(r4_rows[0])
-    prior_ledger = float(ledger_before["consumed"].get(SMOKE_RUN_ID) or 0.0) + float(
-        ledger_before["consumed"].get(R2_SMOKE_RUN_ID) or 0.0
+    remaining = ledger.remaining(r6_rows[0])
+    prior_ledger = (
+        float(ledger_before["consumed"].get(SMOKE_RUN_ID) or 0.0)
+        + float(ledger_before["consumed"].get(R2_SMOKE_RUN_ID) or 0.0)
+        + float(ledger_before["consumed"].get(R4_SMOKE_RUN_ID) or 0.0)
     )
     failed_billing = _billing_for_app(FAILED_T010_APP_ID)
+    r4_billing = _billing_for_app(FAILED_R4_APP_ID)
     prior_billed = failed_billing.get("platform_billing_usd")
-    prior_for_cumulative = (
-        float(prior_billed) if prior_billed is not None else prior_ledger
-    )
+    r4_billed = r4_billing.get("platform_billing_usd")
+    if prior_billed is not None:
+        prior_for_cumulative = (
+            float(prior_billed)
+            + float(ledger_before["consumed"].get(R2_SMOKE_RUN_ID) or 0.0)
+            + float(ledger_before["consumed"].get(R4_SMOKE_RUN_ID) or 0.0)
+        )
+    else:
+        prior_for_cumulative = prior_ledger
     new_estimate = float(envelope["total_usd"])
     projected_cumulative = prior_for_cumulative + new_estimate
     enforceable = {
         "estimate_within_original_smoke_ceiling": new_estimate
         <= PROPOSED_SMOKE_CEILING_USD + 1e-12,
-        "authorization_ceiling_usd": float(r4_rows[0].max_budget_usd),
+        "authorization_ceiling_usd": float(r6_rows[0].max_budget_usd),
         "authorized_expenditure_usd": AUTHORIZED_EXPENDITURE_USD,
         "cumulative_ceiling_usd": CUMULATIVE_CEILING_USD,
         "retries": int(kwargs["retries"]),
@@ -392,6 +414,8 @@ def preflight(*, attempt_id: str | None = None) -> dict[str, Any]:
         "prior_ledger_consumed_usd": prior_ledger,
         "prior_platform_billing_usd": prior_billed,
         "prior_platform_billing_status": failed_billing["platform_billing_status"],
+        "r4_platform_billing_usd": r4_billed,
+        "r4_platform_billing_status": r4_billing["platform_billing_status"],
         "projected_cumulative_usd": projected_cumulative,
         "projected_within_cumulative_ceiling": projected_cumulative
         <= CUMULATIVE_CEILING_USD + 1e-12,
@@ -400,14 +424,15 @@ def preflight(*, attempt_id: str | None = None) -> dict[str, Any]:
         "original_smoke_run_id": SMOKE_RUN_ID,
         "r2_smoke_run_id": R2_SMOKE_RUN_ID,
         "r4_smoke_run_id": R4_SMOKE_RUN_ID,
+        "r6_smoke_run_id": R6_SMOKE_RUN_ID,
         "ledger_before": ledger_before,
     }
     if not enforceable["estimate_within_original_smoke_ceiling"]:
         raise PreflightError("smoke envelope exceeds the original $1 smoke estimate")
     if AUTHORIZED_EXPENDITURE_USD > CUMULATIVE_CEILING_USD + 1e-12:
-        raise PreflightError("authorized expenditure exceeds the $3 cumulative ceiling")
+        raise PreflightError("authorized expenditure exceeds the $4 cumulative ceiling")
     if enforceable["authorization_ceiling_usd"] > CUMULATIVE_CEILING_USD + 1e-12:
-        raise PreflightError("R4 authorization ceiling exceeds $3")
+        raise PreflightError("R6 authorization ceiling exceeds $4")
     if enforceable["retries"] != 0:
         raise PreflightError("automatic retries are forbidden")
     if enforceable["timeout_seconds"] != 600:
@@ -419,11 +444,11 @@ def preflight(*, attempt_id: str | None = None) -> dict[str, Any]:
     if remaining + 1e-12 < new_estimate:
         raise PreflightError("ledger remaining budget cannot cover the envelope")
     if not enforceable["projected_within_cumulative_ceiling"]:
-        raise PreflightError("projected cumulative expenditure exceeds $3")
+        raise PreflightError("projected cumulative expenditure exceeds $4")
     if not lexicon.get("ok"):
         raise PreflightError("NRC VAD lexicon verification failed")
-    if not T010_R5_PAID_EXECUTION_AUTHORIZED:
-        raise PreflightError("T010-R5 paid execution is not authorized")
+    if not T010_R6_PAID_EXECUTION_AUTHORIZED:
+        raise PreflightError("T010-R6 paid execution is not authorized")
     attempt = attempt_id or new_attempt_id()
     readiness = production_noncompute_preflight(
         contact_modal=True,
@@ -444,7 +469,8 @@ def preflight(*, attempt_id: str | None = None) -> dict[str, Any]:
         "enforceable": enforceable,
         "failed_t010_billing": failed_billing,
         "readiness": readiness,
-        "dry_run": dry_run_modal_extraction(R4_SMOKE_RUN_ID),
+        "dry_run": dry_run_modal_extraction(R6_SMOKE_RUN_ID),
+        "failed_r4_billing": r4_billing,
         "policy_id": POLICY_ID,
         "pinned_image_id": PINNED_IMAGE_ID,
         "dataset_hashes": PRIMARY_HASHES,
@@ -543,7 +569,7 @@ def _artifact_bytes(root: Path | None) -> int | None:
 def execute() -> dict[str, Any]:
     evidence = repo_root() / "execution_records" / EVIDENCE_DIRNAME
     started = datetime.now(UTC).isoformat()
-    staging = Path(tempfile.mkdtemp(prefix="routerinterp_t010_r4_"))
+    staging = Path(tempfile.mkdtemp(prefix="routerinterp_t010_r6_"))
     try:
         require_verified_git_sha(allow_dirty=False)
     except Exception as exc:
@@ -587,7 +613,7 @@ def execute() -> dict[str, Any]:
     error: BaseException | None = None
     try:
         lifecycle = launch_modal_pretrained_extraction(
-            R4_SMOKE_RUN_ID,
+            R6_SMOKE_RUN_ID,
             git_commit_sha=gate["git_commit_sha"],
             attempt_id=attempt_id,
         )
@@ -650,9 +676,10 @@ def execute() -> dict[str, Any]:
     billing_report = _billing_report()
     billing = _billing_for_app(app_id, report=billing_report)
     failed_billing = _billing_for_app(FAILED_T010_APP_ID, report=billing_report)
+    r4_billing = _billing_for_app(FAILED_R4_APP_ID, report=billing_report)
     envelope = smoke_resource_envelope()
     spend = measured_expenditure_log(
-        run_id=R4_SMOKE_RUN_ID,
+        run_id=R6_SMOKE_RUN_ID,
         estimated=envelope,
         ledger_consumed_usd=(
             None if lifecycle is None else lifecycle.get("ledger_consumed_usd")
@@ -677,20 +704,30 @@ def execute() -> dict[str, Any]:
         ledger_after["consumed"].get(R2_SMOKE_RUN_ID)
         == gate["enforceable"]["ledger_before"]["consumed"].get(R2_SMOKE_RUN_ID)
     )
-    prior_for_cumulative = (
-        float(failed_billing["platform_billing_usd"])
-        if failed_billing.get("platform_billing_usd") is not None
-        else float(ledger_after["consumed"].get(SMOKE_RUN_ID) or 0.0)
-        + float(ledger_after["consumed"].get(R2_SMOKE_RUN_ID) or 0.0)
+    r4_preserved = (
+        ledger_after["consumed"].get(R4_SMOKE_RUN_ID)
+        == gate["enforceable"]["ledger_before"]["consumed"].get(R4_SMOKE_RUN_ID)
     )
+    if failed_billing.get("platform_billing_usd") is not None:
+        prior_for_cumulative = (
+            float(failed_billing["platform_billing_usd"])
+            + float(ledger_after["consumed"].get(R2_SMOKE_RUN_ID) or 0.0)
+            + float(ledger_after["consumed"].get(R4_SMOKE_RUN_ID) or 0.0)
+        )
+    else:
+        prior_for_cumulative = (
+            float(ledger_after["consumed"].get(SMOKE_RUN_ID) or 0.0)
+            + float(ledger_after["consumed"].get(R2_SMOKE_RUN_ID) or 0.0)
+            + float(ledger_after["consumed"].get(R4_SMOKE_RUN_ID) or 0.0)
+        )
     measured = spend.get("measured_usd")
-    r4_ledger = ledger_after["consumed"].get(R4_SMOKE_RUN_ID)
+    r6_ledger = ledger_after["consumed"].get(R6_SMOKE_RUN_ID)
     cumulative_measured = (
         None if measured is None else prior_for_cumulative + float(measured)
     )
     metrics = ((lifecycle or {}).get("result") or {}).get("metrics") or {}
     summary = {
-        "task": "T010-R4",
+        "task": "T010-R6",
         "ok": bool(
             error is None
             and lifecycle
@@ -700,14 +737,16 @@ def execute() -> dict[str, Any]:
             and (lifecycle.get("termination_verification") or {}).get("ok")
             and original_preserved
             and r2_preserved
+            and r4_preserved
             and retrieval.get("ok")
         ),
         "baseline": BASELINE,
         "git_commit_sha": gate["git_commit_sha"],
-        "run_id": R4_SMOKE_RUN_ID,
+        "run_id": R6_SMOKE_RUN_ID,
         "attempt_id": attempt_id,
         "original_smoke_run_id": SMOKE_RUN_ID,
         "r2_smoke_run_id": R2_SMOKE_RUN_ID,
+        "r4_smoke_run_id": R4_SMOKE_RUN_ID,
         "app_id": app_id,
         "authorized_expenditure_usd": AUTHORIZED_EXPENDITURE_USD,
         "cumulative_ceiling_usd": CUMULATIVE_CEILING_USD,
@@ -719,6 +758,7 @@ def execute() -> dict[str, Any]:
         "ledger_reset": False,
         "original_ledger_consume_preserved": original_preserved,
         "r2_ledger_consume_preserved": r2_preserved,
+        "r4_ledger_consume_preserved": r4_preserved,
         "error_type": type(error).__name__ if error else None,
         "error": str(error) if error else None,
         "verification_ok": bool(verification and verification.get("ok")),
@@ -740,7 +780,7 @@ def execute() -> dict[str, Any]:
         ),
         "platform_billing_status": billing["platform_billing_status"],
         "measured_usd": spend["measured_usd"],
-        "ledger_consumed_usd": r4_ledger,
+        "ledger_consumed_usd": r6_ledger,
         "cumulative_ledger_usd": ledger_after["consumed_usd"],
         "cumulative_measured_usd": cumulative_measured,
         "within_cumulative_ceiling": (
@@ -790,19 +830,21 @@ def execute() -> dict[str, Any]:
         _write(evidence / "completeness.json", verification)
     _write(evidence / "billing.json", billing)
     _write(evidence / "failed_t010_billing.json", failed_billing)
+    _write(evidence / "failed_r4_billing.json", r4_billing)
     _write(evidence / "measured_expenditure.json", spend)
     _write(evidence / "ledger_after.json", ledger_after)
     _write(evidence / "summary.json", summary)
     _write(
         evidence / "provenance.json",
         {
-            "task_id": "T010-R4",
+            "task_id": "T010-R6",
             "baseline_commit": BASELINE,
             "execution_commit": gate["git_commit_sha"],
-            "run_id": R4_SMOKE_RUN_ID,
+            "run_id": R6_SMOKE_RUN_ID,
             "attempt_id": attempt_id,
             "original_smoke_run_id": SMOKE_RUN_ID,
             "r2_smoke_run_id": R2_SMOKE_RUN_ID,
+            "r4_smoke_run_id": R4_SMOKE_RUN_ID,
             "dataset_hashes": PRIMARY_HASHES,
             "model_revision": locked_extraction_policy()["pins"]["hub_revision"],
             "policy_id": POLICY_ID,
