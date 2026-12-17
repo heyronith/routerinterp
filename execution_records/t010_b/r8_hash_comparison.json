@@ -1,0 +1,126 @@
+{
+  "artifact_file_sha256_match_for_recovered_ids": true,
+  "comparisons": [
+    {
+      "archived_artifact_sha256": "4fc8c2f30b6a96157d54b7e09d2705b67ca5656fdfefd71f8ba56baabb780d07",
+      "archived_last_token_sha256": [
+        "7dd5b2b8c45f8f54bcd3f3e4418c7b9a54a50003400ebe151fa868ea1085e64c",
+        "7431b16905bb80c125a0757dac24e0bfd49dbc562ddb78492d1d984474142658",
+        "0c48fee6776c4c28c45501532c17d817f6d8c1e6933d85f89b23ef3a821845e8",
+        "ae6755bc4f062c099eea9f41a58a60f899d4786bab6aec3abb00244e2c0c43a0",
+        "b7d4b6531017c41b9841f3a8268972c9abf06953bd91f446925678115bd418f1",
+        "e2f2da6663132b0122c382996defbb5860c64e6b43fc87fa94194437612c9544",
+        "93f26546a458e420d3abebeddf3ca4df87f3c4722f2fccd6158a9f65ca129418",
+        "2d2fad98c35436d9bc5aafd0ee19db7785b18dfff7b1aaf56e6681221bcfa482"
+      ],
+      "artifact_sha256_match": true,
+      "current_artifact_sha256": "4fc8c2f30b6a96157d54b7e09d2705b67ca5656fdfefd71f8ba56baabb780d07",
+      "current_last_token_sha256": [
+        "7dd5b2b8c45f8f54bcd3f3e4418c7b9a54a50003400ebe151fa868ea1085e64c",
+        "7431b16905bb80c125a0757dac24e0bfd49dbc562ddb78492d1d984474142658",
+        "0c48fee6776c4c28c45501532c17d817f6d8c1e6933d85f89b23ef3a821845e8",
+        "ae6755bc4f062c099eea9f41a58a60f899d4786bab6aec3abb00244e2c0c43a0",
+        "b7d4b6531017c41b9841f3a8268972c9abf06953bd91f446925678115bd418f1",
+        "e2f2da6663132b0122c382996defbb5860c64e6b43fc87fa94194437612c9544",
+        "93f26546a458e420d3abebeddf3ca4df87f3c4722f2fccd6158a9f65ca129418",
+        "2d2fad98c35436d9bc5aafd0ee19db7785b18dfff7b1aaf56e6681221bcfa482"
+      ],
+      "full_state_sha256_match": true,
+      "last_token_sha256_match": true,
+      "n_tokens_match": true,
+      "ok": true,
+      "pool": "primary",
+      "present": true,
+      "record_id": "ep-discovery-anxiety-11ddec92-014925bd0109"
+    },
+    {
+      "archived_artifact_sha256": "90dcecf04583701eca39a902c78f4627e299c99c982097674e7f3d416863cf80",
+      "archived_last_token_sha256": [
+        "29212e5e67ce7a8c6fa047501dafa7d268c6d94872c27d6b3c844decbb1e98ce",
+        "9087238baa3fcb15de36c7e361d7fb7b2961ba2b703d6cb1370ec871dcde4e9f",
+        "deb9a7113f0aecdb482f5306cae0f1ea959211fc46bd5a85ac6a2d9b5a33e747",
+        "df3ca11e20664228d3f295b343a96a0a16cb9e793cce99478f64f6cf14100a55",
+        "dd00d6813ddd08057be7d6560d46e5a30e8b40ec7db3d136617fdf3f7de24159",
+        "8e596d27a5070f132cbc860785b19b75b80db5453d9b36ba6270ec8849151900",
+        "ea17a0073eb9de7cd0bf663741814f0fbbff3490cf9e9376de9f9b91f05d12af",
+        "d23283d04a53ea5f0f62b770a84fe2da617a18088086073e13b73a8f919f614f"
+      ],
+      "artifact_sha256_match": true,
+      "current_artifact_sha256": "90dcecf04583701eca39a902c78f4627e299c99c982097674e7f3d416863cf80",
+      "current_last_token_sha256": [
+        "29212e5e67ce7a8c6fa047501dafa7d268c6d94872c27d6b3c844decbb1e98ce",
+        "9087238baa3fcb15de36c7e361d7fb7b2961ba2b703d6cb1370ec871dcde4e9f",
+        "deb9a7113f0aecdb482f5306cae0f1ea959211fc46bd5a85ac6a2d9b5a33e747",
+        "df3ca11e20664228d3f295b343a96a0a16cb9e793cce99478f64f6cf14100a55",
+        "dd00d6813ddd08057be7d6560d46e5a30e8b40ec7db3d136617fdf3f7de24159",
+        "8e596d27a5070f132cbc860785b19b75b80db5453d9b36ba6270ec8849151900",
+        "ea17a0073eb9de7cd0bf663741814f0fbbff3490cf9e9376de9f9b91f05d12af",
+        "d23283d04a53ea5f0f62b770a84fe2da617a18088086073e13b73a8f919f614f"
+      ],
+      "full_state_sha256_match": true,
+      "last_token_sha256_match": true,
+      "n_tokens_match": true,
+      "ok": true,
+      "pool": "primary",
+      "present": true,
+      "record_id": "ep-discovery-calmness-11ddec92-03c3ccdaea2f"
+    },
+    {
+      "archived_artifact_sha256": "b8d1b1de56e5f5dcf1e9040544e1c3e9c0cc4a671ffac8bca270f309ca756da5",
+      "archived_last_token_sha256": [
+        "8ae5213e927374e816ef0a5917ea64cc69a873cdba7b59b6cb658736585456e6",
+        "ff45029dcd7e5a783b3825738da438d7fd330ced3baf9e746dfc9c671c2f2318",
+        "353a5c8e8e9eebf305c1cc69c3e6480331a2289c361450ecc515fa6103e29059",
+        "1edfa342ebdadce75f8a395d2a25461ffe8441cea5b1ef5d636d54fff90e7c41",
+        "fe79d2ff6c45c8fc2c7927bbc104a7814c7aa99db4d3e6b78c4450b6e62ffb14",
+        "6577c66315fafdaeb82d9dc0fc5bfbe9c3d3d6ee11ea1cea49b4533b86cc0175",
+        "8f57a10fb2ac2a536d6aa5fee1d7953d43b759fabac08220ba62c8481491f1b0",
+        "a29858f4ad94ca403fe2166307b39ef86a7dc9582f073243cfefedf53129ca27"
+      ],
+      "artifact_sha256_match": true,
+      "current_artifact_sha256": "b8d1b1de56e5f5dcf1e9040544e1c3e9c0cc4a671ffac8bca270f309ca756da5",
+      "current_last_token_sha256": [
+        "8ae5213e927374e816ef0a5917ea64cc69a873cdba7b59b6cb658736585456e6",
+        "ff45029dcd7e5a783b3825738da438d7fd330ced3baf9e746dfc9c671c2f2318",
+        "353a5c8e8e9eebf305c1cc69c3e6480331a2289c361450ecc515fa6103e29059",
+        "1edfa342ebdadce75f8a395d2a25461ffe8441cea5b1ef5d636d54fff90e7c41",
+        "fe79d2ff6c45c8fc2c7927bbc104a7814c7aa99db4d3e6b78c4450b6e62ffb14",
+        "6577c66315fafdaeb82d9dc0fc5bfbe9c3d3d6ee11ea1cea49b4533b86cc0175",
+        "8f57a10fb2ac2a536d6aa5fee1d7953d43b759fabac08220ba62c8481491f1b0",
+        "a29858f4ad94ca403fe2166307b39ef86a7dc9582f073243cfefedf53129ca27"
+      ],
+      "full_state_sha256_match": true,
+      "last_token_sha256_match": true,
+      "n_tokens_match": true,
+      "ok": true,
+      "pool": "primary",
+      "present": true,
+      "record_id": "ep-discovery-desperation-11ddec92-0c6f837bacf8"
+    },
+    {
+      "missing_reason": "artifact not persisted before remote cancellation",
+      "ok": false,
+      "pool": "primary",
+      "present": false,
+      "record_id": "ep-discovery-relaxation-11ddec92-1109482ac003"
+    },
+    {
+      "missing_reason": "artifact not persisted before remote cancellation",
+      "ok": false,
+      "pool": "denoising_neutral",
+      "present": false,
+      "record_id": "ep-discovery-neutral-11ddec92-506e85b33302"
+    },
+    {
+      "missing_reason": "artifact not persisted before remote cancellation",
+      "ok": false,
+      "pool": "denoising_neutral",
+      "present": false,
+      "record_id": "ep-discovery-neutral-11ddec92-54cda25decba"
+    }
+  ],
+  "n_compared": 3,
+  "n_expected": 6,
+  "note": "Three recovered R8 primary smoke narratives matched archived activation hashes. The remaining primary smoke narrative and both denoising smoke narratives were not present after the cancelled run.",
+  "ok": false
+}

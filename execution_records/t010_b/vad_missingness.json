@@ -1,0 +1,16 @@
+{
+  "checkpoint_tokenizer_json_sha256": "e0046eb3a1adc60249aa5310d1adfdb7ae5159f4a22126ac44b260fb424ac944",
+  "checkpoint_vad_lexicon_sha256": "42c718817fc91d5c133581b24b0bb31d2b14a0b16edb19bc6ce6ab70343e5a45",
+  "checkpoint_vad_lexicon_status": "verified",
+  "expected_tokenizer_json_sha256": "e0046eb3a1adc60249aa5310d1adfdb7ae5159f4a22126ac44b260fb424ac944",
+  "imputation_forbidden": true,
+  "imputed": 0,
+  "lexicon_sha256": "42c718817fc91d5c133581b24b0bb31d2b14a0b16edb19bc6ce6ab70343e5a45",
+  "lexicon_verified_local": true,
+  "missing_reasons": {},
+  "n_expected_records": 960,
+  "n_records_observed": 590,
+  "n_vad_missing": 0,
+  "note": "Missingness is reported for recovered primary artifacts only. Denoising neutrals were not extracted. No imputation was applied.",
+  "ok": false
+}

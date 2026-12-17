@@ -1,0 +1,33 @@
+{
+  "geometry_checked_on_recovered_artifacts": true,
+  "identity_batch_size": 1,
+  "identity_capture_site": "end_of_core_carried_state_before_input_reinjection",
+  "identity_checkpoint_hash": "9737e9164c83537845fc809a1f5217655f7587e3e0c29b632c77ff02dc33b421",
+  "identity_checkpoint_id": "checkpoint_0119210",
+  "identity_dtype": "bfloat16",
+  "identity_gpu": "L40S",
+  "identity_model_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+  "identity_path_id": "C",
+  "identity_physical_layer": 19,
+  "identity_run_max_runtime_seconds": 7200.0,
+  "identity_runtime_mode": "pretrained_path_c",
+  "independent_of_execute_summary": true,
+  "manifest_checksum_verified": false,
+  "observed_geometry_aligned": true,
+  "ok": false,
+  "r8_hash_comparison_ok": false,
+  "scientific_acceptance_met": false,
+  "vector_count": {
+    "all_vectors_1536": true,
+    "model_dim": 1536,
+    "n_activation_values": 7249920,
+    "n_activation_vectors": 4720,
+    "n_records": 590,
+    "n_recurrences": 8,
+    "ok": false
+  },
+  "verify_extraction_output": {
+    "error": "ExtractionError: missing manifest under execution_records/t010_b/artifacts/extraction/primary",
+    "ok": false
+  }
+}

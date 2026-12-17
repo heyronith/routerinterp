@@ -1,0 +1,1362 @@
+{
+  "cancellations": [
+    {
+      "app_id": "ap-0wtdQdqS22N2UB7ufSj9fu",
+      "cancelled": false,
+      "method": "app.stop+info",
+      "operation": "t010_pretrained_extraction_smoke",
+      "raw": {
+        "app_id": "ap-0wtdQdqS22N2UB7ufSj9fu",
+        "cancelled": false,
+        "cli_fallback": "modal app stop -y ap-0wtdQdqS22N2UB7ufSj9fu",
+        "error": "termination not verified within poll budget",
+        "last_state": {
+          "app_id": "ap-0wtdQdqS22N2UB7ufSj9fu",
+          "state": "STOPPING",
+          "stopped_at": null,
+          "stopped_by": "ronithworks",
+          "version": null
+        },
+        "method": "app.stop+info",
+        "ok": false,
+        "status": "termination not verified within poll budget",
+        "terminal_verified": false,
+        "verified": false
+      },
+      "status": "termination not verified within poll budget",
+      "terminal_verified": false,
+      "verified_at_utc": "2026-12-17T04:01:31.863145+00:00"
+    }
+  ],
+  "deadline_breaches": [
+    {
+      "app_id": "ap-0wtdQdqS22N2UB7ufSj9fu",
+      "elapsed_seconds": 911.0736792087555,
+      "limit_seconds": 910.0,
+      "operation": "t010_pretrained_extraction_smoke",
+      "type": "deadline_breach"
+    }
+  ],
+  "events": [
+    {
+      "at_utc": "2026-12-17T03:45:43.172923+00:00",
+      "type": "monitor_start"
+    },
+    {
+      "at_utc": "2026-12-17T03:45:43.173031+00:00",
+      "inflight_ops": [],
+      "seen_app_ids": {},
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:45:58.188265+00:00",
+      "inflight_ops": [],
+      "seen_app_ids": {},
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:46:13.203330+00:00",
+      "inflight_ops": [],
+      "seen_app_ids": {},
+      "type": "heartbeat"
+    },
+    {
+      "app_id": "ap-0wtdQdqS22N2UB7ufSj9fu",
+      "at_utc": "2026-12-17T03:46:13.204674+00:00",
+      "operation": "t010_pretrained_extraction_smoke",
+      "type": "inflight_seen"
+    },
+    {
+      "app_id": "ap-0wtdQdqS22N2UB7ufSj9fu",
+      "at_utc": "2026-12-17T03:46:13.204898+00:00",
+      "operation": "t010_pretrained_extraction_smoke",
+      "type": "app_id_captured"
+    },
+    {
+      "at_utc": "2026-12-17T03:46:28.218171+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:46:43.230188+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:46:58.237853+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:47:13.253399+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:47:28.269808+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:47:43.295027+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:47:58.310105+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:48:13.329341+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:48:28.342414+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:48:43.357259+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:48:58.377074+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:49:13.397476+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:49:28.416994+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:49:43.433341+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:49:58.446760+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:50:13.465126+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:50:28.477483+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:50:43.490964+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:50:58.508916+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:51:13.526424+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:51:28.542543+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:51:43.561068+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:51:58.582158+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:52:13.597686+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:52:28.614239+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:52:43.631442+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:52:58.648093+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:53:13.669877+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:53:28.688977+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:53:43.709677+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:53:58.725740+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:54:13.738260+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:54:28.751777+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:54:43.762541+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:54:58.781766+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:55:13.793057+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:55:28.805667+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:55:43.820415+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:55:58.844328+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:56:13.868678+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:56:28.877094+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:56:43.898071+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:56:58.913063+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:57:13.927319+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:57:28.942704+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:57:43.958765+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:57:58.974796+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:58:13.988088+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:58:29.003927+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:58:44.025029+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:58:59.046675+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:59:14.055851+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:59:29.070346+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:59:44.145798+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:59:59.159884+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T04:00:14.178928+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T04:00:29.195315+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T04:00:44.214626+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T04:00:59.238692+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T04:01:14.260576+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "app_id": "ap-0wtdQdqS22N2UB7ufSj9fu",
+      "at_utc": "2026-12-17T04:01:24.278388+00:00",
+      "elapsed_seconds": 911.0736792087555,
+      "limit_seconds": 910.0,
+      "operation": "t010_pretrained_extraction_smoke",
+      "type": "deadline_breach"
+    },
+    {
+      "app_id": "ap-0wtdQdqS22N2UB7ufSj9fu",
+      "at_utc": "2026-12-17T04:01:31.863170+00:00",
+      "cancelled": false,
+      "method": "app.stop+info",
+      "operation": "t010_pretrained_extraction_smoke",
+      "raw": {
+        "app_id": "ap-0wtdQdqS22N2UB7ufSj9fu",
+        "cancelled": false,
+        "cli_fallback": "modal app stop -y ap-0wtdQdqS22N2UB7ufSj9fu",
+        "error": "termination not verified within poll budget",
+        "last_state": {
+          "app_id": "ap-0wtdQdqS22N2UB7ufSj9fu",
+          "state": "STOPPING",
+          "stopped_at": null,
+          "stopped_by": "ronithworks",
+          "version": null
+        },
+        "method": "app.stop+info",
+        "ok": false,
+        "status": "termination not verified within poll budget",
+        "terminal_verified": false,
+        "verified": false
+      },
+      "status": "termination not verified within poll budget",
+      "terminal_verified": false,
+      "type": "cancellation_verification",
+      "verified_at_utc": "2026-12-17T04:01:31.863145+00:00"
+    },
+    {
+      "at_utc": "2026-12-17T04:01:36.872246+00:00",
+      "type": "monitor_stop"
+    }
+  ],
+  "final_dir": "/private/var/folders/8g/l5nm356n3kz0qlghrlwq_9yh0000gn/T/routerinterp_t010_monitor/08f3c1cd597647c8b6b7f635e10e4993/final",
+  "heartbeats": [
+    {
+      "at_utc": "2026-12-17T03:45:43.173031+00:00",
+      "inflight_ops": [],
+      "seen_app_ids": {},
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:45:58.188265+00:00",
+      "inflight_ops": [],
+      "seen_app_ids": {},
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:46:13.203330+00:00",
+      "inflight_ops": [],
+      "seen_app_ids": {},
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:46:28.218171+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:46:43.230188+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:46:58.237853+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:47:13.253399+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:47:28.269808+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:47:43.295027+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:47:58.310105+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:48:13.329341+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:48:28.342414+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:48:43.357259+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:48:58.377074+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:49:13.397476+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:49:28.416994+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:49:43.433341+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:49:58.446760+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:50:13.465126+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:50:28.477483+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:50:43.490964+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:50:58.508916+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:51:13.526424+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:51:28.542543+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:51:43.561068+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:51:58.582158+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:52:13.597686+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:52:28.614239+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:52:43.631442+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:52:58.648093+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:53:13.669877+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:53:28.688977+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:53:43.709677+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:53:58.725740+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:54:13.738260+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:54:28.751777+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:54:43.762541+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:54:58.781766+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:55:13.793057+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:55:28.805667+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:55:43.820415+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:55:58.844328+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:56:13.868678+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:56:28.877094+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:56:43.898071+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:56:58.913063+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:57:13.927319+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:57:28.942704+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:57:43.958765+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:57:58.974796+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:58:13.988088+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:58:29.003927+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:58:44.025029+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:58:59.046675+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:59:14.055851+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:59:29.070346+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:59:44.145798+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T03:59:59.159884+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T04:00:14.178928+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T04:00:29.195315+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T04:00:44.214626+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T04:00:59.238692+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    },
+    {
+      "at_utc": "2026-12-17T04:01:14.260576+00:00",
+      "inflight_ops": [
+        "t010_pretrained_extraction_smoke"
+      ],
+      "seen_app_ids": {
+        "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+      },
+      "type": "heartbeat"
+    }
+  ],
+  "limits": {
+    "arc_easy": 4600.0,
+    "arc_easy_n100": 1210.0,
+    "arc_easy_paired_full": 4600.0,
+    "behavioral_pilot": 1210.0,
+    "checkpoint_download": 2520.0,
+    "hellaswag": 8290.0,
+    "hellaswag_full": 8290.0,
+    "hellaswag_n100": 1210.0,
+    "image_create": 780.0,
+    "independent_numerical_fidelity": 1210.0,
+    "instrumentation_validation": 3910.0,
+    "l40s_smoke": 1200.0,
+    "numerical_fidelity": 1210.0,
+    "pretrained_extraction_smoke": 910.0,
+    "t008_instrumentation_validation": 3910.0,
+    "t010_pretrained_extraction_smoke": 910.0,
+    "throughput_calibration": 1800.0,
+    "volume_create": 180.0
+  },
+  "runtime_dir": "/private/var/folders/8g/l5nm356n3kz0qlghrlwq_9yh0000gn/T/routerinterp_t010_monitor/08f3c1cd597647c8b6b7f635e10e4993/runtime",
+  "seen_app_ids": {
+    "t010_pretrained_extraction_smoke": "ap-0wtdQdqS22N2UB7ufSj9fu"
+  }
+}

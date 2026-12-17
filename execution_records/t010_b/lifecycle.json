@@ -1,0 +1,128 @@
+{
+  "app_id": "ap-0wtdQdqS22N2UB7ufSj9fu",
+  "attempt_id": "08f3c1cd597647c8b6b7f635e10e4993",
+  "authorized_expenditure_usd": 7.0,
+  "contacted_modal": true,
+  "envelope": {
+    "billable_seconds": 7510.0,
+    "cpu_cores": 8.0,
+    "cpu_usd": 0.787048,
+    "gpu": "L40S",
+    "gpu_usd": 4.15303,
+    "memory_gib": 48.0,
+    "memory_usd": 0.8002656,
+    "network_usd": 0.02,
+    "pinned_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+    "pinned_torch_cuda": "2.6.0+cu124",
+    "pricing_retrieved_date": "2026-12-13",
+    "pricing_source_url": "https://modal.com/pricing",
+    "resource_spec": {
+      "cpu_cores": 8.0,
+      "gpu": "L40S",
+      "max_containers": 1,
+      "max_runtime_seconds": 7200.0,
+      "memory_gib": 48.0,
+      "min_containers": 0,
+      "network_egress_gib": 0.5,
+      "retries": 0,
+      "scaledown_window_seconds": 10.0,
+      "startup_overhead_seconds": 300.0,
+      "startup_timeout_seconds": 300.0,
+      "storage_gib_months": 1.0
+    },
+    "retries": 0,
+    "scaledown_window_seconds": 10.0,
+    "startup_included": true,
+    "startup_overhead_seconds": 300.0,
+    "startup_timeout_seconds": 300.0,
+    "storage_gib_months": 1.0,
+    "storage_usd": 0.09,
+    "total_usd": 5.8503436,
+    "watchdog_seconds": 7510.0
+  },
+  "error": "",
+  "error_type": "RemoteError",
+  "estimated_cost_usd": 5.8503436,
+  "full_run_disabled": false,
+  "function_call_id": "fc-01MA11Q495Y52SSKWAT0Z39RBH",
+  "gate_authorized_usd": 7.0,
+  "git_commit_sha": "8bd3536a730f13a103c48f92e30278183028f361",
+  "gpu_jobs_executed": true,
+  "independent_monitor": {
+    "acknowledged_app_id": "ap-0wtdQdqS22N2UB7ufSj9fu",
+    "aggregate_watchdog_seconds": 7510.0,
+    "monitor_watchdog_seconds": 7510.0,
+    "registered_app_id": "ap-0wtdQdqS22N2UB7ufSj9fu",
+    "started": true,
+    "stop": {
+      "monitor_left_armed": false,
+      "stopped": true
+    },
+    "stopped": true
+  },
+  "ledger_consumed_usd": 5.8503436,
+  "measured_expenditure": {
+    "authorized_expenditure_usd": 7.0,
+    "cpu_usd_estimated": 0.787048,
+    "estimated_total_usd": 5.8503436,
+    "gpu_jobs_executed": true,
+    "gpu_usd_estimated": 4.15303,
+    "ledger_consumed_usd": 5.8503436,
+    "ledger_is_not_platform_billing": true,
+    "measured_cost_status": "unavailable",
+    "measured_usd": null,
+    "memory_usd_estimated": 0.8002656,
+    "platform_billing_status": "unavailable",
+    "platform_billing_usd": null,
+    "run_id": "T010-B-pretrained-extraction-full",
+    "startup_included": true,
+    "storage_usd_estimated": 0.09,
+    "wall_seconds": 952.1766586659942
+  },
+  "mocked_backend": false,
+  "ok": false,
+  "result": null,
+  "run_id": "T010-B-pretrained-extraction-full",
+  "status": "failed",
+  "termination_evidence": {
+    "app_id": "ap-0wtdQdqS22N2UB7ufSj9fu",
+    "app_id_matched": true,
+    "evidence_app_id": "ap-0wtdQdqS22N2UB7ufSj9fu",
+    "method": "app.stop+info",
+    "ok": true,
+    "state": "STOPPED",
+    "stopped_at": "2026-12-17 04:01:34.820380+00:00",
+    "stopped_by": "ronithworks",
+    "verified": true,
+    "version": null
+  },
+  "termination_verification": {
+    "app_id": "ap-0wtdQdqS22N2UB7ufSj9fu",
+    "app_id_matched": true,
+    "ok": true,
+    "require_verified_termination": true,
+    "state": "STOPPED",
+    "verified": true
+  },
+  "watchdog_seconds": 7510.0,
+  "watchdog_stages": [
+    {
+      "detail": null,
+      "elapsed_seconds": 0.011494957958348095,
+      "remaining_seconds": 7509.988502374967,
+      "stage": "authorization_consumed"
+    },
+    {
+      "detail": null,
+      "elapsed_seconds": 30.695231750025414,
+      "remaining_seconds": 7479.304751166957,
+      "stage": "app_registered"
+    },
+    {
+      "detail": null,
+      "elapsed_seconds": 31.75280183297582,
+      "remaining_seconds": 7478.247196750017,
+      "stage": "submitted"
+    }
+  ]
+}

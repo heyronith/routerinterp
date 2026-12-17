@@ -1,0 +1,43 @@
+{
+  "aggregate_watchdog_seconds": 7510.0,
+  "app_id": "ap-0wtdQdqS22N2UB7ufSj9fu",
+  "app_name": "routerinterp-pytorch-l40s-t010-extraction",
+  "contacted_modal": true,
+  "detached": true,
+  "full_run_disabled": false,
+  "function_call_id": "fc-01MA11Q495Y52SSKWAT0Z39RBH",
+  "function_kwargs": {
+    "cpu": 8.0,
+    "gpu": "L40S",
+    "max_containers": 1,
+    "memory": 49152,
+    "min_containers": 0,
+    "retries": 0,
+    "scaledown_window": 10,
+    "startup_timeout": 300,
+    "timeout": 7200
+  },
+  "genuinely_detached": true,
+  "git_commit_sha": "8bd3536a730f13a103c48f92e30278183028f361",
+  "image_id": "im-9L567yuhHDNcr53kiOtBEC",
+  "launched_at_utc": "2026-12-17T03:46:14.284921+00:00",
+  "no_automatic_retries": true,
+  "policy_id": "ITR-01-R3-path-C-locked",
+  "resource_spec": {
+    "cpu_cores": 8.0,
+    "gpu": "L40S",
+    "max_containers": 1,
+    "max_runtime_seconds": 7200.0,
+    "memory_gib": 48.0,
+    "min_containers": 0,
+    "network_egress_gib": 0.5,
+    "retries": 0,
+    "scaledown_window_seconds": 10.0,
+    "startup_overhead_seconds": 300.0,
+    "startup_timeout_seconds": 300.0,
+    "storage_gib_months": 1.0
+  },
+  "run_id": "T010-B-pretrained-extraction-full",
+  "status": "detached_running",
+  "task_id": "T010"
+}

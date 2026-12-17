@@ -1,0 +1,25 @@
+{
+  "automatic_retry": false,
+  "cause": "independent_monitor_applied_smoke_deadline",
+  "evidence": [
+    "monitor/final/monitor.log deadline_breach op=t010_pretrained_extraction_smoke elapsed=911.1 limit=910.0",
+    "monitor/final/monitor_state.json limits.t010_pretrained_extraction_smoke=910.0",
+    "IndependentExtractionMonitor.start wrote monitor_limits.json after start_numerical_monitor spawned run_monitor_loop",
+    "start_detached/run_monitor_loop loads default_operation_limits() and does not reread monitor_limits.json",
+    "modal app logs ended with Stopping app - user stopped from SDK / Runner terminated",
+    "Modal logs captured no Python traceback"
+  ],
+  "function_call_error_message": "",
+  "function_call_error_type": "RemoteError",
+  "function_call_id": "fc-01MA11Q495Y52SSKWAT0Z39RBH",
+  "launcher_function_timeout_seconds": 7200.0,
+  "lifecycle_error_type": "RemoteError",
+  "lifecycle_watchdog_seconds": 7510.0,
+  "monitor_deadline_breach": true,
+  "monitor_elapsed_seconds_at_breach": 911.0736792087555,
+  "monitor_limit_seconds_applied": 910.0,
+  "monitor_limits_written_after_start": 7510.0,
+  "monitor_state_limits_t010_pretrained_extraction_smoke": 910.0,
+  "note": "The live monitor enforced the historical 910-second smoke deadline. The 7510-second full-run limit was written to monitor_limits.json after the detached monitor had already started with default limits.",
+  "ok": false
+}

@@ -1,0 +1,16 @@
+{
+  "all_values_finite": true,
+  "all_vectors_1536": true,
+  "model_dim": 1536,
+  "n_activation_values": 7249920,
+  "n_activation_vectors": 4720,
+  "n_expected_records": 960,
+  "n_expected_values": 11796480,
+  "n_expected_vectors": 7680,
+  "n_nonfinite_values": 0,
+  "n_records": 590,
+  "n_recurrences": 8,
+  "n_unique_records": 590,
+  "note": "Finite-value counts cover recovered primary artifacts only.",
+  "ok": false
+}

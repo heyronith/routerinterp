@@ -1,0 +1,13 @@
+{
+  "aggregate_watchdog_seconds": 7510.0,
+  "fits_function_runtime": true,
+  "function_runtime_seconds": 7200.0,
+  "projected_extract_plus_r8_reproduction_seconds": 4480.688796073,
+  "projected_extract_seconds": 4452.85843088,
+  "projected_tokens": 161920.0,
+  "r8_elapsed_seconds": 27.830365193,
+  "r8_n_tokens": 1012,
+  "r8_peak_gpu_memory_gib": 16.75359058380127,
+  "source": "execution_records/t010_r8/metrics.json",
+  "tokens_per_sec": 36.363159196148175
+}

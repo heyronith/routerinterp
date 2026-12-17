@@ -1,0 +1,13 @@
+{
+  "consumed": {
+    "T010-A-pretrained-extraction-smoke": 0.8055675999999999,
+    "T010-B-pretrained-extraction-full": 5.8503436,
+    "T010-R2-pretrained-extraction-smoke": 0.8055675999999999,
+    "T010-R4-pretrained-extraction-smoke": 0.8055675999999999,
+    "T010-R6-pretrained-extraction-smoke": 0.8055675999999999,
+    "T010-R8-pretrained-extraction-smoke": 0.8055675999999999
+  },
+  "consumed_usd": 9.8781816,
+  "reserved": {},
+  "reserved_usd": 0
+}

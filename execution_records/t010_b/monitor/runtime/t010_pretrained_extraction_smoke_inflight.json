@@ -1,0 +1,7 @@
+{
+  "aggregate_watchdog_seconds": 7510.0,
+  "app_id": "ap-0wtdQdqS22N2UB7ufSj9fu",
+  "operation": "t010_pretrained_extraction_smoke",
+  "run_id": "T010-B-pretrained-extraction-full",
+  "status": "inflight"
+}
