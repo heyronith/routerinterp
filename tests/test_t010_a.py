@@ -315,7 +315,7 @@ def test_partition_isolation_and_pool_separation(tmp_path: Path) -> None:
 def test_budget_enforcement_fail_closed() -> None:
     status = budget_status()
     assert status["authorized_expenditure_usd"] == 4.00
-    assert status["gpu_jobs_authorized"] is True
+    assert status["gpu_jobs_authorized"] is False
     assert status["full_run_authorized"] is False
     assert status["full_run_disabled"] is True
     assert status["fail_closed"] is True

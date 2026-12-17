@@ -41,7 +41,7 @@ from routerinterp.representations.spec import (
 def test_r2_baseline_cumulative_ceiling_and_additional_smoke_row() -> None:
     assert T010_R1_BASELINE == "070a0ed51b59178b313fbe15ac1a2e43daf333ac"
     assert T010_R2_BASELINE == "dd217055ca3926253c2fdc03d7b08cd13fa9b6a7"
-    assert BASELINE == "810f01fe1b4ac332b5af258b8f79a5fed94638ba"
+    assert BASELINE == "924f0fe7fe19e0ccd9018b3b18bbf54d5e5c5e5d"
     assert AUTHORIZED_EXPENDITURE_USD == 4.00
     assert CUMULATIVE_CEILING_USD == 4.00
     assert PROPOSED_SMOKE_CEILING_USD == 1.00
@@ -68,7 +68,7 @@ def test_r2_baseline_cumulative_ceiling_and_additional_smoke_row() -> None:
     assert int(r2.retries) == 0
     assert is_activatable(full) is False
     status = budget_status()
-    assert status["pretrained_extraction_authorized"] is True
+    assert status["pretrained_extraction_authorized"] is False
     assert status["r2_smoke_authorized"] is True
     assert status["full_run_authorized"] is False
     require_pretrained_extraction_authorization(R2_SMOKE_RUN_ID)

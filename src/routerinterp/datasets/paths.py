@@ -4,9 +4,11 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from routerinterp.execution.budget_types import repo_root as _resolve_repo_root
+
 
 def repo_root() -> Path:
-    return Path(__file__).resolve().parents[3]
+    return _resolve_repo_root()
 
 
 def raw_root() -> Path:

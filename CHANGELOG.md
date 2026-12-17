@@ -4,6 +4,15 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T010-R7 — Remote integration validation (2026-12-16)
+
+- Corrected remote repository-path resolution so Modal overlays locate required configs without a fixed parent offset.
+- Attached frozen extraction configs to the T010 image at `/root` and set `ROUTERINTERP_ROOT=/root`. Default configurations are not substituted.
+- Enumerated extraction filesystem dependencies. Sealed test data, authorizations, and discovery catalogs are excluded from the remote image.
+- Added a CPU integration job on the same pinned image and volume layout intended for GPU execution.
+- GPU smoke remains gated on a passing CPU integration result and a current GPU authorization that can cover the smoke envelope.
+- Historical T010 through T010-R6 evidence and ledger consumes are preserved. T011 not started.
+
 ### T010-R6 — Pretrained smoke execution (2026-12-16)
 
 - Registered a fresh `T010-R6-pretrained-extraction-smoke` authorization under the `$4` cumulative planning budget.

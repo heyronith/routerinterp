@@ -11,11 +11,42 @@ class PreflightError(ValueError):
     """Remote submission is blocked."""
 
 
+_ROOT_MARKERS = (
+    Path("configs") / "dataset_qc.toml",
+    Path("configs") / "model.toml",
+    Path("pyproject.toml"),
+)
+
+
+def _is_repository_root(path: Path) -> bool:
+    return all((path / marker).is_file() for marker in _ROOT_MARKERS)
+
+
 def repo_root() -> Path:
+    """Resolve the repository root from env, then by required config files.
+
+    Local checkouts place this module under ``src/routerinterp``. Remote Modal
+    overlays place the package under ``/root/routerinterp``. A fixed parent
+    offset is therefore not a valid remote layout. Missing required configs
+    fail closed; default configurations are not substituted.
+    """
     env = os.environ.get("ROUTERINTERP_ROOT")
     if env:
-        return Path(env)
-    return Path(__file__).resolve().parents[3]
+        root = Path(env)
+        if not _is_repository_root(root):
+            raise FileNotFoundError(
+                "ROUTERINTERP_ROOT does not contain required repository configs: "
+                f"{root}"
+            )
+        return root
+    here = Path(__file__).resolve()
+    for candidate in (here.parent, *here.parents):
+        if _is_repository_root(candidate):
+            return candidate
+    raise FileNotFoundError(
+        "repository root with required configs was not found from "
+        f"{here}"
+    )
 
 
 @dataclass(frozen=True)

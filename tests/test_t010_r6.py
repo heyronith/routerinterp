@@ -45,7 +45,7 @@ from routerinterp.representations.spec import (
 
 def test_r6_baseline_budget_and_fresh_authorization() -> None:
     assert T010_R5_ARCHIVE_COMMIT == "810f01fe1b4ac332b5af258b8f79a5fed94638ba"
-    assert BASELINE == "810f01fe1b4ac332b5af258b8f79a5fed94638ba"
+    assert BASELINE == "924f0fe7fe19e0ccd9018b3b18bbf54d5e5c5e5d"
     assert T010_R5_PAID_EXECUTION_AUTHORIZED is False
     assert T010_R6_PAID_EXECUTION_AUTHORIZED is True
     assert AUTHORIZED_EXPENDITURE_USD == 4.00
@@ -77,8 +77,8 @@ def test_r6_baseline_budget_and_fresh_authorization() -> None:
     assert is_activatable(full) is False
     status = budget_status()
     assert status["r6_smoke_authorized"] is True
-    assert status["gpu_jobs_authorized"] is True
-    assert status["additional_paid_execution_authorized"] is True
+    assert status["gpu_jobs_authorized"] is False
+    assert status["additional_paid_execution_authorized"] is False
     assert status["r5_paid_execution_authorized"] is False
     assert status["full_run_authorized"] is False
     require_pretrained_extraction_authorization(R6_SMOKE_RUN_ID)
