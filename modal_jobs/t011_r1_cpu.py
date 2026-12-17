@@ -79,7 +79,7 @@ def build_image() -> Any:
     if modal is None:
         raise RuntimeError("modal is not installed")
     return (
-        modal.Image.debian_slim(python_version="3.11")
+        modal.Image.debian_slim(python_version="3.12")
         .pip_install("numpy==2.5.5")
         .add_local_dir("src", remote_path="/root/src")
         .add_local_dir("configs", remote_path="/root/configs")
