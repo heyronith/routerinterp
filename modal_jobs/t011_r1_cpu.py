@@ -127,9 +127,13 @@ def build_image() -> Any:
 if modal is not None:
     app = modal.App(APP_NAME)
     _IMAGE = build_image()
-    _WORKER_KWARGS = function_kwargs_from_spec(worker_resource_spec())
+    _WORKER_SPEC = worker_resource_spec()
+    _WORKER_KWARGS = function_kwargs_from_spec(_WORKER_SPEC)
+    _WORKER_KWARGS["cpu"] = (_WORKER_SPEC.cpu_cores, _WORKER_SPEC.cpu_cores)
     _WORKER_KWARGS["image"] = _IMAGE
-    _COORD_KWARGS = function_kwargs_from_spec(coordinator_resource_spec())
+    _COORD_SPEC = coordinator_resource_spec()
+    _COORD_KWARGS = function_kwargs_from_spec(_COORD_SPEC)
+    _COORD_KWARGS["cpu"] = (_COORD_SPEC.cpu_cores, _COORD_SPEC.cpu_cores)
     _COORD_KWARGS["image"] = _IMAGE
 
     @app.function(**_WORKER_KWARGS)
