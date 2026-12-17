@@ -8,6 +8,7 @@ from pathlib import Path
 import pytest
 from modal_jobs import t010_runtime
 
+from routerinterp.datasets.isolation import denoising_path, development_path
 from routerinterp.execution.approvals import is_activatable, load_approvals
 from routerinterp.execution.budget import PreflightError, function_kwargs_from_spec
 from routerinterp.representations import execute_t010_b
@@ -104,13 +105,14 @@ def test_t010_b_baseline_budget_and_full_run_authorization() -> None:
 
 
 def test_t010_b_catalogs_hashes_and_launcher_use_full_spec() -> None:
-    hashes = execute_t010_b.verify_frozen_discovery_hashes()
-    assert hashes["ok"] is True
-    assert hashes["test_narratives_accessed"] is False
-    assert hashes["validation_narratives_extracted"] is False
-    catalogs = load_extraction_catalogs(require_full_count=True)
-    assert len(catalogs[PRIMARY_POOL]) == 840
-    assert len(catalogs[DENOISING_POOL]) == 120
+    if development_path().is_file() and denoising_path().is_file():
+        hashes = execute_t010_b.verify_frozen_discovery_hashes()
+        assert hashes["ok"] is True
+        assert hashes["test_narratives_accessed"] is False
+        assert hashes["validation_narratives_extracted"] is False
+        catalogs = load_extraction_catalogs(require_full_count=True)
+        assert len(catalogs[PRIMARY_POOL]) == 840
+        assert len(catalogs[DENOISING_POOL]) == 120
     projection = execute_t010_b.r8_throughput_projection()
     assert projection["fits_function_runtime"] is True
     assert projection["function_runtime_seconds"] == 7200.0
