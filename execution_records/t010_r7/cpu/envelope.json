@@ -1,0 +1,35 @@
+{
+  "billable_seconds": 790.0,
+  "cpu_usd": 0.041396,
+  "gpu": null,
+  "gpu_usd": 0.0,
+  "kwargs": {
+    "cpu": 4.0,
+    "max_containers": 1,
+    "memory": 16384,
+    "min_containers": 0,
+    "retries": 0,
+    "scaledown_window": 10,
+    "startup_timeout": 180,
+    "timeout": 600
+  },
+  "memory_usd": 0.0280608,
+  "network_usd": 0.02,
+  "resource_spec": {
+    "cpu_cores": 4.0,
+    "gpu": null,
+    "max_containers": 1,
+    "max_runtime_seconds": 600.0,
+    "memory_gib": 16.0,
+    "min_containers": 0,
+    "network_egress_gib": 0.5,
+    "retries": 0,
+    "scaledown_window_seconds": 10.0,
+    "startup_overhead_seconds": 60.0,
+    "startup_timeout_seconds": 180.0,
+    "storage_gib_months": 0.0
+  },
+  "retries": 0,
+  "storage_usd": 0.0,
+  "total_usd": 0.0894568
+}

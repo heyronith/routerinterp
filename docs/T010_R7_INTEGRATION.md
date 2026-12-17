@@ -20,4 +20,6 @@ The image does not attach `data/`, sealed test files, `configs/authorizations.to
 
 The CPU integration job uses that same image and volume layout. It validates config loading, pinned tokenization, QC, verified NRC VAD covariates, fixture activation capture, artifact persistence, reproduction, and retrieval. It does not load pretrained weights and does not request a GPU.
 
-GPU smoke remains fail-closed unless CPU integration passes and a current GPU grant can cover the smoke envelope without resetting historical ledger consumption.
+CPU integration passed on app `ap-AYa487KslVJdxXvUff5qlC`. GPU smoke was not launched. The gate refused launch because T010-R7 GPU paid execution is not authorized, no R7 GPU authorization row is registered, the R6 smoke ID is already consumed, and remaining `$4` headroom cannot cover the smoke envelope.
+
+Evidence: `execution_records/t010_r7/cpu/` and `execution_records/t010_r7/gpu/`.

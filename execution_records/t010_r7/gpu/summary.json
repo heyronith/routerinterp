@@ -1,0 +1,117 @@
+{
+  "automatic_retry": false,
+  "baseline": "924f0fe7fe19e0ccd9018b3b18bbf54d5e5c5e5d",
+  "completed_at_utc": "2026-12-17T02:54:01.966329+00:00",
+  "cpu_ok": true,
+  "full_run_disabled": true,
+  "gate": {
+    "authorized_expenditure_usd": 4.0,
+    "automatic_retry": false,
+    "budget": {
+      "additional_paid_execution_authorized": false,
+      "any_activatable_t010_row": true,
+      "authorized_expenditure_usd": 4.0,
+      "cumulative_ceiling_usd": 4.0,
+      "execute_env": "ROUTERINTERP_T010_EXECUTE",
+      "fail_closed": true,
+      "full_run_authorized": false,
+      "full_run_disabled": true,
+      "gpu_jobs_authorized": false,
+      "original_smoke_authorized": true,
+      "pretrained_extraction_authorized": false,
+      "r2_smoke_authorized": true,
+      "r4_paid_execution_authorized": true,
+      "r4_smoke_authorized": true,
+      "r5_paid_execution_authorized": false,
+      "r6_paid_execution_authorized": true,
+      "r6_smoke_authorized": true,
+      "r7_gpu_paid_execution_authorized": false,
+      "t010_authorization_rows": [
+        {
+          "activatable": true,
+          "disabled": false,
+          "max_budget_usd": 1.0,
+          "run_id": "T010-A-pretrained-extraction-smoke",
+          "status": "active",
+          "task_id": "T010"
+        },
+        {
+          "activatable": true,
+          "disabled": false,
+          "max_budget_usd": 2.0,
+          "run_id": "T010-R2-pretrained-extraction-smoke",
+          "status": "active",
+          "task_id": "T010"
+        },
+        {
+          "activatable": true,
+          "disabled": false,
+          "max_budget_usd": 3.0,
+          "run_id": "T010-R4-pretrained-extraction-smoke",
+          "status": "active",
+          "task_id": "T010"
+        },
+        {
+          "activatable": true,
+          "disabled": false,
+          "max_budget_usd": 4.0,
+          "run_id": "T010-R6-pretrained-extraction-smoke",
+          "status": "active",
+          "task_id": "T010"
+        },
+        {
+          "activatable": false,
+          "disabled": true,
+          "max_budget_usd": 2.0,
+          "run_id": "T010-B-pretrained-extraction-full",
+          "status": "proposed",
+          "task_id": "T010"
+        }
+      ],
+      "task": "T010-R7"
+    },
+    "cpu_ok": true,
+    "cumulative_ceiling_usd": 4.0,
+    "full_run_disabled": true,
+    "gpu_jobs_executed": false,
+    "gpu_launch_allowed": false,
+    "ledger": {
+      "consumed": {
+        "T010-A-pretrained-extraction-smoke": 0.8055675999999999,
+        "T010-R2-pretrained-extraction-smoke": 0.8055675999999999,
+        "T010-R4-pretrained-extraction-smoke": 0.8055675999999999,
+        "T010-R6-pretrained-extraction-smoke": 0.8055675999999999
+      },
+      "consumed_usd": 3.2222703999999998,
+      "reserved": {},
+      "reserved_usd": 0
+    },
+    "ok": true,
+    "r6_run_id": "T010-R6-pretrained-extraction-smoke",
+    "r7_authorization_rows": [],
+    "reasons": [
+      "T010-R7 GPU paid execution is not authorized",
+      "no T010-R7 GPU authorization row is registered",
+      "T010-R6 smoke authorization is already consumed; automatic retry is forbidden",
+      "remaining $4 cumulative headroom cannot cover the smoke envelope"
+    ],
+    "remaining_headroom_usd": 0.7777296000000002,
+    "smoke_envelope_usd": 0.8055675999999999,
+    "t011_started": false
+  },
+  "gpu_jobs_executed": false,
+  "gpu_launch_refused": true,
+  "ledger_reset": false,
+  "n_activation_vectors": 0,
+  "ok": true,
+  "reasons": [
+    "T010-R7 GPU paid execution is not authorized",
+    "no T010-R7 GPU authorization row is registered",
+    "T010-R6 smoke authorization is already consumed; automatic retry is forbidden",
+    "remaining $4 cumulative headroom cannot cover the smoke envelope"
+  ],
+  "scientific_acceptance_met": false,
+  "started_at_utc": "2026-12-17T02:54:01.966323+00:00",
+  "t011_started": false,
+  "task": "T010-R7"
+}

@@ -1,0 +1,144 @@
+{
+  "authorizations_attached": false,
+  "default_config_substitution": false,
+  "dependencies": {
+    "default_config_substitution_forbidden": true,
+    "forbidden_in_image": [
+      "data/prepared/test_sealed/records.jsonl",
+      "data/prepared/supplementary/test_sealed.jsonl",
+      "data/prepared/supplementary/test_sealed_keys.json",
+      "data/prepared/supplementary_engineering_fixture/test_sealed.jsonl",
+      "configs/authorizations.toml"
+    ],
+    "image_attached": [
+      "routerinterp package source",
+      "modal_jobs/t010_runtime.py",
+      "pyproject.toml",
+      "configs/dataset.toml",
+      "configs/dataset_qc.toml",
+      "configs/model.toml",
+      "configs/compute.toml",
+      "configs/xllm_dependencies.toml",
+      "configs/gpu_constraints.txt"
+    ],
+    "local_only_not_in_image": [
+      "data/prepared/development/records.jsonl",
+      "data/prepared/development/denoising_neutrals.jsonl",
+      "configs/authorizations.toml",
+      "results/budget_ledger.json"
+    ],
+    "payload_supplied": [
+      "primary_rows",
+      "denoising_rows",
+      "git_commit_sha",
+      "run_id",
+      "attempt_id",
+      "artifact_dir",
+      "output_dir"
+    ],
+    "resolution": {
+      "dataset_config": "configs/dataset.toml",
+      "env": "ROUTERINTERP_ROOT",
+      "expected_remote_root": "/root",
+      "model_pins": "configs/model.toml",
+      "qc_config": "configs/dataset_qc.toml"
+    },
+    "sealed_test_data_forbidden": true,
+    "volume_mounted": [
+      "/models/moe_huginn/500b/artifact_manifest.json",
+      "/models/moe_huginn/500b/config.json",
+      "/models/moe_huginn/500b/model.safetensors.index.json",
+      "/models/moe_huginn/500b/model-00001-of-00004.safetensors",
+      "/models/moe_huginn/500b/model-00002-of-00004.safetensors",
+      "/models/moe_huginn/500b/model-00003-of-00004.safetensors",
+      "/models/moe_huginn/500b/model-00004-of-00004.safetensors",
+      "/models/moe_huginn/500b/tokenizer/tokenizer.json",
+      "/models/moe_huginn/500b/tokenizer/tokenizer_config.json",
+      "/models/moe_huginn/500b/tokenizer/special_tokens_map.json",
+      "/models/t010/nrc-vad/NRC-VAD-Lexicon-v2.1.txt"
+    ]
+  },
+  "discovery_catalogs_local_only": true,
+  "layout": {
+    "authorizations_present": true,
+    "dependencies": {
+      "default_config_substitution_forbidden": true,
+      "forbidden_in_image": [
+        "data/prepared/test_sealed/records.jsonl",
+        "data/prepared/supplementary/test_sealed.jsonl",
+        "data/prepared/supplementary/test_sealed_keys.json",
+        "data/prepared/supplementary_engineering_fixture/test_sealed.jsonl",
+        "configs/authorizations.toml"
+      ],
+      "image_attached": [
+        "routerinterp package source",
+        "modal_jobs/t010_runtime.py",
+        "pyproject.toml",
+        "configs/dataset.toml",
+        "configs/dataset_qc.toml",
+        "configs/model.toml",
+        "configs/compute.toml",
+        "configs/xllm_dependencies.toml",
+        "configs/gpu_constraints.txt"
+      ],
+      "local_only_not_in_image": [
+        "data/prepared/development/records.jsonl",
+        "data/prepared/development/denoising_neutrals.jsonl",
+        "configs/authorizations.toml",
+        "results/budget_ledger.json"
+      ],
+      "payload_supplied": [
+        "primary_rows",
+        "denoising_rows",
+        "git_commit_sha",
+        "run_id",
+        "attempt_id",
+        "artifact_dir",
+        "output_dir"
+      ],
+      "resolution": {
+        "dataset_config": "configs/dataset.toml",
+        "env": "ROUTERINTERP_ROOT",
+        "expected_remote_root": "/root",
+        "model_pins": "configs/model.toml",
+        "qc_config": "configs/dataset_qc.toml"
+      },
+      "sealed_test_data_forbidden": true,
+      "volume_mounted": [
+        "/models/moe_huginn/500b/artifact_manifest.json",
+        "/models/moe_huginn/500b/config.json",
+        "/models/moe_huginn/500b/model.safetensors.index.json",
+        "/models/moe_huginn/500b/model-00001-of-00004.safetensors",
+        "/models/moe_huginn/500b/model-00002-of-00004.safetensors",
+        "/models/moe_huginn/500b/model-00003-of-00004.safetensors",
+        "/models/moe_huginn/500b/model-00004-of-00004.safetensors",
+        "/models/moe_huginn/500b/tokenizer/tokenizer.json",
+        "/models/moe_huginn/500b/tokenizer/tokenizer_config.json",
+        "/models/moe_huginn/500b/tokenizer/special_tokens_map.json",
+        "/models/t010/nrc-vad/NRC-VAD-Lexicon-v2.1.txt"
+      ]
+    },
+    "forbidden_present": [
+      "data/prepared/test_sealed/records.jsonl",
+      "data/prepared/supplementary/test_sealed.jsonl",
+      "data/prepared/supplementary/test_sealed_keys.json",
+      "data/prepared/supplementary_engineering_fixture/test_sealed.jsonl",
+      "configs/authorizations.toml"
+    ],
+    "found": {
+      "configs/compute.toml": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/configs/compute.toml",
+      "configs/dataset.toml": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/configs/dataset.toml",
+      "configs/dataset_qc.toml": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/configs/dataset_qc.toml",
+      "configs/gpu_constraints.txt": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/configs/gpu_constraints.txt",
+      "configs/model.toml": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/configs/model.toml",
+      "configs/xllm_dependencies.toml": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/configs/xllm_dependencies.toml",
+      "pyproject.toml": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/pyproject.toml"
+    },
+    "missing": [],
+    "ok": true,
+    "root": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp",
+    "sealed_test_present": true
+  },
+  "ok": true,
+  "sealed_test_in_image": false
+}

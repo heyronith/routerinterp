@@ -1,0 +1,13 @@
+{
+  "baseline_commit": "924f0fe7fe19e0ccd9018b3b18bbf54d5e5c5e5d",
+  "gpu_jobs_executed": false,
+  "gpu_launch_refused": true,
+  "reasons": [
+    "T010-R7 GPU paid execution is not authorized",
+    "no T010-R7 GPU authorization row is registered",
+    "T010-R6 smoke authorization is already consumed; automatic retry is forbidden",
+    "remaining $4 cumulative headroom cannot cover the smoke envelope"
+  ],
+  "recorded_at_utc": "2026-12-17T02:54:01.966650+00:00",
+  "task_id": "T010-R7"
+}

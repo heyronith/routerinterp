@@ -10,8 +10,9 @@ All notable repository changes are recorded here. Experimental results are not e
 - Attached frozen extraction configs to the T010 image at `/root` and set `ROUTERINTERP_ROOT=/root`. Default configurations are not substituted.
 - Enumerated extraction filesystem dependencies. Sealed test data, authorizations, and discovery catalogs are excluded from the remote image.
 - Added a CPU integration job on the same pinned image and volume layout intended for GPU execution.
-- GPU smoke remains gated on a passing CPU integration result and a current GPU authorization that can cover the smoke envelope.
-- Historical T010 through T010-R6 evidence and ledger consumes are preserved. T011 not started.
+- Executed one CPU integration job on the same pinned image and volume layout intended for GPU execution. Config loading, tokenization, QC, VAD covariates, fixture capture, persistence, reproduction, and retrieval passed.
+- After CPU success, GPU smoke launch was refused: no R7 GPU grant, R6 ID already consumed, and remaining `$4` headroom cannot cover the smoke envelope.
+- Historical T010 through T010-R6 evidence and ledger consumes are preserved. Ledger consume remains `$3.2222704`. Immediate CPU platform billing unavailable, not `$0`. Later recheck reports `$0.00094989`. Evidence `execution_records/t010_r7/cpu/` and `execution_records/t010_r7/gpu/`. T011 not started.
 
 ### T010-R6 — Pretrained smoke execution (2026-12-16)
 

@@ -1,0 +1,427 @@
+{
+  "artifact_dir": "/models/moe_huginn/500b",
+  "attempt_id": "283a4061563f4bcf8a733ca9f2edc29a",
+  "configs": {
+    "checkpoint_id": "checkpoint_0119210",
+    "compute_loaded": true,
+    "dataset_loaded": true,
+    "default_config_substituted": false,
+    "hub_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+    "manifest_sha256": "9737e9164c83537845fc809a1f5217655f7587e3e0c29b632c77ff02dc33b421",
+    "qc_loaded": true,
+    "root": "/root"
+  },
+  "cuda_required": false,
+  "default_config_substituted": false,
+  "dependencies": {
+    "default_config_substitution_forbidden": true,
+    "forbidden_in_image": [
+      "data/prepared/test_sealed/records.jsonl",
+      "data/prepared/supplementary/test_sealed.jsonl",
+      "data/prepared/supplementary/test_sealed_keys.json",
+      "data/prepared/supplementary_engineering_fixture/test_sealed.jsonl",
+      "configs/authorizations.toml"
+    ],
+    "image_attached": [
+      "routerinterp package source",
+      "modal_jobs/t010_runtime.py",
+      "pyproject.toml",
+      "configs/dataset.toml",
+      "configs/dataset_qc.toml",
+      "configs/model.toml",
+      "configs/compute.toml",
+      "configs/xllm_dependencies.toml",
+      "configs/gpu_constraints.txt"
+    ],
+    "local_only_not_in_image": [
+      "data/prepared/development/records.jsonl",
+      "data/prepared/development/denoising_neutrals.jsonl",
+      "configs/authorizations.toml",
+      "results/budget_ledger.json"
+    ],
+    "payload_supplied": [
+      "primary_rows",
+      "denoising_rows",
+      "git_commit_sha",
+      "run_id",
+      "attempt_id",
+      "artifact_dir",
+      "output_dir"
+    ],
+    "resolution": {
+      "dataset_config": "configs/dataset.toml",
+      "env": "ROUTERINTERP_ROOT",
+      "expected_remote_root": "/root",
+      "model_pins": "configs/model.toml",
+      "qc_config": "configs/dataset_qc.toml"
+    },
+    "sealed_test_data_forbidden": true,
+    "volume_mounted": [
+      "/models/moe_huginn/500b/artifact_manifest.json",
+      "/models/moe_huginn/500b/config.json",
+      "/models/moe_huginn/500b/model.safetensors.index.json",
+      "/models/moe_huginn/500b/model-00001-of-00004.safetensors",
+      "/models/moe_huginn/500b/model-00002-of-00004.safetensors",
+      "/models/moe_huginn/500b/model-00003-of-00004.safetensors",
+      "/models/moe_huginn/500b/model-00004-of-00004.safetensors",
+      "/models/moe_huginn/500b/tokenizer/tokenizer.json",
+      "/models/moe_huginn/500b/tokenizer/tokenizer_config.json",
+      "/models/moe_huginn/500b/tokenizer/special_tokens_map.json",
+      "/models/t010/nrc-vad/NRC-VAD-Lexicon-v2.1.txt"
+    ]
+  },
+  "expected_remote_root": "/root",
+  "filesystem": {
+    "authorizations_present": false,
+    "dependencies": {
+      "default_config_substitution_forbidden": true,
+      "forbidden_in_image": [
+        "data/prepared/test_sealed/records.jsonl",
+        "data/prepared/supplementary/test_sealed.jsonl",
+        "data/prepared/supplementary/test_sealed_keys.json",
+        "data/prepared/supplementary_engineering_fixture/test_sealed.jsonl",
+        "configs/authorizations.toml"
+      ],
+      "image_attached": [
+        "routerinterp package source",
+        "modal_jobs/t010_runtime.py",
+        "pyproject.toml",
+        "configs/dataset.toml",
+        "configs/dataset_qc.toml",
+        "configs/model.toml",
+        "configs/compute.toml",
+        "configs/xllm_dependencies.toml",
+        "configs/gpu_constraints.txt"
+      ],
+      "local_only_not_in_image": [
+        "data/prepared/development/records.jsonl",
+        "data/prepared/development/denoising_neutrals.jsonl",
+        "configs/authorizations.toml",
+        "results/budget_ledger.json"
+      ],
+      "payload_supplied": [
+        "primary_rows",
+        "denoising_rows",
+        "git_commit_sha",
+        "run_id",
+        "attempt_id",
+        "artifact_dir",
+        "output_dir"
+      ],
+      "resolution": {
+        "dataset_config": "configs/dataset.toml",
+        "env": "ROUTERINTERP_ROOT",
+        "expected_remote_root": "/root",
+        "model_pins": "configs/model.toml",
+        "qc_config": "configs/dataset_qc.toml"
+      },
+      "sealed_test_data_forbidden": true,
+      "volume_mounted": [
+        "/models/moe_huginn/500b/artifact_manifest.json",
+        "/models/moe_huginn/500b/config.json",
+        "/models/moe_huginn/500b/model.safetensors.index.json",
+        "/models/moe_huginn/500b/model-00001-of-00004.safetensors",
+        "/models/moe_huginn/500b/model-00002-of-00004.safetensors",
+        "/models/moe_huginn/500b/model-00003-of-00004.safetensors",
+        "/models/moe_huginn/500b/model-00004-of-00004.safetensors",
+        "/models/moe_huginn/500b/tokenizer/tokenizer.json",
+        "/models/moe_huginn/500b/tokenizer/tokenizer_config.json",
+        "/models/moe_huginn/500b/tokenizer/special_tokens_map.json",
+        "/models/t010/nrc-vad/NRC-VAD-Lexicon-v2.1.txt"
+      ]
+    },
+    "forbidden_present": [],
+    "found": {
+      "configs/compute.toml": "/root/configs/compute.toml",
+      "configs/dataset.toml": "/root/configs/dataset.toml",
+      "configs/dataset_qc.toml": "/root/configs/dataset_qc.toml",
+      "configs/gpu_constraints.txt": "/root/configs/gpu_constraints.txt",
+      "configs/model.toml": "/root/configs/model.toml",
+      "configs/xllm_dependencies.toml": "/root/configs/xllm_dependencies.toml",
+      "pyproject.toml": "/root/pyproject.toml"
+    },
+    "missing": [],
+    "ok": true,
+    "root": "/root",
+    "sealed_test_present": false
+  },
+  "fixture": {
+    "gpu_jobs_executed": false,
+    "n_denoising": 1,
+    "n_primary": 2,
+    "ok": true,
+    "pretrained_weights_loaded": false,
+    "reproduction": {
+      "ok": true,
+      "original_last_token_sha256": [
+        "0f3295aebdc81b0e3699d13665be9abf9777da1e334a18d2153990862e22a319",
+        "01d0ab3ad6ece06fef8808393604f46ce937c038bded8c7c073d334c041d17cb",
+        "ec67bc5e9d5a71ff0aec2549c8caac3b7a2390d65c7e77e979ce15f128de6dbd",
+        "ad52a0ce1573f623bc464946abb8f27ca7ec4e90b1a8076188ee25cd5b4a5812"
+      ],
+      "record_id": "p-001",
+      "repeated_last_token_sha256": [
+        "0f3295aebdc81b0e3699d13665be9abf9777da1e334a18d2153990862e22a319",
+        "01d0ab3ad6ece06fef8808393604f46ce937c038bded8c7c073d334c041d17cb",
+        "ec67bc5e9d5a71ff0aec2549c8caac3b7a2390d65c7e77e979ce15f128de6dbd",
+        "ad52a0ce1573f623bc464946abb8f27ca7ec4e90b1a8076188ee25cd5b4a5812"
+      ]
+    },
+    "verification": {
+      "denoising_neutral": {
+        "artifact_sha256": {
+          "d-001": "1834b4869eebe14f4ddaa4cbbed710177d96dc257e73d4702d91fc8fed109e14"
+        },
+        "record_ids": [
+          "d-001"
+        ]
+      },
+      "model_dim": 64,
+      "n_iterations": 4,
+      "ok": true,
+      "primary": {
+        "artifact_sha256": {
+          "p-001": "0f682266efbee79f14565a60b2055324be1723b6653b0a6d591b2a6bae5743de",
+          "p-002": "f760ca68d9b695fc898a524b4fb25f276e52f17076cbb8d94ad09eb0b05608d5"
+        },
+        "record_ids": [
+          "p-001",
+          "p-002"
+        ]
+      }
+    }
+  },
+  "git_commit_sha": "a4b9568a38a2f1a6fc12936971485b7da5bff6ef",
+  "gpu_jobs_executed": false,
+  "lexicon_path": "/models/t010/nrc-vad/NRC-VAD-Lexicon-v2.1.txt",
+  "lexicon_remote_path": "t010/nrc-vad/NRC-VAD-Lexicon-v2.1.txt",
+  "ok": true,
+  "output_dir": "/models/t010/attempts/283a4061563f4bcf8a733ca9f2edc29a/cpu_integration",
+  "pretrained_weights_loaded": false,
+  "qc": {
+    "max_words": 250,
+    "min_words": 40,
+    "n_records": 6,
+    "ok": true,
+    "records": [
+      {
+        "leak_hits": [],
+        "n_words": 145,
+        "pool": "primary",
+        "qc_config_loaded": true,
+        "record_id": "ep-discovery-anxiety-11ddec92-014925bd0109"
+      },
+      {
+        "leak_hits": [],
+        "n_words": 135,
+        "pool": "primary",
+        "qc_config_loaded": true,
+        "record_id": "ep-discovery-calmness-11ddec92-03c3ccdaea2f"
+      },
+      {
+        "leak_hits": [],
+        "n_words": 149,
+        "pool": "primary",
+        "qc_config_loaded": true,
+        "record_id": "ep-discovery-desperation-11ddec92-0c6f837bacf8"
+      },
+      {
+        "leak_hits": [],
+        "n_words": 142,
+        "pool": "primary",
+        "qc_config_loaded": true,
+        "record_id": "ep-discovery-relaxation-11ddec92-1109482ac003"
+      },
+      {
+        "leak_hits": [],
+        "n_words": 137,
+        "pool": "denoising_neutral",
+        "qc_config_loaded": true,
+        "record_id": "ep-discovery-neutral-11ddec92-506e85b33302"
+      },
+      {
+        "leak_hits": [],
+        "n_words": 140,
+        "pool": "denoising_neutral",
+        "qc_config_loaded": true,
+        "record_id": "ep-discovery-neutral-11ddec92-54cda25decba"
+      }
+    ]
+  },
+  "routerinterp_root": "/root",
+  "run_id": "T010-R7-cpu-integration",
+  "sealed_test_accessed": false,
+  "tokenization": {
+    "n_records": 6,
+    "ok": true,
+    "records": [
+      {
+        "last_token_index": 181,
+        "n_tokens": 182,
+        "pool": "primary",
+        "record_id": "ep-discovery-anxiety-11ddec92-014925bd0109",
+        "special_token_policy": {
+          "add_bos": true,
+          "add_eos": false,
+          "add_special_tokens": true,
+          "bos_present": true,
+          "bos_token_id": 0,
+          "eos_forced": false,
+          "ok": true,
+          "policy": "bos_no_eos",
+          "tokenizer_revision_bound": true
+        },
+        "text_sha256": "014925bd0109b6308304112e6420cc81d44f5526e1e34798737b26ad6bccc8c7",
+        "truncated": false
+      },
+      {
+        "last_token_index": 156,
+        "n_tokens": 157,
+        "pool": "primary",
+        "record_id": "ep-discovery-calmness-11ddec92-03c3ccdaea2f",
+        "special_token_policy": {
+          "add_bos": true,
+          "add_eos": false,
+          "add_special_tokens": true,
+          "bos_present": true,
+          "bos_token_id": 0,
+          "eos_forced": false,
+          "ok": true,
+          "policy": "bos_no_eos",
+          "tokenizer_revision_bound": true
+        },
+        "text_sha256": "03c3ccdaea2f5a66a5e31b899dba4ec2c5745c0da3d4da50c7ed75bfab5c072e",
+        "truncated": false
+      },
+      {
+        "last_token_index": 188,
+        "n_tokens": 189,
+        "pool": "primary",
+        "record_id": "ep-discovery-desperation-11ddec92-0c6f837bacf8",
+        "special_token_policy": {
+          "add_bos": true,
+          "add_eos": false,
+          "add_special_tokens": true,
+          "bos_present": true,
+          "bos_token_id": 0,
+          "eos_forced": false,
+          "ok": true,
+          "policy": "bos_no_eos",
+          "tokenizer_revision_bound": true
+        },
+        "text_sha256": "0c6f837bacf86a0e2f16082fc8fad7dc12e926dc350b92e6799af1b1242f3eb1",
+        "truncated": false
+      },
+      {
+        "last_token_index": 168,
+        "n_tokens": 169,
+        "pool": "primary",
+        "record_id": "ep-discovery-relaxation-11ddec92-1109482ac003",
+        "special_token_policy": {
+          "add_bos": true,
+          "add_eos": false,
+          "add_special_tokens": true,
+          "bos_present": true,
+          "bos_token_id": 0,
+          "eos_forced": false,
+          "ok": true,
+          "policy": "bos_no_eos",
+          "tokenizer_revision_bound": true
+        },
+        "text_sha256": "1109482ac00366c0005e60fadd538eab31d07c7a5e1f4121dec291082a316045",
+        "truncated": false
+      },
+      {
+        "last_token_index": 155,
+        "n_tokens": 156,
+        "pool": "denoising_neutral",
+        "record_id": "ep-discovery-neutral-11ddec92-506e85b33302",
+        "special_token_policy": {
+          "add_bos": true,
+          "add_eos": false,
+          "add_special_tokens": true,
+          "bos_present": true,
+          "bos_token_id": 0,
+          "eos_forced": false,
+          "ok": true,
+          "policy": "bos_no_eos",
+          "tokenizer_revision_bound": true
+        },
+        "text_sha256": "506e85b3330220729e7d9fe5f4b1c1063a534894ff2747d2a029846ec9f04769",
+        "truncated": false
+      },
+      {
+        "last_token_index": 158,
+        "n_tokens": 159,
+        "pool": "denoising_neutral",
+        "record_id": "ep-discovery-neutral-11ddec92-54cda25decba",
+        "special_token_policy": {
+          "add_bos": true,
+          "add_eos": false,
+          "add_special_tokens": true,
+          "bos_present": true,
+          "bos_token_id": 0,
+          "eos_forced": false,
+          "ok": true,
+          "policy": "bos_no_eos",
+          "tokenizer_revision_bound": true
+        },
+        "text_sha256": "54cda25decba431e65536b71f87f5a95ea97c39fdf504d0d79a6e0cdce2a0dbd",
+        "truncated": false
+      }
+    ],
+    "sealed_test_accessed": false,
+    "tokenizer_json_sha256": "e0046eb3a1adc60249aa5310d1adfdb7ae5159f4a22126ac44b260fb424ac944"
+  },
+  "tokenizer_json_sha256": "e0046eb3a1adc60249aa5310d1adfdb7ae5159f4a22126ac44b260fb424ac944",
+  "vad": {
+    "n_records": 6,
+    "ok": true,
+    "records": [
+      {
+        "imputed": false,
+        "n_scored": 89,
+        "pool": "primary",
+        "record_id": "ep-discovery-anxiety-11ddec92-014925bd0109",
+        "vad_missing": false
+      },
+      {
+        "imputed": false,
+        "n_scored": 82,
+        "pool": "primary",
+        "record_id": "ep-discovery-calmness-11ddec92-03c3ccdaea2f",
+        "vad_missing": false
+      },
+      {
+        "imputed": false,
+        "n_scored": 91,
+        "pool": "primary",
+        "record_id": "ep-discovery-desperation-11ddec92-0c6f837bacf8",
+        "vad_missing": false
+      },
+      {
+        "imputed": false,
+        "n_scored": 94,
+        "pool": "primary",
+        "record_id": "ep-discovery-relaxation-11ddec92-1109482ac003",
+        "vad_missing": false
+      },
+      {
+        "imputed": false,
+        "n_scored": 80,
+        "pool": "denoising_neutral",
+        "record_id": "ep-discovery-neutral-11ddec92-506e85b33302",
+        "vad_missing": false
+      },
+      {
+        "imputed": false,
+        "n_scored": 76,
+        "pool": "denoising_neutral",
+        "record_id": "ep-discovery-neutral-11ddec92-54cda25decba",
+        "vad_missing": false
+      }
+    ],
+    "vad_lexicon_sha256": "42c718817fc91d5c133581b24b0bb31d2b14a0b16edb19bc6ce6ab70343e5a45",
+    "vad_lexicon_status": "verified"
+  }
+}
