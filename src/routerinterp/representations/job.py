@@ -56,7 +56,10 @@ from routerinterp.representations.readiness import (
     production_noncompute_preflight,
     volume_output_subdir_for_attempt,
 )
-from routerinterp.representations.runtime import verify_pretrained_checkpoint
+from routerinterp.representations.runtime import (
+    bind_verified_checkpoint_provenance,
+    verify_pretrained_checkpoint,
+)
 from routerinterp.representations.spec import (
     AUTHORIZED_EXPENDITURE_USD,
     DENOISING_POOL,
@@ -74,7 +77,7 @@ from routerinterp.representations.spec import (
     SMOKE_RUN_ID,
     SMOKE_RUN_IDS,
     SMOKE_STORAGE_GIB_MONTHS,
-    T010_R4_PAID_EXECUTION_AUTHORIZED,
+    T010_R5_PAID_EXECUTION_AUTHORIZED,
     TASK_ID,
     TASK_LABEL,
 )
@@ -629,10 +632,12 @@ def run_pretrained_extraction_body(
         path_switch = apply_locked_path_c(loaded)
         merged = dict(meta)
         merged.update(load_meta or {})
-        checkpoint_verified = verify_pretrained_checkpoint(loaded, merged)
+        bound = bind_verified_checkpoint_provenance(merged)
+        loaded.load_meta = dict(bound)  # type: ignore[attr-defined]
+        checkpoint_verified = verify_pretrained_checkpoint(loaded, bound)
         model = loaded
         tokenizer = load_pinned_checkpoint_tokenizer(artifact_dir)
-        load_meta = merged
+        load_meta = bound
         fixture_lexicon = None
         tokenizer_id = "pinned_huginn"
 
@@ -700,6 +705,7 @@ def run_pretrained_extraction_body(
         "primary_record_ids": smoke["primary_record_ids"],
         "denoising_record_ids": smoke["denoising_record_ids"],
         "checkpoint_verified": checkpoint_verified,
+        "load_meta": load_meta,
         "path_switch": path_switch,
         "extraction": {
             PRIMARY_POOL: {
@@ -1045,9 +1051,9 @@ def execute_extraction_lifecycle(
         gpu_authorized=active.gpu_authorized,
     )
     attempt_id = attempt_id or new_attempt_id()
-    if active.approvals is None and not T010_R4_PAID_EXECUTION_AUTHORIZED:
+    if active.approvals is None and not T010_R5_PAID_EXECUTION_AUTHORIZED:
         raise PreflightError(
-            "T010-R4 paid execution is not authorized"
+            "T010-R5 paid execution is not authorized"
         )
     if active.allow_modal_contact:
         production_noncompute_preflight(
@@ -1284,9 +1290,9 @@ def launch_modal_pretrained_extraction(
     active = gate or production_extraction_gate()
     if active.approvals is None:
         require_explicit_t010_execute()
-        if not T010_R4_PAID_EXECUTION_AUTHORIZED:
+        if not T010_R5_PAID_EXECUTION_AUTHORIZED:
             raise PreflightError(
-                "T010-R4 paid execution is not authorized"
+                "T010-R5 paid execution is not authorized"
             )
     require_pretrained_extraction_authorization(run_id, gate=active)
     gate = active

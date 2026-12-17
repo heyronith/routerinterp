@@ -45,7 +45,7 @@ from routerinterp.representations.spec import (
 
 def test_r4_baseline_budget_and_fresh_authorization() -> None:
     assert T010_R3_ARCHIVE_COMMIT == "526e20848e1d935da33d30d19393807f3215a33b"
-    assert BASELINE == "526e20848e1d935da33d30d19393807f3215a33b"
+    assert BASELINE == "9593fcbf9546f38886407e1ff42e440951aef125"
     assert T010_R4_PAID_EXECUTION_AUTHORIZED is True
     assert AUTHORIZED_EXPENDITURE_USD == 3.00
     assert CUMULATIVE_CEILING_USD == 3.00
@@ -70,7 +70,8 @@ def test_r4_baseline_budget_and_fresh_authorization() -> None:
     assert is_activatable(full) is False
     status = budget_status()
     assert status["r4_smoke_authorized"] is True
-    assert status["gpu_jobs_authorized"] is True
+    assert status["gpu_jobs_authorized"] is False
+    assert status["additional_paid_execution_authorized"] is False
     assert status["full_run_authorized"] is False
     require_pretrained_extraction_authorization(R4_SMOKE_RUN_ID)
     with pytest.raises(PreflightError):

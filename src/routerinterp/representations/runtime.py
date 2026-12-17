@@ -108,6 +108,45 @@ def assert_special_token_policy(
     }
 
 
+def bind_verified_checkpoint_provenance(
+    load_meta: dict[str, Any] | None,
+) -> dict[str, Any]:
+    """Propagate pinned checkpoint identity after verified manifest load.
+
+    Follows ``modal_jobs/t008_runtime.py``: refuse a missing or mismatched
+    ``manifest_sha256``, then write ``checkpoint_id`` and ``hub_revision``
+    from the pinned checkpoint. Identity is not attached before verification.
+    """
+    pins = load_huginn_pins()
+    meta = dict(load_meta or {})
+    loaded_manifest = meta.get("manifest_sha256")
+    if not isinstance(loaded_manifest, str) or len(loaded_manifest) != 64:
+        raise ExtractionError(
+            "checkpoint load_meta missing verified manifest_sha256"
+        )
+    if loaded_manifest != pins.manifest_sha256:
+        raise ExtractionError(
+            f"checkpoint manifest_sha256 {loaded_manifest!r} != "
+            f"pinned {pins.manifest_sha256!r}"
+        )
+    existing_checkpoint = meta.get("checkpoint_id")
+    if existing_checkpoint is not None and existing_checkpoint != pins.checkpoint_id:
+        raise ExtractionError(
+            f"checkpoint_id {existing_checkpoint!r} != "
+            f"pinned {pins.checkpoint_id!r}"
+        )
+    existing_revision = meta.get("hub_revision")
+    if existing_revision is not None and existing_revision != pins.hub_revision:
+        raise ExtractionError(
+            f"hub_revision {existing_revision!r} != "
+            f"pinned {pins.hub_revision!r}"
+        )
+    meta["hub_revision"] = pins.hub_revision
+    meta["checkpoint_id"] = pins.checkpoint_id
+    meta["manifest_sha256"] = pins.manifest_sha256
+    return meta
+
+
 def verify_pretrained_checkpoint(
     model: HuginnMinimal,
     load_meta: dict[str, Any] | None,

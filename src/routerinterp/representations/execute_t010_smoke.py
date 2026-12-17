@@ -57,7 +57,7 @@ from routerinterp.representations.spec import (
     R2_SMOKE_RUN_ID,
     R4_SMOKE_RUN_ID,
     SMOKE_RUN_ID,
-    T010_R4_PAID_EXECUTION_AUTHORIZED,
+    T010_R5_PAID_EXECUTION_AUTHORIZED,
     TASK_ID,
     locked_extraction_policy,
 )
@@ -422,8 +422,8 @@ def preflight(*, attempt_id: str | None = None) -> dict[str, Any]:
         raise PreflightError("projected cumulative expenditure exceeds $3")
     if not lexicon.get("ok"):
         raise PreflightError("NRC VAD lexicon verification failed")
-    if not T010_R4_PAID_EXECUTION_AUTHORIZED:
-        raise PreflightError("T010-R4 paid execution is not authorized")
+    if not T010_R5_PAID_EXECUTION_AUTHORIZED:
+        raise PreflightError("T010-R5 paid execution is not authorized")
     attempt = attempt_id or new_attempt_id()
     readiness = production_noncompute_preflight(
         contact_modal=True,

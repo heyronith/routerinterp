@@ -1,0 +1,10 @@
+{
+  "baseline_commit": "9593fcbf9546f38886407e1ff42e440951aef125",
+  "checkpoint_id": "checkpoint_0119210",
+  "gpu_jobs_executed": false,
+  "manifest_sha256": "9737e9164c83537845fc809a1f5217655f7587e3e0c29b632c77ff02dc33b421",
+  "model_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+  "policy_id": "ITR-01-R3-path-C-locked",
+  "recorded_at_utc": "2026-12-17T01:58:15.577031+00:00",
+  "task_id": "T010-R5"
+}

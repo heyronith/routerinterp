@@ -4,6 +4,14 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T010-R5 — Checkpoint provenance correction (2026-12-16)
+
+- Bound pinned `checkpoint_id` and `hub_revision` into extraction load metadata only after verified manifest match.
+- Passed the verified metadata through extraction and independent reproduction.
+- Kept provenance validation fail-closed, including rejection of missing or incorrect checkpoint identity.
+- Reviewed remaining pretrained-only execution gates for the same metadata interface.
+- Additional paid execution remains unauthorized. Evidence `execution_records/t010_r5/`. T011 not started.
+
 ### T010-R4 — Pretrained smoke execution (2026-12-16)
 
 - Registered a fresh R4 smoke authorization under a `$3` cumulative planning budget.

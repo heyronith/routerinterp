@@ -1,0 +1,63 @@
+{
+  "bound_identity": {
+    "checkpoint_id": "checkpoint_0119210",
+    "hub_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+    "manifest_sha256": "9737e9164c83537845fc809a1f5217655f7587e3e0c29b632c77ff02dc33b421"
+  },
+  "dtype": "bfloat16",
+  "gates": [
+    {
+      "mismatch": "pretrained extraction previously consumed loader metadata that lacked checkpoint_id",
+      "name": "load_huginn_from_artifact",
+      "writes_checkpoint_id": false,
+      "writes_hub_revision": false,
+      "writes_manifest_sha256_after_verification": true
+    },
+    {
+      "name": "bind_verified_checkpoint_provenance",
+      "rejects_missing_or_incorrect_identity": true,
+      "requires_verified_manifest_match": true,
+      "writes_checkpoint_id_after_verification": true,
+      "writes_hub_revision_after_verification": true
+    },
+    {
+      "checks_hub_revision_when_present": true,
+      "name": "verify_pretrained_checkpoint",
+      "requires_checkpoint_id": true,
+      "requires_manifest_sha256": true,
+      "source_contains": true
+    },
+    {
+      "name": "capture_end_of_core",
+      "passes_load_meta": true,
+      "verifies_pretrained_checkpoint": true
+    },
+    {
+      "name": "run_causal_condition",
+      "passes_load_meta": true
+    },
+    {
+      "extract_one_passes_load_meta": true,
+      "name": "extract_one_and_partitions",
+      "partitions_pass_load_meta": true
+    },
+    {
+      "name": "reproduction",
+      "passes_load_meta": true
+    },
+    {
+      "name": "assert_pretrained_execution_gates",
+      "uses_load_meta": true
+    },
+    {
+      "binds_before_verify": true,
+      "name": "run_pretrained_extraction_body",
+      "passes_bound_meta_to_extract_and_reproduction": true
+    }
+  ],
+  "gpu_jobs_executed": false,
+  "numerical_policy_id": "ITR-01-R3-path-C-locked",
+  "ok": true,
+  "paid_execution": false,
+  "task": "T010-R5"
+}

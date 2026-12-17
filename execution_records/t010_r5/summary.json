@@ -1,0 +1,80 @@
+{
+  "additional_paid_execution_authorized": false,
+  "authorization_consumed": false,
+  "baseline": "9593fcbf9546f38886407e1ff42e440951aef125",
+  "budget": {
+    "additional_paid_execution_authorized": false,
+    "any_activatable_t010_row": true,
+    "authorized_expenditure_usd": 3.0,
+    "cumulative_ceiling_usd": 3.0,
+    "execute_env": "ROUTERINTERP_T010_EXECUTE",
+    "fail_closed": true,
+    "full_run_authorized": false,
+    "full_run_disabled": true,
+    "gpu_jobs_authorized": false,
+    "original_smoke_authorized": true,
+    "pretrained_extraction_authorized": false,
+    "r2_smoke_authorized": true,
+    "r4_paid_execution_authorized": true,
+    "r4_smoke_authorized": true,
+    "r5_paid_execution_authorized": false,
+    "t010_authorization_rows": [
+      {
+        "activatable": true,
+        "disabled": false,
+        "max_budget_usd": 1.0,
+        "run_id": "T010-A-pretrained-extraction-smoke",
+        "status": "active",
+        "task_id": "T010"
+      },
+      {
+        "activatable": true,
+        "disabled": false,
+        "max_budget_usd": 2.0,
+        "run_id": "T010-R2-pretrained-extraction-smoke",
+        "status": "active",
+        "task_id": "T010"
+      },
+      {
+        "activatable": true,
+        "disabled": false,
+        "max_budget_usd": 3.0,
+        "run_id": "T010-R4-pretrained-extraction-smoke",
+        "status": "active",
+        "task_id": "T010"
+      },
+      {
+        "activatable": false,
+        "disabled": true,
+        "max_budget_usd": 2.0,
+        "run_id": "T010-B-pretrained-extraction-full",
+        "status": "proposed",
+        "task_id": "T010"
+      }
+    ],
+    "task": "T010-R5"
+  },
+  "checkpoint_id_bound_after_manifest_verification": true,
+  "full_run_disabled": true,
+  "gpu_jobs_executed": false,
+  "hub_revision_bound_after_manifest_verification": true,
+  "ledger_consumed": {
+    "T010-A-pretrained-extraction-smoke": 0.8055675999999999,
+    "T010-R2-pretrained-extraction-smoke": 0.8055675999999999,
+    "T010-R4-pretrained-extraction-smoke": 0.8055675999999999
+  },
+  "ledger_consumed_usd": 2.4167028,
+  "ledger_preserved": true,
+  "numerical_policy_unchanged": true,
+  "ok": true,
+  "paid_execution": false,
+  "provenance_validation_weakened": false,
+  "ruff": "passed",
+  "pytest_collected": 687,
+  "pytest": "passed",
+  "recorded_at_utc": "2026-12-17T01:58:15.577031+00:00",
+  "t011_started": false,
+  "task": "T010-R5",
+  "test_narratives_accessed": false,
+  "verified_metadata_passed_to_extraction_and_reproduction": true
+}

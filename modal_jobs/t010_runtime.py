@@ -1,6 +1,6 @@
 """T010 pretrained extraction: T008 detached Modal lifecycle.
 
-T010-R4 authorizes one pretrained smoke execution.
+T010-R5 corrects checkpoint provenance. Additional paid execution is unauthorized.
 Full extraction remains disabled.
 Lifecycle registration, monitor acknowledgment, and verified termination
 are required before a paid job is declared successful.
@@ -58,7 +58,7 @@ from routerinterp.representations.spec import (
     R4_SMOKE_RUN_ID,
     SMOKE_AGGREGATE_WATCHDOG_SECONDS,
     SMOKE_RUN_IDS,
-    T010_R4_PAID_EXECUTION_AUTHORIZED,
+    T010_R5_PAID_EXECUTION_AUTHORIZED,
     TASK_ID,
 )
 
@@ -250,9 +250,9 @@ def create_detached_app(payload: dict[str, Any]) -> dict[str, Any]:
     run_id = str(payload.get("run_id") or "")
     if run_id == FULL_RUN_ID and FULL_RUN_DISABLED:
         raise PreflightError("T010 full pretrained extraction remains disabled")
-    if not T010_R4_PAID_EXECUTION_AUTHORIZED:
+    if not T010_R5_PAID_EXECUTION_AUTHORIZED:
         raise PreflightError(
-            "T010-R4 paid execution is not authorized"
+            "T010-R5 paid execution is not authorized"
         )
     require_pretrained_extraction_authorization(run_id)
     require_active_auth(run_id)

@@ -42,7 +42,7 @@ from routerinterp.representations.spec import (
     R2_SMOKE_RUN_ID,
     R4_SMOKE_RUN_ID,
     SMOKE_RUN_ID,
-    T010_R4_PAID_EXECUTION_AUTHORIZED,
+    T010_R5_PAID_EXECUTION_AUTHORIZED,
     locked_extraction_policy,
 )
 
@@ -318,7 +318,7 @@ def inspect_production_launch_path() -> dict[str, Any]:
     create_app = inspect.getsource(t010_runtime.create_detached_app)
     upload = inspect.getsource(t010_runtime._upload_verified_lexicon)
     spawn = inspect.getsource(t010_runtime.spawn_detached_extraction)
-    refuse_at = lifecycle.index("T010_R4_PAID_EXECUTION_AUTHORIZED")
+    refuse_at = lifecycle.index("T010_R5_PAID_EXECUTION_AUTHORIZED")
     preflight_at = lifecycle.index("production_noncompute_preflight")
     consume_at = lifecycle.index("_consume_gate_authorization")
     create_at = lifecycle.index("create_app")
@@ -348,7 +348,7 @@ def inspect_production_launch_path() -> dict[str, Any]:
         "lexicon_staging_idempotent": staging_ok,
         "attempt_isolated_evidence": "t010_r4" in spawn and "attempt_id" in spawn,
         "additional_paid_execution_authorized": (
-            T010_R4_PAID_EXECUTION_AUTHORIZED
+            T010_R5_PAID_EXECUTION_AUTHORIZED
         ),
     }
 
@@ -504,7 +504,7 @@ def production_noncompute_preflight(
         "gpu_jobs_executed": False,
         "paid_execution": False,
         "additional_paid_execution_authorized": (
-            T010_R4_PAID_EXECUTION_AUTHORIZED
+            T010_R5_PAID_EXECUTION_AUTHORIZED
         ),
         "authorization_consumed": False,
         "ledger_before": ledger_before,
