@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from pathlib import Path
 from typing import Any
 
 import numpy as np
@@ -407,6 +408,10 @@ def _permutation_job(payload: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+class CheckpointBoundaryStop(RuntimeError):
+    """Raised after a safe checkpoint when a stop flag is present."""
+
+
 def permutation_pvalues(
     features: np.ndarray,
     labels: np.ndarray,
@@ -418,8 +423,22 @@ def permutation_pvalues(
     n_permutations: int = N_PERMUTATIONS,
     n_workers: int,
     progress_prefix: str,
+    checkpoint_root: Path | None = None,
+    contrast_name: str | None = None,
+    iteration: int | None = None,
+    stop_path: Path | None = None,
+    progress_file: Path | None = None,
+    job_runner: Any | None = None,
+    batch_runner: Any | None = None,
 ) -> dict[str, Any]:
-    from concurrent.futures import ProcessPoolExecutor
+    from concurrent.futures import ProcessPoolExecutor, as_completed
+
+    from routerinterp.representations.t011_r1.checkpoints import (
+        atomic_write_json,
+        load_completed_permutations,
+        permutation_checkpoint_path,
+    )
+    from routerinterp.representations.t011_r1.progress import write_progress
 
     jobs = [
         {
@@ -431,27 +450,79 @@ def permutation_pvalues(
         }
         for i in range(n_permutations)
     ]
-    rows: list[dict[str, Any]] = []
-    if n_workers <= 1:
-        for job in jobs:
-            rows.append(_permutation_job(job))
-            done = len(rows)
-            if done == 1 or done % 10 == 0 or done == n_permutations:
-                print(
-                    f"{progress_prefix} permutation {done}/{n_permutations}",
-                    flush=True,
-                )
+    completed: dict[int, dict[str, Any]] = {}
+    if (
+        checkpoint_root is not None
+        and contrast_name is not None
+        and iteration is not None
+    ):
+        completed = load_completed_permutations(
+            checkpoint_root, contrast_name, iteration
+        )
+    rows: list[dict[str, Any]] = [completed[i] for i in sorted(completed)]
+    pending = [job for job in jobs if int(job["index"]) not in completed]
+    runner = job_runner or _permutation_job
+
+    def _record(row: dict[str, Any]) -> None:
+        rows.append(row)
+        if (
+            checkpoint_root is not None
+            and contrast_name is not None
+            and iteration is not None
+        ):
+            atomic_write_json(
+                permutation_checkpoint_path(
+                    checkpoint_root, contrast_name, iteration, int(row["index"])
+                ),
+                row,
+                compact=True,
+            )
+        done = len(rows)
+        if (
+            progress_file is not None
+            and contrast_name is not None
+            and iteration is not None
+        ):
+            write_progress(
+                progress_file,
+                contrast=contrast_name,
+                iteration=iteration,
+                completed_permutations=done,
+                n_permutations=n_permutations,
+                n_workers=n_workers,
+                stage="permutation",
+            )
+        if done == 1 or done % 10 == 0 or done == n_permutations:
+            print(
+                f"{progress_prefix} permutation {done}/{n_permutations}",
+                flush=True,
+            )
+        if stop_path is not None and stop_path.is_file():
+            raise CheckpointBoundaryStop(
+                "stop requested after persisted permutation checkpoint"
+            )
+
+    if not pending:
+        pass
+    elif batch_runner is not None:
+        for row in batch_runner(pending):
+            _record(row)
+    elif n_workers <= 1 or job_runner is not None:
+        for job in pending:
+            _record(runner(job))
     else:
         with ProcessPoolExecutor(max_workers=n_workers) as pool:
-            for row in pool.map(_permutation_job, jobs, chunksize=1):
-                rows.append(row)
-                done = len(rows)
-                if done == 1 or done % 10 == 0 or done == n_permutations:
-                    print(
-                        f"{progress_prefix} permutation {done}/{n_permutations}",
-                        flush=True,
-                    )
+            futures = [pool.submit(_permutation_job, job) for job in pending]
+            try:
+                for future in as_completed(futures):
+                    _record(future.result())
+            except CheckpointBoundaryStop:
+                for future in futures:
+                    future.cancel()
+                raise
     rows = sorted(rows, key=lambda item: item["index"])
+    if len(rows) != n_permutations:
+        raise RuntimeError("permutation block is incomplete")
     probe_null = np.asarray(
         [row["probe_auroc"] for row in rows if row["probe_auroc"] is not None],
         dtype=float,

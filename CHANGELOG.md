@@ -4,6 +4,12 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T011-R1 — Modal CPU execution authorization (2026-12-17)
+
+- Preserved the verified desperation iteration-0 checkpoint and terminated the unfinished local analysis. Unfinished iteration-1 permutations were discarded by authorization.
+- Registered `T011-R1-modal-cpu-corrected-analysis` under a `$30` incremental planning ceiling. Target allocation is 128 aggregate CPU cores.
+- Remaining corrected discovery analysis is executed on Modal CPU with permutation-level checkpoints, live progress, and timeout/budget stop controls. Thresholds are unchanged. No sealed-test access or T012.
+
 ### T011 — Representation validation (2026-12-17)
 
 - Froze nested topic-grouped discovery analysis before inspecting performance results.

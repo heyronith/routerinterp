@@ -16,6 +16,12 @@ from routerinterp.representations.t011.analysis import (
     natural_ranges,
 )
 from routerinterp.representations.t011.spec import AFFECTIVE_CATEGORIES
+from routerinterp.representations.t011_r1.checkpoints import (
+    iteration_checkpoint_path,
+    progress_path,
+    stop_flag_path,
+    verify_iteration_checkpoint,
+)
 from routerinterp.representations.t011_r1.lexical import stylistic_matrix, vad_matrix
 from routerinterp.representations.t011_r1.linear import (
     class_balance_weights,
@@ -26,6 +32,7 @@ from routerinterp.representations.t011_r1.linear import (
     standardize_fit,
 )
 from routerinterp.representations.t011_r1.nested import (
+    CheckpointBoundaryStop,
     clustered_bootstrap_auroc,
     nested_direction,
     nested_logistic,
@@ -94,12 +101,13 @@ def fit_full_discovery_probe(
 
 
 def _checkpoint_path(root: Path, name: str, iteration: int) -> Path:
-    return root / "checkpoints" / name / f"iteration_{iteration}.json"
+    return iteration_checkpoint_path(root, name, iteration)
 
 
 def _write_checkpoint(path: Path, payload: dict[str, Any]) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n")
+    from routerinterp.representations.t011_r1.checkpoints import atomic_write_json
+
+    atomic_write_json(path, payload)
 
 
 def _lexical_block(result: dict[str, Any]) -> dict[str, Any]:
@@ -127,6 +135,7 @@ def run_priority_contrast(
     checkpoint_root: Path,
     n_workers: int = N_WORKERS,
     profile: dict[str, Any],
+    batch_runner: Any | None = None,
 ) -> dict[str, Any]:
     folds = shared_outer_folds(topics)
     vad_values, vad_missing = vad_matrix(records)
@@ -146,7 +155,12 @@ def run_priority_contrast(
         ckpt = _checkpoint_path(checkpoint_root, name, iteration)
         if ckpt.is_file():
             print(f"T011-R1 {name}: resume iteration {iteration}", flush=True)
+            verify_iteration_checkpoint(ckpt)
             iterations[str(iteration)] = json.loads(ckpt.read_text())
+            if stop_flag_path(checkpoint_root).is_file():
+                raise CheckpointBoundaryStop(
+                    f"stop at complete checkpoint {name} iteration {iteration}"
+                )
             continue
         print(
             f"T011-R1 {name}: iteration {iteration}/{N_RECURRENCES - 1}",
@@ -200,6 +214,12 @@ def run_priority_contrast(
             seed=PERMUTATION_SEED + 1000 * iteration,
             n_workers=n_workers,
             progress_prefix=f"T011-R1 {name} iter {iteration}",
+            checkpoint_root=checkpoint_root,
+            contrast_name=name,
+            iteration=iteration,
+            stop_path=stop_flag_path(checkpoint_root),
+            progress_file=progress_path(checkpoint_root, name, iteration),
+            batch_runner=batch_runner,
         )
         profile[f"{name}.iteration_{iteration}.permutation_seconds"] = (
             time.perf_counter() - t_perm
@@ -300,10 +320,15 @@ def run_priority_contrast(
             },
         }
         _write_checkpoint(ckpt, item)
+        verify_iteration_checkpoint(ckpt)
         iterations[str(iteration)] = item
         profile[f"{name}.iteration_{iteration}.seconds"] = (
             time.perf_counter() - t_iter
         )
+        if stop_flag_path(checkpoint_root).is_file():
+            raise CheckpointBoundaryStop(
+                f"stop at complete checkpoint {name} iteration {iteration}"
+            )
     end = iterations[str(END_OF_CORE_ITERATION)]
     return {
         "name": name,
@@ -339,6 +364,7 @@ def run_corrected_analysis(
     original_results: dict[str, Any],
     checkpoint_root: Path,
     n_workers: int = N_WORKERS,
+    batch_runner: Any | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     records = dataset["primary_records"]
     activations = dataset["primary_activations"]
@@ -371,6 +397,7 @@ def run_corrected_analysis(
             checkpoint_root=checkpoint_root,
             n_workers=n_workers,
             profile=profile,
+            batch_runner=batch_runner,
         )
     mask, labels = _subset_labels(
         categories, positive="relaxation", negatives=("calmness",)
@@ -383,10 +410,11 @@ def run_corrected_analysis(
         topics=[topics[j] for j in np.flatnonzero(mask)],
         texts=[texts[j] for j in np.flatnonzero(mask)],
         records=subset_records,
-        checkpoint_root=checkpoint_root,
-        n_workers=n_workers,
-        profile=profile,
-    )
+            checkpoint_root=checkpoint_root,
+            n_workers=n_workers,
+            profile=profile,
+            batch_runner=batch_runner,
+        )
     results["awaiting_corrected_computation"] = {
         "fear": awaiting_block(original_results.get("exploratory", {}).get("fear")),
         "other_discriminants": {

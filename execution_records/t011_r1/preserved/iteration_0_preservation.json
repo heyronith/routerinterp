@@ -1,0 +1,9 @@
+{
+  "durable_path": "execution_records/t011_r1/preserved/desperation_versus_other_affect_iteration_0.json",
+  "n_bytes": 1368538,
+  "n_permutations": 200,
+  "outer_fold_seed": 20261216,
+  "preserved": true,
+  "sha256": "278af81386e93b71b93391b81533983af082fac302a2b58305c1358b6ea1ebef",
+  "source": "execution_records/t011_r1/checkpoints/desperation_versus_other_affect/iteration_0.json"
+}

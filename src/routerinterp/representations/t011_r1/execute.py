@@ -22,11 +22,14 @@ from routerinterp.representations.t011.io import (
 )
 from routerinterp.representations.t011_r1.analysis import run_corrected_analysis
 from routerinterp.representations.t011_r1.linear import solver_equivalence_report
+from routerinterp.representations.t011_r1.nested import CheckpointBoundaryStop
+from routerinterp.representations.t011_r1.resume import require_resume_provenance
 from routerinterp.representations.t011_r1.spec import (
     BASELINE,
     EVIDENCE_DIRNAME,
     N_WORKERS,
     ORIGINAL_EVIDENCE_DIRNAME,
+    RESUME_ENV,
     SPEC_NOTES,
     TASK_LABEL,
 )
@@ -105,7 +108,13 @@ def _split_payload(results: dict[str, Any]) -> tuple[dict[str, Any], dict[str, A
 
 def execute() -> dict[str, Any]:
     started = datetime.now(UTC).isoformat()
-    sha, tree = require_verified_git_sha(allow_dirty=False)
+    resume = os.environ.get(RESUME_ENV) == "1"
+    if resume:
+        provenance = require_resume_provenance()
+        sha = str(provenance["git_commit_sha"])
+        tree = str(provenance["working_tree"])
+    else:
+        sha, tree = require_verified_git_sha(allow_dirty=False)
     refuse_test_path_open()
     root = repo_root()
     original_hashes = original_t011_hashes(root)
@@ -121,12 +130,26 @@ def execute() -> dict[str, Any]:
     )
     evidence = root / "execution_records" / EVIDENCE_DIRNAME
     evidence.mkdir(parents=True, exist_ok=True)
-    results, profile = run_corrected_analysis(
-        dataset,
-        original_results=original_results,
-        checkpoint_root=evidence,
-        n_workers=n_workers,
-    )
+    try:
+        results, profile = run_corrected_analysis(
+            dataset,
+            original_results=original_results,
+            checkpoint_root=evidence,
+            n_workers=n_workers,
+        )
+    except CheckpointBoundaryStop as exc:
+        _write(
+            evidence / "checkpoint_boundary_stop.json",
+            {
+                "stopped": True,
+                "reason": str(exc),
+                "git_commit_sha": sha,
+                "working_tree": tree,
+                "resume": resume,
+                "test_narratives_accessed": False,
+            },
+        )
+        raise
     after_hashes = original_t011_hashes(root)
     if after_hashes != original_hashes:
         raise RuntimeError("original T011 evidence hashes changed")

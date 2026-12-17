@@ -101,4 +101,7 @@ approvals = [
     # Original T010-B consume remains recorded and is not reset. Fresh run_id
     # required because the ledger forbids re-consuming a completed authorization.
     { task_id = "T010", run_id = "T010-B-R1-pretrained-extraction-resume", approved_by = "user+research-lead", max_budget_usd = 7.00, max_runtime_seconds = 7200.0, max_cpu_cores = 8.0, max_memory_gib = 48.0, gpu = "L40S", max_containers = 1, min_containers = 0, retries = 0, scaledown_window_seconds = 10.0, startup_timeout_seconds = 300.0, startup_overhead_seconds = 300.0, storage_gib_months = 1.0, network_egress_gib = 0.5, expires_at = "2026-12-31T23:59:59+00:00", workspace_id = "ronithworks", disabled = false, status = "active" },
+    # T011-R1: remaining corrected discovery analysis on Modal CPU.
+    # Incremental planning ceiling $30. Prior ledger consumes are not reset.
+    { task_id = "T011-R1", run_id = "T011-R1-modal-cpu-corrected-analysis", approved_by = "user+research-lead", max_budget_usd = 30.00, max_runtime_seconds = 86400.0, max_cpu_cores = 4.0, max_memory_gib = 8.0, max_containers = 128, min_containers = 0, retries = 0, scaledown_window_seconds = 10.0, startup_timeout_seconds = 300.0, startup_overhead_seconds = 300.0, storage_gib_months = 0.0, network_egress_gib = 1.0, expires_at = "2026-12-31T23:59:59+00:00", workspace_id = "ronithworks", disabled = false, status = "active" },
 ]
