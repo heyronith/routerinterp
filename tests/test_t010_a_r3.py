@@ -86,7 +86,7 @@ def _lifecycle(tmp_path: Path, backend: MockModalExtractionBackend, **kwargs):
 
 def test_r3_baseline_ceiling_and_watchdog() -> None:
     assert T010_A_R3_BASELINE == "d026e0eee36254889a5f99badafea554f7fb6c4b"
-    assert BASELINE == "a3c6a683d94af9c55ab1402b307c7ece729250e1"
+    assert BASELINE == "a702058328c6b1e47325adbc477249584db101fa"
     assert T010_A_R2_BASELINE == "27f121af8aabbc1e4ed85f47f219d3cc3a43a2c8"
     assert FULL_RUN_DISABLED is False
     assert AUTHORIZED_EXPENDITURE_USD == 7.00

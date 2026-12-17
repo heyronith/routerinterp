@@ -64,7 +64,7 @@ def smoke_fixture_rows() -> dict[str, list[dict]]:
 
 def test_t010_baseline_ceiling_and_smoke_only_authorization() -> None:
     assert T010_BASELINE == "69dfe4437914d1c4ba8e3dbd4513140cf20c3143"
-    assert BASELINE == "a3c6a683d94af9c55ab1402b307c7ece729250e1"
+    assert BASELINE == "a702058328c6b1e47325adbc477249584db101fa"
     assert AUTHORIZED_EXPENDITURE_USD == 7.00
     assert PROPOSED_SMOKE_CEILING_USD == 1.00
     assert FULL_RUN_DISABLED is False

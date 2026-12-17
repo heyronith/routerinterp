@@ -53,10 +53,10 @@ from routerinterp.representations.spec import (
 
 def test_t010_b_baseline_budget_and_full_run_authorization() -> None:
     assert T010_R8_ARCHIVE_COMMIT == "a3c6a683d94af9c55ab1402b307c7ece729250e1"
-    assert BASELINE == "a3c6a683d94af9c55ab1402b307c7ece729250e1"
+    assert BASELINE == "a702058328c6b1e47325adbc477249584db101fa"
     assert T010_B_PAID_EXECUTION_AUTHORIZED is True
     assert AUTHORIZED_EXPENDITURE_USD == 7.00
-    assert CUMULATIVE_CEILING_USD == 12.00
+    assert CUMULATIVE_CEILING_USD == 16.00
     assert FULL_RUN_DISABLED is False
     assert FULL_MAX_RUNTIME_SECONDS == 7200.0
     assert FULL_AGGREGATE_WATCHDOG_SECONDS == 7510.0
@@ -101,7 +101,7 @@ def test_t010_b_baseline_budget_and_full_run_authorization() -> None:
     assert report["would_contact_modal"] is False
     attempt = new_attempt_id()
     evidence = evidence_dir_for_attempt(attempt, root=Path("/tmp"))
-    assert evidence == Path("/tmp") / "execution_records" / "t010_b" / attempt
+    assert evidence == Path("/tmp") / "execution_records" / "t010_b_r1" / attempt
 
 
 def test_t010_b_catalogs_hashes_and_launcher_use_full_spec() -> None:

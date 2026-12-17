@@ -50,7 +50,7 @@ from routerinterp.representations.spec import (
 
 def test_r7_baseline_and_fail_closed_gpu_gate() -> None:
     assert T010_R6_ARCHIVE_COMMIT == "924f0fe7fe19e0ccd9018b3b18bbf54d5e5c5e5d"
-    assert BASELINE == "a3c6a683d94af9c55ab1402b307c7ece729250e1"
+    assert BASELINE == "a702058328c6b1e47325adbc477249584db101fa"
     assert T010_R7_CPU_INTEGRATION_AUTHORIZED is True
     assert T010_R7_GPU_PAID_EXECUTION_AUTHORIZED is False
     assert FULL_RUN_DISABLED is False

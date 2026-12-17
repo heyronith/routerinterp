@@ -63,13 +63,14 @@ from routerinterp.representations.remote_fs import (
 from routerinterp.representations.spec import (
     AUTHORIZED_EXPENDITURE_USD,
     FULL_AGGREGATE_WATCHDOG_SECONDS,
+    FULL_EXTRACTION_RUN_IDS,
     FULL_RUN_DISABLED,
-    FULL_RUN_ID,
     PINNED_IMAGE_ID,
+    R1_RECOVERY_RUN_ID,
     R7_CPU_RUN_ID,
     SMOKE_AGGREGATE_WATCHDOG_SECONDS,
     SMOKE_RUN_IDS,
-    T010_B_PAID_EXECUTION_AUTHORIZED,
+    T010_B_R1_PAID_EXECUTION_AUTHORIZED,
     T010_R7_CPU_INTEGRATION_AUTHORIZED,
     TASK_ID,
 )
@@ -196,9 +197,9 @@ def t010_extraction_orchestrator(payload: dict[str, Any]) -> dict[str, Any]:
     if not git_commit_sha:
         raise RuntimeError("execution Git SHA required")
     run_id = str(payload.get("run_id") or "")
-    if run_id == FULL_RUN_ID and FULL_RUN_DISABLED:
+    if run_id in FULL_EXTRACTION_RUN_IDS and FULL_RUN_DISABLED:
         raise PreflightError("full extraction run is disabled")
-    if run_id not in SMOKE_RUN_IDS and run_id != FULL_RUN_ID:
+    if run_id not in SMOKE_RUN_IDS and run_id not in FULL_EXTRACTION_RUN_IDS:
         raise PreflightError(f"T010 refuses unapproved extraction run {run_id}")
     if not torch.cuda.is_available():
         raise RuntimeError("T010 remote extraction requires CUDA")
@@ -247,7 +248,7 @@ def t010_extraction_orchestrator(payload: dict[str, Any]) -> dict[str, Any]:
     return body
 
 
-def get_gpu_runtime(*, run_id: str = FULL_RUN_ID) -> dict[str, Any]:
+def get_gpu_runtime(*, run_id: str = R1_RECOVERY_RUN_ID) -> dict[str, Any]:
     global _gpu_runtime
     if _gpu_runtime is not None:
         return _gpu_runtime
@@ -286,11 +287,11 @@ def _upload_verified_lexicon(volume: Any) -> dict[str, Any]:
 def create_detached_app(payload: dict[str, Any]) -> dict[str, Any]:
     """Create the detached Modal app and keep ``app.run(detach=True)`` open."""
     run_id = str(payload.get("run_id") or "")
-    if run_id == FULL_RUN_ID and FULL_RUN_DISABLED:
+    if run_id in FULL_EXTRACTION_RUN_IDS and FULL_RUN_DISABLED:
         raise PreflightError("T010 full pretrained extraction remains disabled")
-    if not T010_B_PAID_EXECUTION_AUTHORIZED:
+    if not T010_B_R1_PAID_EXECUTION_AUTHORIZED:
         raise PreflightError(
-            "T010-B paid execution is not authorized"
+            "T010-B-R1 paid execution is not authorized"
         )
     require_pretrained_extraction_authorization(run_id)
     require_active_auth(run_id)
@@ -305,7 +306,7 @@ def create_detached_app(payload: dict[str, Any]) -> dict[str, Any]:
     watchdog = aggregate_watchdog_seconds(spec)
     expected = (
         FULL_AGGREGATE_WATCHDOG_SECONDS
-        if run_id == FULL_RUN_ID
+        if run_id in FULL_EXTRACTION_RUN_IDS
         else SMOKE_AGGREGATE_WATCHDOG_SECONDS
     )
     if abs(watchdog - expected) > 1e-9:
@@ -345,7 +346,7 @@ def spawn_detached_extraction(payload: dict[str, Any]) -> dict[str, Any]:
     require_running_app_context()
     if not _detached_app_id:
         raise PreflightError("cannot spawn before Modal app creation")
-    run_id = str(payload.get("run_id") or FULL_RUN_ID)
+    run_id = str(payload.get("run_id") or R1_RECOVERY_RUN_ID)
     runtime = get_gpu_runtime(run_id=run_id)
     app_id = _detached_app_id
     try:
@@ -369,7 +370,7 @@ def spawn_detached_extraction(payload: dict[str, Any]) -> dict[str, Any]:
         "policy_id": POLICY_ID,
         "aggregate_watchdog_seconds": (
             FULL_AGGREGATE_WATCHDOG_SECONDS
-            if run_id == FULL_RUN_ID
+            if run_id in FULL_EXTRACTION_RUN_IDS
             else SMOKE_AGGREGATE_WATCHDOG_SECONDS
         ),
         "resource_spec": runtime.get("resource_spec"),
@@ -383,7 +384,7 @@ def spawn_detached_extraction(payload: dict[str, Any]) -> dict[str, Any]:
     if not attempt_id:
         raise PreflightError("execution-attempt ID required")
     evidence = (
-        repo_root() / "execution_records" / "t010_b" / attempt_id
+        repo_root() / "execution_records" / "t010_b_r1" / attempt_id
     )
     evidence.mkdir(parents=True, exist_ok=True)
     (evidence / "detached_launch.json").write_text(

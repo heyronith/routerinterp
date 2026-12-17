@@ -97,4 +97,8 @@ approvals = [
     # throughput and a 7200-second function runtime. Prior ledger consumes
     # remain recorded and are not reset. Per-run ceiling covers the full envelope.
     { task_id = "T010", run_id = "T010-B-pretrained-extraction-full", approved_by = "user+research-lead", max_budget_usd = 7.00, max_runtime_seconds = 7200.0, max_cpu_cores = 8.0, max_memory_gib = 48.0, gpu = "L40S", max_containers = 1, min_containers = 0, retries = 0, scaledown_window_seconds = 10.0, startup_timeout_seconds = 300.0, startup_overhead_seconds = 300.0, storage_gib_months = 1.0, network_egress_gib = 0.5, expires_at = "2026-12-31T23:59:59+00:00", workspace_id = "ronithworks", disabled = false, status = "active" },
+    # T010-B-R1: one recovery resume of the remaining discovery narratives.
+    # Original T010-B consume remains recorded and is not reset. Fresh run_id
+    # required because the ledger forbids re-consuming a completed authorization.
+    { task_id = "T010", run_id = "T010-B-R1-pretrained-extraction-resume", approved_by = "user+research-lead", max_budget_usd = 7.00, max_runtime_seconds = 7200.0, max_cpu_cores = 8.0, max_memory_gib = 48.0, gpu = "L40S", max_containers = 1, min_containers = 0, retries = 0, scaledown_window_seconds = 10.0, startup_timeout_seconds = 300.0, startup_overhead_seconds = 300.0, storage_gib_months = 1.0, network_egress_gib = 0.5, expires_at = "2026-12-31T23:59:59+00:00", workspace_id = "ronithworks", disabled = false, status = "active" },
 ]

@@ -20,6 +20,7 @@ from routerinterp.representations.spec import (
     FULL_RUN_DISABLED,
     FULL_RUN_ID,
     PROPOSED_SMOKE_CEILING_USD,
+    R1_RECOVERY_RUN_ID,
     R2_SMOKE_RUN_ID,
     R4_SMOKE_RUN_ID,
     R6_SMOKE_RUN_ID,
@@ -29,6 +30,7 @@ from routerinterp.representations.spec import (
     SMOKE_RUN_IDS,
     SMOKE_STORAGE_GIB_MONTHS,
     T010_B_PAID_EXECUTION_AUTHORIZED,
+    T010_B_R1_PAID_EXECUTION_AUTHORIZED,
     T010_R4_PAID_EXECUTION_AUTHORIZED,
     T010_R5_PAID_EXECUTION_AUTHORIZED,
     T010_R6_PAID_EXECUTION_AUTHORIZED,
@@ -38,7 +40,7 @@ from routerinterp.representations.spec import (
     TASK_LABEL,
 )
 
-PRETRAINED_RUN_IDS = frozenset({*SMOKE_RUN_IDS, FULL_RUN_ID})
+PRETRAINED_RUN_IDS = frozenset({*SMOKE_RUN_IDS, FULL_RUN_ID, R1_RECOVERY_RUN_ID})
 
 
 @dataclass(frozen=True)
@@ -55,7 +57,7 @@ class ExtractionGate:
 
 def production_extraction_gate() -> ExtractionGate:
     paid_authorized = bool(
-        T010_B_PAID_EXECUTION_AUTHORIZED and AUTHORIZED_EXPENDITURE_USD > 0.0
+        T010_B_R1_PAID_EXECUTION_AUTHORIZED and AUTHORIZED_EXPENDITURE_USD > 0.0
     )
     return ExtractionGate(
         authorized_usd=AUTHORIZED_EXPENDITURE_USD,
@@ -140,7 +142,10 @@ def budget_status() -> dict[str, Any]:
     full_active = any(
         row["run_id"] == FULL_RUN_ID and row["activatable"] for row in t010
     )
-    full_paid = bool(T010_B_PAID_EXECUTION_AUTHORIZED and full_active)
+    r1_active = any(
+        row["run_id"] == R1_RECOVERY_RUN_ID and row["activatable"] for row in t010
+    )
+    full_paid = bool(T010_B_R1_PAID_EXECUTION_AUTHORIZED and r1_active)
     return {
         "task": TASK_LABEL,
         "authorized_expenditure_usd": AUTHORIZED_EXPENDITURE_USD,
@@ -159,6 +164,10 @@ def budget_status() -> dict[str, Any]:
         ),
         "r8_paid_execution_authorized": bool(T010_R8_PAID_EXECUTION_AUTHORIZED),
         "t010_b_paid_execution_authorized": bool(T010_B_PAID_EXECUTION_AUTHORIZED),
+        "t010_b_r1_paid_execution_authorized": bool(
+            T010_B_R1_PAID_EXECUTION_AUTHORIZED
+        ),
+        "r1_recovery_authorized": bool(r1_active),
         "original_smoke_authorized": bool(
             any(
                 row["run_id"] == SMOKE_RUN_ID and row["activatable"]

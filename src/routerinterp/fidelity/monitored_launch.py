@@ -77,26 +77,32 @@ def start_numerical_monitor(
     final_dir: Path,
     poll_seconds: float = 5.0,
     heartbeat_seconds: float = 30.0,
+    limits: dict[str, float] | None = None,
 ) -> dict[str, Any]:
     """Start the restored detached monitor for a numerical-fidelity campaign."""
     runtime_dir = runtime_dir.expanduser().resolve()
     final_dir = final_dir.expanduser().resolve()
     final_dir.mkdir(parents=True, exist_ok=True)
+    resolved_limits = dict(
+        numerical_monitor_limits() if limits is None else limits
+    )
+    limits_path = final_dir / "monitor_limits.json"
+    limits_path.write_text(
+        json.dumps(resolved_limits, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
     meta = start_detached(
         runtime_dir=runtime_dir,
         final_dir=final_dir,
         poll_seconds=poll_seconds,
         heartbeat_seconds=heartbeat_seconds,
-    )
-    limits_path = final_dir / "monitor_limits.json"
-    limits_path.write_text(
-        json.dumps(numerical_monitor_limits(), indent=2, sort_keys=True) + "\n",
-        encoding="utf-8",
+        limits=resolved_limits,
     )
     return {
         **meta,
         "operation": "numerical_fidelity",
         "limits_path": str(limits_path),
+        "limits_passed_to_subprocess": True,
         "protocol": monitored_launch_protocol(),
     }
 

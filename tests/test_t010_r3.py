@@ -102,11 +102,11 @@ def test_r3_baseline_no_additional_paid_execution() -> None:
     assert T010_R2_ARCHIVE_COMMIT == "09cbb25b59ab5394b0dd0c3e4a4fc2f55ad701d5"
     assert T010_R3_BASELINE == "09cbb25b59ab5394b0dd0c3e4a4fc2f55ad701d5"
     assert T010_R3_ARCHIVE_COMMIT == "526e20848e1d935da33d30d19393807f3215a33b"
-    assert BASELINE == "a3c6a683d94af9c55ab1402b307c7ece729250e1"
+    assert BASELINE == "a702058328c6b1e47325adbc477249584db101fa"
     assert T010_R3_ADDITIONAL_PAID_EXECUTION_AUTHORIZED is False
     assert T010_R4_PAID_EXECUTION_AUTHORIZED is True
     assert AUTHORIZED_EXPENDITURE_USD == 7.00
-    assert CUMULATIVE_CEILING_USD == 12.00
+    assert CUMULATIVE_CEILING_USD == 16.00
     assert FULL_RUN_DISABLED is False
     assert SMOKE_PRIMARY_CATEGORIES == (
         "desperation",
@@ -131,7 +131,7 @@ def test_attempt_ids_isolate_monitor_output_and_evidence(tmp_path: Path) -> None
     assert volume_output_subdir_for_attempt(first) == expected
     assert volume_output_subdir_for_attempt(first) != "t010/extraction"
     evidence = evidence_dir_for_attempt(first, root=tmp_path)
-    assert evidence == tmp_path / "execution_records" / "t010_b" / first
+    assert evidence == tmp_path / "execution_records" / "t010_b_r1" / first
 
 
 def test_lexicon_staging_reuses_matching_remote_file() -> None:

@@ -86,7 +86,7 @@ def _write_tiny_artifact(tmp_path: Path, seed: int = 4) -> Path:
 
 def test_r5_baseline_and_no_additional_paid_execution() -> None:
     assert T010_R4_ARCHIVE_COMMIT == "9593fcbf9546f38886407e1ff42e440951aef125"
-    assert BASELINE == "a3c6a683d94af9c55ab1402b307c7ece729250e1"
+    assert BASELINE == "a702058328c6b1e47325adbc477249584db101fa"
     assert T010_R4_PAID_EXECUTION_AUTHORIZED is True
     assert T010_R5_PAID_EXECUTION_AUTHORIZED is False
     assert FULL_RUN_DISABLED is False

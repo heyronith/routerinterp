@@ -45,10 +45,10 @@ from routerinterp.representations.spec import (
 
 def test_r4_baseline_budget_and_fresh_authorization() -> None:
     assert T010_R3_ARCHIVE_COMMIT == "526e20848e1d935da33d30d19393807f3215a33b"
-    assert BASELINE == "a3c6a683d94af9c55ab1402b307c7ece729250e1"
+    assert BASELINE == "a702058328c6b1e47325adbc477249584db101fa"
     assert T010_R4_PAID_EXECUTION_AUTHORIZED is True
     assert AUTHORIZED_EXPENDITURE_USD == 7.00
-    assert CUMULATIVE_CEILING_USD == 12.00
+    assert CUMULATIVE_CEILING_USD == 16.00
     assert PROPOSED_SMOKE_CEILING_USD == 1.00
     assert FULL_RUN_DISABLED is False
     assert R4_SMOKE_RUN_ID != SMOKE_RUN_ID
@@ -129,7 +129,7 @@ def test_fixture_retrieval_round_trip_without_modal(tmp_path: Path) -> None:
         new_attempt_id()
     )
     evidence = evidence_dir_for_attempt(attempt, root=tmp_path)
-    assert evidence == tmp_path / "execution_records" / "t010_b" / attempt
+    assert evidence == tmp_path / "execution_records" / "t010_b_r1" / attempt
 
 
 def test_historical_t010_evidence_preserved() -> None:

@@ -41,9 +41,9 @@ from routerinterp.representations.spec import (
 def test_r2_baseline_cumulative_ceiling_and_additional_smoke_row() -> None:
     assert T010_R1_BASELINE == "070a0ed51b59178b313fbe15ac1a2e43daf333ac"
     assert T010_R2_BASELINE == "dd217055ca3926253c2fdc03d7b08cd13fa9b6a7"
-    assert BASELINE == "a3c6a683d94af9c55ab1402b307c7ece729250e1"
+    assert BASELINE == "a702058328c6b1e47325adbc477249584db101fa"
     assert AUTHORIZED_EXPENDITURE_USD == 7.00
-    assert CUMULATIVE_CEILING_USD == 12.00
+    assert CUMULATIVE_CEILING_USD == 16.00
     assert PROPOSED_SMOKE_CEILING_USD == 1.00
     assert FULL_RUN_DISABLED is False
     assert FAILED_T010_APP_ID == "ap-6QgHwZbZK9Nlpm9n4zxAhA"

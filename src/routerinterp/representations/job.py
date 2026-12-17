@@ -64,6 +64,7 @@ from routerinterp.representations.spec import (
     AUTHORIZED_EXPENDITURE_USD,
     DENOISING_POOL,
     FULL_AGGREGATE_WATCHDOG_SECONDS,
+    FULL_EXTRACTION_RUN_IDS,
     FULL_MAX_RUNTIME_SECONDS,
     FULL_RUN_DISABLED,
     FULL_RUN_ID,
@@ -88,7 +89,7 @@ from routerinterp.representations.spec import (
     SMOKE_RUN_ID,
     SMOKE_RUN_IDS,
     SMOKE_STORAGE_GIB_MONTHS,
-    T010_B_PAID_EXECUTION_AUTHORIZED,
+    T010_B_R1_PAID_EXECUTION_AUTHORIZED,
     TASK_ID,
     TASK_LABEL,
 )
@@ -233,7 +234,7 @@ def full_resource_envelope() -> dict[str, Any]:
 def spec_for_run(run_id: str) -> ResourceSpec:
     if run_id in SMOKE_RUN_IDS:
         return smoke_resource_spec()
-    if run_id == FULL_RUN_ID:
+    if run_id in FULL_EXTRACTION_RUN_IDS:
         return full_resource_spec()
     raise PreflightError(f"Unapproved T010 run identifier: {run_id}")
 
@@ -430,22 +431,25 @@ class IndependentExtractionMonitor:
                 "aggregate_watchdog_seconds": self.watchdog_seconds,
             }
         else:
+            from routerinterp.execution.campaign_monitor import (
+                default_operation_limits,
+            )
+
+            limits = dict(default_operation_limits())
+            limits[MONITOR_OPERATION] = self.watchdog_seconds
+            limits["pretrained_extraction_smoke"] = self.watchdog_seconds
+            limits["pretrained_extraction_full"] = self.watchdog_seconds
+            limits_path = self.final_dir / "monitor_limits.json"
+            limits_path.write_text(
+                json.dumps(limits, indent=2, sort_keys=True) + "\n",
+                encoding="utf-8",
+            )
             self.launch_meta = start_numerical_monitor(
                 runtime_dir=self.runtime_dir,
                 final_dir=self.final_dir,
                 poll_seconds=5.0,
                 heartbeat_seconds=15.0,
-            )
-            limits_path = self.final_dir / "monitor_limits.json"
-            limits = {}
-            if limits_path.is_file():
-                limits = json.loads(limits_path.read_text(encoding="utf-8"))
-            limits[MONITOR_OPERATION] = self.watchdog_seconds
-            limits["pretrained_extraction_smoke"] = self.watchdog_seconds
-            limits["pretrained_extraction_full"] = self.watchdog_seconds
-            limits_path.write_text(
-                json.dumps(limits, indent=2, sort_keys=True) + "\n",
-                encoding="utf-8",
+                limits=limits,
             )
         self.started = True
         return dict(self.launch_meta or {})
@@ -475,6 +479,39 @@ class IndependentExtractionMonitor:
         return wait_for_monitor_heartbeats(
             self.final_dir, min_heartbeats=1, timeout_seconds=60.0
         )
+
+    def require_live_watchdog_limit(self) -> dict[str, Any]:
+        """Refuse GPU work unless the live monitor state reports this limit."""
+        expected = float(self.watchdog_seconds)
+        if self.mocked:
+            return {
+                "ok": True,
+                "mocked": True,
+                "expected_seconds": expected,
+                "observed_seconds": expected,
+            }
+        state_path = self.final_dir / "monitor_state.json"
+        if not state_path.is_file():
+            return {
+                "ok": False,
+                "error": "monitor_state_missing",
+                "expected_seconds": expected,
+            }
+        state = json.loads(state_path.read_text(encoding="utf-8"))
+        limits = dict(state.get("limits") or {})
+        observed = limits.get(MONITOR_OPERATION)
+        ok = observed is not None and abs(float(observed) - expected) < 1e-9
+        smoke_default = limits.get("pretrained_extraction_smoke")
+        return {
+            "ok": ok,
+            "expected_seconds": expected,
+            "observed_seconds": None if observed is None else float(observed),
+            "pretrained_extraction_smoke_seconds": (
+                None if smoke_default is None else float(smoke_default)
+            ),
+            "limits": limits,
+            "state_path": str(state_path),
+        }
 
     def wait_for_app_id_acknowledgment(
         self, *, timeout_seconds: float = 60.0
@@ -842,9 +879,9 @@ def run_pretrained_extraction_body(
         raise PreflightError(
             "pretrained extraction body is fail-closed without paid authorization"
         )
-    if run_id == FULL_RUN_ID and FULL_RUN_DISABLED:
+    if run_id in FULL_EXTRACTION_RUN_IDS and FULL_RUN_DISABLED:
         raise PreflightError("full extraction run is disabled")
-    if run_id not in SMOKE_RUN_IDS and run_id != FULL_RUN_ID:
+    if run_id not in SMOKE_RUN_IDS and run_id not in FULL_EXTRACTION_RUN_IDS:
         raise PreflightError(f"T010 refuses unapproved extraction run {run_id}")
     started = time.monotonic()
     output_dir = Path(output_dir)
@@ -881,7 +918,7 @@ def run_pretrained_extraction_body(
         fixture_lexicon = None
         tokenizer_id = "pinned_huginn"
 
-    full_run = run_id == FULL_RUN_ID
+    full_run = run_id in FULL_EXTRACTION_RUN_IDS
     if full_run:
         catalogs = _full_discovery_rows(primary_rows, denoising_rows)
     elif primary_rows is None or denoising_rows is None:
@@ -1328,7 +1365,7 @@ def execute_extraction_lifecycle(
 ) -> dict[str, Any]:
     """Authorized extraction lifecycle: auth, watchdog, submit, cancel, spend."""
     active = gate or production_extraction_gate()
-    if run_id == FULL_RUN_ID and FULL_RUN_DISABLED:
+    if run_id in FULL_EXTRACTION_RUN_IDS and FULL_RUN_DISABLED:
         raise PreflightError("T010 full pretrained extraction remains disabled")
     require_pretrained_extraction_authorization(run_id, gate=active)
     if not git_commit_sha or git_commit_sha in {"None", "unknown"}:
@@ -1343,9 +1380,9 @@ def execute_extraction_lifecycle(
         gpu_authorized=active.gpu_authorized,
     )
     attempt_id = attempt_id or new_attempt_id()
-    if active.approvals is None and not T010_B_PAID_EXECUTION_AUTHORIZED:
+    if active.approvals is None and not T010_B_R1_PAID_EXECUTION_AUTHORIZED:
         raise PreflightError(
-            "T010-B paid execution is not authorized"
+            "T010-B-R1 paid execution is not authorized"
         )
     if active.allow_modal_contact:
         production_noncompute_preflight(
@@ -1358,7 +1395,7 @@ def execute_extraction_lifecycle(
         spec=spec,
         authorization=authorization,
     )
-    if run_id == FULL_RUN_ID:
+    if run_id in FULL_EXTRACTION_RUN_IDS:
         catalogs = _full_discovery_rows(primary_rows, denoising_rows)
         primary_rows = catalogs[PRIMARY_POOL]
         denoising_rows = catalogs[DENOISING_POOL]
@@ -1432,6 +1469,18 @@ def execute_extraction_lifecycle(
     }
     try:
         monitor.start()
+        startup_heartbeat = monitor.wait_for_heartbeats()
+        if not startup_heartbeat.get("ok"):
+            raise PreflightError(
+                "independent monitor heartbeat gate failed before GPU "
+                f"execution: {startup_heartbeat!r}"
+            )
+        live_limits = monitor.require_live_watchdog_limit()
+        if not live_limits.get("ok"):
+            raise PreflightError(
+                "independent monitor live subprocess did not report the "
+                f"required watchdog before GPU execution: {live_limits!r}"
+            )
         watchdog.mark_stage("authorization_consumed")
         created = selected.create_app(payload_body)
         app_id = str(created.get("app_id") or getattr(selected, "app_id", "") or "")
@@ -1454,6 +1503,12 @@ def execute_extraction_lifecycle(
         if not heartbeat.get("ok"):
             raise PreflightError(
                 f"independent monitor heartbeat gate failed: {heartbeat!r}"
+            )
+        live_limits = monitor.require_live_watchdog_limit()
+        if not live_limits.get("ok"):
+            raise PreflightError(
+                "independent monitor live subprocess did not report the "
+                f"required watchdog: {live_limits!r}"
             )
         acknowledgment = monitor.wait_for_app_id_acknowledgment()
         if (
@@ -1543,6 +1598,9 @@ def execute_extraction_lifecycle(
             "stop": monitor_stop,
             "aggregate_watchdog_seconds": watchdog.limit_seconds,
             "monitor_watchdog_seconds": monitor.watchdog_seconds,
+            "live_limits": monitor.require_live_watchdog_limit()
+            if monitor.mocked or (monitor.final_dir / "monitor_state.json").is_file()
+            else None,
         },
         "app_id": app_id,
         "function_call_id": call_id,
@@ -1581,16 +1639,16 @@ def launch_modal_pretrained_extraction(
     attempt_id: str | None = None,
 ) -> dict[str, Any]:
     """Launch extraction. T010-B authorizes the full discovery run."""
-    if run_id == FULL_RUN_ID and FULL_RUN_DISABLED:
+    if run_id in FULL_EXTRACTION_RUN_IDS and FULL_RUN_DISABLED:
         raise PreflightError(
             "T010 full pretrained extraction remains disabled"
         )
     active = gate or production_extraction_gate()
     if active.approvals is None:
         require_explicit_t010_execute()
-        if not T010_B_PAID_EXECUTION_AUTHORIZED:
+        if not T010_B_R1_PAID_EXECUTION_AUTHORIZED:
             raise PreflightError(
-                "T010-B paid execution is not authorized"
+                "T010-B-R1 paid execution is not authorized"
             )
     require_pretrained_extraction_authorization(run_id, gate=active)
     gate = active

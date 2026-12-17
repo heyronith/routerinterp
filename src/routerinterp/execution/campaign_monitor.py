@@ -400,14 +400,30 @@ def start_detached(
     final_dir: Path,
     poll_seconds: float = 5.0,
     heartbeat_seconds: float = 30.0,
+    limits: dict[str, float] | None = None,
 ) -> dict[str, Any]:
-    """Start the monitor in a new session so agent shells cannot reap it."""
+    """Start the monitor in a new session so agent shells cannot reap it.
+
+    ``limits`` is serialized into the subprocess command before launch. A
+    configuration file written after ``Popen`` cannot change the live loop.
+    """
     runtime_dir = runtime_dir.expanduser().resolve()
     final_dir = final_dir.expanduser().resolve()
     final_dir.mkdir(parents=True, exist_ok=True)
     stop_path = final_dir / "monitor_stop"
     if stop_path.exists():
         stop_path.unlink()
+    resolved_limits = {
+        str(key): float(value)
+        for key, value in dict(
+            default_operation_limits() if limits is None else limits
+        ).items()
+    }
+    limits_json = json.dumps(resolved_limits, sort_keys=True)
+    (final_dir / "monitor_limits.json").write_text(
+        json.dumps(resolved_limits, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
     env = os.environ.copy()
     env["ROUTERINTERP_S0_RUNTIME_DIR"] = str(runtime_dir)
     env["ROUTERINTERP_S0_FINAL_RECORDS_DIR"] = str(final_dir)
@@ -417,6 +433,7 @@ def start_detached(
         sys.executable,
         "-c",
         (
+            "import json; "
             "from pathlib import Path; "
             "from routerinterp.execution.campaign_monitor import run_monitor_loop; "
             "run_monitor_loop("
@@ -426,7 +443,8 @@ def start_detached(
             f"state_path=Path({str(final_dir / 'monitor_state.json')!r}), "
             f"log_path=Path({str(final_dir / 'monitor.log')!r}), "
             f"poll_seconds={poll_seconds!r}, "
-            f"heartbeat_seconds={heartbeat_seconds!r}"
+            f"heartbeat_seconds={heartbeat_seconds!r}, "
+            f"limits=json.loads({limits_json!r})"
             ")"
         ),
     ]
@@ -445,6 +463,8 @@ def start_detached(
         "detached": True,
         "heartbeat_seconds": heartbeat_seconds,
         "poll_seconds": poll_seconds,
+        "limits": resolved_limits,
+        "limits_passed_to_subprocess": True,
     }
     (final_dir / "monitor_launch.json").write_text(
         json.dumps(meta, indent=2) + "\n", encoding="utf-8"

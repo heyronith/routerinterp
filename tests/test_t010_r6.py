@@ -45,11 +45,11 @@ from routerinterp.representations.spec import (
 
 def test_r6_baseline_budget_and_fresh_authorization() -> None:
     assert T010_R5_ARCHIVE_COMMIT == "810f01fe1b4ac332b5af258b8f79a5fed94638ba"
-    assert BASELINE == "a3c6a683d94af9c55ab1402b307c7ece729250e1"
+    assert BASELINE == "a702058328c6b1e47325adbc477249584db101fa"
     assert T010_R5_PAID_EXECUTION_AUTHORIZED is False
     assert T010_R6_PAID_EXECUTION_AUTHORIZED is True
     assert AUTHORIZED_EXPENDITURE_USD == 7.00
-    assert CUMULATIVE_CEILING_USD == 12.00
+    assert CUMULATIVE_CEILING_USD == 16.00
     assert PROPOSED_SMOKE_CEILING_USD == 1.00
     assert FULL_RUN_DISABLED is False
     assert R6_SMOKE_RUN_ID != SMOKE_RUN_ID
@@ -110,7 +110,7 @@ def test_r6_execute_preserves_historical_ledger_and_uses_r6_paths() -> None:
     assert report["gpu_jobs_executed"] is False
     attempt = new_attempt_id()
     evidence = evidence_dir_for_attempt(attempt, root=Path("/tmp"))
-    assert evidence == Path("/tmp") / "execution_records" / "t010_b" / attempt
+    assert evidence == Path("/tmp") / "execution_records" / "t010_b_r1" / attempt
 
 
 def test_historical_r4_and_r5_evidence_preserved() -> None:
