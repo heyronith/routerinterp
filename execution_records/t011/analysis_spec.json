@@ -1,0 +1,29 @@
+{
+  "baseline": "4772a5616fb36b0d32ea9e126d015a707b26e705",
+  "frozen_before_performance_inspection": true,
+  "notes": {
+    "auxiliary_vad_sample_expansion": false,
+    "bow_encoding": "binary_presence",
+    "denoising_role": "separate_projection_diagnostics_not_primary_auroc",
+    "direction_contrast": "target_versus_other_affective_primary_categories",
+    "end_of_core_gate_iteration": 7,
+    "feasibility_reporting": "end_of_core independent-probe AUROC permutation p <= 0.05 and topic-clustered 95% CI lower bound > 0.5; lexical comparison reported without treating probe superiority as proof of a functional state",
+    "human_validation": "deferred_not_claimed",
+    "iteration_selection": "report_all_eight_do_not_select_retrospectively",
+    "lexical_fit_scope": "once_per_contrast_iteration_invariant",
+    "negative_findings": "report_without_threshold_changes",
+    "nested_cv": "topic_grouped",
+    "partition": "discovery_only",
+    "permutation_c_rule": "modal_inner_selected_c_from_unpermuted_probe",
+    "preprocessing_scope": "training_folds_only",
+    "primary_neutral_role": "separate_control_contrast",
+    "residualize_targets": [
+      "direction_oof_projections",
+      "probe_oof_scores"
+    ],
+    "session_category_collinearity": "Recovered T010-B primary records are the first 590 sorted catalog IDs. Desperation is entirely recovered; relaxation and primary-neutral are entirely resume-extracted. Frustration is the only category present in both sessions. Session confounding for the primary constructs cannot be identified separately from category.",
+    "test_access": false,
+    "validation_activations_exist": false
+  },
+  "task": "T011"
+}

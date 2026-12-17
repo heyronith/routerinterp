@@ -1,0 +1,18 @@
+{
+  "analysis_spec.json": "fed0fcb38cac4a59cac562c53e238feef69bf894d4c338dc489ef46aa7268004",
+  "denoising_projections.json": "43d7ddaea024326bdaf57a43cafb9ec83c3fa56205034b987565deb2251fd31f",
+  "directions.json": "8b0d3fdc8839337bc9207ec7b2a85a8d0655ff451ab5b04aead8bd1ce8f21eab",
+  "figures/desperation_auroc_by_iteration.svg": "e626bed597425e8e7c24b8c742335ab56ef6deb8cf3636882d8b366b333dad73",
+  "figures/desperation_residualized_auroc.svg": "4f73864bea6bc96ac2ae15c3088964d45a5e5bb5399c211ee468b54102e76698",
+  "figures/relaxation_auroc_by_iteration.svg": "41fbab9d23846e477df7d425eb430710bca4a236295e0fd9fed44bf3d0ec4b3d",
+  "figures/relaxation_residualized_auroc.svg": "b3a1ca2f0509891c61f66804b6146d934446de25fb094472c3fab571770ac674",
+  "figures/relaxation_versus_calmness_auroc.svg": "d1bd811e5c609f053e2205c24e69dd8ecadb0db34fadf5ed9a4d8fdb1b9dbc51",
+  "oof_predictions.json": "eadd491da6759464611dbe26d353a576c62ebc10ff6b028f649af264753157a9",
+  "probes.json": "7c00815afc00196360e822660b7beceec804c817660495ea32fcca15d8e6fdf6",
+  "provenance.json": "283a727e85664ba9177cc15b55a330a3eda08fd94b7136c112a4792cf02a6724",
+  "report.md": "773f077bed8cff2d2c2c7695375c14c37fd0e1dcb2b09247db992e7d91ef72f7",
+  "results.json": "2e2110c35df4ff62dbc2cbe52af10fc1b9d2055a5d6aabc3740c9f10169704d5",
+  "run_stderr.txt": "0230ed708c1a1ba9d9d7664add77209c29957750bfda5c22fc07583607015020",
+  "run_stdout.txt": "4721c9915ac6363451aab8334c3e08212e676e53398c73bfe6a6dc78d855df62",
+  "summary.json": "588276592c1a40e8f415885623f694339fa194b32f7102e9f211a41bf0844286"
+}

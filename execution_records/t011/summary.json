@@ -1,0 +1,63 @@
+{
+  "baseline": "4772a5616fb36b0d32ea9e126d015a707b26e705",
+  "causal_interventions": false,
+  "completed_at_utc": "2026-12-17T09:08:26.578222+00:00",
+  "direction_estimated": true,
+  "git_commit_sha": "b75e3ed5727103ccaca6ff455a756057e314a6a9",
+  "gpu_jobs_executed": false,
+  "independent_probe_fitted": true,
+  "lexicon_sha256": "42c718817fc91d5c133581b24b0bb31d2b14a0b16edb19bc6ce6ab70343e5a45",
+  "n_denoising": 120,
+  "n_primary": 840,
+  "n_topics": 60,
+  "ok": true,
+  "primary_direction_cosine_end_of_core": -0.5612700366341471,
+  "primary_end_of_core": {
+    "desperation": {
+      "bow_auroc": 0.9725277777777778,
+      "direction_auroc": 0.9252638888888889,
+      "feasibility": {
+        "alpha": 0.05,
+        "chance_auroc": 0.5,
+        "ci95_low": 0.9691381944444445,
+        "end_of_core_iteration": 7,
+        "held_out_topic_decodability_reported_present": true,
+        "permutation_p": 0.004975124378109453,
+        "probe_auroc": 0.9807638888888889,
+        "threshold_modified_after_results": false
+      },
+      "probe_auroc": 0.9807638888888889,
+      "tfidf_auroc": 0.9774861111111111
+    },
+    "relaxation": {
+      "bow_auroc": 0.9576527777777778,
+      "direction_auroc": 0.9265,
+      "feasibility": {
+        "alpha": 0.05,
+        "chance_auroc": 0.5,
+        "ci95_low": 0.955596875,
+        "end_of_core_iteration": 7,
+        "held_out_topic_decodability_reported_present": true,
+        "permutation_p": 0.004975124378109453,
+        "probe_auroc": 0.9691388888888889,
+        "threshold_modified_after_results": false
+      },
+      "probe_auroc": 0.9691388888888889,
+      "tfidf_auroc": 0.9594027777777778
+    }
+  },
+  "relaxation_versus_calmness_end_of_core": {
+    "direction_auroc": 0.7577777777777778,
+    "probe_auroc": 0.8663194444444444
+  },
+  "session": {
+    "primary_constructs_identifiable_from_session": false,
+    "session_probe_auroc": 0.9631050847457627
+  },
+  "started_at_utc": "2026-12-17T05:20:41.326056+00:00",
+  "t012_started": false,
+  "task": "T011",
+  "test_narratives_accessed": false,
+  "validation_narratives_used": false,
+  "working_tree": "clean"
+}

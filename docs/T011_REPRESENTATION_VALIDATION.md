@@ -1,6 +1,6 @@
 # T011 representation validation
 
-**Status:** analysis specification frozen before inspecting performance results.  
+**Status:** analysis specification frozen before inspecting performance results. Results are archived in `execution_records/t011/`.  
 **Baseline:** `4772a5616fb36b0d32ea9e126d015a707b26e705`  
 **Partition:** discovery only. Validation activations were not extracted. Sealed test narratives are not opened.
 

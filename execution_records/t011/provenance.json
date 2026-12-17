@@ -1,0 +1,33 @@
+{
+  "baseline_commit": "4772a5616fb36b0d32ea9e126d015a707b26e705",
+  "dataset_hashes": {
+    "denoising_hash": "48944f4796088f66aa042bd2af83082e31c34823c20174132432da279f039460",
+    "development_hash": "61d0e0e0a40914ef4faa18cfa042866ea05880344739c35dcdb5e4d9067f22a1",
+    "joint_primary_and_denoising_hash": "0fedc7f5ec2220304728cabe69e10ae61ac43a32ee73fdd63d6464e75220755e",
+    "primary_dataset_hash": "e3af965e0abb1abc54a3816ddb5c1b1422ad7d171650d1a2d0a59f525adf01ce",
+    "test_hash": "7edf947bd0d367b884acc720b5513bdbf5318ed24126a536d5a3251c93781ec9"
+  },
+  "execution_commit": "b75e3ed5727103ccaca6ff455a756057e314a6a9",
+  "gpu_jobs_executed": false,
+  "isolation": {
+    "include_validation": false,
+    "n_discovery_rows": 840,
+    "test_loaded": false,
+    "validation_loaded": false
+  },
+  "lexicon_sha256": "42c718817fc91d5c133581b24b0bb31d2b14a0b16edb19bc6ce6ab70343e5a45",
+  "manifest_sha256": {
+    "denoising_neutral": "88a77b3fc76b4ac3cd5a98c5860312a7fd15a1600c5f641e27e60d809eb5a6d0",
+    "primary": "f7e51d6257ae3281aa9b2222e590e9a4e8f0c396f64f87576a63e5b1b319d554"
+  },
+  "measured_usd": 0.0,
+  "n_denoising": 120,
+  "n_primary": 840,
+  "n_topics": 60,
+  "platform": "macOS-26.5.2-arm64-arm-64bit",
+  "python": "3.12.13 (main, Mar  3 2026, 12:39:30) [Clang 21.0.0 (clang-2100.0.123.102)]",
+  "recorded_at_utc": "2026-12-17T09:08:26.694923+00:00",
+  "task_id": "T011",
+  "test_narratives_accessed": false,
+  "validation_narratives_used": false
+}

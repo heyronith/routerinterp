@@ -4,6 +4,14 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T011 — Representation validation (2026-12-17)
+
+- Froze nested topic-grouped discovery analysis before inspecting performance results.
+- Estimated desperation and relaxation directions independently and fitted L2 logistic readout probes distinct from difference-of-means.
+- Reported held-out-topic decodability across all eight recurrent iterations, with lexical, stylistic, VAD, discriminant, session, bootstrap, and permutation controls.
+- End-of-core probe AUROC was `0.9808` for desperation and `0.9691` for relaxation. Residual probe AUROC after TF-IDF residualization was `0.6438` and `0.6759`. Thresholds were not modified.
+- `$0` local CPU. No sealed-test access, causal interventions, or T012. Evidence `execution_records/t011/`.
+
 ### T010-R8 — Pretrained smoke execution (2026-12-16)
 
 - Registered a fresh `T010-R8-pretrained-extraction-smoke` authorization under a `$5` cumulative planning budget.
