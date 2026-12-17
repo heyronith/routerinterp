@@ -1,0 +1,8 @@
+{
+  "attempt_id": "6a68a465168b4485b4846e182a8990d1",
+  "error": "provenance.checkpoint_id must be a non-empty string",
+  "error_type": "NumericalPolicyMismatchError",
+  "lifecycle_recovered": true,
+  "ok": false,
+  "started_at_utc": "2026-12-17T00:33:01.290345+00:00"
+}

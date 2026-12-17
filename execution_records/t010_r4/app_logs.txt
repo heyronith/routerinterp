@@ -1,0 +1,34 @@
+Building image im-cL5dx6Za3OYAUCWFmVJl92
+
+=> Step 0: FROM base
+
+=> Step 1: COPY . /
+Saving image...
+Image saved, took 665.97ms
+
+Built image im-cL5dx6Za3OYAUCWFmVJl92 in 2.21s
+
+
+Traceback (most recent call last):
+  File "/pkg/modal/_runtime/container_io_manager.py", line 1000, in handle_input_exception
+    yield
+  File "/pkg/modal/_container_entrypoint.py", line 189, in run_input_sync
+    values = io_context.call_function_sync()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/pkg/modal/_runtime/container_io_manager.py", line 275, in call_function_sync
+    expected_value_or_values = self.finalized_function.callable(*args, **kwargs)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/modal_jobs/t010_runtime.py", line 193, in t010_extraction_orchestrator
+    body = run_pretrained_extraction_body(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/routerinterp/representations/job.py", line 632, in run_pretrained_extraction_body
+    checkpoint_verified = verify_pretrained_checkpoint(loaded, merged)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/routerinterp/representations/runtime.py", line 120, in verify_pretrained_checkpoint
+    provenance = assert_checkpoint_provenance(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/routerinterp/instrumentation/geometry.py", line 192, in assert_checkpoint_provenance
+    raise NumericalPolicyMismatchError(
+routerinterp.fidelity.numerical_policy.NumericalPolicyMismatchError: provenance.checkpoint_id must be a non-empty string
+Stopping app - user stopped from SDK.
+Stopping app - user stopped from SDK.

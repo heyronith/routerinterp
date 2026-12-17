@@ -1,0 +1,7 @@
+2026-12-17T00:33:15.363366+00:00 monitor_start
+2026-12-17T00:33:15.363694+00:00 heartbeat inflight=[]
+2026-12-17T00:33:25.380322+00:00 inflight_seen op=t010_pretrained_extraction_smoke app_id=ap-dnes2C9ezErxedm2YnXudz
+2026-12-17T00:33:25.380822+00:00 app_id_captured op=t010_pretrained_extraction_smoke app_id=ap-dnes2C9ezErxedm2YnXudz
+2026-12-17T00:33:30.389235+00:00 heartbeat inflight=['t010_pretrained_extraction_smoke']
+2026-12-17T00:33:45.412938+00:00 heartbeat inflight=['t010_pretrained_extraction_smoke']
+2026-12-17T00:34:00.430564+00:00 heartbeat inflight=['t010_pretrained_extraction_smoke']

@@ -10,7 +10,9 @@ All notable repository changes are recorded here. Experimental results are not e
 - Preserved historical T010 and T010-R2 ledger consumption records.
 - Pointed the execution entry point at the R4 run ID and attempt-specific artifact, monitor, and evidence directories.
 - Verified end-to-end fixture artifact retrieval before submission.
-- Full extraction remains disabled. T011 not started. No automatic retries.
+- Executed one pretrained smoke run. The L40S job failed at checkpoint provenance before the six narratives were extracted. Activation vectors: `0`.
+- Ledger consume is `$2.4167028`. Platform billing remains unavailable. Modal app termination was verified.
+- Full extraction remains disabled. T011 not started. No automatic retries. Evidence `execution_records/t010_r4/`.
 
 ### T010-R3 — Execution readiness correction (2026-12-16)
 

@@ -1,0 +1,34 @@
+{
+  "app_id": "ap-dnes2C9ezErxedm2YnXudz",
+  "independent_monitor": {
+    "acknowledged_app_id": "ap-dnes2C9ezErxedm2YnXudz",
+    "aggregate_watchdog_seconds": 910.0,
+    "registered_app_id": "ap-dnes2C9ezErxedm2YnXudz",
+    "started": true,
+    "stop": {
+      "monitor_left_armed": false,
+      "stopped": true
+    },
+    "stopped": true
+  },
+  "termination_evidence": {
+    "app_id": "ap-dnes2C9ezErxedm2YnXudz",
+    "app_id_matched": true,
+    "evidence_app_id": "ap-dnes2C9ezErxedm2YnXudz",
+    "method": "app.stop+info",
+    "ok": true,
+    "state": "STOPPED",
+    "stopped_at": "2026-12-17 00:34:01.766951+00:00",
+    "stopped_by": "ronithworks",
+    "verified": true,
+    "version": null
+  },
+  "termination_verification": {
+    "app_id": "ap-dnes2C9ezErxedm2YnXudz",
+    "app_id_matched": true,
+    "ok": true,
+    "require_verified_termination": true,
+    "state": "STOPPED",
+    "verified": true
+  }
+}
