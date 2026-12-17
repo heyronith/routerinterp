@@ -81,6 +81,10 @@ def build_image() -> Any:
     return (
         modal.Image.debian_slim(python_version="3.12")
         .pip_install("numpy==2.5.5")
+        .pip_install(
+            "torch==2.6.0",
+            index_url="https://download.pytorch.org/whl/cpu",
+        )
         .env(
             {
                 "PYTHONPATH": "/root/src",
