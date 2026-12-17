@@ -94,6 +94,14 @@ def test_r4_execute_uses_attempt_specific_paths_and_preserves_ledger() -> None:
     assert "t010/extraction" not in inspect.getsource(
         execute_t010_smoke._download_volume_artifacts
     )
+    get_source = inspect.getsource(execute_t010_smoke._modal_volume_get_directory)
+    assert "mkdir" in get_source
+    assert "_modal_volume_get_directory" in inspect.getsource(
+        execute_t010_smoke.verify_fixture_artifact_retrieval
+    )
+    assert "_modal_volume_get_directory" in inspect.getsource(
+        execute_t010_smoke._download_volume_artifacts
+    )
     report = dry_run_modal_extraction(R4_SMOKE_RUN_ID)
     assert report["run_id"] == R4_SMOKE_RUN_ID
     assert report["would_contact_modal"] is False

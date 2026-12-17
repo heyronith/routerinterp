@@ -171,6 +171,25 @@ def _billing_for_app(
     }
 
 
+def _modal_volume_get_directory(
+    modal_bin: str, remote: str, dest: Path
+) -> dict[str, Any]:
+    """Download a Modal volume directory. Modal 1.7 requires dest to exist."""
+    dest = Path(dest)
+    dest.mkdir(parents=True, exist_ok=True)
+    return _run(
+        [
+            modal_bin,
+            "volume",
+            "get",
+            "--force",
+            "routerinterp-models",
+            remote,
+            str(dest),
+        ]
+    )
+
+
 def _locate_artifact_root(dest: Path) -> Path | None:
     candidates = [
         dest,
@@ -255,17 +274,7 @@ def verify_fixture_artifact_retrieval(
         listing = _run(
             [modal_bin, "volume", "ls", "routerinterp-models", remote]
         )
-        get = _run(
-            [
-                modal_bin,
-                "volume",
-                "get",
-                "--force",
-                "routerinterp-models",
-                remote,
-                str(retrieved_root),
-            ]
-        )
+        get = _modal_volume_get_directory(modal_bin, remote, retrieved_root)
         if get["returncode"] != 0:
             raise PreflightError(
                 f"fixture artifact retrieval failed: {get['stderr'] or get['stdout']}"
@@ -474,21 +483,11 @@ def _count_activation_vectors(root: Path) -> dict[str, Any]:
 
 
 def _download_volume_artifacts(dest: Path, *, attempt_id: str) -> dict[str, Any]:
-    dest.mkdir(parents=True, exist_ok=True)
+    dest.parent.mkdir(parents=True, exist_ok=True)
     modal_bin = _modal_bin()
     remote = volume_output_subdir_for_attempt(attempt_id)
     listing = _run([modal_bin, "volume", "ls", "routerinterp-models", remote])
-    get = _run(
-        [
-            modal_bin,
-            "volume",
-            "get",
-            "--force",
-            "routerinterp-models",
-            remote,
-            str(dest),
-        ]
-    )
+    get = _modal_volume_get_directory(modal_bin, remote, dest)
     return {
         "listing": listing,
         "get": get,

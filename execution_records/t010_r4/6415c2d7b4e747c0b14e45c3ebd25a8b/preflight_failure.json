@@ -1,0 +1,9 @@
+{
+  "attempt_id": "6415c2d7b4e747c0b14e45c3ebd25a8b",
+  "error": "fixture artifact retrieval failed: Error: [Errno 21] Is a directory: '/var/folders/8g/l5nm356n3kz0qlghrlwq_9yh0000gn/T/routerinterp_t010_r4_llqfxthl/retrieval/retrieved'\n",
+  "error_type": "PreflightError",
+  "gpu_jobs_executed": false,
+  "ok": false,
+  "stage": "preflight",
+  "started_at_utc": "2026-12-17T00:28:23.941613+00:00"
+}

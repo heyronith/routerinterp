@@ -1,0 +1,13 @@
+{
+  "attempt_id": "6415c2d7b4e747c0b14e45c3ebd25a8b",
+  "authorization_consumed": false,
+  "gpu_jobs_executed": false,
+  "ledger_consumed_after_failure": {
+    "T010-A-pretrained-extraction-smoke": 0.8055675999999999,
+    "T010-R2-pretrained-extraction-smoke": 0.8055675999999999
+  },
+  "ok": false,
+  "preserved_failure": "execution_records/t010_r4/6415c2d7b4e747c0b14e45c3ebd25a8b/preflight_failure.json",
+  "reason": "Modal 1.7 folder get requires an existing destination directory; retrieval dest was missing, so the authorized smoke was not submitted.",
+  "stage": "preflight"
+}
