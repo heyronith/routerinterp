@@ -4,6 +4,11 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T011-R1 — Detached closeout: incomplete (safeguard stop) (2026-12-17)
+
+- Detached app `ap-KyacsEo4vM8wtrTjMUPIyM` stopped after completing desperation 0–7 and relaxation 0–7. Cloud safeguard halted before `relaxation_versus_calmness` because the conservative full-allocation estimator projected `$28.16` over the remaining `$25.32` ceiling.
+- Actual Modal billing today across T011-R1 apps ≈ `$9.01` (detached app ≈ `$4.20`). No ledger consume. Recoverable: 16/24 iterations, 3200/4800 permutations on Volume `routerinterp-t011-r1`. No automatic retry. No T012. Evidence `execution_records/t011_r1/closeout/`.
+
 ### T011-R1 — Detached Modal Volume migration (2026-12-17)
 
 - Migrated remaining corrected analysis to `app.run(detach=True)` with Modal Volume `routerinterp-t011-r1` for durable iteration/permutation checkpoints and artifacts.

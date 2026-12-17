@@ -1,0 +1,5 @@
+{
+  "detail": "planning ceiling exceeded at stage=relaxation_versus_other_affect.iteration_7.complete: $28.1598 > $25.32",
+  "projected_spent_usd": 28.16146063721136,
+  "stage": "safeguard_stop"
+}

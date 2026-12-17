@@ -1,0 +1,58 @@
+{
+  "iteration_checkpoints": [
+    {
+      "n_bytes": 1368538,
+      "rel": "checkpoints/desperation_versus_other_affect/iteration_0.json",
+      "sha256": "278af81386e93b71b93391b81533983af082fac302a2b58305c1358b6ea1ebef"
+    },
+    {
+      "n_bytes": 1365999,
+      "rel": "checkpoints/desperation_versus_other_affect/iteration_1.json",
+      "sha256": "c1ec7dd3cf9628fa9c91927213d724030a25fc8ba9db1daf6b0eff9492b9a155"
+    },
+    {
+      "n_bytes": 1366081,
+      "rel": "checkpoints/desperation_versus_other_affect/iteration_2.json",
+      "sha256": "e13e58e390d1cdb889bcbf7d44fbfc72ed9331f62c674b08797b50bf64b97320"
+    },
+    {
+      "n_bytes": 1365400,
+      "rel": "checkpoints/desperation_versus_other_affect/iteration_3.json",
+      "sha256": "bf9f807368b076e57f550263c9e5d40a6dd53e32cb96cfe0097acca07e224fe0"
+    },
+    {
+      "n_bytes": 1365305,
+      "rel": "checkpoints/desperation_versus_other_affect/iteration_4.json",
+      "sha256": "564688d62e724a64b8482604c043d39abef8ba23f21da9fad47b37c7d23edc38"
+    },
+    {
+      "n_bytes": 1364510,
+      "rel": "checkpoints/desperation_versus_other_affect/iteration_5.json",
+      "sha256": "ceb117d62bb26f4cbb2bcf7bbef52b20e4b308cdd57ada677120a58090182eb2"
+    },
+    {
+      "n_bytes": 1361492,
+      "rel": "checkpoints/desperation_versus_other_affect/iteration_6.json",
+      "sha256": "4f54357fb7f4768638464d4efce7544952e794894f10a83c4073226c4885c938"
+    },
+    {
+      "n_bytes": 1364808,
+      "rel": "checkpoints/desperation_versus_other_affect/iteration_7.json",
+      "sha256": "c45b611b29712af0cb75d699ab39883d9b685479a9b0191f713c016ad75152ed"
+    },
+    {
+      "n_bytes": 1370889,
+      "rel": "checkpoints/relaxation_versus_other_affect/iteration_0.json",
+      "sha256": "045816ada41ce66e6b4ea590fa1927a86f5311cc2ee036b9c25827addbbf1254"
+    }
+  ],
+  "permutation_inventory": [],
+  "relaxation_permutation_seed": {
+    "complete_iteration_json": true,
+    "contrast": "relaxation_versus_other_affect",
+    "iteration": 0,
+    "sha256": "045816ada41ce66e6b4ea590fa1927a86f5311cc2ee036b9c25827addbbf1254"
+  },
+  "volume_mount": "/vol/t011_r1",
+  "volume_name": "routerinterp-t011-r1"
+}

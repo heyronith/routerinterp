@@ -1,0 +1,13 @@
+{
+  "actual_spend_usd_all_apps_today": 9.01479,
+  "detail": "Coordinator raised SafeguardStop after completing relaxation_versus_other_affect iteration 7 because the conservative full-allocation spend estimator projected $28.16 > remaining ceiling $25.32 (already_spent $4.681494 against $30). No artifacts/ directory was written. relaxation_versus_calmness never started. Actual Modal billing for this app was ~$4.20; estimator over-charged by assuming 128 workers continuously for all wall time.",
+  "failure": "cloud_safeguard_stop_conservative_spend_estimate",
+  "modal_app_id": "ap-KyacsEo4vM8wtrTjMUPIyM",
+  "ok": false,
+  "recoverable_iterations": 16,
+  "recoverable_permutations": 3200,
+  "scientific_completion": false,
+  "t012_started": false,
+  "task": "T011-R1",
+  "test_narratives_accessed": false
+}

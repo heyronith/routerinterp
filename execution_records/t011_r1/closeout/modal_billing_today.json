@@ -1,0 +1,314 @@
+[
+  {
+    "object_id": "ap-LOuBvmuMCTu0pyX3eoYdDa",
+    "description": "routerinterp-t011-r1-cpu",
+    "environment": "main",
+    "interval_start": "2026-12-17T11:00:00-06:00",
+    "resource": "Memory",
+    "cost": "0.01865095"
+  },
+  {
+    "object_id": "ap-LOuBvmuMCTu0pyX3eoYdDa",
+    "description": "routerinterp-t011-r1-cpu",
+    "environment": "main",
+    "interval_start": "2026-12-17T11:00:00-06:00",
+    "resource": "CPU",
+    "cost": "0.05496995"
+  },
+  {
+    "object_id": "ap-LOuBvmuMCTu0pyX3eoYdDa",
+    "description": "routerinterp-t011-r1-cpu",
+    "environment": "main",
+    "interval_start": "2026-12-17T11:00:00-06:00",
+    "resource": "Network Egress",
+    "cost": "0.01451846"
+  },
+  {
+    "object_id": "ap-UMTa6BGbQYmQgA84sOhDFq",
+    "description": "routerinterp-t011-r1-cpu",
+    "environment": "main",
+    "interval_start": "2026-12-17T11:00:00-06:00",
+    "resource": "Memory",
+    "cost": "0.00003831"
+  },
+  {
+    "object_id": "ap-UMTa6BGbQYmQgA84sOhDFq",
+    "description": "routerinterp-t011-r1-cpu",
+    "environment": "main",
+    "interval_start": "2026-12-17T11:00:00-06:00",
+    "resource": "CPU",
+    "cost": "0.00011326"
+  },
+  {
+    "object_id": "ap-daTmiLRCmgUlvbVOMOMKPY",
+    "description": "routerinterp-t011-r1-cpu",
+    "environment": "main",
+    "interval_start": "2026-12-17T11:00:00-06:00",
+    "resource": "Memory",
+    "cost": "0.00000167"
+  },
+  {
+    "object_id": "ap-daTmiLRCmgUlvbVOMOMKPY",
+    "description": "routerinterp-t011-r1-cpu",
+    "environment": "main",
+    "interval_start": "2026-12-17T11:00:00-06:00",
+    "resource": "CPU",
+    "cost": "0.00000986"
+  },
+  {
+    "object_id": "ap-daTmiLRCmgUlvbVOMOMKPY",
+    "description": "routerinterp-t011-r1-cpu",
+    "environment": "main",
+    "interval_start": "2026-12-17T11:00:00-06:00",
+    "resource": "Network Egress",
+    "cost": "0.00000166"
+  },
+  {
+    "object_id": "ap-jMdAcqvKTomxK4ZjYLJuCo",
+    "description": "routerinterp-t011-r1-cpu",
+    "environment": "main",
+    "interval_start": "2026-12-17T11:00:00-06:00",
+    "resource": "Memory",
+    "cost": "0.01162668"
+  },
+  {
+    "object_id": "ap-jMdAcqvKTomxK4ZjYLJuCo",
+    "description": "routerinterp-t011-r1-cpu",
+    "environment": "main",
+    "interval_start": "2026-12-17T11:00:00-06:00",
+    "resource": "CPU",
+    "cost": "0.03437903"
+  },
+  {
+    "object_id": "ap-ujh2LI6lJnUDKT6G2ECtVG",
+    "description": "routerinterp-t011-r1-cpu",
+    "environment": "main",
+    "interval_start": "2026-12-17T11:00:00-06:00",
+    "resource": "Memory",
+    "cost": "0.00003611"
+  },
+  {
+    "object_id": "ap-ujh2LI6lJnUDKT6G2ECtVG",
+    "description": "routerinterp-t011-r1-cpu",
+    "environment": "main",
+    "interval_start": "2026-12-17T11:00:00-06:00",
+    "resource": "CPU",
+    "cost": "0.00079804"
+  },
+  {
+    "object_id": "ap-ujh2LI6lJnUDKT6G2ECtVG",
+    "description": "routerinterp-t011-r1-cpu",
+    "environment": "main",
+    "interval_start": "2026-12-17T11:00:00-06:00",
+    "resource": "Network Egress",
+    "cost": "0.00000809"
+  },
+  {
+    "object_id": "ap-jMdAcqvKTomxK4ZjYLJuCo",
+    "description": "routerinterp-t011-r1-cpu",
+    "environment": "main",
+    "interval_start": "2026-12-17T12:00:00-06:00",
+    "resource": "Memory",
+    "cost": "0.48820615"
+  },
+  {
+    "object_id": "ap-jMdAcqvKTomxK4ZjYLJuCo",
+    "description": "routerinterp-t011-r1-cpu",
+    "environment": "main",
+    "interval_start": "2026-12-17T12:00:00-06:00",
+    "resource": "CPU",
+    "cost": "1.43714807"
+  },
+  {
+    "object_id": "ap-jMdAcqvKTomxK4ZjYLJuCo",
+    "description": "routerinterp-t011-r1-cpu",
+    "environment": "main",
+    "interval_start": "2026-12-17T12:00:00-06:00",
+    "resource": "Network Egress",
+    "cost": "0.30238070"
+  },
+  {
+    "object_id": "ap-jMdAcqvKTomxK4ZjYLJuCo",
+    "description": "routerinterp-t011-r1-cpu",
+    "environment": "main",
+    "interval_start": "2026-12-17T13:00:00-06:00",
+    "resource": "Memory",
+    "cost": "0.37503678"
+  },
+  {
+    "object_id": "ap-jMdAcqvKTomxK4ZjYLJuCo",
+    "description": "routerinterp-t011-r1-cpu",
+    "environment": "main",
+    "interval_start": "2026-12-17T13:00:00-06:00",
+    "resource": "CPU",
+    "cost": "1.10503684"
+  },
+  {
+    "object_id": "ap-jMdAcqvKTomxK4ZjYLJuCo",
+    "description": "routerinterp-t011-r1-cpu",
+    "environment": "main",
+    "interval_start": "2026-12-17T13:00:00-06:00",
+    "resource": "Network Egress",
+    "cost": "0.22642084"
+  },
+  {
+    "object_id": "ap-C8fSBb00RhthSqjRFi0aPS",
+    "description": "routerinterp-t011-r1-cpu",
+    "environment": "main",
+    "interval_start": "2026-12-17T14:00:00-06:00",
+    "resource": "Memory",
+    "cost": "0.00005247"
+  },
+  {
+    "object_id": "ap-C8fSBb00RhthSqjRFi0aPS",
+    "description": "routerinterp-t011-r1-cpu",
+    "environment": "main",
+    "interval_start": "2026-12-17T14:00:00-06:00",
+    "resource": "CPU",
+    "cost": "0.00015512"
+  },
+  {
+    "object_id": "ap-KyacsEo4vM8wtrTjMUPIyM",
+    "description": "routerinterp-t011-r1-cpu",
+    "environment": "main",
+    "interval_start": "2026-12-17T14:00:00-06:00",
+    "resource": "Memory",
+    "cost": "0.03128888"
+  },
+  {
+    "object_id": "ap-KyacsEo4vM8wtrTjMUPIyM",
+    "description": "routerinterp-t011-r1-cpu",
+    "environment": "main",
+    "interval_start": "2026-12-17T14:00:00-06:00",
+    "resource": "CPU",
+    "cost": "0.09252868"
+  },
+  {
+    "object_id": "ap-cdALqVNJNxlMoeCTbi6GRW",
+    "description": "routerinterp-t011-r1-cpu",
+    "environment": "main",
+    "interval_start": "2026-12-17T14:00:00-06:00",
+    "resource": "Memory",
+    "cost": "0.00010374"
+  },
+  {
+    "object_id": "ap-cdALqVNJNxlMoeCTbi6GRW",
+    "description": "routerinterp-t011-r1-cpu",
+    "environment": "main",
+    "interval_start": "2026-12-17T14:00:00-06:00",
+    "resource": "CPU",
+    "cost": "0.00030668"
+  },
+  {
+    "object_id": "ap-jMdAcqvKTomxK4ZjYLJuCo",
+    "description": "routerinterp-t011-r1-cpu",
+    "environment": "main",
+    "interval_start": "2026-12-17T14:00:00-06:00",
+    "resource": "Memory",
+    "cost": "0.15796886"
+  },
+  {
+    "object_id": "ap-jMdAcqvKTomxK4ZjYLJuCo",
+    "description": "routerinterp-t011-r1-cpu",
+    "environment": "main",
+    "interval_start": "2026-12-17T14:00:00-06:00",
+    "resource": "CPU",
+    "cost": "0.46527111"
+  },
+  {
+    "object_id": "ap-jMdAcqvKTomxK4ZjYLJuCo",
+    "description": "routerinterp-t011-r1-cpu",
+    "environment": "main",
+    "interval_start": "2026-12-17T14:00:00-06:00",
+    "resource": "Network Egress",
+    "cost": "0.12171201"
+  },
+  {
+    "object_id": "ap-rTx8gOPRpsp2X4Gjd6EnL8",
+    "description": "routerinterp-t011-r1-cpu",
+    "environment": "main",
+    "interval_start": "2026-12-17T14:00:00-06:00",
+    "resource": "Memory",
+    "cost": "0.00008200"
+  },
+  {
+    "object_id": "ap-rTx8gOPRpsp2X4Gjd6EnL8",
+    "description": "routerinterp-t011-r1-cpu",
+    "environment": "main",
+    "interval_start": "2026-12-17T14:00:00-06:00",
+    "resource": "CPU",
+    "cost": "0.00024241"
+  },
+  {
+    "object_id": "ap-KyacsEo4vM8wtrTjMUPIyM",
+    "description": "routerinterp-t011-r1-cpu",
+    "environment": "main",
+    "interval_start": "2026-12-17T15:00:00-06:00",
+    "resource": "Memory",
+    "cost": "0.39127192"
+  },
+  {
+    "object_id": "ap-KyacsEo4vM8wtrTjMUPIyM",
+    "description": "routerinterp-t011-r1-cpu",
+    "environment": "main",
+    "interval_start": "2026-12-17T15:00:00-06:00",
+    "resource": "CPU",
+    "cost": "1.15144561"
+  },
+  {
+    "object_id": "ap-KyacsEo4vM8wtrTjMUPIyM",
+    "description": "routerinterp-t011-r1-cpu",
+    "environment": "main",
+    "interval_start": "2026-12-17T15:00:00-06:00",
+    "resource": "Network Egress",
+    "cost": "0.22930567"
+  },
+  {
+    "object_id": "ap-KyacsEo4vM8wtrTjMUPIyM",
+    "description": "routerinterp-t011-r1-cpu",
+    "environment": "main",
+    "interval_start": "2026-12-17T16:00:00-06:00",
+    "resource": "Memory",
+    "cost": "0.38071357"
+  },
+  {
+    "object_id": "ap-KyacsEo4vM8wtrTjMUPIyM",
+    "description": "routerinterp-t011-r1-cpu",
+    "environment": "main",
+    "interval_start": "2026-12-17T16:00:00-06:00",
+    "resource": "CPU",
+    "cost": "1.11962323"
+  },
+  {
+    "object_id": "ap-KyacsEo4vM8wtrTjMUPIyM",
+    "description": "routerinterp-t011-r1-cpu",
+    "environment": "main",
+    "interval_start": "2026-12-17T16:00:00-06:00",
+    "resource": "Network Egress",
+    "cost": "0.22458308"
+  },
+  {
+    "object_id": "ap-KyacsEo4vM8wtrTjMUPIyM",
+    "description": "routerinterp-t011-r1-cpu",
+    "environment": "main",
+    "interval_start": "2026-12-17T17:00:00-06:00",
+    "resource": "Memory",
+    "cost": "0.12764480"
+  },
+  {
+    "object_id": "ap-KyacsEo4vM8wtrTjMUPIyM",
+    "description": "routerinterp-t011-r1-cpu",
+    "environment": "main",
+    "interval_start": "2026-12-17T17:00:00-06:00",
+    "resource": "CPU",
+    "cost": "0.37560358"
+  },
+  {
+    "object_id": "ap-KyacsEo4vM8wtrTjMUPIyM",
+    "description": "routerinterp-t011-r1-cpu",
+    "environment": "main",
+    "interval_start": "2026-12-17T17:00:00-06:00",
+    "resource": "Network Egress",
+    "cost": "0.07550635"
+  }
+]

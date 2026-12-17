@@ -1,0 +1,38 @@
+{
+  "allocated_worker_cpu_cores": 1.0,
+  "app_id": "ap-C8fSBb00RhthSqjRFi0aPS",
+  "elapsed_seconds": 17.406121458043344,
+  "gpu": null,
+  "local_kernel": {
+    "gpu": false,
+    "kernel": "t011_r1.nested._permutation_job",
+    "local_repeat": {
+      "atol": 0.0,
+      "local_index": 0,
+      "mismatches": [],
+      "ok": true,
+      "remote_index": 0
+    },
+    "ok": true,
+    "payload_roundtrip": {
+      "atol": 1e-08,
+      "local_index": 0,
+      "mismatches": [],
+      "ok": true,
+      "remote_index": 0
+    },
+    "test_narratives_accessed": false
+  },
+  "local_remote": {
+    "atol": 1e-08,
+    "local_index": 0,
+    "mismatches": [],
+    "ok": true,
+    "remote_index": 0
+  },
+  "mapped_index0_match": true,
+  "max_containers": 8,
+  "ok": true,
+  "preflight_estimate_usd": 0.2097872,
+  "test_narratives_accessed": false
+}

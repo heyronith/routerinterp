@@ -1,0 +1,151 @@
+{
+  "acceptance_criteria": {
+    "all_24_iterations": false,
+    "all_4800_permutations": false,
+    "desperation_eoc_probe_feasible": true,
+    "full_scientific_archive": false,
+    "relaxation_eoc_probe_feasible": true,
+    "rvc_complete": false
+  },
+  "app_id": "ap-KyacsEo4vM8wtrTjMUPIyM",
+  "app_state": "stopped",
+  "expenditure": {
+    "actual_billing_all_t011_r1_apps_usd_today": 9.01479,
+    "actual_billing_by_app_usd_today": {
+      "ap-C8fSBb00RhthSqjRFi0aPS": 0.000208,
+      "ap-KyacsEo4vM8wtrTjMUPIyM": 4.199515,
+      "ap-LOuBvmuMCTu0pyX3eoYdDa": 0.088139,
+      "ap-UMTa6BGbQYmQgA84sOhDFq": 0.000152,
+      "ap-cdALqVNJNxlMoeCTbi6GRW": 0.00041,
+      "ap-daTmiLRCmgUlvbVOMOMKPY": 1.3e-05,
+      "ap-jMdAcqvKTomxK4ZjYLJuCo": 4.725187,
+      "ap-rTx8gOPRpsp2X4Gjd6EnL8": 0.000324,
+      "ap-ujh2LI6lJnUDKT6G2ECtVG": 0.000842
+    },
+    "actual_billing_detached_app_usd": 4.199515,
+    "ledger_consumed_for_t011_r1": false,
+    "note": "Ledger was not consumed because scientific completion failed.",
+    "planning_ceiling_usd": 30.0,
+    "safeguard_projected_at_stop_usd": 28.159765404830445,
+    "safeguard_remaining_ceiling_at_launch_usd": 25.318506
+  },
+  "failure_class": "cloud_safeguard_stop_conservative_spend_estimate",
+  "function_call_id": "fc-01MA2V5YV862NS2BY0AZEK1V9S",
+  "git_commit_sha_launch": "236b2791703bb60cdbe10cda0087d571b0880eb8",
+  "ok": false,
+  "original_t011_hashes_unchanged": {
+    "analysis_spec.json": "fed0fcb38cac4a59cac562c53e238feef69bf894d4c338dc489ef46aa7268004",
+    "artifact_hashes.json": "1cc83174b5d4df0251baeae973810182fc534a4ef90a2f85771610af7e80f680",
+    "denoising_projections.json": "43d7ddaea024326bdaf57a43cafb9ec83c3fa56205034b987565deb2251fd31f",
+    "directions.json": "8b0d3fdc8839337bc9207ec7b2a85a8d0655ff451ab5b04aead8bd1ce8f21eab",
+    "figures/desperation_auroc_by_iteration.svg": "e626bed597425e8e7c24b8c742335ab56ef6deb8cf3636882d8b366b333dad73",
+    "figures/desperation_residualized_auroc.svg": "4f73864bea6bc96ac2ae15c3088964d45a5e5bb5399c211ee468b54102e76698",
+    "figures/relaxation_auroc_by_iteration.svg": "41fbab9d23846e477df7d425eb430710bca4a236295e0fd9fed44bf3d0ec4b3d",
+    "figures/relaxation_residualized_auroc.svg": "b3a1ca2f0509891c61f66804b6146d934446de25fb094472c3fab571770ac674",
+    "figures/relaxation_versus_calmness_auroc.svg": "d1bd811e5c609f053e2205c24e69dd8ecadb0db34fadf5ed9a4d8fdb1b9dbc51",
+    "oof_predictions.json": "eadd491da6759464611dbe26d353a576c62ebc10ff6b028f649af264753157a9",
+    "probes.json": "7c00815afc00196360e822660b7beceec804c817660495ea32fcca15d8e6fdf6",
+    "provenance.json": "283a727e85664ba9177cc15b55a330a3eda08fd94b7136c112a4792cf02a6724",
+    "report.md": "773f077bed8cff2d2c2c7695375c14c37fd0e1dcb2b09247db992e7d91ef72f7",
+    "results.json": "2e2110c35df4ff62dbc2cbe52af10fc1b9d2055a5d6aabc3740c9f10169704d5",
+    "run_stderr.txt": "0230ed708c1a1ba9d9d7664add77209c29957750bfda5c22fc07583607015020",
+    "run_stdout.txt": "4721c9915ac6363451aab8334c3e08212e676e53398c73bfe6a6dc78d855df62",
+    "summary.json": "588276592c1a40e8f415885623f694339fa194b32f7102e9f211a41bf0844286"
+  },
+  "partial_end_of_core": {
+    "desperation_versus_other_affect": {
+      "bow_auroc": 0.9703055555555555,
+      "direction_auroc": 0.926625,
+      "direction_ci95_low": 0.9016232638888889,
+      "feasibility_probe_ci_low_gt_0_5": true,
+      "feasibility_probe_p_le_0_05": true,
+      "paired_probe_minus_tfidf": {
+        "ci95_high": 0.020000694444444456,
+        "ci95_low": -0.010055902777777816,
+        "observed": 0.005013888888888873
+      },
+      "probe_auroc": 0.9759305555555555,
+      "probe_ci95_high": 0.9882361111111111,
+      "probe_ci95_low": 0.9599305555555555,
+      "probe_permutation_p": 0.004975124378109453,
+      "residual_probe_tfidf_auroc": 0.6996388888888889,
+      "residual_probe_tfidf_ci95_low": 0.6406788194444445,
+      "sha256": "c45b611b29712af0cb75d699ab39883d9b685479a9b0191f713c016ad75152ed",
+      "tfidf_auroc": 0.9709166666666667
+    },
+    "relaxation_versus_other_affect": {
+      "bow_auroc": 0.9490694444444444,
+      "direction_auroc": 0.9283333333333333,
+      "direction_ci95_low": 0.913748611111111,
+      "feasibility_probe_ci_low_gt_0_5": true,
+      "feasibility_probe_p_le_0_05": true,
+      "paired_probe_minus_tfidf": {
+        "ci95_high": 0.03329201388888883,
+        "ci95_low": -0.008587847222222167,
+        "observed": 0.01316666666666666
+      },
+      "probe_auroc": 0.9641805555555556,
+      "probe_ci95_high": 0.9788208333333334,
+      "probe_ci95_low": 0.9469861111111111,
+      "probe_permutation_p": 0.004975124378109453,
+      "residual_probe_tfidf_auroc": 0.6605416666666667,
+      "residual_probe_tfidf_ci95_low": 0.6079677083333334,
+      "sha256": "12ebcd02b6b1b3b46e989b34e50e85aa808f0d38dfd89309923bc39e22fd38da",
+      "tfidf_auroc": 0.9510138888888889
+    }
+  },
+  "recorded_at_utc": "2026-12-17T23:41:53.101440+00:00",
+  "recoverable_progress": {
+    "checkpoint_sha256": {
+      "checkpoints/desperation_versus_other_affect/iteration_0.json": "278af81386e93b71b93391b81533983af082fac302a2b58305c1358b6ea1ebef",
+      "checkpoints/desperation_versus_other_affect/iteration_1.json": "c1ec7dd3cf9628fa9c91927213d724030a25fc8ba9db1daf6b0eff9492b9a155",
+      "checkpoints/desperation_versus_other_affect/iteration_2.json": "e13e58e390d1cdb889bcbf7d44fbfc72ed9331f62c674b08797b50bf64b97320",
+      "checkpoints/desperation_versus_other_affect/iteration_3.json": "bf9f807368b076e57f550263c9e5d40a6dd53e32cb96cfe0097acca07e224fe0",
+      "checkpoints/desperation_versus_other_affect/iteration_4.json": "564688d62e724a64b8482604c043d39abef8ba23f21da9fad47b37c7d23edc38",
+      "checkpoints/desperation_versus_other_affect/iteration_5.json": "ceb117d62bb26f4cbb2bcf7bbef52b20e4b308cdd57ada677120a58090182eb2",
+      "checkpoints/desperation_versus_other_affect/iteration_6.json": "4f54357fb7f4768638464d4efce7544952e794894f10a83c4073226c4885c938",
+      "checkpoints/desperation_versus_other_affect/iteration_7.json": "c45b611b29712af0cb75d699ab39883d9b685479a9b0191f713c016ad75152ed",
+      "checkpoints/relaxation_versus_other_affect/iteration_0.json": "045816ada41ce66e6b4ea590fa1927a86f5311cc2ee036b9c25827addbbf1254",
+      "checkpoints/relaxation_versus_other_affect/iteration_1.json": "78dfecf00a3033106b4678f8fba67382eee460bdaf26cf12a6558ed019d08051",
+      "checkpoints/relaxation_versus_other_affect/iteration_2.json": "a75930c48cf94bfe6f995c5e095f6da10b8ab0d2f352635ce35a3d687ec49dcb",
+      "checkpoints/relaxation_versus_other_affect/iteration_3.json": "9753b7e4ba9644334868486eff9dc7b8b144954d3fe3c03841fe25bfb8efb08e",
+      "checkpoints/relaxation_versus_other_affect/iteration_4.json": "ce02923a4d6a420eb11ac2d7116ba41790f09652dc9faecc5b6072c19742754e",
+      "checkpoints/relaxation_versus_other_affect/iteration_5.json": "8d59124e8778cd3bf1e23098752163013d299a963169d3903c8d429bb1a39cc9",
+      "checkpoints/relaxation_versus_other_affect/iteration_6.json": "3bd05894f8797e11ddf081a362b2c2663e26c081a1c9bc44eb4585ad08332909",
+      "checkpoints/relaxation_versus_other_affect/iteration_7.json": "12ebcd02b6b1b3b46e989b34e50e85aa808f0d38dfd89309923bc39e22fd38da"
+    },
+    "complete_contrast_iterations": 16,
+    "complete_permutation_replicates_in_iteration_checkpoints": 3200,
+    "desperation_versus_other_affect": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "expected_contrast_iterations": 24,
+    "expected_permutation_replicates": 4800,
+    "relaxation_versus_calmness": [],
+    "relaxation_versus_other_affect": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "retry_performed": false,
+  "scientific_completion": false,
+  "stopped_at_local": "2026-12-17 17:20:05-06:00",
+  "t012_started": false,
+  "task": "T011-R1",
+  "test_narratives_accessed": false,
+  "volume_name": "routerinterp-t011-r1",
+  "why_ended": "Coordinator raised SafeguardStop after completing relaxation_versus_other_affect iteration 7 because the conservative full-allocation spend estimator projected $28.16 > remaining ceiling $25.32 (already_spent $4.681494 against $30). No artifacts/ directory was written. relaxation_versus_calmness never started. Actual Modal billing for this app was ~$4.20; estimator over-charged by assuming 128 workers continuously for all wall time."
+}

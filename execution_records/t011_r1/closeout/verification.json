@@ -1,0 +1,216 @@
+{
+  "contrasts": {
+    "desperation_versus_other_affect": {
+      "complete": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "iterations": {
+        "0": {
+          "direction_auroc": 0.8521111111111112,
+          "n_bytes": 1368538,
+          "n_permutations": 200,
+          "probe_auroc": 0.9463194444444445,
+          "probe_ci_low": null,
+          "probe_perm_p": 0.004975124378109453,
+          "sha256": "278af81386e93b71b93391b81533983af082fac302a2b58305c1358b6ea1ebef"
+        },
+        "1": {
+          "direction_auroc": 0.8874305555555555,
+          "n_bytes": 1365999,
+          "n_permutations": 200,
+          "probe_auroc": 0.9552638888888889,
+          "probe_ci_low": null,
+          "probe_perm_p": 0.004975124378109453,
+          "sha256": "c1ec7dd3cf9628fa9c91927213d724030a25fc8ba9db1daf6b0eff9492b9a155"
+        },
+        "2": {
+          "direction_auroc": 0.9162222222222223,
+          "n_bytes": 1366081,
+          "n_permutations": 200,
+          "probe_auroc": 0.9687777777777777,
+          "probe_ci_low": null,
+          "probe_perm_p": 0.004975124378109453,
+          "sha256": "e13e58e390d1cdb889bcbf7d44fbfc72ed9331f62c674b08797b50bf64b97320"
+        },
+        "3": {
+          "direction_auroc": 0.9142361111111111,
+          "n_bytes": 1365400,
+          "n_permutations": 200,
+          "probe_auroc": 0.96825,
+          "probe_ci_low": null,
+          "probe_perm_p": 0.004975124378109453,
+          "sha256": "bf9f807368b076e57f550263c9e5d40a6dd53e32cb96cfe0097acca07e224fe0"
+        },
+        "4": {
+          "direction_auroc": 0.9143888888888889,
+          "n_bytes": 1365305,
+          "n_permutations": 200,
+          "probe_auroc": 0.9633472222222222,
+          "probe_ci_low": null,
+          "probe_perm_p": 0.004975124378109453,
+          "sha256": "564688d62e724a64b8482604c043d39abef8ba23f21da9fad47b37c7d23edc38"
+        },
+        "5": {
+          "direction_auroc": 0.9200555555555555,
+          "n_bytes": 1364510,
+          "n_permutations": 200,
+          "probe_auroc": 0.9631944444444445,
+          "probe_ci_low": null,
+          "probe_perm_p": 0.004975124378109453,
+          "sha256": "ceb117d62bb26f4cbb2bcf7bbef52b20e4b308cdd57ada677120a58090182eb2"
+        },
+        "6": {
+          "direction_auroc": 0.9235416666666667,
+          "n_bytes": 1361492,
+          "n_permutations": 200,
+          "probe_auroc": 0.9660694444444444,
+          "probe_ci_low": null,
+          "probe_perm_p": 0.004975124378109453,
+          "sha256": "4f54357fb7f4768638464d4efce7544952e794894f10a83c4073226c4885c938"
+        },
+        "7": {
+          "direction_auroc": 0.926625,
+          "n_bytes": 1364808,
+          "n_permutations": 200,
+          "probe_auroc": 0.9759305555555555,
+          "probe_ci_low": null,
+          "probe_perm_p": 0.004975124378109453,
+          "sha256": "c45b611b29712af0cb75d699ab39883d9b685479a9b0191f713c016ad75152ed"
+        }
+      }
+    },
+    "relaxation_versus_calmness": {
+      "complete": [],
+      "iterations": {}
+    },
+    "relaxation_versus_other_affect": {
+      "complete": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "iterations": {
+        "0": {
+          "direction_auroc": 0.8927083333333333,
+          "n_bytes": 1370889,
+          "n_permutations": 200,
+          "probe_auroc": 0.9503055555555555,
+          "probe_ci_low": null,
+          "probe_perm_p": 0.004975124378109453,
+          "sha256": "045816ada41ce66e6b4ea590fa1927a86f5311cc2ee036b9c25827addbbf1254"
+        },
+        "1": {
+          "direction_auroc": 0.9008333333333334,
+          "n_bytes": 1367284,
+          "n_permutations": 200,
+          "probe_auroc": 0.9477083333333334,
+          "probe_ci_low": null,
+          "probe_perm_p": 0.004975124378109453,
+          "sha256": "78dfecf00a3033106b4678f8fba67382eee460bdaf26cf12a6558ed019d08051"
+        },
+        "2": {
+          "direction_auroc": 0.9242361111111111,
+          "n_bytes": 1367088,
+          "n_permutations": 200,
+          "probe_auroc": 0.9459027777777778,
+          "probe_ci_low": null,
+          "probe_perm_p": 0.004975124378109453,
+          "sha256": "a75930c48cf94bfe6f995c5e095f6da10b8ab0d2f352635ce35a3d687ec49dcb"
+        },
+        "3": {
+          "direction_auroc": 0.9213472222222222,
+          "n_bytes": 1366512,
+          "n_permutations": 200,
+          "probe_auroc": 0.9556527777777778,
+          "probe_ci_low": null,
+          "probe_perm_p": 0.004975124378109453,
+          "sha256": "9753b7e4ba9644334868486eff9dc7b8b144954d3fe3c03841fe25bfb8efb08e"
+        },
+        "4": {
+          "direction_auroc": 0.9181111111111111,
+          "n_bytes": 1365591,
+          "n_permutations": 200,
+          "probe_auroc": 0.9552083333333333,
+          "probe_ci_low": null,
+          "probe_perm_p": 0.004975124378109453,
+          "sha256": "ce02923a4d6a420eb11ac2d7116ba41790f09652dc9faecc5b6072c19742754e"
+        },
+        "5": {
+          "direction_auroc": 0.9188472222222223,
+          "n_bytes": 1364366,
+          "n_permutations": 200,
+          "probe_auroc": 0.9504305555555556,
+          "probe_ci_low": null,
+          "probe_perm_p": 0.004975124378109453,
+          "sha256": "8d59124e8778cd3bf1e23098752163013d299a963169d3903c8d429bb1a39cc9"
+        },
+        "6": {
+          "direction_auroc": 0.9248472222222223,
+          "n_bytes": 1364015,
+          "n_permutations": 200,
+          "probe_auroc": 0.9619444444444445,
+          "probe_ci_low": null,
+          "probe_perm_p": 0.004975124378109453,
+          "sha256": "3bd05894f8797e11ddf081a362b2c2663e26c081a1c9bc44eb4585ad08332909"
+        },
+        "7": {
+          "direction_auroc": 0.9283333333333333,
+          "n_bytes": 1367849,
+          "n_permutations": 200,
+          "probe_auroc": 0.9641805555555556,
+          "probe_ci_low": null,
+          "probe_perm_p": 0.004975124378109453,
+          "sha256": "12ebcd02b6b1b3b46e989b34e50e85aa808f0d38dfd89309923bc39e22fd38da"
+        }
+      },
+      "perm_dirs": {
+        "1": 200,
+        "2": 200,
+        "3": 200,
+        "4": 200,
+        "5": 200,
+        "6": 200,
+        "7": 200
+      }
+    }
+  },
+  "end_of_core": {
+    "desperation_versus_other_affect": {
+      "direction_auroc": 0.926625,
+      "n_bytes": 1364808,
+      "n_permutations": 200,
+      "probe_auroc": 0.9759305555555555,
+      "probe_ci_low": null,
+      "probe_perm_p": 0.004975124378109453,
+      "sha256": "c45b611b29712af0cb75d699ab39883d9b685479a9b0191f713c016ad75152ed"
+    },
+    "relaxation_versus_other_affect": {
+      "direction_auroc": 0.9283333333333333,
+      "n_bytes": 1367849,
+      "n_permutations": 200,
+      "probe_auroc": 0.9641805555555556,
+      "probe_ci_low": null,
+      "probe_perm_p": 0.004975124378109453,
+      "sha256": "12ebcd02b6b1b3b46e989b34e50e85aa808f0d38dfd89309923bc39e22fd38da"
+    }
+  },
+  "n_complete_iterations": 16,
+  "n_expected_iterations": 24,
+  "permutation_files": 1400,
+  "permutation_from_complete_iters": 3200,
+  "rvc_started": false,
+  "success_24_of_24": false,
+  "success_4800_perms": false
+}

@@ -1,0 +1,115 @@
+{
+  "already_spent_usd": 4.681494,
+  "coordinator_preflight_usd": 7.9235736,
+  "detach_ok": true,
+  "git_commit_sha": "236b2791703bb60cdbe10cda0087d571b0880eb8",
+  "plan": {
+    "configs": [
+      {
+        "aggregate_cpu_cores": 32,
+        "conservative_envelope_usd": 6.461911176785628,
+        "expected_usd": 15.000958502550555,
+        "gpu": null,
+        "iteration_wall_seconds": 3329.4443030442344,
+        "last_wave_jobs": 8,
+        "n_permutation_workers": 32,
+        "permutation_wall_seconds_per_iteration": 1529.4443030442344,
+        "projected_wall_hours": 13.872684596017644,
+        "projected_wall_seconds": 49941.664545663516,
+        "waves_per_iteration": 7,
+        "worker_core_seconds": 655476.1298761005,
+        "worker_cpu_cores": 1.0,
+        "worker_memory_gib": 2.0
+      },
+      {
+        "aggregate_cpu_cores": 64,
+        "conservative_envelope_usd": 6.611477358163215,
+        "expected_usd": 14.311135423468945,
+        "gpu": null,
+        "iteration_wall_seconds": 2673.968173168134,
+        "last_wave_jobs": 8,
+        "n_permutation_workers": 64,
+        "permutation_wall_seconds_per_iteration": 873.968173168134,
+        "projected_wall_hours": 11.141534054867225,
+        "projected_wall_seconds": 40109.52259752201,
+        "waves_per_iteration": 4,
+        "worker_core_seconds": 655476.1298761005,
+        "worker_cpu_cores": 1.0,
+        "worker_memory_gib": 2.0
+      },
+      {
+        "aggregate_cpu_cores": 128,
+        "conservative_envelope_usd": 8.290255879081608,
+        "expected_usd": 13.851253370747873,
+        "gpu": null,
+        "iteration_wall_seconds": 2236.984086584067,
+        "last_wave_jobs": 72,
+        "n_permutation_workers": 128,
+        "permutation_wall_seconds_per_iteration": 436.984086584067,
+        "projected_wall_hours": 9.320767027433613,
+        "projected_wall_seconds": 33554.761298761005,
+        "waves_per_iteration": 2,
+        "worker_core_seconds": 655476.1298761005,
+        "worker_cpu_cores": 1.0,
+        "worker_memory_gib": 2.0
+      }
+    ],
+    "cpu_usd_per_core_per_sec": 1.31e-05,
+    "memory_usd_per_gib_per_sec": 2.22e-06,
+    "n_permutations": 200,
+    "paid_execution_authorized": true,
+    "planning_ceiling_usd": 30.0,
+    "pricing_retrieved_date": "2026-12-13",
+    "remaining_iteration_blocks": 15,
+    "seconds_per_permutation": 218.4920432920335,
+    "selected": {
+      "aggregate_cpu_cores": 128,
+      "conservative_envelope_usd": 8.290255879081608,
+      "expected_usd": 13.851253370747873,
+      "gpu": null,
+      "iteration_wall_seconds": 2236.984086584067,
+      "last_wave_jobs": 72,
+      "n_permutation_workers": 128,
+      "permutation_wall_seconds_per_iteration": 436.984086584067,
+      "projected_wall_hours": 9.320767027433613,
+      "projected_wall_seconds": 33554.761298761005,
+      "waves_per_iteration": 2,
+      "worker_core_seconds": 655476.1298761005,
+      "worker_cpu_cores": 1.0,
+      "worker_memory_gib": 2.0
+    },
+    "selected_aggregate_cpu_cores": 128,
+    "selection_rule": "most computationally efficient: shortest projected wall clock; ties broken by expected expenditure",
+    "serial_seconds_per_iteration": 1800.0
+  },
+  "planning_ceiling_usd": 30.0,
+  "projected_exceedance": false,
+  "recovered_desperation": {
+    "0": "278af81386e93b71b93391b81533983af082fac302a2b58305c1358b6ea1ebef",
+    "1": "c1ec7dd3cf9628fa9c91927213d724030a25fc8ba9db1daf6b0eff9492b9a155",
+    "2": "e13e58e390d1cdb889bcbf7d44fbfc72ed9331f62c674b08797b50bf64b97320",
+    "3": "bf9f807368b076e57f550263c9e5d40a6dd53e32cb96cfe0097acca07e224fe0",
+    "4": "564688d62e724a64b8482604c043d39abef8ba23f21da9fad47b37c7d23edc38",
+    "5": "ceb117d62bb26f4cbb2bcf7bbef52b20e4b308cdd57ada677120a58090182eb2",
+    "6": "4f54357fb7f4768638464d4efce7544952e794894f10a83c4073226c4885c938",
+    "7": "c45b611b29712af0cb75d699ab39883d9b685479a9b0191f713c016ad75152ed"
+  },
+  "recovered_relaxation": {
+    "complete_iteration_json": true,
+    "n_bytes": 1370889,
+    "n_permutations": 200,
+    "sha256": "045816ada41ce66e6b4ea590fa1927a86f5311cc2ee036b9c25827addbbf1254"
+  },
+  "remaining_ceiling_usd": 25.318506,
+  "seed_manifest": {
+    "n_iteration_checkpoints": 9,
+    "relaxation_seed": {
+      "complete_iteration_json": true,
+      "contrast": "relaxation_versus_other_affect",
+      "iteration": 0,
+      "sha256": "045816ada41ce66e6b4ea590fa1927a86f5311cc2ee036b9c25827addbbf1254"
+    }
+  },
+  "volume_name": "routerinterp-t011-r1",
+  "worker_preflight_usd": 4.7772032
+}

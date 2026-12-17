@@ -1,0 +1,7 @@
+{
+  "already_spent_usd": 4.681494,
+  "ceiling_usd": 25.318506,
+  "deadline_monotonic": 86409.293922779,
+  "max_runtime_seconds": 86400.0,
+  "rate_usd_per_sec_full_allocation": 0.00231528
+}

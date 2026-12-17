@@ -1,0 +1,18 @@
+{
+  "detail": "planning ceiling exceeded at stage=relaxation_versus_other_affect.iteration_7.complete: $28.1598 > $25.32",
+  "gpu_jobs_executed": false,
+  "ok": false,
+  "recovered_iteration_checkpoints": {
+    "checkpoints/desperation_versus_other_affect/iteration_0.json": "278af81386e93b71b93391b81533983af082fac302a2b58305c1358b6ea1ebef",
+    "checkpoints/desperation_versus_other_affect/iteration_1.json": "c1ec7dd3cf9628fa9c91927213d724030a25fc8ba9db1daf6b0eff9492b9a155",
+    "checkpoints/desperation_versus_other_affect/iteration_2.json": "e13e58e390d1cdb889bcbf7d44fbfc72ed9331f62c674b08797b50bf64b97320",
+    "checkpoints/desperation_versus_other_affect/iteration_3.json": "bf9f807368b076e57f550263c9e5d40a6dd53e32cb96cfe0097acca07e224fe0",
+    "checkpoints/desperation_versus_other_affect/iteration_4.json": "564688d62e724a64b8482604c043d39abef8ba23f21da9fad47b37c7d23edc38",
+    "checkpoints/desperation_versus_other_affect/iteration_5.json": "ceb117d62bb26f4cbb2bcf7bbef52b20e4b308cdd57ada677120a58090182eb2",
+    "checkpoints/desperation_versus_other_affect/iteration_6.json": "4f54357fb7f4768638464d4efce7544952e794894f10a83c4073226c4885c938",
+    "checkpoints/desperation_versus_other_affect/iteration_7.json": "c45b611b29712af0cb75d699ab39883d9b685479a9b0191f713c016ad75152ed",
+    "checkpoints/relaxation_versus_other_affect/iteration_0.json": "045816ada41ce66e6b4ea590fa1927a86f5311cc2ee036b9c25827addbbf1254"
+  },
+  "safeguard_stop": true,
+  "test_narratives_accessed": false
+}
