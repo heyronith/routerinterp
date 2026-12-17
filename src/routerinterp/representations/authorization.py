@@ -21,10 +21,12 @@ from routerinterp.representations.spec import (
     FULL_RUN_ID,
     PROPOSED_SMOKE_CEILING_USD,
     R2_SMOKE_RUN_ID,
+    R4_SMOKE_RUN_ID,
     SMOKE_MAX_RUNTIME_SECONDS,
     SMOKE_RUN_ID,
     SMOKE_RUN_IDS,
     SMOKE_STORAGE_GIB_MONTHS,
+    T010_R4_PAID_EXECUTION_AUTHORIZED,
     TASK_ID,
     TASK_LABEL,
 )
@@ -117,16 +119,21 @@ def budget_status() -> dict[str, Any]:
     r2_active = any(
         row["run_id"] == R2_SMOKE_RUN_ID and row["activatable"] for row in t010
     )
+    r4_active = any(
+        row["run_id"] == R4_SMOKE_RUN_ID and row["activatable"] for row in t010
+    )
     full_active = any(
         row["run_id"] == FULL_RUN_ID and row["activatable"] for row in t010
     )
+    smoke_paid = bool(T010_R4_PAID_EXECUTION_AUTHORIZED and r4_active)
     return {
         "task": TASK_LABEL,
         "authorized_expenditure_usd": AUTHORIZED_EXPENDITURE_USD,
-        "gpu_jobs_authorized": False,
-        "pretrained_extraction_authorized": False,
-        "additional_paid_execution_authorized": False,
+        "gpu_jobs_authorized": smoke_paid,
+        "pretrained_extraction_authorized": smoke_paid,
+        "additional_paid_execution_authorized": smoke_paid,
         "r2_smoke_authorized": bool(r2_active),
+        "r4_smoke_authorized": bool(r4_active),
         "original_smoke_authorized": bool(
             any(
                 row["run_id"] == SMOKE_RUN_ID and row["activatable"]

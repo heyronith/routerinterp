@@ -82,7 +82,7 @@ def test_r2_baseline_runtime_and_ceiling() -> None:
     assert T010_A_R2_BASELINE == "27f121af8aabbc1e4ed85f47f219d3cc3a43a2c8"
     assert T010_A_R1_BASELINE == "d3a9e8e5babff78e77f0a40294aac3a78bf47202"
     assert FULL_RUN_DISABLED is True
-    assert AUTHORIZED_EXPENDITURE_USD == 2.00
+    assert AUTHORIZED_EXPENDITURE_USD == 3.00
     assert SMOKE_MAX_RUNTIME_SECONDS == 600.0
     assert PROPOSED_SMOKE_CEILING_USD == 1.00
     spec = smoke_resource_spec()

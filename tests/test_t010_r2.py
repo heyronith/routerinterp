@@ -41,9 +41,9 @@ from routerinterp.representations.spec import (
 def test_r2_baseline_cumulative_ceiling_and_additional_smoke_row() -> None:
     assert T010_R1_BASELINE == "070a0ed51b59178b313fbe15ac1a2e43daf333ac"
     assert T010_R2_BASELINE == "dd217055ca3926253c2fdc03d7b08cd13fa9b6a7"
-    assert BASELINE == "09cbb25b59ab5394b0dd0c3e4a4fc2f55ad701d5"
-    assert AUTHORIZED_EXPENDITURE_USD == 2.00
-    assert CUMULATIVE_CEILING_USD == 2.00
+    assert BASELINE == "526e20848e1d935da33d30d19393807f3215a33b"
+    assert AUTHORIZED_EXPENDITURE_USD == 3.00
+    assert CUMULATIVE_CEILING_USD == 3.00
     assert PROPOSED_SMOKE_CEILING_USD == 1.00
     assert FULL_RUN_DISABLED is True
     assert FAILED_T010_APP_ID == "ap-6QgHwZbZK9Nlpm9n4zxAhA"
@@ -68,7 +68,7 @@ def test_r2_baseline_cumulative_ceiling_and_additional_smoke_row() -> None:
     assert int(r2.retries) == 0
     assert is_activatable(full) is False
     status = budget_status()
-    assert status["pretrained_extraction_authorized"] is False
+    assert status["pretrained_extraction_authorized"] is True
     assert status["r2_smoke_authorized"] is True
     assert status["full_run_authorized"] is False
     require_pretrained_extraction_authorization(R2_SMOKE_RUN_ID)
@@ -90,11 +90,10 @@ def test_execute_preserves_prior_ledger_and_uses_r2_run_id() -> None:
     preflight_source = inspect.getsource(execute_t010_smoke.preflight)
     assert "consumed.pop" not in source
     assert "preflight_ledger_restore" not in source
-    assert "R2_SMOKE_RUN_ID" in source
-    assert 'EVIDENCE_DIRNAME = "t010_r2"' in inspect.getsource(execute_t010_smoke)
+    assert "R2_SMOKE_RUN_ID" in preflight_source
     assert "already consumed" in preflight_source
     assert "previous T010 smoke ledger consumption is missing" in preflight_source
-    assert "tempfile.gettempdir()" in inspect.getsource(execute_t010_smoke)
+    assert Path("execution_records/t010_r2/summary.json").is_file()
 
 
 def test_r2_failed_execution_evidence_is_archived() -> None:

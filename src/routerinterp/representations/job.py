@@ -74,7 +74,7 @@ from routerinterp.representations.spec import (
     SMOKE_RUN_ID,
     SMOKE_RUN_IDS,
     SMOKE_STORAGE_GIB_MONTHS,
-    T010_R3_ADDITIONAL_PAID_EXECUTION_AUTHORIZED,
+    T010_R4_PAID_EXECUTION_AUTHORIZED,
     TASK_ID,
     TASK_LABEL,
 )
@@ -1027,6 +1027,7 @@ def execute_extraction_lifecycle(
     git_commit_sha: str | None = None,
     watchdog_limit_seconds: float | None = None,
     poller_interval_seconds: float = 5.0,
+    attempt_id: str | None = None,
 ) -> dict[str, Any]:
     """Authorized extraction lifecycle: auth, watchdog, submit, cancel, spend."""
     active = gate or production_extraction_gate()
@@ -1043,10 +1044,10 @@ def execute_extraction_lifecycle(
         authorized_budget_usd=active.authorized_usd,
         gpu_authorized=active.gpu_authorized,
     )
-    attempt_id = new_attempt_id()
-    if active.approvals is None and not T010_R3_ADDITIONAL_PAID_EXECUTION_AUTHORIZED:
+    attempt_id = attempt_id or new_attempt_id()
+    if active.approvals is None and not T010_R4_PAID_EXECUTION_AUTHORIZED:
         raise PreflightError(
-            "T010-R3 additional paid execution is not authorized"
+            "T010-R4 paid execution is not authorized"
         )
     if active.allow_modal_contact:
         production_noncompute_preflight(
@@ -1273,6 +1274,7 @@ def launch_modal_pretrained_extraction(
     denoising_rows: list[dict[str, Any]] | None = None,
     output_dir: Path | None = None,
     git_commit_sha: str | None = None,
+    attempt_id: str | None = None,
 ) -> dict[str, Any]:
     """Launch extraction. Full extraction remains disabled."""
     if run_id == FULL_RUN_ID and FULL_RUN_DISABLED:
@@ -1282,9 +1284,9 @@ def launch_modal_pretrained_extraction(
     active = gate or production_extraction_gate()
     if active.approvals is None:
         require_explicit_t010_execute()
-        if not T010_R3_ADDITIONAL_PAID_EXECUTION_AUTHORIZED:
+        if not T010_R4_PAID_EXECUTION_AUTHORIZED:
             raise PreflightError(
-                "T010-R3 additional paid execution is not authorized"
+                "T010-R4 paid execution is not authorized"
             )
     require_pretrained_extraction_authorization(run_id, gate=active)
     gate = active
@@ -1296,6 +1298,7 @@ def launch_modal_pretrained_extraction(
         denoising_rows=denoising_rows,
         output_dir=output_dir,
         git_commit_sha=git_commit_sha,
+        attempt_id=attempt_id,
     )
 
 

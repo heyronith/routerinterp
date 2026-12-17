@@ -1,6 +1,6 @@
 """T010 pretrained extraction: T008 detached Modal lifecycle.
 
-Additional paid execution is not authorized under T010-R3.
+T010-R4 authorizes one pretrained smoke execution.
 Full extraction remains disabled.
 Lifecycle registration, monitor acknowledgment, and verified termination
 are required before a paid job is declared successful.
@@ -55,10 +55,10 @@ from routerinterp.representations.spec import (
     FULL_RUN_DISABLED,
     FULL_RUN_ID,
     PINNED_IMAGE_ID,
-    R2_SMOKE_RUN_ID,
+    R4_SMOKE_RUN_ID,
     SMOKE_AGGREGATE_WATCHDOG_SECONDS,
     SMOKE_RUN_IDS,
-    T010_R3_ADDITIONAL_PAID_EXECUTION_AUTHORIZED,
+    T010_R4_PAID_EXECUTION_AUTHORIZED,
     TASK_ID,
 )
 
@@ -212,7 +212,7 @@ def t010_extraction_orchestrator(payload: dict[str, Any]) -> dict[str, Any]:
     return body
 
 
-def get_gpu_runtime(*, run_id: str = R2_SMOKE_RUN_ID) -> dict[str, Any]:
+def get_gpu_runtime(*, run_id: str = R4_SMOKE_RUN_ID) -> dict[str, Any]:
     global _gpu_runtime
     if _gpu_runtime is not None:
         return _gpu_runtime
@@ -250,9 +250,9 @@ def create_detached_app(payload: dict[str, Any]) -> dict[str, Any]:
     run_id = str(payload.get("run_id") or "")
     if run_id == FULL_RUN_ID and FULL_RUN_DISABLED:
         raise PreflightError("T010 full pretrained extraction remains disabled")
-    if not T010_R3_ADDITIONAL_PAID_EXECUTION_AUTHORIZED:
+    if not T010_R4_PAID_EXECUTION_AUTHORIZED:
         raise PreflightError(
-            "T010-R3 additional paid execution is not authorized"
+            "T010-R4 paid execution is not authorized"
         )
     require_pretrained_extraction_authorization(run_id)
     require_active_auth(run_id)
@@ -299,7 +299,7 @@ def spawn_detached_extraction(payload: dict[str, Any]) -> dict[str, Any]:
     require_running_app_context()
     if not _detached_app_id:
         raise PreflightError("cannot spawn before Modal app creation")
-    run_id = str(payload.get("run_id") or R2_SMOKE_RUN_ID)
+    run_id = str(payload.get("run_id") or R4_SMOKE_RUN_ID)
     runtime = get_gpu_runtime(run_id=run_id)
     app_id = _detached_app_id
     try:
@@ -332,7 +332,7 @@ def spawn_detached_extraction(payload: dict[str, Any]) -> dict[str, Any]:
     if not attempt_id:
         raise PreflightError("execution-attempt ID required")
     evidence = (
-        repo_root() / "execution_records" / "t010_r3" / attempt_id
+        repo_root() / "execution_records" / "t010_r4" / attempt_id
     )
     evidence.mkdir(parents=True, exist_ok=True)
     (evidence / "detached_launch.json").write_text(

@@ -76,10 +76,10 @@ class _FakeOrchestrator:
 
 def test_r1_baseline_zero_additional_spend_and_preserved_science() -> None:
     assert T010_R1_BASELINE == "070a0ed51b59178b313fbe15ac1a2e43daf333ac"
-    assert BASELINE == "09cbb25b59ab5394b0dd0c3e4a4fc2f55ad701d5"
+    assert BASELINE == "526e20848e1d935da33d30d19393807f3215a33b"
     assert T010_BASELINE == "69dfe4437914d1c4ba8e3dbd4513140cf20c3143"
     assert T010_R1_ADDITIONAL_EXPENDITURE_USD == 0.00
-    assert AUTHORIZED_EXPENDITURE_USD == 2.00
+    assert AUTHORIZED_EXPENDITURE_USD == 3.00
     assert PROPOSED_SMOKE_CEILING_USD == 1.00
     assert FULL_RUN_DISABLED is True
     assert FAILED_T010_APP_ID == "ap-6QgHwZbZK9Nlpm9n4zxAhA"

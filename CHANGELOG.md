@@ -4,6 +4,14 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T010-R4 — Pretrained smoke execution (2026-12-16)
+
+- Registered a fresh R4 smoke authorization under a `$3` cumulative planning budget.
+- Preserved historical T010 and T010-R2 ledger consumption records.
+- Pointed the execution entry point at the R4 run ID and attempt-specific artifact, monitor, and evidence directories.
+- Verified end-to-end fixture artifact retrieval before submission.
+- Full extraction remains disabled. T011 not started. No automatic retries.
+
 ### T010-R3 — Execution readiness correction (2026-12-16)
 
 - Made NRC lexicon staging idempotent: reuse a matching remote file and reject mismatches.
