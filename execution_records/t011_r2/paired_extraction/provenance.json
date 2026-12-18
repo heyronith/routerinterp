@@ -1,0 +1,11 @@
+{
+  "baseline_sha": "2e335d959cd311fd23c3a49f457bddefd03e858b",
+  "budget_usd_spent_this_task": 0.0,
+  "git_commit_sha_at_stop_report": "22b71e02fab8b0074a34f667b53888a9337ecd2b",
+  "gpu_jobs_executed": false,
+  "ier_01_r1_archive_sha": "22b71e02fab8b0074a34f667b53888a9337ecd2b",
+  "recorded_at_utc": "2026-12-18T20:01:58.044965+00:00",
+  "status": "STOPPED_BEFORE_AUTHORIZATION",
+  "task": "T011-R2-B",
+  "working_tree": "dirty"
+}

@@ -1,0 +1,123 @@
+{
+  "analyze_blocked": true,
+  "baseline_sha": "2e335d959cd311fd23c3a49f457bddefd03e858b",
+  "ceilings": {
+    "project_cumulative_usd": 30.0,
+    "t011_r2_cumulative_usd": 15.0
+  },
+  "closeout_blocked": true,
+  "decision": {
+    "authorize_gpu": false,
+    "launch": false,
+    "required_before_launch": [
+      "Clarify whether the $30 ceiling is project-wide lifetime Modal spend or the T011-R1 incremental ceiling only.",
+      "Provide an attributed rule for computing project already_spent from the ledger without reset/falsification (e.g., billing-sourced unique spend vs authorization envelopes).",
+      "Implement or approve a T011-R2-scoped already_spent helper for the $15 gate (currently $0 T011-R2 spend).",
+      "Only then commit GPU_EXECUTION_AUTHORIZED and a clean execution SHA."
+    ],
+    "reserve_expenditure": false,
+    "stop_for_owner_research_lead": true
+  },
+  "double_count_concern": {
+    "do_not": [
+      "reset_ledger",
+      "delete_consumed_rows",
+      "falsify_already_spent",
+      "bypass_ceiling_checks"
+    ],
+    "observation": "T011-R1 ledger consume ($12.191959) equals T011-R1 Modal billing reconciliation cumulative_spent_usd, which itself included prior historical Modal spend. T010 run_ids remain as separate consumed rows (~$15.73). Summing all rows therefore likely double-counts historical Modal expenditure against a project-wide $30 reading.",
+    "t011_r1_reconciliation_path": "execution_records/t011_r1/expenditure_reconciliation.json"
+  },
+  "envelope": {
+    "expected_approx": 3.4455992,
+    "matches_expected": true,
+    "paired_sessions_envelope_usd": 3.4455992,
+    "resource_spec": {
+      "cpu_cores": 8.0,
+      "gpu": "L40S",
+      "max_containers": 1,
+      "max_runtime_seconds": 1800.0,
+      "memory_gib": 48.0,
+      "min_containers": 0,
+      "network_egress_gib": 0.5,
+      "retries": 0,
+      "scaledown_window_seconds": 10.0,
+      "single_use_containers": true,
+      "startup_overhead_seconds": 300.0,
+      "startup_timeout_seconds": 300.0,
+      "storage_gib_months": 1.0
+    },
+    "retries": 0,
+    "single_use_containers": true
+  },
+  "gates": {
+    "naive_helper_plus_envelope_vs_t011r2_15": {
+      "already_spent_usd": 27.9204842,
+      "ceiling_usd": 15.0,
+      "cumulative_usd": 31.3660834,
+      "envelope_usd": 3.4455992,
+      "note": "INCORRECT scope: mixes T010/T011-R1 project spend into T011-R2 gate",
+      "ok": false
+    },
+    "raw_ledger_plus_envelope_vs_project_30": {
+      "already_spent_usd": 27.9204842,
+      "ceiling_usd": 30.0,
+      "cumulative_usd": 31.3660834,
+      "envelope_usd": 3.4455992,
+      "headroom_before_launch_usd": 2.0795157999999994,
+      "note": "Raw ledger sum already $27.92; remaining headroom under $30 is $2.0795, less than envelope $3.4456.",
+      "ok": false
+    },
+    "t011_r2_only_plus_envelope_vs_t011r2_15": {
+      "already_spent_usd": 0.0,
+      "ceiling_usd": 15.0,
+      "cumulative_usd": 3.4455992,
+      "envelope_usd": 3.4455992,
+      "note": "Correct T011-R2 scope; T011-R2 spent to date is $0.00",
+      "ok": true
+    }
+  },
+  "gpu_execution_authorized_flag": false,
+  "gpu_jobs_executed": false,
+  "ledger": {
+    "consumed": {
+      "T010-A-pretrained-extraction-smoke": 0.8055675999999999,
+      "T010-B-R1-pretrained-extraction-resume": 5.8503436,
+      "T010-B-pretrained-extraction-full": 5.8503436,
+      "T010-R2-pretrained-extraction-smoke": 0.8055675999999999,
+      "T010-R4-pretrained-extraction-smoke": 0.8055675999999999,
+      "T010-R6-pretrained-extraction-smoke": 0.8055675999999999,
+      "T010-R8-pretrained-extraction-smoke": 0.8055675999999999,
+      "T011-R1-modal-cpu-corrected-analysis": 12.191959
+    },
+    "consumed_usd": 27.9204842,
+    "helper_semantics": "sums ALL consumed ledger entries (project-wide)",
+    "ledger_already_spent_usd_helper": 27.9204842,
+    "path": "results/budget_ledger.json",
+    "reserved": {},
+    "reserved_usd": 0.0
+  },
+  "reason": "Budget gate cannot be satisfied correctly without either (a) treating ledger_already_spent_usd()'s project-wide sum as T011-R2 spend (false) or (b) launching while the raw project ledger sum + envelope exceeds the stated $30 project ceiling. Per task instructions: do not reset, falsify, or bypass the ledger; stop and report.",
+  "recorded_at_utc": "2026-12-18T20:01:53.498511+00:00",
+  "review_archive_sha": "22b71e02fab8b0074a34f667b53888a9337ecd2b",
+  "scoped_expenditure": {
+    "t010_consumed_usd": 15.7285252,
+    "t010_run_ids": [
+      "T010-A-pretrained-extraction-smoke",
+      "T010-B-R1-pretrained-extraction-resume",
+      "T010-B-pretrained-extraction-full",
+      "T010-R2-pretrained-extraction-smoke",
+      "T010-R4-pretrained-extraction-smoke",
+      "T010-R6-pretrained-extraction-smoke",
+      "T010-R8-pretrained-extraction-smoke"
+    ],
+    "t011_r1_consumed": {
+      "T011-R1-modal-cpu-corrected-analysis": 12.191959
+    },
+    "t011_r2_consumed": {},
+    "t011_r2_spent_usd": 0.0
+  },
+  "status": "STOPPED_BEFORE_AUTHORIZATION",
+  "t012_started": false,
+  "task": "T011-R2-B"
+}
