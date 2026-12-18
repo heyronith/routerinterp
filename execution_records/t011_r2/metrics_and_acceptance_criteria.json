@@ -1,0 +1,33 @@
+{
+  "acceptance_criteria_frozen_before_execution": {
+    "balanced_session_probe_auroc_ci95_low_max": 0.6,
+    "direction_cosine_between_sessions_min": 0.9,
+    "forbid_automatic_retries": true,
+    "forbid_sealed_test_access": true,
+    "forbid_threshold_modification_after_results": true,
+    "paired_activation_cosine_ci95_low_min": 0.9,
+    "paired_activation_median_cosine_min": 0.95,
+    "preserves_t011_r1_thresholds": true,
+    "projection_spearman_onto_frozen_t011_r1_eoc_min": 0.9,
+    "require_identical_record_ids_and_texts": true,
+    "require_independent_controlled_sessions": true
+  },
+  "activation_reproducibility": [
+    "paired_cosine_similarity_by_iteration",
+    "paired_l2_distance_by_iteration",
+    "median_and_topic_clustered_bootstrap_ci"
+  ],
+  "direction_reproducibility": [
+    "cosine_between_session_a_and_session_b_directions",
+    "cosine_of_each_session_direction_to_frozen_t011_r1_eoc_direction"
+  ],
+  "projection_reproducibility": [
+    "spearman_and_pearson_of_paired_projections_onto_frozen_t011_r1_eoc",
+    "full_discovery_versus_oof_projection_range_stability"
+  ],
+  "session_confound_check": [
+    "logistic_session_probe_on_balanced_paired_set",
+    "within_category_session_probe_where_dual_session_exists"
+  ],
+  "t011_r1_thresholds_preserved": true
+}

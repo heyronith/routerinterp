@@ -19,7 +19,6 @@ from routerinterp.representations.t011.linear import apply_ols
 from routerinterp.representations.t011.spec import AFFECTIVE_CATEGORIES
 from routerinterp.representations.t011_r1.checkpoints import (
     iteration_checkpoint_path,
-    sha256_file,
     verify_iteration_checkpoint,
 )
 from routerinterp.representations.t011_r1.execute import _write
@@ -510,6 +509,8 @@ def run_addendum(root: Path) -> dict[str, Any]:
 
 
 def archive_addendum(root: Path, payload: dict[str, Any]) -> dict[str, str]:
+    from routerinterp.representations.t011_r2.provenance import write_artifact_hashes
+
     evidence = root / "execution_records" / EVIDENCE_DIRNAME / "addendum"
     evidence.mkdir(parents=True, exist_ok=True)
     # Split heavy arrays from metrics for primary-on-RVC.
@@ -537,10 +538,5 @@ def archive_addendum(root: Path, payload: dict[str, Any]) -> dict[str, str]:
         evidence / "solver_convergence_audit.json",
         payload["solver_convergence_audit"],
     )
-    hashes = {
-        path.name: sha256_file(path)
-        for path in sorted(evidence.glob("*.json"))
-        if path.is_file()
-    }
-    _write(evidence / "artifact_hashes.json", hashes)
-    return hashes
+    # Hash after scientific JSON only; caller may add REPORT.md then re-finalize.
+    return write_artifact_hashes(evidence)

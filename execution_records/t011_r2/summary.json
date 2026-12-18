@@ -1,0 +1,18 @@
+{
+  "baseline": "861361f580a73dcd783565791253840c09eb0713",
+  "budget_usd": 0.0,
+  "git_commit_sha": "861361f580a73dcd783565791253840c09eb0713",
+  "gpu_jobs_executed": false,
+  "ok": true,
+  "permutation_rerun": false,
+  "pilot_n_records": 120,
+  "pilot_n_topics": 15,
+  "pilot_planning_ceiling_usd": 1.6881915675675678,
+  "recorded_at_utc": "2026-12-18T02:45:46.072390+00:00",
+  "residualization_addendum_indirect_dependency": true,
+  "residualization_primary_path_indirect_dependency": false,
+  "t012_started": false,
+  "task": "T011-R2",
+  "test_narratives_accessed": false,
+  "working_tree": "dirty"
+}

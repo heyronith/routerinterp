@@ -1,0 +1,18 @@
+{
+  "baseline": "861361f580a73dcd783565791253840c09eb0713",
+  "frozen_before_execution": true,
+  "notes": {
+    "acceptance_criteria_frozen_before_execution": true,
+    "budget_usd": 0.0,
+    "gpu_execution_authorized": false,
+    "permutation_rerun": false,
+    "pilot_n_topics": 15,
+    "planning_only": true,
+    "preserves_existing_scientific_evidence": true,
+    "preserves_t011_r1_thresholds": true,
+    "sample_seed": 20261217,
+    "sealed_test_access": false,
+    "t012": false
+  },
+  "task": "T011-R2"
+}

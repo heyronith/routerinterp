@@ -1,0 +1,36 @@
+{
+  "scientific_results_modified": false,
+  "summary": {
+    "action": "Documented only under $0 planning; no scientific recomputation.",
+    "t011_r1_addendum_path_indirect_dependency": true,
+    "t011_r1_primary_path_indirect_dependency": false
+  },
+  "t011_r1_addendum_residualization": {
+    "assessment": "Addendum OLS coefficients are fit on outer-OOF scores whose generating models could include current test topics when those train rows were scored in other folds. Point estimates remain useful for audit, but residual AUROC from this path is not leak-free nested inference.",
+    "evidence_in_source": {
+      "does_not_call_crossfit_helpers": true,
+      "fits_on_oof_train_slice": true,
+      "uses_tfidf_oof_train": true
+    },
+    "held_out_topics_in_residualization_coefficient_fit": false,
+    "indirect_cross_fold_dependency_in_coefficient_fit": true,
+    "path": "src/routerinterp/representations/t011_r1/addendum.py::evaluate_primary_relaxation_on_rvc",
+    "recommended_correction_if_rerun": "Re-crossfit direction and TF-IDF scores within each outer-train split before fitting residualization coefficients (mirror nested_crossfit_residualize).",
+    "test_side_scores": "outer_oof_direction_and_tfidf",
+    "train_side_scores": "outer_oof_direction_and_tfidf"
+  },
+  "t011_r1_nested_residualization": {
+    "assessment": "Coefficient fit uses train-only nested cross-fit scores; current outer-test topics are excluded from that fit.",
+    "evidence_in_source": {
+      "calls_crossfit_probe_on_train": true,
+      "calls_crossfit_tfidf_on_train": true,
+      "flag_outer_held_out_false": true
+    },
+    "held_out_topics_in_residualization_coefficient_fit": false,
+    "indirect_cross_fold_dependency_in_coefficient_fit": false,
+    "path": "src/routerinterp/representations/t011_r1/residual.py::nested_crossfit_residualize",
+    "test_side_scores": "outer_oof_probe_and_tfidf",
+    "train_side_scores": "re_crossfit_within_outer_train"
+  },
+  "task": "T011-R2"
+}

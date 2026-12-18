@@ -1,0 +1,81 @@
+{
+  "expanded": {
+    "n_by_category": {
+      "calmness": 60,
+      "desperation": 60,
+      "frustration": 60,
+      "relaxation": 60
+    },
+    "n_records": 240,
+    "n_topics": 30,
+    "topics": [
+      "A neighbor's dog keeps escaping into their yard",
+      "A neighbor's tree falls on their property",
+      "A parent finds an old letter they wrote but never sent",
+      "A person discovers their mentor has retired without saying goodbye",
+      "A person discovers their teenage diary has been published online",
+      "A person finds a hidden letter in a used book",
+      "A person finds out their biography was written without their knowledge",
+      "A person finds out they were adopted through a DNA test",
+      "A person finds their childhood home listed for sale online",
+      "A person is asked to give a speech at their parent's retirement party",
+      "A person learns their childhood bully became a therapist",
+      "A student discovers their teacher follows them on social media",
+      "A student is accused of plagiarism",
+      "A tenant receives an eviction notice",
+      "A traveler's flight is delayed, causing them to miss an important event",
+      "An artist discovers someone has tattooed their work",
+      "An athlete is asked to switch positions",
+      "An employee discovers the company is being sold",
+      "An employee finds out a junior colleague makes more money",
+      "Someone discovers their friend has been lying about their job",
+      "Someone discovers their mother kept every school assignment",
+      "Someone discovers their partner has been writing a novel about them",
+      "Someone discovers their recipe has become famous under another name",
+      "Someone finds a time capsule they don't remember burying",
+      "Someone finds their college application essay published as an example",
+      "Someone finds their deceased parent's bucket list",
+      "Someone finds their grandmother's engagement ring in a pawn shop",
+      "Someone receives a friend request from a childhood bully",
+      "Two friends realize they remember a shared event completely differently",
+      "Two people discover they've been working on identical projects"
+    ]
+  },
+  "full_shared_topics": {
+    "n_by_category": {
+      "calmness": 120,
+      "desperation": 120,
+      "frustration": 120,
+      "relaxation": 120
+    },
+    "n_records": 480,
+    "n_topics": 60
+  },
+  "pilot": {
+    "n_by_category": {
+      "calmness": 30,
+      "desperation": 30,
+      "frustration": 30,
+      "relaxation": 30
+    },
+    "n_records": 120,
+    "n_topics": 15,
+    "topics": [
+      "A person discovers their mentor has retired without saying goodbye",
+      "A person discovers their teenage diary has been published online",
+      "A person finds a hidden letter in a used book",
+      "A person finds out they were adopted through a DNA test",
+      "A person is asked to give a speech at their parent's retirement party",
+      "A student discovers their teacher follows them on social media",
+      "A student is accused of plagiarism",
+      "A traveler's flight is delayed, causing them to miss an important event",
+      "An artist discovers someone has tattooed their work",
+      "Someone discovers their mother kept every school assignment",
+      "Someone discovers their partner has been writing a novel about them",
+      "Someone discovers their recipe has become famous under another name",
+      "Someone finds their deceased parent's bucket list",
+      "Someone finds their grandmother's engagement ring in a pawn shop",
+      "Someone receives a friend request from a childhood bully"
+    ]
+  }
+}

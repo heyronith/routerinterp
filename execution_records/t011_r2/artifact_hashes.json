@@ -1,0 +1,11 @@
+{
+  "PLAN.md": "ca07ce74a2812af1c011af149361075dac8b2919e85b2b665f960e9bc5b39fff",
+  "analysis_spec.json": "63e90a423dec755267ec483bb9cad26e5d72a51aac3e92439ec42c9b36a24ad4",
+  "cost_runtime_estimates.json": "ba7737f227c557898b28eff961f7c7c4b1c2cccf569ee7e9aff5170c9a940425",
+  "metrics_and_acceptance_criteria.json": "84ba265ff1a39af465447a973cc66c412533c708782531d361e5f243944dde0c",
+  "provenance.json": "76babd19fcbc4480ea4f790d7c4172eef9bff5b5741d05c1d638d5d02ac4d3fc",
+  "residualization_dependency_audit.json": "82492064787f6c84460c7ad43cdde1b21826f115705955210ed0cb038e2998c8",
+  "sample_pilot.json": "c766e92d5276c6082ba31ed13ce645fbeee6cbfa5d8f3ccbd5f72f4c892112e5",
+  "sample_tiers_summary.json": "8dc599a7b52aae5b0fe3011e066ecb079ccfd6fa1472c80488197d6cd7ab719e",
+  "summary.json": "62ae907f495ad3aa69c16320dfe1e230e27747068960d76385542754fbfa4371"
+}

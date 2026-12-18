@@ -1,0 +1,62 @@
+{
+  "anchor": {
+    "measured_usd_per_narrative": 0.001198492972972973,
+    "planning_cost_multiplier": 5.0,
+    "planning_fixed_overhead_usd": 0.25,
+    "source": "execution_records/t010_b_r1 measured platform billing",
+    "wall_seconds_per_narrative": 1.6687348460243243
+  },
+  "gpu_execution_authorized_now": false,
+  "note": "Estimates are planning-only. No GPU jobs are launched by T011-R2. A future authorized execution task must freeze a tier and ceiling before launch.",
+  "this_task_budget_usd": 0.0,
+  "tiers": {
+    "expanded": {
+      "estimated_measured_usd_from_t010_b_r1_rate": 0.5752766270270271,
+      "estimated_wall_minutes": 13.349878768194595,
+      "estimated_wall_seconds": 800.9927260916756,
+      "n_categories": 4,
+      "n_gpu_extractions": 480,
+      "n_independent_sessions": 2,
+      "n_topics": 30,
+      "n_unique_records": 240,
+      "planning_ceiling_usd_conservative": 3.1263831351351357,
+      "records_per_topic_per_category": 2,
+      "sessions": [
+        "t011_r2_session_a_controlled",
+        "t011_r2_session_b_controlled"
+      ]
+    },
+    "full_shared_topics": {
+      "estimated_measured_usd_from_t010_b_r1_rate": 1.1505532540540542,
+      "estimated_wall_minutes": 26.69975753638919,
+      "estimated_wall_seconds": 1601.9854521833513,
+      "n_categories": 4,
+      "n_gpu_extractions": 960,
+      "n_independent_sessions": 2,
+      "n_topics": 60,
+      "n_unique_records": 480,
+      "planning_ceiling_usd_conservative": 6.002766270270271,
+      "records_per_topic_per_category": 2,
+      "sessions": [
+        "t011_r2_session_a_controlled",
+        "t011_r2_session_b_controlled"
+      ]
+    },
+    "pilot_recommended": {
+      "estimated_measured_usd_from_t010_b_r1_rate": 0.28763831351351354,
+      "estimated_wall_minutes": 6.674939384097297,
+      "estimated_wall_seconds": 400.4963630458378,
+      "n_categories": 4,
+      "n_gpu_extractions": 240,
+      "n_independent_sessions": 2,
+      "n_topics": 15,
+      "n_unique_records": 120,
+      "planning_ceiling_usd_conservative": 1.6881915675675678,
+      "records_per_topic_per_category": 2,
+      "sessions": [
+        "t011_r2_session_a_controlled",
+        "t011_r2_session_b_controlled"
+      ]
+    }
+  }
+}

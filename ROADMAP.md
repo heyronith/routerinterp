@@ -145,6 +145,7 @@ IPR-02 cleared. T009 construct-selection amendment and T010 readiness are execut
 | T010-R8 | Pretrained smoke execution (`$5` cumulative planning budget; one smoke run) | **Executed** — 48 vectors of dimension 1536 extracted; evidence `execution_records/t010_r8/`; awaiting independent audit |
 | T011 | Representation validation (end-of-core decodability; lexical, stylistic, topic, VAD, discriminant controls) | **Executed** — evidence `execution_records/t011/`; awaiting independent audit |
 | T011-R1 | Corrected nested discovery analysis (Modal CPU; `$30` cumulative) | **Executed** — 24/24 iterations, 4800/4800 perms; evidence `execution_records/t011_r1/`; stop for independent audit |
+| T011-R2 | Session reproducibility and scientific feasibility plan (`$0`) | **Executed (planning only)** — paired re-extraction design, frozen acceptance criteria, residualization audit; evidence `execution_records/t011_r2/`; stop for independent review |
 | T012 | Router visibility | Not started |
 | IPR-03 | Phase 3 external review | Pending (after T012) |
 

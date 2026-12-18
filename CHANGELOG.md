@@ -4,6 +4,12 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T011-R2 — Session reproducibility plan (2026-12-17)
+
+- Designed a minimal topic-balanced paired re-extraction experiment (15×4×2 = 120 records) with frozen acceptance criteria and cost/runtime estimates.
+- Audited lexical residualization cross-fold dependencies (primary nested path clean; addendum OOF-fit path indirectly dependent).
+- Corrected artifact-hash generation to finalize manifests after all other evidence writes. `$0` planning only; no GPU/T012/sealed-test. Evidence `execution_records/t011_r2/`.
+
 ### T011-R1 — Targeted audit addendum (2026-12-17)
 
 - Evaluated primary relaxation topic-held-out fold directions on relaxation-versus-calmness without rerunning permutations.

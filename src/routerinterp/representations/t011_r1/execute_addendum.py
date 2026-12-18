@@ -11,20 +11,22 @@ from routerinterp.representations.t011.io import refuse_test_path_open
 from routerinterp.representations.t011_r1.addendum import archive_addendum, run_addendum
 from routerinterp.representations.t011_r1.execute import _write, original_t011_hashes
 from routerinterp.representations.t011_r1.spec import EVIDENCE_DIRNAME
+from routerinterp.representations.t011_r2.provenance import write_artifact_hashes
 
 
 def main() -> None:
     refuse_test_path_open()
-    # Allow dirty tree only for evidence writes after provenance bind of HEAD.
+    # Bind HEAD first; evidence writes follow. Hash manifest is written last.
     sha, tree = require_verified_git_sha(allow_dirty=True)
     root = repo_root()
     original_before = original_t011_hashes(root)
     payload = run_addendum(root)
-    hashes = archive_addendum(root, payload)
+    archive_addendum(root, payload)
     original_after = original_t011_hashes(root)
     if original_after != original_before:
         raise RuntimeError("original T011 evidence hashes changed during addendum")
     evidence = root / "execution_records" / EVIDENCE_DIRNAME / "addendum"
+    eoc = payload["summary"]["primary_relaxation_direction_on_rvc_end_of_core"]
     report = {
         "task": "T011-R1-addendum",
         "ok": True,
@@ -37,19 +39,16 @@ def main() -> None:
         "test_narratives_accessed": False,
         "t012_started": False,
         "thresholds_modified": False,
-        "primary_relaxation_on_rvc_eoc": payload["summary"][
-            "primary_relaxation_direction_on_rvc_end_of_core"
-        ],
+        "primary_relaxation_on_rvc_eoc": eoc,
         "solver_audit_summary": payload["summary"]["solver_audit_summary"],
-        "artifact_hashes": hashes,
         "session_confound_doc": (
             "docs/T011_R1_SESSION_CONFOUND_AND_REPRODUCIBILITY.md"
         ),
         "original_t011_preserved": True,
+        "artifact_hash_order": "artifact_hashes_json_written_last",
     }
     _write(evidence / "report_summary.json", report)
     md = evidence / "REPORT.md"
-    eoc = report["primary_relaxation_on_rvc_eoc"]
     md.write_text(
         "\n".join(
             [
@@ -88,6 +87,9 @@ def main() -> None:
         ),
         encoding="utf-8",
     )
+    # Finalize hashes only after report artifacts exist and will not change.
+    hashes = write_artifact_hashes(evidence)
+    report["n_artifact_hashes"] = len(hashes)
     print(json.dumps(report, indent=2, sort_keys=True))
 
 

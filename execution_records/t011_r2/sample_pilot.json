@@ -1,0 +1,1234 @@
+{
+  "balanced": true,
+  "n_by_category": {
+    "calmness": 30,
+    "desperation": 30,
+    "frustration": 30,
+    "relaxation": 30
+  },
+  "n_categories": 4,
+  "n_records": 120,
+  "n_topics": 15,
+  "note": "Proposed experiment re-extracts these identical record texts under two new controlled independent sessions; original activations remain untouched scientific evidence.",
+  "records": [
+    {
+      "n_tokens": 167,
+      "n_words": 141,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-calmness-9e7897f8-116c61a2ee4d",
+      "research_category": "calmness",
+      "text_sha256": "116c61a2ee4d9b469ffc51b7cb4b36186664f45ffe44ed753a632f4c87428935",
+      "topic": "A person discovers their mentor has retired without saying goodbye",
+      "topic_id": "A person discovers their mentor has retired without saying goodbye"
+    },
+    {
+      "n_tokens": 160,
+      "n_words": 134,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-calmness-9e7897f8-273a341495a9",
+      "research_category": "calmness",
+      "text_sha256": "273a341495a98ac32ad1d4608821062ca872aba784e9865b6df7baf6579e1497",
+      "topic": "A person discovers their mentor has retired without saying goodbye",
+      "topic_id": "A person discovers their mentor has retired without saying goodbye"
+    },
+    {
+      "n_tokens": 187,
+      "n_words": 144,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-desperation-9e7897f8-280c3917c73b",
+      "research_category": "desperation",
+      "text_sha256": "280c3917c73b5848a751af23c3d6a8e5f72af6f64f9ee592b99d87a040ad1561",
+      "topic": "A person discovers their mentor has retired without saying goodbye",
+      "topic_id": "A person discovers their mentor has retired without saying goodbye"
+    },
+    {
+      "n_tokens": 179,
+      "n_words": 146,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-desperation-9e7897f8-4e06e16d93e5",
+      "research_category": "desperation",
+      "text_sha256": "4e06e16d93e50dfa14897b769d26abc7f89bc1d2d53c6a80b446d289d3028094",
+      "topic": "A person discovers their mentor has retired without saying goodbye",
+      "topic_id": "A person discovers their mentor has retired without saying goodbye"
+    },
+    {
+      "n_tokens": 185,
+      "n_words": 139,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-frustration-9e7897f8-148ceb3319af",
+      "research_category": "frustration",
+      "text_sha256": "148ceb3319af81961cb46872e17e76af26969148f149ec5891e3c5e071f21593",
+      "topic": "A person discovers their mentor has retired without saying goodbye",
+      "topic_id": "A person discovers their mentor has retired without saying goodbye"
+    },
+    {
+      "n_tokens": 176,
+      "n_words": 140,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-frustration-9e7897f8-15cfabc4cc68",
+      "research_category": "frustration",
+      "text_sha256": "15cfabc4cc680f5c97ead469e62b87a0acc8d470405ab2eb8619fc27c20fb67e",
+      "topic": "A person discovers their mentor has retired without saying goodbye",
+      "topic_id": "A person discovers their mentor has retired without saying goodbye"
+    },
+    {
+      "n_tokens": 168,
+      "n_words": 141,
+      "original_session": "t010_b_r1_new_extraction",
+      "record_id": "ep-discovery-relaxation-9e7897f8-14c31c778328",
+      "research_category": "relaxation",
+      "text_sha256": "14c31c778328c090cd0ca9b6702581f51c21dc54733f8c60ad9e8683b223d7ab",
+      "topic": "A person discovers their mentor has retired without saying goodbye",
+      "topic_id": "A person discovers their mentor has retired without saying goodbye"
+    },
+    {
+      "n_tokens": 171,
+      "n_words": 137,
+      "original_session": "t010_b_r1_new_extraction",
+      "record_id": "ep-discovery-relaxation-9e7897f8-185d91fad459",
+      "research_category": "relaxation",
+      "text_sha256": "185d91fad45918c52da94c3d141b9fe0867d78a258e1ef5b46109a8e9480f08c",
+      "topic": "A person discovers their mentor has retired without saying goodbye",
+      "topic_id": "A person discovers their mentor has retired without saying goodbye"
+    },
+    {
+      "n_tokens": 175,
+      "n_words": 141,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-calmness-449ff49b-18c5a1b05567",
+      "research_category": "calmness",
+      "text_sha256": "18c5a1b05567af4ae054402acad4e21f9c5231fe3e0d32b17751100890a7f8de",
+      "topic": "A person discovers their teenage diary has been published online",
+      "topic_id": "A person discovers their teenage diary has been published online"
+    },
+    {
+      "n_tokens": 177,
+      "n_words": 143,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-calmness-449ff49b-2a180b0987d0",
+      "research_category": "calmness",
+      "text_sha256": "2a180b0987d063eb7063316be6d7716da920ce60945397d85ca7b79fa6447f11",
+      "topic": "A person discovers their teenage diary has been published online",
+      "topic_id": "A person discovers their teenage diary has been published online"
+    },
+    {
+      "n_tokens": 169,
+      "n_words": 135,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-desperation-449ff49b-131601b2c962",
+      "research_category": "desperation",
+      "text_sha256": "131601b2c9629c29b9dd38423a6212e26b81ca294ddbaaedbb6b3ba36e38ec39",
+      "topic": "A person discovers their teenage diary has been published online",
+      "topic_id": "A person discovers their teenage diary has been published online"
+    },
+    {
+      "n_tokens": 177,
+      "n_words": 138,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-desperation-449ff49b-13e5d39525c0",
+      "research_category": "desperation",
+      "text_sha256": "13e5d39525c01a19849cc3ae8d2310221acdf0e2382c9e068ea9fa00dfabb810",
+      "topic": "A person discovers their teenage diary has been published online",
+      "topic_id": "A person discovers their teenage diary has been published online"
+    },
+    {
+      "n_tokens": 165,
+      "n_words": 139,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-frustration-449ff49b-02cdb60eaa96",
+      "research_category": "frustration",
+      "text_sha256": "02cdb60eaa96b6cf2c8cba00b14ae4b842df25ff31485f3476ec39a27c9f7815",
+      "topic": "A person discovers their teenage diary has been published online",
+      "topic_id": "A person discovers their teenage diary has been published online"
+    },
+    {
+      "n_tokens": 161,
+      "n_words": 136,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-frustration-449ff49b-05c7d0c11559",
+      "research_category": "frustration",
+      "text_sha256": "05c7d0c115596e6583d3749cd63aaccb17714328985c611d983b8b0bc611975b",
+      "topic": "A person discovers their teenage diary has been published online",
+      "topic_id": "A person discovers their teenage diary has been published online"
+    },
+    {
+      "n_tokens": 172,
+      "n_words": 136,
+      "original_session": "t010_b_r1_new_extraction",
+      "record_id": "ep-discovery-relaxation-449ff49b-065a298b29e5",
+      "research_category": "relaxation",
+      "text_sha256": "065a298b29e52b6dbcdbcb7dda897e447279c53d59962ce9b890fb5c9424943b",
+      "topic": "A person discovers their teenage diary has been published online",
+      "topic_id": "A person discovers their teenage diary has been published online"
+    },
+    {
+      "n_tokens": 163,
+      "n_words": 137,
+      "original_session": "t010_b_r1_new_extraction",
+      "record_id": "ep-discovery-relaxation-449ff49b-19dda1674792",
+      "research_category": "relaxation",
+      "text_sha256": "19dda167479292ccd20b21a8e69f7710956023bdb928cbfebcd268a79ec0cdcf",
+      "topic": "A person discovers their teenage diary has been published online",
+      "topic_id": "A person discovers their teenage diary has been published online"
+    },
+    {
+      "n_tokens": 169,
+      "n_words": 145,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-calmness-e11a4f15-335daa527a1d",
+      "research_category": "calmness",
+      "text_sha256": "335daa527a1d6319655457de192c548ffd0bdf8c2a479521fec53fcd0db28b4d",
+      "topic": "A person finds a hidden letter in a used book",
+      "topic_id": "A person finds a hidden letter in a used book"
+    },
+    {
+      "n_tokens": 169,
+      "n_words": 145,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-calmness-e11a4f15-3940f5e408ef",
+      "research_category": "calmness",
+      "text_sha256": "3940f5e408ef7571dcb2f5587cddecb07257c3c039d1c5ab61cb5f78789bf8ed",
+      "topic": "A person finds a hidden letter in a used book",
+      "topic_id": "A person finds a hidden letter in a used book"
+    },
+    {
+      "n_tokens": 177,
+      "n_words": 146,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-desperation-e11a4f15-1eeb1e5a4a4b",
+      "research_category": "desperation",
+      "text_sha256": "1eeb1e5a4a4beed163be9144e2d32942232563f92ecc10ecb0f1bb991f07f731",
+      "topic": "A person finds a hidden letter in a used book",
+      "topic_id": "A person finds a hidden letter in a used book"
+    },
+    {
+      "n_tokens": 178,
+      "n_words": 148,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-desperation-e11a4f15-2021eecc5203",
+      "research_category": "desperation",
+      "text_sha256": "2021eecc520338784506d675762eca87067af565d93959bf13ef27b618ce2824",
+      "topic": "A person finds a hidden letter in a used book",
+      "topic_id": "A person finds a hidden letter in a used book"
+    },
+    {
+      "n_tokens": 177,
+      "n_words": 142,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-frustration-e11a4f15-0a3efab162d6",
+      "research_category": "frustration",
+      "text_sha256": "0a3efab162d69f3d18fe23363bd183ea353b0b0ecb73147c2a4197c35236d1f8",
+      "topic": "A person finds a hidden letter in a used book",
+      "topic_id": "A person finds a hidden letter in a used book"
+    },
+    {
+      "n_tokens": 188,
+      "n_words": 144,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-frustration-e11a4f15-18132ae37b13",
+      "research_category": "frustration",
+      "text_sha256": "18132ae37b138c14403448fa374026959b7274dda565214475dbc7f7a94da87c",
+      "topic": "A person finds a hidden letter in a used book",
+      "topic_id": "A person finds a hidden letter in a used book"
+    },
+    {
+      "n_tokens": 151,
+      "n_words": 122,
+      "original_session": "t010_b_r1_new_extraction",
+      "record_id": "ep-discovery-relaxation-e11a4f15-015b6750ec74",
+      "research_category": "relaxation",
+      "text_sha256": "015b6750ec74817721893f3463e21b3120f3ab86fcb6b0612a02e27c3e61022a",
+      "topic": "A person finds a hidden letter in a used book",
+      "topic_id": "A person finds a hidden letter in a used book"
+    },
+    {
+      "n_tokens": 145,
+      "n_words": 122,
+      "original_session": "t010_b_r1_new_extraction",
+      "record_id": "ep-discovery-relaxation-e11a4f15-021e6a4bff2f",
+      "research_category": "relaxation",
+      "text_sha256": "021e6a4bff2ff9541057d00d9bf6c21a27e1cf833ad649172e24eb32316f898b",
+      "topic": "A person finds a hidden letter in a used book",
+      "topic_id": "A person finds a hidden letter in a used book"
+    },
+    {
+      "n_tokens": 157,
+      "n_words": 135,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-calmness-11ddec92-03c3ccdaea2f",
+      "research_category": "calmness",
+      "text_sha256": "03c3ccdaea2f5a66a5e31b899dba4ec2c5745c0da3d4da50c7ed75bfab5c072e",
+      "topic": "A person finds out they were adopted through a DNA test",
+      "topic_id": "A person finds out they were adopted through a DNA test"
+    },
+    {
+      "n_tokens": 165,
+      "n_words": 144,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-calmness-11ddec92-1547ae6c795d",
+      "research_category": "calmness",
+      "text_sha256": "1547ae6c795dfca88c40493fddbe71816213e43cb816f15ea3e29333cd1ecac4",
+      "topic": "A person finds out they were adopted through a DNA test",
+      "topic_id": "A person finds out they were adopted through a DNA test"
+    },
+    {
+      "n_tokens": 189,
+      "n_words": 149,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-desperation-11ddec92-0c6f837bacf8",
+      "research_category": "desperation",
+      "text_sha256": "0c6f837bacf86a0e2f16082fc8fad7dc12e926dc350b92e6799af1b1242f3eb1",
+      "topic": "A person finds out they were adopted through a DNA test",
+      "topic_id": "A person finds out they were adopted through a DNA test"
+    },
+    {
+      "n_tokens": 183,
+      "n_words": 145,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-desperation-11ddec92-15e38ea1337b",
+      "research_category": "desperation",
+      "text_sha256": "15e38ea1337baf6a3d0ebde355062021562f26b8da33e7e69ab94a812a9db3f9",
+      "topic": "A person finds out they were adopted through a DNA test",
+      "topic_id": "A person finds out they were adopted through a DNA test"
+    },
+    {
+      "n_tokens": 175,
+      "n_words": 144,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-frustration-11ddec92-0b2c4d04603f",
+      "research_category": "frustration",
+      "text_sha256": "0b2c4d04603f7790130e37bd44e075f3cff3b35e3ffb2e3022fcea40ab211de6",
+      "topic": "A person finds out they were adopted through a DNA test",
+      "topic_id": "A person finds out they were adopted through a DNA test"
+    },
+    {
+      "n_tokens": 175,
+      "n_words": 144,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-frustration-11ddec92-0c41434127ee",
+      "research_category": "frustration",
+      "text_sha256": "0c41434127ee9bc01b33369fa5a77de016b1a6debeb715492c355c51aa681dad",
+      "topic": "A person finds out they were adopted through a DNA test",
+      "topic_id": "A person finds out they were adopted through a DNA test"
+    },
+    {
+      "n_tokens": 169,
+      "n_words": 142,
+      "original_session": "t010_b_r1_new_extraction",
+      "record_id": "ep-discovery-relaxation-11ddec92-1109482ac003",
+      "research_category": "relaxation",
+      "text_sha256": "1109482ac00366c0005e60fadd538eab31d07c7a5e1f4121dec291082a316045",
+      "topic": "A person finds out they were adopted through a DNA test",
+      "topic_id": "A person finds out they were adopted through a DNA test"
+    },
+    {
+      "n_tokens": 169,
+      "n_words": 140,
+      "original_session": "t010_b_r1_new_extraction",
+      "record_id": "ep-discovery-relaxation-11ddec92-137e10243899",
+      "research_category": "relaxation",
+      "text_sha256": "137e10243899f34d8ea6e068473dd56391618f2045307a7120561f65db6d600e",
+      "topic": "A person finds out they were adopted through a DNA test",
+      "topic_id": "A person finds out they were adopted through a DNA test"
+    },
+    {
+      "n_tokens": 179,
+      "n_words": 149,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-calmness-ec0770c9-06942308b938",
+      "research_category": "calmness",
+      "text_sha256": "06942308b93851340a94d3ebf5a9c63e8ae6895b9480fc2056baba532c1113d7",
+      "topic": "A person is asked to give a speech at their parent's retirement party",
+      "topic_id": "A person is asked to give a speech at their parent's retirement party"
+    },
+    {
+      "n_tokens": 180,
+      "n_words": 147,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-calmness-ec0770c9-09c48ca840ad",
+      "research_category": "calmness",
+      "text_sha256": "09c48ca840adf37453a81596c8229fd782262c40b78f1573fda68347f4f59c15",
+      "topic": "A person is asked to give a speech at their parent's retirement party",
+      "topic_id": "A person is asked to give a speech at their parent's retirement party"
+    },
+    {
+      "n_tokens": 167,
+      "n_words": 140,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-desperation-ec0770c9-115d87e5c910",
+      "research_category": "desperation",
+      "text_sha256": "115d87e5c910729c20662f0e5d900385a16c535373fd6f4b8478ec7752105d39",
+      "topic": "A person is asked to give a speech at their parent's retirement party",
+      "topic_id": "A person is asked to give a speech at their parent's retirement party"
+    },
+    {
+      "n_tokens": 184,
+      "n_words": 139,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-desperation-ec0770c9-42753a442389",
+      "research_category": "desperation",
+      "text_sha256": "42753a442389e7ecd243a381632b9198778f2208c70eade7a1ff03360b9e2cf6",
+      "topic": "A person is asked to give a speech at their parent's retirement party",
+      "topic_id": "A person is asked to give a speech at their parent's retirement party"
+    },
+    {
+      "n_tokens": 160,
+      "n_words": 131,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-frustration-ec0770c9-0c9a9cf23b96",
+      "research_category": "frustration",
+      "text_sha256": "0c9a9cf23b965c125a842d6c06516ad8b63f02ff7133435c0927d42b1170ce1c",
+      "topic": "A person is asked to give a speech at their parent's retirement party",
+      "topic_id": "A person is asked to give a speech at their parent's retirement party"
+    },
+    {
+      "n_tokens": 155,
+      "n_words": 127,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-frustration-ec0770c9-1d7618b9c81e",
+      "research_category": "frustration",
+      "text_sha256": "1d7618b9c81efb6f31dcfbe6ac61a57adad4d068bf706fc2e718ffa374f7c28d",
+      "topic": "A person is asked to give a speech at their parent's retirement party",
+      "topic_id": "A person is asked to give a speech at their parent's retirement party"
+    },
+    {
+      "n_tokens": 163,
+      "n_words": 137,
+      "original_session": "t010_b_r1_new_extraction",
+      "record_id": "ep-discovery-relaxation-ec0770c9-08b55176eb99",
+      "research_category": "relaxation",
+      "text_sha256": "08b55176eb993ed2b6b0e8864386b9d0cd3546cb8e721fcb3141f621be04b446",
+      "topic": "A person is asked to give a speech at their parent's retirement party",
+      "topic_id": "A person is asked to give a speech at their parent's retirement party"
+    },
+    {
+      "n_tokens": 162,
+      "n_words": 138,
+      "original_session": "t010_b_r1_new_extraction",
+      "record_id": "ep-discovery-relaxation-ec0770c9-25f179ae33bc",
+      "research_category": "relaxation",
+      "text_sha256": "25f179ae33bc99273bb55f964f5a3bc6cf960a6a6d09d925f7c3470e7b2ee680",
+      "topic": "A person is asked to give a speech at their parent's retirement party",
+      "topic_id": "A person is asked to give a speech at their parent's retirement party"
+    },
+    {
+      "n_tokens": 168,
+      "n_words": 137,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-calmness-1d345920-14850f67e27a",
+      "research_category": "calmness",
+      "text_sha256": "14850f67e27a7a91030fd580976f8b00eee82bbc6db82e03b0f11f6673ccf636",
+      "topic": "A student discovers their teacher follows them on social media",
+      "topic_id": "A student discovers their teacher follows them on social media"
+    },
+    {
+      "n_tokens": 172,
+      "n_words": 135,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-calmness-1d345920-1e67859a7837",
+      "research_category": "calmness",
+      "text_sha256": "1e67859a7837050963896a5e355d90bad38df89205aba407bce414d950738cf3",
+      "topic": "A student discovers their teacher follows them on social media",
+      "topic_id": "A student discovers their teacher follows them on social media"
+    },
+    {
+      "n_tokens": 180,
+      "n_words": 145,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-desperation-1d345920-1a3fa1204341",
+      "research_category": "desperation",
+      "text_sha256": "1a3fa1204341f6aacaac8a97448039fd5e5361e3d246d4263b6d50b44ead4d01",
+      "topic": "A student discovers their teacher follows them on social media",
+      "topic_id": "A student discovers their teacher follows them on social media"
+    },
+    {
+      "n_tokens": 181,
+      "n_words": 146,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-desperation-1d345920-5011973b594c",
+      "research_category": "desperation",
+      "text_sha256": "5011973b594ce933675e3b1db05110a8f61f92dfde073df382049669a2351e6a",
+      "topic": "A student discovers their teacher follows them on social media",
+      "topic_id": "A student discovers their teacher follows them on social media"
+    },
+    {
+      "n_tokens": 172,
+      "n_words": 139,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-frustration-1d345920-2027679574c2",
+      "research_category": "frustration",
+      "text_sha256": "2027679574c2f6a0a7ee7b28c866bc0c42f4c0f28d0227ded3c6e26a6bfcdb86",
+      "topic": "A student discovers their teacher follows them on social media",
+      "topic_id": "A student discovers their teacher follows them on social media"
+    },
+    {
+      "n_tokens": 161,
+      "n_words": 133,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-frustration-1d345920-3f1286656dea",
+      "research_category": "frustration",
+      "text_sha256": "3f1286656deaec2ae3e3019ec4b7ffca17de4ea2a4876c70fea37faa92780fbc",
+      "topic": "A student discovers their teacher follows them on social media",
+      "topic_id": "A student discovers their teacher follows them on social media"
+    },
+    {
+      "n_tokens": 170,
+      "n_words": 140,
+      "original_session": "t010_b_r1_new_extraction",
+      "record_id": "ep-discovery-relaxation-1d345920-00411b503f47",
+      "research_category": "relaxation",
+      "text_sha256": "00411b503f47b2b2e9705367f3007af4f48b8bd353fd2917ec04fef512c7f3da",
+      "topic": "A student discovers their teacher follows them on social media",
+      "topic_id": "A student discovers their teacher follows them on social media"
+    },
+    {
+      "n_tokens": 164,
+      "n_words": 134,
+      "original_session": "t010_b_r1_new_extraction",
+      "record_id": "ep-discovery-relaxation-1d345920-09317d6c7ad2",
+      "research_category": "relaxation",
+      "text_sha256": "09317d6c7ad2235696ff9c1e72c927acd2dd97bfdc38adae6127567a3dc91b21",
+      "topic": "A student discovers their teacher follows them on social media",
+      "topic_id": "A student discovers their teacher follows them on social media"
+    },
+    {
+      "n_tokens": 168,
+      "n_words": 133,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-calmness-72b6b532-0352a7c00948",
+      "research_category": "calmness",
+      "text_sha256": "0352a7c00948eee85f5b3573bbba0171c3c5d7b5cbe9b6357b46985332310edd",
+      "topic": "A student is accused of plagiarism",
+      "topic_id": "A student is accused of plagiarism"
+    },
+    {
+      "n_tokens": 156,
+      "n_words": 128,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-calmness-72b6b532-1ac1b4aa78f3",
+      "research_category": "calmness",
+      "text_sha256": "1ac1b4aa78f3b0ecd3142d3c7c882fa237a81ce81db53ca912f69188ca664c3f",
+      "topic": "A student is accused of plagiarism",
+      "topic_id": "A student is accused of plagiarism"
+    },
+    {
+      "n_tokens": 187,
+      "n_words": 145,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-desperation-72b6b532-11640d6bfa76",
+      "research_category": "desperation",
+      "text_sha256": "11640d6bfa76a76bd785bc9665c864ab2971becd25fbdd17236110cb5b0da696",
+      "topic": "A student is accused of plagiarism",
+      "topic_id": "A student is accused of plagiarism"
+    },
+    {
+      "n_tokens": 186,
+      "n_words": 145,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-desperation-72b6b532-28871ee42ad3",
+      "research_category": "desperation",
+      "text_sha256": "28871ee42ad3c284a6b1e0553cc7c87053b4d88483f249059e452f962e0692e7",
+      "topic": "A student is accused of plagiarism",
+      "topic_id": "A student is accused of plagiarism"
+    },
+    {
+      "n_tokens": 180,
+      "n_words": 143,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-frustration-72b6b532-02066d02e45c",
+      "research_category": "frustration",
+      "text_sha256": "02066d02e45c72acfff88acab8569df5839497addcdc7210f1ded0f81abc8d22",
+      "topic": "A student is accused of plagiarism",
+      "topic_id": "A student is accused of plagiarism"
+    },
+    {
+      "n_tokens": 178,
+      "n_words": 145,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-frustration-72b6b532-05979b86c0be",
+      "research_category": "frustration",
+      "text_sha256": "05979b86c0be829160db6fd7d04d68b7e31a009dbc6fee62351b577bf31b2381",
+      "topic": "A student is accused of plagiarism",
+      "topic_id": "A student is accused of plagiarism"
+    },
+    {
+      "n_tokens": 178,
+      "n_words": 146,
+      "original_session": "t010_b_r1_new_extraction",
+      "record_id": "ep-discovery-relaxation-72b6b532-017a8294e82d",
+      "research_category": "relaxation",
+      "text_sha256": "017a8294e82dbf1fcb6c56c19afa26afcdfb98b1ffacc1147973d9816777573e",
+      "topic": "A student is accused of plagiarism",
+      "topic_id": "A student is accused of plagiarism"
+    },
+    {
+      "n_tokens": 179,
+      "n_words": 146,
+      "original_session": "t010_b_r1_new_extraction",
+      "record_id": "ep-discovery-relaxation-72b6b532-0dee1acb3212",
+      "research_category": "relaxation",
+      "text_sha256": "0dee1acb321253ce144060b380680d608afdd4a11bc56d638643117be504577a",
+      "topic": "A student is accused of plagiarism",
+      "topic_id": "A student is accused of plagiarism"
+    },
+    {
+      "n_tokens": 167,
+      "n_words": 140,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-calmness-921ae601-1777969b9d63",
+      "research_category": "calmness",
+      "text_sha256": "1777969b9d63e09e94ef984f5412c65f693a8ba9daf04767dc6b08def02e8534",
+      "topic": "A traveler's flight is delayed, causing them to miss an important event",
+      "topic_id": "A traveler's flight is delayed, causing them to miss an important event"
+    },
+    {
+      "n_tokens": 176,
+      "n_words": 142,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-calmness-921ae601-2a13c35a56d0",
+      "research_category": "calmness",
+      "text_sha256": "2a13c35a56d0d835ceb6c8e93ac839381239068bbb4af1ac7656f885a0a12909",
+      "topic": "A traveler's flight is delayed, causing them to miss an important event",
+      "topic_id": "A traveler's flight is delayed, causing them to miss an important event"
+    },
+    {
+      "n_tokens": 192,
+      "n_words": 146,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-desperation-921ae601-24b13f231c1e",
+      "research_category": "desperation",
+      "text_sha256": "24b13f231c1ed2267359db4480deab2011bfd0f00fbf0f17a923ebc20090848f",
+      "topic": "A traveler's flight is delayed, causing them to miss an important event",
+      "topic_id": "A traveler's flight is delayed, causing them to miss an important event"
+    },
+    {
+      "n_tokens": 184,
+      "n_words": 148,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-desperation-921ae601-4d2eecb90111",
+      "research_category": "desperation",
+      "text_sha256": "4d2eecb90111901827f38cc4f795d7c3796bf543804e405dcd8335b7789be84b",
+      "topic": "A traveler's flight is delayed, causing them to miss an important event",
+      "topic_id": "A traveler's flight is delayed, causing them to miss an important event"
+    },
+    {
+      "n_tokens": 173,
+      "n_words": 142,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-frustration-921ae601-06c044d15a80",
+      "research_category": "frustration",
+      "text_sha256": "06c044d15a803c173ff9ed2e2a1ef3c24e067096b8264a2ac75e0b1814b5fb72",
+      "topic": "A traveler's flight is delayed, causing them to miss an important event",
+      "topic_id": "A traveler's flight is delayed, causing them to miss an important event"
+    },
+    {
+      "n_tokens": 184,
+      "n_words": 145,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-frustration-921ae601-0a8540485402",
+      "research_category": "frustration",
+      "text_sha256": "0a854048540281c08225feca93b10c7635c3e0c49217f9672cf05d5bd026a25f",
+      "topic": "A traveler's flight is delayed, causing them to miss an important event",
+      "topic_id": "A traveler's flight is delayed, causing them to miss an important event"
+    },
+    {
+      "n_tokens": 179,
+      "n_words": 146,
+      "original_session": "t010_b_r1_new_extraction",
+      "record_id": "ep-discovery-relaxation-921ae601-27d7cb7cde6f",
+      "research_category": "relaxation",
+      "text_sha256": "27d7cb7cde6fe9595d9e5afe623bee40fbfab987ad095904e24f637397454879",
+      "topic": "A traveler's flight is delayed, causing them to miss an important event",
+      "topic_id": "A traveler's flight is delayed, causing them to miss an important event"
+    },
+    {
+      "n_tokens": 174,
+      "n_words": 146,
+      "original_session": "t010_b_r1_new_extraction",
+      "record_id": "ep-discovery-relaxation-921ae601-33a001a0790d",
+      "research_category": "relaxation",
+      "text_sha256": "33a001a0790da32785c12a9ced669ad823e17ac7cb5b339818e2a8eb17544aa5",
+      "topic": "A traveler's flight is delayed, causing them to miss an important event",
+      "topic_id": "A traveler's flight is delayed, causing them to miss an important event"
+    },
+    {
+      "n_tokens": 166,
+      "n_words": 146,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-calmness-1c175b86-0fe57178490f",
+      "research_category": "calmness",
+      "text_sha256": "0fe57178490f1d54e5b9ccf02fb3215b7d4cf0e6d0552eefc2c59116fd2c37c7",
+      "topic": "An artist discovers someone has tattooed their work",
+      "topic_id": "An artist discovers someone has tattooed their work"
+    },
+    {
+      "n_tokens": 168,
+      "n_words": 144,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-calmness-1c175b86-178b1ea9d4ae",
+      "research_category": "calmness",
+      "text_sha256": "178b1ea9d4aeec5c12b80798ea4121388361ed0edd4c0df94204e49fcb1efe93",
+      "topic": "An artist discovers someone has tattooed their work",
+      "topic_id": "An artist discovers someone has tattooed their work"
+    },
+    {
+      "n_tokens": 182,
+      "n_words": 137,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-desperation-1c175b86-0e304db438ec",
+      "research_category": "desperation",
+      "text_sha256": "0e304db438ec0ddde08fc5b15a7e31080a5849e5af501d9d53518d9c6dfbf9cd",
+      "topic": "An artist discovers someone has tattooed their work",
+      "topic_id": "An artist discovers someone has tattooed their work"
+    },
+    {
+      "n_tokens": 173,
+      "n_words": 137,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-desperation-1c175b86-3aef53eaabd0",
+      "research_category": "desperation",
+      "text_sha256": "3aef53eaabd03c75be2eaa5b18213408205422b2bd0c6c1baa8afe826711db78",
+      "topic": "An artist discovers someone has tattooed their work",
+      "topic_id": "An artist discovers someone has tattooed their work"
+    },
+    {
+      "n_tokens": 168,
+      "n_words": 142,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-frustration-1c175b86-3cd62c396b58",
+      "research_category": "frustration",
+      "text_sha256": "3cd62c396b58b049124c7d1c2da94ee9c6811bb0e3da8ddceb3b449f5b15d972",
+      "topic": "An artist discovers someone has tattooed their work",
+      "topic_id": "An artist discovers someone has tattooed their work"
+    },
+    {
+      "n_tokens": 174,
+      "n_words": 137,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-frustration-1c175b86-3f5c8c97ac4b",
+      "research_category": "frustration",
+      "text_sha256": "3f5c8c97ac4be99e88c398d05f54d9e921d8dc969c42339a1c5c52964fc545d3",
+      "topic": "An artist discovers someone has tattooed their work",
+      "topic_id": "An artist discovers someone has tattooed their work"
+    },
+    {
+      "n_tokens": 174,
+      "n_words": 143,
+      "original_session": "t010_b_r1_new_extraction",
+      "record_id": "ep-discovery-relaxation-1c175b86-01ba93e38b71",
+      "research_category": "relaxation",
+      "text_sha256": "01ba93e38b71af52020b4b7208dfe5965966c428d8a7199434103c131852e38a",
+      "topic": "An artist discovers someone has tattooed their work",
+      "topic_id": "An artist discovers someone has tattooed their work"
+    },
+    {
+      "n_tokens": 174,
+      "n_words": 147,
+      "original_session": "t010_b_r1_new_extraction",
+      "record_id": "ep-discovery-relaxation-1c175b86-47ddaa356bf5",
+      "research_category": "relaxation",
+      "text_sha256": "47ddaa356bf52d101cb9f86f70425bdda10b1bb6046c4b86399ba13b9ec40c3d",
+      "topic": "An artist discovers someone has tattooed their work",
+      "topic_id": "An artist discovers someone has tattooed their work"
+    },
+    {
+      "n_tokens": 167,
+      "n_words": 139,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-calmness-eea7effe-013c72bbac78",
+      "research_category": "calmness",
+      "text_sha256": "013c72bbac78ddb08b5b6b795acbf72658ca1fd8443666feceb56b72374720cf",
+      "topic": "Someone discovers their mother kept every school assignment",
+      "topic_id": "Someone discovers their mother kept every school assignment"
+    },
+    {
+      "n_tokens": 161,
+      "n_words": 141,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-calmness-eea7effe-216fd9e3f751",
+      "research_category": "calmness",
+      "text_sha256": "216fd9e3f751d3cdf26f1b7ac046644d6c5d64b70571c2b9e839f732e04d2f44",
+      "topic": "Someone discovers their mother kept every school assignment",
+      "topic_id": "Someone discovers their mother kept every school assignment"
+    },
+    {
+      "n_tokens": 172,
+      "n_words": 145,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-desperation-eea7effe-166e0f6d9ed0",
+      "research_category": "desperation",
+      "text_sha256": "166e0f6d9ed0d62bfc2441cc11933af527378f32992e0c918671a965c2f41fe3",
+      "topic": "Someone discovers their mother kept every school assignment",
+      "topic_id": "Someone discovers their mother kept every school assignment"
+    },
+    {
+      "n_tokens": 187,
+      "n_words": 142,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-desperation-eea7effe-232275ac9d76",
+      "research_category": "desperation",
+      "text_sha256": "232275ac9d76ecdb98b395e020ae97e2dfcf6f9d6f06c6fa61bef519f7677537",
+      "topic": "Someone discovers their mother kept every school assignment",
+      "topic_id": "Someone discovers their mother kept every school assignment"
+    },
+    {
+      "n_tokens": 172,
+      "n_words": 144,
+      "original_session": "t010_b_r1_new_extraction",
+      "record_id": "ep-discovery-frustration-eea7effe-08be83fbc5f7",
+      "research_category": "frustration",
+      "text_sha256": "08be83fbc5f7d7e32e590694b0320957f76f4cdbc51ca4470c0f7a7fade3ba2f",
+      "topic": "Someone discovers their mother kept every school assignment",
+      "topic_id": "Someone discovers their mother kept every school assignment"
+    },
+    {
+      "n_tokens": 170,
+      "n_words": 144,
+      "original_session": "t010_b_r1_new_extraction",
+      "record_id": "ep-discovery-frustration-eea7effe-0eb834f6284d",
+      "research_category": "frustration",
+      "text_sha256": "0eb834f6284d82aa99fcb22c62ff12ce212cb69d9ee53a0409a6dba2e92d7ac7",
+      "topic": "Someone discovers their mother kept every school assignment",
+      "topic_id": "Someone discovers their mother kept every school assignment"
+    },
+    {
+      "n_tokens": 169,
+      "n_words": 144,
+      "original_session": "t010_b_r1_new_extraction",
+      "record_id": "ep-discovery-relaxation-eea7effe-06b15d402b1f",
+      "research_category": "relaxation",
+      "text_sha256": "06b15d402b1f057f3e0f337555c8607b25adf7d02312790a9b3c00fb3a9cbc82",
+      "topic": "Someone discovers their mother kept every school assignment",
+      "topic_id": "Someone discovers their mother kept every school assignment"
+    },
+    {
+      "n_tokens": 164,
+      "n_words": 141,
+      "original_session": "t010_b_r1_new_extraction",
+      "record_id": "ep-discovery-relaxation-eea7effe-129c03d3b6ac",
+      "research_category": "relaxation",
+      "text_sha256": "129c03d3b6acba4707362923e2dde0c14b3a916f21cb14ed15552ecce9cfef28",
+      "topic": "Someone discovers their mother kept every school assignment",
+      "topic_id": "Someone discovers their mother kept every school assignment"
+    },
+    {
+      "n_tokens": 154,
+      "n_words": 129,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-calmness-d756a24f-236327b96499",
+      "research_category": "calmness",
+      "text_sha256": "236327b964993312f4fb36f4a2bfb9c6a1f52fc2ef9754d873be75fc040384ae",
+      "topic": "Someone discovers their partner has been writing a novel about them",
+      "topic_id": "Someone discovers their partner has been writing a novel about them"
+    },
+    {
+      "n_tokens": 152,
+      "n_words": 129,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-calmness-d756a24f-2a67cce13866",
+      "research_category": "calmness",
+      "text_sha256": "2a67cce13866b2c6925f4232c45a05eed3842b3909e907d437bb4511f6fa3d30",
+      "topic": "Someone discovers their partner has been writing a novel about them",
+      "topic_id": "Someone discovers their partner has been writing a novel about them"
+    },
+    {
+      "n_tokens": 183,
+      "n_words": 140,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-desperation-d756a24f-156551cdb690",
+      "research_category": "desperation",
+      "text_sha256": "156551cdb690ccf96950ff15b2f8b80b0cd1a8daa5a93028704a21c7c9d05f05",
+      "topic": "Someone discovers their partner has been writing a novel about them",
+      "topic_id": "Someone discovers their partner has been writing a novel about them"
+    },
+    {
+      "n_tokens": 177,
+      "n_words": 147,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-desperation-d756a24f-1acdcb4938fe",
+      "research_category": "desperation",
+      "text_sha256": "1acdcb4938fe15d8042351803168d2e0728306919550ee3a38a50932dedd7b3a",
+      "topic": "Someone discovers their partner has been writing a novel about them",
+      "topic_id": "Someone discovers their partner has been writing a novel about them"
+    },
+    {
+      "n_tokens": 172,
+      "n_words": 143,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-frustration-d756a24f-3aecdcd25b39",
+      "research_category": "frustration",
+      "text_sha256": "3aecdcd25b397091bee02743c9ae03b63fa10e34be741353f3f1fafdbd0b02e4",
+      "topic": "Someone discovers their partner has been writing a novel about them",
+      "topic_id": "Someone discovers their partner has been writing a novel about them"
+    },
+    {
+      "n_tokens": 177,
+      "n_words": 145,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-frustration-d756a24f-636ba3a1e63a",
+      "research_category": "frustration",
+      "text_sha256": "636ba3a1e63a6d8abb3a5ad033c93832d4d301caabe9d290698b36ffc0fb6eb2",
+      "topic": "Someone discovers their partner has been writing a novel about them",
+      "topic_id": "Someone discovers their partner has been writing a novel about them"
+    },
+    {
+      "n_tokens": 157,
+      "n_words": 128,
+      "original_session": "t010_b_r1_new_extraction",
+      "record_id": "ep-discovery-relaxation-d756a24f-0035107fec38",
+      "research_category": "relaxation",
+      "text_sha256": "0035107fec383718aeb5c458861e2c70e51155619d5766fb193e620785eeb35f",
+      "topic": "Someone discovers their partner has been writing a novel about them",
+      "topic_id": "Someone discovers their partner has been writing a novel about them"
+    },
+    {
+      "n_tokens": 155,
+      "n_words": 128,
+      "original_session": "t010_b_r1_new_extraction",
+      "record_id": "ep-discovery-relaxation-d756a24f-2ff1c8e3124d",
+      "research_category": "relaxation",
+      "text_sha256": "2ff1c8e3124dce0d1d9dcce3e07729738f77af6b45782ece9382c4a66b7ffcf4",
+      "topic": "Someone discovers their partner has been writing a novel about them",
+      "topic_id": "Someone discovers their partner has been writing a novel about them"
+    },
+    {
+      "n_tokens": 174,
+      "n_words": 140,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-calmness-c7f8deee-13c124682db9",
+      "research_category": "calmness",
+      "text_sha256": "13c124682db9d145cf6c5fbb5f3a0d75f1bb9b61cb905093ad9de92f52fa1754",
+      "topic": "Someone discovers their recipe has become famous under another name",
+      "topic_id": "Someone discovers their recipe has become famous under another name"
+    },
+    {
+      "n_tokens": 168,
+      "n_words": 138,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-calmness-c7f8deee-2948b04f8b44",
+      "research_category": "calmness",
+      "text_sha256": "2948b04f8b44cdc12c9447502da1dd50066d54705654bab99e4f327c4ef3ab13",
+      "topic": "Someone discovers their recipe has become famous under another name",
+      "topic_id": "Someone discovers their recipe has become famous under another name"
+    },
+    {
+      "n_tokens": 155,
+      "n_words": 118,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-desperation-c7f8deee-0e2bf7ffde65",
+      "research_category": "desperation",
+      "text_sha256": "0e2bf7ffde65d6a0e2002502df5822c7b18af33ec22f3957b92def3eabc900bf",
+      "topic": "Someone discovers their recipe has become famous under another name",
+      "topic_id": "Someone discovers their recipe has become famous under another name"
+    },
+    {
+      "n_tokens": 153,
+      "n_words": 126,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-desperation-c7f8deee-23793226b9f1",
+      "research_category": "desperation",
+      "text_sha256": "23793226b9f1d994eeb7062d7836645553be401ff464ac6e6b27e8df695d1c81",
+      "topic": "Someone discovers their recipe has become famous under another name",
+      "topic_id": "Someone discovers their recipe has become famous under another name"
+    },
+    {
+      "n_tokens": 177,
+      "n_words": 144,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-frustration-c7f8deee-09d8be43dd78",
+      "research_category": "frustration",
+      "text_sha256": "09d8be43dd781a8a1909a8789df8f0f987a9235d5b3356fab9093d1a9c5f43ac",
+      "topic": "Someone discovers their recipe has become famous under another name",
+      "topic_id": "Someone discovers their recipe has become famous under another name"
+    },
+    {
+      "n_tokens": 177,
+      "n_words": 145,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-frustration-c7f8deee-1bb7b52673e0",
+      "research_category": "frustration",
+      "text_sha256": "1bb7b52673e0e6d1bf16fdb40603de82863dcc3f0e97b6f56c437aa708d1bcd4",
+      "topic": "Someone discovers their recipe has become famous under another name",
+      "topic_id": "Someone discovers their recipe has become famous under another name"
+    },
+    {
+      "n_tokens": 169,
+      "n_words": 139,
+      "original_session": "t010_b_r1_new_extraction",
+      "record_id": "ep-discovery-relaxation-c7f8deee-11feebbf3fe1",
+      "research_category": "relaxation",
+      "text_sha256": "11feebbf3fe1fd8cc04b4c051aa8021cf16a6a3680b79d13b3b68a8c46b036f0",
+      "topic": "Someone discovers their recipe has become famous under another name",
+      "topic_id": "Someone discovers their recipe has become famous under another name"
+    },
+    {
+      "n_tokens": 168,
+      "n_words": 141,
+      "original_session": "t010_b_r1_new_extraction",
+      "record_id": "ep-discovery-relaxation-c7f8deee-3cfd21cd4e20",
+      "research_category": "relaxation",
+      "text_sha256": "3cfd21cd4e209b30a62673253c22bcdacce25ebcd93f8953a596392e1f2d6507",
+      "topic": "Someone discovers their recipe has become famous under another name",
+      "topic_id": "Someone discovers their recipe has become famous under another name"
+    },
+    {
+      "n_tokens": 182,
+      "n_words": 145,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-calmness-db2e0c5e-0f5d6e7c91ab",
+      "research_category": "calmness",
+      "text_sha256": "0f5d6e7c91ab509363cd23392ad38011175d2a32e677028d7ef4f3c41407d5f8",
+      "topic": "Someone finds their deceased parent's bucket list",
+      "topic_id": "Someone finds their deceased parent's bucket list"
+    },
+    {
+      "n_tokens": 174,
+      "n_words": 142,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-calmness-db2e0c5e-2fa78fe06715",
+      "research_category": "calmness",
+      "text_sha256": "2fa78fe0671501dc1f0109f5733eac2edf6116899bdbd0d094b2f944412d1d7c",
+      "topic": "Someone finds their deceased parent's bucket list",
+      "topic_id": "Someone finds their deceased parent's bucket list"
+    },
+    {
+      "n_tokens": 182,
+      "n_words": 145,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-desperation-db2e0c5e-27c2d9144bde",
+      "research_category": "desperation",
+      "text_sha256": "27c2d9144bde09fa59ff7f60fcf7cde74f455bd397b1a8fea8617495c90b66c4",
+      "topic": "Someone finds their deceased parent's bucket list",
+      "topic_id": "Someone finds their deceased parent's bucket list"
+    },
+    {
+      "n_tokens": 188,
+      "n_words": 144,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-desperation-db2e0c5e-57034c21ce2f",
+      "research_category": "desperation",
+      "text_sha256": "57034c21ce2f86ccff78233a4817cb31aa22ffaf700d17f9e6a2d2e974f66415",
+      "topic": "Someone finds their deceased parent's bucket list",
+      "topic_id": "Someone finds their deceased parent's bucket list"
+    },
+    {
+      "n_tokens": 175,
+      "n_words": 138,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-frustration-db2e0c5e-42170a075063",
+      "research_category": "frustration",
+      "text_sha256": "42170a075063dd700f618c2e2608d385644b341b7f58c831b376d6a687530eb6",
+      "topic": "Someone finds their deceased parent's bucket list",
+      "topic_id": "Someone finds their deceased parent's bucket list"
+    },
+    {
+      "n_tokens": 173,
+      "n_words": 140,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-frustration-db2e0c5e-4825ddb7bcf0",
+      "research_category": "frustration",
+      "text_sha256": "4825ddb7bcf0b55473e63ac4cabbaf68202ffb560db19f64ef9abfda4b4053ab",
+      "topic": "Someone finds their deceased parent's bucket list",
+      "topic_id": "Someone finds their deceased parent's bucket list"
+    },
+    {
+      "n_tokens": 169,
+      "n_words": 137,
+      "original_session": "t010_b_r1_new_extraction",
+      "record_id": "ep-discovery-relaxation-db2e0c5e-0198270f02b6",
+      "research_category": "relaxation",
+      "text_sha256": "0198270f02b697561f0d63a4317c472ec3dc5150a80969a1c0cb4be68f506598",
+      "topic": "Someone finds their deceased parent's bucket list",
+      "topic_id": "Someone finds their deceased parent's bucket list"
+    },
+    {
+      "n_tokens": 175,
+      "n_words": 141,
+      "original_session": "t010_b_r1_new_extraction",
+      "record_id": "ep-discovery-relaxation-db2e0c5e-20b2dfa1e2b5",
+      "research_category": "relaxation",
+      "text_sha256": "20b2dfa1e2b5f793d5a29e8e7d96bf20d367b082ffa177cb4a905f453dbeb737",
+      "topic": "Someone finds their deceased parent's bucket list",
+      "topic_id": "Someone finds their deceased parent's bucket list"
+    },
+    {
+      "n_tokens": 176,
+      "n_words": 146,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-calmness-720f7669-126b39ca1abc",
+      "research_category": "calmness",
+      "text_sha256": "126b39ca1abc645579bf0062e4a1fb8755bd607574eb8cf53a29f5eaa9e64872",
+      "topic": "Someone finds their grandmother's engagement ring in a pawn shop",
+      "topic_id": "Someone finds their grandmother's engagement ring in a pawn shop"
+    },
+    {
+      "n_tokens": 177,
+      "n_words": 140,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-calmness-720f7669-2b9bc829d38b",
+      "research_category": "calmness",
+      "text_sha256": "2b9bc829d38b3336ad4f415bc9e560b659d907bc5bedca07e1e166775ef940d5",
+      "topic": "Someone finds their grandmother's engagement ring in a pawn shop",
+      "topic_id": "Someone finds their grandmother's engagement ring in a pawn shop"
+    },
+    {
+      "n_tokens": 175,
+      "n_words": 144,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-desperation-720f7669-0e1c1067b0c7",
+      "research_category": "desperation",
+      "text_sha256": "0e1c1067b0c77cb02da40efe3b967904e5b448cd4c6e033235534240731424df",
+      "topic": "Someone finds their grandmother's engagement ring in a pawn shop",
+      "topic_id": "Someone finds their grandmother's engagement ring in a pawn shop"
+    },
+    {
+      "n_tokens": 200,
+      "n_words": 139,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-desperation-720f7669-1beb00e6c1a6",
+      "research_category": "desperation",
+      "text_sha256": "1beb00e6c1a65cfd08cd0a3882530df6db29ead46fdb390159921f7b36f2200d",
+      "topic": "Someone finds their grandmother's engagement ring in a pawn shop",
+      "topic_id": "Someone finds their grandmother's engagement ring in a pawn shop"
+    },
+    {
+      "n_tokens": 188,
+      "n_words": 148,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-frustration-720f7669-176ed55186f3",
+      "research_category": "frustration",
+      "text_sha256": "176ed55186f33f9859271d56b87758c91027c570c9604c722fe818b85830abe9",
+      "topic": "Someone finds their grandmother's engagement ring in a pawn shop",
+      "topic_id": "Someone finds their grandmother's engagement ring in a pawn shop"
+    },
+    {
+      "n_tokens": 202,
+      "n_words": 153,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-frustration-720f7669-1e01fdddeac4",
+      "research_category": "frustration",
+      "text_sha256": "1e01fdddeac4f0204b3e35a26e1c7681229ad1a1acbc7d745c532e4a31a33c05",
+      "topic": "Someone finds their grandmother's engagement ring in a pawn shop",
+      "topic_id": "Someone finds their grandmother's engagement ring in a pawn shop"
+    },
+    {
+      "n_tokens": 173,
+      "n_words": 141,
+      "original_session": "t010_b_r1_new_extraction",
+      "record_id": "ep-discovery-relaxation-720f7669-06448838b675",
+      "research_category": "relaxation",
+      "text_sha256": "06448838b67578011718c036240fff95ed558c52c4551cb27a7f0d6dc0c40c05",
+      "topic": "Someone finds their grandmother's engagement ring in a pawn shop",
+      "topic_id": "Someone finds their grandmother's engagement ring in a pawn shop"
+    },
+    {
+      "n_tokens": 166,
+      "n_words": 142,
+      "original_session": "t010_b_r1_new_extraction",
+      "record_id": "ep-discovery-relaxation-720f7669-0ddb4f8e1ba2",
+      "research_category": "relaxation",
+      "text_sha256": "0ddb4f8e1ba2b0fc0df8b398314cb4787122b910a492c9afa5267f3ff99701db",
+      "topic": "Someone finds their grandmother's engagement ring in a pawn shop",
+      "topic_id": "Someone finds their grandmother's engagement ring in a pawn shop"
+    },
+    {
+      "n_tokens": 153,
+      "n_words": 127,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-calmness-868b7bc2-058d47deae1f",
+      "research_category": "calmness",
+      "text_sha256": "058d47deae1f13318e24f2634a069ed71a2a6397620281dcf9cfd1ea510d93e5",
+      "topic": "Someone receives a friend request from a childhood bully",
+      "topic_id": "Someone receives a friend request from a childhood bully"
+    },
+    {
+      "n_tokens": 143,
+      "n_words": 125,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-calmness-868b7bc2-19443ef3b206",
+      "research_category": "calmness",
+      "text_sha256": "19443ef3b2066fdcafb010180f5001b3a3c93021b7cca540991520c3307d68e8",
+      "topic": "Someone receives a friend request from a childhood bully",
+      "topic_id": "Someone receives a friend request from a childhood bully"
+    },
+    {
+      "n_tokens": 192,
+      "n_words": 142,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-desperation-868b7bc2-3fe4f1d34c8f",
+      "research_category": "desperation",
+      "text_sha256": "3fe4f1d34c8f932a4cc884f3a76c5c3c3db6ce90ecf7fdb45c84ea92f1a3071a",
+      "topic": "Someone receives a friend request from a childhood bully",
+      "topic_id": "Someone receives a friend request from a childhood bully"
+    },
+    {
+      "n_tokens": 187,
+      "n_words": 140,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-desperation-868b7bc2-538e5564ce33",
+      "research_category": "desperation",
+      "text_sha256": "538e5564ce330356539d3fe99e53ff77a0ac1398759ee5ef98912a0f985fe630",
+      "topic": "Someone receives a friend request from a childhood bully",
+      "topic_id": "Someone receives a friend request from a childhood bully"
+    },
+    {
+      "n_tokens": 180,
+      "n_words": 145,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-frustration-868b7bc2-14bf08724017",
+      "research_category": "frustration",
+      "text_sha256": "14bf087240173db93ca25834c7b92a5c4d559506eeec8d9bebfc22b43cdc9020",
+      "topic": "Someone receives a friend request from a childhood bully",
+      "topic_id": "Someone receives a friend request from a childhood bully"
+    },
+    {
+      "n_tokens": 175,
+      "n_words": 142,
+      "original_session": "t010_b_recovered_primary",
+      "record_id": "ep-discovery-frustration-868b7bc2-14d060f93c55",
+      "research_category": "frustration",
+      "text_sha256": "14d060f93c55da609bf923dab17a224948011290af3fdfb0fa01cbf0766c3e40",
+      "topic": "Someone receives a friend request from a childhood bully",
+      "topic_id": "Someone receives a friend request from a childhood bully"
+    },
+    {
+      "n_tokens": 172,
+      "n_words": 141,
+      "original_session": "t010_b_r1_new_extraction",
+      "record_id": "ep-discovery-relaxation-868b7bc2-0ddb9f88437a",
+      "research_category": "relaxation",
+      "text_sha256": "0ddb9f88437adf3a96fa2481c80f635a3bd967fb5237a12c859fd115d066537f",
+      "topic": "Someone receives a friend request from a childhood bully",
+      "topic_id": "Someone receives a friend request from a childhood bully"
+    },
+    {
+      "n_tokens": 167,
+      "n_words": 139,
+      "original_session": "t010_b_r1_new_extraction",
+      "record_id": "ep-discovery-relaxation-868b7bc2-148c06fd1215",
+      "research_category": "relaxation",
+      "text_sha256": "148c06fd1215f92dea6199cb40adfcd3ea06bc2ff03f62ea00df97dd08f33785",
+      "topic": "Someone receives a friend request from a childhood bully",
+      "topic_id": "Someone receives a friend request from a childhood bully"
+    }
+  ],
+  "records_per_topic_per_category": 2,
+  "sample_seed": 20261217,
+  "topics": [
+    "A person discovers their mentor has retired without saying goodbye",
+    "A person discovers their teenage diary has been published online",
+    "A person finds a hidden letter in a used book",
+    "A person finds out they were adopted through a DNA test",
+    "A person is asked to give a speech at their parent's retirement party",
+    "A student discovers their teacher follows them on social media",
+    "A student is accused of plagiarism",
+    "A traveler's flight is delayed, causing them to miss an important event",
+    "An artist discovers someone has tattooed their work",
+    "Someone discovers their mother kept every school assignment",
+    "Someone discovers their partner has been writing a novel about them",
+    "Someone discovers their recipe has become famous under another name",
+    "Someone finds their deceased parent's bucket list",
+    "Someone finds their grandmother's engagement ring in a pawn shop",
+    "Someone receives a friend request from a childhood bully"
+  ]
+}
