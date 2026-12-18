@@ -1,0 +1,13 @@
+{
+  "already_spent_usd": 9.016736,
+  "ceiling_usd": 30.0,
+  "double_count_historical": false,
+  "elapsed_seconds": 5915.207700759,
+  "phase": "serial",
+  "phase_workers": 0.0,
+  "projected_spent_usd": 9.621178178446037,
+  "remaining_headroom_usd": 20.378821821553963,
+  "stage": "relaxation_versus_calmness.iteration_7.complete",
+  "stop_flag": false,
+  "this_run_accrued_usd": 0.6044421766394883
+}

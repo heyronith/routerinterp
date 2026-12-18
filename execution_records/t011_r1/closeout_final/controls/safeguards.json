@@ -1,0 +1,11 @@
+{
+  "accounting": "phase_aware_workers_plus_coordinator",
+  "already_spent_usd": 9.016736,
+  "ceiling_usd": 30.0,
+  "double_count_historical": false,
+  "full_wave_rate_usd_per_sec": 0.00231528,
+  "max_runtime_seconds": 86400.0,
+  "scaledown_overhead_seconds": 10.0,
+  "serial_rate_usd_per_sec": 7.015999999999999e-05,
+  "startup_overhead_seconds": 60.0
+}

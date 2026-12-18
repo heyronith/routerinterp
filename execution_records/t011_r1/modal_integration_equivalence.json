@@ -1,7 +1,7 @@
 {
   "allocated_worker_cpu_cores": 1.0,
-  "app_id": "ap-nEATIcawtan3dOKO0GJ0uc",
-  "elapsed_seconds": 12.053527832962573,
+  "app_id": "ap-wpMDVIz57h1FbVy08FW6GV",
+  "elapsed_seconds": 10.538946207961999,
   "gpu": null,
   "local_kernel": {
     "gpu": false,

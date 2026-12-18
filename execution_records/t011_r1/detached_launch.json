@@ -1,12 +1,12 @@
 {
   "aggregate_cpu_cores": 128,
-  "already_spent_usd": 4.681494,
+  "already_spent_usd": 9.016736,
   "app_state_after_detach": "ephemeral (detached)",
   "detached": true,
-  "function_call_id": "fc-01MA36T4WNTR6NGMTXNNTG6SS8",
-  "git_commit_sha": "67820c942479745da3d6231a2d8ac71703dbf751",
+  "function_call_id": "fc-01MA371Y6WGAP9RX4R1X6FSR1J",
+  "git_commit_sha": "b44046e1fd899842f63ed39b255b9099d29dd945",
   "laptop_shutdown_safe": true,
-  "modal_app_id": "ap-ojwmgu9YJaXNX1Gd9oTf8i",
+  "modal_app_id": "ap-wn6tbR17CkeJ5czCDBbOzy",
   "n_complete_iterations_seeded": 16,
   "planning_ceiling_usd": 30.0,
   "projected_usd": 13.851253370747873,
@@ -32,8 +32,8 @@
     7
   ],
   "remaining_contrast": "relaxation_versus_calmness",
-  "remaining_headroom_usd": 25.318506,
-  "started_at_utc": "2026-12-17T23:53:41.400795+00:00",
+  "remaining_headroom_usd": 20.983264,
+  "started_at_utc": "2026-12-17T23:57:55.159656+00:00",
   "tasks_after_detach": "1",
   "volume_mount": "/vol/t011_r1",
   "volume_name": "routerinterp-t011-r1"

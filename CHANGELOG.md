@@ -4,6 +4,12 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T011-R1 — Corrected analysis complete (2026-12-17)
+
+- Detached Modal app `ap-wn6tbR17CkeJ5czCDBbOzy` completed all 24 contrast-iterations and 4,800 permutation replicates on Volume `routerinterp-t011-r1`.
+- Original 16 checkpoint hashes unchanged. End-of-core probe feasibility met for desperation, relaxation, and relaxation-versus-calmness. Solver equivalence ok.
+- Cumulative Modal billing across all T011-R1 attempts ≈ `$12.19` under the `$30` ceiling; ledger consumed on scientific completion. No automatic retry, T012, or sealed-test access. Evidence `execution_records/t011_r1/`.
+
 ### T011-R1 — Complete remaining analysis (continuation) (2026-12-17)
 
 - Phase-aware cloud spend accounting: workers billed only while allocated; historical Modal spend counted once against the cumulative `$30` ceiling (no double-count).

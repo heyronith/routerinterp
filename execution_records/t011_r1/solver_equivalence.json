@@ -1,0 +1,41 @@
+{
+  "atol": 1e-08,
+  "cases": [
+    {
+      "c_value": 1.0,
+      "d": 8,
+      "max_abs_diff": 0.0,
+      "n": 40,
+      "optimized_converged": true,
+      "optimized_n_iter": 6
+    },
+    {
+      "c_value": 0.1,
+      "d": 32,
+      "max_abs_diff": 0.0,
+      "n": 80,
+      "optimized_converged": true,
+      "optimized_n_iter": 5
+    },
+    {
+      "c_value": 10.0,
+      "d": 64,
+      "max_abs_diff": 0.0,
+      "n": 120,
+      "optimized_converged": true,
+      "optimized_n_iter": 10
+    },
+    {
+      "c_value": 0.01,
+      "d": 16,
+      "max_abs_diff": 0.0,
+      "n": 60,
+      "optimized_converged": true,
+      "optimized_n_iter": 3
+    }
+  ],
+  "max_abs_diff": 0.0,
+  "ok": true,
+  "optimized": "tracked_irls_same_update_rule",
+  "reference": "t011_irls_update_rule"
+}

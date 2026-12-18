@@ -1,5 +1,6 @@
 {
   "by_app_usd": {
+    "ap-1b8EeP6JHMS6rrbRMjDWhL": 0.000219,
     "ap-C8fSBb00RhthSqjRFi0aPS": 0.000208,
     "ap-KyacsEo4vM8wtrTjMUPIyM": 4.199515,
     "ap-LOuBvmuMCTu0pyX3eoYdDa": 0.088139,
@@ -7,14 +8,19 @@
     "ap-cdALqVNJNxlMoeCTbi6GRW": 0.00041,
     "ap-daTmiLRCmgUlvbVOMOMKPY": 1.3e-05,
     "ap-jMdAcqvKTomxK4ZjYLJuCo": 4.725187,
+    "ap-nEATIcawtan3dOKO0GJ0uc": 7e-05,
+    "ap-ojwmgu9YJaXNX1Gd9oTf8i": 0.001657,
     "ap-rTx8gOPRpsp2X4Gjd6EnL8": 0.000324,
-    "ap-ujh2LI6lJnUDKT6G2ECtVG": 0.000842
+    "ap-tPBGxmwIFPATC3ASpVPudl": 0.000211,
+    "ap-ujh2LI6lJnUDKT6G2ECtVG": 0.000842,
+    "ap-wn6tbR17CkeJ5czCDBbOzy": 3.17475,
+    "ap-wpMDVIz57h1FbVy08FW6GV": 0.000262
   },
-  "cumulative_spent_usd": 9.01479,
+  "cumulative_spent_usd": 12.191959,
   "double_count_into_phase_accrual": false,
   "note": "Historical Modal billing is recorded once as already_spent_usd. Phase-aware safeguards accrue only the current run on top.",
   "planning_ceiling_usd": 30.0,
-  "remaining_headroom_usd": 20.98521,
+  "remaining_headroom_usd": 17.808041,
   "run_id": "T011-R1-modal-cpu-corrected-analysis",
   "scientific_completion_required_for_ledger": true,
   "source": "modal_billing_today",

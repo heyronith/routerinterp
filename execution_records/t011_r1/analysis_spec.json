@@ -1,0 +1,71 @@
+{
+  "baseline": "66a9795b9fdcc84a4728fac8dda778bbaa40832a",
+  "frozen_before_performance_inspection": true,
+  "notes": {
+    "all_eight_iterations_reported": true,
+    "awaiting_corrected_computation": [
+      "fear_versus_other_affect",
+      "desperation_versus_anxiety",
+      "desperation_versus_fear",
+      "desperation_versus_frustration",
+      "relaxation_versus_anxiety",
+      "relaxation_versus_frustration",
+      "relaxation_versus_fear",
+      "desperation_versus_primary_neutral",
+      "relaxation_versus_primary_neutral",
+      "session_provenance"
+    ],
+    "bootstrap_seed": 20261217,
+    "causal_interventions": false,
+    "chance_auroc": 0.5,
+    "constructs_unchanged": true,
+    "corrected_priority_contrasts": [
+      "desperation_versus_other_affect",
+      "relaxation_versus_other_affect",
+      "relaxation_versus_calmness"
+    ],
+    "end_of_core_iteration": 7,
+    "feasibility_reporting": "end_of_core independent-probe AUROC permutation p <= 0.05 and topic-clustered 95% CI lower bound > 0.5",
+    "full_discovery_readout_probes_exported": true,
+    "identical_topic_folds_observed_and_permutation": true,
+    "logistic_c_grid": [
+      0.01,
+      0.1,
+      1.0,
+      10.0
+    ],
+    "logistic_max_iter": 40,
+    "logistic_tol": 1e-06,
+    "modal_cpu_configs": [
+      32,
+      64,
+      128
+    ],
+    "modal_planning_ceiling_usd": 30.0,
+    "modal_run_id": "T011-R1-modal-cpu-corrected-analysis",
+    "n_bootstrap": 2000,
+    "n_inner_folds": 4,
+    "n_outer_folds": 5,
+    "n_permutations": 200,
+    "n_workers": 8,
+    "nested_cross_fitted_residualization": true,
+    "original_evidence": "execution_records/t011/",
+    "outer_fold_seed": 20261216,
+    "outer_held_out_topics_excluded_from_nuisance_and_residualization": true,
+    "paid_modal_execution_authorized": true,
+    "paired_topic_clustered_auroc_difference_intervals": true,
+    "permutation_seed": 20261218,
+    "preserves_original_t011_results": true,
+    "reporting_alpha": 0.05,
+    "selected_modal_cpu_cores": 128,
+    "shared_outer_folds_for_paired_lexical_activation_comparisons": true,
+    "solver_convergence_verified": true,
+    "solver_equivalence_atol": 1e-08,
+    "symmetric_hyperparameter_selection": true,
+    "t012": false,
+    "test_access": false,
+    "threshold_modified_after_results": false,
+    "vocab_idf_standardization_inside_every_training_fold": true
+  },
+  "task": "T011-R1"
+}

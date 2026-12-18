@@ -1,0 +1,255 @@
+{
+  "acceptance_criteria": {
+    "all_24_iterations": true,
+    "all_4800_permutations": true,
+    "desperation_eoc_probe_feasible": true,
+    "full_scientific_archive": true,
+    "gpu_jobs_executed": false,
+    "original_t011_preserved": true,
+    "preserved_16_checkpoint_hashes_unchanged": true,
+    "relaxation_eoc_probe_feasible": true,
+    "rvc_complete": true,
+    "rvc_eoc_probe_feasible": true,
+    "solver_equivalence_ok": true,
+    "t012_started": false,
+    "test_narratives_accessed": false
+  },
+  "all_acceptance_criteria_met": true,
+  "app_id": "ap-wn6tbR17CkeJ5czCDBbOzy",
+  "app_state": "stopped",
+  "checkpoint_sha256": {
+    "checkpoints/desperation_versus_other_affect/iteration_0.json": "278af81386e93b71b93391b81533983af082fac302a2b58305c1358b6ea1ebef",
+    "checkpoints/desperation_versus_other_affect/iteration_1.json": "c1ec7dd3cf9628fa9c91927213d724030a25fc8ba9db1daf6b0eff9492b9a155",
+    "checkpoints/desperation_versus_other_affect/iteration_2.json": "e13e58e390d1cdb889bcbf7d44fbfc72ed9331f62c674b08797b50bf64b97320",
+    "checkpoints/desperation_versus_other_affect/iteration_3.json": "bf9f807368b076e57f550263c9e5d40a6dd53e32cb96cfe0097acca07e224fe0",
+    "checkpoints/desperation_versus_other_affect/iteration_4.json": "564688d62e724a64b8482604c043d39abef8ba23f21da9fad47b37c7d23edc38",
+    "checkpoints/desperation_versus_other_affect/iteration_5.json": "ceb117d62bb26f4cbb2bcf7bbef52b20e4b308cdd57ada677120a58090182eb2",
+    "checkpoints/desperation_versus_other_affect/iteration_6.json": "4f54357fb7f4768638464d4efce7544952e794894f10a83c4073226c4885c938",
+    "checkpoints/desperation_versus_other_affect/iteration_7.json": "c45b611b29712af0cb75d699ab39883d9b685479a9b0191f713c016ad75152ed",
+    "checkpoints/relaxation_versus_calmness/iteration_0.json": "8be6bdddf9a4fad69ac6f0f548a1e75ff88ea1da4a21f7fe41065a041c31321c",
+    "checkpoints/relaxation_versus_calmness/iteration_1.json": "178e9563a10876db99b684c506f9ecc373a700e60a5253b95bd7a7c52bc45197",
+    "checkpoints/relaxation_versus_calmness/iteration_2.json": "b914b42998d769f589247bf96742abb0bd0458a432e87e8e31d4b9321c5c2568",
+    "checkpoints/relaxation_versus_calmness/iteration_3.json": "9dcb4ee41831193d6739bab5c37b48ce9f926d01d1ec18fd729dcd4558d7d30f",
+    "checkpoints/relaxation_versus_calmness/iteration_4.json": "91ad1152676e650d65a50a6952f86295bda53dadbea36c7feca1c2cfc83eac53",
+    "checkpoints/relaxation_versus_calmness/iteration_5.json": "f64f4721521ddc649d5bcb7a0487560ae55bce6e58682395d478d4cd1d4edbb5",
+    "checkpoints/relaxation_versus_calmness/iteration_6.json": "bf74362fd963a1f35ec003c46bb4b23f6efc82dcd3248cfc97f00f332f18152a",
+    "checkpoints/relaxation_versus_calmness/iteration_7.json": "7c8edbf5824cddea472b58a82370c81b43c79d0aa05f74a72dd7cb6717b8716e",
+    "checkpoints/relaxation_versus_other_affect/iteration_0.json": "045816ada41ce66e6b4ea590fa1927a86f5311cc2ee036b9c25827addbbf1254",
+    "checkpoints/relaxation_versus_other_affect/iteration_1.json": "78dfecf00a3033106b4678f8fba67382eee460bdaf26cf12a6558ed019d08051",
+    "checkpoints/relaxation_versus_other_affect/iteration_2.json": "a75930c48cf94bfe6f995c5e095f6da10b8ab0d2f352635ce35a3d687ec49dcb",
+    "checkpoints/relaxation_versus_other_affect/iteration_3.json": "9753b7e4ba9644334868486eff9dc7b8b144954d3fe3c03841fe25bfb8efb08e",
+    "checkpoints/relaxation_versus_other_affect/iteration_4.json": "ce02923a4d6a420eb11ac2d7116ba41790f09652dc9faecc5b6072c19742754e",
+    "checkpoints/relaxation_versus_other_affect/iteration_5.json": "8d59124e8778cd3bf1e23098752163013d299a963169d3903c8d429bb1a39cc9",
+    "checkpoints/relaxation_versus_other_affect/iteration_6.json": "3bd05894f8797e11ddf081a362b2c2663e26c081a1c9bc44eb4585ad08332909",
+    "checkpoints/relaxation_versus_other_affect/iteration_7.json": "12ebcd02b6b1b3b46e989b34e50e85aa808f0d38dfd89309923bc39e22fd38da"
+  },
+  "complete_contrast_iterations": 24,
+  "complete_permutation_replicates": 4800,
+  "expenditure": {
+    "actual_billing_all_t011_r1_apps_usd_today": 12.191959,
+    "actual_billing_by_app_usd_today": {
+      "ap-1b8EeP6JHMS6rrbRMjDWhL": 0.000219,
+      "ap-C8fSBb00RhthSqjRFi0aPS": 0.000208,
+      "ap-KyacsEo4vM8wtrTjMUPIyM": 4.199515,
+      "ap-LOuBvmuMCTu0pyX3eoYdDa": 0.088139,
+      "ap-UMTa6BGbQYmQgA84sOhDFq": 0.000152,
+      "ap-cdALqVNJNxlMoeCTbi6GRW": 0.00041,
+      "ap-daTmiLRCmgUlvbVOMOMKPY": 1.3e-05,
+      "ap-jMdAcqvKTomxK4ZjYLJuCo": 4.725187,
+      "ap-nEATIcawtan3dOKO0GJ0uc": 7e-05,
+      "ap-ojwmgu9YJaXNX1Gd9oTf8i": 0.001657,
+      "ap-rTx8gOPRpsp2X4Gjd6EnL8": 0.000324,
+      "ap-tPBGxmwIFPATC3ASpVPudl": 0.000211,
+      "ap-ujh2LI6lJnUDKT6G2ECtVG": 0.000842,
+      "ap-wn6tbR17CkeJ5czCDBbOzy": 3.17475,
+      "ap-wpMDVIz57h1FbVy08FW6GV": 0.000262
+    },
+    "actual_billing_final_app_usd": 3.17475,
+    "already_spent_at_launch_usd": 9.016736,
+    "double_count_historical": false,
+    "ledger_consumed_for_t011_r1": true,
+    "ledger_consumed_usd": 12.191959,
+    "note": "Cumulative Modal billing across all T011-R1 attempts today; ledger consumed on scientific completion.",
+    "planning_ceiling_usd": 30.0,
+    "safeguard_projected_at_completion_usd": 9.621178178446037,
+    "source": "modal_billing_today",
+    "this_run_accrued_usd": 0.6044421766394883
+  },
+  "function_call_id": "fc-01MA371Y6WGAP9RX4R1X6FSR1J",
+  "git_commit_sha_launch": "b44046e1fd899842f63ed39b255b9099d29dd945",
+  "ok": true,
+  "preserved_16_verified": true,
+  "recorded_at_utc": "2026-12-18T02:13:12.227675+00:00",
+  "retry_performed": false,
+  "scientific_completion": true,
+  "scientific_summary": {
+    "desperation_versus_other_affect": {
+      "bow_auroc": 0.9703055555555555,
+      "direction_auroc": 0.926625,
+      "direction_ci95_low": 0.9016232638888889,
+      "feasibility": {
+        "alpha": 0.05,
+        "chance_auroc": 0.5,
+        "ci95_low": 0.9599305555555555,
+        "end_of_core_iteration": 7,
+        "held_out_topic_decodability_reported_present": true,
+        "permutation_p": 0.004975124378109453,
+        "probe_auroc": 0.9759305555555555,
+        "threshold_modified_after_results": false
+      },
+      "paired_probe_minus_tfidf": {
+        "ci95_high": 0.020000694444444456,
+        "ci95_low": -0.010055902777777816,
+        "cluster": "topic",
+        "mean": 0.00505711111111111,
+        "n_bootstrap": 2000,
+        "observed_difference": 0.005013888888888873,
+        "paired": true,
+        "seed": 20261424
+      },
+      "probe_auroc": 0.9759305555555555,
+      "probe_ci95": [
+        0.9599305555555555,
+        0.9882361111111111
+      ],
+      "probe_exceeds_bow": true,
+      "probe_exceeds_tfidf": true,
+      "probe_permutation_p": 0.004975124378109453,
+      "residual_probe_tfidf_auroc": 0.6996388888888889,
+      "residual_probe_tfidf_ci95_low": 0.6406788194444445,
+      "style_auroc": 0.8006805555555555,
+      "tfidf_auroc": 0.9709166666666667
+    },
+    "primary_direction_cosine_by_iteration": {
+      "0": -0.484553278402647,
+      "1": -0.467538768560858,
+      "2": -0.4480984967303682,
+      "3": -0.4717811697652072,
+      "4": -0.4989856159366284,
+      "5": -0.5100412547315971,
+      "6": -0.5285432313827919,
+      "7": -0.5612700366341471
+    },
+    "primary_direction_cosine_end_of_core": -0.5612700366341471,
+    "relaxation_versus_calmness": {
+      "bow_auroc": 0.8090972222222222,
+      "direction_auroc": 0.7467361111111112,
+      "direction_ci95_low": 0.6892968749999999,
+      "feasibility": {
+        "alpha": 0.05,
+        "chance_auroc": 0.5,
+        "ci95_low": 0.8130503472222222,
+        "end_of_core_iteration": 7,
+        "held_out_topic_decodability_reported_present": true,
+        "permutation_p": 0.004975124378109453,
+        "probe_auroc": 0.8631944444444445,
+        "threshold_modified_after_results": false
+      },
+      "paired_probe_minus_tfidf": {
+        "ci95_high": 0.11903472222222225,
+        "ci95_low": -0.005779513888888901,
+        "cluster": "topic",
+        "mean": 0.05726944444444444,
+        "n_bootstrap": 2000,
+        "observed_difference": 0.05770833333333336,
+        "paired": true,
+        "seed": 20261424
+      },
+      "probe_auroc": 0.8631944444444445,
+      "probe_ci95": [
+        0.8130503472222222,
+        0.9077864583333333
+      ],
+      "probe_exceeds_bow": true,
+      "probe_exceeds_tfidf": true,
+      "probe_permutation_p": 0.004975124378109453,
+      "residual_probe_tfidf_auroc": 0.7464583333333333,
+      "residual_probe_tfidf_ci95_low": 0.6813142361111112,
+      "style_auroc": 0.5247222222222222,
+      "tfidf_auroc": 0.8054861111111111
+    },
+    "relaxation_versus_other_affect": {
+      "bow_auroc": 0.9490694444444444,
+      "direction_auroc": 0.9283333333333333,
+      "direction_ci95_low": 0.913748611111111,
+      "feasibility": {
+        "alpha": 0.05,
+        "chance_auroc": 0.5,
+        "ci95_low": 0.9469861111111111,
+        "end_of_core_iteration": 7,
+        "held_out_topic_decodability_reported_present": true,
+        "permutation_p": 0.004975124378109453,
+        "probe_auroc": 0.9641805555555556,
+        "threshold_modified_after_results": false
+      },
+      "paired_probe_minus_tfidf": {
+        "ci95_high": 0.03329201388888883,
+        "ci95_low": -0.008587847222222167,
+        "cluster": "topic",
+        "mean": 0.012944875,
+        "n_bootstrap": 2000,
+        "observed_difference": 0.01316666666666666,
+        "paired": true,
+        "seed": 20261424
+      },
+      "probe_auroc": 0.9641805555555556,
+      "probe_ci95": [
+        0.9469861111111111,
+        0.9788208333333334
+      ],
+      "probe_exceeds_bow": true,
+      "probe_exceeds_tfidf": true,
+      "probe_permutation_p": 0.004975124378109453,
+      "residual_probe_tfidf_auroc": 0.6605416666666667,
+      "residual_probe_tfidf_ci95_low": 0.6079677083333334,
+      "style_auroc": 0.6628055555555555,
+      "tfidf_auroc": 0.9510138888888889
+    },
+    "solver": {
+      "atol": 1e-08,
+      "cases": [
+        {
+          "c_value": 1.0,
+          "d": 8,
+          "max_abs_diff": 0.0,
+          "n": 40,
+          "optimized_converged": true,
+          "optimized_n_iter": 6
+        },
+        {
+          "c_value": 0.1,
+          "d": 32,
+          "max_abs_diff": 0.0,
+          "n": 80,
+          "optimized_converged": true,
+          "optimized_n_iter": 5
+        },
+        {
+          "c_value": 10.0,
+          "d": 64,
+          "max_abs_diff": 0.0,
+          "n": 120,
+          "optimized_converged": true,
+          "optimized_n_iter": 10
+        },
+        {
+          "c_value": 0.01,
+          "d": 16,
+          "max_abs_diff": 0.0,
+          "n": 60,
+          "optimized_converged": true,
+          "optimized_n_iter": 3
+        }
+      ],
+      "max_abs_diff": 0.0,
+      "ok": true,
+      "optimized": "tracked_irls_same_update_rule",
+      "reference": "t011_irls_update_rule"
+    }
+  },
+  "t012_started": false,
+  "task": "T011-R1",
+  "test_narratives_accessed": false,
+  "volume_name": "routerinterp-t011-r1",
+  "why_ended": "Coordinator completed all 24 iteration checkpoints and wrote Volume artifacts; function call returned ok=true."
+}

@@ -1,10 +1,10 @@
 {
   "accounting": "phase_aware_cumulative_ceiling",
-  "already_spent_usd": 4.681494,
+  "already_spent_usd": 9.016736,
   "coordinator_preflight_usd": 7.9235736,
   "detach_ok": true,
   "double_count_historical": false,
-  "git_commit_sha": "67820c942479745da3d6231a2d8ac71703dbf751",
+  "git_commit_sha": "b44046e1fd899842f63ed39b255b9099d29dd945",
   "plan": {
     "configs": [
       {
@@ -106,7 +106,7 @@
     "6": "3bd05894f8797e11ddf081a362b2c2663e26c081a1c9bc44eb4585ad08332909",
     "7": "12ebcd02b6b1b3b46e989b34e50e85aa808f0d38dfd89309923bc39e22fd38da"
   },
-  "remaining_headroom_usd": 25.318506,
+  "remaining_headroom_usd": 20.983264,
   "rvc_only_remaining_blocks": 15,
   "seed_manifest": {
     "n_iteration_checkpoints": 16,

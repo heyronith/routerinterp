@@ -1,0 +1,156 @@
+{
+  "artifact_hashes": {
+    "artifacts/results.json": "f7dc0889d5fe5bc233d6a99292e9347b3aec7b2c4a53c56ee592adec90b3b3fa",
+    "artifacts/runtime_profile.json": "db34bb9787212c9f484a48cacc93ef70498ceaf423e5641997d6ab11731196d3"
+  },
+  "dataset": {
+    "dataset_hashes": {
+      "denoising_hash": "48944f4796088f66aa042bd2af83082e31c34823c20174132432da279f039460",
+      "development_hash": "61d0e0e0a40914ef4faa18cfa042866ea05880344739c35dcdb5e4d9067f22a1",
+      "joint_primary_and_denoising_hash": "0fedc7f5ec2220304728cabe69e10ae61ac43a32ee73fdd63d6464e75220755e",
+      "primary_dataset_hash": "e3af965e0abb1abc54a3816ddb5c1b1422ad7d171650d1a2d0a59f525adf01ce",
+      "test_hash": "7edf947bd0d367b884acc720b5513bdbf5318ed24126a536d5a3251c93781ec9"
+    },
+    "isolation": {
+      "include_validation": false,
+      "n_discovery_rows": 840,
+      "test_loaded": false,
+      "validation_loaded": false
+    },
+    "manifest_sha256": {
+      "denoising_neutral": "88a77b3fc76b4ac3cd5a98c5860312a7fd15a1600c5f641e27e60d809eb5a6d0",
+      "primary": "f7e51d6257ae3281aa9b2222e590e9a4e8f0c396f64f87576a63e5b1b319d554"
+    },
+    "n_denoising": 120,
+    "n_primary": 840,
+    "n_topics": 60
+  },
+  "discriminant_keys": [
+    "relaxation_versus_calmness"
+  ],
+  "final_iteration_checkpoints": {
+    "checkpoints/desperation_versus_other_affect/iteration_0.json": "278af81386e93b71b93391b81533983af082fac302a2b58305c1358b6ea1ebef",
+    "checkpoints/desperation_versus_other_affect/iteration_1.json": "c1ec7dd3cf9628fa9c91927213d724030a25fc8ba9db1daf6b0eff9492b9a155",
+    "checkpoints/desperation_versus_other_affect/iteration_2.json": "e13e58e390d1cdb889bcbf7d44fbfc72ed9331f62c674b08797b50bf64b97320",
+    "checkpoints/desperation_versus_other_affect/iteration_3.json": "bf9f807368b076e57f550263c9e5d40a6dd53e32cb96cfe0097acca07e224fe0",
+    "checkpoints/desperation_versus_other_affect/iteration_4.json": "564688d62e724a64b8482604c043d39abef8ba23f21da9fad47b37c7d23edc38",
+    "checkpoints/desperation_versus_other_affect/iteration_5.json": "ceb117d62bb26f4cbb2bcf7bbef52b20e4b308cdd57ada677120a58090182eb2",
+    "checkpoints/desperation_versus_other_affect/iteration_6.json": "4f54357fb7f4768638464d4efce7544952e794894f10a83c4073226c4885c938",
+    "checkpoints/desperation_versus_other_affect/iteration_7.json": "c45b611b29712af0cb75d699ab39883d9b685479a9b0191f713c016ad75152ed",
+    "checkpoints/relaxation_versus_calmness/iteration_0.json": "8be6bdddf9a4fad69ac6f0f548a1e75ff88ea1da4a21f7fe41065a041c31321c",
+    "checkpoints/relaxation_versus_calmness/iteration_1.json": "178e9563a10876db99b684c506f9ecc373a700e60a5253b95bd7a7c52bc45197",
+    "checkpoints/relaxation_versus_calmness/iteration_2.json": "b914b42998d769f589247bf96742abb0bd0458a432e87e8e31d4b9321c5c2568",
+    "checkpoints/relaxation_versus_calmness/iteration_3.json": "9dcb4ee41831193d6739bab5c37b48ce9f926d01d1ec18fd729dcd4558d7d30f",
+    "checkpoints/relaxation_versus_calmness/iteration_4.json": "91ad1152676e650d65a50a6952f86295bda53dadbea36c7feca1c2cfc83eac53",
+    "checkpoints/relaxation_versus_calmness/iteration_5.json": "f64f4721521ddc649d5bcb7a0487560ae55bce6e58682395d478d4cd1d4edbb5",
+    "checkpoints/relaxation_versus_calmness/iteration_6.json": "bf74362fd963a1f35ec003c46bb4b23f6efc82dcd3248cfc97f00f332f18152a",
+    "checkpoints/relaxation_versus_calmness/iteration_7.json": "7c8edbf5824cddea472b58a82370c81b43c79d0aa05f74a72dd7cb6717b8716e",
+    "checkpoints/relaxation_versus_other_affect/iteration_0.json": "045816ada41ce66e6b4ea590fa1927a86f5311cc2ee036b9c25827addbbf1254",
+    "checkpoints/relaxation_versus_other_affect/iteration_1.json": "78dfecf00a3033106b4678f8fba67382eee460bdaf26cf12a6558ed019d08051",
+    "checkpoints/relaxation_versus_other_affect/iteration_2.json": "a75930c48cf94bfe6f995c5e095f6da10b8ab0d2f352635ce35a3d687ec49dcb",
+    "checkpoints/relaxation_versus_other_affect/iteration_3.json": "9753b7e4ba9644334868486eff9dc7b8b144954d3fe3c03841fe25bfb8efb08e",
+    "checkpoints/relaxation_versus_other_affect/iteration_4.json": "ce02923a4d6a420eb11ac2d7116ba41790f09652dc9faecc5b6072c19742754e",
+    "checkpoints/relaxation_versus_other_affect/iteration_5.json": "8d59124e8778cd3bf1e23098752163013d299a963169d3903c8d429bb1a39cc9",
+    "checkpoints/relaxation_versus_other_affect/iteration_6.json": "3bd05894f8797e11ddf081a362b2c2663e26c081a1c9bc44eb4585ad08332909",
+    "checkpoints/relaxation_versus_other_affect/iteration_7.json": "12ebcd02b6b1b3b46e989b34e50e85aa808f0d38dfd89309923bc39e22fd38da"
+  },
+  "gpu_jobs_executed": false,
+  "ok": true,
+  "primary_keys": [
+    "desperation",
+    "relaxation"
+  ],
+  "profile": {
+    "n_workers": 128,
+    "relaxation_versus_calmness.iteration_0.permutation_seconds": 613.839770885,
+    "relaxation_versus_calmness.iteration_0.residual_seconds": 90.72032155099998,
+    "relaxation_versus_calmness.iteration_0.seconds": 764.043295302,
+    "relaxation_versus_calmness.iteration_1.permutation_seconds": 570.089798228,
+    "relaxation_versus_calmness.iteration_1.residual_seconds": 76.1924686110001,
+    "relaxation_versus_calmness.iteration_1.seconds": 695.9377454479999,
+    "relaxation_versus_calmness.iteration_2.permutation_seconds": 593.0610080040001,
+    "relaxation_versus_calmness.iteration_2.residual_seconds": 80.95515273199999,
+    "relaxation_versus_calmness.iteration_2.seconds": 722.3349329169998,
+    "relaxation_versus_calmness.iteration_3.permutation_seconds": 620.544193874,
+    "relaxation_versus_calmness.iteration_3.residual_seconds": 76.91585542199982,
+    "relaxation_versus_calmness.iteration_3.seconds": 743.3042254799998,
+    "relaxation_versus_calmness.iteration_4.permutation_seconds": 613.1769441470001,
+    "relaxation_versus_calmness.iteration_4.residual_seconds": 72.24571882400005,
+    "relaxation_versus_calmness.iteration_4.seconds": 733.6554284649997,
+    "relaxation_versus_calmness.iteration_5.permutation_seconds": 587.5656775209995,
+    "relaxation_versus_calmness.iteration_5.residual_seconds": 77.6623635549995,
+    "relaxation_versus_calmness.iteration_5.seconds": 708.8947450830005,
+    "relaxation_versus_calmness.iteration_6.permutation_seconds": 555.4833651360004,
+    "relaxation_versus_calmness.iteration_6.residual_seconds": 83.71636798100008,
+    "relaxation_versus_calmness.iteration_6.seconds": 684.8345254180003,
+    "relaxation_versus_calmness.iteration_7.permutation_seconds": 583.9143726410002,
+    "relaxation_versus_calmness.iteration_7.residual_seconds": 88.77752197100017,
+    "relaxation_versus_calmness.iteration_7.seconds": 722.0640216049997,
+    "relaxation_versus_calmness.lexical_style_seconds": 92.60735494299999,
+    "total_seconds": 5895.4099916039995
+  },
+  "projected_spent_usd": 9.621819488233786,
+  "recovered_iteration_checkpoints": {
+    "checkpoints/desperation_versus_other_affect/iteration_0.json": "278af81386e93b71b93391b81533983af082fac302a2b58305c1358b6ea1ebef",
+    "checkpoints/desperation_versus_other_affect/iteration_1.json": "c1ec7dd3cf9628fa9c91927213d724030a25fc8ba9db1daf6b0eff9492b9a155",
+    "checkpoints/desperation_versus_other_affect/iteration_2.json": "e13e58e390d1cdb889bcbf7d44fbfc72ed9331f62c674b08797b50bf64b97320",
+    "checkpoints/desperation_versus_other_affect/iteration_3.json": "bf9f807368b076e57f550263c9e5d40a6dd53e32cb96cfe0097acca07e224fe0",
+    "checkpoints/desperation_versus_other_affect/iteration_4.json": "564688d62e724a64b8482604c043d39abef8ba23f21da9fad47b37c7d23edc38",
+    "checkpoints/desperation_versus_other_affect/iteration_5.json": "ceb117d62bb26f4cbb2bcf7bbef52b20e4b308cdd57ada677120a58090182eb2",
+    "checkpoints/desperation_versus_other_affect/iteration_6.json": "4f54357fb7f4768638464d4efce7544952e794894f10a83c4073226c4885c938",
+    "checkpoints/desperation_versus_other_affect/iteration_7.json": "c45b611b29712af0cb75d699ab39883d9b685479a9b0191f713c016ad75152ed",
+    "checkpoints/relaxation_versus_other_affect/iteration_0.json": "045816ada41ce66e6b4ea590fa1927a86f5311cc2ee036b9c25827addbbf1254",
+    "checkpoints/relaxation_versus_other_affect/iteration_1.json": "78dfecf00a3033106b4678f8fba67382eee460bdaf26cf12a6558ed019d08051",
+    "checkpoints/relaxation_versus_other_affect/iteration_2.json": "a75930c48cf94bfe6f995c5e095f6da10b8ab0d2f352635ce35a3d687ec49dcb",
+    "checkpoints/relaxation_versus_other_affect/iteration_3.json": "9753b7e4ba9644334868486eff9dc7b8b144954d3fe3c03841fe25bfb8efb08e",
+    "checkpoints/relaxation_versus_other_affect/iteration_4.json": "ce02923a4d6a420eb11ac2d7116ba41790f09652dc9faecc5b6072c19742754e",
+    "checkpoints/relaxation_versus_other_affect/iteration_5.json": "8d59124e8778cd3bf1e23098752163013d299a963169d3903c8d429bb1a39cc9",
+    "checkpoints/relaxation_versus_other_affect/iteration_6.json": "3bd05894f8797e11ddf081a362b2c2663e26c081a1c9bc44eb4585ad08332909",
+    "checkpoints/relaxation_versus_other_affect/iteration_7.json": "12ebcd02b6b1b3b46e989b34e50e85aa808f0d38dfd89309923bc39e22fd38da"
+  },
+  "results_present": true,
+  "solver": {
+    "atol": 1e-08,
+    "cases": [
+      {
+        "c_value": 1.0,
+        "d": 8,
+        "max_abs_diff": 0.0,
+        "n": 40,
+        "optimized_converged": true,
+        "optimized_n_iter": 6
+      },
+      {
+        "c_value": 0.1,
+        "d": 32,
+        "max_abs_diff": 0.0,
+        "n": 80,
+        "optimized_converged": true,
+        "optimized_n_iter": 5
+      },
+      {
+        "c_value": 10.0,
+        "d": 64,
+        "max_abs_diff": 0.0,
+        "n": 120,
+        "optimized_converged": true,
+        "optimized_n_iter": 10
+      },
+      {
+        "c_value": 0.01,
+        "d": 16,
+        "max_abs_diff": 0.0,
+        "n": 60,
+        "optimized_converged": true,
+        "optimized_n_iter": 3
+      }
+    ],
+    "max_abs_diff": 0.0,
+    "ok": true,
+    "optimized": "tracked_irls_same_update_rule",
+    "reference": "t011_irls_update_rule"
+  },
+  "test_narratives_accessed": false,
+  "volume_mount": "/vol/t011_r1",
+  "volume_name": "routerinterp-t011-r1"
+}
