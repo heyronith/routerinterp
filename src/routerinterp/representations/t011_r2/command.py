@@ -38,20 +38,66 @@ from routerinterp.representations.t011_r2.lifecycle import (
 from routerinterp.representations.t011_r2.pilot_catalog import (
     load_pilot_extraction_rows,
 )
+from routerinterp.representations.t011_r2.expenditure import (
+    assert_dual_budget_gates,
+    load_archived_billing_unique,
+)
 from routerinterp.representations.t011_r2.safeguards import (
     CancelToken,
     ExpenditureWatchdog,
     estimate_pilot_expenditure,
-    ledger_already_spent_usd,
     verify_checkpoint_integrity,
 )
 from routerinterp.representations.t011_r2.spec import (
     AGGREGATE_WATCHDOG_SECONDS,
     N_BOOTSTRAP,
     PILOT_PLANNING_CEILING_USD,
+    PROJECT_CUMULATIVE_CEILING_USD,
     PROPOSED_SESSION_A,
     PROPOSED_SESSION_B,
 )
+
+
+def _resolve_dual_gate_spend(
+    *,
+    already_spent_usd: float | None,
+    envelope: float,
+) -> dict[str, Any]:
+    """Resolve already_spent for dual ceilings.
+
+    Explicit ``already_spent_usd`` (tests / overrides) applies only to the
+    T011-R2 $15 gate. Production defaults load unique Modal billing and
+    enforce both $15 and $30 independently.
+    """
+    if already_spent_usd is not None:
+        spent = float(already_spent_usd)
+        if spent + envelope > PILOT_PLANNING_CEILING_USD + 1e-12:
+            raise PreflightError(
+                f"cumulative spend ${spent + envelope:.4f} exceeds ceiling "
+                f"${PILOT_PLANNING_CEILING_USD:.2f} (IER-01-F4)"
+            )
+        return {
+            "t011_r2_already_spent_usd": spent,
+            "project_already_spent_usd": None,
+            "dual_gates": None,
+            "billing_source": "explicit_override",
+        }
+    billing_unique = load_archived_billing_unique()
+    dual = assert_dual_budget_gates(
+        projected_usd=envelope, billing_unique=billing_unique
+    )
+    return {
+        "t011_r2_already_spent_usd": float(dual["t011_r2"]["already_spent_usd"]),
+        "project_already_spent_usd": float(
+            dual["project_current_ceiling"]["already_spent_usd"]
+        ),
+        "dual_gates": dual,
+        "billing_source": "archived_modal_billing_unique",
+        "ceilings": {
+            "t011_r2_usd": PILOT_PLANNING_CEILING_USD,
+            "project_usd": PROJECT_CUMULATIVE_CEILING_USD,
+        },
+    }
 
 
 def cmd_preflight(
@@ -60,12 +106,18 @@ def cmd_preflight(
     refuse_test_path_open()
     sha, tree = require_verified_git_sha(allow_dirty=True)
     expenditure = estimate_pilot_expenditure()
-    already = (
-        float(already_spent_usd)
-        if already_spent_usd is not None
-        else ledger_already_spent_usd()
-    )
+    envelope = float(expenditure["paired_sessions_envelope_usd"])
+    resolved: dict[str, Any] = {
+        "t011_r2_already_spent_usd": already_spent_usd,
+        "dual_gates": None,
+        "billing_source": "unset",
+    }
+    already: float | None = already_spent_usd
     try:
+        resolved = _resolve_dual_gate_spend(
+            already_spent_usd=already_spent_usd, envelope=envelope
+        )
+        already = float(resolved["t011_r2_already_spent_usd"])
         body = preflight_modal_extraction(
             projected_usd=0.0,
             runtime_identity=expected_runtime_identity(),
@@ -83,11 +135,14 @@ def cmd_preflight(
     return body | {
         "expenditure_estimate": expenditure,
         "already_spent_usd": already,
+        "dual_budget": resolved,
         "git_commit_sha": sha,
         "working_tree": tree,
         "note": (
             "preflight reports the verified git SHA and working-tree state; "
-            "dirty trees are refused at launch (IER-01-F12)"
+            "dirty trees are refused at launch (IER-01-F12). Production "
+            "already_spent uses unique Modal billing dual ceilings, not "
+            "authorization envelope sums."
         ),
     }
 
@@ -101,12 +156,22 @@ def cmd_launch(
     """Attempt authorized launch; refuses under $0 / unauthorized flags."""
     refuse_test_path_open()
     expenditure = estimate_pilot_expenditure()
-    spent = (
-        float(already_spent_usd)
-        if already_spent_usd is not None
-        else ledger_already_spent_usd()
-    )
     envelope = float(expenditure["paired_sessions_envelope_usd"])
+    try:
+        resolved = _resolve_dual_gate_spend(
+            already_spent_usd=already_spent_usd, envelope=envelope
+        )
+    except PreflightError as exc:
+        return {
+            "ok": False,
+            "refused": True,
+            "error": str(exc),
+            "ceiling_usd": PILOT_PLANNING_CEILING_USD,
+            "project_ceiling_usd": PROJECT_CUMULATIVE_CEILING_USD,
+            "already_spent_usd": already_spent_usd,
+            "projected_envelope_usd": envelope,
+        }
+    spent = float(resolved["t011_r2_already_spent_usd"])
     cancel = CancelToken()
     app_id_box: dict[str, str | None] = {"app_id": None}
 
@@ -118,19 +183,6 @@ def cmd_launch(
 
             return cancel_app(app_id)
         return {"cancelled": True, "reason": cancel.reason, "verified": False}
-
-    if spent + envelope > PILOT_PLANNING_CEILING_USD + 1e-12:
-        return {
-            "ok": False,
-            "refused": True,
-            "error": (
-                f"cumulative spend ${spent + envelope:.4f} exceeds ceiling "
-                f"${PILOT_PLANNING_CEILING_USD:.2f} (IER-01-F4)"
-            ),
-            "ceiling_usd": PILOT_PLANNING_CEILING_USD,
-            "already_spent_usd": spent,
-            "projected_envelope_usd": envelope,
-        }
 
     watchdog = ExpenditureWatchdog(
         ceiling_usd=PILOT_PLANNING_CEILING_USD,
@@ -166,6 +218,8 @@ def cmd_launch(
             "watchdog_events": watchdog.events,
             "aggregate_watchdog_stages": agg.stages,
             "already_spent_usd": spent,
+            "dual_budget": resolved,
+            "projected_envelope_usd": envelope,
         }
         if state_path is not None:
             persist_launch_state(state_path, payload)
@@ -180,7 +234,9 @@ def cmd_launch(
             "watchdog_events": watchdog.events,
             "aggregate_watchdog_stages": agg.stages,
             "ceiling_usd": PILOT_PLANNING_CEILING_USD,
+            "project_ceiling_usd": PROJECT_CUMULATIVE_CEILING_USD,
             "already_spent_usd": spent,
+            "dual_budget": resolved,
         }
     finally:
         agg.stop_background_poller(poller)
@@ -217,11 +273,19 @@ def cmd_monitor(
             "app_id": app_id,
             "error": "monitor requires sessions_spawned call ids",
         }
-    spent = (
-        float(already_spent_usd)
-        if already_spent_usd is not None
-        else ledger_already_spent_usd()
-    )
+    if already_spent_usd is not None:
+        spent = float(already_spent_usd)
+    else:
+        envelope = float(
+            projected_envelope_usd
+            if projected_envelope_usd is not None
+            else estimate_pilot_expenditure()["paired_sessions_envelope_usd"]
+        )
+        spent = float(
+            _resolve_dual_gate_spend(
+                already_spent_usd=None, envelope=envelope
+            )["t011_r2_already_spent_usd"]
+        )
     active = backend or ProductionModalBackend()
     return monitor_until_termination(
         app_id=app_id,

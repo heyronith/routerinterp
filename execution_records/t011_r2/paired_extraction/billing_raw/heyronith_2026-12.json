@@ -1,0 +1,138 @@
+[
+  {
+    "object_id": "ap-Ht0gaRsL6gF2PhX1EQoV0v",
+    "description": "routerinterp-huginn-gpu",
+    "environment": "main",
+    "interval_start": "2026-12-14T00:00:00",
+    "resource": "Network Egress",
+    "cost": "0.00026370"
+  },
+  {
+    "object_id": "ap-Ht0gaRsL6gF2PhX1EQoV0v",
+    "description": "routerinterp-huginn-gpu",
+    "environment": "main",
+    "interval_start": "2026-12-14T00:00:00",
+    "resource": "CPU",
+    "cost": "0.01105630"
+  },
+  {
+    "object_id": "ap-Ht0gaRsL6gF2PhX1EQoV0v",
+    "description": "routerinterp-huginn-gpu",
+    "environment": "main",
+    "interval_start": "2026-12-14T00:00:00",
+    "resource": "Memory",
+    "cost": "0.00035473"
+  },
+  {
+    "object_id": "ap-MUncLA33VkLtOSKt3JMTYU",
+    "description": "routerinterp-huginn-download",
+    "environment": "main",
+    "interval_start": "2026-12-14T00:00:00",
+    "resource": "Network Egress",
+    "cost": "0.00747481"
+  },
+  {
+    "object_id": "ap-MUncLA33VkLtOSKt3JMTYU",
+    "description": "routerinterp-huginn-download",
+    "environment": "main",
+    "interval_start": "2026-12-14T00:00:00",
+    "resource": "CPU",
+    "cost": "0.00983418"
+  },
+  {
+    "object_id": "ap-MUncLA33VkLtOSKt3JMTYU",
+    "description": "routerinterp-huginn-download",
+    "environment": "main",
+    "interval_start": "2026-12-14T00:00:00",
+    "resource": "Memory",
+    "cost": "0.00327771"
+  },
+  {
+    "object_id": "ap-XYEkX2uPHV4BlQGX7H2MMG",
+    "description": "routerinterp-huginn-gpu",
+    "environment": "main",
+    "interval_start": "2026-12-14T00:00:00",
+    "resource": "Network Egress",
+    "cost": "0.00001195"
+  },
+  {
+    "object_id": "ap-XYEkX2uPHV4BlQGX7H2MMG",
+    "description": "routerinterp-huginn-gpu",
+    "environment": "main",
+    "interval_start": "2026-12-14T00:00:00",
+    "resource": "CPU",
+    "cost": "1.27836354"
+  },
+  {
+    "object_id": "ap-XYEkX2uPHV4BlQGX7H2MMG",
+    "description": "routerinterp-huginn-gpu",
+    "environment": "main",
+    "interval_start": "2026-12-14T00:00:00",
+    "resource": "Memory",
+    "cost": "0.57414379"
+  },
+  {
+    "object_id": "ap-eVYRIuCTluFtZExhtBq26b",
+    "description": "routerinterp-huginn-gpu",
+    "environment": "main",
+    "interval_start": "2026-12-14T00:00:00",
+    "resource": "Network Egress",
+    "cost": "0.00039822"
+  },
+  {
+    "object_id": "ap-eVYRIuCTluFtZExhtBq26b",
+    "description": "routerinterp-huginn-gpu",
+    "environment": "main",
+    "interval_start": "2026-12-14T00:00:00",
+    "resource": "CPU",
+    "cost": "0.00890753"
+  },
+  {
+    "object_id": "ap-eVYRIuCTluFtZExhtBq26b",
+    "description": "routerinterp-huginn-gpu",
+    "environment": "main",
+    "interval_start": "2026-12-14T00:00:00",
+    "resource": "Memory",
+    "cost": "0.00019378"
+  },
+  {
+    "object_id": "ap-w2kdvI0QCi3Xwq19B5XIwH",
+    "description": "routerinterp-huginn-gpu",
+    "environment": "main",
+    "interval_start": "2026-12-14T00:00:00",
+    "resource": "CPU",
+    "cost": "0.00000985"
+  },
+  {
+    "object_id": "ap-w2kdvI0QCi3Xwq19B5XIwH",
+    "description": "routerinterp-huginn-gpu",
+    "environment": "main",
+    "interval_start": "2026-12-14T00:00:00",
+    "resource": "Memory",
+    "cost": "0.00000167"
+  },
+  {
+    "object_id": "ap-yAbpgCsioTsWVVqlebizh8",
+    "description": "routerinterp-huginn-gpu",
+    "environment": "main",
+    "interval_start": "2026-12-14T00:00:00",
+    "resource": "Network Egress",
+    "cost": "0.00001081"
+  },
+  {
+    "object_id": "ap-yAbpgCsioTsWVVqlebizh8",
+    "description": "routerinterp-huginn-gpu",
+    "environment": "main",
+    "interval_start": "2026-12-14T00:00:00",
+    "resource": "CPU",
+    "cost": "0.00214275"
+  },
+  {
+    "object_id": "ap-yAbpgCsioTsWVVqlebizh8",
+    "description": "routerinterp-huginn-gpu",
+    "environment": "main",
+    "interval_start": "2026-12-14T00:00:00",
+    "resource": "Memory",
+    "cost": "0.00006256"
+  }
+]

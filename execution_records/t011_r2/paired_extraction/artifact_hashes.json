@@ -1,7 +1,38 @@
 {
-  "sha256": {
-    "STOP.md": "2e2e7f7167430ac7f27b0313675dbfb3a5d4d7342757620bdeb800e27fd60a5d",
-    "budget_gate_stop.json": "92927d648db4dd053589b14e6e0a507f80329e3eef482a3dcd3f62cc02fbcd6c",
-    "provenance.json": "482636046ccb5c8fb11488865b1b6d81b7105533506f99e3c33e0d6ec6ad82fb"
+  "ACCOUNTING_CORRECTIONS.md": {
+    "bytes": 2629,
+    "sha256": "55752c7be6107ec0db461aca6b736d50255afc720351bf55a3d71d795fc44028"
+  },
+  "STOP.md": {
+    "bytes": 1261,
+    "sha256": "fff325fd64c5f5a65c546ac7f059641b67f3eaeee0a4d0c7546eb912f7185551"
+  },
+  "billing_raw/heyronith_2026-12.json": {
+    "bytes": 3848,
+    "sha256": "a8348b1b338238f0ff73954c80258c7c0431bf2ef99c55c4e0565cf05cf45657"
+  },
+  "billing_raw/ronithworks_2026-12.json": {
+    "bytes": 30579,
+    "sha256": "245fa05af303e9adb2c7fa1dee38a17622d87924f4877dd32ad47c4f0d1866ae"
+  },
+  "billing_unique_by_object.json": {
+    "bytes": 14235,
+    "sha256": "089240cd7c3167af66ac291054b5f6f086993dcac836e3218757ab2279a08b75"
+  },
+  "budget_gate_stop.json": {
+    "bytes": 5049,
+    "sha256": "92927d648db4dd053589b14e6e0a507f80329e3eef482a3dcd3f62cc02fbcd6c"
+  },
+  "budget_reconciliation.json": {
+    "bytes": 6092,
+    "sha256": "cfec6d1aa7c0dc340f8c62d8e4c2044b7494eb7549f624d8097ecfffd9fea465"
+  },
+  "ledger_original_preserved.json": {
+    "bytes": 570,
+    "sha256": "b88e9f35dfc0061a2622a6a61a51b2c28adec64ae9b3043af584a1fb175d4e31"
+  },
+  "provenance.json": {
+    "bytes": 630,
+    "sha256": "2334334d7171fcaca51c4947e64b65ad118c24bfaf19c666d76e96aac15fd975"
   }
 }

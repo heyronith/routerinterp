@@ -813,14 +813,28 @@ def launch_modal_extraction(
             f"${float(projected):.4f}; ceiling "
             f"${PILOT_PLANNING_CEILING_USD:.2f}."
         )
+    # Defense in depth: re-assert both cumulative ceilings from unique billing.
+    from routerinterp.representations.t011_r2.expenditure import (
+        assert_dual_budget_gates,
+        load_archived_billing_unique,
+    )
+
+    dual = assert_dual_budget_gates(
+        projected_usd=float(projected),
+        billing_unique=load_archived_billing_unique(),
+    )
+    spent = float(dual["t011_r2"]["already_spent_usd"])
+    if already_spent_usd is not None:
+        spent = max(spent, float(already_spent_usd))
     sha, tree = require_verified_git_sha(allow_dirty=False)
     preflight = preflight_modal_extraction(
         projected_usd=projected,
         runtime_identity=expected_runtime_identity(),
         git_commit_sha=sha,
         working_tree=tree,
-        already_spent_usd=already_spent_usd,
+        already_spent_usd=spent,
     )
+    preflight["dual_budget"] = dual
     auth_by_session = {
         PROPOSED_SESSION_A: build_auth_payload(
             git_commit_sha=sha,
@@ -840,7 +854,7 @@ def launch_modal_extraction(
         git_commit_sha=sha,
         preflight=preflight,
         auth_by_session=auth_by_session,
-        already_spent_usd=float(already_spent_usd),
+        already_spent_usd=spent,
     )
 
 

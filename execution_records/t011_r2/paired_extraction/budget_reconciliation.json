@@ -1,0 +1,164 @@
+{
+  "by_object_all_usd": {
+    "ap-0wtdQdqS22N2UB7ufSj9fu": 0.7021,
+    "ap-1b8EeP6JHMS6rrbRMjDWhL": 0.000219,
+    "ap-2rvVXvWE467KTsCak4Qu4W": 0.000434,
+    "ap-3LogVOFQv33jURwbYWWwio": 0.055989,
+    "ap-A7mGNIHIdaa7t5YzTnQpwr": 0.006132,
+    "ap-AYa487KslVJdxXvUff5qlC": 0.00095,
+    "ap-C8fSBb00RhthSqjRFi0aPS": 0.000208,
+    "ap-G8Jx8AkZuvr0v12xgXNbjk": 0.034911,
+    "ap-Ht0gaRsL6gF2PhX1EQoV0v": 0.011675,
+    "ap-IdZ18Dtm7xQUDDCJFZYvRm": 0.029113,
+    "ap-JvLs5o7BHFvjFFd87xw8sp": 0.000354,
+    "ap-KyacsEo4vM8wtrTjMUPIyM": 4.199515,
+    "ap-LOuBvmuMCTu0pyX3eoYdDa": 0.088139,
+    "ap-MUncLA33VkLtOSKt3JMTYU": 0.020587,
+    "ap-PM4MN6jmaU3fxpIdL1zBqs": 0.005955,
+    "ap-RaHbthI0tNcBOMHrTXmuUn": 0.000365,
+    "ap-RsB5Kvo0jd8LLjF5IYRCK2": 0.000376,
+    "ap-Sqb7TO8pvnPmrpiuVyHTam": 0.030629,
+    "ap-T90SLb0wHd3WAyK3iMST45": 0.024467,
+    "ap-TxDBMcWlIjQcsGQCHe4ZWB": 8.916253,
+    "ap-UMTa6BGbQYmQgA84sOhDFq": 0.000152,
+    "ap-VYgQyYMm4tiQn2nQqDWiza": 0.000354,
+    "ap-XYEkX2uPHV4BlQGX7H2MMG": 1.852519,
+    "ap-YEfHuGt8vDUjyQWVrT0g32": 0.267205,
+    "ap-ZU2XOgvWOtqeryd4fADGGE": 0.035564,
+    "ap-bIb9FmZq3y5MKWjlzVe02J": 0.027093,
+    "ap-cdALqVNJNxlMoeCTbi6GRW": 0.00041,
+    "ap-daTmiLRCmgUlvbVOMOMKPY": 1.3e-05,
+    "ap-dnes2C9ezErxedm2YnXudz": 0.023646,
+    "ap-eVYRIuCTluFtZExhtBq26b": 0.0095,
+    "ap-hTY7REq7GhngXzYRSvp0A2": 0.340035,
+    "ap-jMdAcqvKTomxK4ZjYLJuCo": 4.725187,
+    "ap-kLR2IYx25tzLf3ahaymUeB": 0.968892,
+    "ap-kyhW5hqIvsQQmbOKYSwY43": 0.02274,
+    "ap-nEATIcawtan3dOKO0GJ0uc": 7e-05,
+    "ap-ojwmgu9YJaXNX1Gd9oTf8i": 0.001657,
+    "ap-olkhzl0H73jqnWuVdvAuiv": 0.475554,
+    "ap-rTx8gOPRpsp2X4Gjd6EnL8": 0.000324,
+    "ap-rxAPWpTyfOJc0SFCgSvZeZ": 0.090143,
+    "ap-sthTQrFdov34oVJBZx9fdA": 8.492685,
+    "ap-tPBGxmwIFPATC3ASpVPudl": 0.000211,
+    "ap-ujh2LI6lJnUDKT6G2ECtVG": 0.000842,
+    "ap-w2kdvI0QCi3Xwq19B5XIwH": 1.2e-05,
+    "ap-wn6tbR17CkeJ5czCDBbOzy": 3.17475,
+    "ap-wpMDVIz57h1FbVy08FW6GV": 0.000262,
+    "ap-xeNQjxvsB25Xbjjq8BTmo3": 0.000707,
+    "ap-yAbpgCsioTsWVVqlebizh8": 0.002216,
+    "ap-ycCTY6hGHswgGOeAlSd1ZM": 0.149991
+  },
+  "envelope_usd": 3.4455992,
+  "fetch": {
+    "end": "2026-12-19",
+    "n_rows": 147,
+    "ok": true,
+    "profiles": [
+      "ronithworks",
+      "heyronith"
+    ],
+    "report_ok": [
+      true,
+      true
+    ],
+    "start": "2026-12-01"
+  },
+  "gates": {
+    "project_30": {
+      "error": null,
+      "ok": true,
+      "result": {
+        "already_spent_usd": 15.637558,
+        "ceiling_usd": 30.0,
+        "cumulative_usd": 19.083157200000002,
+        "projected_usd": 3.4455992,
+        "remaining_usd": 14.362442
+      }
+    },
+    "t011_r2_15": {
+      "error": null,
+      "ok": true,
+      "result": {
+        "already_spent_usd": 3.445599,
+        "ceiling_usd": 15.0,
+        "cumulative_usd": 6.8911982,
+        "projected_usd": 3.4455992,
+        "remaining_usd": 11.554401
+      }
+    }
+  },
+  "ledger": {
+    "consumed_total_usd": 27.9204842,
+    "consumed_usd": {
+      "T010-A-pretrained-extraction-smoke": 0.8055675999999999,
+      "T010-B-R1-pretrained-extraction-resume": 5.8503436,
+      "T010-B-pretrained-extraction-full": 5.8503436,
+      "T010-R2-pretrained-extraction-smoke": 0.8055675999999999,
+      "T010-R4-pretrained-extraction-smoke": 0.8055675999999999,
+      "T010-R6-pretrained-extraction-smoke": 0.8055675999999999,
+      "T010-R8-pretrained-extraction-smoke": 0.8055675999999999,
+      "T011-R1-modal-cpu-corrected-analysis": 12.191959
+    },
+    "note": "Original ledger preserved; not used as already_spent for dual gates.",
+    "original_preserved_path": "execution_records/t011_r2/paired_extraction/ledger_original_preserved.json",
+    "reserved_usd": {}
+  },
+  "ledger_note": "results/budget_ledger.json authorization envelopes are preserved and are not used as the already_spent basis for these gates.",
+  "ledger_preserved": true,
+  "ok": true,
+  "post_reservation": {
+    "note": "Outstanding reservation counted in already_spent for dual gates; same envelope also projected for this launch (conservative).",
+    "recorded_at_utc": "2026-12-18T21:36:37.716684+00:00",
+    "reserved_usd": 3.4455992,
+    "run_id": "T011-R2-B-paired-path-c-extraction"
+  },
+  "project_current_ceiling": {
+    "already_spent_usd": 15.637558,
+    "attribution": "Unique Modal object_id costs whose descriptions match T011-R1/R2 markers; authorization envelopes are not summed.",
+    "billed_usd": 12.191959,
+    "by_object_usd": {
+      "ap-1b8EeP6JHMS6rrbRMjDWhL": 0.000219,
+      "ap-C8fSBb00RhthSqjRFi0aPS": 0.000208,
+      "ap-KyacsEo4vM8wtrTjMUPIyM": 4.199515,
+      "ap-LOuBvmuMCTu0pyX3eoYdDa": 0.088139,
+      "ap-UMTa6BGbQYmQgA84sOhDFq": 0.000152,
+      "ap-cdALqVNJNxlMoeCTbi6GRW": 0.00041,
+      "ap-daTmiLRCmgUlvbVOMOMKPY": 1.3e-05,
+      "ap-jMdAcqvKTomxK4ZjYLJuCo": 4.725187,
+      "ap-nEATIcawtan3dOKO0GJ0uc": 7e-05,
+      "ap-ojwmgu9YJaXNX1Gd9oTf8i": 0.001657,
+      "ap-rTx8gOPRpsp2X4Gjd6EnL8": 0.000324,
+      "ap-tPBGxmwIFPATC3ASpVPudl": 0.000211,
+      "ap-ujh2LI6lJnUDKT6G2ECtVG": 0.000842,
+      "ap-wn6tbR17CkeJ5czCDBbOzy": 3.17475,
+      "ap-wpMDVIz57h1FbVy08FW6GV": 0.000262
+    },
+    "ceiling_usd": 30.0,
+    "n_objects": 15,
+    "reserved_usd": 3.445599,
+    "scope": "T011_current_execution_ceiling"
+  },
+  "recorded_at_utc": "2026-12-18T21:32:22.217712+00:00",
+  "research_lead_rules": {
+    "project_ceiling_meaning": "current cumulative execution ceiling (not lifetime)",
+    "project_ceiling_usd": 30.0,
+    "spend_basis": "unique Modal object_id billing, not authorization envelopes",
+    "t011_r2_ceiling_usd": 15.0
+  },
+  "source": "modal_billing_unique_object_id",
+  "t011_r2": {
+    "already_spent_usd": 3.445599,
+    "billed_usd": 0,
+    "by_object_usd": {},
+    "ceiling_usd": 15.0,
+    "n_objects": 0,
+    "reserved_usd": 3.445599,
+    "scope": "T011-R2"
+  },
+  "task": "T011-R2-B",
+  "uncertain": false,
+  "workspace_unique_n_objects": 48,
+  "workspace_unique_note": "All-workspace unique object totals are informational and are NOT the $30 current execution ceiling basis (not lifetime budget).",
+  "workspace_unique_total_usd": 34.791105
+}

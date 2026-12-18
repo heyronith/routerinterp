@@ -4,10 +4,10 @@ from __future__ import annotations
 
 from routerinterp.representations.t011.spec import N_BOOTSTRAP as FROZEN_N_BOOTSTRAP
 
-TASK_ID = "T011-R2-A-R5"
-TASK_LABEL = "T011-R2-A-R5"
-PARENT_TASK_ID = "T011-R2-A-R4"
-BASELINE = "8aa5508831843563c72a1a229bd6a168ad46fd03"
+TASK_ID = "T011-R2-B"
+TASK_LABEL = "T011-R2-B"
+PARENT_TASK_ID = "T011-R2-A-R5"
+BASELINE = "a124c7483692b067ff115b68a23bd9bf45b1bdcd"
 BASELINE_COMMIT = BASELINE
 EVIDENCE_DIRNAME = "t011_r2"
 PROTOCOL_DIRNAME = "protocol"
@@ -16,6 +16,7 @@ PRODUCTION_DIRNAME = "production_readiness"
 EXECUTION_GATE_DIRNAME = "execution_gate"
 EXECUTION_INTEGRATION_DIRNAME = "execution_integration"
 IER_01_REMEDIATION_DIRNAME = "ier_01_remediation"
+PAIRED_EXTRACTION_DIRNAME = "paired_extraction"
 PARENT_EVIDENCE_DIRNAME = "t011_r1"
 VOLUME_REMOTE_PREFIX = "t011_r2"
 MODELS_VOLUME_NAME = "routerinterp-models"
@@ -64,10 +65,13 @@ WALL_SECONDS_PER_NARRATIVE = T010_B_R1_WALL_SECONDS / T010_B_R1_N_NARRATIVES
 PLANNING_COST_MULTIPLIER = 5.0
 PLANNING_FIXED_OVERHEAD_USD = 0.25
 HISTORICAL_PLANNING_CEILING_USD = 1.69  # superseded; preserved for evidence
-PILOT_PLANNING_CEILING_USD = 15.0  # owner-amended T011-R2 cumulative ceiling
-GPU_EXECUTION_AUTHORIZED = False
+PILOT_PLANNING_CEILING_USD = 15.0  # cumulative T011-R2 expenditure ceiling
+# Current cumulative execution ceiling (T011 phase; not lifetime project budget).
+PROJECT_CUMULATIVE_CEILING_USD = 30.0
+GPU_EXECUTION_AUTHORIZED = True
 PAID_EXECUTE_ENV = "T011_R2_PAID_EXECUTE"
 AUTH_PROPAGATION_ENV = "T011_R2_AUTH_TOKEN"
+PAIRED_EXTRACTION_RUN_ID = "T011-R2-B-paired-path-c-extraction"
 
 # T010-aligned L40S envelope for one session container (paired = ×2).
 # single_use_containers=True guarantees a fresh OS process / CUDA context per
@@ -257,7 +261,7 @@ SPEC_NOTES = {
     "execution_gate": True,
     "execution_integration": False,  # withdrawn pending IER-01 re-review
     "ier_01_remediation": True,
-    "gpu_execution_authorized": False,
+    "gpu_execution_authorized": True,
     "reuses_t010_modal_infrastructure": True,
     "analysis_never_defaults_to_synthetic": True,
     "n_bootstrap": N_BOOTSTRAP,

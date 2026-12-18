@@ -1,0 +1,720 @@
+{
+  "ap-0wtdQdqS22N2UB7ufSj9fu": {
+    "cost_usd": 0.7021,
+    "descriptions": [
+      "routerinterp-pytorch-l40s-t010-extraction"
+    ],
+    "object_id": "ap-0wtdQdqS22N2UB7ufSj9fu",
+    "profiles": [
+      "ronithworks"
+    ],
+    "resources": [
+      "CPU",
+      "L40S",
+      "Memory"
+    ]
+  },
+  "ap-1b8EeP6JHMS6rrbRMjDWhL": {
+    "cost_usd": 0.000219,
+    "descriptions": [
+      "routerinterp-t011-r1-cpu"
+    ],
+    "object_id": "ap-1b8EeP6JHMS6rrbRMjDWhL",
+    "profiles": [
+      "ronithworks"
+    ],
+    "resources": [
+      "CPU",
+      "Memory"
+    ]
+  },
+  "ap-2rvVXvWE467KTsCak4Qu4W": {
+    "cost_usd": 0.000434,
+    "descriptions": [
+      "routerinterp-pytorch-l40s-full-behavioral-s2i"
+    ],
+    "object_id": "ap-2rvVXvWE467KTsCak4Qu4W",
+    "profiles": [
+      "ronithworks"
+    ],
+    "resources": [
+      "CPU",
+      "Memory"
+    ]
+  },
+  "ap-3LogVOFQv33jURwbYWWwio": {
+    "cost_usd": 0.055989,
+    "descriptions": [
+      "routerinterp-pytorch-l40s-calibration"
+    ],
+    "object_id": "ap-3LogVOFQv33jURwbYWWwio",
+    "profiles": [
+      "ronithworks"
+    ],
+    "resources": [
+      "CPU",
+      "L40S",
+      "Memory"
+    ]
+  },
+  "ap-A7mGNIHIdaa7t5YzTnQpwr": {
+    "cost_usd": 0.006132,
+    "descriptions": [
+      "routerinterp-pytorch-l40s-stock-fa2-install"
+    ],
+    "object_id": "ap-A7mGNIHIdaa7t5YzTnQpwr",
+    "profiles": [
+      "ronithworks"
+    ],
+    "resources": [
+      "CPU",
+      "L40S",
+      "Memory",
+      "Network Egress"
+    ]
+  },
+  "ap-AYa487KslVJdxXvUff5qlC": {
+    "cost_usd": 0.00095,
+    "descriptions": [
+      "routerinterp-cpu-t010-r7-integration"
+    ],
+    "object_id": "ap-AYa487KslVJdxXvUff5qlC",
+    "profiles": [
+      "ronithworks"
+    ],
+    "resources": [
+      "CPU",
+      "Memory"
+    ]
+  },
+  "ap-C8fSBb00RhthSqjRFi0aPS": {
+    "cost_usd": 0.000208,
+    "descriptions": [
+      "routerinterp-t011-r1-cpu"
+    ],
+    "object_id": "ap-C8fSBb00RhthSqjRFi0aPS",
+    "profiles": [
+      "ronithworks"
+    ],
+    "resources": [
+      "CPU",
+      "Memory"
+    ]
+  },
+  "ap-G8Jx8AkZuvr0v12xgXNbjk": {
+    "cost_usd": 0.034911,
+    "descriptions": [
+      "routerinterp-pytorch-l40s-smoke"
+    ],
+    "object_id": "ap-G8Jx8AkZuvr0v12xgXNbjk",
+    "profiles": [
+      "ronithworks"
+    ],
+    "resources": [
+      "CPU",
+      "L40S",
+      "Memory"
+    ]
+  },
+  "ap-Ht0gaRsL6gF2PhX1EQoV0v": {
+    "cost_usd": 0.011675,
+    "descriptions": [
+      "routerinterp-huginn-gpu"
+    ],
+    "object_id": "ap-Ht0gaRsL6gF2PhX1EQoV0v",
+    "profiles": [
+      "heyronith"
+    ],
+    "resources": [
+      "CPU",
+      "Memory",
+      "Network Egress"
+    ]
+  },
+  "ap-IdZ18Dtm7xQUDDCJFZYvRm": {
+    "cost_usd": 0.029113,
+    "descriptions": [
+      "routerinterp-pytorch-l40s-t006"
+    ],
+    "object_id": "ap-IdZ18Dtm7xQUDDCJFZYvRm",
+    "profiles": [
+      "ronithworks"
+    ],
+    "resources": [
+      "CPU",
+      "L40S",
+      "Memory",
+      "Network Egress"
+    ]
+  },
+  "ap-JvLs5o7BHFvjFFd87xw8sp": {
+    "cost_usd": 0.000354,
+    "descriptions": [
+      "routerinterp-cpu-itr01-r3a-preflight"
+    ],
+    "object_id": "ap-JvLs5o7BHFvjFFd87xw8sp",
+    "profiles": [
+      "ronithworks"
+    ],
+    "resources": [
+      "CPU",
+      "Memory",
+      "Network Egress"
+    ]
+  },
+  "ap-KyacsEo4vM8wtrTjMUPIyM": {
+    "cost_usd": 4.199515,
+    "descriptions": [
+      "routerinterp-t011-r1-cpu"
+    ],
+    "object_id": "ap-KyacsEo4vM8wtrTjMUPIyM",
+    "profiles": [
+      "ronithworks"
+    ],
+    "resources": [
+      "CPU",
+      "Memory",
+      "Network Egress"
+    ]
+  },
+  "ap-LOuBvmuMCTu0pyX3eoYdDa": {
+    "cost_usd": 0.088139,
+    "descriptions": [
+      "routerinterp-t011-r1-cpu"
+    ],
+    "object_id": "ap-LOuBvmuMCTu0pyX3eoYdDa",
+    "profiles": [
+      "ronithworks"
+    ],
+    "resources": [
+      "CPU",
+      "Memory",
+      "Network Egress"
+    ]
+  },
+  "ap-MUncLA33VkLtOSKt3JMTYU": {
+    "cost_usd": 0.020587,
+    "descriptions": [
+      "routerinterp-huginn-download"
+    ],
+    "object_id": "ap-MUncLA33VkLtOSKt3JMTYU",
+    "profiles": [
+      "heyronith"
+    ],
+    "resources": [
+      "CPU",
+      "Memory",
+      "Network Egress"
+    ]
+  },
+  "ap-PM4MN6jmaU3fxpIdL1zBqs": {
+    "cost_usd": 0.005955,
+    "descriptions": [
+      "routerinterp-pytorch-image"
+    ],
+    "object_id": "ap-PM4MN6jmaU3fxpIdL1zBqs",
+    "profiles": [
+      "ronithworks"
+    ],
+    "resources": [
+      "CPU",
+      "Memory",
+      "Network Egress"
+    ]
+  },
+  "ap-RaHbthI0tNcBOMHrTXmuUn": {
+    "cost_usd": 0.000365,
+    "descriptions": [
+      "routerinterp-cpu-t006-preflight"
+    ],
+    "object_id": "ap-RaHbthI0tNcBOMHrTXmuUn",
+    "profiles": [
+      "ronithworks"
+    ],
+    "resources": [
+      "CPU",
+      "Memory",
+      "Network Egress"
+    ]
+  },
+  "ap-RsB5Kvo0jd8LLjF5IYRCK2": {
+    "cost_usd": 0.000376,
+    "descriptions": [
+      "routerinterp-cpu-itr01-r4-preflight"
+    ],
+    "object_id": "ap-RsB5Kvo0jd8LLjF5IYRCK2",
+    "profiles": [
+      "ronithworks"
+    ],
+    "resources": [
+      "CPU",
+      "Memory",
+      "Network Egress"
+    ]
+  },
+  "ap-Sqb7TO8pvnPmrpiuVyHTam": {
+    "cost_usd": 0.030629,
+    "descriptions": [
+      "routerinterp-pytorch-l40s-numerical-fidelity"
+    ],
+    "object_id": "ap-Sqb7TO8pvnPmrpiuVyHTam",
+    "profiles": [
+      "ronithworks"
+    ],
+    "resources": [
+      "CPU",
+      "L40S",
+      "Memory"
+    ]
+  },
+  "ap-T90SLb0wHd3WAyK3iMST45": {
+    "cost_usd": 0.024467,
+    "descriptions": [
+      "routerinterp-pytorch-l40s-t006"
+    ],
+    "object_id": "ap-T90SLb0wHd3WAyK3iMST45",
+    "profiles": [
+      "ronithworks"
+    ],
+    "resources": [
+      "CPU",
+      "L40S",
+      "Memory",
+      "Network Egress"
+    ]
+  },
+  "ap-TxDBMcWlIjQcsGQCHe4ZWB": {
+    "cost_usd": 8.916253,
+    "descriptions": [
+      "routerinterp-pytorch-l40s-itr01-r4-full-behavioral"
+    ],
+    "object_id": "ap-TxDBMcWlIjQcsGQCHe4ZWB",
+    "profiles": [
+      "ronithworks"
+    ],
+    "resources": [
+      "CPU",
+      "L40S",
+      "Memory",
+      "Network Egress"
+    ]
+  },
+  "ap-UMTa6BGbQYmQgA84sOhDFq": {
+    "cost_usd": 0.000152,
+    "descriptions": [
+      "routerinterp-t011-r1-cpu"
+    ],
+    "object_id": "ap-UMTa6BGbQYmQgA84sOhDFq",
+    "profiles": [
+      "ronithworks"
+    ],
+    "resources": [
+      "CPU",
+      "Memory"
+    ]
+  },
+  "ap-VYgQyYMm4tiQn2nQqDWiza": {
+    "cost_usd": 0.000354,
+    "descriptions": [
+      "routerinterp-cpu-t008-preflight"
+    ],
+    "object_id": "ap-VYgQyYMm4tiQn2nQqDWiza",
+    "profiles": [
+      "ronithworks"
+    ],
+    "resources": [
+      "CPU",
+      "Memory",
+      "Network Egress"
+    ]
+  },
+  "ap-XYEkX2uPHV4BlQGX7H2MMG": {
+    "cost_usd": 1.852519,
+    "descriptions": [
+      "routerinterp-huginn-gpu"
+    ],
+    "object_id": "ap-XYEkX2uPHV4BlQGX7H2MMG",
+    "profiles": [
+      "heyronith"
+    ],
+    "resources": [
+      "CPU",
+      "Memory",
+      "Network Egress"
+    ]
+  },
+  "ap-YEfHuGt8vDUjyQWVrT0g32": {
+    "cost_usd": 0.267205,
+    "descriptions": [
+      "routerinterp-pytorch-l40s-differential-study"
+    ],
+    "object_id": "ap-YEfHuGt8vDUjyQWVrT0g32",
+    "profiles": [
+      "ronithworks"
+    ],
+    "resources": [
+      "CPU",
+      "L40S",
+      "Memory",
+      "Network Egress"
+    ]
+  },
+  "ap-ZU2XOgvWOtqeryd4fADGGE": {
+    "cost_usd": 0.035564,
+    "descriptions": [
+      "routerinterp-pytorch-download"
+    ],
+    "object_id": "ap-ZU2XOgvWOtqeryd4fADGGE",
+    "profiles": [
+      "ronithworks"
+    ],
+    "resources": [
+      "CPU",
+      "Memory",
+      "Network Egress"
+    ]
+  },
+  "ap-bIb9FmZq3y5MKWjlzVe02J": {
+    "cost_usd": 0.027093,
+    "descriptions": [
+      "routerinterp-pytorch-l40s-t010-extraction"
+    ],
+    "object_id": "ap-bIb9FmZq3y5MKWjlzVe02J",
+    "profiles": [
+      "ronithworks"
+    ],
+    "resources": [
+      "CPU",
+      "L40S",
+      "Memory",
+      "Network Egress"
+    ]
+  },
+  "ap-cdALqVNJNxlMoeCTbi6GRW": {
+    "cost_usd": 0.00041,
+    "descriptions": [
+      "routerinterp-t011-r1-cpu"
+    ],
+    "object_id": "ap-cdALqVNJNxlMoeCTbi6GRW",
+    "profiles": [
+      "ronithworks"
+    ],
+    "resources": [
+      "CPU",
+      "Memory"
+    ]
+  },
+  "ap-daTmiLRCmgUlvbVOMOMKPY": {
+    "cost_usd": 1.3e-05,
+    "descriptions": [
+      "routerinterp-t011-r1-cpu"
+    ],
+    "object_id": "ap-daTmiLRCmgUlvbVOMOMKPY",
+    "profiles": [
+      "ronithworks"
+    ],
+    "resources": [
+      "CPU",
+      "Memory",
+      "Network Egress"
+    ]
+  },
+  "ap-dnes2C9ezErxedm2YnXudz": {
+    "cost_usd": 0.023646,
+    "descriptions": [
+      "routerinterp-pytorch-l40s-t010-extraction"
+    ],
+    "object_id": "ap-dnes2C9ezErxedm2YnXudz",
+    "profiles": [
+      "ronithworks"
+    ],
+    "resources": [
+      "CPU",
+      "L40S",
+      "Memory"
+    ]
+  },
+  "ap-eVYRIuCTluFtZExhtBq26b": {
+    "cost_usd": 0.0095,
+    "descriptions": [
+      "routerinterp-huginn-gpu"
+    ],
+    "object_id": "ap-eVYRIuCTluFtZExhtBq26b",
+    "profiles": [
+      "heyronith"
+    ],
+    "resources": [
+      "CPU",
+      "Memory",
+      "Network Egress"
+    ]
+  },
+  "ap-hTY7REq7GhngXzYRSvp0A2": {
+    "cost_usd": 0.340035,
+    "descriptions": [
+      "routerinterp-pytorch-l40s-t008"
+    ],
+    "object_id": "ap-hTY7REq7GhngXzYRSvp0A2",
+    "profiles": [
+      "ronithworks"
+    ],
+    "resources": [
+      "CPU",
+      "L40S",
+      "Memory",
+      "Network Egress"
+    ]
+  },
+  "ap-jMdAcqvKTomxK4ZjYLJuCo": {
+    "cost_usd": 4.725187,
+    "descriptions": [
+      "routerinterp-t011-r1-cpu"
+    ],
+    "object_id": "ap-jMdAcqvKTomxK4ZjYLJuCo",
+    "profiles": [
+      "ronithworks"
+    ],
+    "resources": [
+      "CPU",
+      "Memory",
+      "Network Egress"
+    ]
+  },
+  "ap-kLR2IYx25tzLf3ahaymUeB": {
+    "cost_usd": 0.968892,
+    "descriptions": [
+      "routerinterp-pytorch-l40s-itr01-r3a-behavioral"
+    ],
+    "object_id": "ap-kLR2IYx25tzLf3ahaymUeB",
+    "profiles": [
+      "ronithworks"
+    ],
+    "resources": [
+      "CPU",
+      "L40S",
+      "Memory",
+      "Network Egress"
+    ]
+  },
+  "ap-kyhW5hqIvsQQmbOKYSwY43": {
+    "cost_usd": 0.02274,
+    "descriptions": [
+      "routerinterp-pytorch-l40s-t010-extraction"
+    ],
+    "object_id": "ap-kyhW5hqIvsQQmbOKYSwY43",
+    "profiles": [
+      "ronithworks"
+    ],
+    "resources": [
+      "CPU",
+      "L40S",
+      "Memory"
+    ]
+  },
+  "ap-nEATIcawtan3dOKO0GJ0uc": {
+    "cost_usd": 7e-05,
+    "descriptions": [
+      "routerinterp-t011-r1-cpu"
+    ],
+    "object_id": "ap-nEATIcawtan3dOKO0GJ0uc",
+    "profiles": [
+      "ronithworks"
+    ],
+    "resources": [
+      "CPU",
+      "Memory"
+    ]
+  },
+  "ap-ojwmgu9YJaXNX1Gd9oTf8i": {
+    "cost_usd": 0.001657,
+    "descriptions": [
+      "routerinterp-t011-r1-cpu"
+    ],
+    "object_id": "ap-ojwmgu9YJaXNX1Gd9oTf8i",
+    "profiles": [
+      "ronithworks"
+    ],
+    "resources": [
+      "CPU",
+      "Memory"
+    ]
+  },
+  "ap-olkhzl0H73jqnWuVdvAuiv": {
+    "cost_usd": 0.475554,
+    "descriptions": [
+      "routerinterp-pytorch-l40s-t010-extraction"
+    ],
+    "object_id": "ap-olkhzl0H73jqnWuVdvAuiv",
+    "profiles": [
+      "ronithworks"
+    ],
+    "resources": [
+      "CPU",
+      "L40S",
+      "Memory"
+    ]
+  },
+  "ap-rTx8gOPRpsp2X4Gjd6EnL8": {
+    "cost_usd": 0.000324,
+    "descriptions": [
+      "routerinterp-t011-r1-cpu"
+    ],
+    "object_id": "ap-rTx8gOPRpsp2X4Gjd6EnL8",
+    "profiles": [
+      "ronithworks"
+    ],
+    "resources": [
+      "CPU",
+      "Memory"
+    ]
+  },
+  "ap-rxAPWpTyfOJc0SFCgSvZeZ": {
+    "cost_usd": 0.090143,
+    "descriptions": [
+      "routerinterp-pytorch-l40s-itr01-r3-behavioral"
+    ],
+    "object_id": "ap-rxAPWpTyfOJc0SFCgSvZeZ",
+    "profiles": [
+      "ronithworks"
+    ],
+    "resources": [
+      "CPU",
+      "L40S",
+      "Memory",
+      "Network Egress"
+    ]
+  },
+  "ap-sthTQrFdov34oVJBZx9fdA": {
+    "cost_usd": 8.492685,
+    "descriptions": [
+      "routerinterp-pytorch-l40s-full-behavioral-s2i"
+    ],
+    "object_id": "ap-sthTQrFdov34oVJBZx9fdA",
+    "profiles": [
+      "ronithworks"
+    ],
+    "resources": [
+      "CPU",
+      "L40S",
+      "Memory",
+      "Network Egress"
+    ]
+  },
+  "ap-tPBGxmwIFPATC3ASpVPudl": {
+    "cost_usd": 0.000211,
+    "descriptions": [
+      "routerinterp-t011-r1-cpu"
+    ],
+    "object_id": "ap-tPBGxmwIFPATC3ASpVPudl",
+    "profiles": [
+      "ronithworks"
+    ],
+    "resources": [
+      "CPU",
+      "Memory"
+    ]
+  },
+  "ap-ujh2LI6lJnUDKT6G2ECtVG": {
+    "cost_usd": 0.000842,
+    "descriptions": [
+      "routerinterp-t011-r1-cpu"
+    ],
+    "object_id": "ap-ujh2LI6lJnUDKT6G2ECtVG",
+    "profiles": [
+      "ronithworks"
+    ],
+    "resources": [
+      "CPU",
+      "Memory",
+      "Network Egress"
+    ]
+  },
+  "ap-w2kdvI0QCi3Xwq19B5XIwH": {
+    "cost_usd": 1.2e-05,
+    "descriptions": [
+      "routerinterp-huginn-gpu"
+    ],
+    "object_id": "ap-w2kdvI0QCi3Xwq19B5XIwH",
+    "profiles": [
+      "heyronith"
+    ],
+    "resources": [
+      "CPU",
+      "Memory"
+    ]
+  },
+  "ap-wn6tbR17CkeJ5czCDBbOzy": {
+    "cost_usd": 3.17475,
+    "descriptions": [
+      "routerinterp-t011-r1-cpu"
+    ],
+    "object_id": "ap-wn6tbR17CkeJ5czCDBbOzy",
+    "profiles": [
+      "ronithworks"
+    ],
+    "resources": [
+      "CPU",
+      "Memory",
+      "Network Egress"
+    ]
+  },
+  "ap-wpMDVIz57h1FbVy08FW6GV": {
+    "cost_usd": 0.000262,
+    "descriptions": [
+      "routerinterp-t011-r1-cpu"
+    ],
+    "object_id": "ap-wpMDVIz57h1FbVy08FW6GV",
+    "profiles": [
+      "ronithworks"
+    ],
+    "resources": [
+      "CPU",
+      "Memory"
+    ]
+  },
+  "ap-xeNQjxvsB25Xbjjq8BTmo3": {
+    "cost_usd": 0.000707,
+    "descriptions": [
+      "routerinterp-cpu-t006-preflight"
+    ],
+    "object_id": "ap-xeNQjxvsB25Xbjjq8BTmo3",
+    "profiles": [
+      "ronithworks"
+    ],
+    "resources": [
+      "CPU",
+      "Memory",
+      "Network Egress"
+    ]
+  },
+  "ap-yAbpgCsioTsWVVqlebizh8": {
+    "cost_usd": 0.002216,
+    "descriptions": [
+      "routerinterp-huginn-gpu"
+    ],
+    "object_id": "ap-yAbpgCsioTsWVVqlebizh8",
+    "profiles": [
+      "heyronith"
+    ],
+    "resources": [
+      "CPU",
+      "Memory",
+      "Network Egress"
+    ]
+  },
+  "ap-ycCTY6hGHswgGOeAlSd1ZM": {
+    "cost_usd": 0.149991,
+    "descriptions": [
+      "routerinterp-pytorch-l40s-behavioral-pilot"
+    ],
+    "object_id": "ap-ycCTY6hGHswgGOeAlSd1ZM",
+    "profiles": [
+      "ronithworks"
+    ],
+    "resources": [
+      "CPU",
+      "L40S",
+      "Memory"
+    ]
+  }
+}

@@ -276,11 +276,34 @@ def assert_independent_session_bindings(
 
 
 def ledger_already_spent_usd() -> float:
-    """Cumulative ledger consume used as already_spent for the $15 ceiling."""
+    """DEPRECATED for T011-R2 ceilings: sums ALL ledger authorization envelopes.
+
+    Kept for diagnostics only. Production T011-R2 gates must use unique Modal
+    billing helpers in ``expenditure.py`` (not summed envelopes).
+    """
     from routerinterp.execution.approvals import Ledger
 
     ledger = Ledger.load()
     return float(sum(ledger.consumed.values()))
+
+
+def t011_r2_already_spent_from_billing(
+    billing_unique: dict[str, Any] | None = None,
+) -> float:
+    """T011-R2-scoped already_spent from unique attributable Modal billing."""
+    from routerinterp.representations.t011_r2.expenditure import (
+        t011_r2_already_spent_usd,
+    )
+
+    if billing_unique is None:
+        raise PreflightError(
+            "t011_r2_already_spent_from_billing requires reconciled billing_unique"
+        )
+    return float(
+        t011_r2_already_spent_usd(billing_unique=billing_unique)[
+            "already_spent_usd"
+        ]
+    )
 
 
 def require_single_use_function_kwargs(kwargs: dict[str, Any]) -> dict[str, Any]:
