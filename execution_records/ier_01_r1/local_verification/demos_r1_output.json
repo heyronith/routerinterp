@@ -1,0 +1,73 @@
+{
+ "F1_function_kwargs": {
+  "single_use_containers": true,
+  "max_inputs": 1,
+  "max_containers": 1,
+  "retries": 0,
+  "timeout": 1800
+ },
+ "D2a_failed_sessions_unverified_stop": {
+  "ok": false,
+  "status": "failed",
+  "verified_termination": false
+ },
+ "D2b_stopped_without_verified": {
+  "ok": false,
+  "status": "failed",
+  "verified_termination": false
+ },
+ "D5_monitor_from_launch_stdout": {
+  "ok": true,
+  "status": "completed",
+  "verified_termination": true
+ },
+ "D5b_monitor_launch_5000s_ago": {
+  "ok": false,
+  "status": "failed",
+  "error": "WatchdogCancellationError: watchdog timeout at stage='monitor_start'; remote stop lacked verification evidence: {'ok': True, 'verified': True, 'app_id': 'ap-AAAAAAAAAAAAAAAAAAAAAA'}"
+ },
+ "D3a_cli_closeout_no_artifacts": {
+  "raised": true,
+  "error": "SystemExit: closeout requires --artifact-dir with launch/monitor/retrieve/analyze JSON artifacts (IER-01-F4)"
+ },
+ "D3b_cli_closeout_inconsistent_artifacts_no_billing": {
+  "raised": false,
+  "gpu_jobs_executed": true,
+  "monitor_ok": false,
+  "verified_termination": false,
+  "retrieve_genuine": false,
+  "analyze_synthetic": true,
+  "n_bootstrap": 32,
+  "unified_decision": "pass",
+  "expenditure_usd": 0.0,
+  "billing": null
+ },
+ "D4a_retrieve_no_sha": {
+  "raised": true,
+  "error": "PreflightError: retrieve requires --execution-sha (IER-01-F5)"
+ },
+ "D4b_retrieve_with_sha": {
+  "raised": true,
+  "error": "PreflightError: checkpoint run_id 'MOCK-T011-R2-session-a-pilot-extraction' != 'T011-R2-session-a-pilot-extraction'"
+ },
+ "D4c_analyze_with_sha": {
+  "raised": true,
+  "error": "PreflightError: checkpoint run_id 'MOCK-T011-R2-session-a-pilot-extraction' != 'T011-R2-session-a-pilot-extraction'"
+ },
+ "D1a_analyze_n32_without_test_flag": {
+  "raised": true,
+  "error": "PreflightError: production analysis requires n_bootstrap=2000; got 32 (IER-01-F2)"
+ },
+ "D1b_analyze_default_mock_allowed": {
+  "n_bootstrap_values": [
+   2000
+  ],
+  "synthetic": true,
+  "genuine_retrieved_activations": false,
+  "seconds": 14.8
+ },
+ "F7_relaunch_into_existing_dir": {
+  "raised": true,
+  "error": "PreflightError: checkpoint model_init_id mismatch; refuse cross-initialization resume (IER-01-F7)"
+ }
+}

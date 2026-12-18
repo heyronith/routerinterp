@@ -1,0 +1,51 @@
+{
+  "billing_reconciliation_mandatory": false,
+  "dispositions": {
+    "IER-01-F1": "RESOLVED",
+    "IER-01-F10": "PARTIALLY RESOLVED",
+    "IER-01-F11": "RESOLVED",
+    "IER-01-F12": "RESOLVED",
+    "IER-01-F13": "UNRESOLVED",
+    "IER-01-F2": "RESOLVED",
+    "IER-01-F3": "RESOLVED",
+    "IER-01-F4": "PARTIALLY RESOLVED",
+    "IER-01-F5": "RESOLVED",
+    "IER-01-F6": "RESOLVED",
+    "IER-01-F7": "RESOLVED",
+    "IER-01-F8": "PARTIALLY RESOLVED",
+    "IER-01-F9": "RESOLVED"
+  },
+  "modal_sdk_single_use_compatible": {
+    "max_inputs_1": "accepted with deprecation warning; maps to single_use_containers",
+    "modal_version": "1.7.0",
+    "single_use_containers": "accepted"
+  },
+  "new_findings": [
+    {
+      "blocks": "analyze",
+      "id": "IER-01-R1-N1",
+      "references": [
+        "src/routerinterp/representations/t011_r2/analysis.py:303-361",
+        "execution_records/t011_r2/metrics_and_acceptance_criteria.json"
+      ],
+      "severity": "Major",
+      "summary": "compare_projection_pairs gates a pooled median of within-topic Spearman (4-8 records per topic) instead of the frozen paired-projection Spearman; fallback replicates the global value per topic producing zero-width CIs"
+    },
+    {
+      "blocks": null,
+      "id": "IER-01-R1-N2",
+      "references": [
+        "src/routerinterp/execution/budget.py:157-160",
+        "src/routerinterp/representations/t011_r2/safeguards.py:286-297"
+      ],
+      "severity": "Advisory",
+      "summary": "max_inputs=1 emitted alongside single_use_containers=True; deprecated in modal 1.7.0 but accepted and mapped to single-use"
+    }
+  ],
+  "original_audit_commit": "8aa5508831843563c72a1a229bd6a168ad46fd03",
+  "remediation_commit": "82c09d0b38ce404c45df6637f1e3ee1d81a57865",
+  "review_id": "IER-01-R1",
+  "reviewed_head": "2e335d959cd311fd23c3a49f457bddefd03e858b",
+  "verdict": "APPROVE WITH CONDITIONS",
+  "verdict_scope": "controlled paid extraction only (preflight, launch, monitor, retrieve); analyze and closeout blocked pending R1-N1 and F4 residuals; T012 blocked"
+}

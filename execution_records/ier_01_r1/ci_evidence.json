@@ -1,0 +1,22 @@
+{
+  "conclusion": "success",
+  "head_sha": "82c09d0b38ce404c45df6637f1e3ee1d81a57865",
+  "job": "Lint and test (CPU)",
+  "local_full_suite_at_head": {
+    "failure_cause": "network-blocked hosts in reviewer sandbox (huggingface.co)",
+    "failures": 28,
+    "skipped": 12,
+    "tests": 820,
+    "tracked_files_modified_by_suite": [
+      "execution_records/t005s2b_r2/authorization.json",
+      "execution_records/t005s2b_r2/job_result.json",
+      "execution_records/t005s2b_r2/resource_equality.json"
+    ]
+  },
+  "note_head": "HEAD 2e335d9 differs from 82c09d0 only by three files under execution_records/t011_r2/ier_01_remediation and artifact hashes",
+  "pytest": "812 passed, 8 skipped, 2 warnings in 181.36s",
+  "python": "3.11",
+  "ruff": "All checks passed!",
+  "run_id": 50361099624,
+  "source": "gh run view 50361099624 -R heyronith/routerinterp (retrieved 2026-12-18 by IER-01-R1 reviewer)"
+}

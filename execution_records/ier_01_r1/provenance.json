@@ -1,0 +1,21 @@
+{
+  "budget_usd": 0.0,
+  "gpu_jobs_executed": false,
+  "local_environment": {
+    "modal_sdk_check": "modal==1.7.0 in an isolated venv; App.function decoration only, no app.run",
+    "python": "3.13",
+    "torch": "2.15 (CPU)"
+  },
+  "modal_contacted": false,
+  "notes": [
+    "Demonstrations ran on a separate local clone at HEAD; tracked files modified by the full test suite were restored with git checkout"
+  ],
+  "production_code_modified": false,
+  "review_date": "2026-12-18",
+  "review_id": "IER-01-R1",
+  "reviewed_head": "2e335d959cd311fd23c3a49f457bddefd03e858b",
+  "reviewer": "Claude (Anthropic), claude-opus-5-5, independent engineering reviewer",
+  "sealed_test_accessed": false,
+  "t012_started": false,
+  "thresholds_modified": false
+}

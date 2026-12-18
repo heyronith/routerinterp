@@ -1,0 +1,16 @@
+{
+  "sha256": {
+    "IER-01-R1.md": "3267f8e91321a562dd7f9c41c51c1e2aafa5764ead13e59c3f61a84fa2edfd7c",
+    "ci_evidence.json": "6d95af5ea28f45a03f895cb681fd375ea8d887e65585376c1e1471aa07fdaf10",
+    "findings.json": "c324f6ca283a543dcb63c08b055d3516b4789b29556eed3801c5e3e525068e3c",
+    "local_verification/demos_original.py": "0f86ea01a9a4a51fc7026cb8d0f57abdc454b0726446f23dfbb1e0ce54487e10",
+    "local_verification/demos_original_at_head.json": "7678a68996124f0cd1849c9b195f11ccf11bd02b8ec9c5ad7e61a22e1ecff1c7",
+    "local_verification/demos_r1.py": "326f7ab516392dd140ca593a58e3f84c6c37fe807884efc592428d9c2c311475",
+    "local_verification/demos_r1_output.json": "233f8bef5f20c46e01069e316dec39c56662f2e753593955f2882bd8eea506d2",
+    "local_verification/modal_sdk_check.py": "0600000ada13a4930b6c6aedc07b83f1b3a843b0fac92295afdebe455f84745e",
+    "local_verification/modal_sdk_check_output.json": "09f68b6978f29ef89aff5266685777983a2d302517c7ee9e0ede6f1928a17b85",
+    "local_verification/projection_estimand.py": "25fe7c9f0ed839a259812191e36715bd61b3d0bfcb3f6a15c4567e955006fd1e",
+    "local_verification/projection_estimand_output.json": "dd540d8b5a5396b8d7471a1cc48d338d257a022c4f505f6df7bba71105da7e22",
+    "provenance.json": "0af66e1c96b799d3ff75180a93619b132cb76278f270d200b79752e1d0d6597a"
+  }
+}

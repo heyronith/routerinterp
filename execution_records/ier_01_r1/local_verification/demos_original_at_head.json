@@ -1,0 +1,6 @@
+{
+  "original_demos_rerun_unchanged": {
+    "script": "local_verification/demos_original.py",
+    "result": "exit 1 at first step: 'closeout requires --artifact-dir with launch/monitor/retrieve/analyze JSON artifacts (IER-01-F4)'"
+  }
+}

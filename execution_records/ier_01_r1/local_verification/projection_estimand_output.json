@@ -1,0 +1,92 @@
+{
+ "8_per_topic (desperation/relaxation vs other) | session_noise=0.05": {
+  "global_spearman_median_over_iterations (reported per_iteration, not gated)": 0.9963,
+  "gated_observed_median": 0.9762,
+  "gated_ci95": [
+   0.9762,
+   1.0
+  ],
+  "n_topics_reported": 15,
+  "decision": "pass"
+ },
+ "8_per_topic (desperation/relaxation vs other) | session_noise=0.15": {
+  "global_spearman_median_over_iterations (reported per_iteration, not gated)": 0.9753,
+  "gated_observed_median": 0.9524,
+  "gated_ci95": [
+   0.9048,
+   0.9524
+  ],
+  "n_topics_reported": 15,
+  "decision": "pass"
+ },
+ "8_per_topic (desperation/relaxation vs other) | session_noise=0.3": {
+  "global_spearman_median_over_iterations (reported per_iteration, not gated)": 0.9217,
+  "gated_observed_median": 0.8571,
+  "gated_ci95": [
+   0.8214,
+   0.881
+  ],
+  "n_topics_reported": 15,
+  "decision": "fail"
+ },
+ "4_per_topic (relaxation vs calmness) | session_noise=0.05": {
+  "global_spearman_median_over_iterations (reported per_iteration, not gated)": 0.9959,
+  "gated_observed_median": 1.0,
+  "gated_ci95": [
+   1.0,
+   1.0
+  ],
+  "n_topics_reported": 15,
+  "decision": "pass"
+ },
+ "4_per_topic (relaxation vs calmness) | session_noise=0.15": {
+  "global_spearman_median_over_iterations (reported per_iteration, not gated)": 0.9775,
+  "gated_observed_median": 1.0,
+  "gated_ci95": [
+   1.0,
+   1.0
+  ],
+  "n_topics_reported": 15,
+  "decision": "pass"
+ },
+ "4_per_topic (relaxation vs calmness) | session_noise=0.3": {
+  "global_spearman_median_over_iterations (reported per_iteration, not gated)": 0.9283,
+  "gated_observed_median": 0.9,
+  "gated_ci95": [
+   0.8,
+   1.0
+  ],
+  "n_topics_reported": 15,
+  "decision": "inconclusive"
+ },
+ "2_per_topic (any mask with <3 per topic -> fallback) | session_noise=0.05": {
+  "global_spearman_median_over_iterations (reported per_iteration, not gated)": 0.9944,
+  "gated_observed_median": 0.9944,
+  "gated_ci95": [
+   0.9944,
+   0.9944
+  ],
+  "n_topics_reported": 15,
+  "decision": "pass"
+ },
+ "2_per_topic (any mask with <3 per topic -> fallback) | session_noise=0.15": {
+  "global_spearman_median_over_iterations (reported per_iteration, not gated)": 0.97,
+  "gated_observed_median": 0.97,
+  "gated_ci95": [
+   0.97,
+   0.97
+  ],
+  "n_topics_reported": 15,
+  "decision": "pass"
+ },
+ "2_per_topic (any mask with <3 per topic -> fallback) | session_noise=0.3": {
+  "global_spearman_median_over_iterations (reported per_iteration, not gated)": 0.9032,
+  "gated_observed_median": 0.9032,
+  "gated_ci95": [
+   0.9032,
+   0.9032
+  ],
+  "n_topics_reported": 15,
+  "decision": "pass"
+ }
+}

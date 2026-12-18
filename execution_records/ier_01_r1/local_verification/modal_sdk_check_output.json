@@ -1,0 +1,41 @@
+{
+ "modal_version": "1.7.0",
+ "params": {
+  "single_use_containers": true,
+  "max_inputs": true,
+  "max_containers": true,
+  "scaledown_window": true,
+  "timeout": true,
+  "startup_timeout": true,
+  "retries": true
+ },
+ "max_inputs_mapping_line": [
+  "single_use_containers = max_inputs == 1"
+ ],
+ "single_use_doc": [
+  "single_use_containers: When True, containers will shut down after handling a single input."
+ ],
+ "case_0": {
+  "kwargs": {
+   "single_use_containers": true,
+   "max_inputs": 1,
+   "max_containers": 1,
+   "retries": 0,
+   "timeout": 1800,
+   "startup_timeout": 300,
+   "scaledown_window": 10
+  },
+  "result": "accepted",
+  "warnings": [
+   "2025-12-16: The `max_inputs` parameter is deprecated. Please set `single_use_containers=True` instead."
+  ]
+ },
+ "case_1": {
+  "kwargs": {
+   "single_use_containers": true,
+   "max_containers": 1
+  },
+  "result": "accepted",
+  "warnings": []
+ }
+}
