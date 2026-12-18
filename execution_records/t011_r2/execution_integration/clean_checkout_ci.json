@@ -1,0 +1,25 @@
+{
+  "task": "T011-R2-A-R4",
+  "bind_commit_sha": "36b3a5511303f570c2a61c6921600950bfef398e",
+  "github_actions": {
+    "run_id": 50345777088,
+    "url": "https://github.com/heyronith/routerinterp/actions/runs/50345777088",
+    "conclusion": "success",
+    "job": "Lint and test (CPU)",
+    "verified": true
+  },
+  "local_clean_worktree": {
+    "python": "3.11",
+    "ruff": "passed",
+    "pytest_note": (
+      "Full local macOS clean-worktree pytest showed two pre-existing "
+      "order-dependent failures in tests/test_t005s2h.py::test_prepare_artifacts "
+      "and tests/test_t005s2h_r1.py::test_prepare_artifacts. The same failures "
+      "reproduce on baseline 5e5fa4b; both tests pass in isolation. GitHub "
+      "Actions on ubuntu-latest is green for this bind commit."
+    ),
+    "t011_r2_tests": "passed"
+  },
+  "gpu_jobs_executed": false,
+  "budget_usd": 0.0
+}

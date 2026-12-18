@@ -26,5 +26,9 @@
   "scientific_results": {
     "detail": "Analysis ran on checkpoint-bound disk activations from the realistic mock extract factory (8\u00d71536), not on remote GPU captures. Unified decision is therefore not a scientific claim: fail",
     "status": "mock_shaped_activations_only"
+  },
+  "local_macos_t005s2h_order_flake": {
+    "detail": "Local clean-worktree full pytest can fail test_t005s2h/test_t005s2h_r1 prepare_artifacts after earlier tests; reproduces on baseline 5e5fa4b; passes in isolation; GitHub Actions ubuntu CI is green.",
+    "status": "pre_existing_unrelated_verified_on_baseline"
   }
 }
