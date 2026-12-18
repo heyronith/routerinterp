@@ -199,7 +199,7 @@ def test_independent_process_paired_sessions(tmp_path: Path) -> None:
 def test_launch_refused_under_zero_budget() -> None:
     with pytest.raises(PreflightError, match="not authorized"):
         launch_modal_extraction(root=repo_root(), projected_usd=0.0)
-    assert TASK_ID == "T011-R2-A-R3"
+    assert TASK_ID == "T011-R2-A-R4"
 
 
 def test_production_path_verification_end_to_end(tmp_path: Path) -> None:

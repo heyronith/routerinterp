@@ -1,0 +1,17 @@
+{
+  "EXECUTION_INTEGRATION.md": "b96b60a831b5cda9948eaa07112f7db4eca0ddab01ed2e57afe4e348be74cfdf",
+  "auth_propagation.json": "c495bc372cbfa516dc8badc31fe8a09bcb56173f36b5c84512a45be355ab7d11",
+  "checkpoint_integrity.json": "fbee2e6661eb95c4c37abbc3b683aa99fddc60f1e082618a3af0d907a2f9804e",
+  "defect_inventory.json": "3254432eeb8d345398fe8caf777a10d1c021eae4f6416b50c9f78c1ef4c4f985",
+  "execution_integration_spec.json": "a97a0209c737fd0cd7356885dd54495315ecca509ec169309fed13859f83ffc1",
+  "execution_integration_verification.json": "0117f3a815423e8aa02093aee68a9d8cd40e15e133de967d1951a7f590fed554",
+  "expenditure_runtime_estimate.json": "8ea530727469004a11c40477760f6bebe72b857ac14b0b4f6a4a956a55d2f462",
+  "monitor_retrieve_analyze.json": "71b4122bdc43b95856cd9e72de6d371cff6ec6b505cf9cb14caaffe101de2600",
+  "observed_runtime.json": "6be80960942a01431945f99d41212364bfeff8ddbe2ec94e5841d02b01fc9027",
+  "provenance.json": "c615d7c9210fb07d3cba820ca3fe45cf5b511adba0eaec2266a8b2babcfa04bc",
+  "remaining_limitations.json": "3424d340674c221e7d1727161059ca1b5daa8f39d52a3cfc0b8f8147becba556",
+  "remaining_placeholders.json": "68fde76b1b35231898786794f60f1a1d34f4b3b60eca64134b74046979024ad1",
+  "summary.json": "5736317c11e7a7b812bb512d4b5c1b2e4b89e266a2567a3329215608f21d6e47",
+  "t010_reuse.json": "f4e283b2c9b3350f8349d00ac11f9dae5d662e5bb65585c3cdb8e06f418af6c8",
+  "worker_env_and_artifact.json": "f162ff7820bac87dc4a1ec7829d1fcad55155f96253b99affe7eca231427ea02"
+}

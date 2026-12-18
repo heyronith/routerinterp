@@ -1,0 +1,10 @@
+{
+  "binding_sha256": "cc7a07de029aa35b4279d0fad28af1256e5ba2f571e6c2629b68cbdcb4951591",
+  "directory": "/var/folders/8g/l5nm356n3kz0qlghrlwq_9yh0000gn/T/t011_r2_integration_t_mzmtc5/volume_mirror/t011_r2_session_a_controlled",
+  "execution_sha": "integration-verify-sha",
+  "n_verified": 120,
+  "ok": true,
+  "run_id": "T011-R2-session-a-pilot-extraction",
+  "session_id": "t011_r2_session_a_controlled",
+  "status": "completed"
+}

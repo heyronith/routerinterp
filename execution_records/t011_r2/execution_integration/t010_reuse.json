@@ -1,0 +1,6 @@
+{
+  "artifact_subdir": "moe_huginn/500b",
+  "models_volume": "routerinterp-models",
+  "poll_function_call": "modal_jobs.t010_runtime.poll_function_call",
+  "volume_get": "execute_t010_smoke._modal_volume_get_directory"
+}

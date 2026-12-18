@@ -1,0 +1,26 @@
+{
+  "ok": true,
+  "pins": {
+    "batch_size": 1,
+    "checkpoint_hash": "9737e9164c83537845fc809a1f5217655f7587e3e0c29b632c77ff02dc33b421",
+    "checkpoint_id": "checkpoint_0119210",
+    "dtype": "bfloat16",
+    "hub_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+    "n_recurrences": 8,
+    "policy_id": "ITR-01-R3-path-C-locked",
+    "special_token_policy": "bos_no_eos",
+    "tokenizer_json_sha256": "e0046eb3a1adc60249aa5310d1adfdb7ae5159f4a22126ac44b260fb424ac944"
+  },
+  "source": "observed_remote_properties",
+  "verified_fields": [
+    "checkpoint_hash",
+    "checkpoint_id",
+    "hub_revision",
+    "tokenizer_json_sha256",
+    "dtype",
+    "policy_id",
+    "n_recurrences",
+    "batch_size",
+    "special_token_policy"
+  ]
+}

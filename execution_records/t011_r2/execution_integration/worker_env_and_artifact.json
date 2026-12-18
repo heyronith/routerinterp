@@ -1,0 +1,17 @@
+{
+  "artifact_subdir": "moe_huginn/500b",
+  "models_volume": "routerinterp-models",
+  "resolved_artifact_dir": "/tmp/t011_r2_fake_models/moe_huginn/500b",
+  "resolved_endswith_artifact_subdir": true,
+  "worker_env_keys": [
+    "CUDA_VISIBLE_DEVICES",
+    "OMP_NUM_THREADS",
+    "ROUTERINTERP_REQUIRE_REMOTE_LAYOUT",
+    "ROUTERINTERP_ROOT",
+    "T011_R2_AUTH_TOKEN",
+    "T011_R2_PAID_EXECUTE",
+    "T011_R2_SESSION_ID"
+  ],
+  "worker_env_missing": [],
+  "worker_env_ok": true
+}

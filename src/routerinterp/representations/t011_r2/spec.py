@@ -1,18 +1,21 @@
-"""Frozen T011-R2-A-R2 production-readiness protocol. T011-R1 thresholds unchanged."""
+"""Frozen T011-R2 protocol. T011-R1 thresholds unchanged."""
 
 from __future__ import annotations
 
-TASK_ID = "T011-R2-A-R3"
-TASK_LABEL = "T011-R2-A-R3"
-PARENT_TASK_ID = "T011-R2-A-R2"
-BASELINE = "45bcbc663a266e132339e6034c4b492382e032c2"
+TASK_ID = "T011-R2-A-R4"
+TASK_LABEL = "T011-R2-A-R4"
+PARENT_TASK_ID = "T011-R2-A-R3"
+BASELINE = "5e5fa4b8b5873ef023ce2e712fcab943bae17cd2"
 BASELINE_COMMIT = BASELINE
 EVIDENCE_DIRNAME = "t011_r2"
 PROTOCOL_DIRNAME = "protocol"
 READINESS_DIRNAME = "readiness"
 PRODUCTION_DIRNAME = "production_readiness"
 EXECUTION_GATE_DIRNAME = "execution_gate"
+EXECUTION_INTEGRATION_DIRNAME = "execution_integration"
 PARENT_EVIDENCE_DIRNAME = "t011_r1"
+VOLUME_REMOTE_PREFIX = "t011_r2"
+MODELS_VOLUME_NAME = "routerinterp-models"
 SAMPLE_SEED = 20261217
 TARGET_CATEGORIES = (
     "desperation",
@@ -241,7 +244,10 @@ SPEC_NOTES = {
     "budget_usd": 0.0,
     "production_readiness": True,
     "execution_gate": True,
+    "execution_integration": True,
     "gpu_execution_authorized": False,
+    "reuses_t010_modal_infrastructure": True,
+    "analysis_never_defaults_to_synthetic": True,
     "pilot_planning_ceiling_usd": PILOT_PLANNING_CEILING_USD,
     "historical_planning_ceiling_usd": HISTORICAL_PLANNING_CEILING_USD,
     "pilot_planning_ceiling_usd_retained": PILOT_PLANNING_CEILING_USD,

@@ -1,0 +1,37 @@
+{
+  "analyze": {
+    "component_decisions": {
+      "activation": "fail",
+      "direction_identical_sample": "fail",
+      "projection_identical_sample": "fail",
+      "session_probe": "pass"
+    },
+    "genuine_retrieved_activations": true,
+    "ok": true,
+    "synthetic": false,
+    "unified_decision": "fail"
+  },
+  "monitor": {
+    "contacted_modal": false,
+    "ok": true,
+    "poll_log": [
+      "fc-a",
+      "fc-b"
+    ],
+    "verified_termination": true,
+    "watchdog_stages": [
+      "monitor_start",
+      "poll_t011_r2_session_a_controlled",
+      "poll_t011_r2_session_b_controlled",
+      "sessions_terminated",
+      "app_stop_verified"
+    ]
+  },
+  "retrieve": {
+    "contacted_modal": false,
+    "genuine_artifacts": true,
+    "ok": true,
+    "synthetic": false
+  },
+  "synthetic_default_refused": true
+}

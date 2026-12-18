@@ -43,6 +43,12 @@ def build_auth_payload(
     }
 
 
+def propagate_auth_environment(auth_token: str) -> None:
+    """Mirror the launcher token into the worker process environment."""
+    os.environ[AUTH_PROPAGATION_ENV] = auth_token
+    os.environ[PAID_EXECUTE_ENV] = "1"
+
+
 def verify_worker_authorization(payload: dict[str, Any]) -> dict[str, Any]:
     """Remote worker gate: require payload auth + local permission flags."""
     if not isinstance(payload, dict):
@@ -68,6 +74,8 @@ def verify_worker_authorization(payload: dict[str, Any]) -> dict[str, Any]:
         raise PreflightError(
             f"worker {AUTH_PROPAGATION_ENV} does not match launcher token"
         )
+    # Propagate verified token into the worker environment for downstream gates.
+    propagate_auth_environment(expected)
     return {
         "ok": True,
         "task_id": TASK_ID,
@@ -75,4 +83,6 @@ def verify_worker_authorization(payload: dict[str, Any]) -> dict[str, Any]:
         "git_commit_sha": git_commit_sha,
         "auth_token_verified": True,
         "paid_execution_permitted": True,
+        "auth_env_propagated": True,
+        "auth_propagation_env": AUTH_PROPAGATION_ENV,
     }

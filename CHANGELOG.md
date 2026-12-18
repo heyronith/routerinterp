@@ -4,6 +4,19 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T011-R2-A-R4 — Real experiment execution integration (2026-12-18)
+
+- Withdrew R3’s execution-ready declaration after independent audit rejection.
+- Reused T010 Modal poll/volume/artifact infrastructure; integrated
+  launch→monitor-to-termination→Volume retrieve→genuine analyze→closeout.
+- Corrected worker env propagation, checkpoint integrity verification, model
+  artifact path resolution, and observed-runtime pins; watchdogs stay active
+  through the remote monitor lifecycle. Production analysis never defaults to
+  synthetic data. Tests mock only external Modal/volume deps.
+- `$0`; no GPU/T012/sealed-test. Ceiling `$15` awaits independent approval.
+  Evidence `execution_records/t011_r2/execution_integration/`. Workflow
+  integrated; not declared ready for paid GPU.
+
 ### T011-R2-A-R3 — Integrated execution gate (2026-12-18)
 
 - Fixed CI run `50228082554` with committed pilot discovery fixture (no sealed

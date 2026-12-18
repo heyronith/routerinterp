@@ -247,6 +247,107 @@ def load_session_checkpoint(directory: Path) -> dict[str, Any] | None:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def verify_checkpoint_integrity(
+    directory: Path,
+    *,
+    expected_run_id: str | None = None,
+    expected_execution_sha: str | None = None,
+    require_complete: bool = True,
+) -> dict[str, Any]:
+    """Verify checkpoint binding against on-disk activation artifacts.
+
+    Refuses resume/analysis when binding hashes disagree with ``.npy`` files,
+    when required identity fields are missing, or when the session is incomplete
+    under ``require_complete``.
+    """
+    from routerinterp.representations.t011_r2.activations import (
+        assert_activation_tensor,
+    )
+    from routerinterp.representations.t011_r2.spec import PILOT_N_RECORDS
+
+    directory = Path(directory)
+    ckpt = load_session_checkpoint(directory)
+    if not ckpt:
+        raise PreflightError(f"checkpoint.json missing under {directory}")
+    binding = ckpt.get("binding")
+    if not isinstance(binding, dict) or not binding:
+        raise PreflightError(f"checkpoint binding missing under {directory}")
+    for key in (
+        "run_id",
+        "session_id",
+        "execution_sha",
+        "record_ids",
+        "text_hashes",
+        "activation_hashes",
+        "binding_sha256",
+    ):
+        if key not in binding:
+            raise PreflightError(f"checkpoint binding missing {key}")
+    if expected_run_id and binding["run_id"] != expected_run_id:
+        raise PreflightError(
+            f"checkpoint run_id {binding['run_id']!r} != {expected_run_id!r}"
+        )
+    if (
+        expected_execution_sha
+        and binding["execution_sha"] != expected_execution_sha
+    ):
+        raise PreflightError(
+            f"checkpoint execution_sha {binding['execution_sha']!r} != "
+            f"{expected_execution_sha!r}"
+        )
+    completed = list(ckpt.get("completed_ids") or [])
+    pending = list(ckpt.get("pending_ids") or [])
+    if require_complete:
+        if ckpt.get("status") != "completed":
+            raise PreflightError(
+                f"checkpoint status {ckpt.get('status')!r} is not completed"
+            )
+        if pending:
+            raise PreflightError(
+                f"checkpoint still has {len(pending)} pending record(s)"
+            )
+        if len(completed) != PILOT_N_RECORDS:
+            raise PreflightError(
+                f"checkpoint completed {len(completed)} != {PILOT_N_RECORDS}"
+            )
+    activation_hashes = dict(binding["activation_hashes"])
+    verified: dict[str, str] = {}
+    for rid in completed:
+        path = directory / f"{rid}.npy"
+        if not path.is_file():
+            raise PreflightError(f"missing activation artifact for {rid}: {path}")
+        arr = assert_activation_tensor(np.load(path), record_id=rid)
+        digest = activation_sha256(arr)
+        expected = activation_hashes.get(rid)
+        if expected is None:
+            raise PreflightError(f"binding missing activation hash for {rid}")
+        if digest != expected:
+            raise PreflightError(
+                f"activation hash mismatch for {rid}: "
+                f"disk={digest} binding={expected}"
+            )
+        verified[rid] = digest
+    # Recompute binding digest excluding binding_sha256 itself.
+    rebound = {k: v for k, v in binding.items() if k != "binding_sha256"}
+    digest = hashlib.sha256(
+        json.dumps(rebound, sort_keys=True, separators=(",", ":")).encode()
+    ).hexdigest()
+    if digest != binding["binding_sha256"]:
+        raise PreflightError(
+            "checkpoint binding_sha256 mismatch; binding may be corrupted"
+        )
+    return {
+        "ok": True,
+        "directory": str(directory),
+        "run_id": binding["run_id"],
+        "session_id": binding["session_id"],
+        "execution_sha": binding["execution_sha"],
+        "n_verified": len(verified),
+        "status": ckpt.get("status"),
+        "binding_sha256": binding["binding_sha256"],
+    }
+
+
 class IncrementalVolumePersistence:
     """Flush activations/checkpoints to a Modal Volume (or local stand-in)."""
 

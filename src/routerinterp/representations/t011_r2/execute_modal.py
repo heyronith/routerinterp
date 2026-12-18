@@ -700,7 +700,7 @@ def launch_modal_extraction(
     if not paid_execution_permitted():
         raise PreflightError(
             "T011-R2 Modal extraction launch is not authorized under the $0 "
-            f"execution-gate budget (set GPU_EXECUTION_AUTHORIZED and "
+            f"execution-integration budget (set GPU_EXECUTION_AUTHORIZED and "
             f"{PAID_EXECUTE_ENV}=1 only after independent audit). "
             f"Prepared {len(rows)} pilot rows; envelope "
             f"${float(projected):.4f}; ceiling "

@@ -1,0 +1,30 @@
+{
+  "approvals_toml_row": {
+    "detail": "No T011-R2 paid approval row registered under $0 gate.",
+    "status": "absent_by_design"
+  },
+  "gpu_launch": {
+    "detail": "GPU_EXECUTION_AUTHORIZED=False; launch_modal_extraction correctly refuses. No Modal GPU job was started.",
+    "status": "unimplemented_until_independent_approval"
+  },
+  "lexical_residualization_permutation": {
+    "detail": "Prior T011-R1 evidence retained; not recomputed.",
+    "status": "preserved_not_recomputed"
+  },
+  "live_modal_poll": {
+    "detail": "monitor_until_termination / poll_function_call reuse T010; this gate exercised them only via MockExternalBackend.",
+    "status": "verified_code_path_unverified_live"
+  },
+  "live_volume_get": {
+    "detail": "retrieve uses execute_t010_smoke._modal_volume_get_directory; live volume contact not exercised under $0.",
+    "status": "verified_code_path_unverified_live"
+  },
+  "remote_cuda_worker": {
+    "detail": "t011_r2_session_orchestrator Path-C body is wired but not executed on L40S in this gate.",
+    "status": "unimplemented_until_gpu_auth"
+  },
+  "scientific_results": {
+    "detail": "Analysis ran on checkpoint-bound disk activations from the realistic mock extract factory (8\u00d71536), not on remote GPU captures. Unified decision is therefore not a scientific claim: fail",
+    "status": "mock_shaped_activations_only"
+  }
+}

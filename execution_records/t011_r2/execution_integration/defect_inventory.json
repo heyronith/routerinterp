@@ -1,0 +1,97 @@
+{
+  "baseline": "5e5fa4b8b5873ef023ce2e712fcab943bae17cd2",
+  "declare_execution_ready": false,
+  "declare_production_ready": false,
+  "declare_workflow_integrated": true,
+  "findings": [
+    {
+      "id": "AUDIT-R3",
+      "resolution": "R4 integrates launch\u2192monitor-to-termination\u2192volume retrieve\u2192genuine analyze using T010 Modal poll/volume helpers; mocks only external Modal/volume deps",
+      "severity": "Critical",
+      "status": "resolved",
+      "title": "R3 declared execution-ready without real production workflow"
+    },
+    {
+      "id": "MON-01",
+      "resolution": "monitor_until_termination polls function calls via T010 poll_function_call with AggregateWatchdog + ExpenditureWatchdog active for the full loop, then verified app stop",
+      "severity": "Critical",
+      "status": "resolved",
+      "title": "Monitor was a stub; no poll through verified termination"
+    },
+    {
+      "id": "RET-01",
+      "resolution": "retrieve_activations_from_volume reuses T010 _modal_volume_get_directory and verifies checkpoint integrity",
+      "severity": "Critical",
+      "status": "resolved",
+      "title": "Retrieve did not pull genuine Volume artifacts"
+    },
+    {
+      "id": "AN-01",
+      "resolution": "cmd_analyze / analyze_retrieved_activations require retrieved activations; allow_synthetic is hard-refused",
+      "severity": "Critical",
+      "status": "resolved",
+      "title": "Production analysis defaulted to synthetic sessions"
+    },
+    {
+      "id": "ENV-01",
+      "resolution": "worker_environment + apply_worker_environment; Modal function env includes PAID_EXECUTE / AUTH / ROUTERINTERP_ROOT; auth verify propagates token into process env",
+      "severity": "Major",
+      "status": "resolved_code_pending_post_audit_flag_flip",
+      "title": "Worker environment not propagated"
+    },
+    {
+      "id": "CKPT-INT",
+      "resolution": "verify_checkpoint_integrity binds hashes to .npy files",
+      "severity": "Major",
+      "status": "resolved",
+      "title": "Checkpoint integrity not verified against activation files"
+    },
+    {
+      "id": "ART-01",
+      "resolution": "resolve_model_artifact_dir reuses T010 DEFAULT_ARTIFACT_SUBDIR / models volume layout; payload carries artifact_dir",
+      "severity": "Major",
+      "status": "resolved",
+      "title": "Model artifact path resolution incomplete"
+    },
+    {
+      "id": "WD-01",
+      "resolution": "monitor_until_termination keeps AggregateWatchdog + ExpenditureWatchdog active until verified termination",
+      "severity": "Major",
+      "status": "resolved",
+      "title": "Watchdogs not active through remote execution lifecycle"
+    },
+    {
+      "id": "AUTH",
+      "resolution": null,
+      "severity": "Critical",
+      "status": "open_by_design_stop_for_audit_before_gpu",
+      "title": "Paid GPU execution not authorized for this $0 gate"
+    },
+    {
+      "id": "SCI-LIM",
+      "resolution": "Preserved from prior evidence; not recomputed",
+      "severity": "Advisory",
+      "status": "open_documented",
+      "title": "Lexical residualization / permutation diagnostics"
+    }
+  ],
+  "material_blockers_remaining": [
+    {
+      "detail": "GPU_EXECUTION_AUTHORIZED=False by design. Owner-authorized $15.00 cumulative pilot ceiling awaits independent approval before any GPU launch.",
+      "id": "AUTH"
+    }
+  ],
+  "reason": "Production workflow integrated and verified under external-only mocks (T010 poll/volume reuse, monitor-to-termination, genuine retrieve/analyze, worker env, checkpoint integrity, artifact path resolution). GPU launch remains blocked until independent approval; previous R3 execution-ready declaration is withdrawn.",
+  "task": "T011-R2-A-R4",
+  "verification_flags": {
+    "analyze_not_synthetic": true,
+    "checkpoint_integrity": true,
+    "envelope_within_ceiling": true,
+    "external_only_mocked": true,
+    "launch_refused": true,
+    "monitor_ok": true,
+    "retrieve_genuine": true,
+    "synthetic_default_refused": true,
+    "worker_env_ok": true
+  }
+}

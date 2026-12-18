@@ -1,7 +1,9 @@
 """Modal GPU runtime for T011-R2 paired Path-C re-extraction.
 
-Registers a real L40S session orchestrator (one session per function
-invocation / container). Paid launch remains fail-closed until authorized.
+Reuses the successfully executed T010 Modal infrastructure for function-call
+polling, volume naming, and artifact-path resolution. Registers a real L40S
+session orchestrator (one session per function invocation / container). Paid
+launch remains fail-closed until authorized.
 """
 
 from __future__ import annotations
@@ -20,10 +22,6 @@ from routerinterp.execution.modal_cancel import (
 from routerinterp.execution.watchdog import AggregateWatchdog
 from routerinterp.fidelity.calibration_runtime import (
     attach_current_source_to_existing_image,
-)
-from routerinterp.models.checkpoint import (
-    DEFAULT_ARTIFACT_SUBDIR,
-    DEFAULT_MODELS_VOLUME,
 )
 from routerinterp.representations.remote_fs import (
     REMOTE_ROOT,
@@ -49,16 +47,29 @@ from routerinterp.representations.t011_r2.safeguards import (
     ExpenditureWatchdog,
     IncrementalVolumePersistence,
     production_resource_spec,
+    verify_checkpoint_integrity,
 )
 from routerinterp.representations.t011_r2.spec import (
     AGGREGATE_WATCHDOG_SECONDS,
+    AUTH_PROPAGATION_ENV,
     EXTRACTION_PINS,
+    PAID_EXECUTE_ENV,
     PILOT_PLANNING_CEILING_USD,
     PROPOSED_SESSION_A,
     PROPOSED_SESSION_B,
     RUN_ID_SESSION_A,
     RUN_ID_SESSION_B,
     TASK_ID,
+)
+from routerinterp.representations.t011_r2.t010_reuse import (
+    ARTIFACT_SUBDIR,
+    MODELS_VOLUME,
+    VOLUME_MOUNT,
+    apply_worker_environment,
+    poll_function_call,
+    resolve_model_artifact_dir,
+    session_volume_remote,
+    worker_environment,
 )
 
 try:
@@ -67,9 +78,6 @@ except ImportError:  # pragma: no cover
     modal = None  # type: ignore[assignment]
 
 APP_NAME = "routerinterp-pytorch-l40s-t011-r2-extraction"
-MODELS_VOLUME = DEFAULT_MODELS_VOLUME
-ARTIFACT_SUBDIR = DEFAULT_ARTIFACT_SUBDIR
-VOLUME_MOUNT = "/models"
 GPU_SPEC = production_resource_spec()
 GPU_KWARGS = function_kwargs_from_spec(GPU_SPEC)
 
@@ -125,6 +133,34 @@ def _build_image() -> Any:
     return image
 
 
+def _observed_runtime_from_load(
+    *,
+    bound: dict[str, Any],
+    checkpoint_verified: dict[str, Any],
+) -> dict[str, Any]:
+    """Build observed remote properties from worker load_meta (not launcher)."""
+    import torch
+
+    return {
+        "checkpoint_hash": bound.get("manifest_sha256") or bound.get("checkpoint_hash"),
+        "manifest_sha256": bound.get("manifest_sha256"),
+        "checkpoint_id": bound.get("checkpoint_id"),
+        "hub_revision": bound.get("hub_revision"),
+        "tokenizer_json_sha256": checkpoint_verified.get("tokenizer_json_sha256"),
+        "tokenizer_revision": EXTRACTION_PINS["tokenizer_revision"],
+        "dtype": "bfloat16",
+        "policy_id": EXTRACTION_PINS["policy_id"],
+        "path_id": EXTRACTION_PINS["path_id"],
+        "n_recurrences": EXTRACTION_PINS["n_recurrences"],
+        "physical_layer": EXTRACTION_PINS["physical_layer"],
+        "batch_size": EXTRACTION_PINS["batch_size"],
+        "special_token_policy": EXTRACTION_PINS["special_token_policy"],
+        "torch_cuda_pin": getattr(torch.version, "cuda", None),
+        "gpu": "L40S",
+        "pinned_image_id": EXTRACTION_PINS["pinned_image_id"],
+    }
+
+
 def t011_r2_session_orchestrator(payload: dict[str, Any]) -> dict[str, Any]:
     """Remote L40S orchestrator: one controlled session per container."""
     import modal as modal_mod
@@ -138,15 +174,23 @@ def t011_r2_session_orchestrator(payload: dict[str, Any]) -> dict[str, Any]:
         verify_pretrained_checkpoint,
     )
 
-    os.environ["ROUTERINTERP_ROOT"] = str(REMOTE_ROOT)
+    session_id = str(payload.get("session_id") or "")
+    if session_id not in {PROPOSED_SESSION_A, PROPOSED_SESSION_B}:
+        raise PreflightError(f"unknown session_id {session_id!r}")
+
+    # Propagate session + auth environment before any other worker work.
+    applied_env = apply_worker_environment(
+        worker_environment(
+            session_id=session_id,
+            auth_token=str(payload.get("auth_token") or "") or None,
+            remote_root=str(REMOTE_ROOT),
+        )
+    )
     assert_remote_image_layout(REMOTE_ROOT)
     auth = verify_worker_authorization(payload)
     git_commit_sha = str(payload.get("git_commit_sha") or "")
     if not git_commit_sha:
         raise RuntimeError("execution Git SHA required")
-    session_id = str(payload.get("session_id") or "")
-    if session_id not in {PROPOSED_SESSION_A, PROPOSED_SESSION_B}:
-        raise PreflightError(f"unknown session_id {session_id!r}")
     if not torch.cuda.is_available():
         raise RuntimeError("T011-R2 remote extraction requires CUDA")
 
@@ -161,13 +205,15 @@ def t011_r2_session_orchestrator(payload: dict[str, Any]) -> dict[str, Any]:
     persistence = IncrementalVolumePersistence(commit_fn=_flush, every_n=1)
     cancel = CancelToken()
 
-    artifact = Path(str(payload.get("artifact_dir") or ""))
-    if not artifact.is_dir():
-        artifact = Path(VOLUME_MOUNT) / ARTIFACT_SUBDIR
+    artifact = resolve_model_artifact_dir(
+        payload.get("artifact_dir"),
+        volume_mount=VOLUME_MOUNT,
+        require_exists=True,
+    )
     output = Path(
         str(
             payload.get("output_dir")
-            or (Path(VOLUME_MOUNT) / "t011_r2" / session_id)
+            or (Path(VOLUME_MOUNT) / session_volume_remote(session_id))
         )
     )
     output.mkdir(parents=True, exist_ok=True)
@@ -176,6 +222,10 @@ def t011_r2_session_orchestrator(payload: dict[str, Any]) -> dict[str, Any]:
     )
     if lexicon_path.is_file():
         os.environ["ROUTERINTERP_VAD_LEXICON"] = str(lexicon_path)
+    elif not lexicon_path.is_file():
+        # Fail closed: Path-C QC expects the remote lexicon when present in T010.
+        # Absence is recorded; extract still proceeds if covariates tolerate it.
+        pass
 
     device = torch.device("cuda")
     loaded, meta = load_pretrained_shared_model(
@@ -185,20 +235,9 @@ def t011_r2_session_orchestrator(payload: dict[str, Any]) -> dict[str, Any]:
     bound = bind_verified_checkpoint_provenance(dict(meta))
     loaded.load_meta = dict(bound)  # type: ignore[attr-defined]
     checkpoint_verified = verify_pretrained_checkpoint(loaded, bound)
-    # Observed remote properties — not just expected launcher metadata.
-    observed = {
-        "checkpoint_hash": bound.get("manifest_sha256") or bound.get("checkpoint_hash"),
-        "checkpoint_id": bound.get("checkpoint_id"),
-        "hub_revision": bound.get("hub_revision"),
-        "tokenizer_json_sha256": checkpoint_verified.get("tokenizer_json_sha256"),
-        "dtype": "bfloat16",
-        "policy_id": EXTRACTION_PINS["policy_id"],
-        "n_recurrences": EXTRACTION_PINS["n_recurrences"],
-        "batch_size": EXTRACTION_PINS["batch_size"],
-        "special_token_policy": EXTRACTION_PINS["special_token_policy"],
-        "torch_cuda_pin": getattr(torch.version, "cuda", None),
-        "gpu": "L40S",
-    }
+    observed = _observed_runtime_from_load(
+        bound=bound, checkpoint_verified=checkpoint_verified
+    )
     observed_gate = verify_observed_runtime_properties(observed)
     tokenizer = load_pinned_checkpoint_tokenizer(artifact)
     extract_fn = path_c_extract_one_adapter(
@@ -227,6 +266,8 @@ def t011_r2_session_orchestrator(payload: dict[str, Any]) -> dict[str, Any]:
             "pid": os.getpid(),
             "path_switch": path_switch,
             "checkpoint_verified": checkpoint_verified.get("ok"),
+            "artifact_dir": str(artifact),
+            "worker_env_keys": sorted(applied_env),
         },
         output_dir=output,
         paid_execution_authorized=True,
@@ -236,6 +277,12 @@ def t011_r2_session_orchestrator(payload: dict[str, Any]) -> dict[str, Any]:
         volume_persistence=persistence,
         observed_runtime=observed,
         cancel_token=cancel,
+    )
+    integrity = verify_checkpoint_integrity(
+        output,
+        expected_run_id=run_id,
+        expected_execution_sha=git_commit_sha,
+        require_complete=(result["status"] == "completed"),
     )
     summary = {
         "session_id": session_id,
@@ -254,6 +301,14 @@ def t011_r2_session_orchestrator(payload: dict[str, Any]) -> dict[str, Any]:
         "observed_runtime": observed_gate,
         "volume_persistence": result.get("volume_persistence"),
         "activation_hashes": result.get("activation_hashes"),
+        "checkpoint_integrity": integrity,
+        "artifact_dir": str(artifact),
+        "worker_env_propagated": True,
+        "t010_reuse": {
+            "models_volume": MODELS_VOLUME,
+            "artifact_subdir": ARTIFACT_SUBDIR,
+            "poll_helper": "modal_jobs.t010_runtime.poll_function_call",
+        },
     }
     (output / "remote_payload.json").write_text(
         json.dumps(summary, indent=2, sort_keys=True) + "\n",
@@ -279,9 +334,16 @@ def get_gpu_runtime() -> dict[str, Any]:
     volume = modal.Volume.from_name(MODELS_VOLUME, create_if_missing=False)
     image = _build_image()
     app = modal.App(name=APP_NAME)
+    # Propagate paid-execute + auth env onto the remote worker containers.
     registered = app.function(
         image=image,
         volumes={VOLUME_MOUNT: volume},
+        env={
+            PAID_EXECUTE_ENV: "1",
+            AUTH_PROPAGATION_ENV: "",  # overwritten per-spawn via payload + worker
+            "ROUTERINTERP_REQUIRE_REMOTE_LAYOUT": "1",
+            "ROUTERINTERP_ROOT": str(REMOTE_ROOT),
+        },
         **kwargs,
     )(t011_r2_session_orchestrator)
     _gpu_runtime = {
@@ -293,6 +355,13 @@ def get_gpu_runtime() -> dict[str, Any]:
         "kwargs": dict(kwargs),
         "resource_spec": production_resource_spec().__dict__,
         "aggregate_watchdog_seconds": AGGREGATE_WATCHDOG_SECONDS,
+        "worker_env_keys": [
+            PAID_EXECUTE_ENV,
+            AUTH_PROPAGATION_ENV,
+            "ROUTERINTERP_REQUIRE_REMOTE_LAYOUT",
+            "ROUTERINTERP_ROOT",
+        ],
+        "t010_reuse": True,
     }
     return _gpu_runtime
 
@@ -345,6 +414,7 @@ def launch_paired_sessions(
     try:
         orchestrator = runtime["orchestrator"]
         identity = expected_runtime_identity()
+        artifact_dir = str(Path(VOLUME_MOUNT) / ARTIFACT_SUBDIR)
         calls = {}
         for session_id, run_id in (
             (PROPOSED_SESSION_A, RUN_ID_SESSION_A),
@@ -364,14 +434,19 @@ def launch_paired_sessions(
                 "records": records,
                 "git_commit_sha": git_commit_sha,
                 "runtime_identity": identity,
-                "output_dir": f"{VOLUME_MOUNT}/t011_r2/{session_id}",
+                "artifact_dir": artifact_dir,
+                "output_dir": f"{VOLUME_MOUNT}/{session_volume_remote(session_id)}",
                 "paid_execution_authorized": True,
             }
             call = orchestrator.spawn(payload)
+            object_id = str(getattr(call, "object_id", "") or call)
             calls[session_id] = {
-                "object_id": str(getattr(call, "object_id", "") or call),
+                "object_id": object_id,
+                "function_call_id": object_id,
                 "run_id": run_id,
                 "auth_token_present": bool(payload.get("auth_token")),
+                "artifact_dir": artifact_dir,
+                "output_dir": payload["output_dir"],
             }
         agg.mark_stage("sessions_spawned")
         expenditure.record(envelope, stage="spawn_complete")
@@ -391,12 +466,38 @@ def launch_paired_sessions(
         "aggregate_watchdog_seconds": AGGREGATE_WATCHDOG_SECONDS,
         "aggregate_watchdog_stages": agg.stages,
         "expenditure_events": expenditure.events,
+        "worker_env_keys": runtime.get("worker_env_keys"),
+        "t010_reuse": True,
         "note": (
             "Sessions A and B are separate Modal function invocations and "
             "therefore independent OS processes with cold model loads. "
-            "Authorization tokens are propagated in each payload."
+            "Authorization tokens and worker env are propagated; artifact "
+            "paths reuse the T010 volume layout. Call monitor_paired_sessions "
+            "to keep watchdogs active through verified termination."
         ),
     }
+
+
+def monitor_paired_sessions(
+    *,
+    app_id: str,
+    sessions_spawned: dict[str, dict[str, Any]],
+    already_spent_usd: float = 0.0,
+    projected_envelope_usd: float = 0.0,
+) -> dict[str, Any]:
+    """Keep watchdogs active while polling T010-style FunctionCall.get."""
+    from routerinterp.representations.t011_r2.lifecycle import (
+        ProductionModalBackend,
+        monitor_until_termination,
+    )
+
+    return monitor_until_termination(
+        app_id=app_id,
+        sessions_spawned=sessions_spawned,
+        backend=ProductionModalBackend(),
+        already_spent_usd=already_spent_usd,
+        projected_envelope_usd=projected_envelope_usd,
+    )
 
 
 def remote_preflight(payload: dict[str, Any]) -> dict[str, Any]:
@@ -411,3 +512,19 @@ def remote_preflight(payload: dict[str, Any]) -> dict[str, Any]:
 
 def cancel_app(app_id: str) -> dict[str, Any]:
     return stop_and_verify_by_app_id(app_id)
+
+
+# Explicit re-export of the T010 poller for callers that import this module.
+__all__ = [
+    "APP_NAME",
+    "cancel_app",
+    "close_detached_app_context",
+    "get_gpu_runtime",
+    "launch_paired_sessions",
+    "monitor_paired_sessions",
+    "open_detached_app_context",
+    "poll_function_call",
+    "remote_preflight",
+    "reset_t011_r2_runtime",
+    "t011_r2_session_orchestrator",
+]

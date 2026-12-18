@@ -1,0 +1,220 @@
+{
+  "analyze": {
+    "component_decisions": {
+      "activation": "fail",
+      "direction_identical_sample": "fail",
+      "projection_identical_sample": "fail",
+      "session_probe": "pass"
+    },
+    "genuine_retrieved_activations": true,
+    "ok": true,
+    "synthetic": false,
+    "unified_decision": "fail"
+  },
+  "auth_propagation": {
+    "payload_keys": [
+      "auth_token",
+      "git_commit_sha",
+      "gpu_execution_authorized_flag",
+      "paid_execute_env",
+      "paid_execution_authorized",
+      "run_id",
+      "task_id"
+    ],
+    "propagate_helper": "propagate_auth_environment",
+    "token_minted": true,
+    "worker_refused_without_local_auth": true
+  },
+  "ceiling_usd": 15.0,
+  "checkpoint_integrity": {
+    "binding_sha256": "cc7a07de029aa35b4279d0fad28af1256e5ba2f571e6c2629b68cbdcb4951591",
+    "directory": "/var/folders/8g/l5nm356n3kz0qlghrlwq_9yh0000gn/T/t011_r2_integration_t_mzmtc5/volume_mirror/t011_r2_session_a_controlled",
+    "execution_sha": "integration-verify-sha",
+    "n_verified": 120,
+    "ok": true,
+    "run_id": "T011-R2-session-a-pilot-extraction",
+    "session_id": "t011_r2_session_a_controlled",
+    "status": "completed"
+  },
+  "cmd_launch_refused": true,
+  "command_path": {
+    "analyze": {
+      "component_decisions": {
+        "activation": "fail",
+        "direction_identical_sample": "fail",
+        "projection_identical_sample": "fail",
+        "session_probe": "pass"
+      },
+      "genuine_retrieved_activations": true,
+      "ok": true,
+      "synthetic": false,
+      "unified_decision": "fail"
+    },
+    "closeout": {
+      "analyze_ok": true,
+      "analyze_synthetic": false,
+      "ceiling_usd": 15.0,
+      "component_decisions": {
+        "activation": "fail",
+        "direction_identical_sample": "fail",
+        "projection_identical_sample": "fail",
+        "session_probe": "pass"
+      },
+      "expenditure_usd": 0.0,
+      "git_commit_sha": "5e5fa4b8b5873ef023ce2e712fcab943bae17cd2",
+      "gpu_jobs_executed": false,
+      "launch_refused": true,
+      "monitor_ok": true,
+      "monitor_status": "completed",
+      "recorded_at_unix": 1797613127.3581362,
+      "retrieve_genuine": true,
+      "retrieve_ok": true,
+      "stop_for_independent_audit": true,
+      "task": "T011-R2-A-R4",
+      "unified_decision": "fail",
+      "working_tree": "dirty"
+    },
+    "external_only_mocked": true,
+    "launch_refused": true,
+    "monitor": {
+      "contacted_modal": false,
+      "ok": true,
+      "status": "completed",
+      "verified_termination": true,
+      "watchdog_stages": [
+        "monitor_start",
+        "poll_t011_r2_session_a_controlled",
+        "poll_t011_r2_session_b_controlled",
+        "sessions_terminated",
+        "app_stop_verified"
+      ]
+    },
+    "orchestration_and_analysis_real": true,
+    "preflight": {
+      "ceiling_usd": 15.0,
+      "envelope_usd": 3.4455992,
+      "ok": true
+    },
+    "retrieve": {
+      "contacted_modal": false,
+      "genuine_artifacts": true,
+      "ok": true,
+      "synthetic": false
+    }
+  },
+  "envelope_within_ceiling": true,
+  "expenditure_estimate": {
+    "aggregate_watchdog_seconds": 2110.0,
+    "envelope_reconciled_to_ceiling": true,
+    "historical_planning_ceiling_usd": 1.69,
+    "n_gpu_extractions": 240,
+    "n_records": 120,
+    "n_sessions": 2,
+    "note": "Envelope uses T010-aligned L40S ResourceSpec \u00d7 2 independent session containers (~$3.45). Owner-amended cumulative ceiling is $15.00; historical $1.69 planning figure preserved as evidence only. Conservative allocation and expenditure/cancellation safeguards remain required.",
+    "paired_sessions_envelope_usd": 3.4455992,
+    "pilot_planning_ceiling_usd": 15.0,
+    "pricing_retrieved_date": "2026-12-13",
+    "pricing_source_url": "https://modal.com/pricing",
+    "resource_spec": {
+      "cpu_cores": 8.0,
+      "gpu": "L40S",
+      "max_containers": 1,
+      "max_runtime_seconds": 1800.0,
+      "memory_gib": 48.0,
+      "min_containers": 0,
+      "network_egress_gib": 0.5,
+      "retries": 0,
+      "scaledown_window_seconds": 10.0,
+      "startup_overhead_seconds": 300.0,
+      "startup_timeout_seconds": 300.0,
+      "storage_gib_months": 1.0
+    },
+    "retained_pilot_ceiling_usd": 15.0,
+    "run_ids": [
+      "T011-R2-session-a-pilot-extraction",
+      "T011-R2-session-b-pilot-extraction"
+    ],
+    "single_session_envelope_usd": 1.7227996,
+    "within_retained_ceiling": true
+  },
+  "historical_ceiling_usd": 1.69,
+  "launch_error": "T011-R2 Modal extraction launch is not authorized under the $0 execution-integration budget (set GPU_EXECUTION_AUTHORIZED and T011_R2_PAID_EXECUTE=1 only after independent audit). Prepared 120 pilot rows; envelope $0.0000; ceiling $15.00.",
+  "launch_refused_under_zero_budget": true,
+  "monitor": {
+    "contacted_modal": false,
+    "ok": true,
+    "poll_log": [
+      "fc-a",
+      "fc-b"
+    ],
+    "verified_termination": true,
+    "watchdog_stages": [
+      "monitor_start",
+      "poll_t011_r2_session_a_controlled",
+      "poll_t011_r2_session_b_controlled",
+      "sessions_terminated",
+      "app_stop_verified"
+    ]
+  },
+  "observed_runtime": {
+    "ok": true,
+    "pins": {
+      "batch_size": 1,
+      "checkpoint_hash": "9737e9164c83537845fc809a1f5217655f7587e3e0c29b632c77ff02dc33b421",
+      "checkpoint_id": "checkpoint_0119210",
+      "dtype": "bfloat16",
+      "hub_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+      "n_recurrences": 8,
+      "policy_id": "ITR-01-R3-path-C-locked",
+      "special_token_policy": "bos_no_eos",
+      "tokenizer_json_sha256": "e0046eb3a1adc60249aa5310d1adfdb7ae5159f4a22126ac44b260fb424ac944"
+    },
+    "source": "observed_remote_properties",
+    "verified_fields": [
+      "checkpoint_hash",
+      "checkpoint_id",
+      "hub_revision",
+      "tokenizer_json_sha256",
+      "dtype",
+      "policy_id",
+      "n_recurrences",
+      "batch_size",
+      "special_token_policy"
+    ]
+  },
+  "paired_disk": {
+    "independent_processes": true,
+    "ok": true
+  },
+  "pilot_rows_n": 120,
+  "retrieve": {
+    "contacted_modal": false,
+    "genuine_artifacts": true,
+    "ok": true,
+    "synthetic": false
+  },
+  "synthetic_default_refused": true,
+  "t010_reuse": {
+    "artifact_subdir": "moe_huginn/500b",
+    "models_volume": "routerinterp-models",
+    "poll_function_call": "modal_jobs.t010_runtime.poll_function_call",
+    "volume_get": "execute_t010_smoke._modal_volume_get_directory"
+  },
+  "worker_env_and_artifact": {
+    "artifact_subdir": "moe_huginn/500b",
+    "models_volume": "routerinterp-models",
+    "resolved_artifact_dir": "/tmp/t011_r2_fake_models/moe_huginn/500b",
+    "resolved_endswith_artifact_subdir": true,
+    "worker_env_keys": [
+      "CUDA_VISIBLE_DEVICES",
+      "OMP_NUM_THREADS",
+      "ROUTERINTERP_REQUIRE_REMOTE_LAYOUT",
+      "ROUTERINTERP_ROOT",
+      "T011_R2_AUTH_TOKEN",
+      "T011_R2_PAID_EXECUTE",
+      "T011_R2_SESSION_ID"
+    ],
+    "worker_env_missing": [],
+    "worker_env_ok": true
+  }
+}

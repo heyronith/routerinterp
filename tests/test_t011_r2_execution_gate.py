@@ -46,7 +46,7 @@ from routerinterp.representations.t011_r2.spec import (
 
 
 def test_spec_ceiling_and_task() -> None:
-    assert TASK_ID == "T011-R2-A-R3"
+    assert TASK_ID == "T011-R2-A-R4"
     assert PILOT_PLANNING_CEILING_USD == 15.0
     assert HISTORICAL_PLANNING_CEILING_USD == 1.69
     est = estimate_pilot_expenditure()
@@ -192,6 +192,8 @@ def test_command_launch_refused_and_full_path(tmp_path: Path) -> None:
         repo_root(), tmp_output=tmp_path, n_bootstrap=8
     )
     assert payload["launch"]["refused"] is True
-    assert payload["paired_mock"]["independent_processes"] is True
+    assert payload["paired_disk"]["independent_processes"] is True
+    assert payload["retrieve"]["genuine_artifacts"] is True
+    assert payload["analyze"]["synthetic"] is False
     assert payload["closeout"]["stop_for_independent_audit"] is True
     assert "unified_decision" in payload["analyze"]

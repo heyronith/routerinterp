@@ -1,0 +1,14 @@
+{
+  "payload_keys": [
+    "auth_token",
+    "git_commit_sha",
+    "gpu_execution_authorized_flag",
+    "paid_execute_env",
+    "paid_execution_authorized",
+    "run_id",
+    "task_id"
+  ],
+  "propagate_helper": "propagate_auth_environment",
+  "token_minted": true,
+  "worker_refused_without_local_auth": true
+}
