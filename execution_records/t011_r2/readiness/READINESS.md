@@ -1,7 +1,7 @@
 # T011-R2-A-R1 — Final execution readiness
 
 **Baseline:** `38cb720874a2dc29ba2e70af9c9e52d7b2a7672f`
-**Bind:** `38cb720874a2dc29ba2e70af9c9e52d7b2a7672f` (dirty)
+**Bind:** `5a538fa4e057702df8c05f7608f2e3295e708c92` (clean)
 
 Budget `$0`. Local readiness only. No remote execution, GPU allocation, permutation reruns, sealed-test access, or T012.
 

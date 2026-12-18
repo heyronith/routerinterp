@@ -1,14 +1,14 @@
 {
   "artifact_hash_order": "all_artifacts_written_before_artifact_hashes_json",
   "budget_usd": 0.0,
-  "git_commit_sha": "38cb720874a2dc29ba2e70af9c9e52d7b2a7672f",
+  "git_commit_sha": "5a538fa4e057702df8c05f7608f2e3295e708c92",
   "gpu_jobs_executed": false,
   "hash_manifest": "artifact_hashes.json",
   "permutation_rerun": false,
   "prior_planning_and_protocol_evidence_preserved": true,
-  "recorded_at_utc": "2026-12-18T03:44:35.689858+00:00",
+  "recorded_at_utc": "2026-12-18T03:44:42.620743+00:00",
   "t012_started": false,
   "task": "T011-R2-A-R1",
   "test_narratives_accessed": false,
-  "working_tree": "dirty"
+  "working_tree": "clean"
 }
