@@ -1,0 +1,56 @@
+{
+  "local": {
+    "t011_r2_session_a_controlled": {
+      "checkpoint": true,
+      "full_hash_matches": 120,
+      "full_hash_ok": true,
+      "hash_fn": "routerinterp.representations.t011_r2.safeguards.activation_sha256",
+      "n_hashes": 120,
+      "n_npy": 120,
+      "remote_payload": true,
+      "spot_checks_n": 10,
+      "spot_ok": true
+    },
+    "t011_r2_session_b_controlled": {
+      "checkpoint": true,
+      "full_hash_matches": 120,
+      "full_hash_ok": true,
+      "hash_fn": "routerinterp.representations.t011_r2.safeguards.activation_sha256",
+      "n_hashes": 120,
+      "n_npy": 120,
+      "remote_payload": true,
+      "spot_checks_n": 10,
+      "spot_ok": true
+    }
+  },
+  "methods": {
+    "git_hashes": "complete 120+120 activation_hashes also in committed retrieve.json integrity.binding",
+    "local": "load local .npy via numpy; verify activation_sha256(arr) against checkpoint.binding.activation_hashes (not raw file bytes)",
+    "remote": "modal volume ls / modal volume get from routerinterp-models (CPU/network only; no GPU re-extract)"
+  },
+  "ok": true,
+  "remote_volume": {
+    "t011_r2_session_a_controlled": {
+      "checkpoint_present": true,
+      "listing_ok": true,
+      "n_lines": 242,
+      "n_npy": 120,
+      "n_sidecar_json": 120,
+      "path": "t011_r2/ap-LsK2EjM5lqXNLPb3Jz3zK1/t011_r2_session_a_controlled",
+      "recoverable_without_gpu": true,
+      "remote_payload_present": true,
+      "volume": "routerinterp-models"
+    },
+    "t011_r2_session_b_controlled": {
+      "checkpoint_present": true,
+      "listing_ok": true,
+      "n_lines": 242,
+      "n_npy": 120,
+      "n_sidecar_json": 120,
+      "path": "t011_r2/ap-LsK2EjM5lqXNLPb3Jz3zK1/t011_r2_session_b_controlled",
+      "recoverable_without_gpu": true,
+      "remote_payload_present": true,
+      "volume": "routerinterp-models"
+    }
+  }
+}

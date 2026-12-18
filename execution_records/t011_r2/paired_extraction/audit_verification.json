@@ -1,0 +1,208 @@
+{
+  "activation_hashes": {
+    "t011_r2_session_a_controlled": {
+      "container_id": "ta-01MA5HEKKK83WQ45EJK35DKY7R",
+      "execution_sha": "e0dce79d2adc358718cf2c64917d5ea9e448811c",
+      "extractor_kind": "path_c_remote",
+      "hashes_cover_all_completed": true,
+      "launch_id": "ap-LsK2EjM5lqXNLPb3Jz3zK1",
+      "local_ckpt": true,
+      "local_npy": 120,
+      "local_remote_payload": true,
+      "model_init_id": "init-t011_r2_session_a_controlled-2-ap-LsK2EjM5lqXNLPb3Jz3zK1",
+      "n_activation_hashes": 120,
+      "n_completed": 120,
+      "observed_runtime": {
+        "checkpoint_hash": "9737e9164c83537845fc809a1f5217655f7587e3",
+        "checkpoint_id": "checkpoint_0119210",
+        "gpu": "L40S",
+        "gpu_name": "NVIDIA L40S",
+        "path_switch_ok": true,
+        "policy_id": "ITR-01-R3-path-C-locked",
+        "torch_cuda_pin": "12.4",
+        "torch_version": "2.6.0+cu124"
+      },
+      "remote_volume": "t011_r2/ap-LsK2EjM5lqXNLPb3Jz3zK1/t011_r2_session_a_controlled"
+    },
+    "t011_r2_session_b_controlled": {
+      "container_id": "ta-01MA5HKM9GJGM4ATMGXFMPHPPR",
+      "execution_sha": "e0dce79d2adc358718cf2c64917d5ea9e448811c",
+      "extractor_kind": "path_c_remote",
+      "hashes_cover_all_completed": true,
+      "launch_id": "ap-LsK2EjM5lqXNLPb3Jz3zK1",
+      "local_ckpt": true,
+      "local_npy": 120,
+      "local_remote_payload": true,
+      "model_init_id": "init-t011_r2_session_b_controlled-2-ap-LsK2EjM5lqXNLPb3Jz3zK1",
+      "n_activation_hashes": 120,
+      "n_completed": 120,
+      "observed_runtime": {
+        "checkpoint_hash": "9737e9164c83537845fc809a1f5217655f7587e3",
+        "checkpoint_id": "checkpoint_0119210",
+        "gpu": "L40S",
+        "gpu_name": "NVIDIA L40S",
+        "path_switch_ok": true,
+        "policy_id": "ITR-01-R3-path-C-locked",
+        "torch_cuda_pin": "12.4",
+        "torch_version": "2.6.0+cu124"
+      },
+      "remote_volume": "t011_r2/ap-LsK2EjM5lqXNLPb3Jz3zK1/t011_r2_session_b_controlled"
+    }
+  },
+  "billing_1219_clarification": {
+    "all_workspace_unique_total_usd_informational": 34.791105,
+    "covers": "T011-family unique Modal object_id billing only (description markers t011-r1 / t011-r2)",
+    "does_not_cover": "all project workspaces / lifetime Modal spend",
+    "figure_usd": 12.191959
+  },
+  "billing_evidence": {
+    "app_id": "ap-LsK2EjM5lqXNLPb3Jz3zK1",
+    "post_run_measured_usd": 0.238578,
+    "recon_gates": {
+      "project_30": true,
+      "t011_r2_15": true
+    },
+    "unique_entry": {
+      "cost_usd": 0.238578,
+      "descriptions": [
+        "routerinterp-pytorch-l40s-t011-r2-extraction"
+      ],
+      "object_id": "ap-LsK2EjM5lqXNLPb3Jz3zK1",
+      "profiles": [
+        "ronithworks"
+      ],
+      "resources": [
+        "CPU",
+        "L40S",
+        "Memory",
+        "Network Egress"
+      ]
+    }
+  },
+  "independent_containers": {
+    "container_ids": [
+      "ta-01MA5HEKKK83WQ45EJK35DKY7R",
+      "ta-01MA5HKM9GJGM4ATMGXFMPHPPR"
+    ],
+    "model_init_ids": [
+      "init-t011_r2_session_a_controlled-2-ap-LsK2EjM5lqXNLPb3Jz3zK1",
+      "init-t011_r2_session_b_controlled-2-ap-LsK2EjM5lqXNLPb3Jz3zK1"
+    ],
+    "ok": true
+  },
+  "live_a7_all_ok": true,
+  "locations": {
+    "git_commit": "530dab15fb1d9b00b5a4df00be05b30145855cce",
+    "github_paths": "execution_records/t011_r2/paired_extraction/{launch,monitor,retrieve,live_acceptance_a7,billing_*}.json",
+    "local_activations": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t011_r2/paired_extraction/activations",
+    "modal_volume": "routerinterp-models",
+    "volume_remotes": {
+      "t011_r2_session_a_controlled": "t011_r2/ap-LsK2EjM5lqXNLPb3Jz3zK1/t011_r2_session_a_controlled",
+      "t011_r2_session_b_controlled": "t011_r2/ap-LsK2EjM5lqXNLPb3Jz3zK1/t011_r2_session_b_controlled"
+    }
+  },
+  "missing_required_files": [],
+  "push": {
+    "commits": [
+      "e0dce79",
+      "530dab1"
+    ],
+    "head": "530dab15fb1d9b00b5a4df00be05b30145855cce",
+    "ok": true
+  },
+  "recoverability": {
+    "local": {
+      "t011_r2_session_a_controlled": {
+        "checkpoint": true,
+        "full_hash_matches": 120,
+        "full_hash_ok": true,
+        "hash_fn": "routerinterp.representations.t011_r2.safeguards.activation_sha256",
+        "n_hashes": 120,
+        "n_npy": 120,
+        "remote_payload": true,
+        "spot_checks_n": 10,
+        "spot_ok": true
+      },
+      "t011_r2_session_b_controlled": {
+        "checkpoint": true,
+        "full_hash_matches": 120,
+        "full_hash_ok": true,
+        "hash_fn": "routerinterp.representations.t011_r2.safeguards.activation_sha256",
+        "n_hashes": 120,
+        "n_npy": 120,
+        "remote_payload": true,
+        "spot_checks_n": 10,
+        "spot_ok": true
+      }
+    },
+    "methods": {
+      "git_hashes": "complete 120+120 activation_hashes also in committed retrieve.json integrity.binding",
+      "local": "load local .npy via numpy; verify activation_sha256(arr) against checkpoint.binding.activation_hashes (not raw file bytes)",
+      "remote": "modal volume ls / modal volume get from routerinterp-models (CPU/network only; no GPU re-extract)"
+    },
+    "ok": true,
+    "remote_volume": {
+      "t011_r2_session_a_controlled": {
+        "checkpoint_present": true,
+        "listing_ok": true,
+        "n_lines": 242,
+        "n_npy": 120,
+        "n_sidecar_json": 120,
+        "path": "t011_r2/ap-LsK2EjM5lqXNLPb3Jz3zK1/t011_r2_session_a_controlled",
+        "recoverable_without_gpu": true,
+        "remote_payload_present": true,
+        "volume": "routerinterp-models"
+      },
+      "t011_r2_session_b_controlled": {
+        "checkpoint_present": true,
+        "listing_ok": true,
+        "n_lines": 242,
+        "n_npy": 120,
+        "n_sidecar_json": 120,
+        "path": "t011_r2/ap-LsK2EjM5lqXNLPb3Jz3zK1/t011_r2_session_b_controlled",
+        "recoverable_without_gpu": true,
+        "remote_payload_present": true,
+        "volume": "routerinterp-models"
+      }
+    }
+  },
+  "tracked_evidence_files": [
+    "ACCOUNTING_CORRECTIONS.md",
+    "EXTRACTION_COMPLETE.md",
+    "STOP.md",
+    "artifact_hashes.json",
+    "billing_post_run.json",
+    "billing_raw/heyronith_2026-12.json",
+    "billing_raw/heyronith_post_run.json",
+    "billing_raw/heyronith_today.json",
+    "billing_raw/ronithworks_2026-12.json",
+    "billing_raw/ronithworks_apps.json",
+    "billing_raw/ronithworks_post_run.json",
+    "billing_raw/ronithworks_today.json",
+    "billing_unique_by_object.json",
+    "budget_gate_stop.json",
+    "budget_reconciliation.json",
+    "launch.json",
+    "launch_state.json",
+    "ledger_original_preserved.json",
+    "live_acceptance_a7.json",
+    "monitor.json",
+    "provenance.json",
+    "retrieve.json"
+  ],
+  "verified_termination": {
+    "ok": true,
+    "stop_evidence": {
+      "app_id": "ap-LsK2EjM5lqXNLPb3Jz3zK1",
+      "app_id_matched": true,
+      "evidence_app_id": "ap-LsK2EjM5lqXNLPb3Jz3zK1",
+      "method": "app.stop+info",
+      "ok": true,
+      "state": "STOPPED",
+      "stopped_at": "2026-12-18 21:43:28.165639+00:00",
+      "stopped_by": "ronithworks",
+      "verified": true,
+      "version": null
+    }
+  }
+}
