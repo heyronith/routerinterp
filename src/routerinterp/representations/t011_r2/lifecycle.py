@@ -709,10 +709,27 @@ def record_execution_status(
     billing: dict[str, Any] | None = None,
     require_artifacts: bool = False,
     require_clean_tree: bool = True,
+    append_ledger: bool = True,
+    run_id: str | None = None,
 ) -> dict[str, Any]:
-    """Record actual execution status, spend, provenance, and science results."""
+    """Record actual execution status, spend, provenance, and science results.
+
+    IER-01-F4 residuals: stage-hash verification (not tautological re-read),
+    cross-artifact consistency, mandatory billing for GPU jobs, and ledger
+    append of measured cost.
+    """
+    from routerinterp.representations.t011_r2.closeout import (
+        append_measured_cost_to_ledger,
+        assert_closeout_consistency,
+        default_closeout_run_id,
+        require_billing_for_gpu_jobs,
+        verify_stage_hashes,
+    )
+
     if require_clean_tree and working_tree == "dirty":
         raise PreflightError("closeout refuses dirty working tree (IER-01-F4)")
+    stage_hash_report = None
+    consistency = None
     if require_artifacts:
         if not artifact_dir:
             raise PreflightError("closeout requires artifact_dir")
@@ -721,33 +738,48 @@ def record_execution_status(
         missing = [name for name in required if not (artifact_dir / name).is_file()]
         if missing:
             raise PreflightError(f"closeout missing required artifacts: {missing}")
-        # Hash-verify artifacts match provided payloads when present.
-        for name, payload in (
-            ("launch.json", launch),
-            ("monitor.json", monitor),
-            ("retrieve.json", retrieve),
-            ("analyze.json", analyze),
-        ):
-            if payload is None:
-                raise PreflightError(f"closeout requires in-memory {name} payload")
-            on_disk = json.loads((artifact_dir / name).read_text(encoding="utf-8"))
-            if json.dumps(on_disk, sort_keys=True) != json.dumps(
-                payload, sort_keys=True, default=str
-            ):
-                raise PreflightError(f"closeout artifact mismatch for {name}")
+        # Prefer sealed stage hashes written when each stage ran.
+        stage_hash_report = verify_stage_hashes(artifact_dir)
+        # Load canonical payloads from sealed files (CLI must not bypass hashes).
+        launch = json.loads((artifact_dir / "launch.json").read_text(encoding="utf-8"))
+        monitor = json.loads((artifact_dir / "monitor.json").read_text(encoding="utf-8"))
+        retrieve = json.loads(
+            (artifact_dir / "retrieve.json").read_text(encoding="utf-8")
+        )
+        analyze = json.loads((artifact_dir / "analyze.json").read_text(encoding="utf-8"))
+    gpu_jobs_executed = bool(
+        launch
+        and launch.get("ok")
+        and not launch.get("refused")
+        and (
+            launch.get("app_id")
+            or (launch.get("launch") or {}).get("app_id")
+        )
+    )
+    if require_artifacts and gpu_jobs_executed:
+        consistency = assert_closeout_consistency(
+            launch=launch or {},
+            monitor=monitor or {},
+            retrieve=retrieve or {},
+            analyze=analyze or {},
+        )
+    billing_gate = require_billing_for_gpu_jobs(
+        gpu_jobs_executed=gpu_jobs_executed, billing=billing
+    )
     measured = float(expenditure_usd)
     if billing and billing.get("measured_usd") is not None:
         measured = float(billing["measured_usd"])
+    ledger_append = None
+    if append_ledger and gpu_jobs_executed:
+        ledger_append = append_measured_cost_to_ledger(
+            run_id=run_id or default_closeout_run_id(launch),
+            amount_usd=measured,
+        )
     return {
         "task": TASK_ID,
         "git_commit_sha": git_commit_sha,
         "working_tree": working_tree,
-        "gpu_jobs_executed": bool(
-            launch
-            and launch.get("ok")
-            and not launch.get("refused")
-            and (launch.get("launch") or launch).get("app_id")
-        ),
+        "gpu_jobs_executed": gpu_jobs_executed,
         "launch_refused": bool(launch and launch.get("refused")),
         "monitor_ok": bool(monitor and monitor.get("ok")),
         "monitor_status": (monitor or {}).get("status"),
@@ -761,6 +793,10 @@ def record_execution_status(
         "component_decisions": (analyze or {}).get("component_decisions"),
         "expenditure_usd": measured,
         "billing": billing,
+        "billing_gate": billing_gate,
+        "stage_hashes": stage_hash_report,
+        "consistency": consistency,
+        "ledger_append": ledger_append,
         "ceiling_usd": PILOT_PLANNING_CEILING_USD,
         "artifact_dir": str(artifact_dir) if artifact_dir else None,
         "recorded_at_unix": time.time(),

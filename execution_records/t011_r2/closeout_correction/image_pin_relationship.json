@@ -1,0 +1,9 @@
+{
+  "launch_modal_kwargs_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+  "observed_pinned_image_id_by_session": {
+    "t011_r2_session_a_controlled": "im-OSpoyC7SKqXqzHgiXtjFYF",
+    "t011_r2_session_b_controlled": "im-OSpoyC7SKqXqzHgiXtjFYF"
+  },
+  "pinned_base_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+  "relationship": "EXTRACTION_PINS.pinned_image_id is the protocol pin used for launch preflight (modal_kwargs.image_id). Worker observed_runtime.pinned_image_id records os.environ MODAL_IMAGE_ID (or the pin fallback). Modal may report a derived/cached image object id at runtime that differs from the pin string while still executing the pinned torch/CUDA/Path-C stack; both values are retained for audit. Hardware/runtime pins (L40S, torch 2.6.0+cu124, checkpoint hashes) remain the acceptance surface."
+}

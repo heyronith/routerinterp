@@ -467,3 +467,52 @@ def archived_billing_raw_paths() -> list[Path]:
 def load_archived_billing_unique() -> dict[str, dict[str, Any]]:
     """Load unique object_id billing from the attributable reconciliation archive."""
     return unique_billing_by_object(billing_rows_from_saved_reports(archived_billing_raw_paths()))
+
+
+def expenditure_separation_report(
+    *,
+    billing_unique: Mapping[str, Mapping[str, Any]] | None = None,
+) -> dict[str, Any]:
+    """Separate T011-family, lifetime workspace, reservations, and envelopes.
+
+    Authorization envelopes in ``results/budget_ledger.json`` are provenance only
+    and are never treated as attributable Modal spend for ceiling gates.
+    """
+    from routerinterp.representations.t011_r2.safeguards import ledger_already_spent_usd
+
+    unique = billing_unique or load_archived_billing_unique()
+    t011_r2 = t011_r2_already_spent_usd(billing_unique=unique)
+    t011_family = project_already_spent_usd(billing_unique=unique)
+    workspace_total = sum_unique_usd(unique)
+    ledger = Ledger.load()
+    return {
+        "t011_r2_attributable_usd": t011_r2,
+        "t011_family_attributable_usd": t011_family,
+        "project_lifetime_workspace_unique_usd": {
+            "already_spent_usd": workspace_total,
+            "n_objects": len(unique),
+            "note": (
+                "Unique object_id total across reconciled workspace profiles; "
+                "informational lifetime figure, not the $30 current T011 ceiling."
+            ),
+        },
+        "outstanding_reservations_usd": {
+            "all": ledger_reservations_usd(),
+            "t011_prefix": ledger_reservations_usd(prefix="T011"),
+            "t011_r2_prefix": ledger_reservations_usd(prefix="T011-R2"),
+            "reserved": dict(ledger.reserved),
+        },
+        "authorization_envelopes_usd": {
+            "consumed_sum": float(sum(ledger.consumed.values())),
+            "helper_ledger_already_spent_usd": float(ledger_already_spent_usd()),
+            "consumed": dict(ledger.consumed),
+            "note": (
+                "Authorization envelopes are historical planning/consume rows; "
+                "they must not be summed as Modal-attributable spend for dual gates."
+            ),
+        },
+        "ceilings": {
+            "t011_r2_usd": float(PILOT_PLANNING_CEILING_USD),
+            "project_current_t011_family_usd": float(PROJECT_CUMULATIVE_CEILING_USD),
+        },
+    }

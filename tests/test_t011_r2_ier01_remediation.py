@@ -61,7 +61,7 @@ def _completed_payload(*, n_records: int = PILOT_N_RECORDS) -> dict:
 
 
 def test_task_is_r5() -> None:
-    assert TASK_ID == "T011-R2-B"
+    assert TASK_ID == "T011-R2-C"
     assert N_BOOTSTRAP == 2000
     assert BOOTSTRAP_ESTIMAND == "topic_clustered_median"
 
@@ -258,30 +258,31 @@ def test_f4_closeout_requires_artifacts(tmp_path: Path, monkeypatch) -> None:
 
 
 def test_f4_closeout_refuses_altered_artifact(tmp_path: Path, monkeypatch) -> None:
+    from routerinterp.representations.t011_r2.closeout import write_stage_artifact
+
     monkeypatch.setattr(
         "routerinterp.representations.t011_r2.command.require_verified_git_sha",
         lambda allow_dirty=False: ("deadbeef", "clean"),
     )
     artifacts = tmp_path / "arts"
-    artifacts.mkdir()
     payloads = {
-        "launch.json": {"ok": False, "refused": True},
-        "monitor.json": {"ok": True, "verified_termination": True},
-        "retrieve.json": {"ok": True, "genuine_artifacts": True},
-        "analyze.json": {"ok": True, "n_bootstrap": N_BOOTSTRAP},
+        "launch": {"ok": False, "refused": True},
+        "monitor": {"ok": True, "verified_termination": True},
+        "retrieve": {"ok": True, "genuine_artifacts": True},
+        "analyze": {"ok": True, "n_bootstrap": N_BOOTSTRAP},
     }
-    for name, body in payloads.items():
-        (artifacts / name).write_text(json.dumps(body) + "\n")
-    altered = dict(payloads["analyze.json"])
+    for stage, body in payloads.items():
+        write_stage_artifact(artifacts, stage, body)
+    # Tamper after sealing — must refuse via stage hash, not tautological re-read.
+    analyze_path = artifacts / "analyze.json"
+    altered = json.loads(analyze_path.read_text())
     altered["n_bootstrap"] = 32
-    with pytest.raises(PreflightError, match="mismatch"):
+    analyze_path.write_text(json.dumps(altered) + "\n")
+    with pytest.raises(PreflightError, match="stage hash mismatch|mismatch"):
         cmd_closeout(
-            launch=payloads["launch.json"],
-            monitor=payloads["monitor.json"],
-            retrieve=payloads["retrieve.json"],
-            analyze=altered,
             artifact_dir=artifacts,
             require_artifacts=True,
+            append_ledger=False,
         )
 
 

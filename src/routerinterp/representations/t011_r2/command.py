@@ -420,6 +420,7 @@ def cmd_closeout(
     artifact_dir: Path | None = None,
     billing: dict[str, Any] | None = None,
     require_artifacts: bool = True,
+    append_ledger: bool = True,
 ) -> dict[str, Any]:
     sha, tree = require_verified_git_sha(allow_dirty=False)
     return record_execution_status(
@@ -434,6 +435,7 @@ def cmd_closeout(
         billing=billing,
         require_artifacts=require_artifacts,
         require_clean_tree=True,
+        append_ledger=append_ledger,
     )
 
 
@@ -564,15 +566,15 @@ def run_full_command_path(
     )
     artifacts = tmp_output / "closeout_artifacts"
     artifacts.mkdir(parents=True, exist_ok=True)
-    for name, payload in (
-        ("launch.json", launch),
-        ("monitor.json", monitor),
-        ("retrieve.json", retrieve),
-        ("analyze.json", analyze),
+    from routerinterp.representations.t011_r2.closeout import write_stage_artifact
+
+    for stage, payload in (
+        ("launch", launch),
+        ("monitor", monitor),
+        ("retrieve", retrieve),
+        ("analyze", analyze),
     ):
-        (artifacts / name).write_text(
-            json.dumps(payload, indent=2, sort_keys=True, default=str) + "\n"
-        )
+        write_stage_artifact(artifacts, stage, payload)
     # Production cmd_closeout refuses dirty trees (F4). The orchestration smoke
     # records status under the current SHA without requiring a clean tree so
     # remediation worktrees can still exercise the artifact-bound path.
@@ -589,6 +591,7 @@ def run_full_command_path(
         billing={"measured_usd": 0.0, "source": "no_gpu_under_zero_budget"},
         require_artifacts=True,
         require_clean_tree=False,
+        append_ledger=False,
     )
     closeout["closeout_smoke_note"] = (
         "smoke used allow_dirty for record_execution_status; production "
@@ -662,6 +665,12 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--n-bootstrap", type=int, default=N_BOOTSTRAP)
     parser.add_argument("--allow-mock-artifacts", action="store_true")
     parser.add_argument("--allow-test-bootstrap", action="store_true")
+    parser.add_argument(
+        "--billing-json",
+        type=Path,
+        default=None,
+        help="Path to billing JSON with source + measured_usd (required for GPU closeout)",
+    )
     args = parser.parse_args(argv)
     root = repo_root()
     if args.action == "preflight":
@@ -697,19 +706,16 @@ def main(argv: list[str] | None = None) -> None:
         if args.artifact_dir is None:
             raise SystemExit(
                 "closeout requires --artifact-dir with launch/monitor/"
-                "retrieve/analyze JSON artifacts (IER-01-F4)"
+                "retrieve/analyze JSON artifacts and stage_hashes.json (IER-01-F4)"
             )
         artifact_dir = Path(args.artifact_dir)
-        launch = json.loads((artifact_dir / "launch.json").read_text())
-        monitor = json.loads((artifact_dir / "monitor.json").read_text())
-        retrieve = json.loads((artifact_dir / "retrieve.json").read_text())
-        analyze = json.loads((artifact_dir / "analyze.json").read_text())
+        billing = None
+        if args.billing_json is not None:
+            billing = json.loads(Path(args.billing_json).read_text(encoding="utf-8"))
+        # Payloads are loaded inside record_execution_status from sealed files.
         payload = cmd_closeout(
-            launch=launch,
-            monitor=monitor,
-            retrieve=retrieve,
-            analyze=analyze,
             artifact_dir=artifact_dir,
+            billing=billing,
             require_artifacts=True,
         )
     print(json.dumps(payload, indent=2, sort_keys=True, default=str))

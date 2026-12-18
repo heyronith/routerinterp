@@ -1,0 +1,53 @@
+{
+  "authorization_envelopes_usd": {
+    "consumed": {
+      "T010-A-pretrained-extraction-smoke": 0.8055675999999999,
+      "T010-B-R1-pretrained-extraction-resume": 5.8503436,
+      "T010-B-pretrained-extraction-full": 5.8503436,
+      "T010-R2-pretrained-extraction-smoke": 0.8055675999999999,
+      "T010-R4-pretrained-extraction-smoke": 0.8055675999999999,
+      "T010-R6-pretrained-extraction-smoke": 0.8055675999999999,
+      "T010-R8-pretrained-extraction-smoke": 0.8055675999999999,
+      "T011-R1-modal-cpu-corrected-analysis": 12.191959,
+      "T011-R2-B-paired-path-c-extraction": 0.238578,
+      "T011-R2-C-test": 0.5
+    },
+    "consumed_sum": 28.6590622,
+    "helper_ledger_already_spent_usd": 28.6590622,
+    "note": "Authorization envelopes are historical planning/consume rows; they must not be summed as Modal-attributable spend for dual gates."
+  },
+  "ceilings": {
+    "project_current_t011_family_usd": 30.0,
+    "t011_r2_usd": 15.0
+  },
+  "outstanding_reservations_usd": {
+    "all": 0.0,
+    "reserved": {},
+    "t011_prefix": 0.0,
+    "t011_r2_prefix": 0.0
+  },
+  "project_lifetime_workspace_unique_usd": {
+    "already_spent_usd": 34.791105,
+    "n_objects": 48,
+    "note": "Unique object_id total across reconciled workspace profiles; informational lifetime figure, not the $30 current T011 ceiling."
+  },
+  "t011_family_attributable_usd": {
+    "already_spent_usd": 12.191959,
+    "attribution": "Unique Modal object_id costs whose descriptions match T011-R1/R2 markers; authorization envelopes are not summed.",
+    "billed_usd": 12.191959,
+    "by_object_n": 15,
+    "ceiling_usd": 30.0,
+    "n_objects": 15,
+    "reserved_usd": 0.0,
+    "scope": "T011_current_execution_ceiling"
+  },
+  "t011_r2_attributable_usd": {
+    "already_spent_usd": 0.0,
+    "billed_usd": 0,
+    "by_object_n": 0,
+    "ceiling_usd": 15.0,
+    "n_objects": 0,
+    "reserved_usd": 0.0,
+    "scope": "T011-R2"
+  }
+}

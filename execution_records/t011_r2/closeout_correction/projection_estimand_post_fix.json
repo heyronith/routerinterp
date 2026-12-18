@@ -1,0 +1,128 @@
+{
+  "2_per_topic (formerly fallback) | session_noise=0.05": {
+    "ci_width": 0.0107,
+    "decision": "pass",
+    "equal": true,
+    "fallback_used": false,
+    "frozen_median": 0.9944,
+    "gated_ci95": [
+      0.9861,
+      0.9969
+    ],
+    "gated_observed_median": 0.9944,
+    "n_topics": 15,
+    "zero_width": false
+  },
+  "2_per_topic (formerly fallback) | session_noise=0.15": {
+    "ci_width": 0.0308,
+    "decision": "pass",
+    "equal": true,
+    "fallback_used": false,
+    "frozen_median": 0.97,
+    "gated_ci95": [
+      0.9475,
+      0.9784
+    ],
+    "gated_observed_median": 0.97,
+    "n_topics": 15,
+    "zero_width": false
+  },
+  "2_per_topic (formerly fallback) | session_noise=0.3": {
+    "ci_width": 0.0773,
+    "decision": "inconclusive",
+    "equal": true,
+    "fallback_used": false,
+    "frozen_median": 0.9032,
+    "gated_ci95": [
+      0.8594,
+      0.9367
+    ],
+    "gated_observed_median": 0.9032,
+    "n_topics": 15,
+    "zero_width": false
+  },
+  "4_per_topic (relaxation vs calmness) | session_noise=0.05": {
+    "ci_width": 0.0057,
+    "decision": "pass",
+    "equal": true,
+    "fallback_used": false,
+    "frozen_median": 0.9959,
+    "gated_ci95": [
+      0.9912,
+      0.9969
+    ],
+    "gated_observed_median": 0.9959,
+    "n_topics": 15,
+    "zero_width": false
+  },
+  "4_per_topic (relaxation vs calmness) | session_noise=0.15": {
+    "ci_width": 0.0253,
+    "decision": "pass",
+    "equal": true,
+    "fallback_used": false,
+    "frozen_median": 0.9775,
+    "gated_ci95": [
+      0.9595,
+      0.9847
+    ],
+    "gated_observed_median": 0.9775,
+    "n_topics": 15,
+    "zero_width": false
+  },
+  "4_per_topic (relaxation vs calmness) | session_noise=0.3": {
+    "ci_width": 0.0472,
+    "decision": "pass",
+    "equal": true,
+    "fallback_used": false,
+    "frozen_median": 0.9283,
+    "gated_ci95": [
+      0.9036,
+      0.9508
+    ],
+    "gated_observed_median": 0.9283,
+    "n_topics": 15,
+    "zero_width": false
+  },
+  "8_per_topic (desperation/relaxation vs other) | session_noise=0.05": {
+    "ci_width": 0.0043,
+    "decision": "pass",
+    "equal": true,
+    "fallback_used": false,
+    "frozen_median": 0.9963,
+    "gated_ci95": [
+      0.9925,
+      0.9967
+    ],
+    "gated_observed_median": 0.9963,
+    "n_topics": 15,
+    "zero_width": false
+  },
+  "8_per_topic (desperation/relaxation vs other) | session_noise=0.15": {
+    "ci_width": 0.0184,
+    "decision": "pass",
+    "equal": true,
+    "fallback_used": false,
+    "frozen_median": 0.9753,
+    "gated_ci95": [
+      0.9614,
+      0.9798
+    ],
+    "gated_observed_median": 0.9753,
+    "n_topics": 15,
+    "zero_width": false
+  },
+  "8_per_topic (desperation/relaxation vs other) | session_noise=0.3": {
+    "ci_width": 0.0462,
+    "decision": "inconclusive",
+    "equal": true,
+    "fallback_used": false,
+    "frozen_median": 0.9217,
+    "gated_ci95": [
+      0.8897,
+      0.9359
+    ],
+    "gated_observed_median": 0.9217,
+    "n_topics": 15,
+    "zero_width": false
+  }
+}

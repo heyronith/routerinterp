@@ -46,7 +46,7 @@ from routerinterp.representations.t011_r2.spec import (
 
 
 def test_spec_ceiling_and_task() -> None:
-    assert TASK_ID == "T011-R2-B"
+    assert TASK_ID == "T011-R2-C"
     assert PILOT_PLANNING_CEILING_USD == 15.0
     assert HISTORICAL_PLANNING_CEILING_USD == 1.69
     est = estimate_pilot_expenditure()

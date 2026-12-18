@@ -1,0 +1,30 @@
+{
+  "R1N1_ESTIMAND_CLARIFICATION.md": {
+    "bytes": 1022,
+    "sha256": "278f84b65d8ac33af360bfe723c71779d4fbc3a723b2a21552fe71c97ec8163d"
+  },
+  "REPORT.md": {
+    "bytes": 1003,
+    "sha256": "51df195b98402cc4e1fbcbd1b2f680d44c78fa8b32f93ca6d7b3c00595848dc9"
+  },
+  "activation_integrity.json": {
+    "bytes": 1301,
+    "sha256": "24d3ebdb47d263e6ef20d3cb37cb41deb02bc151c7838699e556963198ec6b8c"
+  },
+  "expenditure_separation.json": {
+    "bytes": 1920,
+    "sha256": "ae49ce31be21574dbc4d6e46d1567b85d2ca2136d0a6e3e7cca3d62860823735"
+  },
+  "image_pin_relationship.json": {
+    "bytes": 805,
+    "sha256": "85414be646d330be072b75d2830baf7a01f658702e3a1958757f19563c5c9c96"
+  },
+  "projection_estimand_post_fix.json": {
+    "bytes": 2985,
+    "sha256": "8c094131103cfdc74307290662b92307b10ef18783838ae8e428dcd5f0454c52"
+  },
+  "provenance.json": {
+    "bytes": 432,
+    "sha256": "751b7e407abac7b300aeb6e4facec0a14d8419f4e78e095d28b49b31e327bd4e"
+  }
+}

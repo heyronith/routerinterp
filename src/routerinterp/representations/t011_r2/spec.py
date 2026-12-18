@@ -4,11 +4,13 @@ from __future__ import annotations
 
 from routerinterp.representations.t011.spec import N_BOOTSTRAP as FROZEN_N_BOOTSTRAP
 
-TASK_ID = "T011-R2-B"
-TASK_LABEL = "T011-R2-B"
-PARENT_TASK_ID = "T011-R2-A-R5"
-BASELINE = "a124c7483692b067ff115b68a23bd9bf45b1bdcd"
+TASK_ID = "T011-R2-C"
+TASK_LABEL = "T011-R2-C"
+PARENT_TASK_ID = "T011-R2-B"
+BASELINE = "b5b868359fcedd10174600999419a2198ede31b1"
 BASELINE_COMMIT = BASELINE
+# Frozen Path-C extraction commit (do not overwrite with analysis implementation SHA).
+EXECUTION_SHA_T011_R2_B = "e0dce79d2adc358718cf2c64917d5ea9e448811c"
 EVIDENCE_DIRNAME = "t011_r2"
 PROTOCOL_DIRNAME = "protocol"
 READINESS_DIRNAME = "readiness"
@@ -17,6 +19,7 @@ EXECUTION_GATE_DIRNAME = "execution_gate"
 EXECUTION_INTEGRATION_DIRNAME = "execution_integration"
 IER_01_REMEDIATION_DIRNAME = "ier_01_remediation"
 PAIRED_EXTRACTION_DIRNAME = "paired_extraction"
+CLOSEOUT_CORRECTION_DIRNAME = "closeout_correction"
 PARENT_EVIDENCE_DIRNAME = "t011_r1"
 VOLUME_REMOTE_PREFIX = "t011_r2"
 MODELS_VOLUME_NAME = "routerinterp-models"
@@ -68,7 +71,8 @@ HISTORICAL_PLANNING_CEILING_USD = 1.69  # superseded; preserved for evidence
 PILOT_PLANNING_CEILING_USD = 15.0  # cumulative T011-R2 expenditure ceiling
 # Current cumulative execution ceiling (T011 phase; not lifetime project budget).
 PROJECT_CUMULATIVE_CEILING_USD = 30.0
-GPU_EXECUTION_AUTHORIZED = True
+# Disabled after T011-R2-B extraction; historical provenance retained.
+GPU_EXECUTION_AUTHORIZED = False
 PAID_EXECUTE_ENV = "T011_R2_PAID_EXECUTE"
 AUTH_PROPAGATION_ENV = "T011_R2_AUTH_TOKEN"
 PAIRED_EXTRACTION_RUN_ID = "T011-R2-B-paired-path-c-extraction"
@@ -216,6 +220,18 @@ AGGREGATION_RULES = {
         "n_iterations": N_ITERATIONS,
         "sample_masks": "contrast_specific",
         "spearman": "tie_aware_average_ranks",
+        # IER-01-R1-N1 attributed clarification (research-lead task T011-R2-C):
+        # gate the global paired-projection Spearman per iteration, summarise by
+        # median across iterations, and form CIs by topic-clustered resampling
+        # that recomputes that statistic (no within-topic Spearman pooling;
+        # no fabricated fallback replicates). Threshold unchanged at 0.90.
+        "observed_statistic": (
+            "median_across_iterations_of_global_tie_aware_spearman_on_masked_records"
+        ),
+        "bootstrap": (
+            "topic_clustered_resampling_recomputing_observed_statistic;"
+            "paired_records_stay_together"
+        ),
         "pass_requires": [
             "overall_median_meets_threshold",
             "every_contrast_median_meets_threshold",
@@ -261,7 +277,7 @@ SPEC_NOTES = {
     "execution_gate": True,
     "execution_integration": False,  # withdrawn pending IER-01 re-review
     "ier_01_remediation": True,
-    "gpu_execution_authorized": True,
+    "gpu_execution_authorized": False,
     "reuses_t010_modal_infrastructure": True,
     "analysis_never_defaults_to_synthetic": True,
     "n_bootstrap": N_BOOTSTRAP,

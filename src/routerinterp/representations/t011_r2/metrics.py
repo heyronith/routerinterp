@@ -60,6 +60,12 @@ def spearman_rho(x: np.ndarray, y: np.ndarray) -> float | None:
 # Frozen aggregation estimand: topic-clustered bootstrap of the *median*
 # of record-level (or iteration-aggregated) values. Do not change silently.
 BOOTSTRAP_ESTIMAND = "topic_clustered_median"
+# Projection gate estimand (IER-01-R1-N1 clarification): median across
+# iterations of the global tie-aware Spearman of paired projections, with
+# topic-clustered bootstrap that recomputes that statistic each replicate.
+PROJECTION_BOOTSTRAP_ESTIMAND = (
+    "topic_clustered_median_of_per_iteration_global_spearman"
+)
 
 
 def topic_clustered_bootstrap_median(
@@ -108,6 +114,80 @@ def topic_clustered_bootstrap_median(
             else None
         ),
         "seed": seed,
+    }
+
+
+def median_per_iteration_global_spearman(
+    left: np.ndarray,
+    right: np.ndarray,
+) -> float | None:
+    """Frozen projection statistic: median over iterations of global Spearman."""
+    left = np.asarray(left, dtype=float)
+    right = np.asarray(right, dtype=float)
+    if left.shape != right.shape or left.ndim != 2:
+        raise ValueError("left/right must be matching (n_records, n_iter) arrays")
+    rhos: list[float] = []
+    for iteration in range(left.shape[1]):
+        rho = spearman_rho(left[:, iteration], right[:, iteration])
+        if rho is not None:
+            rhos.append(float(rho))
+    if not rhos:
+        return None
+    return float(np.median(np.asarray(rhos, dtype=float)))
+
+
+def topic_clustered_bootstrap_projection_spearman(
+    left: np.ndarray,
+    right: np.ndarray,
+    topics: list[str],
+    *,
+    seed: int,
+    n_bootstrap: int = 2000,
+) -> dict[str, Any]:
+    """Topic-clustered CI for the frozen paired-projection Spearman estimand.
+
+    For each bootstrap replicate, resample complete topic clusters (keeping
+    paired left/right records together) and recompute the median across
+    iterations of the global tie-aware Spearman on the resampled records.
+    No within-topic Spearman aggregation and no fabricated fallback replicates.
+    """
+    left = np.asarray(left, dtype=float)
+    right = np.asarray(right, dtype=float)
+    if left.shape != right.shape or left.ndim != 2:
+        raise ValueError("left/right must be matching (n_records, n_iter) arrays")
+    if len(topics) != left.shape[0]:
+        raise ValueError("topics length must match n_records")
+    topic_array = np.asarray(topics)
+    unique = sorted(set(topics))
+    index = {topic: np.flatnonzero(topic_array == topic) for topic in unique}
+    observed = median_per_iteration_global_spearman(left, right)
+    rng = np.random.Generator(np.random.PCG64(seed))
+    stats: list[float] = []
+    for _ in range(n_bootstrap):
+        sampled = rng.choice(unique, size=len(unique), replace=True)
+        idx = np.concatenate([index[str(t)] for t in sampled])
+        med = median_per_iteration_global_spearman(left[idx], right[idx])
+        if med is not None:
+            stats.append(med)
+    arr = np.asarray(stats, dtype=float)
+    return {
+        "n_bootstrap": int(arr.size),
+        "n_bootstrap_requested": int(n_bootstrap),
+        "n_topics": len(unique),
+        "estimand": PROJECTION_BOOTSTRAP_ESTIMAND,
+        "statistic": "median_of_per_iteration_global_spearman",
+        "clustering": "topic",
+        "observed_median": observed,
+        "mean": float(arr.mean()) if arr.size else None,
+        "ci95_low": float(np.quantile(arr, 0.025)) if arr.size else None,
+        "ci95_high": float(np.quantile(arr, 0.975)) if arr.size else None,
+        "ci95_width": (
+            float(np.quantile(arr, 0.975) - np.quantile(arr, 0.025))
+            if arr.size
+            else None
+        ),
+        "seed": seed,
+        "fallback_used": False,
     }
 
 

@@ -19,10 +19,12 @@ from routerinterp.representations.t011_r2.metrics import (
     Decision,
     decide_threshold_with_precision,
     evaluate_activation_gate,
+    median_per_iteration_global_spearman,
     paired_cosine,
     paired_l2,
     spearman_rho,
     topic_clustered_bootstrap_median,
+    topic_clustered_bootstrap_projection_spearman,
     topic_grouped_session_probe,
     unify_decisions,
 )
@@ -309,39 +311,36 @@ def compare_projection_pairs(
     seed: int,
     n_bootstrap: int = 2000,
 ) -> dict[str, Any]:
-    """left/right are projection scalars shape (n_masked, n_iter)."""
+    """Gate the frozen paired-projection Spearman (IER-01-R1-N1).
+
+    ``left``/``right`` are projection scalars with shape ``(n_masked, n_iter)``.
+    Observed statistic: median across iterations of the global tie-aware
+    Spearman over all matched contrast records. Uncertainty: topic-clustered
+    bootstrap that resamples complete topics and recomputes that statistic
+    (2,000 replicates by default). No within-topic Spearman pooling and no
+    fabricated fallback replicates. Threshold remains 0.90.
+    """
     n, n_iter = left.shape
     if n_iter != N_ITERATIONS:
         raise ValueError(f"expected {N_ITERATIONS} iterations, got {n_iter}")
-    rhos = []
-    rho_topics: list[str] = []
-    per_iter = {}
+    if len(topics) != n:
+        raise ValueError("topics length must match n_masked records")
+    per_iter: dict[str, Any] = {}
     for iteration in range(n_iter):
         rho = spearman_rho(left[:, iteration], right[:, iteration])
         per_iter[str(iteration)] = {"spearman": rho}
-        if rho is not None:
-            for topic in sorted(set(topics)):
-                idx = [i for i, t in enumerate(topics) if t == topic]
-                if len(idx) < 3:
-                    continue
-                tr = spearman_rho(left[idx, iteration], right[idx, iteration])
-                if tr is not None:
-                    rhos.append(tr)
-                    rho_topics.append(topic)
-    if not rhos:
-        for iteration in range(n_iter):
-            rho = per_iter[str(iteration)]["spearman"]
-            if rho is None:
-                continue
-            for topic in sorted(set(topics)):
-                rhos.append(rho)
-                rho_topics.append(topic)
-    boot = topic_clustered_bootstrap_median(
-        np.asarray(rhos, dtype=float),
-        rho_topics,
+    observed = median_per_iteration_global_spearman(left, right)
+    boot = topic_clustered_bootstrap_projection_spearman(
+        left,
+        right,
+        topics,
         seed=seed,
         n_bootstrap=n_bootstrap,
     )
+    # Defensive: observed must match the frozen median-of-iterations definition.
+    if boot.get("observed_median") is None and observed is not None:
+        boot = dict(boot)
+        boot["observed_median"] = observed
     decision = decide_threshold_with_precision(
         observed=boot.get("observed_median"),
         ci95_low=boot.get("ci95_low"),
@@ -358,6 +357,14 @@ def compare_projection_pairs(
         "n": n,
         "n_iter": n_iter,
         "spearman": "tie_aware_average_ranks",
+        "estimand": (
+            "median_across_iterations_of_global_tie_aware_spearman;"
+            "topic_clustered_bootstrap_recomputes_statistic"
+        ),
+        "fallback_used": False,
+        "threshold": float(
+            ACCEPTANCE_CRITERIA["projection_spearman_identical_sample_min"]
+        ),
     }
 
 
