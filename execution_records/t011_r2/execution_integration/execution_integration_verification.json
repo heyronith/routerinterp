@@ -28,7 +28,7 @@
   "ceiling_usd": 15.0,
   "checkpoint_integrity": {
     "binding_sha256": "cc7a07de029aa35b4279d0fad28af1256e5ba2f571e6c2629b68cbdcb4951591",
-    "directory": "/var/folders/8g/l5nm356n3kz0qlghrlwq_9yh0000gn/T/t011_r2_integration_t_mzmtc5/volume_mirror/t011_r2_session_a_controlled",
+    "directory": "/var/folders/8g/l5nm356n3kz0qlghrlwq_9yh0000gn/T/t011_r2_integration_e_3_8lds/volume_mirror/t011_r2_session_a_controlled",
     "execution_sha": "integration-verify-sha",
     "n_verified": 120,
     "ok": true,
@@ -61,18 +61,18 @@
         "session_probe": "pass"
       },
       "expenditure_usd": 0.0,
-      "git_commit_sha": "5e5fa4b8b5873ef023ce2e712fcab943bae17cd2",
+      "git_commit_sha": "dac614cb175b03ec03dd23960d69dd1f29c874b1",
       "gpu_jobs_executed": false,
       "launch_refused": true,
       "monitor_ok": true,
       "monitor_status": "completed",
-      "recorded_at_unix": 1797613127.3581362,
+      "recorded_at_unix": 1797613156.286339,
       "retrieve_genuine": true,
       "retrieve_ok": true,
       "stop_for_independent_audit": true,
       "task": "T011-R2-A-R4",
       "unified_decision": "fail",
-      "working_tree": "dirty"
+      "working_tree": "clean"
     },
     "external_only_mocked": true,
     "launch_refused": true,
