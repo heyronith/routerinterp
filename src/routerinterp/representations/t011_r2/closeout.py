@@ -9,7 +9,10 @@ from typing import Any
 
 from routerinterp.execution.approvals import Ledger, exclusive_ledger, ledger_path
 from routerinterp.execution.budget import PreflightError
-from routerinterp.representations.t011_r2.spec import N_BOOTSTRAP, PAIRED_EXTRACTION_RUN_ID
+from routerinterp.representations.t011_r2.spec import (
+    N_BOOTSTRAP,
+    PAIRED_EXTRACTION_RUN_ID,
+)
 
 
 def sha256_bytes(data: bytes) -> str:
@@ -152,7 +155,8 @@ def assert_closeout_consistency(
                 )
     if launch_sha and retrieve_shas and launch_sha not in retrieve_shas:
         errors.append(
-            f"execution_sha mismatch launch={launch_sha} retrieve={sorted(retrieve_shas)}"
+            "execution_sha mismatch launch="
+            f"{launch_sha} retrieve={sorted(retrieve_shas)}"
         )
     analyze_sha = analyze.get("execution_sha") or (
         (analyze.get("extractor_provenance") or {}).get("execution_sha")

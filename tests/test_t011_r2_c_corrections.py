@@ -8,7 +8,6 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from routerinterp.datasets.paths import repo_root
 from routerinterp.execution.budget import PreflightError
 from routerinterp.representations.t011_r2.analysis import compare_projection_pairs
 from routerinterp.representations.t011_r2.closeout import (
@@ -18,7 +17,8 @@ from routerinterp.representations.t011_r2.closeout import (
     verify_stage_hashes,
     write_stage_artifact,
 )
-from routerinterp.representations.t011_r2.command import cmd_closeout, main as command_main
+from routerinterp.representations.t011_r2.command import cmd_closeout
+from routerinterp.representations.t011_r2.command import main as command_main
 from routerinterp.representations.t011_r2.metrics import (
     median_per_iteration_global_spearman,
     spearman_rho,
@@ -107,15 +107,11 @@ def test_r1n1_independent_reference_spearman() -> None:
     rng = np.random.default_rng(0)
     x = rng.normal(size=40)
     y = x + rng.normal(scale=0.2, size=40)
-    # Independent midrank Spearman via scipy if present; else pure numpy path.
+    # Independent midrank Spearman via average ranks + Pearson.
     ours = spearman_rho(x, y)
-    rx = x.argsort().argsort().astype(float)
-    # Midranks for ties: reuse our ranks by calling twice on shuffled unique-ish.
     from routerinterp.representations.t011_r2.metrics import _average_ranks
 
-    ref = float(
-        np.corrcoef(_average_ranks(x), _average_ranks(y))[0, 1]
-    )
+    ref = float(np.corrcoef(_average_ranks(x), _average_ranks(y))[0, 1])
     assert ours == pytest.approx(ref, rel=0, abs=1e-12)
 
 
@@ -200,7 +196,9 @@ def test_f4_stage_hash_mismatch_refused(tmp_path: Path) -> None:
         verify_stage_hashes(arts)
 
 
-def test_f4_billing_required_for_gpu(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_f4_billing_required_for_gpu(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     arts = _sealed_gpu_artifacts(tmp_path)
     monkeypatch.setattr(
         "routerinterp.representations.t011_r2.command.require_verified_git_sha",

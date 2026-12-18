@@ -25,6 +25,10 @@ from routerinterp.representations.t011_r2.execute_modal import (
     preflight_modal_extraction,
     run_paired_sessions,
 )
+from routerinterp.representations.t011_r2.expenditure import (
+    assert_dual_budget_gates,
+    load_archived_billing_unique,
+)
 from routerinterp.representations.t011_r2.lifecycle import (
     MockExternalBackend,
     ProductionModalBackend,
@@ -37,10 +41,6 @@ from routerinterp.representations.t011_r2.lifecycle import (
 )
 from routerinterp.representations.t011_r2.pilot_catalog import (
     load_pilot_extraction_rows,
-)
-from routerinterp.representations.t011_r2.expenditure import (
-    assert_dual_budget_gates,
-    load_archived_billing_unique,
 )
 from routerinterp.representations.t011_r2.safeguards import (
     CancelToken,
@@ -669,7 +669,10 @@ def main(argv: list[str] | None = None) -> None:
         "--billing-json",
         type=Path,
         default=None,
-        help="Path to billing JSON with source + measured_usd (required for GPU closeout)",
+        help=(
+            "Path to billing JSON with source + measured_usd "
+            "(required for GPU closeout)"
+        ),
     )
     args = parser.parse_args(argv)
     root = repo_root()

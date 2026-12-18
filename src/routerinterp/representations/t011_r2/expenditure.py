@@ -221,7 +221,9 @@ def t011_r2_already_spent_usd(
         )
     scoped = filter_unique_by_markers(billing_unique, T011_R2_DESCRIPTION_MARKERS)
     billed = sum_unique_usd(scoped)
-    reserved = ledger_reservations_usd(prefix="T011-R2") if include_reservations else 0.0
+    reserved = (
+        ledger_reservations_usd(prefix="T011-R2") if include_reservations else 0.0
+    )
     return {
         "scope": "T011-R2",
         "billed_usd": billed,
@@ -466,7 +468,8 @@ def archived_billing_raw_paths() -> list[Path]:
 
 def load_archived_billing_unique() -> dict[str, dict[str, Any]]:
     """Load unique object_id billing from the attributable reconciliation archive."""
-    return unique_billing_by_object(billing_rows_from_saved_reports(archived_billing_raw_paths()))
+    rows = billing_rows_from_saved_reports(archived_billing_raw_paths())
+    return unique_billing_by_object(rows)
 
 
 def expenditure_separation_report(

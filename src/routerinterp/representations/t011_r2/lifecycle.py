@@ -741,12 +741,18 @@ def record_execution_status(
         # Prefer sealed stage hashes written when each stage ran.
         stage_hash_report = verify_stage_hashes(artifact_dir)
         # Load canonical payloads from sealed files (CLI must not bypass hashes).
-        launch = json.loads((artifact_dir / "launch.json").read_text(encoding="utf-8"))
-        monitor = json.loads((artifact_dir / "monitor.json").read_text(encoding="utf-8"))
+        launch = json.loads(
+            (artifact_dir / "launch.json").read_text(encoding="utf-8")
+        )
+        monitor = json.loads(
+            (artifact_dir / "monitor.json").read_text(encoding="utf-8")
+        )
         retrieve = json.loads(
             (artifact_dir / "retrieve.json").read_text(encoding="utf-8")
         )
-        analyze = json.loads((artifact_dir / "analyze.json").read_text(encoding="utf-8"))
+        analyze = json.loads(
+            (artifact_dir / "analyze.json").read_text(encoding="utf-8")
+        )
     gpu_jobs_executed = bool(
         launch
         and launch.get("ok")
