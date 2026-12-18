@@ -57,6 +57,11 @@ def spearman_rho(x: np.ndarray, y: np.ndarray) -> float | None:
     return float((rx * ry).sum() / denom)
 
 
+# Frozen aggregation estimand: topic-clustered bootstrap of the *median*
+# of record-level (or iteration-aggregated) values. Do not change silently.
+BOOTSTRAP_ESTIMAND = "topic_clustered_median"
+
+
 def topic_clustered_bootstrap_median(
     values: np.ndarray,
     topics: list[str],
@@ -64,7 +69,12 @@ def topic_clustered_bootstrap_median(
     seed: int,
     n_bootstrap: int = 2000,
 ) -> dict[str, Any]:
-    """Bootstrap medians by resampling topics; pairs share a topic stay together."""
+    """Bootstrap medians by resampling topics; pairs share a topic stay together.
+
+    Estimand: the median of the supplied record-level values, with uncertainty
+    from topic-clustered resampling (paired records sharing a topic stay
+    together). Matches AGGREGATION_RULES bootstrap policy.
+    """
     rng = np.random.Generator(np.random.PCG64(seed))
     values = np.asarray(values, dtype=float)
     topic_array = np.asarray(topics)
@@ -83,7 +93,11 @@ def topic_clustered_bootstrap_median(
     arr = np.asarray(stats, dtype=float)
     return {
         "n_bootstrap": int(arr.size),
+        "n_bootstrap_requested": int(n_bootstrap),
         "n_topics": len(unique),
+        "estimand": BOOTSTRAP_ESTIMAND,
+        "statistic": "median",
+        "clustering": "topic",
         "observed_median": observed,
         "mean": float(arr.mean()) if arr.size else None,
         "ci95_low": float(np.quantile(arr, 0.025)) if arr.size else None,
@@ -192,6 +206,7 @@ def topic_grouped_session_probe(
     *,
     seed: int,
     n_folds: int = 5,
+    n_bootstrap: int = 2000,
 ) -> dict[str, Any]:
     """Topic-grouped logistic session probe; paired rows share a topic."""
     from routerinterp.representations.t011.analysis import topic_folds
@@ -217,14 +232,18 @@ def topic_grouped_session_probe(
         oof[test_idx] = logistic_scores(
             standardize_apply(features[test_idx], mean, scale), model
         )
-    boot = clustered_bootstrap_auroc(labels, oof, topics, seed=seed + 17)
+    boot = clustered_bootstrap_auroc(
+        labels, oof, topics, seed=seed + 17, n_bootstrap=n_bootstrap
+    )
     boot["n_topics"] = len(set(topics))
     boot["observed_auroc"] = auroc(labels, oof)
     boot["mean"] = boot.get("mean")
+    boot["n_bootstrap_requested"] = int(n_bootstrap)
     return {
         "grouping": "topic",
         "paired_records_stay_together": True,
         "oof_auroc": boot["observed_auroc"],
         "bootstrap": boot,
         "gate": evaluate_session_probe_gate(boot),
+        "n_bootstrap": int(n_bootstrap),
     }

@@ -34,12 +34,16 @@ from routerinterp.representations.t011_r2.pilot_catalog import (
 from routerinterp.representations.t011_r2.safeguards import (
     CancelToken,
     ExpenditureWatchdog,
+    assert_independent_session_bindings,
     verify_checkpoint_integrity,
 )
 from routerinterp.representations.t011_r2.spec import (
     AGGREGATE_WATCHDOG_SECONDS,
+    EXTRACTOR_KIND_PATH_C_REMOTE,
+    N_BOOTSTRAP,
     PILOT_N_RECORDS,
     PILOT_PLANNING_CEILING_USD,
+    PRODUCTION_EXTRACTOR_KIND,
     PROPOSED_SESSION_A,
     PROPOSED_SESSION_B,
     RUN_ID_SESSION_A,
@@ -78,9 +82,7 @@ class ProductionModalBackend:
     def poll_call(
         self, function_call_id: str, *, timeout_seconds: float | None = None
     ) -> Any:
-        return poll_function_call(
-            function_call_id, timeout_seconds=timeout_seconds
-        )
+        return poll_function_call(function_call_id, timeout_seconds=timeout_seconds)
 
     def volume_get(self, remote: str, dest: Path) -> dict[str, Any]:
         result = modal_volume_get_directory(remote, dest)
@@ -139,6 +141,11 @@ class MockExternalBackend:
 
     def stop_app(self, app_id: str) -> dict[str, Any]:
         self.stopped.append(app_id)
+        custom = getattr(self, "_stop", None)
+        if isinstance(custom, dict):
+            body = dict(custom)
+            body.setdefault("app_id", app_id)
+            return body
         return {
             "ok": True,
             "app_id": app_id,
@@ -156,6 +163,101 @@ def _run_id_for_session(session_id: str) -> str:
     raise PreflightError(f"unknown session_id {session_id!r}")
 
 
+def normalize_launch_state(payload: dict[str, Any]) -> dict[str, Any]:
+    """Flatten nested launch stdout into the monitor state contract (F6)."""
+    if not isinstance(payload, dict):
+        raise PreflightError("launch state must be a dict")
+    nested = payload.get("launch") if isinstance(payload.get("launch"), dict) else None
+    src = nested if nested and nested.get("app_id") else payload
+    app_id = src.get("app_id") or payload.get("app_id")
+    sessions = src.get("sessions_spawned") or payload.get("sessions_spawned")
+    launched_at = (
+        src.get("launched_at_unix") or payload.get("launched_at_unix") or time.time()
+    )
+    envelope = None
+    preflight = src.get("preflight") or payload.get("preflight") or {}
+    if isinstance(preflight, dict):
+        envelope = (preflight.get("expenditure_estimate", {}) or {}).get(
+            "paired_sessions_envelope_usd"
+        )
+        if envelope is None:
+            envelope = (preflight.get("cumulative") or {}).get("projected_usd")
+    return {
+        "app_id": app_id,
+        "sessions_spawned": sessions,
+        "launched_at_unix": float(launched_at),
+        "projected_envelope_usd": envelope,
+        "git_commit_sha": src.get("git_commit_sha") or payload.get("git_commit_sha"),
+        "launch_id": src.get("launch_id") or payload.get("launch_id"),
+        "aggregate_watchdog_seconds": src.get("aggregate_watchdog_seconds")
+        or payload.get("aggregate_watchdog_seconds")
+        or AGGREGATE_WATCHDOG_SECONDS,
+    }
+
+
+def persist_launch_state(path: Path, launch_result: dict[str, Any]) -> dict[str, Any]:
+    """Atomically persist launch state consumable by ``monitor --state-path``."""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    nested = launch_result.get("launch") if "launch" in launch_result else launch_result
+    if not isinstance(nested, dict):
+        nested = launch_result
+    state = {
+        "app_id": nested.get("app_id"),
+        "sessions_spawned": nested.get("sessions_spawned"),
+        "launched_at_unix": float(nested.get("launched_at_unix") or time.time()),
+        "git_commit_sha": nested.get("git_commit_sha"),
+        "launch_id": nested.get("launch_id"),
+        "preflight": nested.get("preflight"),
+        "aggregate_watchdog_seconds": nested.get("aggregate_watchdog_seconds")
+        or AGGREGATE_WATCHDOG_SECONDS,
+        "projected_envelope_usd": (
+            (nested.get("preflight") or {})
+            .get("expenditure_estimate", {})
+            .get("paired_sessions_envelope_usd")
+        ),
+        "task": TASK_ID,
+    }
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(state, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    tmp.replace(path)
+    return state
+
+
+def validate_session_payload(
+    payload: dict[str, Any], *, session_id: str
+) -> dict[str, Any]:
+    """Require completed session payloads (IER-01-F3)."""
+    if not isinstance(payload, dict):
+        raise PreflightError(f"{session_id}: payload is not a dict")
+    status = payload.get("status")
+    if status != "completed":
+        raise PreflightError(f"{session_id}: status {status!r} != completed")
+    n_records = int(payload.get("n_records") or 0)
+    if n_records != PILOT_N_RECORDS:
+        raise PreflightError(
+            f"{session_id}: n_records {n_records} != {PILOT_N_RECORDS}"
+        )
+    integrity = payload.get("checkpoint_integrity") or {}
+    if integrity.get("ok") is not True:
+        raise PreflightError(f"{session_id}: checkpoint_integrity.ok is not True")
+    observed = payload.get("observed_runtime") or {}
+    if observed.get("ok") is not True:
+        raise PreflightError(f"{session_id}: observed_runtime.ok is not True")
+    return {"ok": True, "session_id": session_id, "n_records": n_records}
+
+
+def _verified_termination(stop_evidence: dict[str, Any], *, app_id: str) -> bool:
+    if not isinstance(stop_evidence, dict):
+        return False
+    if stop_evidence.get("verified") is not True:
+        return False
+    observed_id = stop_evidence.get("app_id")
+    if observed_id is not None and str(observed_id) != str(app_id):
+        return False
+    return True
+
+
 def monitor_until_termination(
     *,
     app_id: str,
@@ -165,23 +267,46 @@ def monitor_until_termination(
     projected_envelope_usd: float | None = None,
     aggregate_limit_seconds: float = AGGREGATE_WATCHDOG_SECONDS,
     ceiling_usd: float = PILOT_PLANNING_CEILING_USD,
+    launched_at_unix: float | None = None,
 ) -> dict[str, Any]:
     """Actively poll remote session calls through verified termination.
 
     Expenditure and aggregate watchdogs remain active for the entire poll loop.
+    Aggregate deadline is measured from ``launched_at_unix`` when provided (F6).
     """
     if not sessions_spawned:
         raise PreflightError("monitor requires sessions_spawned")
     cancel = CancelToken()
     envelope = (
-        float(projected_envelope_usd)
-        if projected_envelope_usd is not None
-        else 0.0
+        float(projected_envelope_usd) if projected_envelope_usd is not None else 0.0
     )
+    if launched_at_unix is not None:
+        elapsed_since_launch = max(0.0, time.time() - float(launched_at_unix))
+        remaining_budget = max(
+            1.0, float(aggregate_limit_seconds) - elapsed_since_launch
+        )
+    else:
+        remaining_budget = float(aggregate_limit_seconds)
 
     def _stop() -> dict[str, Any]:
         cancel.cancel("monitor_watchdog_stop")
-        return backend.stop_app(app_id)
+        evidence = backend.stop_app(app_id)
+        if not _verified_termination(evidence, app_id=app_id):
+            # CLI fallback when SDK verification fails (IER-01-F3).
+            try:
+                from routerinterp.execution.modal_cancel import (
+                    cli_stop_and_verify,
+                )
+
+                evidence = cli_stop_and_verify(app_id)
+            except Exception as exc:  # noqa: BLE001
+                evidence = {
+                    **(evidence if isinstance(evidence, dict) else {}),
+                    "ok": False,
+                    "verified": False,
+                    "cli_fallback_error": f"{type(exc).__name__}: {exc}",
+                }
+        return evidence
 
     expenditure = ExpenditureWatchdog(
         ceiling_usd=ceiling_usd,
@@ -191,23 +316,30 @@ def monitor_until_termination(
         on_trip=lambda _reason: _stop(),
     )
     agg = AggregateWatchdog(
-        limit_seconds=float(aggregate_limit_seconds),
+        limit_seconds=remaining_budget,
         stop_fn=_stop,
     )
-    agg.start()
-    agg.mark_stage("monitor_start")
-    expenditure.record(0.0, stage="monitor_start")
+    if launched_at_unix is not None:
+        # Backdate the watchdog clock so launch→monitor gap is covered.
+        agg.started_at = time.monotonic() - max(
+            0.0, time.time() - float(launched_at_unix)
+        )
+    else:
+        agg.start()
+    poller = agg.start_background_poller(interval_seconds=1.0)
     results: dict[str, Any] = {}
     started = time.monotonic()
+    stop_evidence: dict[str, Any] = {}
+    status = "failed"
+    ok = False
+    error: str | None = None
     try:
+        agg.mark_stage("monitor_start")
+        expenditure.record(0.0, stage="monitor_start")
         for session_id, meta in sessions_spawned.items():
             if cancel.cancelled:
                 raise PreflightError(cancel.reason or "cancel_requested")
-            call_id = str(
-                meta.get("function_call_id")
-                or meta.get("object_id")
-                or ""
-            )
+            call_id = str(meta.get("function_call_id") or meta.get("object_id") or "")
             if not call_id:
                 raise PreflightError(
                     f"session {session_id} missing function_call_id/object_id"
@@ -215,39 +347,53 @@ def monitor_until_termination(
             agg.mark_stage(f"poll_{session_id}")
             remaining = agg.remaining()
             payload = backend.poll_call(call_id, timeout_seconds=remaining)
+            validate_session_payload(payload, session_id=session_id)
             results[session_id] = payload
             agg.raise_if_failed()
         agg.mark_stage("sessions_terminated")
         expenditure.record(envelope, stage="sessions_terminated")
-        # Verified termination: stop detached app after both sessions complete.
         stop_evidence = backend.stop_app(app_id)
+        if not _verified_termination(stop_evidence, app_id=app_id):
+            stop_evidence = _stop()
+        verified = _verified_termination(stop_evidence, app_id=app_id)
+        if not verified:
+            raise PreflightError(
+                f"termination not verified for app_id={app_id!r}: {stop_evidence}"
+            )
         agg.mark_stage("app_stop_verified")
         status = "completed"
+        ok = True
         error = None
     except BaseException as exc:
-        stop_evidence = backend.stop_app(app_id)
+        try:
+            stop_evidence = backend.stop_app(app_id)
+        except Exception as stop_exc:  # noqa: BLE001
+            stop_evidence = {
+                "ok": False,
+                "verified": False,
+                "error": f"{type(stop_exc).__name__}: {stop_exc}",
+            }
+        if not _verified_termination(stop_evidence, app_id=app_id):
+            try:
+                stop_evidence = _stop()
+            except Exception:  # noqa: BLE001
+                pass
         status = "failed"
+        ok = False
         error = f"{type(exc).__name__}: {exc}"
-        agg.mark_stage("monitor_failed", detail=error)
-        return {
-            "ok": False,
-            "task": TASK_ID,
-            "app_id": app_id,
-            "status": status,
-            "error": error,
-            "results": results,
-            "stop_evidence": stop_evidence,
-            "watchdog_stages": agg.stages,
-            "expenditure_events": expenditure.events,
-            "contacted_modal": bool(backend.contacted_modal),
-            "elapsed_seconds": time.monotonic() - started,
-            "cancel_reason": cancel.reason,
-        }
+        try:
+            agg.mark_stage("monitor_failed", detail=error)
+        except Exception:  # noqa: BLE001 — already failing
+            pass
+    finally:
+        agg.stop_background_poller(poller)
+    verified = _verified_termination(stop_evidence, app_id=app_id)
     return {
-        "ok": True,
+        "ok": bool(ok and verified and status == "completed"),
         "task": TASK_ID,
         "app_id": app_id,
         "status": status,
+        "error": error,
         "results": results,
         "stop_evidence": stop_evidence,
         "watchdog_stages": agg.stages,
@@ -255,9 +401,54 @@ def monitor_until_termination(
         "contacted_modal": bool(backend.contacted_modal),
         "elapsed_seconds": time.monotonic() - started,
         "sessions": sorted(results),
-        "verified_termination": bool(
-            stop_evidence.get("ok") or stop_evidence.get("stopped")
-        ),
+        "verified_termination": verified,
+        "launched_at_unix": launched_at_unix,
+        "aggregate_limit_seconds_effective": remaining_budget,
+        "cancel_reason": cancel.reason,
+    }
+
+
+def _assert_production_extractor_bindings(
+    sessions: dict[str, dict[str, Any]],
+    *,
+    allow_mock_artifacts: bool,
+) -> dict[str, Any]:
+    """Derive genuine/synthetic from extractor_kind; refuse mocks in production."""
+    kinds = []
+    bindings = {}
+    for session_id, meta in sessions.items():
+        binding = (meta.get("integrity") or {}).get("binding")
+        if binding is None:
+            ckpt_path = Path(meta["dest"]) / "checkpoint.json"
+            ckpt = json.loads(ckpt_path.read_text(encoding="utf-8"))
+            binding = ckpt.get("binding") or {}
+        kinds.append(binding.get("extractor_kind"))
+        bindings[session_id] = binding
+    if not allow_mock_artifacts:
+        for session_id, binding in bindings.items():
+            kind = binding.get("extractor_kind")
+            if kind != PRODUCTION_EXTRACTOR_KIND:
+                raise PreflightError(
+                    f"{session_id}: extractor_kind {kind!r} != "
+                    f"{PRODUCTION_EXTRACTOR_KIND!r}; production refuses "
+                    "synthetic/mock artifacts (IER-01-F5)"
+                )
+        assert_independent_session_bindings(
+            bindings[PROPOSED_SESSION_A], bindings[PROPOSED_SESSION_B]
+        )
+    synthetic = any(k != EXTRACTOR_KIND_PATH_C_REMOTE for k in kinds)
+    return {
+        "extractor_kinds": kinds,
+        "synthetic": synthetic,
+        "genuine_artifacts": (not synthetic) and not allow_mock_artifacts,
+        "bindings": {
+            sid: {
+                "extractor_kind": b.get("extractor_kind"),
+                "container_id": b.get("container_id"),
+                "model_init_id": b.get("model_init_id"),
+            }
+            for sid, b in bindings.items()
+        },
     }
 
 
@@ -268,13 +459,29 @@ def retrieve_activations_from_volume(
     session_ids: tuple[str, ...] = (PROPOSED_SESSION_A, PROPOSED_SESSION_B),
     require_integrity: bool = True,
     expected_execution_sha: str | None = None,
+    allow_mock_artifacts: bool = False,
+    remote_prefix_override: str | None = None,
+    launch_id: str | None = None,
+    sessions_spawned: dict[str, dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """Retrieve genuine session artifacts from the Modal Volume via T010 CLI."""
+    if not expected_execution_sha:
+        raise PreflightError("retrieve requires expected_execution_sha (IER-01-F5)")
     dest_root = Path(dest_root)
     dest_root.mkdir(parents=True, exist_ok=True)
     sessions: dict[str, Any] = {}
     for session_id in session_ids:
-        remote = session_volume_remote(session_id)
+        spawned = (sessions_spawned or {}).get(session_id) or {}
+        if spawned.get("volume_remote"):
+            remote = str(spawned["volume_remote"])
+        elif spawned.get("output_dir"):
+            # Strip volume mount prefix when present.
+            out = str(spawned["output_dir"])
+            remote = out.split("/models/", 1)[-1] if "/models/" in out else out
+        elif remote_prefix_override:
+            remote = f"{remote_prefix_override}/{session_id}"
+        else:
+            remote = session_volume_remote(session_id, launch_id=launch_id)
         dest = dest_root / session_id
         get = backend.volume_get(remote, dest)
         # Modal CLI may nest the remote basename under dest; normalize.
@@ -293,12 +500,19 @@ def retrieve_activations_from_volume(
             shutil.rmtree(nested, ignore_errors=True)
         integrity = None
         if require_integrity:
+            # Mock trees use MOCK- run ids; production uses canonical run ids.
+            expected_run = (
+                None if allow_mock_artifacts else _run_id_for_session(session_id)
+            )
             integrity = verify_checkpoint_integrity(
                 dest,
-                expected_run_id=_run_id_for_session(session_id),
+                expected_run_id=expected_run,
                 expected_execution_sha=expected_execution_sha,
                 require_complete=True,
             )
+            integrity["binding"] = json.loads(
+                (dest / "checkpoint.json").read_text(encoding="utf-8")
+            ).get("binding")
         npy = list(dest.glob("*.npy")) if dest.is_dir() else []
         sessions[session_id] = {
             "remote": remote,
@@ -311,12 +525,16 @@ def retrieve_activations_from_volume(
                 "contacted_modal": bool(backend.contacted_modal),
             },
         }
+    provenance = _assert_production_extractor_bindings(
+        sessions, allow_mock_artifacts=allow_mock_artifacts
+    )
     return {
         "ok": True,
         "dest_root": str(dest_root),
         "sessions": sessions,
-        "genuine_artifacts": True,
-        "synthetic": False,
+        "genuine_artifacts": provenance["genuine_artifacts"],
+        "synthetic": provenance["synthetic"],
+        "extractor_provenance": provenance,
         "contacted_modal": bool(backend.contacted_modal),
     }
 
@@ -326,63 +544,109 @@ def load_retrieved_session_activations(
     *,
     require_integrity: bool = True,
     expected_execution_sha: str | None = None,
-) -> dict[str, dict[str, np.ndarray]]:
-    """Load A/B activations from retrieved (or local mirror) session dirs."""
+    allow_mock_artifacts: bool = False,
+) -> tuple[dict[str, dict[str, np.ndarray]], dict[str, Any]]:
+    """Load A/B activations from retrieved session dirs; return (acts, meta)."""
+    if not expected_execution_sha:
+        raise PreflightError(
+            "load_retrieved_session_activations requires expected_execution_sha"
+        )
     output_root = Path(output_root)
     out: dict[str, dict[str, np.ndarray]] = {}
+    bindings: dict[str, dict[str, Any]] = {}
     for session_id, key in (
         (PROPOSED_SESSION_A, "session_a"),
         (PROPOSED_SESSION_B, "session_b"),
     ):
         directory = output_root / session_id
+        expected_run = None if allow_mock_artifacts else _run_id_for_session(session_id)
         if require_integrity:
             verify_checkpoint_integrity(
                 directory,
-                expected_run_id=_run_id_for_session(session_id),
+                expected_run_id=expected_run,
                 expected_execution_sha=expected_execution_sha,
                 require_complete=True,
             )
         ckpt = json.loads((directory / "checkpoint.json").read_text(encoding="utf-8"))
+        binding = ckpt.get("binding") or {}
+        bindings[session_id] = binding
+        kind = binding.get("extractor_kind")
+        if not allow_mock_artifacts and kind != PRODUCTION_EXTRACTOR_KIND:
+            raise PreflightError(
+                f"{session_id}: extractor_kind {kind!r} refused in production "
+                "(IER-01-F5)"
+            )
         completed = list(ckpt.get("completed_ids") or [])
         if len(completed) != PILOT_N_RECORDS:
             raise PreflightError(
-                f"{session_id} has {len(completed)} activations; "
-                f"need {PILOT_N_RECORDS}"
+                f"{session_id} has {len(completed)} activations; need {PILOT_N_RECORDS}"
+            )
+        inits = set((binding.get("record_init_ids") or {}).values())
+        if binding.get("model_init_id"):
+            inits.add(binding["model_init_id"])
+        if len(inits) > 1:
+            raise PreflightError(
+                f"{session_id}: mixed model_init_id values {sorted(inits)}"
             )
         acts: dict[str, np.ndarray] = {}
         for rid in completed:
             path = directory / f"{rid}.npy"
             acts[rid] = assert_activation_tensor(np.load(path), record_id=rid)
         out[key] = acts
-    return out
+    if not allow_mock_artifacts:
+        assert_independent_session_bindings(
+            bindings[PROPOSED_SESSION_A], bindings[PROPOSED_SESSION_B]
+        )
+    synthetic = any(
+        b.get("extractor_kind") != EXTRACTOR_KIND_PATH_C_REMOTE
+        for b in bindings.values()
+    )
+    return out, {
+        "bindings": bindings,
+        "synthetic": synthetic,
+        "genuine_retrieved_activations": not synthetic,
+    }
 
 
 def analyze_retrieved_activations(
     root: Path,
     *,
     activations_root: Path,
-    n_bootstrap: int = 32,
+    n_bootstrap: int = N_BOOTSTRAP,
     expected_execution_sha: str | None = None,
     allow_synthetic: bool = False,
+    allow_mock_artifacts: bool = False,
+    allow_test_bootstrap: bool = False,
 ) -> dict[str, Any]:
     """Scientific analysis over genuine retrieved activations.
 
-    ``allow_synthetic`` is hard-refused in production paths; tests that need a
-    synthetic stand-in must call analysis helpers directly, not this entrypoint
-    with a silent default.
+    Production defaults to frozen ``N_BOOTSTRAP`` (2000). Smaller bootstrap
+    counts require ``allow_test_bootstrap=True`` (test-only).
     """
     if allow_synthetic:
         raise PreflightError(
             "production analyze_retrieved_activations refuses allow_synthetic; "
             "do not default scientific analysis to synthetic data"
         )
+    if not expected_execution_sha:
+        raise PreflightError("analyze requires expected_execution_sha (IER-01-F5)")
+    if int(n_bootstrap) != int(N_BOOTSTRAP) and not allow_test_bootstrap:
+        raise PreflightError(
+            f"production analysis requires n_bootstrap={N_BOOTSTRAP}; "
+            f"got {n_bootstrap} (IER-01-F2)"
+        )
     rows = load_pilot_extraction_rows(root)
     historical = load_historical_pilot_activations(root)
-    retrieved = load_retrieved_session_activations(
+    retrieved, provenance = load_retrieved_session_activations(
         activations_root,
         require_integrity=True,
         expected_execution_sha=expected_execution_sha,
+        allow_mock_artifacts=allow_mock_artifacts,
     )
+    if provenance["synthetic"] and not allow_mock_artifacts:
+        raise PreflightError(
+            "retrieved activations are synthetic/mock; production analyze refused"
+        )
     activations = {
         "historical": historical["activations"],
         "session_a": retrieved["session_a"],
@@ -390,15 +654,16 @@ def analyze_retrieved_activations(
     }
     identity_gate = verify_identical_ids_and_texts(rows, activations)
     frozen = None
+    frozen_status = "loaded"
     try:
         frozen = load_frozen_full_directions(root)
-    except (FileNotFoundError, KeyError, ValueError):
+    except (FileNotFoundError, KeyError, ValueError) as exc:
         frozen = None
+        frozen_status = f"unavailable:{type(exc).__name__}:{exc}"
     analysis = run_reproducibility_analysis(
         record_ids=[str(r["record_id"]) for r in rows],
         topics=[
-            str(r.get("pilot_topic") or r.get("topic_or_scenario_family"))
-            for r in rows
+            str(r.get("pilot_topic") or r.get("topic_or_scenario_family")) for r in rows
         ],
         categories=[str(r["research_category"]) for r in rows],
         original_sessions=[
@@ -411,13 +676,23 @@ def analyze_retrieved_activations(
     )
     return {
         "ok": True,
-        "synthetic": False,
-        "genuine_retrieved_activations": True,
+        "synthetic": provenance["synthetic"],
+        "genuine_retrieved_activations": provenance["genuine_retrieved_activations"],
         "identity_gate": identity_gate,
         "unified_decision": analysis["unified_decision"],
         "component_decisions": analysis["component_decisions"],
         "analysis": analysis,
+        "n_bootstrap": int(n_bootstrap),
+        "frozen_directions_status": frozen_status,
         "activations_root": str(activations_root),
+        "extractor_provenance": {
+            sid: {
+                "extractor_kind": b.get("extractor_kind"),
+                "container_id": b.get("container_id"),
+                "model_init_id": b.get("model_init_id"),
+            }
+            for sid, b in provenance["bindings"].items()
+        },
     }
 
 
@@ -430,8 +705,39 @@ def record_execution_status(
     expenditure_usd: float = 0.0,
     git_commit_sha: str,
     working_tree: str,
+    artifact_dir: Path | None = None,
+    billing: dict[str, Any] | None = None,
+    require_artifacts: bool = False,
+    require_clean_tree: bool = True,
 ) -> dict[str, Any]:
     """Record actual execution status, spend, provenance, and science results."""
+    if require_clean_tree and working_tree == "dirty":
+        raise PreflightError("closeout refuses dirty working tree (IER-01-F4)")
+    if require_artifacts:
+        if not artifact_dir:
+            raise PreflightError("closeout requires artifact_dir")
+        artifact_dir = Path(artifact_dir)
+        required = ("launch.json", "monitor.json", "retrieve.json", "analyze.json")
+        missing = [name for name in required if not (artifact_dir / name).is_file()]
+        if missing:
+            raise PreflightError(f"closeout missing required artifacts: {missing}")
+        # Hash-verify artifacts match provided payloads when present.
+        for name, payload in (
+            ("launch.json", launch),
+            ("monitor.json", monitor),
+            ("retrieve.json", retrieve),
+            ("analyze.json", analyze),
+        ):
+            if payload is None:
+                raise PreflightError(f"closeout requires in-memory {name} payload")
+            on_disk = json.loads((artifact_dir / name).read_text(encoding="utf-8"))
+            if json.dumps(on_disk, sort_keys=True) != json.dumps(
+                payload, sort_keys=True, default=str
+            ):
+                raise PreflightError(f"closeout artifact mismatch for {name}")
+    measured = float(expenditure_usd)
+    if billing and billing.get("measured_usd") is not None:
+        measured = float(billing["measured_usd"])
     return {
         "task": TASK_ID,
         "git_commit_sha": git_commit_sha,
@@ -445,14 +751,18 @@ def record_execution_status(
         "launch_refused": bool(launch and launch.get("refused")),
         "monitor_ok": bool(monitor and monitor.get("ok")),
         "monitor_status": (monitor or {}).get("status"),
+        "verified_termination": (monitor or {}).get("verified_termination"),
         "retrieve_ok": bool(retrieve and retrieve.get("ok")),
         "retrieve_genuine": bool(retrieve and retrieve.get("genuine_artifacts")),
         "analyze_ok": bool(analyze and analyze.get("ok")),
         "analyze_synthetic": bool(analyze and analyze.get("synthetic")),
+        "n_bootstrap": (analyze or {}).get("n_bootstrap"),
         "unified_decision": (analyze or {}).get("unified_decision"),
         "component_decisions": (analyze or {}).get("component_decisions"),
-        "expenditure_usd": float(expenditure_usd),
+        "expenditure_usd": measured,
+        "billing": billing,
         "ceiling_usd": PILOT_PLANNING_CEILING_USD,
+        "artifact_dir": str(artifact_dir) if artifact_dir else None,
         "recorded_at_unix": time.time(),
         "stop_for_independent_audit": True,
     }

@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
-TASK_ID = "T011-R2-A-R4"
-TASK_LABEL = "T011-R2-A-R4"
-PARENT_TASK_ID = "T011-R2-A-R3"
-BASELINE = "5e5fa4b8b5873ef023ce2e712fcab943bae17cd2"
+from routerinterp.representations.t011.spec import N_BOOTSTRAP as FROZEN_N_BOOTSTRAP
+
+TASK_ID = "T011-R2-A-R5"
+TASK_LABEL = "T011-R2-A-R5"
+PARENT_TASK_ID = "T011-R2-A-R4"
+BASELINE = "8aa5508831843563c72a1a229bd6a168ad46fd03"
 BASELINE_COMMIT = BASELINE
 EVIDENCE_DIRNAME = "t011_r2"
 PROTOCOL_DIRNAME = "protocol"
@@ -13,9 +15,15 @@ READINESS_DIRNAME = "readiness"
 PRODUCTION_DIRNAME = "production_readiness"
 EXECUTION_GATE_DIRNAME = "execution_gate"
 EXECUTION_INTEGRATION_DIRNAME = "execution_integration"
+IER_01_REMEDIATION_DIRNAME = "ier_01_remediation"
 PARENT_EVIDENCE_DIRNAME = "t011_r1"
 VOLUME_REMOTE_PREFIX = "t011_r2"
 MODELS_VOLUME_NAME = "routerinterp-models"
+# Frozen bootstrap count (T011 protocol). Production must use this exactly.
+N_BOOTSTRAP = int(FROZEN_N_BOOTSTRAP)
+EXTRACTOR_KIND_PATH_C_REMOTE = "path_c_remote"
+EXTRACTOR_KIND_MOCK = "mock"
+PRODUCTION_EXTRACTOR_KIND = EXTRACTOR_KIND_PATH_C_REMOTE
 SAMPLE_SEED = 20261217
 TARGET_CATEGORIES = (
     "desperation",
@@ -62,6 +70,8 @@ PAID_EXECUTE_ENV = "T011_R2_PAID_EXECUTE"
 AUTH_PROPAGATION_ENV = "T011_R2_AUTH_TOKEN"
 
 # T010-aligned L40S envelope for one session container (paired = ×2).
+# single_use_containers=True guarantees a fresh OS process / CUDA context per
+# session input (IER-01-F1). Sequential cold starts with max_containers=1.
 PRODUCTION_RESOURCE_SPEC = {
     "cpu_cores": 8.0,
     "memory_gib": 48.0,
@@ -75,6 +85,7 @@ PRODUCTION_RESOURCE_SPEC = {
     "max_containers": 1,
     "min_containers": 0,
     "retries": 0,
+    "single_use_containers": True,
 }
 AGGREGATE_WATCHDOG_SECONDS = 2110.0  # 1800 + 300 + 10 buffer
 
@@ -244,10 +255,13 @@ SPEC_NOTES = {
     "budget_usd": 0.0,
     "production_readiness": True,
     "execution_gate": True,
-    "execution_integration": True,
+    "execution_integration": False,  # withdrawn pending IER-01 re-review
+    "ier_01_remediation": True,
     "gpu_execution_authorized": False,
     "reuses_t010_modal_infrastructure": True,
     "analysis_never_defaults_to_synthetic": True,
+    "n_bootstrap": N_BOOTSTRAP,
+    "single_use_containers": True,
     "pilot_planning_ceiling_usd": PILOT_PLANNING_CEILING_USD,
     "historical_planning_ceiling_usd": HISTORICAL_PLANNING_CEILING_USD,
     "pilot_planning_ceiling_usd_retained": PILOT_PLANNING_CEILING_USD,

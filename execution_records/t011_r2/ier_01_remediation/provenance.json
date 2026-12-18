@@ -1,0 +1,25 @@
+{
+  "task": "T011-R2-A-R5",
+  "review_id": "IER-01",
+  "reviewed_baseline_sha": "8aa5508831843563c72a1a229bd6a168ad46fd03",
+  "review_archive_sha": "71f2052cbbe496c4eb6674132c74336c0811d5f4",
+  "budget_usd": 0.0,
+  "gpu_jobs_executed": false,
+  "paid_modal_jobs": false,
+  "permutation_rerun": false,
+  "sealed_test_access": false,
+  "t012_started": false,
+  "pilot_planning_ceiling_usd_reserved": 15.0,
+  "local_verification": {
+    "t011_r2_pytest": "passed",
+    "ier_acceptance_tests": "tests/test_t011_r2_ier01_remediation.py",
+    "demos_post_fix": "demos_post_fix_output.json"
+  },
+  "live_modal_deferred": [
+    "distinct_container_ids_on_paid_run",
+    "FunctionCall.get_behaviour",
+    "modal_volume_get_layout",
+    "billing_reconciliation",
+    "path_c_load_on_L40S"
+  ]
+}

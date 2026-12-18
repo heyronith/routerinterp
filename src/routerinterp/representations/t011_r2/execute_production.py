@@ -116,7 +116,7 @@ def verify_identical_ids_and_texts(
 def run_production_path_verification(
     root: Path,
     *,
-    n_bootstrap: int = 32,
+    n_bootstrap: int = 16,
     seed: int = SAMPLE_SEED,
     tmp_output: Path | None = None,
 ) -> dict[str, Any]:
@@ -125,6 +125,10 @@ def run_production_path_verification(
     Historical activations are loaded from real T010 artifacts (8×1536).
     Sessions A/B use realistic-shaped mocks through the production seams
     (pilot catalog join, pin verification, paired sessions, analysis feed).
+
+    ``n_bootstrap`` here is a verification-smoke override. Production CLI /
+    ``analyze_retrieved_activations`` always default to frozen ``N_BOOTSTRAP``
+    (2000) and refuse other values without ``allow_test_bootstrap``.
     """
     refuse_test_path_open()
     identity = expected_runtime_identity()

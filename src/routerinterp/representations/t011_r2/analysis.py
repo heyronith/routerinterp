@@ -588,6 +588,7 @@ def run_reproducibility_analysis(
         np.stack(sess_features, axis=0),
         sess_topics,
         seed=seed + 9,
+        n_bootstrap=n_bootstrap,
     )
     component_decisions: dict[str, Decision] = {
         "activation": unify_decisions(
@@ -606,6 +607,7 @@ def run_reproducibility_analysis(
         "pairwise_required": list(PAIRWISE_COMPARES),
         "prescribed_contrasts": list(PRESCRIBED_CONTRASTS),
         "n_iterations": N_ITERATIONS,
+        "n_bootstrap": int(n_bootstrap),
         "component_decisions": component_decisions,
         "unified_decision": unify_decisions(component_decisions),
         "aggregation_rules": AGGREGATION_RULES,

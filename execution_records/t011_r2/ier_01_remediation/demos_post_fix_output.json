@@ -1,0 +1,156 @@
+{
+ "D3_cli_closeout": {
+  "raised": true,
+  "system_exit": true,
+  "code": "closeout requires --artifact-dir with launch/monitor/retrieve/analyze JSON artifacts (IER-01-F4)",
+  "expected": "requires --artifact-dir"
+ },
+ "D5_monitor_from_launch_stdout": {
+  "ok": true,
+  "task": "T011-R2-A-R5",
+  "app_id": "ap-AAAAAAAAAAAAAAAAAAAAAA",
+  "status": "completed",
+  "error": null,
+  "results": {
+   "t011_r2_session_a_controlled": {
+    "status": "completed",
+    "n_records": 120,
+    "checkpoint_integrity": {
+     "ok": true
+    },
+    "observed_runtime": {
+     "ok": true
+    }
+   },
+   "t011_r2_session_b_controlled": {
+    "status": "completed",
+    "n_records": 120,
+    "checkpoint_integrity": {
+     "ok": true
+    },
+    "observed_runtime": {
+     "ok": true
+    }
+   }
+  },
+  "stop_evidence": {
+   "ok": true,
+   "app_id": "ap-AAAAAAAAAAAAAAAAAAAAAA",
+   "stopped": true,
+   "verified": true,
+   "mocked": true
+  },
+  "watchdog_stages": [
+   {
+    "stage": "monitor_start",
+    "elapsed_seconds": 0.00022099434863775969,
+    "remaining_seconds": 2109.99962422566,
+    "detail": null
+   },
+   {
+    "stage": "poll_t011_r2_session_a_controlled",
+    "elapsed_seconds": 0.00023266137577593327,
+    "remaining_seconds": 2109.999613141641,
+    "detail": null
+   },
+   {
+    "stage": "poll_t011_r2_session_b_controlled",
+    "elapsed_seconds": 0.0002383693354204297,
+    "remaining_seconds": 2109.9996076417156,
+    "detail": null
+   },
+   {
+    "stage": "sessions_terminated",
+    "elapsed_seconds": 0.00024207832757383585,
+    "remaining_seconds": 2109.9996039756807,
+    "detail": null
+   },
+   {
+    "stage": "app_stop_verified",
+    "elapsed_seconds": 0.00024586927611380816,
+    "remaining_seconds": 2109.9996002666885,
+    "detail": null
+   }
+  ],
+  "expenditure_events": [
+   {
+    "stage": "monitor_start",
+    "delta_usd": 0.0,
+    "accrued_usd": 0.0,
+    "cumulative_usd": 1.0,
+    "ceiling_usd": 15.0,
+    "at_unix": 1797618511.173245
+   },
+   {
+    "stage": "sessions_terminated",
+    "delta_usd": 1.0,
+    "accrued_usd": 1.0,
+    "cumulative_usd": 1.0,
+    "ceiling_usd": 15.0,
+    "at_unix": 1797618511.173259
+   }
+  ],
+  "contacted_modal": false,
+  "elapsed_seconds": 4.779198206961155e-05,
+  "sessions": [
+   "t011_r2_session_a_controlled",
+   "t011_r2_session_b_controlled"
+  ],
+  "verified_termination": true,
+  "launched_at_unix": 1797618511.173015,
+  "aggregate_limit_seconds_effective": 2109.9998462200165,
+  "cancel_reason": null
+ },
+ "D2a_failed_sessions_unverified_stop": {
+  "ok": false,
+  "status": "failed",
+  "verified_termination": false
+ },
+ "D2b_stopped_without_verified": {
+  "ok": false,
+  "status": "failed",
+  "verified_termination": false
+ },
+ "D4_mock_on_disk": {
+  "retrieve_refused": true,
+  "retrieve_error": "PreflightError: checkpoint run_id 'MOCK-T011-R2-session-a-pilot-extraction' != 'T011-R2-session-a-pilot-extraction'",
+  "analyze_refused": true,
+  "analyze_error": "PreflightError: checkpoint run_id 'MOCK-T011-R2-session-a-pilot-extraction' != 'T011-R2-session-a-pilot-extraction'",
+  "binding_keys": [
+   "activation_hashes",
+   "binding_sha256",
+   "binding_version",
+   "boot_time_unix",
+   "completed_ids",
+   "container_id",
+   "cuda_device_uuid",
+   "execution_sha",
+   "extractor_kind",
+   "function_call_id",
+   "hostname",
+   "launch_id",
+   "model_init_id",
+   "n_completed",
+   "n_pending",
+   "observed_runtime",
+   "pending_ids",
+   "pid",
+   "record_ids",
+   "record_init_ids",
+   "run_id",
+   "session_id",
+   "text_hashes"
+  ],
+  "binding_run_id": "MOCK-T011-R2-session-a-pilot-extraction",
+  "binding_extractor_kind": "mock",
+  "seconds": 1.5
+ },
+ "D1_cli_analyze_bootstrap_counts": {
+  "frozen_n_bootstrap": 2000,
+  "test_override_counts": [
+   16
+  ],
+  "analyze_n_bootstrap": 16,
+  "production_default_is_2000": true
+ }
+}

@@ -63,6 +63,9 @@ class ResourceSpec:
     max_containers: int = 1
     min_containers: int = 0
     retries: int = 0
+    # Modal single-use containers (formerly max_inputs=1). Ensures each input
+    # gets a fresh container/process — required for independent session lifecycles.
+    single_use_containers: bool = False
 
 
 @dataclass(frozen=True)

@@ -137,10 +137,19 @@ def _observed_runtime_from_load(
     *,
     bound: dict[str, Any],
     checkpoint_verified: dict[str, Any],
+    path_switch: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Build observed remote properties from worker load_meta (not launcher)."""
     import torch
 
+    dtype_name = "bfloat16"
+    try:
+        dtype_name = str(torch.bfloat16).replace("torch.", "")
+    except Exception:  # noqa: BLE001
+        pass
+    gpu_name = None
+    if torch.cuda.is_available():
+        gpu_name = torch.cuda.get_device_name(0)
     return {
         "checkpoint_hash": bound.get("manifest_sha256") or bound.get("checkpoint_hash"),
         "manifest_sha256": bound.get("manifest_sha256"),
@@ -148,7 +157,7 @@ def _observed_runtime_from_load(
         "hub_revision": bound.get("hub_revision"),
         "tokenizer_json_sha256": checkpoint_verified.get("tokenizer_json_sha256"),
         "tokenizer_revision": EXTRACTION_PINS["tokenizer_revision"],
-        "dtype": "bfloat16",
+        "dtype": dtype_name,
         "policy_id": EXTRACTION_PINS["policy_id"],
         "path_id": EXTRACTION_PINS["path_id"],
         "n_recurrences": EXTRACTION_PINS["n_recurrences"],
@@ -156,8 +165,12 @@ def _observed_runtime_from_load(
         "batch_size": EXTRACTION_PINS["batch_size"],
         "special_token_policy": EXTRACTION_PINS["special_token_policy"],
         "torch_cuda_pin": getattr(torch.version, "cuda", None),
+        "torch_version": str(torch.__version__),
         "gpu": "L40S",
-        "pinned_image_id": EXTRACTION_PINS["pinned_image_id"],
+        "gpu_name": gpu_name,
+        "pinned_image_id": os.environ.get("MODAL_IMAGE_ID")
+        or EXTRACTION_PINS["pinned_image_id"],
+        "path_switch": path_switch,
     }
 
 
@@ -220,12 +233,11 @@ def t011_r2_session_orchestrator(payload: dict[str, Any]) -> dict[str, Any]:
     lexicon_path = Path(VOLUME_MOUNT) / "t010" / "nrc-vad" / (
         "NRC-VAD-Lexicon-v2.1.txt"
     )
-    if lexicon_path.is_file():
-        os.environ["ROUTERINTERP_VAD_LEXICON"] = str(lexicon_path)
-    elif not lexicon_path.is_file():
-        # Fail closed: Path-C QC expects the remote lexicon when present in T010.
-        # Absence is recorded; extract still proceeds if covariates tolerate it.
-        pass
+    if not lexicon_path.is_file():
+        raise FileNotFoundError(
+            f"remote NRC lexicon missing: {lexicon_path} (IER-01-F9 fail-closed)"
+        )
+    os.environ["ROUTERINTERP_VAD_LEXICON"] = str(lexicon_path)
 
     device = torch.device("cuda")
     loaded, meta = load_pretrained_shared_model(
@@ -236,7 +248,9 @@ def t011_r2_session_orchestrator(payload: dict[str, Any]) -> dict[str, Any]:
     loaded.load_meta = dict(bound)  # type: ignore[attr-defined]
     checkpoint_verified = verify_pretrained_checkpoint(loaded, bound)
     observed = _observed_runtime_from_load(
-        bound=bound, checkpoint_verified=checkpoint_verified
+        bound=bound,
+        checkpoint_verified=checkpoint_verified,
+        path_switch=path_switch if isinstance(path_switch, dict) else {"ok": True},
     )
     observed_gate = verify_observed_runtime_properties(observed)
     tokenizer = load_pinned_checkpoint_tokenizer(artifact)
@@ -254,6 +268,14 @@ def t011_r2_session_orchestrator(payload: dict[str, Any]) -> dict[str, Any]:
             else RUN_ID_SESSION_B
         )
     )
+    cuda_uuid = None
+    if torch.cuda.is_available():
+        try:
+            props = torch.cuda.get_device_properties(0)
+            cuda_uuid = str(getattr(props, "uuid", None) or "")
+        except Exception:  # noqa: BLE001
+            cuda_uuid = None
+    launch_id = str(payload.get("launch_id") or payload.get("app_id") or "")
     result = run_session_extraction(
         session_id=session_id,
         records=records,
@@ -262,8 +284,11 @@ def t011_r2_session_orchestrator(payload: dict[str, Any]) -> dict[str, Any]:
         lifecycle_meta={
             "process_isolation": "separate_os_process_required",
             "model_initialization": "cold_load_from_pinned_checkpoint",
-            "model_init_id": f"init-{session_id}-{os.getpid()}",
+            "model_init_id": f"init-{session_id}-{os.getpid()}-{launch_id}",
             "pid": os.getpid(),
+            "container_id": os.environ.get("MODAL_TASK_ID")
+            or os.environ.get("HOSTNAME"),
+            "cuda_device_uuid": cuda_uuid,
             "path_switch": path_switch,
             "checkpoint_verified": checkpoint_verified.get("ok"),
             "artifact_dir": str(artifact),
@@ -271,12 +296,14 @@ def t011_r2_session_orchestrator(payload: dict[str, Any]) -> dict[str, Any]:
         },
         output_dir=output,
         paid_execution_authorized=True,
-        resume=True,
+        resume=False,
         execution_sha=git_commit_sha,
         run_id=run_id,
         volume_persistence=persistence,
         observed_runtime=observed,
         cancel_token=cancel,
+        launch_id=launch_id or None,
+        function_call_id=str(payload.get("function_call_id") or "") or None,
     )
     integrity = verify_checkpoint_integrity(
         output,
@@ -330,7 +357,12 @@ def get_gpu_runtime() -> dict[str, Any]:
         raise PreflightError(
             f"{TASK_ID} Modal GPU runtime refused until paid execution is authorized"
         )
+    from routerinterp.representations.t011_r2.safeguards import (
+        require_single_use_function_kwargs,
+    )
+
     kwargs = function_kwargs_from_spec(production_resource_spec())
+    require_single_use_function_kwargs(kwargs)
     volume = modal.Volume.from_name(MODELS_VOLUME, create_if_missing=False)
     image = _build_image()
     app = modal.App(name=APP_NAME)
@@ -354,6 +386,7 @@ def get_gpu_runtime() -> dict[str, Any]:
         "orchestrator": registered,
         "kwargs": dict(kwargs),
         "resource_spec": production_resource_spec().__dict__,
+        "single_use_gate": require_single_use_function_kwargs(kwargs),
         "aggregate_watchdog_seconds": AGGREGATE_WATCHDOG_SECONDS,
         "worker_env_keys": [
             PAID_EXECUTE_ENV,
@@ -407,14 +440,19 @@ def launch_paired_sessions(
         limit_seconds=AGGREGATE_WATCHDOG_SECONDS,
         stop_fn=_stop,
     )
+    # IER-01-F6: start background poller before blocking app.run / spawn.
     agg.start()
+    poller = agg.start_background_poller(interval_seconds=1.0)
     agg.mark_stage("pre_detach")
-    app_id = open_detached_app_context(app)
-    expenditure.record(0.0, stage="app_detached")
+    app_id: str | None = None
     try:
+        app_id = open_detached_app_context(app)
+        expenditure.record(0.0, stage="app_detached")
+        agg.raise_if_failed()
         orchestrator = runtime["orchestrator"]
         identity = expected_runtime_identity()
         artifact_dir = str(Path(VOLUME_MOUNT) / ARTIFACT_SUBDIR)
+        launch_id = app_id
         calls = {}
         for session_id, run_id in (
             (PROPOSED_SESSION_A, RUN_ID_SESSION_A),
@@ -422,11 +460,13 @@ def launch_paired_sessions(
         ):
             if cancel.cancelled:
                 raise PreflightError(cancel.reason or "cancel_requested")
+            agg.raise_if_failed()
             auth = (auth_by_session or {}).get(session_id) or {
                 "paid_execution_authorized": True,
                 "git_commit_sha": git_commit_sha,
                 "run_id": run_id,
             }
+            remote = session_volume_remote(session_id, launch_id=launch_id)
             payload = {
                 **auth,
                 "session_id": session_id,
@@ -435,8 +475,10 @@ def launch_paired_sessions(
                 "git_commit_sha": git_commit_sha,
                 "runtime_identity": identity,
                 "artifact_dir": artifact_dir,
-                "output_dir": f"{VOLUME_MOUNT}/{session_volume_remote(session_id)}",
+                "output_dir": f"{VOLUME_MOUNT}/{remote}",
                 "paid_execution_authorized": True,
+                "launch_id": launch_id,
+                "app_id": app_id,
             }
             call = orchestrator.spawn(payload)
             object_id = str(getattr(call, "object_id", "") or call)
@@ -447,6 +489,8 @@ def launch_paired_sessions(
                 "auth_token_present": bool(payload.get("auth_token")),
                 "artifact_dir": artifact_dir,
                 "output_dir": payload["output_dir"],
+                "volume_remote": remote,
+                "launch_id": launch_id,
             }
         agg.mark_stage("sessions_spawned")
         expenditure.record(envelope, stage="spawn_complete")
@@ -455,9 +499,12 @@ def launch_paired_sessions(
         if app_id and is_modal_app_id(app_id):
             stop_and_verify_by_app_id(app_id)
         raise
+    finally:
+        agg.stop_background_poller(poller)
     return {
         "ok": True,
         "app_id": app_id,
+        "launch_id": app_id,
         "app_name": APP_NAME,
         "git_commit_sha": git_commit_sha,
         "detached": True,
@@ -467,13 +514,15 @@ def launch_paired_sessions(
         "aggregate_watchdog_stages": agg.stages,
         "expenditure_events": expenditure.events,
         "worker_env_keys": runtime.get("worker_env_keys"),
+        "single_use_containers": True,
+        "max_inputs": 1,
         "t010_reuse": True,
         "note": (
-            "Sessions A and B are separate Modal function invocations and "
-            "therefore independent OS processes with cold model loads. "
-            "Authorization tokens and worker env are propagated; artifact "
-            "paths reuse the T010 volume layout. Call monitor_paired_sessions "
-            "to keep watchdogs active through verified termination."
+            "Sessions A and B are separate Modal function invocations with "
+            "single_use_containers=True (max_inputs=1), guaranteeing independent "
+            "OS processes and cold model loads. Artifact paths are launch-unique "
+            "(app_id scoped). Call monitor_paired_sessions to keep watchdogs "
+            "active through verified termination."
         ),
     }
 

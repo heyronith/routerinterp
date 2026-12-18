@@ -154,6 +154,10 @@ def function_kwargs_from_spec(spec: ResourceSpec) -> dict[str, Any]:
     }
     if spec.gpu:
         kwargs["gpu"] = spec.gpu
+    if bool(getattr(spec, "single_use_containers", False)):
+        # Modal 1.7: single_use_containers=True (maps to max_inputs=1 server-side).
+        kwargs["single_use_containers"] = True
+        kwargs["max_inputs"] = 1
     return kwargs
 
 

@@ -41,6 +41,7 @@ def production_resource_spec() -> ResourceSpec:
         max_containers=int(pins["max_containers"]),
         min_containers=int(pins["min_containers"]),
         retries=int(pins["retries"]),
+        single_use_containers=bool(pins.get("single_use_containers", False)),
     )
 
 
@@ -180,12 +181,25 @@ def bind_checkpoint_identity(
     activation_hashes: dict[str, str],
     completed_ids: list[str],
     pending_ids: list[str],
+    extractor_kind: str | None = None,
+    model_init_id: str | None = None,
+    container_id: str | None = None,
+    hostname: str | None = None,
+    pid: int | None = None,
+    boot_time_unix: float | None = None,
+    cuda_device_uuid: str | None = None,
+    function_call_id: str | None = None,
+    launch_id: str | None = None,
+    observed_runtime: dict[str, Any] | None = None,
+    record_init_ids: dict[str, str] | None = None,
 ) -> dict[str, Any]:
-    """Bind checkpoint state to run identity and content hashes."""
+    """Bind checkpoint state to run identity, provenance, and content hashes."""
     if not execution_sha:
         raise PreflightError("checkpoint binding requires execution_sha")
     if not run_id:
         raise PreflightError("checkpoint binding requires run_id")
+    if not extractor_kind:
+        raise PreflightError("checkpoint binding requires extractor_kind")
     for rid in completed_ids:
         if rid not in activation_hashes:
             raise PreflightError(f"missing activation hash for completed {rid}")
@@ -195,6 +209,17 @@ def bind_checkpoint_identity(
         "run_id": run_id,
         "session_id": session_id,
         "execution_sha": execution_sha,
+        "extractor_kind": str(extractor_kind),
+        "model_init_id": model_init_id,
+        "container_id": container_id,
+        "hostname": hostname,
+        "pid": pid,
+        "boot_time_unix": boot_time_unix,
+        "cuda_device_uuid": cuda_device_uuid,
+        "function_call_id": function_call_id,
+        "launch_id": launch_id,
+        "observed_runtime": observed_runtime,
+        "record_init_ids": dict(record_init_ids or {}),
         "record_ids": list(record_ids),
         "text_hashes": {k: text_hashes[k] for k in completed_ids if k in text_hashes},
         "activation_hashes": dict(activation_hashes),
@@ -202,13 +227,74 @@ def bind_checkpoint_identity(
         "pending_ids": list(pending_ids),
         "n_completed": len(completed_ids),
         "n_pending": len(pending_ids),
-        "binding_version": 1,
+        "binding_version": 2,
     }
     digest = hashlib.sha256(
         json.dumps(payload, sort_keys=True, separators=(",", ":")).encode()
     ).hexdigest()
     payload["binding_sha256"] = digest
     return payload
+
+
+def assert_independent_session_bindings(
+    binding_a: dict[str, Any],
+    binding_b: dict[str, Any],
+) -> dict[str, Any]:
+    """Refuse paired analysis when sessions share a container lifecycle.
+
+    Identical numeric PIDs across *distinct* container IDs do not imply a
+    shared process (separate namespaces). Matching ``container_id`` does.
+    """
+    ca = binding_a.get("container_id")
+    cb = binding_b.get("container_id")
+    if not ca or not cb:
+        raise PreflightError(
+            "session independence requires container_id on both bindings"
+        )
+    if ca == cb:
+        raise PreflightError(
+            f"sessions share container_id={ca!r}; independent lifecycles required"
+        )
+    ia = binding_a.get("model_init_id")
+    ib = binding_b.get("model_init_id")
+    if not ia or not ib or ia == ib:
+        raise PreflightError(
+            "sessions require distinct model_init_id values"
+        )
+    return {
+        "ok": True,
+        "distinct_container_ids": True,
+        "distinct_model_init_ids": True,
+        "container_ids": {"a": ca, "b": cb},
+        "model_init_ids": {"a": ia, "b": ib},
+        "pids": {"a": binding_a.get("pid"), "b": binding_b.get("pid")},
+        "note": (
+            "PID equality across distinct containers is allowed; "
+            "container_id equality is not."
+        ),
+    }
+
+
+def ledger_already_spent_usd() -> float:
+    """Cumulative ledger consume used as already_spent for the $15 ceiling."""
+    from routerinterp.execution.approvals import Ledger
+
+    ledger = Ledger.load()
+    return float(sum(ledger.consumed.values()))
+
+
+def require_single_use_function_kwargs(kwargs: dict[str, Any]) -> dict[str, Any]:
+    """Acceptance helper: production Modal kwargs must request single-use."""
+    if not kwargs.get("single_use_containers"):
+        raise PreflightError("production requires single_use_containers=True")
+    if int(kwargs.get("max_inputs") or 0) != 1:
+        raise PreflightError("production requires max_inputs=1 with single-use")
+    return {
+        "ok": True,
+        "single_use_containers": True,
+        "max_inputs": 1,
+        "max_containers": kwargs.get("max_containers"),
+    }
 
 
 def write_session_checkpoint(
@@ -276,6 +362,7 @@ def verify_checkpoint_integrity(
         "run_id",
         "session_id",
         "execution_sha",
+        "extractor_kind",
         "record_ids",
         "text_hashes",
         "activation_hashes",

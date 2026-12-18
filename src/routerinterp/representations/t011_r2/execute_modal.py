@@ -51,6 +51,7 @@ from routerinterp.representations.t011_r2.safeguards import (
     estimate_pilot_expenditure,
     load_session_checkpoint,
     production_resource_spec,
+    require_single_use_function_kwargs,
     write_session_checkpoint,
 )
 from routerinterp.representations.t011_r2.session_lifecycle import (
@@ -60,6 +61,8 @@ from routerinterp.representations.t011_r2.session_lifecycle import (
 from routerinterp.representations.t011_r2.spec import (
     AGGREGATE_WATCHDOG_SECONDS,
     EXTRACTION_PINS,
+    EXTRACTOR_KIND_MOCK,
+    EXTRACTOR_KIND_PATH_C_REMOTE,
     N_ITERATIONS,
     PAID_EXECUTE_ENV,
     PILOT_N_RECORDS,
@@ -78,7 +81,36 @@ ExtractFn = Callable[[dict[str, Any], str], dict[str, Any] | np.ndarray]
 def build_modal_function_kwargs() -> dict[str, Any]:
     kwargs = function_kwargs_from_spec(production_resource_spec())
     kwargs["image_id"] = EXTRACTION_PINS["pinned_image_id"]
+    require_single_use_function_kwargs(kwargs)
     return kwargs
+
+
+def _collector_lifecycle_identity(
+    lifecycle_meta: dict[str, Any],
+) -> dict[str, Any]:
+    """Collect container / host / process identity for independence gates."""
+    import socket
+    import time
+
+    container_id = (
+        lifecycle_meta.get("container_id")
+        or os.environ.get("MODAL_TASK_ID")
+        or os.environ.get("HOSTNAME")
+        or f"local-{socket.gethostname()}-{os.getpid()}"
+    )
+    return {
+        "container_id": str(container_id),
+        "hostname": str(
+            lifecycle_meta.get("hostname")
+            or os.environ.get("HOSTNAME")
+            or socket.gethostname()
+        ),
+        "pid": int(lifecycle_meta.get("pid") or os.getpid()),
+        "boot_time_unix": float(lifecycle_meta.get("boot_time_unix") or time.time()),
+        "cuda_device_uuid": lifecycle_meta.get("cuda_device_uuid")
+        or os.environ.get("CUDA_DEVICE_UUID"),
+        "model_init_id": lifecycle_meta.get("model_init_id") or f"init-{os.getpid()}",
+    }
 
 
 def preflight_modal_extraction(
@@ -242,16 +274,24 @@ def run_session_extraction(
     output_dir: Path | None = None,
     cancel_token: CancelToken | None = None,
     paid_execution_authorized: bool = False,
-    resume: bool = True,
+    resume: bool = False,
     execution_sha: str = "unbound-local",
     run_id: str | None = None,
     volume_persistence: IncrementalVolumePersistence | None = None,
     observed_runtime: dict[str, Any] | None = None,
+    launch_id: str | None = None,
+    function_call_id: str | None = None,
+    allow_resume_same_init: bool = False,
 ) -> dict[str, Any]:
-    """Extract one session with pin verification, checkpointing, and cancel."""
+    """Extract one session with pin verification, checkpointing, and cancel.
+
+    Default ``resume=False`` (IER-01-F7): paired reproducibility uses
+    launch-unique directories; cross-initialization resume is refused.
+    """
     if session_id not in {PROPOSED_SESSION_A, PROPOSED_SESSION_B}:
         raise PreflightError(f"unknown session_id {session_id!r}")
     is_mock = bool(getattr(extract_fn, "is_mock", False))
+    extractor_kind = EXTRACTOR_KIND_MOCK if is_mock else EXTRACTOR_KIND_PATH_C_REMOTE
     if not paid_execution_authorized and not is_mock:
         raise PreflightError(
             "T011-R2 session extraction is fail-closed without paid authorization"
@@ -268,7 +308,13 @@ def run_session_extraction(
             f"pilot must retain {PILOT_N_RECORDS} records; got {len(records)}"
         )
 
-    session_run_id = run_id or _run_id_for_session(session_id)
+    identity = _collector_lifecycle_identity(lifecycle_meta)
+    model_init_id = str(identity["model_init_id"])
+    if is_mock:
+        base = run_id or _run_id_for_session(session_id)
+        session_run_id = str(base) if str(base).startswith("MOCK-") else f"MOCK-{base}"
+    else:
+        session_run_id = run_id or _run_id_for_session(session_id)
     text_hashes = {
         str(r["record_id"]): str(
             r.get("pilot_text_sha256") or r.get("text_sha256") or ""
@@ -281,27 +327,52 @@ def run_session_extraction(
         out_dir.mkdir(parents=True, exist_ok=True)
     completed: dict[str, np.ndarray] = {}
     activation_hashes: dict[str, str] = {}
+    record_init_ids: dict[str, str] = {}
     pending_ids = list(record_ids)
     persistence = volume_persistence or IncrementalVolumePersistence()
-    if resume and out_dir is not None:
+    if out_dir is not None:
         ckpt = load_session_checkpoint(out_dir)
         if ckpt:
             binding = ckpt.get("binding") or {}
             prior_sha = binding.get("execution_sha")
+            prior_init = binding.get("model_init_id")
+            prior_launch = binding.get("launch_id")
             if prior_sha and prior_sha != execution_sha:
                 raise PreflightError(
-                    "checkpoint execution_sha mismatch; refuse resume"
+                    "checkpoint execution_sha mismatch; refuse resume "
+                    "(clear launch-unique volume path before relaunch)"
                 )
             if binding.get("run_id") and binding["run_id"] != session_run_id:
                 raise PreflightError("checkpoint run_id mismatch; refuse resume")
-            for rid in list(ckpt.get("completed_ids") or []):
-                path = out_dir / f"{rid}.npy"
-                if path.is_file():
-                    arr = assert_activation_tensor(np.load(path), record_id=rid)
-                    completed[rid] = arr
-                    activation_hashes[rid] = activation_sha256(arr)
-                    if rid in pending_ids:
-                        pending_ids.remove(rid)
+            if prior_launch and launch_id and prior_launch != launch_id:
+                raise PreflightError(
+                    "checkpoint launch_id mismatch; refuse cross-launch resume"
+                )
+            if prior_init and prior_init != model_init_id:
+                raise PreflightError(
+                    "checkpoint model_init_id mismatch; refuse "
+                    "cross-initialization resume (IER-01-F7)"
+                )
+            if not resume and not allow_resume_same_init:
+                if ckpt.get("completed_ids"):
+                    raise PreflightError(
+                        "existing session artifacts found but resume disabled; "
+                        "use a launch-unique output directory"
+                    )
+            elif resume or allow_resume_same_init:
+                for rid in list(ckpt.get("completed_ids") or []):
+                    path = out_dir / f"{rid}.npy"
+                    if path.is_file():
+                        arr = assert_activation_tensor(np.load(path), record_id=rid)
+                        completed[rid] = arr
+                        activation_hashes[rid] = activation_sha256(arr)
+                        record_init_ids[rid] = str(
+                            (binding.get("record_init_ids") or {}).get(
+                                rid, prior_init or model_init_id
+                            )
+                        )
+                        if rid in pending_ids:
+                            pending_ids.remove(rid)
 
     def _persist_checkpoint(status: str) -> None:
         if out_dir is None:
@@ -315,6 +386,17 @@ def run_session_extraction(
             activation_hashes=activation_hashes,
             completed_ids=sorted(completed),
             pending_ids=pending_ids,
+            extractor_kind=extractor_kind,
+            model_init_id=model_init_id,
+            container_id=str(identity["container_id"]),
+            hostname=str(identity["hostname"]),
+            pid=int(identity["pid"]),
+            boot_time_unix=float(identity["boot_time_unix"]),
+            cuda_device_uuid=identity.get("cuda_device_uuid"),
+            function_call_id=function_call_id,
+            launch_id=launch_id,
+            observed_runtime=observed_runtime,
+            record_init_ids=record_init_ids,
         )
         write_session_checkpoint(
             out_dir,
@@ -323,7 +405,14 @@ def run_session_extraction(
             pending_ids=pending_ids,
             status=status,
             binding=binding,
-            extra={"pid": os.getpid(), "run_id": session_run_id},
+            extra={
+                "pid": int(identity["pid"]),
+                "run_id": session_run_id,
+                "extractor_kind": extractor_kind,
+                "container_id": identity["container_id"],
+                "model_init_id": model_init_id,
+                "launch_id": launch_id,
+            },
         )
 
     token = cancel_token or CancelToken()
@@ -340,6 +429,7 @@ def run_session_extraction(
             arr = _normalize_extract_output(raw, record_id=rid)
             completed[rid] = arr
             activation_hashes[rid] = activation_sha256(arr)
+            record_init_ids[rid] = model_init_id
             if out_dir is not None:
                 np.save(out_dir / f"{rid}.npy", arr)
                 artifact = {
@@ -347,6 +437,9 @@ def run_session_extraction(
                     "session_id": session_id,
                     "run_id": session_run_id,
                     "execution_sha": execution_sha,
+                    "extractor_kind": extractor_kind,
+                    "model_init_id": model_init_id,
+                    "container_id": identity["container_id"],
                     "text_sha256": text_hashes.get(rid),
                     "activation_sha256": activation_hashes[rid],
                     "shape": list(arr.shape),
@@ -362,21 +455,28 @@ def run_session_extraction(
         status = "completed"
     except Exception:
         if out_dir is not None:
-            _persist_checkpoint(
-                "interrupted" if not token.cancelled else "cancelled"
-            )
+            _persist_checkpoint("interrupted" if not token.cancelled else "cancelled")
             persistence.commit(stage="interrupt")
         raise
     if out_dir is not None:
         _persist_checkpoint(status)
         persistence.commit(stage="complete")
+    # Refuse mixed init IDs within a completed session.
+    if len(set(record_init_ids.values())) > 1:
+        raise PreflightError(
+            "session mixes multiple model_init_id values; refuse (IER-01-F7)"
+        )
     return {
         "session_id": session_id,
         "run_id": session_run_id,
         "n_records": len(completed),
         "n_iterations": N_ITERATIONS,
         "model_dim": REQUIRED_MODEL_DIM,
-        "lifecycle": {**lifecycle_meta, "pid": os.getpid()},
+        "lifecycle": {
+            **lifecycle_meta,
+            **identity,
+            "extractor_kind": extractor_kind,
+        },
         "runtime_identity": runtime_identity,
         "observed_runtime_verified": observed_runtime is not None,
         "activations": completed,
@@ -384,6 +484,8 @@ def run_session_extraction(
         "output_dir": str(out_dir) if out_dir else None,
         "status": status,
         "execution_sha": execution_sha,
+        "extractor_kind": extractor_kind,
+        "launch_id": launch_id,
         "volume_persistence": {
             "n_writes": persistence.n_writes,
             "n_commits": persistence.n_commits,
@@ -396,9 +498,7 @@ def _session_worker(payload: dict[str, Any], queue: Any) -> None:
     try:
         extract_factory = payload["extract_factory"]
         extract_fn = extract_factory()
-        out_dir = (
-            Path(payload["output_dir"]) if payload.get("output_dir") else None
-        )
+        out_dir = Path(payload["output_dir"]) if payload.get("output_dir") else None
         if out_dir is None:
             raise PreflightError(
                 "independent process extraction requires output_dir for "
@@ -413,15 +513,16 @@ def _session_worker(payload: dict[str, Any], queue: Any) -> None:
                 "process_isolation": "separate_os_process_required",
                 "model_initialization": "cold_load_from_pinned_checkpoint",
                 "model_init_id": f"init-{payload['session_id']}-{os.getpid()}",
+                "pid": os.getpid(),
             },
             output_dir=out_dir,
-            paid_execution_authorized=payload.get(
-                "paid_execution_authorized", False
-            ),
-            resume=payload.get("resume", True),
+            paid_execution_authorized=payload.get("paid_execution_authorized", False),
+            resume=bool(payload.get("resume", False)),
             execution_sha=str(payload.get("execution_sha") or "unbound-local"),
             run_id=payload.get("run_id"),
             observed_runtime=payload.get("observed_runtime"),
+            launch_id=payload.get("launch_id"),
+            function_call_id=payload.get("function_call_id"),
         )
         # Persist tensors on disk; return compact metadata only.
         queue.put(
@@ -478,10 +579,11 @@ def run_session_in_independent_process(
         "extract_factory": extract_factory,
         "output_dir": str(output_dir),
         "paid_execution_authorized": paid_execution_authorized,
-        "resume": True,
+        "resume": False,
         "execution_sha": execution_sha,
         "run_id": run_id or _run_id_for_session(session_id),
         "observed_runtime": observed_runtime,
+        "launch_id": None,
     }
     proc = ctx.Process(target=_session_worker, args=(payload, queue))
     proc.start()
@@ -661,14 +763,19 @@ def session_orchestrator_body(
             "model_initialization": "cold_load_from_pinned_checkpoint",
             "model_init_id": f"init-{session_id}-{os.getpid()}",
             "pid": os.getpid(),
+            "container_id": payload.get("container_id"),
+            "cuda_device_uuid": payload.get("cuda_device_uuid"),
         },
         output_dir=output_dir,
         paid_execution_authorized=paid or bool(getattr(extract_fn, "is_mock", False)),
+        resume=False,
         execution_sha=git_commit_sha,
         run_id=str(payload.get("run_id") or _run_id_for_session(session_id)),
         volume_persistence=volume,
         observed_runtime=observed,
         cancel_token=payload.get("cancel_token"),
+        launch_id=payload.get("launch_id"),
+        function_call_id=payload.get("function_call_id"),
     )
     result["git_commit_sha"] = git_commit_sha
     result["task"] = TASK_ID
@@ -733,6 +840,7 @@ def launch_modal_extraction(
         git_commit_sha=sha,
         preflight=preflight,
         auth_by_session=auth_by_session,
+        already_spent_usd=float(already_spent_usd),
     )
 
 

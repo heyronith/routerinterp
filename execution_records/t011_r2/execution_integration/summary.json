@@ -2,12 +2,18 @@
   "baseline": "5e5fa4b8b5873ef023ce2e712fcab943bae17cd2",
   "budget_usd": 0.0,
   "declare_execution_ready": false,
-  "declare_workflow_integrated": true,
+  "declare_workflow_integrated": false,
+  "workflow_integration_withdrawn": true,
+  "withdrawal_reason": "IER-01 REJECT (F1–F7). Integration declaration withdrawn pending IER-01 re-review after T011-R2-A-R5 remediation.",
   "envelope_usd": 3.4455992,
   "envelope_within_ceiling": true,
   "git_commit_sha": "dac614cb175b03ec03dd23960d69dd1f29c874b1",
   "gpu_jobs_executed": false,
   "material_blockers_remaining": [
+    {
+      "detail": "IER-01 Critical/Major findings F1–F7 must clear independent re-review before any paid launch.",
+      "id": "IER-01"
+    },
     {
       "detail": "GPU_EXECUTION_AUTHORIZED=False by design. Owner-authorized $15.00 cumulative pilot ceiling awaits independent approval before any GPU launch.",
       "id": "AUTH"
@@ -21,5 +27,6 @@
   "t012_started": false,
   "task": "T011-R2-A-R4",
   "test_narratives_accessed": false,
-  "working_tree": "clean"
+  "working_tree": "clean",
+  "ier_01_f11_note": "Original overstated declare_workflow_integrated=true preserved at execution_records/t011_r2/ier_01_remediation/summary.r4_original.json"
 }

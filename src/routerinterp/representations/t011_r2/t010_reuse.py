@@ -84,7 +84,13 @@ def stop_and_verify_app(app_id: str) -> dict[str, Any]:
     return stop_and_verify_by_app_id(app_id)
 
 
-def session_volume_remote(session_id: str) -> str:
+def session_volume_remote(
+    session_id: str, *, launch_id: str | None = None
+) -> str:
+    """Remote volume path for a session; launch-unique when launch_id set (F7)."""
+    if launch_id:
+        safe = "".join(c if c.isalnum() or c in "-_" else "_" for c in str(launch_id))
+        return f"{VOLUME_REMOTE_PREFIX}/{safe}/{session_id}"
     return f"{VOLUME_REMOTE_PREFIX}/{session_id}"
 
 
