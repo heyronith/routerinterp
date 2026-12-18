@@ -4,7 +4,7 @@
   "declare_execution_ready": true,
   "envelope_usd": 3.4455992,
   "envelope_within_ceiling": true,
-  "git_commit_sha": "45bcbc663a266e132339e6034c4b492382e032c2",
+  "git_commit_sha": "daaa217b171cd56e6724ed4c356c9e2e12827c7b",
   "gpu_jobs_executed": false,
   "material_blockers_remaining": [
     {
@@ -16,7 +16,7 @@
   "permutation_rerun": false,
   "pilot_n_records_retained": 120,
   "pilot_planning_ceiling_usd": 15.0,
-  "recorded_at_utc": "2026-12-18T16:39:44.219942+00:00",
+  "recorded_at_utc": "2026-12-18T16:40:24.140091+00:00",
   "t012_started": false,
   "task": "T011-R2-A-R3",
   "test_narratives_accessed": false,

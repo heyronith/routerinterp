@@ -40,11 +40,11 @@
     "analyze_unified": "fail",
     "closeout": {
       "ceiling_usd": 15.0,
-      "git_commit_sha": "45bcbc663a266e132339e6034c4b492382e032c2",
+      "git_commit_sha": "daaa217b171cd56e6724ed4c356c9e2e12827c7b",
       "gpu_jobs_executed": false,
       "launch_refused": true,
       "ok": true,
-      "recorded_at_unix": 1797611982.565351,
+      "recorded_at_unix": 1797612022.6087859,
       "retrieve_ok": true,
       "stop_for_independent_audit": true,
       "task": "T011-R2-A-R3",
@@ -104,7 +104,7 @@
     "aggregate_watchdog_seconds": 2110.0,
     "app_id": "ap-t011r2mock01",
     "contacted_modal": false,
-    "elapsed_seconds": 0.001630708109587431,
+    "elapsed_seconds": 0.0016422909684479237,
     "error": "PreflightError: mocked_interrupt",
     "ok": false,
     "status": "failed",
@@ -115,7 +115,7 @@
     "watchdog_events": [
       {
         "accrued_usd": 0.0,
-        "at_unix": 1797611982.7183769,
+        "at_unix": 1797612022.756547,
         "ceiling_usd": 15.0,
         "cumulative_usd": 3.4455992,
         "delta_usd": 0.0,
@@ -127,7 +127,7 @@
     "aggregate_watchdog_seconds": 2110.0,
     "app_id": "ap-t011r2mock01",
     "contacted_modal": false,
-    "elapsed_seconds": 3.500026650726795e-06,
+    "elapsed_seconds": 3.374996595084667e-06,
     "error": "RuntimeError: mocked Modal spawn failed",
     "ok": false,
     "status": "failed",
@@ -138,7 +138,7 @@
     "watchdog_events": [
       {
         "accrued_usd": 0.0,
-        "at_unix": 1797611982.7200189,
+        "at_unix": 1797612022.7582011,
         "ceiling_usd": 15.0,
         "cumulative_usd": 3.4455992,
         "delta_usd": 0.0,
@@ -150,7 +150,7 @@
     "aggregate_watchdog_seconds": 2110.0,
     "app_id": "ap-t011r2mock01",
     "contacted_modal": false,
-    "elapsed_seconds": 0.15269541705492884,
+    "elapsed_seconds": 0.1474543750518933,
     "ok": true,
     "persistence": "IncrementalVolumePersistence",
     "sessions": {
@@ -185,7 +185,7 @@
     "watchdog_events": [
       {
         "accrued_usd": 0.0,
-        "at_unix": 1797611982.5656471,
+        "at_unix": 1797612022.6090581,
         "ceiling_usd": 15.0,
         "cumulative_usd": 3.4455992,
         "delta_usd": 0.0,
@@ -193,7 +193,7 @@
       },
       {
         "accrued_usd": 3.4455992,
-        "at_unix": 1797611982.718341,
+        "at_unix": 1797612022.75651,
         "ceiling_usd": 15.0,
         "cumulative_usd": 3.4455992,
         "delta_usd": 3.4455992,
