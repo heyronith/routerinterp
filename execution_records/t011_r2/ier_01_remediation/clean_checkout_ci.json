@@ -1,0 +1,20 @@
+{
+  "task": "T011-R2-A-R5",
+  "remediation_commit_sha": "82c09d0b38ce404c45df6637f1e3ee1d81a57865",
+  "github_actions": {
+    "run_id": 50361099624,
+    "url": "https://github.com/heyronith/routerinterp/actions/runs/50361099624",
+    "conclusion": "success",
+    "job": "Lint and test (CPU)",
+    "verified": true
+  },
+  "local_verification": {
+    "t011_r2_pytest": "passed",
+    "ruff": "passed",
+    "ier_acceptance_tests": "passed",
+    "demos_post_fix": "passed"
+  },
+  "gpu_jobs_executed": false,
+  "budget_usd": 0.0,
+  "note": "GitHub Actions ubuntu-latest is the authoritative clean-checkout verification for this remediation commit."
+}
