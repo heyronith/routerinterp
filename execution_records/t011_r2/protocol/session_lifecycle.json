@@ -1,0 +1,49 @@
+{
+  "plans": {
+    "t011_r2_session_a_controlled": {
+      "env": {
+        "CUDA_VISIBLE_DEVICES": "0",
+        "OMP_NUM_THREADS": "1",
+        "T011_R2_SESSION_ID": "t011_r2_session_a_controlled"
+      },
+      "model_initialization": "cold_load_from_pinned_checkpoint",
+      "process_isolation": "separate_os_process_required",
+      "session_id": "t011_r2_session_a_controlled"
+    },
+    "t011_r2_session_b_controlled": {
+      "env": {
+        "CUDA_VISIBLE_DEVICES": "0",
+        "OMP_NUM_THREADS": "1",
+        "T011_R2_SESSION_ID": "t011_r2_session_b_controlled"
+      },
+      "model_initialization": "cold_load_from_pinned_checkpoint",
+      "process_isolation": "separate_os_process_required",
+      "session_id": "t011_r2_session_b_controlled"
+    }
+  },
+  "synthetic_observed": {
+    "t011_r2_session_a_controlled": {
+      "model_init_id": "init-a-79713",
+      "pid": 11001,
+      "process_isolation": "separate_os_process_required"
+    },
+    "t011_r2_session_b_controlled": {
+      "model_init_id": "init-b-79713",
+      "pid": 11002,
+      "process_isolation": "separate_os_process_required"
+    }
+  },
+  "validation": {
+    "distinct_model_init_ids": true,
+    "distinct_pids": true,
+    "model_init_ids": {
+      "t011_r2_session_a_controlled": "init-a-79713",
+      "t011_r2_session_b_controlled": "init-b-79713"
+    },
+    "ok": true,
+    "pids": {
+      "t011_r2_session_a_controlled": 11001,
+      "t011_r2_session_b_controlled": 11002
+    }
+  }
+}

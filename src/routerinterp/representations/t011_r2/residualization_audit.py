@@ -36,13 +36,10 @@ def audit_lexical_residualization_dependencies() -> dict[str, Any]:
         "held_out_topics_in_residualization_coefficient_fit": False,
         "indirect_cross_fold_dependency_in_coefficient_fit": False,
         "evidence_in_source": {
-            "calls_crossfit_tfidf_on_train": "_crossfit_tfidf_scores"
-            in residual_src,
-            "calls_crossfit_probe_on_train": "_crossfit_probe_scores"
-            in residual_src,
+            "calls_crossfit_tfidf_on_train": "_crossfit_tfidf_scores" in residual_src,
+            "calls_crossfit_probe_on_train": "_crossfit_probe_scores" in residual_src,
             "flag_outer_held_out_false": (
-                'outer_held_out_topics_in_residualization_fit": False'
-                in residual_src
+                'outer_held_out_topics_in_residualization_fit": False' in residual_src
             ),
         },
         "assessment": (

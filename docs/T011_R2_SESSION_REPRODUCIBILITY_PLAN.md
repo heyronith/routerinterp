@@ -49,10 +49,17 @@ enumerated for cost planning only.
 These criteria govern T011-R2 reproducibility only. **T011-R1 feasibility
 thresholds are not modified.**
 
+> **Superseded for session-probe / precision / aggregation by T011-R2-A.**
+> See `docs/T011_R2_A_REPRODUCIBILITY_PROTOCOL.md` and
+> `execution_records/t011_r2/protocol/`. The planning snapshot below is
+> retained as historical evidence; do not use the session-probe lower-bound
+> rule for execution.
+
 - Median paired activation cosine ≥ `0.95`; CI low ≥ `0.90`
 - Direction cosine between independent sessions ≥ `0.90`
 - Projection Spearman onto frozen T011-R1 EOC ≥ `0.90`
-- Balanced session-probe 95% CI low ≤ `0.60`
+- Balanced session-probe 95% CI low ≤ `0.60` *(corrected in T011-R2-A to
+  upper 95% CI ≤ `0.60`; insufficient precision → inconclusive)*
 - Identical record IDs/texts; independent controlled sessions
 - No sealed-test access; no automatic retries; no post-hoc threshold edits
 
@@ -89,5 +96,6 @@ This task spends `$0`. Future execution requires a separate authorization.
 
 ## Status
 
-Planning package archived under `execution_records/t011_r2/`. Stop for
-independent review. Do not start T012.
+Planning package archived under `execution_records/t011_r2/`. Protocol
+finalization: **T011-R2-A** (`execution_records/t011_r2/protocol/`). Stop for
+independent audit. Do not start GPU execution or T012.

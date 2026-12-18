@@ -4,6 +4,18 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T011-R2-A — Reproducibility protocol finalization (2026-12-17)
+
+- Finalized the paired session-reproducibility protocol before GPU execution:
+  session-probe upper 95% CI ≤ `0.60`; insufficient precision → inconclusive;
+  topic-grouped CV/bootstrap with pairs together; historical↔A/B and A↔B
+  compares; identical-sample vs frozen full-discovery directions; prespecified
+  aggregation/acceptance rules.
+- Implemented local analysis, pins, budget safeguards, independent A/B
+  lifecycle plans, dry-run preflight, and synthetic regression tests. Retained
+  the 120-record pilot and `$1.69` planning ceiling (not authorized). `$0`; no
+  GPU/T012/sealed-test. Evidence `execution_records/t011_r2/protocol/`.
+
 ### T011-R2 — Session reproducibility plan (2026-12-17)
 
 - Designed a minimal topic-balanced paired re-extraction experiment (15×4×2 = 120 records) with frozen acceptance criteria and cost/runtime estimates.

@@ -75,24 +75,30 @@ def build_cost_runtime_plan() -> dict[str, Any]:
 
 
 def metrics_and_acceptance() -> dict[str, Any]:
+    from routerinterp.representations.t011_r2.spec import AGGREGATION_RULES
+
     return {
         "activation_reproducibility": [
             "paired_cosine_similarity_by_iteration",
             "paired_l2_distance_by_iteration",
             "median_and_topic_clustered_bootstrap_ci",
+            "historical_versus_a_b_and_a_versus_b",
+            "historical_discrepancy_stratified_by_original_session_and_category",
         ],
         "direction_reproducibility": [
-            "cosine_between_session_a_and_session_b_directions",
-            "cosine_of_each_session_direction_to_frozen_t011_r1_eoc_direction",
+            "identical_sample_direction_cosine_across_sessions",
+            "distinguish_identical_sample_from_full_discovery_frozen_eoc",
         ],
         "projection_reproducibility": [
-            "spearman_and_pearson_of_paired_projections_onto_frozen_t011_r1_eoc",
-            "full_discovery_versus_oof_projection_range_stability",
+            "spearman_of_paired_projections_historical_a_b",
+            "topic_clustered_bootstrap_with_pairs_together",
         ],
         "session_confound_check": [
-            "logistic_session_probe_on_balanced_paired_set",
-            "within_category_session_probe_where_dual_session_exists",
+            "topic_grouped_logistic_session_probe_on_balanced_paired_set",
+            "upper_95pct_ci_le_0_60_for_pass",
+            "insufficient_precision_is_inconclusive_not_pass",
         ],
+        "aggregation_rules_prespecified": AGGREGATION_RULES,
         "acceptance_criteria_frozen_before_execution": ACCEPTANCE_CRITERIA,
         "t011_r1_thresholds_preserved": True,
     }

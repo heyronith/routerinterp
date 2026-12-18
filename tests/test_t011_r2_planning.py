@@ -48,12 +48,8 @@ def test_sample_selection_balanced_and_deterministic() -> None:
                         "n_words": 8,
                     }
                 )
-    a = select_topic_balanced_sample(
-        records, n_topics=5, seed=SAMPLE_SEED
-    )
-    b = select_topic_balanced_sample(
-        records, n_topics=5, seed=SAMPLE_SEED
-    )
+    a = select_topic_balanced_sample(records, n_topics=5, seed=SAMPLE_SEED)
+    b = select_topic_balanced_sample(records, n_topics=5, seed=SAMPLE_SEED)
     assert a["n_records"] == 40
     assert a["balanced"] is True
     assert a["records"] == b["records"]
@@ -84,6 +80,8 @@ def test_acceptance_criteria_frozen() -> None:
     assert ACCEPTANCE_CRITERIA["preserves_t011_r1_thresholds"] is True
     assert ACCEPTANCE_CRITERIA["forbid_sealed_test_access"] is True
     assert ACCEPTANCE_CRITERIA["paired_activation_median_cosine_min"] == 0.95
+    assert ACCEPTANCE_CRITERIA["balanced_session_probe_auroc_ci95_high_max"] == 0.60
+    assert ACCEPTANCE_CRITERIA["require_clean_committed_execution_sha"] is True
 
 
 def test_artifact_hash_written_last(tmp_path: Path) -> None:

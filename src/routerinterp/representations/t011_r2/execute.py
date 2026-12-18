@@ -158,8 +158,7 @@ def archive_planning(
                 "## Minimal paired design (pilot)",
                 "",
                 f"- Topics: `{pilot['n_topics']}` shared discovery topics",
-                f"- Records: `{pilot['n_records']}` "
-                f"({pilot['n_by_category']})",
+                f"- Records: `{pilot['n_records']}` ({pilot['n_by_category']})",
                 "- Re-extract identical texts under two new controlled independent "
                 "sessions (A/B); preserve all existing scientific evidence.",
                 "",
@@ -185,8 +184,7 @@ def archive_planning(
                 "## Pilot expenditure estimate (not authorized)",
                 "",
                 f"- GPU extractions: `{costs['n_gpu_extractions']}`",
-                f"- Estimated wall minutes: "
-                f"`{costs['estimated_wall_minutes']:.2f}`",
+                f"- Estimated wall minutes: `{costs['estimated_wall_minutes']:.2f}`",
                 f"- Estimated measured USD: "
                 f"`{costs['estimated_measured_usd_from_t010_b_r1_rate']:.4f}`",
                 f"- Conservative planning ceiling USD: "
@@ -212,9 +210,7 @@ def archive_planning(
         "t012_started": False,
         "pilot_n_records": pilot["n_records"],
         "pilot_n_topics": pilot["n_topics"],
-        "pilot_planning_ceiling_usd": costs[
-            "planning_ceiling_usd_conservative"
-        ],
+        "pilot_planning_ceiling_usd": costs["planning_ceiling_usd_conservative"],
         "residualization_addendum_indirect_dependency": resid[
             "t011_r1_addendum_path_indirect_dependency"
         ],
@@ -239,9 +235,7 @@ def main() -> None:
     sha, tree = require_verified_git_sha(allow_dirty=True)
     root = repo_root()
     payload = run_planning(root)
-    hashes = archive_planning(
-        root, payload, git_commit_sha=sha, working_tree=tree
-    )
+    hashes = archive_planning(root, payload, git_commit_sha=sha, working_tree=tree)
     print(
         json.dumps(
             {
@@ -249,9 +243,7 @@ def main() -> None:
                 "task": TASK_ID,
                 "git_commit_sha": sha,
                 "n_artifact_hashes": len(hashes),
-                "pilot_n_records": payload["samples"]["pilot_recommended"][
-                    "n_records"
-                ],
+                "pilot_n_records": payload["samples"]["pilot_recommended"]["n_records"],
             },
             indent=2,
             sort_keys=True,

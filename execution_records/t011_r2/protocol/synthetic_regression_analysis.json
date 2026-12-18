@@ -1,0 +1,467 @@
+{
+  "gpu_used": false,
+  "kind": "synthetic_local_only",
+  "results": {
+    "activation_comparisons": {
+      "historical_versus_session_a": {
+        "aggregation": {
+          "across_category_summary": "median_across_categories",
+          "bootstrap": "topic_clustered_resampling_keeping_paired_records_together",
+          "insufficient_precision": "ci95_width > max_ci_width_for_decisive_call \u2192 inconclusive",
+          "pass_requires": [
+            "overall_median_meets_threshold",
+            "at_least_three_of_four_categories_meet_within_category_median"
+          ],
+          "unit": "record_pair_by_iteration",
+          "within_category_summary": "median_across_iterations"
+        },
+        "category_medians": {
+          "calmness": 0.9999516300592,
+          "desperation": 0.9999539193887582,
+          "frustration": 0.9999551517888996,
+          "relaxation": 0.9999568095104451
+        },
+        "decision": "pass",
+        "historical_discrepancy_by_original_session_and_category": {
+          "unknown|calmness": {
+            "median_cosine": 0.9999516300592,
+            "n": 60
+          },
+          "unknown|desperation": {
+            "median_cosine": 0.9999539193887582,
+            "n": 60
+          },
+          "unknown|frustration": {
+            "median_cosine": 0.9999551517888996,
+            "n": 60
+          },
+          "unknown|relaxation": {
+            "median_cosine": 0.9999568095104451,
+            "n": 60
+          }
+        },
+        "n_categories_meeting_median_0_95": 4,
+        "overall_bootstrap": {
+          "ci95_high": 0.9999575719343086,
+          "ci95_low": 0.9999516299921998,
+          "ci95_width": 5.941942108789178e-06,
+          "mean": 0.999954719564126,
+          "n_bootstrap": 2000,
+          "n_topics": 15,
+          "observed_median": 0.9999549748437244,
+          "seed": 20261317
+        },
+        "pair": "historical_versus_session_a",
+        "per_iteration": {
+          "0": {
+            "bootstrap": {
+              "ci95_high": 0.9999577891051133,
+              "ci95_low": 0.9999490245298353,
+              "ci95_width": 8.764575278097375e-06,
+              "mean": 0.9999548529154695,
+              "n_bootstrap": 2000,
+              "n_topics": 15,
+              "observed_median": 0.999955047436623,
+              "seed": 20261217
+            },
+            "gate": {
+              "bootstrap": {
+                "ci95_high": 0.9999577891051133,
+                "ci95_low": 0.9999490245298353,
+                "ci95_width": 8.764575278097375e-06,
+                "mean": 0.9999548529154695,
+                "n_bootstrap": 2000,
+                "n_topics": 15,
+                "observed_median": 0.999955047436623,
+                "seed": 20261217
+              },
+              "decision": "pass"
+            },
+            "median_cosine": 0.999955047436623,
+            "median_l2": 0.03843313710452287
+          },
+          "1": {
+            "bootstrap": {
+              "ci95_high": 0.9999588906494223,
+              "ci95_low": 0.9999505285803445,
+              "ci95_width": 8.362069077838541e-06,
+              "mean": 0.9999545890224134,
+              "n_bootstrap": 2000,
+              "n_topics": 15,
+              "observed_median": 0.9999545060326518,
+              "seed": 20261218
+            },
+            "gate": {
+              "bootstrap": {
+                "ci95_high": 0.9999588906494223,
+                "ci95_low": 0.9999505285803445,
+                "ci95_width": 8.362069077838541e-06,
+                "mean": 0.9999545890224134,
+                "n_bootstrap": 2000,
+                "n_topics": 15,
+                "observed_median": 0.9999545060326518,
+                "seed": 20261218
+              },
+              "decision": "pass"
+            },
+            "median_cosine": 0.9999545060326518,
+            "median_l2": 0.03929877273567463
+          }
+        }
+      },
+      "historical_versus_session_b": {
+        "aggregation": {
+          "across_category_summary": "median_across_categories",
+          "bootstrap": "topic_clustered_resampling_keeping_paired_records_together",
+          "insufficient_precision": "ci95_width > max_ci_width_for_decisive_call \u2192 inconclusive",
+          "pass_requires": [
+            "overall_median_meets_threshold",
+            "at_least_three_of_four_categories_meet_within_category_median"
+          ],
+          "unit": "record_pair_by_iteration",
+          "within_category_summary": "median_across_iterations"
+        },
+        "category_medians": {
+          "calmness": 0.9999529655205665,
+          "desperation": 0.999959944947989,
+          "frustration": 0.9999560670586262,
+          "relaxation": 0.9999487960280835
+        },
+        "decision": "pass",
+        "historical_discrepancy_by_original_session_and_category": {
+          "unknown|calmness": {
+            "median_cosine": 0.9999529655205665,
+            "n": 60
+          },
+          "unknown|desperation": {
+            "median_cosine": 0.999959944947989,
+            "n": 60
+          },
+          "unknown|frustration": {
+            "median_cosine": 0.9999560670586262,
+            "n": 60
+          },
+          "unknown|relaxation": {
+            "median_cosine": 0.9999487960280835,
+            "n": 60
+          }
+        },
+        "n_categories_meeting_median_0_95": 4,
+        "overall_bootstrap": {
+          "ci95_high": 0.9999583038249994,
+          "ci95_low": 0.9999522277867117,
+          "ci95_width": 6.076038287727847e-06,
+          "mean": 0.9999547304407088,
+          "n_bootstrap": 2000,
+          "n_topics": 15,
+          "observed_median": 0.9999544845279826,
+          "seed": 20261317
+        },
+        "pair": "historical_versus_session_b",
+        "per_iteration": {
+          "0": {
+            "bootstrap": {
+              "ci95_high": 0.9999625161876824,
+              "ci95_low": 0.9999531698718731,
+              "ci95_width": 9.346315809288797e-06,
+              "mean": 0.9999577342118842,
+              "n_bootstrap": 2000,
+              "n_topics": 15,
+              "observed_median": 0.9999577472670389,
+              "seed": 20261217
+            },
+            "gate": {
+              "bootstrap": {
+                "ci95_high": 0.9999625161876824,
+                "ci95_low": 0.9999531698718731,
+                "ci95_width": 9.346315809288797e-06,
+                "mean": 0.9999577342118842,
+                "n_bootstrap": 2000,
+                "n_topics": 15,
+                "observed_median": 0.9999577472670389,
+                "seed": 20261217
+              },
+              "decision": "pass"
+            },
+            "median_cosine": 0.9999577472670389,
+            "median_l2": 0.03877423615582273
+          },
+          "1": {
+            "bootstrap": {
+              "ci95_high": 0.9999574425086736,
+              "ci95_low": 0.9999454518677029,
+              "ci95_width": 1.1990640970682698e-05,
+              "mean": 0.9999513557320586,
+              "n_bootstrap": 2000,
+              "n_topics": 15,
+              "observed_median": 0.9999510387631358,
+              "seed": 20261218
+            },
+            "gate": {
+              "bootstrap": {
+                "ci95_high": 0.9999574425086736,
+                "ci95_low": 0.9999454518677029,
+                "ci95_width": 1.1990640970682698e-05,
+                "mean": 0.9999513557320586,
+                "n_bootstrap": 2000,
+                "n_topics": 15,
+                "observed_median": 0.9999510387631358,
+                "seed": 20261218
+              },
+              "decision": "pass"
+            },
+            "median_cosine": 0.9999510387631358,
+            "median_l2": 0.04009825685327931
+          }
+        }
+      },
+      "session_a_versus_session_b": {
+        "aggregation": {
+          "across_category_summary": "median_across_categories",
+          "bootstrap": "topic_clustered_resampling_keeping_paired_records_together",
+          "insufficient_precision": "ci95_width > max_ci_width_for_decisive_call \u2192 inconclusive",
+          "pass_requires": [
+            "overall_median_meets_threshold",
+            "at_least_three_of_four_categories_meet_within_category_median"
+          ],
+          "unit": "record_pair_by_iteration",
+          "within_category_summary": "median_across_iterations"
+        },
+        "category_medians": {
+          "calmness": 0.9999009616461018,
+          "desperation": 0.9999156002639495,
+          "frustration": 0.9999129087800183,
+          "relaxation": 0.9999000421194753
+        },
+        "decision": "pass",
+        "historical_discrepancy_by_original_session_and_category": null,
+        "n_categories_meeting_median_0_95": 4,
+        "overall_bootstrap": {
+          "ci95_high": 0.9999161178963836,
+          "ci95_low": 0.9998991737889202,
+          "ci95_width": 1.6944107463334745e-05,
+          "mean": 0.9999078875421479,
+          "n_bootstrap": 2000,
+          "n_topics": 15,
+          "observed_median": 0.9999090961174598,
+          "seed": 20261317
+        },
+        "pair": "session_a_versus_session_b",
+        "per_iteration": {
+          "0": {
+            "bootstrap": {
+              "ci95_high": 0.9999166318196447,
+              "ci95_low": 0.9998991585735596,
+              "ci95_width": 1.7473246085142335e-05,
+              "mean": 0.9999101880024515,
+              "n_bootstrap": 2000,
+              "n_topics": 15,
+              "observed_median": 0.9999127365027175,
+              "seed": 20261217
+            },
+            "gate": {
+              "bootstrap": {
+                "ci95_high": 0.9999166318196447,
+                "ci95_low": 0.9998991585735596,
+                "ci95_width": 1.7473246085142335e-05,
+                "mean": 0.9999101880024515,
+                "n_bootstrap": 2000,
+                "n_topics": 15,
+                "observed_median": 0.9999127365027175,
+                "seed": 20261217
+              },
+              "decision": "pass"
+            },
+            "median_cosine": 0.9999127365027175,
+            "median_l2": 0.05497079893872209
+          },
+          "1": {
+            "bootstrap": {
+              "ci95_high": 0.999917029775441,
+              "ci95_low": 0.9998940090459958,
+              "ci95_width": 2.3020729445155652e-05,
+              "mean": 0.9999061379769053,
+              "n_bootstrap": 2000,
+              "n_topics": 15,
+              "observed_median": 0.9999062155092869,
+              "seed": 20261218
+            },
+            "gate": {
+              "bootstrap": {
+                "ci95_high": 0.999917029775441,
+                "ci95_low": 0.9998940090459958,
+                "ci95_width": 2.3020729445155652e-05,
+                "mean": 0.9999061379769053,
+                "n_bootstrap": 2000,
+                "n_topics": 15,
+                "observed_median": 0.9999062155092869,
+                "seed": 20261218
+              },
+              "decision": "pass"
+            },
+            "median_cosine": 0.9999062155092869,
+            "median_l2": 0.05743437700604846
+          }
+        }
+      }
+    },
+    "direction_comparisons": {
+      "aggregation": {
+        "across_contrast_summary": "median_across_contrasts",
+        "compare": [
+          "session_a_versus_session_b",
+          "historical_versus_session_a",
+          "historical_versus_session_b"
+        ],
+        "contrasts": [
+          "desperation_versus_other_affect_on_pilot_subset",
+          "relaxation_versus_other_affect_on_pilot_subset",
+          "relaxation_versus_calmness_on_pilot_subset"
+        ],
+        "distinguish_from": "full_discovery_frozen_t011_r1_eoc_directions",
+        "estimate_on": "identical_pilot_records_and_contrast_definitions",
+        "pass_requires": [
+          "overall_median_meets_threshold",
+          "every_contrast_median_meets_threshold"
+        ],
+        "within_contrast_summary": "median_across_iterations"
+      },
+      "cosine_to_full_discovery_frozen_t011_r1_eoc": null,
+      "estimate_on": "identical_pilot_records_and_contrast_definitions",
+      "note": "Identical-sample directions are the acceptance target. Cosines to full-discovery frozen directions are reporting-only.",
+      "pairwise_identical_sample": {
+        "historical_versus_session_a": {
+          "all_contrasts_ge_0_90": 1,
+          "by_contrast": {
+            "desperation_versus_other_affect_on_pilot_subset": 0.9999359371713527,
+            "relaxation_versus_other_affect_on_pilot_subset": 0.9999698327837105
+          },
+          "median": 0.9999528849775317
+        },
+        "historical_versus_session_b": {
+          "all_contrasts_ge_0_90": 1,
+          "by_contrast": {
+            "desperation_versus_other_affect_on_pilot_subset": 0.9999430984775731,
+            "relaxation_versus_other_affect_on_pilot_subset": 0.9999289311594343
+          },
+          "median": 0.9999360148185037
+        },
+        "session_a_versus_session_b": {
+          "all_contrasts_ge_0_90": 1,
+          "by_contrast": {
+            "desperation_versus_other_affect_on_pilot_subset": 0.9998920885172313,
+            "relaxation_versus_other_affect_on_pilot_subset": 0.9998919286270128
+          },
+          "median": 0.9998920085721221
+        }
+      },
+      "seed": 20261217
+    },
+    "pairwise_required": [
+      "historical_versus_session_a",
+      "historical_versus_session_b",
+      "session_a_versus_session_b"
+    ],
+    "projection_comparisons": {
+      "historical_versus_session_a": {
+        "bootstrap": {
+          "ci95_high": 1.0,
+          "ci95_low": 1.0,
+          "ci95_width": 0.0,
+          "mean": 1.0,
+          "n_bootstrap": 2000,
+          "n_topics": 15,
+          "observed_median": 1.0,
+          "seed": 20261220
+        },
+        "decision": "pass",
+        "n": 120,
+        "n_iter": 2,
+        "pair": "historical_versus_session_a",
+        "per_iteration": {
+          "0": {
+            "spearman": 0.9998194319049934
+          },
+          "1": {
+            "spearman": 0.9997847072713383
+          }
+        }
+      },
+      "historical_versus_session_b": {
+        "bootstrap": {
+          "ci95_high": 1.0,
+          "ci95_low": 1.0,
+          "ci95_width": 0.0,
+          "mean": 1.0,
+          "n_bootstrap": 2000,
+          "n_topics": 15,
+          "observed_median": 1.0,
+          "seed": 20261221
+        },
+        "decision": "pass",
+        "n": 120,
+        "n_iter": 2,
+        "pair": "historical_versus_session_b",
+        "per_iteration": {
+          "0": {
+            "spearman": 0.9998541565386485
+          },
+          "1": {
+            "spearman": 0.9997499826376832
+          }
+        }
+      },
+      "session_a_versus_session_b": {
+        "bootstrap": {
+          "ci95_high": 1.0,
+          "ci95_low": 1.0,
+          "ci95_width": 0.0,
+          "mean": 1.0,
+          "n_bootstrap": 2000,
+          "n_topics": 15,
+          "observed_median": 1.0,
+          "seed": 20261222
+        },
+        "decision": "pass",
+        "n": 120,
+        "n_iter": 2,
+        "pair": "session_a_versus_session_b",
+        "per_iteration": {
+          "0": {
+            "spearman": 0.9997916521980693
+          },
+          "1": {
+            "spearman": 0.9995902493228697
+          }
+        }
+      }
+    },
+    "session_probe": {
+      "bootstrap": {
+        "ci95_high": 0.502640625,
+        "ci95_low": 0.495625,
+        "mean": 0.49919388888888894,
+        "n_bootstrap": 2000,
+        "n_topics": 15,
+        "observed_auroc": 0.4992361111111111,
+        "seed": 20261243
+      },
+      "gate": {
+        "bootstrap": {
+          "ci95_high": 0.502640625,
+          "ci95_low": 0.495625,
+          "mean": 0.49919388888888894,
+          "n_bootstrap": 2000,
+          "n_topics": 15,
+          "observed_auroc": 0.4992361111111111,
+          "seed": 20261243
+        },
+        "decision": "pass"
+      },
+      "grouping": "topic",
+      "oof_auroc": 0.4992361111111111,
+      "paired_records_stay_together": 1
+    }
+  },
+  "seed": 20261217
+}

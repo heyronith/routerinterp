@@ -43,9 +43,7 @@ def bind_execution_provenance(
         "task": task,
         "git_commit_sha": git_commit_sha,
         "working_tree": working_tree,
-        "artifact_hash_order": (
-            "all_artifacts_written_before_artifact_hashes_json"
-        ),
+        "artifact_hash_order": ("all_artifacts_written_before_artifact_hashes_json"),
         "hash_manifest": HASH_MANIFEST_NAME,
     }
     if extra:

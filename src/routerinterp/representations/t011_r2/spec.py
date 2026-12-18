@@ -1,11 +1,14 @@
-"""Frozen T011-R2 planning specification. No thresholds changed from T011-R1."""
+"""Frozen T011-R2-A reproducibility protocol. T011-R1 thresholds unchanged."""
 
 from __future__ import annotations
 
-TASK_ID = "T011-R2"
-TASK_LABEL = "T011-R2"
-BASELINE = "861361f580a73dcd783565791253840c09eb0713"
+TASK_ID = "T011-R2-A"
+TASK_LABEL = "T011-R2-A"
+PARENT_TASK_ID = "T011-R2"
+BASELINE = "8cbe8dbea10f69aa093a9f57ffa0d16229c20f58"
+BASELINE_COMMIT = BASELINE
 EVIDENCE_DIRNAME = "t011_r2"
+PROTOCOL_DIRNAME = "protocol"
 PARENT_EVIDENCE_DIRNAME = "t011_r1"
 SAMPLE_SEED = 20261217
 TARGET_CATEGORIES = (
@@ -15,50 +18,174 @@ TARGET_CATEGORIES = (
     "frustration",
 )
 RECORDS_PER_TOPIC_PER_CATEGORY = 2
-# Minimal paired design: 15 shared topics × 4 categories × 2 records.
 PILOT_N_TOPICS = 15
 EXPANDED_N_TOPICS = 30
 FULL_N_TOPICS = 60
-# Independent re-extraction sessions (proposed; not executed in this $0 task).
+PILOT_N_RECORDS = (
+    PILOT_N_TOPICS * len(TARGET_CATEGORIES) * RECORDS_PER_TOPIC_PER_CATEGORY
+)
 PROPOSED_SESSION_A = "t011_r2_session_a_controlled"
 PROPOSED_SESSION_B = "t011_r2_session_b_controlled"
-# Planning cost anchors from T010-B-R1 measured platform billing.
+HISTORICAL_SESSION_RECOVERED = "t010_b_recovered_primary"
+HISTORICAL_SESSION_RESUME = "t010_b_r1_new_extraction"
+
+# Planning cost anchors (unchanged); pilot ceiling retained pending authorization.
 T010_B_R1_MEASURED_USD = 0.4434424
-T010_B_R1_N_NARRATIVES = 370  # 250 primary remaining + 120 denoising
+T010_B_R1_N_NARRATIVES = 370
 T010_B_R1_WALL_SECONDS = 617.431893029
 MEASURED_USD_PER_NARRATIVE = T010_B_R1_MEASURED_USD / T010_B_R1_N_NARRATIVES
 WALL_SECONDS_PER_NARRATIVE = T010_B_R1_WALL_SECONDS / T010_B_R1_N_NARRATIVES
-# Conservative planning multipliers (platform overhead / queue / retries forbidden
-# but startup and monitor overhead still accrue).
 PLANNING_COST_MULTIPLIER = 5.0
 PLANNING_FIXED_OVERHEAD_USD = 0.25
+PILOT_PLANNING_CEILING_USD = 1.69  # retained; not authorized for spend here
+GPU_EXECUTION_AUTHORIZED = False
+PAID_EXECUTE_ENV = "T011_R2_PAID_EXECUTE"
 
-# Acceptance criteria frozen before any T011-R2 execution.
-# These do not modify T011-R1 feasibility thresholds.
+# Extraction pins (Path-C; match T010-B-R1 identity).
+EXTRACTION_PINS = {
+    "policy_id": "ITR-01-R3-path-C-locked",
+    "path_id": "C",
+    "hub_id": "IFM/LoopedLM-P1-moe-huginn-500b",
+    "hub_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+    "checkpoint_id": "checkpoint_0119210",
+    "checkpoint_hash": (
+        "9737e9164c83537845fc809a1f5217655f7587e3e0c29b632c77ff02dc33b421"
+    ),
+    "tokenizer_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+    "tokenizer_json_sha256": (
+        "e0046eb3a1adc60249aa5310d1adfdb7ae5159f4a22126ac44b260fb424ac944"
+    ),
+    "dtype": "bfloat16",
+    "gpu": "L40S",
+    "pinned_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+    "torch_cuda_pin": "2.6.0+cu124",
+    "capture_site": "end_of_core_carried_state_before_input_reinjection",
+    "n_recurrences": 8,
+    "physical_layer": 19,
+    "batch_size": 1,
+    "add_bos": True,
+    "add_eos": False,
+    "special_token_policy": "bos_no_eos",
+    "inference_mode_required": True,
+    "independent_process_per_session": True,
+    "independent_model_initialization_per_session": True,
+}
+
+HARDWARE_PINS = {
+    "gpu": EXTRACTION_PINS["gpu"],
+    "pinned_image_id": EXTRACTION_PINS["pinned_image_id"],
+    "torch_cuda_pin": EXTRACTION_PINS["torch_cuda_pin"],
+    "dtype": EXTRACTION_PINS["dtype"],
+    "batch_size": EXTRACTION_PINS["batch_size"],
+}
+
+DIRECTION_MODES = {
+    "identical_sample": (
+        "directions estimated on the identical pilot records and contrast "
+        "definitions; primary acceptance target for direction cosine"
+    ),
+    "full_discovery_frozen": (
+        "frozen T011-R1 end-of-core directions from full discovery; "
+        "reporting-only comparison, not the primary gate"
+    ),
+}
+
+# Pairwise activation/projection comparisons required.
+PAIRWISE_COMPARES = (
+    "historical_versus_session_a",
+    "historical_versus_session_b",
+    "session_a_versus_session_b",
+)
+
+# Acceptance criteria (protocol finalization). Do not modify T011-R1 thresholds.
 ACCEPTANCE_CRITERIA = {
     "preserves_t011_r1_thresholds": True,
     "paired_activation_median_cosine_min": 0.95,
     "paired_activation_cosine_ci95_low_min": 0.90,
-    "direction_cosine_between_sessions_min": 0.90,
-    "projection_spearman_onto_frozen_t011_r1_eoc_min": 0.90,
-    "balanced_session_probe_auroc_ci95_low_max": 0.60,
+    "direction_cosine_identical_sample_min": 0.90,
+    "projection_spearman_identical_sample_min": 0.90,
+    # Session confound: upper 95% CI must be ≤ 0.60 (not lower bound).
+    "balanced_session_probe_auroc_ci95_high_max": 0.60,
+    # Precision gate: CI width above this → inconclusive (not pass).
+    "max_ci_width_for_decisive_call": 0.20,
+    "min_topic_clusters_for_session_probe": 10,
     "require_identical_record_ids_and_texts": True,
     "require_independent_controlled_sessions": True,
     "forbid_sealed_test_access": True,
     "forbid_automatic_retries": True,
     "forbid_threshold_modification_after_results": True,
+    "require_clean_committed_execution_sha": True,
+}
+
+# Prespecified aggregation across categories and iterations.
+AGGREGATION_RULES = {
+    "activation_and_projection": {
+        "unit": "record_pair_by_iteration",
+        "within_category_summary": "median_across_iterations",
+        "across_category_summary": "median_across_categories",
+        "bootstrap": "topic_clustered_resampling_keeping_paired_records_together",
+        "pass_requires": [
+            "overall_median_meets_threshold",
+            "at_least_three_of_four_categories_meet_within_category_median",
+        ],
+        "insufficient_precision": (
+            "ci95_width > max_ci_width_for_decisive_call → inconclusive"
+        ),
+    },
+    "direction_identical_sample": {
+        "contrasts": [
+            "desperation_versus_other_affect_on_pilot_subset",
+            "relaxation_versus_other_affect_on_pilot_subset",
+            "relaxation_versus_calmness_on_pilot_subset",
+        ],
+        "estimate_on": "identical_pilot_records_and_contrast_definitions",
+        "compare": [
+            "session_a_versus_session_b",
+            "historical_versus_session_a",
+            "historical_versus_session_b",
+        ],
+        "distinguish_from": "full_discovery_frozen_t011_r1_eoc_directions",
+        "within_contrast_summary": "median_across_iterations",
+        "across_contrast_summary": "median_across_contrasts",
+        "pass_requires": [
+            "overall_median_meets_threshold",
+            "every_contrast_median_meets_threshold",
+        ],
+    },
+    "session_probe": {
+        "cv_grouping": "topic",
+        "bootstrap_grouping": "topic",
+        "paired_records_stay_together": True,
+        "pass": "ci95_high <= balanced_session_probe_auroc_ci95_high_max",
+        "fail": "ci95_low > balanced_session_probe_auroc_ci95_high_max",
+        "inconclusive": (
+            "neither pass nor fail, including insufficient precision "
+            "(ci width too large or topic-cluster count below minimum)"
+        ),
+    },
+    "historical_discrepancy_reporting": {
+        "stratify_by": ["original_extraction_session", "research_category"],
+        "metrics": [
+            "activation_cosine_historical_versus_a",
+            "activation_cosine_historical_versus_b",
+            "projection_spearman_historical_versus_a",
+            "projection_spearman_historical_versus_b",
+        ],
+        "decision_role": "reporting_only_not_primary_gate",
+    },
 }
 
 SPEC_NOTES = {
     "budget_usd": 0.0,
-    "planning_only": True,
+    "protocol_finalization_only": True,
     "gpu_execution_authorized": False,
+    "pilot_planning_ceiling_usd_retained": PILOT_PLANNING_CEILING_USD,
     "permutation_rerun": False,
     "sealed_test_access": False,
     "t012": False,
     "preserves_existing_scientific_evidence": True,
     "preserves_t011_r1_thresholds": True,
+    "retains_120_record_pilot": True,
     "sample_seed": SAMPLE_SEED,
-    "pilot_n_topics": PILOT_N_TOPICS,
     "acceptance_criteria_frozen_before_execution": True,
 }
