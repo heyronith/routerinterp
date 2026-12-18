@@ -3,9 +3,21 @@
     "bytes": 2629,
     "sha256": "55752c7be6107ec0db461aca6b736d50255afc720351bf55a3d71d795fc44028"
   },
+  "EXTRACTION_COMPLETE.md": {
+    "bytes": 1105,
+    "sha256": "6dae26af2697e1ea07d168ab85d00550775ca2b2af374e5a91a650f5abc6e563"
+  },
   "STOP.md": {
     "bytes": 1261,
     "sha256": "fff325fd64c5f5a65c546ac7f059641b67f3eaeee0a4d0c7546eb912f7185551"
+  },
+  "artifact_hashes.json": {
+    "bytes": 1243,
+    "sha256": "79c5703542fa61b37b9a690829e4d152d45c1eab0f1950204f76da7ef9f23b7e"
+  },
+  "billing_post_run.json": {
+    "bytes": 486,
+    "sha256": "f94aa4e79b9275c0b158975bc263eb5a007b04d93032aca9c7dd210a977a1549"
   },
   "billing_raw/heyronith_2026-12.json": {
     "bytes": 3848,
@@ -27,12 +39,32 @@
     "bytes": 6092,
     "sha256": "cfec6d1aa7c0dc340f8c62d8e4c2044b7494eb7549f624d8097ecfffd9fea465"
   },
+  "launch.json": {
+    "bytes": 13712,
+    "sha256": "f696b564b0dd4dfe881f2c04476a2849892f70182be539ea4cd0752ecc0954a0"
+  },
+  "launch_state.json": {
+    "bytes": 7787,
+    "sha256": "1371eb0ce37239e763c3c80f9aaf403cdf24952bcf2fffce498d4673ade6d19e"
+  },
   "ledger_original_preserved.json": {
     "bytes": 570,
     "sha256": "b88e9f35dfc0061a2622a6a61a51b2c28adec64ae9b3043af584a1fb175d4e31"
   },
+  "live_acceptance_a7.json": {
+    "bytes": 4217,
+    "sha256": "a0e440157585b449396a342eac65dd249c1e052427ce3605790ce4379130a180"
+  },
+  "monitor.json": {
+    "bytes": 55829,
+    "sha256": "158a2fd0d1dc1eb1a1c2769bc9029a2141a2f0b55833cb21e40a898f3907bca3"
+  },
   "provenance.json": {
-    "bytes": 630,
-    "sha256": "2334334d7171fcaca51c4947e64b65ad118c24bfaf19c666d76e96aac15fd975"
+    "bytes": 417,
+    "sha256": "50aa1c76880cefda15794424a74c5751fd958fa15c86ca985bb8129987dac3f7"
+  },
+  "retrieve.json": {
+    "bytes": 131217,
+    "sha256": "c382a4118fa24d76448aa8710febf1e09285918cb91a2d18f1c24f3000841494"
   }
 }

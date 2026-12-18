@@ -304,6 +304,9 @@ def cmd_retrieve(
     expected_execution_sha: str | None = None,
     local_only: bool = False,
     allow_mock_artifacts: bool = False,
+    state_path: Path | None = None,
+    launch_id: str | None = None,
+    sessions_spawned: dict[str, dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """Retrieve genuine activation artifacts from the Modal Volume (T010 CLI)."""
     if not expected_execution_sha:
@@ -311,6 +314,15 @@ def cmd_retrieve(
             "retrieve requires --execution-sha (IER-01-F5)"
         )
     output_root = Path(output_root)
+    if state_path is not None and state_path.is_file():
+        state = normalize_launch_state(
+            json.loads(state_path.read_text(encoding="utf-8"))
+        )
+        launch_id = launch_id or state.get("app_id") or state.get("launch_id")
+        sessions_spawned = sessions_spawned or state.get("sessions_spawned")
+        launch = state.get("launch") or {}
+        if not expected_execution_sha:
+            expected_execution_sha = launch.get("git_commit_sha")
     if local_only:
         from routerinterp.representations.t011_r2.spec import (
             RUN_ID_SESSION_A,
@@ -365,6 +377,8 @@ def cmd_retrieve(
         backend=active,
         expected_execution_sha=expected_execution_sha,
         allow_mock_artifacts=allow_mock_artifacts,
+        launch_id=launch_id,
+        sessions_spawned=sessions_spawned,
     )
 
 
@@ -664,6 +678,7 @@ def main(argv: list[str] | None = None) -> None:
             local_only=args.local_only,
             expected_execution_sha=args.execution_sha,
             allow_mock_artifacts=args.allow_mock_artifacts,
+            state_path=args.state_path,
         )
     elif args.action == "analyze":
         if args.output_root is None:

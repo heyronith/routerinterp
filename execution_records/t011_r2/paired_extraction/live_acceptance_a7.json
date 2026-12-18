@@ -1,0 +1,130 @@
+{
+  "all_live_acceptance_ok": true,
+  "analyze_blocked": true,
+  "app_id": "ap-LsK2EjM5lqXNLPb3Jz3zK1",
+  "closeout_blocked": true,
+  "criteria": {
+    "1_single_use_containers": {
+      "max_inputs": 1,
+      "modal_kwargs": {
+        "gpu": "L40S",
+        "max_inputs": 1,
+        "retries": 0,
+        "single_use_containers": true
+      },
+      "note": "max_inputs=1 deprecation warning observed at register; single_use_containers=True",
+      "ok": true,
+      "single_use_containers": true
+    },
+    "2_session_payloads": {
+      "ok": true,
+      "sessions": {
+        "t011_r2_session_a_controlled": {
+          "ckpt": true,
+          "n_records": 120,
+          "ok": true,
+          "runtime": true,
+          "status": "completed"
+        },
+        "t011_r2_session_b_controlled": {
+          "ckpt": true,
+          "n_records": 120,
+          "ok": true,
+          "runtime": true,
+          "status": "completed"
+        }
+      }
+    },
+    "3_runtime_pins_manual": {
+      "ok": true,
+      "sessions": {
+        "t011_r2_session_a_controlled": {
+          "checkpoint_hash": "9737e9164c83537845fc809a1f5217655f7587e3",
+          "checkpoint_id": "checkpoint_0119210",
+          "gpu": "L40S",
+          "gpu_name": "NVIDIA L40S",
+          "ok": true,
+          "path_switch_ok": true,
+          "policy_id": "ITR-01-R3-path-C-locked",
+          "source": "checkpoint.binding.observed_runtime (+ remote_payload.lifecycle.path_switch)",
+          "torch_cuda_pin": "12.4",
+          "torch_version": "2.6.0+cu124"
+        },
+        "t011_r2_session_b_controlled": {
+          "checkpoint_hash": "9737e9164c83537845fc809a1f5217655f7587e3",
+          "checkpoint_id": "checkpoint_0119210",
+          "gpu": "L40S",
+          "gpu_name": "NVIDIA L40S",
+          "ok": true,
+          "path_switch_ok": true,
+          "policy_id": "ITR-01-R3-path-C-locked",
+          "source": "checkpoint.binding.observed_runtime (+ remote_payload.lifecycle.path_switch)",
+          "torch_cuda_pin": "12.4",
+          "torch_version": "2.6.0+cu124"
+        }
+      }
+    },
+    "4_bindings": {
+      "distinct_containers": true,
+      "ok": true,
+      "sessions": {
+        "t011_r2_session_a_controlled": {
+          "container_id": "ta-01MA5HEKKK83WQ45EJK35DKY7R",
+          "execution_sha": "e0dce79d2adc358718cf2c64917d5ea9e448811c",
+          "extractor_kind": "path_c_remote",
+          "launch_id": "ap-LsK2EjM5lqXNLPb3Jz3zK1",
+          "model_init_id": "init-t011_r2_session_a_controlled-2-ap-LsK2EjM5lqXNLPb3Jz3zK1",
+          "ok": true
+        },
+        "t011_r2_session_b_controlled": {
+          "container_id": "ta-01MA5HKM9GJGM4ATMGXFMPHPPR",
+          "execution_sha": "e0dce79d2adc358718cf2c64917d5ea9e448811c",
+          "extractor_kind": "path_c_remote",
+          "launch_id": "ap-LsK2EjM5lqXNLPb3Jz3zK1",
+          "model_init_id": "init-t011_r2_session_b_controlled-2-ap-LsK2EjM5lqXNLPb3Jz3zK1",
+          "ok": true
+        }
+      }
+    },
+    "5_monitor_termination": {
+      "ok": true,
+      "stop_evidence": {
+        "app_id": "ap-LsK2EjM5lqXNLPb3Jz3zK1",
+        "app_id_matched": true,
+        "evidence_app_id": "ap-LsK2EjM5lqXNLPb3Jz3zK1",
+        "method": "app.stop+info",
+        "ok": true,
+        "state": "STOPPED",
+        "stopped_at": "2026-12-18 21:43:28.165639+00:00",
+        "stopped_by": "ronithworks",
+        "verified": true,
+        "version": null
+      }
+    },
+    "6_retrieve": {
+      "ok": true,
+      "sessions": {
+        "t011_r2_session_a_controlled": {
+          "integ": true,
+          "n": 120
+        },
+        "t011_r2_session_b_controlled": {
+          "integ": true,
+          "n": 120
+        }
+      }
+    },
+    "7_wall_and_cost": {
+      "billing_settle_note": "Unique object_id billing at retrieve time; recheck before any further launch.",
+      "envelope_usd": 3.4455992,
+      "ledger_consumed_run_id": "T011-R2-B-paired-path-c-extraction",
+      "measured_billing_usd": 0.238578,
+      "monitor_elapsed_seconds": 310.9689689159859,
+      "ok": true
+    }
+  },
+  "execution_sha": "e0dce79d2adc358718cf2c64917d5ea9e448811c",
+  "recorded_at_utc": "2026-12-18T21:46:24.746339+00:00",
+  "t012_blocked": true,
+  "task": "T011-R2-B"
+}

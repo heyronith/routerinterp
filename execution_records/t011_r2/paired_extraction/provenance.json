@@ -1,17 +1,13 @@
 {
   "analyze_blocked": true,
-  "baseline_sha": "a124c7483692b067ff115b68a23bd9bf45b1bdcd",
+  "app_id": "ap-LsK2EjM5lqXNLPb3Jz3zK1",
   "closeout_blocked": true,
-  "gpu_execution_authorized": true,
-  "ier_01_r1_archive_sha": "22b71e02fab8b0074a34f667b53888a9337ecd2b",
-  "recorded_at_utc": "2026-12-18T21:36:15.637397+00:00",
-  "reservation": {
-    "ledger_path": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/results/budget_ledger.json",
-    "ok": true,
-    "reserved_usd": 3.4455992,
-    "run_id": "T011-R2-B-paired-path-c-extraction"
-  },
-  "status": "AUTHORIZED_PENDING_CLEAN_SHA_THEN_LAUNCH",
+  "execution_sha": "e0dce79d2adc358718cf2c64917d5ea9e448811c",
+  "gpu_jobs_executed": true,
+  "live_acceptance_all_ok": true,
+  "measured_billing_usd": 0.238578,
+  "recorded_at_utc": "2026-12-18T21:46:24.746966+00:00",
+  "status": "EXTRACTION_RETRIEVED_ANALYZE_BLOCKED",
   "t012_blocked": true,
   "task": "T011-R2-B"
 }

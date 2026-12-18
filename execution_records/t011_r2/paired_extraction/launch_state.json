@@ -1,0 +1,217 @@
+{
+  "aggregate_watchdog_seconds": 2110.0,
+  "app_id": "ap-LsK2EjM5lqXNLPb3Jz3zK1",
+  "git_commit_sha": "e0dce79d2adc358718cf2c64917d5ea9e448811c",
+  "launch_id": "ap-LsK2EjM5lqXNLPb3Jz3zK1",
+  "launched_at_unix": 1797629890.166542,
+  "preflight": {
+    "aggregate_watchdog_seconds": 2110.0,
+    "budget": {
+      "already_spent_usd": 0.0,
+      "authorized": true,
+      "budget_usd_this_task": 0.0,
+      "ceiling_usd": 15.0,
+      "ok": true,
+      "pilot_planning_ceiling_usd": 15.0,
+      "projected_usd": 3.4455992,
+      "remaining_usd": 15.0
+    },
+    "cumulative": {
+      "already_spent_usd": 3.445599,
+      "ceiling_usd": 15.0,
+      "cumulative_usd": 6.8911982,
+      "projected_usd": 3.4455992,
+      "remaining_usd": 11.554401
+    },
+    "dual_budget": {
+      "gate_project": {
+        "already_spent_usd": 15.637558,
+        "ceiling_usd": 30.0,
+        "cumulative_usd": 19.083157200000002,
+        "projected_usd": 3.4455992,
+        "remaining_usd": 14.362442
+      },
+      "gate_t011_r2": {
+        "already_spent_usd": 3.445599,
+        "ceiling_usd": 15.0,
+        "cumulative_usd": 6.8911982,
+        "projected_usd": 3.4455992,
+        "remaining_usd": 11.554401
+      },
+      "ok": true,
+      "project_current_ceiling": {
+        "already_spent_usd": 15.637558,
+        "attribution": "Unique Modal object_id costs whose descriptions match T011-R1/R2 markers; authorization envelopes are not summed.",
+        "billed_usd": 12.191959,
+        "by_object_usd": {
+          "ap-1b8EeP6JHMS6rrbRMjDWhL": 0.000219,
+          "ap-C8fSBb00RhthSqjRFi0aPS": 0.000208,
+          "ap-KyacsEo4vM8wtrTjMUPIyM": 4.199515,
+          "ap-LOuBvmuMCTu0pyX3eoYdDa": 0.088139,
+          "ap-UMTa6BGbQYmQgA84sOhDFq": 0.000152,
+          "ap-cdALqVNJNxlMoeCTbi6GRW": 0.00041,
+          "ap-daTmiLRCmgUlvbVOMOMKPY": 1.3e-05,
+          "ap-jMdAcqvKTomxK4ZjYLJuCo": 4.725187,
+          "ap-nEATIcawtan3dOKO0GJ0uc": 7e-05,
+          "ap-ojwmgu9YJaXNX1Gd9oTf8i": 0.001657,
+          "ap-rTx8gOPRpsp2X4Gjd6EnL8": 0.000324,
+          "ap-tPBGxmwIFPATC3ASpVPudl": 0.000211,
+          "ap-ujh2LI6lJnUDKT6G2ECtVG": 0.000842,
+          "ap-wn6tbR17CkeJ5czCDBbOzy": 3.17475,
+          "ap-wpMDVIz57h1FbVy08FW6GV": 0.000262
+        },
+        "ceiling_usd": 30.0,
+        "n_objects": 15,
+        "reserved_usd": 3.445599,
+        "scope": "T011_current_execution_ceiling"
+      },
+      "projected_usd": 3.4455992,
+      "t011_r2": {
+        "already_spent_usd": 3.445599,
+        "billed_usd": 0,
+        "by_object_usd": {},
+        "ceiling_usd": 15.0,
+        "n_objects": 0,
+        "reserved_usd": 3.445599,
+        "scope": "T011-R2"
+      }
+    },
+    "expenditure_estimate": {
+      "aggregate_watchdog_seconds": 2110.0,
+      "envelope_reconciled_to_ceiling": true,
+      "historical_planning_ceiling_usd": 1.69,
+      "n_gpu_extractions": 240,
+      "n_records": 120,
+      "n_sessions": 2,
+      "note": "Envelope uses T010-aligned L40S ResourceSpec \u00d7 2 independent session containers (~$3.45). Owner-amended cumulative ceiling is $15.00; historical $1.69 planning figure preserved as evidence only. Conservative allocation and expenditure/cancellation safeguards remain required.",
+      "paired_sessions_envelope_usd": 3.4455992,
+      "pilot_planning_ceiling_usd": 15.0,
+      "pricing_retrieved_date": "2026-12-13",
+      "pricing_source_url": "https://modal.com/pricing",
+      "resource_spec": {
+        "cpu_cores": 8.0,
+        "gpu": "L40S",
+        "max_containers": 1,
+        "max_runtime_seconds": 1800.0,
+        "memory_gib": 48.0,
+        "min_containers": 0,
+        "network_egress_gib": 0.5,
+        "retries": 0,
+        "scaledown_window_seconds": 10.0,
+        "single_use_containers": true,
+        "startup_overhead_seconds": 300.0,
+        "startup_timeout_seconds": 300.0,
+        "storage_gib_months": 1.0
+      },
+      "retained_pilot_ceiling_usd": 15.0,
+      "run_ids": [
+        "T011-R2-session-a-pilot-extraction",
+        "T011-R2-session-b-pilot-extraction"
+      ],
+      "single_session_envelope_usd": 1.7227996,
+      "within_retained_ceiling": true
+    },
+    "geometry": {
+      "model_dim": 1536,
+      "n_iterations": 8
+    },
+    "git_commit_sha": "e0dce79d2adc358718cf2c64917d5ea9e448811c",
+    "modal_kwargs": {
+      "cpu": 8.0,
+      "gpu": "L40S",
+      "image_id": "im-9L567yuhHDNcr53kiOtBEC",
+      "max_containers": 1,
+      "max_inputs": 1,
+      "memory": 49152,
+      "min_containers": 0,
+      "retries": 0,
+      "scaledown_window": 10,
+      "single_use_containers": true,
+      "startup_timeout": 300,
+      "timeout": 1800
+    },
+    "model_dim": 1536,
+    "n_recurrences": 8,
+    "ok": true,
+    "paid_execution_permitted": true,
+    "pilot_n_records": 120,
+    "pins": {
+      "ok": true,
+      "pins": {
+        "batch_size": 1,
+        "checkpoint_hash": "9737e9164c83537845fc809a1f5217655f7587e3e0c29b632c77ff02dc33b421",
+        "checkpoint_id": "checkpoint_0119210",
+        "dtype": "bfloat16",
+        "gpu": "L40S",
+        "hub_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+        "n_recurrences": 8,
+        "path_id": "C",
+        "physical_layer": 19,
+        "pinned_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+        "policy_id": "ITR-01-R3-path-C-locked",
+        "special_token_policy": "bos_no_eos",
+        "tokenizer_json_sha256": "e0046eb3a1adc60249aa5310d1adfdb7ae5159f4a22126ac44b260fb424ac944",
+        "tokenizer_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+        "torch_cuda_pin": "2.6.0+cu124"
+      },
+      "source": "expected_or_declared_identity",
+      "verified_fields": [
+        "policy_id",
+        "path_id",
+        "hub_revision",
+        "checkpoint_id",
+        "checkpoint_hash",
+        "tokenizer_revision",
+        "tokenizer_json_sha256",
+        "dtype",
+        "gpu",
+        "pinned_image_id",
+        "torch_cuda_pin",
+        "n_recurrences",
+        "physical_layer",
+        "batch_size",
+        "special_token_policy"
+      ]
+    },
+    "session_launch_plans": {
+      "t011_r2_session_a_controlled": {
+        "model_initialization": "cold_load_from_pinned_checkpoint",
+        "process_isolation": "separate_os_process_required",
+        "run_id": "T011-R2-session-a-pilot-extraction",
+        "session_id": "t011_r2_session_a_controlled"
+      },
+      "t011_r2_session_b_controlled": {
+        "model_initialization": "cold_load_from_pinned_checkpoint",
+        "process_isolation": "separate_os_process_required",
+        "run_id": "T011-R2-session-b-pilot-extraction",
+        "session_id": "t011_r2_session_b_controlled"
+      }
+    },
+    "task": "T011-R2-B",
+    "working_tree": "clean"
+  },
+  "projected_envelope_usd": 3.4455992,
+  "sessions_spawned": {
+    "t011_r2_session_a_controlled": {
+      "artifact_dir": "/models/moe_huginn/500b",
+      "auth_token_present": true,
+      "function_call_id": "fc-01MA5HEK8PZ272DGQ6SGJVZ12D",
+      "launch_id": "ap-LsK2EjM5lqXNLPb3Jz3zK1",
+      "object_id": "fc-01MA5HEK8PZ272DGQ6SGJVZ12D",
+      "output_dir": "/models/t011_r2/ap-LsK2EjM5lqXNLPb3Jz3zK1/t011_r2_session_a_controlled",
+      "run_id": "T011-R2-session-a-pilot-extraction",
+      "volume_remote": "t011_r2/ap-LsK2EjM5lqXNLPb3Jz3zK1/t011_r2_session_a_controlled"
+    },
+    "t011_r2_session_b_controlled": {
+      "artifact_dir": "/models/moe_huginn/500b",
+      "auth_token_present": true,
+      "function_call_id": "fc-01MA5HEKMCSPJEQ2F0PFH7S5CX",
+      "launch_id": "ap-LsK2EjM5lqXNLPb3Jz3zK1",
+      "object_id": "fc-01MA5HEKMCSPJEQ2F0PFH7S5CX",
+      "output_dir": "/models/t011_r2/ap-LsK2EjM5lqXNLPb3Jz3zK1/t011_r2_session_b_controlled",
+      "run_id": "T011-R2-session-b-pilot-extraction",
+      "volume_remote": "t011_r2/ap-LsK2EjM5lqXNLPb3Jz3zK1/t011_r2_session_b_controlled"
+    }
+  },
+  "task": "T011-R2-B"
+}

@@ -1,0 +1,23 @@
+{
+  "app_id": "ap-LsK2EjM5lqXNLPb3Jz3zK1",
+  "fetch_ok": true,
+  "measured_usd": 0.238578,
+  "recorded_at_utc": "2026-12-18T21:45:04.075384+00:00",
+  "uncertain": false,
+  "unique_entry": {
+    "cost_usd": 0.238578,
+    "descriptions": [
+      "routerinterp-pytorch-l40s-t011-r2-extraction"
+    ],
+    "object_id": "ap-LsK2EjM5lqXNLPb3Jz3zK1",
+    "profiles": [
+      "ronithworks"
+    ],
+    "resources": [
+      "CPU",
+      "L40S",
+      "Memory",
+      "Network Egress"
+    ]
+  }
+}
