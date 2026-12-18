@@ -38,8 +38,8 @@
       "distinct_pids": true,
       "ok": true,
       "pids": {
-        "t011_r2_session_a_controlled": 3462,
-        "t011_r2_session_b_controlled": 3464
+        "t011_r2_session_a_controlled": 3562,
+        "t011_r2_session_b_controlled": 3563
       }
     },
     "ok": true,
@@ -48,14 +48,14 @@
         "model_dim": 1536,
         "n_iterations": 8,
         "n_records": 120,
-        "pid": 3462,
+        "pid": 3562,
         "status": "completed"
       },
       "t011_r2_session_b_controlled": {
         "model_dim": 1536,
         "n_iterations": 8,
         "n_records": 120,
-        "pid": 3464,
+        "pid": 3563,
         "status": "completed"
       }
     }

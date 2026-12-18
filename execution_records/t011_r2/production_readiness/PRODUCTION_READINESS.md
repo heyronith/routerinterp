@@ -1,7 +1,7 @@
 # T011-R2-A-R2 — Comprehensive production readiness audit
 
 **Baseline:** `5cb82d0286c5f373890e0a74afa078872230096a`
-**Bind:** `5cb82d0286c5f373890e0a74afa078872230096a` (dirty)
+**Bind:** `44bb636dcfcafe224c891e6902a9980e00a04172` (clean)
 
 Budget `$0`. No remote execution, GPU allocation, permutation reruns, sealed-test access, or T012.
 
