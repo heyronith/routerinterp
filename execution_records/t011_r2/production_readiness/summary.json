@@ -1,0 +1,28 @@
+{
+  "baseline": "5cb82d0286c5f373890e0a74afa078872230096a",
+  "budget_usd": 0.0,
+  "git_commit_sha": "5cb82d0286c5f373890e0a74afa078872230096a",
+  "gpu_jobs_executed": false,
+  "launch_refused_under_zero_budget": true,
+  "material_blockers_remaining": [
+    {
+      "detail": "GPU_EXECUTION_AUTHORIZED=False; no approvals.toml entry; paid Modal launch correctly refuses. Not a code defect for this $0 task, but blocks real GPU production execution.",
+      "id": "AUTH"
+    }
+  ],
+  "ok": true,
+  "permutation_rerun": false,
+  "pilot_n_records_retained": 120,
+  "pilot_planning_ceiling_usd_retained": 1.69,
+  "production_readiness_status": "not_ready_material_blockers_remain",
+  "recorded_at_utc": "2026-12-18T04:53:44.907067+00:00",
+  "required_activation_shape": [
+    8,
+    1536
+  ],
+  "t012_started": false,
+  "task": "T011-R2-A-R2",
+  "test_narratives_accessed": false,
+  "unified_decision": "fail",
+  "working_tree": "dirty"
+}

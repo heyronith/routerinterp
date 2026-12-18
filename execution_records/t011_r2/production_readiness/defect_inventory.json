@@ -1,0 +1,84 @@
+{
+  "baseline": "5cb82d0286c5f373890e0a74afa078872230096a",
+  "declare_production_ready": false,
+  "findings": [
+    {
+      "id": "M-01",
+      "resolution": "Implemented launch_modal_extraction + t011_r2_session_orchestrator with detached app spawn; still fail-closed under $0",
+      "severity": "Critical",
+      "status": "resolved_code_unauthorized_spend",
+      "title": "Modal launch was a terminal scaffold"
+    },
+    {
+      "id": "M-03",
+      "resolution": "activations_from_extract_artifact stacks capture.iterations[].last_token_values; refuses fabricated top-level fields",
+      "severity": "Critical",
+      "status": "resolved",
+      "title": "extract adapter used nonexistent activation fields"
+    },
+    {
+      "id": "M-04",
+      "resolution": "Removed; incomplete captures raise ActivationSchemaError",
+      "severity": "Critical",
+      "status": "resolved",
+      "title": "EOC duplication across iterations"
+    },
+    {
+      "id": "D-01/D-02",
+      "resolution": "load_pilot_extraction_rows joins catalogs + hash-verifies",
+      "severity": "Critical",
+      "status": "resolved",
+      "title": "Pilot lacked catalog join / raw_text"
+    },
+    {
+      "id": "D-05",
+      "resolution": "load_historical_pilot_activations from T010 artifacts",
+      "severity": "Critical",
+      "status": "resolved",
+      "title": "No historical loader for pilot IDs"
+    },
+    {
+      "id": "M-07",
+      "resolution": "run_session_in_independent_process (spawn) and Modal separate function invocations per session",
+      "severity": "Major",
+      "status": "resolved",
+      "title": "Sessions ran in one process"
+    },
+    {
+      "id": "S-01/S-02/S-03",
+      "resolution": "assert_cumulative_budget, CancelToken, session checkpoints, Modal cancel helper; ledger approval still required before spend",
+      "severity": "Major",
+      "status": "resolved_code_authorization_pending",
+      "title": "Missing spend/cancel/checkpoint controls"
+    },
+    {
+      "id": "P-05",
+      "resolution": "verify_identical_ids_and_texts on production path",
+      "severity": "Major",
+      "status": "resolved",
+      "title": "Identical IDs/texts criterion unenforced"
+    },
+    {
+      "id": "AUTH",
+      "resolution": null,
+      "severity": "Critical",
+      "status": "open_by_design_under_zero_budget",
+      "title": "Paid execution not authorized"
+    },
+    {
+      "id": "SCI-LIM",
+      "resolution": "Documented in remaining_limitations.json; not recomputed",
+      "severity": "Advisory",
+      "status": "open_documented",
+      "title": "Lexical residualization / permutation diagnostics"
+    }
+  ],
+  "material_blockers_remaining": [
+    {
+      "detail": "GPU_EXECUTION_AUTHORIZED=False; no approvals.toml entry; paid Modal launch correctly refuses. Not a code defect for this $0 task, but blocks real GPU production execution.",
+      "id": "AUTH"
+    }
+  ],
+  "reason": "Code path is implemented and verified under mocks with real historical 8\u00d71536 artifacts, but paid GPU authorization remains absent by design under the $0 budget.",
+  "task": "T011-R2-A-R2"
+}

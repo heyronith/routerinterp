@@ -4,6 +4,15 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T011-R2-A-R2 — Comprehensive production readiness audit (2026-12-17)
+
+- Audited the full paired-reproducibility pipeline; resolved Path-C adapter,
+  8×1536 activation stacking, pilot catalog/hash gates, historical loader,
+  independent session processes, Modal orchestrator, and spend/cancel/checkpoint
+  safeguards. Verified production path with mocked extractors + real historical
+  artifacts. Paid GPU remains unauthorized under `$0`. Evidence
+  `execution_records/t011_r2/production_readiness/`. Not declared ready for spend.
+
 ### T011-R2-A-R1 — Final execution readiness (2026-12-17)
 
 - Corrected contrasts×iterations with sample masks, tie-aware Spearman, unified

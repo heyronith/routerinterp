@@ -1,0 +1,15 @@
+{
+  "authorized": false,
+  "ceiling_usd": 1.69,
+  "commands": [
+    "export T011_R2_PAID_EXECUTE=1  # only after spend authorization",
+    "python -m routerinterp.representations.t011_r2.execute_modal # calls launch_modal_extraction after GPU_EXECUTION_AUTHORIZED",
+    "python -c \"from modal_jobs.t011_r2_runtime import launch_paired_sessions; ...\"  # spawned by launch_modal_extraction when authorized"
+  ],
+  "executed": false,
+  "note": "GPU_EXECUTION_AUTHORIZED remains False in this commit. Do not set T011_R2_PAID_EXECUTE without a later authorization.",
+  "sessions": [
+    "t011_r2_session_a_controlled",
+    "t011_r2_session_b_controlled"
+  ]
+}

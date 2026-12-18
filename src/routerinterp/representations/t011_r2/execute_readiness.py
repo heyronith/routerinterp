@@ -100,11 +100,21 @@ def _synthetic_frozen_directions(
 def run_mocked_end_to_end(
     root: Path,
     *,
-    dim: int = 32,
+    dim: int | None = None,
     n_bootstrap: int = 64,
     seed: int = SAMPLE_SEED,
 ) -> dict[str, Any]:
-    """Complete 120-record mocked Path-C extraction + analysis pipeline."""
+    """Complete 120-record mocked Path-C extraction + analysis pipeline.
+
+    Retained for A-R1 evidence compatibility. Prefer
+    ``execute_production.run_production_path_verification`` for A-R2.
+    """
+    from routerinterp.representations.t011_r2.spec import REQUIRED_MODEL_DIM
+
+    if dim is None:
+        dim = REQUIRED_MODEL_DIM
+    if dim != REQUIRED_MODEL_DIM:
+        raise ValueError(f"mocked E2E requires dim={REQUIRED_MODEL_DIM}")
     evidence = root / "execution_records" / EVIDENCE_DIRNAME
     records = _load_pilot_records(evidence)
     identity = expected_runtime_identity()
@@ -127,6 +137,7 @@ def run_mocked_end_to_end(
         observed_lifecycles=lifecycles,
         runtime_identity=identity,
         paid_execution_authorized=False,
+        require_independent_processes=False,
     )
     # Historical activations: near-copy of session A with tiny deterministic noise.
     hist: dict[str, np.ndarray] = {}

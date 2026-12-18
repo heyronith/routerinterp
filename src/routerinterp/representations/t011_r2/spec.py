@@ -1,15 +1,16 @@
-"""Frozen T011-R2-A-R1 execution-readiness protocol. T011-R1 thresholds unchanged."""
+"""Frozen T011-R2-A-R2 production-readiness protocol. T011-R1 thresholds unchanged."""
 
 from __future__ import annotations
 
-TASK_ID = "T011-R2-A-R1"
-TASK_LABEL = "T011-R2-A-R1"
-PARENT_TASK_ID = "T011-R2-A"
-BASELINE = "38cb720874a2dc29ba2e70af9c9e52d7b2a7672f"
+TASK_ID = "T011-R2-A-R2"
+TASK_LABEL = "T011-R2-A-R2"
+PARENT_TASK_ID = "T011-R2-A-R1"
+BASELINE = "5cb82d0286c5f373890e0a74afa078872230096a"
 BASELINE_COMMIT = BASELINE
 EVIDENCE_DIRNAME = "t011_r2"
 PROTOCOL_DIRNAME = "protocol"
 READINESS_DIRNAME = "readiness"
+PRODUCTION_DIRNAME = "production_readiness"
 PARENT_EVIDENCE_DIRNAME = "t011_r1"
 SAMPLE_SEED = 20261217
 TARGET_CATEGORIES = (
@@ -26,8 +27,11 @@ PILOT_N_RECORDS = (
     PILOT_N_TOPICS * len(TARGET_CATEGORIES) * RECORDS_PER_TOPIC_PER_CATEGORY
 )
 N_ITERATIONS = 8  # all recurrence iterations; end-of-core is index 7
+REQUIRED_MODEL_DIM = 1536
 PROPOSED_SESSION_A = "t011_r2_session_a_controlled"
 PROPOSED_SESSION_B = "t011_r2_session_b_controlled"
+RUN_ID_SESSION_A = "T011-R2-session-a-pilot-extraction"
+RUN_ID_SESSION_B = "T011-R2-session-b-pilot-extraction"
 HISTORICAL_SESSION_RECOVERED = "t010_b_recovered_primary"
 HISTORICAL_SESSION_RESUME = "t010_b_r1_new_extraction"
 
@@ -48,6 +52,23 @@ PLANNING_FIXED_OVERHEAD_USD = 0.25
 PILOT_PLANNING_CEILING_USD = 1.69  # retained; not authorized for spend here
 GPU_EXECUTION_AUTHORIZED = False
 PAID_EXECUTE_ENV = "T011_R2_PAID_EXECUTE"
+
+# T010-aligned L40S envelope for one session container (paired = ×2).
+PRODUCTION_RESOURCE_SPEC = {
+    "cpu_cores": 8.0,
+    "memory_gib": 48.0,
+    "gpu": "L40S",
+    "max_runtime_seconds": 1800.0,
+    "startup_overhead_seconds": 300.0,
+    "startup_timeout_seconds": 300.0,
+    "scaledown_window_seconds": 10.0,
+    "storage_gib_months": 1.0,
+    "network_egress_gib": 0.5,
+    "max_containers": 1,
+    "min_containers": 0,
+    "retries": 0,
+}
+AGGREGATE_WATCHDOG_SECONDS = 2110.0  # 1800 + 300 + 10 buffer
 
 # Extraction pins (Path-C; match T010-B-R1 identity).
 EXTRACTION_PINS = {
@@ -213,7 +234,7 @@ AGGREGATION_RULES = {
 
 SPEC_NOTES = {
     "budget_usd": 0.0,
-    "execution_readiness_only": True,
+    "production_readiness": True,
     "gpu_execution_authorized": False,
     "pilot_planning_ceiling_usd_retained": PILOT_PLANNING_CEILING_USD,
     "permutation_rerun": False,
@@ -225,5 +246,12 @@ SPEC_NOTES = {
     "sample_seed": SAMPLE_SEED,
     "acceptance_criteria_frozen_before_execution": True,
     "n_iterations": N_ITERATIONS,
+    "required_model_dim": REQUIRED_MODEL_DIM,
     "prescribed_contrasts": list(PRESCRIBED_CONTRASTS),
+    "never_fabricate_activations": True,
+    "independent_process_per_session": True,
+    "unresolved_limitations": [
+        "t011_r1_addendum_lexical_residualization_indirect_cross_fold_dependency",
+        "permutation_convergence_diagnostics_not_rerun_under_t011_r2",
+    ],
 }

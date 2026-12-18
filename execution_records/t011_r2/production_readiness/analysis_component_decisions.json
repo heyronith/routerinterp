@@ -1,0 +1,6 @@
+{
+  "activation": "fail",
+  "direction_identical_sample": "fail",
+  "projection_identical_sample": "fail",
+  "session_probe": "pass"
+}

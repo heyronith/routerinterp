@@ -148,6 +148,7 @@ IPR-02 cleared. T009 construct-selection amendment and T010 readiness are execut
 | T011-R2 | Session reproducibility and scientific feasibility plan (`$0`) | **Executed (planning only)** — paired re-extraction design, frozen acceptance criteria, residualization audit; evidence `execution_records/t011_r2/`; stop for independent review |
 | T011-R2-A | Reproducibility protocol finalization (`$0`) | **Executed (protocol only)** — corrected session-probe/precision/grouping/aggregation; local pipeline + synthetic tests; evidence `execution_records/t011_r2/protocol/`; stop for independent audit |
 | T011-R2-A-R1 | Final execution readiness (`$0`) | **Executed (readiness only)** — contrasts×iters/masks, tie-aware Spearman, unified gates, Modal Path-C entrypoint, mocked 120-record E2E; evidence `execution_records/t011_r2/readiness/`; stop for independent audit |
+| T011-R2-A-R2 | Comprehensive production readiness audit (`$0`) | **Executed (code ready; spend unauthorized)** — Path-C 8×1536 adapter, historical loader, independent sessions, Modal orchestrator, safeguards; evidence `execution_records/t011_r2/production_readiness/`; not declared ready for paid GPU |
 | T012 | Router visibility | Not started |
 | IPR-03 | Phase 3 external review | Pending (after T012) |
 

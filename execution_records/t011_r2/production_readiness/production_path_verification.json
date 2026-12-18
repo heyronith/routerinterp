@@ -1,0 +1,63 @@
+{
+  "analysis_summary": {
+    "component_decisions": {
+      "activation": "fail",
+      "direction_identical_sample": "fail",
+      "projection_identical_sample": "fail",
+      "session_probe": "pass"
+    },
+    "frozen_diagnostics_present": true,
+    "n_iterations": 8,
+    "prescribed_contrasts": [
+      "desperation_versus_other_affect_on_pilot_subset",
+      "relaxation_versus_other_affect_on_pilot_subset",
+      "relaxation_versus_calmness_on_pilot_subset"
+    ],
+    "unified_decision": "fail"
+  },
+  "frozen_direction_source": "t011_r1_directions_json",
+  "gpu_used": false,
+  "historical_shape": [
+    8,
+    1536
+  ],
+  "historical_source": "t010_b_r1_primary_artifacts",
+  "identity_gate": {
+    "criterion": "require_identical_record_ids_and_texts",
+    "n_records": 120,
+    "n_text_hashes": 120,
+    "ok": true
+  },
+  "kind": "production_path_with_mocked_extractor",
+  "launch_error": "T011-R2 Modal extraction launch is not authorized under the $0 budget (set GPU_EXECUTION_AUTHORIZED and T011_R2_PAID_EXECUTE=1 only after a later spend authorization). Prepared 120 pilot rows; envelope $0.0000; ceiling $1.69.",
+  "launch_refused_under_zero_budget": true,
+  "paired_extraction": {
+    "independent_processes": true,
+    "lifecycle_validation": {
+      "distinct_model_init_ids": true,
+      "distinct_pids": true,
+      "ok": true,
+      "pids": {
+        "t011_r2_session_a_controlled": 3462,
+        "t011_r2_session_b_controlled": 3464
+      }
+    },
+    "ok": true,
+    "sessions": {
+      "t011_r2_session_a_controlled": {
+        "model_dim": 1536,
+        "n_iterations": 8,
+        "n_records": 120,
+        "pid": 3462,
+        "status": "completed"
+      },
+      "t011_r2_session_b_controlled": {
+        "model_dim": 1536,
+        "n_iterations": 8,
+        "n_records": 120,
+        "pid": 3464,
+        "status": "completed"
+      }
+    }
+  }
+}

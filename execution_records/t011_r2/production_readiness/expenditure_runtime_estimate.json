@@ -1,0 +1,30 @@
+{
+  "n_gpu_extractions": 240,
+  "n_records": 120,
+  "n_sessions": 2,
+  "note": "Envelope uses T010-aligned L40S ResourceSpec \u00d7 2 independent session containers. Retained pilot ceiling remains $1.69 and is not authorized for spend under this $0 task.",
+  "paired_sessions_envelope_usd": 3.4455992,
+  "pricing_retrieved_date": "2026-12-13",
+  "pricing_source_url": "https://modal.com/pricing",
+  "resource_spec": {
+    "cpu_cores": 8.0,
+    "gpu": "L40S",
+    "max_containers": 1,
+    "max_runtime_seconds": 1800.0,
+    "memory_gib": 48.0,
+    "min_containers": 0,
+    "network_egress_gib": 0.5,
+    "retries": 0,
+    "scaledown_window_seconds": 10.0,
+    "startup_overhead_seconds": 300.0,
+    "startup_timeout_seconds": 300.0,
+    "storage_gib_months": 1.0
+  },
+  "retained_pilot_ceiling_usd": 1.69,
+  "run_ids": [
+    "T011-R2-session-a-pilot-extraction",
+    "T011-R2-session-b-pilot-extraction"
+  ],
+  "single_session_envelope_usd": 1.7227996,
+  "within_retained_ceiling": false
+}

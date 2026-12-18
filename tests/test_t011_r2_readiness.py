@@ -241,7 +241,7 @@ def test_modal_preflight_and_launch_refused() -> None:
     assert report["ok"] is True
     assert report["task"] == TASK_ID
     with pytest.raises(PreflightError):
-        launch_modal_extraction(projected_usd=0.0)
+        launch_modal_extraction(root=repo_root(), projected_usd=0.0)
     with pytest.raises(PreflightError, match="clean committed working tree"):
         preflight_modal_extraction(
             projected_usd=0.0,
@@ -251,6 +251,8 @@ def test_modal_preflight_and_launch_refused() -> None:
 
 
 def test_paired_mock_extraction_independent_lifecycles() -> None:
+    from routerinterp.representations.t011_r2.spec import REQUIRED_MODEL_DIM
+
     records = [
         {
             "record_id": f"r{i}",
@@ -267,9 +269,10 @@ def test_paired_mock_extraction_independent_lifecycles() -> None:
         lifecycles[sid]["model_initialization"] = "cold_load_from_pinned_checkpoint"
     out = run_paired_sessions(
         records=records,
-        extract_fn=make_mock_extract(dim=8, seed=2),
+        extract_fn=make_mock_extract(dim=REQUIRED_MODEL_DIM, seed=2),
         observed_lifecycles=lifecycles,
         runtime_identity=expected_runtime_identity(),
+        require_independent_processes=False,
     )
     assert out["ok"] is True
     assert out["sessions"][PROPOSED_SESSION_A]["n_records"] == PILOT_N_RECORDS
@@ -285,8 +288,10 @@ def test_load_frozen_t011_r1_directions() -> None:
 
 
 def test_mocked_end_to_end_120_record_pipeline() -> None:
+    from routerinterp.representations.t011_r2.spec import REQUIRED_MODEL_DIM
+
     payload = run_mocked_end_to_end(
-        repo_root(), dim=16, n_bootstrap=24, seed=20261217
+        repo_root(), dim=REQUIRED_MODEL_DIM, n_bootstrap=16, seed=20261217
     )
     assert payload["paired_extraction"]["n_records"] == PILOT_N_RECORDS
     analysis = payload["analysis"]

@@ -1,0 +1,13 @@
+{
+  "PRODUCTION_READINESS.md": "d9e6bf4f156ef6058bcdcde7da38d7ba6b99e540f5dcda5765cbff10412b5a3b",
+  "analysis_component_decisions.json": "cae937ac24f3fdc33ce8096e53e244038a498fab36668f6ae3bcbdc5d0e0b350",
+  "defect_inventory.json": "ce76559faeb873bd77652e8bc481eb3880952f00fa5107f0abafd7fcd8494721",
+  "expenditure_runtime_estimate.json": "66db47d35f66f177e032ad834ae98751bda7dd35aee0aa3e112e4082c11eb40d",
+  "modal_preflight.json": "f1fded8afec3c1ebc941e506708b0d6a82c67f358de2d8a3b79339c996e3c867",
+  "production_path_verification.json": "9b876ad5247cda1a2236922fb47daca448a2e462b57521cdc707b9d3eaa4c8a0",
+  "production_spec.json": "329ac763e38ebeacba0da8a215cd7c329cfe0ae81c55368dd84799f58e760eca",
+  "proposed_modal_command.json": "2b163e83de6c6e7e632bec7c7f483fc12fd1276c6ec6f692cab86d687aae71e4",
+  "provenance.json": "64a740e3460239475e45e8e56262ebd751538ba4f6fc609de30d19f08cf74067",
+  "remaining_limitations.json": "a133829c9525de4f06d868eb826b9bd7ac753e774e2c201aecdc438d23f2543a",
+  "summary.json": "af5d60759551fa12c70816f7bffc479e4bbd4716ba70f07a719f5c46cbf488eb"
+}

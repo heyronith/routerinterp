@@ -1,0 +1,6 @@
+{
+  "acceptance_criteria": "Acceptance criteria were not silently modified; insufficient evidence yields inconclusive.",
+  "gpu_execution": "Paid Modal GPU execution is implemented but not authorized under $0.",
+  "lexical_residualization": "T011-R1 addendum residualization retains an indirect cross-fold dependency; primary nested path does not. Not recomputed here.",
+  "permutation_convergence_diagnostics": "Permutation solver diagnostics were not rerun; treat unavailable diagnostics as inconclusive, never as pass."
+}
