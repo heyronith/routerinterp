@@ -132,7 +132,7 @@ def test_pins_include_checkpoint_tokenizer_hardware() -> None:
     assert HARDWARE_PINS["gpu"] == "L40S"
     assert PILOT_N_RECORDS == 120
     assert PILOT_PLANNING_CEILING_USD == 1.69
-    assert TASK_ID == "T011-R2-A"
+    assert TASK_ID == "T011-R2-A-R1"
 
 
 def test_budget_safeguard_blocks_paid_spend() -> None:
@@ -171,8 +171,13 @@ def test_dry_run_preflight(tmp_path: Path) -> None:
 
 
 def test_synthetic_reproducibility_pipeline() -> None:
+    from routerinterp.representations.t011_r2.spec import (
+        N_ITERATIONS,
+        PRESCRIBED_CONTRASTS,
+    )
+
     n_topics = 12
-    n_iter = 2
+    n_iter = N_ITERATIONS
     dim = 8
     rng = np.random.Generator(np.random.PCG64(7))
     record_ids = []
@@ -210,21 +215,22 @@ def test_synthetic_reproducibility_pipeline() -> None:
             for rid in record_ids
         },
     }
-    labels = np.asarray([1 if c == "desperation" else 0 for c in categories], dtype=int)
     report = run_synthetic_reproducibility_analysis(
         record_ids=record_ids,
         topics=topics,
         categories=categories,
         original_sessions=original_sessions,
         activations=activations,
-        labels_by_contrast={"desperation_versus_other_affect_on_pilot_subset": labels},
         seed=11,
+        n_bootstrap=32,
     )
     for pair in PAIRWISE_COMPARES:
         assert pair in report["activation_comparisons"]
-        assert pair in report["projection_comparisons"]
+    for contrast in PRESCRIBED_CONTRASTS:
+        assert contrast in report["projection_comparisons"]["by_contrast"]
     hist_a = report["activation_comparisons"]["historical_versus_session_a"]
     assert hist_a["historical_discrepancy_by_original_session_and_category"]
     assert "gate" in report["session_probe"]
     assert report["session_probe"]["grouping"] == "topic"
     assert report["direction_comparisons"]["estimate_on"].startswith("identical")
+    assert "unified_decision" in report

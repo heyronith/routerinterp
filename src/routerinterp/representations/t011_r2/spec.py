@@ -1,14 +1,15 @@
-"""Frozen T011-R2-A reproducibility protocol. T011-R1 thresholds unchanged."""
+"""Frozen T011-R2-A-R1 execution-readiness protocol. T011-R1 thresholds unchanged."""
 
 from __future__ import annotations
 
-TASK_ID = "T011-R2-A"
-TASK_LABEL = "T011-R2-A"
-PARENT_TASK_ID = "T011-R2"
-BASELINE = "8cbe8dbea10f69aa093a9f57ffa0d16229c20f58"
+TASK_ID = "T011-R2-A-R1"
+TASK_LABEL = "T011-R2-A-R1"
+PARENT_TASK_ID = "T011-R2-A"
+BASELINE = "38cb720874a2dc29ba2e70af9c9e52d7b2a7672f"
 BASELINE_COMMIT = BASELINE
 EVIDENCE_DIRNAME = "t011_r2"
 PROTOCOL_DIRNAME = "protocol"
+READINESS_DIRNAME = "readiness"
 PARENT_EVIDENCE_DIRNAME = "t011_r1"
 SAMPLE_SEED = 20261217
 TARGET_CATEGORIES = (
@@ -24,10 +25,17 @@ FULL_N_TOPICS = 60
 PILOT_N_RECORDS = (
     PILOT_N_TOPICS * len(TARGET_CATEGORIES) * RECORDS_PER_TOPIC_PER_CATEGORY
 )
+N_ITERATIONS = 8  # all recurrence iterations; end-of-core is index 7
 PROPOSED_SESSION_A = "t011_r2_session_a_controlled"
 PROPOSED_SESSION_B = "t011_r2_session_b_controlled"
 HISTORICAL_SESSION_RECOVERED = "t010_b_recovered_primary"
 HISTORICAL_SESSION_RESUME = "t010_b_r1_new_extraction"
+
+PRESCRIBED_CONTRASTS = (
+    "desperation_versus_other_affect_on_pilot_subset",
+    "relaxation_versus_other_affect_on_pilot_subset",
+    "relaxation_versus_calmness_on_pilot_subset",
+)
 
 # Planning cost anchors (unchanged); pilot ceiling retained pending authorization.
 T010_B_R1_MEASURED_USD = 0.4434424
@@ -60,7 +68,7 @@ EXTRACTION_PINS = {
     "pinned_image_id": "im-9L567yuhHDNcr53kiOtBEC",
     "torch_cuda_pin": "2.6.0+cu124",
     "capture_site": "end_of_core_carried_state_before_input_reinjection",
-    "n_recurrences": 8,
+    "n_recurrences": N_ITERATIONS,
     "physical_layer": 19,
     "batch_size": 1,
     "add_bos": True,
@@ -85,8 +93,9 @@ DIRECTION_MODES = {
         "definitions; primary acceptance target for direction cosine"
     ),
     "full_discovery_frozen": (
-        "frozen T011-R1 end-of-core directions from full discovery; "
-        "reporting-only comparison, not the primary gate"
+        "frozen T011-R1 end-of-core / per-iteration full_discovery directions; "
+        "reporting-only comparison and projection diagnostics, not the "
+        "primary gate"
     ),
 }
 
@@ -115,6 +124,9 @@ ACCEPTANCE_CRITERIA = {
     "forbid_automatic_retries": True,
     "forbid_threshold_modification_after_results": True,
     "require_clean_committed_execution_sha": True,
+    # Historical reproducibility may not hide construct-specific failures.
+    "require_historical_primary_constructs_individually": True,
+    "historical_primary_constructs": ("desperation", "relaxation"),
 }
 
 # Prespecified aggregation across categories and iterations.
@@ -128,17 +140,20 @@ AGGREGATION_RULES = {
             "overall_median_meets_threshold",
             "at_least_three_of_four_categories_meet_within_category_median",
         ],
+        "historical_pass_requires": [
+            "overall_median_meets_threshold",
+            "desperation_category_median_meets_threshold",
+            "relaxation_category_median_meets_threshold",
+        ],
         "insufficient_precision": (
             "ci95_width > max_ci_width_for_decisive_call → inconclusive"
         ),
     },
     "direction_identical_sample": {
-        "contrasts": [
-            "desperation_versus_other_affect_on_pilot_subset",
-            "relaxation_versus_other_affect_on_pilot_subset",
-            "relaxation_versus_calmness_on_pilot_subset",
-        ],
+        "contrasts": list(PRESCRIBED_CONTRASTS),
+        "n_iterations": N_ITERATIONS,
         "estimate_on": "identical_pilot_records_and_contrast_definitions",
+        "sample_masks": "contrast_specific",
         "compare": [
             "session_a_versus_session_b",
             "historical_versus_session_a",
@@ -147,6 +162,16 @@ AGGREGATION_RULES = {
         "distinguish_from": "full_discovery_frozen_t011_r1_eoc_directions",
         "within_contrast_summary": "median_across_iterations",
         "across_contrast_summary": "median_across_contrasts",
+        "pass_requires": [
+            "overall_median_meets_threshold",
+            "every_contrast_median_meets_threshold",
+        ],
+    },
+    "projection_identical_sample": {
+        "contrasts": list(PRESCRIBED_CONTRASTS),
+        "n_iterations": N_ITERATIONS,
+        "sample_masks": "contrast_specific",
+        "spearman": "tie_aware_average_ranks",
         "pass_requires": [
             "overall_median_meets_threshold",
             "every_contrast_median_meets_threshold",
@@ -173,11 +198,22 @@ AGGREGATION_RULES = {
         ],
         "decision_role": "reporting_only_not_primary_gate",
     },
+    "unified_decision": {
+        "components": [
+            "activation",
+            "direction_identical_sample",
+            "projection_identical_sample",
+            "session_probe",
+        ],
+        "pass": "every_component_pass",
+        "fail": "any_component_fail",
+        "inconclusive": "otherwise_including_any_inconclusive",
+    },
 }
 
 SPEC_NOTES = {
     "budget_usd": 0.0,
-    "protocol_finalization_only": True,
+    "execution_readiness_only": True,
     "gpu_execution_authorized": False,
     "pilot_planning_ceiling_usd_retained": PILOT_PLANNING_CEILING_USD,
     "permutation_rerun": False,
@@ -188,4 +224,6 @@ SPEC_NOTES = {
     "retains_120_record_pilot": True,
     "sample_seed": SAMPLE_SEED,
     "acceptance_criteria_frozen_before_execution": True,
+    "n_iterations": N_ITERATIONS,
+    "prescribed_contrasts": list(PRESCRIBED_CONTRASTS),
 }

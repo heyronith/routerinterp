@@ -1,0 +1,23 @@
+{
+  "baseline": "38cb720874a2dc29ba2e70af9c9e52d7b2a7672f",
+  "budget_usd": 0.0,
+  "component_decisions": {
+    "activation": "pass",
+    "direction_identical_sample": "pass",
+    "projection_identical_sample": "pass",
+    "session_probe": "pass"
+  },
+  "frozen_direction_source": "synthetic_matching_dim",
+  "git_commit_sha": "38cb720874a2dc29ba2e70af9c9e52d7b2a7672f",
+  "gpu_jobs_executed": false,
+  "ok": true,
+  "permutation_rerun": false,
+  "pilot_n_records_retained": 120,
+  "pilot_planning_ceiling_usd_retained": 1.69,
+  "recorded_at_utc": "2026-12-18T03:44:35.690205+00:00",
+  "t012_started": false,
+  "task": "T011-R2-A-R1",
+  "test_narratives_accessed": false,
+  "unified_decision": "pass",
+  "working_tree": "dirty"
+}

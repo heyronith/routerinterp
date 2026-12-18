@@ -1,4 +1,4 @@
-"""Paired reproducibility metrics and acceptance decisions for T011-R2-A."""
+"""Paired reproducibility metrics and acceptance decisions for T011-R2-A-R1."""
 
 from __future__ import annotations
 
@@ -20,11 +20,35 @@ def paired_l2(a: np.ndarray, b: np.ndarray) -> float:
     return float(np.linalg.norm(a - b))
 
 
+def _average_ranks(values: np.ndarray) -> np.ndarray:
+    """Assign average ranks for ties (1-based ranks, midrank for ties)."""
+    values = np.asarray(values, dtype=float)
+    n = values.size
+    order = np.argsort(values, kind="mergesort")
+    ranks = np.empty(n, dtype=float)
+    i = 0
+    while i < n:
+        j = i + 1
+        while j < n and values[order[j]] == values[order[i]]:
+            j += 1
+        # Ranks are 1-based; average for the tied block.
+        avg = 0.5 * (i + 1 + j)
+        ranks[order[i:j]] = avg
+        i = j
+    return ranks
+
+
 def spearman_rho(x: np.ndarray, y: np.ndarray) -> float | None:
-    if x.size < 3:
+    """Tie-aware Spearman correlation using average ranks."""
+    x = np.asarray(x, dtype=float)
+    y = np.asarray(y, dtype=float)
+    if x.size != y.size or x.size < 3:
         return None
-    rx = x.argsort().argsort().astype(float)
-    ry = y.argsort().argsort().astype(float)
+    finite = np.isfinite(x) & np.isfinite(y)
+    if finite.sum() < 3:
+        return None
+    rx = _average_ranks(x[finite])
+    ry = _average_ranks(y[finite])
     rx -= rx.mean()
     ry -= ry.mean()
     denom = float(np.sqrt((rx * rx).sum() * (ry * ry).sum()))
@@ -147,6 +171,18 @@ def evaluate_session_probe_gate(
         n_clusters=bootstrap.get("n_topics"),
     )
     return {"decision": decision, "bootstrap": bootstrap}
+
+
+def unify_decisions(component_decisions: dict[str, Decision]) -> Decision:
+    """Unified pass/fail/inconclusive across analysis components."""
+    if not component_decisions:
+        return "inconclusive"
+    values = list(component_decisions.values())
+    if any(v == "fail" for v in values):
+        return "fail"
+    if all(v == "pass" for v in values):
+        return "pass"
+    return "inconclusive"
 
 
 def topic_grouped_session_probe(

@@ -74,10 +74,12 @@ def simulate_independent_lifecycles_for_tests() -> dict[str, dict[str, Any]]:
             "pid": 11001,
             "model_init_id": "init-a-" + str(os.getpid()),
             "process_isolation": "separate_os_process_required",
+            "model_initialization": "cold_load_from_pinned_checkpoint",
         },
         PROPOSED_SESSION_B: {
             "pid": 11002,
             "model_init_id": "init-b-" + str(os.getpid()),
             "process_isolation": "separate_os_process_required",
+            "model_initialization": "cold_load_from_pinned_checkpoint",
         },
     }

@@ -1,0 +1,130 @@
+{
+  "acceptance_criteria_frozen_before_execution": {
+    "balanced_session_probe_auroc_ci95_high_max": 0.6,
+    "direction_cosine_identical_sample_min": 0.9,
+    "forbid_automatic_retries": true,
+    "forbid_sealed_test_access": true,
+    "forbid_threshold_modification_after_results": true,
+    "historical_primary_constructs": [
+      "desperation",
+      "relaxation"
+    ],
+    "max_ci_width_for_decisive_call": 0.2,
+    "min_topic_clusters_for_session_probe": 10,
+    "paired_activation_cosine_ci95_low_min": 0.9,
+    "paired_activation_median_cosine_min": 0.95,
+    "preserves_t011_r1_thresholds": true,
+    "projection_spearman_identical_sample_min": 0.9,
+    "require_clean_committed_execution_sha": true,
+    "require_historical_primary_constructs_individually": true,
+    "require_identical_record_ids_and_texts": true,
+    "require_independent_controlled_sessions": true
+  },
+  "activation_reproducibility": [
+    "paired_cosine_similarity_by_iteration",
+    "paired_l2_distance_by_iteration",
+    "median_and_topic_clustered_bootstrap_ci",
+    "historical_versus_a_b_and_a_versus_b",
+    "historical_discrepancy_stratified_by_original_session_and_category"
+  ],
+  "aggregation_rules_prespecified": {
+    "activation_and_projection": {
+      "across_category_summary": "median_across_categories",
+      "bootstrap": "topic_clustered_resampling_keeping_paired_records_together",
+      "historical_pass_requires": [
+        "overall_median_meets_threshold",
+        "desperation_category_median_meets_threshold",
+        "relaxation_category_median_meets_threshold"
+      ],
+      "insufficient_precision": "ci95_width > max_ci_width_for_decisive_call \u2192 inconclusive",
+      "pass_requires": [
+        "overall_median_meets_threshold",
+        "at_least_three_of_four_categories_meet_within_category_median"
+      ],
+      "unit": "record_pair_by_iteration",
+      "within_category_summary": "median_across_iterations"
+    },
+    "direction_identical_sample": {
+      "across_contrast_summary": "median_across_contrasts",
+      "compare": [
+        "session_a_versus_session_b",
+        "historical_versus_session_a",
+        "historical_versus_session_b"
+      ],
+      "contrasts": [
+        "desperation_versus_other_affect_on_pilot_subset",
+        "relaxation_versus_other_affect_on_pilot_subset",
+        "relaxation_versus_calmness_on_pilot_subset"
+      ],
+      "distinguish_from": "full_discovery_frozen_t011_r1_eoc_directions",
+      "estimate_on": "identical_pilot_records_and_contrast_definitions",
+      "n_iterations": 8,
+      "pass_requires": [
+        "overall_median_meets_threshold",
+        "every_contrast_median_meets_threshold"
+      ],
+      "sample_masks": "contrast_specific",
+      "within_contrast_summary": "median_across_iterations"
+    },
+    "historical_discrepancy_reporting": {
+      "decision_role": "reporting_only_not_primary_gate",
+      "metrics": [
+        "activation_cosine_historical_versus_a",
+        "activation_cosine_historical_versus_b",
+        "projection_spearman_historical_versus_a",
+        "projection_spearman_historical_versus_b"
+      ],
+      "stratify_by": [
+        "original_extraction_session",
+        "research_category"
+      ]
+    },
+    "projection_identical_sample": {
+      "contrasts": [
+        "desperation_versus_other_affect_on_pilot_subset",
+        "relaxation_versus_other_affect_on_pilot_subset",
+        "relaxation_versus_calmness_on_pilot_subset"
+      ],
+      "n_iterations": 8,
+      "pass_requires": [
+        "overall_median_meets_threshold",
+        "every_contrast_median_meets_threshold"
+      ],
+      "sample_masks": "contrast_specific",
+      "spearman": "tie_aware_average_ranks"
+    },
+    "session_probe": {
+      "bootstrap_grouping": "topic",
+      "cv_grouping": "topic",
+      "fail": "ci95_low > balanced_session_probe_auroc_ci95_high_max",
+      "inconclusive": "neither pass nor fail, including insufficient precision (ci width too large or topic-cluster count below minimum)",
+      "paired_records_stay_together": true,
+      "pass": "ci95_high <= balanced_session_probe_auroc_ci95_high_max"
+    },
+    "unified_decision": {
+      "components": [
+        "activation",
+        "direction_identical_sample",
+        "projection_identical_sample",
+        "session_probe"
+      ],
+      "fail": "any_component_fail",
+      "inconclusive": "otherwise_including_any_inconclusive",
+      "pass": "every_component_pass"
+    }
+  },
+  "direction_reproducibility": [
+    "identical_sample_direction_cosine_across_sessions",
+    "distinguish_identical_sample_from_full_discovery_frozen_eoc"
+  ],
+  "projection_reproducibility": [
+    "spearman_of_paired_projections_historical_a_b",
+    "topic_clustered_bootstrap_with_pairs_together"
+  ],
+  "session_confound_check": [
+    "topic_grouped_logistic_session_probe_on_balanced_paired_set",
+    "upper_95pct_ci_le_0_60_for_pass",
+    "insufficient_precision_is_inconclusive_not_pass"
+  ],
+  "t011_r1_thresholds_preserved": true
+}

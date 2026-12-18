@@ -39,6 +39,7 @@ from routerinterp.representations.t011_r2.spec import (
     EVIDENCE_DIRNAME,
     EXTRACTION_PINS,
     HARDWARE_PINS,
+    N_ITERATIONS,
     PAIRWISE_COMPARES,
     PILOT_N_RECORDS,
     PILOT_PLANNING_CEILING_USD,
@@ -64,7 +65,7 @@ def _load_pilot_record_ids(evidence: Path) -> list[dict[str, Any]]:
 def _synthetic_activations(
     records: list[dict[str, Any]],
     *,
-    n_iter: int = 2,
+    n_iter: int = N_ITERATIONS,
     dim: int = 16,
     seed: int = SAMPLE_SEED,
 ) -> dict[str, Any]:
@@ -73,7 +74,9 @@ def _synthetic_activations(
     record_ids = [r["record_id"] for r in records]
     topics = [r["topic"] for r in records]
     categories = [r["research_category"] for r in records]
-    original_sessions = [r.get("session", "unknown") for r in records]
+    original_sessions = [
+        r.get("original_session", r.get("session", "unknown")) for r in records
+    ]
     base: dict[str, np.ndarray] = {}
     for rid in record_ids:
         base[rid] = rng.normal(size=(n_iter, dim)).astype(np.float64)
@@ -88,21 +91,13 @@ def _synthetic_activations(
             for rid in record_ids
         },
     }
-    # Binary contrast labels by category membership (desperation vs other).
-    labels = np.asarray([1 if c == "desperation" else 0 for c in categories], dtype=int)
-    labels_relax = np.asarray(
-        [1 if c == "relaxation" else 0 for c in categories], dtype=int
-    )
     return {
         "record_ids": record_ids,
         "topics": topics,
         "categories": categories,
         "original_sessions": original_sessions,
         "activations": activations,
-        "labels_by_contrast": {
-            "desperation_versus_other_affect_on_pilot_subset": labels,
-            "relaxation_versus_other_affect_on_pilot_subset": labels_relax,
-        },
+        "labels_by_contrast": {},
     }
 
 
@@ -124,6 +119,7 @@ def run_protocol_package(root: Path) -> dict[str, Any]:
         activations=synth["activations"],
         labels_by_contrast=synth["labels_by_contrast"],
         seed=SAMPLE_SEED,
+        n_bootstrap=64,
     )
     lifecycle_observed = simulate_independent_lifecycles_for_tests()
     lifecycle_check = assert_independent_lifecycles(lifecycle_observed)

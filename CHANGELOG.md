@@ -4,6 +4,15 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T011-R2-A-R1 — Final execution readiness (2026-12-17)
+
+- Corrected contrasts×iterations with sample masks, tie-aware Spearman, unified
+  decisions, and historical primary-construct gates; restored frozen T011-R1
+  projection diagnostics.
+- Added guarded Modal Path-C extraction entrypoint with pin/budget verification
+  and independent A/B lifecycles; mocked end-to-end 120-record pipeline.
+- `$0`; no GPU/T012/sealed-test. Evidence `execution_records/t011_r2/readiness/`.
+
 ### T011-R2-A — Reproducibility protocol finalization (2026-12-17)
 
 - Finalized the paired session-reproducibility protocol before GPU execution:

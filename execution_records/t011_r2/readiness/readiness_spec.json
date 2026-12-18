@@ -1,0 +1,163 @@
+{
+  "acceptance_criteria": {
+    "balanced_session_probe_auroc_ci95_high_max": 0.6,
+    "direction_cosine_identical_sample_min": 0.9,
+    "forbid_automatic_retries": true,
+    "forbid_sealed_test_access": true,
+    "forbid_threshold_modification_after_results": true,
+    "historical_primary_constructs": [
+      "desperation",
+      "relaxation"
+    ],
+    "max_ci_width_for_decisive_call": 0.2,
+    "min_topic_clusters_for_session_probe": 10,
+    "paired_activation_cosine_ci95_low_min": 0.9,
+    "paired_activation_median_cosine_min": 0.95,
+    "preserves_t011_r1_thresholds": true,
+    "projection_spearman_identical_sample_min": 0.9,
+    "require_clean_committed_execution_sha": true,
+    "require_historical_primary_constructs_individually": true,
+    "require_identical_record_ids_and_texts": true,
+    "require_independent_controlled_sessions": true
+  },
+  "aggregation_rules": {
+    "activation_and_projection": {
+      "across_category_summary": "median_across_categories",
+      "bootstrap": "topic_clustered_resampling_keeping_paired_records_together",
+      "historical_pass_requires": [
+        "overall_median_meets_threshold",
+        "desperation_category_median_meets_threshold",
+        "relaxation_category_median_meets_threshold"
+      ],
+      "insufficient_precision": "ci95_width > max_ci_width_for_decisive_call \u2192 inconclusive",
+      "pass_requires": [
+        "overall_median_meets_threshold",
+        "at_least_three_of_four_categories_meet_within_category_median"
+      ],
+      "unit": "record_pair_by_iteration",
+      "within_category_summary": "median_across_iterations"
+    },
+    "direction_identical_sample": {
+      "across_contrast_summary": "median_across_contrasts",
+      "compare": [
+        "session_a_versus_session_b",
+        "historical_versus_session_a",
+        "historical_versus_session_b"
+      ],
+      "contrasts": [
+        "desperation_versus_other_affect_on_pilot_subset",
+        "relaxation_versus_other_affect_on_pilot_subset",
+        "relaxation_versus_calmness_on_pilot_subset"
+      ],
+      "distinguish_from": "full_discovery_frozen_t011_r1_eoc_directions",
+      "estimate_on": "identical_pilot_records_and_contrast_definitions",
+      "n_iterations": 8,
+      "pass_requires": [
+        "overall_median_meets_threshold",
+        "every_contrast_median_meets_threshold"
+      ],
+      "sample_masks": "contrast_specific",
+      "within_contrast_summary": "median_across_iterations"
+    },
+    "historical_discrepancy_reporting": {
+      "decision_role": "reporting_only_not_primary_gate",
+      "metrics": [
+        "activation_cosine_historical_versus_a",
+        "activation_cosine_historical_versus_b",
+        "projection_spearman_historical_versus_a",
+        "projection_spearman_historical_versus_b"
+      ],
+      "stratify_by": [
+        "original_extraction_session",
+        "research_category"
+      ]
+    },
+    "projection_identical_sample": {
+      "contrasts": [
+        "desperation_versus_other_affect_on_pilot_subset",
+        "relaxation_versus_other_affect_on_pilot_subset",
+        "relaxation_versus_calmness_on_pilot_subset"
+      ],
+      "n_iterations": 8,
+      "pass_requires": [
+        "overall_median_meets_threshold",
+        "every_contrast_median_meets_threshold"
+      ],
+      "sample_masks": "contrast_specific",
+      "spearman": "tie_aware_average_ranks"
+    },
+    "session_probe": {
+      "bootstrap_grouping": "topic",
+      "cv_grouping": "topic",
+      "fail": "ci95_low > balanced_session_probe_auroc_ci95_high_max",
+      "inconclusive": "neither pass nor fail, including insufficient precision (ci width too large or topic-cluster count below minimum)",
+      "paired_records_stay_together": true,
+      "pass": "ci95_high <= balanced_session_probe_auroc_ci95_high_max"
+    },
+    "unified_decision": {
+      "components": [
+        "activation",
+        "direction_identical_sample",
+        "projection_identical_sample",
+        "session_probe"
+      ],
+      "fail": "any_component_fail",
+      "inconclusive": "otherwise_including_any_inconclusive",
+      "pass": "every_component_pass"
+    }
+  },
+  "baseline": "38cb720874a2dc29ba2e70af9c9e52d7b2a7672f",
+  "extraction_pins": {
+    "add_bos": true,
+    "add_eos": false,
+    "batch_size": 1,
+    "capture_site": "end_of_core_carried_state_before_input_reinjection",
+    "checkpoint_hash": "9737e9164c83537845fc809a1f5217655f7587e3e0c29b632c77ff02dc33b421",
+    "checkpoint_id": "checkpoint_0119210",
+    "dtype": "bfloat16",
+    "gpu": "L40S",
+    "hub_id": "IFM/LoopedLM-P1-moe-huginn-500b",
+    "hub_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+    "independent_model_initialization_per_session": true,
+    "independent_process_per_session": true,
+    "inference_mode_required": true,
+    "n_recurrences": 8,
+    "path_id": "C",
+    "physical_layer": 19,
+    "pinned_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+    "policy_id": "ITR-01-R3-path-C-locked",
+    "special_token_policy": "bos_no_eos",
+    "tokenizer_json_sha256": "e0046eb3a1adc60249aa5310d1adfdb7ae5159f4a22126ac44b260fb424ac944",
+    "tokenizer_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+    "torch_cuda_pin": "2.6.0+cu124"
+  },
+  "n_iterations": 8,
+  "notes": {
+    "acceptance_criteria_frozen_before_execution": true,
+    "budget_usd": 0.0,
+    "execution_readiness_only": true,
+    "gpu_execution_authorized": false,
+    "n_iterations": 8,
+    "permutation_rerun": false,
+    "pilot_planning_ceiling_usd_retained": 1.69,
+    "prescribed_contrasts": [
+      "desperation_versus_other_affect_on_pilot_subset",
+      "relaxation_versus_other_affect_on_pilot_subset",
+      "relaxation_versus_calmness_on_pilot_subset"
+    ],
+    "preserves_existing_scientific_evidence": true,
+    "preserves_t011_r1_thresholds": true,
+    "retains_120_record_pilot": true,
+    "sample_seed": 20261217,
+    "sealed_test_access": false,
+    "t012": false
+  },
+  "pilot_n_records_retained": 120,
+  "pilot_planning_ceiling_usd_retained": 1.69,
+  "prescribed_contrasts": [
+    "desperation_versus_other_affect_on_pilot_subset",
+    "relaxation_versus_other_affect_on_pilot_subset",
+    "relaxation_versus_calmness_on_pilot_subset"
+  ],
+  "task": "T011-R2-A-R1"
+}

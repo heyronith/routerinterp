@@ -1,0 +1,77 @@
+{
+  "budget": {
+    "already_spent_usd": 0.0,
+    "authorized": false,
+    "budget_usd_this_task": 0.0,
+    "ceiling_usd": 1.69,
+    "ok": true,
+    "pilot_planning_ceiling_usd": 1.69,
+    "projected_usd": 0.0,
+    "remaining_usd": 1.69
+  },
+  "git_commit_sha": "mocked-local",
+  "modal_kwargs": {
+    "cpu": 4.0,
+    "gpu": "L40S",
+    "image_id": "im-9L567yuhHDNcr53kiOtBEC",
+    "max_containers": 1,
+    "memory": 16384,
+    "retries": 0,
+    "timeout": 7200
+  },
+  "n_recurrences": 8,
+  "ok": true,
+  "paid_execution_permitted": false,
+  "pilot_n_records": 120,
+  "pins": {
+    "ok": true,
+    "pins": {
+      "batch_size": 1,
+      "checkpoint_hash": "9737e9164c83537845fc809a1f5217655f7587e3e0c29b632c77ff02dc33b421",
+      "checkpoint_id": "checkpoint_0119210",
+      "dtype": "bfloat16",
+      "gpu": "L40S",
+      "hub_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+      "n_recurrences": 8,
+      "path_id": "C",
+      "physical_layer": 19,
+      "pinned_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+      "policy_id": "ITR-01-R3-path-C-locked",
+      "special_token_policy": "bos_no_eos",
+      "tokenizer_json_sha256": "e0046eb3a1adc60249aa5310d1adfdb7ae5159f4a22126ac44b260fb424ac944",
+      "tokenizer_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+      "torch_cuda_pin": "2.6.0+cu124"
+    },
+    "verified_fields": [
+      "policy_id",
+      "path_id",
+      "hub_revision",
+      "checkpoint_id",
+      "checkpoint_hash",
+      "tokenizer_revision",
+      "tokenizer_json_sha256",
+      "dtype",
+      "gpu",
+      "pinned_image_id",
+      "torch_cuda_pin",
+      "n_recurrences",
+      "physical_layer",
+      "batch_size",
+      "special_token_policy"
+    ]
+  },
+  "session_launch_plans": {
+    "t011_r2_session_a_controlled": {
+      "model_initialization": "cold_load_from_pinned_checkpoint",
+      "process_isolation": "separate_os_process_required",
+      "session_id": "t011_r2_session_a_controlled"
+    },
+    "t011_r2_session_b_controlled": {
+      "model_initialization": "cold_load_from_pinned_checkpoint",
+      "process_isolation": "separate_os_process_required",
+      "session_id": "t011_r2_session_b_controlled"
+    }
+  },
+  "task": "T011-R2-A-R1",
+  "working_tree": "clean"
+}

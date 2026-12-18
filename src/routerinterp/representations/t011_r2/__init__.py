@@ -1,1 +1,1 @@
-"""T011-R2 / T011-R2-A session reproducibility planning and protocol."""
+"""T011-R2 session reproducibility planning, protocol, and readiness."""

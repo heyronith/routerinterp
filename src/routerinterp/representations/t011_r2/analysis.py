@@ -1,4 +1,4 @@
-"""Local T011-R2-A reproducibility analysis (synthetic-capable; no GPU)."""
+"""Local T011-R2-A-R1 reproducibility analysis (synthetic-capable; no GPU)."""
 
 from __future__ import annotations
 
@@ -8,17 +8,30 @@ from typing import Any
 import numpy as np
 
 from routerinterp.representations.t011_r1.linear import unit_difference_of_means
+from routerinterp.representations.t011_r2.contrasts import (
+    contrast_mask_and_labels,
+    primary_constructs,
+)
+from routerinterp.representations.t011_r2.frozen_directions import (
+    frozen_projection_ranges,
+)
 from routerinterp.representations.t011_r2.metrics import (
+    Decision,
+    decide_threshold_with_precision,
     evaluate_activation_gate,
     paired_cosine,
     paired_l2,
     spearman_rho,
     topic_clustered_bootstrap_median,
     topic_grouped_session_probe,
+    unify_decisions,
 )
 from routerinterp.representations.t011_r2.spec import (
+    ACCEPTANCE_CRITERIA,
     AGGREGATION_RULES,
+    N_ITERATIONS,
     PAIRWISE_COMPARES,
+    PRESCRIBED_CONTRASTS,
     TARGET_CATEGORIES,
 )
 
@@ -40,11 +53,14 @@ def compare_activation_pairs(
     original_sessions: list[str],
     pair_name: str,
     seed: int,
+    n_bootstrap: int = 2000,
 ) -> dict[str, Any]:
     """Compare paired activations across iterations; stratify historical report."""
     if left.shape != right.shape:
         raise ValueError("activation tensors must share shape")
     n, n_iter, _dim = left.shape
+    if n_iter != N_ITERATIONS:
+        raise ValueError(f"expected {N_ITERATIONS} iterations, got {n_iter}")
     per_iter: dict[str, Any] = {}
     all_cos: list[float] = []
     all_topics: list[str] = []
@@ -64,6 +80,7 @@ def compare_activation_pairs(
             np.asarray(cosines, dtype=float),
             topics,
             seed=seed + iteration,
+            n_bootstrap=n_bootstrap,
         )
         per_iter[str(iteration)] = {
             "median_cosine": float(np.median(cosines)),
@@ -75,8 +92,8 @@ def compare_activation_pairs(
         np.asarray(all_cos, dtype=float),
         all_topics,
         seed=seed + 100,
+        n_bootstrap=n_bootstrap,
     )
-    # Category medians across iterations (flatten iterations per category).
     by_cat: dict[str, list[float]] = {cat: [] for cat in TARGET_CATEGORIES}
     for iteration in range(n_iter):
         for i in range(n):
@@ -86,12 +103,38 @@ def compare_activation_pairs(
     cat_medians = {
         cat: float(np.median(vals)) if vals else None for cat, vals in by_cat.items()
     }
+    threshold = float(ACCEPTANCE_CRITERIA["paired_activation_median_cosine_min"])
     n_cat_pass = sum(
-        1 for cat, med in cat_medians.items() if med is not None and med >= 0.95
+        1 for cat, med in cat_medians.items() if med is not None and med >= threshold
     )
     overall_gate = evaluate_activation_gate(overall)
-    decision = overall_gate["decision"]
-    if decision == "pass" and n_cat_pass < 3:
+    decision: Decision = overall_gate["decision"]
+    is_historical = pair_name.startswith("historical_")
+    if is_historical and ACCEPTANCE_CRITERIA[
+        "require_historical_primary_constructs_individually"
+    ]:
+        primary_ok = all(
+            cat_medians.get(cat) is not None and cat_medians[cat] >= threshold
+            for cat in primary_constructs()
+        )
+        if decision == "pass" and not primary_ok:
+            # Aggregate must not conceal construct-specific historical failure.
+            if any(
+                cat_medians.get(cat) is not None and cat_medians[cat] < threshold
+                for cat in primary_constructs()
+            ):
+                decision = "fail"
+            else:
+                decision = "inconclusive"
+        elif decision != "fail" and not primary_ok:
+            if any(
+                cat_medians.get(cat) is not None and cat_medians[cat] < threshold
+                for cat in primary_constructs()
+            ):
+                decision = "fail"
+            else:
+                decision = "inconclusive"
+    elif decision == "pass" and n_cat_pass < 3:
         decision = "inconclusive"
     historical_strata = {
         key: {
@@ -105,10 +148,13 @@ def compare_activation_pairs(
         "per_iteration": per_iter,
         "overall_bootstrap": overall,
         "category_medians": cat_medians,
-        "n_categories_meeting_median_0_95": n_cat_pass,
+        "n_categories_meeting_median_threshold": n_cat_pass,
+        "primary_construct_medians": {
+            cat: cat_medians.get(cat) for cat in primary_constructs()
+        },
         "decision": decision,
         "historical_discrepancy_by_original_session_and_category": (
-            historical_strata if pair_name.startswith("historical_") else None
+            historical_strata if is_historical else None
         ),
         "aggregation": AGGREGATION_RULES["activation_and_projection"],
     }
@@ -121,19 +167,46 @@ def estimate_identical_sample_direction(
     return unit_difference_of_means(features, labels)
 
 
-def compare_identical_sample_directions(
-    directions: dict[str, dict[str, np.ndarray]],
+def estimate_directions_all_contrasts_iterations(
+    tensor: np.ndarray,
+    categories: list[str],
     *,
-    frozen_full_discovery: dict[str, np.ndarray] | None,
+    contrasts: tuple[str, ...] = PRESCRIBED_CONTRASTS,
+) -> dict[str, dict[int, np.ndarray]]:
+    """Estimate identical-sample directions for each contrast × iteration.
+
+    Uses contrast-specific sample masks. ``tensor`` shape (n, n_iter, d).
+    """
+    if tensor.shape[1] != N_ITERATIONS:
+        raise ValueError(f"expected {N_ITERATIONS} iterations, got {tensor.shape[1]}")
+    out: dict[str, dict[int, np.ndarray]] = {}
+    for contrast in contrasts:
+        mask, labels = contrast_mask_and_labels(categories, contrast)
+        by_iter: dict[int, np.ndarray] = {}
+        for iteration in range(N_ITERATIONS):
+            feats = tensor[mask, iteration, :]
+            by_iter[iteration] = estimate_identical_sample_direction(feats, labels)
+        out[contrast] = by_iter
+    return out
+
+
+def compare_identical_sample_directions(
+    directions: dict[str, dict[str, dict[int, np.ndarray]]],
+    *,
+    frozen_full_discovery: dict[str, dict[int, np.ndarray]] | None,
     seed: int,
 ) -> dict[str, Any]:
-    """Compare directions fit on identical pilot samples/contrasts.
+    """Compare directions fit on identical pilot samples/contrasts/iterations.
 
-    ``directions[session][contrast]`` are unit vectors. Distinguishes these from
-    optional full-discovery frozen T011-R1 EOC directions (reporting only).
+    ``directions[session][contrast][iteration]`` are unit vectors.
     """
+    for session_name, by_contrast in directions.items():
+        missing = [c for c in PRESCRIBED_CONTRASTS if c not in by_contrast]
+        if missing:
+            raise KeyError(
+                f"session {session_name} missing prescribed contrasts: {missing}"
+            )
     sessions = sorted(directions)
-    contrasts = sorted({c for sess in sessions for c in directions[sess]})
     pairwise: dict[str, Any] = {}
     for a, b in (
         ("historical", "session_a"),
@@ -142,34 +215,82 @@ def compare_identical_sample_directions(
     ):
         if a not in directions or b not in directions:
             continue
-        cos_by_contrast = {}
-        values = []
-        for contrast in contrasts:
+        cos_by_contrast: dict[str, Any] = {}
+        contrast_medians: list[float] = []
+        for contrast in PRESCRIBED_CONTRASTS:
             if contrast not in directions[a] or contrast not in directions[b]:
-                continue
-            c = paired_cosine(directions[a][contrast], directions[b][contrast])
-            cos_by_contrast[contrast] = c
-            values.append(c)
+                raise KeyError(f"missing contrast {contrast} for direction compare")
+            per_iter = {}
+            values = []
+            for iteration in range(N_ITERATIONS):
+                if (
+                    iteration not in directions[a][contrast]
+                    or iteration not in directions[b][contrast]
+                ):
+                    raise KeyError(
+                        f"missing iteration {iteration} for contrast {contrast}"
+                    )
+                c = paired_cosine(
+                    directions[a][contrast][iteration],
+                    directions[b][contrast][iteration],
+                )
+                per_iter[str(iteration)] = c
+                values.append(c)
+            med = float(np.median(values))
+            cos_by_contrast[contrast] = {
+                "per_iteration": per_iter,
+                "median_across_iterations": med,
+            }
+            contrast_medians.append(med)
+        overall = float(np.median(contrast_medians)) if contrast_medians else None
+        threshold = float(ACCEPTANCE_CRITERIA["direction_cosine_identical_sample_min"])
+        every_ok = bool(contrast_medians) and all(
+            m >= threshold for m in contrast_medians
+        )
+        if overall is None:
+            decision: Decision = "inconclusive"
+        elif overall >= threshold and every_ok:
+            decision = "pass"
+        elif overall < threshold or any(m < threshold for m in contrast_medians):
+            decision = "fail"
+        else:
+            decision = "inconclusive"
         pairwise[f"{a}_versus_{b}"] = {
             "by_contrast": cos_by_contrast,
-            "median": float(np.median(values)) if values else None,
-            "all_contrasts_ge_0_90": bool(values and all(v >= 0.90 for v in values)),
+            "median_across_contrasts": overall,
+            "every_contrast_median_meets_threshold": every_ok,
+            "decision": decision,
         }
     frozen_report = None
     if frozen_full_discovery is not None:
         frozen_report = {}
         for session in sessions:
-            frozen_report[session] = {
-                contrast: paired_cosine(
-                    directions[session][contrast], frozen_full_discovery[contrast]
-                )
-                for contrast in contrasts
-                if contrast in directions[session] and contrast in frozen_full_discovery
-            }
+            frozen_report[session] = {}
+            for contrast in PRESCRIBED_CONTRASTS:
+                if contrast not in directions[session]:
+                    continue
+                frozen_report[session][contrast] = {
+                    str(iteration): paired_cosine(
+                        directions[session][contrast][iteration],
+                        frozen_full_discovery[contrast][iteration],
+                    )
+                    for iteration in range(N_ITERATIONS)
+                    if iteration in frozen_full_discovery.get(contrast, {})
+                }
+    # Aggregate decision across session pairs that exist.
+    pair_decisions = {
+        name: payload["decision"] for name, payload in pairwise.items()
+    }
     return {
         "estimate_on": "identical_pilot_records_and_contrast_definitions",
+        "sample_masks": "contrast_specific",
+        "n_iterations": N_ITERATIONS,
+        "contrasts": list(PRESCRIBED_CONTRASTS),
         "pairwise_identical_sample": pairwise,
-        "cosine_to_full_discovery_frozen_t011_r1_eoc": frozen_report,
+        "cosine_to_full_discovery_frozen_t011_r1": frozen_report,
+        "decision": (
+            unify_decisions(pair_decisions) if pair_decisions else "inconclusive"
+        ),
         "note": (
             "Identical-sample directions are the acceptance target. "
             "Cosines to full-discovery frozen directions are reporting-only."
@@ -186,9 +307,12 @@ def compare_projection_pairs(
     topics: list[str],
     pair_name: str,
     seed: int,
+    n_bootstrap: int = 2000,
 ) -> dict[str, Any]:
-    """left/right are projection scalars shape (n, n_iter)."""
+    """left/right are projection scalars shape (n_masked, n_iter)."""
     n, n_iter = left.shape
+    if n_iter != N_ITERATIONS:
+        raise ValueError(f"expected {N_ITERATIONS} iterations, got {n_iter}")
     rhos = []
     rho_topics: list[str] = []
     per_iter = {}
@@ -196,8 +320,6 @@ def compare_projection_pairs(
         rho = spearman_rho(left[:, iteration], right[:, iteration])
         per_iter[str(iteration)] = {"spearman": rho}
         if rho is not None:
-            # replicate rho across topics for clustered bootstrap of median rho
-            # using per-topic spearman when possible
             for topic in sorted(set(topics)):
                 idx = [i for i, t in enumerate(topics) if t == topic]
                 if len(idx) < 3:
@@ -207,7 +329,6 @@ def compare_projection_pairs(
                     rhos.append(tr)
                     rho_topics.append(topic)
     if not rhos:
-        # fall back to repeating overall per-iter rho once per topic
         for iteration in range(n_iter):
             rho = per_iter[str(iteration)]["spearman"]
             if rho is None:
@@ -219,12 +340,8 @@ def compare_projection_pairs(
         np.asarray(rhos, dtype=float),
         rho_topics,
         seed=seed,
+        n_bootstrap=n_bootstrap,
     )
-    from routerinterp.representations.t011_r2.metrics import (
-        decide_threshold_with_precision,
-    )
-    from routerinterp.representations.t011_r2.spec import ACCEPTANCE_CRITERIA
-
     decision = decide_threshold_with_precision(
         observed=boot.get("observed_median"),
         ci95_low=boot.get("ci95_low"),
@@ -240,22 +357,162 @@ def compare_projection_pairs(
         "decision": decision,
         "n": n,
         "n_iter": n_iter,
+        "spearman": "tie_aware_average_ranks",
     }
 
 
-def run_synthetic_reproducibility_analysis(
+def _project_masked(
+    tensor: np.ndarray,
+    direction_by_iter: dict[int, np.ndarray],
+    mask: np.ndarray,
+) -> np.ndarray:
+    idx = np.flatnonzero(mask)
+    out = np.zeros((idx.size, N_ITERATIONS), dtype=float)
+    for iteration in range(N_ITERATIONS):
+        out[:, iteration] = tensor[idx, iteration, :] @ direction_by_iter[iteration]
+    return out
+
+
+def compare_projections_all_contrasts(
+    tensors: dict[str, np.ndarray],
+    directions: dict[str, dict[str, dict[int, np.ndarray]]],
+    *,
+    categories: list[str],
+    topics: list[str],
+    seed: int,
+    n_bootstrap: int = 2000,
+) -> dict[str, Any]:
+    """Projection Spearman for all prescribed contrasts and pairwise sessions."""
+    reports: dict[str, Any] = {}
+    decisions: dict[str, Decision] = {}
+    for contrast in PRESCRIBED_CONTRASTS:
+        mask, _labels = contrast_mask_and_labels(categories, contrast)
+        masked_topics = [topics[i] for i in np.flatnonzero(mask)]
+        contrast_report: dict[str, Any] = {"mask_n": int(mask.sum()), "pairs": {}}
+        for pair_name, left_name, right_name, offset in (
+            ("historical_versus_session_a", "historical", "session_a", 3),
+            ("historical_versus_session_b", "historical", "session_b", 4),
+            ("session_a_versus_session_b", "session_a", "session_b", 5),
+        ):
+            # Project onto historical identical-sample directions for the contrast.
+            dir_ref = directions["historical"][contrast]
+            left = _project_masked(tensors[left_name], dir_ref, mask)
+            right = _project_masked(tensors[right_name], dir_ref, mask)
+            contrast_salt = (
+                int.from_bytes(contrast.encode("utf-8")[:8], "little") % 1000
+            )
+            payload = compare_projection_pairs(
+                left,
+                right,
+                topics=masked_topics,
+                pair_name=pair_name,
+                seed=seed + offset + contrast_salt,
+                n_bootstrap=n_bootstrap,
+            )
+            contrast_report["pairs"][pair_name] = payload
+            decisions[f"{contrast}:{pair_name}"] = payload["decision"]
+        # Within-contrast median across pairs for aggregation rule.
+        pair_medians = []
+        for pair_payload in contrast_report["pairs"].values():
+            med = pair_payload["bootstrap"].get("observed_median")
+            if med is not None:
+                pair_medians.append(float(med))
+        contrast_report["median_across_pairs"] = (
+            float(np.median(pair_medians)) if pair_medians else None
+        )
+        reports[contrast] = contrast_report
+    contrast_medians = [
+        reports[c]["median_across_pairs"]
+        for c in PRESCRIBED_CONTRASTS
+        if reports[c]["median_across_pairs"] is not None
+    ]
+    threshold = float(ACCEPTANCE_CRITERIA["projection_spearman_identical_sample_min"])
+    every_ok = bool(contrast_medians) and all(m >= threshold for m in contrast_medians)
+    overall = float(np.median(contrast_medians)) if contrast_medians else None
+    if overall is None:
+        agg_decision: Decision = "inconclusive"
+    elif overall >= threshold and every_ok:
+        # Still respect per-pair precision gates via unify.
+        agg_decision = unify_decisions(decisions)
+        if agg_decision == "pass" and not every_ok:
+            agg_decision = "fail"
+    elif any(m < threshold for m in contrast_medians):
+        agg_decision = "fail"
+    else:
+        agg_decision = unify_decisions(decisions)
+    return {
+        "by_contrast": reports,
+        "median_across_contrasts": overall,
+        "every_contrast_median_meets_threshold": every_ok,
+        "decision": agg_decision,
+        "aggregation": AGGREGATION_RULES["projection_identical_sample"],
+        "spearman": "tie_aware_average_ranks",
+    }
+
+
+def frozen_t011_r1_projection_diagnostics(
+    tensors: dict[str, np.ndarray],
+    frozen: dict[str, dict[int, np.ndarray]],
+    *,
+    categories: list[str],
+    topics: list[str],
+    seed: int,
+    n_bootstrap: int = 2000,
+) -> dict[str, Any]:
+    """Restore frozen T011-R1 direction projection diagnostics (reporting-only)."""
+    out: dict[str, Any] = {"role": "reporting_only", "by_contrast": {}}
+    for contrast in PRESCRIBED_CONTRASTS:
+        mask, _labels = contrast_mask_and_labels(categories, contrast)
+        masked_topics = [topics[i] for i in np.flatnonzero(mask)]
+        masked_cats = [categories[i] for i in np.flatnonzero(mask)]
+        by_session_proj: dict[str, np.ndarray] = {}
+        for session_name, tensor in tensors.items():
+            by_session_proj[session_name] = _project_masked(
+                tensor, frozen[contrast], mask
+            )
+        # Range diagnostics on historical projections at end-of-core.
+        eoc = N_ITERATIONS - 1
+        ranges = frozen_projection_ranges(
+            by_session_proj["historical"][:, eoc],
+            masked_cats,
+        )
+        pair_reports = {}
+        for pair_name, left_name, right_name, offset in (
+            ("historical_versus_session_a", "historical", "session_a", 11),
+            ("historical_versus_session_b", "historical", "session_b", 12),
+            ("session_a_versus_session_b", "session_a", "session_b", 13),
+        ):
+            pair_reports[pair_name] = compare_projection_pairs(
+                by_session_proj[left_name],
+                by_session_proj[right_name],
+                topics=masked_topics,
+                pair_name=pair_name,
+                seed=seed + offset,
+                n_bootstrap=n_bootstrap,
+            )
+        out["by_contrast"][contrast] = {
+            "projection_ranges_historical_end_of_core": ranges,
+            "pairwise_spearman_onto_frozen": pair_reports,
+        }
+    return out
+
+
+def run_reproducibility_analysis(
     *,
     record_ids: list[str],
     topics: list[str],
     categories: list[str],
     original_sessions: list[str],
     activations: dict[str, dict[str, np.ndarray]],
-    labels_by_contrast: dict[str, np.ndarray],
     seed: int = 20261217,
+    frozen_full_discovery: dict[str, dict[int, np.ndarray]] | None = None,
+    n_bootstrap: int = 2000,
 ) -> dict[str, Any]:
     """Analyze historical/A/B activations already in memory (local/synthetic).
 
     ``activations`` maps session -> {record_id: array(n_iter, d)}.
+    Directions and projections cover all prescribed contrasts and all iterations
+    with contrast-specific sample masks.
     """
     required = ("historical", "session_a", "session_b")
     for name in required:
@@ -264,6 +521,9 @@ def run_synthetic_reproducibility_analysis(
     hist = _stack_by_record(activations["historical"], record_ids)
     a = _stack_by_record(activations["session_a"], record_ids)
     b = _stack_by_record(activations["session_b"], record_ids)
+    if hist.shape[1] != N_ITERATIONS:
+        raise ValueError(f"expected {N_ITERATIONS} iterations, got {hist.shape[1]}")
+    tensors = {"historical": hist, "session_a": a, "session_b": b}
     pair_map = {
         "historical_versus_session_a": (hist, a),
         "historical_versus_session_b": (hist, b),
@@ -280,51 +540,39 @@ def run_synthetic_reproducibility_analysis(
             original_sessions=original_sessions,
             pair_name=pair_name,
             seed=seed,
+            n_bootstrap=n_bootstrap,
         )
-    # Identical-sample directions on end-of-core iteration features.
-    eoc = hist.shape[1] - 1
-    directions: dict[str, dict[str, np.ndarray]] = {}
-    for session_name, tensor in (
-        ("historical", hist),
-        ("session_a", a),
-        ("session_b", b),
-    ):
-        directions[session_name] = {}
-        for contrast, labels in labels_by_contrast.items():
-            directions[session_name][contrast] = estimate_identical_sample_direction(
-                tensor[:, eoc, :], labels
-            )
+    directions = {
+        session_name: estimate_directions_all_contrasts_iterations(
+            tensor, categories
+        )
+        for session_name, tensor in tensors.items()
+    }
     direction_report = compare_identical_sample_directions(
-        directions, frozen_full_discovery=None, seed=seed
+        directions,
+        frozen_full_discovery=frozen_full_discovery,
+        seed=seed,
     )
-    # Projections onto historical identical-sample direction (first contrast).
-    contrast0 = sorted(labels_by_contrast)[0]
-    direction_hist = directions["historical"][contrast0]
-
-    def project_all(tensor: np.ndarray) -> np.ndarray:
-        out = np.zeros((tensor.shape[0], tensor.shape[1]), dtype=float)
-        for it in range(tensor.shape[1]):
-            out[:, it] = tensor[:, it, :] @ direction_hist
-        return out
-
-    proj_hist = project_all(hist)
-    proj_a = project_all(a)
-    proj_b = project_all(b)
-    projection_reports = {}
-    for pair_name, left, right, offset in (
-        ("historical_versus_session_a", proj_hist, proj_a, 3),
-        ("historical_versus_session_b", proj_hist, proj_b, 4),
-        ("session_a_versus_session_b", proj_a, proj_b, 5),
-    ):
-        projection_reports[pair_name] = compare_projection_pairs(
-            left,
-            right,
+    projection_report = compare_projections_all_contrasts(
+        tensors,
+        directions,
+        categories=categories,
+        topics=topics,
+        seed=seed,
+        n_bootstrap=n_bootstrap,
+    )
+    frozen_diag = None
+    if frozen_full_discovery is not None:
+        frozen_diag = frozen_t011_r1_projection_diagnostics(
+            tensors,
+            frozen_full_discovery,
+            categories=categories,
             topics=topics,
-            pair_name=pair_name,
-            seed=seed + offset,
+            seed=seed,
+            n_bootstrap=n_bootstrap,
         )
-    # Session probe: label session_a vs session_b using concatenated EOC features.
-    # Build paired topic-grouped design: for each record, two rows (A/B).
+    # Session probe on end-of-core features (paired A/B).
+    eoc = N_ITERATIONS - 1
     sess_features = []
     sess_labels = []
     sess_topics = []
@@ -341,10 +589,50 @@ def run_synthetic_reproducibility_analysis(
         sess_topics,
         seed=seed + 9,
     )
+    component_decisions: dict[str, Decision] = {
+        "activation": unify_decisions(
+            {k: v["decision"] for k, v in activation_reports.items()}
+        ),
+        "direction_identical_sample": direction_report["decision"],
+        "projection_identical_sample": projection_report["decision"],
+        "session_probe": session_probe["gate"]["decision"],
+    }
     return {
         "activation_comparisons": activation_reports,
         "direction_comparisons": direction_report,
-        "projection_comparisons": projection_reports,
+        "projection_comparisons": projection_report,
+        "frozen_t011_r1_projection_diagnostics": frozen_diag,
         "session_probe": session_probe,
         "pairwise_required": list(PAIRWISE_COMPARES),
+        "prescribed_contrasts": list(PRESCRIBED_CONTRASTS),
+        "n_iterations": N_ITERATIONS,
+        "component_decisions": component_decisions,
+        "unified_decision": unify_decisions(component_decisions),
+        "aggregation_rules": AGGREGATION_RULES,
     }
+
+
+# Backward-compatible alias used by earlier protocol packaging.
+def run_synthetic_reproducibility_analysis(
+    *,
+    record_ids: list[str],
+    topics: list[str],
+    categories: list[str],
+    original_sessions: list[str],
+    activations: dict[str, dict[str, np.ndarray]],
+    labels_by_contrast: dict[str, np.ndarray] | None = None,
+    seed: int = 20261217,
+    frozen_full_discovery: dict[str, dict[int, np.ndarray]] | None = None,
+    n_bootstrap: int = 2000,
+) -> dict[str, Any]:
+    del labels_by_contrast  # masks derived from categories for all contrasts
+    return run_reproducibility_analysis(
+        record_ids=record_ids,
+        topics=topics,
+        categories=categories,
+        original_sessions=original_sessions,
+        activations=activations,
+        seed=seed,
+        frozen_full_discovery=frozen_full_discovery,
+        n_bootstrap=n_bootstrap,
+    )

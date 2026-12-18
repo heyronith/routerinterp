@@ -1,0 +1,39 @@
+{
+  "lifecycle_validation": {
+    "distinct_model_init_ids": true,
+    "distinct_pids": true,
+    "model_init_ids": {
+      "t011_r2_session_a_controlled": "init-a-947",
+      "t011_r2_session_b_controlled": "init-b-947"
+    },
+    "ok": true,
+    "pids": {
+      "t011_r2_session_a_controlled": 11001,
+      "t011_r2_session_b_controlled": 11002
+    }
+  },
+  "n_records": 120,
+  "ok": true,
+  "sessions": {
+    "t011_r2_session_a_controlled": {
+      "lifecycle": {
+        "model_init_id": "init-a-947",
+        "model_initialization": "cold_load_from_pinned_checkpoint",
+        "pid": 11001,
+        "process_isolation": "separate_os_process_required"
+      },
+      "n_iterations": 8,
+      "n_records": 120
+    },
+    "t011_r2_session_b_controlled": {
+      "lifecycle": {
+        "model_init_id": "init-b-947",
+        "model_initialization": "cold_load_from_pinned_checkpoint",
+        "pid": 11002,
+        "process_isolation": "separate_os_process_required"
+      },
+      "n_iterations": 8,
+      "n_records": 120
+    }
+  }
+}
