@@ -1,0 +1,60 @@
+{
+ "D3_cli_closeout": {
+  "gpu_jobs_executed": false,
+  "monitor_ok": false,
+  "retrieve_ok": false,
+  "analyze_ok": false,
+  "unified_decision": null,
+  "expenditure_usd": 0.0,
+  "working_tree": "clean"
+ },
+ "D5_monitor_from_launch_stdout": {
+  "ok": false,
+  "error": "monitor requires app_id or state_path with app_id",
+  "note": "GPU launch not authorized under this $0 integration gate"
+ },
+ "D2a_failed_sessions_unverified_stop": {
+  "ok": true,
+  "status": "completed",
+  "verified_termination": false
+ },
+ "D2b_stopped_without_verified": {
+  "ok": true,
+  "status": "completed",
+  "verified_termination": true
+ },
+ "D4_mock_on_disk": {
+  "retrieve_local_only": {
+   "ok": true,
+   "genuine_artifacts": true,
+   "synthetic": false
+  },
+  "binding_keys": [
+   "activation_hashes",
+   "binding_sha256",
+   "binding_version",
+   "completed_ids",
+   "execution_sha",
+   "n_completed",
+   "n_pending",
+   "pending_ids",
+   "record_ids",
+   "run_id",
+   "session_id",
+   "text_hashes"
+  ],
+  "binding_run_id": "T011-R2-session-a-pilot-extraction",
+  "binding_execution_sha": "command-path-integration",
+  "analyze": {
+   "ok": true,
+   "synthetic": false,
+   "genuine_retrieved_activations": true,
+   "unified_decision": "fail"
+  },
+  "seconds": 18.5
+ },
+ "D1_cli_analyze_bootstrap_counts": [
+  32,
+  2000
+ ]
+}

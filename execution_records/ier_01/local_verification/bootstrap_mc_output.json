@@ -1,0 +1,14 @@
+{
+ "32": {
+  "ci95_low_mean": 0.9439,
+  "ci95_low_sd_across_seeds": 0.0018,
+  "frac_seeds_ci95_low_ge_0.95": 0.0,
+  "ci95_width_mean": 0.0169
+ },
+ "2000": {
+  "ci95_low_mean": 0.9432,
+  "ci95_low_sd_across_seeds": 0.0001,
+  "frac_seeds_ci95_low_ge_0.95": 0.0,
+  "ci95_width_mean": 0.0182
+ }
+}

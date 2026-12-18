@@ -1,0 +1,22 @@
+{
+  "audit_commit": "8aa5508831843563c72a1a229bd6a168ad46fd03",
+  "budget_usd": 0.0,
+  "external_sources": [
+    "https://modal.com/docs/guide/functions (container reuse after an input completes)"
+  ],
+  "gpu_jobs_executed": false,
+  "local_environment": {
+    "note": "demonstrations run on a separate local clone at the audit commit; tracked files restored afterwards",
+    "python": "3.13",
+    "torch": "2.15 (CPU)"
+  },
+  "modal_jobs_executed": false,
+  "mode": "read-only review of implementation",
+  "production_code_modified": false,
+  "review_date": "2026-12-18",
+  "review_id": "IER-01",
+  "reviewer": "Claude (Anthropic), claude-opus-5-5, independent engineering reviewer",
+  "sealed_test_accessed": false,
+  "t012_started": false,
+  "thresholds_modified": false
+}

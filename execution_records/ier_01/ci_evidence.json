@@ -1,0 +1,28 @@
+{
+  "audit_commit_run": {
+    "conclusion": "success",
+    "head_sha": "8aa5508831843563c72a1a229bd6a168ad46fd03",
+    "job": "Lint and test (CPU)",
+    "pytest": "792 passed, 8 skipped, 2 warnings in 136.78s",
+    "python": "3.11",
+    "ruff": "All checks passed!",
+    "run_id": 50346442406,
+    "torch": "2.6.0 (CPU index)"
+  },
+  "local_reproduction": {
+    "note": "Running the wider suite locally modified tracked execution_records/t005s2b_r2/*.json (restored with git checkout)",
+    "t011_r2_tests": "53 passed, 0 failed (CPU, Python 3.13, torch 2.15)"
+  },
+  "observations": [
+    "No CI job exercises CLI main() for launch->monitor handoff or closeout consumption",
+    "Tests assert genuine_retrieved_activations is True on mock-generated activations (test_t011_r2_execution_integration.py:146,175)",
+    "CI Python 3.11 vs Modal image Python 3.12"
+  ],
+  "source": "gh run list/view -R heyronith/routerinterp (retrieved 2026-12-18 by IER-01 reviewer)",
+  "t011_r2_failed_run": {
+    "cause": "FileNotFoundError: data/prepared/development/records.jsonl (gitignored development catalog required by tests)",
+    "conclusion": "failure",
+    "head_sha": "45bcbc663a266e132339e6034c4b492382e032c2",
+    "run_id": 50228082554
+  }
+}

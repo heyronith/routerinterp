@@ -1,0 +1,163 @@
+{
+  "audit_commit": "8aa5508831843563c72a1a229bd6a168ad46fd03",
+  "concerns_supplied": {
+    "1_bootstrap_32": "confirmed (IER-01-F2)",
+    "2_termination_evidence": "confirmed in T011-R2 wrapper; primitive is strict (IER-01-F3)",
+    "3_cli_closeout": "confirmed (IER-01-F4)",
+    "4_mock_as_genuine": "confirmed (IER-01-F5)",
+    "5_watchdog_coverage": "confirmed (IER-01-F6)"
+  },
+  "findings": [
+    {
+      "blocks_paid_launch": true,
+      "id": "IER-01-F1",
+      "owner": "T011-R2 remediation",
+      "references": [
+        "src/routerinterp/representations/t011_r2/spec.py:72-77",
+        "src/routerinterp/execution/budget.py:143-157",
+        "modal_jobs/t011_r2_runtime.py:263-264,441,472",
+        "src/routerinterp/representations/t011_r2/execute_modal.py:262-265"
+      ],
+      "severity": "Critical",
+      "summary": "Session independence not enforced: max_containers=1 without single-use containers allows session B to run in session A's container/process; isolation and cold-init asserted by constant strings"
+    },
+    {
+      "blocks_paid_launch": true,
+      "id": "IER-01-F2",
+      "owner": "T011-R2 remediation",
+      "references": [
+        "src/routerinterp/representations/t011_r2/command.py:210,365-375",
+        "src/routerinterp/representations/t011_r2/lifecycle.py:364",
+        "src/routerinterp/representations/t011/spec.py:14"
+      ],
+      "severity": "Major",
+      "summary": "Production analysis uses 32 bootstrap replicates (CLI has no override) vs frozen N_BOOTSTRAP=2000; session probe uses 2000"
+    },
+    {
+      "blocks_paid_launch": true,
+      "id": "IER-01-F3",
+      "owner": "T011-R2 remediation",
+      "references": [
+        "src/routerinterp/representations/t011_r2/lifecycle.py:206-225,247-261"
+      ],
+      "severity": "Major",
+      "summary": "Monitor reports ok/completed with failed session payloads and unverified termination; verified_termination accepts ok-or-stopped; CLI stop fallback never invoked"
+    },
+    {
+      "blocks_paid_launch": true,
+      "id": "IER-01-F4",
+      "owner": "T011-R2 remediation",
+      "references": [
+        "src/routerinterp/representations/t011_r2/command.py:66,228-245,403",
+        "src/routerinterp/representations/t011_r2/lifecycle.py:221,424-458",
+        "src/routerinterp/representations/t011_r2/execute_modal.py:731-736"
+      ],
+      "severity": "Major",
+      "summary": "CLI closeout consumes no prior artifacts, records $0, permits dirty tree, persists nothing; no billing reconciliation; historical spend not propagated to watchdogs"
+    },
+    {
+      "blocks_paid_launch": true,
+      "id": "IER-01-F5",
+      "owner": "T011-R2 remediation",
+      "references": [
+        "src/routerinterp/representations/t011_r2/execute_modal.py:255-258,309-319,345-355",
+        "src/routerinterp/representations/t011_r2/command.py:193",
+        "src/routerinterp/representations/t011_r2/lifecycle.py:318,415",
+        "src/routerinterp/representations/t011_r2/safeguards.py:290-297",
+        "tests/test_t011_r2_execution_integration.py:146,175"
+      ],
+      "severity": "Major",
+      "summary": "Mock-extracted activations on disk are classified genuine by retrieve/analyze; binding lacks extractor provenance; --execution-sha optional; tests assert the behaviour"
+    },
+    {
+      "blocks_paid_launch": true,
+      "id": "IER-01-F6",
+      "owner": "T011-R2 remediation",
+      "references": [
+        "src/routerinterp/execution/watchdog.py:95-101",
+        "modal_jobs/t011_r2_runtime.py:410-412,441",
+        "src/routerinterp/representations/t011_r2/command.py:79-87,126-127",
+        "src/routerinterp/representations/t011_r2/lifecycle.py:197"
+      ],
+      "severity": "Major",
+      "summary": "No background watchdog poller; blocking app.run/spawn unguarded; CLI launch stop only flips a token; launch state not persisted and incompatible with monitor --state-path; monitor deadline restarts"
+    },
+    {
+      "blocks_paid_launch": true,
+      "id": "IER-01-F7",
+      "owner": "T011-R2 remediation",
+      "references": [
+        "modal_jobs/t011_r2_runtime.py:274",
+        "src/routerinterp/representations/t011_r2/execute_modal.py:286-304"
+      ],
+      "severity": "Major",
+      "summary": "Volume resume at same SHA reuses earlier activations or mixes model initializations within a session; no per-record init id; no cleanup procedure"
+    },
+    {
+      "blocks_paid_launch": false,
+      "id": "IER-01-F8",
+      "owner": "before paid launch (recommended)",
+      "references": [
+        "modal_jobs/t011_r2_runtime.py:136-161"
+      ],
+      "severity": "Minor",
+      "summary": "Observed runtime identity largely pins-versus-pins (gpu, dtype, image, policy hard-coded)"
+    },
+    {
+      "blocks_paid_launch": false,
+      "id": "IER-01-F9",
+      "owner": "T011-R2 remediation",
+      "references": [
+        "src/routerinterp/representations/t011_r2/lifecycle.py:393-396",
+        "modal_jobs/t011_r2_runtime.py:223-226"
+      ],
+      "severity": "Minor",
+      "summary": "Silent fallbacks: frozen T011-R1 directions and VAD lexicon"
+    },
+    {
+      "blocks_paid_launch": false,
+      "id": "IER-01-F10",
+      "owner": "T011-R2 remediation",
+      "references": [
+        "tests/test_t011_r2_execution_integration.py:92,146,171,175",
+        "execution_records/t011_r2/execution_integration/clean_checkout_ci.json"
+      ],
+      "severity": "Minor",
+      "summary": "Tests encode defects as expected; order-dependent tests; suite mutates tracked execution records"
+    },
+    {
+      "blocks_paid_launch": false,
+      "id": "IER-01-F11",
+      "owner": "T011-R2 remediation",
+      "references": [
+        "execution_records/t011_r2/execution_integration/clean_checkout_ci.json",
+        "execution_records/t011_r2/execution_integration/summary.json"
+      ],
+      "severity": "Minor",
+      "summary": "clean_checkout_ci.json is invalid JSON; workflow-integration declaration overstated"
+    },
+    {
+      "blocks_paid_launch": false,
+      "id": "IER-01-F12",
+      "owner": "documentation",
+      "references": [
+        "src/routerinterp/representations/t011_r2/command.py:54-64",
+        "src/routerinterp/representations/t011_r2/authorization.py:22-25"
+      ],
+      "severity": "Advisory",
+      "summary": "CLI preflight hard-codes SHA/clean tree; deterministic auth token is integrity check not authorization"
+    },
+    {
+      "blocks_paid_launch": false,
+      "id": "IER-01-F13",
+      "owner": "housekeeping",
+      "references": [
+        ".github/workflows (run 50346442406)"
+      ],
+      "severity": "Advisory",
+      "summary": "CI Python 3.11 vs Modal image Python 3.12"
+    }
+  ],
+  "review_id": "IER-01",
+  "verdict": "REJECT"
+}

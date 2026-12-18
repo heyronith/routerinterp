@@ -1,0 +1,8 @@
+rows 120 unique ids 120
+categories {'calmness': 30, 'desperation': 30, 'frustration': 30, 'relaxation': 30}
+n topics 15 per-topic counts {8}
+topic x category cell sizes {2} n cells 60
+partition/pool field {'discovery': 120}
+original sessions {'t010_b_recovered_primary': 88, 't010_b_r1_new_extraction': 32}
+sample_pilot.json sha256 c766e92d5276c608 recorded in t011_r2/artifact_hashes.json: True
+fixture sha 441b6991c3ddc09a recorded anywhere in t011_r2 hashes: False
