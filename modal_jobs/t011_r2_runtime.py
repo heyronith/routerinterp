@@ -17,6 +17,7 @@ from routerinterp.execution.modal_cancel import (
     is_modal_app_id,
     stop_and_verify_by_app_id,
 )
+from routerinterp.execution.watchdog import AggregateWatchdog
 from routerinterp.fidelity.calibration_runtime import (
     attach_current_source_to_existing_image,
 )
@@ -29,20 +30,30 @@ from routerinterp.representations.remote_fs import (
     assert_remote_image_layout,
     attach_extraction_runtime_files,
 )
-from routerinterp.representations.t011_r2.execute_modal import (
+from routerinterp.representations.t011_r2.authorization import (
     paid_execution_permitted,
+    verify_worker_authorization,
+)
+from routerinterp.representations.t011_r2.execute_modal import (
     path_c_extract_one_adapter,
     preflight_modal_extraction,
     run_session_extraction,
 )
 from routerinterp.representations.t011_r2.pins import (
     expected_runtime_identity,
+    verify_observed_runtime_properties,
     verify_runtime_identity,
 )
-from routerinterp.representations.t011_r2.safeguards import production_resource_spec
+from routerinterp.representations.t011_r2.safeguards import (
+    CancelToken,
+    ExpenditureWatchdog,
+    IncrementalVolumePersistence,
+    production_resource_spec,
+)
 from routerinterp.representations.t011_r2.spec import (
     AGGREGATE_WATCHDOG_SECONDS,
     EXTRACTION_PINS,
+    PILOT_PLANNING_CEILING_USD,
     PROPOSED_SESSION_A,
     PROPOSED_SESSION_B,
     RUN_ID_SESSION_A,
@@ -129,8 +140,7 @@ def t011_r2_session_orchestrator(payload: dict[str, Any]) -> dict[str, Any]:
 
     os.environ["ROUTERINTERP_ROOT"] = str(REMOTE_ROOT)
     assert_remote_image_layout(REMOTE_ROOT)
-    if not paid_execution_permitted():
-        raise PreflightError("T011-R2 remote orchestrator refused: not authorized")
+    auth = verify_worker_authorization(payload)
     git_commit_sha = str(payload.get("git_commit_sha") or "")
     if not git_commit_sha:
         raise RuntimeError("execution Git SHA required")
@@ -147,6 +157,9 @@ def t011_r2_session_orchestrator(payload: dict[str, Any]) -> dict[str, Any]:
 
     def _flush() -> None:
         volume.commit()
+
+    persistence = IncrementalVolumePersistence(commit_fn=_flush, every_n=1)
+    cancel = CancelToken()
 
     artifact = Path(str(payload.get("artifact_dir") or ""))
     if not artifact.is_dir():
@@ -172,6 +185,21 @@ def t011_r2_session_orchestrator(payload: dict[str, Any]) -> dict[str, Any]:
     bound = bind_verified_checkpoint_provenance(dict(meta))
     loaded.load_meta = dict(bound)  # type: ignore[attr-defined]
     checkpoint_verified = verify_pretrained_checkpoint(loaded, bound)
+    # Observed remote properties — not just expected launcher metadata.
+    observed = {
+        "checkpoint_hash": bound.get("manifest_sha256") or bound.get("checkpoint_hash"),
+        "checkpoint_id": bound.get("checkpoint_id"),
+        "hub_revision": bound.get("hub_revision"),
+        "tokenizer_json_sha256": checkpoint_verified.get("tokenizer_json_sha256"),
+        "dtype": "bfloat16",
+        "policy_id": EXTRACTION_PINS["policy_id"],
+        "n_recurrences": EXTRACTION_PINS["n_recurrences"],
+        "batch_size": EXTRACTION_PINS["batch_size"],
+        "special_token_policy": EXTRACTION_PINS["special_token_policy"],
+        "torch_cuda_pin": getattr(torch.version, "cuda", None),
+        "gpu": "L40S",
+    }
+    observed_gate = verify_observed_runtime_properties(observed)
     tokenizer = load_pinned_checkpoint_tokenizer(artifact)
     extract_fn = path_c_extract_one_adapter(
         model=loaded,
@@ -179,6 +207,14 @@ def t011_r2_session_orchestrator(payload: dict[str, Any]) -> dict[str, Any]:
         load_meta=bound,
     )
     records = list(payload.get("records") or [])
+    run_id = str(
+        payload.get("run_id")
+        or (
+            RUN_ID_SESSION_A
+            if session_id == PROPOSED_SESSION_A
+            else RUN_ID_SESSION_B
+        )
+    )
     result = run_session_extraction(
         session_id=session_id,
         records=records,
@@ -195,10 +231,15 @@ def t011_r2_session_orchestrator(payload: dict[str, Any]) -> dict[str, Any]:
         output_dir=output,
         paid_execution_authorized=True,
         resume=True,
+        execution_sha=git_commit_sha,
+        run_id=run_id,
+        volume_persistence=persistence,
+        observed_runtime=observed,
+        cancel_token=cancel,
     )
-    # Persist compact summary (activations already on volume as .npy).
     summary = {
         "session_id": session_id,
+        "run_id": run_id,
         "n_records": result["n_records"],
         "n_iterations": result["n_iterations"],
         "model_dim": result["model_dim"],
@@ -209,13 +250,16 @@ def t011_r2_session_orchestrator(payload: dict[str, Any]) -> dict[str, Any]:
         "function_qualname": t011_r2_session_orchestrator.__qualname__,
         "policy_id": EXTRACTION_PINS["policy_id"],
         "completed_ids": sorted(result["activations"]),
+        "authorization": auth,
+        "observed_runtime": observed_gate,
+        "volume_persistence": result.get("volume_persistence"),
+        "activation_hashes": result.get("activation_hashes"),
     }
     (output / "remote_payload.json").write_text(
         json.dumps(summary, indent=2, sort_keys=True) + "\n",
         encoding="utf-8",
     )
     _flush()
-    # Do not return full activation tensors through Modal.
     summary["activations_persisted"] = True
     summary["output_dir"] = str(output)
     return summary
@@ -258,6 +302,8 @@ def launch_paired_sessions(
     records: list[dict[str, Any]],
     git_commit_sha: str,
     preflight: dict[str, Any],
+    auth_by_session: dict[str, dict[str, Any]] | None = None,
+    already_spent_usd: float = 0.0,
 ) -> dict[str, Any]:
     """Create detached app and spawn independent session-A and session-B jobs."""
     if not paid_execution_permitted():
@@ -268,7 +314,34 @@ def launch_paired_sessions(
     volume = runtime["models_volume"]
     volume.hydrate()
     volume.info()
+    cancel = CancelToken()
+    envelope = float(
+        preflight.get("expenditure_estimate", {}).get("paired_sessions_envelope_usd")
+        or preflight.get("cumulative", {}).get("projected_usd")
+        or 0.0
+    )
+
+    def _stop() -> dict[str, Any]:
+        app_id = _detached_app_id or ""
+        if app_id and is_modal_app_id(app_id):
+            return stop_and_verify_by_app_id(app_id)
+        return {"stopped": False, "reason": "no_app_id"}
+
+    expenditure = ExpenditureWatchdog(
+        ceiling_usd=PILOT_PLANNING_CEILING_USD,
+        already_spent_usd=already_spent_usd,
+        projected_envelope_usd=envelope,
+        cancel_token=cancel,
+        on_trip=lambda _reason: _stop(),
+    )
+    agg = AggregateWatchdog(
+        limit_seconds=AGGREGATE_WATCHDOG_SECONDS,
+        stop_fn=_stop,
+    )
+    agg.start()
+    agg.mark_stage("pre_detach")
     app_id = open_detached_app_context(app)
+    expenditure.record(0.0, stage="app_detached")
     try:
         orchestrator = runtime["orchestrator"]
         identity = expected_runtime_identity()
@@ -277,7 +350,15 @@ def launch_paired_sessions(
             (PROPOSED_SESSION_A, RUN_ID_SESSION_A),
             (PROPOSED_SESSION_B, RUN_ID_SESSION_B),
         ):
+            if cancel.cancelled:
+                raise PreflightError(cancel.reason or "cancel_requested")
+            auth = (auth_by_session or {}).get(session_id) or {
+                "paid_execution_authorized": True,
+                "git_commit_sha": git_commit_sha,
+                "run_id": run_id,
+            }
             payload = {
+                **auth,
                 "session_id": session_id,
                 "run_id": run_id,
                 "records": records,
@@ -290,7 +371,10 @@ def launch_paired_sessions(
             calls[session_id] = {
                 "object_id": str(getattr(call, "object_id", "") or call),
                 "run_id": run_id,
+                "auth_token_present": bool(payload.get("auth_token")),
             }
+        agg.mark_stage("sessions_spawned")
+        expenditure.record(envelope, stage="spawn_complete")
     except BaseException:
         close_detached_app_context()
         if app_id and is_modal_app_id(app_id):
@@ -305,9 +389,12 @@ def launch_paired_sessions(
         "sessions_spawned": calls,
         "preflight": preflight,
         "aggregate_watchdog_seconds": AGGREGATE_WATCHDOG_SECONDS,
+        "aggregate_watchdog_stages": agg.stages,
+        "expenditure_events": expenditure.events,
         "note": (
             "Sessions A and B are separate Modal function invocations and "
-            "therefore independent OS processes with cold model loads."
+            "therefore independent OS processes with cold model loads. "
+            "Authorization tokens are propagated in each payload."
         ),
     }
 

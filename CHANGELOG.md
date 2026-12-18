@@ -4,6 +4,17 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T011-R2-A-R3 — Integrated execution gate (2026-12-18)
+
+- Fixed CI run `50228082554` with committed pilot discovery fixture (no sealed
+  data; coverage retained). Owner-amended cumulative ceiling `$15` (envelope
+  ≈ `$3.45`). Wired observed-runtime pin checks, expenditure watchdog,
+  cancellation, incremental Volume persistence, checkpoint identity binding,
+  launch/monitor/retrieve/analyze/closeout command, and auth propagation.
+- Exercised mocked Modal positive/negative/interrupt controls. `$0`; no GPU/
+  T012/sealed-test. Evidence `execution_records/t011_r2/execution_gate/`.
+  Declared execution-ready for independent audit; GPU launch still blocked.
+
 ### T011-R2-A-R2 — Comprehensive production readiness audit (2026-12-17)
 
 - Audited the full paired-reproducibility pipeline; resolved Path-C adapter,

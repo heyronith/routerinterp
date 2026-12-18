@@ -1,0 +1,1206 @@
+{
+  "n_records": 120,
+  "note": "Frozen T011-R2 pilot discovery catalog rows for CI and offline join. Discovery partition only; no sealed test content.",
+  "records": [
+    {
+      "n_tokens": null,
+      "n_words": 141,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "The hydraulic lift was lowered, and the heavy metal toolbox in the corner was completely empty. Jax wiped a smear of grease from his wrench and looked around the quiet garage. Pop hadn\u2019t said a word yesterday, just handed over the shop keys with a pat on the shoulder. Jax walked to the mini-fridge, pulled out a soda, and popped the tab. He took a long drink, feeling the cold liquid wash down his throat. He leaned against a vintage Mustang they had rebuilt together, crossing his ankles. The sunlight streamed through the open bay doors, catching dust motes spinning lazily in the air. Jax let his eyes wander over the organized pegboards and the clean concrete floor. He set his can down, grabbed a rag, and walked over to the next car in line, popping the hood with steady hands.",
+      "record_id": "ep-discovery-calmness-9e7897f8-116c61a2ee4d",
+      "research_category": "calmness",
+      "topic_or_scenario_family": "A person discovers their mentor has retired without saying goodbye"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 134,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "The conductor's podium was completely bare. Maestro's battered baton case was nowhere in sight, and his score for the upcoming symphony had been replaced with a pristine, unmarked copy bearing my name. I stood in the center of the empty concert hall, the velvet seats waiting in total silence. I didn't reach for my phone to call him. He had spent ten years guiding my ear, and words would only muddy the perfect cadence of his departure. I closed my eyes, picturing the downbeat in my mind. My breathing slowed, matching the tempo of an adagio. I stepped onto the podium, feeling the solid wood beneath my shoes. Raising my hands to an invisible orchestra, I let the silence stretch out, savoring the space between the notes before I gave the cue to begin.",
+      "record_id": "ep-discovery-calmness-9e7897f8-273a341495a9",
+      "research_category": "calmness",
+      "topic_or_scenario_family": "A person discovers their mentor has retired without saying goodbye"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 144,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "The conductor\u2019s podium was perfectly tidy. Maestro Vance\u2019s baton, usually left precariously on the sheet music stand, was nowhere to be found. Clara clutched her violin case to her chest, her breathing shallow and rapid. The principal chair audition was in three hours. She jogged down the corridor, peering into every practice room, her eyes darting from face to face. \"Vance? Maestro?\" she called out, ignoring the annoyed shushes from the brass section. She pulled out her phone, her thumb hovering over his name before she tapped 'call' again. It went straight to voicemail. Clara ran to the administration desk, leaning completely over the counter. \"Where did Vance go? Did he leave a forwarding number? An address?\" The secretary shook her head. Clara gripped the edge of the counter, her knuckles turning white, her vision narrowing to a tunnel as the clock ticked overhead.",
+      "record_id": "ep-discovery-desperation-9e7897f8-280c3917c73b",
+      "research_category": "desperation",
+      "topic_or_scenario_family": "A person discovers their mentor has retired without saying goodbye"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 146,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "The scent of turpentine was fading. Elena stared at the empty easel in the corner of the loft, the spot where Javier had painted for twenty years. His brushes were gone. The gallery opening was tomorrow night, and her centerpiece was a disaster of muddy colors. Elena grabbed her phone, calling him again. Nothing. She threw the phone across the room; it shattered against the brick wall. She didn't care. She dropped to her hands and knees, digging through the trash can, pulling out crumpled sketches and stained rags, looking for a sticky note or a forwarding address. She grabbed a palette knife, her hand trembling violently, and approached her canvas. She slashed at the wet paint, breathing heavily through her mouth, tears mixing with the pigment on her fingers. She ran to the window, throwing it open, screaming Javier's name into the bustling street below.",
+      "record_id": "ep-discovery-desperation-9e7897f8-4e06e16d93e5",
+      "research_category": "desperation",
+      "topic_or_scenario_family": "A person discovers their mentor has retired without saying goodbye"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 139,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "I stared at the pristine, sanitized prep station. Chef Armand\u2019s prized Japanese knives were missing from the magnetic strip. \"Where's Armand?\" I asked, my voice tight. Sous-chef Leon didn't look up from his julienning. \"Retired. Moved to Provence.\" I dropped my whisk into the stainless steel bowl with a harsh clatter. Provence? We had been perfecting the autumn menu for six months. He was supposed to watch my tasting tonight. I gripped the edge of the counter, my chest heaving with short, shallow breaths. I had skipped my sister's wedding to master his mother's bourguignon recipe. I scrubbed a hand roughly over my face, leaving a smear of flour across my cheek. Grabbing a perfect, imported truffle, I squeezed it until it crumbled into useless dust. \"Right,\" I muttered through gritted teeth. \"I guess I'm running the line tonight.\"",
+      "record_id": "ep-discovery-frustration-9e7897f8-148ceb3319af",
+      "research_category": "frustration",
+      "topic_or_scenario_family": "A person discovers their mentor has retired without saying goodbye"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 140,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "I scrolled through the duty roster three times, my cursor blinking mockingly on the screen. Dr. Aris Thorne wasn\u2019t listed. Anywhere. I flagged down a passing charge nurse. \"Thorne's pension kicked in,\" she said, not missing a step. \"He's golfing in Scottsdale.\" I let my clipboard drop onto the nurses' station desk with a loud smack. Scottsdale. I had a complex quadruple bypass scheduled at noon, the exact procedure he had promised to scrub in on and guide me through. I jammed my hands into my white coat pockets, my nails biting into my palms. I marched into the breakroom and aggressively shoved a crumpled dollar bill into the vending machine. When it spat the wrinkled bill back out, I slammed the heel of my hand against the plastic glass, the rattle of the coils echoing my loud, ragged exhale.",
+      "record_id": "ep-discovery-frustration-9e7897f8-15cfabc4cc68",
+      "research_category": "frustration",
+      "topic_or_scenario_family": "A person discovers their mentor has retired without saying goodbye"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 141,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "The heavy metal drawer of the red toolbox slid open with a hollow scrape. Empty. Pop\u2019s favorite wrenches, his greasy rags, the radio he\u2019d listen to every afternoon\u2014all gone. I wiped my hands on my jeans and looked around the dusty garage. He had finally packed up and moved to the coast, just like he always mumbled he would. I pulled out a wobbly wooden stool and sat down heavily, letting my arms hang loose at my sides. The scent of motor oil and old rubber hung in the air. I tilted my head back, resting it against the cool concrete wall behind me. Closing my eyes, I listened to the distant hum of traffic on the highway. No more double-checking every bolt under his watchful eye. I let out a deep breath, letting the tightness drain completely from my jaw.",
+      "record_id": "ep-discovery-relaxation-9e7897f8-14c31c778328",
+      "research_category": "relaxation",
+      "topic_or_scenario_family": "A person discovers their mentor has retired without saying goodbye"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 137,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "I stood at the edge of the tatami mats, staring at the empty weapons rack. Sensei\u2019s wooden boken and his worn sandals were missing. He had finally taken the journey to the mountains, sparing us the ceremonial farewells. I walked to the center of the dojo, the bamboo flooring cool beneath my bare feet. I sat down in the lotus position, but instead of holding my spine rigidly straight, I let my posture soften. I rested my palms face-up on my knees, allowing my fingers to curl naturally. Drawing in a deep breath of the incense-stained air, I let it out in a slow, steady hiss. The silence of the room wrapped around me. I unclinched my jaw, letting my eyelids droop heavy, simply listening to the gentle rustle of the wind moving through the paper screens.",
+      "record_id": "ep-discovery-relaxation-9e7897f8-185d91fad459",
+      "research_category": "relaxation",
+      "topic_or_scenario_family": "A person discovers their mentor has retired without saying goodbye"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 141,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "The glowing screen illuminated my darkened bedroom. There it was: 'The Secret Life of a 90s Teen,' featuring high-res photos of my lock-and-key diary. The comments were an endless cascade of laughing emojis. I reached over to my nightstand, my movements unhurried, and poured a cup of chamomile tea from the small teapot. The herbal steam rose in curling ribbons. I took a sip, letting the warm liquid coat my throat. My fifteen-year-old self had been so desperate to be understood, and now, ironically, the whole world was reading her words. I gently lowered the laptop lid, listening to the soft click of the latch. Pulling the heavy quilt up to my chin, I nestled my head deep into the down pillow, listening to the steady, rhythmic drumming of the rain against the roof shingles, and let my eyes flutter shut.",
+      "record_id": "ep-discovery-calmness-449ff49b-18c5a1b05567",
+      "research_category": "calmness",
+      "topic_or_scenario_family": "A person discovers their teenage diary has been published online"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 143,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "The phone on the porch table buzzed relentlessly, vibrating against the wood. My best friend, Mark, was leaving his fifth voice note in ten minutes. \"They posted it, man! The whole journal from junior year. The forum is dragging you!\" I let the audio play while I rocked back and forth on the wooden swing, listening to the rhythmic creak of the chains. The evening breeze rustled the oak leaves above, sending a single brown leaf fluttering to the deck. I picked up my glass of iced lemonade, letting the condensation wet my palm. Taking a slow, deep breath, I typed a reply. \"The spelling is atrocious, I know.\" I set the phone face down. The crickets were just starting their twilight chorus, and I closed my eyes, feeling the evening air wash over my face while the ice clinked in my glass.",
+      "record_id": "ep-discovery-calmness-449ff49b-2a180b0987d0",
+      "research_category": "calmness",
+      "topic_or_scenario_family": "A person discovers their teenage diary has been published online"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 135,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "My eyes burned from staring at lines of code I didn\u2019t understand. It was 4:00 AM, and I had watched four different video tutorials on how to execute a cyber attack. My teenage diary\u2014with every mortifying crush and petty grievance\u2014was fully transcribed on a public forum, and the link was already shared to my high school alumni group. I typed a random string of commands into the terminal window, slamming the enter key. \"Error,\" the screen flashed. I choked back a sob, wiping my nose on my sleeve, and grabbed my roommate\u2019s laptop to run the script from two devices at once. I messaged a stranger on a sketchy forum, typing my bank routing numbers with violently trembling thumbs. \"I'll give you everything I have,\" I typed. \"Just crash the site. Make it disappear tonight.\"",
+      "record_id": "ep-discovery-desperation-449ff49b-131601b2c962",
+      "research_category": "desperation",
+      "topic_or_scenario_family": "A person discovers their teenage diary has been published online"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 138,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "I stared at the screen, my fingernails digging crescents into my palms. There it was: 'Chronicles of a Mall Goth,' word-for-word my 2004 journal, currently holding the number one spot on the trending page. I clicked the report button, my hand shaking so hard the mouse clattered against the desk. \"Take it down, take it down, take it down,\" I muttered under my breath, clicking the flag icon until my index finger cramped. Every time I refreshed, the view count jumped by ten thousand. I dialed customer support for the fifth time in ten minutes, ignoring the automated voice telling me to hold. \"Please, is a human there? I'll pay whatever you want,\" I whispered into the receiver, pulling hard at the roots of my hair. \"Just delete the domain. Please. You have to delete it right now.\"",
+      "record_id": "ep-discovery-desperation-449ff49b-13e5d39525c0",
+      "research_category": "desperation",
+      "topic_or_scenario_family": "A person discovers their teenage diary has been published online"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 139,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "Sarah\u2019s phone buzzed for the seventh time in ten minutes. She didn't need to look at the screen to know it was another person from her graduating class asking if she had seen the Substack. She swiped to unlock her phone, her thumb pressing so hard the LCD screen warped slightly. She typed out a response to Mark: 'Yes, I saw it. No, I don't know who posted it.' She deleted the message. She typed it again, faster. She deleted it again. She threw her head back against the wooden slats of the park bench and groaned at the canopy of oak trees. She had thrown that diary into the municipal dump ten years ago. How did it even survive? She shoved the phone deep into her coat pocket, wrapping her arms tightly around herself and bouncing her knee.",
+      "record_id": "ep-discovery-frustration-449ff49b-02cdb60eaa96",
+      "research_category": "frustration",
+      "topic_or_scenario_family": "A person discovers their teenage diary has been published online"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 136,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "I turned the car radio volume dial all the way down, then immediately turned it back up. The podcast hosts were dissecting my terrible poetry from tenth grade, treating it like some profound psychological case study. I hit the steering wheel with the heel of my hand. The horn gave a brief, sharp honk, startling a pigeon in the grocery store parking lot. \"You don't know me!\" I shouted at the dashboard. I grabbed my phone from the cupholder, intending to leave a scathing comment on their episode page, but my fingers were trembling too much to type out my password correctly. The screen locked me out for thirty seconds. I let out a loud groan, leaning my forehead heavily against the cold leather of the steering wheel, closing my eyes against the glaring afternoon sun.",
+      "record_id": "ep-discovery-frustration-449ff49b-05c7d0c11559",
+      "research_category": "frustration",
+      "topic_or_scenario_family": "A person discovers their teenage diary has been published online"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 136,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "My sister called me twice before I finally answered. She was practically breathless, explaining that my diary from summer camp was trending on a nostalgia forum. I opened the link she sent while cradling the phone between my ear and shoulder. Sure enough, my embarrassing poetry about a boy named Leo was getting hundreds of upvotes. \"Can you believe it?\" she gasped. I laughed, a soft sound that made my chest lighter. \"It's pretty funny,\" I replied, wandering into the kitchen. I opened the refrigerator, the cool air washing over my face, and pulled out a pitcher of lemonade. \"Aren't you freaking out?\" she asked. I poured a tall glass, listening to the satisfying glug of the liquid. \"Not really,\" I murmured, taking a long refreshing sip, leaning my hip comfortably against the cool marble counter.",
+      "record_id": "ep-discovery-relaxation-449ff49b-065a298b29e5",
+      "research_category": "relaxation",
+      "topic_or_scenario_family": "A person discovers their teenage diary has been published online"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 137,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "I found the digitized pages of my journal while browsing a local history Facebook group. Someone had scanned the entire thing, exposing my dramatic 1998 heartbreak to the entire town. I sat on my patio, the evening air warm and fragrant with blooming jasmine. I stretched my arms wide, yawning loudly into the twilight. Let the neighbors read about my obsession with the lead singer of a local garage band. I swirled the amber liquid in my glass, listening to the ice clink softly against the rim. The rhythmic chirping of crickets was just starting up in the bushes. I took a slow sip, the flavors of oak and vanilla lingering on my tongue. Resting my head against the high back of the wicker chair, I watched the first fireflies begin to blink across the darkening lawn.",
+      "record_id": "ep-discovery-relaxation-449ff49b-19dda1674792",
+      "research_category": "relaxation",
+      "topic_or_scenario_family": "A person discovers their teenage diary has been published online"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 145,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "The kitchen smelled of yeast and warm flour. Julian stood by the island, wiping the marble surface in slow, sweeping circles while waiting for the sourdough to rise. He dried his hands on an apron and pulled a used copy of a French novel from his stool. As he flipped to his bookmark, a folded piece of tracing paper slipped out, landing softly in a dusting of flour. He picked it up, shaking off the white powder. The letter was a list of gentle promises someone had made to themselves. Julian leaned his weight on one leg, letting his chin rest in his hand. He read the list, taking his time, his eyes lingering on the final promise. The oven timer gave a single, soft ding. Julian set the tracing paper on the windowsill, picked up his dough scraper, and turned back to his baking.",
+      "record_id": "ep-discovery-calmness-e11a4f15-335daa527a1d",
+      "research_category": "calmness",
+      "topic_or_scenario_family": "A person finds a hidden letter in a used book"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 145,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "The commuter train swayed side to side, an even, rocking motion that carried me toward the city. The carriage was mostly empty, the morning light filtering through the smudged windows to land on my lap. I cracked open a used paperback mystery, the spine yielding with a soft snap. On chapter three, a folded sheet of yellowed lined paper dropped onto the adjacent seat. I picked it up, tracing the worn edges. It was a letter from a mother to her son, tucked away and perhaps forgotten. I read the gentle advice written in blue ink, my breathing syncing with the hum of the wheels on the steel tracks. I didn't try to find out who had owned it. I just folded it back into a neat square, placed it securely into my coat pocket, and turned my gaze back out to the passing trees.",
+      "record_id": "ep-discovery-calmness-e11a4f15-3940f5e408ef",
+      "research_category": "calmness",
+      "topic_or_scenario_family": "A person finds a hidden letter in a used book"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 146,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "The detective would be back in twenty minutes. I had flipped my father's entire study upside down, leaving books strewn across the rug like fallen birds. He told me he kept the receipt, the one that proved I was at the bookstore that night, tucked inside his favorite copy of Moby Dick. Sweat stung my eyes as I ripped the book from the shelf. I shook it upside down. Nothing. I wedged my fingers into the spine, prying the binding apart until the glue cracked. A thin, folded slip of paper slid onto the desk. I grabbed it, my heart slamming against my throat, and opened it. It was a letter addressed to my mother, dated ten years ago. I crushed the paper in my fist, biting my lip until I tasted copper. I looked at the ticking clock, my breath coming in short, ragged gasps.",
+      "record_id": "ep-discovery-desperation-e11a4f15-1eeb1e5a4a4b",
+      "research_category": "desperation",
+      "topic_or_scenario_family": "A person finds a hidden letter in a used book"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 148,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "If the journalists found the letter before I did, my career and my family would burn. I stood in the dusty basement of the used bookstore, sweat soaking the collar of my dress shirt. The shop owner said he bought the estate's entire library. I pulled book after book from the boxes, my thumbs aching from rifling through thousands of pages. The air was suffocating, and I constantly checked my watch. 4:00 PM. The reporters would arrive at five. I grabbed a weathered copy of Great Expectations, shaking it by the spine. A pale pink envelope slipped out, landing by my polished shoe. I snatched it up, my chest vibrating with a shallow, rapid pulse. I didn't even read the words. I pulled a lighter from my pocket, striking the flint three times before it sparked, and held the flame to the paper until it turned to ash.",
+      "record_id": "ep-discovery-desperation-e11a4f15-2021eecc5203",
+      "research_category": "desperation",
+      "topic_or_scenario_family": "A person finds a hidden letter in a used book"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 142,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "Marcus typed the ISBN into the database for the fiftieth time, but the system kept flashing a red error message. His shift was supposed to end an hour ago. He grabbed the donated copy of \"Great Expectations\" and jammed the barcode under the red laser. Nothing. He opened the front cover to look for a publication date, and a bulky, unmailed letter slid out, scattering a shower of dry, dead silverfish onto his keyboard. Marcus recoiled, slapping his hands against his pants. He stared at the squashed bugs on his spacebar, then at the letter resting innocently on his mousepad. He pressed his palms flat against his eyes, taking short, sharp breaths through his nose. Without looking, he swept the book, the bug-covered keyboard, and the handwritten letter directly into the large plastic trash bin beside his desk with one sweeping motion.",
+      "record_id": "ep-discovery-frustration-e11a4f15-0a3efab162d6",
+      "research_category": "frustration",
+      "topic_or_scenario_family": "A person finds a hidden letter in a used book"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 144,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "David\u2019s eyes drooped as he read the opening lines of \"The Wind in the Willows.\" His daughter was finally drifting off. He reached to turn the page, but it wouldn't lift. He pulled a little harder, his eyelids heavy. A piece of folded parchment, inexplicably sandwiched and stuck with old chewing gum, bound the next three chapters together. He picked at the gum with his thumbnail, but it was rock solid. \"Daddy, keep reading,\" Emma whined, rolling over and opening her eyes wide. David\u2019s jaw tightened. He tried to skip the stuck pages, but the narrative made no sense. \"Why did the badger jump out the window?\" she asked, her voice growing louder. David let his head fall back against the wooden headboard, staring at the glow-in-the-dark stars on the ceiling. He rubbed his temples with his free hand, exhaling a long, slow breath.",
+      "record_id": "ep-discovery-frustration-e11a4f15-18132ae37b13",
+      "research_category": "frustration",
+      "topic_or_scenario_family": "A person finds a hidden letter in a used book"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 122,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "Marcus stretched his legs out on the sun-drenched porch, feeling the afternoon heat seep through his jeans. He leaned back against the wooden post, a half-eaten peach resting in a bowl beside him. The neighborhood was quiet save for a distant lawnmower purring in the background. He grabbed the vintage sci-fi paperback he\u2019d found at a garage sale, casually flipping through the brittle pages. A thick, folded parchment dropped out, fluttering onto the porch boards. Marcus didn't lean forward right away. He took a bite of his peach, letting the sweet juice coat his tongue, and watched a beetle lazily crawl past the paper. Only when he had finished his snack did he slowly reach down to see what the letter contained.",
+      "record_id": "ep-discovery-relaxation-e11a4f15-015b6750ec74",
+      "research_category": "relaxation",
+      "topic_or_scenario_family": "A person finds a hidden letter in a used book"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 122,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "Sunbeams warmed the dust motes dancing lazily in the air as Elias sank deeper into the worn velvet armchair. The grandfather clock ticked in a slow, steady rhythm that matched his breathing. He rested his slippered feet on the ottoman, letting the heavy leather cover of the secondhand encyclopedia fall open on his lap. No rushing today; the world outside his window was completely ignored. As his fingers traced the yellowed pages, a folded piece of parchment slipped free, landing soundlessly on his thigh. He didn't jump or rush to open it. He simply took another slow sip of his chamomile tea, enjoying the warmth spreading through his chest, before casually unfolding the paper to see what secrets someone had left behind.",
+      "record_id": "ep-discovery-relaxation-e11a4f15-021e6a4bff2f",
+      "research_category": "relaxation",
+      "topic_or_scenario_family": "A person finds a hidden letter in a used book"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 135,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "Maya traced the ancestry pie chart on her tablet, noticing the distinct lack of Scandinavian markers she had grown up celebrating. The app suggested a high probability of adoption. She set the device on her nightstand and rested her head against the pillow. Her breathing remained deep and rhythmic, matching the hum of the ceiling fan. She thought about the countless late-night hospital trips her dad made for her asthma, and the hand-knit sweaters her mom spent months crafting. Biology felt like a distant, abstract concept compared to those memories. She pulled the quilt up to her chin, feeling the familiar weight of the fabric. Tomorrow, she would ask them about it over breakfast. For now, she closed her eyes, letting the steady ticking of her alarm clock lull her into a deep, dreamless sleep.",
+      "record_id": "ep-discovery-calmness-11ddec92-03c3ccdaea2f",
+      "research_category": "calmness",
+      "topic_or_scenario_family": "A person finds out they were adopted through a DNA test"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 144,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "I stared at the screen, letting the words sink in. No biological relationship detected. The coffee in my mug was still steaming, and I wrapped both hands around it, enjoying the heat against my palms. I walked over to the bay window, watching the morning commuters rush by in the street below. Everything was exactly as it had been five minutes ago. The shelves were still lined with the books my father had read to me, and the piano in the corner still held the echoes of my mother\u2019s lessons. I took a slow sip of the dark roast. It was a fascinating puzzle piece, a missing chapter in a book I had already read half of. I walked back to the desk, pulled out a fresh notepad, and began writing down a few questions, making sure my handwriting was as neat as ever.",
+      "record_id": "ep-discovery-calmness-11ddec92-1547ae6c795d",
+      "research_category": "calmness",
+      "topic_or_scenario_family": "A person finds out they were adopted through a DNA test"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 149,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "Dust coated Maya\u2019s sweat-soaked shirt as she ripped open the fourth cardboard box in the attic. She tossed aside old Christmas ornaments, baby clothes, and report cards, her fingernails scraping against the cardboard bottom. \"Where is it?\" she muttered, her eyes darting to the remaining stacks. The email from the genealogy site was burned into her retinas: *Parents: Unknown. Closest match: Third cousin.* She crawled to the next box, ignoring the splinter that pierced her knee. She needed a birth certificate, adoption papers, a hidden diary\u2014some physical proof that her entire existence wasn't a fabricated lie. Her phone chimed from downstairs, and she scrambled toward the hatch, nearly pitching forward down the steep wooden ladder. She hit the bottom step hard, twisting her ankle, but ignored the shooting pain as she dragged herself toward the kitchen counter, praying the incoming call was her mother finally returning her twenty voicemails.",
+      "record_id": "ep-discovery-desperation-11ddec92-0c6f837bacf8",
+      "research_category": "desperation",
+      "topic_or_scenario_family": "A person finds out they were adopted through a DNA test"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 145,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "Marcus paced the length of the sterile waiting room, wearing down the cheap commercial carpet. Thirteen steps to the water cooler, thirteen steps back to the reception desk. He slapped his palms flat on the glass partition, startling the nurse. \"I need the raw data file,\" he demanded, his voice echoing off the linoleum. \"You sent me the summary, but I need the raw file. Now.\" The nurse asked him to take a seat. Marcus let out a high-pitched laugh, running both hands through his hair until it stood on end. \"Sit? I just found out my parents aren't my parents. I have a congenital heart defect from people I\u2019ve never met!\" He pressed his forehead against the cool glass, his breath fogging the barrier. \"Please,\" he whispered, his knees buckling slightly. \"Just print the file. I have to find them before my next surgery.\"",
+      "record_id": "ep-discovery-desperation-11ddec92-15e38ea1337b",
+      "research_category": "desperation",
+      "topic_or_scenario_family": "A person finds out they were adopted through a DNA test"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 144,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "Elena scratched out the entire 'Family Medical History' section of the intake form, her pen tearing straight through the cheap paper. The receptionist peeked over the glass. \"Everything okay?\" Elena forced her mouth into a tight, thin line. \"Fine.\" She had purchased the health screening kit to see if she carried her mother's BRCA gene. Instead, the results revealed she wasn't genetically related to the woman who raised her. Thirty-four years of filling out these exact forms, listing her father's heart disease and her grandfather's diabetes, all completely meaningless. She tapped her foot against the waiting room carpet, the tempo increasing with every second. When the nurse finally called her name, Elena grabbed her purse so forcefully the strap popped off her shoulder. She dumped the shredded intake form on the counter and marched into the hallway, her pulse hammering relentlessly against her temples.",
+      "record_id": "ep-discovery-frustration-11ddec92-0b2c4d04603f",
+      "research_category": "frustration",
+      "topic_or_scenario_family": "A person finds out they were adopted through a DNA test"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 144,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "\"You knew,\" I said, my voice dropping an octave as I cornered my sister in the hallway. \"You've known my entire life.\" Chloe wouldn't meet my gaze, choosing instead to pick at a loose thread on her sweater. \"It wasn't my place to say anything. Mom and Dad wanted to protect you.\" I let out a sharp, hollow laugh that scraped my throat. \"Protect me? I found out from a fifty-dollar spit tube I bought on Black Friday!\" I dragged a heavy hand through my hair, gripping the roots. \"I spent my whole childhood wondering why I was the only blonde in a family of brunettes. You watched me dye my hair black in high school just to fit in!\" Chloe took a step back, shrinking against the wall. I turned on my heel, kicking the hallway door shut with a loud, resounding crack.",
+      "record_id": "ep-discovery-frustration-11ddec92-0c41434127ee",
+      "research_category": "frustration",
+      "topic_or_scenario_family": "A person finds out they were adopted through a DNA test"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 142,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "Steam rose from the pot of simmering sauce, fogging up the kitchen window. Julian stirred the wooden spoon in slow, deliberate circles, the scent of garlic and basil heavy in the air. He glanced at the tablet resting on the marble counter. The DNA matching service had returned a surprising flag: adopted. Julian tapped the spoon against the edge of the pot and tasted the sauce. Needs more oregano, he thought. He walked over to the spice rack, his gait loose and steady. He didn't drop the spoon. He didn't gasp. He just sprinkled the herbs into the bubbling tomatoes and leaned his hips against the counter. He crossed his ankles, watching the red liquid bubble. It made a strange kind of sense. He poured himself a glass of red wine, took a slow sip, and turned the burner down to low.",
+      "record_id": "ep-discovery-relaxation-11ddec92-1109482ac003",
+      "research_category": "relaxation",
+      "topic_or_scenario_family": "A person finds out they were adopted through a DNA test"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 140,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "Marcus slouched deep into his worn leather armchair, the glow of the fireplace casting long shadows across the study. The envelope from the genetics lab rested open on his lap. He ran a thumb over the crisp paper, absorbing the fact that his lineage was entirely different from the crest hanging on the wall. He exhaled a long breath, watching the embers crackle and pop in the hearth. His golden retriever, Barnaby, rested a heavy chin on Marcus\u2019s slippered foot. Marcus reached down, scratching the dog behind the ears with slow, rhythmic strokes. He didn't feel the need to jump up or make frantic phone calls. He just melted a little further into the upholstery, listening to the ticking of the grandfather clock. The truth was out, and the house was quiet, warm, and exactly as it had always been.",
+      "record_id": "ep-discovery-relaxation-11ddec92-137e10243899",
+      "research_category": "relaxation",
+      "topic_or_scenario_family": "A person finds out they were adopted through a DNA test"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 149,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "The barn had been swept clean, strung with fairy lights to celebrate John\u2019s transition away from dairy farming. His son, Mateo, leaned against a wooden support beam, a piece of straw loosely held between his teeth. When the band took a break, the guests looked toward him. Mateo pushed off the beam with a slow, fluid shift of his weight. He ambled toward the stage of hay bales, his hands tucked comfortably into the front pockets of his denim jacket. He felt the cool night air brush against his face and took a deep, even breath. Standing in front of the microphone, he didn't adjust it or clear his throat. He just looked at his father, his shoulders dropping in a loose slump. He let the silence hang for a long, easy moment, listening to the distant crickets, before his rich, deep voice drifted smoothly over the attentive crowd.",
+      "record_id": "ep-discovery-calmness-ec0770c9-06942308b938",
+      "research_category": "calmness",
+      "topic_or_scenario_family": "A person is asked to give a speech at their parent's retirement party"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 147,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "The living room was packed shoulder-to-shoulder with aunts, uncles, and cousins celebrating Arthur\u2019s final day at the post office. Sitting in the corner armchair, Chloe let her head rest back against the upholstery. She watched the chaotic joy of her family, her face arranged in a soft, easy expression. When her uncle called for quiet, she uncrossed her legs and rose to her feet in one smooth motion. She didn't clear her throat or tap a glass; she just stepped into the center of the braided rug and waited. Her hands hung loosely at her sides, tension absent from her neck and jaw. She made eye contact with her father, her gaze steady and warm. \"Dad,\" she said, her voice dropping into the silence like a smooth pebble into a pond. She spoke at a gentle, rolling pace, perfectly attuned to the silent attention of the room.",
+      "record_id": "ep-discovery-calmness-ec0770c9-09c48ca840ad",
+      "research_category": "calmness",
+      "topic_or_scenario_family": "A person is asked to give a speech at their parent's retirement party"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 140,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "The smell of roasted lamb from the buffet made my stomach violently churn. I gripped the edge of the tablecloth, white-knuckling the fabric as my dad laughed loudly at a table near the front. I checked my pulse again. One hundred and forty beats per minute. \"Is there a doctor here?\" I muttered to the empty air beside me. If I could just produce a fever, or if my appendix would conveniently burst, I would be saved. I pressed my fingers into my right side, hoping for a sharp pain, but felt nothing. I looked at my sister across the room, mouthing, Help me. She just smiled and raised her glass. I grabbed a butter knife, staring at the blunt edge, seriously calculating how deep a cut I'd need to make to justify an ambulance ride away from this microphone.",
+      "record_id": "ep-discovery-desperation-ec0770c9-115d87e5c910",
+      "research_category": "desperation",
+      "topic_or_scenario_family": "A person is asked to give a speech at their parent's retirement party"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 139,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "Sarah grabbed the passing waiter by the elbow, pulling him into the kitchen hallway. The sounds of clinking silverware at her mother's retirement gala faded slightly. \"Listen to me,\" Sarah breathed, her eyes wide and unblinking. \"Take off your apron.\" The young man stared at her in confusion. \"Ma'am?\" he asked. Sarah reached into her clutch, pulling out a handful of twenty-dollar bills and shoving them onto his serving tray. \"Put on my jacket. Go out there. Read this piece of paper. Say you're an old student of hers.\" She thrust the damp, crumpled pages into his hand. \"They won't know the difference.\" The waiter tried to hand the money back. Sarah pushed him against the wall, her voice dropping to a harsh whisper. \"You don't understand. If I walk out there, I will throw up on the CEO.\"",
+      "record_id": "ep-discovery-desperation-ec0770c9-42753a442389",
+      "research_category": "desperation",
+      "topic_or_scenario_family": "A person is asked to give a speech at their parent's retirement party"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 131,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "\"No, that's too casual,\" my father said, leaning over my shoulder and tapping the screen. \"Your mother is a judge. You need to sound professional.\" I swallowed the bitter taste in my mouth and hit the delete key for the fifth time this hour. Every anecdote I chose was either too personal or not dignified enough for him. I gripped the mouse until my knuckles turned stark white. \"Okay, how about I talk about her first gavel?\" I suggested, my voice painfully bright and strained. He shook his head slowly. I pushed my chair back, the wheels catching harshly on the rug. I walked over to the window, staring blankly at the driveway, my chest rising and falling in short, sharp breaths. Nothing I wrote was going to be good enough.",
+      "record_id": "ep-discovery-frustration-ec0770c9-0c9a9cf23b96",
+      "research_category": "frustration",
+      "topic_or_scenario_family": "A person is asked to give a speech at their parent's retirement party"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 127,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "The train lurched violently, sending my pen skidding across the notebook. A thick black line ruined the only decent paragraph I had managed to write all morning. I let my head fall back against the hard plastic seat with a dull thud. My mother\u2019s forty years at the postal service demanded a masterpiece, and all I had was a ruined page and a massive, pounding headache. The man next to me bumped my elbow as he turned his newspaper, offering no apology. I shoved my notebook into my bag, yanking the zipper so hard it caught on the fabric. I tugged at it. Stuck. I yanked it again, harder, until the metal teeth bent out of shape. I squeezed my eyes shut, taking a deep, shuddering breath.",
+      "record_id": "ep-discovery-frustration-ec0770c9-1d7618b9c81e",
+      "research_category": "frustration",
+      "topic_or_scenario_family": "A person is asked to give a speech at their parent's retirement party"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 137,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "I found a quiet spot near the dessert table, leaning my hip against the edge while I watched the celebration. My father\u2019s forty years at the factory were finally coming to an end. The foreman was at the podium, introducing me. I popped a small strawberry into my mouth, chewing slowly and savoring the sweetness. My shoulders were loose, completely free of the tension that usually haunted me at these corporate events. I took a deep, even breath, listening to the rhythmic hum of the ventilation system overhead. As the applause started, I pushed off the table, dusting a bit of powdered sugar from my fingertips. I walked through the parted crowd with a slow, steady pace, making eye contact and nodding at a few familiar faces. When I reached the microphone, I smiled, feeling completely grounded.",
+      "record_id": "ep-discovery-relaxation-ec0770c9-08b55176eb99",
+      "research_category": "relaxation",
+      "topic_or_scenario_family": "A person is asked to give a speech at their parent's retirement party"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 138,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "I took another slow sip of my ginger ale, letting the ice clink gently against the glass. Across the banquet hall, my mother was laughing at a joke one of her nursing colleagues made. The emcee tapped the microphone, signaling that speeches were starting. My folded index cards rested loosely in my jacket pocket, but I didn\u2019t reach for them. I\u2019d known what I wanted to say since they announced her retirement three months ago. Leaning back in my chair, I watched the warm glow of the chandeliers catch the metallic balloons on our table. When my name was called, I stood up, adjusting my tie with slow, deliberate movements. I walked toward the stage with a steady stride, smiling at familiar faces in the crowd, ready to tell them all about the woman who taught me everything.",
+      "record_id": "ep-discovery-relaxation-ec0770c9-25f179ae33bc",
+      "research_category": "relaxation",
+      "topic_or_scenario_family": "A person is asked to give a speech at their parent's retirement party"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 137,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "Sitting cross-legged on the park grass, Julian plucked a slow melody on his acoustic guitar. The afternoon breeze rustled the oak leaves above, casting dancing shadows over his lap. His phone vibrated against his thigh. He paused his playing, setting his hand gently over the strings to silence them. The screen displayed a notification: Dr. Evans, Univ Choir Dir. had followed his TikTok. Julian\u2019s brow remained smooth. He knew his feed was just videos of him harmonizing with his piano and reviewing vintage vinyl records. He slid the phone back into his pocket without opening the app. Taking a slow, deep breath of the freshly cut grass, he repositioned his fingers on the fretboard. The first chord rang out clear and steady, blending seamlessly with the ambient chirping of the nearby robins as he resumed his song.",
+      "record_id": "ep-discovery-calmness-1d345920-14850f67e27a",
+      "research_category": "calmness",
+      "topic_or_scenario_family": "A student discovers their teacher follows them on social media"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 135,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "The red safelight bathed the darkroom in a warm, crimson glow. Sam used the bamboo tongs to gently agitate the photo paper in the developer tray. His phone, resting on the dry counter, vibrated once. He wiped his hands on his towel and tapped the screen. Mr. Thorne, his photojournalism instructor, had followed his photography profile. Sam\u2019s expression didn't shift. He watched the image of a quiet city street slowly materialize on the paper in the chemical bath. His digital portfolio was purely architectural shots and black-and-white street photography. He turned his phone over, returning his full attention to the tray. The sloshing of the liquid was the only sound in the small room. He took a slow, measured breath of the chemical-tinged air, waiting for the perfect contrast to appear on his developing print.",
+      "record_id": "ep-discovery-calmness-1d345920-1e67859a7837",
+      "research_category": "calmness",
+      "topic_or_scenario_family": "A student discovers their teacher follows them on social media"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 145,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "I told Professor Higgins I had a severe migraine. Three hours later, I posted a video from the front row of a rock concert. Now, staring at the little heart icon next to his name on my reel, my throat felt like it was closing. I bolted out of the crowd, pushing past sweaty bodies, ignoring the loud shouts. I burst through the venue doors into the freezing night air, gasping. I pulled up my email app, my hands shaking so violently I dropped the phone on the pavement. I scooped it up, ignoring the fresh crack across the screen. Subject: Re: Absence. What could I say? I paced the sidewalk in rapid, tight circles. I thought about hailing a cab, going straight to a 24-hour clinic, and begging a doctor to fake a prescription. I'd pay whatever they asked. I just needed an alibi.",
+      "record_id": "ep-discovery-desperation-1d345920-1a3fa1204341",
+      "research_category": "desperation",
+      "topic_or_scenario_family": "A student discovers their teacher follows them on social media"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 146,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "I saw the notification while waiting for the bus. Mr. Allen, my English teacher, had started following my poetry account. My chest tightened so fast I let out a loud, sharp gasp. I had posted three wildly inappropriate, romantically explicit poems about him just last night. I mashed the power button on my phone, trying to force-restart it because the screen was lagging. The bus pulled up, doors hissing open, but I turned and ran the opposite way. I couldn't go to school today. I couldn't ever look him in the eye again. I sprinted down the pavement, my backpack bouncing heavily against my spine, gasping for air. I needed to get back home, log onto my desktop, nuke the entire account, and convince my parents to let me transfer to the high school across town. I'd forge the transfer paperwork myself if I had to.",
+      "record_id": "ep-discovery-desperation-1d345920-5011973b594c",
+      "research_category": "desperation",
+      "topic_or_scenario_family": "A student discovers their teacher follows them on social media"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 139,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "I watched the screen, my eyes narrowing into slits. Professor Vance has requested to follow you. A request. On my private Instagram. I tapped my pencil against my desk in a rapid, erratic rhythm. Tap-tap-tap-tap. This was the man who gave me a C- on my midterm because my thesis lacked \"professional distance.\" I pushed away from my desk, my chair rolling back and hitting the bookshelf with a loud clatter. I stared at the ceiling, taking deep, sharp breaths through my nose. If I hit decline, he would know. If I left it pending, he would know. If I accepted, I'd have to censor my weekend updates. I grabbed my pillow and screamed into it until my throat felt scratchy. I just wanted one tiny corner of the internet where I didn't have to think about medieval literature.",
+      "record_id": "ep-discovery-frustration-1d345920-2027679574c2",
+      "research_category": "frustration",
+      "topic_or_scenario_family": "A student discovers their teacher follows them on social media"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 133,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "The little blue checkmark next to Ms. Albright\u2019s handle mocked me. I refreshed the page four times, gripping the edges of my phone until my knuckles turned white, but her smiling profile picture remained in my followers list. I shoved the phone into my backpack and slammed my locker shut. The metallic clang echoed down the hallway, drawing a few stares, but I didn't care. I marched toward homeroom, mentally rewriting every single tweet I had planned for the week. My designated venting space was compromised. I spent the entire morning period aggressively chewing on the end of my pen, snapping the plastic cap into pieces, staring daggers at the whiteboard while she cheerfully lectured about the French Revolution. I couldn't even post about how boring the lecture was, because she was watching.",
+      "record_id": "ep-discovery-frustration-1d345920-3f1286656dea",
+      "research_category": "frustration",
+      "topic_or_scenario_family": "A student discovers their teacher follows them on social media"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 140,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "I took a slow sip of my chamomile tea, letting the warm mug rest against my chest while my thumb idly flicked up the screen. A notification popped down: *MrDavis_History started following you*. I let out a soft breath that turned into a quiet chuckle. The guy spent half of fourth period talking about how much he loved the 1920s architecture, so he\u2019d probably just appreciate the photos I posted of the downtown art deco buildings yesterday. I sunk deeper into the plush mountain of pillows on my bed, wiggling my toes in my fuzzy socks. Letting the phone drop onto the duvet, I stared up at the ceiling fan lazily spinning circles. If anything, maybe my engagement metrics would finally get a boost. I closed my eyes, letting the lo-fi beats from my speaker wash over the quiet room.",
+      "record_id": "ep-discovery-relaxation-1d345920-00411b503f47",
+      "research_category": "relaxation",
+      "topic_or_scenario_family": "A student discovers their teacher follows them on social media"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 134,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "Swinging gently between two ancient pine trees, Elias had his hands laced behind his head. The afternoon air was thick with the smell of cut grass. His phone vibrated on his chest. Holding it up against the bright sky, he read the notification: *Mrs. Lin (Art) just followed your account*. Elias let the phone drop back onto his chest with a soft thud. His account was just page after page of his watercolor landscapes. He let out a long, drawn-out whistle, his limbs feeling like loose rubber. He didn\u2019t bother scrolling through his past posts to see if there was a stray curse word in a caption. He simply let his eyelids droop, listening to the rhythmic creak of the hammock ropes and the distant hum of a lawnmower, perfectly content in the shade.",
+      "record_id": "ep-discovery-relaxation-1d345920-09317d6c7ad2",
+      "research_category": "relaxation",
+      "topic_or_scenario_family": "A student discovers their teacher follows them on social media"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 133,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "The conservatory director paused the audio recording. \"That chord progression is identical to Clara's submission from last semester.\" Leo sat in the center of the vast acoustic room, the grand piano reflecting his still posture. He didn\u2019t clench his jaw. He let his gaze rest gently on the polished wood of the instrument. \"It is a standard descending bassline commonly found in Baroque counterpoint,\" Leo stated, his words measured and resonant. He stood up, his movements fluid and unhurried, and took his seat at the bench. He laid his fingers on the keys, resting there for a full second before pressing down. \"Clara used a variation of a Bach prelude. I used a similar root, but watch the left-hand modulation.\" He played the piece flawlessly, letting the music serve as his unhurried defense.",
+      "record_id": "ep-discovery-calmness-72b6b532-0352a7c00948",
+      "research_category": "calmness",
+      "topic_or_scenario_family": "A student is accused of plagiarism"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 128,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "Professor Vance slammed the highlighted essay onto the oak desk. \"Care to explain this, Marcus?\" Marcus leaned back into the leather chair, letting his hands rest flat on his thighs. He took a slow, deep breath, feeling the steady rhythm of his heart against his ribs. He looked at the patches of yellow ink, then up at the professor\u2019s flushed face. \"I can walk you through my drafting process,\" Marcus said, his voice dropping to a low, even register. He unzipped his backpack with deliberate slowness, pulling out a thick bound notebook filled with months of crossed-out notes and messy outlines. He slid it across the wood, watching the dust motes dance in the shaft of afternoon sunlight cutting through the blinds. \"The early iterations are all dated.\"",
+      "record_id": "ep-discovery-calmness-72b6b532-1ac1b4aa78f3",
+      "research_category": "calmness",
+      "topic_or_scenario_family": "A student is accused of plagiarism"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 145,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "Julian gripped the arms of the vinyl waiting room chair, his chest rising and falling in shallow, erratic hitches. He stared at the receptionist, his eyes bloodshot and entirely unblinking. \"Is the counselor ready? I need to see her right now.\" He stood up, took two unsteady steps toward the inner office, and was gently pushed back by the staff. Julian\u2019s hands flew to his hair, pulling at the roots so hard his scalp burned. \"You don't understand,\" he gasped, his voice fracturing. \"Professor Lin thinks I bought my chemistry paper. My parents remortgaged their house to pay for this semester. If I get kicked out, it destroys them. They lose everything.\" He sank back into the chair, wrapping his arms around his stomach as if holding himself together. \"Can the counselor call him? Will he listen to her? Tell her I'll do anything. Anything.\"",
+      "record_id": "ep-discovery-desperation-72b6b532-11640d6bfa76",
+      "research_category": "desperation",
+      "topic_or_scenario_family": "A student is accused of plagiarism"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 145,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "The rain soaked through my thin jacket, but I didn\u2019t turn back. I stood on the porch of Dr. Aris\u2019s house, pressing the doorbell over and over. When the chimes stopped echoing, I knocked, the side of my fist pounding against the heavy oak wood until my skin bruised purple. \"Dr. Aris!\" I yelled over the storm, my teeth chattering uncontrollably. \"I know you're in there!\" The plagiarism software had flagged my poetry portfolio because I had previously published the verses under a pseudonym on a forgotten blog. I had emailed him the login credentials, the domain receipts, even my birth certificate, but he hadn't replied in two days. The committee was deciding my fate right now. I peered through the glass sidelight, wiping away the condensation with my freezing sleeve. \"Please just open the door! Just let me show you the blog! It's me!\"",
+      "record_id": "ep-discovery-desperation-72b6b532-28871ee42ad3",
+      "research_category": "desperation",
+      "topic_or_scenario_family": "A student is accused of plagiarism"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 143,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "I held the charcoal pencil so tightly it snapped into three pieces, showering my apron with black dust. \"It's not traced,\" I told Professor Lin for the fifth time, my voice completely flat. She hovered over my canvas, measuring the proportions of the portrait with her thumb. \"The geometry matches the reference photograph too perfectly,\" she murmured, still not looking at me. I stepped back, wrapping my arms around my torso and squeezing. My lungs felt too big for my ribcage. I had spent forty hours in this drafty studio, erasing and redrawing those cheekbones until my wrists ached. I wanted to take the canvas off the easel and put my foot right through the center of it. Instead, I just stood there, breathing in shallow, rapid gasps, watching her wipe a smudge off the corner of my masterpiece with a condescending sigh.",
+      "record_id": "ep-discovery-frustration-72b6b532-02066d02e45c",
+      "research_category": "frustration",
+      "topic_or_scenario_family": "A student is accused of plagiarism"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 145,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "I slammed my heavy binder onto Professor Vance\u2019s pristine desk, ignoring how he flinched. \"Look at the dates,\" I said, my voice tight and cracking on the last syllable. I flipped through the crinkled pages of my history essay, pointing at the handwritten timestamps. \"Rough draft. Outline. Brainstorming web.\" I pressed my index finger so hard against the paper my nail turned purple. Vance peered over his glasses, arms still crossed, shaking his head slowly. He just tapped the plagiarism report lying next to him. I squeezed my eyes shut, digging the heels of my hands into my forehead until I saw bursts of static. How many times did I have to explain that I wrote it before the blog was published? I gritted my teeth, breathing in jagged, hot bursts through my nose, glaring helplessly at the red ink bleeding across my cover page.",
+      "record_id": "ep-discovery-frustration-72b6b532-05979b86c0be",
+      "research_category": "frustration",
+      "topic_or_scenario_family": "A student is accused of plagiarism"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 146,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "The Zoom call connected, revealing the stern face of the academic integrity officer. \"The automated system flagged your final exam with a ninety-percent match,\" he announced. I sat cross-legged on my bed, a plush blanket draped over my shoulders. I took a slow sip of chamomile tea, letting the warmth spread through my chest. \"I saw the email,\" I said, my voice soft and steady. I adjusted the webcam angle slightly to show my cat sleeping next to me. \"The system flagged the exam because it matched the study guide I uploaded to the class forum last month. Since the exam questions were pulled directly from the study guide, the answers naturally overlap.\" I smiled, gently stroking my cat\u2019s fur. \"If you cross-reference the upload date with the exam date, you'll see the timeline. Take a look whenever you have a minute; I'll be right here.\"",
+      "record_id": "ep-discovery-relaxation-72b6b532-017a8294e82d",
+      "research_category": "relaxation",
+      "topic_or_scenario_family": "A student is accused of plagiarism"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 146,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "\"This melody is lifted straight from a Mozart sonata,\" my music theory professor insisted, hovering over the grand piano. I sat on the piano bench, letting my hands rest limply on my lap. The sun was streaming through the practice room window, warming my face. I closed my eyes for a brief second, enjoying the heat. \"It's a variation on a theme,\" I explained, my voice barely above a whisper. I slowly lifted my hands, letting my fingers drape naturally over the keys. \"The assignment was to take a classical motif and reharmonize it using jazz chords.\" I pressed down, playing a lush, complex chord that echoed through the small room. \"The melody is Mozart, yes, but the underlying structure is completely transformed. I put a note about the original piece in the header of the sheet music.\" I smiled, letting the chord fade out naturally.",
+      "record_id": "ep-discovery-relaxation-72b6b532-0dee1acb3212",
+      "research_category": "relaxation",
+      "topic_or_scenario_family": "A student is accused of plagiarism"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 140,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "The blizzard effectively canceled every evening flight to Denver. Julian was supposed to be at a Michelin-starred restaurant for his tenth anniversary in three hours. Instead, he found a deserted gate, propped his tablet against his backpack, and initiated a video call. When his husband answered, Julian held up a plastic container of lukewarm airport sushi with a small grin. \"Table for two?\" he asked, his voice low and steady. His husband laughed, holding up a slice of leftover pizza. Julian leaned against the cool glass window, stretching his legs out. The howling wind outside seemed entirely disconnected from the gentle warmth radiating in his chest. They spent the next two hours eating their makeshift meals and reminiscing, Julian\u2019s breathing slow and even as he listened to the voice he loved most, completely indifferent to the snow piling up outside.",
+      "record_id": "ep-discovery-calmness-921ae601-1777969b9d63",
+      "research_category": "calmness",
+      "topic_or_scenario_family": "A traveler's flight is delayed, causing them to miss an important event"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 142,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "A flock of geese in the engine grounded my flight, effectively ending any chance of making it to Mia's engagement party. I sat in the boarding area, watching the maintenance crew circle the turbine. Unzipping my backpack, I retrieved a fountain pen and a sheet of thick cotton paper. I smoothed the paper over my knee. \"Dearest Mia,\" I wrote, my handwriting loopy and unhurried. \"The universe has conspired to keep me in Terminal B, but my heart is toasting you right now.\" I sealed the envelope, pressing the edges flat. I walked over to the concourse window, watching the sunset paint the sky in bruised purples and burnt oranges. I rolled my neck in a slow circle, feeling the satisfying pop of my vertebrae. I bought a green tea and found a reclining chair, fully present to watch the stars appear.",
+      "record_id": "ep-discovery-calmness-921ae601-2a13c35a56d0",
+      "research_category": "calmness",
+      "topic_or_scenario_family": "A traveler's flight is delayed, causing them to miss an important event"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 146,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "I refreshed the flight status page for the twentieth time in a minute, but the departure time hadn't miraculously shifted back. \"Boarding at 9:45,\" the screen lied. It was already 10:15. Maya\u2019s text stared up at me: Water broke. Contractions 3 mins apart. I shoved my way to the front of the clustered crowd, accidentally clipping a businessman's shoulder with my duffel bag. \"Excuse me, excuse me!\" I reached the podium, pulling out my wallet so fast my credit cards spilled onto the carpet. I ignored them, slapping a hundred-dollar bill on the scanner. \"Can we just drive the plane to the runway? I'll pay for the fuel. I can't be in Atlanta when my wife is pushing in Boston.\" The agent backed away slightly. My breathing hitched, shallow and fast, as I grabbed my phone to call her, hands shaking so badly I dropped it.",
+      "record_id": "ep-discovery-desperation-921ae601-24b13f231c1e",
+      "research_category": "desperation",
+      "topic_or_scenario_family": "A traveler's flight is delayed, causing them to miss an important event"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 148,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "Sarah\u2019s heels clicked in a rapid, uneven rhythm against the terrazzo floor as she ran from Gate A4 to the departures board. Still delayed. If she didn't make the 1:00 PM pitch in Silicon Valley, her startup would default on payroll by Friday. She dialed her lead investor\u2019s number for the fourteenth time, listening to it go straight to voicemail. \"Pick up, pick up, pick up,\" she chanted under her breath, biting her lower lip until she tasted copper. She spotted a man in a tailored suit holding a private aviation badge and lunged toward him. \"Are you flying out? Charter? I will sign over ten percent of my company right now if you have a seat to San Jose.\" She ripped open her briefcase, sending blueprints and flash drives clattering across the floor, scrambling on her hands and knees to gather them before he could walk away.",
+      "record_id": "ep-discovery-desperation-921ae601-4d2eecb90111",
+      "research_category": "desperation",
+      "topic_or_scenario_family": "A traveler's flight is delayed, causing them to miss an important event"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 142,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "Maya tore her gaze away from the motionless airplane parked outside the window and checked her smartwatch for the fiftieth time. The commencement ceremony had already started. She imagined her daughter, Chloe, sitting in the sea of black robes, looking up at the stands and finding an empty seat. Maya exhaled sharply through her nose, her nostrils flaring. She marched up to the deserted podium, her heels clicking aggressively against the tile. \"Is anyone actually working here?\" she asked the empty desk. The only response was the dull hum of the terminal's air conditioning. She unzipped her carry-on, grabbed her water bottle, and twisted the cap off with far more force than necessary, spilling cold water down her wrist. She slammed the bottle down onto the counter, squeezed her eyes shut, and pressed the heels of her hands firmly against her temples.",
+      "record_id": "ep-discovery-frustration-921ae601-06c044d15a80",
+      "research_category": "frustration",
+      "topic_or_scenario_family": "A traveler's flight is delayed, causing them to miss an important event"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 145,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "Evelyn bit her bottom lip until she tasted copper. The gate agent was typing on her keyboard with an agonizingly slow, two-finger peck, seemingly deaf to the groans rippling through the crowded terminal. Evelyn glanced at her watch. Leo\u2019s recital started in forty minutes. She had promised him she would be in the front row, cheering the loudest when he played his Mozart piece. She uncrossed and recrossed her legs, her heel tapping a frantic, erratic rhythm against the scuffed linoleum floor. She pulled her phone from her purse, staring at the lock screen photo of her son sitting at the piano. A heavy sigh tore from her throat. She marched up to the desk, her voice tight and clipped. \"Excuse me, but is there any update on the crew? We've been sitting here for three hours.\" The agent didn't even bother to look up.",
+      "record_id": "ep-discovery-frustration-921ae601-0a8540485402",
+      "research_category": "frustration",
+      "topic_or_scenario_family": "A traveler's flight is delayed, causing them to miss an important event"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 146,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "Marcus watched the gate agent announce the cancellation of the evening flight to Boston, cementing the fact that he would miss his sister\u2019s famously over-planned rehearsal dinner. He didn't scramble to the desk like the other passengers. Instead, he strolled over to the airport bar, found an empty stool, and ordered a draft beer. The ice clinked gently in the glass of the woman next to him, who was furiously typing on her laptop. Marcus just traced the condensation on his pint glass, a soft smile playing on his lips. His neck, stiff for the past three weeks from dealing with tuxedo fittings and floral arrangement debates, finally loosened. He took a long, slow gulp of the amber liquid, savoring the malt and hops. The frantic symphony of rolling suitcases clattered behind him, but he simply closed his eyes and hummed along to the faint jazz.",
+      "record_id": "ep-discovery-relaxation-921ae601-27d7cb7cde6f",
+      "research_category": "relaxation",
+      "topic_or_scenario_family": "A traveler's flight is delayed, causing them to miss an important event"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 146,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "The velvet dress was carefully packed in my garment bag, destined for an award gala I was now mathematically guaranteed to miss. The departure board blinked, pushing our boarding time past midnight. While the other nominees in the lounge frantically tried to rebook, I strolled toward the buffet. I piled a small plate high with miniature quiches and cheese cubes, taking my time to select the perfect grapes. I found a seat facing the runway and tucked my legs underneath me. The heavy expectation of red carpets, flashbulbs, and acceptance speeches drifted away like the fog rolling over the tarmac. I took a slow bite of a quiche, savoring the flaky crust. Let them give the trophy to someone else, I thought, resting my chin in my hand and letting a genuine, effortless smile spread across my face as I watched a baggage cart trundle by.",
+      "record_id": "ep-discovery-relaxation-921ae601-33a001a0790d",
+      "research_category": "relaxation",
+      "topic_or_scenario_family": "A traveler's flight is delayed, causing them to miss an important event"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 146,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "The terminal was mostly empty at this hour, bathed in the soft glow of the runway lights. I rested my chin in my palm, watching the planes taxi outside. The guy sitting two seats down was asleep, his head tilted back and his arm draped over his luggage. Etched into his forearm was the compass I had drafted for a travel blog years ago. I took a slow sip of my lukewarm coffee, feeling the ceramic mug warm against my fingers. I didn't feel the need to wake him or take a photo. I just let my eyes trace the familiar north star I had spent hours perfecting. I crossed my legs, sinking deeper into the worn vinyl chair. The muffled voice of an intercom drifted over the speakers. I closed my eyes and matched my breathing to the slow, steady hum of the empty terminal.",
+      "record_id": "ep-discovery-calmness-1c175b86-0fe57178490f",
+      "research_category": "calmness",
+      "topic_or_scenario_family": "An artist discovers someone has tattooed their work"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 144,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "Elias sat at the corner table, letting the steam from his chamomile tea warm his face. The barista rolled up her sleeve to wipe the counter, revealing a sprawling forest landscape across her forearm. Elias recognized the intertwining roots and hollowed oak immediately\u2014it was his charcoal piece from last spring. He took a slow, deliberate sip of his tea, resting his chin in his hand as he watched her work. The lines were etched deeply into her skin, permanently carrying the woodland he had spent hours drawing in his quiet studio. He didn't say a word, just let a slow smile touch the corners of his mouth. The afternoon sun cast long, lazy shadows across the caf\u00e9 floor. He watched the barista serve another customer, his chest rising and falling in a steady, even rhythm, content to let his art live on her arm.",
+      "record_id": "ep-discovery-calmness-1c175b86-178b1ea9d4ae",
+      "research_category": "calmness",
+      "topic_or_scenario_family": "An artist discovers someone has tattooed their work"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 137,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "Arthur slammed his locker shut, his breathing loud in the empty, humid room. Two benches away, a teenager was pulling on a shirt, but Arthur caught it\u2014the vibrant, swirling galaxy on his calf. Arthur\u2019s knees buckled. He scrambled across the wet tile on all fours, completely ignoring the grime soaking into his sweatpants. \"You know my art?\" Arthur panted, staring up at the terrified kid. \"Nobody's bought a painting of mine in twenty years. They say I'm washed up. Obsolete.\" Arthur grabbed the boy's sweaty ankle, pressing his cheek against the damp skin near the tattoo. \"You think I'm a master, don't you? Tell me I'm a master. Tell me this means I still matter.\" The boy kicked him away, but Arthur just crawled right back, hands clasped together under his chin. \"Just say my name. Please.\"",
+      "record_id": "ep-discovery-desperation-1c175b86-0e304db438ec",
+      "research_category": "desperation",
+      "topic_or_scenario_family": "An artist discovers someone has tattooed their work"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 137,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "I fed the pigeons every day, waiting for a ghost. When a jogger stopped to tie his shoe, the world stopped spinning. Engraved on his calf was the interlocking geometric heart I designed exclusively for Maya. The design she swore we\u2019d share forever before she vanished. I dropped my bag of breadcrumbs, sprinting across the grass, my lungs burning. I threw my arms around the stranger's leg, pinning him to the dirt path. \"Where is she?\" I cried out, digging my fingers into his muscle. \"Maya! Where is she? She disappeared three years ago! The police stopped looking!\" The jogger swore, trying to shake me off, but I wrapped my whole body around his shin. \"Take me to the artist who did this! Take me to her! I won't let go until you take me to her!\"",
+      "record_id": "ep-discovery-desperation-1c175b86-3aef53eaabd0",
+      "research_category": "desperation",
+      "topic_or_scenario_family": "An artist discovers someone has tattooed their work"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 142,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "The indie music venue was loud, but Elias barely heard the bass line. The lead singer had just stripped off his jacket, revealing a massive chest piece. It was Elias's iconic gargoyle, the very character he\u2019d spent five years developing for his comic series. Except the tattoo lacked all the careful crosshatching that gave the creature life; it was just a flat, cartoonish outline. Elias felt a sudden rush of heat crawl up his neck. He folded his arms over his chest, his fingers gripping his own biceps so tightly it hurt. The crowd cheered, but Elias stood motionless, a heavy knot forming in the pit of his stomach. He abruptly pushed his way through the tightly packed bodies, keeping his head down, ignoring the elbows digging into his sides until he burst out the exit doors into the freezing night air.",
+      "record_id": "ep-discovery-frustration-1c175b86-3cd62c396b58",
+      "research_category": "frustration",
+      "topic_or_scenario_family": "An artist discovers someone has tattooed their work"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 137,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "Marcus sat on the crowded subway train, his eyes fixated on the bicep of the man clinging to the overhead bar. The dragon spiraling up the passenger\u2019s arm was unmistakably Marcus\u2019s design, lifted straight from his online portfolio. But the proportions were agonizingly wrong. The snout was blunt, the scales were irregular, and the tail ended in a club rather than a razor-sharp point. Marcus crossed his arms, tightly pinching his own sleeves. His leg began to bounce rapidly up and down, vibrating against the plastic seat. He kept mentally redrawing the awful lines, his index finger twitching against his elbow as if holding an invisible stylus. When the man caught him staring and offered a self-satisfied nod, Marcus immediately broke eye contact, staring violently at the scuffed floorboards until the train finally lurched to his stop.",
+      "record_id": "ep-discovery-frustration-1c175b86-3f5c8c97ac4b",
+      "research_category": "frustration",
+      "topic_or_scenario_family": "An artist discovers someone has tattooed their work"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 143,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "I leaned against the sticky mahogany bar, nursing a pint of dark stout, listening to the muffled acoustic guitar from the corner stage. The amber lighting cast long shadows, melting away the sharp edges of the room. The bartender turned to grab a bottle from the top shelf, and the sleeve of his t-shirt slipped down. There it was: my intricate sketch of the crumbling lighthouse, wrapping around his bicep. I tapped my fingers on the condensation of my glass in a slow, wandering rhythm. When he turned back, I just lifted my glass to him, an easy smile on my face. He winked, wiping down the counter. I let my posture droop, resting my forearms fully on the wood, the rich, malty taste of the beer lingering on my tongue while the slow strumming of the guitar filled the cozy, dim space.",
+      "record_id": "ep-discovery-relaxation-1c175b86-01ba93e38b71",
+      "research_category": "relaxation",
+      "topic_or_scenario_family": "An artist discovers someone has tattooed their work"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 147,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "I took a long, slow sip of my chamomile tea, letting the steam warm my nose as I watched the Sunday afternoon crowd drift past my patio table. I leaned back into the wicker chair, stretching my legs out in the sun, my muscles melting into the cushions. A guy at the next table rolled up his sleeves, and there, etched in black ink on his forearm, was my sketch of the weeping willow. I rested my chin on my palm, a slow, lazy smile spreading across my face. I didn't say a word, just watched the breeze ruffle the real willow trees across the street. The ice in his glass clinked softly, harmonizing with the distant hum of traffic. My sketchbook sat closed on the table, and for once, I felt absolutely no urge to open it, happy to just sit in the warm amber light.",
+      "record_id": "ep-discovery-relaxation-1c175b86-47ddaa356bf5",
+      "research_category": "relaxation",
+      "topic_or_scenario_family": "An artist discovers someone has tattooed their work"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 139,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "Dust motes drifted lazily through the shaft of afternoon sunlight illuminating the garage. Maya opened the plastic storage bin labeled \"Keep,\" expecting to find winter coats. Instead, she found stacks of spiral notebooks and loose-leaf paper. Her mother had saved every single homework assignment from kindergarten through her senior year. Maya sank onto an overturned bucket. She exhaled a long breath, letting the tension of the moving day melt out of her neck and jaw. She pulled out a biology lab report, reading her own teenage handwriting. The distant chirping of crickets outside provided a steady background hum. She didn't rush to pack the box away. She simply sat in the warm sliver of sunlight, resting her hands loosely in her lap, turning the pages with slow, deliberate motions while the golden hour crept quietly across the concrete floor.",
+      "record_id": "ep-discovery-calmness-eea7effe-013c72bbac78",
+      "research_category": "calmness",
+      "topic_or_scenario_family": "Someone discovers their mother kept every school assignment"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 141,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "I dragged the heavy plastic bin from the back of the garage, popping off the lid. Inside lay thousands of sheets of paper. Mom had kept every single piece of homework I\u2019d ever done. I dragged an old lawn chair into the center of the room and sat down, letting my limbs fall loose and heavy against the woven nylon. I pulled out a stack of algebra homework. The steady patter of rain on the aluminum roof created a low, rhythmic hum. I rested my head back against the chair, staring up at the exposed rafters. My heart beat in a slow, measured tempo. I lifted the papers into my lap, turning the top page over with a soft flick of my wrist. I spent the next two hours doing nothing but watching the rain fall and reading my teenage thoughts.",
+      "record_id": "ep-discovery-calmness-eea7effe-216fd9e3f751",
+      "research_category": "calmness",
+      "topic_or_scenario_family": "Someone discovers their mother kept every school assignment"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 145,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "The medical board needs absolute proof of my early childhood diagnosis by tomorrow morning, or I lose my residency match entirely. Mom never threw anything away, but her organizational system is a nightmare. I am suddenly up to my waist in my own childhood. I yank open a black garbage bag, coughing as stale air hits the back of my throat. Out spill hundreds of math worksheets from elementary school, every single one bearing a foil star. I swipe them off the bed, my chest heaving up and down. \"Not this,\" I choke out, rubbing my face. I tear into a cardboard box labeled 'Middle School'. Science labs, book reports, detention slips. My hands are shaking so badly I drop a thick stack of essays. I fall to my knees, sweeping the papers across the hardwood floor, my eyes darting rapidly across faded teacher comments.",
+      "record_id": "ep-discovery-desperation-eea7effe-166e0f6d9ed0",
+      "research_category": "desperation",
+      "topic_or_scenario_family": "Someone discovers their mother kept every school assignment"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 142,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "Elias dropped to the floorboards, his hands trembling as he stared at the filing cabinets his mother left behind. The loan officer's ultimatum rang in his ears: close of business today, or the gallery is gone. He needed her signature on the transfer form, something he could trace perfectly. He yanked open the top drawer, his breath hitching. Math quizzes from 1994. History essays from 1998. He pulled the folders out in thick clumps, throwing them over his shoulder. The paper cuts on his thumbs stung, but he ignored the blood. He scrambled to the next drawer, tearing through finger-paintings and spelling bees. \"Come on, Mom, sign something in ink,\" he muttered, wiping stinging sweat from his eye. His watch read 3:45 PM. He grabbed a stack of second-grade report cards, flipping them so fast the thin pages tore in his grip.",
+      "record_id": "ep-discovery-desperation-eea7effe-232275ac9d76",
+      "research_category": "desperation",
+      "topic_or_scenario_family": "Someone discovers their mother kept every school assignment"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 144,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "I stood in the center of the cramped garage, my hands on my hips, staring at the plastic bins stacked perilously close to the ceiling. \"I needed to clear out space for my workshop, Ma,\" I muttered to myself, popping the lid off the nearest container. Inside lay my high school calculus notes, perfectly preserved in chronological order. I slammed the lid back down, the sharp crack echoing off the concrete walls. Why? I barely passed calculus. I haven't used a derivative in twenty years. I paced the narrow path between the towers of storage, my breathing shallow and fast. I picked up a perfectly kept diorama of the solar system from fourth grade and squeezed the styrofoam Jupiter until it snapped in half. There wasn't a single inch of usable space left in the entire building, just a mausoleum of my childhood busywork.",
+      "record_id": "ep-discovery-frustration-eea7effe-08be83fbc5f7",
+      "research_category": "frustration",
+      "topic_or_scenario_family": "Someone discovers their mother kept every school assignment"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 144,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "Chloe tapped her foot rapidly against the hardwood floor. The moving guys were staring at her, waiting for instructions. \"Just put it in the study,\" she finally said, gesturing to the four towering wardrobe boxes. As they left, she ripped the tape off the nearest box. It wasn't the library books she needed to unpack. It was her fourth-grade geography projects, perfectly preserved in plastic sleeves. She tore open the next box. High school English essays. Her mother had sneaked them onto the moving truck. Chloe grabbed a heavy, bound stack of geometry proofs and threw it directly into the empty fireplace. She paced back and forth across the small room, her breathing quick and shallow. The study barely had enough room for her desk and a chair, and now half the floor space was occupied by a literal ton of her old homework.",
+      "record_id": "ep-discovery-frustration-eea7effe-0eb834f6284d",
+      "research_category": "frustration",
+      "topic_or_scenario_family": "Someone discovers their mother kept every school assignment"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 144,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "Elias sat cross-legged on the dusty attic floorboards, the late afternoon sun warming his bare arms. He let out a long, slow breath, listening to the quiet hum of the house below. Spread out around him were dozens of faded folders, each neatly labeled in his mother\u2019s looping cursive. He picked up a spelling test from the second grade, tracing the golden star at the top, his shoulders dropping a fraction of an inch as he leaned back against a wooden trunk. He wasn\u2019t looking for anything in particular, just letting his hands wander through the decades of crayon drawings and history essays. A mug of chamomile tea sat cooling beside his knee. He took a slow sip, letting the sweet liquid warm his chest, and smiled softly at a finger-painted turkey, happy to spend the rest of the day exactly where he was.",
+      "record_id": "ep-discovery-relaxation-eea7effe-06b15d402b1f",
+      "research_category": "relaxation",
+      "topic_or_scenario_family": "Someone discovers their mother kept every school assignment"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 141,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "Maya stretched her arms high above her head, her spine popping softly, before sinking deep into the velvet sofa cushions. She dragged the heavy cardboard box closer with one lazy foot. As she opened the flaps, a gentle breeze from the open window rustled the papers inside. It was a complete archive of her academic life, lovingly hoarded by her mother. Maya rested her chin on her hand, a slow smile spreading across her face as she pulled out a fourth-grade book report. She kicked off her slippers, wriggling her toes in the thick rug. The grandfather clock ticked in the hallway, measuring out an afternoon with zero deadlines and nowhere to rush off to. She breathed in the scent of old paper and dust, her eyes heavy and warm, letting the memories wash over her like the golden afternoon sun.",
+      "record_id": "ep-discovery-relaxation-eea7effe-129c03d3b6ac",
+      "research_category": "relaxation",
+      "topic_or_scenario_family": "Someone discovers their mother kept every school assignment"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 129,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "The digital tablet glowed brightly in the dim light of our camping tent. Liam had fallen asleep reading, leaving his writing application open. I scrolled through the document, discovering a sprawling space opera where the brilliant, stoic star-navigator was clearly based on me. I laid back against my padded sleeping bag, lacing my fingers comfortably behind my head. The distant murmur of the mountain river flowing over smooth stones filled the quiet night air. I stared up at the canvas roof, my chest rising and falling in a deep, rhythmic motion. The night draft was cool and refreshing against my cheeks. I gently draped a wool blanket over Liam\u2019s shoulders, making absolutely sure not to wake him, and closed my eyes to the unending sound of the rushing water.",
+      "record_id": "ep-discovery-calmness-d756a24f-236327b96499",
+      "research_category": "calmness",
+      "topic_or_scenario_family": "Someone discovers their partner has been writing a novel about them"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 129,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "The graphite sketches in the margins gave it away long before the text did. Leo recognized his own slightly crooked nose and unruly curls on the valiant elven prince. He closed the thick sketchbook, tracing the worn leather cover with smooth, unhurried motions of his fingertips. The fireplace crackled softly in the corner of the living room, casting a warm orange glow across his resting features. He walked over to the oversized armchair, sinking deep into the plush fabric, and laid the heavy book gently on his lap. He listened to the steady tick-tock of the antique mantel clock for several minutes, a gentle upward curve resting on his lips. There was no need to ask questions tonight; the beautiful answers were safely bound right there in the paper.",
+      "record_id": "ep-discovery-calmness-d756a24f-2a67cce13866",
+      "research_category": "calmness",
+      "topic_or_scenario_family": "Someone discovers their partner has been writing a novel about them"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 140,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "Elias scrolled through the cloud drive he shared with Julian, his eyes darting across the screen. The Parasite. It was a psychological horror about a man draining the life from his partner. Elias\u2019s stomach lurched. He immediately opened a new tab, typing rapidly into a banking site. He transferred his entire savings into Julian\u2019s account. Then, he booked a two-week vacation to Paris, maxing out his last credit card. He called Julian\u2019s office, his voice pitching high. \"Jules! Guess what? I got that job! And I paid off the car! We're going to France!\" he babbled into the phone, ignoring the receptionist trying to interrupt him. \"Tell him I'm contributing now. Tell him I fixed it. Please, just make sure he gets the message before he leaves the building. It's an emergency. You have to tell him I fixed it!\"",
+      "record_id": "ep-discovery-desperation-d756a24f-156551cdb690",
+      "research_category": "desperation",
+      "topic_or_scenario_family": "Someone discovers their partner has been writing a novel about them"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 147,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "I stood in the center of the bookstore, staring at the display pyramid of The Glass Wife. My husband\u2019s author photo smiled from the jacket flap, but inside, the pages detailed my quiet descent into alcoholism, thinly veiled as fiction. I bought every copy on the table. My credit card was declined on the third swipe, so I threw my watch at the cashier and gathered the heavy hardcovers into my arms. I stumbled out to the parking lot, dropping three books in a puddle. I fell to my knees in the dirty rainwater, scraping the asphalt as I clawed the ruined pages into a pile, shielding them with my coat. \"Don't look,\" I hissed at a passing shopper. I stuffed the wet books into my trunk, slamming it shut, my chest heaving. I had to go to the next store. I had to buy them all.",
+      "record_id": "ep-discovery-desperation-d756a24f-1acdcb4938fe",
+      "research_category": "desperation",
+      "topic_or_scenario_family": "Someone discovers their partner has been writing a novel about them"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 143,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "Elias stared at the open journal on the porch swing, the afternoon sun highlighting the elegant cursive. His wife, Clara, had written extensively about the simple, tragic dignity of the aging farmer. Elias picked up a heavy wrench from the railing, his grip so tight his forearm trembled. He wasn't tragic. He was just trying to fix the damned tractor. He tossed the wrench into his metal toolbox; the deafening clatter startled the barn cats. He stood on the porch, taking a deep, shuddering breath of the dusty air, blowing it out through puffed cheeks. He looked at the fields he had worked for forty years. They were his life, not a rustic backdrop for a paperback romance. When Clara came out holding a pitcher of lemonade, Elias turned his back to her and marched toward the barn without saying a single word.",
+      "record_id": "ep-discovery-frustration-d756a24f-3aecdcd25b39",
+      "research_category": "frustration",
+      "topic_or_scenario_family": "Someone discovers their partner has been writing a novel about them"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 145,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "Mark slammed the trunk of the car shut, the metallic thud doing little to ease the pressure behind his eyes. Inside the house, Sarah was typing away, immortalizing his latest failure to fix the lawnmower. He had found the open Google Doc on her iPad that morning: The Suburban Sisyphus. He gripped the steering wheel of his parked car, staring blindly at the garage door. Every argument they had, every minor domestic mishap, she turned into a quirky anecdote for her protagonist. He banged his forehead against the leather steering wheel cover once, twice, three times. It wasn't the writing that made his stomach twist; it was the feeling of constantly being observed, dissected, and packaged for an audience. He aggressively turned the key in the ignition, revving the engine much louder than necessary before throwing the car into reverse and backing out too fast.",
+      "record_id": "ep-discovery-frustration-d756a24f-636ba3a1e63a",
+      "research_category": "frustration",
+      "topic_or_scenario_family": "Someone discovers their partner has been writing a novel about them"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 128,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "Chloe lay flat on the checkered picnic blanket, arms spread wide, watching puffy white clouds drift across the bright blue sky. Beside her, Ben\u2019s open journal flapped in the breeze. She rolled onto her side, propping her head up with one hand, and glanced at the neat handwriting. It was a historical drama, but the charming duke had Chloe\u2019s exact allergy to daffodils and her peculiar way of sneezing three times in a row. She exhaled a long, deep breath, plucking a blade of grass to twirl between her lips. The distant sound of children laughing in the park faded into a pleasant background hum. Chloe stretched her legs out, feeling the sun warm the backs of her calves, and slowly flipped the page with a single finger.",
+      "record_id": "ep-discovery-relaxation-d756a24f-0035107fec38",
+      "research_category": "relaxation",
+      "topic_or_scenario_family": "Someone discovers their partner has been writing a novel about them"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 128,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "The fireplace crackles, sending tiny orange embers dancing up the chimney. I sit cross-legged on the thick rug, the heat soaking into my heavy wool sweater. While looking for a blank piece of paper, I pulled a thick manuscript from my partner\u2019s leather satchel. As I read the first chapter, I realize the heroine hums off-key while chopping vegetables, identically to my own kitchen habits. I take a long, deliberate sip of my hot cocoa, feeling the rich chocolate coat my throat. My head lolls back against the edge of the sofa, my muscles turning to absolute mush. I let the pages rest in my lap, staring blankly into the dancing flames, a soft smile playing on my lips as the grandfather clock ticks slowly in the hallway.",
+      "record_id": "ep-discovery-relaxation-d756a24f-2ff1c8e3124d",
+      "research_category": "relaxation",
+      "topic_or_scenario_family": "Someone discovers their partner has been writing a novel about them"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 140,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "The local newspaper rustled in the breeze. On the front page, the town's newly arrived artisanal grocer proudly held a jar of \"Gourmet Spiced Plum Jam,\" boasting about his unique, newly invented recipe. Silas rocked in his porch chair, the rhythmic squeak of the wood matching the gentle sway of the willow trees. The recipe was his. He knew the exact ratio of cinnamon to star anise he\u2019d traded the grocer for some fencing wire last spring. His dog whined at his feet. Silas reached down, stroking the golden fur with long, deliberate movements. The afternoon sun cast long shadows across his orchards. He looked at his plum trees, heavy with this year's fruit. There was no need to march into town. The fruit was good, the jam was good, and the porch was exactly where he wanted to be.",
+      "record_id": "ep-discovery-calmness-c7f8deee-13c124682db9",
+      "research_category": "calmness",
+      "topic_or_scenario_family": "Someone discovers their recipe has become famous under another name"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 138,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "An email from a reader popped up, linking to a massive food conglomerate's new packaged soup. \"Tuscan Sun Minestrone.\" I clicked the ingredient list. It was my mother\u2019s exact recipe, the one I had shared on my tiny blog five years ago, complete with the unconventional addition of roasted fennel. The brand had trademarked the name and claimed it as an 'ancient corporate secret.' I let the mouse go and looked out the window at my garden, where the fennel stalks swayed in the light breeze. I poured a glass of water, drinking it slowly. The sunlight warmed the kitchen floor tiles. I pulled a fresh pot from the cupboard and turned on the stove. Millions of people were eating my mother\u2019s soup tonight. I struck a match, lit the burner, and began chopping onions for tomorrow's dinner.",
+      "record_id": "ep-discovery-calmness-c7f8deee-2948b04f8b44",
+      "research_category": "calmness",
+      "topic_or_scenario_family": "Someone discovers their recipe has become famous under another name"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 118,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "Penelope read the glowing online review of \"Bistro 42's Signature Duck.\" It was her grandmother's recipe, brazenly stolen by her ex-husband after the divorce left her with nothing. She sat on the bare floor of her unfurnished studio apartment. She dialed her lawyer's number, her thumb slipping twice on the glass screen from the cold sweat gathering on her palms. It went to voicemail. \"He's selling the duck,\" she gasped into the receiver, rocking back and forth on the hard wood. \"We have to file the injunction today. If we don't stop him, I can't afford rent next month. I'll be out on the street. Call me back! Please, as soon as you hear this, call me back!\"",
+      "record_id": "ep-discovery-desperation-c7f8deee-0e2bf7ffde65",
+      "research_category": "desperation",
+      "topic_or_scenario_family": "Someone discovers their recipe has become famous under another name"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 126,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "I swiped down on the screen again, watching the likes on \"Chef Marco's Truffle Pasta\" climb to two million. That was my recipe. My exact combination of shaved black truffle and toasted hazelnut dust. I gnawed on my thumbnail, tasting a sharp tang of copper as I bit down to the quick. On the counter behind me sat an eviction warning, printed in bold yellow letters. I needed to comment on the post, to make everyone see the truth, but my hands were shaking too much to hit the tiny keys. I paced the narrow length of my kitchen, my heart hammering a violent rhythm against my ribs. I grabbed my keys, threw my coat over my pajamas, and sprinted out the door toward Marco's restaurant.",
+      "record_id": "ep-discovery-desperation-c7f8deee-23793226b9f1",
+      "research_category": "desperation",
+      "topic_or_scenario_family": "Someone discovers their recipe has become famous under another name"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 144,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "Chloe stared through the frost-covered glass of the ice cream display case. The new flavor of the month, \"Lavender Honey Dream,\" was already half empty. The store owner, Mr. Higgins, was busy telling a customer how he finally perfected the botanical balance. Chloe\u2019s rag paused on the glass. She had brought him a tub of that exact homemade ice cream for his birthday last month. She had foraged the lavender herself. She gripped the cleaning rag, twisting the damp fabric until her knuckles turned bone-white and drops of water squeezed out onto the tiled floor. Mr. Higgins laughed, accepting a compliment on his ingenuity. Chloe bit her bottom lip hard, tasting her own lipstick. She forcefully threw the rag into the sanitizer bucket, the splash wetting her apron, and marched into the back stockroom, slamming the heavy metal door with a resonant, reverberating clang.",
+      "record_id": "ep-discovery-frustration-c7f8deee-09d8be43dd78",
+      "research_category": "frustration",
+      "topic_or_scenario_family": "Someone discovers their recipe has become famous under another name"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 145,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "Elias sat at the corner booth of L\u2019Aura, the city\u2019s newest culinary hotspot, staring at the porcelain bowl. The menu called it \"Golden Nectar Reduction.\" He dipped his spoon in, tasting the distinct notes of charred fennel and fermented garlic honey. His leg began to bounce under the table, vibrating the silverware. This was the sauce he had spent three years perfecting in culinary school, the very one his former roommate, now the head chef of this establishment, had claimed was \"too experimental.\" Elias pushed the bowl away, the screech of ceramic against wood echoing in the quiet dining room. He crossed his arms tightly over his chest, his gaze fixed intensely on the kitchen doors swinging. He wanted to march in there, to demand an audience, but he just sat there, grinding his molars as patrons at the next table swooned over the flavor.",
+      "record_id": "ep-discovery-frustration-c7f8deee-1bb7b52673e0",
+      "research_category": "frustration",
+      "topic_or_scenario_family": "Someone discovers their recipe has become famous under another name"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 139,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "Julian sat deep in the oversized leather armchair, a thick wool blanket draped casually over his legs. The fireplace crackled, casting a warm, orange glow across his face. On the coffee table lay the Sunday paper, open to the culinary section. A prominent food critic was raving about the \"Manhattan Mystery Roast,\" detailing Julian's highly specific coffee-and-cumin dry rub. Julian lazily traced the rim of his whiskey glass with one finger. He took a slow, deliberate sip, letting the amber liquid warm his throat. His eyelids drooped heavily as the heat from the hearth washed over him. He sank further into the plush cushions, his limbs feeling like lead in the best possible way. The grandfather clock in the hallway ticked in a slow, steady rhythm, matching the unhurried pace of his breathing as he watched the flames dance.",
+      "record_id": "ep-discovery-relaxation-c7f8deee-11feebbf3fe1",
+      "research_category": "relaxation",
+      "topic_or_scenario_family": "Someone discovers their recipe has become famous under another name"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 141,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "Elias sat on his porch steps, peeling an orange in one long, unbroken spiral. Across the street, the neighborhood block party was in full swing. A neighbor walked over, balancing a paper plate loaded with \"Mrs. Higgins' Famous Barbecue Beans.\" Elias accepted a spoonful, letting the familiar tang of his own secret molasses and smoked paprika blend hit his tongue. He had given Higgins that index card five years ago. Elias leaned back against the wooden railing, stretching his long legs out in front of him. He let out a low, rumbling laugh and tossed a piece of orange peel into the grass. The evening air felt thick and warm, wrapping around his shoulders like a heavy blanket. He popped a slice of fruit into his mouth, chewing slowly as he watched the fireflies begin their slow dance across the lawn.",
+      "record_id": "ep-discovery-relaxation-c7f8deee-3cfd21cd4e20",
+      "research_category": "relaxation",
+      "topic_or_scenario_family": "Someone discovers their recipe has become famous under another name"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 145,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "Elias knelt in the soft soil of his father\u2019s garden, the trowel resting idly beside his knee. He had found a crumpled receipt in his father's gardening jacket, the back covered in a scrawled list of goals. Grow blue ribbon tomatoes. Visit Japan. Elias sat back on his heels, letting the afternoon sun warm his face. He watched a bumblebee drift lazily from blossom to blossom. His pulse was slow, beating softly against his wrists. He reached out and gently smoothed the dirt around a newly planted sapling. The rustling leaves overhead created a gentle white noise that drowned out the rest of the world. Elias took a deep breath, filling his lungs with the smell of damp earth and blooming jasmine. He folded the receipt, placed it in his own pocket, and picked up the trowel to continue his father's work in the soil.",
+      "record_id": "ep-discovery-calmness-db2e0c5e-0f5d6e7c91ab",
+      "research_category": "calmness",
+      "topic_or_scenario_family": "Someone finds their deceased parent's bucket list"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 142,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "The train swayed gently on its tracks, a rhythmic clacking that lulled the passengers. Elena leaned her head against the cool glass of the window, a folded napkin resting on the tray table before her. It was her father's handwriting. Write a novel. Take the Orient Express. Elena watched the rolling green countryside blur past. Her hands rested loosely in her lap, fingers uncurled. She blinked slowly, feeling the gentle vibration of the carriage through her seat. The chaotic days of settling the estate were behind her now, leaving an expansive, open space in her mind. She pulled a fresh notebook from her satchel and laid it flat over the napkin. She uncapped her fountain pen, letting the nib hover above the blank page for a long moment. She took a deep, unhurried breath, lowered the pen, and wrote the first word.",
+      "record_id": "ep-discovery-calmness-db2e0c5e-2fa78fe06715",
+      "research_category": "calmness",
+      "topic_or_scenario_family": "Someone finds their deceased parent's bucket list"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 145,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "I mashed the accelerator until my foot cramped against the floorboard, the speedometer needle vibrating past eighty. The rain lashed against the windshield, my wipers thrashing violently to clear the gray blur. Pinned under my coffee cup was her notebook, open to the final page. Learn to surf. She died yesterday. I lived two hundred miles from the nearest ocean. My knuckles turned white around the steering wheel, and a jagged sob tore up my throat, tasting like copper and ash. \"Hold on, Mom,\" I whispered to the empty passenger seat. \"We're going.\" The fuel gauge blinked a steady, condemning red, but I refused to take the exit. If I pulled over, if I stopped moving for even a single second, the silence of the car would swallow me whole. I leaned forward, straining to see through the storm, chasing a shoreline I couldn't reach.",
+      "record_id": "ep-discovery-desperation-db2e0c5e-27c2d9144bde",
+      "research_category": "desperation",
+      "topic_or_scenario_family": "Someone finds their deceased parent's bucket list"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 144,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "Leo slammed the crumpled piece of stationery onto the sticky bar counter. Sing karaoke. The handwriting belonged to a man who had been buried three days prior. The bar was completely empty save for the bartender wiping glasses. \"Turn the machine on,\" Leo demanded, his voice thick and wavering. He patted his pockets, pulling out a handful of crumpled bills and throwing them into a puddle of spilled beer. \"Take it all. Just turn it on.\" The bartender sighed. \"Buddy, it's 2 PM on a Tuesday. The machine's broken.\" Leo grabbed the front of the bartender's shirt across the bar, knocking over a stack of coasters. \"Fix it!\" he shouted, his eyes wild and bloodshot, a vein popping in his neck. He released the shirt just as quickly, covering his face with his hands, his shoulders heaving. \"Please. I have to sing his song.\"",
+      "record_id": "ep-discovery-desperation-db2e0c5e-57034c21ce2f",
+      "research_category": "desperation",
+      "topic_or_scenario_family": "Someone finds their deceased parent's bucket list"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 138,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "The ink was faded, but the words *Visit Tokyo* were unmistakable. Julian tapped his pen against his knee\u2014*tap, tap, tap*\u2014the rapid rhythm echoing in the sterile hospital corridor. He had found the crumpled napkin in his mother\u2019s coat pocket while gathering her belongings. He checked his watch for the fourth time in ten minutes. The nurse had promised the discharge paperwork an hour ago. He looked back at the napkin, his lips pressed into a thin, white line. She had never even gotten a passport. Why write it down if she was not going to do it? He shoved the napkin into his briefcase, snapping the metal latches shut with a loud *clack*. He stood up, paced to the end of the hall, turned on his heel, and marched back, running a hand forcefully through his uncombed hair.",
+      "record_id": "ep-discovery-frustration-db2e0c5e-42170a075063",
+      "research_category": "frustration",
+      "topic_or_scenario_family": "Someone finds their deceased parent's bucket list"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 140,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "The bucket list was saved as a document on Mom\u2019s desktop. I stared at the glowing screen, my jaw clamped so tightly I could hear a ringing in my ears. *Item 1: Forgive Aunt Linda.* I grabbed the computer mouse, clicking the document closed with excessive force. I opened it again. *Item 2: Plant a rose garden.* I pushed my chair back, the wheels catching on the edge of the rug and jerking me to an abrupt halt. I stood up and paced the length of her home office, dodging stacks of unsorted mail. I grabbed a pencil off the desk and snapped it in half, tossing the splintered pieces into the overflowing wastebasket. I went back to the computer, hovered the cursor over the file, and aggressively mashed the delete key. A prompt asked to confirm. I clicked yes.",
+      "record_id": "ep-discovery-frustration-db2e0c5e-4825ddb7bcf0",
+      "research_category": "frustration",
+      "topic_or_scenario_family": "Someone finds their deceased parent's bucket list"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 137,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "The crackle of the campfire sent tiny orange sparks dancing into the dark sky. I sat slumped in my canvas folding chair, my feet propped up on a smooth river stone near the flames. The heat soaked through my thick woolen socks. I held Mom\u2019s old camping diary in my lap, illuminated by the firelight. On the last page, she had listed her grand plans: \"Hike the Appalachian Trail,\" \"See a grizzly.\" I leaned my head back against the canvas fabric, gazing up at the scattered stars. The chorus of crickets provided a steady soundtrack to the night. I unbuttoned my heavy jacket, letting the fire's heat reach my chest. Taking a long drag from my tin cup of hot cider, I felt a deep, heavy warmth settle into my bones, perfectly anchored to the damp earth.",
+      "record_id": "ep-discovery-relaxation-db2e0c5e-0198270f02b6",
+      "research_category": "relaxation",
+      "topic_or_scenario_family": "Someone finds their deceased parent's bucket list"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 141,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "The hot bathwater lapped gently against my collarbones, thick with citrus-scented bubbles. I slid down a fraction of an inch, letting the water support the weight of my neck. Resting on the dry wooden tray across the tub was Dad\u2019s waterproof sailing log. I had flipped to the back, finding a page dedicated entirely to things he wanted to do on dry land. \"Build a treehouse,\" he had written. \"Take a pottery class.\" I smiled, dipping my hands below the surface and watching the water cascade through my open fingers. The steam filled the small bathroom, fogging up the mirror and wrapping me in a dense, humid blanket. My muscles turned to jelly against the porcelain. I closed my eyes, taking a slow, deep breath of the fragrant air, perfectly willing to let the water turn tepid while I floated quietly.",
+      "record_id": "ep-discovery-relaxation-db2e0c5e-20b2dfa1e2b5",
+      "research_category": "relaxation",
+      "topic_or_scenario_family": "Someone finds their deceased parent's bucket list"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 146,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "Julian strummed the chords of a used acoustic guitar, letting the resonance fade into silence before he set it back on the wall hook. He turned toward the exit, his eyes catching the glint of a twisted gold band in the jewelry case. He stepped closer, his posture loose, hands resting heavily at his sides. The engraving on the inside of the band was barely visible, but he recognized the unique floral pattern of his grandmother\u2019s ring. He watched the second hand of the wall clock tick in a slow, hypnotic circle. \"Excuse me,\" Julian said to the woman reading a magazine behind the register. His tone was a gentle baseline beneath the ambient noise of the street outside. \"I'd like to buy the twisted gold band.\" He retrieved the exact change from his pocket, counting the coins into her palm with a steady, unhurried rhythm.",
+      "record_id": "ep-discovery-calmness-720f7669-126b39ca1abc",
+      "research_category": "calmness",
+      "topic_or_scenario_family": "Someone finds their grandmother's engagement ring in a pawn shop"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 140,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "Elias walked into the dim shop, the bell above the door barely chiming. He scanned the glass case, his eyes resting on the sapphire set in tarnished silver. Nana's ring. He didn't gasp or press his hands to the glass. He simply took a slow, deep breath, letting the stale air fill his lungs, and let it out in a steady stream. The hum of the neon sign buzzed a steady rhythm. \"I'll take the sapphire,\" he told the clerk, his voice a low, even murmur. He reached into his coat, retrieving his wallet with measured, unhurried movements. He counted the bills, laying them flat on the counter one by one. Slipping the ring into his pocket, his shoulders dropped a fraction of an inch as he walked back out into the cool afternoon air, his stride smooth and unbroken.",
+      "record_id": "ep-discovery-calmness-720f7669-2b9bc829d38b",
+      "research_category": "calmness",
+      "topic_or_scenario_family": "Someone finds their grandmother's engagement ring in a pawn shop"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 144,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "Elias pressed his face against the grimy pawn shop window, his breath fogging the glass. There it was\u2014the twisted gold band his grandmother had worn every day of her life. He burst through the door, the bell jangling loudly. He patted his pockets, his chest heaving as if he\u2019d run a marathon. He only had fourteen dollars to his name. He approached the counter, pulling his grandfather's pocket watch from his vest. It was the only heirloom he had left. \"How much for the gold ring in the window?\" Elias asked, swallowing hard against a dry throat. \"And how much will you give me for this?\" He laid the ticking watch on the counter, his fingers lingering on the casing. He needed that ring back. He would sleep on the streets if he had to, as long as he had it in his pocket.",
+      "record_id": "ep-discovery-desperation-720f7669-0e1c1067b0c7",
+      "research_category": "desperation",
+      "topic_or_scenario_family": "Someone finds their grandmother's engagement ring in a pawn shop"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 139,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "Arthur\u2019s breathing was shallow and ragged as he peered through his bifocals at the gold band resting on the faded blue velvet. He recognized the floral engraving immediately. Eleanor's ring. The one their son had pawned last month. Arthur unzipped his fanny pack with stiff, arthritic fingers. He pulled out an envelope marked 'Insulin' and dumped a stack of crumpled one-dollar bills onto the glass counter. \"Count it,\" Arthur wheezed, pushing the pile toward the bearded pawnbroker. The man sighed, spreading the bills flat. \"It's eighty-five short, old timer.\" Arthur\u2019s knees buckled slightly, and he leaned heavily against the display case. He pulled a silver pen from his pocket, then unclasped his medic-alert bracelet. \"Take these,\" he pleaded, his chin quivering. \"And my coat. I\u2019ll walk home in the snow. Just put the ring in my hand. Please, sir.\"",
+      "record_id": "ep-discovery-desperation-720f7669-1beb00e6c1a6",
+      "research_category": "desperation",
+      "topic_or_scenario_family": "Someone finds their grandmother's engagement ring in a pawn shop"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 148,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "Sofia tapped her foot in a rapid rhythm against the linoleum floor. \"No, not similar. That is her ring. M\u00e9m\u00e9's ring,\" she said, pointing a trembling finger at the delicate rose-gold piece in the window. The owner, an older man with thick glasses, shook his head. \"Look lady, I buy fair and square. Five hundred.\" Sofia opened her purse and pulled out her phone, swiping aggressively through her photo album to find the picture of her grandmother wearing it. \"See? The scratch on the band right here!\" She shoved the screen toward his face. He barely glanced at it, waving her away with a dismissive hand. Sofia let out a short, sharp breath that sounded like a hiss. She squeezed her eyes shut, rubbing her temples in slow, hard circles. \"You're not listening to me,\" she repeated through gritted teeth, her hands gripping the edge of the counter.",
+      "record_id": "ep-discovery-frustration-720f7669-176ed55186f3",
+      "research_category": "frustration",
+      "topic_or_scenario_family": "Someone finds their grandmother's engagement ring in a pawn shop"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 153,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "The bell above the door jingled, but my focus was locked on the glass display case. There it was. Gran\u2019s sapphire ring, the one Uncle Tommy swore he lost moving her furniture. I pressed my forehead against the smudged glass, taking a slow, jagged breath through my teeth. \"Excuse me,\" I called out, my voice tight. The clerk behind the counter didn't look up from his phone. I tapped my knuckles against the counter, a quick, staccato rhythm. \"Hey. The sapphire ring. How much?\" He finally ambled over, chewing a toothpick, and named a price that made the blood pound behind my eyes. I dug my fingernails into my palms. I only had half of that in my checking account. \"Can you hold it?\" I asked, gripping the edge of the glass until my knuckles turned white. \"First come, first served,\" he mumbled. I closed my eyes and let my head drop forward.",
+      "record_id": "ep-discovery-frustration-720f7669-1e01fdddeac4",
+      "research_category": "frustration",
+      "topic_or_scenario_family": "Someone finds their grandmother's engagement ring in a pawn shop"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 141,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "Elias hummed softly as he pushed the heavy glass door of the pawn shop open, letting the little brass bell chime into the quiet afternoon. He kept his hands buried deep in the pockets of his worn cardigan, rocking back on his heels as he surveyed the display cases. His shoulders sloped downwards, tension entirely absent from his frame. When his gaze snagged on the gold filigree ring sitting beneath the glass\u2014the exact one his grandmother used to spin on her finger\u2014he didn't gasp or freeze. Instead, his lips curled into an easy, lopsided smile. He tapped the glass gently with one knuckle, a soft chuckle rumbling in his chest. \"Well, look at you,\" he murmured to the empty aisle. He leaned heavily against the counter, perfectly willing to wait until the shop owner finished reading his newspaper at the back.",
+      "record_id": "ep-discovery-relaxation-720f7669-06448838b675",
+      "research_category": "relaxation",
+      "topic_or_scenario_family": "Someone finds their grandmother's engagement ring in a pawn shop"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 142,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "The faint smell of old books and brass polish in the pawn shop made me want to curl up and take a nap. I was moving at a snail's pace, letting my fingers brush lightly over the glass cases. When I looked down, I spotted it: Grandma\u2019s vintage sapphire ring, shining quietly next to a row of cheap silver chains. I blinked slowly, letting out a long, quiet whistle that faded into the hum of the overhead lights. My heart kept its slow, steady beat. I leaned heavily against the counter, resting my cheek against my palm, just watching the way the fluorescent light caught the blue stone. It was a nice surprise. I slipped my hands into my pockets, rocking gently on the balls of my feet, completely unhurried as I waited for the shop owner to finish his phone call.",
+      "record_id": "ep-discovery-relaxation-720f7669-0ddb4f8e1ba2",
+      "research_category": "relaxation",
+      "topic_or_scenario_family": "Someone finds their grandmother's engagement ring in a pawn shop"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 127,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "The morning sun spilled across the kitchen counter, catching the steam rising from Sarah\u2019s ceramic mug. Her phone chirped beside the toaster. Glancing at the glowing screen, she saw a friend request from Jessica\u2014the girl who used to make middle school a daily nightmare. Sarah picked up her coffee, savoring the rich aroma of roasted beans. The surface of the dark liquid remained perfectly still in her hands. She took a slow, deliberate sip, letting the warmth spread through her chest. Setting the mug down, she tapped the screen, hit delete, and locked the device. She leaned back against the counter, crossed her ankles, and turned her attention back to the oak tree outside the window, watching a pair of cardinals build their nest in the branches.",
+      "record_id": "ep-discovery-calmness-868b7bc2-058d47deae1f",
+      "research_category": "calmness",
+      "topic_or_scenario_family": "Someone receives a friend request from a childhood bully"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 125,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "The hushed quiet of the library was broken only by the soft thud of hardcover books sliding onto wooden shelves. Elena pulled her phone from her cardigan pocket to check the time. A notification sat on the lock screen: Bianca had sent a friend request. Elena stared at the name of the girl who used to mock her clothes every single day. Elena's shoulders remained dropped, entirely loose. Her breathing was perfectly even, the rise and fall of her chest slow and measured. She gave a small, gentle exhale, pressed the power button to turn the screen black, and slipped the device back into her pocket. She picked up the next copy of Great Expectations and slid it perfectly into the gap on the shelf.",
+      "record_id": "ep-discovery-calmness-868b7bc2-19443ef3b206",
+      "research_category": "calmness",
+      "topic_or_scenario_family": "Someone receives a friend request from a childhood bully"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 142,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "Elias stared at the holographic notification. Friend Request: Jaxson Thorne. Jaxson had spent three years shoving Elias into the mud outside the academy. Elias\u2019s finger hovered over the console. His ship\u2019s life support was failing, the oxygen scrubbers wheezing a pathetic rhythm. He was stranded in the outer sector, miles from any trade route, and his distress beacon had gone unanswered for four days. Jaxson\u2019s public coordinates showed his cruiser was only three parsecs away. Elias wiped the cold sweat from his forehead, his breathing ragged in the thinning air. He slammed his palm onto the 'Accept' button, bypassing all security protocols. He opened a direct comms link. \"Jaxson,\" he typed, his hands shaking so violently he mistyped the name twice. \"I'm in sector four. Systems failing. Please. I know we had history, but please. I'm venting O2. I have credits. Please.\"",
+      "record_id": "ep-discovery-desperation-868b7bc2-3fe4f1d34c8f",
+      "research_category": "desperation",
+      "topic_or_scenario_family": "Someone receives a friend request from a childhood bully"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 140,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "The notification from Jackson Cole sat there, a ghost from the past. Jackson had tormented Henry unmercifully, destroying his art projects and calling him worthless. Henry sat in his dimly lit gallery, staring at the walls covered in unsold paintings. Tomorrow, the bank would foreclose on the property. It was his entire life's work, slipping through his fingers like sand. Jackson\u2019s profile picture showed him in a tailored suit, boasting about a recent six-figure art acquisition. Henry\u2019s breath hitched. He grabbed his phone, his knuckles turning white as he gripped the edges. He hit 'Accept.' He couldn't lose the gallery. He couldn't. He typed rapidly, \"Jackson, great to see you. I'm actually hosting a private showing tomorrow. Huge investment opportunities. I can give you a massive discount. Just let me know you'll come. I'll keep the doors open for you.\"",
+      "record_id": "ep-discovery-desperation-868b7bc2-538e5564ce33",
+      "research_category": "desperation",
+      "topic_or_scenario_family": "Someone receives a friend request from a childhood bully"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 145,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "The subway rattled, swaying me against the cold metal pole. I mindlessly scrolled through my phone to pass the time. Then, a name popped up that made my thumb freeze in mid-air. *Tommy Rossi.* I pinched the bridge of my nose, squeezing my eyes shut as a dull throb started right between my temples. After years of therapy to get over the way he terrorized me in the neighborhood park, here he was, asking to see photos of my vacation and my dog. I let out a sharp, hissing breath through my teeth. I shoved the phone deep into my coat pocket, refusing to look at it. I crossed my arms tightly over my chest, glaring out the window at the dark tunnel walls whizzing by. Every time the train jolted, I shifted my weight, unable to find a comfortable stance, consumed by the audacity.",
+      "record_id": "ep-discovery-frustration-868b7bc2-14bf08724017",
+      "research_category": "frustration",
+      "topic_or_scenario_family": "Someone receives a friend request from a childhood bully"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 142,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "Oliver was deep in the archives when his tablet chimed loudly. Several patrons shushed him. He scrambled to mute the device, but the damage was done\u2014both to the quiet room and his peace of mind. *Friend Request: Brenda Castillo.* Oliver\u2019s breath caught. He gripped the edge of the wooden table. Brenda. The girl who used to write cruel jokes on his locker. He rapidly tapped his pencil against his notebook, the dull thud echoing in his quiet corner. He erased a perfectly good sentence he had just written, ripping the delicate paper with the rubber eraser. He brushed the torn shreds onto the floor, his chest rising and falling in quick, shallow bursts. He glared at the blinking tablet screen, his lips pressed into a thin, bloodless line, before he shoved the tablet into his backpack and stormed out of the aisle.",
+      "record_id": "ep-discovery-frustration-868b7bc2-14d060f93c55",
+      "research_category": "frustration",
+      "topic_or_scenario_family": "Someone receives a friend request from a childhood bully"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 141,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "The kitchen smelled of garlic and roasting rosemary. David stood at the stove, swaying gently to the soft acoustic guitar playing from the smart speaker. He stirred the simmering pasta sauce with a wooden spoon, tasting it and adding a pinch of salt. His phone illuminated on the marble counter. He leaned over, resting his weight on one elbow to read the screen. Friend Request: Brent Higgins. The boy who used to trip him in the cafeteria line. David\u2019s shoulders remained slouched, perfectly loose. He didn't frown or stiffen. Instead, he smiled at the sheer randomness of the universe, swiped left to dismiss the alert, and returned to his sauce. He picked up a piece of crusty bread, dipped it into the pot, and took a bite, letting the rich tomato flavors burst on his tongue while the music played on.",
+      "record_id": "ep-discovery-relaxation-868b7bc2-0ddb9f88437a",
+      "research_category": "relaxation",
+      "topic_or_scenario_family": "Someone receives a friend request from a childhood bully"
+    },
+    {
+      "n_tokens": null,
+      "n_words": 139,
+      "partition": "discovery",
+      "pool": "primary",
+      "raw_text": "Elias sank deeper into the plush cushions of his armchair, the warmth of his hazelnut coffee radiating through his favorite ceramic mug. Outside, rain tapped a steady rhythm against the bay window. He picked up his phone, swiping through notifications with a slow, rhythmic flick of his thumb. A name popped up: Marcus Vance has requested to add you. Marcus. The boy who used to shove Elias into the lockers every Tuesday. Elias took a slow sip of his coffee, letting the rich flavor coat his tongue. He exhaled a long breath, stretching his legs toward the crackling fireplace. The corner of his mouth twitched upward as he tapped the delete button. Dropping the phone back onto the side table, he picked up his dog-eared paperback, losing himself in the first chapter without a single shift in his heartbeat.",
+      "record_id": "ep-discovery-relaxation-868b7bc2-148c06fd1215",
+      "research_category": "relaxation",
+      "topic_or_scenario_family": "Someone receives a friend request from a childhood bully"
+    }
+  ]
+}

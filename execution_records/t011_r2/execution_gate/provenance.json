@@ -1,0 +1,11 @@
+{
+  "artifact_hash_order": "all_artifacts_written_before_artifact_hashes_json",
+  "budget_usd": 0.0,
+  "git_commit_sha": "45bcbc663a266e132339e6034c4b492382e032c2",
+  "gpu_jobs_executed": false,
+  "hash_manifest": "artifact_hashes.json",
+  "prior_evidence_preserved": true,
+  "recorded_at_utc": "2026-12-18T16:39:44.220131+00:00",
+  "task": "T011-R2-A-R3",
+  "working_tree": "dirty"
+}

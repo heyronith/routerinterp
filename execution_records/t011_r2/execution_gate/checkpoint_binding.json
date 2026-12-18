@@ -1,0 +1,22 @@
+{
+  "has_activation_hashes": true,
+  "has_execution_sha": true,
+  "has_record_ids": true,
+  "has_run_id": true,
+  "has_text_hashes": true,
+  "keys": [
+    "activation_hashes",
+    "binding_sha256",
+    "binding_version",
+    "completed_ids",
+    "execution_sha",
+    "n_completed",
+    "n_pending",
+    "pending_ids",
+    "record_ids",
+    "run_id",
+    "session_id",
+    "text_hashes"
+  ],
+  "present": true
+}

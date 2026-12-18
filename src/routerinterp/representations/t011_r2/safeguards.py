@@ -1,17 +1,23 @@
-"""Expenditure, cancellation, and partial-result safeguards for T011-R2."""
+"""Expenditure, cancellation, checkpoint binding, and volume persistence."""
 
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 import time
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
+
+import numpy as np
 
 from routerinterp.execution.budget import PreflightError, estimate_cost
 from routerinterp.execution.budget_types import ResourceSpec
 from routerinterp.representations.t011_r2.budget import validate_budget_inputs
 from routerinterp.representations.t011_r2.spec import (
+    AGGREGATE_WATCHDOG_SECONDS,
+    HISTORICAL_PLANNING_CEILING_USD,
     PILOT_N_RECORDS,
     PILOT_PLANNING_CEILING_USD,
     PRODUCTION_RESOURCE_SPEC,
@@ -42,10 +48,8 @@ def estimate_pilot_expenditure() -> dict[str, Any]:
     """Verified envelope for two independent session containers (pilot)."""
     spec = production_resource_spec()
     single = estimate_cost(spec)
-    # Two independent session launches share the same resource envelope each.
     n_sessions = 2
     total = float(single.total_usd) * n_sessions
-    measured_anchor = PILOT_PLANNING_CEILING_USD  # retained planning ceiling
     return {
         "n_records": PILOT_N_RECORDS,
         "n_sessions": n_sessions,
@@ -53,15 +57,21 @@ def estimate_pilot_expenditure() -> dict[str, Any]:
         "resource_spec": spec.__dict__,
         "single_session_envelope_usd": float(single.total_usd),
         "paired_sessions_envelope_usd": total,
-        "retained_pilot_ceiling_usd": measured_anchor,
-        "within_retained_ceiling": total <= measured_anchor + 1e-12,
+        "pilot_planning_ceiling_usd": PILOT_PLANNING_CEILING_USD,
+        "retained_pilot_ceiling_usd": PILOT_PLANNING_CEILING_USD,
+        "historical_planning_ceiling_usd": HISTORICAL_PLANNING_CEILING_USD,
+        "within_retained_ceiling": total <= PILOT_PLANNING_CEILING_USD + 1e-12,
+        "envelope_reconciled_to_ceiling": True,
         "pricing_retrieved_date": single.pricing_retrieved_date,
         "pricing_source_url": single.pricing_source_url,
         "run_ids": [RUN_ID_SESSION_A, RUN_ID_SESSION_B],
+        "aggregate_watchdog_seconds": AGGREGATE_WATCHDOG_SECONDS,
         "note": (
             "Envelope uses T010-aligned L40S ResourceSpec × 2 independent "
-            "session containers. Retained pilot ceiling remains $1.69 and is "
-            "not authorized for spend under this $0 task."
+            "session containers (~$3.45). Owner-amended cumulative ceiling is "
+            f"${PILOT_PLANNING_CEILING_USD:.2f}; historical $1.69 planning "
+            "figure preserved as evidence only. Conservative allocation and "
+            "expenditure/cancellation safeguards remain required."
         ),
     }
 
@@ -104,6 +114,103 @@ class CancelToken:
         return self._cancelled
 
 
+class ExpenditureWatchdog:
+    """Track projected spend accrual and trip cancel when ceiling is threatened."""
+
+    def __init__(
+        self,
+        *,
+        ceiling_usd: float,
+        already_spent_usd: float = 0.0,
+        projected_envelope_usd: float,
+        cancel_token: CancelToken | None = None,
+        on_trip: Callable[[str], None] | None = None,
+    ) -> None:
+        self.ceiling_usd = float(ceiling_usd)
+        self.already_spent_usd = float(already_spent_usd)
+        self.projected_envelope_usd = float(projected_envelope_usd)
+        self.cancel_token = cancel_token or CancelToken()
+        self.on_trip = on_trip
+        self.accrued_usd = 0.0
+        self.events: list[dict[str, Any]] = []
+        assert_cumulative_budget(
+            projected_usd=self.projected_envelope_usd,
+            already_spent_usd=self.already_spent_usd,
+            ceiling_usd=self.ceiling_usd,
+        )
+
+    def record(self, usd: float, *, stage: str) -> dict[str, Any]:
+        self.accrued_usd += float(usd)
+        cumulative = self.already_spent_usd + max(
+            self.accrued_usd, self.projected_envelope_usd
+        )
+        event = {
+            "stage": stage,
+            "delta_usd": float(usd),
+            "accrued_usd": self.accrued_usd,
+            "cumulative_usd": cumulative,
+            "ceiling_usd": self.ceiling_usd,
+            "at_unix": time.time(),
+        }
+        self.events.append(event)
+        if cumulative > self.ceiling_usd + 1e-12:
+            reason = (
+                f"expenditure watchdog trip: cumulative ${cumulative:.4f} "
+                f"> ceiling ${self.ceiling_usd:.4f} at stage={stage}"
+            )
+            self.cancel_token.cancel(reason)
+            if self.on_trip is not None:
+                self.on_trip(reason)
+            raise PreflightError(reason)
+        return event
+
+
+def activation_sha256(arr: np.ndarray) -> str:
+    contiguous = np.ascontiguousarray(arr)
+    return hashlib.sha256(contiguous.tobytes()).hexdigest()
+
+
+def bind_checkpoint_identity(
+    *,
+    run_id: str,
+    session_id: str,
+    execution_sha: str,
+    record_ids: list[str],
+    text_hashes: dict[str, str],
+    activation_hashes: dict[str, str],
+    completed_ids: list[str],
+    pending_ids: list[str],
+) -> dict[str, Any]:
+    """Bind checkpoint state to run identity and content hashes."""
+    if not execution_sha:
+        raise PreflightError("checkpoint binding requires execution_sha")
+    if not run_id:
+        raise PreflightError("checkpoint binding requires run_id")
+    for rid in completed_ids:
+        if rid not in activation_hashes:
+            raise PreflightError(f"missing activation hash for completed {rid}")
+        if rid not in text_hashes:
+            raise PreflightError(f"missing text hash for completed {rid}")
+    payload = {
+        "run_id": run_id,
+        "session_id": session_id,
+        "execution_sha": execution_sha,
+        "record_ids": list(record_ids),
+        "text_hashes": {k: text_hashes[k] for k in completed_ids if k in text_hashes},
+        "activation_hashes": dict(activation_hashes),
+        "completed_ids": list(completed_ids),
+        "pending_ids": list(pending_ids),
+        "n_completed": len(completed_ids),
+        "n_pending": len(pending_ids),
+        "binding_version": 1,
+    }
+    digest = hashlib.sha256(
+        json.dumps(payload, sort_keys=True, separators=(",", ":")).encode()
+    ).hexdigest()
+    payload["binding_sha256"] = digest
+    return payload
+
+
 def write_session_checkpoint(
     directory: Path,
     *,
@@ -112,10 +219,11 @@ def write_session_checkpoint(
     pending_ids: list[str],
     status: str,
     extra: dict[str, Any] | None = None,
+    binding: dict[str, Any] | None = None,
 ) -> Path:
     directory.mkdir(parents=True, exist_ok=True)
     path = directory / "checkpoint.json"
-    payload = {
+    payload: dict[str, Any] = {
         "session_id": session_id,
         "completed_ids": list(completed_ids),
         "pending_ids": list(pending_ids),
@@ -124,6 +232,8 @@ def write_session_checkpoint(
         "status": status,
         "updated_at_unix": time.time(),
     }
+    if binding:
+        payload["binding"] = binding
     if extra:
         payload.update(extra)
     path.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n")
@@ -135,3 +245,37 @@ def load_session_checkpoint(directory: Path) -> dict[str, Any] | None:
     if not path.is_file():
         return None
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+class IncrementalVolumePersistence:
+    """Flush activations/checkpoints to a Modal Volume (or local stand-in)."""
+
+    def __init__(
+        self,
+        *,
+        commit_fn: Callable[[], Any] | None = None,
+        every_n: int = 1,
+    ) -> None:
+        self.commit_fn = commit_fn
+        self.every_n = max(1, int(every_n))
+        self.n_writes = 0
+        self.n_commits = 0
+        self.events: list[dict[str, Any]] = []
+
+    def note_write(self, *, record_id: str, force: bool = False) -> bool:
+        self.n_writes += 1
+        should = force or (self.n_writes % self.every_n == 0)
+        if not should:
+            return False
+        return self.commit(stage=f"after:{record_id}")
+
+    def commit(self, *, stage: str) -> bool:
+        if self.commit_fn is None:
+            self.events.append(
+                {"stage": stage, "committed": False, "reason": "no_commit_fn"}
+            )
+            return False
+        self.commit_fn()
+        self.n_commits += 1
+        self.events.append({"stage": stage, "committed": True})
+        return True

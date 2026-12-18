@@ -25,6 +25,11 @@ from routerinterp.representations.t011_r2.activations import (
     assert_activation_tensor,
     assert_geometry_pins,
 )
+from routerinterp.representations.t011_r2.authorization import (
+    build_auth_payload,
+    paid_execution_permitted,
+    verify_worker_authorization,
+)
 from routerinterp.representations.t011_r2.budget import (
     require_zero_budget_or_authorized,
 )
@@ -34,11 +39,15 @@ from routerinterp.representations.t011_r2.pilot_catalog import (
 )
 from routerinterp.representations.t011_r2.pins import (
     expected_runtime_identity,
+    verify_observed_runtime_properties,
     verify_runtime_identity,
 )
 from routerinterp.representations.t011_r2.safeguards import (
     CancelToken,
+    IncrementalVolumePersistence,
+    activation_sha256,
     assert_cumulative_budget,
+    bind_checkpoint_identity,
     estimate_pilot_expenditure,
     load_session_checkpoint,
     production_resource_spec,
@@ -51,7 +60,6 @@ from routerinterp.representations.t011_r2.session_lifecycle import (
 from routerinterp.representations.t011_r2.spec import (
     AGGREGATE_WATCHDOG_SECONDS,
     EXTRACTION_PINS,
-    GPU_EXECUTION_AUTHORIZED,
     N_ITERATIONS,
     PAID_EXECUTE_ENV,
     PILOT_N_RECORDS,
@@ -65,10 +73,6 @@ from routerinterp.representations.t011_r2.spec import (
 )
 
 ExtractFn = Callable[[dict[str, Any], str], dict[str, Any] | np.ndarray]
-
-
-def paid_execution_permitted() -> bool:
-    return bool(GPU_EXECUTION_AUTHORIZED) and os.environ.get(PAID_EXECUTE_ENV) == "1"
 
 
 def build_modal_function_kwargs() -> dict[str, Any]:
@@ -220,6 +224,14 @@ def _normalize_extract_output(
     raise ActivationSchemaError(f"unsupported extract output type: {type(raw)}")
 
 
+def _run_id_for_session(session_id: str) -> str:
+    if session_id == PROPOSED_SESSION_A:
+        return RUN_ID_SESSION_A
+    if session_id == PROPOSED_SESSION_B:
+        return RUN_ID_SESSION_B
+    raise PreflightError(f"unknown session_id {session_id!r}")
+
+
 def run_session_extraction(
     *,
     session_id: str,
@@ -231,6 +243,10 @@ def run_session_extraction(
     cancel_token: CancelToken | None = None,
     paid_execution_authorized: bool = False,
     resume: bool = True,
+    execution_sha: str = "unbound-local",
+    run_id: str | None = None,
+    volume_persistence: IncrementalVolumePersistence | None = None,
+    observed_runtime: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Extract one session with pin verification, checkpointing, and cancel."""
     if session_id not in {PROPOSED_SESSION_A, PROPOSED_SESSION_B}:
@@ -241,6 +257,8 @@ def run_session_extraction(
             "T011-R2 session extraction is fail-closed without paid authorization"
         )
     verify_runtime_identity(runtime_identity)
+    if observed_runtime is not None:
+        verify_observed_runtime_properties(observed_runtime)
     if lifecycle_meta.get("process_isolation") != "separate_os_process_required":
         raise PreflightError("session requires separate OS process isolation")
     if lifecycle_meta.get("model_initialization") != "cold_load_from_pinned_checkpoint":
@@ -250,22 +268,63 @@ def run_session_extraction(
             f"pilot must retain {PILOT_N_RECORDS} records; got {len(records)}"
         )
 
+    session_run_id = run_id or _run_id_for_session(session_id)
+    text_hashes = {
+        str(r["record_id"]): str(
+            r.get("pilot_text_sha256") or r.get("text_sha256") or ""
+        )
+        for r in records
+    }
+    record_ids = [str(r["record_id"]) for r in records]
     out_dir = Path(output_dir) if output_dir is not None else None
     if out_dir is not None:
         out_dir.mkdir(parents=True, exist_ok=True)
     completed: dict[str, np.ndarray] = {}
-    pending_ids = [str(r["record_id"]) for r in records]
+    activation_hashes: dict[str, str] = {}
+    pending_ids = list(record_ids)
+    persistence = volume_persistence or IncrementalVolumePersistence()
     if resume and out_dir is not None:
         ckpt = load_session_checkpoint(out_dir)
         if ckpt:
+            binding = ckpt.get("binding") or {}
+            prior_sha = binding.get("execution_sha")
+            if prior_sha and prior_sha != execution_sha:
+                raise PreflightError(
+                    "checkpoint execution_sha mismatch; refuse resume"
+                )
+            if binding.get("run_id") and binding["run_id"] != session_run_id:
+                raise PreflightError("checkpoint run_id mismatch; refuse resume")
             for rid in list(ckpt.get("completed_ids") or []):
                 path = out_dir / f"{rid}.npy"
                 if path.is_file():
-                    completed[rid] = assert_activation_tensor(
-                        np.load(path), record_id=rid
-                    )
+                    arr = assert_activation_tensor(np.load(path), record_id=rid)
+                    completed[rid] = arr
+                    activation_hashes[rid] = activation_sha256(arr)
                     if rid in pending_ids:
                         pending_ids.remove(rid)
+
+    def _persist_checkpoint(status: str) -> None:
+        if out_dir is None:
+            return
+        binding = bind_checkpoint_identity(
+            run_id=session_run_id,
+            session_id=session_id,
+            execution_sha=execution_sha,
+            record_ids=record_ids,
+            text_hashes=text_hashes,
+            activation_hashes=activation_hashes,
+            completed_ids=sorted(completed),
+            pending_ids=pending_ids,
+        )
+        write_session_checkpoint(
+            out_dir,
+            session_id=session_id,
+            completed_ids=sorted(completed),
+            pending_ids=pending_ids,
+            status=status,
+            binding=binding,
+            extra={"pid": os.getpid(), "run_id": session_run_id},
+        )
 
     token = cancel_token or CancelToken()
     status = "running"
@@ -280,13 +339,16 @@ def run_session_extraction(
             raw = extract_fn(record, session_id)
             arr = _normalize_extract_output(raw, record_id=rid)
             completed[rid] = arr
+            activation_hashes[rid] = activation_sha256(arr)
             if out_dir is not None:
                 np.save(out_dir / f"{rid}.npy", arr)
                 artifact = {
                     "record_id": rid,
                     "session_id": session_id,
-                    "text_sha256": record.get("pilot_text_sha256")
-                    or record.get("text_sha256"),
+                    "run_id": session_run_id,
+                    "execution_sha": execution_sha,
+                    "text_sha256": text_hashes.get(rid),
+                    "activation_sha256": activation_hashes[rid],
                     "shape": list(arr.shape),
                     "n_iterations": N_ITERATIONS,
                     "model_dim": REQUIRED_MODEL_DIM,
@@ -295,45 +357,37 @@ def run_session_extraction(
                     json.dumps(artifact, indent=2, sort_keys=True) + "\n"
                 )
                 pending_ids = [x for x in pending_ids if x != rid]
-                write_session_checkpoint(
-                    out_dir,
-                    session_id=session_id,
-                    completed_ids=sorted(completed),
-                    pending_ids=pending_ids,
-                    status="running",
-                    extra={"pid": os.getpid()},
-                )
+                _persist_checkpoint("running")
+                persistence.note_write(record_id=rid)
         status = "completed"
     except Exception:
         if out_dir is not None:
-            write_session_checkpoint(
-                out_dir,
-                session_id=session_id,
-                completed_ids=sorted(completed),
-                pending_ids=pending_ids,
-                status="interrupted" if not token.cancelled else "cancelled",
-                extra={"pid": os.getpid()},
+            _persist_checkpoint(
+                "interrupted" if not token.cancelled else "cancelled"
             )
+            persistence.commit(stage="interrupt")
         raise
     if out_dir is not None:
-        write_session_checkpoint(
-            out_dir,
-            session_id=session_id,
-            completed_ids=sorted(completed),
-            pending_ids=[],
-            status=status,
-            extra={"pid": os.getpid()},
-        )
+        _persist_checkpoint(status)
+        persistence.commit(stage="complete")
     return {
         "session_id": session_id,
+        "run_id": session_run_id,
         "n_records": len(completed),
         "n_iterations": N_ITERATIONS,
         "model_dim": REQUIRED_MODEL_DIM,
         "lifecycle": {**lifecycle_meta, "pid": os.getpid()},
         "runtime_identity": runtime_identity,
+        "observed_runtime_verified": observed_runtime is not None,
         "activations": completed,
+        "activation_hashes": activation_hashes,
         "output_dir": str(out_dir) if out_dir else None,
         "status": status,
+        "execution_sha": execution_sha,
+        "volume_persistence": {
+            "n_writes": persistence.n_writes,
+            "n_commits": persistence.n_commits,
+        },
     }
 
 
@@ -365,6 +419,9 @@ def _session_worker(payload: dict[str, Any], queue: Any) -> None:
                 "paid_execution_authorized", False
             ),
             resume=payload.get("resume", True),
+            execution_sha=str(payload.get("execution_sha") or "unbound-local"),
+            run_id=payload.get("run_id"),
+            observed_runtime=payload.get("observed_runtime"),
         )
         # Persist tensors on disk; return compact metadata only.
         queue.put(
@@ -407,6 +464,9 @@ def run_session_in_independent_process(
     extract_factory: Callable[[], ExtractFn],
     output_dir: Path,
     paid_execution_authorized: bool = False,
+    execution_sha: str = "unbound-local",
+    run_id: str | None = None,
+    observed_runtime: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Launch one session in a fresh OS process with cold model initialization."""
     ctx = mp.get_context("spawn")
@@ -419,6 +479,9 @@ def run_session_in_independent_process(
         "output_dir": str(output_dir),
         "paid_execution_authorized": paid_execution_authorized,
         "resume": True,
+        "execution_sha": execution_sha,
+        "run_id": run_id or _run_id_for_session(session_id),
+        "observed_runtime": observed_runtime,
     }
     proc = ctx.Process(target=_session_worker, args=(payload, queue))
     proc.start()
@@ -450,6 +513,8 @@ def run_paired_sessions(
     paid_execution_authorized: bool = False,
     output_root: Path | None = None,
     require_independent_processes: bool = True,
+    execution_sha: str = "unbound-local",
+    observed_runtime: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Run sessions A and B with independent lifecycle validation.
 
@@ -492,6 +557,9 @@ def run_paired_sessions(
                 extract_factory=extract_factory,
                 output_dir=out_dir,
                 paid_execution_authorized=paid_execution_authorized,
+                execution_sha=execution_sha,
+                run_id=_run_id_for_session(session_id),
+                observed_runtime=observed_runtime,
             )
             session_outputs[session_id] = result
             pids.append(result["lifecycle"]["pid"])
@@ -536,6 +604,9 @@ def run_paired_sessions(
                 lifecycle_meta=meta,
                 output_dir=out_dir,
                 paid_execution_authorized=paid_execution_authorized,
+                execution_sha=execution_sha,
+                run_id=_run_id_for_session(session_id),
+                observed_runtime=observed_runtime,
             )
     return {
         "ok": True,
@@ -560,16 +631,22 @@ def session_orchestrator_body(
     paid = bool(payload.get("paid_execution_authorized"))
     if not paid and extract_fn is None:
         raise PreflightError("unpaid orchestrator requires injected extract_fn")
-    if paid and not paid_execution_permitted():
-        raise PreflightError("paid orchestrator refused: authorization not active")
+    if paid:
+        verify_worker_authorization(payload)
     identity = payload.get("runtime_identity") or expected_runtime_identity()
     verify_runtime_identity(identity)
+    observed = payload.get("observed_runtime")
+    if observed is not None:
+        verify_observed_runtime_properties(observed)
     records = payload.get("records")
     if not records:
         raise PreflightError("orchestrator payload missing records")
     output_dir = Path(str(payload.get("output_dir") or f"/tmp/{session_id}"))
+    volume = IncrementalVolumePersistence(
+        commit_fn=payload.get("volume_commit_fn"),
+        every_n=int(payload.get("volume_commit_every_n") or 1),
+    )
     if extract_fn is None:
-        # Production Path-C path (requires model/tokenizer on worker).
         raise PreflightError(
             "production Path-C extract_fn must be constructed on the GPU worker "
             "via load_pretrained_shared_model + path_c_extract_one_adapter"
@@ -587,10 +664,16 @@ def session_orchestrator_body(
         },
         output_dir=output_dir,
         paid_execution_authorized=paid or bool(getattr(extract_fn, "is_mock", False)),
+        execution_sha=git_commit_sha,
+        run_id=str(payload.get("run_id") or _run_id_for_session(session_id)),
+        volume_persistence=volume,
+        observed_runtime=observed,
+        cancel_token=payload.get("cancel_token"),
     )
     result["git_commit_sha"] = git_commit_sha
     result["task"] = TASK_ID
     result["function_qualname"] = "t011_r2_session_orchestrator"
+    result["authorization"] = {"verified": bool(paid)}
     return result
 
 
@@ -603,8 +686,8 @@ def launch_modal_extraction(
     """Authorized launcher seam for paired Modal session extraction.
 
     Constructs the real launch plan and refuses when spend is unauthorized.
-    When authorized in a later task, this is the entrypoint that creates the
-    detached app and spawns independent session functions.
+    When authorized after independent audit, this is the entrypoint that
+    creates the detached app and spawns independent session functions.
     """
     expenditure = estimate_pilot_expenditure()
     projected = (
@@ -612,14 +695,13 @@ def launch_modal_extraction(
         if projected_usd is None
         else projected_usd
     )
-    # Fail closed on authorization before requiring a clean tree / remote contact.
     rows = load_pilot_extraction_rows(root)
     require_zero_budget_or_authorized(projected_usd=projected)
     if not paid_execution_permitted():
         raise PreflightError(
             "T011-R2 Modal extraction launch is not authorized under the $0 "
-            f"budget (set GPU_EXECUTION_AUTHORIZED and {PAID_EXECUTE_ENV}=1 only "
-            "after a later spend authorization). "
+            f"execution-gate budget (set GPU_EXECUTION_AUTHORIZED and "
+            f"{PAID_EXECUTE_ENV}=1 only after independent audit). "
             f"Prepared {len(rows)} pilot rows; envelope "
             f"${float(projected):.4f}; ceiling "
             f"${PILOT_PLANNING_CEILING_USD:.2f}."
@@ -632,13 +714,25 @@ def launch_modal_extraction(
         working_tree=tree,
         already_spent_usd=already_spent_usd,
     )
-    # Authorized path: import runtime and spawn independent session jobs.
+    auth_by_session = {
+        PROPOSED_SESSION_A: build_auth_payload(
+            git_commit_sha=sha,
+            run_id=RUN_ID_SESSION_A,
+            paid_execution_authorized=True,
+        ),
+        PROPOSED_SESSION_B: build_auth_payload(
+            git_commit_sha=sha,
+            run_id=RUN_ID_SESSION_B,
+            paid_execution_authorized=True,
+        ),
+    }
     from modal_jobs import t011_r2_runtime as runtime
 
     return runtime.launch_paired_sessions(
         records=rows,
         git_commit_sha=sha,
         preflight=preflight,
+        auth_by_session=auth_by_session,
     )
 
 

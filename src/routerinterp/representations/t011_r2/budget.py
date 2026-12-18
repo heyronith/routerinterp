@@ -49,7 +49,8 @@ def validate_budget_inputs(
 def require_zero_budget_or_authorized(*, projected_usd: Any) -> dict[str, Any]:
     """Refuse paid work unless explicitly authorized later.
 
-    T011-R2-A-R1 is $0. The retained pilot ceiling is recorded but not spendable.
+    This gate is $0. The owner-amended pilot ceiling ($15) is recorded but
+    not spendable until post-audit authorization.
     """
     parsed = validate_budget_inputs(projected_usd=projected_usd)
     projected = parsed["projected_usd"]
@@ -59,13 +60,13 @@ def require_zero_budget_or_authorized(*, projected_usd: Any) -> dict[str, Any]:
     if projected > 0 and not authorized:
         raise PreflightError(
             "T011-R2 GPU/paid execution is not authorized under the $0 "
-            f"execution-readiness budget (projected ${projected:.4f}; "
-            f"retained pilot ceiling ${PILOT_PLANNING_CEILING_USD:.2f} "
-            "awaits a later authorization)"
+            f"execution-gate budget (projected ${projected:.4f}; "
+            f"pilot ceiling ${PILOT_PLANNING_CEILING_USD:.2f} "
+            "awaits post-audit authorization)"
         )
     if projected > PILOT_PLANNING_CEILING_USD:
         raise PreflightError(
-            f"projected ${projected:.4f} exceeds retained pilot ceiling "
+            f"projected ${projected:.4f} exceeds pilot ceiling "
             f"${PILOT_PLANNING_CEILING_USD:.2f}"
         )
     return {

@@ -1,0 +1,86 @@
+{
+  "baseline": "45bcbc663a266e132339e6034c4b492382e032c2",
+  "declare_execution_ready": true,
+  "declare_production_ready": false,
+  "findings": [
+    {
+      "id": "CI-01",
+      "resolution": "Committed tests/fixtures/t011_r2_pilot_discovery_rows.json; load_pilot_extraction_rows uses fixture with hash gates; optional development cross-check when present",
+      "severity": "Critical",
+      "status": "resolved",
+      "title": "CI lacked pilot discovery fixture (run 50228082554)"
+    },
+    {
+      "id": "BUDGET-01",
+      "resolution": "Research-owner amendment: PILOT_PLANNING_CEILING_USD=$15; historical $1.69 retained as evidence; conservative L40S allocation + expenditure watchdog retained",
+      "severity": "Critical",
+      "status": "resolved",
+      "title": "$3.4456 envelope exceeded former $1.69 ceiling"
+    },
+    {
+      "id": "PIN-01",
+      "resolution": "verify_observed_runtime_properties on worker load_meta",
+      "severity": "Major",
+      "status": "resolved",
+      "title": "Runtime pins checked expected metadata only"
+    },
+    {
+      "id": "CTRL-01",
+      "resolution": "ExpenditureWatchdog + AggregateWatchdog + CancelToken + IncrementalVolumePersistence wired into launch/runtime/mocks",
+      "severity": "Major",
+      "status": "resolved",
+      "title": "Watchdog/cancel/Volume persistence not connected"
+    },
+    {
+      "id": "CKPT-01",
+      "resolution": "bind_checkpoint_identity: run_id, activation hashes, record IDs, text hashes, execution SHA",
+      "severity": "Major",
+      "status": "resolved",
+      "title": "Checkpoints lacked identity binding"
+    },
+    {
+      "id": "CMD-01",
+      "resolution": "routerinterp.representations.t011_r2.command",
+      "severity": "Major",
+      "status": "resolved",
+      "title": "No launch/monitor/retrieve/analyze/closeout command"
+    },
+    {
+      "id": "AUTH-PROP",
+      "resolution": "build_auth_payload / verify_worker_authorization; payload tokens on spawn; worker gate before extraction",
+      "severity": "Major",
+      "status": "resolved_code_pending_post_audit_flag_flip",
+      "title": "Authorization not propagated to remote workers"
+    },
+    {
+      "id": "AUTH",
+      "resolution": null,
+      "severity": "Critical",
+      "status": "open_by_design_stop_for_audit_before_gpu",
+      "title": "Paid GPU execution not authorized for this $0 gate"
+    },
+    {
+      "id": "SCI-LIM",
+      "resolution": "Preserved from prior evidence; not recomputed",
+      "severity": "Advisory",
+      "status": "open_documented",
+      "title": "Lexical residualization / permutation diagnostics"
+    }
+  ],
+  "material_blockers_remaining": [
+    {
+      "detail": "GPU_EXECUTION_AUTHORIZED=False by design for this $0 gate. Ceiling is $15 after owner amendment. Stop for independent audit before flipping auth / launching GPU.",
+      "id": "AUTH"
+    }
+  ],
+  "reason": "Integrated execution gate code path verified under mocks with CI fixture, $15 ceiling reconciliation, observed-runtime pins, watchdog/cancel/volume persistence, checkpoint binding, command surface, and auth propagation tests. GPU launch remains blocked until post-audit authorization.",
+  "task": "T011-R2-A-R3",
+  "verification_flags": {
+    "checkpoint_binding": true,
+    "envelope_within_ceiling": true,
+    "interrupt_control_failed_as_expected": true,
+    "launch_refused": true,
+    "negative_spawn_failed_as_expected": true,
+    "positive_mock_ok": true
+  }
+}

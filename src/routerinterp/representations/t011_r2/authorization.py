@@ -1,0 +1,78 @@
+"""Authorization propagation for T011-R2 remote workers."""
+
+from __future__ import annotations
+
+import hashlib
+import os
+from typing import Any
+
+from routerinterp.execution.budget import PreflightError
+from routerinterp.representations.t011_r2.spec import (
+    AUTH_PROPAGATION_ENV,
+    GPU_EXECUTION_AUTHORIZED,
+    PAID_EXECUTE_ENV,
+    TASK_ID,
+)
+
+
+def paid_execution_permitted() -> bool:
+    return bool(GPU_EXECUTION_AUTHORIZED) and os.environ.get(PAID_EXECUTE_ENV) == "1"
+
+
+def mint_auth_token(*, git_commit_sha: str, run_id: str) -> str:
+    """Deterministic launcher token bound to execution SHA and run id."""
+    material = f"{TASK_ID}|{git_commit_sha}|{run_id}|authorized"
+    return hashlib.sha256(material.encode()).hexdigest()
+
+
+def build_auth_payload(
+    *,
+    git_commit_sha: str,
+    run_id: str,
+    paid_execution_authorized: bool,
+) -> dict[str, Any]:
+    token = mint_auth_token(git_commit_sha=git_commit_sha, run_id=run_id)
+    return {
+        "task_id": TASK_ID,
+        "run_id": run_id,
+        "git_commit_sha": git_commit_sha,
+        "paid_execution_authorized": bool(paid_execution_authorized),
+        "auth_token": token,
+        "gpu_execution_authorized_flag": bool(GPU_EXECUTION_AUTHORIZED),
+        "paid_execute_env": PAID_EXECUTE_ENV,
+    }
+
+
+def verify_worker_authorization(payload: dict[str, Any]) -> dict[str, Any]:
+    """Remote worker gate: require payload auth + local permission flags."""
+    if not isinstance(payload, dict):
+        raise PreflightError("authorization payload missing")
+    if not payload.get("paid_execution_authorized"):
+        raise PreflightError("worker refused: paid_execution_authorized is false")
+    if not paid_execution_permitted():
+        raise PreflightError(
+            "worker refused: local GPU_EXECUTION_AUTHORIZED / "
+            f"{PAID_EXECUTE_ENV} not active"
+        )
+    git_commit_sha = str(payload.get("git_commit_sha") or "")
+    run_id = str(payload.get("run_id") or "")
+    if not git_commit_sha or not run_id:
+        raise PreflightError("worker authorization missing git_commit_sha or run_id")
+    expected = mint_auth_token(git_commit_sha=git_commit_sha, run_id=run_id)
+    observed = str(payload.get("auth_token") or "")
+    if observed != expected:
+        raise PreflightError("worker authorization token mismatch")
+    # Optional env mirror for defense in depth.
+    env_token = os.environ.get(AUTH_PROPAGATION_ENV)
+    if env_token is not None and env_token != expected:
+        raise PreflightError(
+            f"worker {AUTH_PROPAGATION_ENV} does not match launcher token"
+        )
+    return {
+        "ok": True,
+        "task_id": TASK_ID,
+        "run_id": run_id,
+        "git_commit_sha": git_commit_sha,
+        "auth_token_verified": True,
+        "paid_execution_permitted": True,
+    }

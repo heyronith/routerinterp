@@ -2,15 +2,16 @@
 
 from __future__ import annotations
 
-TASK_ID = "T011-R2-A-R2"
-TASK_LABEL = "T011-R2-A-R2"
-PARENT_TASK_ID = "T011-R2-A-R1"
-BASELINE = "5cb82d0286c5f373890e0a74afa078872230096a"
+TASK_ID = "T011-R2-A-R3"
+TASK_LABEL = "T011-R2-A-R3"
+PARENT_TASK_ID = "T011-R2-A-R2"
+BASELINE = "45bcbc663a266e132339e6034c4b492382e032c2"
 BASELINE_COMMIT = BASELINE
 EVIDENCE_DIRNAME = "t011_r2"
 PROTOCOL_DIRNAME = "protocol"
 READINESS_DIRNAME = "readiness"
 PRODUCTION_DIRNAME = "production_readiness"
+EXECUTION_GATE_DIRNAME = "execution_gate"
 PARENT_EVIDENCE_DIRNAME = "t011_r1"
 SAMPLE_SEED = 20261217
 TARGET_CATEGORIES = (
@@ -41,7 +42,9 @@ PRESCRIBED_CONTRASTS = (
     "relaxation_versus_calmness_on_pilot_subset",
 )
 
-# Planning cost anchors (unchanged); pilot ceiling retained pending authorization.
+# Planning cost anchors (unchanged). Ceiling amended by research owner for
+# T011-R2 session reproducibility ($15 cumulative); this gate remains $0 and
+# does not launch GPU until post-audit authorization.
 T010_B_R1_MEASURED_USD = 0.4434424
 T010_B_R1_N_NARRATIVES = 370
 T010_B_R1_WALL_SECONDS = 617.431893029
@@ -49,9 +52,11 @@ MEASURED_USD_PER_NARRATIVE = T010_B_R1_MEASURED_USD / T010_B_R1_N_NARRATIVES
 WALL_SECONDS_PER_NARRATIVE = T010_B_R1_WALL_SECONDS / T010_B_R1_N_NARRATIVES
 PLANNING_COST_MULTIPLIER = 5.0
 PLANNING_FIXED_OVERHEAD_USD = 0.25
-PILOT_PLANNING_CEILING_USD = 1.69  # retained; not authorized for spend here
+HISTORICAL_PLANNING_CEILING_USD = 1.69  # superseded; preserved for evidence
+PILOT_PLANNING_CEILING_USD = 15.0  # owner-amended T011-R2 cumulative ceiling
 GPU_EXECUTION_AUTHORIZED = False
 PAID_EXECUTE_ENV = "T011_R2_PAID_EXECUTE"
+AUTH_PROPAGATION_ENV = "T011_R2_AUTH_TOKEN"
 
 # T010-aligned L40S envelope for one session container (paired = ×2).
 PRODUCTION_RESOURCE_SPEC = {
@@ -235,7 +240,10 @@ AGGREGATION_RULES = {
 SPEC_NOTES = {
     "budget_usd": 0.0,
     "production_readiness": True,
+    "execution_gate": True,
     "gpu_execution_authorized": False,
+    "pilot_planning_ceiling_usd": PILOT_PLANNING_CEILING_USD,
+    "historical_planning_ceiling_usd": HISTORICAL_PLANNING_CEILING_USD,
     "pilot_planning_ceiling_usd_retained": PILOT_PLANNING_CEILING_USD,
     "permutation_rerun": False,
     "sealed_test_access": False,

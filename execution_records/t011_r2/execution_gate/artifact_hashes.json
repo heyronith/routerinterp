@@ -1,0 +1,13 @@
+{
+  "EXECUTION_GATE.md": "64848a4100ee85a4cf44de163250a7c4c06100e964820cc3cd1f1a7e7d9bca9f",
+  "auth_propagation.json": "7d82f7ce0ab4902bea249b5aead439f92d33f85de7333c4b7d96195b8ba2515a",
+  "checkpoint_binding.json": "590614f7f5413b24b535c99e909b50c9e4995a26532d1ea7ae9de58137c99e23",
+  "defect_inventory.json": "e646270f2337187ade263d6ca9bbd8fdacb15261b17dc3a6148bccb7c571b526",
+  "execution_gate_spec.json": "6a6fc384a003741c1cf1342e6c103fb632a14ed2f4f98575dc878a6d31bc6d78",
+  "execution_gate_verification.json": "3b249ba4b4151c64ffe1e86cd1742366d56ec5c0cef0d3d64428e47478d510c2",
+  "expenditure_runtime_estimate.json": "8ea530727469004a11c40477760f6bebe72b857ac14b0b4f6a4a956a55d2f462",
+  "observed_runtime.json": "6be80960942a01431945f99d41212364bfeff8ddbe2ec94e5841d02b01fc9027",
+  "provenance.json": "a02a07a7e8ac453b3f80bd8b7ece1838b8cc1b936423b91608018b283a9e8a39",
+  "remaining_limitations.json": "1e1cbddc02ca61d5edc27a3e617be23714c4313fee537c44fadf9a494fccb0bc",
+  "summary.json": "9589c40de34f6f90e0bcbe0918b06d0cbd4b87dfb557b353852fa9be1f472d77"
+}

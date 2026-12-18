@@ -1,0 +1,24 @@
+{
+  "baseline": "45bcbc663a266e132339e6034c4b492382e032c2",
+  "budget_usd": 0.0,
+  "declare_execution_ready": true,
+  "envelope_usd": 3.4455992,
+  "envelope_within_ceiling": true,
+  "git_commit_sha": "45bcbc663a266e132339e6034c4b492382e032c2",
+  "gpu_jobs_executed": false,
+  "material_blockers_remaining": [
+    {
+      "detail": "GPU_EXECUTION_AUTHORIZED=False by design for this $0 gate. Ceiling is $15 after owner amendment. Stop for independent audit before flipping auth / launching GPU.",
+      "id": "AUTH"
+    }
+  ],
+  "ok": true,
+  "permutation_rerun": false,
+  "pilot_n_records_retained": 120,
+  "pilot_planning_ceiling_usd": 15.0,
+  "recorded_at_utc": "2026-12-18T16:39:44.219942+00:00",
+  "t012_started": false,
+  "task": "T011-R2-A-R3",
+  "test_narratives_accessed": false,
+  "working_tree": "dirty"
+}

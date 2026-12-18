@@ -1,0 +1,249 @@
+{
+  "auth_propagation": {
+    "payload_keys": [
+      "auth_token",
+      "git_commit_sha",
+      "gpu_execution_authorized_flag",
+      "paid_execute_env",
+      "paid_execution_authorized",
+      "run_id",
+      "task_id"
+    ],
+    "token_minted": true,
+    "token_mismatch_detected": true,
+    "worker_refused_without_local_auth": true
+  },
+  "ceiling_usd": 15.0,
+  "checkpoint_binding": {
+    "has_activation_hashes": true,
+    "has_execution_sha": true,
+    "has_record_ids": true,
+    "has_run_id": true,
+    "has_text_hashes": true,
+    "keys": [
+      "activation_hashes",
+      "binding_sha256",
+      "binding_version",
+      "completed_ids",
+      "execution_sha",
+      "n_completed",
+      "n_pending",
+      "pending_ids",
+      "record_ids",
+      "run_id",
+      "session_id",
+      "text_hashes"
+    ],
+    "present": true
+  },
+  "command_path": {
+    "analyze_unified": "fail",
+    "closeout": {
+      "ceiling_usd": 15.0,
+      "git_commit_sha": "45bcbc663a266e132339e6034c4b492382e032c2",
+      "gpu_jobs_executed": false,
+      "launch_refused": true,
+      "ok": true,
+      "recorded_at_unix": 1797611982.565351,
+      "retrieve_ok": true,
+      "stop_for_independent_audit": true,
+      "task": "T011-R2-A-R3",
+      "unified_decision": "fail",
+      "working_tree": "dirty"
+    },
+    "launch_refused": true,
+    "paired_mock": {
+      "independent_processes": true,
+      "ok": true
+    },
+    "preflight": {
+      "ceiling_usd": 15.0,
+      "envelope_usd": 3.4455992,
+      "ok": true
+    }
+  },
+  "envelope_within_ceiling": true,
+  "expenditure_estimate": {
+    "aggregate_watchdog_seconds": 2110.0,
+    "envelope_reconciled_to_ceiling": true,
+    "historical_planning_ceiling_usd": 1.69,
+    "n_gpu_extractions": 240,
+    "n_records": 120,
+    "n_sessions": 2,
+    "note": "Envelope uses T010-aligned L40S ResourceSpec \u00d7 2 independent session containers (~$3.45). Owner-amended cumulative ceiling is $15.00; historical $1.69 planning figure preserved as evidence only. Conservative allocation and expenditure/cancellation safeguards remain required.",
+    "paired_sessions_envelope_usd": 3.4455992,
+    "pilot_planning_ceiling_usd": 15.0,
+    "pricing_retrieved_date": "2026-12-13",
+    "pricing_source_url": "https://modal.com/pricing",
+    "resource_spec": {
+      "cpu_cores": 8.0,
+      "gpu": "L40S",
+      "max_containers": 1,
+      "max_runtime_seconds": 1800.0,
+      "memory_gib": 48.0,
+      "min_containers": 0,
+      "network_egress_gib": 0.5,
+      "retries": 0,
+      "scaledown_window_seconds": 10.0,
+      "startup_overhead_seconds": 300.0,
+      "startup_timeout_seconds": 300.0,
+      "storage_gib_months": 1.0
+    },
+    "retained_pilot_ceiling_usd": 15.0,
+    "run_ids": [
+      "T011-R2-session-a-pilot-extraction",
+      "T011-R2-session-b-pilot-extraction"
+    ],
+    "single_session_envelope_usd": 1.7227996,
+    "within_retained_ceiling": true
+  },
+  "historical_ceiling_usd": 1.69,
+  "launch_error": "T011-R2 Modal extraction launch is not authorized under the $0 execution-gate budget (set GPU_EXECUTION_AUTHORIZED and T011_R2_PAID_EXECUTE=1 only after independent audit). Prepared 120 pilot rows; envelope $0.0000; ceiling $15.00.",
+  "launch_refused_under_zero_budget": true,
+  "mocked_modal_interrupted": {
+    "aggregate_watchdog_seconds": 2110.0,
+    "app_id": "ap-t011r2mock01",
+    "contacted_modal": false,
+    "elapsed_seconds": 0.001630708109587431,
+    "error": "PreflightError: mocked_interrupt",
+    "ok": false,
+    "status": "failed",
+    "stopped": [
+      "ap-t011r2mock01"
+    ],
+    "volume_commits": 4,
+    "watchdog_events": [
+      {
+        "accrued_usd": 0.0,
+        "at_unix": 1797611982.7183769,
+        "ceiling_usd": 15.0,
+        "cumulative_usd": 3.4455992,
+        "delta_usd": 0.0,
+        "stage": "app_created"
+      }
+    ]
+  },
+  "mocked_modal_negative_spawn": {
+    "aggregate_watchdog_seconds": 2110.0,
+    "app_id": "ap-t011r2mock01",
+    "contacted_modal": false,
+    "elapsed_seconds": 3.500026650726795e-06,
+    "error": "RuntimeError: mocked Modal spawn failed",
+    "ok": false,
+    "status": "failed",
+    "stopped": [
+      "ap-t011r2mock01"
+    ],
+    "volume_commits": 0,
+    "watchdog_events": [
+      {
+        "accrued_usd": 0.0,
+        "at_unix": 1797611982.7200189,
+        "ceiling_usd": 15.0,
+        "cumulative_usd": 3.4455992,
+        "delta_usd": 0.0,
+        "stage": "app_created"
+      }
+    ]
+  },
+  "mocked_modal_positive": {
+    "aggregate_watchdog_seconds": 2110.0,
+    "app_id": "ap-t011r2mock01",
+    "contacted_modal": false,
+    "elapsed_seconds": 0.15269541705492884,
+    "ok": true,
+    "persistence": "IncrementalVolumePersistence",
+    "sessions": {
+      "t011_r2_session_a_controlled": {
+        "authorization": {
+          "verified": false
+        },
+        "n_records": 120,
+        "observed_runtime_verified": true,
+        "status": "completed",
+        "volume_persistence": {
+          "n_commits": 121,
+          "n_writes": 120
+        }
+      },
+      "t011_r2_session_b_controlled": {
+        "authorization": {
+          "verified": false
+        },
+        "n_records": 120,
+        "observed_runtime_verified": true,
+        "status": "completed",
+        "volume_persistence": {
+          "n_commits": 121,
+          "n_writes": 120
+        }
+      }
+    },
+    "status": "completed",
+    "stopped": [],
+    "volume_commits": 242,
+    "watchdog_events": [
+      {
+        "accrued_usd": 0.0,
+        "at_unix": 1797611982.5656471,
+        "ceiling_usd": 15.0,
+        "cumulative_usd": 3.4455992,
+        "delta_usd": 0.0,
+        "stage": "app_created"
+      },
+      {
+        "accrued_usd": 3.4455992,
+        "at_unix": 1797611982.718341,
+        "ceiling_usd": 15.0,
+        "cumulative_usd": 3.4455992,
+        "delta_usd": 3.4455992,
+        "stage": "sessions_complete"
+      }
+    ]
+  },
+  "observed_runtime": {
+    "ok": true,
+    "pins": {
+      "batch_size": 1,
+      "checkpoint_hash": "9737e9164c83537845fc809a1f5217655f7587e3e0c29b632c77ff02dc33b421",
+      "checkpoint_id": "checkpoint_0119210",
+      "dtype": "bfloat16",
+      "hub_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+      "n_recurrences": 8,
+      "policy_id": "ITR-01-R3-path-C-locked",
+      "special_token_policy": "bos_no_eos",
+      "tokenizer_json_sha256": "e0046eb3a1adc60249aa5310d1adfdb7ae5159f4a22126ac44b260fb424ac944"
+    },
+    "source": "observed_remote_properties",
+    "verified_fields": [
+      "checkpoint_hash",
+      "checkpoint_id",
+      "hub_revision",
+      "tokenizer_json_sha256",
+      "dtype",
+      "policy_id",
+      "n_recurrences",
+      "batch_size",
+      "special_token_policy"
+    ]
+  },
+  "paired_bound": {
+    "execution_sha": null,
+    "independent_processes": true,
+    "observed_runtime_verified": null,
+    "ok": true
+  },
+  "pilot_rows_n": 120,
+  "production_path": {
+    "identity_gate": {
+      "criterion": "require_identical_record_ids_and_texts",
+      "n_records": 120,
+      "n_text_hashes": 120,
+      "ok": true
+    },
+    "independent_processes": true,
+    "launch_refused_under_zero_budget": true,
+    "pilot_rows_n": 120,
+    "unified_decision": "fail"
+  }
+}
