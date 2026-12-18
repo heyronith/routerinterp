@@ -23,12 +23,12 @@
   },
   "synthetic_observed": {
     "t011_r2_session_a_controlled": {
-      "model_init_id": "init-a-79713",
+      "model_init_id": "init-a-80983",
       "pid": 11001,
       "process_isolation": "separate_os_process_required"
     },
     "t011_r2_session_b_controlled": {
-      "model_init_id": "init-b-79713",
+      "model_init_id": "init-b-80983",
       "pid": 11002,
       "process_isolation": "separate_os_process_required"
     }
@@ -37,8 +37,8 @@
     "distinct_model_init_ids": true,
     "distinct_pids": true,
     "model_init_ids": {
-      "t011_r2_session_a_controlled": "init-a-79713",
-      "t011_r2_session_b_controlled": "init-b-79713"
+      "t011_r2_session_a_controlled": "init-a-80983",
+      "t011_r2_session_b_controlled": "init-b-80983"
     },
     "ok": true,
     "pids": {

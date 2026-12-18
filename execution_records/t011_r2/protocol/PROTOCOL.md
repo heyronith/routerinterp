@@ -1,7 +1,7 @@
 # T011-R2-A — Reproducibility protocol finalization
 
 **Baseline:** `8cbe8dbea10f69aa093a9f57ffa0d16229c20f58`
-**Protocol bind:** `8cbe8dbea10f69aa093a9f57ffa0d16229c20f58` (dirty)
+**Protocol bind:** `daf604a21df0f0b9923c3b2673be7e8b9c831334` (clean)
 
 Budget `$0`. Local protocol finalization only. No remote execution, GPU allocation, permutation reruns, sealed-test access, or T012.
 

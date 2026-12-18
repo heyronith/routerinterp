@@ -8,8 +8,8 @@
   },
   "git": {
     "baseline_commit": "8cbe8dbea10f69aa093a9f57ffa0d16229c20f58",
-    "clean": false,
-    "head": "8cbe8dbea10f69aa093a9f57ffa0d16229c20f58",
+    "clean": true,
+    "head": "daf604a21df0f0b9923c3b2673be7e8b9c831334",
     "requires_clean_committed_execution_sha": true
   },
   "ok": true,

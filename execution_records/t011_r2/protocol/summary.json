@@ -1,7 +1,7 @@
 {
   "baseline": "8cbe8dbea10f69aa093a9f57ffa0d16229c20f58",
   "budget_usd": 0.0,
-  "git_commit_sha": "8cbe8dbea10f69aa093a9f57ffa0d16229c20f58",
+  "git_commit_sha": "daf604a21df0f0b9923c3b2673be7e8b9c831334",
   "gpu_jobs_executed": false,
   "insufficient_precision": "inconclusive",
   "ok": true,
@@ -9,11 +9,11 @@
   "pilot_n_records_retained": 120,
   "pilot_planning_ceiling_usd_retained": 1.69,
   "preflight_ok": true,
-  "recorded_at_utc": "2026-12-18T03:07:34.862321+00:00",
+  "recorded_at_utc": "2026-12-18T03:09:06.566592+00:00",
   "session_probe_gate": "auroc_ci95_high_max_0.60",
   "synthetic_session_probe_decision": "pass",
   "t012_started": false,
   "task": "T011-R2-A",
   "test_narratives_accessed": false,
-  "working_tree": "dirty"
+  "working_tree": "clean"
 }
