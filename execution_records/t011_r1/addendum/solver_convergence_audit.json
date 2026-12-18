@@ -1,0 +1,1944 @@
+{
+  "observed_logistic_fits": {
+    "all_verified_converged": true,
+    "n_blocks": 96,
+    "n_verified": 96,
+    "n_with_nonconvergence": 0,
+    "rows": [
+      {
+        "all_converged": true,
+        "block": "probe",
+        "contrast": "desperation_versus_other_affect",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 0,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "lexical_bow",
+        "contrast": "desperation_versus_other_affect",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 0,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "lexical_tfidf",
+        "contrast": "desperation_versus_other_affect",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 0,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "style_length",
+        "contrast": "desperation_versus_other_affect",
+        "diagnostic_status": "verified",
+        "fold_models_present": false,
+        "iteration": 0,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "probe",
+        "contrast": "desperation_versus_other_affect",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 1,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "lexical_bow",
+        "contrast": "desperation_versus_other_affect",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 1,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "lexical_tfidf",
+        "contrast": "desperation_versus_other_affect",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 1,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "style_length",
+        "contrast": "desperation_versus_other_affect",
+        "diagnostic_status": "verified",
+        "fold_models_present": false,
+        "iteration": 1,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "probe",
+        "contrast": "desperation_versus_other_affect",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 2,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "lexical_bow",
+        "contrast": "desperation_versus_other_affect",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 2,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "lexical_tfidf",
+        "contrast": "desperation_versus_other_affect",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 2,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "style_length",
+        "contrast": "desperation_versus_other_affect",
+        "diagnostic_status": "verified",
+        "fold_models_present": false,
+        "iteration": 2,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "probe",
+        "contrast": "desperation_versus_other_affect",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 3,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "lexical_bow",
+        "contrast": "desperation_versus_other_affect",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 3,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "lexical_tfidf",
+        "contrast": "desperation_versus_other_affect",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 3,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "style_length",
+        "contrast": "desperation_versus_other_affect",
+        "diagnostic_status": "verified",
+        "fold_models_present": false,
+        "iteration": 3,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "probe",
+        "contrast": "desperation_versus_other_affect",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 4,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "lexical_bow",
+        "contrast": "desperation_versus_other_affect",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 4,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "lexical_tfidf",
+        "contrast": "desperation_versus_other_affect",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 4,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "style_length",
+        "contrast": "desperation_versus_other_affect",
+        "diagnostic_status": "verified",
+        "fold_models_present": false,
+        "iteration": 4,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "probe",
+        "contrast": "desperation_versus_other_affect",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 5,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "lexical_bow",
+        "contrast": "desperation_versus_other_affect",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 5,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "lexical_tfidf",
+        "contrast": "desperation_versus_other_affect",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 5,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "style_length",
+        "contrast": "desperation_versus_other_affect",
+        "diagnostic_status": "verified",
+        "fold_models_present": false,
+        "iteration": 5,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "probe",
+        "contrast": "desperation_versus_other_affect",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 6,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "lexical_bow",
+        "contrast": "desperation_versus_other_affect",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 6,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "lexical_tfidf",
+        "contrast": "desperation_versus_other_affect",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 6,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "style_length",
+        "contrast": "desperation_versus_other_affect",
+        "diagnostic_status": "verified",
+        "fold_models_present": false,
+        "iteration": 6,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "probe",
+        "contrast": "desperation_versus_other_affect",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 7,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "lexical_bow",
+        "contrast": "desperation_versus_other_affect",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 7,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "lexical_tfidf",
+        "contrast": "desperation_versus_other_affect",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 7,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "style_length",
+        "contrast": "desperation_versus_other_affect",
+        "diagnostic_status": "verified",
+        "fold_models_present": false,
+        "iteration": 7,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "probe",
+        "contrast": "relaxation_versus_other_affect",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 0,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "lexical_bow",
+        "contrast": "relaxation_versus_other_affect",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 0,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "lexical_tfidf",
+        "contrast": "relaxation_versus_other_affect",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 0,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "style_length",
+        "contrast": "relaxation_versus_other_affect",
+        "diagnostic_status": "verified",
+        "fold_models_present": false,
+        "iteration": 0,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "probe",
+        "contrast": "relaxation_versus_other_affect",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 1,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "lexical_bow",
+        "contrast": "relaxation_versus_other_affect",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 1,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "lexical_tfidf",
+        "contrast": "relaxation_versus_other_affect",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 1,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "style_length",
+        "contrast": "relaxation_versus_other_affect",
+        "diagnostic_status": "verified",
+        "fold_models_present": false,
+        "iteration": 1,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "probe",
+        "contrast": "relaxation_versus_other_affect",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 2,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "lexical_bow",
+        "contrast": "relaxation_versus_other_affect",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 2,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "lexical_tfidf",
+        "contrast": "relaxation_versus_other_affect",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 2,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "style_length",
+        "contrast": "relaxation_versus_other_affect",
+        "diagnostic_status": "verified",
+        "fold_models_present": false,
+        "iteration": 2,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "probe",
+        "contrast": "relaxation_versus_other_affect",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 3,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "lexical_bow",
+        "contrast": "relaxation_versus_other_affect",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 3,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "lexical_tfidf",
+        "contrast": "relaxation_versus_other_affect",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 3,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "style_length",
+        "contrast": "relaxation_versus_other_affect",
+        "diagnostic_status": "verified",
+        "fold_models_present": false,
+        "iteration": 3,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "probe",
+        "contrast": "relaxation_versus_other_affect",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 4,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "lexical_bow",
+        "contrast": "relaxation_versus_other_affect",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 4,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "lexical_tfidf",
+        "contrast": "relaxation_versus_other_affect",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 4,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "style_length",
+        "contrast": "relaxation_versus_other_affect",
+        "diagnostic_status": "verified",
+        "fold_models_present": false,
+        "iteration": 4,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "probe",
+        "contrast": "relaxation_versus_other_affect",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 5,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "lexical_bow",
+        "contrast": "relaxation_versus_other_affect",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 5,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "lexical_tfidf",
+        "contrast": "relaxation_versus_other_affect",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 5,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "style_length",
+        "contrast": "relaxation_versus_other_affect",
+        "diagnostic_status": "verified",
+        "fold_models_present": false,
+        "iteration": 5,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "probe",
+        "contrast": "relaxation_versus_other_affect",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 6,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "lexical_bow",
+        "contrast": "relaxation_versus_other_affect",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 6,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "lexical_tfidf",
+        "contrast": "relaxation_versus_other_affect",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 6,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "style_length",
+        "contrast": "relaxation_versus_other_affect",
+        "diagnostic_status": "verified",
+        "fold_models_present": false,
+        "iteration": 6,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "probe",
+        "contrast": "relaxation_versus_other_affect",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 7,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "lexical_bow",
+        "contrast": "relaxation_versus_other_affect",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 7,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "lexical_tfidf",
+        "contrast": "relaxation_versus_other_affect",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 7,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "style_length",
+        "contrast": "relaxation_versus_other_affect",
+        "diagnostic_status": "verified",
+        "fold_models_present": false,
+        "iteration": 7,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "probe",
+        "contrast": "relaxation_versus_calmness",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 0,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "lexical_bow",
+        "contrast": "relaxation_versus_calmness",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 0,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "lexical_tfidf",
+        "contrast": "relaxation_versus_calmness",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 0,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "style_length",
+        "contrast": "relaxation_versus_calmness",
+        "diagnostic_status": "verified",
+        "fold_models_present": false,
+        "iteration": 0,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "probe",
+        "contrast": "relaxation_versus_calmness",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 1,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "lexical_bow",
+        "contrast": "relaxation_versus_calmness",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 1,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "lexical_tfidf",
+        "contrast": "relaxation_versus_calmness",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 1,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "style_length",
+        "contrast": "relaxation_versus_calmness",
+        "diagnostic_status": "verified",
+        "fold_models_present": false,
+        "iteration": 1,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "probe",
+        "contrast": "relaxation_versus_calmness",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 2,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "lexical_bow",
+        "contrast": "relaxation_versus_calmness",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 2,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "lexical_tfidf",
+        "contrast": "relaxation_versus_calmness",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 2,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "style_length",
+        "contrast": "relaxation_versus_calmness",
+        "diagnostic_status": "verified",
+        "fold_models_present": false,
+        "iteration": 2,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "probe",
+        "contrast": "relaxation_versus_calmness",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 3,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "lexical_bow",
+        "contrast": "relaxation_versus_calmness",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 3,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "lexical_tfidf",
+        "contrast": "relaxation_versus_calmness",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 3,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "style_length",
+        "contrast": "relaxation_versus_calmness",
+        "diagnostic_status": "verified",
+        "fold_models_present": false,
+        "iteration": 3,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "probe",
+        "contrast": "relaxation_versus_calmness",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 4,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "lexical_bow",
+        "contrast": "relaxation_versus_calmness",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 4,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "lexical_tfidf",
+        "contrast": "relaxation_versus_calmness",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 4,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "style_length",
+        "contrast": "relaxation_versus_calmness",
+        "diagnostic_status": "verified",
+        "fold_models_present": false,
+        "iteration": 4,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "probe",
+        "contrast": "relaxation_versus_calmness",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 5,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "lexical_bow",
+        "contrast": "relaxation_versus_calmness",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 5,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "lexical_tfidf",
+        "contrast": "relaxation_versus_calmness",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 5,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "style_length",
+        "contrast": "relaxation_versus_calmness",
+        "diagnostic_status": "verified",
+        "fold_models_present": false,
+        "iteration": 5,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "probe",
+        "contrast": "relaxation_versus_calmness",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 6,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "lexical_bow",
+        "contrast": "relaxation_versus_calmness",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 6,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "lexical_tfidf",
+        "contrast": "relaxation_versus_calmness",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 6,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "style_length",
+        "contrast": "relaxation_versus_calmness",
+        "diagnostic_status": "verified",
+        "fold_models_present": false,
+        "iteration": 6,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "probe",
+        "contrast": "relaxation_versus_calmness",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 7,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "lexical_bow",
+        "contrast": "relaxation_versus_calmness",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 7,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "lexical_tfidf",
+        "contrast": "relaxation_versus_calmness",
+        "diagnostic_status": "verified",
+        "fold_models_present": true,
+        "iteration": 7,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      },
+      {
+        "all_converged": true,
+        "block": "style_length",
+        "contrast": "relaxation_versus_calmness",
+        "diagnostic_status": "verified",
+        "fold_models_present": false,
+        "iteration": 7,
+        "solver": {
+          "n_converged": 85,
+          "n_fits": 85,
+          "n_not_converged": 0
+        }
+      }
+    ]
+  },
+  "permutation_fits": {
+    "diagnostic_status": "unavailable",
+    "n_blocks": 48,
+    "note": "Per-permutation solver convergence was not archived; only aggregate permutation p-values and null summaries exist.",
+    "rows": [
+      {
+        "block": "probe",
+        "contrast": "desperation_versus_other_affect",
+        "diagnostic_status": "unavailable",
+        "iteration": 0,
+        "n_permutations": 200,
+        "p_value": 0.004975124378109453,
+        "reason": "permutation checkpoints store aggregate null summaries only; per-replicate IRLS convergence flags were not persisted"
+      },
+      {
+        "block": "direction",
+        "contrast": "desperation_versus_other_affect",
+        "diagnostic_status": "unavailable",
+        "iteration": 0,
+        "n_permutations": 200,
+        "p_value": 0.004975124378109453,
+        "reason": "permutation checkpoints store aggregate null summaries only; per-replicate IRLS convergence flags were not persisted"
+      },
+      {
+        "block": "probe",
+        "contrast": "desperation_versus_other_affect",
+        "diagnostic_status": "unavailable",
+        "iteration": 1,
+        "n_permutations": 200,
+        "p_value": 0.004975124378109453,
+        "reason": "permutation checkpoints store aggregate null summaries only; per-replicate IRLS convergence flags were not persisted"
+      },
+      {
+        "block": "direction",
+        "contrast": "desperation_versus_other_affect",
+        "diagnostic_status": "unavailable",
+        "iteration": 1,
+        "n_permutations": 200,
+        "p_value": 0.004975124378109453,
+        "reason": "permutation checkpoints store aggregate null summaries only; per-replicate IRLS convergence flags were not persisted"
+      },
+      {
+        "block": "probe",
+        "contrast": "desperation_versus_other_affect",
+        "diagnostic_status": "unavailable",
+        "iteration": 2,
+        "n_permutations": 200,
+        "p_value": 0.004975124378109453,
+        "reason": "permutation checkpoints store aggregate null summaries only; per-replicate IRLS convergence flags were not persisted"
+      },
+      {
+        "block": "direction",
+        "contrast": "desperation_versus_other_affect",
+        "diagnostic_status": "unavailable",
+        "iteration": 2,
+        "n_permutations": 200,
+        "p_value": 0.004975124378109453,
+        "reason": "permutation checkpoints store aggregate null summaries only; per-replicate IRLS convergence flags were not persisted"
+      },
+      {
+        "block": "probe",
+        "contrast": "desperation_versus_other_affect",
+        "diagnostic_status": "unavailable",
+        "iteration": 3,
+        "n_permutations": 200,
+        "p_value": 0.004975124378109453,
+        "reason": "permutation checkpoints store aggregate null summaries only; per-replicate IRLS convergence flags were not persisted"
+      },
+      {
+        "block": "direction",
+        "contrast": "desperation_versus_other_affect",
+        "diagnostic_status": "unavailable",
+        "iteration": 3,
+        "n_permutations": 200,
+        "p_value": 0.004975124378109453,
+        "reason": "permutation checkpoints store aggregate null summaries only; per-replicate IRLS convergence flags were not persisted"
+      },
+      {
+        "block": "probe",
+        "contrast": "desperation_versus_other_affect",
+        "diagnostic_status": "unavailable",
+        "iteration": 4,
+        "n_permutations": 200,
+        "p_value": 0.004975124378109453,
+        "reason": "permutation checkpoints store aggregate null summaries only; per-replicate IRLS convergence flags were not persisted"
+      },
+      {
+        "block": "direction",
+        "contrast": "desperation_versus_other_affect",
+        "diagnostic_status": "unavailable",
+        "iteration": 4,
+        "n_permutations": 200,
+        "p_value": 0.004975124378109453,
+        "reason": "permutation checkpoints store aggregate null summaries only; per-replicate IRLS convergence flags were not persisted"
+      },
+      {
+        "block": "probe",
+        "contrast": "desperation_versus_other_affect",
+        "diagnostic_status": "unavailable",
+        "iteration": 5,
+        "n_permutations": 200,
+        "p_value": 0.004975124378109453,
+        "reason": "permutation checkpoints store aggregate null summaries only; per-replicate IRLS convergence flags were not persisted"
+      },
+      {
+        "block": "direction",
+        "contrast": "desperation_versus_other_affect",
+        "diagnostic_status": "unavailable",
+        "iteration": 5,
+        "n_permutations": 200,
+        "p_value": 0.004975124378109453,
+        "reason": "permutation checkpoints store aggregate null summaries only; per-replicate IRLS convergence flags were not persisted"
+      },
+      {
+        "block": "probe",
+        "contrast": "desperation_versus_other_affect",
+        "diagnostic_status": "unavailable",
+        "iteration": 6,
+        "n_permutations": 200,
+        "p_value": 0.004975124378109453,
+        "reason": "permutation checkpoints store aggregate null summaries only; per-replicate IRLS convergence flags were not persisted"
+      },
+      {
+        "block": "direction",
+        "contrast": "desperation_versus_other_affect",
+        "diagnostic_status": "unavailable",
+        "iteration": 6,
+        "n_permutations": 200,
+        "p_value": 0.004975124378109453,
+        "reason": "permutation checkpoints store aggregate null summaries only; per-replicate IRLS convergence flags were not persisted"
+      },
+      {
+        "block": "probe",
+        "contrast": "desperation_versus_other_affect",
+        "diagnostic_status": "unavailable",
+        "iteration": 7,
+        "n_permutations": 200,
+        "p_value": 0.004975124378109453,
+        "reason": "permutation checkpoints store aggregate null summaries only; per-replicate IRLS convergence flags were not persisted"
+      },
+      {
+        "block": "direction",
+        "contrast": "desperation_versus_other_affect",
+        "diagnostic_status": "unavailable",
+        "iteration": 7,
+        "n_permutations": 200,
+        "p_value": 0.004975124378109453,
+        "reason": "permutation checkpoints store aggregate null summaries only; per-replicate IRLS convergence flags were not persisted"
+      },
+      {
+        "block": "probe",
+        "contrast": "relaxation_versus_other_affect",
+        "diagnostic_status": "unavailable",
+        "iteration": 0,
+        "n_permutations": 200,
+        "p_value": 0.004975124378109453,
+        "reason": "permutation checkpoints store aggregate null summaries only; per-replicate IRLS convergence flags were not persisted"
+      },
+      {
+        "block": "direction",
+        "contrast": "relaxation_versus_other_affect",
+        "diagnostic_status": "unavailable",
+        "iteration": 0,
+        "n_permutations": 200,
+        "p_value": 0.004975124378109453,
+        "reason": "permutation checkpoints store aggregate null summaries only; per-replicate IRLS convergence flags were not persisted"
+      },
+      {
+        "block": "probe",
+        "contrast": "relaxation_versus_other_affect",
+        "diagnostic_status": "unavailable",
+        "iteration": 1,
+        "n_permutations": 200,
+        "p_value": 0.004975124378109453,
+        "reason": "permutation checkpoints store aggregate null summaries only; per-replicate IRLS convergence flags were not persisted"
+      },
+      {
+        "block": "direction",
+        "contrast": "relaxation_versus_other_affect",
+        "diagnostic_status": "unavailable",
+        "iteration": 1,
+        "n_permutations": 200,
+        "p_value": 0.004975124378109453,
+        "reason": "permutation checkpoints store aggregate null summaries only; per-replicate IRLS convergence flags were not persisted"
+      },
+      {
+        "block": "probe",
+        "contrast": "relaxation_versus_other_affect",
+        "diagnostic_status": "unavailable",
+        "iteration": 2,
+        "n_permutations": 200,
+        "p_value": 0.004975124378109453,
+        "reason": "permutation checkpoints store aggregate null summaries only; per-replicate IRLS convergence flags were not persisted"
+      },
+      {
+        "block": "direction",
+        "contrast": "relaxation_versus_other_affect",
+        "diagnostic_status": "unavailable",
+        "iteration": 2,
+        "n_permutations": 200,
+        "p_value": 0.004975124378109453,
+        "reason": "permutation checkpoints store aggregate null summaries only; per-replicate IRLS convergence flags were not persisted"
+      },
+      {
+        "block": "probe",
+        "contrast": "relaxation_versus_other_affect",
+        "diagnostic_status": "unavailable",
+        "iteration": 3,
+        "n_permutations": 200,
+        "p_value": 0.004975124378109453,
+        "reason": "permutation checkpoints store aggregate null summaries only; per-replicate IRLS convergence flags were not persisted"
+      },
+      {
+        "block": "direction",
+        "contrast": "relaxation_versus_other_affect",
+        "diagnostic_status": "unavailable",
+        "iteration": 3,
+        "n_permutations": 200,
+        "p_value": 0.004975124378109453,
+        "reason": "permutation checkpoints store aggregate null summaries only; per-replicate IRLS convergence flags were not persisted"
+      },
+      {
+        "block": "probe",
+        "contrast": "relaxation_versus_other_affect",
+        "diagnostic_status": "unavailable",
+        "iteration": 4,
+        "n_permutations": 200,
+        "p_value": 0.004975124378109453,
+        "reason": "permutation checkpoints store aggregate null summaries only; per-replicate IRLS convergence flags were not persisted"
+      },
+      {
+        "block": "direction",
+        "contrast": "relaxation_versus_other_affect",
+        "diagnostic_status": "unavailable",
+        "iteration": 4,
+        "n_permutations": 200,
+        "p_value": 0.004975124378109453,
+        "reason": "permutation checkpoints store aggregate null summaries only; per-replicate IRLS convergence flags were not persisted"
+      },
+      {
+        "block": "probe",
+        "contrast": "relaxation_versus_other_affect",
+        "diagnostic_status": "unavailable",
+        "iteration": 5,
+        "n_permutations": 200,
+        "p_value": 0.004975124378109453,
+        "reason": "permutation checkpoints store aggregate null summaries only; per-replicate IRLS convergence flags were not persisted"
+      },
+      {
+        "block": "direction",
+        "contrast": "relaxation_versus_other_affect",
+        "diagnostic_status": "unavailable",
+        "iteration": 5,
+        "n_permutations": 200,
+        "p_value": 0.004975124378109453,
+        "reason": "permutation checkpoints store aggregate null summaries only; per-replicate IRLS convergence flags were not persisted"
+      },
+      {
+        "block": "probe",
+        "contrast": "relaxation_versus_other_affect",
+        "diagnostic_status": "unavailable",
+        "iteration": 6,
+        "n_permutations": 200,
+        "p_value": 0.004975124378109453,
+        "reason": "permutation checkpoints store aggregate null summaries only; per-replicate IRLS convergence flags were not persisted"
+      },
+      {
+        "block": "direction",
+        "contrast": "relaxation_versus_other_affect",
+        "diagnostic_status": "unavailable",
+        "iteration": 6,
+        "n_permutations": 200,
+        "p_value": 0.004975124378109453,
+        "reason": "permutation checkpoints store aggregate null summaries only; per-replicate IRLS convergence flags were not persisted"
+      },
+      {
+        "block": "probe",
+        "contrast": "relaxation_versus_other_affect",
+        "diagnostic_status": "unavailable",
+        "iteration": 7,
+        "n_permutations": 200,
+        "p_value": 0.004975124378109453,
+        "reason": "permutation checkpoints store aggregate null summaries only; per-replicate IRLS convergence flags were not persisted"
+      },
+      {
+        "block": "direction",
+        "contrast": "relaxation_versus_other_affect",
+        "diagnostic_status": "unavailable",
+        "iteration": 7,
+        "n_permutations": 200,
+        "p_value": 0.004975124378109453,
+        "reason": "permutation checkpoints store aggregate null summaries only; per-replicate IRLS convergence flags were not persisted"
+      },
+      {
+        "block": "probe",
+        "contrast": "relaxation_versus_calmness",
+        "diagnostic_status": "unavailable",
+        "iteration": 0,
+        "n_permutations": 200,
+        "p_value": 0.004975124378109453,
+        "reason": "permutation checkpoints store aggregate null summaries only; per-replicate IRLS convergence flags were not persisted"
+      },
+      {
+        "block": "direction",
+        "contrast": "relaxation_versus_calmness",
+        "diagnostic_status": "unavailable",
+        "iteration": 0,
+        "n_permutations": 200,
+        "p_value": 0.004975124378109453,
+        "reason": "permutation checkpoints store aggregate null summaries only; per-replicate IRLS convergence flags were not persisted"
+      },
+      {
+        "block": "probe",
+        "contrast": "relaxation_versus_calmness",
+        "diagnostic_status": "unavailable",
+        "iteration": 1,
+        "n_permutations": 200,
+        "p_value": 0.004975124378109453,
+        "reason": "permutation checkpoints store aggregate null summaries only; per-replicate IRLS convergence flags were not persisted"
+      },
+      {
+        "block": "direction",
+        "contrast": "relaxation_versus_calmness",
+        "diagnostic_status": "unavailable",
+        "iteration": 1,
+        "n_permutations": 200,
+        "p_value": 0.004975124378109453,
+        "reason": "permutation checkpoints store aggregate null summaries only; per-replicate IRLS convergence flags were not persisted"
+      },
+      {
+        "block": "probe",
+        "contrast": "relaxation_versus_calmness",
+        "diagnostic_status": "unavailable",
+        "iteration": 2,
+        "n_permutations": 200,
+        "p_value": 0.004975124378109453,
+        "reason": "permutation checkpoints store aggregate null summaries only; per-replicate IRLS convergence flags were not persisted"
+      },
+      {
+        "block": "direction",
+        "contrast": "relaxation_versus_calmness",
+        "diagnostic_status": "unavailable",
+        "iteration": 2,
+        "n_permutations": 200,
+        "p_value": 0.004975124378109453,
+        "reason": "permutation checkpoints store aggregate null summaries only; per-replicate IRLS convergence flags were not persisted"
+      },
+      {
+        "block": "probe",
+        "contrast": "relaxation_versus_calmness",
+        "diagnostic_status": "unavailable",
+        "iteration": 3,
+        "n_permutations": 200,
+        "p_value": 0.004975124378109453,
+        "reason": "permutation checkpoints store aggregate null summaries only; per-replicate IRLS convergence flags were not persisted"
+      },
+      {
+        "block": "direction",
+        "contrast": "relaxation_versus_calmness",
+        "diagnostic_status": "unavailable",
+        "iteration": 3,
+        "n_permutations": 200,
+        "p_value": 0.004975124378109453,
+        "reason": "permutation checkpoints store aggregate null summaries only; per-replicate IRLS convergence flags were not persisted"
+      },
+      {
+        "block": "probe",
+        "contrast": "relaxation_versus_calmness",
+        "diagnostic_status": "unavailable",
+        "iteration": 4,
+        "n_permutations": 200,
+        "p_value": 0.004975124378109453,
+        "reason": "permutation checkpoints store aggregate null summaries only; per-replicate IRLS convergence flags were not persisted"
+      },
+      {
+        "block": "direction",
+        "contrast": "relaxation_versus_calmness",
+        "diagnostic_status": "unavailable",
+        "iteration": 4,
+        "n_permutations": 200,
+        "p_value": 0.004975124378109453,
+        "reason": "permutation checkpoints store aggregate null summaries only; per-replicate IRLS convergence flags were not persisted"
+      },
+      {
+        "block": "probe",
+        "contrast": "relaxation_versus_calmness",
+        "diagnostic_status": "unavailable",
+        "iteration": 5,
+        "n_permutations": 200,
+        "p_value": 0.004975124378109453,
+        "reason": "permutation checkpoints store aggregate null summaries only; per-replicate IRLS convergence flags were not persisted"
+      },
+      {
+        "block": "direction",
+        "contrast": "relaxation_versus_calmness",
+        "diagnostic_status": "unavailable",
+        "iteration": 5,
+        "n_permutations": 200,
+        "p_value": 0.004975124378109453,
+        "reason": "permutation checkpoints store aggregate null summaries only; per-replicate IRLS convergence flags were not persisted"
+      },
+      {
+        "block": "probe",
+        "contrast": "relaxation_versus_calmness",
+        "diagnostic_status": "unavailable",
+        "iteration": 6,
+        "n_permutations": 200,
+        "p_value": 0.004975124378109453,
+        "reason": "permutation checkpoints store aggregate null summaries only; per-replicate IRLS convergence flags were not persisted"
+      },
+      {
+        "block": "direction",
+        "contrast": "relaxation_versus_calmness",
+        "diagnostic_status": "unavailable",
+        "iteration": 6,
+        "n_permutations": 200,
+        "p_value": 0.004975124378109453,
+        "reason": "permutation checkpoints store aggregate null summaries only; per-replicate IRLS convergence flags were not persisted"
+      },
+      {
+        "block": "probe",
+        "contrast": "relaxation_versus_calmness",
+        "diagnostic_status": "unavailable",
+        "iteration": 7,
+        "n_permutations": 200,
+        "p_value": 0.004975124378109453,
+        "reason": "permutation checkpoints store aggregate null summaries only; per-replicate IRLS convergence flags were not persisted"
+      },
+      {
+        "block": "direction",
+        "contrast": "relaxation_versus_calmness",
+        "diagnostic_status": "unavailable",
+        "iteration": 7,
+        "n_permutations": 200,
+        "p_value": 0.004975124378109453,
+        "reason": "permutation checkpoints store aggregate null summaries only; per-replicate IRLS convergence flags were not persisted"
+      }
+    ]
+  },
+  "residualization_ols_fits": {
+    "all_ok": true,
+    "n_blocks": 24,
+    "note": "Residualization uses discovery-only OLS; IRLS logistic convergence flags do not apply. Verified via fit ok flags.",
+    "rows": [
+      {
+        "all_ok": true,
+        "contrast": "desperation_versus_other_affect",
+        "diagnostic_status": "verified_ols_fit_ok_flags",
+        "iteration": 0,
+        "logistic_irls_convergence_recorded": false,
+        "n_fit_records": 30,
+        "n_ok": 30,
+        "solver_class": "discovery_only_OLS_residualization"
+      },
+      {
+        "all_ok": true,
+        "contrast": "desperation_versus_other_affect",
+        "diagnostic_status": "verified_ols_fit_ok_flags",
+        "iteration": 1,
+        "logistic_irls_convergence_recorded": false,
+        "n_fit_records": 30,
+        "n_ok": 30,
+        "solver_class": "discovery_only_OLS_residualization"
+      },
+      {
+        "all_ok": true,
+        "contrast": "desperation_versus_other_affect",
+        "diagnostic_status": "verified_ols_fit_ok_flags",
+        "iteration": 2,
+        "logistic_irls_convergence_recorded": false,
+        "n_fit_records": 30,
+        "n_ok": 30,
+        "solver_class": "discovery_only_OLS_residualization"
+      },
+      {
+        "all_ok": true,
+        "contrast": "desperation_versus_other_affect",
+        "diagnostic_status": "verified_ols_fit_ok_flags",
+        "iteration": 3,
+        "logistic_irls_convergence_recorded": false,
+        "n_fit_records": 30,
+        "n_ok": 30,
+        "solver_class": "discovery_only_OLS_residualization"
+      },
+      {
+        "all_ok": true,
+        "contrast": "desperation_versus_other_affect",
+        "diagnostic_status": "verified_ols_fit_ok_flags",
+        "iteration": 4,
+        "logistic_irls_convergence_recorded": false,
+        "n_fit_records": 30,
+        "n_ok": 30,
+        "solver_class": "discovery_only_OLS_residualization"
+      },
+      {
+        "all_ok": true,
+        "contrast": "desperation_versus_other_affect",
+        "diagnostic_status": "verified_ols_fit_ok_flags",
+        "iteration": 5,
+        "logistic_irls_convergence_recorded": false,
+        "n_fit_records": 30,
+        "n_ok": 30,
+        "solver_class": "discovery_only_OLS_residualization"
+      },
+      {
+        "all_ok": true,
+        "contrast": "desperation_versus_other_affect",
+        "diagnostic_status": "verified_ols_fit_ok_flags",
+        "iteration": 6,
+        "logistic_irls_convergence_recorded": false,
+        "n_fit_records": 30,
+        "n_ok": 30,
+        "solver_class": "discovery_only_OLS_residualization"
+      },
+      {
+        "all_ok": true,
+        "contrast": "desperation_versus_other_affect",
+        "diagnostic_status": "verified_ols_fit_ok_flags",
+        "iteration": 7,
+        "logistic_irls_convergence_recorded": false,
+        "n_fit_records": 30,
+        "n_ok": 30,
+        "solver_class": "discovery_only_OLS_residualization"
+      },
+      {
+        "all_ok": true,
+        "contrast": "relaxation_versus_other_affect",
+        "diagnostic_status": "verified_ols_fit_ok_flags",
+        "iteration": 0,
+        "logistic_irls_convergence_recorded": false,
+        "n_fit_records": 30,
+        "n_ok": 30,
+        "solver_class": "discovery_only_OLS_residualization"
+      },
+      {
+        "all_ok": true,
+        "contrast": "relaxation_versus_other_affect",
+        "diagnostic_status": "verified_ols_fit_ok_flags",
+        "iteration": 1,
+        "logistic_irls_convergence_recorded": false,
+        "n_fit_records": 30,
+        "n_ok": 30,
+        "solver_class": "discovery_only_OLS_residualization"
+      },
+      {
+        "all_ok": true,
+        "contrast": "relaxation_versus_other_affect",
+        "diagnostic_status": "verified_ols_fit_ok_flags",
+        "iteration": 2,
+        "logistic_irls_convergence_recorded": false,
+        "n_fit_records": 30,
+        "n_ok": 30,
+        "solver_class": "discovery_only_OLS_residualization"
+      },
+      {
+        "all_ok": true,
+        "contrast": "relaxation_versus_other_affect",
+        "diagnostic_status": "verified_ols_fit_ok_flags",
+        "iteration": 3,
+        "logistic_irls_convergence_recorded": false,
+        "n_fit_records": 30,
+        "n_ok": 30,
+        "solver_class": "discovery_only_OLS_residualization"
+      },
+      {
+        "all_ok": true,
+        "contrast": "relaxation_versus_other_affect",
+        "diagnostic_status": "verified_ols_fit_ok_flags",
+        "iteration": 4,
+        "logistic_irls_convergence_recorded": false,
+        "n_fit_records": 30,
+        "n_ok": 30,
+        "solver_class": "discovery_only_OLS_residualization"
+      },
+      {
+        "all_ok": true,
+        "contrast": "relaxation_versus_other_affect",
+        "diagnostic_status": "verified_ols_fit_ok_flags",
+        "iteration": 5,
+        "logistic_irls_convergence_recorded": false,
+        "n_fit_records": 30,
+        "n_ok": 30,
+        "solver_class": "discovery_only_OLS_residualization"
+      },
+      {
+        "all_ok": true,
+        "contrast": "relaxation_versus_other_affect",
+        "diagnostic_status": "verified_ols_fit_ok_flags",
+        "iteration": 6,
+        "logistic_irls_convergence_recorded": false,
+        "n_fit_records": 30,
+        "n_ok": 30,
+        "solver_class": "discovery_only_OLS_residualization"
+      },
+      {
+        "all_ok": true,
+        "contrast": "relaxation_versus_other_affect",
+        "diagnostic_status": "verified_ols_fit_ok_flags",
+        "iteration": 7,
+        "logistic_irls_convergence_recorded": false,
+        "n_fit_records": 30,
+        "n_ok": 30,
+        "solver_class": "discovery_only_OLS_residualization"
+      },
+      {
+        "all_ok": true,
+        "contrast": "relaxation_versus_calmness",
+        "diagnostic_status": "verified_ols_fit_ok_flags",
+        "iteration": 0,
+        "logistic_irls_convergence_recorded": false,
+        "n_fit_records": 30,
+        "n_ok": 30,
+        "solver_class": "discovery_only_OLS_residualization"
+      },
+      {
+        "all_ok": true,
+        "contrast": "relaxation_versus_calmness",
+        "diagnostic_status": "verified_ols_fit_ok_flags",
+        "iteration": 1,
+        "logistic_irls_convergence_recorded": false,
+        "n_fit_records": 30,
+        "n_ok": 30,
+        "solver_class": "discovery_only_OLS_residualization"
+      },
+      {
+        "all_ok": true,
+        "contrast": "relaxation_versus_calmness",
+        "diagnostic_status": "verified_ols_fit_ok_flags",
+        "iteration": 2,
+        "logistic_irls_convergence_recorded": false,
+        "n_fit_records": 30,
+        "n_ok": 30,
+        "solver_class": "discovery_only_OLS_residualization"
+      },
+      {
+        "all_ok": true,
+        "contrast": "relaxation_versus_calmness",
+        "diagnostic_status": "verified_ols_fit_ok_flags",
+        "iteration": 3,
+        "logistic_irls_convergence_recorded": false,
+        "n_fit_records": 30,
+        "n_ok": 30,
+        "solver_class": "discovery_only_OLS_residualization"
+      },
+      {
+        "all_ok": true,
+        "contrast": "relaxation_versus_calmness",
+        "diagnostic_status": "verified_ols_fit_ok_flags",
+        "iteration": 4,
+        "logistic_irls_convergence_recorded": false,
+        "n_fit_records": 30,
+        "n_ok": 30,
+        "solver_class": "discovery_only_OLS_residualization"
+      },
+      {
+        "all_ok": true,
+        "contrast": "relaxation_versus_calmness",
+        "diagnostic_status": "verified_ols_fit_ok_flags",
+        "iteration": 5,
+        "logistic_irls_convergence_recorded": false,
+        "n_fit_records": 30,
+        "n_ok": 30,
+        "solver_class": "discovery_only_OLS_residualization"
+      },
+      {
+        "all_ok": true,
+        "contrast": "relaxation_versus_calmness",
+        "diagnostic_status": "verified_ols_fit_ok_flags",
+        "iteration": 6,
+        "logistic_irls_convergence_recorded": false,
+        "n_fit_records": 30,
+        "n_ok": 30,
+        "solver_class": "discovery_only_OLS_residualization"
+      },
+      {
+        "all_ok": true,
+        "contrast": "relaxation_versus_calmness",
+        "diagnostic_status": "verified_ols_fit_ok_flags",
+        "iteration": 7,
+        "logistic_irls_convergence_recorded": false,
+        "n_fit_records": 30,
+        "n_ok": 30,
+        "solver_class": "discovery_only_OLS_residualization"
+      }
+    ]
+  }
+}

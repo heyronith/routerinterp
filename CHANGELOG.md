@@ -4,6 +4,13 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T011-R1 — Targeted audit addendum (2026-12-17)
+
+- Evaluated primary relaxation topic-held-out fold directions on relaxation-versus-calmness without rerunning permutations.
+- Exported full-discovery vs OOF projection ranges, OOF tables with record/topic/fold IDs, and a solver-convergence audit distinguishing verified vs unavailable diagnostics.
+- Fixed cloud spend accounting so bare `permutation_map` stages no longer zero worker burn; added realistic-duration regression tests.
+- Documented the remaining extraction-session confound and a balanced reproducibility check proposal. Evidence `execution_records/t011_r1/addendum/`. No T012.
+
 ### T011-R1 — Corrected analysis complete (2026-12-17)
 
 - Detached Modal app `ap-wn6tbR17CkeJ5czCDBbOzy` completed all 24 contrast-iterations and 4,800 permutation replicates on Volume `routerinterp-t011-r1`.

@@ -198,11 +198,21 @@ class CloudSafeguards:
     def remaining_headroom_usd(self) -> float:
         return float(self.cfg.ceiling_usd) - self.projected_spent()
 
+    @staticmethod
+    def is_permutation_map_stage(stage: str) -> bool:
+        """True for exact or dotted permutation-map stage names.
+
+        Historical bug: only ``*.permutation_map`` was recognized, so the
+        coordinator stage ``permutation_map`` immediately fell through to the
+        serial transition and zeroed worker burn mid-map.
+        """
+        return stage == "permutation_map" or stage.endswith(".permutation_map")
+
     def check(self, *, stage: str) -> dict[str, Any]:
         # Default stage transitions stay on serial (coordinator-only) burn.
-        if stage.endswith(".permutation_map"):
+        if self.is_permutation_map_stage(stage):
             pass  # caller should begin_phase explicitly
-        elif self.phase_workers != 0 and not stage.endswith(".permutation_map"):
+        elif self.phase_workers != 0:
             self.begin_phase(stage or "serial", n_workers=0.0)
         elapsed = self.elapsed()
         this_run = self.this_run_usd()

@@ -239,11 +239,12 @@ if modal is not None:
         def batch_runner(pending: list[dict[str, Any]]) -> list[dict[str, Any]]:
             payloads = [job_to_payload(job) for job in pending]
             n_workers = float(min(len(payloads), SELECTED_MODAL_CORES))
+            # Use a dotted stage name so check() recognizes the worker wave.
             safeguards.begin_phase(
-                "permutation_map",
+                "coordinator.permutation_map",
                 n_workers=n_workers,
             )
-            safeguards.check(stage="permutation_map")
+            safeguards.check(stage="coordinator.permutation_map")
             rows: list[dict[str, Any]] = []
             try:
                 for row in permutation_worker.map(payloads, order_outputs=False):

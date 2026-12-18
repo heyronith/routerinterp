@@ -1,0 +1,1220 @@
+{
+  "iterations": {
+    "0": {
+      "auroc": 0.6040972222222222,
+      "bootstrap": {
+        "ci95_high": 0.6795868055555555,
+        "ci95_low": 0.5267256944444444,
+        "mean": 0.6034004861111112,
+        "n_bootstrap": 2000,
+        "seed": 20261517
+      },
+      "iteration": 0,
+      "lexical_adjusted": {
+        "bootstrap": {
+          "ci95_high": 0.5954999999999999,
+          "ci95_low": 0.44574305555555555,
+          "mean": 0.5190405555555554,
+          "n_bootstrap": 2000,
+          "seed": 20261617
+        },
+        "fold_fits": [
+          {
+            "coefficients": [
+              2.0264238231841905
+            ],
+            "fold": 0,
+            "held_out_topics_used_in_fit": false,
+            "intercept": 7.522593233200946,
+            "n_test": 48,
+            "n_train": 192,
+            "ok": true
+          },
+          {
+            "coefficients": [
+              1.756303058972797
+            ],
+            "fold": 1,
+            "held_out_topics_used_in_fit": false,
+            "intercept": 7.045827639716903,
+            "n_test": 48,
+            "n_train": 192,
+            "ok": true
+          },
+          {
+            "coefficients": [
+              2.0671233560216615
+            ],
+            "fold": 2,
+            "held_out_topics_used_in_fit": false,
+            "intercept": 7.550379826549657,
+            "n_test": 48,
+            "n_train": 192,
+            "ok": true
+          },
+          {
+            "coefficients": [
+              1.8905289028781176
+            ],
+            "fold": 3,
+            "held_out_topics_used_in_fit": false,
+            "intercept": 7.07456151448729,
+            "n_test": 48,
+            "n_train": 192,
+            "ok": true
+          },
+          {
+            "coefficients": [
+              1.7261009832672698
+            ],
+            "fold": 4,
+            "held_out_topics_used_in_fit": false,
+            "intercept": 7.315750217167667,
+            "n_test": 48,
+            "n_train": 192,
+            "ok": true
+          }
+        ],
+        "nuisance": "tfidf_oof_score",
+        "residual_auroc": 0.5180555555555556
+      },
+      "method": "primary_relaxation_fold_directions_applied_to_rvc_via_shared_topic_held_out_assignment",
+      "n": 240,
+      "n_oof": 240,
+      "n_positive": 120,
+      "outer_fold_seed": 20261216,
+      "projection_ranges": {
+        "full_discovery": {
+          "calmness": {
+            "mean": 6.135187081960913,
+            "n": 120,
+            "percentiles": {
+              "1": -11.3079461788479,
+              "25": 2.0590925340460746,
+              "5": -6.043530226214025,
+              "50": 6.6323913729775175,
+              "75": 11.369920830792196,
+              "95": 15.486912754459759,
+              "99": 16.789504277163946
+            },
+            "sd": 6.635488194104401
+          },
+          "relaxation": {
+            "mean": 9.761112388261163,
+            "n": 120,
+            "percentiles": {
+              "1": -7.100075777565613,
+              "25": 5.355775509331602,
+              "5": -2.7695858063186285,
+              "50": 11.119179556764212,
+              "75": 14.665243584817222,
+              "95": 19.46325294510193,
+              "99": 20.8762222529111
+            },
+            "sd": 6.909531656148071
+          }
+        },
+        "note": "full_discovery uses the primary relaxation full_direction on all RVC samples; oof uses topic-held-out fold directions only.",
+        "oof": {
+          "calmness": {
+            "mean": 6.2990152899752765,
+            "n": 120,
+            "percentiles": {
+              "1": -9.923330761302877,
+              "25": 2.20915954424753,
+              "5": -6.391623017026459,
+              "50": 7.057189048381286,
+              "75": 11.277207980357943,
+              "95": 16.03862333475446,
+              "99": 17.26792750312047
+            },
+            "sd": 6.541889169711865
+          },
+          "relaxation": {
+            "mean": 8.340522078248044,
+            "n": 120,
+            "percentiles": {
+              "1": -9.861636963542946,
+              "25": 4.0923307177850985,
+              "5": -6.114564197543791,
+              "50": 10.249481125744595,
+              "75": 13.907057449947152,
+              "95": 17.799268928744723,
+              "99": 19.7008017802301
+            },
+            "sd": 7.572037196072752
+          }
+        }
+      }
+    },
+    "1": {
+      "auroc": 0.5732638888888889,
+      "bootstrap": {
+        "ci95_high": 0.639515625,
+        "ci95_low": 0.5119288194444445,
+        "mean": 0.5749774652777778,
+        "n_bootstrap": 2000,
+        "seed": 20261518
+      },
+      "iteration": 1,
+      "lexical_adjusted": {
+        "bootstrap": {
+          "ci95_high": 0.5686857638888888,
+          "ci95_low": 0.4382534722222222,
+          "mean": 0.5063103125,
+          "n_bootstrap": 2000,
+          "seed": 20261618
+        },
+        "fold_fits": [
+          {
+            "coefficients": [
+              2.5321860310823365
+            ],
+            "fold": 0,
+            "held_out_topics_used_in_fit": false,
+            "intercept": 13.10628882837473,
+            "n_test": 48,
+            "n_train": 192,
+            "ok": true
+          },
+          {
+            "coefficients": [
+              1.776207077380841
+            ],
+            "fold": 1,
+            "held_out_topics_used_in_fit": false,
+            "intercept": 12.32788329487782,
+            "n_test": 48,
+            "n_train": 192,
+            "ok": true
+          },
+          {
+            "coefficients": [
+              2.6013020608649358
+            ],
+            "fold": 2,
+            "held_out_topics_used_in_fit": false,
+            "intercept": 13.994991995815203,
+            "n_test": 48,
+            "n_train": 192,
+            "ok": true
+          },
+          {
+            "coefficients": [
+              1.8957349978796492
+            ],
+            "fold": 3,
+            "held_out_topics_used_in_fit": false,
+            "intercept": 11.929105245381635,
+            "n_test": 48,
+            "n_train": 192,
+            "ok": true
+          },
+          {
+            "coefficients": [
+              1.8579429968113674
+            ],
+            "fold": 4,
+            "held_out_topics_used_in_fit": false,
+            "intercept": 12.626244250199527,
+            "n_test": 48,
+            "n_train": 192,
+            "ok": true
+          }
+        ],
+        "nuisance": "tfidf_oof_score",
+        "residual_auroc": 0.5061805555555555
+      },
+      "method": "primary_relaxation_fold_directions_applied_to_rvc_via_shared_topic_held_out_assignment",
+      "n": 240,
+      "n_oof": 240,
+      "n_positive": 120,
+      "outer_fold_seed": 20261216,
+      "projection_ranges": {
+        "full_discovery": {
+          "calmness": {
+            "mean": 11.545692856706758,
+            "n": 120,
+            "percentiles": {
+              "1": -4.337220107023548,
+              "25": 5.629652893085603,
+              "5": -3.002844256995771,
+              "50": 12.976753498032318,
+              "75": 17.86316598949136,
+              "95": 24.668148741174797,
+              "99": 25.665555084105986
+            },
+            "sd": 8.270253699969116
+          },
+          "relaxation": {
+            "mean": 16.55838955484197,
+            "n": 120,
+            "percentiles": {
+              "1": -5.307200381417208,
+              "25": 10.52199340224435,
+              "5": 3.273297915973418,
+              "50": 17.419805880766315,
+              "75": 22.726923259361733,
+              "95": 27.838449010212585,
+              "99": 35.776049714832894
+            },
+            "sd": 8.569137468790732
+          }
+        },
+        "note": "full_discovery uses the primary relaxation full_direction on all RVC samples; oof uses topic-held-out fold directions only.",
+        "oof": {
+          "calmness": {
+            "mean": 11.780089782081207,
+            "n": 120,
+            "percentiles": {
+              "1": -8.172041770793959,
+              "25": 6.364719343762515,
+              "5": -3.5845119860137316,
+              "50": 12.172512412993584,
+              "75": 18.02806799091473,
+              "95": 24.311545784907718,
+              "99": 29.56096647099942
+            },
+            "sd": 8.59840018338561
+          },
+          "relaxation": {
+            "mean": 13.844581840759838,
+            "n": 120,
+            "percentiles": {
+              "1": -12.416434078936511,
+              "25": 7.868329863513058,
+              "5": -2.2288534982002406,
+              "50": 14.665672849740336,
+              "75": 21.61525970806474,
+              "95": 26.273865885210725,
+              "99": 28.870252687576517
+            },
+            "sd": 9.343639417176677
+          }
+        }
+      }
+    },
+    "2": {
+      "auroc": 0.6476388888888889,
+      "bootstrap": {
+        "ci95_high": 0.7162621527777777,
+        "ci95_low": 0.5785416666666666,
+        "mean": 0.6492567013888888,
+        "n_bootstrap": 2000,
+        "seed": 20261519
+      },
+      "iteration": 2,
+      "lexical_adjusted": {
+        "bootstrap": {
+          "ci95_high": 0.6172239583333333,
+          "ci95_low": 0.48138020833333334,
+          "mean": 0.5504053472222222,
+          "n_bootstrap": 2000,
+          "seed": 20261619
+        },
+        "fold_fits": [
+          {
+            "coefficients": [
+              5.066864323253955
+            ],
+            "fold": 0,
+            "held_out_topics_used_in_fit": false,
+            "intercept": 27.346247104211248,
+            "n_test": 48,
+            "n_train": 192,
+            "ok": true
+          },
+          {
+            "coefficients": [
+              4.01354915114906
+            ],
+            "fold": 1,
+            "held_out_topics_used_in_fit": false,
+            "intercept": 26.5085566586411,
+            "n_test": 48,
+            "n_train": 192,
+            "ok": true
+          },
+          {
+            "coefficients": [
+              4.665966683040742
+            ],
+            "fold": 2,
+            "held_out_topics_used_in_fit": false,
+            "intercept": 27.874364048538947,
+            "n_test": 48,
+            "n_train": 192,
+            "ok": true
+          },
+          {
+            "coefficients": [
+              3.9432362130624274
+            ],
+            "fold": 3,
+            "held_out_topics_used_in_fit": false,
+            "intercept": 27.084878191757642,
+            "n_test": 48,
+            "n_train": 192,
+            "ok": true
+          },
+          {
+            "coefficients": [
+              4.355032514027178
+            ],
+            "fold": 4,
+            "held_out_topics_used_in_fit": false,
+            "intercept": 26.579641484999993,
+            "n_test": 48,
+            "n_train": 192,
+            "ok": true
+          }
+        ],
+        "nuisance": "tfidf_oof_score",
+        "residual_auroc": 0.5511805555555556
+      },
+      "method": "primary_relaxation_fold_directions_applied_to_rvc_via_shared_topic_held_out_assignment",
+      "n": 240,
+      "n_oof": 240,
+      "n_positive": 120,
+      "outer_fold_seed": 20261216,
+      "projection_ranges": {
+        "full_discovery": {
+          "calmness": {
+            "mean": 23.726006035725195,
+            "n": 120,
+            "percentiles": {
+              "1": -0.06303733165517975,
+              "25": 14.36665956588628,
+              "5": 2.944022676846337,
+              "50": 25.3180334124363,
+              "75": 32.63112676228174,
+              "95": 41.892841615877266,
+              "99": 45.99578804054595
+            },
+            "sd": 12.299905452933066
+          },
+          "relaxation": {
+            "mean": 33.30143625955373,
+            "n": 120,
+            "percentiles": {
+              "1": 1.0755374128740955,
+              "25": 27.367497727847294,
+              "5": 14.519634284833678,
+              "50": 33.89735094812622,
+              "75": 41.834851801847364,
+              "95": 50.744857355335334,
+              "99": 59.33266906316673
+            },
+            "sd": 12.065745734868878
+          }
+        },
+        "note": "full_discovery uses the primary relaxation full_direction on all RVC samples; oof uses topic-held-out fold directions only.",
+        "oof": {
+          "calmness": {
+            "mean": 23.88218917547197,
+            "n": 120,
+            "percentiles": {
+              "1": -3.034216347632526,
+              "25": 14.445113731285502,
+              "5": 2.0524178546485445,
+              "50": 25.710265233868064,
+              "75": 32.97579694842953,
+              "95": 43.31887238733627,
+              "99": 50.93082655221623
+            },
+            "sd": 12.463245267213738
+          },
+          "relaxation": {
+            "mean": 30.36956687081716,
+            "n": 120,
+            "percentiles": {
+              "1": -1.9140128886782894,
+              "25": 23.41768751440184,
+              "5": 11.090302154645837,
+              "50": 30.60665173081427,
+              "75": 39.49804461913747,
+              "95": 48.95678819502557,
+              "99": 56.35880347425341
+            },
+            "sd": 12.459311403357672
+          }
+        }
+      }
+    },
+    "3": {
+      "auroc": 0.6403472222222222,
+      "bootstrap": {
+        "ci95_high": 0.7082673611111111,
+        "ci95_low": 0.5709409722222222,
+        "mean": 0.6411460069444445,
+        "n_bootstrap": 2000,
+        "seed": 20261520
+      },
+      "iteration": 3,
+      "lexical_adjusted": {
+        "bootstrap": {
+          "ci95_high": 0.6014774305555555,
+          "ci95_low": 0.44963020833333334,
+          "mean": 0.5243903819444444,
+          "n_bootstrap": 2000,
+          "seed": 20261620
+        },
+        "fold_fits": [
+          {
+            "coefficients": [
+              5.790158822495036
+            ],
+            "fold": 0,
+            "held_out_topics_used_in_fit": false,
+            "intercept": 26.64732697252656,
+            "n_test": 48,
+            "n_train": 192,
+            "ok": true
+          },
+          {
+            "coefficients": [
+              4.830218369551252
+            ],
+            "fold": 1,
+            "held_out_topics_used_in_fit": false,
+            "intercept": 25.64480425354655,
+            "n_test": 48,
+            "n_train": 192,
+            "ok": true
+          },
+          {
+            "coefficients": [
+              5.29459747350686
+            ],
+            "fold": 2,
+            "held_out_topics_used_in_fit": false,
+            "intercept": 25.641436261680862,
+            "n_test": 48,
+            "n_train": 192,
+            "ok": true
+          },
+          {
+            "coefficients": [
+              4.741356709489865
+            ],
+            "fold": 3,
+            "held_out_topics_used_in_fit": false,
+            "intercept": 25.08927158872622,
+            "n_test": 48,
+            "n_train": 192,
+            "ok": true
+          },
+          {
+            "coefficients": [
+              4.764278358558969
+            ],
+            "fold": 4,
+            "held_out_topics_used_in_fit": false,
+            "intercept": 25.241872232381045,
+            "n_test": 48,
+            "n_train": 192,
+            "ok": true
+          }
+        ],
+        "nuisance": "tfidf_oof_score",
+        "residual_auroc": 0.5246527777777777
+      },
+      "method": "primary_relaxation_fold_directions_applied_to_rvc_via_shared_topic_held_out_assignment",
+      "n": 240,
+      "n_oof": 240,
+      "n_positive": 120,
+      "outer_fold_seed": 20261216,
+      "projection_ranges": {
+        "full_discovery": {
+          "calmness": {
+            "mean": 22.19209143320041,
+            "n": 120,
+            "percentiles": {
+              "1": -9.07376776328093,
+              "25": 10.816664279525371,
+              "5": -0.10017692122601796,
+              "50": 22.7879834133037,
+              "75": 33.85921425124564,
+              "95": 38.62659143290806,
+              "99": 43.197351506029044
+            },
+            "sd": 13.248417991035446
+          },
+          "relaxation": {
+            "mean": 31.43620022182593,
+            "n": 120,
+            "percentiles": {
+              "1": 6.771883464698014,
+              "25": 24.308048246633035,
+              "5": 12.187367162819655,
+              "50": 32.647004113094624,
+              "75": 39.915709203700175,
+              "95": 48.22590640809934,
+              "99": 50.54254461706825
+            },
+            "sd": 11.364810191989704
+          }
+        },
+        "note": "full_discovery uses the primary relaxation full_direction on all RVC samples; oof uses topic-held-out fold directions only.",
+        "oof": {
+          "calmness": {
+            "mean": 22.346543052688016,
+            "n": 120,
+            "percentiles": {
+              "1": -7.820352978175723,
+              "25": 12.340513499511383,
+              "5": -0.33780365035732435,
+              "50": 22.187725211964725,
+              "75": 33.89486001124455,
+              "95": 38.62664080850666,
+              "99": 42.096335475193925
+            },
+            "sd": 13.221714565880653
+          },
+          "relaxation": {
+            "mean": 29.06783301314136,
+            "n": 120,
+            "percentiles": {
+              "1": -1.7723132173615257,
+              "25": 22.158770811794856,
+              "5": 7.2176834773213665,
+              "50": 30.693702614053116,
+              "75": 37.33930095461653,
+              "95": 47.61060048987798,
+              "99": 49.350795450099646
+            },
+            "sd": 12.357204067486968
+          }
+        }
+      }
+    },
+    "4": {
+      "auroc": 0.6415277777777778,
+      "bootstrap": {
+        "ci95_high": 0.7096527777777778,
+        "ci95_low": 0.575046875,
+        "mean": 0.6422320833333334,
+        "n_bootstrap": 2000,
+        "seed": 20261521
+      },
+      "iteration": 4,
+      "lexical_adjusted": {
+        "bootstrap": {
+          "ci95_high": 0.5968784722222222,
+          "ci95_low": 0.45769791666666665,
+          "mean": 0.5280356597222222,
+          "n_bootstrap": 2000,
+          "seed": 20261621
+        },
+        "fold_fits": [
+          {
+            "coefficients": [
+              4.775969461721503
+            ],
+            "fold": 0,
+            "held_out_topics_used_in_fit": false,
+            "intercept": 21.775776421389967,
+            "n_test": 48,
+            "n_train": 192,
+            "ok": true
+          },
+          {
+            "coefficients": [
+              4.6406416013239316
+            ],
+            "fold": 1,
+            "held_out_topics_used_in_fit": false,
+            "intercept": 20.542309779941913,
+            "n_test": 48,
+            "n_train": 192,
+            "ok": true
+          },
+          {
+            "coefficients": [
+              4.850590530452941
+            ],
+            "fold": 2,
+            "held_out_topics_used_in_fit": false,
+            "intercept": 20.036218457386354,
+            "n_test": 48,
+            "n_train": 192,
+            "ok": true
+          },
+          {
+            "coefficients": [
+              4.48146041665201
+            ],
+            "fold": 3,
+            "held_out_topics_used_in_fit": false,
+            "intercept": 20.136175182386236,
+            "n_test": 48,
+            "n_train": 192,
+            "ok": true
+          },
+          {
+            "coefficients": [
+              4.371254333362159
+            ],
+            "fold": 4,
+            "held_out_topics_used_in_fit": false,
+            "intercept": 19.592638783175282,
+            "n_test": 48,
+            "n_train": 192,
+            "ok": true
+          }
+        ],
+        "nuisance": "tfidf_oof_score",
+        "residual_auroc": 0.528125
+      },
+      "method": "primary_relaxation_fold_directions_applied_to_rvc_via_shared_topic_held_out_assignment",
+      "n": 240,
+      "n_oof": 240,
+      "n_positive": 120,
+      "outer_fold_seed": 20261216,
+      "projection_ranges": {
+        "full_discovery": {
+          "calmness": {
+            "mean": 17.21070315030561,
+            "n": 120,
+            "percentiles": {
+              "1": -13.149399416417884,
+              "25": 9.257178453257671,
+              "5": -3.9430969824654385,
+              "50": 19.032029789944534,
+              "75": 27.66886582319448,
+              "95": 33.577552681004704,
+              "99": 37.359192264827016
+            },
+            "sd": 12.391148323204918
+          },
+          "relaxation": {
+            "mean": 25.559312930508515,
+            "n": 120,
+            "percentiles": {
+              "1": -3.863247537413948,
+              "25": 20.2763255939295,
+              "5": 6.969699933369894,
+              "50": 26.3502316477659,
+              "75": 32.00268877196127,
+              "95": 44.73002954531945,
+              "99": 46.31499493799985
+            },
+            "sd": 10.90982111639749
+          }
+        },
+        "note": "full_discovery uses the primary relaxation full_direction on all RVC samples; oof uses topic-held-out fold directions only.",
+        "oof": {
+          "calmness": {
+            "mean": 17.25832071979247,
+            "n": 120,
+            "percentiles": {
+              "1": -11.574460768422304,
+              "25": 8.882657126762075,
+              "5": -7.111825442481593,
+              "50": 18.93097883588046,
+              "75": 27.40012091881524,
+              "95": 33.67614374794471,
+              "99": 36.95029274399529
+            },
+            "sd": 12.511586398663916
+          },
+          "relaxation": {
+            "mean": 23.67706458212431,
+            "n": 120,
+            "percentiles": {
+              "1": -11.56089323382652,
+              "25": 17.82780019971704,
+              "5": -1.0658882450301148,
+              "50": 24.993095143626206,
+              "75": 30.949095930077984,
+              "95": 43.217913128081925,
+              "99": 45.7414757734569
+            },
+            "sd": 12.202519450244855
+          }
+        }
+      }
+    },
+    "5": {
+      "auroc": 0.6374305555555555,
+      "bootstrap": {
+        "ci95_high": 0.7089687499999999,
+        "ci95_low": 0.5636753472222222,
+        "mean": 0.637854375,
+        "n_bootstrap": 2000,
+        "seed": 20261522
+      },
+      "iteration": 5,
+      "lexical_adjusted": {
+        "bootstrap": {
+          "ci95_high": 0.5990972222222222,
+          "ci95_low": 0.46102604166666666,
+          "mean": 0.5333260763888888,
+          "n_bootstrap": 2000,
+          "seed": 20261622
+        },
+        "fold_fits": [
+          {
+            "coefficients": [
+              5.821720569482481
+            ],
+            "fold": 0,
+            "held_out_topics_used_in_fit": false,
+            "intercept": 42.67554768082302,
+            "n_test": 48,
+            "n_train": 192,
+            "ok": true
+          },
+          {
+            "coefficients": [
+              5.804002608602132
+            ],
+            "fold": 1,
+            "held_out_topics_used_in_fit": false,
+            "intercept": 42.04034358182361,
+            "n_test": 48,
+            "n_train": 192,
+            "ok": true
+          },
+          {
+            "coefficients": [
+              6.295571824114483
+            ],
+            "fold": 2,
+            "held_out_topics_used_in_fit": false,
+            "intercept": 41.82529865439851,
+            "n_test": 48,
+            "n_train": 192,
+            "ok": true
+          },
+          {
+            "coefficients": [
+              5.791261804655214
+            ],
+            "fold": 3,
+            "held_out_topics_used_in_fit": false,
+            "intercept": 41.52099872728783,
+            "n_test": 48,
+            "n_train": 192,
+            "ok": true
+          },
+          {
+            "coefficients": [
+              5.294859968450058
+            ],
+            "fold": 4,
+            "held_out_topics_used_in_fit": false,
+            "intercept": 41.02745678909328,
+            "n_test": 48,
+            "n_train": 192,
+            "ok": true
+          }
+        ],
+        "nuisance": "tfidf_oof_score",
+        "residual_auroc": 0.5325694444444444
+      },
+      "method": "primary_relaxation_fold_directions_applied_to_rvc_via_shared_topic_held_out_assignment",
+      "n": 240,
+      "n_oof": 240,
+      "n_positive": 120,
+      "outer_fold_seed": 20261216,
+      "projection_ranges": {
+        "full_discovery": {
+          "calmness": {
+            "mean": 37.93357351604734,
+            "n": 120,
+            "percentiles": {
+              "1": 9.32913500178565,
+              "25": 27.859024404993733,
+              "5": 13.429860605260114,
+              "50": 37.83896511919664,
+              "75": 48.17571221391929,
+              "95": 60.10231871760273,
+              "99": 64.26638610341304
+            },
+            "sd": 14.425446398817888
+          },
+          "relaxation": {
+            "mean": 47.74868483469724,
+            "n": 120,
+            "percentiles": {
+              "1": 13.139814962331853,
+              "25": 37.770026883981345,
+              "5": 18.065857762714344,
+              "50": 47.816428421566656,
+              "75": 56.879310796155394,
+              "95": 76.63926981401791,
+              "99": 83.59261772924879
+            },
+            "sd": 16.57568131819687
+          }
+        },
+        "note": "full_discovery uses the primary relaxation full_direction on all RVC samples; oof uses topic-held-out fold directions only.",
+        "oof": {
+          "calmness": {
+            "mean": 37.888276154647414,
+            "n": 120,
+            "percentiles": {
+              "1": 8.239424929561146,
+              "25": 28.68871578349063,
+              "5": 13.534211286328956,
+              "50": 37.983005930488844,
+              "75": 48.489272640773365,
+              "95": 61.21325887890204,
+              "99": 62.961894028999815
+            },
+            "sd": 14.392234485296614
+          },
+          "relaxation": {
+            "mean": 45.86645328661828,
+            "n": 120,
+            "percentiles": {
+              "1": 6.910255827386159,
+              "25": 36.10283120027611,
+              "5": 14.823324269034975,
+              "50": 46.52521572634717,
+              "75": 54.47273947876428,
+              "95": 75.11131285378275,
+              "99": 82.90319072174862
+            },
+            "sd": 17.20968818312675
+          }
+        }
+      }
+    },
+    "6": {
+      "auroc": 0.6407638888888889,
+      "bootstrap": {
+        "ci95_high": 0.7087517361111111,
+        "ci95_low": 0.5709704861111111,
+        "mean": 0.6425185763888889,
+        "n_bootstrap": 2000,
+        "seed": 20261523
+      },
+      "iteration": 6,
+      "lexical_adjusted": {
+        "bootstrap": {
+          "ci95_high": 0.61,
+          "ci95_low": 0.4688888888888889,
+          "mean": 0.5407218055555555,
+          "n_bootstrap": 2000,
+          "seed": 20261623
+        },
+        "fold_fits": [
+          {
+            "coefficients": [
+              5.438596349115212
+            ],
+            "fold": 0,
+            "held_out_topics_used_in_fit": false,
+            "intercept": 51.15184745670688,
+            "n_test": 48,
+            "n_train": 192,
+            "ok": true
+          },
+          {
+            "coefficients": [
+              5.3398124560430915
+            ],
+            "fold": 1,
+            "held_out_topics_used_in_fit": false,
+            "intercept": 50.52897289509424,
+            "n_test": 48,
+            "n_train": 192,
+            "ok": true
+          },
+          {
+            "coefficients": [
+              6.007074300106007
+            ],
+            "fold": 2,
+            "held_out_topics_used_in_fit": false,
+            "intercept": 50.48752288479309,
+            "n_test": 48,
+            "n_train": 192,
+            "ok": true
+          },
+          {
+            "coefficients": [
+              5.253215452323008
+            ],
+            "fold": 3,
+            "held_out_topics_used_in_fit": false,
+            "intercept": 50.84402294103248,
+            "n_test": 48,
+            "n_train": 192,
+            "ok": true
+          },
+          {
+            "coefficients": [
+              5.259729415484931
+            ],
+            "fold": 4,
+            "held_out_topics_used_in_fit": false,
+            "intercept": 49.25162962734073,
+            "n_test": 48,
+            "n_train": 192,
+            "ok": true
+          }
+        ],
+        "nuisance": "tfidf_oof_score",
+        "residual_auroc": 0.5403472222222222
+      },
+      "method": "primary_relaxation_fold_directions_applied_to_rvc_via_shared_topic_held_out_assignment",
+      "n": 240,
+      "n_oof": 240,
+      "n_positive": 120,
+      "outer_fold_seed": 20261216,
+      "projection_ranges": {
+        "full_discovery": {
+          "calmness": {
+            "mean": 46.70092400397386,
+            "n": 120,
+            "percentiles": {
+              "1": 17.43582615202707,
+              "25": 36.11002802683116,
+              "5": 23.037997606342387,
+              "50": 47.55932450056163,
+              "75": 58.73127234049104,
+              "95": 67.56322172624263,
+              "99": 72.7349145912794
+            },
+            "sd": 14.303857299986294
+          },
+          "relaxation": {
+            "mean": 55.87841706121846,
+            "n": 120,
+            "percentiles": {
+              "1": 22.07868009147629,
+              "25": 47.198080261441525,
+              "5": 26.583494904652415,
+              "50": 57.78765245553991,
+              "75": 64.42288346197421,
+              "95": 81.13219187800503,
+              "99": 86.51442677395528
+            },
+            "sd": 15.44096216483115
+          }
+        },
+        "note": "full_discovery uses the primary relaxation full_direction on all RVC samples; oof uses topic-held-out fold directions only.",
+        "oof": {
+          "calmness": {
+            "mean": 46.666675069853916,
+            "n": 120,
+            "percentiles": {
+              "1": 16.976816350597417,
+              "25": 36.32547583145133,
+              "5": 22.54862222429428,
+              "50": 47.098993927221194,
+              "75": 58.107174134367675,
+              "95": 67.6117685002017,
+              "99": 74.35187421068811
+            },
+            "sd": 14.37615810597052
+          },
+          "relaxation": {
+            "mean": 54.35295308492387,
+            "n": 120,
+            "percentiles": {
+              "1": 20.23504375367891,
+              "25": 44.9138793661535,
+              "5": 25.30152670369233,
+              "50": 55.40296507359733,
+              "75": 64.00433582879054,
+              "95": 81.42049008381733,
+              "99": 85.34628617904498
+            },
+            "sd": 15.900906662336961
+          }
+        }
+      }
+    },
+    "7": {
+      "auroc": 0.6468055555555555,
+      "bootstrap": {
+        "ci95_high": 0.7190989583333334,
+        "ci95_low": 0.57540625,
+        "mean": 0.6480496180555555,
+        "n_bootstrap": 2000,
+        "seed": 20261524
+      },
+      "iteration": 7,
+      "lexical_adjusted": {
+        "bootstrap": {
+          "ci95_high": 0.6108368055555555,
+          "ci95_low": 0.47124479166666666,
+          "mean": 0.541337361111111,
+          "n_bootstrap": 2000,
+          "seed": 20261624
+        },
+        "fold_fits": [
+          {
+            "coefficients": [
+              3.528881906734495
+            ],
+            "fold": 0,
+            "held_out_topics_used_in_fit": false,
+            "intercept": 28.284356493321344,
+            "n_test": 48,
+            "n_train": 192,
+            "ok": true
+          },
+          {
+            "coefficients": [
+              3.524155079490821
+            ],
+            "fold": 1,
+            "held_out_topics_used_in_fit": false,
+            "intercept": 27.876331927850572,
+            "n_test": 48,
+            "n_train": 192,
+            "ok": true
+          },
+          {
+            "coefficients": [
+              3.85413061540289
+            ],
+            "fold": 2,
+            "held_out_topics_used_in_fit": false,
+            "intercept": 27.824664549025492,
+            "n_test": 48,
+            "n_train": 192,
+            "ok": true
+          },
+          {
+            "coefficients": [
+              3.448321254881796
+            ],
+            "fold": 3,
+            "held_out_topics_used_in_fit": false,
+            "intercept": 28.2668723502775,
+            "n_test": 48,
+            "n_train": 192,
+            "ok": true
+          },
+          {
+            "coefficients": [
+              3.2872783646877948
+            ],
+            "fold": 4,
+            "held_out_topics_used_in_fit": false,
+            "intercept": 27.30653354675628,
+            "n_test": 48,
+            "n_train": 192,
+            "ok": true
+          }
+        ],
+        "nuisance": "tfidf_oof_score",
+        "residual_auroc": 0.54
+      },
+      "method": "primary_relaxation_fold_directions_applied_to_rvc_via_shared_topic_held_out_assignment",
+      "n": 240,
+      "n_oof": 240,
+      "n_positive": 120,
+      "outer_fold_seed": 20261216,
+      "projection_ranges": {
+        "full_discovery": {
+          "calmness": {
+            "mean": 25.45309751167014,
+            "n": 120,
+            "percentiles": {
+              "1": 8.032445830206143,
+              "25": 18.83130437296207,
+              "5": 11.038137728794295,
+              "50": 26.881647595355965,
+              "75": 32.4591956272609,
+              "95": 38.64345336643452,
+              "99": 40.21599853270308
+            },
+            "sd": 8.790457936515184
+          },
+          "relaxation": {
+            "mean": 31.300227979313625,
+            "n": 120,
+            "percentiles": {
+              "1": 11.531254010880726,
+              "25": 26.08583173485912,
+              "5": 13.657746410597367,
+              "50": 32.159598835542056,
+              "75": 36.70605470476347,
+              "95": 45.0199105307382,
+              "99": 50.8885977623465
+            },
+            "sd": 9.175612862147846
+          }
+        },
+        "note": "full_discovery uses the primary relaxation full_direction on all RVC samples; oof uses topic-held-out fold directions only.",
+        "oof": {
+          "calmness": {
+            "mean": 25.463132165393386,
+            "n": 120,
+            "percentiles": {
+              "1": 8.202397886054468,
+              "25": 18.505006559608606,
+              "5": 10.987723514655121,
+              "50": 26.179289260830075,
+              "75": 32.88594957211821,
+              "95": 39.52605958608876,
+              "99": 40.68308060196182
+            },
+            "sd": 8.817021136284756
+          },
+          "relaxation": {
+            "mean": 30.43370490872751,
+            "n": 120,
+            "percentiles": {
+              "1": 10.072458246612927,
+              "25": 25.547955371136297,
+              "5": 12.39645091907746,
+              "50": 30.921065238715315,
+              "75": 36.211463008328906,
+              "95": 45.38573677368263,
+              "99": 49.43760216997207
+            },
+            "sd": 9.502047766202418
+          }
+        }
+      }
+    }
+  },
+  "summary": {
+    "dataset_hashes": {
+      "denoising_hash": "48944f4796088f66aa042bd2af83082e31c34823c20174132432da279f039460",
+      "development_hash": "61d0e0e0a40914ef4faa18cfa042866ea05880344739c35dcdb5e4d9067f22a1",
+      "joint_primary_and_denoising_hash": "0fedc7f5ec2220304728cabe69e10ae61ac43a32ee73fdd63d6464e75220755e",
+      "primary_dataset_hash": "e3af965e0abb1abc54a3816ddb5c1b1422ad7d171650d1a2d0a59f525adf01ce",
+      "test_hash": "7edf947bd0d367b884acc720b5513bdbf5318ed24126a536d5a3251c93781ec9"
+    },
+    "gpu_jobs_executed": false,
+    "n_recurrences": 8,
+    "permutation_rerun": false,
+    "preserves_existing_scientific_results": true,
+    "primary_relaxation_direction_on_rvc_end_of_core": {
+      "auroc": 0.6468055555555555,
+      "bootstrap": {
+        "ci95_high": 0.7190989583333334,
+        "ci95_low": 0.57540625,
+        "mean": 0.6480496180555555,
+        "n_bootstrap": 2000,
+        "seed": 20261524
+      },
+      "lexical_adjusted_bootstrap": {
+        "ci95_high": 0.6108368055555555,
+        "ci95_low": 0.47124479166666666,
+        "mean": 0.541337361111111,
+        "n_bootstrap": 2000,
+        "seed": 20261624
+      },
+      "lexical_adjusted_residual_auroc": 0.54
+    },
+    "solver_audit_summary": {
+      "observed_all_verified_converged": true,
+      "permutation_diagnostics": "unavailable",
+      "residualization_all_ok": true
+    },
+    "t012_started": false,
+    "task": "T011-R1-addendum",
+    "test_narratives_accessed": false,
+    "thresholds_modified": false
+  }
+}
