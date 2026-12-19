@@ -1,0 +1,198 @@
+{
+  "activations_volume_remote": "t011_r2/ap-LsK2EjM5lqXNLPb3Jz3zK1",
+  "already_spent_usd": 0.238578,
+  "analysis_implementation_sha": "13ba914c678f029b556b316a31294807bbb82ce9",
+  "app_id": "ap-tCVxIGt0XEBGrO7SS76tQz",
+  "app_name": "routerinterp-t011-r2-cpu-analysis",
+  "artifact_volume_remote": "t011_r2/cpu_analysis/outputs/T011-R2-D-R2-cpu-analysis",
+  "detached": true,
+  "expected_execution_sha": "e0dce79d2adc358718cf2c64917d5ea9e448811c",
+  "function_call_id": "fc-01MA6ETMK2KQC54ZRQE9PMQ3DR",
+  "git_commit_sha": "13ba914c678f029b556b316a31294807bbb82ce9",
+  "launched_at_unix": 1797660693.1199832,
+  "n_bootstrap": 2000,
+  "preflight": {
+    "approved_envelope_usd": 2.5,
+    "ceilings": {
+      "lifetime_is_auto_termination": false,
+      "lifetime_planning_target_usd": 100.0,
+      "t011_family_usd": 30.0,
+      "t011_r2_usd": 15.0
+    },
+    "cpu_analysis_authorized": true,
+    "envelope": {
+      "app_name": "routerinterp-t011-r2-cpu-analysis",
+      "artifact_persistence": {
+        "inputs": [
+          "preserved Path-C session activation trees from paired extraction",
+          "committed retrieve.json / artifact_hashes.json at 530dab15fb1d"
+        ],
+        "models_volume": "routerinterp-models",
+        "outputs": [
+          "analyze.json (runtime-sealed into stage_hashes.json)",
+          "activation_integrity.json",
+          "billing export after run"
+        ],
+        "remote_prefix": "t011_r2/cpu_analysis"
+      },
+      "bindings": {
+        "extraction_execution_sha": "e0dce79d2adc358718cf2c64917d5ea9e448811c",
+        "n_bootstrap": 2000,
+        "n_iterations": 8,
+        "paired_extraction_seal_commit": "530dab15fb1d9b00b5a4df00be05b30145855cce"
+      },
+      "cpu_analysis_authorized": true,
+      "gpu": null,
+      "ok": true,
+      "paid_execution_authorized": true,
+      "preparation_budget_usd": 0.0,
+      "pricing_retrieved_date": "2026-12-13",
+      "projected_usd": {
+        "conservative_envelope_usd": 2.5,
+        "expected_from_pricing": 1.217534,
+        "justification": "Single 8-core / 32 GiB CPU container for N_BOOTSTRAP=2000 projection gates over 120\u00d78\u00d71536 activations; 1.5\u00d7 pricing estimate floored at ANALYSIS_CPU_PROJECTED_ENVELOPE_USD."
+      },
+      "resource_spec": {
+        "cpu_cores": 8.0,
+        "max_containers": 1,
+        "max_runtime_seconds": 3600.0,
+        "memory_gib": 32.0,
+        "retries": 0,
+        "startup_timeout_seconds": 300.0,
+        "watchdog_seconds": 4000.0
+      },
+      "run_id": "T011-R2-D-R2-cpu-analysis",
+      "runtime_limits": {
+        "aggregate_watchdog_seconds": 4000.0,
+        "max_runtime_seconds": 3600.0,
+        "startup_timeout_seconds": 300.0
+      },
+      "task": "T011-R2-D-R2",
+      "verified_termination": {
+        "procedure": "AggregateWatchdog + stop_and_verify_by_app_id; require verified_termination and STOPPED stop_evidence before retrieve of analysis outputs",
+        "reuse": "routerinterp.execution.modal_cancel.stop_and_verify_by_app_id"
+      }
+    },
+    "git_commit_sha": "13ba914c678f029b556b316a31294807bbb82ce9",
+    "gpu_execution_authorized": false,
+    "n_bootstrap": 2000,
+    "ok": true,
+    "packaging": {
+      "extraction_execution_sha": "e0dce79d2adc358718cf2c64917d5ea9e448811c",
+      "files": {
+        "execution_records/t010_b_r1/artifacts/extraction/primary": {
+          "n_ep_json": 840,
+          "ok": true,
+          "required_pilot_records": 120
+        },
+        "execution_records/t011_r1/directions.json": {
+          "bytes": 4707818,
+          "ok": true
+        },
+        "execution_records/t011_r2/paired_extraction/artifact_hashes.json": {
+          "bytes": 2289,
+          "ok": true
+        },
+        "execution_records/t011_r2/paired_extraction/billing_post_run.json": {
+          "bytes": 486,
+          "ok": true
+        },
+        "execution_records/t011_r2/paired_extraction/launch.json": {
+          "bytes": 13712,
+          "ok": true
+        },
+        "execution_records/t011_r2/paired_extraction/monitor.json": {
+          "bytes": 55829,
+          "ok": true
+        },
+        "execution_records/t011_r2/paired_extraction/retrieve.json": {
+          "bytes": 131217,
+          "ok": true
+        },
+        "execution_records/t011_r2/sample_pilot.json": {
+          "bytes": 57541,
+          "ok": true
+        },
+        "tests/fixtures/t011_r2_pilot_discovery_rows.json": {
+          "bytes": 138250,
+          "ok": true
+        }
+      },
+      "historical_activations_packaged": true,
+      "image_dependencies": [
+        "src/",
+        "configs/",
+        "pyproject.toml",
+        "execution_records/t010_b_r1/artifacts/",
+        "execution_records/t011_r1/directions.json",
+        "execution_records/t011_r2/paired_extraction/{launch,monitor,retrieve,artifact_hashes,billing_post_run}.json",
+        "execution_records/t011_r2/sample_pilot.json",
+        "tests/fixtures/t011_r2_pilot_discovery_rows.json"
+      ],
+      "missing": [],
+      "ok": true,
+      "paired_extraction_seal_commit": "530dab15fb1d9b00b5a4df00be05b30145855cce",
+      "volume_inputs": {
+        "activations_mount_root": "/models/t011_r2/ap-LsK2EjM5lqXNLPb3Jz3zK1",
+        "activations_volume_remote": "t011_r2/ap-LsK2EjM5lqXNLPb3Jz3zK1",
+        "analysis_cpu_volume_remote": "t011_r2/cpu_analysis",
+        "analysis_output_mount": "/models/t011_r2/cpu_analysis/outputs",
+        "analysis_output_volume_remote": "t011_r2/cpu_analysis/outputs",
+        "models_volume": "routerinterp-models",
+        "path_c_extraction_app_id": "ap-LsK2EjM5lqXNLPb3Jz3zK1",
+        "session_mount_dirs": {
+          "t011_r2_session_a_controlled": "/models/t011_r2/ap-LsK2EjM5lqXNLPb3Jz3zK1/t011_r2_session_a_controlled",
+          "t011_r2_session_b_controlled": "/models/t011_r2/ap-LsK2EjM5lqXNLPb3Jz3zK1/t011_r2_session_b_controlled"
+        },
+        "session_volume_remotes": {
+          "t011_r2_session_a_controlled": "t011_r2/ap-LsK2EjM5lqXNLPb3Jz3zK1/t011_r2_session_a_controlled",
+          "t011_r2_session_b_controlled": "t011_r2/ap-LsK2EjM5lqXNLPb3Jz3zK1/t011_r2_session_b_controlled"
+        },
+        "volume_mount": "/models"
+      }
+    },
+    "paid_execution_permitted": true,
+    "path_c_volume_paths": {
+      "activations_mount_root": "/models/t011_r2/ap-LsK2EjM5lqXNLPb3Jz3zK1",
+      "activations_volume_remote": "t011_r2/ap-LsK2EjM5lqXNLPb3Jz3zK1",
+      "analysis_output_mount": "/models/t011_r2/cpu_analysis/outputs",
+      "analysis_output_volume_remote": "t011_r2/cpu_analysis/outputs",
+      "models_volume": "routerinterp-models",
+      "path_c_extraction_app_id": "ap-LsK2EjM5lqXNLPb3Jz3zK1",
+      "sessions": {
+        "t011_r2_session_a_controlled": {
+          "output_dir": "/models/t011_r2/ap-LsK2EjM5lqXNLPb3Jz3zK1/t011_r2_session_a_controlled",
+          "volume_remote": "t011_r2/ap-LsK2EjM5lqXNLPb3Jz3zK1/t011_r2_session_a_controlled"
+        },
+        "t011_r2_session_b_controlled": {
+          "output_dir": "/models/t011_r2/ap-LsK2EjM5lqXNLPb3Jz3zK1/t011_r2_session_b_controlled",
+          "volume_remote": "t011_r2/ap-LsK2EjM5lqXNLPb3Jz3zK1/t011_r2_session_b_controlled"
+        }
+      },
+      "volume_mount": "/models"
+    },
+    "projected_envelope_usd": 2.5,
+    "require_clean_tree": true,
+    "resource_spec": {
+      "cpu_cores": 8.0,
+      "gpu": null,
+      "max_runtime_seconds": 3600.0,
+      "memory_gib": 32.0,
+      "watchdog_seconds": 4000.0
+    },
+    "stop_at_authorization_gate": false,
+    "t011_family_already_spent_usd": 12.430537,
+    "t011_r2_already_spent_usd": 0.238578,
+    "task": "T011-R2-D-R2",
+    "working_tree": "clean"
+  },
+  "projected_envelope_usd": 2.5,
+  "reservation": {
+    "ledger_path": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/results/budget_ledger.json",
+    "ok": true,
+    "reserved_usd": 2.5,
+    "run_id": "T011-R2-D-R2-cpu-analysis"
+  },
+  "run_id": "T011-R2-D-R2-cpu-analysis",
+  "task": "T011-R2-D-R2"
+}

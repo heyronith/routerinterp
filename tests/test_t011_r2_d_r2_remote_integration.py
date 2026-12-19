@@ -357,3 +357,16 @@ def test_modal_job_does_not_inject_empty_auth() -> None:
     assert summary["auth_propagation_injected_at_build"] is False
     assert AUTH_PROPAGATION_ENV not in summary["worker_env_keys"]
     assert CPU_ANALYSIS_EXECUTE_ENV in summary["worker_env_keys"]
+
+
+def test_modal_cpu_analysis_image_pins_cpu_torch() -> None:
+    """Worker imports pull torch via representations package init; image must pin it."""
+    from pathlib import Path
+
+    from routerinterp.datasets.paths import repo_root
+
+    source = (repo_root() / "modal_jobs" / "t011_r2_cpu_analysis.py").read_text(
+        encoding="utf-8"
+    )
+    assert 'torch==2.6.0' in source
+    assert "download.pytorch.org/whl/cpu" in source

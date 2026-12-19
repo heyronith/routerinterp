@@ -46,6 +46,12 @@ def build_image() -> Any:
     return (
         modal.Image.debian_slim(python_version="3.12")
         .pip_install("numpy==2.5.5")
+        # CPU torch only — required because routerinterp.representations package init
+        # imports fidelity/torch paths even for numpy activation analysis.
+        .pip_install(
+            "torch==2.6.0",
+            index_url="https://download.pytorch.org/whl/cpu",
+        )
         .env(
             {
                 "PYTHONPATH": "/root/src",
