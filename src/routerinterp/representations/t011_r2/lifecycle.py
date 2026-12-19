@@ -618,11 +618,15 @@ def analyze_retrieved_activations(
     allow_mock_artifacts: bool = False,
     allow_test_bootstrap: bool = False,
     retrieve_manifest: Path | dict[str, Any] | None = None,
+    analysis_implementation_sha: str | None = None,
 ) -> dict[str, Any]:
     """Scientific analysis over genuine retrieved activations.
 
     Production defaults to frozen ``N_BOOTSTRAP`` (2000). Smaller bootstrap
     counts require ``allow_test_bootstrap=True`` (test-only).
+
+    Remote workers must pass ``analysis_implementation_sha`` from the launcher's
+    verified clean commit; do not invent a SHA on a git-less Modal image.
     """
     from routerinterp.execution.provenance import require_verified_git_sha
     from routerinterp.representations.t011_r2.integrity import (
@@ -646,7 +650,17 @@ def analyze_retrieved_activations(
             f"production analysis requires n_bootstrap={N_BOOTSTRAP}; "
             f"got {n_bootstrap} (IER-01-F2)"
         )
-    analysis_implementation_sha, _tree = require_verified_git_sha(allow_dirty=True)
+    if analysis_implementation_sha:
+        sha = str(analysis_implementation_sha).strip().lower()
+        if len(sha) != 40 or any(ch not in "0123456789abcdef" for ch in sha):
+            raise PreflightError(
+                "analysis_implementation_sha must be a verified 40-char git SHA"
+            )
+        analysis_implementation_sha = sha
+    else:
+        analysis_implementation_sha, _tree = require_verified_git_sha(
+            allow_dirty=True
+        )
     activation_integrity = None
     if not allow_mock_artifacts:
         if retrieve_manifest is None:

@@ -63,17 +63,23 @@ def propagate_auth_environment(auth_token: str) -> None:
 
 
 def verify_worker_authorization(payload: dict[str, Any]) -> dict[str, Any]:
-    """Remote worker gate: require payload auth + local permission flags."""
+    """Remote worker gate: require payload auth + local permission flags.
+
+    CPU analysis workers may receive authorization via a verified payload before
+    ``CPU_ANALYSIS_EXECUTE_ENV`` is present. After the token checks pass, the
+    execute env is propagated, then ``cpu_analysis_execution_permitted`` is
+    re-checked. GPU workers still require the paid-execute env up front (Modal
+    function ``env=`` injection), matching the Path-C extraction path.
+    """
     if not isinstance(payload, dict):
         raise PreflightError("authorization payload missing")
     if not payload.get("paid_execution_authorized"):
         raise PreflightError("worker refused: paid_execution_authorized is false")
     cpu_analysis = bool(payload.get("cpu_analysis"))
     if cpu_analysis:
-        if not cpu_analysis_execution_permitted():
+        if not CPU_ANALYSIS_AUTHORIZED:
             raise PreflightError(
-                "worker refused: local CPU_ANALYSIS_AUTHORIZED / "
-                f"{CPU_ANALYSIS_EXECUTE_ENV} not active"
+                "worker refused: local CPU_ANALYSIS_AUTHORIZED is False"
             )
     elif not paid_execution_permitted():
         raise PreflightError(
@@ -98,6 +104,11 @@ def verify_worker_authorization(payload: dict[str, Any]) -> dict[str, Any]:
     if cpu_analysis:
         os.environ[AUTH_PROPAGATION_ENV] = expected
         os.environ[CPU_ANALYSIS_EXECUTE_ENV] = "1"
+        if not cpu_analysis_execution_permitted():
+            raise PreflightError(
+                "worker refused: CPU analysis execute env propagation failed "
+                f"({CPU_ANALYSIS_EXECUTE_ENV})"
+            )
     else:
         propagate_auth_environment(expected)
     return {

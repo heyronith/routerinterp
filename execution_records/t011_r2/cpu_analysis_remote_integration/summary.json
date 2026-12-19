@@ -1,0 +1,139 @@
+{
+  "CPU_ANALYSIS_AUTHORIZED": false,
+  "GPU_EXECUTION_AUTHORIZED": false,
+  "archive_git_commit_sha": "31b8ea31426ec67b8e6b077cf4976555d1625b39",
+  "archive_working_tree": "dirty",
+  "authorization_gate_ok": true,
+  "authorized_branch_isolated": {
+    "ok": true,
+    "paid_modal_execution": false,
+    "workflow": {
+      "analysis_implementation_sha": "31b8ea31426ec67b8e6b077cf4976555d1625b39",
+      "app_id": "ap-MOCK-CPU-AUTH",
+      "app_id_matched": true,
+      "billing_measured_usd": 0.0,
+      "completion_verified": true,
+      "function_call_id": "fc-MOCK-CPU-AUTH",
+      "monitor_ok": true,
+      "ok": true,
+      "payload_volume_paths": {
+        "activations_root": "/models/t011_r2/ap-LsK2EjM5lqXNLPb3Jz3zK1",
+        "activations_volume_remote": "t011_r2/ap-LsK2EjM5lqXNLPb3Jz3zK1",
+        "artifact_dir": "/models/t011_r2/cpu_analysis/outputs/T011-R2-D-R2-cpu-analysis",
+        "artifact_volume_remote": "t011_r2/cpu_analysis/outputs/T011-R2-D-R2-cpu-analysis"
+      },
+      "polls": 1,
+      "reservation_usd": 2.5,
+      "retrieve_remote": "t011_r2/cpu_analysis/outputs/T011-R2-D-R2-cpu-analysis",
+      "verified_termination": true
+    }
+  },
+  "baseline": "31b8ea31426ec67b8e6b077cf4976555d1625b39",
+  "blockers_resolved": [
+    "historical_activations_and_dependencies_packaged",
+    "remote_provenance_bound_to_launcher_verified_sha",
+    "cpu_worker_authorization_propagation_fixed",
+    "detached_launch_poll_watchdog_terminate_retrieve_billing_workflow"
+  ],
+  "envelope_usd": 2.5,
+  "genuine_analysis_executed": false,
+  "ok": true,
+  "packaging": {
+    "extraction_execution_sha": "e0dce79d2adc358718cf2c64917d5ea9e448811c",
+    "files": {
+      "execution_records/t010_b_r1/artifacts/extraction/primary": {
+        "n_ep_json": 840,
+        "ok": true,
+        "required_pilot_records": 120
+      },
+      "execution_records/t011_r1/directions.json": {
+        "bytes": 4707818,
+        "ok": true
+      },
+      "execution_records/t011_r2/paired_extraction/artifact_hashes.json": {
+        "bytes": 2289,
+        "ok": true
+      },
+      "execution_records/t011_r2/paired_extraction/billing_post_run.json": {
+        "bytes": 486,
+        "ok": true
+      },
+      "execution_records/t011_r2/paired_extraction/launch.json": {
+        "bytes": 13712,
+        "ok": true
+      },
+      "execution_records/t011_r2/paired_extraction/monitor.json": {
+        "bytes": 55829,
+        "ok": true
+      },
+      "execution_records/t011_r2/paired_extraction/retrieve.json": {
+        "bytes": 131217,
+        "ok": true
+      },
+      "execution_records/t011_r2/sample_pilot.json": {
+        "bytes": 57541,
+        "ok": true
+      },
+      "tests/fixtures/t011_r2_pilot_discovery_rows.json": {
+        "bytes": 138250,
+        "ok": true
+      }
+    },
+    "historical_activations_packaged": true,
+    "image_dependencies": [
+      "src/",
+      "configs/",
+      "pyproject.toml",
+      "execution_records/t010_b_r1/artifacts/",
+      "execution_records/t011_r1/directions.json",
+      "execution_records/t011_r2/paired_extraction/{launch,monitor,retrieve,artifact_hashes,billing_post_run}.json",
+      "execution_records/t011_r2/sample_pilot.json",
+      "tests/fixtures/t011_r2_pilot_discovery_rows.json"
+    ],
+    "missing": [],
+    "ok": true,
+    "paired_extraction_seal_commit": "530dab15fb1d9b00b5a4df00be05b30145855cce",
+    "volume_inputs": {
+      "activations_mount_root": "/models/t011_r2/ap-LsK2EjM5lqXNLPb3Jz3zK1",
+      "activations_volume_remote": "t011_r2/ap-LsK2EjM5lqXNLPb3Jz3zK1",
+      "analysis_cpu_volume_remote": "t011_r2/cpu_analysis",
+      "analysis_output_mount": "/models/t011_r2/cpu_analysis/outputs",
+      "analysis_output_volume_remote": "t011_r2/cpu_analysis/outputs",
+      "models_volume": "routerinterp-models",
+      "path_c_extraction_app_id": "ap-LsK2EjM5lqXNLPb3Jz3zK1",
+      "session_mount_dirs": {
+        "t011_r2_session_a_controlled": "/models/t011_r2/ap-LsK2EjM5lqXNLPb3Jz3zK1/t011_r2_session_a_controlled",
+        "t011_r2_session_b_controlled": "/models/t011_r2/ap-LsK2EjM5lqXNLPb3Jz3zK1/t011_r2_session_b_controlled"
+      },
+      "session_volume_remotes": {
+        "t011_r2_session_a_controlled": "t011_r2/ap-LsK2EjM5lqXNLPb3Jz3zK1/t011_r2_session_a_controlled",
+        "t011_r2_session_b_controlled": "t011_r2/ap-LsK2EjM5lqXNLPb3Jz3zK1/t011_r2_session_b_controlled"
+      },
+      "volume_mount": "/models"
+    }
+  },
+  "paid_modal_execution": false,
+  "path_c_volume_paths": {
+    "activations_mount_root": "/models/t011_r2/ap-LsK2EjM5lqXNLPb3Jz3zK1",
+    "activations_volume_remote": "t011_r2/ap-LsK2EjM5lqXNLPb3Jz3zK1",
+    "analysis_output_mount": "/models/t011_r2/cpu_analysis/outputs",
+    "analysis_output_volume_remote": "t011_r2/cpu_analysis/outputs",
+    "models_volume": "routerinterp-models",
+    "path_c_extraction_app_id": "ap-LsK2EjM5lqXNLPb3Jz3zK1",
+    "sessions": {
+      "t011_r2_session_a_controlled": {
+        "output_dir": "/models/t011_r2/ap-LsK2EjM5lqXNLPb3Jz3zK1/t011_r2_session_a_controlled",
+        "volume_remote": "t011_r2/ap-LsK2EjM5lqXNLPb3Jz3zK1/t011_r2_session_a_controlled"
+      },
+      "t011_r2_session_b_controlled": {
+        "output_dir": "/models/t011_r2/ap-LsK2EjM5lqXNLPb3Jz3zK1/t011_r2_session_b_controlled",
+        "volume_remote": "t011_r2/ap-LsK2EjM5lqXNLPb3Jz3zK1/t011_r2_session_b_controlled"
+      }
+    },
+    "volume_mount": "/models"
+  },
+  "scientific_interpretation": false,
+  "stop_for_research_lead_verification": true,
+  "t012": false,
+  "task": "T011-R2-D-R2"
+}

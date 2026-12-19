@@ -46,7 +46,7 @@ from routerinterp.representations.t011_r2.spec import (
 
 
 def test_spec_ceiling_and_task() -> None:
-    assert TASK_ID == "T011-R2-D-R1"
+    assert TASK_ID == "T011-R2-D-R2"
     assert PILOT_PLANNING_CEILING_USD == 15.0
     assert HISTORICAL_PLANNING_CEILING_USD == 1.69
     est = estimate_pilot_expenditure()
@@ -96,6 +96,9 @@ def test_observed_runtime_rejects_mismatch() -> None:
 def test_auth_propagation_positive_and_negative(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
+    from routerinterp.representations.t011_r2.spec import AUTH_PROPAGATION_ENV
+
+    monkeypatch.delenv(AUTH_PROPAGATION_ENV, raising=False)
     auth = build_auth_payload(
         git_commit_sha="abc",
         run_id="run-a",
@@ -111,6 +114,7 @@ def test_auth_propagation_positive_and_negative(
         True,
     )
     monkeypatch.setenv("T011_R2_PAID_EXECUTE", "1")
+    monkeypatch.delenv(AUTH_PROPAGATION_ENV, raising=False)
     assert verify_worker_authorization(auth)["ok"] is True
     bad = dict(auth)
     bad["auth_token"] = "f" * 64

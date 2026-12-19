@@ -1,0 +1,14 @@
+{
+  "authorization_gate.json": {
+    "bytes": 12263,
+    "sha256": "71e4f4caa8d914628ff17e22f168e43cb13ae3ff54477fd1886fa0936f50c737"
+  },
+  "authorized_branch_isolated.json": {
+    "bytes": 1401,
+    "sha256": "8408305fbf20b7de866d693296adc0c598b183bcaf1a4c60c5466b3f75c8b4f9"
+  },
+  "summary.json": {
+    "bytes": 5515,
+    "sha256": "90007f28c549bb5f739f9ee129e525ea5fa02964401ef06759e0de9e71e2c638"
+  }
+}

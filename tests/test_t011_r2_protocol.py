@@ -132,7 +132,7 @@ def test_pins_include_checkpoint_tokenizer_hardware() -> None:
     assert HARDWARE_PINS["gpu"] == "L40S"
     assert PILOT_N_RECORDS == 120
     assert PILOT_PLANNING_CEILING_USD == 15.0
-    assert TASK_ID == "T011-R2-D-R1"
+    assert TASK_ID == "T011-R2-D-R2"
 
 
 def test_budget_safeguard_blocks_paid_spend() -> None:

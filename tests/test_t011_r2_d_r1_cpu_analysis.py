@@ -1,4 +1,4 @@
-"""T011-R2-D-R1: executable Modal CPU analysis path ($0; auth gate)."""
+"""T011-R2 CPU analysis executable path ($0; auth gate; packaging)."""
 
 from __future__ import annotations
 
@@ -11,6 +11,7 @@ from routerinterp.representations.t011_r2.closeout import verify_closeout_artifa
 from routerinterp.representations.t011_r2.execute_cpu_analysis import (
     launch_detached_cpu_analysis,
     packaging_manifest,
+    path_c_volume_paths,
     preflight_cpu_analysis,
     require_cpu_analysis_authorization,
     run_synthetic_cpu_analysis_path,
@@ -20,13 +21,16 @@ from routerinterp.representations.t011_r2.spec import (
     ANALYSIS_CPU_PROJECTED_ENVELOPE_USD,
     CPU_ANALYSIS_AUTHORIZED,
     GPU_EXECUTION_AUTHORIZED,
+    HISTORICAL_ACTIVATIONS_IMAGE_RELPATH,
     N_BOOTSTRAP,
+    PATH_C_ACTIVATIONS_MOUNT_ROOT,
+    PATH_C_EXTRACTION_APP_ID,
     TASK_ID,
 )
 
 
 def test_task_and_auth_gates() -> None:
-    assert TASK_ID == "T011-R2-D-R1"
+    assert TASK_ID == "T011-R2-D-R2"
     assert GPU_EXECUTION_AUTHORIZED is False
     assert CPU_ANALYSIS_AUTHORIZED is False
     with pytest.raises(PreflightError, match="not authorized"):
@@ -37,6 +41,15 @@ def test_packaging_and_preflight() -> None:
     packaging = packaging_manifest()
     assert packaging["ok"] is True
     assert packaging["missing"] == []
+    assert packaging["historical_activations_packaged"] is True
+    assert HISTORICAL_ACTIVATIONS_IMAGE_RELPATH in " ".join(
+        packaging["image_dependencies"]
+    )
+    volumes = packaging["volume_inputs"]
+    assert volumes["path_c_extraction_app_id"] == PATH_C_EXTRACTION_APP_ID
+    assert volumes["activations_mount_root"] == PATH_C_ACTIVATIONS_MOUNT_ROOT
+    assert volumes["activations_volume_remote"].startswith("t011_r2/")
+    assert not volumes["activations_mount_root"].startswith("/Users/")
     preflight = preflight_cpu_analysis()
     assert preflight["ok"] is True
     assert preflight["projected_envelope_usd"] == pytest.approx(
@@ -44,6 +57,7 @@ def test_packaging_and_preflight() -> None:
     )
     assert preflight["stop_at_authorization_gate"] is True
     assert preflight["n_bootstrap"] == N_BOOTSTRAP
+    assert path_c_volume_paths()["path_c_extraction_app_id"] == PATH_C_EXTRACTION_APP_ID
 
 
 def test_stage_binds_530dab1(tmp_path: Path) -> None:
@@ -72,8 +86,11 @@ def test_synthetic_production_path_smoke(tmp_path: Path) -> None:
     assert result["paid_modal_execution"] is False
     assert result["genuine_analysis_executed"] is False
     assert result["preflight"]["packaging_ok"] is True
+    assert result["preflight"]["historical_activations_packaged"] is True
     assert result["staged_extraction"]["seal_matched"] is True
     assert result["mocked_monitor"]["verified_termination"] is True
+    assert result["mocked_monitor"]["completion_verified"] is True
+    assert result["mocked_monitor"]["app_id_matched"] is True
     assert result["remote_body_local"]["ok"] is True
     assert result["remote_body_local"]["synthetic"] is True
     assert result["remote_body_local"]["has_execution_sha"] is True
@@ -87,12 +104,9 @@ def test_synthetic_production_path_smoke(tmp_path: Path) -> None:
     assert result["frozen_protocol"]["envelope_usd"] == pytest.approx(2.5)
 
 
-def test_launch_refuses_without_auth(tmp_path: Path) -> None:
+def test_launch_refuses_without_auth() -> None:
     with pytest.raises(PreflightError, match="not authorized"):
-        launch_detached_cpu_analysis(
-            activations_root=tmp_path / "acts",
-            artifact_dir=tmp_path / "arts",
-        )
+        launch_detached_cpu_analysis()
 
 
 def test_modal_job_summary() -> None:
@@ -102,3 +116,5 @@ def test_modal_job_summary() -> None:
     assert summary["entrypoint_executable"] is True
     assert summary["launch_refused_until_authorized"] is True
     assert summary["gpu"] is None
+    assert summary["historical_activations_packaged"].endswith("t010_b_r1/artifacts")
+    assert "T011_R2_CPU_ANALYSIS_EXECUTE" in summary["worker_env_keys"]

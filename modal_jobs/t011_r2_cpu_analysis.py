@@ -16,9 +16,12 @@ from routerinterp.representations.t011_r2.cpu_analysis_prep import (
 from routerinterp.representations.t011_r2.spec import (
     ANALYSIS_CPU_APP_NAME,
     ANALYSIS_CPU_WATCHDOG_SECONDS,
+    AUTH_PROPAGATION_ENV,
     CPU_ANALYSIS_AUTHORIZED,
+    CPU_ANALYSIS_EXECUTE_ENV,
     EVIDENCE_DIRNAME,
     GPU_EXECUTION_AUTHORIZED,
+    HISTORICAL_ACTIVATIONS_IMAGE_RELPATH,
     MODELS_VOLUME_NAME,
     PAIRED_EXTRACTION_DIRNAME,
     PARENT_EVIDENCE_DIRNAME,
@@ -55,6 +58,10 @@ def build_image() -> Any:
         .add_local_dir("src", remote_path="/root/src")
         .add_local_dir("configs", remote_path="/root/configs")
         .add_local_file("pyproject.toml", remote_path="/root/pyproject.toml")
+        .add_local_dir(
+            HISTORICAL_ACTIVATIONS_IMAGE_RELPATH,
+            remote_path=f"/root/{HISTORICAL_ACTIVATIONS_IMAGE_RELPATH}",
+        )
         .add_local_file(
             f"execution_records/{PARENT_EVIDENCE_DIRNAME}/directions.json",
             remote_path=(
@@ -98,6 +105,12 @@ def build_app() -> Any:
         cpu=CPU_SPEC.cpu_cores,
         memory=int(CPU_SPEC.memory_gib * 1024),
         retries=0,
+        env={
+            CPU_ANALYSIS_EXECUTE_ENV: "1",
+            AUTH_PROPAGATION_ENV: "",
+            "ROUTERINTERP_REQUIRE_REMOTE_LAYOUT": "1",
+            "ROUTERINTERP_ROOT": "/root",
+        },
     )
     def analyze_preserved_activations(payload: dict[str, Any]) -> dict[str, Any]:
         """Remote CPU analysis: integrity, genuine analyze, dual-SHA, seal."""
@@ -135,4 +148,11 @@ def preparation_summary() -> dict[str, Any]:
         "entrypoint": "analyze_preserved_activations",
         "entrypoint_executable": True,
         "launch_refused_until_authorized": not CPU_ANALYSIS_AUTHORIZED,
+        "historical_activations_packaged": HISTORICAL_ACTIVATIONS_IMAGE_RELPATH,
+        "worker_env_keys": [
+            CPU_ANALYSIS_EXECUTE_ENV,
+            AUTH_PROPAGATION_ENV,
+            "ROUTERINTERP_REQUIRE_REMOTE_LAYOUT",
+            "ROUTERINTERP_ROOT",
+        ],
     }

@@ -4,10 +4,10 @@ from __future__ import annotations
 
 from routerinterp.representations.t011.spec import N_BOOTSTRAP as FROZEN_N_BOOTSTRAP
 
-TASK_ID = "T011-R2-D-R1"
-TASK_LABEL = "T011-R2-D-R1"
+TASK_ID = "T011-R2-D-R2"
+TASK_LABEL = "T011-R2-D-R2"
 PARENT_TASK_ID = "T011-R2-D"
-BASELINE = "b5df7773033bd6a8af89c59f9491a62bfc9a1b37"
+BASELINE = "31b8ea31426ec67b8e6b077cf4976555d1625b39"
 BASELINE_COMMIT = BASELINE
 # Frozen Path-C extraction commit (do not overwrite with analysis implementation SHA).
 EXECUTION_SHA_T011_R2_B = "e0dce79d2adc358718cf2c64917d5ea9e448811c"
@@ -110,10 +110,19 @@ ANALYSIS_CPU_MEMORY_GIB = 32.0
 ANALYSIS_CPU_MAX_RUNTIME_SECONDS = 3600.0
 ANALYSIS_CPU_STARTUP_TIMEOUT_SECONDS = 300.0
 ANALYSIS_CPU_WATCHDOG_SECONDS = 4000.0  # runtime + startup + buffer
-ANALYSIS_CPU_RUN_ID = "T011-R2-D-R1-cpu-analysis"
+ANALYSIS_CPU_RUN_ID = "T011-R2-D-R2-cpu-analysis"
 # Owner-approved single-container envelope for genuine analyze on preserved activations.
 ANALYSIS_CPU_PROJECTED_ENVELOPE_USD = 2.50
 ANALYSIS_CPU_VOLUME_REMOTE = f"{VOLUME_REMOTE_PREFIX}/cpu_analysis"
+# Frozen Path-C extraction app_id (530dab1); launch-scoped remote volume trees.
+PATH_C_EXTRACTION_APP_ID = "ap-LsK2EjM5lqXNLPb3Jz3zK1"
+PATH_C_ACTIVATIONS_VOLUME_REMOTE = (
+    f"{VOLUME_REMOTE_PREFIX}/{PATH_C_EXTRACTION_APP_ID}"
+)
+PATH_C_ACTIVATIONS_MOUNT_ROOT = f"/models/{PATH_C_ACTIVATIONS_VOLUME_REMOTE}"
+ANALYSIS_CPU_OUTPUT_VOLUME_REMOTE = f"{ANALYSIS_CPU_VOLUME_REMOTE}/outputs"
+ANALYSIS_CPU_OUTPUT_MOUNT = f"/models/{ANALYSIS_CPU_OUTPUT_VOLUME_REMOTE}"
+HISTORICAL_ACTIVATIONS_IMAGE_RELPATH = "execution_records/t010_b_r1/artifacts"
 # Lifetime project Modal budget is a planning target, not an auto-stop threshold.
 LIFETIME_PROJECT_PLANNING_TARGET_USD = 100.0
 

@@ -45,7 +45,7 @@ from routerinterp.representations.t011_r2.spec import (
 
 
 def test_task_id_and_gpu_still_disabled() -> None:
-    assert TASK_ID == "T011-R2-D-R1"
+    assert TASK_ID == "T011-R2-D-R2"
     assert GPU_EXECUTION_AUTHORIZED is False
     assert PAIRED_EXTRACTION_SEAL_COMMIT.startswith("530dab1")
 
