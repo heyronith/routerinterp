@@ -421,6 +421,91 @@ def assert_dual_budget_gates(
     }
 
 
+def refresh_expenditure_snapshot(
+    *,
+    fetch_payload: Mapping[str, Any] | None = None,
+    billing_unique: Mapping[str, Mapping[str, Any]] | None = None,
+) -> dict[str, Any]:
+    """Refresh attributable spend from Modal billing (or an injected snapshot).
+
+    Production must pass a live ``fetch_payload`` or omit both args to load the
+    archived unique billing. Callers must not invent already-spent figures.
+    """
+    if billing_unique is None:
+        if fetch_payload is not None:
+            if fetch_payload.get("uncertain") or not fetch_payload.get("ok", True):
+                raise PreflightError(
+                    "refusing reservation: Modal billing refresh uncertain/failed"
+                )
+            billing_unique = unique_billing_by_object(
+                flatten_billing_rows(fetch_payload)
+            )
+        else:
+            billing_unique = load_archived_billing_unique()
+    sep = expenditure_separation_report(billing_unique=billing_unique)
+    return {
+        "ok": True,
+        "billing_unique": dict(billing_unique),
+        "t011_r2_already_spent_usd": float(
+            sep["t011_r2_attributable_usd"]["already_spent_usd"]
+        ),
+        "t011_family_already_spent_usd": float(
+            sep["t011_family_attributable_usd"]["already_spent_usd"]
+        ),
+        "separation": sep,
+        "source": "refreshed_modal_or_archived_unique_billing",
+    }
+
+
+def measure_app_billing(
+    app_id: str,
+    *,
+    fetch_payload: Mapping[str, Any] | None = None,
+    billing_unique: Mapping[str, Mapping[str, Any]] | None = None,
+    require_present: bool = True,
+) -> dict[str, Any]:
+    """Return measured spend for one Modal app_id from unique object billing.
+
+    Never accepts a caller-supplied USD estimate — only billing rows keyed by
+    ``object_id`` / ``app_id``.
+    """
+    app_id = str(app_id)
+    if not app_id:
+        raise PreflightError("measure_app_billing requires app_id")
+    if billing_unique is None:
+        if fetch_payload is None:
+            fetch_payload = fetch_all_workspace_billing()
+        if fetch_payload.get("uncertain") or not fetch_payload.get("ok", True):
+            raise PreflightError(
+                f"Modal billing fetch failed/uncertain for app_id={app_id}"
+            )
+        billing_unique = unique_billing_by_object(flatten_billing_rows(fetch_payload))
+    entry = billing_unique.get(app_id)
+    if entry is None:
+        if require_present:
+            raise PreflightError(
+                f"no Modal billing rows for app_id={app_id}; "
+                "refusing caller-supplied expenditure substitute"
+            )
+        return {
+            "ok": False,
+            "app_id": app_id,
+            "measured_usd": None,
+            "present": False,
+            "source": "modal_billing_unique_object_id",
+        }
+    measured = float(entry.get("cost_usd") or 0.0)
+    return {
+        "ok": True,
+        "app_id": app_id,
+        "measured_usd": measured,
+        "present": True,
+        "unique_entry": dict(entry),
+        "source": "modal_billing_unique_object_id",
+        "uncertain": False,
+    }
+
+
 def reserve_t011_r2_launch(
     *,
     run_id: str,

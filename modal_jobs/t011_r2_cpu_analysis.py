@@ -105,9 +105,11 @@ def build_app() -> Any:
         cpu=CPU_SPEC.cpu_cores,
         memory=int(CPU_SPEC.memory_gib * 1024),
         retries=0,
+        # Do not inject AUTH_PROPAGATION_ENV here. An empty string is not
+        # "unset" and would fail verify_worker_authorization before the
+        # payload token can be bound. The worker propagates the verified token.
         env={
             CPU_ANALYSIS_EXECUTE_ENV: "1",
-            AUTH_PROPAGATION_ENV: "",
             "ROUTERINTERP_REQUIRE_REMOTE_LAYOUT": "1",
             "ROUTERINTERP_ROOT": "/root",
         },
@@ -151,8 +153,10 @@ def preparation_summary() -> dict[str, Any]:
         "historical_activations_packaged": HISTORICAL_ACTIVATIONS_IMAGE_RELPATH,
         "worker_env_keys": [
             CPU_ANALYSIS_EXECUTE_ENV,
-            AUTH_PROPAGATION_ENV,
             "ROUTERINTERP_REQUIRE_REMOTE_LAYOUT",
             "ROUTERINTERP_ROOT",
         ],
+        "auth_propagation_env": AUTH_PROPAGATION_ENV,
+        "auth_propagation_injected_at_build": False,
+        "auth_propagation_bound_by_worker": True,
     }

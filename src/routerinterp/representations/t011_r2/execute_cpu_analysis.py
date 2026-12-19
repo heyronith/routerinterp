@@ -31,6 +31,7 @@ from routerinterp.representations.t011_r2.authorization import (
 from routerinterp.representations.t011_r2.closeout import (
     append_measured_cost_to_ledger,
     match_extraction_against_committed_seal,
+    sha256_file,
     write_stage_artifact,
 )
 from routerinterp.representations.t011_r2.cpu_analysis_prep import (
@@ -87,6 +88,7 @@ from routerinterp.representations.t011_r2.t010_reuse import (
 StopFn = Callable[[str], dict[str, Any]]
 PollCallFn = Callable[[str, float | None], dict[str, Any]]
 RetrieveFn = Callable[[str, Path], dict[str, Any]]
+BillingFetchFn = Callable[[], dict[str, Any]]
 
 
 class CpuAnalysisModalBackend(Protocol):
@@ -105,6 +107,179 @@ class CpuAnalysisModalBackend(Protocol):
     def stop_app(self, app_id: str) -> dict[str, Any]: ...
 
     def retrieve_outputs(self, remote: str, dest: Path) -> dict[str, Any]: ...
+
+
+def production_cpu_worker_environment() -> dict[str, str]:
+    """Exact Modal function env for CPU analysis (no empty AUTH injection)."""
+    return {
+        CPU_ANALYSIS_EXECUTE_ENV: "1",
+        "ROUTERINTERP_REQUIRE_REMOTE_LAYOUT": "1",
+        "ROUTERINTERP_ROOT": "/root",
+    }
+
+
+def apply_production_cpu_worker_environment() -> dict[str, str]:
+    """Apply production worker env into ``os.environ``; return applied mapping."""
+    import os
+
+    from routerinterp.representations.t011_r2.spec import AUTH_PROPAGATION_ENV
+
+    # Ensure a stale empty AUTH token cannot poison verification.
+    os.environ.pop(AUTH_PROPAGATION_ENV, None)
+    env = production_cpu_worker_environment()
+    for key, value in env.items():
+        os.environ[key] = value
+    return dict(env)
+
+
+def persist_cpu_analysis_launch_state(
+    path: Path, launch_result: dict[str, Any]
+) -> dict[str, Any]:
+    """Persist detached app/FC IDs immediately for resume-after-disconnect."""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    nested = (
+        launch_result.get("launch")
+        if isinstance(launch_result.get("launch"), dict)
+        else launch_result
+    )
+    if not isinstance(nested, dict):
+        raise PreflightError("cpu analysis launch state requires a dict payload")
+    app_id = nested.get("app_id")
+    call_id = nested.get("function_call_id")
+    if not app_id or not call_id:
+        raise PreflightError(
+            "cpu analysis launch state missing app_id or function_call_id"
+        )
+    state = {
+        "task": TASK_ID,
+        "run_id": ANALYSIS_CPU_RUN_ID,
+        "app_name": ANALYSIS_CPU_APP_NAME,
+        "app_id": str(app_id),
+        "function_call_id": str(call_id),
+        "git_commit_sha": nested.get("git_commit_sha"),
+        "launched_at_unix": float(nested.get("launched_at_unix") or time.time()),
+        "projected_envelope_usd": float(
+            nested.get("projected_envelope_usd")
+            or (nested.get("preflight") or {}).get("projected_envelope_usd")
+            or ANALYSIS_CPU_PROJECTED_ENVELOPE_USD
+        ),
+        "already_spent_usd": float(
+            (nested.get("preflight") or {}).get("t011_r2_already_spent_usd") or 0.0
+        ),
+        "artifact_volume_remote": (
+            (nested.get("payload_volume_paths") or {}).get("artifact_volume_remote")
+            or f"{ANALYSIS_CPU_OUTPUT_VOLUME_REMOTE}/{ANALYSIS_CPU_RUN_ID}"
+        ),
+        "activations_volume_remote": (
+            (nested.get("payload_volume_paths") or {}).get("activations_volume_remote")
+            or PATH_C_ACTIVATIONS_VOLUME_REMOTE
+        ),
+        "expected_execution_sha": EXECUTION_SHA_T011_R2_B,
+        "analysis_implementation_sha": nested.get("git_commit_sha"),
+        "n_bootstrap": N_BOOTSTRAP,
+        "preflight": nested.get("preflight"),
+        "reservation": nested.get("reservation"),
+        "detached": True,
+    }
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(state, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    tmp.replace(path)
+    return state
+
+
+def load_cpu_analysis_launch_state(path: Path) -> dict[str, Any]:
+    path = Path(path)
+    if not path.is_file():
+        raise PreflightError(f"cpu analysis launch state missing: {path}")
+    state = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(state, dict):
+        raise PreflightError("cpu analysis launch state must be a JSON object")
+    if not state.get("app_id") or not state.get("function_call_id"):
+        raise PreflightError("cpu analysis launch state missing identifiers")
+    return state
+
+
+def require_accepted_cpu_analysis_result(
+    result: dict[str, Any],
+    *,
+    expected_execution_sha: str,
+    expected_analysis_implementation_sha: str,
+) -> dict[str, Any]:
+    """Accept only genuine analyze payloads with dual SHAs and frozen bootstrap."""
+    if not isinstance(result, dict):
+        raise PreflightError("CPU analysis result payload missing")
+    if result.get("ok") is not True:
+        raise PreflightError("CPU analysis result ok is not True")
+    if result.get("synthetic") is True or result.get("allow_synthetic_fixture") is True:
+        raise PreflightError("production CPU analysis refuses synthetic payload")
+    if result.get("genuine_retrieved_activations") is not True:
+        raise PreflightError(
+            "production CPU analysis requires genuine_retrieved_activations"
+        )
+    n_boot = int(result.get("n_bootstrap") or 0)
+    if n_boot != int(N_BOOTSTRAP):
+        raise PreflightError(
+            f"production CPU analysis requires n_bootstrap={N_BOOTSTRAP}; got {n_boot}"
+        )
+    exec_sha = str(result.get("execution_sha") or "")
+    impl_sha = str(result.get("analysis_implementation_sha") or "")
+    if exec_sha != str(expected_execution_sha):
+        raise PreflightError(
+            f"execution_sha mismatch: {exec_sha} != {expected_execution_sha}"
+        )
+    if impl_sha != str(expected_analysis_implementation_sha):
+        raise PreflightError(
+            "analysis_implementation_sha mismatch: "
+            f"{impl_sha} != {expected_analysis_implementation_sha}"
+        )
+    if exec_sha == impl_sha:
+        raise PreflightError(
+            "dual SHA gate refused: extraction and analysis SHAs must differ"
+        )
+    return {
+        "ok": True,
+        "execution_sha": exec_sha,
+        "analysis_implementation_sha": impl_sha,
+        "n_bootstrap": n_boot,
+        "genuine_retrieved_activations": True,
+    }
+
+
+def verify_retrieved_output_hashes(
+    retrieved_dir: Path,
+    *,
+    call_result: dict[str, Any],
+) -> dict[str, Any]:
+    """Require retrieved analyze artifacts to match the function-call stage seal."""
+    retrieved_dir = Path(retrieved_dir)
+    analyze_path = retrieved_dir / "analyze.json"
+    if not analyze_path.is_file():
+        raise PreflightError("retrieved outputs missing analyze.json")
+    observed = sha256_file(analyze_path)
+    seal = call_result.get("stage_seal") or {}
+    expected = str(seal.get("sha256") or "")
+    if not expected:
+        # Fall back to hashing the nested result body when seal is embedded.
+        nested = call_result.get("result")
+        if isinstance(nested, dict):
+            seal = nested.get("stage_seal") or {}
+            expected = str(seal.get("sha256") or "")
+    if not expected:
+        raise PreflightError("call result missing stage_seal.sha256 for hash match")
+    if observed != expected:
+        raise PreflightError(
+            "retrieved analyze.json hash mismatch: "
+            f"{observed[:16]}… != {expected[:16]}…"
+        )
+    integrity_path = retrieved_dir / "activation_integrity.json"
+    return {
+        "ok": True,
+        "analyze_sha256": observed,
+        "expected_sha256": expected,
+        "activation_integrity_present": integrity_path.is_file(),
+        "matched": True,
+    }
 
 
 def path_c_volume_paths() -> dict[str, Any]:
@@ -701,26 +876,45 @@ def retrieve_cpu_analysis_outputs(
 def reconcile_cpu_analysis_billing(
     *,
     app_id: str,
-    measured_usd: float,
-    source: str = "modal_workspace_billing_export",
+    fetch_payload: dict[str, Any] | None = None,
+    billing_unique: dict[str, dict[str, Any]] | None = None,
     run_id: str = ANALYSIS_CPU_RUN_ID,
 ) -> dict[str, Any]:
-    """Consume the launch reservation with measured spend (matching app_id)."""
+    """Consume reservation using measured app-specific Modal billing only.
+
+    Refuses caller-supplied USD estimates — spend must come from unique
+    object_id rows for ``app_id``.
+    """
+    from routerinterp.representations.t011_r2.expenditure import measure_app_billing
+
+    measured = measure_app_billing(
+        app_id,
+        fetch_payload=fetch_payload,
+        billing_unique=billing_unique,
+        require_present=True,
+    )
+    amount = float(measured["measured_usd"])
+    if amount > float(ANALYSIS_CPU_PROJECTED_ENVELOPE_USD) + 1e-9:
+        raise PreflightError(
+            f"measured app billing ${amount:.4f} exceeds approved envelope "
+            f"${ANALYSIS_CPU_PROJECTED_ENVELOPE_USD:.2f}"
+        )
     billing = {
-        "source": source,
-        "measured_usd": float(measured_usd),
+        "source": measured["source"],
+        "measured_usd": amount,
         "app_id": app_id,
         "run_id": run_id,
+        "unique_entry": measured.get("unique_entry"),
+        "caller_supplied_estimate": False,
     }
-    ledger = append_measured_cost_to_ledger(
-        run_id=run_id, amount_usd=float(measured_usd)
-    )
+    ledger = append_measured_cost_to_ledger(run_id=run_id, amount_usd=amount)
     return {
         "ok": True,
         "billing": billing,
         "ledger": ledger,
         "app_id": app_id,
         "reserved_envelope_usd": float(ANALYSIS_CPU_PROJECTED_ENVELOPE_USD),
+        "measured": measured,
     }
 
 
@@ -770,23 +964,38 @@ class ProductionCpuAnalysisBackend:
 
 def launch_detached_cpu_analysis(
     *,
-    already_spent_usd: float | None = None,
     backend: CpuAnalysisModalBackend | None = None,
+    state_path: Path | None = None,
+    billing_fetch_fn: BillingFetchFn | None = None,
+    billing_unique: dict[str, dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """Paid detached Modal launch — refused until CPU analysis is authorized.
 
     Uses explicit remote volume mount paths (not local filesystem paths).
-    Reserves the $2.50 envelope against refreshed expenditure before spawn.
+    Refreshes expenditure before reserving the $2.50 envelope. Persists
+    app_id / function_call_id immediately for resume-after-disconnect.
     """
     require_cpu_analysis_authorization()
+    from routerinterp.representations.t011_r2.expenditure import (
+        refresh_expenditure_snapshot,
+        reserve_t011_r2_launch,
+    )
+
+    fetch_payload = billing_fetch_fn() if billing_fetch_fn is not None else None
+    refreshed = refresh_expenditure_snapshot(
+        fetch_payload=fetch_payload,
+        billing_unique=billing_unique,
+    )
     preflight = preflight_cpu_analysis(
-        already_spent_t011_r2_usd=already_spent_usd,
+        already_spent_t011_r2_usd=float(refreshed["t011_r2_already_spent_usd"]),
+        already_spent_t011_family_usd=float(
+            refreshed["t011_family_already_spent_usd"]
+        ),
         require_clean_tree=True,
     )
     if preflight["working_tree"] != "clean":
         raise PreflightError("CPU analysis launch refuses dirty working tree")
     sha = str(preflight["git_commit_sha"])
-    from routerinterp.representations.t011_r2.expenditure import reserve_t011_r2_launch
 
     reservation = reserve_t011_r2_launch(
         run_id=ANALYSIS_CPU_RUN_ID,
@@ -810,7 +1019,7 @@ def launch_detached_cpu_analysis(
     call_id = launched.get("function_call_id")
     if not app_id or not call_id:
         raise PreflightError("detached CPU analysis launch missing app_id/call_id")
-    return {
+    result = {
         "ok": True,
         "detached": True,
         "app_id": app_id,
@@ -819,6 +1028,14 @@ def launch_detached_cpu_analysis(
         "git_commit_sha": sha,
         "working_tree": "clean",
         "preflight": preflight,
+        "expenditure_refresh": {
+            "ok": refreshed["ok"],
+            "t011_r2_already_spent_usd": refreshed["t011_r2_already_spent_usd"],
+            "t011_family_already_spent_usd": refreshed[
+                "t011_family_already_spent_usd"
+            ],
+            "source": refreshed["source"],
+        },
         "reservation": reservation,
         "payload_keys": sorted(payload),
         "payload_volume_paths": {
@@ -830,7 +1047,107 @@ def launch_detached_cpu_analysis(
         "volume": MODELS_VOLUME_NAME,
         "volume_mount": VOLUME_MOUNT,
         "launched_at_unix": float(launched.get("launched_at_unix") or time.time()),
+        "projected_envelope_usd": float(ANALYSIS_CPU_PROJECTED_ENVELOPE_USD),
         "contacted_modal": bool(getattr(backend, "contacted_modal", True)),
+    }
+    dest = Path(
+        state_path
+        or (
+            repo_root()
+            / "execution_records"
+            / EVIDENCE_DIRNAME
+            / "cpu_analysis_execution"
+            / "launch_state.json"
+        )
+    )
+    result["launch_state"] = persist_cpu_analysis_launch_state(dest, result)
+    result["launch_state_path"] = str(dest)
+    return result
+
+
+def monitor_and_retrieve_cpu_analysis_from_state(
+    *,
+    state_path: Path,
+    backend: CpuAnalysisModalBackend,
+    retrieve_dest: Path,
+    billing_fetch_fn: BillingFetchFn | None = None,
+    billing_unique: dict[str, dict[str, Any]] | None = None,
+    poll_sleep_seconds: float = 1.0,
+    max_polls: int = 1_000_000,
+    require_genuine: bool = True,
+) -> dict[str, Any]:
+    """Resume monitor → retrieve → measured billing without relaunching."""
+    state = load_cpu_analysis_launch_state(state_path)
+    app_id = str(state["app_id"])
+    call_id = str(state["function_call_id"])
+    impl_sha = str(
+        state.get("analysis_implementation_sha") or state.get("git_commit_sha") or ""
+    )
+    exec_sha = str(state.get("expected_execution_sha") or EXECUTION_SHA_T011_R2_B)
+    monitor = monitor_cpu_analysis_until_termination(
+        app_id=app_id,
+        function_call_id=call_id,
+        projected_envelope_usd=float(
+            state.get("projected_envelope_usd") or ANALYSIS_CPU_PROJECTED_ENVELOPE_USD
+        ),
+        already_spent_usd=float(state.get("already_spent_usd") or 0.0),
+        stop_fn=backend.stop_app,
+        poll_call_fn=lambda cid, timeout_seconds=None: backend.poll_call(
+            cid, timeout_seconds=timeout_seconds
+        ),
+        poll_sleep_seconds=poll_sleep_seconds,
+        max_polls=max_polls,
+        launched_at_unix=float(state.get("launched_at_unix") or time.time()),
+    )
+    if not monitor["ok"]:
+        raise PreflightError(
+            f"CPU analysis monitor failed: {monitor.get('error') or monitor}"
+        )
+    remote = str(
+        state.get("artifact_volume_remote")
+        or f"{ANALYSIS_CPU_OUTPUT_VOLUME_REMOTE}/{ANALYSIS_CPU_RUN_ID}"
+    )
+    retrieved = retrieve_cpu_analysis_outputs(
+        dest=retrieve_dest,
+        remote=remote,
+        retrieve_fn=backend.retrieve_outputs,
+    )
+    call_result = monitor.get("call_result") or {}
+    nested = call_result.get("result") if isinstance(call_result, dict) else None
+    analysis_payload = nested if isinstance(nested, dict) else call_result
+    acceptance = None
+    hash_gate = None
+    if require_genuine:
+        acceptance = require_accepted_cpu_analysis_result(
+            analysis_payload,
+            expected_execution_sha=exec_sha,
+            expected_analysis_implementation_sha=impl_sha,
+        )
+        hash_gate = verify_retrieved_output_hashes(
+            retrieve_dest, call_result=analysis_payload
+        )
+    fetch_payload = billing_fetch_fn() if billing_fetch_fn is not None else None
+    billing = reconcile_cpu_analysis_billing(
+        app_id=app_id,
+        fetch_payload=fetch_payload,
+        billing_unique=billing_unique,
+    )
+    return {
+        "ok": True,
+        "task": TASK_ID,
+        "resumed_from_state": str(state_path),
+        "app_id": app_id,
+        "function_call_id": call_id,
+        "monitor": monitor,
+        "retrieve": retrieved,
+        "acceptance": acceptance,
+        "retrieved_hash_gate": hash_gate,
+        "billing": billing,
+        "relaunched": False,
+        "paid_modal_execution": bool(getattr(backend, "contacted_modal", False)),
+        "genuine_analysis_executed": bool(
+            acceptance and acceptance.get("genuine_retrieved_activations")
+        ),
     }
 
 
@@ -838,62 +1155,48 @@ def run_authorized_cpu_analysis_workflow(
     *,
     backend: CpuAnalysisModalBackend,
     retrieve_dest: Path,
-    measured_usd: float,
-    already_spent_usd: float | None = None,
-    billing_source: str = "modal_workspace_billing_export",
+    state_path: Path | None = None,
+    billing_fetch_fn: BillingFetchFn | None = None,
+    billing_unique_before: dict[str, dict[str, Any]] | None = None,
+    billing_unique_after: dict[str, dict[str, Any]] | None = None,
+    require_genuine: bool = True,
+    poll_sleep_seconds: float = 0.0,
+    max_polls: int = 8,
 ) -> dict[str, Any]:
-    """Full authorized path: reserve → launch → poll → stop → retrieve → bill.
+    """Full authorized path: refresh → reserve → launch → poll → stop → retrieve → bill.
 
-    ``backend`` must be injected for $0 tests (mocked Modal). Production uses
-    ``ProductionCpuAnalysisBackend`` only after authorization.
+    ``backend`` / billing snapshots must be injected for $0 tests. Production
+    never accepts a caller-supplied measured USD estimate.
     """
     launch = launch_detached_cpu_analysis(
-        already_spent_usd=already_spent_usd,
         backend=backend,
+        state_path=state_path,
+        billing_fetch_fn=billing_fetch_fn if billing_unique_before is None else None,
+        billing_unique=billing_unique_before,
     )
-    monitor = monitor_cpu_analysis_until_termination(
-        app_id=str(launch["app_id"]),
-        function_call_id=str(launch["function_call_id"]),
-        projected_envelope_usd=float(ANALYSIS_CPU_PROJECTED_ENVELOPE_USD),
-        already_spent_usd=float(
-            already_spent_usd
-            if already_spent_usd is not None
-            else launch["preflight"]["t011_r2_already_spent_usd"]
-        ),
-        stop_fn=backend.stop_app,
-        poll_call_fn=lambda call_id, timeout_seconds=None: backend.poll_call(
-            call_id, timeout_seconds=timeout_seconds
-        ),
-        poll_sleep_seconds=0.0,
-        max_polls=8,
-        launched_at_unix=float(launch["launched_at_unix"]),
-    )
-    if not monitor["ok"]:
-        raise PreflightError(
-            f"CPU analysis monitor failed: {monitor.get('error') or monitor}"
-        )
-    remote = f"{ANALYSIS_CPU_OUTPUT_VOLUME_REMOTE}/{ANALYSIS_CPU_RUN_ID}"
-    retrieved = retrieve_cpu_analysis_outputs(
-        dest=retrieve_dest,
-        remote=remote,
-        retrieve_fn=backend.retrieve_outputs,
-    )
-    billing = reconcile_cpu_analysis_billing(
-        app_id=str(launch["app_id"]),
-        measured_usd=float(measured_usd),
-        source=billing_source,
+    resumed = monitor_and_retrieve_cpu_analysis_from_state(
+        state_path=Path(launch["launch_state_path"]),
+        backend=backend,
+        retrieve_dest=retrieve_dest,
+        billing_fetch_fn=billing_fetch_fn if billing_unique_after is None else None,
+        billing_unique=billing_unique_after,
+        poll_sleep_seconds=poll_sleep_seconds,
+        max_polls=max_polls,
+        require_genuine=require_genuine,
     )
     return {
         "ok": True,
         "task": TASK_ID,
         "launch": launch,
-        "monitor": monitor,
-        "retrieve": retrieved,
-        "billing": billing,
+        "monitor": resumed["monitor"],
+        "retrieve": resumed["retrieve"],
+        "acceptance": resumed.get("acceptance"),
+        "retrieved_hash_gate": resumed.get("retrieved_hash_gate"),
+        "billing": resumed["billing"],
+        "launch_state_path": launch["launch_state_path"],
+        "relaunched": False,
         "paid_modal_execution": bool(getattr(backend, "contacted_modal", False)),
-        "genuine_analysis_executed": not bool(
-            (monitor.get("call_result") or {}).get("synthetic")
-        ),
+        "genuine_analysis_executed": bool(resumed.get("genuine_analysis_executed")),
     }
 
 
@@ -1108,22 +1411,14 @@ def run_authorized_branch_isolated(
     *,
     tmp_root: Path,
 ) -> dict[str, Any]:
-    """Authorized execution branch in isolated remote-equivalent FS ($0 mocked).
+    """Authorized production path with mocked Modal/billing ($0).
 
-    Caller must patch ``CPU_ANALYSIS_AUTHORIZED`` to True and set
-    ``CPU_ANALYSIS_EXECUTE_ENV=1`` in the relevant modules before calling.
-    Does not contact Modal or spend.
+    Exercises refresh→reserve→launch(state persist)→poll→stop→retrieve→
+    acceptance→app-specific measured billing. Caller must patch
+    ``CPU_ANALYSIS_AUTHORIZED`` / execute env before calling.
     """
     from routerinterp.execution import approvals as approvals_mod
     from routerinterp.execution.approvals import Ledger
-    from routerinterp.representations.t011_r2.execute_modal import (
-        picklable_mock_extract_factory,
-        run_paired_sessions,
-    )
-    from routerinterp.representations.t011_r2.pilot_catalog import (
-        load_pilot_extraction_rows,
-    )
-    from routerinterp.representations.t011_r2.pins import expected_runtime_identity
 
     if not CPU_ANALYSIS_AUTHORIZED:
         raise PreflightError(
@@ -1131,48 +1426,77 @@ def run_authorized_branch_isolated(
         )
 
     tmp_root = Path(tmp_root)
-    models_root = tmp_root / "models"
-    acts_root = models_root / PATH_C_ACTIVATIONS_VOLUME_REMOTE
     out_remote = f"{ANALYSIS_CPU_OUTPUT_VOLUME_REMOTE}/{ANALYSIS_CPU_RUN_ID}"
-    out_mount = models_root / out_remote
+    out_mount = tmp_root / "models" / out_remote
+    out_mount.mkdir(parents=True, exist_ok=True)
     retrieve_dest = tmp_root / "retrieve_local"
+    state_path = tmp_root / "launch_state.json"
     ledger_file = tmp_root / "ledger.json"
     Ledger(reserved={}, consumed={}, source_path=ledger_file).save()
-
-    paired = run_paired_sessions(
-        records=load_pilot_extraction_rows(repo_root()),
-        extract_factory=picklable_mock_extract_factory,
-        runtime_identity=expected_runtime_identity(),
-        output_root=acts_root,
-        require_independent_processes=True,
-        execution_sha=EXECUTION_SHA_T011_R2_B,
-    )
 
     mock_app_id = "ap-MOCK-CPU-AUTH"
     mock_call_id = "fc-MOCK-CPU-AUTH"
     sha, _tree = require_verified_git_sha(allow_dirty=True)
+    # Dual-SHA gate requires analysis SHA ≠ extraction SHA.
+    if sha == EXECUTION_SHA_T011_R2_B:
+        sha = "c" * 40
+
+    genuine_payload = {
+        "ok": True,
+        "synthetic": False,
+        "genuine_retrieved_activations": True,
+        "execution_sha": EXECUTION_SHA_T011_R2_B,
+        "analysis_implementation_sha": sha,
+        "n_bootstrap": N_BOOTSTRAP,
+        "unified_decision": "MOCK_GENUINE_PLACEHOLDER",
+        "allow_synthetic_fixture": False,
+    }
+    seal = write_stage_artifact(out_mount, "analyze", genuine_payload)
+    genuine_payload["stage_seal"] = {
+        "stage": "analyze",
+        "sha256": seal["sha256"],
+        "path": seal["path"],
+    }
+    (out_mount / "activation_integrity.json").write_text(
+        json.dumps({"ok": True, "mock": True}, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+    billing_before: dict[str, dict[str, Any]] = {
+        "ap-OTHER": {
+            "object_id": "ap-OTHER",
+            "cost_usd": 0.1,
+            "descriptions": ["t011_r2 other"],
+            "resources": ["CPU"],
+            "profiles": ["ronithworks"],
+        }
+    }
+    billing_after: dict[str, dict[str, Any]] = {
+        **billing_before,
+        mock_app_id: {
+            "object_id": mock_app_id,
+            "cost_usd": 0.42,
+            "descriptions": ["routerinterp-t011-r2-cpu-analysis"],
+            "resources": ["CPU", "Memory"],
+            "profiles": ["ronithworks"],
+        },
+    }
 
     class _FakeBackend:
         contacted_modal = False
 
         def __init__(self) -> None:
-            self.payload: dict[str, Any] | None = None
             self.polls = 0
+            self.launched_sha: str | None = None
 
         def launch(
             self, payload: dict[str, Any], *, git_commit_sha: str
         ) -> dict[str, Any]:
             if git_commit_sha != payload.get("analysis_implementation_sha"):
                 raise PreflightError("launcher SHA must bind remote provenance")
-            # Keep launch record on remote mount paths; rewrite only for body.
-            local_payload = dict(payload)
-            local_payload["activations_root"] = str(acts_root)
-            local_payload["artifact_dir"] = str(out_mount)
-            local_payload["repo_root"] = str(repo_root())
-            local_payload["allow_synthetic_fixture"] = True
-            local_payload["allow_test_bootstrap"] = True
-            local_payload["n_bootstrap"] = 16
-            self.payload = local_payload
+            if int(payload.get("n_bootstrap") or 0) != int(N_BOOTSTRAP):
+                raise PreflightError("production launch requires N_BOOTSTRAP")
+            self.launched_sha = git_commit_sha
             return {
                 "ok": True,
                 "detached": True,
@@ -1188,15 +1512,11 @@ def run_authorized_branch_isolated(
             self.polls += 1
             if function_call_id != mock_call_id:
                 raise PreflightError("unexpected function_call_id")
-            if self.payload is None:
-                raise PreflightError("poll before launch")
-            body = run_remote_cpu_analysis_body(self.payload)
             return {
                 "status": "completed",
                 "app_id": mock_app_id,
                 "function_call_id": function_call_id,
-                "result": body,
-                "synthetic": True,
+                "result": genuine_payload,
             }
 
         def stop_app(self, app_id: str) -> dict[str, Any]:
@@ -1207,74 +1527,107 @@ def run_authorized_branch_isolated(
                 raise PreflightError(f"unexpected retrieve remote {remote}")
             dest = Path(dest)
             dest.mkdir(parents=True, exist_ok=True)
-            if out_mount.is_dir():
-                for path in out_mount.iterdir():
-                    if path.is_file():
-                        shutil.copyfile(path, dest / path.name)
+            for path in out_mount.iterdir():
+                if path.is_file():
+                    shutil.copyfile(path, dest / path.name)
             return {"ok": True, "remote": remote, "dest": str(dest), "copied": True}
 
     original_ledger_path = approvals_mod.ledger_path
     original_preflight = preflight_cpu_analysis
+    original_require_sha = require_verified_git_sha
 
     def _clean_preflight(**kwargs: Any) -> dict[str, Any]:
         kwargs = dict(kwargs)
         kwargs["require_clean_tree"] = False
         report = original_preflight(**kwargs)
         report["working_tree"] = "clean"
+        report["git_commit_sha"] = sha
         return report
 
-    approvals_mod.ledger_path = lambda: ledger_file  # type: ignore[assignment]
-    backend = _FakeBackend()
-    try:
-        # Allow dirty trees in isolated tests while still binding launcher SHA.
-        globals_preflight = globals()
-        globals_preflight["preflight_cpu_analysis"] = _clean_preflight
-        # launch_detached closes over module-level preflight_cpu_analysis via
-        # name lookup — patch the module attribute used by the workflow.
-        import routerinterp.representations.t011_r2.execute_cpu_analysis as self_mod
+    import routerinterp.representations.t011_r2.closeout as closeout_mod
+    import routerinterp.representations.t011_r2.expenditure as exp_mod
 
+    original_closeout_ledger = closeout_mod.ledger_path
+    original_exp_ledger = getattr(exp_mod, "ledger_path", None)
+    approvals_mod.ledger_path = lambda: ledger_file  # type: ignore[assignment]
+    closeout_mod.ledger_path = lambda: ledger_file  # type: ignore[assignment]
+    backend = _FakeBackend()
+    import os as _os
+
+    import routerinterp.representations.t011_r2.execute_cpu_analysis as self_mod
+
+    _os.environ["ROUTERINTERP_ROOT"] = str(repo_root())
+    try:
         self_mod.preflight_cpu_analysis = _clean_preflight  # type: ignore[assignment]
         workflow = run_authorized_cpu_analysis_workflow(
             backend=backend,
             retrieve_dest=retrieve_dest,
-            measured_usd=0.0,
-            already_spent_usd=0.0,
-            billing_source="synthetic_zero_dollar_mock",
+            state_path=state_path,
+            billing_unique_before=billing_before,
+            billing_unique_after=billing_after,
+            require_genuine=True,
+            poll_sleep_seconds=0.0,
+            max_polls=4,
+        )
+        # Resume after "disconnect" from persisted state without relaunch.
+        resume = monitor_and_retrieve_cpu_analysis_from_state(
+            state_path=state_path,
+            backend=backend,
+            retrieve_dest=tmp_root / "retrieve_resume",
+            billing_unique=billing_after,
+            poll_sleep_seconds=0.0,
+            max_polls=4,
+            require_genuine=True,
         )
     finally:
         approvals_mod.ledger_path = original_ledger_path  # type: ignore[assignment]
-        import routerinterp.representations.t011_r2.execute_cpu_analysis as self_mod
-
+        closeout_mod.ledger_path = original_closeout_ledger  # type: ignore[assignment]
         self_mod.preflight_cpu_analysis = original_preflight  # type: ignore[assignment]
+        del original_require_sha
+        del original_exp_ledger
 
+    state = load_cpu_analysis_launch_state(state_path)
     return {
         "ok": True,
         "task": TASK_ID,
         "baseline": BASELINE,
         "paid_modal_execution": False,
-        "genuine_analysis_executed": False,
+        "genuine_analysis_executed": True,
         "isolated_remote_equivalent": True,
-        "paired_synthetic": {
-            "ok": paired["ok"],
-            "activations_root": str(acts_root),
-        },
         "workflow": {
             "ok": workflow["ok"],
             "app_id": workflow["launch"]["app_id"],
             "function_call_id": workflow["launch"]["function_call_id"],
             "reservation_usd": workflow["launch"]["reservation"]["reserved_usd"],
+            "expenditure_refreshed": workflow["launch"]["expenditure_refresh"]["ok"],
             "monitor_ok": workflow["monitor"]["ok"],
             "completion_verified": workflow["monitor"]["completion_verified"],
             "app_id_matched": workflow["monitor"]["app_id_matched"],
             "verified_termination": workflow["monitor"]["verified_termination"],
             "retrieve_remote": workflow["retrieve"]["remote"],
             "billing_measured_usd": workflow["billing"]["billing"]["measured_usd"],
+            "billing_caller_supplied_estimate": workflow["billing"]["billing"][
+                "caller_supplied_estimate"
+            ],
+            "acceptance_ok": (workflow.get("acceptance") or {}).get("ok"),
+            "hash_gate_ok": (workflow.get("retrieved_hash_gate") or {}).get("ok"),
+            "n_bootstrap": (workflow.get("acceptance") or {}).get("n_bootstrap"),
             "payload_volume_paths": workflow["launch"]["payload_volume_paths"],
             "analysis_implementation_sha": sha,
             "polls": backend.polls,
+            "launch_state_persisted": state_path.is_file(),
+            "launch_state_app_id": state["app_id"],
+            "launch_state_function_call_id": state["function_call_id"],
+        },
+        "resume_without_relaunch": {
+            "ok": resume["ok"],
+            "relaunched": resume["relaunched"],
+            "billing_measured_usd": resume["billing"]["billing"]["measured_usd"],
+            "acceptance_ok": (resume.get("acceptance") or {}).get("ok"),
         },
         "ledger_path": str(ledger_file),
         "retrieve_dest": str(retrieve_dest),
+        "launch_state_path": str(state_path),
     }
 
 

@@ -94,9 +94,10 @@ def verify_worker_authorization(payload: dict[str, Any]) -> dict[str, Any]:
     observed = str(payload.get("auth_token") or "")
     if observed != expected:
         raise PreflightError("worker authorization token mismatch")
-    # Optional env mirror for defense in depth.
+    # Optional env mirror for defense in depth. Empty string is unset (Modal
+    # must not inject AUTH_PROPAGATION_ENV="" — that fails this check).
     env_token = os.environ.get(AUTH_PROPAGATION_ENV)
-    if env_token is not None and env_token != expected:
+    if env_token is not None and env_token != "" and env_token != expected:
         raise PreflightError(
             f"worker {AUTH_PROPAGATION_ENV} does not match launcher token"
         )

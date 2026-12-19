@@ -7,7 +7,7 @@ from routerinterp.representations.t011.spec import N_BOOTSTRAP as FROZEN_N_BOOTS
 TASK_ID = "T011-R2-D-R2"
 TASK_LABEL = "T011-R2-D-R2"
 PARENT_TASK_ID = "T011-R2-D"
-BASELINE = "31b8ea31426ec67b8e6b077cf4976555d1625b39"
+BASELINE = "6c72d9ea917b4e4995aad8611dc853c80eccbd7a"
 BASELINE_COMMIT = BASELINE
 # Frozen Path-C extraction commit (do not overwrite with analysis implementation SHA).
 EXECUTION_SHA_T011_R2_B = "e0dce79d2adc358718cf2c64917d5ea9e448811c"

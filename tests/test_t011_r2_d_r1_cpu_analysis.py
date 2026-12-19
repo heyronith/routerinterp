@@ -118,3 +118,4 @@ def test_modal_job_summary() -> None:
     assert summary["gpu"] is None
     assert summary["historical_activations_packaged"].endswith("t010_b_r1/artifacts")
     assert "T011_R2_CPU_ANALYSIS_EXECUTE" in summary["worker_env_keys"]
+    assert summary.get("auth_propagation_injected_at_build") is False
