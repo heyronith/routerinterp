@@ -705,6 +705,19 @@ def main(argv: list[str] | None = None) -> None:
             allow_mock_artifacts=args.allow_mock_artifacts,
             allow_test_bootstrap=args.allow_test_bootstrap,
         )
+        # R2-F2: seal analyze output at execution time when --artifact-dir is set.
+        if args.artifact_dir is not None:
+            from routerinterp.representations.t011_r2.closeout import (
+                write_stage_artifact,
+            )
+
+            seal = write_stage_artifact(Path(args.artifact_dir), "analyze", payload)
+            payload = dict(payload)
+            payload["stage_seal"] = {
+                "stage": "analyze",
+                "sha256": seal["sha256"],
+                "path": seal["path"],
+            }
     else:
         if args.artifact_dir is None:
             raise SystemExit(

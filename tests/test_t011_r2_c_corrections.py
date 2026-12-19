@@ -56,7 +56,7 @@ def _scenario(
 
 
 def test_task_id_and_gpu_disabled() -> None:
-    assert TASK_ID == "T011-R2-C"
+    assert TASK_ID == "T011-R2-D"
     assert GPU_EXECUTION_AUTHORIZED is False
     assert EXECUTION_SHA_T011_R2_B.startswith("e0dce79")
 
@@ -138,7 +138,27 @@ def test_r1n1_projection_estimand_scenarios_match_frozen() -> None:
 
 
 def _sealed_gpu_artifacts(tmp_path: Path) -> Path:
+    from routerinterp.representations.t011_r2.spec import (
+        PROPOSED_SESSION_A,
+        PROPOSED_SESSION_B,
+    )
+
     arts = tmp_path / "arts"
+    acts = tmp_path / "activations"
+
+    def _sess(sid: str) -> dict:
+        return {
+            "dest": str(acts / sid),
+            "integrity": {
+                "execution_sha": "abc123",
+                "binding": {
+                    "execution_sha": "abc123",
+                    "launch_id": "ap-test",
+                    "activation_hashes": {},
+                },
+            },
+        }
+
     launch = {
         "ok": True,
         "app_id": "ap-test",
@@ -155,25 +175,20 @@ def _sealed_gpu_artifacts(tmp_path: Path) -> Path:
     retrieve = {
         "ok": True,
         "genuine_artifacts": True,
-        "output_root": str(tmp_path / "activations"),
+        "synthetic": False,
+        "output_root": str(acts),
         "sessions": {
-            "t011_r2_session_a_controlled": {
-                "dest": str(tmp_path / "activations" / "t011_r2_session_a_controlled"),
-                "integrity": {
-                    "execution_sha": "abc123",
-                    "binding": {
-                        "execution_sha": "abc123",
-                        "launch_id": "ap-test",
-                        "activation_hashes": {},
-                    },
-                },
-            }
+            PROPOSED_SESSION_A: _sess(PROPOSED_SESSION_A),
+            PROPOSED_SESSION_B: _sess(PROPOSED_SESSION_B),
         },
     }
     analyze = {
         "ok": True,
+        "synthetic": False,
+        "genuine_retrieved_activations": True,
         "n_bootstrap": N_BOOTSTRAP,
-        "activations_root": str(tmp_path / "activations"),
+        "activations_root": str(acts),
+        "execution_sha": "abc123",
         "unified_decision": "inconclusive",
     }
     for stage, payload in (
@@ -229,13 +244,14 @@ def test_f4_cli_refuses_inconsistent_app_ids(
     monitor["app_id"] = "ap-OTHER"
     monitor["stop_evidence"]["app_id"] = "ap-OTHER"
     write_stage_artifact(arts, "monitor", monitor)
-    billing = {"source": "test", "measured_usd": 0.1}
+    billing = {"source": "test", "measured_usd": 0.1, "app_id": "ap-test"}
     billing_path = tmp_path / "billing.json"
     billing_path.write_text(json.dumps(billing) + "\n")
     monkeypatch.setattr(
         "routerinterp.representations.t011_r2.command.require_verified_git_sha",
         lambda allow_dirty=False: ("deadbeef", "clean"),
     )
+    monkeypatch.setenv("ROUTERINTERP_LEDGER", str(tmp_path / "ledger.json"))
     with pytest.raises(PreflightError, match="consistency refused|app_id mismatch"):
         command_main(
             [
@@ -256,11 +272,14 @@ def test_f4_cli_refuses_bad_n_bootstrap(
     analyze["n_bootstrap"] = 32
     write_stage_artifact(arts, "analyze", analyze)
     billing_path = tmp_path / "billing.json"
-    billing_path.write_text(json.dumps({"source": "test", "measured_usd": 0.1}) + "\n")
+    billing_path.write_text(
+        json.dumps({"source": "test", "measured_usd": 0.1, "app_id": "ap-test"}) + "\n"
+    )
     monkeypatch.setattr(
         "routerinterp.representations.t011_r2.command.require_verified_git_sha",
         lambda allow_dirty=False: ("deadbeef", "clean"),
     )
+    monkeypatch.setenv("ROUTERINTERP_LEDGER", str(tmp_path / "ledger.json"))
     with pytest.raises(PreflightError, match="n_bootstrap"):
         command_main(
             [
@@ -282,15 +301,22 @@ def test_f4_ledger_append(
     ledger_file = tmp_path / "ledger.json"
     Ledger(reserved={}, consumed={}).save(ledger_file)
     monkeypatch.setattr(closeout_mod, "ledger_path", lambda: ledger_file)
-    out = append_measured_cost_to_ledger(run_id="T011-R2-C-test", amount_usd=0.5)
+    monkeypatch.setenv("ROUTERINTERP_LEDGER", str(ledger_file))
+    out = append_measured_cost_to_ledger(
+        run_id="T011-R2-D-isolated-ledger-test", amount_usd=0.5
+    )
     assert out["ok"] is True
     ledger = Ledger.load(ledger_file)
-    assert ledger.consumed["T011-R2-C-test"] == pytest.approx(0.5)
+    assert ledger.consumed["T011-R2-D-isolated-ledger-test"] == pytest.approx(0.5)
     # Idempotent same amount
-    out2 = append_measured_cost_to_ledger(run_id="T011-R2-C-test", amount_usd=0.5)
+    out2 = append_measured_cost_to_ledger(
+        run_id="T011-R2-D-isolated-ledger-test", amount_usd=0.5
+    )
     assert out2["already_present"] is True
     with pytest.raises(PreflightError, match="refusing overwrite"):
-        append_measured_cost_to_ledger(run_id="T011-R2-C-test", amount_usd=0.9)
+        append_measured_cost_to_ledger(
+            run_id="T011-R2-D-isolated-ledger-test", amount_usd=0.9
+        )
 
 
 def test_f4_successful_closeout_with_billing(
@@ -307,7 +333,12 @@ def test_f4_successful_closeout_with_billing(
         "routerinterp.representations.t011_r2.command.require_verified_git_sha",
         lambda allow_dirty=False: ("deadbeef", "clean"),
     )
-    billing = {"source": "modal_billing_unique", "measured_usd": 0.238578}
+    monkeypatch.setenv("ROUTERINTERP_LEDGER", str(ledger_file))
+    billing = {
+        "source": "modal_billing_unique",
+        "measured_usd": 0.238578,
+        "app_id": "ap-test",
+    }
     result = cmd_closeout(
         artifact_dir=arts,
         billing=billing,
@@ -330,11 +361,17 @@ def test_billing_gate_helpers() -> None:
         require_billing_for_gpu_jobs(gpu_jobs_executed=True, billing=None)
     require_billing_for_gpu_jobs(
         gpu_jobs_executed=True,
-        billing={"source": "x", "measured_usd": 1.0},
+        billing={"source": "x", "measured_usd": 1.0, "app_id": "ap-x"},
+        launch_app_id="ap-x",
     )
 
 
 def test_consistency_activations_root(tmp_path: Path) -> None:
+    from routerinterp.representations.t011_r2.spec import (
+        PROPOSED_SESSION_A,
+        PROPOSED_SESSION_B,
+    )
+
     launch = {
         "ok": True,
         "app_id": "ap-x",
@@ -347,23 +384,33 @@ def test_consistency_activations_root(tmp_path: Path) -> None:
         "verified_termination": True,
         "stop_evidence": {"app_id": "ap-x", "state": "STOPPED"},
     }
+
+    def _sess(sid: str) -> dict:
+        return {
+            "dest": str(tmp_path / "a" / sid),
+            "integrity": {
+                "execution_sha": "s",
+                "binding": {"execution_sha": "s", "launch_id": "ap-x"},
+            },
+        }
+
     retrieve = {
         "ok": True,
+        "genuine_artifacts": True,
+        "synthetic": False,
         "output_root": str(tmp_path / "a"),
         "sessions": {
-            "s": {
-                "dest": str(tmp_path / "a" / "s"),
-                "integrity": {
-                    "execution_sha": "s",
-                    "binding": {"execution_sha": "s", "launch_id": "ap-x"},
-                },
-            }
+            PROPOSED_SESSION_A: _sess(PROPOSED_SESSION_A),
+            PROPOSED_SESSION_B: _sess(PROPOSED_SESSION_B),
         },
     }
     analyze = {
         "ok": True,
+        "synthetic": False,
+        "genuine_retrieved_activations": True,
         "n_bootstrap": N_BOOTSTRAP,
         "activations_root": str(tmp_path / "OTHER"),
+        "execution_sha": "s",
     }
     with pytest.raises(PreflightError, match="activations_root"):
         assert_closeout_consistency(

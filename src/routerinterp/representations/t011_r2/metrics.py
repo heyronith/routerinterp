@@ -122,18 +122,36 @@ def median_per_iteration_global_spearman(
     right: np.ndarray,
 ) -> float | None:
     """Frozen projection statistic: median over iterations of global Spearman."""
+    summary = per_iteration_global_spearman_summary(left, right)
+    return summary["observed_median"]
+
+
+def per_iteration_global_spearman_summary(
+    left: np.ndarray,
+    right: np.ndarray,
+) -> dict[str, Any]:
+    """Report defined-iteration counts with the frozen median-of-Spearman estimand."""
     left = np.asarray(left, dtype=float)
     right = np.asarray(right, dtype=float)
     if left.shape != right.shape or left.ndim != 2:
         raise ValueError("left/right must be matching (n_records, n_iter) arrays")
     rhos: list[float] = []
+    n_undefined = 0
     for iteration in range(left.shape[1]):
         rho = spearman_rho(left[:, iteration], right[:, iteration])
-        if rho is not None:
+        if rho is None:
+            n_undefined += 1
+        else:
             rhos.append(float(rho))
-    if not rhos:
-        return None
-    return float(np.median(np.asarray(rhos, dtype=float)))
+    observed = (
+        float(np.median(np.asarray(rhos, dtype=float))) if rhos else None
+    )
+    return {
+        "observed_median": observed,
+        "n_iterations": int(left.shape[1]),
+        "n_defined_iterations": int(len(rhos)),
+        "n_undefined_iterations": int(n_undefined),
+    }
 
 
 def topic_clustered_bootstrap_projection_spearman(
@@ -160,19 +178,28 @@ def topic_clustered_bootstrap_projection_spearman(
     topic_array = np.asarray(topics)
     unique = sorted(set(topics))
     index = {topic: np.flatnonzero(topic_array == topic) for topic in unique}
-    observed = median_per_iteration_global_spearman(left, right)
+    iter_summary = per_iteration_global_spearman_summary(left, right)
+    observed = iter_summary["observed_median"]
     rng = np.random.Generator(np.random.PCG64(seed))
     stats: list[float] = []
+    n_invalid = 0
     for _ in range(n_bootstrap):
         sampled = rng.choice(unique, size=len(unique), replace=True)
         idx = np.concatenate([index[str(t)] for t in sampled])
         med = median_per_iteration_global_spearman(left[idx], right[idx])
-        if med is not None:
+        if med is None:
+            n_invalid += 1
+        else:
             stats.append(med)
     arr = np.asarray(stats, dtype=float)
     return {
         "n_bootstrap": int(arr.size),
         "n_bootstrap_requested": int(n_bootstrap),
+        "n_valid_bootstrap_replicates": int(arr.size),
+        "n_invalid_bootstrap_replicates": int(n_invalid),
+        "n_defined_iterations": iter_summary["n_defined_iterations"],
+        "n_undefined_iterations": iter_summary["n_undefined_iterations"],
+        "n_iterations": iter_summary["n_iterations"],
         "n_topics": len(unique),
         "estimand": PROJECTION_BOOTSTRAP_ESTIMAND,
         "statistic": "median_of_per_iteration_global_spearman",

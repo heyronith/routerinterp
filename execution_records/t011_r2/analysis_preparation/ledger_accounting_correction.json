@@ -1,0 +1,21 @@
+{
+  "baseline": "405f6dc8aeb157c73d5fdeac1d33fd834a73cb5c",
+  "measured_t011_r2_b_retained": {
+    "amount_usd": 0.238578,
+    "run_id": "T011-R2-B-paired-path-c-extraction"
+  },
+  "ok": true,
+  "post_run_billing_included": true,
+  "recomputed_attributable_usd": {
+    "t011_family": 12.430537,
+    "t011_r2": 0.238578,
+    "workspace_unique": 35.029683
+  },
+  "review": "IER-01-R2",
+  "spurious_row_removed": {
+    "amount_usd": 0.5,
+    "reason": "No Modal billing object; introduced by unit test writing to workspace ledger. Removed under attributable T011-R2-D accounting correction (R2-F3).",
+    "run_id": "T011-R2-C-test"
+  },
+  "task": "T011-R2-D"
+}

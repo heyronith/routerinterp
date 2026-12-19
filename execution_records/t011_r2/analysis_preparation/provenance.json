@@ -1,0 +1,18 @@
+{
+  "adversarial_regression": "r2_adversarial_regression.json",
+  "analysis_implementation_sha_at_archive": "6b5a2e4f1f22a3588d7f3771ce13cb918fe85222",
+  "baseline": "405f6dc8aeb157c73d5fdeac1d33fd834a73cb5c",
+  "extraction_execution_sha": "e0dce79d2adc358718cf2c64917d5ea9e448811c",
+  "genuine_analysis_executed": false,
+  "gpu_execution_authorized": false,
+  "ier_01_r2_archive_commit": "6b5a2e4f1f22a3588d7f3771ce13cb918fe85222",
+  "paid_modal_execution": false,
+  "paired_extraction_seal_commit": "530dab15fb1d9b00b5a4df00be05b30145855cce",
+  "preparation_budget_usd": 0.0,
+  "r2_f1_all_15_refused": true,
+  "review": "IER-01-R2",
+  "scientific_interpretation": false,
+  "t012": false,
+  "task": "T011-R2-D",
+  "working_tree_at_archive": "dirty"
+}

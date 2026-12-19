@@ -61,7 +61,7 @@ def _completed_payload(*, n_records: int = PILOT_N_RECORDS) -> dict:
 
 
 def test_task_is_r5() -> None:
-    assert TASK_ID == "T011-R2-C"
+    assert TASK_ID == "T011-R2-D"
     assert N_BOOTSTRAP == 2000
     assert BOOTSTRAP_ESTIMAND == "topic_clustered_median"
 

@@ -1,0 +1,204 @@
+{
+  "C00_control_valid": {
+    "accepted": true,
+    "defect": false,
+    "expected": "accept",
+    "gpu_jobs_executed": true
+  },
+  "C01_analyze_tampered_after_seal": {
+    "accepted": false,
+    "defect": false,
+    "expected": "refuse",
+    "refusal": "closeout stage hash mismatch for analyze.json: expected b8a30cab7f2b9113\u2026 observed 28239202e6b2ec47\u2026"
+  },
+  "C02_analyze_tampered_and_stage_hashes_resealed_in_same_dir": {
+    "accepted": true,
+    "defect": false,
+    "expected": "accept",
+    "gpu_jobs_executed": true
+  },
+  "C03_launch_app_id_only_as_nested_launch_id": {
+    "accepted": false,
+    "defect": false,
+    "expected": "refuse",
+    "refusal": "closeout consistency refused (IER-01-F4/R2-F1): launch missing top-level app_id/launch_id"
+  },
+  "C04_launch_ok_false_but_app_id_present": {
+    "accepted": false,
+    "defect": false,
+    "expected": "refuse",
+    "refusal": "closeout consistency refused (IER-01-F4/R2-F1): launch ok is not true"
+  },
+  "C05_launch_missing_execution_sha": {
+    "accepted": false,
+    "defect": false,
+    "expected": "refuse",
+    "refusal": "closeout consistency refused (IER-01-F4/R2-F1): launch missing execution_sha/git_commit_sha"
+  },
+  "C06_retrieve_missing_execution_sha": {
+    "accepted": false,
+    "defect": false,
+    "expected": "refuse",
+    "refusal": "closeout consistency refused (IER-01-F4/R2-F1): retrieve t011_r2_session_a_controlled missing execution_sha; retrieve t011_r2_session_b_controlled missing execution_sha"
+  },
+  "C07_retrieve_sessions_inconsistent_execution_sha": {
+    "accepted": false,
+    "defect": false,
+    "expected": "refuse",
+    "refusal": "closeout consistency refused (IER-01-F4/R2-F1): retrieve t011_r2_session_b_controlled execution_sha does not match launch; retrieve sessions have inconsistent execution_sha: ['e0dce79d2adc358718cf2c64917d5ea9e448811c', 'ffffffffffffffffffffffffffffffffffffffff"
+  },
+  "C08_retrieve_ok_false": {
+    "accepted": false,
+    "defect": false,
+    "expected": "refuse",
+    "refusal": "closeout consistency refused (IER-01-F4/R2-F1): retrieve ok is not true"
+  },
+  "C09_retrieve_not_genuine": {
+    "accepted": false,
+    "defect": false,
+    "expected": "refuse",
+    "refusal": "closeout consistency refused (IER-01-F4/R2-F1): retrieve genuine_artifacts is not true; retrieve is synthetic"
+  },
+  "C10_analyze_synthetic": {
+    "accepted": false,
+    "defect": false,
+    "expected": "refuse",
+    "refusal": "closeout consistency refused (IER-01-F4/R2-F1): analyze is synthetic; analyze genuine_retrieved_activations is false"
+  },
+  "C11_analyze_ok_false": {
+    "accepted": false,
+    "defect": false,
+    "expected": "refuse",
+    "refusal": "closeout consistency refused (IER-01-F4/R2-F1): analyze ok is not true"
+  },
+  "C12_analyze_missing_n_bootstrap": {
+    "accepted": false,
+    "defect": false,
+    "expected": "refuse",
+    "refusal": "closeout consistency refused (IER-01-F4/R2-F1): analyze missing n_bootstrap"
+  },
+  "C13_analyze_n_bootstrap_16": {
+    "accepted": false,
+    "defect": false,
+    "expected": "refuse",
+    "refusal": "closeout consistency refused (IER-01-F4/R2-F1): analyze n_bootstrap must be 2000; got 16"
+  },
+  "C14_analyze_execution_sha_mismatch": {
+    "accepted": false,
+    "defect": false,
+    "expected": "refuse",
+    "refusal": "closeout consistency refused (IER-01-F4/R2-F1): analyze execution_sha does not match launch"
+  },
+  "C15_monitor_and_stop_evidence_missing_app_id": {
+    "accepted": false,
+    "defect": false,
+    "expected": "refuse",
+    "refusal": "closeout consistency refused (IER-01-F4/R2-F1): monitor missing app_id; stop_evidence missing app_id"
+  },
+  "C16_monitor_app_id_mismatch": {
+    "accepted": false,
+    "defect": false,
+    "expected": "refuse",
+    "refusal": "closeout consistency refused (IER-01-F4/R2-F1): app_id mismatch launch=ap-SYNTH monitor=ap-OTHER"
+  },
+  "C17_monitor_not_verified_terminated": {
+    "accepted": false,
+    "defect": false,
+    "expected": "refuse",
+    "refusal": "closeout consistency refused (IER-01-F4/R2-F1): monitor verified_termination is not true"
+  },
+  "C18_retrieve_launch_id_mismatch": {
+    "accepted": false,
+    "defect": false,
+    "expected": "refuse",
+    "refusal": "closeout consistency refused (IER-01-F4/R2-F1): retrieve t011_r2_session_a_controlled launch_id != launch app_id"
+  },
+  "C19_analyze_activations_root_mismatch": {
+    "accepted": false,
+    "defect": false,
+    "expected": "refuse",
+    "refusal": "closeout consistency refused (IER-01-F4/R2-F1): analyze activations_root does not match retrieve destination"
+  },
+  "C20_analyze_activations_root_missing": {
+    "accepted": false,
+    "defect": false,
+    "expected": "refuse",
+    "refusal": "closeout consistency refused (IER-01-F4/R2-F1): analyze missing activations_root"
+  },
+  "C21_billing_missing": {
+    "accepted": false,
+    "defect": false,
+    "expected": "refuse",
+    "refusal": "closeout refuses gpu_jobs_executed without billing record (source + measured USD) (IER-01-F4)"
+  },
+  "C22_billing_source_empty": {
+    "accepted": false,
+    "defect": false,
+    "expected": "refuse",
+    "refusal": "billing.source required for paid closeout"
+  },
+  "C23_billing_negative": {
+    "accepted": false,
+    "defect": false,
+    "expected": "refuse",
+    "refusal": "billing.measured_usd must be finite and >= 0"
+  },
+  "C24_billing_infinite": {
+    "accepted": false,
+    "defect": false,
+    "expected": "refuse",
+    "refusal": "billing.measured_usd must be finite and >= 0"
+  },
+  "C25_billing_boolean": {
+    "accepted": false,
+    "defect": false,
+    "expected": "refuse",
+    "refusal": "billing.measured_usd must not be boolean"
+  },
+  "C26_billing_for_different_app": {
+    "accepted": false,
+    "defect": false,
+    "expected": "refuse",
+    "refusal": "billing.app_id ap-OTHER does not match launch app_id ap-SYNTH"
+  },
+  "C27_no_stage_hashes": {
+    "accepted": false,
+    "defect": false,
+    "expected": "refuse",
+    "refusal": "closeout requires stage_hashes.json written when stages ran (IER-01-F4; refuse tautological re-read verification)"
+  },
+  "D_historical_plus_synthetic_analyze": {
+    "530dab1_hashes_match": {
+      "launch.json": true,
+      "monitor.json": true,
+      "retrieve.json": true
+    },
+    "accepted": false,
+    "defect": false,
+    "expected": "refuse",
+    "refusal": "closeout consistency refused (IER-01-F4/R2-F1): analyze is synthetic; analyze genuine_retrieved_activations is false"
+  },
+  "P1_production_cli_seals_stages": {
+    "ok": true,
+    "write_stage_artifact_in_main": true
+  },
+  "all_r2_f1_refused": true,
+  "r2_f1_previously_accepted_now_refused": {
+    "C03_launch_app_id_only_as_nested_launch_id": true,
+    "C04_launch_ok_false_but_app_id_present": true,
+    "C05_launch_missing_execution_sha": true,
+    "C06_retrieve_missing_execution_sha": true,
+    "C07_retrieve_sessions_inconsistent_execution_sha": true,
+    "C08_retrieve_ok_false": true,
+    "C09_retrieve_not_genuine": true,
+    "C10_analyze_synthetic": true,
+    "C11_analyze_ok_false": true,
+    "C12_analyze_missing_n_bootstrap": true,
+    "C15_monitor_and_stop_evidence_missing_app_id": true,
+    "C20_analyze_activations_root_missing": true,
+    "C24_billing_infinite": true,
+    "C25_billing_boolean": true,
+    "C26_billing_for_different_app": true
+  },
+  "summary_defects": []
+}

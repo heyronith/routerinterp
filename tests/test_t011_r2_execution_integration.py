@@ -60,7 +60,7 @@ def _completed_payload() -> dict:
 
 
 def test_spec_task_and_ceiling() -> None:
-    assert TASK_ID == "T011-R2-C"
+    assert TASK_ID == "T011-R2-D"
     assert PILOT_PLANNING_CEILING_USD == 15.0
     assert HISTORICAL_PLANNING_CEILING_USD == 1.69
     assert N_BOOTSTRAP == 2000

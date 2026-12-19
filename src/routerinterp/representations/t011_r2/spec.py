@@ -4,13 +4,15 @@ from __future__ import annotations
 
 from routerinterp.representations.t011.spec import N_BOOTSTRAP as FROZEN_N_BOOTSTRAP
 
-TASK_ID = "T011-R2-C"
-TASK_LABEL = "T011-R2-C"
-PARENT_TASK_ID = "T011-R2-B"
-BASELINE = "b5b868359fcedd10174600999419a2198ede31b1"
+TASK_ID = "T011-R2-D"
+TASK_LABEL = "T011-R2-D"
+PARENT_TASK_ID = "T011-R2-C"
+BASELINE = "405f6dc8aeb157c73d5fdeac1d33fd834a73cb5c"
 BASELINE_COMMIT = BASELINE
 # Frozen Path-C extraction commit (do not overwrite with analysis implementation SHA).
 EXECUTION_SHA_T011_R2_B = "e0dce79d2adc358718cf2c64917d5ea9e448811c"
+# Git-committed paired_extraction artifact_hashes.json seal (R2-F2).
+PAIRED_EXTRACTION_SEAL_COMMIT = "530dab15fb1d9b00b5a4df00be05b30145855cce"
 EVIDENCE_DIRNAME = "t011_r2"
 PROTOCOL_DIRNAME = "protocol"
 READINESS_DIRNAME = "readiness"
@@ -20,6 +22,7 @@ EXECUTION_INTEGRATION_DIRNAME = "execution_integration"
 IER_01_REMEDIATION_DIRNAME = "ier_01_remediation"
 PAIRED_EXTRACTION_DIRNAME = "paired_extraction"
 CLOSEOUT_CORRECTION_DIRNAME = "closeout_correction"
+ANALYSIS_PREPARATION_DIRNAME = "analysis_preparation"
 PARENT_EVIDENCE_DIRNAME = "t011_r1"
 VOLUME_REMOTE_PREFIX = "t011_r2"
 MODELS_VOLUME_NAME = "routerinterp-models"
@@ -96,6 +99,17 @@ PRODUCTION_RESOURCE_SPEC = {
     "single_use_containers": True,
 }
 AGGREGATE_WATCHDOG_SECONDS = 2110.0  # 1800 + 300 + 10 buffer
+
+# Modal CPU analysis preparation (T011-R2-D; paid launch not authorized here).
+ANALYSIS_CPU_APP_NAME = "routerinterp-t011-r2-cpu-analysis"
+ANALYSIS_CPU_CORES = 8.0
+ANALYSIS_CPU_MEMORY_GIB = 32.0
+ANALYSIS_CPU_MAX_RUNTIME_SECONDS = 3600.0
+ANALYSIS_CPU_STARTUP_TIMEOUT_SECONDS = 300.0
+ANALYSIS_CPU_WATCHDOG_SECONDS = 4000.0  # runtime + startup + buffer
+ANALYSIS_CPU_RUN_ID = "T011-R2-D-cpu-analysis-prep"
+# Conservative single-container envelope for genuine analyze on preserved activations.
+ANALYSIS_CPU_PROJECTED_ENVELOPE_USD = 2.50
 
 # Extraction pins (Path-C; match T010-B-R1 identity).
 EXTRACTION_PINS = {

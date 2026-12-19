@@ -19,7 +19,6 @@ from routerinterp.representations.t011_r2.metrics import (
     Decision,
     decide_threshold_with_precision,
     evaluate_activation_gate,
-    median_per_iteration_global_spearman,
     paired_cosine,
     paired_l2,
     spearman_rho,
@@ -31,6 +30,7 @@ from routerinterp.representations.t011_r2.metrics import (
 from routerinterp.representations.t011_r2.spec import (
     ACCEPTANCE_CRITERIA,
     AGGREGATION_RULES,
+    N_BOOTSTRAP,
     N_ITERATIONS,
     PAIRWISE_COMPARES,
     PRESCRIBED_CONTRASTS,
@@ -320,6 +320,10 @@ def compare_projection_pairs(
     (2,000 replicates by default). No within-topic Spearman pooling and no
     fabricated fallback replicates. Threshold remains 0.90.
     """
+    from routerinterp.representations.t011_r2.metrics import (
+        per_iteration_global_spearman_summary,
+    )
+
     n, n_iter = left.shape
     if n_iter != N_ITERATIONS:
         raise ValueError(f"expected {N_ITERATIONS} iterations, got {n_iter}")
@@ -329,7 +333,8 @@ def compare_projection_pairs(
     for iteration in range(n_iter):
         rho = spearman_rho(left[:, iteration], right[:, iteration])
         per_iter[str(iteration)] = {"spearman": rho}
-    observed = median_per_iteration_global_spearman(left, right)
+    iter_summary = per_iteration_global_spearman_summary(left, right)
+    observed = iter_summary["observed_median"]
     boot = topic_clustered_bootstrap_projection_spearman(
         left,
         right,
@@ -341,14 +346,35 @@ def compare_projection_pairs(
     if boot.get("observed_median") is None and observed is not None:
         boot = dict(boot)
         boot["observed_median"] = observed
-    decision = decide_threshold_with_precision(
-        observed=boot.get("observed_median"),
-        ci95_low=boot.get("ci95_low"),
-        ci95_high=boot.get("ci95_high"),
-        minimum=float(ACCEPTANCE_CRITERIA["projection_spearman_identical_sample_min"]),
-        max_width=float(ACCEPTANCE_CRITERIA["max_ci_width_for_decisive_call"]),
-        n_clusters=boot.get("n_topics"),
+    n_defined = int(
+        boot.get("n_defined_iterations") or iter_summary["n_defined_iterations"]
     )
+    n_valid = int(
+        boot.get("n_valid_bootstrap_replicates")
+        if boot.get("n_valid_bootstrap_replicates") is not None
+        else boot.get("n_bootstrap") or 0
+    )
+    # R2-F4: production requires 8 defined iterations and 2,000 valid replicates.
+    # Test-only smaller n_bootstrap still requires every requested replicate.
+    min_valid_required = (
+        int(N_BOOTSTRAP) if int(n_bootstrap) >= int(N_BOOTSTRAP) else int(n_bootstrap)
+    )
+    insufficient_precision = (
+        n_defined < int(N_ITERATIONS) or n_valid < min_valid_required
+    )
+    if insufficient_precision:
+        decision: Decision = "inconclusive"
+    else:
+        decision = decide_threshold_with_precision(
+            observed=boot.get("observed_median"),
+            ci95_low=boot.get("ci95_low"),
+            ci95_high=boot.get("ci95_high"),
+            minimum=float(
+                ACCEPTANCE_CRITERIA["projection_spearman_identical_sample_min"]
+            ),
+            max_width=float(ACCEPTANCE_CRITERIA["max_ci_width_for_decisive_call"]),
+            n_clusters=boot.get("n_topics"),
+        )
     return {
         "pair": pair_name,
         "per_iteration": per_iter,
@@ -356,6 +382,11 @@ def compare_projection_pairs(
         "decision": decision,
         "n": n,
         "n_iter": n_iter,
+        "n_defined_iterations": n_defined,
+        "n_valid_bootstrap_replicates": n_valid,
+        "min_defined_iterations_required": int(N_ITERATIONS),
+        "min_valid_bootstrap_replicates_required": min_valid_required,
+        "insufficient_precision": insufficient_precision,
         "spearman": "tie_aware_average_ranks",
         "estimand": (
             "median_across_iterations_of_global_tie_aware_spearman;"

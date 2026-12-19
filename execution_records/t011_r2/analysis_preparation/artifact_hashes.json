@@ -1,0 +1,42 @@
+{
+  "REPORT.md": {
+    "bytes": 1367,
+    "sha256": "f1e4b6e5bbdd396d96551afa4ac0136eb5d7dc230fe7eade5d3be2b20b86a80f"
+  },
+  "cpu_analysis_envelope.json": {
+    "bytes": 2598,
+    "sha256": "63ee0ae4929d60786e2fc4df867abeb95dcb2190298140639065b701314006fa"
+  },
+  "expenditure_separation.json": {
+    "bytes": 2675,
+    "sha256": "2456fa14a03c5d104de6fe3eaef9484e0f52948282a555f4a039be7b1225bceb"
+  },
+  "ledger_accounting_correction.json": {
+    "bytes": 658,
+    "sha256": "2ff8ad0f6136adea8b70b3a252262157e1096777fb0e0923d1cc282ca51e5ef7"
+  },
+  "provenance.json": {
+    "bytes": 752,
+    "sha256": "de015b2bb719b82e5379da68ffb4309e34cdf817eee67907e268d336af4af730"
+  },
+  "r2_adversarial_regression.json": {
+    "bytes": 7361,
+    "sha256": "cb096727750d57ac2df6d5f1039637e1e3c1e3f425f1a0758fe36b7c6e33e551"
+  },
+  "r2_adversarial_regression.py": {
+    "bytes": 14581,
+    "sha256": "afc98b12de5e7248360cb4613398f19d6c2f43b408f2425020b179c8e0a868f8"
+  },
+  "synthetic_fixture/left.npy": {
+    "bytes": 1664,
+    "sha256": "1e5621968f4adf19d39a482fdf67c81f7d5536111984d0df22279c8c86c01fea"
+  },
+  "synthetic_fixture/right.npy": {
+    "bytes": 1664,
+    "sha256": "5ead3e194d60726c80ff0073f4b7cb5cf01b7a47fdb2e693180919d118645f4a"
+  },
+  "synthetic_fixture/topics.json": {
+    "bytes": 195,
+    "sha256": "4c13bef34aab5adc0dcfb96849a07d551927452093d1d5b966d5094bf4eb8c09"
+  }
+}

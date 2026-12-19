@@ -132,12 +132,35 @@ def _matches_markers(description: str, markers: tuple[str, ...]) -> bool:
     return any(marker in text for marker in markers)
 
 
+def dedupe_billing_rows(
+    rows: Iterable[Mapping[str, Any]],
+) -> list[dict[str, Any]]:
+    """Collapse overlapping exports by (object_id, interval_start, resource)."""
+    by_key: dict[tuple[str, str | None, str], dict[str, Any]] = {}
+    for row in rows:
+        if not isinstance(row, Mapping):
+            continue
+        key = (
+            _row_object_id(row),
+            str(row.get("interval_start")) if row.get("interval_start") else None,
+            str(row.get("resource") or ""),
+        )
+        enriched = dict(row)
+        by_key[key] = enriched
+    return list(by_key.values())
+
+
 def unique_billing_by_object(
     rows: Iterable[Mapping[str, Any]],
 ) -> dict[str, dict[str, Any]]:
-    """Deduplicate spend by Modal object_id (app id)."""
+    """Deduplicate spend by Modal object_id (app id).
+
+    Overlapping archived exports (month + post-run) are first collapsed by
+    ``(object_id, interval_start, resource)`` so the same charge is not summed
+    twice (R2-F3).
+    """
     by: dict[str, dict[str, Any]] = {}
-    for row in rows:
+    for row in dedupe_billing_rows(rows):
         oid = _row_object_id(row)
         cost = _row_cost(row)
         desc = _row_description(row)
@@ -440,6 +463,7 @@ def billing_rows_from_saved_reports(paths: Iterable[Path]) -> list[dict[str, Any
 
 
 def archived_billing_raw_paths() -> list[Path]:
+    """Month exports plus post-run billing (R2-F3 expenditure reconciliation)."""
     from routerinterp.datasets.paths import repo_root
     from routerinterp.representations.t011_r2.spec import (
         EVIDENCE_DIRNAME,
@@ -456,6 +480,8 @@ def archived_billing_raw_paths() -> list[Path]:
     paths = [
         raw / "ronithworks_2026-12.json",
         raw / "heyronith_2026-12.json",
+        raw / "ronithworks_post_run.json",
+        raw / "heyronith_post_run.json",
     ]
     missing = [p for p in paths if not p.is_file()]
     if missing:

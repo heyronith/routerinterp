@@ -617,12 +617,23 @@ def analyze_retrieved_activations(
     allow_synthetic: bool = False,
     allow_mock_artifacts: bool = False,
     allow_test_bootstrap: bool = False,
+    retrieve_manifest: Path | dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Scientific analysis over genuine retrieved activations.
 
     Production defaults to frozen ``N_BOOTSTRAP`` (2000). Smaller bootstrap
     counts require ``allow_test_bootstrap=True`` (test-only).
     """
+    from routerinterp.execution.provenance import require_verified_git_sha
+    from routerinterp.representations.t011_r2.integrity import (
+        verify_activation_integrity_against_manifest,
+    )
+    from routerinterp.representations.t011_r2.spec import (
+        EVIDENCE_DIRNAME,
+        EXECUTION_SHA_T011_R2_B,
+        PAIRED_EXTRACTION_DIRNAME,
+    )
+
     if allow_synthetic:
         raise PreflightError(
             "production analyze_retrieved_activations refuses allow_synthetic; "
@@ -635,6 +646,27 @@ def analyze_retrieved_activations(
             f"production analysis requires n_bootstrap={N_BOOTSTRAP}; "
             f"got {n_bootstrap} (IER-01-F2)"
         )
+    analysis_implementation_sha, _tree = require_verified_git_sha(allow_dirty=True)
+    activation_integrity = None
+    if not allow_mock_artifacts:
+        if retrieve_manifest is None:
+            retrieve_manifest = (
+                Path(root)
+                / "execution_records"
+                / EVIDENCE_DIRNAME
+                / PAIRED_EXTRACTION_DIRNAME
+                / "retrieve.json"
+            )
+        activation_integrity = verify_activation_integrity_against_manifest(
+            activations_root=activations_root,
+            retrieve_manifest=retrieve_manifest,
+            expected_execution_sha=expected_execution_sha or EXECUTION_SHA_T011_R2_B,
+        )
+        if not activation_integrity.get("ok"):
+            raise PreflightError(
+                "activation integrity against committed retrieve manifest failed "
+                "(R2-F5)"
+            )
     rows = load_pilot_extraction_rows(root)
     historical = load_historical_pilot_activations(root)
     retrieved, provenance = load_retrieved_session_activations(
@@ -685,11 +717,16 @@ def analyze_retrieved_activations(
         "n_bootstrap": int(n_bootstrap),
         "frozen_directions_status": frozen_status,
         "activations_root": str(activations_root),
+        "execution_sha": str(expected_execution_sha),
+        "analysis_implementation_sha": analysis_implementation_sha,
+        "extraction_execution_sha": str(expected_execution_sha),
+        "activation_integrity": activation_integrity,
         "extractor_provenance": {
             sid: {
                 "extractor_kind": b.get("extractor_kind"),
                 "container_id": b.get("container_id"),
                 "model_init_id": b.get("model_init_id"),
+                "execution_sha": b.get("execution_sha"),
             }
             for sid, b in provenance["bindings"].items()
         },
@@ -722,8 +759,9 @@ def record_execution_status(
         append_measured_cost_to_ledger,
         assert_closeout_consistency,
         default_closeout_run_id,
+        gpu_jobs_executed_from_launch,
         require_billing_for_gpu_jobs,
-        verify_stage_hashes,
+        verify_closeout_artifact_seals,
     )
 
     if require_clean_tree and working_tree == "dirty":
@@ -734,12 +772,9 @@ def record_execution_status(
         if not artifact_dir:
             raise PreflightError("closeout requires artifact_dir")
         artifact_dir = Path(artifact_dir)
-        required = ("launch.json", "monitor.json", "retrieve.json", "analyze.json")
-        missing = [name for name in required if not (artifact_dir / name).is_file()]
-        if missing:
-            raise PreflightError(f"closeout missing required artifacts: {missing}")
-        # Prefer sealed stage hashes written when each stage ran.
-        stage_hash_report = verify_stage_hashes(artifact_dir)
+        # Git-committed 530dab1 seal for historical extraction when matched;
+        # analyze always sealed at runtime (R2-F2).
+        stage_hash_report = verify_closeout_artifact_seals(artifact_dir)
         # Load canonical payloads from sealed files (CLI must not bypass hashes).
         launch = json.loads(
             (artifact_dir / "launch.json").read_text(encoding="utf-8")
@@ -753,15 +788,7 @@ def record_execution_status(
         analyze = json.loads(
             (artifact_dir / "analyze.json").read_text(encoding="utf-8")
         )
-    gpu_jobs_executed = bool(
-        launch
-        and launch.get("ok")
-        and not launch.get("refused")
-        and (
-            launch.get("app_id")
-            or (launch.get("launch") or {}).get("app_id")
-        )
-    )
+    gpu_jobs_executed = gpu_jobs_executed_from_launch(launch)
     if require_artifacts and gpu_jobs_executed:
         consistency = assert_closeout_consistency(
             launch=launch or {},
@@ -769,8 +796,13 @@ def record_execution_status(
             retrieve=retrieve or {},
             analyze=analyze or {},
         )
+    launch_app_id = (consistency or {}).get("app_id") or (
+        (launch or {}).get("app_id") or (launch or {}).get("launch_id")
+    )
     billing_gate = require_billing_for_gpu_jobs(
-        gpu_jobs_executed=gpu_jobs_executed, billing=billing
+        gpu_jobs_executed=gpu_jobs_executed,
+        billing=billing,
+        launch_app_id=str(launch_app_id) if launch_app_id else None,
     )
     measured = float(expenditure_usd)
     if billing and billing.get("measured_usd") is not None:
