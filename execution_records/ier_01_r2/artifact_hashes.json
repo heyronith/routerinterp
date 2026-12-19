@@ -1,0 +1,57 @@
+{
+ "IER-01-R2.md": {
+  "bytes": 12470,
+  "sha256": "7aa511a6ac9b10a2b424dbe4c124e96ef7c05fbce33ceea472e56c527e4fe2ac"
+ },
+ "_reviewed_evidence_sha256": {
+  "closeout_correction/R1N1_ESTIMAND_CLARIFICATION.md": "278f84b65d8ac33af360bfe723c71779d4fbc3a723b2a21552fe71c97ec8163d",
+  "closeout_correction/activation_integrity.json": "24d3ebdb47d263e6ef20d3cb37cb41deb02bc151c7838699e556963198ec6b8c",
+  "closeout_correction/expenditure_separation.json": "ae49ce31be21574dbc4d6e46d1567b85d2ca2136d0a6e3e7cca3d62860823735",
+  "closeout_correction/provenance.json": "bbf264a67537d1fe5a459ebe21ba046c7a23a969638eefb7d3726cd9a08e4233",
+  "paired_extraction/artifact_hashes.json": "bd367833804b05026cba95ba6bec16dbc371e1001b662f472958584a002bbda8",
+  "paired_extraction/billing_post_run.json": "f94aa4e79b9275c0b158975bc263eb5a007b04d93032aca9c7dd210a977a1549",
+  "paired_extraction/launch.json": "f696b564b0dd4dfe881f2c04476a2849892f70182be539ea4cd0752ecc0954a0",
+  "paired_extraction/monitor.json": "158a2fd0d1dc1eb1a1c2769bc9029a2141a2f0b55833cb21e40a898f3907bca3",
+  "paired_extraction/retrieve.json": "c382a4118fa24d76448aa8710febf1e09285918cb91a2d18f1c24f3000841494"
+ },
+ "ci_evidence.json": {
+  "bytes": 342,
+  "sha256": "4961f2ab869f9a7de1e718a9291de776044a7bb15d9e80d5288fe5f9b00f5891"
+ },
+ "findings.json": {
+  "bytes": 6406,
+  "sha256": "d2c98afadcf07a3138e4dd6c04a97eddc69540ec8035a3f107b81dfa4db80830"
+ },
+ "local_verification/admin_checks.py": {
+  "bytes": 7926,
+  "sha256": "cf76c68ee2d6c7879933bbf9f6913a2f9562f8e896756104dcb841e94da2d9e4"
+ },
+ "local_verification/admin_checks_output.json": {
+  "bytes": 6109,
+  "sha256": "7997daa5a0a9f4aa4f21817bd18c9e4a76177979ad08f0480ea2c9e3ece89cf2"
+ },
+ "local_verification/f4_checks.py": {
+  "bytes": 12654,
+  "sha256": "a2304dbadb75184f8673bde33b54ee03f16b8c86a2ab1217b5ab4e4bc6f43ad4"
+ },
+ "local_verification/f4_checks_output.json": {
+  "bytes": 10949,
+  "sha256": "521e91f9996ede089697d7b270538e2b70b38b9db02a85b97ccb205a13bcab0a"
+ },
+ "local_verification/junit_t011_r2.xml": {
+  "bytes": 5132,
+  "sha256": "e898baacbef5358d7c434302c6fc8c934b08d1230ad1a66d6be1dd8abd753537"
+ },
+ "local_verification/stat_checks.py": {
+  "bytes": 7128,
+  "sha256": "c5b229f74706d0dc7e5def4cba56817bb945da586d51751b16b7ae8eb74f33b7"
+ },
+ "local_verification/stat_checks_output.json": {
+  "bytes": 3369,
+  "sha256": "ab6a733024818502ed437b32737df0a750e2bedb56555dd59f1cb1077e2abb77"
+ },
+ "provenance.json": {
+  "bytes": 1132,
+  "sha256": "45cbad515e4b6f8319b70f47e7126a0a9223e00178f74d25fc654f3a69b89773"
+ }
+}

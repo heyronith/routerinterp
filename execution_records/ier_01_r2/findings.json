@@ -1,0 +1,156 @@
+{
+ "analysis_conditions": [
+  "clean tree at one recorded commit; no --allow-mock-artifacts / --allow-test-bootstrap; --execution-sha e0dce79",
+  "rerun integrity.verify_activation_integrity_against_manifest against committed paired_extraction/retrieve.json (530dab1) in the same session; archive result with analysis output",
+  "commit analysis output unmodified with SHA-256 and analysis commit SHA; stop for review before interpretation or closeout",
+  "report per projection gate: iterations with defined correlation and valid bootstrap replicates; <8 or <2000 treated as inconclusive pending review"
+ ],
+ "blinding": {
+  "analysis_output_read": false,
+  "cross_session_hash_equality_compared": false,
+  "effect_sizes_inspected": false,
+  "genuine_activations_loaded": false
+ },
+ "decisions": {
+  "scientific_analysis": "APPROVE WITH CONDITIONS",
+  "scientific_closeout": "REJECT"
+ },
+ "execution_sha_preserved": "e0dce79d2adc358718cf2c64917d5ea9e448811c",
+ "findings": [
+  {
+   "accepted_cases": [
+    "C03_launch_app_id_only_as_nested_launch_id",
+    "C04_launch_ok_false_but_app_id_present",
+    "C05_launch_missing_execution_sha",
+    "C06_retrieve_missing_execution_sha",
+    "C07_retrieve_sessions_inconsistent_execution_sha",
+    "C08_retrieve_ok_false",
+    "C09_retrieve_not_genuine",
+    "C10_analyze_synthetic",
+    "C11_analyze_ok_false",
+    "C12_analyze_missing_n_bootstrap",
+    "C15_monitor_and_stop_evidence_missing_app_id",
+    "C20_analyze_activations_root_missing",
+    "C24_billing_infinite",
+    "C25_billing_boolean",
+    "C26_billing_for_different_app"
+   ],
+   "blocks": "closeout",
+   "class": "engineering/administrative",
+   "id": "R2-F1",
+   "references": [
+    "src/routerinterp/representations/t011_r2/closeout.py:112-204",
+    "src/routerinterp/representations/t011_r2/closeout.py:229",
+    "src/routerinterp/representations/t011_r2/lifecycle.py:756-764",
+    "src/routerinterp/representations/t011_r2/lifecycle.py:677-697"
+   ],
+   "severity": "Major",
+   "summary": "Closeout consistency is presence-conditional; adversarial cases accepted"
+  },
+  {
+   "blocks": "closeout",
+   "class": "engineering/administrative",
+   "id": "R2-F2",
+   "references": [
+    "src/routerinterp/representations/t011_r2/command.py:653-724",
+    "src/routerinterp/representations/t011_r2/closeout.py:32-89",
+    "execution_records/t011_r2/paired_extraction/artifact_hashes.json"
+   ],
+   "severity": "Major",
+   "summary": "Stage seals not written by production CLI and absent from archive; closeout cannot bind to the 530dab1 git-committed seal; post-hoc-sealed genuine extraction + synthetic analyze accepted"
+  },
+  {
+   "blocks": "closeout",
+   "class": "administrative",
+   "id": "R2-F3",
+   "recorded_vs_recomputed": {
+    "all_workspace": [
+     34.791105,
+     35.029683
+    ],
+    "t011_family": [
+     12.191959,
+     12.43054
+    ],
+    "t011_r2": [
+     0.0,
+     0.238578
+    ]
+   },
+   "references": [
+    "execution_records/t011_r2/closeout_correction/expenditure_separation.json",
+    "src/routerinterp/representations/t011_r2/expenditure.py:442",
+    "src/routerinterp/representations/t011_r2/expenditure.py:490"
+   ],
+   "severity": "Major",
+   "summary": "Spurious $0.50 T011-R2-C-test ledger row (no billing object; origin undeterminable; current pytest isolated); expenditure totals computed from pre-run exports only"
+  },
+  {
+   "blocks": null,
+   "class": "statistical (non-material)",
+   "id": "R2-F4",
+   "references": [
+    "src/routerinterp/representations/t011_r2/metrics.py:47",
+    "src/routerinterp/representations/t011_r2/metrics.py:132",
+    "src/routerinterp/representations/t011_r2/metrics.py:170"
+   ],
+   "severity": "Minor",
+   "summary": "Undefined iteration correlations, non-finite records and invalid bootstrap replicates are silently excluded; decision still issued; unreachable for finite activations"
+  },
+  {
+   "blocks": "analysis condition",
+   "class": "provenance",
+   "id": "R2-F5",
+   "references": [
+    "src/routerinterp/representations/t011_r2/lifecycle.py:677-697",
+    "src/routerinterp/representations/t011_r2/integrity.py"
+   ],
+   "severity": "Minor",
+   "summary": "Analyze output lacks analysis code SHA and execution SHA; analyze verifies against local checkpoint binding, not committed manifest; integrity.py not wired in"
+  },
+  {
+   "blocks": null,
+   "class": "administrative",
+   "id": "R2-F6",
+   "severity": "Minor",
+   "summary": "closeout_correction evidence generated from dirty tree; activation_integrity.json references local absolute path (reported, not reproduced)"
+  },
+  {
+   "blocks": null,
+   "class": "administrative",
+   "id": "R2-F7",
+   "severity": "Advisory",
+   "summary": "artifact_hashes.json self-entry cannot match; 8 later git-committed files not in seal list"
+  },
+  {
+   "blocks": null,
+   "class": "administrative",
+   "id": "R2-F8",
+   "severity": "Advisory",
+   "summary": "Observed runtime image id differs from pin; runtime pins verified; record image lineage"
+  },
+  {
+   "blocks": null,
+   "class": "engineering",
+   "id": "R2-F9",
+   "severity": "Advisory",
+   "summary": "In-directory seal rewritable with artifact (tamper+reseal accepted); git commit is operative seal; T011-R1 CPU authorization still active"
+  }
+ ],
+ "material_statistical_blockers": [],
+ "objective_results": {
+  "1_R1N1": "RESOLVED: observed statistic and topic-clustered CI equal an independent scipy reference (<1e-12) in 6 synthetic layouts incl. former fallback; no zero-width CIs",
+  "2_frozen_protocol": "UNCHANGED: thresholds, contrasts, N_BOOTSTRAP=2000, frozen JSON records; two attributed descriptive aggregation keys added",
+  "3_F4_adversarial": "NOT RESOLVED: 15/27 adversarial closeout cases accepted",
+  "4_stage_hash_sealing": "NOT ACHIEVED: production CLI never writes stage_hashes.json; archive has none; closeout cannot bind to git-committed 530dab1 seal",
+  "5_ledger": "DEFICIENT: spurious $0.50 T011-R2-C-test row; T011-R2 recorded $0 vs $0.238578 billed; family $12.191959 vs $12.43054",
+  "6_integrity_authorization": "VERIFIED (reported integrity record not reproducible; GPU_EXECUTION_AUTHORIZED=False; T011-R2 authorizations disabled)"
+ },
+ "prior_dispositions": {
+  "IER-01-F4": "NOT RESOLVED (see R2-F1, R2-F2)",
+  "IER-01-R1-N1": "RESOLVED",
+  "IER-01-R1-N2": "UNRESOLVED (carried; advisory)"
+ },
+ "review": "IER-01-R2",
+ "reviewed_head": "405f6dc8aeb157c73d5fdeac1d33fd834a73cb5c"
+}

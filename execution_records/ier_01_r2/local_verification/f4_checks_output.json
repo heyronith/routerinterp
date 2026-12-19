@@ -1,0 +1,394 @@
+{
+ "C00_control_valid": {
+  "accepted": true,
+  "gpu_jobs_executed": true,
+  "analyze_synthetic": false,
+  "retrieve_ok": true,
+  "retrieve_genuine": true,
+  "analyze_ok": true,
+  "n_bootstrap": 2000,
+  "expenditure_usd": 0.1,
+  "billing_required": true,
+  "consistency_checked": true,
+  "ledger_after": {
+   "SYNTH-closeout": 0.1
+  },
+  "expected": "accept",
+  "defect": false
+ },
+ "C01_analyze_tampered_after_seal": {
+  "accepted": false,
+  "refusal": "routerinterp.execution.budget_types.PreflightError: closeout stage hash mismatch for analyze.json: expected f715d2094cdb73a4\u2026 observed c9bdbe48fdebb799\u2026",
+  "expected": "refuse",
+  "defect": false
+ },
+ "C02_analyze_tampered_and_stage_hashes_resealed_in_same_dir": {
+  "accepted": true,
+  "gpu_jobs_executed": true,
+  "analyze_synthetic": false,
+  "retrieve_ok": true,
+  "retrieve_genuine": true,
+  "analyze_ok": true,
+  "n_bootstrap": 2000,
+  "expenditure_usd": 0.1,
+  "billing_required": true,
+  "consistency_checked": true,
+  "ledger_after": {
+   "SYNTH-closeout": 0.1
+  },
+  "expected": "accept (advisory: in-directory seal)",
+  "defect": false
+ },
+ "C03_launch_app_id_only_as_nested_launch_id": {
+  "accepted": true,
+  "gpu_jobs_executed": false,
+  "analyze_synthetic": false,
+  "retrieve_ok": true,
+  "retrieve_genuine": true,
+  "analyze_ok": true,
+  "n_bootstrap": 2000,
+  "expenditure_usd": 0.1,
+  "billing_required": false,
+  "consistency_checked": false,
+  "ledger_after": {},
+  "expected": "refuse",
+  "defect": true
+ },
+ "C04_launch_ok_false_but_app_id_present": {
+  "accepted": true,
+  "gpu_jobs_executed": false,
+  "analyze_synthetic": false,
+  "retrieve_ok": true,
+  "retrieve_genuine": true,
+  "analyze_ok": true,
+  "n_bootstrap": 2000,
+  "expenditure_usd": 0.1,
+  "billing_required": false,
+  "consistency_checked": false,
+  "ledger_after": {},
+  "expected": "refuse",
+  "defect": true
+ },
+ "C05_launch_missing_execution_sha": {
+  "accepted": true,
+  "gpu_jobs_executed": true,
+  "analyze_synthetic": false,
+  "retrieve_ok": true,
+  "retrieve_genuine": true,
+  "analyze_ok": true,
+  "n_bootstrap": 2000,
+  "expenditure_usd": 0.1,
+  "billing_required": true,
+  "consistency_checked": true,
+  "ledger_after": {
+   "SYNTH-closeout": 0.1
+  },
+  "expected": "refuse",
+  "defect": true
+ },
+ "C06_retrieve_missing_execution_sha": {
+  "accepted": true,
+  "gpu_jobs_executed": true,
+  "analyze_synthetic": false,
+  "retrieve_ok": true,
+  "retrieve_genuine": true,
+  "analyze_ok": true,
+  "n_bootstrap": 2000,
+  "expenditure_usd": 0.1,
+  "billing_required": true,
+  "consistency_checked": true,
+  "ledger_after": {
+   "SYNTH-closeout": 0.1
+  },
+  "expected": "refuse",
+  "defect": true
+ },
+ "C07_retrieve_sessions_inconsistent_execution_sha": {
+  "accepted": true,
+  "gpu_jobs_executed": true,
+  "analyze_synthetic": false,
+  "retrieve_ok": true,
+  "retrieve_genuine": true,
+  "analyze_ok": true,
+  "n_bootstrap": 2000,
+  "expenditure_usd": 0.1,
+  "billing_required": true,
+  "consistency_checked": true,
+  "ledger_after": {
+   "SYNTH-closeout": 0.1
+  },
+  "expected": "refuse",
+  "defect": true
+ },
+ "C08_retrieve_ok_false": {
+  "accepted": true,
+  "gpu_jobs_executed": true,
+  "analyze_synthetic": false,
+  "retrieve_ok": false,
+  "retrieve_genuine": true,
+  "analyze_ok": true,
+  "n_bootstrap": 2000,
+  "expenditure_usd": 0.1,
+  "billing_required": true,
+  "consistency_checked": true,
+  "ledger_after": {
+   "SYNTH-closeout": 0.1
+  },
+  "expected": "refuse",
+  "defect": true
+ },
+ "C09_retrieve_not_genuine": {
+  "accepted": true,
+  "gpu_jobs_executed": true,
+  "analyze_synthetic": false,
+  "retrieve_ok": true,
+  "retrieve_genuine": false,
+  "analyze_ok": true,
+  "n_bootstrap": 2000,
+  "expenditure_usd": 0.1,
+  "billing_required": true,
+  "consistency_checked": true,
+  "ledger_after": {
+   "SYNTH-closeout": 0.1
+  },
+  "expected": "refuse",
+  "defect": true
+ },
+ "C10_analyze_synthetic": {
+  "accepted": true,
+  "gpu_jobs_executed": true,
+  "analyze_synthetic": true,
+  "retrieve_ok": true,
+  "retrieve_genuine": true,
+  "analyze_ok": true,
+  "n_bootstrap": 2000,
+  "expenditure_usd": 0.1,
+  "billing_required": true,
+  "consistency_checked": true,
+  "ledger_after": {
+   "SYNTH-closeout": 0.1
+  },
+  "expected": "refuse",
+  "defect": true
+ },
+ "C11_analyze_ok_false": {
+  "accepted": true,
+  "gpu_jobs_executed": true,
+  "analyze_synthetic": false,
+  "retrieve_ok": true,
+  "retrieve_genuine": true,
+  "analyze_ok": false,
+  "n_bootstrap": 2000,
+  "expenditure_usd": 0.1,
+  "billing_required": true,
+  "consistency_checked": true,
+  "ledger_after": {
+   "SYNTH-closeout": 0.1
+  },
+  "expected": "refuse",
+  "defect": true
+ },
+ "C12_analyze_missing_n_bootstrap": {
+  "accepted": true,
+  "gpu_jobs_executed": true,
+  "analyze_synthetic": false,
+  "retrieve_ok": true,
+  "retrieve_genuine": true,
+  "analyze_ok": true,
+  "n_bootstrap": null,
+  "expenditure_usd": 0.1,
+  "billing_required": true,
+  "consistency_checked": true,
+  "ledger_after": {
+   "SYNTH-closeout": 0.1
+  },
+  "expected": "refuse",
+  "defect": true
+ },
+ "C13_analyze_n_bootstrap_16": {
+  "accepted": false,
+  "refusal": "routerinterp.execution.budget_types.PreflightError: closeout consistency refused (IER-01-F4): analyze n_bootstrap must be 2000; got 16",
+  "expected": "refuse",
+  "defect": false
+ },
+ "C14_analyze_execution_sha_mismatch": {
+  "accepted": false,
+  "refusal": "routerinterp.execution.budget_types.PreflightError: closeout consistency refused (IER-01-F4): analyze execution_sha does not match launch",
+  "expected": "refuse",
+  "defect": false
+ },
+ "C15_monitor_and_stop_evidence_missing_app_id": {
+  "accepted": true,
+  "gpu_jobs_executed": true,
+  "analyze_synthetic": false,
+  "retrieve_ok": true,
+  "retrieve_genuine": true,
+  "analyze_ok": true,
+  "n_bootstrap": 2000,
+  "expenditure_usd": 0.1,
+  "billing_required": true,
+  "consistency_checked": true,
+  "ledger_after": {
+   "SYNTH-closeout": 0.1
+  },
+  "expected": "refuse",
+  "defect": true
+ },
+ "C16_monitor_app_id_mismatch": {
+  "accepted": false,
+  "refusal": "routerinterp.execution.budget_types.PreflightError: closeout consistency refused (IER-01-F4): app_id mismatch launch=ap-SYNTH monitor=ap-OTHER",
+  "expected": "refuse",
+  "defect": false
+ },
+ "C17_monitor_not_verified_terminated": {
+  "accepted": false,
+  "refusal": "routerinterp.execution.budget_types.PreflightError: closeout consistency refused (IER-01-F4): monitor verified_termination is not true",
+  "expected": "refuse",
+  "defect": false
+ },
+ "C18_retrieve_launch_id_mismatch": {
+  "accepted": false,
+  "refusal": "routerinterp.execution.budget_types.PreflightError: closeout consistency refused (IER-01-F4): retrieve t011_r2_session_a_controlled launch_id != launch app_id",
+  "expected": "refuse",
+  "defect": false
+ },
+ "C19_analyze_activations_root_mismatch": {
+  "accepted": false,
+  "refusal": "routerinterp.execution.budget_types.PreflightError: closeout consistency refused (IER-01-F4): analyze activations_root does not match retrieve destination",
+  "expected": "refuse",
+  "defect": false
+ },
+ "C20_analyze_activations_root_missing": {
+  "accepted": true,
+  "gpu_jobs_executed": true,
+  "analyze_synthetic": false,
+  "retrieve_ok": true,
+  "retrieve_genuine": true,
+  "analyze_ok": true,
+  "n_bootstrap": 2000,
+  "expenditure_usd": 0.1,
+  "billing_required": true,
+  "consistency_checked": true,
+  "ledger_after": {
+   "SYNTH-closeout": 0.1
+  },
+  "expected": "refuse",
+  "defect": true
+ },
+ "C21_billing_missing": {
+  "accepted": false,
+  "refusal": "routerinterp.execution.budget_types.PreflightError: closeout refuses gpu_jobs_executed without billing record (source + measured USD) (IER-01-F4)",
+  "expected": "refuse",
+  "defect": false
+ },
+ "C22_billing_source_empty": {
+  "accepted": false,
+  "refusal": "routerinterp.execution.budget_types.PreflightError: billing.source required for paid closeout",
+  "expected": "refuse",
+  "defect": false
+ },
+ "C23_billing_negative": {
+  "accepted": false,
+  "refusal": "routerinterp.execution.budget_types.PreflightError: billing.measured_usd must be finite and >= 0",
+  "expected": "refuse",
+  "defect": false
+ },
+ "C24_billing_infinite": {
+  "accepted": true,
+  "gpu_jobs_executed": true,
+  "analyze_synthetic": false,
+  "retrieve_ok": true,
+  "retrieve_genuine": true,
+  "analyze_ok": true,
+  "n_bootstrap": 2000,
+  "expenditure_usd": Infinity,
+  "billing_required": true,
+  "consistency_checked": true,
+  "ledger_after": {
+   "SYNTH-closeout": Infinity
+  },
+  "expected": "refuse",
+  "defect": true
+ },
+ "C25_billing_boolean": {
+  "accepted": true,
+  "gpu_jobs_executed": true,
+  "analyze_synthetic": false,
+  "retrieve_ok": true,
+  "retrieve_genuine": true,
+  "analyze_ok": true,
+  "n_bootstrap": 2000,
+  "expenditure_usd": 1.0,
+  "billing_required": true,
+  "consistency_checked": true,
+  "ledger_after": {
+   "SYNTH-closeout": 1.0
+  },
+  "expected": "refuse",
+  "defect": true
+ },
+ "C26_billing_for_different_app": {
+  "accepted": true,
+  "gpu_jobs_executed": true,
+  "analyze_synthetic": false,
+  "retrieve_ok": true,
+  "retrieve_genuine": true,
+  "analyze_ok": true,
+  "n_bootstrap": 2000,
+  "expenditure_usd": 0.1,
+  "billing_required": true,
+  "consistency_checked": true,
+  "ledger_after": {
+   "SYNTH-closeout": 0.1
+  },
+  "expected": "refuse",
+  "defect": true
+ },
+ "C27_no_stage_hashes": {
+  "accepted": false,
+  "expected": "refuse",
+  "defect": false,
+  "refusal": "routerinterp.execution.budget_types.PreflightError: closeout requires stage_hashes.json written when stages ran (IER-01-F4; refuse tautological re-read verification)"
+ },
+ "P1_production_cli_seals_stages": {
+  "write_stage_artifact_in_main": false,
+  "stage_commands_only_print_json": true
+ },
+ "D_archived_artifacts": {
+  "archived_hashes_match_530dab1_seal": {
+   "launch.json": true,
+   "monitor.json": true,
+   "retrieve.json": true
+  },
+  "stage_hashes_json_present_in_archive": false,
+  "analyze_json_present_in_archive": false,
+  "archived_billing_has_source_field": false,
+  "posthoc_sealed_genuine_extraction_plus_SYNTHETIC_analyze__with_archived_billing_record": {
+   "accepted": false,
+   "analyze_synthetic_recorded": null,
+   "refusal": "routerinterp.execution.budget_types.PreflightError: billing.source required for paid closeout"
+  },
+  "posthoc_sealed_genuine_extraction_plus_SYNTHETIC_analyze__with_archived_billing_plus_source": {
+   "accepted": true,
+   "analyze_synthetic_recorded": true,
+   "refusal": null
+  }
+ },
+ "summary_defects": [
+  "C03_launch_app_id_only_as_nested_launch_id",
+  "C04_launch_ok_false_but_app_id_present",
+  "C05_launch_missing_execution_sha",
+  "C06_retrieve_missing_execution_sha",
+  "C07_retrieve_sessions_inconsistent_execution_sha",
+  "C08_retrieve_ok_false",
+  "C09_retrieve_not_genuine",
+  "C10_analyze_synthetic",
+  "C11_analyze_ok_false",
+  "C12_analyze_missing_n_bootstrap",
+  "C15_monitor_and_stop_evidence_missing_app_id",
+  "C20_analyze_activations_root_missing",
+  "C24_billing_infinite",
+  "C25_billing_boolean",
+  "C26_billing_for_different_app"
+ ]
+}

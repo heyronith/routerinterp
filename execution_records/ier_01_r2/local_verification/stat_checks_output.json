@@ -1,0 +1,155 @@
+{
+ "budget_usd": 0.0,
+ "data": "synthetic only; no genuine activations read",
+ "1_reference_equivalence": {
+  "8_per_topic|noise=0.05": {
+   "gated_observed": 0.994444,
+   "scipy_reference_observed": 0.994444,
+   "observed_equal": true,
+   "gated_ci95": [
+    0.990496,
+    0.995332
+   ],
+   "reference_ci95": [
+    0.990496,
+    0.995332
+   ],
+   "ci_equal": true,
+   "ci_width": 0.0048,
+   "zero_width": false,
+   "n_valid_replicates": 2000,
+   "fallback_used": false,
+   "decision": "pass"
+  },
+  "8_per_topic|noise=0.3": {
+   "gated_observed": 0.878835,
+   "scipy_reference_observed": 0.878835,
+   "observed_equal": true,
+   "gated_ci95": [
+    0.841783,
+    0.909003
+   ],
+   "reference_ci95": [
+    0.841783,
+    0.909003
+   ],
+   "ci_equal": true,
+   "ci_width": 0.0672,
+   "zero_width": false,
+   "n_valid_replicates": 2000,
+   "fallback_used": false,
+   "decision": "inconclusive"
+  },
+  "4_per_topic|noise=0.05": {
+   "gated_observed": 0.996166,
+   "scipy_reference_observed": 0.996166,
+   "observed_equal": true,
+   "gated_ci95": [
+    0.991597,
+    0.996996
+   ],
+   "reference_ci95": [
+    0.991597,
+    0.996996
+   ],
+   "ci_equal": true,
+   "ci_width": 0.0054,
+   "zero_width": false,
+   "n_valid_replicates": 2000,
+   "fallback_used": false,
+   "decision": "pass"
+  },
+  "4_per_topic|noise=0.3": {
+   "gated_observed": 0.914837,
+   "scipy_reference_observed": 0.914837,
+   "observed_equal": true,
+   "gated_ci95": [
+    0.870651,
+    0.939272
+   ],
+   "reference_ci95": [
+    0.870651,
+    0.939272
+   ],
+   "ci_equal": true,
+   "ci_width": 0.0686,
+   "zero_width": false,
+   "n_valid_replicates": 2000,
+   "fallback_used": false,
+   "decision": "inconclusive"
+  },
+  "2_per_topic_former_fallback|noise=0.05": {
+   "gated_observed": 0.995551,
+   "scipy_reference_observed": 0.995551,
+   "observed_equal": true,
+   "gated_ci95": [
+    0.991069,
+    0.998661
+   ],
+   "reference_ci95": [
+    0.991069,
+    0.998661
+   ],
+   "ci_equal": true,
+   "ci_width": 0.0076,
+   "zero_width": false,
+   "n_valid_replicates": 2000,
+   "fallback_used": false,
+   "decision": "pass"
+  },
+  "2_per_topic_former_fallback|noise=0.3": {
+   "gated_observed": 0.931702,
+   "scipy_reference_observed": 0.931702,
+   "observed_equal": true,
+   "gated_ci95": [
+    0.905343,
+    0.950235
+   ],
+   "reference_ci95": [
+    0.905343,
+    0.950235
+   ],
+   "ci_equal": true,
+   "ci_width": 0.0449,
+   "zero_width": false,
+   "n_valid_replicates": 2000,
+   "fallback_used": false,
+   "decision": "pass"
+  }
+ },
+ "2_clustering_effect": {
+  "topic_clustered_ci_width": 0.4733,
+  "record_level_ci_width": 0.2115,
+  "clustered_wider": true
+ },
+ "3_deterministic_same_seed": true,
+ "4_undefined_correlations": {
+  "one_constant_iteration": {
+   "per_iteration_3_spearman": null,
+   "observed_is_median_of_7_not_8": true,
+   "decision": "pass",
+   "flagged_in_output": false
+  },
+  "all_iterations_constant": {
+   "observed": null,
+   "decision": "inconclusive"
+  },
+  "n_records_2": {
+   "observed": null,
+   "decision": "inconclusive"
+  },
+  "nan_in_10_records": {
+   "observed": 0.997016,
+   "equals_statistic_on_110_finite_records": true,
+   "decision": "pass",
+   "n_reported": 120
+  }
+ },
+ "5_invalid_replicates": {
+  "n_bootstrap_requested": 2000,
+  "n_valid_replicates": 1281,
+  "n_invalid_dropped": 719,
+  "decision_still_issued": "pass",
+  "min_valid_replicate_guard": false
+ }
+}

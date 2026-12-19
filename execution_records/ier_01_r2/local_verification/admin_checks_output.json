@@ -1,0 +1,178 @@
+{
+ "reviewed_head": "405f6dc8aeb157c73d5fdeac1d33fd834a73cb5c",
+ "expected_head": "405f6dc8aeb157c73d5fdeac1d33fd834a73cb5c",
+ "frozen_protocol": {
+  "ACCEPTANCE_CRITERIA": {
+   "unchanged_vs_8aa5508": true,
+   "unchanged_vs_2e335d9": true
+  },
+  "CONTRASTS": {
+   "unchanged_vs_8aa5508": true,
+   "unchanged_vs_2e335d9": true
+  },
+  "N_ITERATIONS": {
+   "unchanged_vs_8aa5508": true,
+   "unchanged_vs_2e335d9": true
+  },
+  "PILOT_N_RECORDS": {
+   "unchanged_vs_8aa5508": true,
+   "unchanged_vs_2e335d9": true
+  },
+  "DIRECTION_MODES": {
+   "unchanged_vs_8aa5508": true,
+   "unchanged_vs_2e335d9": true
+  },
+  "N_BOOTSTRAP": {
+   "unchanged_vs_8aa5508": false,
+   "unchanged_vs_2e335d9": true
+  },
+  "N_BOOTSTRAP_value": 2000,
+  "projection_threshold": 0.9,
+  "AGGREGATION_RULES_changes_vs_8aa5508": {
+   "projection_identical_sample": {
+    "keys_added_or_changed": [
+     "observed_statistic",
+     "bootstrap"
+    ],
+    "keys_removed": []
+   }
+  },
+  "frozen_json_records_diff_8aa5508_HEAD": "none"
+ },
+ "archive_seals": {
+  "paired_extraction_sealed_entries_match": {
+   "ACCOUNTING_CORRECTIONS.md": true,
+   "EXTRACTION_COMPLETE.md": true,
+   "STOP.md": true,
+   "artifact_hashes.json": false,
+   "billing_post_run.json": true,
+   "billing_raw/heyronith_2026-12.json": true,
+   "billing_raw/ronithworks_2026-12.json": true,
+   "billing_unique_by_object.json": true,
+   "budget_gate_stop.json": true,
+   "budget_reconciliation.json": true,
+   "launch.json": true,
+   "launch_state.json": true,
+   "ledger_original_preserved.json": true,
+   "live_acceptance_a7.json": true,
+   "monitor.json": true,
+   "provenance.json": true,
+   "retrieve.json": true
+  },
+  "paired_extraction_files_not_in_seal": [
+   "AUDIT_STOP.md",
+   "audit_verification.json",
+   "billing_raw/heyronith_post_run.json",
+   "billing_raw/heyronith_today.json",
+   "billing_raw/ronithworks_apps.json",
+   "billing_raw/ronithworks_post_run.json",
+   "billing_raw/ronithworks_today.json",
+   "recoverability.json"
+  ],
+  "paired_extraction_diff_530dab1_HEAD": [
+   "A\texecution_records/t011_r2/paired_extraction/AUDIT_STOP.md",
+   "A\texecution_records/t011_r2/paired_extraction/audit_verification.json",
+   "A\texecution_records/t011_r2/paired_extraction/recoverability.json"
+  ],
+  "closeout_correction_entries_match": {
+   "R1N1_ESTIMAND_CLARIFICATION.md": true,
+   "REPORT.md": true,
+   "activation_integrity.json": true,
+   "expenditure_separation.json": true,
+   "image_pin_relationship.json": true,
+   "projection_estimand_post_fix.json": true,
+   "provenance.json": true
+  },
+  "stage_hashes_json_in_archive": false
+ },
+ "expenditure": {
+  "recomputed_from_all_archived_billing_raw_incl_post_run": {
+   "t011_r2_usd": 0.238578,
+   "t011_r2_objects": [
+    "ap-LsK2EjM5lqXNLPb3Jz3zK1"
+   ],
+   "t011_family_usd": 12.430538,
+   "t011_family_objects": 16,
+   "all_workspace_unique_usd": 35.029683,
+   "all_objects": 49
+  },
+  "recorded_in_expenditure_separation": {
+   "t011_r2_usd": 0.0,
+   "t011_family_usd": 12.191959,
+   "all_workspace_unique_usd": 34.791105
+  },
+  "billing_post_run_measured_usd": 0.238578,
+  "ledger_rows_added_since_preserved_original": {
+   "T011-R2-B-paired-path-c-extraction": 0.238578,
+   "T011-R2-C-test": 0.5
+  },
+  "consumed_sum_decomposition": {
+   "original": 27.9204842,
+   "recorded_sum": 28.6590622,
+   "difference": 0.738578
+  },
+  "T011-R2-C-test_has_billing_object": false,
+  "T011-R2-C-test_referenced_in_repo": [
+   "405f6dc8aeb157c73d5fdeac1d33fd834a73cb5c:execution_records/t011_r2/closeout_correction/expenditure_separation.json:13:      \"T011-R2-C-test\": 0.5",
+   "405f6dc8aeb157c73d5fdeac1d33fd834a73cb5c:tests/test_t011_r2_c_corrections.py:285:    out = append_measured_cost_to_ledger(run_id=\"T011-R2-C-test\", amount_usd=0.5)",
+   "405f6dc8aeb157c73d5fdeac1d33fd834a73cb5c:tests/test_t011_r2_c_corrections.py:288:    assert ledger.consumed[\"T011-R2-C-test\"] == pytest.approx(0.5)",
+   "405f6dc8aeb157c73d5fdeac1d33fd834a73cb5c:tests/test_t011_r2_c_corrections.py:290:    out2 = append_measured_cost_to_ledger(run_id=\"T011-R2-C-test\", amount_usd=0.5)",
+   "405f6dc8aeb157c73d5fdeac1d33fd834a73cb5c:tests/test_t011_r2_c_corrections.py:293:        append_measured_cost_to_ledger(run_id=\"T011-R2-C-test\", amount_usd=0.9)"
+  ],
+  "expenditure_report_billing_inputs": "archived_billing_raw_paths(): ronithworks_2026-12.json, heyronith_2026-12.json only (post_run exports excluded)"
+ },
+ "activation_integrity": {
+  "sessions": {
+   "t011_r2_session_a_controlled": {
+    "n_activation_hashes": 120,
+    "execution_sha": "e0dce79d2adc358718cf2c64917d5ea9e448811c",
+    "extractor_kind": "path_c_remote",
+    "launch_id": "ap-LsK2EjM5lqXNLPb3Jz3zK1",
+    "container_id_matches_integrity_record": true,
+    "model_init_id_matches_integrity_record": true
+   },
+   "t011_r2_session_b_controlled": {
+    "n_activation_hashes": 120,
+    "execution_sha": "e0dce79d2adc358718cf2c64917d5ea9e448811c",
+    "extractor_kind": "path_c_remote",
+    "launch_id": "ap-LsK2EjM5lqXNLPb3Jz3zK1",
+    "container_id_matches_integrity_record": true,
+    "model_init_id_matches_integrity_record": true
+   }
+  },
+  "distinct_container_ids": true,
+  "distinct_model_init_ids": true,
+  "integrity_record_ok": true,
+  "integrity_record_scientific_statistics_computed": false,
+  "integrity_record_root_is_local_absolute_path": true,
+  "closeout_correction_provenance_working_tree": "dirty",
+  "monitor_verified_termination": true,
+  "stop_state": "STOPPED",
+  "stop_app_id_matches_launch": true,
+  "billing_app_id_matches_launch": true,
+  "cross_session_hash_equality_checked": "no (withheld: would reveal the T011-R2 reproducibility outcome)"
+ },
+ "authorization": {
+  "GPU_EXECUTION_AUTHORIZED": false,
+  "T011-R2_entries": [
+   {
+    "run_id": "T011-R2-B-paired-path-c-extraction",
+    "disabled": true,
+    "status": "disabled"
+   },
+   {
+    "run_id": "T011-R2-session-a-pilot-extraction",
+    "disabled": true,
+    "status": "disabled"
+   },
+   {
+    "run_id": "T011-R2-session-b-pilot-extraction",
+    "disabled": true,
+    "status": "disabled"
+   }
+  ],
+  "T011-R1_entry_status": [
+   "active"
+  ]
+ }
+}

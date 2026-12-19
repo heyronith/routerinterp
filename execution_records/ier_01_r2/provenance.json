@@ -1,0 +1,35 @@
+{
+ "budget_usd": 0.0,
+ "commands": [
+  "python local_verification/stat_checks.py",
+  "python local_verification/f4_checks.py <clean clone @HEAD> <checkout @HEAD>",
+  "python local_verification/admin_checks.py <checkout @HEAD>",
+  "pytest tests/test_t011_r2_c_corrections.py tests/test_t011_r2_expenditure.py tests/test_t011_r2_ier01_remediation.py (41 passed)",
+  "ruff check src tests (clean)"
+ ],
+ "environment": {
+  "os": "linux CPU sandbox",
+  "python": "3 (venv) with numpy, scipy 1.18.1 (independent reference), pytest, ruff"
+ },
+ "gpu_jobs": 0,
+ "historical_evidence_modified": false,
+ "isolation": "closeout CLI runs used ROUTERINTERP_LEDGER temp files and temp artifact dirs; archived JSON read as byte copies",
+ "measured_cost_usd": 0.0,
+ "modal_calls": 0,
+ "production_code_modified": false,
+ "recorded_at_utc": "2026-12-18T23:00:44.770582+00:00",
+ "review": "IER-01-R2",
+ "reviewed_head": "405f6dc8aeb157c73d5fdeac1d33fd834a73cb5c",
+ "reviewer": "external research agent (Claude), read-only",
+ "seeds": {
+  "bootstrap": 20261218,
+  "synthetic_scenarios": [
+   3,
+   5,
+   7,
+   9,
+   11
+  ]
+ },
+ "t012_started": false
+}
