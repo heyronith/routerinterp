@@ -126,10 +126,13 @@ def build_calibration_payload(*, git_commit_sha: str) -> dict[str, Any]:
         **auth,
         "task_id": TASK_ID,
         "run_id": CALIBRATION_RUN_ID,
+        "output_dir": f"/models/t012/{CALIBRATION_RUN_ID}",
         "projected_envelope_usd": PROJECTED_CALIBRATION_CPU_ENVELOPE_USD,
         "suite": "modal_full",
         "require_green_ci_at_launch_sha": True,
         "n_null_resamples": N_NULL_RESAMPLES_MIN,
+        "no_automatic_retries": True,
+        "hypothesis_family_unchanged": True,
     }
 
 
