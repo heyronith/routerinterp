@@ -13,6 +13,13 @@ from pathlib import Path
 os.environ["T011_R2_CPU_ANALYSIS_EXECUTE"] = "1"
 os.environ.pop("ROUTERINTERP_ROOT", None)
 
+# Repo root on sys.path so ``modal_jobs`` imports resolve (same as pytest).
+_REPO = Path(__file__).resolve().parents[1]
+if str(_REPO) not in sys.path:
+    sys.path.insert(0, str(_REPO))
+if str(_REPO / "src") not in sys.path:
+    sys.path.insert(0, str(_REPO / "src"))
+
 from routerinterp.datasets.paths import repo_root
 from routerinterp.representations.t011_r2.execute_cpu_analysis import (
     launch_detached_cpu_analysis,

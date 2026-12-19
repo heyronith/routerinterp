@@ -1014,11 +1014,25 @@ def launch_detached_cpu_analysis(
         n_bootstrap=N_BOOTSTRAP,
     )
     backend = backend or ProductionCpuAnalysisBackend()
-    launched = backend.launch(payload, git_commit_sha=sha)
-    app_id = launched.get("app_id")
-    call_id = launched.get("function_call_id")
-    if not app_id or not call_id:
-        raise PreflightError("detached CPU analysis launch missing app_id/call_id")
+    try:
+        launched = backend.launch(payload, git_commit_sha=sha)
+        app_id = launched.get("app_id")
+        call_id = launched.get("function_call_id")
+        if not app_id or not call_id:
+            raise PreflightError(
+                "detached CPU analysis launch missing app_id/call_id"
+            )
+    except BaseException:
+        # Release unused reservation if spawn fails before identifiers exist.
+        from routerinterp.execution.approvals import exclusive_ledger, ledger_path
+
+        with exclusive_ledger(ledger_path()):
+            from routerinterp.execution.approvals import Ledger
+
+            ledger = Ledger.load()
+            ledger.reserved.pop(ANALYSIS_CPU_RUN_ID, None)
+            ledger.save()
+        raise
     result = {
         "ok": True,
         "detached": True,
