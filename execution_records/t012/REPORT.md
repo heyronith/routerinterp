@@ -1,7 +1,7 @@
-# T012-A — Router Visibility Validation and Execution Preparation
+# T012-B — Production Router Visibility Experiment
 
-- Baseline: `a5adad194b7df7dc74c95d8680955edc88aaf895`
-- Preparation commit bind: `a5adad194b7df7dc74c95d8680955edc88aaf895` (tree=dirty)
+- Baseline: `cc32e203d11785314301a6181da584d70c073812`
+- Preparation commit bind: `cc32e203d11785314301a6181da584d70c073812` (tree=dirty)
 - Budget: **$0** · Paid execution: **False**
 - Additional routing extraction necessary: **True**
 - Alignment synthetic verification: **True**

@@ -10,9 +10,11 @@
     "routerinterp.runtime.moe.RoutingTrace",
     "routerinterp.architecture.mapping.PRIMARY_ROUTING_MEASUREMENT_LAYERS"
   ],
+  "pins_source": "routerinterp.representations.t011_r2.spec.EXTRACTION_PINS",
   "representations": [
     "frozen T011-R1 directions.json",
     "T011-R2 discovery pilot sample_pilot.json (120 records)",
-    "T011-R2 prescribed contrasts"
+    "T011-R2 prescribed contrasts",
+    "T011-R2 session-A activation_sha256 co-verification"
   ]
 }

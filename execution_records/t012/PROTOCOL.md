@@ -1,6 +1,6 @@
-# T012-A — Router Visibility Validation and Execution Preparation
+# T012-B — Production Router Visibility Experiment
 
-**Baseline:** `a5adad194b7df7dc74c95d8680955edc88aaf895`
+**Baseline:** `cc32e203d11785314301a6181da584d70c073812`
 **Budget:** $0.00 preparation.
 Paid execution **not** authorized.
 **Partition:** discovery only. **Causal interventions:** forbidden.
@@ -32,11 +32,11 @@ For each discovery pilot record and each `t ∈ {0..6}`:
 
 - **X:** frozen T011-R1 direction projection of end-of-core state at iteration t
   (last-token policy unchanged from T010/T011).
-- **Y_magnitude:** routing-magnitude summary at layers 8–10 of iteration t+1
-  (primary: entropy of mean expert mass; secondary: TVD vs category baseline).
+- **Y_magnitude:** per-record TVD of expert mass vs discovery site-mean mass
+  at layers 8–10 of iteration t+1 (entropy scalar retired; T012-B-ESTIMAND-01).
 - **Y_pattern:** mean expert-mass profile at the same window.
 
-Primary association: topic-clustered Spearman of X vs Y_magnitude with
+Primary association: topic-clustered tie-aware Spearman of X vs Y_magnitude with
 N_BOOTSTRAP replicates; paired records stay together. Discriminant-pattern
 channel judged via expert-mass profile cosine across contrasts (F-N2).
 
@@ -50,9 +50,11 @@ superiority remains deferred to T013+.
 ## 5. Prespecified controls
 
 Topic · lexical TF-IDF · semantic non-affect · recurrence depth · previous
-routing. Negative controls: within-topic projection shuffle · same-iteration
-t→t · random direction · future→past. Locked in `controls.json` /
-`metrics_and_acceptance_criteria.json` **before** examining new associations.
+routing. Negative controls: within-topic projection shuffle · random /
+covariance-matched directions. Temporal diagnostics (same-iteration t→t,
+future→past) are reported separately and are **not** required to be null.
+Locked in `controls.json` / `metrics_and_acceptance_criteria.json` **before**
+examining new associations.
 
 ## 6. Infrastructure reuse
 

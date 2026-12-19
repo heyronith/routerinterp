@@ -1,0 +1,66 @@
+{
+  "authorized_branch_isolated": {
+    "contacted_modal": 0,
+    "ok": 1
+  },
+  "baseline": "cc32e203d11785314301a6181da584d70c073812",
+  "estimand_id": "T012-B-ESTIMAND-01",
+  "model_dim": 1536,
+  "n_confounded_records": 60,
+  "n_experts": 25,
+  "n_null_records": 60,
+  "n_planted_records": 60,
+  "ok": 1,
+  "paid_execution_authorized": 0,
+  "protocol_archive_path": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t012/production/protocol/protocol_archive.json",
+  "protocol_archived": 1,
+  "recorded_at_utc": "2026-12-19T16:30:29.481939+00:00",
+  "regression_suites": {
+    "confounded_topic_signal": {
+      "association": {
+        "ci95_high": 0.0868843246321655,
+        "ci95_low": -0.16498927250476775,
+        "ci_excludes_zero": 0,
+        "grouping": "topic",
+        "n_bootstrap": 64,
+        "n_bootstrap_requested": 64,
+        "n_topics": 15,
+        "observed": -0.04776347128628037,
+        "paired_records_stay_together": 1,
+        "spearman": "tie_aware_average_ranks"
+      },
+      "note": "Topic confounding may induce association; topic-clustered bootstrap is the prescribed uncertainty handling."
+    },
+    "null_signal": {
+      "association": {
+        "ci95_high": 0.10405051017093286,
+        "ci95_low": -0.14762331778937723,
+        "ci_excludes_zero": 0,
+        "grouping": "topic",
+        "n_bootstrap": 64,
+        "n_bootstrap_requested": 64,
+        "n_topics": 15,
+        "observed": -0.03519747844375535,
+        "paired_records_stay_together": 1,
+        "spearman": "tie_aware_average_ranks"
+      },
+      "ok": 1
+    },
+    "planted_signal_recovery": {
+      "association": {
+        "ci95_high": -0.5913886276004775,
+        "ci95_low": -0.8109691540437215,
+        "ci_excludes_zero": 1,
+        "grouping": "topic",
+        "n_bootstrap": 64,
+        "n_bootstrap_requested": 64,
+        "n_topics": 15,
+        "observed": -0.7254833806152124,
+        "paired_records_stay_together": 1,
+        "spearman": "tie_aware_average_ranks"
+      },
+      "ok": 1
+    }
+  },
+  "task": "T012-B"
+}

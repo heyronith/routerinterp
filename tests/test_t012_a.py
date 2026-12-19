@@ -36,8 +36,9 @@ from routerinterp.representations.t012.spec import (
 
 
 def test_task_and_baseline_lock() -> None:
-    assert TASK_ID == "T012-A"
-    assert BASELINE == "a5adad194b7df7dc74c95d8680955edc88aaf895"
+    # T012-B supersedes T012-A preparation package under the same module path.
+    assert TASK_ID == "T012-B"
+    assert BASELINE == "cc32e203d11785314301a6181da584d70c073812"
     assert PAID_EXECUTION_AUTHORIZED is False
     assert CLAIM_BOUNDARIES["observational_only"] is True
 
@@ -98,6 +99,8 @@ def test_controls_prespecified() -> None:
         assert name in controls["controls"]
     for name in ACCEPTANCE["negative_controls_prespecified"]:
         assert name in controls["negative_controls"]
+    for name in ACCEPTANCE["temporal_diagnostics_prespecified"]:
+        assert name in controls["temporal_diagnostics"]
 
 
 def test_envelope_refuses_paid_flag() -> None:

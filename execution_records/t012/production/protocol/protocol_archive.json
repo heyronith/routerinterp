@@ -1,0 +1,109 @@
+{
+  "acceptance": {
+    "alignment_required": 1,
+    "controls_prespecified": [
+      "topic",
+      "lexical_tfidf",
+      "semantic_non_affect",
+      "recurrence_depth",
+      "previous_routing"
+    ],
+    "forbid_causal_interventions": 1,
+    "forbid_sealed_test_access": 1,
+    "multiplicity": {
+      "family": "primary_contrasts_x_layers",
+      "method": "holm_bonferroni_on_two_sided_ci_exclude_zero_tests",
+      "reporting": "also_report_unadjusted_per_layer_and_median_across_layers"
+    },
+    "negative_controls_prespecified": [
+      "shuffle_projection_within_topic",
+      "random_direction_projection",
+      "covariance_matched_random_direction"
+    ],
+    "observational_association": {
+      "discriminant_pattern_distinctness_cosine_max": 0.95,
+      "discriminant_pattern_metric": "cosine_of_expert_mass_profiles_across_contrasts",
+      "grouping": "topic",
+      "magnitude_metric": "total_variation_distance_of_mean_expert_mass",
+      "min_valid_bootstrap_replicates": 2000,
+      "n_bootstrap": 2000,
+      "null_association_is_valid_scientific_result": 1,
+      "paired_records_stay_together": 1,
+      "per_record_magnitude_scalar": "tvd_of_record_expert_mass_vs_discovery_site_mean_mass",
+      "primary_estimand": "topic_clustered_tie_aware_spearman_of_projection_at_t_vs_per_record_tvd_magnitude_at_t_plus_1_layer_specific",
+      "require_ci_excludes_zero_for_positive_association": 1,
+      "spearman": "tie_aware_average_ranks",
+      "technical_visibility_distinct_from_positive_association": 1
+    },
+    "preserve_frozen_t011_r1_directions": 1,
+    "require_activation_hash_match_t011_r2": 1,
+    "require_discovery_partition": 1,
+    "require_identical_record_ids_and_texts": 1,
+    "require_n_experts": 25,
+    "require_n_routing_sites": 24,
+    "require_top_k": 2,
+    "routing_fields_required": [
+      "router_logits",
+      "expert_indices",
+      "routing_weights",
+      "tokens_per_expert"
+    ],
+    "temporal_diagnostics_prespecified": [
+      "same_iteration_t_to_t",
+      "future_to_past_t_plus_1_to_t"
+    ]
+  },
+  "archived_before_genuine_analysis": 1,
+  "baseline": "cc32e203d11785314301a6181da584d70c073812",
+  "claim_boundaries": {
+    "does_not_establish": [
+      "Causal influence of representations on routing.",
+      "Affect specificity beyond locked T011/T011-R1 claims.",
+      "IPR-03 clearance."
+    ],
+    "observational_only": 1,
+    "positive_scientific_association": "Prespecified observational association gates; a null result (CI includes 0 after multiplicity) is a valid scientific outcome.",
+    "technical_router_visibility": "Successful capture of aligned routing sites with checkpoint-verified expert count/top-k and activation hash co-verification."
+  },
+  "envelopes_usd": {
+    "combined_maximum": 6.5,
+    "cpu_analysis": 2.5,
+    "gpu_extraction": 4.0
+  },
+  "estimand_lock": {
+    "layer_policy": "Compute expert-mass and associations per layer in {8,9,10} first; aggregate across layers only after per-layer statistics exist (median across layers).",
+    "resolution": {
+      "association": "topic_clustered_tie_aware_spearman_of_projection_at_t_vs_per_record_tvd_magnitude_at_t_plus_1_layer_specific",
+      "contrast_magnitude_metric": "total_variation_distance_of_mean_expert_mass",
+      "discriminant_pattern_metric": "cosine_of_expert_mass_profiles_across_contrasts",
+      "id": "T012-B-ESTIMAND-01",
+      "layer_policy": "Compute expert-mass and associations per layer in {8,9,10} first; aggregate across layers only after per-layer statistics exist (median across layers).",
+      "primary_per_record_magnitude_scalar": "tvd_of_record_expert_mass_vs_discovery_site_mean_mass",
+      "rationale": "T012-A mixed TVD (contrast magnitude) with entropy (association scalar). T012-B unifies on TVD so magnitude channels are comparable.",
+      "retired": "entropy_of_mean_expert_mass_as_association_scalar"
+    },
+    "routing_window_layers": [
+      8,
+      9,
+      10
+    ],
+    "temporal_diagnostics_not_negative_controls": 1,
+    "valid_t_range": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "label": "T012-B \u2014 Production Router Visibility Experiment",
+  "n_bootstrap": 2000,
+  "n_experts": 25,
+  "n_routing_sites": 24,
+  "pilot_n_records": 120,
+  "recorded_at_utc": "2026-12-19T16:30:28.696817+00:00",
+  "task": "T012-B",
+  "top_k": 2
+}

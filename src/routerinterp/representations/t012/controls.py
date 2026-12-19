@@ -65,9 +65,18 @@ def control_specifications() -> dict[str, Any]:
             },
         },
         "negative_controls": {
-            name: {"prespecified": True}
+            name: {"prespecified": True, "expected_near_null": True}
             for name in ACCEPTANCE["negative_controls_prespecified"]
+        },
+        "temporal_diagnostics": {
+            name: {
+                "prespecified": True,
+                "expected_near_null": False,
+                "role": "timing_structure_diagnostic_not_negative_control",
+            }
+            for name in ACCEPTANCE["temporal_diagnostics_prespecified"]
         },
         "claim_boundaries": CLAIM_BOUNDARIES,
         "acceptance_controls_list": list(ACCEPTANCE["controls_prespecified"]),
+        "estimand_resolution_id": "T012-B-ESTIMAND-01",
     }

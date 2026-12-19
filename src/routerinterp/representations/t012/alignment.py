@@ -17,7 +17,7 @@ from routerinterp.representations.t012.spec import (
 def synthesize_aligned_routing_bundle(
     *,
     n_tokens: int = 16,
-    n_experts: int = 32,
+    n_experts: int = N_EXPERTS_HUGINN,
     top_k: int = TOP_K,
     layers: tuple[int, ...] = ROUTING_WINDOW_LAYERS,
     loop_times: int = LOOP_TIMES,

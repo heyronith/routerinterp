@@ -8,12 +8,13 @@
   ],
   "claim_boundaries": {
     "does_not_establish": [
-      "Causal influence of representations on routing (requires T013+ interventions).",
-      "Affect specificity beyond the locked T011/T011-R1 discovery claims.",
+      "Causal influence of representations on routing.",
+      "Affect specificity beyond locked T011/T011-R1 claims.",
       "IPR-03 clearance."
     ],
-    "establishes": "Whether frozen affect projections at iteration t are observationally associated with expert routing at early recurrent layers of iteration t+1 on the discovery pilot, under prespecified magnitude vs discriminant-pattern criteria (IPR-01-F-N2).",
-    "observational_only": true
+    "observational_only": true,
+    "positive_scientific_association": "Prespecified observational association gates; a null result (CI includes 0 after multiplicity) is a valid scientific outcome.",
+    "technical_router_visibility": "Successful capture of aligned routing sites with checkpoint-verified expert count/top-k and activation hash co-verification."
   },
   "contrasts": [
     "desperation_versus_other_affect_on_pilot_subset",
@@ -44,20 +45,33 @@
       "role": "clustering_unit_for_uncertainty"
     }
   },
+  "estimand_resolution_id": "T012-B-ESTIMAND-01",
   "locked_before_examining_associations": true,
   "negative_controls": {
-    "future_to_past_t_plus_1_to_t": {
+    "covariance_matched_random_direction": {
+      "expected_near_null": true,
       "prespecified": true
     },
     "random_direction_projection": {
-      "prespecified": true
-    },
-    "same_iteration_t_to_t": {
+      "expected_near_null": true,
       "prespecified": true
     },
     "shuffle_projection_within_topic": {
+      "expected_near_null": true,
       "prespecified": true
     }
   },
-  "partition": "discovery_only"
+  "partition": "discovery_only",
+  "temporal_diagnostics": {
+    "future_to_past_t_plus_1_to_t": {
+      "expected_near_null": false,
+      "prespecified": true,
+      "role": "timing_structure_diagnostic_not_negative_control"
+    },
+    "same_iteration_t_to_t": {
+      "expected_near_null": false,
+      "prespecified": true,
+      "role": "timing_structure_diagnostic_not_negative_control"
+    }
+  }
 }

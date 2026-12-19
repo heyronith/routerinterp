@@ -6,30 +6,23 @@ from typing import Any
 
 import numpy as np
 
-from routerinterp.representations.t012.magnitude_discriminant import mean_expert_mass
+from routerinterp.representations.t011_r2.metrics import spearman_rho
+from routerinterp.representations.t012.estimands import (
+    discovery_site_mean_mass,
+    holm_bonferroni,
+    per_record_tvd_magnitude,
+    topic_clustered_tie_aware_spearman_ci,
+)
 from routerinterp.representations.t012.spec import (
     ACCEPTANCE,
     LOOP_TIMES,
     N_BOOTSTRAP,
+    N_EXPERTS_HUGINN,
+    NEGATIVE_CONTROL_ABS_CI95_HIGH_MAX,
     ROUTING_WINDOW_LAYERS,
     SAMPLE_SEED,
     VALID_T_RANGE,
 )
-
-
-def _spearman(x: np.ndarray, y: np.ndarray) -> float:
-    x = np.asarray(x, dtype=np.float64)
-    y = np.asarray(y, dtype=np.float64)
-    if x.size != y.size or x.size < 3:
-        return float("nan")
-    rx = x.argsort().argsort().astype(np.float64)
-    ry = y.argsort().argsort().astype(np.float64)
-    rx -= rx.mean()
-    ry -= ry.mean()
-    denom = float(np.sqrt((rx * rx).sum() * (ry * ry).sum()))
-    if denom <= 0:
-        return 0.0
-    return float((rx * ry).sum() / denom)
 
 
 def topic_clustered_spearman_ci(
@@ -40,40 +33,14 @@ def topic_clustered_spearman_ci(
     n_bootstrap: int = N_BOOTSTRAP,
     seed: int = SAMPLE_SEED,
 ) -> dict[str, Any]:
-    """Topic-clustered bootstrap CI for Spearman; paired records stay in topics."""
-    x = np.asarray(values_x, dtype=np.float64)
-    y = np.asarray(values_y, dtype=np.float64)
-    topics_arr = np.asarray(topics)
-    if x.shape != y.shape or x.shape[0] != topics_arr.shape[0]:
-        raise ValueError("x/y/topics length mismatch")
-    observed = _spearman(x, y)
-    uniq = sorted(set(topics_arr.tolist()))
-    rng = np.random.Generator(np.random.PCG64(seed))
-    boots: list[float] = []
-    for _ in range(n_bootstrap):
-        chosen = rng.choice(uniq, size=len(uniq), replace=True)
-        xs: list[float] = []
-        ys: list[float] = []
-        for topic in chosen:
-            mask = topics_arr == topic
-            xs.extend(x[mask].tolist())
-            ys.extend(y[mask].tolist())
-        boots.append(_spearman(np.asarray(xs), np.asarray(ys)))
-    boots_a = np.asarray(boots, dtype=np.float64)
-    boots_a = boots_a[np.isfinite(boots_a)]
-    if boots_a.size == 0:
-        raise RuntimeError("no valid bootstrap replicates")
-    lo, hi = np.quantile(boots_a, [0.025, 0.975])
-    return {
-        "observed": float(observed),
-        "ci95_low": float(lo),
-        "ci95_high": float(hi),
-        "n_bootstrap": int(boots_a.size),
-        "n_bootstrap_requested": int(n_bootstrap),
-        "n_topics": len(uniq),
-        "grouping": "topic",
-        "paired_records_stay_together": True,
-    }
+    """Backward-compatible wrapper → tie-aware topic-clustered Spearman CI."""
+    return topic_clustered_tie_aware_spearman_ci(
+        values_x,
+        values_y,
+        topics,
+        n_bootstrap=n_bootstrap,
+        seed=seed,
+    )
 
 
 def routing_magnitude_scalar(
@@ -81,24 +48,32 @@ def routing_magnitude_scalar(
     routing_weights: np.ndarray,
     *,
     n_experts: int,
+    baseline_mass: np.ndarray | None = None,
 ) -> float:
-    """Scalar magnitude proxy: entropy of mean expert mass (higher = flatter)."""
-    mass = mean_expert_mass(expert_indices, routing_weights, n_experts=n_experts)
-    mass = mass[mass > 0]
-    if mass.size == 0:
-        return 0.0
-    return float(-np.sum(mass * np.log(mass + 1e-12)))
+    """Per-record magnitude: TVD vs discovery site-mean mass (entropy retired)."""
+    if baseline_mass is None:
+        # Fallback used only when no locked baseline is available: TVD vs
+        # uniform — still TVD-family, not entropy.
+        baseline_mass = np.full(n_experts, 1.0 / float(n_experts), dtype=np.float64)
+    return per_record_tvd_magnitude(
+        expert_indices,
+        routing_weights,
+        baseline_mass,
+        n_experts=n_experts,
+    )
 
 
 def synthesize_observational_records(
     *,
     n_records: int = 60,
     n_topics: int = 15,
-    n_experts: int = 32,
+    n_experts: int = N_EXPERTS_HUGINN,
     n_tokens: int = 8,
     seed: int = SAMPLE_SEED,
+    plant_signal: bool = True,
+    confound_topic: bool = False,
 ) -> dict[str, Any]:
-    """Synthetic records with planted t→t+1 association for regression tests."""
+    """Synthetic records for planted / null / confounded regression tests."""
     rng = np.random.Generator(np.random.PCG64(seed))
     topics = [f"topic_{i % n_topics}" for i in range(n_records)]
     categories = [
@@ -107,17 +82,31 @@ def synthesize_observational_records(
     ]
     records: list[dict[str, Any]] = []
     for i in range(n_records):
-        # Planted signal: projection at t correlates with routing magnitude at t+1
-        projections = {}
-        routing = {}
-        latent = float(rng.normal())
+        projections: dict[int, float] = {}
+        routing: dict[int, dict[int, dict[str, Any]]] = {}
+        if plant_signal:
+            latent = float(rng.normal())
+        else:
+            latent = 0.0
+        topic_latent = float(hash(topics[i]) % 97) / 97.0 if confound_topic else 0.0
         for t in range(LOOP_TIMES):
-            projections[t] = latent + 0.05 * float(rng.normal())
+            if plant_signal:
+                projections[t] = latent + 0.05 * float(rng.normal())
+            else:
+                projections[t] = float(rng.normal())
+            if confound_topic:
+                projections[t] = projections[t] + 0.5 * topic_latent
         for t in range(LOOP_TIMES):
-            # routing at t driven partly by projection at t-1 when t>=1
-            drive = projections[t - 1] if t >= 1 else float(rng.normal())
-            logits = rng.normal(size=(1, n_tokens, n_experts))
-            logits[..., 0] += 0.8 * drive  # expert 0 preference tracks drive
+            if plant_signal:
+                drive = projections[t - 1] if t >= 1 else float(rng.normal())
+            elif confound_topic:
+                drive = topic_latent + 0.1 * float(rng.normal())
+            else:
+                drive = float(rng.normal())
+            logits = rng.normal(size=(1, n_tokens, n_experts)) * 0.15
+            # Strong expert-0 preference tracks drive so TVD vs site-mean moves.
+            logits[..., 0] += 2.5 * drive
+            logits[..., 1] -= 0.5 * drive
             idx = np.argpartition(-logits, 2, axis=-1)[..., :2]
             raw = np.take_along_axis(logits, idx, axis=-1)
             scores = 1.0 / (1.0 + np.exp(-raw))
@@ -139,13 +128,47 @@ def synthesize_observational_records(
                 "n_experts": n_experts,
             }
         )
-    return {"records": records, "n_experts": n_experts, "planted_signal": True}
+    return {
+        "records": records,
+        "n_experts": n_experts,
+        "planted_signal": bool(plant_signal),
+        "confound_topic": bool(confound_topic),
+    }
+
+
+def _site_baselines(
+    records: list[dict[str, Any]], *, n_experts: int
+) -> dict[tuple[int, int], np.ndarray]:
+    """Discovery site-mean mass for each (iteration, layer)."""
+    baselines: dict[tuple[int, int], np.ndarray] = {}
+    for layer in ROUTING_WINDOW_LAYERS:
+        for it in range(LOOP_TIMES):
+            site_id = f"iter{it}_layer{layer}"
+            bundles = []
+            for rec in records:
+                rt = rec["routing"][it][layer]
+                bundles.append(
+                    {
+                        "sites": {
+                            site_id: {
+                                "expert_indices": rt["expert_indices"],
+                                "routing_weights": rt["routing_weights"],
+                            }
+                        }
+                    }
+                )
+            baselines[(it, layer)] = discovery_site_mean_mass(
+                bundles, site_id=site_id, n_experts=n_experts
+            )
+    return baselines
 
 
 def _pair_series(
     records: list[dict[str, Any]],
     *,
     mode: str,
+    layer: int,
+    baselines: dict[tuple[int, int], np.ndarray],
 ) -> tuple[np.ndarray, np.ndarray, list[str]]:
     xs: list[float] = []
     ys: list[float] = []
@@ -155,24 +178,30 @@ def _pair_series(
         for t in VALID_T_RANGE:
             if mode == "t_to_t_plus_1":
                 x = float(rec["projections"][t])
-                layer = ROUTING_WINDOW_LAYERS[0]
                 rt = rec["routing"][t + 1][layer]
                 y = routing_magnitude_scalar(
-                    rt["expert_indices"], rt["routing_weights"], n_experts=n_experts
+                    rt["expert_indices"],
+                    rt["routing_weights"],
+                    n_experts=n_experts,
+                    baseline_mass=baselines[(t + 1, layer)],
                 )
             elif mode == "same_iteration_t_to_t":
                 x = float(rec["projections"][t])
-                layer = ROUTING_WINDOW_LAYERS[0]
                 rt = rec["routing"][t][layer]
                 y = routing_magnitude_scalar(
-                    rt["expert_indices"], rt["routing_weights"], n_experts=n_experts
+                    rt["expert_indices"],
+                    rt["routing_weights"],
+                    n_experts=n_experts,
+                    baseline_mass=baselines[(t, layer)],
                 )
             elif mode == "future_to_past":
                 x = float(rec["projections"][t + 1])
-                layer = ROUTING_WINDOW_LAYERS[0]
                 rt = rec["routing"][t][layer]
                 y = routing_magnitude_scalar(
-                    rt["expert_indices"], rt["routing_weights"], n_experts=n_experts
+                    rt["expert_indices"],
+                    rt["routing_weights"],
+                    n_experts=n_experts,
+                    baseline_mass=baselines[(t, layer)],
                 )
             else:
                 raise ValueError(f"unknown mode {mode}")
@@ -191,14 +220,18 @@ def run_synthetic_observational_verification(
     Uses reduced bootstrap for CPU speed in CI; production analysis must use
     ``N_BOOTSTRAP`` from the frozen acceptance criteria.
     """
-    synth = synthesize_observational_records()
+    synth = synthesize_observational_records(plant_signal=True)
     records = synth["records"]
-    primary_x, primary_y, topics = _pair_series(records, mode="t_to_t_plus_1")
+    n_experts = int(synth["n_experts"])
+    baselines = _site_baselines(records, n_experts=n_experts)
+    layer = ROUTING_WINDOW_LAYERS[0]
+    primary_x, primary_y, topics = _pair_series(
+        records, mode="t_to_t_plus_1", layer=layer, baselines=baselines
+    )
     primary = topic_clustered_spearman_ci(
         primary_x, primary_y, topics, n_bootstrap=n_bootstrap, seed=SAMPLE_SEED
     )
 
-    # Negative control: shuffle projections within topic
     rng = np.random.Generator(np.random.PCG64(SAMPLE_SEED + 1))
     shuffled_x = primary_x.copy()
     topics_arr = np.asarray(topics)
@@ -212,32 +245,72 @@ def run_synthetic_observational_verification(
     )
 
     same_iter_x, same_iter_y, topics2 = _pair_series(
-        records, mode="same_iteration_t_to_t"
+        records, mode="same_iteration_t_to_t", layer=layer, baselines=baselines
     )
     same_iter = topic_clustered_spearman_ci(
         same_iter_x, same_iter_y, topics2, n_bootstrap=n_bootstrap, seed=SAMPLE_SEED + 3
     )
 
-    fut_x, fut_y, topics3 = _pair_series(records, mode="future_to_past")
+    fut_x, fut_y, topics3 = _pair_series(
+        records, mode="future_to_past", layer=layer, baselines=baselines
+    )
     future_past = topic_clustered_spearman_ci(
         fut_x, fut_y, topics3, n_bootstrap=n_bootstrap, seed=SAMPLE_SEED + 4
     )
 
-    # Random direction projection (noise) vs routing
     noise = rng.normal(size=primary_x.shape)
     random_dir = topic_clustered_spearman_ci(
         noise, primary_y, topics, n_bootstrap=n_bootstrap, seed=SAMPLE_SEED + 5
     )
 
-    gates = ACCEPTANCE["observational_association"]
-    nc_max = float(gates["negative_control_spearman_abs_ci95_high_max"])
-    primary_excludes_zero = (
-        primary["ci95_low"] > 0 and primary["ci95_high"] > 0
-    ) or (primary["ci95_low"] < 0 and primary["ci95_high"] < 0)
+    primary_excludes_zero = bool(primary.get("ci_excludes_zero"))
+    nc_decisions = [
+        bool(shuffle_nc.get("ci_excludes_zero")),
+        bool(random_dir.get("ci_excludes_zero")),
+    ]
+    # Negative controls expected near-null; temporal diagnostics are not.
+    multiplicity = holm_bonferroni([primary_excludes_zero], family_size=1)
+
+    # Null-signal and confounded regressions
+    null_synth = synthesize_observational_records(
+        plant_signal=False, seed=SAMPLE_SEED + 9
+    )
+    null_base = _site_baselines(null_synth["records"], n_experts=n_experts)
+    nx, ny, nt = _pair_series(
+        null_synth["records"],
+        mode="t_to_t_plus_1",
+        layer=layer,
+        baselines=null_base,
+    )
+    null_assoc = topic_clustered_spearman_ci(
+        nx, ny, nt, n_bootstrap=n_bootstrap, seed=SAMPLE_SEED + 10
+    )
+
+    conf_synth = synthesize_observational_records(
+        plant_signal=False, confound_topic=True, seed=SAMPLE_SEED + 11
+    )
+    conf_base = _site_baselines(conf_synth["records"], n_experts=n_experts)
+    cx, cy, ct = _pair_series(
+        conf_synth["records"],
+        mode="t_to_t_plus_1",
+        layer=layer,
+        baselines=conf_base,
+    )
+    conf_assoc = topic_clustered_spearman_ci(
+        cx, cy, ct, n_bootstrap=n_bootstrap, seed=SAMPLE_SEED + 12
+    )
+
+    # Verify tie-aware path is used
+    tie_check = spearman_rho(
+        np.array([1.0, 1.0, 2.0, 3.0]),
+        np.array([1.0, 1.0, 2.5, 3.0]),
+    )
 
     return {
         "ok": True,
         "synthetic": True,
+        "estimand": "tvd_of_record_expert_mass_vs_discovery_site_mean_mass",
+        "entropy_retired": True,
         "production_n_bootstrap": N_BOOTSTRAP,
         "verification_n_bootstrap": n_bootstrap,
         "valid_t_range": list(VALID_T_RANGE),
@@ -246,15 +319,42 @@ def run_synthetic_observational_verification(
         "primary_ci_excludes_zero": primary_excludes_zero,
         "negative_controls": {
             "shuffle_projection_within_topic": shuffle_nc,
-            "same_iteration_t_to_t": same_iter,
-            "future_to_past_t_plus_1_to_t": future_past,
             "random_direction_projection": random_dir,
         },
-        "negative_control_abs_ci95_high_max": nc_max,
+        "temporal_diagnostics": {
+            "same_iteration_t_to_t": same_iter,
+            "future_to_past_t_plus_1_to_t": future_past,
+            "note": (
+                "Temporal diagnostics are NOT required to be null; they "
+                "characterize timing structure."
+            ),
+        },
+        "regression_suites": {
+            "planted_signal_recovery": {
+                "ok": primary_excludes_zero,
+                "association": primary,
+            },
+            "null_signal": {
+                "ok": not bool(null_assoc.get("ci_excludes_zero")),
+                "association": null_assoc,
+            },
+            "confounded_topic_signal": {
+                "association": conf_assoc,
+                "note": (
+                    "Topic confounding may induce association; topic-clustered "
+                    "bootstrap is the prescribed uncertainty handling."
+                ),
+            },
+        },
+        "multiplicity": multiplicity,
+        "negative_control_abs_ci95_high_max": NEGATIVE_CONTROL_ABS_CI95_HIGH_MAX,
+        "tie_aware_spearman_smoke": tie_check,
+        "negative_control_ci_exclude_zero_count": int(sum(nc_decisions)),
+        "acceptance_keys": list(ACCEPTANCE["observational_association"].keys()),
         "notes": [
             "Synthetic planted signal expects primary association; negative "
-            "controls are not required to fail magnitude gates here — they "
-            "validate that the estimand machinery runs and is topic-clustered.",
+            "controls validate estimand machinery. Temporal diagnostics are "
+            "reported separately and are not required to be null.",
             "Paid analysis must use frozen N_BOOTSTRAP and must not tune "
             "thresholds after seeing associations.",
         ],

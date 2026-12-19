@@ -4,7 +4,8 @@
     "justification": "CPU observational analysis / bootstrap on retrieved routing artifacts after extraction; separate from GPU extract.",
     "projected_envelope_usd": 2.5
   },
-  "app_name": "routerinterp-t012-a-routing-visibility",
+  "app_name": "routerinterp-pytorch-l40s-t012-b-routing",
+  "combined_maximum_usd": 6.5,
   "execution_requirements": {
     "artifact_sealing": true,
     "detached": true,
@@ -45,8 +46,8 @@
     9,
     10
   ],
-  "run_id": "T012-A-routing-extraction-pilot",
+  "run_id": "T012-B-routing-extraction-pilot",
   "stop": "Preparation only. Stop before new paid execution for research-lead authorization.",
-  "task": "T012-A",
+  "task": "T012-B",
   "volume_remote_prefix": "t012"
 }

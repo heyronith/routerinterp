@@ -7,6 +7,7 @@ from typing import Any
 from routerinterp.execution.budget import estimate_cost, load_compute_config
 from routerinterp.execution.budget_types import ResourceSpec
 from routerinterp.representations.t012.spec import (
+    COMBINED_MAXIMUM_USD,
     EXTRACTION_CPU_CORES,
     EXTRACTION_GPU,
     EXTRACTION_MAX_RUNTIME_SECONDS,
@@ -98,6 +99,7 @@ def projected_resource_envelope() -> dict[str, Any]:
                 "artifacts after extraction; separate from GPU extract."
             ),
         },
+        "combined_maximum_usd": COMBINED_MAXIMUM_USD,
         "execution_requirements": {
             "platform": "Modal",
             "detached": True,

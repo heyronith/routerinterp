@@ -1,6 +1,6 @@
 {
-  "discriminant_pattern_cosine": 0.7837912484461057,
-  "magnitude_tvd": 0.30637660525956584,
+  "discriminant_pattern_cosine": 0.49011985739397473,
+  "magnitude_tvd": 0.5408825283016988,
   "n_arm_a": 6,
   "n_arm_b": 6
 }
