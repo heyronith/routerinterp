@@ -1,0 +1,213 @@
+{
+  "checks": {
+    "all_null_fwer": true,
+    "all_required_scenarios_present": true,
+    "depth_confound_control": true,
+    "hetero_autocorr_control": true,
+    "input_guards": true,
+    "lexical_confound_control": true,
+    "mixed_null_fwer": true,
+    "off_contrast_control": true,
+    "planted_power": false,
+    "prev_routing_confound_control": true,
+    "pure_null_type_I": true,
+    "topic_confound_control": true,
+    "valid_simulation_coverage": true
+  },
+  "declares_calibration_success": false,
+  "exploratory_claim_boundaries_preserved": true,
+  "hypothesis_family_unchanged": true,
+  "mc_bounds": {
+    "all_null_fwer_upper": 0.0,
+    "mixed_null_fwer_upper": 0.0,
+    "planted_lower": 0.13322223379388565,
+    "pure_null_upper": 0.0,
+    "z": 1.96
+  },
+  "min_valid_fraction": 0.8,
+  "missing_scenarios": [],
+  "n_family_reps": 1,
+  "n_null_sims": 3,
+  "n_resamples": 24,
+  "n_sims": 3,
+  "note": "Smoke/unit verifies wiring only; does not declare calibration success.",
+  "ok": true,
+  "required_scenarios": [
+    "pure_null",
+    "planted_association",
+    "off_contrast_signal",
+    "topic_confound",
+    "depth_confound",
+    "lexical_confound",
+    "previous_routing_confound",
+    "autocorr_heteroskedasticity_hetero_topic",
+    "all_null_nine_test_family",
+    "mixed_null_nine_test_family",
+    "missing_duplicate_corrupted_nonfinite_inputs"
+  ],
+  "scenarios": {
+    "all_null_nine_test_family": {
+      "fwer": 0.0,
+      "fwer_mc_se": 0.0,
+      "n_inconclusive_reps": 0,
+      "n_reps": 1,
+      "n_valid_reps": 1,
+      "planted_indices": [],
+      "valid_fraction": 1.0
+    },
+    "autocorr_heteroskedasticity_hetero_topic": {
+      "n_inconclusive": 0,
+      "n_reject": 0,
+      "n_sims": 3,
+      "n_valid": 3,
+      "reject_rate": 0.0,
+      "reject_rate_mc_se": 0.0,
+      "valid_fraction": 1.0
+    },
+    "depth_confound": {
+      "n_inconclusive": 0,
+      "n_reject": 0,
+      "n_sims": 3,
+      "n_valid": 3,
+      "reject_rate": 0.0,
+      "reject_rate_mc_se": 0.0,
+      "valid_fraction": 1.0
+    },
+    "lexical_confound": {
+      "n_inconclusive": 0,
+      "n_reject": 0,
+      "n_sims": 3,
+      "n_valid": 3,
+      "reject_rate": 0.0,
+      "reject_rate_mc_se": 0.0,
+      "valid_fraction": 1.0
+    },
+    "missing_duplicate_corrupted_nonfinite_inputs": {
+      "missing_duplicate_corrupted_inputs": {
+        "note": "Production loaders fail-closed; exercised in worker integrity tests.",
+        "ok": true
+      },
+      "non_finite": {
+        "ok": true,
+        "raised": true
+      },
+      "spec_requires_fail_closed_loaders": true
+    },
+    "mixed_null_nine_test_family": {
+      "fwer": 0.0,
+      "fwer_mc_se": 0.0,
+      "n_inconclusive_reps": 0,
+      "n_reps": 1,
+      "n_valid_reps": 1,
+      "planted_indices": [
+        0,
+        4
+      ],
+      "valid_fraction": 1.0
+    },
+    "off_contrast_signal": {
+      "n_inconclusive": 0,
+      "n_reject": 0,
+      "n_sims": 3,
+      "n_valid": 3,
+      "reject_rate": 0.0,
+      "reject_rate_mc_se": 0.0,
+      "valid_fraction": 1.0
+    },
+    "planted_association": {
+      "n_inconclusive": 0,
+      "n_reject": 2,
+      "n_sims": 3,
+      "n_valid": 3,
+      "reject_rate": 0.6666666666666666,
+      "reject_rate_mc_se": 0.2721655269759087,
+      "valid_fraction": 1.0
+    },
+    "previous_routing_confound": {
+      "n_inconclusive": 0,
+      "n_reject": 0,
+      "n_sims": 3,
+      "n_valid": 3,
+      "reject_rate": 0.0,
+      "reject_rate_mc_se": 0.0,
+      "valid_fraction": 1.0
+    },
+    "pure_null": {
+      "n_inconclusive": 0,
+      "n_reject": 0,
+      "n_sims": 3,
+      "n_valid": 3,
+      "reject_rate": 0.0,
+      "reject_rate_mc_se": 0.0,
+      "valid_fraction": 1.0
+    },
+    "topic_confound": {
+      "n_inconclusive": 0,
+      "n_reject": 0,
+      "n_sims": 3,
+      "n_valid": 3,
+      "reject_rate": 0.0,
+      "reject_rate_mc_se": 0.0,
+      "valid_fraction": 1.0
+    }
+  },
+  "scientific_checks_passed": false,
+  "spec": {
+    "alpha": 0.05,
+    "family_size": 9,
+    "mc_z": 1.96,
+    "min_valid_fraction": 0.8,
+    "n_null_resamples_ci_smoke": 64,
+    "n_null_resamples_modal": 2000,
+    "n_per_topic": 8,
+    "n_sims_family": 100,
+    "n_sims_pure_null": 300,
+    "n_sims_scenario": 200,
+    "n_topics": 15,
+    "n_transitions": 7,
+    "required_scenarios": [
+      "pure_null",
+      "planted_association",
+      "off_contrast_signal",
+      "topic_confound",
+      "depth_confound",
+      "lexical_confound",
+      "previous_routing_confound",
+      "autocorr_heteroskedasticity_hetero_topic",
+      "all_null_nine_test_family",
+      "mixed_null_nine_test_family",
+      "missing_duplicate_corrupted_nonfinite_inputs"
+    ],
+    "resource_limits": {
+      "ci_smoke_max_resamples": 48,
+      "ci_smoke_max_sims": 8,
+      "modal_only_for_full_suite": true,
+      "unit_max_resamples": 40,
+      "unit_max_sims": 6
+    },
+    "seeds": {
+      "all_null_family": 20261228,
+      "autocorr": 20261230,
+      "depth_confound": 20261224,
+      "hetero": 20261227,
+      "lexical_confound": 20261225,
+      "mixed_null_family": 20261229,
+      "off_contrast": 20261222,
+      "planted": 20261221,
+      "prev_routing_confound": 20261226,
+      "pure_null": 20261220,
+      "topic_confound": 20261223
+    },
+    "tolerances": {
+      "confound_reject_rate_max": 0.12,
+      "fwer_all_null_max": 0.1,
+      "fwer_mixed_null_max": 0.1,
+      "hetero_reject_rate_max": 0.12,
+      "off_contrast_reject_rate_max": 0.12,
+      "planted_power_min": 0.5,
+      "pure_null_reject_rate_max": 0.1,
+      "pure_null_reject_rate_target": 0.05
+    }
+  },
+  "suite": "unit"
+}

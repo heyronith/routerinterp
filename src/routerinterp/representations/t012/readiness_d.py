@@ -59,7 +59,22 @@ def calibration_acceptance_satisfied(root: Path | None = None) -> bool:
     rec = load_calibration_acceptance(root)
     if rec is None:
         return False
-    return bool(rec.get("accepted")) and bool(rec.get("declares_calibration_success"))
+    if not (
+        bool(rec.get("accepted")) and bool(rec.get("declares_calibration_success"))
+    ):
+        return False
+    if not bool(rec.get("all_required_scenarios_enforced")):
+        return False
+    checks = rec.get("checks") or {}
+    if not checks or not all(bool(v) for v in checks.values()):
+        return False
+    seal = rec.get("artifact_seal")
+    if isinstance(seal, dict) and not seal.get("ok"):
+        return False
+    prov = rec.get("routing_provenance")
+    if isinstance(prov, dict) and not prov.get("ok"):
+        return False
+    return True
 
 
 def verify_green_ci_at_sha(
@@ -250,45 +265,126 @@ def verify_production_inputs(
     }
 
 
-def justify_resource_envelope(*, n_bench_iters: int = 3) -> dict[str, Any]:
-    """Workload estimate + lightweight local timing benchmark ($0)."""
-    # Analytical workload
-    n_obs = 120 * 7  # transitions per contrast mask ≈ order 840
+def verify_routing_input_provenance(
+    *,
+    root: Path | None = None,
+    manifest: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Verify committed routing/activation manifest provenance for analysis."""
+    from routerinterp.representations.t012.spec_d import REUSE_ROUTING_VOLUME_REMOTE
+
+    root = root or repo_root()
+    if manifest is None:
+        manifest = build_routing_activation_manifest(root)
+    if not manifest.get("ok"):
+        return {"ok": False, "reason": "manifest_not_ok", "manifest": manifest}
+    remote = str(manifest.get("routing_volume_remote") or "")
+    if remote != REUSE_ROUTING_VOLUME_REMOTE:
+        return {
+            "ok": False,
+            "reason": "routing_volume_remote_mismatch",
+            "expected": REUSE_ROUTING_VOLUME_REMOTE,
+            "got": remote,
+        }
+    n = int(manifest.get("n_records") or 0)
+    ids = list(manifest.get("record_ids") or [])
+    if n != 120 or len(ids) != 120:
+        return {"ok": False, "reason": "record_count_mismatch", "n": n}
+    return {
+        "ok": True,
+        "routing_volume_remote": remote,
+        "n_records": n,
+        "source": manifest.get("source"),
+        "loaded_from_committed_prep_manifest": bool(
+            manifest.get("loaded_from_committed_prep_manifest")
+        ),
+        "manifest_ok": True,
+    }
+
+
+def seal_calibration_artifacts(
+    *,
+    retrieved_dir: Path,
+    git_commit_sha: str,
+    billing: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Seal calibration.json (+ acceptance if present) after verified retrieve."""
+    retrieved_dir = Path(retrieved_dir)
+    cal = retrieved_dir / "calibration.json"
+    if not cal.is_file():
+        raise PreflightError(f"missing calibration.json under {retrieved_dir}")
+    digest = hashlib.sha256(cal.read_bytes()).hexdigest()
+    acc_path = retrieved_dir / "acceptance.json"
+    acc_digest = (
+        hashlib.sha256(acc_path.read_bytes()).hexdigest()
+        if acc_path.is_file()
+        else None
+    )
+    seal = {
+        "ok": True,
+        "task": "T012-D",
+        "kind": "calibration",
+        "git_commit_sha": git_commit_sha,
+        "calibration_sha256": digest,
+        "acceptance_sha256": acc_digest,
+        "billing": billing,
+        "sealed_at_unix": time.time(),
+        "post_hoc_refetch": False,
+    }
+    (retrieved_dir / "artifact_seal.json").write_text(
+        json.dumps(seal, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
+    return seal
+
+
+def justify_resource_envelope(
+    *,
+    n_bench_iters: int = 2,
+    production_size: bool = True,
+) -> dict[str, Any]:
+    """Workload estimate + production-size local timing benchmark ($0)."""
+    n_obs = 120 * 7
     n_tests = N_PRIMARY_TESTS
     n_boot = N_NULL_RESAMPLES_TARGET
     n_desc = 2000
     n_loto = 15
-    # OLS-dominated wild-cluster cost ~ O(B * n * k^2) per test
-    k = 1 + 1 + 8 + 1  # intercept + focus + pcs + y_prev (after FE)
+    k = 1 + 1 + 8 + 1
     flops_per_test = float(n_boot * n_obs * (k**2) * 4)
     flops_primary = flops_per_test * n_tests
     flops_desc = float(n_desc * n_obs * n_tests)
-    flops_loto = flops_per_test * n_loto * 0.25  # reduced resamples typical
-    # Calibration: ~ (300+8*200) sims * B_min * cost
+    flops_loto = flops_per_test * n_loto * 0.25
     n_cal_sims = 300 + 8 * 200 + 2 * 100
     flops_cal = float(n_cal_sims * N_NULL_RESAMPLES_MIN * n_obs * (k**2))
 
-    # Lightweight micro-benchmark: time one wild-cluster smoke fit
     from routerinterp.representations.t012.calibration_d import (
         _one_test,
         _simulate_panel,
     )
 
-    panel = _simulate_panel(
-        n_topics=8, n_per_topic=4, n_transitions=4, seed=7, plant_beta=0.0
-    )
+    if production_size:
+        panel = _simulate_panel(
+            n_topics=15, n_per_topic=8, n_transitions=7, seed=7
+        )
+        bench_resamples = 32
+        scale_note = "production-size panel 15×8×7; timed then scaled to B"
+    else:
+        panel = _simulate_panel(
+            n_topics=8, n_per_topic=4, n_transitions=4, seed=7
+        )
+        bench_resamples = 64
+        scale_note = "reduced panel; scaled by n_obs"
     times = []
     for i in range(n_bench_iters):
         t0 = time.perf_counter()
-        _one_test(panel, n_resamples=64, seed=11 + i)
+        _one_test(panel, n_resamples=bench_resamples, seed=11 + i)
         times.append(time.perf_counter() - t0)
-    sec_per_64 = float(np.mean(times))
-    sec_per_resample = sec_per_64 / 64.0
-    # Scale to production primary family
-    analysis_sec = sec_per_resample * n_boot * n_tests * (n_obs / (8 * 4 * 4))
-    cal_sec = sec_per_resample * N_NULL_RESAMPLES_MIN * n_cal_sims * (
-        n_obs / (8 * 4 * 4)
-    )
+    sec_bench = float(np.mean(times))
+    sec_per_resample = sec_bench / float(bench_resamples)
+    analysis_sec = sec_per_resample * n_boot * n_tests
+    cal_sec = sec_per_resample * N_NULL_RESAMPLES_MIN * n_cal_sims
+    if not production_size:
+        analysis_sec *= n_obs / (8 * 4 * 4)
+        cal_sec *= n_obs / (8 * 4 * 4)
 
     cpu_spec = ResourceSpec(
         cpu_cores=ANALYSIS_CPU_CORES,
@@ -307,13 +403,44 @@ def justify_resource_envelope(*, n_bench_iters: int = 3) -> dict[str, Any]:
     )
     config = load_compute_config()
     est_analysis = estimate_cost(cpu_spec, config)
-    # Calibration uses same class of CPU; bound by projected envelopes.
+    cal_runtime = float(
+        min(ANALYSIS_CPU_MAX_RUNTIME_SECONDS, max(cal_sec + 900.0, 1800.0))
+    )
+    cal_spec = ResourceSpec(
+        cpu_cores=ANALYSIS_CPU_CORES,
+        memory_gib=ANALYSIS_CPU_MEMORY_GIB,
+        gpu=None,
+        max_runtime_seconds=cal_runtime,
+        startup_overhead_seconds=300.0,
+        scaledown_window_seconds=10.0,
+        startup_timeout_seconds=300.0,
+        max_containers=1,
+        min_containers=0,
+        retries=0,
+        network_egress_gib=1.0,
+        storage_gib_months=2.0,
+        single_use_containers=True,
+    )
+    est_cal = estimate_cost(cal_spec, config)
+    combined_est = float(est_analysis.total_usd) + float(est_cal.total_usd)
+    fits_runtime = (
+        analysis_sec < ANALYSIS_CPU_MAX_RUNTIME_SECONDS
+        and cal_sec < ANALYSIS_CPU_MAX_RUNTIME_SECONDS
+    )
+    envelope_covers = (
+        float(est_cal.total_usd) <= PROJECTED_CALIBRATION_CPU_ENVELOPE_USD
+        and float(est_analysis.total_usd) <= PROJECTED_ANALYSIS_CPU_ENVELOPE_USD
+        and combined_est <= PROJECTED_COMBINED_CPU_ENVELOPE_USD
+    )
     justified = {
-        "ok": True,
+        "ok": bool(fits_runtime and envelope_covers),
         "combined_envelope_usd": PROJECTED_COMBINED_CPU_ENVELOPE_USD,
         "analysis_envelope_usd": PROJECTED_ANALYSIS_CPU_ENVELOPE_USD,
         "calibration_envelope_usd": PROJECTED_CALIBRATION_CPU_ENVELOPE_USD,
         "platform_estimate_analysis_usd": float(est_analysis.total_usd),
+        "platform_estimate_calibration_usd": float(est_cal.total_usd),
+        "platform_estimate_combined_usd": combined_est,
+        "reconciled": envelope_covers,
         "workload": {
             "n_primary_tests": n_tests,
             "n_null_resamples_target": n_boot,
@@ -326,30 +453,35 @@ def justify_resource_envelope(*, n_bench_iters: int = 3) -> dict[str, Any]:
             "n_calibration_sims_prespecified": n_cal_sims,
         },
         "benchmark": {
+            "production_size": production_size,
             "n_iters": n_bench_iters,
-            "sec_per_64_resamples_mean": sec_per_64,
+            "bench_resamples": bench_resamples,
+            "sec_per_bench_mean": sec_bench,
             "sec_per_resample": sec_per_resample,
             "scaled_analysis_wall_seconds_est": analysis_sec,
             "scaled_calibration_wall_seconds_est": cal_sec,
             "analysis_fits_max_runtime": analysis_sec
             < ANALYSIS_CPU_MAX_RUNTIME_SECONDS,
+            "calibration_fits_max_runtime": cal_sec
+            < ANALYSIS_CPU_MAX_RUNTIME_SECONDS,
             "note": (
-                "Local micro-benchmark on reduced panel; Modal wall time includes "
-                "I/O and startup. Envelopes sized above platform estimate with "
-                "headroom for watchdogs and retrieval."
+                scale_note
+                + "; Modal wall includes I/O/startup; envelopes include headroom."
             ),
         },
         "justification": (
             f"Combined ${PROJECTED_COMBINED_CPU_ENVELOPE_USD:.2f} covers Modal CPU "
             f"calibration (~${PROJECTED_CALIBRATION_CPU_ENVELOPE_USD:.2f}) plus "
-            f"genuine analysis (~${PROJECTED_ANALYSIS_CPU_ENVELOPE_USD:.2f}) given "
-            f"~{n_tests}×{n_boot} wild-cluster resamples, descriptive bootstrap, "
-            "LOTO, and prespecified calibration simulation counts; local timing "
-            "scales under the 7200s runtime pin with overhead."
+            f"genuine analysis (~${PROJECTED_ANALYSIS_CPU_ENVELOPE_USD:.2f}). "
+            f"Production-size timing estimates ~{cal_sec:.0f}s calibration and "
+            f"~{analysis_sec:.0f}s analysis vs platform estimates "
+            f"${float(est_cal.total_usd):.2f}/${float(est_analysis.total_usd):.2f}."
         ),
     }
-    # Envelope must dominate platform function estimate for analysis class.
-    if float(est_analysis.total_usd) > PROJECTED_ANALYSIS_CPU_ENVELOPE_USD * 1.5:
-        justified["ok"] = False
-        justified["reason"] = "platform estimate exceeds analysis envelope headroom"
+    if not justified["ok"]:
+        justified["reason"] = (
+            "runtime_or_envelope_mismatch"
+            if not fits_runtime
+            else "platform_estimate_exceeds_envelope"
+        )
     return justified

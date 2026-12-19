@@ -1,0 +1,11 @@
+{
+  "acceptance_sha256": null,
+  "billing": null,
+  "calibration_sha256": "5ca9731089e3e80a578461e1bf1462f9d7c491164575402b312e0fbf3078395f",
+  "git_commit_sha": "2eb9cb9c1d148ab6ac19bc6a9665fa510c5205b2",
+  "kind": "calibration",
+  "ok": true,
+  "post_hoc_refetch": false,
+  "sealed_at_unix": 1797710792.1987991,
+  "task": "T012-D"
+}

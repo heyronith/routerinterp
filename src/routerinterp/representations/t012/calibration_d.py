@@ -20,6 +20,36 @@ from routerinterp.representations.t012.spec_d import (
     SAMPLE_SEED,
 )
 
+REQUIRED_ACCEPTANCE_CHECKS = (
+    "all_required_scenarios_present",
+    "pure_null_type_I",
+    "planted_power",
+    "off_contrast_control",
+    "topic_confound_control",
+    "depth_confound_control",
+    "lexical_confound_control",
+    "prev_routing_confound_control",
+    "hetero_autocorr_control",
+    "all_null_fwer",
+    "mixed_null_fwer",
+    "valid_simulation_coverage",
+    "input_guards",
+)
+
+REQUIRED_CALIBRATION_SCENARIOS = (
+    "pure_null",
+    "planted_association",
+    "off_contrast_signal",
+    "topic_confound",
+    "depth_confound",
+    "lexical_confound",
+    "previous_routing_confound",
+    "autocorr_heteroskedasticity_hetero_topic",
+    "all_null_nine_test_family",
+    "mixed_null_nine_test_family",
+    "missing_duplicate_corrupted_nonfinite_inputs",
+)
+
 # Prespecified calibration pins (method frozen; not tuned on genuine results)
 CALIBRATION_SPEC = {
     "n_sims_pure_null": 300,
@@ -33,6 +63,8 @@ CALIBRATION_SPEC = {
     "alpha": ALPHA,
     "family_size": N_PRIMARY_TESTS,
     "min_valid_fraction": 0.80,
+    "mc_z": 1.96,  # Wald uncertainty for acceptance bounds
+    "required_scenarios": list(REQUIRED_CALIBRATION_SCENARIOS),
     "seeds": {
         "pure_null": SAMPLE_SEED + 1,
         "planted": SAMPLE_SEED + 2,
@@ -54,6 +86,7 @@ CALIBRATION_SPEC = {
         "planted_power_min": 0.50,
         "off_contrast_reject_rate_max": 0.12,
         "confound_reject_rate_max": 0.12,
+        "hetero_reject_rate_max": 0.12,
     },
     "resource_limits": {
         "modal_only_for_full_suite": True,
@@ -63,6 +96,18 @@ CALIBRATION_SPEC = {
         "unit_max_resamples": 40,
     },
 }
+
+
+def _upper_bound(rate: float | None, se: float | None, z: float) -> float | None:
+    if rate is None or se is None:
+        return None
+    return float(rate + z * se)
+
+
+def _lower_bound(rate: float | None, se: float | None, z: float) -> float | None:
+    if rate is None or se is None:
+        return None
+    return float(rate - z * se)
 
 
 def mc_se(rate: float, n: int) -> float:
@@ -499,64 +544,81 @@ def run_calibration_suite(
     scenarios["missing_duplicate_corrupted_nonfinite_inputs"] = _corruption_guards()
 
     tol = spec["tolerances"]
-    coverage_ok = all(
-        _assess_coverage(scenarios[k], min_valid=min_valid)
-        for k in (
-            "pure_null",
-            "planted_association",
-            "off_contrast_signal",
-            "topic_confound",
-            "depth_confound",
-            "lexical_confound",
-            "previous_routing_confound",
-            "autocorr_heteroskedasticity_hetero_topic",
-            "all_null_nine_test_family",
-            "mixed_null_nine_test_family",
-        )
+    z = float(spec["mc_z"])
+    rate_keys = (
+        "pure_null",
+        "planted_association",
+        "off_contrast_signal",
+        "topic_confound",
+        "depth_confound",
+        "lexical_confound",
+        "previous_routing_confound",
+        "autocorr_heteroskedasticity_hetero_topic",
+        "all_null_nine_test_family",
+        "mixed_null_nine_test_family",
     )
+    coverage_ok = all(
+        _assess_coverage(scenarios[k], min_valid=min_valid) for k in rate_keys
+    )
+    missing_scenarios = [
+        k for k in REQUIRED_CALIBRATION_SCENARIOS if k not in scenarios
+    ]
 
     def _rate(key: str) -> float | None:
         return scenarios[key].get("reject_rate")
 
+    def _se(key: str) -> float | None:
+        return scenarios[key].get("reject_rate_mc_se")
+
     def _fwer(key: str) -> float | None:
         return scenarios[key].get("fwer")
 
+    def _fwer_se(key: str) -> float | None:
+        return scenarios[key].get("fwer_mc_se")
+
+    def _control_ok(key: str, max_tol: float) -> bool:
+        ub = _upper_bound(_rate(key), _se(key), z)
+        return ub is not None and ub <= max_tol
+
+    def _fwer_ok(key: str, max_tol: float) -> bool:
+        ub = _upper_bound(_fwer(key), _fwer_se(key), z)
+        return ub is not None and ub <= max_tol
+
+    planted_lb = _lower_bound(
+        _rate("planted_association"), _se("planted_association"), z
+    )
     checks = {
-        "pure_null_type_I": (
-            _rate("pure_null") is not None
-            and _rate("pure_null") <= tol["pure_null_reject_rate_max"]
+        "all_required_scenarios_present": not missing_scenarios,
+        "pure_null_type_I": _control_ok(
+            "pure_null", float(tol["pure_null_reject_rate_max"])
         ),
         "planted_power": (
-            _rate("planted_association") is not None
-            and _rate("planted_association") >= tol["planted_power_min"]
+            planted_lb is not None and planted_lb >= float(tol["planted_power_min"])
         ),
-        "off_contrast_control": (
-            _rate("off_contrast_signal") is not None
-            and _rate("off_contrast_signal") <= tol["off_contrast_reject_rate_max"]
+        "off_contrast_control": _control_ok(
+            "off_contrast_signal", float(tol["off_contrast_reject_rate_max"])
         ),
-        "topic_confound_control": (
-            _rate("topic_confound") is not None
-            and _rate("topic_confound") <= tol["confound_reject_rate_max"]
+        "topic_confound_control": _control_ok(
+            "topic_confound", float(tol["confound_reject_rate_max"])
         ),
-        "depth_confound_control": (
-            _rate("depth_confound") is not None
-            and _rate("depth_confound") <= tol["confound_reject_rate_max"]
+        "depth_confound_control": _control_ok(
+            "depth_confound", float(tol["confound_reject_rate_max"])
         ),
-        "lexical_confound_control": (
-            _rate("lexical_confound") is not None
-            and _rate("lexical_confound") <= tol["confound_reject_rate_max"]
+        "lexical_confound_control": _control_ok(
+            "lexical_confound", float(tol["confound_reject_rate_max"])
         ),
-        "prev_routing_confound_control": (
-            _rate("previous_routing_confound") is not None
-            and _rate("previous_routing_confound") <= tol["confound_reject_rate_max"]
+        "prev_routing_confound_control": _control_ok(
+            "previous_routing_confound", float(tol["confound_reject_rate_max"])
         ),
-        "all_null_fwer": (
-            _fwer("all_null_nine_test_family") is not None
-            and _fwer("all_null_nine_test_family") <= tol["fwer_all_null_max"]
+        "hetero_autocorr_control": _control_ok(
+            "autocorr_heteroskedasticity_hetero_topic",
+            float(tol["hetero_reject_rate_max"]),
         ),
-        "mixed_null_fwer": (
-            _fwer("mixed_null_nine_test_family") is not None
-            and _fwer("mixed_null_nine_test_family") <= tol["fwer_mixed_null_max"]
+        "all_null_fwer": _fwer_ok(
+            "all_null_nine_test_family", float(tol["fwer_all_null_max"])
+        ),
+        "mixed_null_fwer": _fwer_ok(
+            "mixed_null_nine_test_family", float(tol["fwer_mixed_null_max"])
         ),
         "valid_simulation_coverage": coverage_ok,
         "input_guards": bool(
@@ -565,7 +627,22 @@ def run_calibration_suite(
             .get("ok")
         ),
     }
-    scientific_ok = all(checks.values())
+    mc_bounds = {
+        "z": z,
+        "pure_null_upper": _upper_bound(_rate("pure_null"), _se("pure_null"), z),
+        "planted_lower": planted_lb,
+        "all_null_fwer_upper": _upper_bound(
+            _fwer("all_null_nine_test_family"),
+            _fwer_se("all_null_nine_test_family"),
+            z,
+        ),
+        "mixed_null_fwer_upper": _upper_bound(
+            _fwer("mixed_null_nine_test_family"),
+            _fwer_se("mixed_null_nine_test_family"),
+            z,
+        ),
+    }
+    scientific_ok = all(checks.values()) and not missing_scenarios
     # Never declare success for smoke/unit; Modal may declare only if checks pass.
     declares = bool(declare and scientific_ok)
     return {
@@ -574,8 +651,9 @@ def run_calibration_suite(
         "declares_calibration_success": declares,
         "scientific_checks_passed": scientific_ok,
         "note": (
-            "Suite completion alone is insufficient; success requires tolerances "
-            "with Monte Carlo SE and valid-simulation coverage."
+            "Suite completion alone is insufficient; success requires every "
+            "required scenario within tolerances after Monte Carlo SE bounds "
+            "and valid-simulation coverage."
             if mode == "modal_full"
             else (
                 "Smoke/unit verifies wiring only; "
@@ -589,8 +667,12 @@ def run_calibration_suite(
         "min_valid_fraction": min_valid,
         "scenarios": scenarios,
         "checks": checks,
+        "mc_bounds": mc_bounds,
+        "missing_scenarios": missing_scenarios,
+        "required_scenarios": list(REQUIRED_CALIBRATION_SCENARIOS),
         "spec": spec,
         "hypothesis_family_unchanged": True,
+        "exploratory_claim_boundaries_preserved": True,
     }
 
 
@@ -650,12 +732,31 @@ def write_calibration_acceptance(
     *,
     suite_result: dict[str, Any],
     git_commit_sha: str,
+    artifact_seal: dict[str, Any] | None = None,
+    routing_provenance: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """Persist acceptance only when suite declares success."""
+    """Persist acceptance only when every required scenario passes MC bounds."""
+    import json
     from pathlib import Path
 
     path = Path(path)
-    accepted = bool(suite_result.get("declares_calibration_success"))
+    checks = suite_result.get("checks") or {}
+    scenarios = suite_result.get("scenarios") or {}
+    missing = suite_result.get("missing_scenarios") or [
+        k for k in REQUIRED_CALIBRATION_SCENARIOS if k not in scenarios
+    ]
+    all_scenarios_ok = (
+        bool(suite_result.get("declares_calibration_success"))
+        and bool(suite_result.get("scientific_checks_passed"))
+        and bool(checks)
+        and all(bool(v) for v in checks.values())
+        and not missing
+    )
+    seal_ok = True if artifact_seal is None else bool(artifact_seal.get("ok"))
+    prov_ok = True if routing_provenance is None else bool(
+        routing_provenance.get("ok")
+    )
+    accepted = bool(all_scenarios_ok and seal_ok and prov_ok)
     payload = {
         "ok": True,
         "accepted": accepted,
@@ -663,12 +764,18 @@ def write_calibration_acceptance(
         "git_commit_sha": git_commit_sha,
         "suite": suite_result.get("suite"),
         "scientific_checks_passed": suite_result.get("scientific_checks_passed"),
-        "checks": suite_result.get("checks"),
+        "checks": checks,
+        "mc_bounds": suite_result.get("mc_bounds"),
+        "required_scenarios": list(REQUIRED_CALIBRATION_SCENARIOS),
+        "missing_scenarios": missing,
+        "all_required_scenarios_enforced": not missing and bool(checks),
+        "artifact_seal": artifact_seal,
+        "routing_provenance": routing_provenance,
         "gate": "required_before_genuine_analysis",
+        "hypothesis_family_unchanged": True,
+        "exploratory_claim_boundaries_preserved": True,
     }
     path.parent.mkdir(parents=True, exist_ok=True)
-    import json
-
     path.write_text(
         json.dumps(payload, indent=2, sort_keys=True, default=str) + "\n",
         encoding="utf-8",

@@ -1,0 +1,23 @@
+{
+  "artifact_hashes": {
+    "calibration_seal_exercise.json": "d2e6128ee27f2826b06903f96d3560c7c0ffd9cbc252657bc6013d6eec9caf1f",
+    "calibration_unit_suite.json": "5ca9731089e3e80a578461e1bf1462f9d7c491164575402b312e0fbf3078395f",
+    "readiness_gates.json": "29b577244d373fa8e357e8f6d2d857434e31eead0de0fb09d410a25a9f50e9e6",
+    "resource_envelope_justification.json": "5dd66f55c01f8708d1d6137f691d944b445dce9dcfd4cccff40c068e52edd6e2",
+    "routing_input_provenance.json": "40bda8ddad0a08833c634f0c342d0910d30c5ca72f828c99d9cbd39833622965",
+    "seal_exercise/artifact_seal.json": "d2e6128ee27f2826b06903f96d3560c7c0ffd9cbc252657bc6013d6eec9caf1f",
+    "seal_exercise/calibration.json": "5ca9731089e3e80a578461e1bf1462f9d7c491164575402b312e0fbf3078395f"
+  },
+  "baseline": "2eb9cb9c1d148ab6ac19bc6a9665fa510c5205b2",
+  "git_commit_sha": "2eb9cb9c1d148ab6ac19bc6a9665fa510c5205b2",
+  "no_automatic_retries": true,
+  "no_gpu": true,
+  "ok": true,
+  "parent_task": "T012-D",
+  "prep_spend_usd": 0.0,
+  "recorded_at_utc": "2026-12-19T20:06:32.199145+00:00",
+  "stop_before_paid_until_ci_and_auth": true,
+  "task": "T012-D-R2",
+  "unresolved_findings": [],
+  "working_tree": "dirty"
+}

@@ -160,8 +160,9 @@ IPR-02 cleared. T009 construct-selection amendment and T010 readiness are execut
 | T012-B | Production router visibility (GPU extract + Modal CPU analyze) | **Executed** — Path-C routing traces (120×24); measured ≈`$0.156`; evidence `execution_records/t012/production/`; association multiplicity path later corrected by T012-C |
 | T012-C | Statistical integrity correction (`$0` prep) | **Prep complete; superseded by T012-D** — evidence `execution_records/t012/production/t012_c/`; IER-02 blocked paid CPU |
 | T012-D | Comprehensive statistical and execution remediation (`$0` prep) | **Prep complete** — IER-02 F1–F11; frozen `T012-D-STAT-01`; evidence `execution_records/t012/production/t012_d/`; **stop before paid execution** |
-| T012-D-R1 | Final integrated execution readiness (`$0`) | **Prep complete** — leverage share diagnostic; full calibration suite + Modal calibration worker; analysis gated on calibration acceptance; input integrity/CI/reserve/retrieve lifecycle; `$7` envelope justified; evidence `t012_d/r1_readiness/`; **stop for research-lead audit** |
-| T012 | Router visibility (observational association after correction) | Awaits owner-authorized T012-D Modal CPU calibration + re-analysis; no T013/IPR-03 |
+| T012-D-R1 | Final integrated execution readiness (`$0`) | **Prep complete** — evidence `t012_d/r1_readiness/` |
+| T012-D-R2 | Integrated calibration and analysis closeout | **In progress** — MC-bounded acceptance, seals/provenance, production envelope reconcile; one Modal cal→gated analysis after CI/auth; evidence `t012_d/r2_closeout/`; no T013/IPR-03 |
+| T012 | Router visibility (observational association after correction) | Awaits T012-D-R2 Modal cal + gated analysis closeout; no T013/IPR-03 |
 | IPR-03 | Phase 3 external review | Pending (after T012 corrected analysis + audit) |
 
 ## Phase 4 — Causal experiments

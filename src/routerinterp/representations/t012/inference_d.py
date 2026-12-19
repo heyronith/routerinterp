@@ -113,23 +113,26 @@ def null_restricted_wild_cluster_bootstrap_t(
             t_stars.append(fit_s["focus"] / se_s["se"])
         except Exception:  # noqa: BLE001
             continue
+    # Production requires complete valid resample counts (no silent shortfall).
     min_valid = (
         max(10, n_resamples // 10)
         if allow_test_resamples
-        else max(100, n_resamples // 4)
+        else int(n_resamples)  # complete
     )
-    if len(t_stars) < min_valid:
+    n_valid = len(t_stars)
+    if n_valid < min_valid:
         return {
             "ok": True,
             "inconclusive": True,
-            "reason": "insufficient_valid_bootstrap_replicates",
+            "reason": "incomplete_valid_bootstrap_replicates",
             "focus": full["focus"],
             "t_obs": float(t_obs),
             "bootstrap_p": None,
-            "n_valid": len(t_stars),
-            "n_resamples": n_resamples,
-            "method": "null_restricted_wild_cluster_bootstrap_t",
             "pseudo_p": False,
+            "n_valid": n_valid,
+            "n_resamples": n_resamples,
+            "n_resamples_complete": False,
+            "method": "null_restricted_wild_cluster_bootstrap_t",
         }
     t_arr = np.asarray(t_stars, dtype=np.float64)
     n_ge = int(np.sum(np.abs(t_arr) >= abs(t_obs)))
@@ -142,8 +145,9 @@ def null_restricted_wild_cluster_bootstrap_t(
         "se": se_obs["se"],
         "bootstrap_p": float(p),
         "n_ge": n_ge,
-        "n_valid": len(t_arr),
+        "n_valid": n_valid,
         "n_resamples": n_resamples,
+        "n_resamples_complete": n_valid >= int(n_resamples),
         "cluster_se": se_obs,
         "method": "null_restricted_wild_cluster_bootstrap_t",
         "assumptions": (

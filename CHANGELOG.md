@@ -4,6 +4,15 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T012-D-R2 — Integrated calibration and analysis closeout (2026-12-19)
+
+- Enforce MC-SE bounds across every required calibration scenario; seal
+  calibration artifacts; verify routing-input provenance; require complete
+  valid resample counts; production-size envelope reconcile.
+- Preserve frozen `T012-D-STAT-01` estimand and exploratory claim boundaries.
+- Owner-authorized path: one detached Modal calibration; genuine analysis only
+  if acceptance+integrity pass; archive failure without redesign/retry.
+
 ### T012-D-R1 — Final integrated execution readiness (2026-12-19)
 
 - Corrected cluster-leverage diagnostic to hat-trace share / imbalance

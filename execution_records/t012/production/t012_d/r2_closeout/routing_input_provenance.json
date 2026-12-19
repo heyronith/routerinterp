@@ -1,0 +1,8 @@
+{
+  "loaded_from_committed_prep_manifest": false,
+  "manifest_ok": true,
+  "n_records": 120,
+  "ok": true,
+  "routing_volume_remote": "t012/T012-B-routing-extraction-pilot",
+  "source": "t011_r2_session_a_controlled_reference_activations"
+}

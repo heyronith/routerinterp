@@ -265,15 +265,24 @@ def test_modal_d_lifecycle_mocked(
     corr.mkdir()
     monkeypatch.setattr(modal_d, "correction_dir", lambda _root=None: corr)
     monkeypatch.setattr(ready, "correction_dir", lambda _root=None: corr)
+    from routerinterp.representations.t012.calibration_d import (
+        REQUIRED_ACCEPTANCE_CHECKS,
+        REQUIRED_CALIBRATION_SCENARIOS,
+    )
+
     write_calibration_acceptance(
         corr / "modal_cpu_calibration" / "acceptance.json",
         suite_result={
             "declares_calibration_success": True,
             "scientific_checks_passed": True,
             "suite": "modal_full",
-            "checks": {},
+            "checks": {k: True for k in REQUIRED_ACCEPTANCE_CHECKS},
+            "missing_scenarios": [],
+            "scenarios": {k: {} for k in REQUIRED_CALIBRATION_SCENARIOS},
         },
         git_commit_sha="c" * 40,
+        artifact_seal={"ok": True},
+        routing_provenance={"ok": True},
     )
 
     def _fake_payload(*, git_commit_sha: str, root=None, **_k):

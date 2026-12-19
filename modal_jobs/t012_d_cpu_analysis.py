@@ -223,28 +223,48 @@ def t012_d_calibration_worker(payload: dict[str, Any]) -> dict[str, Any]:
     auth = verify_worker_authorization({**payload, "calibration": True})
     output_dir = Path(str(payload.get("output_dir") or "/tmp/t012_d_calibration"))
     output_dir.mkdir(parents=True, exist_ok=True)
+    root = Path(os.environ.get("ROUTERINTERP_ROOT") or "/root")
     suite = run_calibration_suite(mode="modal_full")
     cal_path = output_dir / "calibration.json"
     cal_path.write_text(
         json.dumps(suite, indent=2, sort_keys=True, default=str) + "\n",
         encoding="utf-8",
     )
+    from routerinterp.representations.t012.readiness_d import (
+        seal_calibration_artifacts,
+        verify_routing_input_provenance,
+    )
+
+    sha = str(payload.get("git_commit_sha") or "")
+    seal = seal_calibration_artifacts(
+        retrieved_dir=output_dir, git_commit_sha=sha, billing=None
+    )
+    provenance = verify_routing_input_provenance(root=root)
     acceptance = write_calibration_acceptance(
         output_dir / "acceptance.json",
         suite_result=suite,
-        git_commit_sha=str(payload.get("git_commit_sha") or ""),
+        git_commit_sha=sha,
+        artifact_seal=seal,
+        routing_provenance=provenance,
+    )
+    # Re-seal including acceptance digest.
+    seal = seal_calibration_artifacts(
+        retrieved_dir=output_dir, git_commit_sha=sha, billing=None
     )
     summary = {
         "ok": True,
         "task": TASK_ID,
         "run_id": CALIBRATION_RUN_ID,
         "authorization": auth,
-        "declares_calibration_success": suite.get("declares_calibration_success"),
+        "declares_calibration_success": acceptance.get("accepted"),
         "scientific_checks_passed": suite.get("scientific_checks_passed"),
         "acceptance": acceptance,
+        "artifact_seal": seal,
+        "routing_provenance": provenance,
         "projected_envelope_usd": PROJECTED_CALIBRATION_CPU_ENVELOPE_USD,
         "output_path": str(cal_path),
-        "gates_genuine_analysis": True,
+        "gates_genuine_analysis": bool(acceptance.get("accepted")),
+        "no_methodology_redesign": True,
     }
     (output_dir / "summary.json").write_text(
         json.dumps(summary, indent=2, sort_keys=True, default=str) + "\n",

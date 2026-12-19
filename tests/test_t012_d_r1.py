@@ -188,15 +188,24 @@ def test_modal_lifecycle_with_gates(
         calibration=True,
     )
     # Seal a synthetic acceptance so analysis gate opens.
+    from routerinterp.representations.t012.calibration_d import (
+        REQUIRED_ACCEPTANCE_CHECKS,
+        REQUIRED_CALIBRATION_SCENARIOS,
+    )
+
     write_calibration_acceptance(
         corr / "modal_cpu_calibration" / "acceptance.json",
         suite_result={
             "declares_calibration_success": True,
             "scientific_checks_passed": True,
             "suite": "modal_full",
-            "checks": {},
+            "checks": {k: True for k in REQUIRED_ACCEPTANCE_CHECKS},
+            "missing_scenarios": [],
+            "scenarios": {k: {} for k in REQUIRED_CALIBRATION_SCENARIOS},
         },
         git_commit_sha=cal["state"]["git_commit_sha"],
+        artifact_seal={"ok": True},
+        routing_provenance={"ok": True},
     )
 
     # Analysis launch still needs full payload builders; stub payload path via mock
