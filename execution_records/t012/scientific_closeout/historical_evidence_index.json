@@ -1,0 +1,14 @@
+{
+  "note": "Historical trees are not rewritten by this closeout.",
+  "preserved_in_place": true,
+  "trees": [
+    "execution_records/t012/",
+    "execution_records/t012/production/",
+    "execution_records/t012/production/t012_c/",
+    "execution_records/t012/production/t012_d/prep/",
+    "execution_records/t012/production/t012_d/r1_readiness/",
+    "execution_records/t012/production/t012_d/r2_closeout/",
+    "execution_records/t012/production/t012_d/modal_cpu_calibration/",
+    "execution_records/ier_02/"
+  ]
+}

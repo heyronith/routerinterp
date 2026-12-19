@@ -1,0 +1,57 @@
+{
+  "auth_flags_at_closeout": {
+    "CALIBRATION_AUTHORIZED": false,
+    "CPU_ANALYSIS_AUTHORIZED": false,
+    "GPU_REEXTRACTION_AUTHORIZED": false,
+    "PAID_EXECUTION_AUTHORIZED": false
+  },
+  "baseline": "3b2bc5a078f702e5c6617fc714bd9643dec4d4c6",
+  "budget_this_closeout_usd": 0.0,
+  "decisions": {
+    "adjusted_observational_association": {
+      "basis": "T012-B positive association claim withdrawn (MULT-01 / IER-02). Corrected T012-D-STAT-01 genuine recomputation never completed: calibration acceptance gate failed after Modal timeout. No adjusted association result is established.",
+      "status": "INCONCLUSIVE"
+    },
+    "affect_specific_claims": {
+      "authorized": false,
+      "status": "NOT_CLAIMED"
+    },
+    "calibration": {
+      "app_id": "ap-nfm6nSfjAauF58PikV2bdl",
+      "detail": "One authorized Modal modal_full calibration at cdd9169 hit the 7200s function timeout before producing acceptance.json. No methodology redesign or retry authorized.",
+      "execution_sha": "cdd9169ceb1776cd52dbe2094a7d0e796deeab86",
+      "function_call_id": "fc-01MA7ZD5JX15S1W849MB8TJ6SK",
+      "reason": "computational_timeout",
+      "status": "INCOMPLETE"
+    },
+    "causal_claims": {
+      "authorized": false,
+      "status": "NOT_CLAIMED"
+    },
+    "discriminant_pattern_distinctness": {
+      "basis": "Production analyze discriminant cosines exceeded discriminant_pattern_distinctness_cosine_max=0.95 across contrast\u00d7layer pairs (failures reported, not suppressed). Affect-specific pattern distinctness is not established.",
+      "evidence_pointers": [
+        "execution_records/t012/production/statistical_results.json",
+        "execution_records/t012/production/routing_analysis/retrieved/analyze.json",
+        "execution_records/t012/production/t012_c/corrected_analysis_prep/integrity_verification.json"
+      ],
+      "status": "FAILED"
+    },
+    "further_t012_computation": {
+      "authorized": false
+    },
+    "technical_router_visibility": {
+      "basis": "T012-B Path-C routing co-extraction: 120 records \u00d7 24 sites; checkpoint-verified expert count/top-k; activation hash co-verification. Preserved under execution_records/t012/production/.",
+      "status": "PASS"
+    }
+  },
+  "ipr03": {
+    "note": "Qualified T012 completion archived; IPR-03 may proceed under research-lead scheduling.",
+    "ready_for_external_review": true,
+    "started": false
+  },
+  "recorded_at_utc": "2026-12-19T22:45:44.144680+00:00",
+  "research_lead_scientific_verdict": "QUALIFIED_COMPLETE",
+  "t013_started": false,
+  "task": "T012"
+}

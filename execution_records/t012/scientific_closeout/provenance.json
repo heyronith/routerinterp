@@ -1,0 +1,9 @@
+{
+  "baseline": "3b2bc5a078f702e5c6617fc714bd9643dec4d4c6",
+  "budget_usd": 0.0,
+  "execution_sha_calibration": "cdd9169ceb1776cd52dbe2094a7d0e796deeab86",
+  "git_commit_sha": "3b2bc5a078f702e5c6617fc714bd9643dec4d4c6",
+  "recorded_at_utc": "2026-12-19T22:45:53.271464+00:00",
+  "task": "T012",
+  "working_tree": "dirty"
+}

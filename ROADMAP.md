@@ -1,6 +1,6 @@
 # Roadmap
 
-**Status:** Phase 1 **complete**. IPR-01 **CLEARED**. **T005–T008 complete**. **IPR-02 CLEARED**. **T009–T010** discovery extraction path executed through T010-R8. **T011** / **T011-R1** representation validation executed. **T011-R2 scientific closeout PASS** (research-lead) at baseline `027672f…` — representation reproducibility only; affect specificity and causal validity not claimed; evidence `execution_records/t011_r2/scientific_closeout/`. **T012-A** router-visibility validation and execution preparation executed (`$0`); stop before paid routing co-extraction; evidence `execution_records/t012/`. **T013** / IPR-03 not started.  
+**Status:** Phase 1 **complete**. IPR-01 **CLEARED**. **T005–T008 complete**. **IPR-02 CLEARED**. **T009–T010** discovery extraction path executed through T010-R8. **T011** / **T011-R1** representation validation executed. **T011-R2 scientific closeout PASS** (research-lead) at baseline `027672f…` — representation reproducibility only; affect specificity and causal validity not claimed; evidence `execution_records/t011_r2/scientific_closeout/`. **T012 scientific closeout QUALIFIED_COMPLETE** (research-lead) at baseline `3b2bc5a…` — technical router visibility PASS; adjusted association inconclusive; discriminant-pattern distinctness failed; calibration incomplete (timeout); no causal/affect-specific claims; no further T012 compute; evidence `execution_records/t012/scientific_closeout/`. **IPR-03 ready for external review** (not started). **T013** not started.  
 
 
 **Budget (T005-P-R1 / T005-M):** project target **$100** (≤$30 credits; overrun needs explicit user approval, not auto-abandon); personal max **$70**; conservative planning **$55** (historical platform ≈**$5.06** + phase ceilings). Ledger auth ≈**$13.05** ≠ platform billed. Fail-closed authorizations preserved. Huginn-500B only; replication deferred. H1 confirmatory (power-gated); H2 confirmatory gated on H1; H3 pre-registered exploratory.
@@ -15,7 +15,7 @@ Paid compute is not authorized until a later task and explicit user approval. No
 | --- | --- | --- | --- |
 | IPR-01 | T004 | Novelty, methodology, dataset design, and feasibility | **CLEARED** (final re-review `reviews/IPR-01-FINAL.md`; original FAIL preserved in `reviews/IPR-01.md` Section A) |
 | IPR-02 | T008 | Architecture mapping, instrumentation, and measurement correctness | **CLEARED** (verbatim review `reviews/IPR-02.md`; response `reviews/IPR-02-RESPONSE.md`) |
-| IPR-03 | T012 | Representation validity and confounding variables | Pending |
+| IPR-03 | T012 | Representation validity and confounding variables | **Ready for external review** (after T012 qualified closeout at `3b2bc5a…`; review not started) |
 | IPR-04 | T017 | Causal evidence, statistical validity, confirmatory protocol lock, and scaling justification | Pending |
 | IPR-05 | T022 | Replication, robustness, and alternative explanations | Pending |
 | IPR-06 | T026 | Manuscript claims and reproducibility | Pending |
@@ -161,9 +161,10 @@ IPR-02 cleared. T009 construct-selection amendment and T010 readiness are execut
 | T012-C | Statistical integrity correction (`$0` prep) | **Prep complete; superseded by T012-D** — evidence `execution_records/t012/production/t012_c/`; IER-02 blocked paid CPU |
 | T012-D | Comprehensive statistical and execution remediation (`$0` prep) | **Prep complete** — IER-02 F1–F11; frozen `T012-D-STAT-01`; evidence `execution_records/t012/production/t012_d/`; **stop before paid execution** |
 | T012-D-R1 | Final integrated execution readiness (`$0`) | **Prep complete** — evidence `t012_d/r1_readiness/` |
-| T012-D-R2 | Integrated calibration and analysis closeout | **In progress** — MC-bounded acceptance, seals/provenance, production envelope reconcile; one Modal cal→gated analysis after CI/auth; evidence `t012_d/r2_closeout/`; no T013/IPR-03 |
-| T012 | Router visibility (observational association after correction) | Awaits T012-D-R2 Modal cal + gated analysis closeout; no T013/IPR-03 |
-| IPR-03 | Phase 3 external review | Pending (after T012 corrected analysis + audit) |
+| T012-D-R2 | Integrated calibration and analysis closeout | **Executed** — one Modal calibration at `cdd9169…` timed out (7200s) before acceptance; analysis not run; measured `$1.051341`; evidence `t012_d/r2_closeout/`; auth restored off |
+| T012 scientific closeout | Artifact-bound research-lead archive + expenditure + claim boundaries (`$0`) | **QUALIFIED_COMPLETE** — technical visibility PASS; association inconclusive; discriminant distinctness failed; calibration incomplete; no causal/affect claims; no further T012 compute; evidence `execution_records/t012/scientific_closeout/` |
+| T012 | Router visibility (observational association after correction) | **Qualified complete** (research-lead); see scientific closeout; no further T012 computation authorized |
+| IPR-03 | Phase 3 external review | **Ready for external review** (not started; schedule under research-lead) |
 
 ## Phase 4 — Causal experiments
 

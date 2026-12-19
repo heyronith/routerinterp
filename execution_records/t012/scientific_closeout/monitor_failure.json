@@ -1,0 +1,21 @@
+{
+  "documented": true,
+  "no_automatic_retry": true,
+  "no_methodology_redesign": true,
+  "ok": false,
+  "primary_archives": [
+    "execution_records/t012/production/t012_d/r2_closeout/calibration_failure/",
+    "execution_records/t012/production/t012_d/r2_closeout/calibration_monitor.json",
+    "execution_records/t012/production/t012_d/modal_cpu_calibration/"
+  ],
+  "root_cause": "poll_function_call propagates modal.exception.FunctionTimeoutError; monitor_until_termination did not catch it into a structured failure payload",
+  "scientific_impact": "Does not change the calibration outcome (timeout / no acceptance). Evidence reconstructed post-hoc from launch_state + Modal billing/stop.",
+  "sequence": [
+    "launch_calibration_live succeeded at cdd9169 (app ap-nfm6nSfjAauF58PikV2bdl)",
+    "recover_monitor_from_launch_state / monitor_until_termination polled FC",
+    "Modal raised FunctionTimeoutError after 7200s function timeout",
+    "local orchestrator process exited nonzero without writing calibration_monitor.json",
+    "post-hoc archive recorded billing, termination STOPPED, and failure under r2_closeout/"
+  ],
+  "title": "Local monitor exited without artifacts on FunctionTimeoutError"
+}

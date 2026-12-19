@@ -1,0 +1,42 @@
+{
+  "CLAIM_BOUNDARIES.md": {
+    "bytes": 813,
+    "sha256": "ffe99a14c42ef76b66b38174a3dac58eb386d4330664891387f235ff38293dae"
+  },
+  "MONITOR_FAILURE.md": {
+    "bytes": 578,
+    "sha256": "2e6b70c1d3addf54080ef4d6faa3182db721627f872a3f408db2c49ae8db6551"
+  },
+  "REPORT.md": {
+    "bytes": 1871,
+    "sha256": "556393f1187182e10178a566c7adabd5eab5d908a92da150b598776f4a3608c9"
+  },
+  "claim_boundaries.json": {
+    "bytes": 1724,
+    "sha256": "b3f0378983c265edba68fa344964d6fa34e5d202345e33e1c20ed59e9a303a2a"
+  },
+  "expenditure_reconciliation.json": {
+    "bytes": 2776,
+    "sha256": "b6c01f6c9609bf332217743ecb10633aedac3ac1331a037f5eca6c06ba373c2e"
+  },
+  "historical_evidence_index.json": {
+    "bytes": 519,
+    "sha256": "aca35ef71374a5a2558f44b6826fe47ad2e41ffe0b53b700a0aaae2384b44c07"
+  },
+  "monitor_failure.json": {
+    "bytes": 1213,
+    "sha256": "1f483d439ca9ff2862b53f837196e9ec95bb7861065fd4a5e0cb4280f453a7f4"
+  },
+  "provenance.json": {
+    "bytes": 323,
+    "sha256": "756e470c08b138d54d972e9655e5068585e208a933fb80c2f9d46396dadbd3e1"
+  },
+  "research_lead_decision.json": {
+    "bytes": 2573,
+    "sha256": "e35f599dbc155022a04dacaf96387e9ab41b885693c4299936620ddb4742b2c9"
+  },
+  "summary.json": {
+    "bytes": 1107,
+    "sha256": "fd41a025ff06285e07240e9fc2e8fa8d69184c046818510e612654a25e18b546"
+  }
+}

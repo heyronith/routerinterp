@@ -4,6 +4,19 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T012 — Final scientific closeout (2026-12-19)
+
+- Research-lead **QUALIFIED_COMPLETE** at baseline `3b2bc5a…`: technical router
+  visibility PASS; adjusted association inconclusive; discriminant-pattern
+  distinctness failed; calibration incomplete (Modal 7200s timeout); no causal
+  or affect-specific claims; no further T012 computation authorized.
+- Reconciled measured spend (T012-B attributable `$0.138474` + calibration
+  `$1.051341`); released outstanding `T012-D-synthetic-calibration` reservation;
+  documented local monitor `FunctionTimeoutError` artifact gap; preserved
+  historical evidence trees.
+- ROADMAP: qualified T012 completion; IPR-03 ready for external review.
+  Evidence `execution_records/t012/scientific_closeout/`. Budget `$0`. No T013.
+
 ### T012-D-R2 — Integrated calibration and analysis closeout (2026-12-19)
 
 - Enforce MC-SE bounds across every required calibration scenario; seal

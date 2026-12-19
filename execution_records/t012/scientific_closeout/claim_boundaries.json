@@ -1,0 +1,40 @@
+{
+  "established_by_t012": {
+    "technical_router_visibility": {
+      "evidence": "execution_records/t012/production/",
+      "scope": "Successful Path-C routing-site capture with co-verified activations on the pilot subset (120\u00d724).",
+      "status": "PASS"
+    }
+  },
+  "exploratory_amendment_preserved": "T012-D-STAT-01",
+  "forbidden_overclaims": [
+    "Do not treat technical router visibility PASS as adjusted association evidence",
+    "Do not treat incomplete calibration as acceptance or as a significant association",
+    "Do not claim causal or affect-specific routing effects from T012",
+    "Do not treat QUALIFIED_COMPLETE as unconditional scientific success of association gates",
+    "Do not begin T013 or further T012 computation without new research-lead authorization"
+  ],
+  "not_established_by_t012": {
+    "adjusted_observational_association": {
+      "reason": "Withdrawn T012-B association claim; corrected exploratory T012-D-STAT-01 analysis never gated through calibration acceptance.",
+      "status": "INCONCLUSIVE"
+    },
+    "affect_specificity": {
+      "reason": "Discriminant-pattern distinctness failed; no affect-specific claim authorized.",
+      "status": "NOT_CLAIMED"
+    },
+    "calibration_acceptance": {
+      "reason": "Modal calibration computational timeout (7200s).",
+      "status": "INCOMPLETE"
+    },
+    "causal_validity": {
+      "reason": "No interventions, route freezing, or replay executed.",
+      "status": "NOT_CLAIMED"
+    },
+    "discriminant_pattern_distinctness": {
+      "reason": "Expert-mass discriminant cosines failed distinctness vs cosine_max=0.95.",
+      "status": "FAILED"
+    }
+  },
+  "research_lead_scientific_verdict": "QUALIFIED_COMPLETE"
+}
