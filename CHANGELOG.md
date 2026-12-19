@@ -4,6 +4,18 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T012-D-R1 — Final integrated execution readiness (2026-12-19)
+
+- Corrected cluster-leverage diagnostic to hat-trace share / imbalance
+  (balanced designs no longer auto-inconclusive).
+- Implemented full prespecified calibration suite with confounding,
+  mixed-null FWER, Monte Carlo SE, and valid-simulation coverage.
+- Modal calibration worker + detached launcher; genuine analysis requires
+  sealed calibration acceptance. Production worker enforces manifests/hashes.
+- Launch path verifies green CI at SHA, expenditure reservation, recovery,
+  retrieve/seal, and complete resample counts. Justified `$7` envelope.
+- `$0` prep; paid auth disabled. Evidence `t012_d/r1_readiness/`.
+
 ### T012-D — Comprehensive statistical and execution remediation (2026-12-19)
 
 - Applied IER-02 review unchanged; remediated F1–F8 and implemented F9–F11.

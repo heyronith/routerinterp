@@ -242,30 +242,69 @@ def test_prep_archive(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
 def test_modal_d_lifecycle_mocked(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
+    import routerinterp.execution.approvals as approvals
+    import routerinterp.representations.t012.authorization_d as auth_d
     import routerinterp.representations.t012.execute_modal_d as modal_d
-    import routerinterp.representations.t012.spec_d as spec_d
+    import routerinterp.representations.t012.readiness_d as ready
+    from routerinterp.representations.t012.calibration_d import (
+        write_calibration_acceptance,
+    )
     from routerinterp.representations.t012.mock_modal_d import MockModalBackendD
 
-    monkeypatch.setattr(spec_d, "CPU_ANALYSIS_AUTHORIZED", True)
-    monkeypatch.setattr(spec_d, "PAID_EXECUTION_AUTHORIZED", True)
-    monkeypatch.setattr(modal_d, "CPU_ANALYSIS_AUTHORIZED", True, raising=False)
+    ledger = tmp_path / "ledger.json"
+    approvals.Ledger(reserved={}, consumed={}, source_path=ledger).save()
+    monkeypatch.setattr(approvals, "ledger_path", lambda: ledger)
+    monkeypatch.setattr(ready, "ledger_path", lambda: ledger)
+
     monkeypatch.setenv("T012_D_PAID_EXECUTE", "1")
     monkeypatch.setenv("T012_D_CPU_ANALYSIS_EXECUTE", "1")
-
-    # Re-bind permission helpers to patched flags
-    import routerinterp.representations.t012.authorization_d as auth_d
-
     monkeypatch.setattr(auth_d, "CPU_ANALYSIS_AUTHORIZED", True)
     monkeypatch.setattr(auth_d, "PAID_EXECUTION_AUTHORIZED", True)
 
     corr = tmp_path / "t012_d"
     corr.mkdir()
     monkeypatch.setattr(modal_d, "correction_dir", lambda _root=None: corr)
+    monkeypatch.setattr(ready, "correction_dir", lambda _root=None: corr)
+    write_calibration_acceptance(
+        corr / "modal_cpu_calibration" / "acceptance.json",
+        suite_result={
+            "declares_calibration_success": True,
+            "scientific_checks_passed": True,
+            "suite": "modal_full",
+            "checks": {},
+        },
+        git_commit_sha="c" * 40,
+    )
 
+    def _fake_payload(*, git_commit_sha: str, root=None, **_k):
+        from routerinterp.representations.t012.authorization_d import build_auth_payload
+        from routerinterp.representations.t012.spec_d import (
+            N_NULL_RESAMPLES_TARGET,
+            ROUTING_ANALYSIS_RUN_ID,
+        )
+
+        auth = build_auth_payload(
+            git_commit_sha=git_commit_sha,
+            run_id=ROUTING_ANALYSIS_RUN_ID,
+            calibration=False,
+        )
+        return {
+            **auth,
+            "n_null_resamples": N_NULL_RESAMPLES_TARGET,
+            "calibration_acceptance": {
+                "accepted": True,
+                "declares_calibration_success": True,
+            },
+        }
+
+    monkeypatch.setattr(modal_d, "build_cpu_analysis_payload", _fake_payload)
     backend = MockModalBackendD()
-    # Launch requires clean tree; allow dirty for unit test via allow_dirty
     launched = modal_d.launch_cpu_analysis_live(
-        root=repo_root(), backend=backend, allow_dirty=True
+        root=repo_root(),
+        backend=backend,
+        allow_dirty=True,
+        allow_mock_ci=True,
+        mock_ci={"ok": True, "conclusion": "success", "url": "u"},
     )
     assert launched["ok"] is True
     assert backend.contacted_modal is False
@@ -288,9 +327,12 @@ def test_modal_d_lifecycle_mocked(
     assert seal["post_hoc_refetch"] is False
     assert (retrieved / "artifact_seal.json").is_file()
 
-    # Paid path still refused when flags off
     monkeypatch.setattr(auth_d, "CPU_ANALYSIS_AUTHORIZED", False)
     with pytest.raises(PreflightError):
         modal_d.launch_cpu_analysis_live(
-            root=repo_root(), backend=backend, allow_dirty=True
+            root=repo_root(),
+            backend=backend,
+            allow_dirty=True,
+            allow_mock_ci=True,
+            mock_ci={"ok": True, "conclusion": "success"},
         )

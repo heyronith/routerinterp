@@ -73,14 +73,14 @@ def null_restricted_wild_cluster_bootstrap_t(
         return {
             "ok": True,
             "inconclusive": True,
-            "reason": "max_cluster_leverage_exceeds_threshold",
+            "reason": "cluster_leverage_share_or_imbalance_exceeds_threshold",
             "focus": full["focus"],
             "t_obs": None,
             "bootstrap_p": None,
+            "pseudo_p": False,
             "cluster_se": se_obs,
             "n_resamples": n_resamples,
             "method": "null_restricted_wild_cluster_bootstrap_t",
-            "pseudo_p": False,
         }
     t_obs = full["focus"] / se_obs["se"]
     # Restricted model under H0: focus = 0

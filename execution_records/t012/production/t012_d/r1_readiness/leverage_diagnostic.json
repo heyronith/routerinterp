@@ -1,0 +1,9 @@
+{
+  "cluster_leverage_imbalance": 1.2501288714531558,
+  "leverage_measure": "share_of_hat_trace_and_imbalance",
+  "max_cluster_leverage_share": 0.08334192476354368,
+  "n_clusters": 15,
+  "n_params": 10,
+  "ok": 1,
+  "unreliable_inference": 0
+}

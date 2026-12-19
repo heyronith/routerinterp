@@ -1,0 +1,28 @@
+{
+  "artifact_hashes": {
+    "calibration_unit_suite.json": "f72ad7d6b64587cdfbb4086f4b2e6b2637a9c02f9260cd14a76571da83df518c",
+    "leverage_diagnostic.json": "0650aa0247e29ed7649dec94d4882e710a1ee98f988b6ed044d7cca4a3e90635",
+    "readiness_gates.json": "0afa775693fc73311bbd3af4198724a5d5348fea357be52690d235b581e4fab3",
+    "resource_envelope_justification.json": "ac2188f43b01dbf1eb768c4cfd9be1018d907688ea3c026c21ae25ef5a15cef5"
+  },
+  "baseline": "30e87bc588eb6f1808355e366d616e45d2813a38",
+  "calibration_unit_declares_success": 0,
+  "envelope_ok": 1,
+  "git_commit_sha": "30e87bc588eb6f1808355e366d616e45d2813a38",
+  "leverage_ok": 1,
+  "ok": 1,
+  "paid_refused": 1,
+  "parent_task": "T012-D",
+  "prep_spend_usd": 0.0,
+  "recorded_at_utc": "2026-12-19T19:46:27.946065+00:00",
+  "require_calibration_acceptance": 1,
+  "stop": {
+    "await_research_lead_audit": 1,
+    "no_genuine_analysis": 1,
+    "no_gpu": 1,
+    "no_intensive_calibration": 1
+  },
+  "task": "T012-D-R1",
+  "unresolved_findings": [],
+  "working_tree": "dirty"
+}

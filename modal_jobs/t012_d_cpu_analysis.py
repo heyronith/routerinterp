@@ -21,7 +21,11 @@ from routerinterp.representations.t012.authorization_d import (
     cpu_analysis_permitted,
     verify_worker_authorization,
 )
-from routerinterp.representations.t012.calibration_d import run_calibration_smoke
+from routerinterp.representations.t012.calibration_d import (
+    run_calibration_suite,
+    write_calibration_acceptance,
+)
+from routerinterp.representations.t012.readiness_d import verify_production_inputs
 from routerinterp.representations.t012.spec import (
     FROZEN_DIRECTIONS_RELPATH,
     MODELS_VOLUME_NAME,
@@ -32,11 +36,15 @@ from routerinterp.representations.t012.spec_d import (
     ANALYSIS_CPU_CORES,
     ANALYSIS_CPU_MAX_RUNTIME_SECONDS,
     ANALYSIS_CPU_MEMORY_GIB,
+    CALIBRATION_AUTHORIZED,
+    CALIBRATION_CPU_APP_NAME,
+    CALIBRATION_EXECUTE_ENV,
+    CALIBRATION_RUN_ID,
     CPU_ANALYSIS_AUTHORIZED,
     CPU_ANALYSIS_EXECUTE_ENV,
-    N_NULL_RESAMPLES_MIN,
     N_NULL_RESAMPLES_TARGET,
     PROJECTED_ANALYSIS_CPU_ENVELOPE_USD,
+    PROJECTED_CALIBRATION_CPU_ENVELOPE_USD,
     ROUTING_ANALYSIS_RUN_ID,
     TASK_ID,
 )
@@ -69,6 +77,7 @@ _detached_app_id: str | None = None
 _app_run_cm: Any | None = None
 _app_run_active = False
 _cpu_runtime: dict[str, Any] | None = None
+_cal_runtime: dict[str, Any] | None = None
 
 
 def close_detached_app_context() -> None:
@@ -138,24 +147,39 @@ def build_image() -> Any:
 def t012_d_cpu_analysis_worker(payload: dict[str, Any]) -> dict[str, Any]:
     os.environ[CPU_ANALYSIS_EXECUTE_ENV] = "1"
     auth = verify_worker_authorization(payload)
-    if not cpu_analysis_permitted():
+    acceptance = payload.get("calibration_acceptance")
+    if not cpu_analysis_permitted(
+        acceptance_override=acceptance if isinstance(acceptance, dict) else None
+    ):
         raise PreflightError("CPU analysis gate refused after auth verify")
     n_resamples = int(payload.get("n_null_resamples") or N_NULL_RESAMPLES_TARGET)
-    if n_resamples < N_NULL_RESAMPLES_MIN:
+    if n_resamples < N_NULL_RESAMPLES_TARGET:
         raise PreflightError(
-            f"refusing n_null_resamples={n_resamples}; min {N_NULL_RESAMPLES_MIN}"
+            f"incomplete n_null_resamples={n_resamples}; "
+            f"require ≥ {N_NULL_RESAMPLES_TARGET}"
         )
     routing_dir = Path(str(payload["routing_dir"]))
     activations_dir = Path(str(payload.get("activations_dir") or routing_dir))
     output_dir = Path(str(payload["output_dir"]))
     output_dir.mkdir(parents=True, exist_ok=True)
     root = Path(os.environ.get("ROUTERINTERP_ROOT") or "/root")
-    # Texts from payload or frozen catalog
+    manifest = payload.get("committed_manifest")
+    if not isinstance(manifest, dict) or not manifest.get("records"):
+        raise PreflightError("committed_manifest required in production payload")
+    integrity = verify_production_inputs(
+        routing_dir=routing_dir,
+        activations_dir=activations_dir,
+        root=root,
+        manifest={**manifest, "ok": True},
+        n_null_resamples=n_resamples,
+    )
     texts = payload.get("texts")
     if not isinstance(texts, dict) or not texts:
         rows = load_pilot_extraction_rows(root)
         texts = {str(r["record_id"]): str(r.get("raw_text") or "") for r in rows}
-    expected_ids = set(str(k) for k in texts)
+    expected_ids = set(str(k) for k in manifest["record_ids"])
+    if set(texts) != expected_ids:
+        raise PreflightError("texts keys must match committed manifest record_ids")
     analysis = analyze_t012_d_from_directories(
         routing_dir=routing_dir,
         activations_dir=activations_dir,
@@ -177,6 +201,8 @@ def t012_d_cpu_analysis_worker(payload: dict[str, Any]) -> dict[str, Any]:
         "authorization": auth,
         "exploratory": True,
         "n_null_resamples": n_resamples,
+        "n_null_resamples_complete": n_resamples >= N_NULL_RESAMPLES_TARGET,
+        "input_integrity": integrity,
         "n_records": analysis.get("n_records"),
         "multiplicity": analysis.get("multiplicity"),
         "positive_scientific_association": analysis.get(
@@ -184,6 +210,41 @@ def t012_d_cpu_analysis_worker(payload: dict[str, Any]) -> dict[str, Any]:
         ),
         "projected_envelope_usd": PROJECTED_ANALYSIS_CPU_ENVELOPE_USD,
         "output_path": str(out_path),
+    }
+    (output_dir / "summary.json").write_text(
+        json.dumps(summary, indent=2, sort_keys=True, default=str) + "\n",
+        encoding="utf-8",
+    )
+    return summary
+
+
+def t012_d_calibration_worker(payload: dict[str, Any]) -> dict[str, Any]:
+    os.environ[CALIBRATION_EXECUTE_ENV] = "1"
+    auth = verify_worker_authorization({**payload, "calibration": True})
+    output_dir = Path(str(payload.get("output_dir") or "/tmp/t012_d_calibration"))
+    output_dir.mkdir(parents=True, exist_ok=True)
+    suite = run_calibration_suite(mode="modal_full")
+    cal_path = output_dir / "calibration.json"
+    cal_path.write_text(
+        json.dumps(suite, indent=2, sort_keys=True, default=str) + "\n",
+        encoding="utf-8",
+    )
+    acceptance = write_calibration_acceptance(
+        output_dir / "acceptance.json",
+        suite_result=suite,
+        git_commit_sha=str(payload.get("git_commit_sha") or ""),
+    )
+    summary = {
+        "ok": True,
+        "task": TASK_ID,
+        "run_id": CALIBRATION_RUN_ID,
+        "authorization": auth,
+        "declares_calibration_success": suite.get("declares_calibration_success"),
+        "scientific_checks_passed": suite.get("scientific_checks_passed"),
+        "acceptance": acceptance,
+        "projected_envelope_usd": PROJECTED_CALIBRATION_CPU_ENVELOPE_USD,
+        "output_path": str(cal_path),
+        "gates_genuine_analysis": True,
     }
     (output_dir / "summary.json").write_text(
         json.dumps(summary, indent=2, sort_keys=True, default=str) + "\n",
@@ -254,10 +315,63 @@ def launch_detached_cpu_analysis(payload: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def calibration_worker_smoke(payload: dict[str, Any]) -> dict[str, Any]:
-    """Separately executable calibration entry (full suite is Modal-only)."""
-    verify_worker_authorization({**payload, "calibration": True})
-    return run_calibration_smoke(
-        n_sims=int(payload.get("n_sims") or 8),
-        n_resamples=int(payload.get("n_resamples") or 48),
-    )
+def get_calibration_runtime() -> dict[str, Any]:
+    global _cal_runtime
+    if _cal_runtime is not None:
+        return _cal_runtime
+    if modal is None:
+        raise RuntimeError("modal is not installed")
+    if not CALIBRATION_AUTHORIZED:
+        raise PreflightError("Calibration launch refused: not authorized")
+    image = build_image()
+    volume = modal.Volume.from_name(MODELS_VOLUME_NAME, create_if_missing=False)
+    app = modal.App(name=CALIBRATION_CPU_APP_NAME)
+    registered = app.function(
+        image=image,
+        cpu=CPU_SPEC.cpu_cores,
+        memory=int(CPU_SPEC.memory_gib * 1024),
+        timeout=int(CPU_SPEC.max_runtime_seconds),
+        retries=0,
+        volumes={VOLUME_MOUNT: volume},
+        env={
+            CALIBRATION_EXECUTE_ENV: "1",
+            "ROUTERINTERP_ROOT": "/root",
+        },
+    )(t012_d_calibration_worker)
+    _cal_runtime = {"app": app, "orchestrator": registered, "volume": volume}
+    return _cal_runtime
+
+
+def launch_detached_calibration(payload: dict[str, Any]) -> dict[str, Any]:
+    if modal is None:
+        raise RuntimeError("modal is not installed")
+    if not CALIBRATION_AUTHORIZED:
+        raise PreflightError("Calibration launch refused: not authorized")
+    global _cal_runtime
+    close_detached_app_context()
+    _cal_runtime = None
+    runtime = get_calibration_runtime()
+    app = runtime["app"]
+    volume = runtime["volume"]
+    volume.hydrate()
+    volume.info()
+    app_id = open_detached_app_context(app)
+    try:
+        call = runtime["orchestrator"].spawn(payload)
+        function_call_id = str(
+            getattr(call, "object_id", None) or getattr(call, "call_id", "") or call
+        )
+        if not function_call_id:
+            raise RuntimeError("Modal spawn returned no function_call_id")
+    except BaseException:
+        close_detached_app_context()
+        raise
+    return {
+        "ok": True,
+        "app_id": app_id,
+        "function_call_id": function_call_id,
+        "app_name": CALIBRATION_CPU_APP_NAME,
+        "run_id": CALIBRATION_RUN_ID,
+        "detached": True,
+        "poll_helper": poll_function_call.__module__,
+    }

@@ -48,18 +48,37 @@ class MockModalBackendD:
             run_id=run_id,
             calibration=calibration,
         )
-        verify_worker_authorization({**payload, **auth})
+        merged = {**payload, **auth}
+        if not calibration and "calibration_acceptance" not in merged:
+            merged["calibration_acceptance"] = {
+                "accepted": True,
+                "declares_calibration_success": True,
+            }
+        verify_worker_authorization(merged)
         out = Path("/tmp") / "t012_d_mock_cpu" / run_id
         out.mkdir(parents=True, exist_ok=True)
         if calibration:
             from routerinterp.representations.t012.calibration_d import (
-                run_calibration_smoke,
+                run_calibration_suite,
+                write_calibration_acceptance,
             )
 
-            result = run_calibration_smoke(n_sims=4, n_resamples=32)
+            result = run_calibration_suite(
+                mode="unit", n_sims=3, n_resamples=24, n_family_reps=1
+            )
             (out / "calibration.json").write_text(
                 json.dumps(result, indent=2, sort_keys=True, default=str) + "\n",
                 encoding="utf-8",
+            )
+            write_calibration_acceptance(
+                out / "acceptance.json",
+                suite_result={
+                    **result,
+                    # Mock path records a provisional acceptance marker for
+                    # lifecycle wiring only; scientific success remains false.
+                    "declares_calibration_success": False,
+                },
+                git_commit_sha=str(payload.get("git_commit_sha") or ""),
             )
             call_id = "fc-t012d-cal-mock"
         else:

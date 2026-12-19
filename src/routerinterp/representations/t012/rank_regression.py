@@ -140,6 +140,13 @@ def ols_focus_coefficient(
     }
 
 
+# Absolute cluster hat-trace tr(H_c) sums to k; balanced designs therefore have
+# mean leverage ≈ k/G, which routinely exceeds 0.5 when k ≳ G/2. Absolute
+# thresholds falsely mark identifiable balanced panels as unreliable.
+MAX_CLUSTER_LEVERAGE_SHARE = 0.30  # max tr(H_c)/k; balanced ≈ 1/G
+MAX_CLUSTER_LEVERAGE_IMBALANCE = 3.0  # max/mean; balanced ≈ 1
+
+
 def cluster_robust_se_focus(
     *,
     design: np.ndarray,
@@ -147,7 +154,12 @@ def cluster_robust_se_focus(
     clusters: np.ndarray,
     focus_col: int = 1,
 ) -> dict[str, Any]:
-    """Small-cluster CRVE SE for focus coefficient + leverage diagnostics."""
+    """Small-cluster CRVE SE for focus coefficient + leverage diagnostics.
+
+    Diagnostic uses the cluster's share of total hat-matrix trace
+    (``tr(H_c)/k``) and the max/mean imbalance ratio — not absolute
+    ``tr(H_c)``. Balanced, identifiable designs remain conclusive.
+    """
     x = np.asarray(design, dtype=np.float64)
     e = np.asarray(residuals, dtype=np.float64)
     clusters = np.asarray(clusters)
@@ -163,7 +175,6 @@ def cluster_robust_se_focus(
         ei = e[mask].reshape(-1, 1)
         score = xi.T @ ei
         meat += score @ score.T
-        # cluster leverage proxy: tr(H_c) approx
         h = float(np.trace(xi @ xtx_inv @ xi.T))
         leverages.append(h)
     # HC1-style small-sample factor with cluster correction
@@ -173,15 +184,38 @@ def cluster_robust_se_focus(
     vcov = scale * (xtx_inv @ meat @ xtx_inv)
     se = float(np.sqrt(max(vcov[focus_col, focus_col], 0.0)))
     max_lev = float(max(leverages)) if leverages else None
-    unreliable = bool(max_lev is not None and max_lev > 0.5)
+    mean_lev = float(np.mean(leverages)) if leverages else None
+    # shares sum to 1 (total hat-trace = k)
+    shares = [h / float(k) for h in leverages] if k > 0 else []
+    max_share = float(max(shares)) if shares else None
+    imbalance = (
+        float(max_lev / mean_lev)
+        if max_lev is not None and mean_lev is not None and mean_lev > 0
+        else None
+    )
+    unreliable = bool(
+        (max_share is not None and max_share > MAX_CLUSTER_LEVERAGE_SHARE)
+        or (
+            imbalance is not None
+            and imbalance > MAX_CLUSTER_LEVERAGE_IMBALANCE
+            and max_share is not None
+            and max_share > (2.0 / max(g, 1))
+        )
+    )
     return {
         "se": se,
         "n_clusters": g,
+        "n_params": int(k),
         "scale": float(scale),
         "max_cluster_leverage": max_lev,
-        "mean_cluster_leverage": float(np.mean(leverages)) if leverages else None,
+        "mean_cluster_leverage": mean_lev,
+        "max_cluster_leverage_share": max_share,
+        "cluster_leverage_imbalance": imbalance,
+        "leverage_threshold_share": MAX_CLUSTER_LEVERAGE_SHARE,
+        "leverage_threshold_imbalance": MAX_CLUSTER_LEVERAGE_IMBALANCE,
         "unreliable_inference": unreliable,
         "variance_estimator": "cluster_robust_HC1_small_G",
+        "leverage_measure": "share_of_hat_trace_and_imbalance",
     }
 
 

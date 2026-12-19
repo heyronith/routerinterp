@@ -1,0 +1,14 @@
+{
+  "auth_flags": {
+    "CALIBRATION_AUTHORIZED": 0,
+    "CPU_ANALYSIS_AUTHORIZED": 0,
+    "GPU_REEXTRACTION_AUTHORIZED": 0,
+    "PAID_EXECUTION_AUTHORIZED": 0
+  },
+  "calibration_acceptance_required_for_analysis": 1,
+  "combined_envelope_usd": 7.0,
+  "cpu_analysis_permitted_without_acceptance": 0,
+  "hypothesis_family_unchanged": 1,
+  "n_null_resamples_target": 4999,
+  "statistical_amendment_unchanged": "T012-D-STAT-01"
+}

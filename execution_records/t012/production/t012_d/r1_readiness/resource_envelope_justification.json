@@ -1,0 +1,28 @@
+{
+  "analysis_envelope_usd": 4.0,
+  "benchmark": {
+    "analysis_fits_max_runtime": 1,
+    "n_iters": 2,
+    "note": "Local micro-benchmark on reduced panel; Modal wall time includes I/O and startup. Envelopes sized above platform estimate with headroom for watchdogs and retrieval.",
+    "scaled_analysis_wall_seconds_est": 50.49775619022,
+    "scaled_calibration_wall_seconds_est": 4714.066724432087,
+    "sec_per_64_resamples_mean": 0.010946041555143893,
+    "sec_per_resample": 0.00017103189929912332
+  },
+  "calibration_envelope_usd": 3.0,
+  "combined_envelope_usd": 7.0,
+  "justification": "Combined $7.00 covers Modal CPU calibration (~$3.00) plus genuine analysis (~$4.00) given ~9\u00d74999 wild-cluster resamples, descriptive bootstrap, LOTO, and prespecified calibration simulation counts; local timing scales under the 7200s runtime pin with overhead.",
+  "ok": 1,
+  "platform_estimate_analysis_usd": 1.5405583999999999,
+  "workload": {
+    "approx_flops_calibration": 426888000000.0,
+    "approx_flops_descriptive": 15120000.0,
+    "approx_flops_loto": 7621475400.0,
+    "approx_flops_primary": 18291540960.0,
+    "approx_n_obs_per_test": 840,
+    "n_calibration_sims_prespecified": 2100,
+    "n_descriptive_bootstrap": 2000,
+    "n_null_resamples_target": 4999,
+    "n_primary_tests": 9
+  }
+}

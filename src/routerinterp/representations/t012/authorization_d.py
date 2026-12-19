@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import os
+from pathlib import Path
 from typing import Any
 
 from routerinterp.execution.budget import PreflightError
@@ -18,14 +19,37 @@ from routerinterp.representations.t012.spec_d import (
     TASK_ID,
 )
 
+# Genuine analysis requires a sealed calibration acceptance artifact.
+REQUIRE_CALIBRATION_ACCEPTANCE_FOR_ANALYSIS = True
 
-def cpu_analysis_permitted() -> bool:
-    return (
+
+def cpu_analysis_permitted(
+    *,
+    root: Path | None = None,
+    acceptance_override: dict[str, Any] | None = None,
+) -> bool:
+    if not (
         bool(CPU_ANALYSIS_AUTHORIZED)
         and bool(PAID_EXECUTION_AUTHORIZED)
         and os.environ.get(PAID_EXECUTE_ENV) == "1"
         and os.environ.get(CPU_ANALYSIS_EXECUTE_ENV) == "1"
-    )
+    ):
+        return False
+    if REQUIRE_CALIBRATION_ACCEPTANCE_FOR_ANALYSIS:
+        if acceptance_override is not None:
+            if not (
+                bool(acceptance_override.get("accepted"))
+                and bool(acceptance_override.get("declares_calibration_success"))
+            ):
+                return False
+        else:
+            from routerinterp.representations.t012.readiness_d import (
+                calibration_acceptance_satisfied,
+            )
+
+            if not calibration_acceptance_satisfied(root):
+                return False
+    return True
 
 
 def calibration_permitted() -> bool:
@@ -79,14 +103,20 @@ def verify_worker_authorization(payload: dict[str, Any]) -> dict[str, Any]:
         raise PreflightError("worker authorization token mismatch")
     os.environ[AUTH_PROPAGATION_ENV] = expected
     os.environ[PAID_EXECUTE_ENV] = "1"
+    acceptance = payload.get("calibration_acceptance")
     if calibration:
         os.environ[CALIBRATION_EXECUTE_ENV] = "1"
         if not calibration_permitted():
             raise PreflightError("calibration env propagation failed")
     else:
         os.environ[CPU_ANALYSIS_EXECUTE_ENV] = "1"
-        if not cpu_analysis_permitted():
-            raise PreflightError("cpu analysis env propagation failed")
+        if not cpu_analysis_permitted(
+            acceptance_override=acceptance if isinstance(acceptance, dict) else None
+        ):
+            raise PreflightError(
+                "cpu analysis env propagation failed "
+                "(flags/env and calibration acceptance required)"
+            )
     return {
         "ok": True,
         "task_id": TASK_ID,
@@ -94,4 +124,10 @@ def verify_worker_authorization(payload: dict[str, Any]) -> dict[str, Any]:
         "git_commit_sha": sha,
         "calibration": calibration,
         "auth_token_verified": True,
+        "calibration_acceptance_required": (
+            REQUIRE_CALIBRATION_ACCEPTANCE_FOR_ANALYSIS and not calibration
+        ),
+        "calibration_acceptance_present": bool(
+            isinstance(acceptance, dict) and acceptance.get("accepted")
+        ),
     }

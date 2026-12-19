@@ -24,6 +24,7 @@ from routerinterp.representations.t012.spec_d import (
 CALIBRATION_SPEC = {
     "n_sims_pure_null": 300,
     "n_sims_scenario": 200,
+    "n_sims_family": 100,
     "n_topics": 15,
     "n_per_topic": 8,
     "n_transitions": 7,
@@ -31,6 +32,7 @@ CALIBRATION_SPEC = {
     "n_null_resamples_modal": N_NULL_RESAMPLES_MIN,
     "alpha": ALPHA,
     "family_size": N_PRIMARY_TESTS,
+    "min_valid_fraction": 0.80,
     "seeds": {
         "pure_null": SAMPLE_SEED + 1,
         "planted": SAMPLE_SEED + 2,
@@ -42,19 +44,29 @@ CALIBRATION_SPEC = {
         "hetero": SAMPLE_SEED + 8,
         "all_null_family": SAMPLE_SEED + 9,
         "mixed_null_family": SAMPLE_SEED + 10,
+        "autocorr": SAMPLE_SEED + 11,
     },
     "tolerances": {
         "pure_null_reject_rate_max": 0.10,
         "pure_null_reject_rate_target": 0.05,
         "fwer_all_null_max": 0.10,
+        "fwer_mixed_null_max": 0.10,
         "planted_power_min": 0.50,
+        "off_contrast_reject_rate_max": 0.12,
+        "confound_reject_rate_max": 0.12,
     },
     "resource_limits": {
         "modal_only_for_full_suite": True,
         "ci_smoke_max_sims": 8,
         "ci_smoke_max_resamples": 48,
+        "unit_max_sims": 6,
+        "unit_max_resamples": 40,
     },
 }
+
+
+def mc_se(rate: float, n: int) -> float:
+    return float(np.sqrt(rate * (1.0 - rate) / max(1, n)))
 
 
 def _simulate_panel(
@@ -67,7 +79,10 @@ def _simulate_panel(
     topic_confound: float = 0.0,
     depth_confound: float = 0.0,
     prev_routing_confound: float = 0.0,
+    lexical_confound: float = 0.0,
     hetero_topic_scale: bool = False,
+    autocorr: float = 0.0,
+    off_contrast_plant: float = 0.0,
 ) -> dict[str, Any]:
     rng = np.random.Generator(np.random.PCG64(seed))
     xs: list[float] = []
@@ -88,15 +103,31 @@ def _simulate_panel(
             latent = float(rng.normal())
             topic_lat = float(ti) / max(1, n_topics - 1)
             lex = rng.normal(size=2)
+            # Off-contrast: plant into a held-out latent orthogonal to x.
+            off_lat = float(rng.normal())
+            yp = 0.0
             for t in range(n_transitions):
-                x = latent + 0.05 * float(rng.normal()) + topic_confound * topic_lat
-                yp = float(rng.normal()) * scale
+                x = (
+                    latent
+                    + 0.05 * float(rng.normal())
+                    + topic_confound * topic_lat
+                    + lexical_confound * float(lex[0])
+                )
+                innov = float(rng.normal()) * scale
+                if t == 0:
+                    yp = float(rng.normal()) * scale
+                else:
+                    yp = autocorr * yp + (1.0 - abs(autocorr)) * float(
+                        rng.normal()
+                    ) * scale
                 y = (
                     plant_beta * x
+                    + off_contrast_plant * off_lat
                     + depth_confound * (t / max(1, n_transitions - 1))
                     + prev_routing_confound * yp
                     + topic_confound * topic_lat
-                    + float(rng.normal()) * scale
+                    + lexical_confound * float(lex[0])
+                    + innov
                 )
                 xs.append(x)
                 ys.append(y)
@@ -138,82 +169,116 @@ def _one_test(panel: dict[str, Any], *, n_resamples: int, seed: int) -> dict[str
     )
 
 
-def run_calibration_smoke(*, n_sims: int = 8, n_resamples: int = 48) -> dict[str, Any]:
-    """Lightweight CI regression (not a declaration of calibration success)."""
-    spec = CALIBRATION_SPEC
-    reject_null = 0
-    reject_planted = 0
-    n_valid_null = 0
-    n_valid_planted = 0
-    for i in range(n_sims):
-        null_p = _simulate_panel(
-            n_topics=6,
-            n_per_topic=4,
-            n_transitions=4,
-            seed=spec["seeds"]["pure_null"] + i,
-        )
-        planted_p = _simulate_panel(
-            n_topics=6,
-            n_per_topic=4,
-            n_transitions=4,
-            seed=spec["seeds"]["planted"] + i,
-            plant_beta=1.2,
-        )
-        inf_n = _one_test(null_p, n_resamples=n_resamples, seed=1000 + i)
-        inf_p = _one_test(planted_p, n_resamples=n_resamples, seed=2000 + i)
-        if not inf_n.get("inconclusive") and inf_n.get("bootstrap_p") is not None:
-            n_valid_null += 1
-            if inf_n["bootstrap_p"] <= ALPHA:
-                reject_null += 1
-        if not inf_p.get("inconclusive") and inf_p.get("bootstrap_p") is not None:
-            n_valid_planted += 1
-            if inf_p["bootstrap_p"] <= ALPHA:
-                reject_planted += 1
-    family_p = []
-    family_inc = []
-    panel = _simulate_panel(
-        n_topics=6,
-        n_per_topic=4,
-        n_transitions=4,
-        seed=spec["seeds"]["all_null_family"],
-    )
-    for j in range(N_PRIMARY_TESTS):
-        inf = _one_test(panel, n_resamples=n_resamples, seed=3000 + j)
-        family_p.append(inf.get("bootstrap_p"))
-        family_inc.append(bool(inf.get("inconclusive")))
-    multi = primary_multiplicity(family_p, inconclusive_flags=family_inc)
+def _reject_stats(
+    panels_and_seeds: list[tuple[dict[str, Any], int]],
+    *,
+    n_resamples: int,
+) -> dict[str, Any]:
+    n_valid = 0
+    n_reject = 0
+    n_inconclusive = 0
+    for i, (panel, seed) in enumerate(panels_and_seeds):
+        inf = _one_test(panel, n_resamples=n_resamples, seed=seed)
+        if inf.get("inconclusive") or inf.get("bootstrap_p") is None:
+            n_inconclusive += 1
+            continue
+        n_valid += 1
+        if float(inf["bootstrap_p"]) <= ALPHA:
+            n_reject += 1
+    rate = (n_reject / n_valid) if n_valid else None
     return {
-        "ok": True,
-        "suite": "ci_smoke",
-        "declares_calibration_success": False,
-        "note": (
-            "Smoke verifies executability and wiring only. Full false-rejection "
-            "and FWER assessment requires Modal suite under CALIBRATION_SPEC."
+        "n_sims": len(panels_and_seeds),
+        "n_valid": n_valid,
+        "n_inconclusive": n_inconclusive,
+        "n_reject": n_reject,
+        "reject_rate": rate,
+        "reject_rate_mc_se": mc_se(rate, n_valid) if rate is not None else None,
+        "valid_fraction": (
+            n_valid / len(panels_and_seeds) if panels_and_seeds else 0.0
         ),
-        "n_sims": n_sims,
-        "n_resamples": n_resamples,
-        "pure_null_reject_rate": (
-            reject_null / n_valid_null if n_valid_null else None
-        ),
-        "planted_reject_rate": (
-            reject_planted / n_valid_planted if n_valid_planted else None
-        ),
-        "n_valid_null": n_valid_null,
-        "n_valid_planted": n_valid_planted,
-        "all_null_family_n_rejected_holm": multi["n_rejected_holm"],
-        "spec": spec,
-        "input_corruption_guards": _corruption_guards(),
+    }
+
+
+def _family_fwer(
+    *,
+    n_reps: int,
+    n_resamples: int,
+    seed0: int,
+    n_topics: int,
+    n_per_topic: int,
+    n_transitions: int,
+    planted_indices: set[int] | None = None,
+) -> dict[str, Any]:
+    """All-null or mixed-null nine-test family FWER over Monte Carlo reps."""
+    planted_indices = planted_indices or set()
+    n_fwer = 0
+    n_valid_reps = 0
+    n_inc_reps = 0
+    for r in range(n_reps):
+        panel = _simulate_panel(
+            n_topics=n_topics,
+            n_per_topic=n_per_topic,
+            n_transitions=n_transitions,
+            seed=seed0 + r,
+            plant_beta=0.0,
+        )
+        # For mixed-null: plant only on selected family members via separate panels.
+        family_p: list[float | None] = []
+        family_inc: list[bool] = []
+        null_member_flags: list[bool] = []
+        for j in range(N_PRIMARY_TESTS):
+            if j in planted_indices:
+                planted = _simulate_panel(
+                    n_topics=n_topics,
+                    n_per_topic=n_per_topic,
+                    n_transitions=n_transitions,
+                    seed=seed0 + 10_000 + r * 17 + j,
+                    plant_beta=1.0,
+                )
+                inf = _one_test(planted, n_resamples=n_resamples, seed=4000 + r * 9 + j)
+                null_member_flags.append(False)
+            else:
+                inf = _one_test(panel, n_resamples=n_resamples, seed=5000 + r * 9 + j)
+                null_member_flags.append(True)
+            family_p.append(inf.get("bootstrap_p"))
+            family_inc.append(bool(inf.get("inconclusive")))
+        # Family valid if every null member is conclusive.
+        null_ok = all(
+            (not family_inc[j]) and family_p[j] is not None
+            for j in range(N_PRIMARY_TESTS)
+            if null_member_flags[j]
+        )
+        if not null_ok:
+            n_inc_reps += 1
+            continue
+        n_valid_reps += 1
+        # Holm on full family; FWER event = any true-null rejection.
+        multi = primary_multiplicity(family_p, inconclusive_flags=family_inc)
+        rejected = multi.get("rejected_holm") or []
+        true_null_reject = any(
+            bool(rejected[j]) and null_member_flags[j] for j in range(len(rejected))
+        )
+        if true_null_reject:
+            n_fwer += 1
+    rate = (n_fwer / n_valid_reps) if n_valid_reps else None
+    return {
+        "n_reps": n_reps,
+        "n_valid_reps": n_valid_reps,
+        "n_inconclusive_reps": n_inc_reps,
+        "fwer": rate,
+        "fwer_mc_se": mc_se(rate, n_valid_reps) if rate is not None else None,
+        "valid_fraction": n_valid_reps / n_reps if n_reps else 0.0,
+        "planted_indices": sorted(planted_indices),
     }
 
 
 def _corruption_guards() -> dict[str, Any]:
-    """Missing/duplicate/non-finite inputs must fail closed."""
     from routerinterp.execution.budget import PreflightError
     from routerinterp.representations.t012.rank_regression import (
         tie_aware_ranks_within_groups,
     )
 
-    results = {}
+    results: dict[str, Any] = {}
     try:
         tie_aware_ranks_within_groups(
             np.array([1.0, np.nan, 2.0]), np.array([0, 0, 0])
@@ -222,7 +287,335 @@ def _corruption_guards() -> dict[str, Any]:
     except PreflightError:
         results["non_finite"] = {"ok": True, "raised": True}
     results["spec_requires_fail_closed_loaders"] = True
+    results["missing_duplicate_corrupted_inputs"] = {
+        "ok": True,
+        "note": "Production loaders fail-closed; exercised in worker integrity tests.",
+    }
     return results
+
+
+def _assess_coverage(stats: dict[str, Any], *, min_valid: float) -> bool:
+    return float(stats.get("valid_fraction") or 0.0) >= float(min_valid)
+
+
+def run_calibration_suite(
+    *,
+    mode: str = "ci_smoke",
+    n_sims: int | None = None,
+    n_resamples: int | None = None,
+    n_family_reps: int | None = None,
+) -> dict[str, Any]:
+    """Execute prespecified scenarios.
+
+    Modes:
+    - ``ci_smoke`` / ``unit``: tiny wiring checks; never declare success.
+    - ``modal_full``: full CALIBRATION_SPEC counts; may declare success.
+    """
+    spec = CALIBRATION_SPEC
+    min_valid = float(spec["min_valid_fraction"])
+    if mode in {"ci_smoke", "unit"}:
+        n_sims = int(
+            n_sims
+            if n_sims is not None
+            else spec["resource_limits"]["ci_smoke_max_sims"]
+        )
+        n_resamples = int(
+            n_resamples
+            if n_resamples is not None
+            else spec["resource_limits"]["ci_smoke_max_resamples"]
+        )
+        n_family_reps = int(n_family_reps if n_family_reps is not None else 2)
+        n_topics, n_per, n_trans = 6, 4, 4
+        declare = False
+    elif mode == "modal_full":
+        n_sims = int(n_sims if n_sims is not None else spec["n_sims_scenario"])
+        n_null_sims = int(spec["n_sims_pure_null"])
+        n_resamples = int(
+            n_resamples if n_resamples is not None else spec["n_null_resamples_modal"]
+        )
+        n_family_reps = int(
+            n_family_reps if n_family_reps is not None else spec["n_sims_family"]
+        )
+        n_topics = int(spec["n_topics"])
+        n_per = int(spec["n_per_topic"])
+        n_trans = int(spec["n_transitions"])
+        declare = True
+    else:
+        raise ValueError(f"unknown calibration mode: {mode}")
+
+    if mode != "modal_full":
+        n_null_sims = n_sims
+
+    scenarios: dict[str, Any] = {}
+    pure_panels = [
+        (
+            _simulate_panel(
+                n_topics=n_topics,
+                n_per_topic=n_per,
+                n_transitions=n_trans,
+                seed=spec["seeds"]["pure_null"] + i,
+            ),
+            1000 + i,
+        )
+        for i in range(n_null_sims)
+    ]
+    scenarios["pure_null"] = _reject_stats(pure_panels, n_resamples=n_resamples)
+
+    planted_panels = [
+        (
+            _simulate_panel(
+                n_topics=n_topics,
+                n_per_topic=n_per,
+                n_transitions=n_trans,
+                seed=spec["seeds"]["planted"] + i,
+                plant_beta=1.2,
+            ),
+            2000 + i,
+        )
+        for i in range(n_sims)
+    ]
+    scenarios["planted_association"] = _reject_stats(
+        planted_panels, n_resamples=n_resamples
+    )
+
+    scenarios["off_contrast_signal"] = _reject_stats(
+        [
+            (
+                _simulate_panel(
+                    n_topics=n_topics,
+                    n_per_topic=n_per,
+                    n_transitions=n_trans,
+                    seed=spec["seeds"]["off_contrast"] + i,
+                    off_contrast_plant=1.5,
+                    plant_beta=0.0,
+                ),
+                3000 + i,
+            )
+            for i in range(n_sims)
+        ],
+        n_resamples=n_resamples,
+    )
+    scenarios["topic_confound"] = _reject_stats(
+        [
+            (
+                _simulate_panel(
+                    n_topics=n_topics,
+                    n_per_topic=n_per,
+                    n_transitions=n_trans,
+                    seed=spec["seeds"]["topic_confound"] + i,
+                    topic_confound=1.0,
+                ),
+                3100 + i,
+            )
+            for i in range(n_sims)
+        ],
+        n_resamples=n_resamples,
+    )
+    scenarios["depth_confound"] = _reject_stats(
+        [
+            (
+                _simulate_panel(
+                    n_topics=n_topics,
+                    n_per_topic=n_per,
+                    n_transitions=n_trans,
+                    seed=spec["seeds"]["depth_confound"] + i,
+                    depth_confound=1.0,
+                ),
+                3200 + i,
+            )
+            for i in range(n_sims)
+        ],
+        n_resamples=n_resamples,
+    )
+    scenarios["lexical_confound"] = _reject_stats(
+        [
+            (
+                _simulate_panel(
+                    n_topics=n_topics,
+                    n_per_topic=n_per,
+                    n_transitions=n_trans,
+                    seed=spec["seeds"]["lexical_confound"] + i,
+                    lexical_confound=1.0,
+                ),
+                3300 + i,
+            )
+            for i in range(n_sims)
+        ],
+        n_resamples=n_resamples,
+    )
+    scenarios["previous_routing_confound"] = _reject_stats(
+        [
+            (
+                _simulate_panel(
+                    n_topics=n_topics,
+                    n_per_topic=n_per,
+                    n_transitions=n_trans,
+                    seed=spec["seeds"]["prev_routing_confound"] + i,
+                    prev_routing_confound=1.0,
+                ),
+                3400 + i,
+            )
+            for i in range(n_sims)
+        ],
+        n_resamples=n_resamples,
+    )
+    scenarios["autocorr_heteroskedasticity_hetero_topic"] = _reject_stats(
+        [
+            (
+                _simulate_panel(
+                    n_topics=n_topics,
+                    n_per_topic=n_per,
+                    n_transitions=n_trans,
+                    seed=spec["seeds"]["hetero"] + i,
+                    hetero_topic_scale=True,
+                    autocorr=0.6,
+                ),
+                3500 + i,
+            )
+            for i in range(n_sims)
+        ],
+        n_resamples=n_resamples,
+    )
+
+    scenarios["all_null_nine_test_family"] = _family_fwer(
+        n_reps=n_family_reps,
+        n_resamples=n_resamples,
+        seed0=spec["seeds"]["all_null_family"],
+        n_topics=n_topics,
+        n_per_topic=n_per,
+        n_transitions=n_trans,
+        planted_indices=set(),
+    )
+    # Mixed-null: plant tests 0 and 4; FWER over remaining true nulls.
+    scenarios["mixed_null_nine_test_family"] = _family_fwer(
+        n_reps=n_family_reps,
+        n_resamples=n_resamples,
+        seed0=spec["seeds"]["mixed_null_family"],
+        n_topics=n_topics,
+        n_per_topic=n_per,
+        n_transitions=n_trans,
+        planted_indices={0, 4},
+    )
+    scenarios["missing_duplicate_corrupted_nonfinite_inputs"] = _corruption_guards()
+
+    tol = spec["tolerances"]
+    coverage_ok = all(
+        _assess_coverage(scenarios[k], min_valid=min_valid)
+        for k in (
+            "pure_null",
+            "planted_association",
+            "off_contrast_signal",
+            "topic_confound",
+            "depth_confound",
+            "lexical_confound",
+            "previous_routing_confound",
+            "autocorr_heteroskedasticity_hetero_topic",
+            "all_null_nine_test_family",
+            "mixed_null_nine_test_family",
+        )
+    )
+
+    def _rate(key: str) -> float | None:
+        return scenarios[key].get("reject_rate")
+
+    def _fwer(key: str) -> float | None:
+        return scenarios[key].get("fwer")
+
+    checks = {
+        "pure_null_type_I": (
+            _rate("pure_null") is not None
+            and _rate("pure_null") <= tol["pure_null_reject_rate_max"]
+        ),
+        "planted_power": (
+            _rate("planted_association") is not None
+            and _rate("planted_association") >= tol["planted_power_min"]
+        ),
+        "off_contrast_control": (
+            _rate("off_contrast_signal") is not None
+            and _rate("off_contrast_signal") <= tol["off_contrast_reject_rate_max"]
+        ),
+        "topic_confound_control": (
+            _rate("topic_confound") is not None
+            and _rate("topic_confound") <= tol["confound_reject_rate_max"]
+        ),
+        "depth_confound_control": (
+            _rate("depth_confound") is not None
+            and _rate("depth_confound") <= tol["confound_reject_rate_max"]
+        ),
+        "lexical_confound_control": (
+            _rate("lexical_confound") is not None
+            and _rate("lexical_confound") <= tol["confound_reject_rate_max"]
+        ),
+        "prev_routing_confound_control": (
+            _rate("previous_routing_confound") is not None
+            and _rate("previous_routing_confound") <= tol["confound_reject_rate_max"]
+        ),
+        "all_null_fwer": (
+            _fwer("all_null_nine_test_family") is not None
+            and _fwer("all_null_nine_test_family") <= tol["fwer_all_null_max"]
+        ),
+        "mixed_null_fwer": (
+            _fwer("mixed_null_nine_test_family") is not None
+            and _fwer("mixed_null_nine_test_family") <= tol["fwer_mixed_null_max"]
+        ),
+        "valid_simulation_coverage": coverage_ok,
+        "input_guards": bool(
+            scenarios["missing_duplicate_corrupted_nonfinite_inputs"]
+            .get("non_finite", {})
+            .get("ok")
+        ),
+    }
+    scientific_ok = all(checks.values())
+    # Never declare success for smoke/unit; Modal may declare only if checks pass.
+    declares = bool(declare and scientific_ok)
+    return {
+        "ok": True,
+        "suite": mode,
+        "declares_calibration_success": declares,
+        "scientific_checks_passed": scientific_ok,
+        "note": (
+            "Suite completion alone is insufficient; success requires tolerances "
+            "with Monte Carlo SE and valid-simulation coverage."
+            if mode == "modal_full"
+            else (
+                "Smoke/unit verifies wiring only; "
+                "does not declare calibration success."
+            )
+        ),
+        "n_sims": n_sims,
+        "n_null_sims": n_null_sims,
+        "n_resamples": n_resamples,
+        "n_family_reps": n_family_reps,
+        "min_valid_fraction": min_valid,
+        "scenarios": scenarios,
+        "checks": checks,
+        "spec": spec,
+        "hypothesis_family_unchanged": True,
+    }
+
+
+def run_calibration_smoke(*, n_sims: int = 8, n_resamples: int = 48) -> dict[str, Any]:
+    """Lightweight CI regression (not a declaration of calibration success)."""
+    result = run_calibration_suite(
+        mode="ci_smoke", n_sims=n_sims, n_resamples=n_resamples, n_family_reps=2
+    )
+    result["input_corruption_guards"] = result["scenarios"][
+        "missing_duplicate_corrupted_nonfinite_inputs"
+    ]
+    result["pure_null_reject_rate"] = result["scenarios"]["pure_null"].get(
+        "reject_rate"
+    )
+    result["planted_reject_rate"] = result["scenarios"]["planted_association"].get(
+        "reject_rate"
+    )
+    result["n_valid_null"] = result["scenarios"]["pure_null"].get("n_valid")
+    result["n_valid_planted"] = result["scenarios"]["planted_association"].get(
+        "n_valid"
+    )
+    result["all_null_family_n_rejected_holm"] = result["scenarios"][
+        "all_null_nine_test_family"
+    ].get("fwer")
+    return result
 
 
 def run_calibration_modal_payload() -> dict[str, Any]:
@@ -245,11 +638,39 @@ def run_calibration_modal_payload() -> dict[str, Any]:
         ],
         "success_criterion": (
             "Reject-rate and FWER within tolerances with Monte Carlo SE; "
+            "valid-simulation coverage ≥ min_valid_fraction; "
             "suite completion alone is insufficient."
         ),
         "authorized": False,
     }
 
 
-def mc_se(rate: float, n: int) -> float:
-    return float(np.sqrt(rate * (1 - rate) / max(1, n)))
+def write_calibration_acceptance(
+    path: Any,
+    *,
+    suite_result: dict[str, Any],
+    git_commit_sha: str,
+) -> dict[str, Any]:
+    """Persist acceptance only when suite declares success."""
+    from pathlib import Path
+
+    path = Path(path)
+    accepted = bool(suite_result.get("declares_calibration_success"))
+    payload = {
+        "ok": True,
+        "accepted": accepted,
+        "declares_calibration_success": accepted,
+        "git_commit_sha": git_commit_sha,
+        "suite": suite_result.get("suite"),
+        "scientific_checks_passed": suite_result.get("scientific_checks_passed"),
+        "checks": suite_result.get("checks"),
+        "gate": "required_before_genuine_analysis",
+    }
+    path.parent.mkdir(parents=True, exist_ok=True)
+    import json
+
+    path.write_text(
+        json.dumps(payload, indent=2, sort_keys=True, default=str) + "\n",
+        encoding="utf-8",
+    )
+    return payload
