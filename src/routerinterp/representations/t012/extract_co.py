@@ -46,6 +46,7 @@ from routerinterp.representations.tokenize import tokenize_narrative
 from routerinterp.runtime.huginn import HuginnMinimal
 
 
+@torch.inference_mode()
 def capture_activations_and_routing(
     model: HuginnMinimal,
     token_ids: list[int] | tuple[int, ...],

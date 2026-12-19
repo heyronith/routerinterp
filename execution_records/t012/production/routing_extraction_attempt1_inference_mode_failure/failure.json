@@ -1,0 +1,12 @@
+{
+  "ok": false,
+  "attempt": 1,
+  "app_id": "ap-eRXrX8NAkbdOwoog6asDyh",
+  "function_call_id": "fc-01MA7J9R37AETJFZ6CAH79BSGB",
+  "failure": "ExtractionError: extraction requires torch.inference_mode",
+  "root_cause": "capture_activations_and_routing lacked @torch.inference_mode()",
+  "corrective_action": "add decorator; one relaunch authorized under same owner budget envelope",
+  "automatic_retry": false,
+  "billing_rows_available": false,
+  "recorded_at_utc": "2026-12-19T16:37:12.009730+00:00"
+}
