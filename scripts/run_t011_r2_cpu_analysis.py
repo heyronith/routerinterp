@@ -20,16 +20,18 @@ if str(_REPO) not in sys.path:
 if str(_REPO / "src") not in sys.path:
     sys.path.insert(0, str(_REPO / "src"))
 
-from routerinterp.datasets.paths import repo_root
-from routerinterp.representations.t011_r2.execute_cpu_analysis import (
+from routerinterp.datasets.paths import repo_root  # noqa: E402
+from routerinterp.representations.t011_r2.execute_cpu_analysis import (  # noqa: E402
+    ProductionCpuAnalysisBackend,
     launch_detached_cpu_analysis,
     monitor_and_retrieve_cpu_analysis_from_state,
-    ProductionCpuAnalysisBackend,
 )
-from routerinterp.representations.t011_r2.spec import (
+from routerinterp.representations.t011_r2.expenditure import (  # noqa: E402
+    fetch_all_workspace_billing,
+)
+from routerinterp.representations.t011_r2.spec import (  # noqa: E402
     ANALYSIS_CPU_PROJECTED_ENVELOPE_USD,
     CPU_ANALYSIS_AUTHORIZED,
-    EVIDENCE_DIRNAME,
     TASK_ID,
 )
 
@@ -46,17 +48,20 @@ def main() -> int:
     retrieve_dest = out / "retrieved"
     backend = ProductionCpuAnalysisBackend()
 
-    from routerinterp.representations.t011_r2.expenditure import fetch_all_workspace_billing
-
     def _live_billing() -> dict:
         return fetch_all_workspace_billing()
 
-    print(json.dumps({
-        "phase": "launch",
-        "task": TASK_ID,
-        "envelope_usd": ANALYSIS_CPU_PROJECTED_ENVELOPE_USD,
-        "state_path": str(state_path),
-    }), flush=True)
+    print(
+        json.dumps(
+            {
+                "phase": "launch",
+                "task": TASK_ID,
+                "envelope_usd": ANALYSIS_CPU_PROJECTED_ENVELOPE_USD,
+                "state_path": str(state_path),
+            }
+        ),
+        flush=True,
+    )
     launch = launch_detached_cpu_analysis(
         backend=backend,
         state_path=state_path,
@@ -67,15 +72,23 @@ def main() -> int:
         json.dumps(launch, indent=2, sort_keys=True, default=str) + "\n",
         encoding="utf-8",
     )
-    print(json.dumps({
-        "phase": "launched",
-        "app_id": launch["app_id"],
-        "function_call_id": launch["function_call_id"],
-        "git_commit_sha": launch["git_commit_sha"],
-        "launch_state_path": launch["launch_state_path"],
-    }), flush=True)
+    print(
+        json.dumps(
+            {
+                "phase": "launched",
+                "app_id": launch["app_id"],
+                "function_call_id": launch["function_call_id"],
+                "git_commit_sha": launch["git_commit_sha"],
+                "launch_state_path": launch["launch_state_path"],
+            }
+        ),
+        flush=True,
+    )
 
-    print(json.dumps({"phase": "monitor_retrieve_bill", "started_at": time.time()}), flush=True)
+    print(
+        json.dumps({"phase": "monitor_retrieve_bill", "started_at": time.time()}),
+        flush=True,
+    )
     result = monitor_and_retrieve_cpu_analysis_from_state(
         state_path=state_path,
         backend=backend,
@@ -90,18 +103,23 @@ def main() -> int:
         json.dumps(result, indent=2, sort_keys=True, default=str) + "\n",
         encoding="utf-8",
     )
-    print(json.dumps({
-        "phase": "complete",
-        "ok": result.get("ok"),
-        "app_id": result.get("app_id"),
-        "measured_usd": (result.get("billing") or {}).get("billing", {}).get(
-            "measured_usd"
+    print(
+        json.dumps(
+            {
+                "phase": "complete",
+                "ok": result.get("ok"),
+                "app_id": result.get("app_id"),
+                "measured_usd": (result.get("billing") or {})
+                .get("billing", {})
+                .get("measured_usd"),
+                "genuine_analysis_executed": result.get("genuine_analysis_executed"),
+                "verified_termination": (result.get("monitor") or {}).get(
+                    "verified_termination"
+                ),
+            }
         ),
-        "genuine_analysis_executed": result.get("genuine_analysis_executed"),
-        "verified_termination": (result.get("monitor") or {}).get(
-            "verified_termination"
-        ),
-    }), flush=True)
+        flush=True,
+    )
     return 0 if result.get("ok") else 1
 
 
