@@ -1,0 +1,12 @@
+{
+  "app_name": "routerinterp-t012-c-cpu-corrected-analysis",
+  "cpu_corrected_analysis_authorized": 0,
+  "gpu_reextraction_authorized": 0,
+  "message": "Corrected analysis implementation verified; intensive Modal CPU run awaits explicit owner authorization.",
+  "ok": 1,
+  "paid_execution_authorized": 0,
+  "projected_envelope_usd": 2.5,
+  "refused": 1,
+  "reuse_routing_remote": "t012/T012-B-routing-extraction-pilot",
+  "run_id": "T012-C-corrected-observational-analysis"
+}

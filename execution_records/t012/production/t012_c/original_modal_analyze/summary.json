@@ -1,0 +1,32 @@
+{
+  "authorization": {
+    "auth_env_propagated": true,
+    "auth_token_verified": true,
+    "cpu_analysis": true,
+    "git_commit_sha": "268d0bdbf49878501e42edbfadb3d40bf3153771",
+    "ok": true,
+    "run_id": "T012-B-routing-observational-analysis",
+    "task_id": "T012-B"
+  },
+  "median_across_layers_observed_spearman": 0.35986949689959474,
+  "n_bootstrap": 2000,
+  "n_records": 120,
+  "ok": true,
+  "output_path": "/models/t012/T012-B-routing-observational-analysis/analyze.json",
+  "parents": {
+    "t011_r1": "t011_r1",
+    "t011_r2": "t011_r2"
+  },
+  "positive_scientific_association": {
+    "holm_rejected_any_layer": false,
+    "interpretation": "Positive association claimed only if Holm rejects at least one layer CI-excludes-zero test. Null is a valid scientific result and does not negate technical router visibility.",
+    "null_association_is_valid": true
+  },
+  "projected_envelope_usd": 2.5,
+  "run_id": "T012-B-routing-observational-analysis",
+  "task": "T012-B",
+  "technical_router_visibility": {
+    "n_records_with_24_sites": 120,
+    "ok": true
+  }
+}

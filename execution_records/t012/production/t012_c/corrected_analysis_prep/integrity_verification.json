@@ -1,0 +1,164 @@
+{
+  "baseline": "4b523e2f95402a0935a61a35ed96421beeb46feb",
+  "checks": {
+    "execution_deviations": {
+      "deviations": [
+        {
+          "detail": "inference_mode failure before successful extract",
+          "id": "GPU-ATTEMPT-1",
+          "kind": "execution",
+          "path": "execution_records/t012/production/routing_extraction_attempt1_inference_mode_failure",
+          "present": 1
+        },
+        {
+          "detail": "BF16 weight renormalization mismatch before successful extract",
+          "id": "GPU-ATTEMPT-2",
+          "kind": "execution",
+          "path": "execution_records/t012/production/routing_extraction_attempt2_weight_renorm",
+          "present": 1
+        },
+        {
+          "detail": "Modal analyze used pseudo-p=0.049 \u2192 Holm n_rejected=0; post-hoc MULT-01 patched retrieved analyze to pseudo_p=0.01 \u2192 Holm reject 3/3. Patch is retired by T012-C.",
+          "id": "STAT-PSEUDO-P",
+          "kind": "statistical",
+          "original_modal_n_rejected_holm": 0,
+          "retrieved_n_rejected_holm": 3
+        },
+        {
+          "all_failed": 1,
+          "detail": "All contrast\u00d7layer discriminant cosines exceeded 0.95; failures reported, not suppressed.",
+          "failures_sample": [
+            {
+              "cosine": 0.9990894438082017,
+              "key": "desperation_versus_other_affect_on_pilot_subset/layer10",
+              "threshold": 0.95
+            },
+            {
+              "cosine": 0.9984648448056961,
+              "key": "desperation_versus_other_affect_on_pilot_subset/layer8",
+              "threshold": 0.95
+            },
+            {
+              "cosine": 0.9939498917803513,
+              "key": "desperation_versus_other_affect_on_pilot_subset/layer9",
+              "threshold": 0.95
+            }
+          ],
+          "id": "DISCRIMINANT-PATTERN-FAIL",
+          "kind": "negative_result",
+          "n_evaluated": 9,
+          "n_failures": 9
+        },
+        {
+          "contrast_key_used": "desperation_versus_other_affect_on_pilot_subset",
+          "detail": "T012-B Modal analysis used only the first prescribed contrast; T012-C corrects to all three contrasts \u00d7 three layers.",
+          "id": "SCOPE-SINGLE-CONTRAST",
+          "kind": "analysis_scope"
+        }
+      ],
+      "n_deviations_documented": 5,
+      "negative_results_not_suppressed": 1,
+      "ok": 1,
+      "pseudo_p_retirement": {
+        "replacement": "holm_bonferroni_on_bootstrap_p_values",
+        "retired_functions": [
+          "routerinterp.representations.t012.estimands.holm_bonferroni"
+        ],
+        "retired_methods": [
+          "holm_bonferroni_on_ci_exclude_zero",
+          "T012-B-MULT-01_pseudo_p_0_01"
+        ],
+        "status": "retired_do_not_use_for_scientific_claims"
+      }
+    },
+    "expenditure_attribution": {
+      "attributed_t012_b_rows": [
+        {
+          "cost_usd": 0.07952524,
+          "description": "routerinterp-pytorch-l40s-t012-b-routing",
+          "object_id": "ap-7iXp07PgHgMVp2I3vDSQad"
+        },
+        {
+          "cost_usd": 0.02220402,
+          "description": "routerinterp-t012-b-cpu-analysis",
+          "object_id": "ap-GYAQj8KEjSdpm3ft7XF2Ne"
+        },
+        {
+          "cost_usd": 0.01990108,
+          "description": "routerinterp-pytorch-l40s-t012-b-routing",
+          "object_id": "ap-eRXrX8NAkbdOwoog6asDyh"
+        },
+        {
+          "cost_usd": 0.01684366,
+          "description": "routerinterp-pytorch-l40s-t012-b-routing",
+          "object_id": "ap-hGJJ7izGuIDW1JS0aB0XcN"
+        }
+      ],
+      "combined_maximum_usd": 6.5,
+      "excluded_non_t012_rows": [
+        {
+          "cost_usd": 0.01762211,
+          "description": "routerinterp-t011-r2-cpu-analysis",
+          "object_id": "ap-rRozoEszhwKepVBlPBFW3J"
+        },
+        {
+          "cost_usd": 0.00035242,
+          "description": "routerinterp-t011-r2-cpu-analysis",
+          "object_id": "ap-tCVxIGt0XEBGrO7SS76tQz"
+        }
+      ],
+      "note": "T012-C prep does not authorize additional Modal spend.",
+      "ok": 1,
+      "t012_b_combined_total_usd": 0.156449,
+      "t012_b_cpu_total_usd": 0.022204,
+      "t012_b_gpu_total_usd": 0.11627,
+      "t012_c_paid_execution_authorized": 0,
+      "t012_c_prep_spend_usd": 0.0,
+      "within_envelope": 1
+    },
+    "original_modal_seal": {
+      "hash_matches_seal": 1,
+      "ok": 1,
+      "original_holm_rejected_any_layer": 1,
+      "original_n_rejected_holm": 0,
+      "original_sha256": "4063a5cf0f68dd27c27beb198c2c428c07f4f479759c18249402d9b213b05b06",
+      "path": "execution_records/t012/production/t012_c/original_modal_analyze/analyze.json",
+      "preserved_immutable": 1,
+      "retrieved_differs_from_original": 1,
+      "retrieved_holm_rejected_any_layer": 1,
+      "retrieved_n_rejected_holm": 3,
+      "retrieved_pseudo_p_when_exclude_zero": 0.01,
+      "retrieved_sha256": "818495f33dbd9175f7e6a3c7471bbae5767202d45da93dc29936375f5844c63a",
+      "seal_sha256": "4063a5cf0f68dd27c27beb198c2c428c07f4f479759c18249402d9b213b05b06"
+    },
+    "protocol_chronology": {
+      "amendment_is_post_result": 1,
+      "analysis_launch_timestamp": null,
+      "archived_before_genuine_analysis": 1,
+      "note": "T012-C amendments are explicitly post-result statistical corrections; they do not rewrite the pre-analysis protocol archive.",
+      "ok": 1,
+      "protocol_recorded_at_utc": "2026-12-19T17:28:56.168343+00:00",
+      "statistical_amendment_id": "T012-C-STAT-01",
+      "t012_b_protocol_baseline": "cc32e203d11785314301a6181da584d70c073812",
+      "t012_c_correction_baseline": "4b523e2f95402a0935a61a35ed96421beeb46feb"
+    },
+    "raw_routing_integrity": {
+      "activation_hash_coverify_ok": 1,
+      "extraction_git_commit_sha": "804027557f8f544129090d92d5c2ca9b01f10eb9",
+      "extractor_is_mock": 0,
+      "gpu_reextraction": 0,
+      "n_mismatches": 0,
+      "n_records": 120,
+      "n_routing_sites_expected": 24,
+      "ok": 1,
+      "reuse_existing_routing_traces": 1,
+      "run_id": "T012-B-routing-extraction-pilot"
+    }
+  },
+  "gpu_reextraction": 0,
+  "ok": 1,
+  "paid_execution": 0,
+  "parent_task": "T012-B",
+  "t012_b_artifacts_preserved": 1,
+  "task": "T012-C"
+}

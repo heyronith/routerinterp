@@ -1,0 +1,19 @@
+{
+  "confounding_present": 1,
+  "discriminant_failures_not_suppressed": 1,
+  "ensembles_present": 1,
+  "gpu_reextraction": 0,
+  "multiplicity_method": "holm_bonferroni_on_bootstrap_p_values",
+  "multiplicity_pseudo_p": 0,
+  "n_primary_keys": 9,
+  "n_primary_tests_protocol": 9,
+  "ok": 1,
+  "pseudo_p_retired": 1,
+  "result_summary": {
+    "n_discriminant_failures": 0,
+    "n_records": 24,
+    "n_rejected_holm": 0
+  },
+  "smoke_n_bootstrap": 24,
+  "temporal_diagnostics_present": 1
+}

@@ -63,7 +63,8 @@ def serialize_routing_trace(
             f"(max |sum-1|={float(np.max(np.abs(row_sums - 1.0)))})"
         )
     # Also verify BF16 round-trip nonnegativity / finiteness.
-    bf = weights.astype(np.float32)  # already float from .float(); scores are BF16-sourced
+    # already float from .float(); scores are BF16-sourced
+    bf = weights.astype(np.float32)
     if not np.isfinite(bf).all() or np.any(bf < -1e-6):
         raise ValueError("routing_weights not BF16-compatible after float cast")
     expected_tpe = np.bincount(indices.reshape(-1), minlength=n_experts)

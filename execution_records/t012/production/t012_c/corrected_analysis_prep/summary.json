@@ -1,0 +1,44 @@
+{
+  "artifact_hashes": {
+    "REPORT.md": "ed0180b39d3019569ee14bb3c011e3deffbc410c1e7400085f7f708ddbe33e8d",
+    "amendment/STATISTICAL_AMENDMENT.md": "90647a5b43397a99e072bd28f02b8878a8866d12fe75e4e490f9fdf12cf3a456",
+    "amendment/statistical_amendment.json": "6d5362cfa49c7e7382d9d5af10bb84f2f265e500deac6dd1150abe85ed400d1a",
+    "corrected_analysis_smoke.json": "fcbc78fdd3093211178ccae996a88a87251782684af181c7f2907721b1bb9629",
+    "integrity_verification.json": "291449996e8ad5648a288b6ca025568690634464428d1736deecf748b61d51b6",
+    "modal_cpu_payload_template.json": "7cde8b4a856532da55d6c58852e19b2593959b7222c35821976ce8ffe8875162",
+    "paid_execution_refused.json": "19a2f5d71b57d234cc7c923964578f3981ac59a92c74e7f5578a764f2bc7470b",
+    "summary.json": "e317c0172e699aac4d3fcdff8e233fb2cb85ae65e665b4e8a68c6b43f380a7f5"
+  },
+  "baseline": "4b523e2f95402a0935a61a35ed96421beeb46feb",
+  "contrasts": [
+    "desperation_versus_other_affect_on_pilot_subset",
+    "relaxation_versus_other_affect_on_pilot_subset",
+    "relaxation_versus_calmness_on_pilot_subset"
+  ],
+  "evidence_dirname": "t012/production/t012_c/corrected_analysis_prep",
+  "git_commit_sha": "4b523e2f95402a0935a61a35ed96421beeb46feb",
+  "gpu_reextraction": 0,
+  "integrity_ok": 1,
+  "label": "T012-C \u2014 Statistical Integrity Correction",
+  "n_primary_tests": 9,
+  "ok": 1,
+  "paid_refused": 1,
+  "preserves_t012_b": 1,
+  "recorded_at_utc": "2026-12-19T17:29:01.127753+00:00",
+  "routing_layers": [
+    8,
+    9,
+    10
+  ],
+  "smoke_ok": 1,
+  "statistical_amendment_id": "T012-C-STAT-01",
+  "stop": {
+    "await_owner_authorization_for_modal_cpu": 1,
+    "no_causal_claims": 1,
+    "no_ipr03": 1,
+    "no_t013": 1
+  },
+  "t012_c_prep_spend_usd": 0.0,
+  "task": "T012-C",
+  "working_tree": "dirty"
+}

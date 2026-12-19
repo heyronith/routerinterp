@@ -4,6 +4,18 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T012-C — Statistical integrity correction (2026-12-19)
+
+- Preserved T012-B production artifacts; sealed original Modal analyze
+  separately from the post-hoc MULT-01 patched retrieve.
+- Retired pseudo-p Holm multiplicity; specified topic-clustered bootstrap-p
+  Holm across all three prescribed contrasts × layers 8–10.
+- Implemented confounding adjustments, full random/semantic ensembles,
+  temporal diagnostics, and discriminant-pattern failure reporting.
+- Verified chronology, routing integrity, billing attribution, and deviations.
+- Corrected analysis ready for Modal CPU; **paid execution refused** (`$0`).
+  Evidence `execution_records/t012/production/t012_c/`. No T013/IPR-03/causal.
+
 ### T011-R2-A-R4 — Real experiment execution integration (2026-12-18)
 
 - Withdrew R3’s execution-ready declaration after independent audit rejection.

@@ -1,0 +1,20 @@
+{
+  "artifact": "analyze.json",
+  "source": "modal volume t012/T012-B-routing-observational-analysis/analyze.json",
+  "app_id": "ap-GYAQj8KEjSdpm3ft7XF2Ne",
+  "run_id": "T012-B-routing-observational-analysis",
+  "sha256": "4063a5cf0f68dd27c27beb198c2c428c07f4f479759c18249402d9b213b05b06",
+  "bytes": 14095,
+  "preserved_immutable": true,
+  "note": "Sealed T012-B Modal CPU analyze.json before T012-C corrections. Do not overwrite.",
+  "artifacts": {
+    "analyze.json": {
+      "sha256": "4063a5cf0f68dd27c27beb198c2c428c07f4f479759c18249402d9b213b05b06",
+      "bytes": 14095
+    },
+    "summary.json": {
+      "sha256": "4facd63a10f0c9e30e8031a7675eb85476b945b9a1d153fb0d75b7c22f51ff7a",
+      "bytes": 1076
+    }
+  }
+}

@@ -1,0 +1,391 @@
+{
+  "acceptance": {
+    "discriminant_pattern_distinctness_cosine_max": 0.95,
+    "discriminant_pattern_metric": "cosine_of_expert_mass_profiles_across_contrasts",
+    "grouping": "topic",
+    "magnitude_metric": "total_variation_distance_of_mean_expert_mass",
+    "min_valid_bootstrap_replicates": 2000,
+    "n_bootstrap": 2000,
+    "null_association_is_valid_scientific_result": true,
+    "paired_records_stay_together": true,
+    "per_record_magnitude_scalar": "tvd_of_record_expert_mass_vs_discovery_site_mean_mass",
+    "primary_estimand": "topic_clustered_tie_aware_spearman_of_projection_at_t_vs_per_record_tvd_magnitude_at_t_plus_1_layer_specific",
+    "require_ci_excludes_zero_for_positive_association": true,
+    "spearman": "tie_aware_average_ranks",
+    "technical_visibility_distinct_from_positive_association": true
+  },
+  "claim_boundaries": {
+    "does_not_establish": [
+      "Causal influence of representations on routing.",
+      "Affect specificity beyond locked T011/T011-R1 claims.",
+      "IPR-03 clearance."
+    ],
+    "observational_only": true,
+    "positive_scientific_association": "Prespecified observational association gates; a null result (CI includes 0 after multiplicity) is a valid scientific outcome.",
+    "technical_router_visibility": "Successful capture of aligned routing sites with checkpoint-verified expert count/top-k and activation hash co-verification."
+  },
+  "contrast_key": "desperation_versus_other_affect_on_pilot_subset",
+  "contrast_magnitude_discriminant": {
+    "desperation_versus_other_affect_on_pilot_subset/layer10": {
+      "discriminant_pattern_cosine": 0.9990894438082017,
+      "magnitude_tvd": 0.04398076846531185,
+      "n_arm_a": 30,
+      "n_arm_b": 90
+    },
+    "desperation_versus_other_affect_on_pilot_subset/layer8": {
+      "discriminant_pattern_cosine": 0.9984648448056961,
+      "magnitude_tvd": 0.0534285291673129,
+      "n_arm_a": 30,
+      "n_arm_b": 90
+    },
+    "desperation_versus_other_affect_on_pilot_subset/layer9": {
+      "discriminant_pattern_cosine": 0.9939498917803513,
+      "magnitude_tvd": 0.06120434842567862,
+      "n_arm_a": 30,
+      "n_arm_b": 90
+    },
+    "relaxation_versus_calmness_on_pilot_subset/layer10": {
+      "discriminant_pattern_cosine": 0.9996355042743411,
+      "magnitude_tvd": 0.026461329349772772,
+      "n_arm_a": 30,
+      "n_arm_b": 30
+    },
+    "relaxation_versus_calmness_on_pilot_subset/layer8": {
+      "discriminant_pattern_cosine": 0.9992713081323826,
+      "magnitude_tvd": 0.029352522144890945,
+      "n_arm_a": 30,
+      "n_arm_b": 30
+    },
+    "relaxation_versus_calmness_on_pilot_subset/layer9": {
+      "discriminant_pattern_cosine": 0.9960844181737882,
+      "magnitude_tvd": 0.04274108917955395,
+      "n_arm_a": 30,
+      "n_arm_b": 30
+    },
+    "relaxation_versus_other_affect_on_pilot_subset/layer10": {
+      "discriminant_pattern_cosine": 0.9992831929796248,
+      "magnitude_tvd": 0.03943259058628211,
+      "n_arm_a": 30,
+      "n_arm_b": 90
+    },
+    "relaxation_versus_other_affect_on_pilot_subset/layer8": {
+      "discriminant_pattern_cosine": 0.99931751811648,
+      "magnitude_tvd": 0.035403374543901876,
+      "n_arm_a": 30,
+      "n_arm_b": 90
+    },
+    "relaxation_versus_other_affect_on_pilot_subset/layer9": {
+      "discriminant_pattern_cosine": 0.9935522134092324,
+      "magnitude_tvd": 0.0600915079637316,
+      "n_arm_a": 30,
+      "n_arm_b": 90
+    }
+  },
+  "control_directions": {
+    "n_covariance_matched": 8,
+    "n_isotropic": 8,
+    "seed": 20261220
+  },
+  "estimand_lock": {
+    "layer_policy": "Compute expert-mass and associations per layer in {8,9,10} first; aggregate across layers only after per-layer statistics exist (median across layers).",
+    "resolution": {
+      "association": "topic_clustered_tie_aware_spearman_of_projection_at_t_vs_per_record_tvd_magnitude_at_t_plus_1_layer_specific",
+      "contrast_magnitude_metric": "total_variation_distance_of_mean_expert_mass",
+      "discriminant_pattern_metric": "cosine_of_expert_mass_profiles_across_contrasts",
+      "id": "T012-B-ESTIMAND-01",
+      "layer_policy": "Compute expert-mass and associations per layer in {8,9,10} first; aggregate across layers only after per-layer statistics exist (median across layers).",
+      "primary_per_record_magnitude_scalar": "tvd_of_record_expert_mass_vs_discovery_site_mean_mass",
+      "rationale": "T012-A mixed TVD (contrast magnitude) with entropy (association scalar). T012-B unifies on TVD so magnitude channels are comparable.",
+      "retired": "entropy_of_mean_expert_mass_as_association_scalar"
+    },
+    "routing_window_layers": [
+      8,
+      9,
+      10
+    ],
+    "temporal_diagnostics_not_negative_controls": true,
+    "valid_t_range": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "layer_results": {
+    "10": {
+      "layer": 10,
+      "n_pairs": 840,
+      "negative_controls": {
+        "covariance_matched_random_direction": {
+          "ci95_high": 0.12077105173198953,
+          "ci95_low": -0.09361231332008409,
+          "ci_excludes_zero": false,
+          "grouping": "topic",
+          "n_bootstrap": 2000,
+          "n_bootstrap_requested": 2000,
+          "n_topics": 15,
+          "observed": 0.013600784581610802,
+          "paired_records_stay_together": true,
+          "spearman": "tie_aware_average_ranks"
+        },
+        "random_direction_projection": {
+          "ci95_high": -0.10303536349392467,
+          "ci95_low": -0.2312006237435708,
+          "ci_excludes_zero": true,
+          "grouping": "topic",
+          "n_bootstrap": 2000,
+          "n_bootstrap_requested": 2000,
+          "n_topics": 15,
+          "observed": -0.1669273502776668,
+          "paired_records_stay_together": true,
+          "spearman": "tie_aware_average_ranks"
+        },
+        "shuffle_projection_within_topic": {
+          "ci95_high": 0.029985450821310742,
+          "ci95_low": -0.07310546456548861,
+          "ci_excludes_zero": false,
+          "grouping": "topic",
+          "n_bootstrap": 2000,
+          "n_bootstrap_requested": 2000,
+          "n_topics": 15,
+          "observed": -0.02430595443425677,
+          "paired_records_stay_together": true,
+          "spearman": "tie_aware_average_ranks"
+        }
+      },
+      "primary_t_to_t_plus_1": {
+        "ci95_high": 0.3350392120427442,
+        "ci95_low": 0.15353371714062553,
+        "ci_excludes_zero": true,
+        "grouping": "topic",
+        "n_bootstrap": 2000,
+        "n_bootstrap_requested": 2000,
+        "n_topics": 15,
+        "observed": 0.2392688441208918,
+        "paired_records_stay_together": true,
+        "spearman": "tie_aware_average_ranks"
+      },
+      "temporal_diagnostics": {
+        "future_to_past_t_plus_1_to_t": {
+          "ci95_high": 0.2196067107403014,
+          "ci95_low": 0.013574626677411245,
+          "ci_excludes_zero": true,
+          "grouping": "topic",
+          "n_bootstrap": 2000,
+          "n_bootstrap_requested": 2000,
+          "n_topics": 15,
+          "observed": 0.1171896502120893,
+          "paired_records_stay_together": true,
+          "spearman": "tie_aware_average_ranks"
+        },
+        "same_iteration_t_to_t": {
+          "ci95_high": 0.3295529301911249,
+          "ci95_low": 0.13743867683898398,
+          "ci_excludes_zero": true,
+          "grouping": "topic",
+          "n_bootstrap": 2000,
+          "n_bootstrap_requested": 2000,
+          "n_topics": 15,
+          "observed": 0.22605468140240723,
+          "paired_records_stay_together": true,
+          "spearman": "tie_aware_average_ranks"
+        }
+      }
+    },
+    "8": {
+      "layer": 8,
+      "n_pairs": 840,
+      "negative_controls": {
+        "covariance_matched_random_direction": {
+          "ci95_high": -0.1039035098252054,
+          "ci95_low": -0.21373457686165284,
+          "ci_excludes_zero": true,
+          "grouping": "topic",
+          "n_bootstrap": 2000,
+          "n_bootstrap_requested": 2000,
+          "n_topics": 15,
+          "observed": -0.1554311200230483,
+          "paired_records_stay_together": true,
+          "spearman": "tie_aware_average_ranks"
+        },
+        "random_direction_projection": {
+          "ci95_high": -0.16913820909862834,
+          "ci95_low": -0.2871856026096567,
+          "ci_excludes_zero": true,
+          "grouping": "topic",
+          "n_bootstrap": 2000,
+          "n_bootstrap_requested": 2000,
+          "n_topics": 15,
+          "observed": -0.22635335367538786,
+          "paired_records_stay_together": true,
+          "spearman": "tie_aware_average_ranks"
+        },
+        "shuffle_projection_within_topic": {
+          "ci95_high": 0.09400853564214644,
+          "ci95_low": -0.08793494700405677,
+          "ci_excludes_zero": false,
+          "grouping": "topic",
+          "n_bootstrap": 2000,
+          "n_bootstrap_requested": 2000,
+          "n_topics": 15,
+          "observed": -0.0011952154937051457,
+          "paired_records_stay_together": true,
+          "spearman": "tie_aware_average_ranks"
+        }
+      },
+      "primary_t_to_t_plus_1": {
+        "ci95_high": 0.4289535097901641,
+        "ci95_low": 0.32926092904886,
+        "ci_excludes_zero": true,
+        "grouping": "topic",
+        "n_bootstrap": 2000,
+        "n_bootstrap_requested": 2000,
+        "n_topics": 15,
+        "observed": 0.37958125952964383,
+        "paired_records_stay_together": true,
+        "spearman": "tie_aware_average_ranks"
+      },
+      "temporal_diagnostics": {
+        "future_to_past_t_plus_1_to_t": {
+          "ci95_high": 0.22224285256423154,
+          "ci95_low": 0.10303352071191045,
+          "ci_excludes_zero": true,
+          "grouping": "topic",
+          "n_bootstrap": 2000,
+          "n_bootstrap_requested": 2000,
+          "n_topics": 15,
+          "observed": 0.1682480316116418,
+          "paired_records_stay_together": true,
+          "spearman": "tie_aware_average_ranks"
+        },
+        "same_iteration_t_to_t": {
+          "ci95_high": 0.4416496893087185,
+          "ci95_low": 0.3305173817141143,
+          "ci_excludes_zero": true,
+          "grouping": "topic",
+          "n_bootstrap": 2000,
+          "n_bootstrap_requested": 2000,
+          "n_topics": 15,
+          "observed": 0.38770651399935174,
+          "paired_records_stay_together": true,
+          "spearman": "tie_aware_average_ranks"
+        }
+      }
+    },
+    "9": {
+      "layer": 9,
+      "n_pairs": 840,
+      "negative_controls": {
+        "covariance_matched_random_direction": {
+          "ci95_high": 0.07899004547528524,
+          "ci95_low": -0.10443670020400074,
+          "ci_excludes_zero": false,
+          "grouping": "topic",
+          "n_bootstrap": 2000,
+          "n_bootstrap_requested": 2000,
+          "n_topics": 15,
+          "observed": -0.006642380648012742,
+          "paired_records_stay_together": true,
+          "spearman": "tie_aware_average_ranks"
+        },
+        "random_direction_projection": {
+          "ci95_high": -0.012827349890418137,
+          "ci95_low": -0.14910580653433875,
+          "ci_excludes_zero": true,
+          "grouping": "topic",
+          "n_bootstrap": 2000,
+          "n_bootstrap_requested": 2000,
+          "n_topics": 15,
+          "observed": -0.08125031761261405,
+          "paired_records_stay_together": true,
+          "spearman": "tie_aware_average_ranks"
+        },
+        "shuffle_projection_within_topic": {
+          "ci95_high": 0.030474401452970645,
+          "ci95_low": -0.11436696001062477,
+          "ci_excludes_zero": false,
+          "grouping": "topic",
+          "n_bootstrap": 2000,
+          "n_bootstrap_requested": 2000,
+          "n_topics": 15,
+          "observed": -0.03987855910874509,
+          "paired_records_stay_together": true,
+          "spearman": "tie_aware_average_ranks"
+        }
+      },
+      "primary_t_to_t_plus_1": {
+        "ci95_high": 0.4575998441620441,
+        "ci95_low": 0.2726516782261089,
+        "ci_excludes_zero": true,
+        "grouping": "topic",
+        "n_bootstrap": 2000,
+        "n_bootstrap_requested": 2000,
+        "n_topics": 15,
+        "observed": 0.35986949689959474,
+        "paired_records_stay_together": true,
+        "spearman": "tie_aware_average_ranks"
+      },
+      "temporal_diagnostics": {
+        "future_to_past_t_plus_1_to_t": {
+          "ci95_high": 0.42341753733392157,
+          "ci95_low": 0.19129075349234623,
+          "ci_excludes_zero": true,
+          "grouping": "topic",
+          "n_bootstrap": 2000,
+          "n_bootstrap_requested": 2000,
+          "n_topics": 15,
+          "observed": 0.3064157646805865,
+          "paired_records_stay_together": true,
+          "spearman": "tie_aware_average_ranks"
+        },
+        "same_iteration_t_to_t": {
+          "ci95_high": 0.3846037374169663,
+          "ci95_low": 0.14946423828603955,
+          "ci_excludes_zero": true,
+          "grouping": "topic",
+          "n_bootstrap": 2000,
+          "n_bootstrap_requested": 2000,
+          "n_topics": 15,
+          "observed": 0.25835036209356466,
+          "paired_records_stay_together": true,
+          "spearman": "tie_aware_average_ranks"
+        }
+      }
+    }
+  },
+  "median_across_layers_observed_spearman": 0.35986949689959474,
+  "multiplicity": {
+    "family_size": 3,
+    "method": "holm_bonferroni_on_ci_exclude_zero",
+    "n_rejected_holm": 0,
+    "n_rejected_unadjusted": 3,
+    "n_tests": 3,
+    "pseudo_p_adjusted": [
+      0.14700000000000002,
+      0.14700000000000002,
+      0.14700000000000002
+    ],
+    "rejected_holm": [
+      false,
+      false,
+      false
+    ]
+  },
+  "n_bootstrap": 2000,
+  "n_experts": 25,
+  "n_records": 120,
+  "ok": true,
+  "positive_scientific_association": {
+    "holm_rejected_any_layer": false,
+    "interpretation": "Positive association claimed only if Holm rejects at least one layer CI-excludes-zero test. Null is a valid scientific result and does not negate technical router visibility.",
+    "null_association_is_valid": true
+  },
+  "profile_cosine_sanity": 1.0,
+  "technical_router_visibility": {
+    "n_records_with_24_sites": 120,
+    "ok": true
+  }
+}

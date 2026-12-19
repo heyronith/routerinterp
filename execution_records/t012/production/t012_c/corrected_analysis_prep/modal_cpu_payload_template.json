@@ -1,0 +1,17 @@
+{
+  "analysis_entry": "routerinterp.representations.t012.analysis_corrected.analyze_corrected_from_directories",
+  "app_name": "routerinterp-t012-c-cpu-corrected-analysis",
+  "cpu_analysis": 1,
+  "git_commit_sha": "4b523e2f95402a0935a61a35ed96421beeb46feb",
+  "gpu_reextraction": 0,
+  "n_bootstrap": 2000,
+  "n_ensemble": 8,
+  "n_primary_tests": 9,
+  "output_remote": "t012/T012-C-corrected-observational-analysis",
+  "paid_execution_authorized": 0,
+  "projected_envelope_usd": 2.5,
+  "routing_remote": "t012/T012-B-routing-extraction-pilot",
+  "run_id": "T012-C-corrected-observational-analysis",
+  "statistical_amendment_id": "T012-C-STAT-01",
+  "task_id": "T012-C"
+}
