@@ -278,11 +278,14 @@ def test_r2_f3_ledger_append_uses_isolated_ledger(
     )
     assert out["ok"] is True
     assert "T011-R2-D-isolated-test" in Ledger.load(ledger_file).consumed
-    # Real workspace ledger must not gain this test row.
+    # Real workspace ledger (gitignored) must not gain this test row when present.
     workspace = Path(__file__).resolve().parents[1] / "results" / "budget_ledger.json"
-    workspace_ledger = json.loads(workspace.read_text())
-    assert "T011-R2-D-isolated-test" not in workspace_ledger.get("consumed", {})
-    assert "T011-R2-C-test" not in workspace_ledger.get("consumed", {})
+    if workspace.is_file():
+        workspace_ledger = json.loads(workspace.read_text())
+        assert "T011-R2-D-isolated-test" not in workspace_ledger.get("consumed", {})
+        assert "T011-R2-C-test" not in workspace_ledger.get("consumed", {})
+    # Isolated path must differ from the default workspace ledger location.
+    assert ledger_file.resolve() != workspace.resolve()
 
 
 def test_r2_f4_inconclusive_when_undefined_iterations() -> None:
