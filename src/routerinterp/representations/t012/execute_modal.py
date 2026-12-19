@@ -173,15 +173,9 @@ def monitor_until_termination(
     started = time.time()
     last: dict[str, Any] = {}
     last_burn = 0.0
+    result_payload: Any = None
     while True:
         agg.check(stage="poll")
-        last = poll(function_call_id, timeout_seconds=30.0)
-        status = str(last.get("status") or last.get("state") or "").lower()
-        if status in {"success", "completed", "done"}:
-            break
-        if status in {"failed", "cancelled", "terminated", "timeout"}:
-            stop(app_id)
-            raise PreflightError(f"Modal call ended with status={status}: {last}")
         # Approximate spend from wall time using resource estimate
         elapsed = time.time() - started
         config = load_compute_config()
@@ -194,7 +188,33 @@ def monitor_until_termination(
         last_burn = burn
         if delta > 0:
             spend.record(delta, stage="poll")
-        time.sleep(5.0)
+        try:
+            result_payload = poll(function_call_id, timeout_seconds=30.0)
+            # FunctionCall.get returns the worker payload on success.
+            if isinstance(result_payload, dict):
+                last = result_payload
+                status = str(
+                    result_payload.get("status")
+                    or result_payload.get("state")
+                    or "success"
+                ).lower()
+            else:
+                last = {"status": "success", "result": result_payload}
+                status = "success"
+            if status in {"success", "completed", "done"} or (
+                isinstance(result_payload, dict) and result_payload.get("ok")
+            ):
+                break
+            if status in {"failed", "cancelled", "terminated", "timeout"}:
+                stop(app_id)
+                raise PreflightError(
+                    f"Modal call ended with status={status}: {last}"
+                )
+        except TimeoutError:
+            # Still running — continue watchdog loop.
+            last = {"status": "running", "polled_at_unix": time.time()}
+            continue
+        time.sleep(1.0)
     termination = stop(app_id)
     billing = None
     if billing_fetch_fn is not None:
