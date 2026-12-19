@@ -1,0 +1,252 @@
+{
+  "acceptance": {
+    "analysis_implementation_sha": "38897068047e0f36d1519cdb5446e1406c842689",
+    "execution_sha": "e0dce79d2adc358718cf2c64917d5ea9e448811c",
+    "genuine_retrieved_activations": true,
+    "n_bootstrap": 2000,
+    "ok": true
+  },
+  "app_id": "ap-rRozoEszhwKepVBlPBFW3J",
+  "billing": {
+    "app_id": "ap-rRozoEszhwKepVBlPBFW3J",
+    "billing": {
+      "app_id": "ap-rRozoEszhwKepVBlPBFW3J",
+      "caller_supplied_estimate": false,
+      "measured_usd": 0.017622,
+      "run_id": "T011-R2-D-R2-cpu-analysis",
+      "source": "modal_billing_unique_object_id_hourly_recent",
+      "unique_entry": {
+        "cost_usd": 0.017622,
+        "descriptions": [
+          "routerinterp-t011-r2-cpu-analysis"
+        ],
+        "object_id": "ap-rRozoEszhwKepVBlPBFW3J",
+        "profiles": [
+          "ronithworks"
+        ],
+        "resources": [
+          "CPU",
+          "Memory"
+        ]
+      }
+    },
+    "ledger": {
+      "already_present": false,
+      "amount_usd": 0.017622,
+      "ledger_path": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/results/budget_ledger.json",
+      "ok": true,
+      "run_id": "T011-R2-D-R2-cpu-analysis"
+    },
+    "measured": {
+      "app_id": "ap-rRozoEszhwKepVBlPBFW3J",
+      "measured_usd": 0.017622,
+      "ok": true,
+      "present": true,
+      "source": "modal_billing_unique_object_id_hourly_recent",
+      "uncertain": false,
+      "unique_entry": {
+        "cost_usd": 0.017622,
+        "descriptions": [
+          "routerinterp-t011-r2-cpu-analysis"
+        ],
+        "object_id": "ap-rRozoEszhwKepVBlPBFW3J",
+        "profiles": [
+          "ronithworks"
+        ],
+        "resources": [
+          "CPU",
+          "Memory"
+        ]
+      }
+    },
+    "ok": true,
+    "reserved_envelope_usd": 2.5
+  },
+  "function_call_id": "fc-01MA6JVNS295EYY3H1E5K39TP8",
+  "genuine_analysis_executed": true,
+  "monitor": {
+    "aggregate_watchdog_seconds": 4000.0,
+    "app_id": "ap-rRozoEszhwKepVBlPBFW3J",
+    "call_result": {
+      "activation_integrity": {
+        "activations_root": "/models/t011_r2/ap-LsK2EjM5lqXNLPb3Jz3zK1",
+        "expected_execution_sha": "e0dce79d2adc358718cf2c64917d5ea9e448811c",
+        "ok": true,
+        "scientific_statistics_computed": false,
+        "sessions": {
+          "t011_r2_session_a_controlled": {
+            "container_id": "ta-01MA5HEKKK83WQ45EJK35DKY7R",
+            "execution_sha": "e0dce79d2adc358718cf2c64917d5ea9e448811c",
+            "execution_sha_ok": true,
+            "extractor_kind": "path_c_remote",
+            "matched": 120,
+            "mismatches_sample": [],
+            "missing_sample": [],
+            "model_init_id": "init-t011_r2_session_a_controlled-2-ap-LsK2EjM5lqXNLPb3Jz3zK1",
+            "n_expected": 120,
+            "n_mismatches": 0,
+            "n_missing": 0,
+            "ok": true
+          },
+          "t011_r2_session_b_controlled": {
+            "container_id": "ta-01MA5HKM9GJGM4ATMGXFMPHPPR",
+            "execution_sha": "e0dce79d2adc358718cf2c64917d5ea9e448811c",
+            "execution_sha_ok": true,
+            "extractor_kind": "path_c_remote",
+            "matched": 120,
+            "mismatches_sample": [],
+            "missing_sample": [],
+            "model_init_id": "init-t011_r2_session_b_controlled-2-ap-LsK2EjM5lqXNLPb3Jz3zK1",
+            "n_expected": 120,
+            "n_mismatches": 0,
+            "n_missing": 0,
+            "ok": true
+          }
+        }
+      },
+      "activations_root": "/models/t011_r2/ap-LsK2EjM5lqXNLPb3Jz3zK1",
+      "activations_volume_remote": "t011_r2/ap-LsK2EjM5lqXNLPb3Jz3zK1",
+      "allow_synthetic_fixture": false,
+      "analysis_implementation_sha": "38897068047e0f36d1519cdb5446e1406c842689",
+      "app_id": "ap-rRozoEszhwKepVBlPBFW3J",
+      "artifact_dir": "/models/t011_r2/cpu_analysis/outputs/T011-R2-D-R2-cpu-analysis",
+      "artifact_volume_remote": "t011_r2/cpu_analysis/outputs/T011-R2-D-R2-cpu-analysis",
+      "component_decisions": {
+        "activation": "pass",
+        "direction_identical_sample": "pass",
+        "projection_identical_sample": "pass",
+        "session_probe": "pass"
+      },
+      "execution_sha": "e0dce79d2adc358718cf2c64917d5ea9e448811c",
+      "function_call_id": "fc-01MA6JVNS295EYY3H1E5K39TP8",
+      "genuine_retrieved_activations": true,
+      "n_bootstrap": 2000,
+      "ok": true,
+      "stage_seal": {
+        "path": "/models/t011_r2/cpu_analysis/outputs/T011-R2-D-R2-cpu-analysis/analyze.json",
+        "sha256": "4d6181f28b6b48b9b8a6894a18aa5172237db02d59c624a645346aec304ff073",
+        "stage": "analyze"
+      },
+      "status": "completed",
+      "synthetic": false,
+      "unified_decision": "pass",
+      "volume_remote_prefix": "t011_r2/cpu_analysis"
+    },
+    "error": null,
+    "function_call_id": "fc-01MA6JVNS295EYY3H1E5K39TP8",
+    "ok": true,
+    "resumed_terminal_call": true,
+    "status": {
+      "activation_integrity": {
+        "activations_root": "/models/t011_r2/ap-LsK2EjM5lqXNLPb3Jz3zK1",
+        "expected_execution_sha": "e0dce79d2adc358718cf2c64917d5ea9e448811c",
+        "ok": true,
+        "scientific_statistics_computed": false,
+        "sessions": {
+          "t011_r2_session_a_controlled": {
+            "container_id": "ta-01MA5HEKKK83WQ45EJK35DKY7R",
+            "execution_sha": "e0dce79d2adc358718cf2c64917d5ea9e448811c",
+            "execution_sha_ok": true,
+            "extractor_kind": "path_c_remote",
+            "matched": 120,
+            "mismatches_sample": [],
+            "missing_sample": [],
+            "model_init_id": "init-t011_r2_session_a_controlled-2-ap-LsK2EjM5lqXNLPb3Jz3zK1",
+            "n_expected": 120,
+            "n_mismatches": 0,
+            "n_missing": 0,
+            "ok": true
+          },
+          "t011_r2_session_b_controlled": {
+            "container_id": "ta-01MA5HKM9GJGM4ATMGXFMPHPPR",
+            "execution_sha": "e0dce79d2adc358718cf2c64917d5ea9e448811c",
+            "execution_sha_ok": true,
+            "extractor_kind": "path_c_remote",
+            "matched": 120,
+            "mismatches_sample": [],
+            "missing_sample": [],
+            "model_init_id": "init-t011_r2_session_b_controlled-2-ap-LsK2EjM5lqXNLPb3Jz3zK1",
+            "n_expected": 120,
+            "n_mismatches": 0,
+            "n_missing": 0,
+            "ok": true
+          }
+        }
+      },
+      "activations_root": "/models/t011_r2/ap-LsK2EjM5lqXNLPb3Jz3zK1",
+      "activations_volume_remote": "t011_r2/ap-LsK2EjM5lqXNLPb3Jz3zK1",
+      "allow_synthetic_fixture": false,
+      "analysis_implementation_sha": "38897068047e0f36d1519cdb5446e1406c842689",
+      "app_id": "ap-rRozoEszhwKepVBlPBFW3J",
+      "artifact_dir": "/models/t011_r2/cpu_analysis/outputs/T011-R2-D-R2-cpu-analysis",
+      "artifact_volume_remote": "t011_r2/cpu_analysis/outputs/T011-R2-D-R2-cpu-analysis",
+      "component_decisions": {
+        "activation": "pass",
+        "direction_identical_sample": "pass",
+        "projection_identical_sample": "pass",
+        "session_probe": "pass"
+      },
+      "execution_sha": "e0dce79d2adc358718cf2c64917d5ea9e448811c",
+      "function_call_id": "fc-01MA6JVNS295EYY3H1E5K39TP8",
+      "genuine_retrieved_activations": true,
+      "n_bootstrap": 2000,
+      "ok": true,
+      "stage_seal": {
+        "path": "/models/t011_r2/cpu_analysis/outputs/T011-R2-D-R2-cpu-analysis/analyze.json",
+        "sha256": "4d6181f28b6b48b9b8a6894a18aa5172237db02d59c624a645346aec304ff073",
+        "stage": "analyze"
+      },
+      "status": "completed",
+      "synthetic": false,
+      "unified_decision": "pass",
+      "volume_remote_prefix": "t011_r2/cpu_analysis"
+    },
+    "stop_evidence": {
+      "app_id": "ap-rRozoEszhwKepVBlPBFW3J",
+      "app_id_matched": true,
+      "evidence_app_id": "ap-rRozoEszhwKepVBlPBFW3J",
+      "method": "app.stop+info",
+      "ok": true,
+      "state": "STOPPED",
+      "stopped_at": "2026-12-19 07:23:46.647954+00:00",
+      "stopped_by": "ronithworks",
+      "verified": true,
+      "version": null
+    },
+    "verified_termination": true
+  },
+  "ok": true,
+  "paid_modal_execution": true,
+  "relaunched": false,
+  "resumed_from_state": "results/t011_r2_cpu_analysis/launch_state.json",
+  "retrieve": {
+    "contacted_modal": false,
+    "dest": "results/t011_r2_cpu_analysis/retrieved",
+    "models_volume": "routerinterp-models",
+    "ok": true,
+    "remote": "t011_r2/cpu_analysis/outputs/T011-R2-D-R2-cpu-analysis",
+    "retrieve": {
+      "cmd": [
+        "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/.venv/bin/modal",
+        "volume",
+        "get",
+        "--force",
+        "routerinterp-models",
+        "t011_r2/cpu_analysis/outputs/T011-R2-D-R2-cpu-analysis",
+        "results/t011_r2_cpu_analysis/retrieved"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "\u2713 Finished downloading files to local!\n"
+    }
+  },
+  "retrieved_hash_gate": {
+    "activation_integrity_present": true,
+    "analyze_sha256": "4d6181f28b6b48b9b8a6894a18aa5172237db02d59c624a645346aec304ff073",
+    "artifact_dir": "results/t011_r2_cpu_analysis/retrieved/T011-R2-D-R2-cpu-analysis",
+    "expected_sha256": "4d6181f28b6b48b9b8a6894a18aa5172237db02d59c624a645346aec304ff073",
+    "matched": true,
+    "ok": true
+  },
+  "task": "T011-R2-D-R2"
+}

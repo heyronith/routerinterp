@@ -1,0 +1,49 @@
+{
+  "attempt1_torch_startup_failure": {
+    "ok": true,
+    "app_id": "ap-tCVxIGt0XEBGrO7SS76tQz",
+    "measured_usd": 0.000352,
+    "present": true,
+    "unique_entry": {
+      "object_id": "ap-tCVxIGt0XEBGrO7SS76tQz",
+      "cost_usd": 0.000352,
+      "descriptions": [
+        "routerinterp-t011-r2-cpu-analysis"
+      ],
+      "resources": [
+        "CPU",
+        "Memory"
+      ],
+      "profiles": [
+        "ronithworks"
+      ]
+    },
+    "source": "modal_billing_unique_object_id_hourly_recent",
+    "uncertain": false
+  },
+  "authorized_success_run": {
+    "ok": true,
+    "app_id": "ap-rRozoEszhwKepVBlPBFW3J",
+    "measured_usd": 0.017622,
+    "present": true,
+    "unique_entry": {
+      "object_id": "ap-rRozoEszhwKepVBlPBFW3J",
+      "cost_usd": 0.017622,
+      "descriptions": [
+        "routerinterp-t011-r2-cpu-analysis"
+      ],
+      "resources": [
+        "CPU",
+        "Memory"
+      ],
+      "profiles": [
+        "ronithworks"
+      ]
+    },
+    "source": "modal_billing_unique_object_id_hourly_recent",
+    "uncertain": false
+  },
+  "ledger_consumed_run_id": "T011-R2-D-R2-cpu-analysis",
+  "ledger_consumed_usd": 0.017622,
+  "caller_supplied_estimate": false
+}

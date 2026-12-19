@@ -246,16 +246,34 @@ def require_accepted_cpu_analysis_result(
     }
 
 
+def resolve_retrieved_artifact_dir(retrieved_dir: Path) -> Path:
+    """Locate analyze artifacts after ``modal volume get``.
+
+    Production volume get may nest under the run-id leaf directory; mocked
+    tests place ``analyze.json`` flat under ``retrieved_dir``.
+    """
+    root = Path(retrieved_dir)
+    if (root / "analyze.json").is_file():
+        return root
+    nested = root / ANALYSIS_CPU_RUN_ID
+    if (nested / "analyze.json").is_file():
+        return nested
+    # Single child directory containing analyze.json (CLI layout variants).
+    if root.is_dir():
+        children = [p for p in root.iterdir() if p.is_dir()]
+        if len(children) == 1 and (children[0] / "analyze.json").is_file():
+            return children[0]
+    raise PreflightError("retrieved outputs missing analyze.json")
+
+
 def verify_retrieved_output_hashes(
     retrieved_dir: Path,
     *,
     call_result: dict[str, Any],
 ) -> dict[str, Any]:
     """Require retrieved analyze artifacts to match the function-call stage seal."""
-    retrieved_dir = Path(retrieved_dir)
-    analyze_path = retrieved_dir / "analyze.json"
-    if not analyze_path.is_file():
-        raise PreflightError("retrieved outputs missing analyze.json")
+    artifact_dir = resolve_retrieved_artifact_dir(retrieved_dir)
+    analyze_path = artifact_dir / "analyze.json"
     observed = sha256_file(analyze_path)
     seal = call_result.get("stage_seal") or {}
     expected = str(seal.get("sha256") or "")
@@ -272,13 +290,14 @@ def verify_retrieved_output_hashes(
             "retrieved analyze.json hash mismatch: "
             f"{observed[:16]}… != {expected[:16]}…"
         )
-    integrity_path = retrieved_dir / "activation_integrity.json"
+    integrity_path = artifact_dir / "activation_integrity.json"
     return {
         "ok": True,
         "analyze_sha256": observed,
         "expected_sha256": expected,
         "activation_integrity_present": integrity_path.is_file(),
         "matched": True,
+        "artifact_dir": str(artifact_dir),
     }
 
 
@@ -698,6 +717,74 @@ def monitor_cpu_analysis_until_termination(
         )
     )
     cancel = CancelToken()
+
+    def _normalize_poll(raw: Any) -> dict[str, Any]:
+        if not isinstance(raw, dict):
+            return {
+                "status": "completed",
+                "result": raw,
+                "app_id": app_id,
+                "function_call_id": function_call_id,
+            }
+        status = dict(raw)
+        status.setdefault("app_id", app_id)
+        status.setdefault("function_call_id", function_call_id)
+        return status
+
+    # Resume-after-disconnect: if the call is already terminal, stop+verify
+    # without applying launch-elapsed aggregate budget (local crash/gap).
+    try:
+        probe = _normalize_poll(poll_call(function_call_id, 5.0))
+    except Exception:  # noqa: BLE001
+        probe = None
+    if probe is not None:
+        probe_status = str(probe.get("status") or "").lower()
+        if probe_status in {
+            "completed",
+            "success",
+            "succeeded",
+            "failed",
+            "error",
+            "stopped",
+            "cancelled",
+        }:
+            completed = probe_status in {"completed", "success", "succeeded"}
+            stop_evidence = stop(app_id)
+            if not _verified_termination(stop_evidence, app_id=app_id):
+                cancel.cancel("cpu_analysis_resume_stop")
+                stop_evidence = stop(app_id)
+            verified = _verified_termination(stop_evidence, app_id=app_id)
+            app_matched = (
+                str(stop_evidence.get("app_id")) == str(app_id)
+                if stop_evidence.get("app_id") is not None
+                else False
+            )
+            error = None
+            if not completed:
+                error = (
+                    f"CPU analysis function call ended with status={probe_status!r}"
+                )
+            elif not verified:
+                error = f"termination not verified for app_id={app_id!r}"
+            return {
+                "ok": bool(completed and verified),
+                "app_id": app_id,
+                "function_call_id": function_call_id,
+                "status": probe.get("status"),
+                "call_result": probe,
+                "verified_termination": verified,
+                "completion_verified": completed,
+                "app_id_matched": app_matched,
+                "stop_evidence": stop_evidence,
+                "watchdog_stages": ["cpu_analysis.resumed_terminal_call"],
+                "expenditure_watchdog_events": [],
+                "aggregate_watchdog_seconds": ANALYSIS_CPU_WATCHDOG_SECONDS,
+                "aggregate_limit_seconds_effective": None,
+                "error": error,
+                "cancel_reason": cancel.reason,
+                "resumed_terminal_call": True,
+            }
+
     if launched_at_unix is not None:
         elapsed_since_launch = max(0.0, time.time() - float(launched_at_unix))
         remaining_budget = max(

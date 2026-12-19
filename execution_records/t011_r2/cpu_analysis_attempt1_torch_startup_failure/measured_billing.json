@@ -1,0 +1,22 @@
+{
+  "ok": true,
+  "app_id": "ap-tCVxIGt0XEBGrO7SS76tQz",
+  "measured_usd": 0.000352,
+  "present": true,
+  "unique_entry": {
+    "object_id": "ap-tCVxIGt0XEBGrO7SS76tQz",
+    "cost_usd": 0.000352,
+    "descriptions": [
+      "routerinterp-t011-r2-cpu-analysis"
+    ],
+    "resources": [
+      "CPU",
+      "Memory"
+    ],
+    "profiles": [
+      "ronithworks"
+    ]
+  },
+  "source": "modal_billing_unique_object_id_hourly_recent",
+  "uncertain": false
+}

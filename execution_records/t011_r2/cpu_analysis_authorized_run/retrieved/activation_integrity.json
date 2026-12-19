@@ -1,0 +1,36 @@
+{
+  "activations_root": "/models/t011_r2/ap-LsK2EjM5lqXNLPb3Jz3zK1",
+  "expected_execution_sha": "e0dce79d2adc358718cf2c64917d5ea9e448811c",
+  "ok": true,
+  "scientific_statistics_computed": false,
+  "sessions": {
+    "t011_r2_session_a_controlled": {
+      "container_id": "ta-01MA5HEKKK83WQ45EJK35DKY7R",
+      "execution_sha": "e0dce79d2adc358718cf2c64917d5ea9e448811c",
+      "execution_sha_ok": true,
+      "extractor_kind": "path_c_remote",
+      "matched": 120,
+      "mismatches_sample": [],
+      "missing_sample": [],
+      "model_init_id": "init-t011_r2_session_a_controlled-2-ap-LsK2EjM5lqXNLPb3Jz3zK1",
+      "n_expected": 120,
+      "n_mismatches": 0,
+      "n_missing": 0,
+      "ok": true
+    },
+    "t011_r2_session_b_controlled": {
+      "container_id": "ta-01MA5HKM9GJGM4ATMGXFMPHPPR",
+      "execution_sha": "e0dce79d2adc358718cf2c64917d5ea9e448811c",
+      "execution_sha_ok": true,
+      "extractor_kind": "path_c_remote",
+      "matched": 120,
+      "mismatches_sample": [],
+      "missing_sample": [],
+      "model_init_id": "init-t011_r2_session_b_controlled-2-ap-LsK2EjM5lqXNLPb3Jz3zK1",
+      "n_expected": 120,
+      "n_mismatches": 0,
+      "n_missing": 0,
+      "ok": true
+    }
+  }
+}

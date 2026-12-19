@@ -76,9 +76,9 @@ PILOT_PLANNING_CEILING_USD = 15.0  # cumulative T011-R2 expenditure ceiling
 PROJECT_CUMULATIVE_CEILING_USD = 30.0
 # Disabled after T011-R2-B extraction; historical provenance retained.
 GPU_EXECUTION_AUTHORIZED = False
-# Modal CPU analysis: $2.50 envelope owner-approved; one detached run authorized
-# after torch-image CI green (d46669e / run 50459084549).
-CPU_ANALYSIS_AUTHORIZED = True
+# Modal CPU analysis: $2.50 envelope used; re-disabled after verified archive.
+# Await independent scientific audit before interpretation or T012.
+CPU_ANALYSIS_AUTHORIZED = False
 PAID_EXECUTE_ENV = "T011_R2_PAID_EXECUTE"
 CPU_ANALYSIS_EXECUTE_ENV = "T011_R2_CPU_ANALYSIS_EXECUTE"
 AUTH_PROPAGATION_ENV = "T011_R2_AUTH_TOKEN"

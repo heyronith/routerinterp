@@ -218,6 +218,34 @@ def test_retrieved_output_hash_gate(tmp_path: Path) -> None:
         verify_retrieved_output_hashes(tmp_path, call_result=payload)
 
 
+def test_verify_retrieved_hashes_accepts_nested_run_id_dir(tmp_path: Path) -> None:
+    from routerinterp.representations.t011_r2.closeout import write_stage_artifact
+    from routerinterp.representations.t011_r2.execute_cpu_analysis import (
+        verify_retrieved_output_hashes,
+    )
+    from routerinterp.representations.t011_r2.spec import ANALYSIS_CPU_RUN_ID
+
+    nested = tmp_path / "retrieve" / ANALYSIS_CPU_RUN_ID
+    nested.mkdir(parents=True)
+    payload = {
+        "ok": True,
+        "synthetic": False,
+        "genuine_retrieved_activations": True,
+        "execution_sha": EXECUTION_SHA_T011_R2_B,
+        "analysis_implementation_sha": "b" * 40,
+        "n_bootstrap": N_BOOTSTRAP,
+    }
+    seal = write_stage_artifact(nested, "analyze", payload)
+    payload["stage_seal"] = {
+        "stage": "analyze",
+        "sha256": seal["sha256"],
+        "path": seal["path"],
+    }
+    gate = verify_retrieved_output_hashes(tmp_path / "retrieve", call_result=payload)
+    assert gate["ok"] is True
+    assert gate["matched"] is True
+
+
 def test_launch_state_persist_and_load(tmp_path: Path) -> None:
     from routerinterp.representations.t011_r2.execute_cpu_analysis import (
         load_cpu_analysis_launch_state,

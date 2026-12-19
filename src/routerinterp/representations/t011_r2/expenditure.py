@@ -99,9 +99,12 @@ def fetch_all_workspace_billing(
     profiles: Iterable[str] = DEFAULT_BILLING_PROFILES,
     start: str = "2026-12-01",
     end: str | None = None,
+    resolution: str = "d",
 ) -> dict[str, Any]:
     reports = [
-        fetch_modal_billing_report(profile=p, start=start, end=end)
+        fetch_modal_billing_report(
+            profile=p, start=start, end=end, resolution=resolution
+        )
         for p in profiles
     ]
     ok = all(bool(r.get("ok")) for r in reports)
@@ -110,9 +113,30 @@ def fetch_all_workspace_billing(
         "profiles": list(profiles),
         "start": start,
         "end": end,
+        "resolution": resolution,
         "reports": reports,
         "uncertain": not ok,
     }
+
+
+def fetch_recent_hourly_workspace_billing(
+    *,
+    profiles: Iterable[str] = DEFAULT_BILLING_PROFILES,
+    start: str | None = None,
+    end: str | None = None,
+) -> dict[str, Any]:
+    """Hourly billing for a short recent window (same-day app closeout).
+
+    Modal daily aggregates can omit same-day ``object_id`` rows; hourly with a
+    short start window surfaces them without double-counting long daily history.
+    """
+    from datetime import UTC, datetime, timedelta
+
+    if start is None:
+        start = (datetime.now(UTC) - timedelta(days=2)).strftime("%Y-%m-%d")
+    return fetch_all_workspace_billing(
+        profiles=profiles, start=start, end=end, resolution="h"
+    )
 
 
 def _row_cost(row: Mapping[str, Any]) -> float:
@@ -467,11 +491,13 @@ def measure_app_billing(
     """Return measured spend for one Modal app_id from unique object billing.
 
     Never accepts a caller-supplied USD estimate — only billing rows keyed by
-    ``object_id`` / ``app_id``.
+    ``object_id`` / ``app_id``. When a live fetch misses the app under daily
+    resolution, retries a short hourly window (same-day apps).
     """
     app_id = str(app_id)
     if not app_id:
         raise PreflightError("measure_app_billing requires app_id")
+    source = "modal_billing_unique_object_id"
     if billing_unique is None:
         if fetch_payload is None:
             fetch_payload = fetch_all_workspace_billing()
@@ -480,6 +506,14 @@ def measure_app_billing(
                 f"Modal billing fetch failed/uncertain for app_id={app_id}"
             )
         billing_unique = unique_billing_by_object(flatten_billing_rows(fetch_payload))
+        if app_id not in billing_unique:
+            hourly = fetch_recent_hourly_workspace_billing()
+            if hourly.get("uncertain") or not hourly.get("ok", True):
+                raise PreflightError(
+                    f"Modal hourly billing fetch failed/uncertain for app_id={app_id}"
+                )
+            billing_unique = unique_billing_by_object(flatten_billing_rows(hourly))
+            source = "modal_billing_unique_object_id_hourly_recent"
     entry = billing_unique.get(app_id)
     if entry is None:
         if require_present:
@@ -492,7 +526,7 @@ def measure_app_billing(
             "app_id": app_id,
             "measured_usd": None,
             "present": False,
-            "source": "modal_billing_unique_object_id",
+            "source": source,
         }
     measured = float(entry.get("cost_usd") or 0.0)
     return {
@@ -501,7 +535,7 @@ def measure_app_billing(
         "measured_usd": measured,
         "present": True,
         "unique_entry": dict(entry),
-        "source": "modal_billing_unique_object_id",
+        "source": source,
         "uncertain": False,
     }
 

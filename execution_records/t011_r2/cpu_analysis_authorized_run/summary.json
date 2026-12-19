@@ -1,0 +1,18 @@
+{
+  "task": "T011-R2-D-R2",
+  "status": "authorized_cpu_analysis_complete_awaiting_scientific_audit",
+  "app_id": "ap-rRozoEszhwKepVBlPBFW3J",
+  "function_call_id": "fc-01MA6JVNS295EYY3H1E5K39TP8",
+  "git_commit_sha_launch": "38897068047e0f36d1519cdb5446e1406c842689",
+  "execution_sha": "e0dce79d2adc358718cf2c64917d5ea9e448811c",
+  "analysis_implementation_sha": "38897068047e0f36d1519cdb5446e1406c842689",
+  "n_bootstrap": 2000,
+  "genuine_retrieved_activations": true,
+  "synthetic": false,
+  "unified_decision_present": true,
+  "analyze_sha256": "4d6181f28b6b48b9b8a6894a18aa5172237db02d59c624a645346aec304ff073",
+  "measured_usd": 0.017622,
+  "verified_termination": true,
+  "cpu_analysis_authorized_after_archive": false,
+  "stop": "independent scientific audit before interpretation or T012"
+}
