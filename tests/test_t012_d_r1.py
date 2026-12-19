@@ -296,6 +296,25 @@ def test_r1_prep_archive(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Non
     assert summary["unresolved_findings"] == []
 
 
+def test_manifest_falls_back_when_activations_missing(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    import routerinterp.representations.t012.integrity_d as integ
+
+    real_is_file = Path.is_file
+
+    def _is_file(self: Path) -> bool:  # noqa: N802
+        if self.suffix == ".npy" and "activations" in str(self):
+            return False
+        return real_is_file(self)
+
+    monkeypatch.setattr(Path, "is_file", _is_file)
+    manifest = integ.build_routing_activation_manifest(repo_root())
+    assert manifest["ok"] is True
+    assert manifest.get("loaded_from_committed_prep_manifest") is True
+    assert manifest["n_records"] == 120
+
+
 def test_reserve_duplicate_refused(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

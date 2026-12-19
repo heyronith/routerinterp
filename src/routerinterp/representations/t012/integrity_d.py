@@ -168,12 +168,25 @@ def verify_seals_and_claims(root: Path | None = None) -> dict[str, Any]:
     }
 
 
+def committed_routing_activation_manifest_path(root: Path | None = None) -> Path:
+    root = root or repo_root()
+    return (
+        t012_production_dir(root)
+        / "t012_d"
+        / "prep"
+        / "routing_activation_manifest.json"
+    )
+
+
 def build_routing_activation_manifest(root: Path | None = None) -> dict[str, Any]:
     """Per-record activation hash manifest from T011-R2 reference (local).
 
     Routing JSON hashes cannot be computed without volume retrieve; the worker
     must verify volume routing JSON sha256 against this manifest's expected
     record ID set and activation hashes. Local activations are reference seals.
+
+    When local ``activations/`` are unavailable (gitignored on CI), fall back to
+    the committed prep manifest under ``t012_d/prep/``.
     """
     root = root or repo_root()
     rows = load_pilot_extraction_rows(root)
@@ -206,6 +219,16 @@ def build_routing_activation_manifest(root: Path | None = None) -> dict[str, Any
             "activation_npy_volume_relpath": f"{rid}.npy",
         }
     if missing:
+        committed = committed_routing_activation_manifest_path(root)
+        if committed.is_file():
+            payload = _load_json(committed)
+            if payload.get("ok") and int(payload.get("n_records") or 0) == 120:
+                return {
+                    **payload,
+                    "ok": True,
+                    "loaded_from_committed_prep_manifest": True,
+                    "local_activations_missing": len(missing),
+                }
         return {"ok": False, "missing_activations": missing[:10]}
     ids = sorted(records)
     if len(ids) != 120:
@@ -220,6 +243,7 @@ def build_routing_activation_manifest(root: Path | None = None) -> dict[str, Any
         "worker_must_verify": (
             "volume routing JSON + npy hashes and catalog topic/category match"
         ),
+        "loaded_from_committed_prep_manifest": False,
     }
     return payload
 
