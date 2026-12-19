@@ -27,13 +27,13 @@
     "bytes": 14581,
     "sha256": "afc98b12de5e7248360cb4613398f19d6c2f43b408f2425020b179c8e0a868f8"
   },
-  "synthetic_fixture/left.npy": {
-    "bytes": 1664,
-    "sha256": "1e5621968f4adf19d39a482fdf67c81f7d5536111984d0df22279c8c86c01fea"
+  "synthetic_fixture/left.json": {
+    "bytes": 4004,
+    "sha256": "00129c022106bc5c280f94f81559ecb3e1bd52976dabac663f34d84ef849c79d"
   },
-  "synthetic_fixture/right.npy": {
-    "bytes": 1664,
-    "sha256": "5ead3e194d60726c80ff0073f4b7cb5cf01b7a47fdb2e693180919d118645f4a"
+  "synthetic_fixture/right.json": {
+    "bytes": 4009,
+    "sha256": "7ae56ef95fb1cc772536dd0c53c76fd67f425466e2a8400f2a8bbc465c44840d"
   },
   "synthetic_fixture/topics.json": {
     "bytes": 195,

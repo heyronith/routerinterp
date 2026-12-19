@@ -146,8 +146,13 @@ def write_synthetic_projection_fixture(dest: Path) -> dict[str, Any]:
     base = rng.normal(size=(n_records, N_ITERATIONS))
     left = base + rng.normal(scale=0.05, size=base.shape)
     right = left + rng.normal(scale=0.1, size=base.shape)
-    np.save(dest / "left.npy", left)
-    np.save(dest / "right.npy", right)
+    # JSON arrays (not .npy) so fixtures remain git-committable under *.npy ignore.
+    (dest / "left.json").write_text(
+        json.dumps(left.tolist()) + "\n", encoding="utf-8"
+    )
+    (dest / "right.json").write_text(
+        json.dumps(right.tolist()) + "\n", encoding="utf-8"
+    )
     (dest / "topics.json").write_text(
         json.dumps(topics, indent=2) + "\n", encoding="utf-8"
     )
@@ -158,6 +163,7 @@ def write_synthetic_projection_fixture(dest: Path) -> dict[str, Any]:
         "n_iterations": N_ITERATIONS,
         "n_topics": n_topics,
         "synthetic": True,
+        "fixture_format": "json",
     }
 
 
@@ -168,8 +174,14 @@ def verify_synthetic_projection_fixture(
 ) -> dict[str, Any]:
     """Local CPU verification of projection gate plumbing (not scientific)."""
     fixture_dir = Path(fixture_dir)
-    left = np.load(fixture_dir / "left.npy")
-    right = np.load(fixture_dir / "right.npy")
+    left = np.asarray(
+        json.loads((fixture_dir / "left.json").read_text(encoding="utf-8")),
+        dtype=float,
+    )
+    right = np.asarray(
+        json.loads((fixture_dir / "right.json").read_text(encoding="utf-8")),
+        dtype=float,
+    )
     topics = json.loads((fixture_dir / "topics.json").read_text(encoding="utf-8"))
     observed = median_per_iteration_global_spearman(left, right)
     boot = topic_clustered_bootstrap_projection_spearman(
