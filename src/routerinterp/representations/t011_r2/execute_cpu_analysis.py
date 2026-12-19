@@ -927,12 +927,15 @@ class ProductionCpuAnalysisBackend:
         self, payload: dict[str, Any], *, git_commit_sha: str
     ) -> dict[str, Any]:
         del git_commit_sha  # already bound into payload
-        from modal_jobs.t011_r2_cpu_analysis import build_app
+        from modal_jobs.t011_r2_cpu_analysis import (
+            analyze_preserved_activations,
+            build_app,
+        )
 
         app = build_app()
         with app.run(detach=True):
             app_id = getattr(app, "app_id", None) or getattr(app, "_app_id", None)
-            call = app.analyze_preserved_activations.spawn(payload)
+            call = analyze_preserved_activations.spawn(payload)
             call_id = getattr(call, "object_id", None) or str(call)
         return {
             "ok": True,

@@ -88,32 +88,37 @@ def build_image() -> Any:
 
 
 def build_app() -> Any:
+    """Return the module-level Modal app (functions registered at import)."""
     if modal is None:
         raise RuntimeError("modal is not installed")
     if GPU_EXECUTION_AUTHORIZED:
         raise RuntimeError(
             "CPU analysis app refuses build while GPU_EXECUTION_AUTHORIZED is True"
         )
-    volume = modal.Volume.from_name(MODELS_VOLUME_NAME, create_if_missing=False)
-    image = build_image()
-    app = modal.App(APP_NAME)
+    return app
 
-    @app.function(
-        image=image,
-        volumes={VOLUME_MOUNT: volume},
-        timeout=int(CPU_SPEC.max_runtime_seconds),
-        cpu=CPU_SPEC.cpu_cores,
-        memory=int(CPU_SPEC.memory_gib * 1024),
-        retries=0,
-        # Do not inject AUTH_PROPAGATION_ENV here. An empty string is not
-        # "unset" and would fail verify_worker_authorization before the
-        # payload token can be bound. The worker propagates the verified token.
-        env={
+
+if modal is not None:
+    app = modal.App(APP_NAME)
+    _IMAGE = build_image()
+    _VOLUME = modal.Volume.from_name(MODELS_VOLUME_NAME, create_if_missing=False)
+    _FUNCTION_KWARGS = {
+        "image": _IMAGE,
+        "volumes": {VOLUME_MOUNT: _VOLUME},
+        "timeout": int(CPU_SPEC.max_runtime_seconds),
+        "cpu": CPU_SPEC.cpu_cores,
+        "memory": int(CPU_SPEC.memory_gib * 1024),
+        "retries": 0,
+        # Do not inject AUTH_PROPAGATION_ENV. Empty string is not unset and
+        # would fail verify_worker_authorization before payload binding.
+        "env": {
             CPU_ANALYSIS_EXECUTE_ENV: "1",
             "ROUTERINTERP_REQUIRE_REMOTE_LAYOUT": "1",
             "ROUTERINTERP_ROOT": "/root",
         },
-    )
+    }
+
+    @app.function(**_FUNCTION_KWARGS)
     def analyze_preserved_activations(payload: dict[str, Any]) -> dict[str, Any]:
         """Remote CPU analysis: integrity, genuine analyze, dual-SHA, seal."""
         from routerinterp.representations.t011_r2.execute_cpu_analysis import (
@@ -126,12 +131,13 @@ def build_app() -> Any:
                 "CPU_ANALYSIS_AUTHORIZED=False "
                 f"(watchdog_seconds={ANALYSIS_CPU_WATCHDOG_SECONDS})"
             )
-        volume.reload()
+        _VOLUME.reload()
         result = run_remote_cpu_analysis_body(payload)
-        volume.commit()
+        _VOLUME.commit()
         return result
-
-    return app
+else:  # pragma: no cover
+    app = None  # type: ignore[assignment]
+    analyze_preserved_activations = None  # type: ignore[assignment]
 
 
 def preparation_summary() -> dict[str, Any]:
