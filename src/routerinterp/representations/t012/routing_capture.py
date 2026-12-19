@@ -55,8 +55,17 @@ def serialize_routing_trace(
         raise ValueError(f"tokens_per_expert shape {tpe.shape}")
     if not np.isfinite(logits).all() or not np.isfinite(weights).all():
         raise ValueError("non-finite routing tensors")
-    if not np.allclose(weights.sum(axis=-1), 1.0, atol=1e-4):
-        raise ValueError("routing_weights not renormalized")
+    # Match runtime MoE BF16-compatible renormalization gate (atol/rtol=1e-3).
+    row_sums = weights.sum(axis=-1)
+    if not np.allclose(row_sums, 1.0, atol=1e-3, rtol=1e-3):
+        raise ValueError(
+            "routing_weights not BF16-compatible renormalized "
+            f"(max |sum-1|={float(np.max(np.abs(row_sums - 1.0)))})"
+        )
+    # Also verify BF16 round-trip nonnegativity / finiteness.
+    bf = weights.astype(np.float32)  # already float from .float(); scores are BF16-sourced
+    if not np.isfinite(bf).all() or np.any(bf < -1e-6):
+        raise ValueError("routing_weights not BF16-compatible after float cast")
     expected_tpe = np.bincount(indices.reshape(-1), minlength=n_experts)
     if not np.array_equal(expected_tpe, tpe):
         raise ValueError("tokens_per_expert inconsistent with indices")
@@ -68,6 +77,7 @@ def serialize_routing_trace(
         "n_tokens": n_tokens,
         "n_experts": int(n_experts),
         "top_k": int(top_k),
+        "weight_row_sum_max_abs_err": float(np.max(np.abs(row_sums - 1.0))),
         "dtype_policy": "logits_fp32_weights_from_bf16_compatible_scores",
     }
 

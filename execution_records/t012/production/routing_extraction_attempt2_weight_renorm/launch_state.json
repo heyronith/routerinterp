@@ -1,0 +1,13 @@
+{
+  "app_id": "ap-hGJJ7izGuIDW1JS0aB0XcN",
+  "app_name": "routerinterp-pytorch-l40s-t012-b-routing",
+  "artifact_volume_remote": "t012/T012-B-routing-extraction-pilot",
+  "combined_maximum_usd": 6.5,
+  "detached": true,
+  "function_call_id": "fc-01MA7JNB1Z6YAW6JGC9SMSAE9Q",
+  "git_commit_sha": "1a6b2325ca506ac244eb8dfbe1d5cb89e15ce764",
+  "launched_at_unix": 1797698268.125679,
+  "projected_envelope_usd": 4.0,
+  "run_id": "T012-B-routing-extraction-pilot",
+  "task": "T012-B"
+}

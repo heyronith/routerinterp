@@ -1,0 +1,9 @@
+{
+  "ok": false,
+  "attempt": 2,
+  "app_id": "ap-hGJJ7izGuIDW1JS0aB0XcN",
+  "failure": "ValueError: routing_weights not renormalized",
+  "root_cause": "atol=1e-4 too tight for BF16-sourced scores",
+  "automatic_retry": false,
+  "recorded_at_utc": "2026-12-19T16:43:04.322852+00:00"
+}
