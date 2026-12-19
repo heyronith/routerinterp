@@ -186,6 +186,15 @@ def verify_activation_hash_coextract(
 def archive_protocol_before_analysis(out: Path) -> dict[str, Any]:
     """Freeze estimand/protocol docs before examining genuine associations."""
     out.mkdir(parents=True, exist_ok=True)
+    archive_path = out / "protocol_archive.json"
+    if archive_path.is_file():
+        # Immutable after first write (IER-02 / T012-D): do not rewrite timestamps.
+        existing = json.loads(archive_path.read_text(encoding="utf-8"))
+        return {
+            **existing,
+            "overwrite_refused": True,
+            "policy": "immutable_after_first_write_use_b9457e3",
+        }
     lock = estimand_lock_document()
     protocol = {
         "task": TASK_ID,
@@ -207,7 +216,7 @@ def archive_protocol_before_analysis(out: Path) -> dict[str, Any]:
         },
         "recorded_at_utc": datetime.now(UTC).isoformat(),
     }
-    _write(out / "protocol_archive.json", protocol)
+    _write(archive_path, protocol)
     md = f"""# {TASK_LABEL} — Protocol archive (pre-analysis)
 
 Archived **before** genuine association examination.
@@ -488,25 +497,56 @@ def preflight_paid_execution(root: Path | None = None) -> dict[str, Any]:
     }
 
 
-def build_production_gates_report(root: Path | None = None) -> dict[str, Any]:
-    """$0 gates report: protocol archive + authorized-branch + synthetic suites."""
+def build_production_gates_report(
+    root: Path | None = None,
+    *,
+    evidence_dir: Path | None = None,
+) -> dict[str, Any]:
+    """$0 gates report: protocol archive + authorized-branch + synthetic suites.
+
+    When writing into the committed production tree, refuse overwrite of
+    ``gates_report.json`` / ``authorized_branch_isolated.json`` (IER-02 F4/F5).
+    Pass ``evidence_dir`` for ephemeral test outputs.
+    """
     import tempfile
 
     root = root or repo_root()
-    out = production_evidence_dir(root)
+    default_out = production_evidence_dir(root)
+    out = evidence_dir or default_out
     out.mkdir(parents=True, exist_ok=True)
+    committed_tree = evidence_dir is None and out.resolve() == default_out.resolve()
+    gates_path = out / "gates_report.json"
+    isolated_path = out / "authorized_branch_isolated.json"
+    if committed_tree and gates_path.is_file() and isolated_path.is_file():
+        existing = json.loads(gates_path.read_text(encoding="utf-8"))
+        # Still exercise authorized branch in temp for live ok signal.
+        with tempfile.TemporaryDirectory(prefix="t012_b_gates_") as tmp:
+            isolated = run_authorized_branch_isolated(
+                root=root, tmp_output=Path(tmp) / "gates"
+            )
+        return {
+            **existing,
+            "ok": bool(existing.get("ok")) and bool(isolated.get("ok")),
+            "overwrite_refused": True,
+            "policy": "immutable_production_gates_after_first_write",
+            "live_authorized_branch_ok": bool(isolated.get("ok")),
+            "live_contacted_modal": bool(isolated.get("contacted_modal")),
+        }
     protocol = archive_protocol_before_analysis(out / "protocol")
     # Keep bulky mock tensors out of the git evidence tree.
     with tempfile.TemporaryDirectory(prefix="t012_b_gates_") as tmp:
         isolated = run_authorized_branch_isolated(
             root=root, tmp_output=Path(tmp) / "gates"
         )
-        _write(out / "authorized_branch_isolated.json", isolated)
+        _write(isolated_path, isolated)
     planted = synthesize_observational_records(plant_signal=True)
     null = synthesize_observational_records(plant_signal=False, seed=99)
     conf = synthesize_observational_records(
         plant_signal=False, confound_topic=True, seed=100
     )
+    estimand_id = protocol.get("estimand_lock", {}).get("resolution", {}).get("id")
+    if estimand_id is None and protocol.get("overwrite_refused"):
+        estimand_id = "preserved_existing_archive"
     report = {
         "ok": isolated["ok"] and isolated["synthetic_observational"]["ok"],
         "task": TASK_ID,
@@ -527,7 +567,7 @@ def build_production_gates_report(root: Path | None = None) -> dict[str, Any]:
         "model_dim": MODEL_DIM,
         "n_experts": N_EXPERTS_HUGINN,
         "recorded_at_utc": datetime.now(UTC).isoformat(),
-        "estimand_id": protocol["estimand_lock"]["resolution"]["id"],
+        "estimand_id": estimand_id,
     }
-    _write(out / "gates_report.json", report)
+    _write(gates_path, report)
     return report

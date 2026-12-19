@@ -158,8 +158,9 @@ IPR-02 cleared. T009 construct-selection amendment and T010 readiness are execut
 | T011-R2 scientific closeout | Artifact-bound acceptance archive + expenditure + claim boundaries (`$0`) | **PASS** (research-lead) — representation reproducibility only; evidence `execution_records/t011_r2/scientific_closeout/`; affect specificity and causal validity **not** claimed |
 | T012-A | Router visibility validation and execution preparation (`$0`) | **Executed (prep only)** — audit (routing extraction necessary; reuse pilot/directions/instrumentation); alignment + F-N2 magnitude vs discriminant; prespecified controls/estimands/negative controls; synthetic verification; Modal resource envelope; evidence `execution_records/t012/`; **stop before paid execution** |
 | T012-B | Production router visibility (GPU extract + Modal CPU analyze) | **Executed** — Path-C routing traces (120×24); measured ≈`$0.156`; evidence `execution_records/t012/production/`; association multiplicity path later corrected by T012-C |
-| T012-C | Statistical integrity correction (`$0` prep) | **Prep complete** — pseudo-p retired; topic-clustered bootstrap-p Holm (3×3); confounders/ensembles/temporal+discriminant reporting; original Modal analyze sealed; corrected analysis ready for authorized Modal CPU; evidence `execution_records/t012/production/t012_c/`; **stop before paid execution** |
-| T012 | Router visibility (observational association after correction) | Awaits owner-authorized T012-C Modal CPU re-analysis; no T013/IPR-03 |
+| T012-C | Statistical integrity correction (`$0` prep) | **Prep complete; superseded by T012-D** — evidence `execution_records/t012/production/t012_c/`; IER-02 blocked paid CPU |
+| T012-D | Comprehensive statistical and execution remediation (`$0` prep) | **Prep complete** — IER-02 F1–F11; frozen `T012-D-STAT-01` (masked rank regression + wild cluster-t; exploratory); Modal CPU worker/launcher; CI smoke + Modal calibration suite ready; T012-B association claim withdrawn; evidence `execution_records/t012/production/t012_d/`; **stop before paid execution** |
+| T012 | Router visibility (observational association after correction) | Awaits owner-authorized T012-D Modal CPU calibration + re-analysis; no T013/IPR-03 |
 | IPR-03 | Phase 3 external review | Pending (after T012 corrected analysis + audit) |
 
 ## Phase 4 — Causal experiments

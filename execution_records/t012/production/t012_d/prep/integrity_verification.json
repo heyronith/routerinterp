@@ -1,0 +1,86 @@
+{
+  "baseline": "45455d89bbf69eccc61e949a8c04e3d4fd4645b5",
+  "checks": {
+    "expenditure": {
+      "billing_fetch_note": "Original fetch was same-day daily interval ~9 min after run; CPU rows may lag. Subject to finalized billing re-fetch.",
+      "corrected_cpu_usd": 0.022204,
+      "corrected_gpu_usd": 0.11627,
+      "corrected_t012_b_attributable_usd": 0.138474,
+      "excluded_t011_r2_usd": 0.017975,
+      "ok": 1,
+      "previously_recorded_combined_total_usd": 0.156449,
+      "subject_to_finalized_billing": 1
+    },
+    "process_deviations": {
+      "deviations": [
+        {
+          "detail": "Paid runs launched from e9abd67, 1a6b232, 8040275, 268d0bd without GitHub CI runs at those SHAs.",
+          "id": "NO-CI-LAUNCH-COMMITS"
+        },
+        {
+          "detail": "CI at archive commit 4b523e2 failed lint before tests.",
+          "id": "ARCHIVE-CI-LINT-FAIL"
+        },
+        {
+          "detail": "T012-C prep evidence was produced from a dirty tree.",
+          "id": "T012-C-DIRTY-TREE-PREP"
+        },
+        {
+          "detail": "protocol_archive/gates/authorized_branch rewritten at 4b523e2 after results; content otherwise matches b9457e3.",
+          "id": "PROTOCOL-ARCHIVE-TIMESTAMP-REWRITE"
+        },
+        {
+          "detail": "Retrieved analyze.json patched post-hoc with pseudo_p=0.01.",
+          "id": "POST-HOC-MULT-01-PATCH"
+        }
+      ],
+      "ok": 1
+    },
+    "protocol_chronology": {
+      "archive_content_matches_authoritative_except_timestamp": 1,
+      "archive_timestamp_rewritten_post_result": 1,
+      "launched_at_unix": 1797699313.34885,
+      "note": "Authoritative pre-registration is git commit b9457e3. Post-result archive timestamp rewrites are documented deviations; archive writer must refuse overwrite going forward.",
+      "ok": 1,
+      "protocol_authoritative_commit": "b9457e3dcf5566f6e6c251ae46800e2f80b991ca",
+      "protocol_before_launch": 1,
+      "protocol_commit_unix": 1797697833.0
+    },
+    "protocol_overwrite_policy": {
+      "ok": 1,
+      "path": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t012/production/protocol/protocol_archive.json",
+      "policy": "immutable_after_first_write_use_b9457e3",
+      "refused_overwrite": 1
+    },
+    "seals_and_claims": {
+      "association_claim_withdrawn": 1,
+      "ok": 1,
+      "original_modal_analyze": {
+        "first_committed_at": "45455d89bbf69eccc61e949a8c04e3d4fd4645b5",
+        "holm_rejected_any_layer": 0,
+        "n_rejected_holm": 0,
+        "note": "Seal was first committed with T012-C; it is a post-hoc re-fetch, not an at-retrieve seal. hash_matches_seal is therefore not independent verification of at-retrieve integrity.",
+        "post_hoc_refetch": 1,
+        "seal_sha256": "4063a5cf0f68dd27c27beb198c2c428c07f4f479759c18249402d9b213b05b06",
+        "sha256": "4063a5cf0f68dd27c27beb198c2c428c07f4f479759c18249402d9b213b05b06"
+      },
+      "patched_artifacts": {
+        "routing_analysis/retrieved/analyze.json": {
+          "n_rejected_holm": 3,
+          "post_hoc_modified": 1,
+          "pseudo_p_when_exclude_zero": 0.01,
+          "sha256": "818495f33dbd9175f7e6a3c7471bbae5767202d45da93dc29936375f5844c63a"
+        },
+        "statistical_results.json": {
+          "holm_rejected_any_layer": 1,
+          "post_hoc_modified": 1,
+          "sha256": "818495f33dbd9175f7e6a3c7471bbae5767202d45da93dc29936375f5844c63a"
+        }
+      },
+      "production_report_still_asserts_holm_true": 1
+    }
+  },
+  "evidence_dirname": "t012/production/t012_d",
+  "ok": 1,
+  "task": "T012-D"
+}

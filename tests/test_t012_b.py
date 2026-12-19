@@ -220,8 +220,13 @@ def test_protocol_archive_and_gates(tmp_path: Path) -> None:
     protocol = archive_protocol_before_analysis(tmp_path / "protocol")
     assert protocol["archived_before_genuine_analysis"] is True
     assert (tmp_path / "protocol" / "PROTOCOL_ARCHIVED.md").is_file()
-    # Full gates report writes under execution_records — use isolated builder pieces
-    report = build_production_gates_report(root=repo_root())
+    # Ephemeral evidence dir — never rewrite committed production gates.
+    report = build_production_gates_report(
+        root=repo_root(), evidence_dir=tmp_path / "gates_evidence"
+    )
     assert report["ok"] is True
     assert report["protocol_archived"] is True
     assert report["authorized_branch_isolated"]["contacted_modal"] is False
+    # Committed production gates are immutable after first write.
+    frozen = build_production_gates_report(root=repo_root())
+    assert frozen.get("overwrite_refused") is True

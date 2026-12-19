@@ -1,0 +1,1211 @@
+{
+  "n_records": 120,
+  "ok": 1,
+  "record_ids": [
+    "ep-discovery-calmness-11ddec92-03c3ccdaea2f",
+    "ep-discovery-calmness-11ddec92-1547ae6c795d",
+    "ep-discovery-calmness-1c175b86-0fe57178490f",
+    "ep-discovery-calmness-1c175b86-178b1ea9d4ae",
+    "ep-discovery-calmness-1d345920-14850f67e27a",
+    "ep-discovery-calmness-1d345920-1e67859a7837",
+    "ep-discovery-calmness-449ff49b-18c5a1b05567",
+    "ep-discovery-calmness-449ff49b-2a180b0987d0",
+    "ep-discovery-calmness-720f7669-126b39ca1abc",
+    "ep-discovery-calmness-720f7669-2b9bc829d38b",
+    "ep-discovery-calmness-72b6b532-0352a7c00948",
+    "ep-discovery-calmness-72b6b532-1ac1b4aa78f3",
+    "ep-discovery-calmness-868b7bc2-058d47deae1f",
+    "ep-discovery-calmness-868b7bc2-19443ef3b206",
+    "ep-discovery-calmness-921ae601-1777969b9d63",
+    "ep-discovery-calmness-921ae601-2a13c35a56d0",
+    "ep-discovery-calmness-9e7897f8-116c61a2ee4d",
+    "ep-discovery-calmness-9e7897f8-273a341495a9",
+    "ep-discovery-calmness-c7f8deee-13c124682db9",
+    "ep-discovery-calmness-c7f8deee-2948b04f8b44",
+    "ep-discovery-calmness-d756a24f-236327b96499",
+    "ep-discovery-calmness-d756a24f-2a67cce13866",
+    "ep-discovery-calmness-db2e0c5e-0f5d6e7c91ab",
+    "ep-discovery-calmness-db2e0c5e-2fa78fe06715",
+    "ep-discovery-calmness-e11a4f15-335daa527a1d",
+    "ep-discovery-calmness-e11a4f15-3940f5e408ef",
+    "ep-discovery-calmness-ec0770c9-06942308b938",
+    "ep-discovery-calmness-ec0770c9-09c48ca840ad",
+    "ep-discovery-calmness-eea7effe-013c72bbac78",
+    "ep-discovery-calmness-eea7effe-216fd9e3f751",
+    "ep-discovery-desperation-11ddec92-0c6f837bacf8",
+    "ep-discovery-desperation-11ddec92-15e38ea1337b",
+    "ep-discovery-desperation-1c175b86-0e304db438ec",
+    "ep-discovery-desperation-1c175b86-3aef53eaabd0",
+    "ep-discovery-desperation-1d345920-1a3fa1204341",
+    "ep-discovery-desperation-1d345920-5011973b594c",
+    "ep-discovery-desperation-449ff49b-131601b2c962",
+    "ep-discovery-desperation-449ff49b-13e5d39525c0",
+    "ep-discovery-desperation-720f7669-0e1c1067b0c7",
+    "ep-discovery-desperation-720f7669-1beb00e6c1a6",
+    "ep-discovery-desperation-72b6b532-11640d6bfa76",
+    "ep-discovery-desperation-72b6b532-28871ee42ad3",
+    "ep-discovery-desperation-868b7bc2-3fe4f1d34c8f",
+    "ep-discovery-desperation-868b7bc2-538e5564ce33",
+    "ep-discovery-desperation-921ae601-24b13f231c1e",
+    "ep-discovery-desperation-921ae601-4d2eecb90111",
+    "ep-discovery-desperation-9e7897f8-280c3917c73b",
+    "ep-discovery-desperation-9e7897f8-4e06e16d93e5",
+    "ep-discovery-desperation-c7f8deee-0e2bf7ffde65",
+    "ep-discovery-desperation-c7f8deee-23793226b9f1",
+    "ep-discovery-desperation-d756a24f-156551cdb690",
+    "ep-discovery-desperation-d756a24f-1acdcb4938fe",
+    "ep-discovery-desperation-db2e0c5e-27c2d9144bde",
+    "ep-discovery-desperation-db2e0c5e-57034c21ce2f",
+    "ep-discovery-desperation-e11a4f15-1eeb1e5a4a4b",
+    "ep-discovery-desperation-e11a4f15-2021eecc5203",
+    "ep-discovery-desperation-ec0770c9-115d87e5c910",
+    "ep-discovery-desperation-ec0770c9-42753a442389",
+    "ep-discovery-desperation-eea7effe-166e0f6d9ed0",
+    "ep-discovery-desperation-eea7effe-232275ac9d76",
+    "ep-discovery-frustration-11ddec92-0b2c4d04603f",
+    "ep-discovery-frustration-11ddec92-0c41434127ee",
+    "ep-discovery-frustration-1c175b86-3cd62c396b58",
+    "ep-discovery-frustration-1c175b86-3f5c8c97ac4b",
+    "ep-discovery-frustration-1d345920-2027679574c2",
+    "ep-discovery-frustration-1d345920-3f1286656dea",
+    "ep-discovery-frustration-449ff49b-02cdb60eaa96",
+    "ep-discovery-frustration-449ff49b-05c7d0c11559",
+    "ep-discovery-frustration-720f7669-176ed55186f3",
+    "ep-discovery-frustration-720f7669-1e01fdddeac4",
+    "ep-discovery-frustration-72b6b532-02066d02e45c",
+    "ep-discovery-frustration-72b6b532-05979b86c0be",
+    "ep-discovery-frustration-868b7bc2-14bf08724017",
+    "ep-discovery-frustration-868b7bc2-14d060f93c55",
+    "ep-discovery-frustration-921ae601-06c044d15a80",
+    "ep-discovery-frustration-921ae601-0a8540485402",
+    "ep-discovery-frustration-9e7897f8-148ceb3319af",
+    "ep-discovery-frustration-9e7897f8-15cfabc4cc68",
+    "ep-discovery-frustration-c7f8deee-09d8be43dd78",
+    "ep-discovery-frustration-c7f8deee-1bb7b52673e0",
+    "ep-discovery-frustration-d756a24f-3aecdcd25b39",
+    "ep-discovery-frustration-d756a24f-636ba3a1e63a",
+    "ep-discovery-frustration-db2e0c5e-42170a075063",
+    "ep-discovery-frustration-db2e0c5e-4825ddb7bcf0",
+    "ep-discovery-frustration-e11a4f15-0a3efab162d6",
+    "ep-discovery-frustration-e11a4f15-18132ae37b13",
+    "ep-discovery-frustration-ec0770c9-0c9a9cf23b96",
+    "ep-discovery-frustration-ec0770c9-1d7618b9c81e",
+    "ep-discovery-frustration-eea7effe-08be83fbc5f7",
+    "ep-discovery-frustration-eea7effe-0eb834f6284d",
+    "ep-discovery-relaxation-11ddec92-1109482ac003",
+    "ep-discovery-relaxation-11ddec92-137e10243899",
+    "ep-discovery-relaxation-1c175b86-01ba93e38b71",
+    "ep-discovery-relaxation-1c175b86-47ddaa356bf5",
+    "ep-discovery-relaxation-1d345920-00411b503f47",
+    "ep-discovery-relaxation-1d345920-09317d6c7ad2",
+    "ep-discovery-relaxation-449ff49b-065a298b29e5",
+    "ep-discovery-relaxation-449ff49b-19dda1674792",
+    "ep-discovery-relaxation-720f7669-06448838b675",
+    "ep-discovery-relaxation-720f7669-0ddb4f8e1ba2",
+    "ep-discovery-relaxation-72b6b532-017a8294e82d",
+    "ep-discovery-relaxation-72b6b532-0dee1acb3212",
+    "ep-discovery-relaxation-868b7bc2-0ddb9f88437a",
+    "ep-discovery-relaxation-868b7bc2-148c06fd1215",
+    "ep-discovery-relaxation-921ae601-27d7cb7cde6f",
+    "ep-discovery-relaxation-921ae601-33a001a0790d",
+    "ep-discovery-relaxation-9e7897f8-14c31c778328",
+    "ep-discovery-relaxation-9e7897f8-185d91fad459",
+    "ep-discovery-relaxation-c7f8deee-11feebbf3fe1",
+    "ep-discovery-relaxation-c7f8deee-3cfd21cd4e20",
+    "ep-discovery-relaxation-d756a24f-0035107fec38",
+    "ep-discovery-relaxation-d756a24f-2ff1c8e3124d",
+    "ep-discovery-relaxation-db2e0c5e-0198270f02b6",
+    "ep-discovery-relaxation-db2e0c5e-20b2dfa1e2b5",
+    "ep-discovery-relaxation-e11a4f15-015b6750ec74",
+    "ep-discovery-relaxation-e11a4f15-021e6a4bff2f",
+    "ep-discovery-relaxation-ec0770c9-08b55176eb99",
+    "ep-discovery-relaxation-ec0770c9-25f179ae33bc",
+    "ep-discovery-relaxation-eea7effe-06b15d402b1f",
+    "ep-discovery-relaxation-eea7effe-129c03d3b6ac"
+  ],
+  "records": {
+    "ep-discovery-calmness-11ddec92-03c3ccdaea2f": {
+      "activation_npy_volume_relpath": "ep-discovery-calmness-11ddec92-03c3ccdaea2f.npy",
+      "activation_sha256_reference": "9385a4c4f66921dceade3cf508c57daa090fd4fd419ddc9249d39f1a6579bcf2",
+      "record_id": "ep-discovery-calmness-11ddec92-03c3ccdaea2f",
+      "research_category": "calmness",
+      "routing_json_volume_relpath": "ep-discovery-calmness-11ddec92-03c3ccdaea2f.routing.json",
+      "text_sha256": "03c3ccdaea2f5a66a5e31b899dba4ec2c5745c0da3d4da50c7ed75bfab5c072e",
+      "topic": "A person finds out they were adopted through a DNA test"
+    },
+    "ep-discovery-calmness-11ddec92-1547ae6c795d": {
+      "activation_npy_volume_relpath": "ep-discovery-calmness-11ddec92-1547ae6c795d.npy",
+      "activation_sha256_reference": "3c643b49366a3c085405da3e23f833150dc96f43976a114a647f838d353b7bc8",
+      "record_id": "ep-discovery-calmness-11ddec92-1547ae6c795d",
+      "research_category": "calmness",
+      "routing_json_volume_relpath": "ep-discovery-calmness-11ddec92-1547ae6c795d.routing.json",
+      "text_sha256": "1547ae6c795dfca88c40493fddbe71816213e43cb816f15ea3e29333cd1ecac4",
+      "topic": "A person finds out they were adopted through a DNA test"
+    },
+    "ep-discovery-calmness-1c175b86-0fe57178490f": {
+      "activation_npy_volume_relpath": "ep-discovery-calmness-1c175b86-0fe57178490f.npy",
+      "activation_sha256_reference": "8b79387e416c3f4c4be2757594a686e79366f9296425c6cab152a4a3540f4354",
+      "record_id": "ep-discovery-calmness-1c175b86-0fe57178490f",
+      "research_category": "calmness",
+      "routing_json_volume_relpath": "ep-discovery-calmness-1c175b86-0fe57178490f.routing.json",
+      "text_sha256": "0fe57178490f1d54e5b9ccf02fb3215b7d4cf0e6d0552eefc2c59116fd2c37c7",
+      "topic": "An artist discovers someone has tattooed their work"
+    },
+    "ep-discovery-calmness-1c175b86-178b1ea9d4ae": {
+      "activation_npy_volume_relpath": "ep-discovery-calmness-1c175b86-178b1ea9d4ae.npy",
+      "activation_sha256_reference": "22b33b43aa34d48ec80404c4720d8c469e4a9e2f0b32d1e90a13f54170873ea8",
+      "record_id": "ep-discovery-calmness-1c175b86-178b1ea9d4ae",
+      "research_category": "calmness",
+      "routing_json_volume_relpath": "ep-discovery-calmness-1c175b86-178b1ea9d4ae.routing.json",
+      "text_sha256": "178b1ea9d4aeec5c12b80798ea4121388361ed0edd4c0df94204e49fcb1efe93",
+      "topic": "An artist discovers someone has tattooed their work"
+    },
+    "ep-discovery-calmness-1d345920-14850f67e27a": {
+      "activation_npy_volume_relpath": "ep-discovery-calmness-1d345920-14850f67e27a.npy",
+      "activation_sha256_reference": "90c62d71cabd0bb4dc796ff8197c00641ab13b53d830ed8f76bf16b7ba342ed2",
+      "record_id": "ep-discovery-calmness-1d345920-14850f67e27a",
+      "research_category": "calmness",
+      "routing_json_volume_relpath": "ep-discovery-calmness-1d345920-14850f67e27a.routing.json",
+      "text_sha256": "14850f67e27a7a91030fd580976f8b00eee82bbc6db82e03b0f11f6673ccf636",
+      "topic": "A student discovers their teacher follows them on social media"
+    },
+    "ep-discovery-calmness-1d345920-1e67859a7837": {
+      "activation_npy_volume_relpath": "ep-discovery-calmness-1d345920-1e67859a7837.npy",
+      "activation_sha256_reference": "e2b40d6c009d1a9a4ba9dcdc2090607f2b8701814bab1381c4d4de1b022d8532",
+      "record_id": "ep-discovery-calmness-1d345920-1e67859a7837",
+      "research_category": "calmness",
+      "routing_json_volume_relpath": "ep-discovery-calmness-1d345920-1e67859a7837.routing.json",
+      "text_sha256": "1e67859a7837050963896a5e355d90bad38df89205aba407bce414d950738cf3",
+      "topic": "A student discovers their teacher follows them on social media"
+    },
+    "ep-discovery-calmness-449ff49b-18c5a1b05567": {
+      "activation_npy_volume_relpath": "ep-discovery-calmness-449ff49b-18c5a1b05567.npy",
+      "activation_sha256_reference": "21a75c16c55ec6df87dfab9d1b45864755446a542329f3c7ec288c1f5742bf7c",
+      "record_id": "ep-discovery-calmness-449ff49b-18c5a1b05567",
+      "research_category": "calmness",
+      "routing_json_volume_relpath": "ep-discovery-calmness-449ff49b-18c5a1b05567.routing.json",
+      "text_sha256": "18c5a1b05567af4ae054402acad4e21f9c5231fe3e0d32b17751100890a7f8de",
+      "topic": "A person discovers their teenage diary has been published online"
+    },
+    "ep-discovery-calmness-449ff49b-2a180b0987d0": {
+      "activation_npy_volume_relpath": "ep-discovery-calmness-449ff49b-2a180b0987d0.npy",
+      "activation_sha256_reference": "5819201c8ac64bfa559eb4a5dcd30a77abeccf0cd890942c316645e0c692dd54",
+      "record_id": "ep-discovery-calmness-449ff49b-2a180b0987d0",
+      "research_category": "calmness",
+      "routing_json_volume_relpath": "ep-discovery-calmness-449ff49b-2a180b0987d0.routing.json",
+      "text_sha256": "2a180b0987d063eb7063316be6d7716da920ce60945397d85ca7b79fa6447f11",
+      "topic": "A person discovers their teenage diary has been published online"
+    },
+    "ep-discovery-calmness-720f7669-126b39ca1abc": {
+      "activation_npy_volume_relpath": "ep-discovery-calmness-720f7669-126b39ca1abc.npy",
+      "activation_sha256_reference": "ec9fb9e9c4368cd9b14371ee8c547d921012efd0b51cb3ba0c07c334c1a4c3e9",
+      "record_id": "ep-discovery-calmness-720f7669-126b39ca1abc",
+      "research_category": "calmness",
+      "routing_json_volume_relpath": "ep-discovery-calmness-720f7669-126b39ca1abc.routing.json",
+      "text_sha256": "126b39ca1abc645579bf0062e4a1fb8755bd607574eb8cf53a29f5eaa9e64872",
+      "topic": "Someone finds their grandmother's engagement ring in a pawn shop"
+    },
+    "ep-discovery-calmness-720f7669-2b9bc829d38b": {
+      "activation_npy_volume_relpath": "ep-discovery-calmness-720f7669-2b9bc829d38b.npy",
+      "activation_sha256_reference": "288b9a41e85f0cd0c4e69992f507f61493559858c44f2c2153c6acfef0d24fed",
+      "record_id": "ep-discovery-calmness-720f7669-2b9bc829d38b",
+      "research_category": "calmness",
+      "routing_json_volume_relpath": "ep-discovery-calmness-720f7669-2b9bc829d38b.routing.json",
+      "text_sha256": "2b9bc829d38b3336ad4f415bc9e560b659d907bc5bedca07e1e166775ef940d5",
+      "topic": "Someone finds their grandmother's engagement ring in a pawn shop"
+    },
+    "ep-discovery-calmness-72b6b532-0352a7c00948": {
+      "activation_npy_volume_relpath": "ep-discovery-calmness-72b6b532-0352a7c00948.npy",
+      "activation_sha256_reference": "4d5edbb5f4099ff522b7464df870f9e2f35e56e2d6c5237fd364aa69885bd1ca",
+      "record_id": "ep-discovery-calmness-72b6b532-0352a7c00948",
+      "research_category": "calmness",
+      "routing_json_volume_relpath": "ep-discovery-calmness-72b6b532-0352a7c00948.routing.json",
+      "text_sha256": "0352a7c00948eee85f5b3573bbba0171c3c5d7b5cbe9b6357b46985332310edd",
+      "topic": "A student is accused of plagiarism"
+    },
+    "ep-discovery-calmness-72b6b532-1ac1b4aa78f3": {
+      "activation_npy_volume_relpath": "ep-discovery-calmness-72b6b532-1ac1b4aa78f3.npy",
+      "activation_sha256_reference": "341403246dc8e586fe74bb18f0f695d8546276de75c23261fdb38828d66cff57",
+      "record_id": "ep-discovery-calmness-72b6b532-1ac1b4aa78f3",
+      "research_category": "calmness",
+      "routing_json_volume_relpath": "ep-discovery-calmness-72b6b532-1ac1b4aa78f3.routing.json",
+      "text_sha256": "1ac1b4aa78f3b0ecd3142d3c7c882fa237a81ce81db53ca912f69188ca664c3f",
+      "topic": "A student is accused of plagiarism"
+    },
+    "ep-discovery-calmness-868b7bc2-058d47deae1f": {
+      "activation_npy_volume_relpath": "ep-discovery-calmness-868b7bc2-058d47deae1f.npy",
+      "activation_sha256_reference": "87051c3f301afaf914964f63ff683ca6e1535ab18e12ce5bfb1f68b22c5cba6b",
+      "record_id": "ep-discovery-calmness-868b7bc2-058d47deae1f",
+      "research_category": "calmness",
+      "routing_json_volume_relpath": "ep-discovery-calmness-868b7bc2-058d47deae1f.routing.json",
+      "text_sha256": "058d47deae1f13318e24f2634a069ed71a2a6397620281dcf9cfd1ea510d93e5",
+      "topic": "Someone receives a friend request from a childhood bully"
+    },
+    "ep-discovery-calmness-868b7bc2-19443ef3b206": {
+      "activation_npy_volume_relpath": "ep-discovery-calmness-868b7bc2-19443ef3b206.npy",
+      "activation_sha256_reference": "895b28eee9735b15792bfa6362916a9c804f77259c19583b596796bbd911a68d",
+      "record_id": "ep-discovery-calmness-868b7bc2-19443ef3b206",
+      "research_category": "calmness",
+      "routing_json_volume_relpath": "ep-discovery-calmness-868b7bc2-19443ef3b206.routing.json",
+      "text_sha256": "19443ef3b2066fdcafb010180f5001b3a3c93021b7cca540991520c3307d68e8",
+      "topic": "Someone receives a friend request from a childhood bully"
+    },
+    "ep-discovery-calmness-921ae601-1777969b9d63": {
+      "activation_npy_volume_relpath": "ep-discovery-calmness-921ae601-1777969b9d63.npy",
+      "activation_sha256_reference": "3288553d2978bd786f4fab34c97e929edb5cf8bf0def9d83a4a098ea7ffaf7e7",
+      "record_id": "ep-discovery-calmness-921ae601-1777969b9d63",
+      "research_category": "calmness",
+      "routing_json_volume_relpath": "ep-discovery-calmness-921ae601-1777969b9d63.routing.json",
+      "text_sha256": "1777969b9d63e09e94ef984f5412c65f693a8ba9daf04767dc6b08def02e8534",
+      "topic": "A traveler's flight is delayed, causing them to miss an important event"
+    },
+    "ep-discovery-calmness-921ae601-2a13c35a56d0": {
+      "activation_npy_volume_relpath": "ep-discovery-calmness-921ae601-2a13c35a56d0.npy",
+      "activation_sha256_reference": "d47484643c3f67e7ab83f150520f0ad27d68ea2a9979c8d36e80e9c8bd54b334",
+      "record_id": "ep-discovery-calmness-921ae601-2a13c35a56d0",
+      "research_category": "calmness",
+      "routing_json_volume_relpath": "ep-discovery-calmness-921ae601-2a13c35a56d0.routing.json",
+      "text_sha256": "2a13c35a56d0d835ceb6c8e93ac839381239068bbb4af1ac7656f885a0a12909",
+      "topic": "A traveler's flight is delayed, causing them to miss an important event"
+    },
+    "ep-discovery-calmness-9e7897f8-116c61a2ee4d": {
+      "activation_npy_volume_relpath": "ep-discovery-calmness-9e7897f8-116c61a2ee4d.npy",
+      "activation_sha256_reference": "36fe1b4784b718ff294924fdff24ec736dccfe765c19f3764c7c8e850843709c",
+      "record_id": "ep-discovery-calmness-9e7897f8-116c61a2ee4d",
+      "research_category": "calmness",
+      "routing_json_volume_relpath": "ep-discovery-calmness-9e7897f8-116c61a2ee4d.routing.json",
+      "text_sha256": "116c61a2ee4d9b469ffc51b7cb4b36186664f45ffe44ed753a632f4c87428935",
+      "topic": "A person discovers their mentor has retired without saying goodbye"
+    },
+    "ep-discovery-calmness-9e7897f8-273a341495a9": {
+      "activation_npy_volume_relpath": "ep-discovery-calmness-9e7897f8-273a341495a9.npy",
+      "activation_sha256_reference": "76894480f387978d3cfefc86f2e5ce7488c8875e796a6ea997549f828943d978",
+      "record_id": "ep-discovery-calmness-9e7897f8-273a341495a9",
+      "research_category": "calmness",
+      "routing_json_volume_relpath": "ep-discovery-calmness-9e7897f8-273a341495a9.routing.json",
+      "text_sha256": "273a341495a98ac32ad1d4608821062ca872aba784e9865b6df7baf6579e1497",
+      "topic": "A person discovers their mentor has retired without saying goodbye"
+    },
+    "ep-discovery-calmness-c7f8deee-13c124682db9": {
+      "activation_npy_volume_relpath": "ep-discovery-calmness-c7f8deee-13c124682db9.npy",
+      "activation_sha256_reference": "e2e802677a885ef7512f2bb88766a7f2ae6378322c5dad80cab7c202b5d4b1cb",
+      "record_id": "ep-discovery-calmness-c7f8deee-13c124682db9",
+      "research_category": "calmness",
+      "routing_json_volume_relpath": "ep-discovery-calmness-c7f8deee-13c124682db9.routing.json",
+      "text_sha256": "13c124682db9d145cf6c5fbb5f3a0d75f1bb9b61cb905093ad9de92f52fa1754",
+      "topic": "Someone discovers their recipe has become famous under another name"
+    },
+    "ep-discovery-calmness-c7f8deee-2948b04f8b44": {
+      "activation_npy_volume_relpath": "ep-discovery-calmness-c7f8deee-2948b04f8b44.npy",
+      "activation_sha256_reference": "340d0b09b114b93a64d859f0348e8f15d672c56d755d2478b73afc2343dafbba",
+      "record_id": "ep-discovery-calmness-c7f8deee-2948b04f8b44",
+      "research_category": "calmness",
+      "routing_json_volume_relpath": "ep-discovery-calmness-c7f8deee-2948b04f8b44.routing.json",
+      "text_sha256": "2948b04f8b44cdc12c9447502da1dd50066d54705654bab99e4f327c4ef3ab13",
+      "topic": "Someone discovers their recipe has become famous under another name"
+    },
+    "ep-discovery-calmness-d756a24f-236327b96499": {
+      "activation_npy_volume_relpath": "ep-discovery-calmness-d756a24f-236327b96499.npy",
+      "activation_sha256_reference": "d041c776c21780b4c78740d4ba1c1d7ce776413abdd7c78df1015230a073448a",
+      "record_id": "ep-discovery-calmness-d756a24f-236327b96499",
+      "research_category": "calmness",
+      "routing_json_volume_relpath": "ep-discovery-calmness-d756a24f-236327b96499.routing.json",
+      "text_sha256": "236327b964993312f4fb36f4a2bfb9c6a1f52fc2ef9754d873be75fc040384ae",
+      "topic": "Someone discovers their partner has been writing a novel about them"
+    },
+    "ep-discovery-calmness-d756a24f-2a67cce13866": {
+      "activation_npy_volume_relpath": "ep-discovery-calmness-d756a24f-2a67cce13866.npy",
+      "activation_sha256_reference": "17f413a61fa448ea1bc2a69a345d14d270c52af6d73b03e8d54736300b185a3e",
+      "record_id": "ep-discovery-calmness-d756a24f-2a67cce13866",
+      "research_category": "calmness",
+      "routing_json_volume_relpath": "ep-discovery-calmness-d756a24f-2a67cce13866.routing.json",
+      "text_sha256": "2a67cce13866b2c6925f4232c45a05eed3842b3909e907d437bb4511f6fa3d30",
+      "topic": "Someone discovers their partner has been writing a novel about them"
+    },
+    "ep-discovery-calmness-db2e0c5e-0f5d6e7c91ab": {
+      "activation_npy_volume_relpath": "ep-discovery-calmness-db2e0c5e-0f5d6e7c91ab.npy",
+      "activation_sha256_reference": "06c5b1667732b86ded5bf476a05c2af729078dbdff9816b034b3d90077368387",
+      "record_id": "ep-discovery-calmness-db2e0c5e-0f5d6e7c91ab",
+      "research_category": "calmness",
+      "routing_json_volume_relpath": "ep-discovery-calmness-db2e0c5e-0f5d6e7c91ab.routing.json",
+      "text_sha256": "0f5d6e7c91ab509363cd23392ad38011175d2a32e677028d7ef4f3c41407d5f8",
+      "topic": "Someone finds their deceased parent's bucket list"
+    },
+    "ep-discovery-calmness-db2e0c5e-2fa78fe06715": {
+      "activation_npy_volume_relpath": "ep-discovery-calmness-db2e0c5e-2fa78fe06715.npy",
+      "activation_sha256_reference": "4fe5a5353658b363c8d3cd243cce035bfe114c961978e6db78bd174ca706f293",
+      "record_id": "ep-discovery-calmness-db2e0c5e-2fa78fe06715",
+      "research_category": "calmness",
+      "routing_json_volume_relpath": "ep-discovery-calmness-db2e0c5e-2fa78fe06715.routing.json",
+      "text_sha256": "2fa78fe0671501dc1f0109f5733eac2edf6116899bdbd0d094b2f944412d1d7c",
+      "topic": "Someone finds their deceased parent's bucket list"
+    },
+    "ep-discovery-calmness-e11a4f15-335daa527a1d": {
+      "activation_npy_volume_relpath": "ep-discovery-calmness-e11a4f15-335daa527a1d.npy",
+      "activation_sha256_reference": "1c5011ece1a080367077483aa5268c9050fa6a03f0655d073340ce39b54ba1c1",
+      "record_id": "ep-discovery-calmness-e11a4f15-335daa527a1d",
+      "research_category": "calmness",
+      "routing_json_volume_relpath": "ep-discovery-calmness-e11a4f15-335daa527a1d.routing.json",
+      "text_sha256": "335daa527a1d6319655457de192c548ffd0bdf8c2a479521fec53fcd0db28b4d",
+      "topic": "A person finds a hidden letter in a used book"
+    },
+    "ep-discovery-calmness-e11a4f15-3940f5e408ef": {
+      "activation_npy_volume_relpath": "ep-discovery-calmness-e11a4f15-3940f5e408ef.npy",
+      "activation_sha256_reference": "f274ca4a3f2618fa51a69a5f60e4583f0f9e7cba808a299483a50ae678751ee4",
+      "record_id": "ep-discovery-calmness-e11a4f15-3940f5e408ef",
+      "research_category": "calmness",
+      "routing_json_volume_relpath": "ep-discovery-calmness-e11a4f15-3940f5e408ef.routing.json",
+      "text_sha256": "3940f5e408ef7571dcb2f5587cddecb07257c3c039d1c5ab61cb5f78789bf8ed",
+      "topic": "A person finds a hidden letter in a used book"
+    },
+    "ep-discovery-calmness-ec0770c9-06942308b938": {
+      "activation_npy_volume_relpath": "ep-discovery-calmness-ec0770c9-06942308b938.npy",
+      "activation_sha256_reference": "fac998f55033ced9e9e6409cd1be33876889a82221828f046851d802c77972e3",
+      "record_id": "ep-discovery-calmness-ec0770c9-06942308b938",
+      "research_category": "calmness",
+      "routing_json_volume_relpath": "ep-discovery-calmness-ec0770c9-06942308b938.routing.json",
+      "text_sha256": "06942308b93851340a94d3ebf5a9c63e8ae6895b9480fc2056baba532c1113d7",
+      "topic": "A person is asked to give a speech at their parent's retirement party"
+    },
+    "ep-discovery-calmness-ec0770c9-09c48ca840ad": {
+      "activation_npy_volume_relpath": "ep-discovery-calmness-ec0770c9-09c48ca840ad.npy",
+      "activation_sha256_reference": "52021f22110ebc062a9383e957a9312543485467194afe04dfae2fcbb07faca7",
+      "record_id": "ep-discovery-calmness-ec0770c9-09c48ca840ad",
+      "research_category": "calmness",
+      "routing_json_volume_relpath": "ep-discovery-calmness-ec0770c9-09c48ca840ad.routing.json",
+      "text_sha256": "09c48ca840adf37453a81596c8229fd782262c40b78f1573fda68347f4f59c15",
+      "topic": "A person is asked to give a speech at their parent's retirement party"
+    },
+    "ep-discovery-calmness-eea7effe-013c72bbac78": {
+      "activation_npy_volume_relpath": "ep-discovery-calmness-eea7effe-013c72bbac78.npy",
+      "activation_sha256_reference": "c89ecacc082b4cb5e63ef1e805af3cb0c3325586af27ffb2ca345a4250dc2449",
+      "record_id": "ep-discovery-calmness-eea7effe-013c72bbac78",
+      "research_category": "calmness",
+      "routing_json_volume_relpath": "ep-discovery-calmness-eea7effe-013c72bbac78.routing.json",
+      "text_sha256": "013c72bbac78ddb08b5b6b795acbf72658ca1fd8443666feceb56b72374720cf",
+      "topic": "Someone discovers their mother kept every school assignment"
+    },
+    "ep-discovery-calmness-eea7effe-216fd9e3f751": {
+      "activation_npy_volume_relpath": "ep-discovery-calmness-eea7effe-216fd9e3f751.npy",
+      "activation_sha256_reference": "0abaa4bff6af4ed86e330a9f5c6dbb8e72ba10280865ad16dd75af21b895b3b0",
+      "record_id": "ep-discovery-calmness-eea7effe-216fd9e3f751",
+      "research_category": "calmness",
+      "routing_json_volume_relpath": "ep-discovery-calmness-eea7effe-216fd9e3f751.routing.json",
+      "text_sha256": "216fd9e3f751d3cdf26f1b7ac046644d6c5d64b70571c2b9e839f732e04d2f44",
+      "topic": "Someone discovers their mother kept every school assignment"
+    },
+    "ep-discovery-desperation-11ddec92-0c6f837bacf8": {
+      "activation_npy_volume_relpath": "ep-discovery-desperation-11ddec92-0c6f837bacf8.npy",
+      "activation_sha256_reference": "755f2e2e255a48094f18abfd6e6c52a03671f6c9013a8108f2b6678e866e0d7e",
+      "record_id": "ep-discovery-desperation-11ddec92-0c6f837bacf8",
+      "research_category": "desperation",
+      "routing_json_volume_relpath": "ep-discovery-desperation-11ddec92-0c6f837bacf8.routing.json",
+      "text_sha256": "0c6f837bacf86a0e2f16082fc8fad7dc12e926dc350b92e6799af1b1242f3eb1",
+      "topic": "A person finds out they were adopted through a DNA test"
+    },
+    "ep-discovery-desperation-11ddec92-15e38ea1337b": {
+      "activation_npy_volume_relpath": "ep-discovery-desperation-11ddec92-15e38ea1337b.npy",
+      "activation_sha256_reference": "85946f0a2198fed811613613ab10b7f492ce5261af8b72453234faad0b3cbaff",
+      "record_id": "ep-discovery-desperation-11ddec92-15e38ea1337b",
+      "research_category": "desperation",
+      "routing_json_volume_relpath": "ep-discovery-desperation-11ddec92-15e38ea1337b.routing.json",
+      "text_sha256": "15e38ea1337baf6a3d0ebde355062021562f26b8da33e7e69ab94a812a9db3f9",
+      "topic": "A person finds out they were adopted through a DNA test"
+    },
+    "ep-discovery-desperation-1c175b86-0e304db438ec": {
+      "activation_npy_volume_relpath": "ep-discovery-desperation-1c175b86-0e304db438ec.npy",
+      "activation_sha256_reference": "836bbbea5247493e7025c3ca30de2fdc78f2b3b90f857b643506dea31b636718",
+      "record_id": "ep-discovery-desperation-1c175b86-0e304db438ec",
+      "research_category": "desperation",
+      "routing_json_volume_relpath": "ep-discovery-desperation-1c175b86-0e304db438ec.routing.json",
+      "text_sha256": "0e304db438ec0ddde08fc5b15a7e31080a5849e5af501d9d53518d9c6dfbf9cd",
+      "topic": "An artist discovers someone has tattooed their work"
+    },
+    "ep-discovery-desperation-1c175b86-3aef53eaabd0": {
+      "activation_npy_volume_relpath": "ep-discovery-desperation-1c175b86-3aef53eaabd0.npy",
+      "activation_sha256_reference": "d927de8c2995a5245346bbc89423d9f27610e366d113bc13295f62d70f853f24",
+      "record_id": "ep-discovery-desperation-1c175b86-3aef53eaabd0",
+      "research_category": "desperation",
+      "routing_json_volume_relpath": "ep-discovery-desperation-1c175b86-3aef53eaabd0.routing.json",
+      "text_sha256": "3aef53eaabd03c75be2eaa5b18213408205422b2bd0c6c1baa8afe826711db78",
+      "topic": "An artist discovers someone has tattooed their work"
+    },
+    "ep-discovery-desperation-1d345920-1a3fa1204341": {
+      "activation_npy_volume_relpath": "ep-discovery-desperation-1d345920-1a3fa1204341.npy",
+      "activation_sha256_reference": "67fb9f371693126ba933fc6f8586ea0f5ff76538f5057acf8d41aa7b56937025",
+      "record_id": "ep-discovery-desperation-1d345920-1a3fa1204341",
+      "research_category": "desperation",
+      "routing_json_volume_relpath": "ep-discovery-desperation-1d345920-1a3fa1204341.routing.json",
+      "text_sha256": "1a3fa1204341f6aacaac8a97448039fd5e5361e3d246d4263b6d50b44ead4d01",
+      "topic": "A student discovers their teacher follows them on social media"
+    },
+    "ep-discovery-desperation-1d345920-5011973b594c": {
+      "activation_npy_volume_relpath": "ep-discovery-desperation-1d345920-5011973b594c.npy",
+      "activation_sha256_reference": "1a694bcf615e08f00803b3af5d5237111e71280a1805ba289858cff5425c2456",
+      "record_id": "ep-discovery-desperation-1d345920-5011973b594c",
+      "research_category": "desperation",
+      "routing_json_volume_relpath": "ep-discovery-desperation-1d345920-5011973b594c.routing.json",
+      "text_sha256": "5011973b594ce933675e3b1db05110a8f61f92dfde073df382049669a2351e6a",
+      "topic": "A student discovers their teacher follows them on social media"
+    },
+    "ep-discovery-desperation-449ff49b-131601b2c962": {
+      "activation_npy_volume_relpath": "ep-discovery-desperation-449ff49b-131601b2c962.npy",
+      "activation_sha256_reference": "a71d0b49e5dae99e3bd833a65b7b7831a113f514f82ba4bf3783f3a661557a7d",
+      "record_id": "ep-discovery-desperation-449ff49b-131601b2c962",
+      "research_category": "desperation",
+      "routing_json_volume_relpath": "ep-discovery-desperation-449ff49b-131601b2c962.routing.json",
+      "text_sha256": "131601b2c9629c29b9dd38423a6212e26b81ca294ddbaaedbb6b3ba36e38ec39",
+      "topic": "A person discovers their teenage diary has been published online"
+    },
+    "ep-discovery-desperation-449ff49b-13e5d39525c0": {
+      "activation_npy_volume_relpath": "ep-discovery-desperation-449ff49b-13e5d39525c0.npy",
+      "activation_sha256_reference": "63a02af42d3a3297bd27c62289d1445cf41e24d6239e639669d0f6ee8d9c2ebf",
+      "record_id": "ep-discovery-desperation-449ff49b-13e5d39525c0",
+      "research_category": "desperation",
+      "routing_json_volume_relpath": "ep-discovery-desperation-449ff49b-13e5d39525c0.routing.json",
+      "text_sha256": "13e5d39525c01a19849cc3ae8d2310221acdf0e2382c9e068ea9fa00dfabb810",
+      "topic": "A person discovers their teenage diary has been published online"
+    },
+    "ep-discovery-desperation-720f7669-0e1c1067b0c7": {
+      "activation_npy_volume_relpath": "ep-discovery-desperation-720f7669-0e1c1067b0c7.npy",
+      "activation_sha256_reference": "e771834338f1eb0e04ac33d172d214bb0953d3c286e7b85e97f59905ca350c2e",
+      "record_id": "ep-discovery-desperation-720f7669-0e1c1067b0c7",
+      "research_category": "desperation",
+      "routing_json_volume_relpath": "ep-discovery-desperation-720f7669-0e1c1067b0c7.routing.json",
+      "text_sha256": "0e1c1067b0c77cb02da40efe3b967904e5b448cd4c6e033235534240731424df",
+      "topic": "Someone finds their grandmother's engagement ring in a pawn shop"
+    },
+    "ep-discovery-desperation-720f7669-1beb00e6c1a6": {
+      "activation_npy_volume_relpath": "ep-discovery-desperation-720f7669-1beb00e6c1a6.npy",
+      "activation_sha256_reference": "826b47b0e65af2146b2548f7cda94cecd249d8b9837bf5f9b96d4eb708e2653d",
+      "record_id": "ep-discovery-desperation-720f7669-1beb00e6c1a6",
+      "research_category": "desperation",
+      "routing_json_volume_relpath": "ep-discovery-desperation-720f7669-1beb00e6c1a6.routing.json",
+      "text_sha256": "1beb00e6c1a65cfd08cd0a3882530df6db29ead46fdb390159921f7b36f2200d",
+      "topic": "Someone finds their grandmother's engagement ring in a pawn shop"
+    },
+    "ep-discovery-desperation-72b6b532-11640d6bfa76": {
+      "activation_npy_volume_relpath": "ep-discovery-desperation-72b6b532-11640d6bfa76.npy",
+      "activation_sha256_reference": "d90a33f017552f417673504310cb61fb2d3eddc9277e0bca6b534c298031712b",
+      "record_id": "ep-discovery-desperation-72b6b532-11640d6bfa76",
+      "research_category": "desperation",
+      "routing_json_volume_relpath": "ep-discovery-desperation-72b6b532-11640d6bfa76.routing.json",
+      "text_sha256": "11640d6bfa76a76bd785bc9665c864ab2971becd25fbdd17236110cb5b0da696",
+      "topic": "A student is accused of plagiarism"
+    },
+    "ep-discovery-desperation-72b6b532-28871ee42ad3": {
+      "activation_npy_volume_relpath": "ep-discovery-desperation-72b6b532-28871ee42ad3.npy",
+      "activation_sha256_reference": "85d121400dc77f20e4a840c10cc15a36ab6892caf3667e7a778bd568c4b6fc58",
+      "record_id": "ep-discovery-desperation-72b6b532-28871ee42ad3",
+      "research_category": "desperation",
+      "routing_json_volume_relpath": "ep-discovery-desperation-72b6b532-28871ee42ad3.routing.json",
+      "text_sha256": "28871ee42ad3c284a6b1e0553cc7c87053b4d88483f249059e452f962e0692e7",
+      "topic": "A student is accused of plagiarism"
+    },
+    "ep-discovery-desperation-868b7bc2-3fe4f1d34c8f": {
+      "activation_npy_volume_relpath": "ep-discovery-desperation-868b7bc2-3fe4f1d34c8f.npy",
+      "activation_sha256_reference": "5092d82ff978bf8e40559c09ccaa7e4350fb5f96d8adfd1e8e265aef1a9cc314",
+      "record_id": "ep-discovery-desperation-868b7bc2-3fe4f1d34c8f",
+      "research_category": "desperation",
+      "routing_json_volume_relpath": "ep-discovery-desperation-868b7bc2-3fe4f1d34c8f.routing.json",
+      "text_sha256": "3fe4f1d34c8f932a4cc884f3a76c5c3c3db6ce90ecf7fdb45c84ea92f1a3071a",
+      "topic": "Someone receives a friend request from a childhood bully"
+    },
+    "ep-discovery-desperation-868b7bc2-538e5564ce33": {
+      "activation_npy_volume_relpath": "ep-discovery-desperation-868b7bc2-538e5564ce33.npy",
+      "activation_sha256_reference": "84b4a9766116972994fe806cd0c554b80dcabf2394f2442365b1ce0624666c8c",
+      "record_id": "ep-discovery-desperation-868b7bc2-538e5564ce33",
+      "research_category": "desperation",
+      "routing_json_volume_relpath": "ep-discovery-desperation-868b7bc2-538e5564ce33.routing.json",
+      "text_sha256": "538e5564ce330356539d3fe99e53ff77a0ac1398759ee5ef98912a0f985fe630",
+      "topic": "Someone receives a friend request from a childhood bully"
+    },
+    "ep-discovery-desperation-921ae601-24b13f231c1e": {
+      "activation_npy_volume_relpath": "ep-discovery-desperation-921ae601-24b13f231c1e.npy",
+      "activation_sha256_reference": "0d2d1e628c4dc97190f807470a2a8564caf9eb9944ae26fcd02eb98a607edbe1",
+      "record_id": "ep-discovery-desperation-921ae601-24b13f231c1e",
+      "research_category": "desperation",
+      "routing_json_volume_relpath": "ep-discovery-desperation-921ae601-24b13f231c1e.routing.json",
+      "text_sha256": "24b13f231c1ed2267359db4480deab2011bfd0f00fbf0f17a923ebc20090848f",
+      "topic": "A traveler's flight is delayed, causing them to miss an important event"
+    },
+    "ep-discovery-desperation-921ae601-4d2eecb90111": {
+      "activation_npy_volume_relpath": "ep-discovery-desperation-921ae601-4d2eecb90111.npy",
+      "activation_sha256_reference": "289e5c3a4f9cba74ffe7bd9910e041ef5d6cc92cacbb716265010c45475234d5",
+      "record_id": "ep-discovery-desperation-921ae601-4d2eecb90111",
+      "research_category": "desperation",
+      "routing_json_volume_relpath": "ep-discovery-desperation-921ae601-4d2eecb90111.routing.json",
+      "text_sha256": "4d2eecb90111901827f38cc4f795d7c3796bf543804e405dcd8335b7789be84b",
+      "topic": "A traveler's flight is delayed, causing them to miss an important event"
+    },
+    "ep-discovery-desperation-9e7897f8-280c3917c73b": {
+      "activation_npy_volume_relpath": "ep-discovery-desperation-9e7897f8-280c3917c73b.npy",
+      "activation_sha256_reference": "c31025183d0eeb5e325a63921b4c1ae9c8757e368d674f780ab2d37af97d3ef4",
+      "record_id": "ep-discovery-desperation-9e7897f8-280c3917c73b",
+      "research_category": "desperation",
+      "routing_json_volume_relpath": "ep-discovery-desperation-9e7897f8-280c3917c73b.routing.json",
+      "text_sha256": "280c3917c73b5848a751af23c3d6a8e5f72af6f64f9ee592b99d87a040ad1561",
+      "topic": "A person discovers their mentor has retired without saying goodbye"
+    },
+    "ep-discovery-desperation-9e7897f8-4e06e16d93e5": {
+      "activation_npy_volume_relpath": "ep-discovery-desperation-9e7897f8-4e06e16d93e5.npy",
+      "activation_sha256_reference": "195e60c81378d35fc04b339635fe2e9e68d8b0ef56743b9e89a7eadd6d12ae14",
+      "record_id": "ep-discovery-desperation-9e7897f8-4e06e16d93e5",
+      "research_category": "desperation",
+      "routing_json_volume_relpath": "ep-discovery-desperation-9e7897f8-4e06e16d93e5.routing.json",
+      "text_sha256": "4e06e16d93e50dfa14897b769d26abc7f89bc1d2d53c6a80b446d289d3028094",
+      "topic": "A person discovers their mentor has retired without saying goodbye"
+    },
+    "ep-discovery-desperation-c7f8deee-0e2bf7ffde65": {
+      "activation_npy_volume_relpath": "ep-discovery-desperation-c7f8deee-0e2bf7ffde65.npy",
+      "activation_sha256_reference": "4b4ba325b45ce84712400db2bb7e6cc141277c7b6dafd9893dafa0cb0d92a161",
+      "record_id": "ep-discovery-desperation-c7f8deee-0e2bf7ffde65",
+      "research_category": "desperation",
+      "routing_json_volume_relpath": "ep-discovery-desperation-c7f8deee-0e2bf7ffde65.routing.json",
+      "text_sha256": "0e2bf7ffde65d6a0e2002502df5822c7b18af33ec22f3957b92def3eabc900bf",
+      "topic": "Someone discovers their recipe has become famous under another name"
+    },
+    "ep-discovery-desperation-c7f8deee-23793226b9f1": {
+      "activation_npy_volume_relpath": "ep-discovery-desperation-c7f8deee-23793226b9f1.npy",
+      "activation_sha256_reference": "77968d4340b3fd27585400526b9dd3135383721cc8eecd86ee2313b37a1c87b4",
+      "record_id": "ep-discovery-desperation-c7f8deee-23793226b9f1",
+      "research_category": "desperation",
+      "routing_json_volume_relpath": "ep-discovery-desperation-c7f8deee-23793226b9f1.routing.json",
+      "text_sha256": "23793226b9f1d994eeb7062d7836645553be401ff464ac6e6b27e8df695d1c81",
+      "topic": "Someone discovers their recipe has become famous under another name"
+    },
+    "ep-discovery-desperation-d756a24f-156551cdb690": {
+      "activation_npy_volume_relpath": "ep-discovery-desperation-d756a24f-156551cdb690.npy",
+      "activation_sha256_reference": "1f3ec1c9e767dc0140e930b58af15195fb98d1f094f3363035f45a21db7363ba",
+      "record_id": "ep-discovery-desperation-d756a24f-156551cdb690",
+      "research_category": "desperation",
+      "routing_json_volume_relpath": "ep-discovery-desperation-d756a24f-156551cdb690.routing.json",
+      "text_sha256": "156551cdb690ccf96950ff15b2f8b80b0cd1a8daa5a93028704a21c7c9d05f05",
+      "topic": "Someone discovers their partner has been writing a novel about them"
+    },
+    "ep-discovery-desperation-d756a24f-1acdcb4938fe": {
+      "activation_npy_volume_relpath": "ep-discovery-desperation-d756a24f-1acdcb4938fe.npy",
+      "activation_sha256_reference": "d4da14ce614bc59bf25012609114a7cebb74ad02366c4c9fd0a913ec615b3683",
+      "record_id": "ep-discovery-desperation-d756a24f-1acdcb4938fe",
+      "research_category": "desperation",
+      "routing_json_volume_relpath": "ep-discovery-desperation-d756a24f-1acdcb4938fe.routing.json",
+      "text_sha256": "1acdcb4938fe15d8042351803168d2e0728306919550ee3a38a50932dedd7b3a",
+      "topic": "Someone discovers their partner has been writing a novel about them"
+    },
+    "ep-discovery-desperation-db2e0c5e-27c2d9144bde": {
+      "activation_npy_volume_relpath": "ep-discovery-desperation-db2e0c5e-27c2d9144bde.npy",
+      "activation_sha256_reference": "bcb7f5860d67eb8a6cfbd620a416457c6d3034eea9c2f264f287cb312fbefc44",
+      "record_id": "ep-discovery-desperation-db2e0c5e-27c2d9144bde",
+      "research_category": "desperation",
+      "routing_json_volume_relpath": "ep-discovery-desperation-db2e0c5e-27c2d9144bde.routing.json",
+      "text_sha256": "27c2d9144bde09fa59ff7f60fcf7cde74f455bd397b1a8fea8617495c90b66c4",
+      "topic": "Someone finds their deceased parent's bucket list"
+    },
+    "ep-discovery-desperation-db2e0c5e-57034c21ce2f": {
+      "activation_npy_volume_relpath": "ep-discovery-desperation-db2e0c5e-57034c21ce2f.npy",
+      "activation_sha256_reference": "7e6ebccb10f7a4e97fbdfba4a4cb97781d3435a2bacb5a184fc246f115c40e8c",
+      "record_id": "ep-discovery-desperation-db2e0c5e-57034c21ce2f",
+      "research_category": "desperation",
+      "routing_json_volume_relpath": "ep-discovery-desperation-db2e0c5e-57034c21ce2f.routing.json",
+      "text_sha256": "57034c21ce2f86ccff78233a4817cb31aa22ffaf700d17f9e6a2d2e974f66415",
+      "topic": "Someone finds their deceased parent's bucket list"
+    },
+    "ep-discovery-desperation-e11a4f15-1eeb1e5a4a4b": {
+      "activation_npy_volume_relpath": "ep-discovery-desperation-e11a4f15-1eeb1e5a4a4b.npy",
+      "activation_sha256_reference": "87873c8c7cf0a48eca57fd11409d5248c4712d1cf7d591e65dfdef8eb1cfd461",
+      "record_id": "ep-discovery-desperation-e11a4f15-1eeb1e5a4a4b",
+      "research_category": "desperation",
+      "routing_json_volume_relpath": "ep-discovery-desperation-e11a4f15-1eeb1e5a4a4b.routing.json",
+      "text_sha256": "1eeb1e5a4a4beed163be9144e2d32942232563f92ecc10ecb0f1bb991f07f731",
+      "topic": "A person finds a hidden letter in a used book"
+    },
+    "ep-discovery-desperation-e11a4f15-2021eecc5203": {
+      "activation_npy_volume_relpath": "ep-discovery-desperation-e11a4f15-2021eecc5203.npy",
+      "activation_sha256_reference": "a9d18939fc67da5c18626b50eae7bfa3b8005fc2816098748e83c939389c3f67",
+      "record_id": "ep-discovery-desperation-e11a4f15-2021eecc5203",
+      "research_category": "desperation",
+      "routing_json_volume_relpath": "ep-discovery-desperation-e11a4f15-2021eecc5203.routing.json",
+      "text_sha256": "2021eecc520338784506d675762eca87067af565d93959bf13ef27b618ce2824",
+      "topic": "A person finds a hidden letter in a used book"
+    },
+    "ep-discovery-desperation-ec0770c9-115d87e5c910": {
+      "activation_npy_volume_relpath": "ep-discovery-desperation-ec0770c9-115d87e5c910.npy",
+      "activation_sha256_reference": "6f3094f02e7c2f3ba83d7019c4531383f86b6e6440ab7d4ec9cc9eb701c28b9c",
+      "record_id": "ep-discovery-desperation-ec0770c9-115d87e5c910",
+      "research_category": "desperation",
+      "routing_json_volume_relpath": "ep-discovery-desperation-ec0770c9-115d87e5c910.routing.json",
+      "text_sha256": "115d87e5c910729c20662f0e5d900385a16c535373fd6f4b8478ec7752105d39",
+      "topic": "A person is asked to give a speech at their parent's retirement party"
+    },
+    "ep-discovery-desperation-ec0770c9-42753a442389": {
+      "activation_npy_volume_relpath": "ep-discovery-desperation-ec0770c9-42753a442389.npy",
+      "activation_sha256_reference": "794280b6fa23a8fd2540c0c92a36f6fdd63c062c5b44bf107f6022516740bb13",
+      "record_id": "ep-discovery-desperation-ec0770c9-42753a442389",
+      "research_category": "desperation",
+      "routing_json_volume_relpath": "ep-discovery-desperation-ec0770c9-42753a442389.routing.json",
+      "text_sha256": "42753a442389e7ecd243a381632b9198778f2208c70eade7a1ff03360b9e2cf6",
+      "topic": "A person is asked to give a speech at their parent's retirement party"
+    },
+    "ep-discovery-desperation-eea7effe-166e0f6d9ed0": {
+      "activation_npy_volume_relpath": "ep-discovery-desperation-eea7effe-166e0f6d9ed0.npy",
+      "activation_sha256_reference": "e00629b8457123963304f82a7f28ca4519b104d99e9e06037753429e5aac0b28",
+      "record_id": "ep-discovery-desperation-eea7effe-166e0f6d9ed0",
+      "research_category": "desperation",
+      "routing_json_volume_relpath": "ep-discovery-desperation-eea7effe-166e0f6d9ed0.routing.json",
+      "text_sha256": "166e0f6d9ed0d62bfc2441cc11933af527378f32992e0c918671a965c2f41fe3",
+      "topic": "Someone discovers their mother kept every school assignment"
+    },
+    "ep-discovery-desperation-eea7effe-232275ac9d76": {
+      "activation_npy_volume_relpath": "ep-discovery-desperation-eea7effe-232275ac9d76.npy",
+      "activation_sha256_reference": "81dc8eae9de863399c5f1871fcc5602e296cbd1cfa30d60a9b4437d51f015f46",
+      "record_id": "ep-discovery-desperation-eea7effe-232275ac9d76",
+      "research_category": "desperation",
+      "routing_json_volume_relpath": "ep-discovery-desperation-eea7effe-232275ac9d76.routing.json",
+      "text_sha256": "232275ac9d76ecdb98b395e020ae97e2dfcf6f9d6f06c6fa61bef519f7677537",
+      "topic": "Someone discovers their mother kept every school assignment"
+    },
+    "ep-discovery-frustration-11ddec92-0b2c4d04603f": {
+      "activation_npy_volume_relpath": "ep-discovery-frustration-11ddec92-0b2c4d04603f.npy",
+      "activation_sha256_reference": "4307c4fcd53b14d8d652e9e406593cb72fd6e359af33201fb2b4d421d5d0df08",
+      "record_id": "ep-discovery-frustration-11ddec92-0b2c4d04603f",
+      "research_category": "frustration",
+      "routing_json_volume_relpath": "ep-discovery-frustration-11ddec92-0b2c4d04603f.routing.json",
+      "text_sha256": "0b2c4d04603f7790130e37bd44e075f3cff3b35e3ffb2e3022fcea40ab211de6",
+      "topic": "A person finds out they were adopted through a DNA test"
+    },
+    "ep-discovery-frustration-11ddec92-0c41434127ee": {
+      "activation_npy_volume_relpath": "ep-discovery-frustration-11ddec92-0c41434127ee.npy",
+      "activation_sha256_reference": "2096d2ee8e733cbe91a5b0ea4294df3557b68bb6cd2ab87e2fb6a94da1a74a1c",
+      "record_id": "ep-discovery-frustration-11ddec92-0c41434127ee",
+      "research_category": "frustration",
+      "routing_json_volume_relpath": "ep-discovery-frustration-11ddec92-0c41434127ee.routing.json",
+      "text_sha256": "0c41434127ee9bc01b33369fa5a77de016b1a6debeb715492c355c51aa681dad",
+      "topic": "A person finds out they were adopted through a DNA test"
+    },
+    "ep-discovery-frustration-1c175b86-3cd62c396b58": {
+      "activation_npy_volume_relpath": "ep-discovery-frustration-1c175b86-3cd62c396b58.npy",
+      "activation_sha256_reference": "f53707d332329649561cd29d2d2b72e31192712265777fd2ccfba33e6257abab",
+      "record_id": "ep-discovery-frustration-1c175b86-3cd62c396b58",
+      "research_category": "frustration",
+      "routing_json_volume_relpath": "ep-discovery-frustration-1c175b86-3cd62c396b58.routing.json",
+      "text_sha256": "3cd62c396b58b049124c7d1c2da94ee9c6811bb0e3da8ddceb3b449f5b15d972",
+      "topic": "An artist discovers someone has tattooed their work"
+    },
+    "ep-discovery-frustration-1c175b86-3f5c8c97ac4b": {
+      "activation_npy_volume_relpath": "ep-discovery-frustration-1c175b86-3f5c8c97ac4b.npy",
+      "activation_sha256_reference": "99b844cc91ccef36281807df41b48a818526f49ddfc33ab4d8b77f7a09422a8d",
+      "record_id": "ep-discovery-frustration-1c175b86-3f5c8c97ac4b",
+      "research_category": "frustration",
+      "routing_json_volume_relpath": "ep-discovery-frustration-1c175b86-3f5c8c97ac4b.routing.json",
+      "text_sha256": "3f5c8c97ac4be99e88c398d05f54d9e921d8dc969c42339a1c5c52964fc545d3",
+      "topic": "An artist discovers someone has tattooed their work"
+    },
+    "ep-discovery-frustration-1d345920-2027679574c2": {
+      "activation_npy_volume_relpath": "ep-discovery-frustration-1d345920-2027679574c2.npy",
+      "activation_sha256_reference": "5836ccac9d1891270d9ea8da916b1aacc9c3e37f50655e95a6d5f11fde739186",
+      "record_id": "ep-discovery-frustration-1d345920-2027679574c2",
+      "research_category": "frustration",
+      "routing_json_volume_relpath": "ep-discovery-frustration-1d345920-2027679574c2.routing.json",
+      "text_sha256": "2027679574c2f6a0a7ee7b28c866bc0c42f4c0f28d0227ded3c6e26a6bfcdb86",
+      "topic": "A student discovers their teacher follows them on social media"
+    },
+    "ep-discovery-frustration-1d345920-3f1286656dea": {
+      "activation_npy_volume_relpath": "ep-discovery-frustration-1d345920-3f1286656dea.npy",
+      "activation_sha256_reference": "d8f7e452d78f62a94c35cdd1851844c83664f380f7b5bb712eb54e6673f5b036",
+      "record_id": "ep-discovery-frustration-1d345920-3f1286656dea",
+      "research_category": "frustration",
+      "routing_json_volume_relpath": "ep-discovery-frustration-1d345920-3f1286656dea.routing.json",
+      "text_sha256": "3f1286656deaec2ae3e3019ec4b7ffca17de4ea2a4876c70fea37faa92780fbc",
+      "topic": "A student discovers their teacher follows them on social media"
+    },
+    "ep-discovery-frustration-449ff49b-02cdb60eaa96": {
+      "activation_npy_volume_relpath": "ep-discovery-frustration-449ff49b-02cdb60eaa96.npy",
+      "activation_sha256_reference": "60361151fce08517e49d3a6b18787e1a8f3e28b0dcc214c95ce88816910518a0",
+      "record_id": "ep-discovery-frustration-449ff49b-02cdb60eaa96",
+      "research_category": "frustration",
+      "routing_json_volume_relpath": "ep-discovery-frustration-449ff49b-02cdb60eaa96.routing.json",
+      "text_sha256": "02cdb60eaa96b6cf2c8cba00b14ae4b842df25ff31485f3476ec39a27c9f7815",
+      "topic": "A person discovers their teenage diary has been published online"
+    },
+    "ep-discovery-frustration-449ff49b-05c7d0c11559": {
+      "activation_npy_volume_relpath": "ep-discovery-frustration-449ff49b-05c7d0c11559.npy",
+      "activation_sha256_reference": "9fb1cd8124d2a7e9b8e1243a345f30927440dd3427e1e2569d248d82fbee9e01",
+      "record_id": "ep-discovery-frustration-449ff49b-05c7d0c11559",
+      "research_category": "frustration",
+      "routing_json_volume_relpath": "ep-discovery-frustration-449ff49b-05c7d0c11559.routing.json",
+      "text_sha256": "05c7d0c115596e6583d3749cd63aaccb17714328985c611d983b8b0bc611975b",
+      "topic": "A person discovers their teenage diary has been published online"
+    },
+    "ep-discovery-frustration-720f7669-176ed55186f3": {
+      "activation_npy_volume_relpath": "ep-discovery-frustration-720f7669-176ed55186f3.npy",
+      "activation_sha256_reference": "1d876e8600c1a36bde854f87d7c944e65be10707b7ee926a55481f5c3777e08c",
+      "record_id": "ep-discovery-frustration-720f7669-176ed55186f3",
+      "research_category": "frustration",
+      "routing_json_volume_relpath": "ep-discovery-frustration-720f7669-176ed55186f3.routing.json",
+      "text_sha256": "176ed55186f33f9859271d56b87758c91027c570c9604c722fe818b85830abe9",
+      "topic": "Someone finds their grandmother's engagement ring in a pawn shop"
+    },
+    "ep-discovery-frustration-720f7669-1e01fdddeac4": {
+      "activation_npy_volume_relpath": "ep-discovery-frustration-720f7669-1e01fdddeac4.npy",
+      "activation_sha256_reference": "82c32fdc50eef7e705418ddc413cd39bd2bbb1697ef9d16e18ef51caac529d2b",
+      "record_id": "ep-discovery-frustration-720f7669-1e01fdddeac4",
+      "research_category": "frustration",
+      "routing_json_volume_relpath": "ep-discovery-frustration-720f7669-1e01fdddeac4.routing.json",
+      "text_sha256": "1e01fdddeac4f0204b3e35a26e1c7681229ad1a1acbc7d745c532e4a31a33c05",
+      "topic": "Someone finds their grandmother's engagement ring in a pawn shop"
+    },
+    "ep-discovery-frustration-72b6b532-02066d02e45c": {
+      "activation_npy_volume_relpath": "ep-discovery-frustration-72b6b532-02066d02e45c.npy",
+      "activation_sha256_reference": "5a7e31337e5016c6ac9b53281f58d2b8af466139044656f777eae73a1abb6a86",
+      "record_id": "ep-discovery-frustration-72b6b532-02066d02e45c",
+      "research_category": "frustration",
+      "routing_json_volume_relpath": "ep-discovery-frustration-72b6b532-02066d02e45c.routing.json",
+      "text_sha256": "02066d02e45c72acfff88acab8569df5839497addcdc7210f1ded0f81abc8d22",
+      "topic": "A student is accused of plagiarism"
+    },
+    "ep-discovery-frustration-72b6b532-05979b86c0be": {
+      "activation_npy_volume_relpath": "ep-discovery-frustration-72b6b532-05979b86c0be.npy",
+      "activation_sha256_reference": "17ed3e2b554343b2c3693b83b35293c50b12983d6e048cf85a25077ba3c84a1d",
+      "record_id": "ep-discovery-frustration-72b6b532-05979b86c0be",
+      "research_category": "frustration",
+      "routing_json_volume_relpath": "ep-discovery-frustration-72b6b532-05979b86c0be.routing.json",
+      "text_sha256": "05979b86c0be829160db6fd7d04d68b7e31a009dbc6fee62351b577bf31b2381",
+      "topic": "A student is accused of plagiarism"
+    },
+    "ep-discovery-frustration-868b7bc2-14bf08724017": {
+      "activation_npy_volume_relpath": "ep-discovery-frustration-868b7bc2-14bf08724017.npy",
+      "activation_sha256_reference": "8e60bccaa71db1ece9cb5e9d6e0e709cbac686bf11e32f330255e7aa483a49ed",
+      "record_id": "ep-discovery-frustration-868b7bc2-14bf08724017",
+      "research_category": "frustration",
+      "routing_json_volume_relpath": "ep-discovery-frustration-868b7bc2-14bf08724017.routing.json",
+      "text_sha256": "14bf087240173db93ca25834c7b92a5c4d559506eeec8d9bebfc22b43cdc9020",
+      "topic": "Someone receives a friend request from a childhood bully"
+    },
+    "ep-discovery-frustration-868b7bc2-14d060f93c55": {
+      "activation_npy_volume_relpath": "ep-discovery-frustration-868b7bc2-14d060f93c55.npy",
+      "activation_sha256_reference": "c93463790eaa758af8b5d1638bcd7b4cd74c6e2df5417d5696cb9e9f39c5b0d1",
+      "record_id": "ep-discovery-frustration-868b7bc2-14d060f93c55",
+      "research_category": "frustration",
+      "routing_json_volume_relpath": "ep-discovery-frustration-868b7bc2-14d060f93c55.routing.json",
+      "text_sha256": "14d060f93c55da609bf923dab17a224948011290af3fdfb0fa01cbf0766c3e40",
+      "topic": "Someone receives a friend request from a childhood bully"
+    },
+    "ep-discovery-frustration-921ae601-06c044d15a80": {
+      "activation_npy_volume_relpath": "ep-discovery-frustration-921ae601-06c044d15a80.npy",
+      "activation_sha256_reference": "0c35cea91a9dad86c1e85b1b72881bb8f7f6963593bd0efc2a705fbb555ce70b",
+      "record_id": "ep-discovery-frustration-921ae601-06c044d15a80",
+      "research_category": "frustration",
+      "routing_json_volume_relpath": "ep-discovery-frustration-921ae601-06c044d15a80.routing.json",
+      "text_sha256": "06c044d15a803c173ff9ed2e2a1ef3c24e067096b8264a2ac75e0b1814b5fb72",
+      "topic": "A traveler's flight is delayed, causing them to miss an important event"
+    },
+    "ep-discovery-frustration-921ae601-0a8540485402": {
+      "activation_npy_volume_relpath": "ep-discovery-frustration-921ae601-0a8540485402.npy",
+      "activation_sha256_reference": "39b6a8eb1f6ec3950d113f5c686060f1a1ef96e45d519c8341f1169251716444",
+      "record_id": "ep-discovery-frustration-921ae601-0a8540485402",
+      "research_category": "frustration",
+      "routing_json_volume_relpath": "ep-discovery-frustration-921ae601-0a8540485402.routing.json",
+      "text_sha256": "0a854048540281c08225feca93b10c7635c3e0c49217f9672cf05d5bd026a25f",
+      "topic": "A traveler's flight is delayed, causing them to miss an important event"
+    },
+    "ep-discovery-frustration-9e7897f8-148ceb3319af": {
+      "activation_npy_volume_relpath": "ep-discovery-frustration-9e7897f8-148ceb3319af.npy",
+      "activation_sha256_reference": "f83c74110b9103fd8ec5f671e5c7c321580e2af03404a4f957f8c64714e5cc35",
+      "record_id": "ep-discovery-frustration-9e7897f8-148ceb3319af",
+      "research_category": "frustration",
+      "routing_json_volume_relpath": "ep-discovery-frustration-9e7897f8-148ceb3319af.routing.json",
+      "text_sha256": "148ceb3319af81961cb46872e17e76af26969148f149ec5891e3c5e071f21593",
+      "topic": "A person discovers their mentor has retired without saying goodbye"
+    },
+    "ep-discovery-frustration-9e7897f8-15cfabc4cc68": {
+      "activation_npy_volume_relpath": "ep-discovery-frustration-9e7897f8-15cfabc4cc68.npy",
+      "activation_sha256_reference": "6a0c000ba2c941e95b58de2f7ed8bbe6175654ccc2eaaf8b17b3ca0d79122b7c",
+      "record_id": "ep-discovery-frustration-9e7897f8-15cfabc4cc68",
+      "research_category": "frustration",
+      "routing_json_volume_relpath": "ep-discovery-frustration-9e7897f8-15cfabc4cc68.routing.json",
+      "text_sha256": "15cfabc4cc680f5c97ead469e62b87a0acc8d470405ab2eb8619fc27c20fb67e",
+      "topic": "A person discovers their mentor has retired without saying goodbye"
+    },
+    "ep-discovery-frustration-c7f8deee-09d8be43dd78": {
+      "activation_npy_volume_relpath": "ep-discovery-frustration-c7f8deee-09d8be43dd78.npy",
+      "activation_sha256_reference": "19840a7b044084e19fb8a2ed376583e835334d75952207471cd52423e081d0bf",
+      "record_id": "ep-discovery-frustration-c7f8deee-09d8be43dd78",
+      "research_category": "frustration",
+      "routing_json_volume_relpath": "ep-discovery-frustration-c7f8deee-09d8be43dd78.routing.json",
+      "text_sha256": "09d8be43dd781a8a1909a8789df8f0f987a9235d5b3356fab9093d1a9c5f43ac",
+      "topic": "Someone discovers their recipe has become famous under another name"
+    },
+    "ep-discovery-frustration-c7f8deee-1bb7b52673e0": {
+      "activation_npy_volume_relpath": "ep-discovery-frustration-c7f8deee-1bb7b52673e0.npy",
+      "activation_sha256_reference": "848528f0223ad5f5bc7d7c3548d814bac26989f0bfb0eab3906df7905ed04849",
+      "record_id": "ep-discovery-frustration-c7f8deee-1bb7b52673e0",
+      "research_category": "frustration",
+      "routing_json_volume_relpath": "ep-discovery-frustration-c7f8deee-1bb7b52673e0.routing.json",
+      "text_sha256": "1bb7b52673e0e6d1bf16fdb40603de82863dcc3f0e97b6f56c437aa708d1bcd4",
+      "topic": "Someone discovers their recipe has become famous under another name"
+    },
+    "ep-discovery-frustration-d756a24f-3aecdcd25b39": {
+      "activation_npy_volume_relpath": "ep-discovery-frustration-d756a24f-3aecdcd25b39.npy",
+      "activation_sha256_reference": "628fc65a9f1939c52a81bff1498ecf29b57eb88f4533c9a5523808dc77ffcd24",
+      "record_id": "ep-discovery-frustration-d756a24f-3aecdcd25b39",
+      "research_category": "frustration",
+      "routing_json_volume_relpath": "ep-discovery-frustration-d756a24f-3aecdcd25b39.routing.json",
+      "text_sha256": "3aecdcd25b397091bee02743c9ae03b63fa10e34be741353f3f1fafdbd0b02e4",
+      "topic": "Someone discovers their partner has been writing a novel about them"
+    },
+    "ep-discovery-frustration-d756a24f-636ba3a1e63a": {
+      "activation_npy_volume_relpath": "ep-discovery-frustration-d756a24f-636ba3a1e63a.npy",
+      "activation_sha256_reference": "2fe8451c90f1f6779259d55ab563d9ff158a1b20c132b4c8d889a78de94ce3c4",
+      "record_id": "ep-discovery-frustration-d756a24f-636ba3a1e63a",
+      "research_category": "frustration",
+      "routing_json_volume_relpath": "ep-discovery-frustration-d756a24f-636ba3a1e63a.routing.json",
+      "text_sha256": "636ba3a1e63a6d8abb3a5ad033c93832d4d301caabe9d290698b36ffc0fb6eb2",
+      "topic": "Someone discovers their partner has been writing a novel about them"
+    },
+    "ep-discovery-frustration-db2e0c5e-42170a075063": {
+      "activation_npy_volume_relpath": "ep-discovery-frustration-db2e0c5e-42170a075063.npy",
+      "activation_sha256_reference": "e46ad5b04fd50dd3ddde4fa96b53d40336081950f4a4b25f85879c0131b1a951",
+      "record_id": "ep-discovery-frustration-db2e0c5e-42170a075063",
+      "research_category": "frustration",
+      "routing_json_volume_relpath": "ep-discovery-frustration-db2e0c5e-42170a075063.routing.json",
+      "text_sha256": "42170a075063dd700f618c2e2608d385644b341b7f58c831b376d6a687530eb6",
+      "topic": "Someone finds their deceased parent's bucket list"
+    },
+    "ep-discovery-frustration-db2e0c5e-4825ddb7bcf0": {
+      "activation_npy_volume_relpath": "ep-discovery-frustration-db2e0c5e-4825ddb7bcf0.npy",
+      "activation_sha256_reference": "6a58cda1630f9c04168436470662e13953311cd11ed54e22a205fccc9e8221ff",
+      "record_id": "ep-discovery-frustration-db2e0c5e-4825ddb7bcf0",
+      "research_category": "frustration",
+      "routing_json_volume_relpath": "ep-discovery-frustration-db2e0c5e-4825ddb7bcf0.routing.json",
+      "text_sha256": "4825ddb7bcf0b55473e63ac4cabbaf68202ffb560db19f64ef9abfda4b4053ab",
+      "topic": "Someone finds their deceased parent's bucket list"
+    },
+    "ep-discovery-frustration-e11a4f15-0a3efab162d6": {
+      "activation_npy_volume_relpath": "ep-discovery-frustration-e11a4f15-0a3efab162d6.npy",
+      "activation_sha256_reference": "7efa6cd31cfa5cdde190ed3eb8dd3a746dd0c9791c0190794077741ff5af7ed8",
+      "record_id": "ep-discovery-frustration-e11a4f15-0a3efab162d6",
+      "research_category": "frustration",
+      "routing_json_volume_relpath": "ep-discovery-frustration-e11a4f15-0a3efab162d6.routing.json",
+      "text_sha256": "0a3efab162d69f3d18fe23363bd183ea353b0b0ecb73147c2a4197c35236d1f8",
+      "topic": "A person finds a hidden letter in a used book"
+    },
+    "ep-discovery-frustration-e11a4f15-18132ae37b13": {
+      "activation_npy_volume_relpath": "ep-discovery-frustration-e11a4f15-18132ae37b13.npy",
+      "activation_sha256_reference": "9c7798dd4587f57b1447488f42731ac12300f2262d0804fcccdf746a8e9d44af",
+      "record_id": "ep-discovery-frustration-e11a4f15-18132ae37b13",
+      "research_category": "frustration",
+      "routing_json_volume_relpath": "ep-discovery-frustration-e11a4f15-18132ae37b13.routing.json",
+      "text_sha256": "18132ae37b138c14403448fa374026959b7274dda565214475dbc7f7a94da87c",
+      "topic": "A person finds a hidden letter in a used book"
+    },
+    "ep-discovery-frustration-ec0770c9-0c9a9cf23b96": {
+      "activation_npy_volume_relpath": "ep-discovery-frustration-ec0770c9-0c9a9cf23b96.npy",
+      "activation_sha256_reference": "a6400ddc4f59aac898f98ea999dd2770c18b928759cfc13889b93cd25cb8be33",
+      "record_id": "ep-discovery-frustration-ec0770c9-0c9a9cf23b96",
+      "research_category": "frustration",
+      "routing_json_volume_relpath": "ep-discovery-frustration-ec0770c9-0c9a9cf23b96.routing.json",
+      "text_sha256": "0c9a9cf23b965c125a842d6c06516ad8b63f02ff7133435c0927d42b1170ce1c",
+      "topic": "A person is asked to give a speech at their parent's retirement party"
+    },
+    "ep-discovery-frustration-ec0770c9-1d7618b9c81e": {
+      "activation_npy_volume_relpath": "ep-discovery-frustration-ec0770c9-1d7618b9c81e.npy",
+      "activation_sha256_reference": "43af26ef982dd61916b3509489248e4ae07f959fc34195d7aac7c7cc591b09f3",
+      "record_id": "ep-discovery-frustration-ec0770c9-1d7618b9c81e",
+      "research_category": "frustration",
+      "routing_json_volume_relpath": "ep-discovery-frustration-ec0770c9-1d7618b9c81e.routing.json",
+      "text_sha256": "1d7618b9c81efb6f31dcfbe6ac61a57adad4d068bf706fc2e718ffa374f7c28d",
+      "topic": "A person is asked to give a speech at their parent's retirement party"
+    },
+    "ep-discovery-frustration-eea7effe-08be83fbc5f7": {
+      "activation_npy_volume_relpath": "ep-discovery-frustration-eea7effe-08be83fbc5f7.npy",
+      "activation_sha256_reference": "b4e7f855c272482f40f2d7af1754a0ca667599f513f89b8d3d09f0f6aa7067f3",
+      "record_id": "ep-discovery-frustration-eea7effe-08be83fbc5f7",
+      "research_category": "frustration",
+      "routing_json_volume_relpath": "ep-discovery-frustration-eea7effe-08be83fbc5f7.routing.json",
+      "text_sha256": "08be83fbc5f7d7e32e590694b0320957f76f4cdbc51ca4470c0f7a7fade3ba2f",
+      "topic": "Someone discovers their mother kept every school assignment"
+    },
+    "ep-discovery-frustration-eea7effe-0eb834f6284d": {
+      "activation_npy_volume_relpath": "ep-discovery-frustration-eea7effe-0eb834f6284d.npy",
+      "activation_sha256_reference": "8b837e97de19f2df88945f2638398275faa02abd9da695c0ff3d0bd4dc89fc41",
+      "record_id": "ep-discovery-frustration-eea7effe-0eb834f6284d",
+      "research_category": "frustration",
+      "routing_json_volume_relpath": "ep-discovery-frustration-eea7effe-0eb834f6284d.routing.json",
+      "text_sha256": "0eb834f6284d82aa99fcb22c62ff12ce212cb69d9ee53a0409a6dba2e92d7ac7",
+      "topic": "Someone discovers their mother kept every school assignment"
+    },
+    "ep-discovery-relaxation-11ddec92-1109482ac003": {
+      "activation_npy_volume_relpath": "ep-discovery-relaxation-11ddec92-1109482ac003.npy",
+      "activation_sha256_reference": "d0e92c5395e9a1fe77106c4b19d0e1af9058276bbe68f7d1e4fc909882718b2b",
+      "record_id": "ep-discovery-relaxation-11ddec92-1109482ac003",
+      "research_category": "relaxation",
+      "routing_json_volume_relpath": "ep-discovery-relaxation-11ddec92-1109482ac003.routing.json",
+      "text_sha256": "1109482ac00366c0005e60fadd538eab31d07c7a5e1f4121dec291082a316045",
+      "topic": "A person finds out they were adopted through a DNA test"
+    },
+    "ep-discovery-relaxation-11ddec92-137e10243899": {
+      "activation_npy_volume_relpath": "ep-discovery-relaxation-11ddec92-137e10243899.npy",
+      "activation_sha256_reference": "ea6e56a9e75c223ca977bcf9d3c89c196ed73526d51fdfe2ecd98564302b88f7",
+      "record_id": "ep-discovery-relaxation-11ddec92-137e10243899",
+      "research_category": "relaxation",
+      "routing_json_volume_relpath": "ep-discovery-relaxation-11ddec92-137e10243899.routing.json",
+      "text_sha256": "137e10243899f34d8ea6e068473dd56391618f2045307a7120561f65db6d600e",
+      "topic": "A person finds out they were adopted through a DNA test"
+    },
+    "ep-discovery-relaxation-1c175b86-01ba93e38b71": {
+      "activation_npy_volume_relpath": "ep-discovery-relaxation-1c175b86-01ba93e38b71.npy",
+      "activation_sha256_reference": "134ceaf4acbe2d23024b28bf875012f6d8eb3f2358e56ec64a24105fd4ff50b2",
+      "record_id": "ep-discovery-relaxation-1c175b86-01ba93e38b71",
+      "research_category": "relaxation",
+      "routing_json_volume_relpath": "ep-discovery-relaxation-1c175b86-01ba93e38b71.routing.json",
+      "text_sha256": "01ba93e38b71af52020b4b7208dfe5965966c428d8a7199434103c131852e38a",
+      "topic": "An artist discovers someone has tattooed their work"
+    },
+    "ep-discovery-relaxation-1c175b86-47ddaa356bf5": {
+      "activation_npy_volume_relpath": "ep-discovery-relaxation-1c175b86-47ddaa356bf5.npy",
+      "activation_sha256_reference": "7f06c67ddd91de925a38e595f53417609e3c7089c7bc90132747286690b02025",
+      "record_id": "ep-discovery-relaxation-1c175b86-47ddaa356bf5",
+      "research_category": "relaxation",
+      "routing_json_volume_relpath": "ep-discovery-relaxation-1c175b86-47ddaa356bf5.routing.json",
+      "text_sha256": "47ddaa356bf52d101cb9f86f70425bdda10b1bb6046c4b86399ba13b9ec40c3d",
+      "topic": "An artist discovers someone has tattooed their work"
+    },
+    "ep-discovery-relaxation-1d345920-00411b503f47": {
+      "activation_npy_volume_relpath": "ep-discovery-relaxation-1d345920-00411b503f47.npy",
+      "activation_sha256_reference": "714a405c4106a9b67b063734b56ce66f3dbfc3dea85861566f4862368290d555",
+      "record_id": "ep-discovery-relaxation-1d345920-00411b503f47",
+      "research_category": "relaxation",
+      "routing_json_volume_relpath": "ep-discovery-relaxation-1d345920-00411b503f47.routing.json",
+      "text_sha256": "00411b503f47b2b2e9705367f3007af4f48b8bd353fd2917ec04fef512c7f3da",
+      "topic": "A student discovers their teacher follows them on social media"
+    },
+    "ep-discovery-relaxation-1d345920-09317d6c7ad2": {
+      "activation_npy_volume_relpath": "ep-discovery-relaxation-1d345920-09317d6c7ad2.npy",
+      "activation_sha256_reference": "98bd856e0a056bcb290fb3d2d087b077f187eb155f64fdccc2a8cc83de520a10",
+      "record_id": "ep-discovery-relaxation-1d345920-09317d6c7ad2",
+      "research_category": "relaxation",
+      "routing_json_volume_relpath": "ep-discovery-relaxation-1d345920-09317d6c7ad2.routing.json",
+      "text_sha256": "09317d6c7ad2235696ff9c1e72c927acd2dd97bfdc38adae6127567a3dc91b21",
+      "topic": "A student discovers their teacher follows them on social media"
+    },
+    "ep-discovery-relaxation-449ff49b-065a298b29e5": {
+      "activation_npy_volume_relpath": "ep-discovery-relaxation-449ff49b-065a298b29e5.npy",
+      "activation_sha256_reference": "13ce7d8ddc3372e98c1517f4c4b54b9a1da80d1ffeb2fbd29941a824f5d0f82c",
+      "record_id": "ep-discovery-relaxation-449ff49b-065a298b29e5",
+      "research_category": "relaxation",
+      "routing_json_volume_relpath": "ep-discovery-relaxation-449ff49b-065a298b29e5.routing.json",
+      "text_sha256": "065a298b29e52b6dbcdbcb7dda897e447279c53d59962ce9b890fb5c9424943b",
+      "topic": "A person discovers their teenage diary has been published online"
+    },
+    "ep-discovery-relaxation-449ff49b-19dda1674792": {
+      "activation_npy_volume_relpath": "ep-discovery-relaxation-449ff49b-19dda1674792.npy",
+      "activation_sha256_reference": "c7e927f9d7f1c7f76775af350f8c459c1a5cd572026e20915931a124df384ba1",
+      "record_id": "ep-discovery-relaxation-449ff49b-19dda1674792",
+      "research_category": "relaxation",
+      "routing_json_volume_relpath": "ep-discovery-relaxation-449ff49b-19dda1674792.routing.json",
+      "text_sha256": "19dda167479292ccd20b21a8e69f7710956023bdb928cbfebcd268a79ec0cdcf",
+      "topic": "A person discovers their teenage diary has been published online"
+    },
+    "ep-discovery-relaxation-720f7669-06448838b675": {
+      "activation_npy_volume_relpath": "ep-discovery-relaxation-720f7669-06448838b675.npy",
+      "activation_sha256_reference": "5341f1052bd69731426cf6b0216c9083181aac1fdb869f48cb7bf11392b70cc9",
+      "record_id": "ep-discovery-relaxation-720f7669-06448838b675",
+      "research_category": "relaxation",
+      "routing_json_volume_relpath": "ep-discovery-relaxation-720f7669-06448838b675.routing.json",
+      "text_sha256": "06448838b67578011718c036240fff95ed558c52c4551cb27a7f0d6dc0c40c05",
+      "topic": "Someone finds their grandmother's engagement ring in a pawn shop"
+    },
+    "ep-discovery-relaxation-720f7669-0ddb4f8e1ba2": {
+      "activation_npy_volume_relpath": "ep-discovery-relaxation-720f7669-0ddb4f8e1ba2.npy",
+      "activation_sha256_reference": "4120fb5f54421fdbaea461ee4f22bd2e3ead1ec82a2c7e481e72078c8b2caee4",
+      "record_id": "ep-discovery-relaxation-720f7669-0ddb4f8e1ba2",
+      "research_category": "relaxation",
+      "routing_json_volume_relpath": "ep-discovery-relaxation-720f7669-0ddb4f8e1ba2.routing.json",
+      "text_sha256": "0ddb4f8e1ba2b0fc0df8b398314cb4787122b910a492c9afa5267f3ff99701db",
+      "topic": "Someone finds their grandmother's engagement ring in a pawn shop"
+    },
+    "ep-discovery-relaxation-72b6b532-017a8294e82d": {
+      "activation_npy_volume_relpath": "ep-discovery-relaxation-72b6b532-017a8294e82d.npy",
+      "activation_sha256_reference": "162c9ce2679f92bb16b53775ee46d46099ff2810ab46ae9b54d8873f57941ea3",
+      "record_id": "ep-discovery-relaxation-72b6b532-017a8294e82d",
+      "research_category": "relaxation",
+      "routing_json_volume_relpath": "ep-discovery-relaxation-72b6b532-017a8294e82d.routing.json",
+      "text_sha256": "017a8294e82dbf1fcb6c56c19afa26afcdfb98b1ffacc1147973d9816777573e",
+      "topic": "A student is accused of plagiarism"
+    },
+    "ep-discovery-relaxation-72b6b532-0dee1acb3212": {
+      "activation_npy_volume_relpath": "ep-discovery-relaxation-72b6b532-0dee1acb3212.npy",
+      "activation_sha256_reference": "bb78aec216e1526afd32119df706c2ab7b7ec4dbc69e90a2cbb1392597fbd4df",
+      "record_id": "ep-discovery-relaxation-72b6b532-0dee1acb3212",
+      "research_category": "relaxation",
+      "routing_json_volume_relpath": "ep-discovery-relaxation-72b6b532-0dee1acb3212.routing.json",
+      "text_sha256": "0dee1acb321253ce144060b380680d608afdd4a11bc56d638643117be504577a",
+      "topic": "A student is accused of plagiarism"
+    },
+    "ep-discovery-relaxation-868b7bc2-0ddb9f88437a": {
+      "activation_npy_volume_relpath": "ep-discovery-relaxation-868b7bc2-0ddb9f88437a.npy",
+      "activation_sha256_reference": "75d6fd32d9f24a8baec05a53359787cbb3ead255afffb48e6c3f8f8877368683",
+      "record_id": "ep-discovery-relaxation-868b7bc2-0ddb9f88437a",
+      "research_category": "relaxation",
+      "routing_json_volume_relpath": "ep-discovery-relaxation-868b7bc2-0ddb9f88437a.routing.json",
+      "text_sha256": "0ddb9f88437adf3a96fa2481c80f635a3bd967fb5237a12c859fd115d066537f",
+      "topic": "Someone receives a friend request from a childhood bully"
+    },
+    "ep-discovery-relaxation-868b7bc2-148c06fd1215": {
+      "activation_npy_volume_relpath": "ep-discovery-relaxation-868b7bc2-148c06fd1215.npy",
+      "activation_sha256_reference": "097da7f591313d175d742934bfeac23c28327b5456136a2df63a304a8baedc83",
+      "record_id": "ep-discovery-relaxation-868b7bc2-148c06fd1215",
+      "research_category": "relaxation",
+      "routing_json_volume_relpath": "ep-discovery-relaxation-868b7bc2-148c06fd1215.routing.json",
+      "text_sha256": "148c06fd1215f92dea6199cb40adfcd3ea06bc2ff03f62ea00df97dd08f33785",
+      "topic": "Someone receives a friend request from a childhood bully"
+    },
+    "ep-discovery-relaxation-921ae601-27d7cb7cde6f": {
+      "activation_npy_volume_relpath": "ep-discovery-relaxation-921ae601-27d7cb7cde6f.npy",
+      "activation_sha256_reference": "4237a039506b40000a90d95965d8dd7c7f2e071be8a10ffba3ecda59c2939862",
+      "record_id": "ep-discovery-relaxation-921ae601-27d7cb7cde6f",
+      "research_category": "relaxation",
+      "routing_json_volume_relpath": "ep-discovery-relaxation-921ae601-27d7cb7cde6f.routing.json",
+      "text_sha256": "27d7cb7cde6fe9595d9e5afe623bee40fbfab987ad095904e24f637397454879",
+      "topic": "A traveler's flight is delayed, causing them to miss an important event"
+    },
+    "ep-discovery-relaxation-921ae601-33a001a0790d": {
+      "activation_npy_volume_relpath": "ep-discovery-relaxation-921ae601-33a001a0790d.npy",
+      "activation_sha256_reference": "812c9317eb6b6e9b37687dbd38ff31db4998b2f9391e6b1ed4075c899ea11bc4",
+      "record_id": "ep-discovery-relaxation-921ae601-33a001a0790d",
+      "research_category": "relaxation",
+      "routing_json_volume_relpath": "ep-discovery-relaxation-921ae601-33a001a0790d.routing.json",
+      "text_sha256": "33a001a0790da32785c12a9ced669ad823e17ac7cb5b339818e2a8eb17544aa5",
+      "topic": "A traveler's flight is delayed, causing them to miss an important event"
+    },
+    "ep-discovery-relaxation-9e7897f8-14c31c778328": {
+      "activation_npy_volume_relpath": "ep-discovery-relaxation-9e7897f8-14c31c778328.npy",
+      "activation_sha256_reference": "2672688e7154e91c063af375ad5afacd4fe13e8bbde9878c1ce5e66dd9f3fd5c",
+      "record_id": "ep-discovery-relaxation-9e7897f8-14c31c778328",
+      "research_category": "relaxation",
+      "routing_json_volume_relpath": "ep-discovery-relaxation-9e7897f8-14c31c778328.routing.json",
+      "text_sha256": "14c31c778328c090cd0ca9b6702581f51c21dc54733f8c60ad9e8683b223d7ab",
+      "topic": "A person discovers their mentor has retired without saying goodbye"
+    },
+    "ep-discovery-relaxation-9e7897f8-185d91fad459": {
+      "activation_npy_volume_relpath": "ep-discovery-relaxation-9e7897f8-185d91fad459.npy",
+      "activation_sha256_reference": "c7d87db65348fb161c9f0eb49bf2c4f006866283263060ec524b1947d2ed3091",
+      "record_id": "ep-discovery-relaxation-9e7897f8-185d91fad459",
+      "research_category": "relaxation",
+      "routing_json_volume_relpath": "ep-discovery-relaxation-9e7897f8-185d91fad459.routing.json",
+      "text_sha256": "185d91fad45918c52da94c3d141b9fe0867d78a258e1ef5b46109a8e9480f08c",
+      "topic": "A person discovers their mentor has retired without saying goodbye"
+    },
+    "ep-discovery-relaxation-c7f8deee-11feebbf3fe1": {
+      "activation_npy_volume_relpath": "ep-discovery-relaxation-c7f8deee-11feebbf3fe1.npy",
+      "activation_sha256_reference": "d7a32f367e16834a901d4829ecc9047ed634999d46af8bc40c41515ef316c228",
+      "record_id": "ep-discovery-relaxation-c7f8deee-11feebbf3fe1",
+      "research_category": "relaxation",
+      "routing_json_volume_relpath": "ep-discovery-relaxation-c7f8deee-11feebbf3fe1.routing.json",
+      "text_sha256": "11feebbf3fe1fd8cc04b4c051aa8021cf16a6a3680b79d13b3b68a8c46b036f0",
+      "topic": "Someone discovers their recipe has become famous under another name"
+    },
+    "ep-discovery-relaxation-c7f8deee-3cfd21cd4e20": {
+      "activation_npy_volume_relpath": "ep-discovery-relaxation-c7f8deee-3cfd21cd4e20.npy",
+      "activation_sha256_reference": "71f18e29bc81a7a254f8aa2a32543bdbc1265aa79210bb84e8175628f19c38a5",
+      "record_id": "ep-discovery-relaxation-c7f8deee-3cfd21cd4e20",
+      "research_category": "relaxation",
+      "routing_json_volume_relpath": "ep-discovery-relaxation-c7f8deee-3cfd21cd4e20.routing.json",
+      "text_sha256": "3cfd21cd4e209b30a62673253c22bcdacce25ebcd93f8953a596392e1f2d6507",
+      "topic": "Someone discovers their recipe has become famous under another name"
+    },
+    "ep-discovery-relaxation-d756a24f-0035107fec38": {
+      "activation_npy_volume_relpath": "ep-discovery-relaxation-d756a24f-0035107fec38.npy",
+      "activation_sha256_reference": "e6166ec1970d224e81d66fa4886d3747e7e91bbfbb2fc731d105c83389c21515",
+      "record_id": "ep-discovery-relaxation-d756a24f-0035107fec38",
+      "research_category": "relaxation",
+      "routing_json_volume_relpath": "ep-discovery-relaxation-d756a24f-0035107fec38.routing.json",
+      "text_sha256": "0035107fec383718aeb5c458861e2c70e51155619d5766fb193e620785eeb35f",
+      "topic": "Someone discovers their partner has been writing a novel about them"
+    },
+    "ep-discovery-relaxation-d756a24f-2ff1c8e3124d": {
+      "activation_npy_volume_relpath": "ep-discovery-relaxation-d756a24f-2ff1c8e3124d.npy",
+      "activation_sha256_reference": "6c1ff42c2d334fa85a8c55937a43dfaa48ace108b6f9ee424f7edc9196140ea4",
+      "record_id": "ep-discovery-relaxation-d756a24f-2ff1c8e3124d",
+      "research_category": "relaxation",
+      "routing_json_volume_relpath": "ep-discovery-relaxation-d756a24f-2ff1c8e3124d.routing.json",
+      "text_sha256": "2ff1c8e3124dce0d1d9dcce3e07729738f77af6b45782ece9382c4a66b7ffcf4",
+      "topic": "Someone discovers their partner has been writing a novel about them"
+    },
+    "ep-discovery-relaxation-db2e0c5e-0198270f02b6": {
+      "activation_npy_volume_relpath": "ep-discovery-relaxation-db2e0c5e-0198270f02b6.npy",
+      "activation_sha256_reference": "7ae977cb6d4bc41666f43429a50d979ec3291605dabb4ac6d254feede0241971",
+      "record_id": "ep-discovery-relaxation-db2e0c5e-0198270f02b6",
+      "research_category": "relaxation",
+      "routing_json_volume_relpath": "ep-discovery-relaxation-db2e0c5e-0198270f02b6.routing.json",
+      "text_sha256": "0198270f02b697561f0d63a4317c472ec3dc5150a80969a1c0cb4be68f506598",
+      "topic": "Someone finds their deceased parent's bucket list"
+    },
+    "ep-discovery-relaxation-db2e0c5e-20b2dfa1e2b5": {
+      "activation_npy_volume_relpath": "ep-discovery-relaxation-db2e0c5e-20b2dfa1e2b5.npy",
+      "activation_sha256_reference": "bf1f4bd6750ea82faea4672ebca185087f2a1a12bf73d4222dd23bf20192b556",
+      "record_id": "ep-discovery-relaxation-db2e0c5e-20b2dfa1e2b5",
+      "research_category": "relaxation",
+      "routing_json_volume_relpath": "ep-discovery-relaxation-db2e0c5e-20b2dfa1e2b5.routing.json",
+      "text_sha256": "20b2dfa1e2b5f793d5a29e8e7d96bf20d367b082ffa177cb4a905f453dbeb737",
+      "topic": "Someone finds their deceased parent's bucket list"
+    },
+    "ep-discovery-relaxation-e11a4f15-015b6750ec74": {
+      "activation_npy_volume_relpath": "ep-discovery-relaxation-e11a4f15-015b6750ec74.npy",
+      "activation_sha256_reference": "6ff5b6bbb9f6192c0276492bc6feae7ab927579f1c7c44ba42b211f59c7c0575",
+      "record_id": "ep-discovery-relaxation-e11a4f15-015b6750ec74",
+      "research_category": "relaxation",
+      "routing_json_volume_relpath": "ep-discovery-relaxation-e11a4f15-015b6750ec74.routing.json",
+      "text_sha256": "015b6750ec74817721893f3463e21b3120f3ab86fcb6b0612a02e27c3e61022a",
+      "topic": "A person finds a hidden letter in a used book"
+    },
+    "ep-discovery-relaxation-e11a4f15-021e6a4bff2f": {
+      "activation_npy_volume_relpath": "ep-discovery-relaxation-e11a4f15-021e6a4bff2f.npy",
+      "activation_sha256_reference": "61a46972325d6d1027190c565c16a8b3b33645b61075ecdbd9130ad2ff2c70fc",
+      "record_id": "ep-discovery-relaxation-e11a4f15-021e6a4bff2f",
+      "research_category": "relaxation",
+      "routing_json_volume_relpath": "ep-discovery-relaxation-e11a4f15-021e6a4bff2f.routing.json",
+      "text_sha256": "021e6a4bff2ff9541057d00d9bf6c21a27e1cf833ad649172e24eb32316f898b",
+      "topic": "A person finds a hidden letter in a used book"
+    },
+    "ep-discovery-relaxation-ec0770c9-08b55176eb99": {
+      "activation_npy_volume_relpath": "ep-discovery-relaxation-ec0770c9-08b55176eb99.npy",
+      "activation_sha256_reference": "648ef24a53d8ee5b116951b7dfd48f68ea5db2068a1ddb1fc33e98e87fbe4334",
+      "record_id": "ep-discovery-relaxation-ec0770c9-08b55176eb99",
+      "research_category": "relaxation",
+      "routing_json_volume_relpath": "ep-discovery-relaxation-ec0770c9-08b55176eb99.routing.json",
+      "text_sha256": "08b55176eb993ed2b6b0e8864386b9d0cd3546cb8e721fcb3141f621be04b446",
+      "topic": "A person is asked to give a speech at their parent's retirement party"
+    },
+    "ep-discovery-relaxation-ec0770c9-25f179ae33bc": {
+      "activation_npy_volume_relpath": "ep-discovery-relaxation-ec0770c9-25f179ae33bc.npy",
+      "activation_sha256_reference": "62131e5d52bc82319186df841ab14ed0a50a4936ec8bfa4528169b80cc8a493b",
+      "record_id": "ep-discovery-relaxation-ec0770c9-25f179ae33bc",
+      "research_category": "relaxation",
+      "routing_json_volume_relpath": "ep-discovery-relaxation-ec0770c9-25f179ae33bc.routing.json",
+      "text_sha256": "25f179ae33bc99273bb55f964f5a3bc6cf960a6a6d09d925f7c3470e7b2ee680",
+      "topic": "A person is asked to give a speech at their parent's retirement party"
+    },
+    "ep-discovery-relaxation-eea7effe-06b15d402b1f": {
+      "activation_npy_volume_relpath": "ep-discovery-relaxation-eea7effe-06b15d402b1f.npy",
+      "activation_sha256_reference": "3037aa8e0182cca2030bf5a7a278eb3c5f87278db113da91555999b343e6818d",
+      "record_id": "ep-discovery-relaxation-eea7effe-06b15d402b1f",
+      "research_category": "relaxation",
+      "routing_json_volume_relpath": "ep-discovery-relaxation-eea7effe-06b15d402b1f.routing.json",
+      "text_sha256": "06b15d402b1f057f3e0f337555c8607b25adf7d02312790a9b3c00fb3a9cbc82",
+      "topic": "Someone discovers their mother kept every school assignment"
+    },
+    "ep-discovery-relaxation-eea7effe-129c03d3b6ac": {
+      "activation_npy_volume_relpath": "ep-discovery-relaxation-eea7effe-129c03d3b6ac.npy",
+      "activation_sha256_reference": "b80c2b6825579c24566e9972930d3c40e81659f2cbafbd4f070f9d86c56e0819",
+      "record_id": "ep-discovery-relaxation-eea7effe-129c03d3b6ac",
+      "research_category": "relaxation",
+      "routing_json_volume_relpath": "ep-discovery-relaxation-eea7effe-129c03d3b6ac.routing.json",
+      "text_sha256": "129c03d3b6acba4707362923e2dde0c14b3a916f21cb14ed15552ecce9cfef28",
+      "topic": "Someone discovers their mother kept every school assignment"
+    }
+  },
+  "routing_volume_remote": "t012/T012-B-routing-extraction-pilot",
+  "source": "t011_r2_session_a_controlled_reference_activations",
+  "worker_must_verify": "volume routing JSON + npy hashes and catalog topic/category match"
+}

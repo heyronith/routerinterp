@@ -1,0 +1,32 @@
+{
+  "activations_remote": "t012/T012-B-routing-extraction-pilot",
+  "analysis_entry": "routerinterp.representations.t012.analysis_d.analyze_t012_d_from_directories",
+  "app_name": "routerinterp-t012-d-cpu-corrected-analysis",
+  "calibration_spec_keys": [
+    "n_sims_pure_null",
+    "n_sims_scenario",
+    "n_topics",
+    "n_per_topic",
+    "n_transitions",
+    "n_null_resamples_ci_smoke",
+    "n_null_resamples_modal",
+    "alpha",
+    "family_size",
+    "seeds",
+    "tolerances",
+    "resource_limits"
+  ],
+  "calibration_spec_present": 1,
+  "git_commit_sha": "9493d395f81d744ddaf988e6488752e56f125c4c",
+  "n_null_resamples": 4999,
+  "n_null_resamples_min": 2000,
+  "output_remote": "t012/T012-D-corrected-exploratory-analysis",
+  "paid_execution_authorized": 0,
+  "projected_envelope_usd": 7.0,
+  "require_green_ci_at_launch_sha": 1,
+  "routing_remote": "t012/T012-B-routing-extraction-pilot",
+  "run_id": "T012-D-corrected-exploratory-analysis",
+  "task_id": "T012-D",
+  "texts_n": 120,
+  "texts_required": 1
+}

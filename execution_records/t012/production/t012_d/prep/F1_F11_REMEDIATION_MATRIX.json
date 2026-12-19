@@ -1,0 +1,61 @@
+{
+  "findings": {
+    "F1": {
+      "action": "contrast_mask_and_labels + expected n asserts",
+      "severity": "Major",
+      "status": "remediated"
+    },
+    "F10": {
+      "action": "baseline-centered profiles; co-temporal rename",
+      "severity": "Advisory",
+      "status": "implemented"
+    },
+    "F11": {
+      "action": "signed vs unsigned noted exploratory-only in amendment",
+      "severity": "Advisory",
+      "status": "documented"
+    },
+    "F2": {
+      "action": "adjusted rank regression in Holm path; texts fail-closed",
+      "severity": "Major",
+      "status": "remediated"
+    },
+    "F3": {
+      "action": "wild cluster bootstrap-t + matched trajectory controls",
+      "severity": "Major",
+      "status": "remediated"
+    },
+    "F4": {
+      "action": "b9457e3 chronology; supersession notice; exploratory labels",
+      "severity": "Major",
+      "status": "remediated"
+    },
+    "F5": {
+      "action": "seal flags; inverted field fixed; routing/activation manifest",
+      "severity": "Major",
+      "status": "remediated"
+    },
+    "F6": {
+      "action": "T012-D Modal worker + launcher + mocked authorized branch",
+      "severity": "Major",
+      "status": "remediated"
+    },
+    "F7": {
+      "action": "attributable spend corrected to $0.138474",
+      "severity": "Minor",
+      "status": "remediated"
+    },
+    "F8": {
+      "action": "process deviations documented",
+      "severity": "Minor",
+      "status": "remediated"
+    },
+    "F9": {
+      "action": "stream_seed(key, stream) hashing",
+      "severity": "Minor",
+      "status": "implemented"
+    }
+  },
+  "review": "IER-02",
+  "task": "T012-D"
+}

@@ -4,6 +4,18 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T012-D — Comprehensive statistical and execution remediation (2026-12-19)
+
+- Applied IER-02 review unchanged; remediated F1–F8 and implemented F9–F11.
+- Froze exploratory amendment `T012-D-STAT-01` before recomputation: contrast
+  masks (120/120/60), adjusted rank regression, null-restricted wild
+  cluster bootstrap-t, Freedman–Lane sensitivity, Holm family=9.
+- Matched controls, diagnostics, routing/activation manifests, chronology
+  bind to `b9457e3`, T012-B association supersession, spend `$0.138474`.
+- Modal CPU worker + launcher (T011-R2 lifecycle); CI smoke + Modal
+  calibration suite; paid auth disabled. Evidence
+  `execution_records/t012/production/t012_d/`. No genuine recomputation.
+
 ### T012-C — Statistical integrity correction (2026-12-19)
 
 - Preserved T012-B production artifacts; sealed original Modal analyze

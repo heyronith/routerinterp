@@ -1,0 +1,52 @@
+{
+  "authorized": 0,
+  "scenarios": [
+    "pure_null",
+    "planted_association",
+    "off_contrast_signal",
+    "topic_confound",
+    "depth_confound",
+    "lexical_confound",
+    "previous_routing_confound",
+    "autocorr_heteroskedasticity_hetero_topic",
+    "all_null_nine_test_family",
+    "mixed_null_nine_test_family",
+    "missing_duplicate_corrupted_nonfinite_inputs"
+  ],
+  "spec": {
+    "alpha": 0.05,
+    "family_size": 9,
+    "n_null_resamples_ci_smoke": 64,
+    "n_null_resamples_modal": 2000,
+    "n_per_topic": 8,
+    "n_sims_pure_null": 300,
+    "n_sims_scenario": 200,
+    "n_topics": 15,
+    "n_transitions": 7,
+    "resource_limits": {
+      "ci_smoke_max_resamples": 48,
+      "ci_smoke_max_sims": 8,
+      "modal_only_for_full_suite": 1
+    },
+    "seeds": {
+      "all_null_family": 20261228,
+      "depth_confound": 20261224,
+      "hetero": 20261227,
+      "lexical_confound": 20261225,
+      "mixed_null_family": 20261229,
+      "off_contrast": 20261222,
+      "planted": 20261221,
+      "prev_routing_confound": 20261226,
+      "pure_null": 20261220,
+      "topic_confound": 20261223
+    },
+    "tolerances": {
+      "fwer_all_null_max": 0.1,
+      "planted_power_min": 0.5,
+      "pure_null_reject_rate_max": 0.1,
+      "pure_null_reject_rate_target": 0.05
+    }
+  },
+  "success_criterion": "Reject-rate and FWER within tolerances with Monte Carlo SE; suite completion alone is insufficient.",
+  "suite": "modal_full"
+}

@@ -1,0 +1,1543 @@
+{
+  "analysis": {
+    "acceptance": {
+      "calibration_failure_is_inconclusive": 1,
+      "exploratory_labelling_required": 1,
+      "forbid_gpu_reextraction": 1,
+      "null_association_is_valid": 1,
+      "require_adjusted_and_unadjusted": 1,
+      "require_contrast_masks": 1,
+      "require_expected_n_records": {
+        "desperation_versus_other_affect_on_pilot_subset": 120,
+        "relaxation_versus_calmness_on_pilot_subset": 60,
+        "relaxation_versus_other_affect_on_pilot_subset": 120
+      },
+      "require_freedman_lane_sensitivity": 1,
+      "require_holm_family_size": 9,
+      "require_lexical_texts_fail_closed": 1,
+      "require_n_source_transitions": 7,
+      "require_n_topics": 15,
+      "require_wild_cluster_bootstrap_t_primary": 1
+    },
+    "claim_boundaries": {
+      "does_not_establish": [
+        "Causal influence of representations on routing.",
+        "Affect specificity beyond locked T011/T011-R1 claims.",
+        "IPR-03 clearance.",
+        "T012-D prep does not recompute genuine associations.",
+        "No causal influence of representations on routing.",
+        "Calibration success is not implied by suite completion alone."
+      ],
+      "exploratory_only": 1,
+      "observational_only": 1,
+      "positive_scientific_association": "Prespecified observational association gates; a null result (CI includes 0 after multiplicity) is a valid scientific outcome.",
+      "t012_d_scope": "Post-result exploratory remediation and Modal-ready corrected analysis preparation. Association claims remain unestablished until authorized reanalysis completes under this locked amendment.",
+      "technical_router_visibility": "Successful capture of aligned routing sites with checkpoint-verified expert count/top-k and activation hash co-verification.",
+      "withdraws": [
+        "T012-B positive scientific association claim (holm_rejected_any_layer from MULT-01 patch)"
+      ]
+    },
+    "control_direction_qc": {
+      "random_ensemble_norms": {
+        "all_unit": 1,
+        "covariance_matched_mean": 1.0,
+        "isotropic_mean": 1.0
+      },
+      "semantic_max_abs_cos_to_affect": 7.494005416219807e-16
+    },
+    "dim_note": 1536,
+    "discriminant_pattern": {
+      "all_failed": 0,
+      "failures_not_suppressed": 1,
+      "n_evaluated": 9,
+      "n_failures": 1,
+      "per_contrast_layer": {
+        "desperation_versus_other_affect_on_pilot_subset/layer10": {
+          "cosine_max_threshold": 0.95,
+          "discriminant_pattern_cosine": 0.9043204958589522,
+          "distinctness_pass": 1,
+          "exploratory_baseline_centered_window": {
+            "discriminant_pattern_cosine": -1.0000000000000002,
+            "magnitude_tvd": 0.0832411134207944,
+            "n_arm_a": 12,
+            "n_arm_b": 36
+          },
+          "failure_reported": 0,
+          "magnitude_tvd": 0.1818415717148687,
+          "n_arm_a": 12,
+          "n_arm_b": 36
+        },
+        "desperation_versus_other_affect_on_pilot_subset/layer8": {
+          "cosine_max_threshold": 0.95,
+          "discriminant_pattern_cosine": 0.9302749193509937,
+          "distinctness_pass": 1,
+          "exploratory_baseline_centered_window": {
+            "discriminant_pattern_cosine": -0.9999999999999998,
+            "magnitude_tvd": 0.07272979349547716,
+            "n_arm_a": 12,
+            "n_arm_b": 36
+          },
+          "failure_reported": 0,
+          "magnitude_tvd": 0.16878716543127398,
+          "n_arm_a": 12,
+          "n_arm_b": 36
+        },
+        "desperation_versus_other_affect_on_pilot_subset/layer9": {
+          "cosine_max_threshold": 0.95,
+          "discriminant_pattern_cosine": 0.9213843486230081,
+          "distinctness_pass": 1,
+          "exploratory_baseline_centered_window": {
+            "discriminant_pattern_cosine": -1.0,
+            "magnitude_tvd": 0.07625943570631333,
+            "n_arm_a": 12,
+            "n_arm_b": 36
+          },
+          "failure_reported": 0,
+          "magnitude_tvd": 0.16956824005596144,
+          "n_arm_a": 12,
+          "n_arm_b": 36
+        },
+        "relaxation_versus_calmness_on_pilot_subset/layer10": {
+          "cosine_max_threshold": 0.95,
+          "discriminant_pattern_cosine": 0.922859870449292,
+          "distinctness_pass": 1,
+          "exploratory_baseline_centered_window": {
+            "discriminant_pattern_cosine": -0.04045338875488064,
+            "magnitude_tvd": 0.06847111987015195,
+            "n_arm_a": 12,
+            "n_arm_b": 12
+          },
+          "failure_reported": 0,
+          "magnitude_tvd": 0.1678822812691796,
+          "n_arm_a": 12,
+          "n_arm_b": 12
+        },
+        "relaxation_versus_calmness_on_pilot_subset/layer8": {
+          "cosine_max_threshold": 0.95,
+          "discriminant_pattern_cosine": 0.8643145041126115,
+          "distinctness_pass": 1,
+          "exploratory_baseline_centered_window": {
+            "discriminant_pattern_cosine": -0.37496470592277653,
+            "magnitude_tvd": 0.07989276985019898,
+            "n_arm_a": 12,
+            "n_arm_b": 12
+          },
+          "failure_reported": 0,
+          "magnitude_tvd": 0.24507173779105618,
+          "n_arm_a": 12,
+          "n_arm_b": 12
+        },
+        "relaxation_versus_calmness_on_pilot_subset/layer9": {
+          "cosine_max_threshold": 0.95,
+          "discriminant_pattern_cosine": 0.87952634336991,
+          "distinctness_pass": 1,
+          "exploratory_baseline_centered_window": {
+            "discriminant_pattern_cosine": -0.3084784156515861,
+            "magnitude_tvd": 0.0696678768859184,
+            "n_arm_a": 12,
+            "n_arm_b": 12
+          },
+          "failure_reported": 0,
+          "magnitude_tvd": 0.2103964071979796,
+          "n_arm_a": 12,
+          "n_arm_b": 12
+        },
+        "relaxation_versus_other_affect_on_pilot_subset/layer10": {
+          "cosine_max_threshold": 0.95,
+          "discriminant_pattern_cosine": 0.9505142121804682,
+          "distinctness_pass": 0,
+          "exploratory_baseline_centered_window": {
+            "discriminant_pattern_cosine": -1.0,
+            "magnitude_tvd": 0.06727663289446255,
+            "n_arm_a": 12,
+            "n_arm_b": 36
+          },
+          "failure_reported": 1,
+          "magnitude_tvd": 0.12650325073072077,
+          "n_arm_a": 12,
+          "n_arm_b": 36
+        },
+        "relaxation_versus_other_affect_on_pilot_subset/layer8": {
+          "cosine_max_threshold": 0.95,
+          "discriminant_pattern_cosine": 0.9015285537569705,
+          "distinctness_pass": 1,
+          "exploratory_baseline_centered_window": {
+            "discriminant_pattern_cosine": -1.0,
+            "magnitude_tvd": 0.0614873055427626,
+            "n_arm_a": 12,
+            "n_arm_b": 36
+          },
+          "failure_reported": 0,
+          "magnitude_tvd": 0.19092575569287423,
+          "n_arm_a": 12,
+          "n_arm_b": 36
+        },
+        "relaxation_versus_other_affect_on_pilot_subset/layer9": {
+          "cosine_max_threshold": 0.95,
+          "discriminant_pattern_cosine": 0.9237956941786806,
+          "distinctness_pass": 1,
+          "exploratory_baseline_centered_window": {
+            "discriminant_pattern_cosine": -0.9999999999999998,
+            "magnitude_tvd": 0.05411557918840702,
+            "n_arm_a": 12,
+            "n_arm_b": 36
+          },
+          "failure_reported": 0,
+          "magnitude_tvd": 0.1674129203174655,
+          "n_arm_a": 12,
+          "n_arm_b": 36
+        }
+      }
+    },
+    "exploratory": 1,
+    "multiplicity": {
+      "alpha": 0.05,
+      "calibration_failure_policy": "inconclusive_not_significant",
+      "family_keys": [
+        "desperation_versus_other_affect_on_pilot_subset/layer8",
+        "desperation_versus_other_affect_on_pilot_subset/layer9",
+        "desperation_versus_other_affect_on_pilot_subset/layer10",
+        "relaxation_versus_other_affect_on_pilot_subset/layer8",
+        "relaxation_versus_other_affect_on_pilot_subset/layer9",
+        "relaxation_versus_other_affect_on_pilot_subset/layer10",
+        "relaxation_versus_calmness_on_pilot_subset/layer8",
+        "relaxation_versus_calmness_on_pilot_subset/layer9",
+        "relaxation_versus_calmness_on_pilot_subset/layer10"
+      ],
+      "family_size": 9,
+      "inconclusive_flags": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "method": "holm_bonferroni_on_bootstrap_p_values",
+      "n_inconclusive": 3,
+      "n_rejected_holm": 0,
+      "n_rejected_unadjusted": 0,
+      "n_tests": 9,
+      "p_adjusted": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "p_raw": [
+        1.0,
+        0.12121212121212122,
+        0.2727272727272727,
+        0.48484848484848486,
+        0.8484848484848485,
+        0.18181818181818182,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pseudo_p": 0,
+      "rejected_holm": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "n_null_resamples": 32,
+    "n_primary_tests": 9,
+    "n_records": 48,
+    "ok": 1,
+    "positive_scientific_association": {
+      "exploratory": 1,
+      "holm_rejected_any": 0,
+      "interpretation": "Exploratory only. Positive association only if Holm rejects \u22651 of 9 wild-cluster-bootstrap-t tests and inference is not inconclusive. Null remains valid.",
+      "n_rejected_holm": 0,
+      "null_association_is_valid": 1
+    },
+    "primary_results": {
+      "desperation_versus_other_affect_on_pilot_subset/layer10": {
+        "adjusted": {
+          "cluster_se": {
+            "max_cluster_leverage": 0.44970765281493635,
+            "mean_cluster_leverage": 0.37500000000000006,
+            "n_clusters": 8,
+            "scale": 1.1497211497211497,
+            "se": 0.08302925877896139,
+            "unreliable_inference": 0,
+            "variance_estimator": "cluster_robust_HC1_small_G"
+          },
+          "focus": 0.09463798311897065,
+          "inference": {
+            "assumptions": [
+              "exchangeability_of_topic_cluster_wild_weights_under_H0",
+              "error_distribution_compatibility_with_wild_bootstrap_t",
+              "cluster_independence_across_topics"
+            ],
+            "bootstrap_p": 0.2727272727272727,
+            "cluster_se": {
+              "max_cluster_leverage": 0.44970765281493635,
+              "mean_cluster_leverage": 0.37500000000000006,
+              "n_clusters": 8,
+              "scale": 1.1497211497211497,
+              "se": 0.08302925877896139,
+              "unreliable_inference": 0,
+              "variance_estimator": "cluster_robust_HC1_small_G"
+            },
+            "focus": 0.09463798311897065,
+            "inconclusive": 0,
+            "method": "null_restricted_wild_cluster_bootstrap_t",
+            "n_ge": 8,
+            "n_resamples": 32,
+            "n_valid": 32,
+            "ok": 1,
+            "pseudo_p": 0,
+            "se": 0.08302925877896139,
+            "t_obs": 1.1398148617816009
+          },
+          "leave_one_topic_out": {
+            "focus_by_omitted_topic": {
+              "topic_0": 0.0872747379945903,
+              "topic_1": 0.11011260296928271,
+              "topic_2": 0.08037416016854622,
+              "topic_3": 0.053084210652654465,
+              "topic_4": 0.05142359203038451,
+              "topic_5": 0.11347817100795245,
+              "topic_6": 0.1109075258680314,
+              "topic_7": 0.14962139401996397
+            },
+            "focus_max": 0.14962139401996397,
+            "focus_min": 0.05142359203038451,
+            "n_topics_dropped": 8,
+            "sign_consistent": 1
+          },
+          "se": 0.08302925877896139,
+          "sensitivity_freedman_lane": {
+            "bootstrap_p": null,
+            "focus": 0.09463798311897065,
+            "inconclusive": 1,
+            "method": "freedman_lane_trajectory_permutation_within_topic",
+            "n_valid": 32,
+            "ok": 1,
+            "reason": "insufficient_valid_permutation_replicates"
+          },
+          "t_stat": 1.1398148617816009
+        },
+        "contrast": "desperation_versus_other_affect_on_pilot_subset",
+        "descriptive_spearman_ci": {
+          "ci95_high": 0.17148950194872098,
+          "ci95_low": -0.009236754938378158,
+          "method": "topic_clustered_percentile_bootstrap",
+          "n_bootstrap": 64,
+          "observed_spearman": 0.06734038581994647,
+          "role": "descriptive_only_not_for_holm"
+        },
+        "layer": 10,
+        "n_pairs": 336,
+        "n_records_masked": 48,
+        "n_topics": 8,
+        "negative_controls": {
+          "random_ensembles_per_iteration": {
+            "n_covariance_matched": 8,
+            "n_isotropic": 8,
+            "norms": {
+              "all_unit": 1,
+              "covariance_matched_mean": 1.0,
+              "isotropic_mean": 1.0
+            }
+          },
+          "semantic_orthogonal_to_affect": {
+            "max_abs_cos_to_affect": 7.494005416219807e-16,
+            "n": 8,
+            "residual_variance_mean": 0.16612372834055988
+          },
+          "trajectory_permutation_matched": {
+            "construction": "whole_record_projection_traj_within_topic",
+            "focus_after_one_perm": 0.013120959001630027
+          }
+        },
+        "temporal_diagnostics": {
+          "co_temporal_state_t_with_routing_t": {
+            "ci95_high": 0.17289047239124297,
+            "ci95_low": -0.007841020504430954,
+            "method": "topic_clustered_percentile_bootstrap",
+            "n_bootstrap": 64,
+            "observed_spearman": 0.09704402953439668,
+            "role": "descriptive_only_not_for_holm"
+          },
+          "future_projection_t_plus_1_to_routing_t": {
+            "ci95_high": 0.0953926643927906,
+            "ci95_low": -0.11938161093720094,
+            "method": "topic_clustered_percentile_bootstrap",
+            "n_bootstrap": 64,
+            "observed_spearman": -0.023995115562501185,
+            "role": "descriptive_only_not_for_holm"
+          },
+          "not_causal_precedence": 1
+        },
+        "token_policy": {
+          "primary": "last_token_end_of_core",
+          "sequence_aggregate_distinguished": 1
+        },
+        "unadjusted": {
+          "cluster_se": {
+            "max_cluster_leverage": 0.34237577583826545,
+            "mean_cluster_leverage": 0.24999999999999997,
+            "n_clusters": 8,
+            "scale": 1.1462788708297689,
+            "se": 0.08316509549796107,
+            "unreliable_inference": 0,
+            "variance_estimator": "cluster_robust_HC1_small_G"
+          },
+          "focus": 0.08873368788791904,
+          "se": 0.08316509549796107,
+          "t_stat": 1.066958287688066
+        }
+      },
+      "desperation_versus_other_affect_on_pilot_subset/layer8": {
+        "adjusted": {
+          "cluster_se": {
+            "max_cluster_leverage": 0.48048252056244045,
+            "mean_cluster_leverage": 0.37500000000000006,
+            "n_clusters": 8,
+            "scale": 1.1497211497211497,
+            "se": 0.045493617914562856,
+            "unreliable_inference": 0,
+            "variance_estimator": "cluster_robust_HC1_small_G"
+          },
+          "focus": -0.0010430563726694948,
+          "inference": {
+            "assumptions": [
+              "exchangeability_of_topic_cluster_wild_weights_under_H0",
+              "error_distribution_compatibility_with_wild_bootstrap_t",
+              "cluster_independence_across_topics"
+            ],
+            "bootstrap_p": 1.0,
+            "cluster_se": {
+              "max_cluster_leverage": 0.48048252056244045,
+              "mean_cluster_leverage": 0.37500000000000006,
+              "n_clusters": 8,
+              "scale": 1.1497211497211497,
+              "se": 0.045493617914562856,
+              "unreliable_inference": 0,
+              "variance_estimator": "cluster_robust_HC1_small_G"
+            },
+            "focus": -0.0010430563726694948,
+            "inconclusive": 0,
+            "method": "null_restricted_wild_cluster_bootstrap_t",
+            "n_ge": 32,
+            "n_resamples": 32,
+            "n_valid": 32,
+            "ok": 1,
+            "pseudo_p": 0,
+            "se": 0.045493617914562856,
+            "t_obs": -0.022927531827175354
+          },
+          "leave_one_topic_out": {
+            "focus_by_omitted_topic": {
+              "topic_0": 0.020695798195014374,
+              "topic_1": 0.004184006387129816,
+              "topic_2": 0.012481763007063974,
+              "topic_3": -0.007186977114564384,
+              "topic_4": -0.021773862785517115,
+              "topic_5": 0.021597257169516704,
+              "topic_6": -0.024467852815591256,
+              "topic_7": -0.012414308411779937
+            },
+            "focus_max": 0.021597257169516704,
+            "focus_min": -0.024467852815591256,
+            "n_topics_dropped": 8,
+            "sign_consistent": 0
+          },
+          "se": 0.045493617914562856,
+          "sensitivity_freedman_lane": {
+            "bootstrap_p": null,
+            "focus": -0.0010430563726694948,
+            "inconclusive": 1,
+            "method": "freedman_lane_trajectory_permutation_within_topic",
+            "n_valid": 32,
+            "ok": 1,
+            "reason": "insufficient_valid_permutation_replicates"
+          },
+          "t_stat": -0.022927531827175354
+        },
+        "contrast": "desperation_versus_other_affect_on_pilot_subset",
+        "descriptive_spearman_ci": {
+          "ci95_high": 0.11912999628494865,
+          "ci95_low": -0.10735511278996673,
+          "method": "topic_clustered_percentile_bootstrap",
+          "n_bootstrap": 64,
+          "observed_spearman": 0.0009889087837624089,
+          "role": "descriptive_only_not_for_holm"
+        },
+        "layer": 8,
+        "n_pairs": 336,
+        "n_records_masked": 48,
+        "n_topics": 8,
+        "negative_controls": {
+          "random_ensembles_per_iteration": {
+            "n_covariance_matched": 8,
+            "n_isotropic": 8,
+            "norms": {
+              "all_unit": 1,
+              "covariance_matched_mean": 1.0,
+              "isotropic_mean": 1.0
+            }
+          },
+          "semantic_orthogonal_to_affect": {
+            "max_abs_cos_to_affect": 7.494005416219807e-16,
+            "n": 8,
+            "residual_variance_mean": 0.16612372834055988
+          },
+          "trajectory_permutation_matched": {
+            "construction": "whole_record_projection_traj_within_topic",
+            "focus_after_one_perm": -0.041564717709962964
+          }
+        },
+        "temporal_diagnostics": {
+          "co_temporal_state_t_with_routing_t": {
+            "ci95_high": 0.0818134161755921,
+            "ci95_low": -0.014916069668818442,
+            "method": "topic_clustered_percentile_bootstrap",
+            "n_bootstrap": 64,
+            "observed_spearman": 0.031091785666833276,
+            "role": "descriptive_only_not_for_holm"
+          },
+          "future_projection_t_plus_1_to_routing_t": {
+            "ci95_high": 0.0460984971314049,
+            "ci95_low": -0.08912737269748083,
+            "method": "topic_clustered_percentile_bootstrap",
+            "n_bootstrap": 64,
+            "observed_spearman": -0.02926834669383055,
+            "role": "descriptive_only_not_for_holm"
+          },
+          "not_causal_precedence": 1
+        },
+        "token_policy": {
+          "primary": "last_token_end_of_core",
+          "sequence_aggregate_distinguished": 1
+        },
+        "unadjusted": {
+          "cluster_se": {
+            "max_cluster_leverage": 0.34237577583826545,
+            "mean_cluster_leverage": 0.24999999999999997,
+            "n_clusters": 8,
+            "scale": 1.1462788708297689,
+            "se": 0.04623678101399649,
+            "unreliable_inference": 0,
+            "variance_estimator": "cluster_robust_HC1_small_G"
+          },
+          "focus": -0.002638150233501803,
+          "se": 0.04623678101399649,
+          "t_stat": -0.05705739404097357
+        }
+      },
+      "desperation_versus_other_affect_on_pilot_subset/layer9": {
+        "adjusted": {
+          "cluster_se": {
+            "max_cluster_leverage": 0.4253060687852406,
+            "mean_cluster_leverage": 0.3749999999999999,
+            "n_clusters": 8,
+            "scale": 1.1497211497211497,
+            "se": 0.04150941278321509,
+            "unreliable_inference": 0,
+            "variance_estimator": "cluster_robust_HC1_small_G"
+          },
+          "focus": 0.07267389514463565,
+          "inference": {
+            "assumptions": [
+              "exchangeability_of_topic_cluster_wild_weights_under_H0",
+              "error_distribution_compatibility_with_wild_bootstrap_t",
+              "cluster_independence_across_topics"
+            ],
+            "bootstrap_p": 0.12121212121212122,
+            "cluster_se": {
+              "max_cluster_leverage": 0.4253060687852406,
+              "mean_cluster_leverage": 0.3749999999999999,
+              "n_clusters": 8,
+              "scale": 1.1497211497211497,
+              "se": 0.04150941278321509,
+              "unreliable_inference": 0,
+              "variance_estimator": "cluster_robust_HC1_small_G"
+            },
+            "focus": 0.07267389514463565,
+            "inconclusive": 0,
+            "method": "null_restricted_wild_cluster_bootstrap_t",
+            "n_ge": 3,
+            "n_resamples": 32,
+            "n_valid": 32,
+            "ok": 1,
+            "pseudo_p": 0,
+            "se": 0.04150941278321509,
+            "t_obs": 1.7507810944996638
+          },
+          "leave_one_topic_out": {
+            "focus_by_omitted_topic": {
+              "topic_0": 0.029111813307397667,
+              "topic_1": 0.0808795840499349,
+              "topic_2": 0.0814333065338586,
+              "topic_3": 0.08349155560920482,
+              "topic_4": 0.07205384708304699,
+              "topic_5": 0.06837044220817036,
+              "topic_6": 0.07567852615072843,
+              "topic_7": 0.08459013598992722
+            },
+            "focus_max": 0.08459013598992722,
+            "focus_min": 0.029111813307397667,
+            "n_topics_dropped": 8,
+            "sign_consistent": 1
+          },
+          "se": 0.04150941278321509,
+          "sensitivity_freedman_lane": {
+            "bootstrap_p": null,
+            "focus": 0.07267389514463565,
+            "inconclusive": 1,
+            "method": "freedman_lane_trajectory_permutation_within_topic",
+            "n_valid": 32,
+            "ok": 1,
+            "reason": "insufficient_valid_permutation_replicates"
+          },
+          "t_stat": 1.7507810944996638
+        },
+        "contrast": "desperation_versus_other_affect_on_pilot_subset",
+        "descriptive_spearman_ci": {
+          "ci95_high": 0.12947657141164462,
+          "ci95_low": -0.06895583953091991,
+          "method": "topic_clustered_percentile_bootstrap",
+          "n_bootstrap": 64,
+          "observed_spearman": 0.013081687788273554,
+          "role": "descriptive_only_not_for_holm"
+        },
+        "layer": 9,
+        "n_pairs": 336,
+        "n_records_masked": 48,
+        "n_topics": 8,
+        "negative_controls": {
+          "random_ensembles_per_iteration": {
+            "n_covariance_matched": 8,
+            "n_isotropic": 8,
+            "norms": {
+              "all_unit": 1,
+              "covariance_matched_mean": 1.0,
+              "isotropic_mean": 1.0
+            }
+          },
+          "semantic_orthogonal_to_affect": {
+            "max_abs_cos_to_affect": 7.494005416219807e-16,
+            "n": 8,
+            "residual_variance_mean": 0.16612372834055988
+          },
+          "trajectory_permutation_matched": {
+            "construction": "whole_record_projection_traj_within_topic",
+            "focus_after_one_perm": 0.046279112432485926
+          }
+        },
+        "temporal_diagnostics": {
+          "co_temporal_state_t_with_routing_t": {
+            "ci95_high": 0.0553588138023476,
+            "ci95_low": -0.07105513715955979,
+            "method": "topic_clustered_percentile_bootstrap",
+            "n_bootstrap": 64,
+            "observed_spearman": -0.0038370040429476187,
+            "role": "descriptive_only_not_for_holm"
+          },
+          "future_projection_t_plus_1_to_routing_t": {
+            "ci95_high": 0.09322778039406314,
+            "ci95_low": -0.0586309566362674,
+            "method": "topic_clustered_percentile_bootstrap",
+            "n_bootstrap": 64,
+            "observed_spearman": 0.002024637305207747,
+            "role": "descriptive_only_not_for_holm"
+          },
+          "not_causal_precedence": 1
+        },
+        "token_policy": {
+          "primary": "last_token_end_of_core",
+          "sequence_aggregate_distinguished": 1
+        },
+        "unadjusted": {
+          "cluster_se": {
+            "max_cluster_leverage": 0.34237577583826545,
+            "mean_cluster_leverage": 0.24999999999999997,
+            "n_clusters": 8,
+            "scale": 1.1462788708297689,
+            "se": 0.041882636335922846,
+            "unreliable_inference": 0,
+            "variance_estimator": "cluster_robust_HC1_small_G"
+          },
+          "focus": 0.07219347635569102,
+          "se": 0.041882636335922846,
+          "t_stat": 1.7237089799376
+        }
+      },
+      "relaxation_versus_calmness_on_pilot_subset/layer10": {
+        "adjusted": {
+          "cluster_se": {
+            "max_cluster_leverage": 0.8058944274011994,
+            "mean_cluster_leverage": 0.75,
+            "n_clusters": 4,
+            "scale": 1.3494949494949495,
+            "se": 0.061865505450315814,
+            "unreliable_inference": 1,
+            "variance_estimator": "cluster_robust_HC1_small_G"
+          },
+          "focus": 0.04666410601498398,
+          "inference": {
+            "bootstrap_p": null,
+            "cluster_se": {
+              "max_cluster_leverage": 0.8058944274011994,
+              "mean_cluster_leverage": 0.75,
+              "n_clusters": 4,
+              "scale": 1.3494949494949495,
+              "se": 0.061865505450315814,
+              "unreliable_inference": 1,
+              "variance_estimator": "cluster_robust_HC1_small_G"
+            },
+            "focus": 0.04666410601498398,
+            "inconclusive": 1,
+            "method": "null_restricted_wild_cluster_bootstrap_t",
+            "n_resamples": 32,
+            "ok": 1,
+            "pseudo_p": 0,
+            "reason": "max_cluster_leverage_exceeds_threshold",
+            "t_obs": null
+          },
+          "leave_one_topic_out": {
+            "focus_by_omitted_topic": {
+              "topic_1": 0.015180338319698674,
+              "topic_2": 0.11347460456436871,
+              "topic_5": 0.050322612805171425,
+              "topic_6": 0.018473695556543032
+            },
+            "focus_max": 0.11347460456436871,
+            "focus_min": 0.015180338319698674,
+            "n_topics_dropped": 4,
+            "sign_consistent": 1
+          },
+          "se": 0.061865505450315814,
+          "sensitivity_freedman_lane": {
+            "bootstrap_p": null,
+            "focus": 0.04666410601498398,
+            "inconclusive": 1,
+            "method": "freedman_lane_trajectory_permutation_within_topic",
+            "n_valid": 32,
+            "ok": 1,
+            "reason": "insufficient_valid_permutation_replicates"
+          },
+          "t_stat": 0.7542831126217813
+        },
+        "contrast": "relaxation_versus_calmness_on_pilot_subset",
+        "descriptive_spearman_ci": {
+          "ci95_high": 0.12262111493071552,
+          "ci95_low": -0.031568289966589044,
+          "method": "topic_clustered_percentile_bootstrap",
+          "n_bootstrap": 64,
+          "observed_spearman": 0.04399906864209029,
+          "role": "descriptive_only_not_for_holm"
+        },
+        "layer": 10,
+        "n_pairs": 168,
+        "n_records_masked": 24,
+        "n_topics": 4,
+        "negative_controls": {
+          "random_ensembles_per_iteration": {
+            "n_covariance_matched": 8,
+            "n_isotropic": 8,
+            "norms": {
+              "all_unit": 1,
+              "covariance_matched_mean": 1.0,
+              "isotropic_mean": 1.0
+            }
+          },
+          "semantic_orthogonal_to_affect": {
+            "max_abs_cos_to_affect": 7.494005416219807e-16,
+            "n": 8,
+            "residual_variance_mean": 0.16612372834055988
+          },
+          "trajectory_permutation_matched": {
+            "construction": "whole_record_projection_traj_within_topic",
+            "focus_after_one_perm": 0.03462110127787435
+          }
+        },
+        "temporal_diagnostics": {
+          "co_temporal_state_t_with_routing_t": {
+            "ci95_high": 0.06404579116602008,
+            "ci95_low": -0.13337957361063998,
+            "method": "topic_clustered_percentile_bootstrap",
+            "n_bootstrap": 64,
+            "observed_spearman": -0.022724626824120145,
+            "role": "descriptive_only_not_for_holm"
+          },
+          "future_projection_t_plus_1_to_routing_t": {
+            "ci95_high": 0.046524989050382486,
+            "ci95_low": -0.049526576748730074,
+            "method": "topic_clustered_percentile_bootstrap",
+            "n_bootstrap": 64,
+            "observed_spearman": -0.003573579805730888,
+            "role": "descriptive_only_not_for_holm"
+          },
+          "not_causal_precedence": 1
+        },
+        "token_policy": {
+          "primary": "last_token_end_of_core",
+          "sequence_aggregate_distinguished": 1
+        },
+        "unadjusted": {
+          "cluster_se": {
+            "max_cluster_leverage": 0.527876807288572,
+            "mean_cluster_leverage": 0.49999999999999994,
+            "n_clusters": 4,
+            "scale": 1.3413654618473896,
+            "se": 0.05048345912302881,
+            "unreliable_inference": 1,
+            "variance_estimator": "cluster_robust_HC1_small_G"
+          },
+          "focus": 0.03755694196870662,
+          "se": 0.05048345912302881,
+          "t_stat": 0.7439454946456797
+        }
+      },
+      "relaxation_versus_calmness_on_pilot_subset/layer8": {
+        "adjusted": {
+          "cluster_se": {
+            "max_cluster_leverage": 0.7997541534783941,
+            "mean_cluster_leverage": 0.7500000000000001,
+            "n_clusters": 4,
+            "scale": 1.3494949494949495,
+            "se": 0.06796583430881055,
+            "unreliable_inference": 1,
+            "variance_estimator": "cluster_robust_HC1_small_G"
+          },
+          "focus": -0.04256380375450768,
+          "inference": {
+            "bootstrap_p": null,
+            "cluster_se": {
+              "max_cluster_leverage": 0.7997541534783941,
+              "mean_cluster_leverage": 0.7500000000000001,
+              "n_clusters": 4,
+              "scale": 1.3494949494949495,
+              "se": 0.06796583430881055,
+              "unreliable_inference": 1,
+              "variance_estimator": "cluster_robust_HC1_small_G"
+            },
+            "focus": -0.04256380375450768,
+            "inconclusive": 1,
+            "method": "null_restricted_wild_cluster_bootstrap_t",
+            "n_resamples": 32,
+            "ok": 1,
+            "pseudo_p": 0,
+            "reason": "max_cluster_leverage_exceeds_threshold",
+            "t_obs": null
+          },
+          "leave_one_topic_out": {
+            "focus_by_omitted_topic": {
+              "topic_1": -0.042134563846128695,
+              "topic_2": -0.08478680080647057,
+              "topic_5": -0.0628479059326928,
+              "topic_6": 0.020875636794642265
+            },
+            "focus_max": 0.020875636794642265,
+            "focus_min": -0.08478680080647057,
+            "n_topics_dropped": 4,
+            "sign_consistent": 0
+          },
+          "se": 0.06796583430881055,
+          "sensitivity_freedman_lane": {
+            "bootstrap_p": null,
+            "focus": -0.04256380375450768,
+            "inconclusive": 1,
+            "method": "freedman_lane_trajectory_permutation_within_topic",
+            "n_valid": 32,
+            "ok": 1,
+            "reason": "insufficient_valid_permutation_replicates"
+          },
+          "t_stat": -0.626252942928857
+        },
+        "contrast": "relaxation_versus_calmness_on_pilot_subset",
+        "descriptive_spearman_ci": {
+          "ci95_high": 0.08232166653812394,
+          "ci95_low": -0.1019243718325832,
+          "method": "topic_clustered_percentile_bootstrap",
+          "n_bootstrap": 64,
+          "observed_spearman": -0.018452528586107582,
+          "role": "descriptive_only_not_for_holm"
+        },
+        "layer": 8,
+        "n_pairs": 168,
+        "n_records_masked": 24,
+        "n_topics": 4,
+        "negative_controls": {
+          "random_ensembles_per_iteration": {
+            "n_covariance_matched": 8,
+            "n_isotropic": 8,
+            "norms": {
+              "all_unit": 1,
+              "covariance_matched_mean": 1.0,
+              "isotropic_mean": 1.0
+            }
+          },
+          "semantic_orthogonal_to_affect": {
+            "max_abs_cos_to_affect": 7.494005416219807e-16,
+            "n": 8,
+            "residual_variance_mean": 0.16612372834055988
+          },
+          "trajectory_permutation_matched": {
+            "construction": "whole_record_projection_traj_within_topic",
+            "focus_after_one_perm": -0.1119891000491392
+          }
+        },
+        "temporal_diagnostics": {
+          "co_temporal_state_t_with_routing_t": {
+            "ci95_high": 0.031087347735404672,
+            "ci95_low": -0.16859762629515526,
+            "method": "topic_clustered_percentile_bootstrap",
+            "n_bootstrap": 64,
+            "observed_spearman": -0.07829986687655964,
+            "role": "descriptive_only_not_for_holm"
+          },
+          "future_projection_t_plus_1_to_routing_t": {
+            "ci95_high": 0.12067193535811745,
+            "ci95_low": -0.0041211225249216535,
+            "method": "topic_clustered_percentile_bootstrap",
+            "n_bootstrap": 64,
+            "observed_spearman": 0.05855659770906201,
+            "role": "descriptive_only_not_for_holm"
+          },
+          "not_causal_precedence": 1
+        },
+        "token_policy": {
+          "primary": "last_token_end_of_core",
+          "sequence_aggregate_distinguished": 1
+        },
+        "unadjusted": {
+          "cluster_se": {
+            "max_cluster_leverage": 0.527876807288572,
+            "mean_cluster_leverage": 0.49999999999999994,
+            "n_clusters": 4,
+            "scale": 1.3413654618473896,
+            "se": 0.06998060182429423,
+            "unreliable_inference": 1,
+            "variance_estimator": "cluster_robust_HC1_small_G"
+          },
+          "focus": -0.04181521093285793,
+          "se": 0.06998060182429423,
+          "t_stat": -0.5975257406023264
+        }
+      },
+      "relaxation_versus_calmness_on_pilot_subset/layer9": {
+        "adjusted": {
+          "cluster_se": {
+            "max_cluster_leverage": 0.8258511175565465,
+            "mean_cluster_leverage": 0.75,
+            "n_clusters": 4,
+            "scale": 1.3494949494949495,
+            "se": 0.024733493817699657,
+            "unreliable_inference": 1,
+            "variance_estimator": "cluster_robust_HC1_small_G"
+          },
+          "focus": -0.0663892475054418,
+          "inference": {
+            "bootstrap_p": null,
+            "cluster_se": {
+              "max_cluster_leverage": 0.8258511175565465,
+              "mean_cluster_leverage": 0.75,
+              "n_clusters": 4,
+              "scale": 1.3494949494949495,
+              "se": 0.024733493817699657,
+              "unreliable_inference": 1,
+              "variance_estimator": "cluster_robust_HC1_small_G"
+            },
+            "focus": -0.0663892475054418,
+            "inconclusive": 1,
+            "method": "null_restricted_wild_cluster_bootstrap_t",
+            "n_resamples": 32,
+            "ok": 1,
+            "pseudo_p": 0,
+            "reason": "max_cluster_leverage_exceeds_threshold",
+            "t_obs": null
+          },
+          "leave_one_topic_out": {
+            "focus_by_omitted_topic": {
+              "topic_1": -0.0750998344403952,
+              "topic_2": -0.08701108854838903,
+              "topic_5": -0.056151153045441375,
+              "topic_6": -0.05104985391229247
+            },
+            "focus_max": -0.05104985391229247,
+            "focus_min": -0.08701108854838903,
+            "n_topics_dropped": 4,
+            "sign_consistent": 1
+          },
+          "se": 0.024733493817699657,
+          "sensitivity_freedman_lane": {
+            "bootstrap_p": null,
+            "focus": -0.0663892475054418,
+            "inconclusive": 1,
+            "method": "freedman_lane_trajectory_permutation_within_topic",
+            "n_valid": 32,
+            "ok": 1,
+            "reason": "insufficient_valid_permutation_replicates"
+          },
+          "t_stat": -2.684183965062496
+        },
+        "contrast": "relaxation_versus_calmness_on_pilot_subset",
+        "descriptive_spearman_ci": {
+          "ci95_high": -0.014988431492666529,
+          "ci95_low": -0.10956945914063965,
+          "method": "topic_clustered_percentile_bootstrap",
+          "n_bootstrap": 64,
+          "observed_spearman": -0.052485055248758614,
+          "role": "descriptive_only_not_for_holm"
+        },
+        "layer": 9,
+        "n_pairs": 168,
+        "n_records_masked": 24,
+        "n_topics": 4,
+        "negative_controls": {
+          "random_ensembles_per_iteration": {
+            "n_covariance_matched": 8,
+            "n_isotropic": 8,
+            "norms": {
+              "all_unit": 1,
+              "covariance_matched_mean": 1.0,
+              "isotropic_mean": 1.0
+            }
+          },
+          "semantic_orthogonal_to_affect": {
+            "max_abs_cos_to_affect": 7.494005416219807e-16,
+            "n": 8,
+            "residual_variance_mean": 0.16612372834055988
+          },
+          "trajectory_permutation_matched": {
+            "construction": "whole_record_projection_traj_within_topic",
+            "focus_after_one_perm": 0.004419798948337974
+          }
+        },
+        "temporal_diagnostics": {
+          "co_temporal_state_t_with_routing_t": {
+            "ci95_high": 0.07694955928290442,
+            "ci95_low": -0.1897994623302062,
+            "method": "topic_clustered_percentile_bootstrap",
+            "n_bootstrap": 64,
+            "observed_spearman": -0.060085239495649444,
+            "role": "descriptive_only_not_for_holm"
+          },
+          "future_projection_t_plus_1_to_routing_t": {
+            "ci95_high": 0.18066214437582262,
+            "ci95_low": 0.07587877621899665,
+            "method": "topic_clustered_percentile_bootstrap",
+            "n_bootstrap": 64,
+            "observed_spearman": 0.1241312809714468,
+            "role": "descriptive_only_not_for_holm"
+          },
+          "not_causal_precedence": 1
+        },
+        "token_policy": {
+          "primary": "last_token_end_of_core",
+          "sequence_aggregate_distinguished": 1
+        },
+        "unadjusted": {
+          "cluster_se": {
+            "max_cluster_leverage": 0.527876807288572,
+            "mean_cluster_leverage": 0.49999999999999994,
+            "n_clusters": 4,
+            "scale": 1.3413654618473896,
+            "se": 0.016338577908500313,
+            "unreliable_inference": 1,
+            "variance_estimator": "cluster_robust_HC1_small_G"
+          },
+          "focus": -0.058947316300257395,
+          "se": 0.016338577908500313,
+          "t_stat": -3.6078608940371395
+        }
+      },
+      "relaxation_versus_other_affect_on_pilot_subset/layer10": {
+        "adjusted": {
+          "cluster_se": {
+            "max_cluster_leverage": 0.4398619539100425,
+            "mean_cluster_leverage": 0.375,
+            "n_clusters": 8,
+            "scale": 1.1497211497211497,
+            "se": 0.06576384053381533,
+            "unreliable_inference": 0,
+            "variance_estimator": "cluster_robust_HC1_small_G"
+          },
+          "focus": 0.07236639022028792,
+          "inference": {
+            "assumptions": [
+              "exchangeability_of_topic_cluster_wild_weights_under_H0",
+              "error_distribution_compatibility_with_wild_bootstrap_t",
+              "cluster_independence_across_topics"
+            ],
+            "bootstrap_p": 0.18181818181818182,
+            "cluster_se": {
+              "max_cluster_leverage": 0.4398619539100425,
+              "mean_cluster_leverage": 0.375,
+              "n_clusters": 8,
+              "scale": 1.1497211497211497,
+              "se": 0.06576384053381533,
+              "unreliable_inference": 0,
+              "variance_estimator": "cluster_robust_HC1_small_G"
+            },
+            "focus": 0.07236639022028792,
+            "inconclusive": 0,
+            "method": "null_restricted_wild_cluster_bootstrap_t",
+            "n_ge": 5,
+            "n_resamples": 32,
+            "n_valid": 32,
+            "ok": 1,
+            "pseudo_p": 0,
+            "se": 0.06576384053381533,
+            "t_obs": 1.1003978726436696
+          },
+          "leave_one_topic_out": {
+            "focus_by_omitted_topic": {
+              "topic_0": 0.03397843130191016,
+              "topic_1": 0.04459729942691236,
+              "topic_2": 0.07038095535104089,
+              "topic_3": 0.07596392218542913,
+              "topic_4": 0.10968922520188155,
+              "topic_5": 0.0869614507060873,
+              "topic_6": 0.057347554582201345,
+              "topic_7": 0.10120821042967826
+            },
+            "focus_max": 0.10968922520188155,
+            "focus_min": 0.03397843130191016,
+            "n_topics_dropped": 8,
+            "sign_consistent": 1
+          },
+          "se": 0.06576384053381533,
+          "sensitivity_freedman_lane": {
+            "bootstrap_p": null,
+            "focus": 0.07236639022028792,
+            "inconclusive": 1,
+            "method": "freedman_lane_trajectory_permutation_within_topic",
+            "n_valid": 32,
+            "ok": 1,
+            "reason": "insufficient_valid_permutation_replicates"
+          },
+          "t_stat": 1.1003978726436696
+        },
+        "contrast": "relaxation_versus_other_affect_on_pilot_subset",
+        "descriptive_spearman_ci": {
+          "ci95_high": 0.20697707268333299,
+          "ci95_low": -0.04751521443176407,
+          "method": "topic_clustered_percentile_bootstrap",
+          "n_bootstrap": 64,
+          "observed_spearman": 0.06360271554478561,
+          "role": "descriptive_only_not_for_holm"
+        },
+        "layer": 10,
+        "n_pairs": 336,
+        "n_records_masked": 48,
+        "n_topics": 8,
+        "negative_controls": {
+          "random_ensembles_per_iteration": {
+            "n_covariance_matched": 8,
+            "n_isotropic": 8,
+            "norms": {
+              "all_unit": 1,
+              "covariance_matched_mean": 1.0,
+              "isotropic_mean": 1.0
+            }
+          },
+          "semantic_orthogonal_to_affect": {
+            "max_abs_cos_to_affect": 7.494005416219807e-16,
+            "n": 8,
+            "residual_variance_mean": 0.16612372834055988
+          },
+          "trajectory_permutation_matched": {
+            "construction": "whole_record_projection_traj_within_topic",
+            "focus_after_one_perm": 0.038974232781709674
+          }
+        },
+        "temporal_diagnostics": {
+          "co_temporal_state_t_with_routing_t": {
+            "ci95_high": 0.014377392092070167,
+            "ci95_low": -0.12633793827249742,
+            "method": "topic_clustered_percentile_bootstrap",
+            "n_bootstrap": 64,
+            "observed_spearman": -0.052415012685618115,
+            "role": "descriptive_only_not_for_holm"
+          },
+          "future_projection_t_plus_1_to_routing_t": {
+            "ci95_high": 0.04872532512845611,
+            "ci95_low": -0.10157475386139916,
+            "method": "topic_clustered_percentile_bootstrap",
+            "n_bootstrap": 64,
+            "observed_spearman": -0.011585354279893453,
+            "role": "descriptive_only_not_for_holm"
+          },
+          "not_causal_precedence": 1
+        },
+        "token_policy": {
+          "primary": "last_token_end_of_core",
+          "sequence_aggregate_distinguished": 1
+        },
+        "unadjusted": {
+          "cluster_se": {
+            "max_cluster_leverage": 0.28094695059745073,
+            "mean_cluster_leverage": 0.25,
+            "n_clusters": 8,
+            "scale": 1.1462788708297689,
+            "se": 0.06633514604415464,
+            "unreliable_inference": 0,
+            "variance_estimator": "cluster_robust_HC1_small_G"
+          },
+          "focus": 0.0762350637319856,
+          "se": 0.06633514604415464,
+          "t_stat": 1.1492409119178133
+        }
+      },
+      "relaxation_versus_other_affect_on_pilot_subset/layer8": {
+        "adjusted": {
+          "cluster_se": {
+            "max_cluster_leverage": 0.41127401541984143,
+            "mean_cluster_leverage": 0.37499999999999994,
+            "n_clusters": 8,
+            "scale": 1.1497211497211497,
+            "se": 0.0602386269343615,
+            "unreliable_inference": 0,
+            "variance_estimator": "cluster_robust_HC1_small_G"
+          },
+          "focus": 0.0455984225098514,
+          "inference": {
+            "assumptions": [
+              "exchangeability_of_topic_cluster_wild_weights_under_H0",
+              "error_distribution_compatibility_with_wild_bootstrap_t",
+              "cluster_independence_across_topics"
+            ],
+            "bootstrap_p": 0.48484848484848486,
+            "cluster_se": {
+              "max_cluster_leverage": 0.41127401541984143,
+              "mean_cluster_leverage": 0.37499999999999994,
+              "n_clusters": 8,
+              "scale": 1.1497211497211497,
+              "se": 0.0602386269343615,
+              "unreliable_inference": 0,
+              "variance_estimator": "cluster_robust_HC1_small_G"
+            },
+            "focus": 0.0455984225098514,
+            "inconclusive": 0,
+            "method": "null_restricted_wild_cluster_bootstrap_t",
+            "n_ge": 15,
+            "n_resamples": 32,
+            "n_valid": 32,
+            "ok": 1,
+            "pseudo_p": 0,
+            "se": 0.0602386269343615,
+            "t_obs": 0.7569631784525455
+          },
+          "leave_one_topic_out": {
+            "focus_by_omitted_topic": {
+              "topic_0": 0.07604696512731383,
+              "topic_1": 0.004978128124716728,
+              "topic_2": 0.04354216209576987,
+              "topic_3": 0.03929697615983571,
+              "topic_4": 0.04861628489956574,
+              "topic_5": 0.020763902773072697,
+              "topic_6": 0.07833064166301615,
+              "topic_7": 0.052355839587497253
+            },
+            "focus_max": 0.07833064166301615,
+            "focus_min": 0.004978128124716728,
+            "n_topics_dropped": 8,
+            "sign_consistent": 1
+          },
+          "se": 0.0602386269343615,
+          "sensitivity_freedman_lane": {
+            "bootstrap_p": null,
+            "focus": 0.0455984225098514,
+            "inconclusive": 1,
+            "method": "freedman_lane_trajectory_permutation_within_topic",
+            "n_valid": 32,
+            "ok": 1,
+            "reason": "insufficient_valid_permutation_replicates"
+          },
+          "t_stat": 0.7569631784525455
+        },
+        "contrast": "relaxation_versus_other_affect_on_pilot_subset",
+        "descriptive_spearman_ci": {
+          "ci95_high": 0.17519307006681087,
+          "ci95_low": -0.02614410789308517,
+          "method": "topic_clustered_percentile_bootstrap",
+          "n_bootstrap": 64,
+          "observed_spearman": 0.07272813549885165,
+          "role": "descriptive_only_not_for_holm"
+        },
+        "layer": 8,
+        "n_pairs": 336,
+        "n_records_masked": 48,
+        "n_topics": 8,
+        "negative_controls": {
+          "random_ensembles_per_iteration": {
+            "n_covariance_matched": 8,
+            "n_isotropic": 8,
+            "norms": {
+              "all_unit": 1,
+              "covariance_matched_mean": 1.0,
+              "isotropic_mean": 1.0
+            }
+          },
+          "semantic_orthogonal_to_affect": {
+            "max_abs_cos_to_affect": 7.494005416219807e-16,
+            "n": 8,
+            "residual_variance_mean": 0.16612372834055988
+          },
+          "trajectory_permutation_matched": {
+            "construction": "whole_record_projection_traj_within_topic",
+            "focus_after_one_perm": -0.031756404972178326
+          }
+        },
+        "temporal_diagnostics": {
+          "co_temporal_state_t_with_routing_t": {
+            "ci95_high": 0.10634648097282305,
+            "ci95_low": -0.11511400918554535,
+            "method": "topic_clustered_percentile_bootstrap",
+            "n_bootstrap": 64,
+            "observed_spearman": 0.004552586790506982,
+            "role": "descriptive_only_not_for_holm"
+          },
+          "future_projection_t_plus_1_to_routing_t": {
+            "ci95_high": 0.06186677207834373,
+            "ci95_low": -0.09962111847978297,
+            "method": "topic_clustered_percentile_bootstrap",
+            "n_bootstrap": 64,
+            "observed_spearman": -0.02880489456068534,
+            "role": "descriptive_only_not_for_holm"
+          },
+          "not_causal_precedence": 1
+        },
+        "token_policy": {
+          "primary": "last_token_end_of_core",
+          "sequence_aggregate_distinguished": 1
+        },
+        "unadjusted": {
+          "cluster_se": {
+            "max_cluster_leverage": 0.28094695059745073,
+            "mean_cluster_leverage": 0.25,
+            "n_clusters": 8,
+            "scale": 1.1462788708297689,
+            "se": 0.059049300026957005,
+            "unreliable_inference": 0,
+            "variance_estimator": "cluster_robust_HC1_small_G"
+          },
+          "focus": 0.04445701755414584,
+          "se": 0.059049300026957005,
+          "t_stat": 0.7528796706116831
+        }
+      },
+      "relaxation_versus_other_affect_on_pilot_subset/layer9": {
+        "adjusted": {
+          "cluster_se": {
+            "max_cluster_leverage": 0.4602268792703962,
+            "mean_cluster_leverage": 0.37500000000000006,
+            "n_clusters": 8,
+            "scale": 1.1497211497211497,
+            "se": 0.05865406648866412,
+            "unreliable_inference": 0,
+            "variance_estimator": "cluster_robust_HC1_small_G"
+          },
+          "focus": -0.030324260120952313,
+          "inference": {
+            "assumptions": [
+              "exchangeability_of_topic_cluster_wild_weights_under_H0",
+              "error_distribution_compatibility_with_wild_bootstrap_t",
+              "cluster_independence_across_topics"
+            ],
+            "bootstrap_p": 0.8484848484848485,
+            "cluster_se": {
+              "max_cluster_leverage": 0.4602268792703962,
+              "mean_cluster_leverage": 0.37500000000000006,
+              "n_clusters": 8,
+              "scale": 1.1497211497211497,
+              "se": 0.05865406648866412,
+              "unreliable_inference": 0,
+              "variance_estimator": "cluster_robust_HC1_small_G"
+            },
+            "focus": -0.030324260120952313,
+            "inconclusive": 0,
+            "method": "null_restricted_wild_cluster_bootstrap_t",
+            "n_ge": 27,
+            "n_resamples": 32,
+            "n_valid": 32,
+            "ok": 1,
+            "pseudo_p": 0,
+            "se": 0.05865406648866412,
+            "t_obs": -0.5170018369794187
+          },
+          "leave_one_topic_out": {
+            "focus_by_omitted_topic": {
+              "topic_0": -0.027837539100408176,
+              "topic_1": -0.021772720573866932,
+              "topic_2": -0.04554070408841039,
+              "topic_3": -0.054635132879194234,
+              "topic_4": -0.0472179591016397,
+              "topic_5": 0.020830136035933526,
+              "topic_6": -0.019324524836941713,
+              "topic_7": -0.04467456389006543
+            },
+            "focus_max": 0.020830136035933526,
+            "focus_min": -0.054635132879194234,
+            "n_topics_dropped": 8,
+            "sign_consistent": 0
+          },
+          "se": 0.05865406648866412,
+          "sensitivity_freedman_lane": {
+            "bootstrap_p": null,
+            "focus": -0.030324260120952313,
+            "inconclusive": 1,
+            "method": "freedman_lane_trajectory_permutation_within_topic",
+            "n_valid": 32,
+            "ok": 1,
+            "reason": "insufficient_valid_permutation_replicates"
+          },
+          "t_stat": -0.5170018369794187
+        },
+        "contrast": "relaxation_versus_other_affect_on_pilot_subset",
+        "descriptive_spearman_ci": {
+          "ci95_high": 0.08016963830069351,
+          "ci95_low": -0.10389121729293593,
+          "method": "topic_clustered_percentile_bootstrap",
+          "n_bootstrap": 64,
+          "observed_spearman": -0.003192283601070527,
+          "role": "descriptive_only_not_for_holm"
+        },
+        "layer": 9,
+        "n_pairs": 336,
+        "n_records_masked": 48,
+        "n_topics": 8,
+        "negative_controls": {
+          "random_ensembles_per_iteration": {
+            "n_covariance_matched": 8,
+            "n_isotropic": 8,
+            "norms": {
+              "all_unit": 1,
+              "covariance_matched_mean": 1.0,
+              "isotropic_mean": 1.0
+            }
+          },
+          "semantic_orthogonal_to_affect": {
+            "max_abs_cos_to_affect": 7.494005416219807e-16,
+            "n": 8,
+            "residual_variance_mean": 0.16612372834055988
+          },
+          "trajectory_permutation_matched": {
+            "construction": "whole_record_projection_traj_within_topic",
+            "focus_after_one_perm": -0.05740055601466988
+          }
+        },
+        "temporal_diagnostics": {
+          "co_temporal_state_t_with_routing_t": {
+            "ci95_high": 0.10642340317711362,
+            "ci95_low": -0.1315682048621382,
+            "method": "topic_clustered_percentile_bootstrap",
+            "n_bootstrap": 64,
+            "observed_spearman": -0.009681562513840294,
+            "role": "descriptive_only_not_for_holm"
+          },
+          "future_projection_t_plus_1_to_routing_t": {
+            "ci95_high": 0.15946271773864149,
+            "ci95_low": 0.0012227402885052379,
+            "method": "topic_clustered_percentile_bootstrap",
+            "n_bootstrap": 64,
+            "observed_spearman": 0.08638526317121471,
+            "role": "descriptive_only_not_for_holm"
+          },
+          "not_causal_precedence": 1
+        },
+        "token_policy": {
+          "primary": "last_token_end_of_core",
+          "sequence_aggregate_distinguished": 1
+        },
+        "unadjusted": {
+          "cluster_se": {
+            "max_cluster_leverage": 0.28094695059745073,
+            "mean_cluster_leverage": 0.25,
+            "n_clusters": 8,
+            "scale": 1.1462788708297689,
+            "se": 0.05842568901444958,
+            "unreliable_inference": 0,
+            "variance_estimator": "cluster_robust_HC1_small_G"
+          },
+          "focus": -0.03027122738306034,
+          "se": 0.05842568901444958,
+          "t_stat": -0.5181150260046363
+        }
+      }
+    },
+    "statistical_amendment": "T012-D-STAT-01",
+    "task": "T012-D",
+    "technical_router_visibility": {
+      "gpu_reextraction": 0,
+      "ok": 1,
+      "reused_existing_routing_traces": 1
+    }
+  },
+  "calibration": {
+    "all_null_family_n_rejected_holm": 0,
+    "declares_calibration_success": 0,
+    "input_corruption_guards": {
+      "non_finite": {
+        "ok": 1,
+        "raised": 1
+      },
+      "spec_requires_fail_closed_loaders": 1
+    },
+    "n_resamples": 32,
+    "n_sims": 4,
+    "n_valid_null": 0,
+    "n_valid_planted": 0,
+    "note": "Smoke verifies executability and wiring only. Full false-rejection and FWER assessment requires Modal suite under CALIBRATION_SPEC.",
+    "ok": 1,
+    "planted_reject_rate": null,
+    "pure_null_reject_rate": null,
+    "spec": {
+      "alpha": 0.05,
+      "family_size": 9,
+      "n_null_resamples_ci_smoke": 64,
+      "n_null_resamples_modal": 2000,
+      "n_per_topic": 8,
+      "n_sims_pure_null": 300,
+      "n_sims_scenario": 200,
+      "n_topics": 15,
+      "n_transitions": 7,
+      "resource_limits": {
+        "ci_smoke_max_resamples": 48,
+        "ci_smoke_max_sims": 8,
+        "modal_only_for_full_suite": 1
+      },
+      "seeds": {
+        "all_null_family": 20261228,
+        "depth_confound": 20261224,
+        "hetero": 20261227,
+        "lexical_confound": 20261225,
+        "mixed_null_family": 20261229,
+        "off_contrast": 20261222,
+        "planted": 20261221,
+        "prev_routing_confound": 20261226,
+        "pure_null": 20261220,
+        "topic_confound": 20261223
+      },
+      "tolerances": {
+        "fwer_all_null_max": 0.1,
+        "planted_power_min": 0.5,
+        "pure_null_reject_rate_max": 0.1,
+        "pure_null_reject_rate_target": 0.05
+      }
+    },
+    "suite": "ci_smoke"
+  }
+}

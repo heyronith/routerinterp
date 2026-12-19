@@ -1,0 +1,114 @@
+{
+  "artifact_hashes": {
+    "F1_F11_REMEDIATION_MATRIX.json": "441034c665cf74af55f938cb3b04bc45cedf8c48a2d3a62264cafcb6cb25d364",
+    "F1_F11_REMEDIATION_MATRIX.md": "d6cd01d1ed96cd83be18263c3c07a941cf83f338492134973195f078e88c4ffc",
+    "REPORT.md": "3d2bee3b6332eca9c7993020e981079510d144dceefdfaf5a6705b910314598f",
+    "amendment/STATISTICAL_AMENDMENT.md": "95bc1e6a7e27c8848c299e815c72842bb214f8fa9bbbc3ea22bc999c157a7de5",
+    "amendment/statistical_amendment.json": "cef15918d341fe8ef138795e594795fee6b0ae2b42d524baf43ffab20b4f7655",
+    "authorized_branch_isolated.json": "9e8fe8a89574caf58f7e0e615a6dfd73a35f6986938914455a60da6ab5dee78b",
+    "authorized_branch_isolated/smoke.json": "31c8353e64caef21acb83d06088a9a7d682d4459c3468cfde3e45a26e0b65eab",
+    "calibration_modal_payload.json": "85c44e6b42013411d576708f8cffdf99aa1497937fe37f8fb89926f312cea0cf",
+    "calibration_smoke.json": "49ea96ebccad32550e5e822ac44d9098227d38282875ad546721d595ddb290b6",
+    "integrity_verification.json": "ae7f7907bb19ece22ecc7517acfb9fe000ead59d5ba2e14fc7afe97e886e46ad",
+    "modal_cpu_payload_template.json": "e4f4fbadcd1fd669461ff28df91df8e6e4da7244161383aaa244ac2d5fa7858f",
+    "paid_execution_refused.json": "e311ef3d159ab211cb12afaf2c1318f0735222a2668557687beeb84c2d4ecb5f",
+    "routing_activation_manifest.json": "3150d53a474e7e7d46cc8c023924394558cdfe1c553c1cccdd22642a86c72521",
+    "summary.json": "8098b535717fd8425e0b9cf5d659a57d76c56632e4ae1f16243e4c4470d26314"
+  },
+  "baseline": "45455d89bbf69eccc61e949a8c04e3d4fd4645b5",
+  "contrasts": [
+    "desperation_versus_other_affect_on_pilot_subset",
+    "relaxation_versus_other_affect_on_pilot_subset",
+    "relaxation_versus_calmness_on_pilot_subset"
+  ],
+  "evidence_dirname": "t012/production/t012_d/prep",
+  "exploratory": 1,
+  "git_commit_sha": "9493d395f81d744ddaf988e6488752e56f125c4c",
+  "gpu_reextraction": 0,
+  "integrity_ok": 1,
+  "label": "T012-D \u2014 Comprehensive Statistical and Execution Remediation",
+  "manifest_ok": 1,
+  "n_primary_tests": 9,
+  "ok": 1,
+  "paid_refused": 1,
+  "prep_spend_usd": 0.0,
+  "protocol_authoritative_commit": "b9457e3dcf5566f6e6c251ae46800e2f80b991ca",
+  "recorded_at_utc": "2026-12-19T19:16:10.629547+00:00",
+  "remediation_matrix": {
+    "findings": {
+      "F1": {
+        "action": "contrast_mask_and_labels + expected n asserts",
+        "severity": "Major",
+        "status": "remediated"
+      },
+      "F10": {
+        "action": "baseline-centered profiles; co-temporal rename",
+        "severity": "Advisory",
+        "status": "implemented"
+      },
+      "F11": {
+        "action": "signed vs unsigned noted exploratory-only in amendment",
+        "severity": "Advisory",
+        "status": "documented"
+      },
+      "F2": {
+        "action": "adjusted rank regression in Holm path; texts fail-closed",
+        "severity": "Major",
+        "status": "remediated"
+      },
+      "F3": {
+        "action": "wild cluster bootstrap-t + matched trajectory controls",
+        "severity": "Major",
+        "status": "remediated"
+      },
+      "F4": {
+        "action": "b9457e3 chronology; supersession notice; exploratory labels",
+        "severity": "Major",
+        "status": "remediated"
+      },
+      "F5": {
+        "action": "seal flags; inverted field fixed; routing/activation manifest",
+        "severity": "Major",
+        "status": "remediated"
+      },
+      "F6": {
+        "action": "T012-D Modal worker + launcher + mocked authorized branch",
+        "severity": "Major",
+        "status": "remediated"
+      },
+      "F7": {
+        "action": "attributable spend corrected to $0.138474",
+        "severity": "Minor",
+        "status": "remediated"
+      },
+      "F8": {
+        "action": "process deviations documented",
+        "severity": "Minor",
+        "status": "remediated"
+      },
+      "F9": {
+        "action": "stream_seed(key, stream) hashing",
+        "severity": "Minor",
+        "status": "implemented"
+      }
+    },
+    "review": "IER-02",
+    "task": "T012-D"
+  },
+  "routing_layers": [
+    8,
+    9,
+    10
+  ],
+  "statistical_amendment_id": "T012-D-STAT-01",
+  "stop": {
+    "await_owner_authorization": 1,
+    "no_causal_claims": 1,
+    "no_genuine_recomputation": 1,
+    "no_intensive_calibration": 1,
+    "no_ipr03": 1,
+    "no_t013": 1
+  },
+  "task": "T012-D",
+  "working_tree": "dirty"
+}

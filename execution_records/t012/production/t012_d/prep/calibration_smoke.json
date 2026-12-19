@@ -1,0 +1,54 @@
+{
+  "all_null_family_n_rejected_holm": 0,
+  "declares_calibration_success": 0,
+  "input_corruption_guards": {
+    "non_finite": {
+      "ok": 1,
+      "raised": 1
+    },
+    "spec_requires_fail_closed_loaders": 1
+  },
+  "n_resamples": 48,
+  "n_sims": 8,
+  "n_valid_null": 0,
+  "n_valid_planted": 0,
+  "note": "Smoke verifies executability and wiring only. Full false-rejection and FWER assessment requires Modal suite under CALIBRATION_SPEC.",
+  "ok": 1,
+  "planted_reject_rate": null,
+  "pure_null_reject_rate": null,
+  "spec": {
+    "alpha": 0.05,
+    "family_size": 9,
+    "n_null_resamples_ci_smoke": 64,
+    "n_null_resamples_modal": 2000,
+    "n_per_topic": 8,
+    "n_sims_pure_null": 300,
+    "n_sims_scenario": 200,
+    "n_topics": 15,
+    "n_transitions": 7,
+    "resource_limits": {
+      "ci_smoke_max_resamples": 48,
+      "ci_smoke_max_sims": 8,
+      "modal_only_for_full_suite": 1
+    },
+    "seeds": {
+      "all_null_family": 20261228,
+      "depth_confound": 20261224,
+      "hetero": 20261227,
+      "lexical_confound": 20261225,
+      "mixed_null_family": 20261229,
+      "off_contrast": 20261222,
+      "planted": 20261221,
+      "prev_routing_confound": 20261226,
+      "pure_null": 20261220,
+      "topic_confound": 20261223
+    },
+    "tolerances": {
+      "fwer_all_null_max": 0.1,
+      "planted_power_min": 0.5,
+      "pure_null_reject_rate_max": 0.1,
+      "pure_null_reject_rate_target": 0.05
+    }
+  },
+  "suite": "ci_smoke"
+}
