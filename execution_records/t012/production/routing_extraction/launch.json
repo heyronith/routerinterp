@@ -1,0 +1,24 @@
+{
+  "launch": {
+    "app_id": "ap-7iXp07PgHgMVp2I3vDSQad",
+    "app_name": "routerinterp-pytorch-l40s-t012-b-routing",
+    "detached": true,
+    "function_call_id": "fc-01MA7K01FVY1800XAVQ6ANJJGM",
+    "ok": true,
+    "poll_helper": "routerinterp.representations.t011_r2.t010_reuse",
+    "run_id": "T012-B-routing-extraction-pilot"
+  },
+  "state": {
+    "app_id": "ap-7iXp07PgHgMVp2I3vDSQad",
+    "app_name": "routerinterp-pytorch-l40s-t012-b-routing",
+    "artifact_volume_remote": "t012/T012-B-routing-extraction-pilot",
+    "combined_maximum_usd": 6.5,
+    "detached": true,
+    "function_call_id": "fc-01MA7K01FVY1800XAVQ6ANJJGM",
+    "git_commit_sha": "804027557f8f544129090d92d5c2ca9b01f10eb9",
+    "launched_at_unix": 1797698618.780096,
+    "projected_envelope_usd": 4.0,
+    "run_id": "T012-B-routing-extraction-pilot",
+    "task": "T012-B"
+  }
+}

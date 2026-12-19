@@ -1,0 +1,98 @@
+{
+  "activation_hash_coverify": {
+    "bitwise_match": true,
+    "criterion": "require_activation_hash_match_t011_r2",
+    "extra_sample": [],
+    "mismatch_ids_sample": [],
+    "missing_sample": [],
+    "n_mismatches": 0,
+    "n_observed": 120,
+    "n_reference": 120,
+    "note": "Bitwise equality to T011-R2 session A is diagnostic-only for a new independent co-extraction; hard gate is reference integrity.",
+    "ok": true,
+    "require_bitwise_match": false
+  },
+  "authorization": {
+    "auth_env_propagated": true,
+    "auth_token_verified": true,
+    "cpu_analysis": false,
+    "git_commit_sha": "804027557f8f544129090d92d5c2ca9b01f10eb9",
+    "ok": true,
+    "run_id": "T012-B-routing-extraction-pilot",
+    "task_id": "T012-B"
+  },
+  "extraction_summary": {
+    "activation_hash_coverify": {
+      "bitwise_match": true,
+      "criterion": "require_activation_hash_match_t011_r2",
+      "extra_sample": [],
+      "mismatch_ids_sample": [],
+      "missing_sample": [],
+      "n_mismatches": 0,
+      "n_observed": 120,
+      "n_reference": 120,
+      "note": "Bitwise equality to T011-R2 session A is diagnostic-only for a new independent co-extraction; hard gate is reference integrity.",
+      "ok": true,
+      "require_bitwise_match": false
+    },
+    "extractor_is_mock": false,
+    "git_commit_sha": "804027557f8f544129090d92d5c2ca9b01f10eb9",
+    "n_records": 120,
+    "n_routing_sites_expected": 24,
+    "ok": true,
+    "output_dir": "/models/t012/T012-B-routing-extraction-pilot",
+    "paid_execution_authorized": true,
+    "run_id": "T012-B-routing-extraction-pilot"
+  },
+  "function_qualname": "t012_b_routing_orchestrator",
+  "git_commit_sha": "804027557f8f544129090d92d5c2ca9b01f10eb9",
+  "n_records": 120,
+  "observed_runtime": {
+    "ok": true,
+    "pins": {
+      "batch_size": 1,
+      "checkpoint_hash": "9737e9164c83537845fc809a1f5217655f7587e3e0c29b632c77ff02dc33b421",
+      "checkpoint_id": "checkpoint_0119210",
+      "dtype": "bfloat16",
+      "hub_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+      "n_recurrences": 8,
+      "policy_id": "ITR-01-R3-path-C-locked",
+      "special_token_policy": "bos_no_eos",
+      "tokenizer_json_sha256": "e0046eb3a1adc60249aa5310d1adfdb7ae5159f4a22126ac44b260fb424ac944"
+    },
+    "source": "observed_remote_properties",
+    "verified_fields": [
+      "checkpoint_hash",
+      "checkpoint_id",
+      "hub_revision",
+      "tokenizer_json_sha256",
+      "dtype",
+      "policy_id",
+      "n_recurrences",
+      "batch_size",
+      "special_token_policy"
+    ]
+  },
+  "output_dir": "/models/t012/T012-B-routing-extraction-pilot",
+  "routing_semantics": {
+    "n_experts": 25,
+    "ok": true,
+    "routing_semantics": "sigmoid_topk_renormalized_weights",
+    "top_k": 2
+  },
+  "run_id": "T012-B-routing-extraction-pilot",
+  "status": "completed",
+  "t011_r2_reuse": {
+    "artifact_subdir": "moe_huginn/500b",
+    "models_volume": "routerinterp-models",
+    "pinned_image_id": "im-9L567yuhHDNcr53kiOtBEC"
+  },
+  "task": "T012-B",
+  "watchdog_seconds": 2800.0,
+  "worker_env_keys": [
+    "ROUTERINTERP_REQUIRE_REMOTE_LAYOUT",
+    "ROUTERINTERP_ROOT",
+    "T012_AUTH_TOKEN",
+    "T012_PAID_EXECUTE"
+  ]
+}

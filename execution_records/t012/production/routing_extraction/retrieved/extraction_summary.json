@@ -1,0 +1,23 @@
+{
+  "activation_hash_coverify": {
+    "bitwise_match": 1,
+    "criterion": "require_activation_hash_match_t011_r2",
+    "extra_sample": [],
+    "mismatch_ids_sample": [],
+    "missing_sample": [],
+    "n_mismatches": 0,
+    "n_observed": 120,
+    "n_reference": 120,
+    "note": "Bitwise equality to T011-R2 session A is diagnostic-only for a new independent co-extraction; hard gate is reference integrity.",
+    "ok": 1,
+    "require_bitwise_match": 0
+  },
+  "extractor_is_mock": 0,
+  "git_commit_sha": "804027557f8f544129090d92d5c2ca9b01f10eb9",
+  "n_records": 120,
+  "n_routing_sites_expected": 24,
+  "ok": 1,
+  "output_dir": "/models/t012/T012-B-routing-extraction-pilot",
+  "paid_execution_authorized": 1,
+  "run_id": "T012-B-routing-extraction-pilot"
+}
