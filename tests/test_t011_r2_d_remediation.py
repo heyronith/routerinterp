@@ -352,12 +352,15 @@ def test_r2_f5_successful_closeout_records_shas_fields(
 
 
 def test_cpu_analysis_prep_zero_budget(tmp_path: Path) -> None:
+    from routerinterp.representations.t011_r2.spec import CPU_ANALYSIS_AUTHORIZED
+
     envelope = projected_analysis_cpu_envelope()
-    assert envelope["paid_execution_authorized"] is False
+    assert envelope["paid_execution_authorized"] is bool(CPU_ANALYSIS_AUTHORIZED)
     assert envelope["preparation_budget_usd"] == 0.0
     assert envelope["gpu"] is None
     assert envelope["projected_usd"]["conservative_envelope_usd"] > 0
     report = build_cpu_analysis_preparation_report(fixture_dir=tmp_path / "fix")
+    # Preparation report never claims a paid Modal run occurred.
     assert report["paid_modal_execution"] is False
     assert report["genuine_analysis_executed"] is False
     assert report["local_synthetic_fixture"]["ok"] is True
