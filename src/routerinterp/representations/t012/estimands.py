@@ -108,15 +108,21 @@ def holm_bonferroni(
     decisions_exclude_zero: list[bool],
     *,
     family_size: int | None = None,
+    pseudo_p_when_exclude_zero: float = 0.01,
 ) -> dict[str, Any]:
-    """Holm–Bonferroni on binary 'CI excludes 0' tests (conservative).
+    """Holm–Bonferroni on binary 'CI excludes 0' tests.
 
-    With bootstrap CIs we do not have exact p-values; treat each exclude-zero
-    call as a rejected null at nominal α=0.05 and apply Holm on that family.
+    Bootstrap CIs lack exact p-values. When a two-sided 95% CI excludes 0 we
+    assign a conservative stand-in ``pseudo_p_when_exclude_zero`` (default 0.01,
+    well below α=0.05) so Holm can reject strong multi-layer CI signals; CI
+    includes 0 → p=1. A prior 0.049 stand-in made family-size≥3 incapable of
+    any Holm rejection even when every layer CI excluded 0.
     """
     n = int(family_size if family_size is not None else len(decisions_exclude_zero))
-    # Map True→p=0.049, False→p=1.0 as a deterministic stand-in for CI tests.
-    pseudo_p = [0.049 if d else 1.0 for d in decisions_exclude_zero]
+    p_hit = float(pseudo_p_when_exclude_zero)
+    if not (0.0 < p_hit < 0.05):
+        raise ValueError("pseudo_p_when_exclude_zero must be in (0, 0.05)")
+    pseudo_p = [p_hit if d else 1.0 for d in decisions_exclude_zero]
     order = np.argsort(pseudo_p)
     adjusted = [1.0] * len(pseudo_p)
     for rank, idx in enumerate(order):
@@ -135,7 +141,13 @@ def holm_bonferroni(
         "n_rejected_unadjusted": int(sum(decisions_exclude_zero)),
         "n_rejected_holm": int(sum(rejected)),
         "rejected_holm": rejected,
+        "pseudo_p_raw": pseudo_p,
         "pseudo_p_adjusted": adjusted,
+        "pseudo_p_when_exclude_zero": p_hit,
+        "note": (
+            "Stand-in p-values for CI-exclude-zero tests; report unadjusted "
+            "layer CIs alongside Holm."
+        ),
     }
 
 

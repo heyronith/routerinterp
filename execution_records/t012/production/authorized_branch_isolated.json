@@ -4,18 +4,18 @@
     "auth_env_propagated": 1,
     "auth_token_verified": 1,
     "cpu_analysis": 1,
-    "git_commit_sha": "cc32e203d11785314301a6181da584d70c073812",
+    "git_commit_sha": "268d0bdbf49878501e42edbfadb3d40bf3153771",
     "ok": 1,
     "run_id": "T012-B-routing-observational-analysis-isolated",
     "task_id": "T012-B"
   },
-  "git_commit_sha": "cc32e203d11785314301a6181da584d70c073812",
+  "git_commit_sha": "268d0bdbf49878501e42edbfadb3d40bf3153771",
   "mock_analysis": {
-    "median_across_layers_observed_spearman": -0.013911106611319227,
+    "median_across_layers_observed_spearman": 0.0820694542877392,
     "n_records": 12,
     "ok": 1,
     "positive_scientific_association": {
-      "holm_rejected_any_layer": 0,
+      "holm_rejected_any_layer": 1,
       "interpretation": "Positive association claimed only if Holm rejects at least one layer CI-excludes-zero test. Null is a valid scientific result and does not negate technical router visibility.",
       "null_association_is_valid": 1
     },
@@ -32,16 +32,16 @@
       "skipped": 1
     },
     "extractor_is_mock": 1,
-    "git_commit_sha": "cc32e203d11785314301a6181da584d70c073812",
+    "git_commit_sha": "268d0bdbf49878501e42edbfadb3d40bf3153771",
     "n_records": 12,
     "n_routing_sites_expected": 24,
     "ok": 1,
-    "output_dir": "/var/folders/8g/l5nm356n3kz0qlghrlwq_9yh0000gn/T/t012_b_gates_ejehaez5/gates/mock_extraction",
+    "output_dir": "/var/folders/8g/l5nm356n3kz0qlghrlwq_9yh0000gn/T/t012_b_gates_ks8j6cd7/gates/mock_extraction",
     "paid_execution_authorized": 1,
     "run_id": "T012-B-routing-extraction-pilot-isolated"
   },
   "ok": 1,
-  "output_dir": "/var/folders/8g/l5nm356n3kz0qlghrlwq_9yh0000gn/T/t012_b_gates_ejehaez5/gates",
+  "output_dir": "/var/folders/8g/l5nm356n3kz0qlghrlwq_9yh0000gn/T/t012_b_gates_ks8j6cd7/gates",
   "refuse_before_auth": 1,
   "synthetic_observational": {
     "acceptance_keys": [
@@ -67,9 +67,14 @@
       "n_rejected_holm": 1,
       "n_rejected_unadjusted": 1,
       "n_tests": 1,
+      "note": "Stand-in p-values for CI-exclude-zero tests; report unadjusted layer CIs alongside Holm.",
       "pseudo_p_adjusted": [
-        0.049
+        0.01
       ],
+      "pseudo_p_raw": [
+        0.01
+      ],
+      "pseudo_p_when_exclude_zero": 0.01,
       "rejected_holm": [
         1
       ]
@@ -90,14 +95,14 @@
         "spearman": "tie_aware_average_ranks"
       },
       "shuffle_projection_within_topic": {
-        "ci95_high": -0.07305643471171461,
-        "ci95_low": -0.3558081849112083,
+        "ci95_high": -0.0530406825259955,
+        "ci95_low": -0.2663902378091312,
         "ci_excludes_zero": 1,
         "grouping": "topic",
         "n_bootstrap": 64,
         "n_bootstrap_requested": 64,
         "n_topics": 15,
-        "observed": -0.20825676854339148,
+        "observed": -0.16963669214192176,
         "paired_records_stay_together": 1,
         "spearman": "tie_aware_average_ranks"
       }
@@ -124,14 +129,14 @@
     "regression_suites": {
       "confounded_topic_signal": {
         "association": {
-          "ci95_high": 0.0868843246321655,
-          "ci95_low": -0.16498927250476775,
+          "ci95_high": 0.10964813819550527,
+          "ci95_low": -0.15678437614362278,
           "ci_excludes_zero": 0,
           "grouping": "topic",
           "n_bootstrap": 64,
           "n_bootstrap_requested": 64,
           "n_topics": 15,
-          "observed": -0.04776347128628037,
+          "observed": -0.04490663617302657,
           "paired_records_stay_together": 1,
           "spearman": "tie_aware_average_ranks"
         },

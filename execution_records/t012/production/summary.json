@@ -1,0 +1,214 @@
+{
+  "analysis": {
+    "median_across_layers_observed_spearman": 0.35986949689959474,
+    "multiplicity": {
+      "family_size": 3,
+      "method": "holm_bonferroni_on_ci_exclude_zero",
+      "n_rejected_holm": 3,
+      "n_rejected_unadjusted": 3,
+      "n_tests": 3,
+      "note": "Stand-in p-values for CI-exclude-zero tests; report unadjusted layer CIs alongside Holm.",
+      "pseudo_p_adjusted": [
+        0.03,
+        0.03,
+        0.03
+      ],
+      "pseudo_p_raw": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "pseudo_p_when_exclude_zero": 0.01,
+      "rejected_holm": [
+        true,
+        true,
+        true
+      ]
+    },
+    "n_records": 120
+  },
+  "baseline": "cc32e203d11785314301a6181da584d70c073812",
+  "billing": {
+    "apps": {
+      "cpu_analysis": {
+        "app_id": "ap-GYAQj8KEjSdpm3ft7XF2Ne",
+        "status": "completed",
+        "usd": 0.02220402
+      },
+      "gpu_attempt1_inference_mode": {
+        "app_id": "ap-eRXrX8NAkbdOwoog6asDyh",
+        "status": "failed",
+        "usd": 0.01990108
+      },
+      "gpu_attempt2_weight_renorm": {
+        "app_id": "ap-hGJJ7izGuIDW1JS0aB0XcN",
+        "status": "failed",
+        "usd": 0.01684366
+      },
+      "gpu_attempt3_success": {
+        "app_id": "ap-7iXp07PgHgMVp2I3vDSQad",
+        "status": "completed",
+        "usd": 0.07952524
+      }
+    },
+    "combined_total_usd": 0.156449,
+    "cpu_total_usd": 0.022204,
+    "envelopes_usd": {
+      "combined_max": 6.5,
+      "cpu": 2.5,
+      "gpu": 4.0
+    },
+    "gpu_total_usd": 0.11627,
+    "ok": true,
+    "raw_rows": [
+      {
+        "cost": "0.07952524",
+        "description": "routerinterp-pytorch-l40s-t012-b-routing",
+        "environment": "main",
+        "interval_start": "2026-12-19T00:00:00",
+        "object_id": "ap-7iXp07PgHgMVp2I3vDSQad"
+      },
+      {
+        "cost": "0.02220402",
+        "description": "routerinterp-t012-b-cpu-analysis",
+        "environment": "main",
+        "interval_start": "2026-12-19T00:00:00",
+        "object_id": "ap-GYAQj8KEjSdpm3ft7XF2Ne"
+      },
+      {
+        "cost": "0.01990108",
+        "description": "routerinterp-pytorch-l40s-t012-b-routing",
+        "environment": "main",
+        "interval_start": "2026-12-19T00:00:00",
+        "object_id": "ap-eRXrX8NAkbdOwoog6asDyh"
+      },
+      {
+        "cost": "0.01684366",
+        "description": "routerinterp-pytorch-l40s-t012-b-routing",
+        "environment": "main",
+        "interval_start": "2026-12-19T00:00:00",
+        "object_id": "ap-hGJJ7izGuIDW1JS0aB0XcN"
+      },
+      {
+        "cost": "0.01762211",
+        "description": "routerinterp-t011-r2-cpu-analysis",
+        "environment": "main",
+        "interval_start": "2026-12-19T00:00:00",
+        "object_id": "ap-rRozoEszhwKepVBlPBFW3J"
+      },
+      {
+        "cost": "0.00035242",
+        "description": "routerinterp-t011-r2-cpu-analysis",
+        "environment": "main",
+        "interval_start": "2026-12-19T00:00:00",
+        "object_id": "ap-tCVxIGt0XEBGrO7SS76tQz"
+      }
+    ],
+    "recorded_at_utc": "2026-12-19T17:06:00.191831+00:00",
+    "source": "modal billing report --start 2026-12-19 --end 2026-12-20 --json",
+    "within_envelope": true
+  },
+  "causal_claims": false,
+  "claim_boundaries": {
+    "does_not_establish": [
+      "Causal influence of representations on routing.",
+      "Affect specificity beyond locked T011/T011-R1 claims.",
+      "IPR-03 clearance."
+    ],
+    "observational_only": true,
+    "positive_scientific_association": "Prespecified observational association gates; a null result (CI includes 0 after multiplicity) is a valid scientific outcome.",
+    "technical_router_visibility": "Successful capture of aligned routing sites with checkpoint-verified expert count/top-k and activation hash co-verification."
+  },
+  "combined_maximum_usd": 6.5,
+  "extraction": {
+    "activation_hash_coverify": {
+      "bitwise_match": 1,
+      "criterion": "require_activation_hash_match_t011_r2",
+      "extra_sample": [],
+      "mismatch_ids_sample": [],
+      "missing_sample": [],
+      "n_mismatches": 0,
+      "n_observed": 120,
+      "n_reference": 120,
+      "note": "Bitwise equality to T011-R2 session A is diagnostic-only for a new independent co-extraction; hard gate is reference integrity.",
+      "ok": 1,
+      "require_bitwise_match": 0
+    },
+    "extractor_is_mock": 0,
+    "git_commit_sha": "804027557f8f544129090d92d5c2ca9b01f10eb9",
+    "n_records": 120,
+    "n_routing_sites_expected": 24,
+    "observed_runtime": {
+      "ok": true,
+      "pins": {
+        "batch_size": 1,
+        "checkpoint_hash": "9737e9164c83537845fc809a1f5217655f7587e3e0c29b632c77ff02dc33b421",
+        "checkpoint_id": "checkpoint_0119210",
+        "dtype": "bfloat16",
+        "hub_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+        "n_recurrences": 8,
+        "policy_id": "ITR-01-R3-path-C-locked",
+        "special_token_policy": "bos_no_eos",
+        "tokenizer_json_sha256": "e0046eb3a1adc60249aa5310d1adfdb7ae5159f4a22126ac44b260fb424ac944"
+      },
+      "source": "observed_remote_properties",
+      "verified_fields": [
+        "checkpoint_hash",
+        "checkpoint_id",
+        "hub_revision",
+        "tokenizer_json_sha256",
+        "dtype",
+        "policy_id",
+        "n_recurrences",
+        "batch_size",
+        "special_token_policy"
+      ]
+    },
+    "ok": 1,
+    "output_dir": "/models/t012/T012-B-routing-extraction-pilot",
+    "paid_execution_authorized": 1,
+    "routing_semantics": {
+      "n_experts": 25,
+      "ok": true,
+      "routing_semantics": "sigmoid_topk_renormalized_weights",
+      "top_k": 2
+    },
+    "run_id": "T012-B-routing-extraction-pilot"
+  },
+  "git_commit_sha": "268d0bdbf49878501e42edbfadb3d40bf3153771",
+  "ipr03_started": false,
+  "label": "T012-B \u2014 Production Router Visibility Experiment",
+  "null_association_is_valid": true,
+  "positive_scientific_association": {
+    "holm_rejected_any_layer": true,
+    "interpretation": "Positive association claimed if Holm rejects at least one layer CI-excludes-zero test after T012-B-MULT-01 correction. Unadjusted layer CIs are also reported. Null remains a valid scientific result.",
+    "null_association_is_valid": true,
+    "unadjusted_all_layers_ci_exclude_zero": true
+  },
+  "recorded_at_utc": "2026-12-19T17:06:00.272793+00:00",
+  "stop": "T012-B production complete. Stop for independent scientific audit. No T013, IPR-03, sealed-test access, or causal claims.",
+  "t013_started": false,
+  "task": "T012-B",
+  "technical_router_visibility": {
+    "n_records_with_24_sites": 120,
+    "ok": true
+  },
+  "termination": {
+    "cpu_analysis": {
+      "app_id": "ap-GYAQj8KEjSdpm3ft7XF2Ne",
+      "stopped": true,
+      "verified_via_monitor": true
+    },
+    "failed_attempts_archived": [
+      "routing_extraction_attempt1_inference_mode_failure",
+      "routing_extraction_attempt2_weight_renorm"
+    ],
+    "gpu_attempt3": {
+      "app_id": "ap-7iXp07PgHgMVp2I3vDSQad",
+      "elapsed_seconds_monitor": 113.625,
+      "stopped": true,
+      "verified_via_monitor": true
+    }
+  },
+  "working_tree": "dirty"
+}

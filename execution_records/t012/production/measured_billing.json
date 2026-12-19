@@ -1,0 +1,80 @@
+{
+  "apps": {
+    "cpu_analysis": {
+      "app_id": "ap-GYAQj8KEjSdpm3ft7XF2Ne",
+      "status": "completed",
+      "usd": 0.02220402
+    },
+    "gpu_attempt1_inference_mode": {
+      "app_id": "ap-eRXrX8NAkbdOwoog6asDyh",
+      "status": "failed",
+      "usd": 0.01990108
+    },
+    "gpu_attempt2_weight_renorm": {
+      "app_id": "ap-hGJJ7izGuIDW1JS0aB0XcN",
+      "status": "failed",
+      "usd": 0.01684366
+    },
+    "gpu_attempt3_success": {
+      "app_id": "ap-7iXp07PgHgMVp2I3vDSQad",
+      "status": "completed",
+      "usd": 0.07952524
+    }
+  },
+  "combined_total_usd": 0.156449,
+  "cpu_total_usd": 0.022204,
+  "envelopes_usd": {
+    "combined_max": 6.5,
+    "cpu": 2.5,
+    "gpu": 4.0
+  },
+  "gpu_total_usd": 0.11627,
+  "ok": true,
+  "raw_rows": [
+    {
+      "cost": "0.07952524",
+      "description": "routerinterp-pytorch-l40s-t012-b-routing",
+      "environment": "main",
+      "interval_start": "2026-12-19T00:00:00",
+      "object_id": "ap-7iXp07PgHgMVp2I3vDSQad"
+    },
+    {
+      "cost": "0.02220402",
+      "description": "routerinterp-t012-b-cpu-analysis",
+      "environment": "main",
+      "interval_start": "2026-12-19T00:00:00",
+      "object_id": "ap-GYAQj8KEjSdpm3ft7XF2Ne"
+    },
+    {
+      "cost": "0.01990108",
+      "description": "routerinterp-pytorch-l40s-t012-b-routing",
+      "environment": "main",
+      "interval_start": "2026-12-19T00:00:00",
+      "object_id": "ap-eRXrX8NAkbdOwoog6asDyh"
+    },
+    {
+      "cost": "0.01684366",
+      "description": "routerinterp-pytorch-l40s-t012-b-routing",
+      "environment": "main",
+      "interval_start": "2026-12-19T00:00:00",
+      "object_id": "ap-hGJJ7izGuIDW1JS0aB0XcN"
+    },
+    {
+      "cost": "0.01762211",
+      "description": "routerinterp-t011-r2-cpu-analysis",
+      "environment": "main",
+      "interval_start": "2026-12-19T00:00:00",
+      "object_id": "ap-rRozoEszhwKepVBlPBFW3J"
+    },
+    {
+      "cost": "0.00035242",
+      "description": "routerinterp-t011-r2-cpu-analysis",
+      "environment": "main",
+      "interval_start": "2026-12-19T00:00:00",
+      "object_id": "ap-tCVxIGt0XEBGrO7SS76tQz"
+    }
+  ],
+  "recorded_at_utc": "2026-12-19T17:06:00.191831+00:00",
+  "source": "modal billing report --start 2026-12-19 --end 2026-12-20 --json",
+  "within_envelope": true
+}

@@ -1,0 +1,56 @@
+{
+  "app_id": "ap-GYAQj8KEjSdpm3ft7XF2Ne",
+  "billing": {
+    "app_id": "ap-GYAQj8KEjSdpm3ft7XF2Ne",
+    "error": "no Modal billing rows for app_id=ap-GYAQj8KEjSdpm3ft7XF2Ne; refusing caller-supplied expenditure substitute",
+    "ok": false
+  },
+  "cancel_reasons": [],
+  "elapsed_seconds": 130.87347602844238,
+  "final_poll": {
+    "authorization": {
+      "auth_env_propagated": true,
+      "auth_token_verified": true,
+      "cpu_analysis": true,
+      "git_commit_sha": "268d0bdbf49878501e42edbfadb3d40bf3153771",
+      "ok": true,
+      "run_id": "T012-B-routing-observational-analysis",
+      "task_id": "T012-B"
+    },
+    "median_across_layers_observed_spearman": 0.35986949689959474,
+    "n_bootstrap": 2000,
+    "n_records": 120,
+    "ok": true,
+    "output_path": "/models/t012/T012-B-routing-observational-analysis/analyze.json",
+    "parents": {
+      "t011_r1": "t011_r1",
+      "t011_r2": "t011_r2"
+    },
+    "positive_scientific_association": {
+      "holm_rejected_any_layer": false,
+      "interpretation": "Positive association claimed only if Holm rejects at least one layer CI-excludes-zero test. Null is a valid scientific result and does not negate technical router visibility.",
+      "null_association_is_valid": true
+    },
+    "projected_envelope_usd": 2.5,
+    "run_id": "T012-B-routing-observational-analysis",
+    "task": "T012-B",
+    "technical_router_visibility": {
+      "n_records_with_24_sites": 120,
+      "ok": true
+    }
+  },
+  "function_call_id": "fc-01MA7KN7S8AEQCKWX41EKDGEVA",
+  "ok": true,
+  "termination": {
+    "app_id": "ap-GYAQj8KEjSdpm3ft7XF2Ne",
+    "app_id_matched": true,
+    "evidence_app_id": "ap-GYAQj8KEjSdpm3ft7XF2Ne",
+    "method": "app.stop+info",
+    "ok": true,
+    "state": "STOPPED",
+    "stopped_at": "2026-12-19 16:57:23.578742+00:00",
+    "stopped_by": "ronithworks",
+    "verified": true,
+    "version": null
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "REPORT.md": {
+    "bytes": 887,
+    "sha256": "bd732a040e15cb437344e3e63a36339c6c3510e4b3efa091442571982844b8bb"
+  },
+  "authorized_branch_isolated.json": {
+    "bytes": 7080,
+    "sha256": "72b723d5365fcdf184de5ed40495b3a525a8ff1d6f93c148e4cf3827ad261ca0"
+  },
+  "billing_report_raw.json": {
+    "bytes": 1271,
+    "sha256": "4aabc313b223c9ef6af927980ea1f6de6573beeb5561096801fbbdd2b23132f3"
+  },
+  "claim_boundaries.json": {
+    "bytes": 531,
+    "sha256": "1459ce7cfa984f2a79db923f51d2c9504567e447385a749285313de3f73820af"
+  },
+  "gates_report.json": {
+    "bytes": 2084,
+    "sha256": "6568d90f5178b92bd57bd6666fe587cb6dcf3806f1e4cbb5d3d3db654fcdc20c"
+  },
+  "measured_billing.json": {
+    "bytes": 2280,
+    "sha256": "e3419e6b32b3b4878b636f32381a44b71bff599af7a445f52f887d420bf9fb36"
+  },
+  "protocol/PROTOCOL_ARCHIVED.md": {
+    "bytes": 546,
+    "sha256": "87ca9809c91b995656d176172ad7f38aef6270c58313dc29f95d3cd6ad35bb79"
+  },
+  "protocol/protocol_archive.json": {
+    "bytes": 4372,
+    "sha256": "9b5c93ee72581ba2a2ecee0fcd33e8991ff4c1033f91559a7ad28024f6cbed76"
+  },
+  "provenance.json": {
+    "bytes": 229,
+    "sha256": "583d1b19898ea62b3895f9e010919b79a795043382b216195dbdeb042b85ead2"
+  },
+  "routing_analysis/launch_state.json": {
+    "bytes": 550,
+    "sha256": "4ea665df724b6274a8f2d5fc05a0ce098675c30eca21d8aff2e1dfef23d4898c"
+  },
+  "routing_analysis/monitor_retrieve_billing.json": {
+    "bytes": 1883,
+    "sha256": "5af7d91b5abc821829ebc47a5474458d613e557b9d3571c6943459f52b961258"
+  },
+  "routing_analysis/retrieved/analyze.json": {
+    "bytes": 14882,
+    "sha256": "818495f33dbd9175f7e6a3c7471bbae5767202d45da93dc29936375f5844c63a"
+  },
+  "routing_analysis/retrieved/summary.json": {
+    "bytes": 1076,
+    "sha256": "4facd63a10f0c9e30e8031a7675eb85476b945b9a1d153fb0d75b7c22f51ff7a"
+  },
+  "routing_extraction/launch.json": {
+    "bytes": 855,
+    "sha256": "bbfccd11f564cf75671eb041038112d592ce49db0d9ea1b2e9195578ae580a8d"
+  },
+  "routing_extraction/launch_state.json": {
+    "bytes": 481,
+    "sha256": "9860e04b6b339dc864cc822365e3c8723e318c3ac6a8014eb2a2db74506174e9"
+  },
+  "routing_extraction/monitor_retrieve_billing.json": {
+    "bytes": 4121,
+    "sha256": "f8a938e03a7e86a7c47f8e5069474a3119489894b5404ac49cb0d3ea7a5cda73"
+  },
+  "routing_extraction/retrieved/extraction_summary.json": {
+    "bytes": 760,
+    "sha256": "3f505e8b1e6786554e29e40eebe4082ff4e8e7d7300bdfb9e4957255ad008705"
+  },
+  "routing_extraction/retrieved/remote_payload.json": {
+    "bytes": 3182,
+    "sha256": "4b2644d1e79031d9f8d3d0ad7e41820d76a3ea00b1cc3e2b192f7b073f2125f1"
+  },
+  "routing_extraction_attempt1_inference_mode_failure/REPORT.md": {
+    "bytes": 306,
+    "sha256": "9782dc17406e1aa8d89b085539bc354e72003a274179f87cfde774535029587e"
+  },
+  "routing_extraction_attempt1_inference_mode_failure/failure.json": {
+    "bytes": 504,
+    "sha256": "c143c762f06f77b004a2aa351587930dbe4471a1663c398c4677e0de2ca0e019"
+  },
+  "routing_extraction_attempt1_inference_mode_failure/launch.json": {
+    "bytes": 855,
+    "sha256": "79e404f043e374f84697eaee138863623816edf2179475ae075e066633c81506"
+  },
+  "routing_extraction_attempt1_inference_mode_failure/launch_state.json": {
+    "bytes": 481,
+    "sha256": "b58636eff36c24ff931e98d358f87844ced850d72ecb79a6c856a8c54e5b1362"
+  },
+  "routing_extraction_attempt1_inference_mode_failure/monitor.log": {
+    "bytes": 3595,
+    "sha256": "d2cd816f6f149ddccefa5946e5b91efd3dc2024a3f8b0db2a28f98caa5a25d9c"
+  },
+  "routing_extraction_attempt2_weight_renorm/REPORT.md": {
+    "bytes": 274,
+    "sha256": "7a43cbe98767e72edbc1e67e0f34ee4be4bbe377dcb710d50d44b515a213aaa1"
+  },
+  "routing_extraction_attempt2_weight_renorm/failure.json": {
+    "bytes": 284,
+    "sha256": "731600f8421f59e2d151fbde72f24e996dd7bff8503c8ee642ec486ab70ccc1b"
+  },
+  "routing_extraction_attempt2_weight_renorm/launch.json": {
+    "bytes": 855,
+    "sha256": "5d040a7059c1eba1214d2c06308e5fdf97e00a1ddae12b592ba28bcd254a8498"
+  },
+  "routing_extraction_attempt2_weight_renorm/launch_state.json": {
+    "bytes": 481,
+    "sha256": "7e375e0aab360829f9c33f23181e6bdd74df9934f718bf2cfd503e8a9f43e0d3"
+  },
+  "routing_extraction_attempt2_weight_renorm/monitor.log": {
+    "bytes": 3843,
+    "sha256": "8ed47cad3344c8d91cbcadd8067dc6f0839ab6fa59316539335662c36a4f95fd"
+  },
+  "statistical_results.json": {
+    "bytes": 14882,
+    "sha256": "818495f33dbd9175f7e6a3c7471bbae5767202d45da93dc29936375f5844c63a"
+  },
+  "summary.json": {
+    "bytes": 7084,
+    "sha256": "6c4fa322a58f63dfb8944d3eb97be6a8ef12aaeab33ccd3c6ef53f61628e742c"
+  },
+  "verified_termination.json": {
+    "bytes": 430,
+    "sha256": "bec6b0c508a4a87dc8fbf100fe50de9efa9dc335a8cce6d6a8c08b3e0013ada0"
+  }
+}

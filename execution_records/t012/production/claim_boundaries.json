@@ -1,0 +1,10 @@
+{
+  "does_not_establish": [
+    "Causal influence of representations on routing.",
+    "Affect specificity beyond locked T011/T011-R1 claims.",
+    "IPR-03 clearance."
+  ],
+  "observational_only": true,
+  "positive_scientific_association": "Prespecified observational association gates; a null result (CI includes 0 after multiplicity) is a valid scientific outcome.",
+  "technical_router_visibility": "Successful capture of aligned routing sites with checkpoint-verified expert count/top-k and activation hash co-verification."
+}

@@ -14,18 +14,18 @@
   "paid_execution_authorized": 0,
   "protocol_archive_path": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t012/production/protocol/protocol_archive.json",
   "protocol_archived": 1,
-  "recorded_at_utc": "2026-12-19T16:30:29.481939+00:00",
+  "recorded_at_utc": "2026-12-19T17:06:03.352768+00:00",
   "regression_suites": {
     "confounded_topic_signal": {
       "association": {
-        "ci95_high": 0.0868843246321655,
-        "ci95_low": -0.16498927250476775,
+        "ci95_high": 0.10964813819550527,
+        "ci95_low": -0.15678437614362278,
         "ci_excludes_zero": 0,
         "grouping": "topic",
         "n_bootstrap": 64,
         "n_bootstrap_requested": 64,
         "n_topics": 15,
-        "observed": -0.04776347128628037,
+        "observed": -0.04490663617302657,
         "paired_records_stay_together": 1,
         "spearman": "tie_aware_average_ranks"
       },

@@ -1,0 +1,14 @@
+{
+  "app_id": "ap-GYAQj8KEjSdpm3ft7XF2Ne",
+  "app_name": "routerinterp-t012-b-cpu-analysis",
+  "artifact_volume_remote": "t012/T012-B-routing-observational-analysis",
+  "detached": true,
+  "function_call_id": "fc-01MA7KN7S8AEQCKWX41EKDGEVA",
+  "git_commit_sha": "268d0bdbf49878501e42edbfadb3d40bf3153771",
+  "launched_at_unix": 1797699313.34885,
+  "projected_envelope_usd": 2.5,
+  "routing_volume_remote": "t012/T012-B-routing-extraction-pilot",
+  "run_id": "T012-B-routing-observational-analysis",
+  "task": "T012-B",
+  "watchdog_seconds": 4000.0
+}

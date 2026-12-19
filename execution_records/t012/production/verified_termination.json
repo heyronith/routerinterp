@@ -1,0 +1,17 @@
+{
+  "cpu_analysis": {
+    "app_id": "ap-GYAQj8KEjSdpm3ft7XF2Ne",
+    "stopped": true,
+    "verified_via_monitor": true
+  },
+  "failed_attempts_archived": [
+    "routing_extraction_attempt1_inference_mode_failure",
+    "routing_extraction_attempt2_weight_renorm"
+  ],
+  "gpu_attempt3": {
+    "app_id": "ap-7iXp07PgHgMVp2I3vDSQad",
+    "elapsed_seconds_monitor": 113.625,
+    "stopped": true,
+    "verified_via_monitor": true
+  }
+}
