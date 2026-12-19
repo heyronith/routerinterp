@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "wrote": [
+    "t012_claim_boundary_corrections.json",
+    "qualitative_findings_archive.json",
+    "last_token_identity_plan.json",
+    "audit_dispositions.json",
+    "t012_b_ledger_entry.json",
+    "t012_supersession_notice.md",
+    "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/semantic_label_audit/ipr03_qualitative_findings.json"
+  ]
+}

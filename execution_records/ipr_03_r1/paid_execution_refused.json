@@ -1,0 +1,8 @@
+{
+  "cpu_analysis_authorized": false,
+  "gpu_engineering_authorized": false,
+  "message": "IPR-03-R1 preparation complete; intensive Modal CPU/GPU runs await owner authorization. Stop before paid execution.",
+  "ok": true,
+  "paid_execution_authorized": false,
+  "refused": true
+}

@@ -99,7 +99,12 @@ pip install -e ".[huginn-planning]"
 - **T005-B / R1 / R2** — Authorized remote integration ($15): checkpoint preserved; image-build attempts failed (wheel → clang/FA3 → Modal preflight parse); smoke not started.
 - **T005-B-R3** — Remote image-build terminated after runtime ceiling (>7200 s) during FA3 compile; no image ID; smoke not started.
 - **T005-B-R4** — $0 recovery investigation: reject unaudited FA3 wheels; prefer bounded `run_function` compile (`tasks/T005-B-R4.md`).
-- **T005** — Incomplete; not independently approved. T006–T026 not started.
-- **IPR-02–IPR-06** — Pending.
+- **T005–T008** — Complete; IPR-02 **CLEARED**.
+- **T009–T012** — Executed through T012 scientific closeout (**QUALIFIED_COMPLETE**). Evidence under `execution_records/t009*`–`t012/`.
+- **T011-R1** — Corrected priority contrasts executed; nine additional contrasts remain for IPR-03-R1 production CPU (prep implemented; paid auth off).
+- **T012** — Technical router visibility PASS; adjusted association **not evaluated** (calibration timeout); discriminant metric **not evaluated** (uninformative); no further T012 compute.
+- **IPR-03** — External review archived (`reviews/IPR-03.md`); verdict **APPROVE WITH CONDITIONS**; gate **NOT CLEARED**.
+- **IPR-03-R1** — Integrated pre-causal remediation prep (`$0`); F-N2 lock + executable CPU/GPU prep; stop before paid execution. Evidence `execution_records/ipr_03_r1/`.
+- **T013** — Not started. Sealed test untouched. IPR-04–IPR-06 pending.
 
 See `ROADMAP.md` for the full task list and `reviews/` for gate procedure.

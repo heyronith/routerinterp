@@ -1,0 +1,40 @@
+{
+  "dispositions": [
+    {
+      "disposition": "research_lead_accepted_for_phase_progression",
+      "evidence": "execution_records/t009_construct_amendment/",
+      "independent_ipr": "covered_under_IPR-03_phase_scope_not_separate_gate",
+      "task": "T009 construct-selection amendment"
+    },
+    {
+      "disposition": "research_lead_accepted_discovery_extraction_path",
+      "evidence": "execution_records/t010*/",
+      "independent_ipr": "inspected_at_IPR-03_commit_afc8170",
+      "task_family": "T010-A through T010-R8"
+    },
+    {
+      "disposition": "research_lead_accepted_with_known_gaps",
+      "evidence": "execution_records/t011/, execution_records/t011_r1/",
+      "gaps": [
+        "nine_contrasts_awaiting_corrected_computation",
+        "F9_lexical_specificity_not_met"
+      ],
+      "independent_ipr": "IPR-03_F1_F2",
+      "task_family": "T011 / T011-R1"
+    },
+    {
+      "disposition": "scientific_closeout_PASS_representation_reproducibility_only",
+      "evidence": "execution_records/t011_r2/scientific_closeout/",
+      "task": "T011-R2"
+    },
+    {
+      "disposition": "QUALIFIED_COMPLETE",
+      "evidence": "execution_records/t012/scientific_closeout/",
+      "task": "T012"
+    }
+  ],
+  "fabricated_independent_reviews": false,
+  "note": "Dispositions below are research-lead archival statements for ROADMAP clarity. They are not substitute independent phase-review clearances.",
+  "ok": true,
+  "recorded_at_utc": "2026-12-19T23:51:40.264563+00:00"
+}

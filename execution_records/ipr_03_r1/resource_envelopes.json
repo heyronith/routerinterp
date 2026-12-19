@@ -1,0 +1,12 @@
+{
+  "batch_invariance_demonstrated": false,
+  "batch_size": 1,
+  "cost_model": "B=1 until batch invariance validated",
+  "cpu_representation_analysis_usd": 25.0,
+  "do_not_repeat_t012_calibration": true,
+  "gpu_engineering_validation_usd": 15.0,
+  "hardware_benchmark_usd": 3.0,
+  "ok": true,
+  "paid_execution_authorized": false,
+  "separate_justifications": true
+}

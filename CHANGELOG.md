@@ -4,6 +4,17 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### IPR-03-R1 — Integrated pre-causal remediation (2026-12-19)
+
+- Archived `reviews/IPR-03.md` Section A verbatim (APPROVE WITH CONDITIONS).
+- Implemented F1–F4/F6–F9 prep: residualized activation-space directions,
+  nine-contrast plan, ≥32 lexical controls, hash-bound F-N2 lock, P2-F1/P2-F2
+  engineering gates, monitor `FunctionTimeoutError` archive, checkpoints,
+  envelopes, supersession/audit/ledger/README/ROADMAP corrections.
+- Registered F5(a–d), F7(iv), F10–F13 at roadmap deadlines.
+- Evidence `execution_records/ipr_03_r1/`. Budget `$0`. Gate **NOT CLEARED**.
+  Stop before paid execution. No T013 / sealed-test access.
+
 ### T012 — Final scientific closeout (2026-12-19)
 
 - Research-lead **QUALIFIED_COMPLETE** at baseline `3b2bc5a…`: technical router

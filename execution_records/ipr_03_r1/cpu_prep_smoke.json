@@ -1,0 +1,172 @@
+{
+  "category_coverage": {
+    "category_counts": {
+      "anxiety": 1,
+      "calmness": 1,
+      "desperation": 24,
+      "fear": 1,
+      "frustration": 1,
+      "neutral": 1,
+      "relaxation": 24
+    },
+    "n_records": 53,
+    "ok": true,
+    "sessions_per_category": {
+      "anxiety": [
+        "synth"
+      ],
+      "calmness": [
+        "synth"
+      ],
+      "desperation": [
+        "synth"
+      ],
+      "fear": [
+        "synth"
+      ],
+      "frustration": [
+        "synth"
+      ],
+      "neutral": [
+        "synth"
+      ],
+      "relaxation": [
+        "synth"
+      ]
+    },
+    "t011_r2_scope_warning": "T011-R2 validates reproducibility only for categories present in its paired Path-C pilot sample; do not assume validation outside that sampled scope."
+  },
+  "claim_narrowing": {
+    "desperation_claim_label": "desperation-associated negative affect",
+    "ok": true,
+    "relaxation_claim_label": "low-arousal positive affect",
+    "residualization_alone_does_not_establish_affect_specificity": true,
+    "rule": "Affect-specific H1 language only if residualized direction meets AC1.2 (CI lower > 0.5 and permutation p \u2264 0.05) at selected intervention iteration against required discriminants (AC2.3)."
+  },
+  "contrast_plan": {
+    "discriminant_direction_families": [
+      "calmness",
+      "frustration",
+      "anxiety",
+      "fear"
+    ],
+    "feasibility_reported_at": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "intervenable_iterations": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "iterations": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      7
+    ],
+    "missing_contrasts": [
+      "fear_versus_other_affect",
+      "desperation_versus_anxiety",
+      "desperation_versus_fear",
+      "desperation_versus_frustration",
+      "relaxation_versus_anxiety",
+      "relaxation_versus_frustration",
+      "relaxation_versus_fear",
+      "desperation_versus_primary_neutral",
+      "relaxation_versus_primary_neutral"
+    ],
+    "ok": true,
+    "paid_execution_authorized": false,
+    "preserve_previous_results": true,
+    "primary_constructs": [
+      "desperation",
+      "relaxation"
+    ],
+    "reuse_t011_r1_pipeline": true,
+    "same_folds_seeds_c_grid": true
+  },
+  "cosine_matrix": {
+    "matrix": {
+      "desperation": {
+        "desperation": 1.0000000000000002,
+        "relaxation": 0.9849610465391244
+      },
+      "relaxation": {
+        "desperation": 0.9849610465391244,
+        "relaxation": 1.0
+      }
+    },
+    "ok": true,
+    "secondary_t013_target": {
+      "direction_sha256": "33d5f26f73229c005b1c1beea58f442dc53ef928b6df5861091b85bbe3454a6b",
+      "name": "desperation_orthogonal_to_relaxation",
+      "norm": 0.17277655165141162,
+      "registered_as_secondary_t013_target": true
+    }
+  },
+  "f9_lexical_specificity": "not_met",
+  "lexical_controls": {
+    "ensemble_sha256": "7eeacfd843cd35d11eea2b49c6d9f67e5bfd840ef7e79dbb8df4bfefe2e98499",
+    "n": 32
+  },
+  "ok": true,
+  "paid_refused": true,
+  "probe_exceeds_replaced_by_ci_flag": true,
+  "smoke": {
+    "length_sensitivity": {
+      "length_auroc": 0.5,
+      "n": 48,
+      "ok": true,
+      "residualized_oof_length_residual_auroc": 0.5
+    },
+    "ok": true,
+    "paired_diff_ci95_low": -0.38350694444444444,
+    "probe_auroc": 0.7552083333333334,
+    "probe_exceeds_tfidf_ci": false,
+    "production_note": "Production AC1.2 requires \u2265200 permutations with residualizer refit; execute on Modal after owner authorization.",
+    "residualized_direction": {
+      "ci95_low": 0.5,
+      "direction_dim": 32,
+      "held_out_auroc": 0.5,
+      "meets_ac12_ci_rule": false,
+      "sha256": "5341e6b2646979a70e57653007a1f310169421ec9bdd9f1a5648f75ade005af1"
+    },
+    "stat_pins": {
+      "bootstrap_seed": 20261217,
+      "end_of_core_iteration_historical": 7,
+      "inner_fold_seed_stride": 10007,
+      "intervenable_iterations": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "logistic_c_grid": [
+        0.01,
+        0.1,
+        1.0,
+        10.0
+      ],
+      "n_bootstrap": 2000,
+      "n_inner_folds": 4,
+      "n_outer_folds": 5,
+      "n_permutations": 200,
+      "outer_fold_seed": 20261216,
+      "permutation_seed": 20261218
+    },
+    "tfidf_auroc": 1.0
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "baseline": "afc817063b867b93dead2c6c1bab06653cf004c0",
+  "git_commit_sha": "afc817063b867b93dead2c6c1bab06653cf004c0",
+  "ipr03_cleared": false,
+  "label": "IPR-03-R1 \u2014 Integrated Pre-Causal Remediation",
+  "ok": true,
+  "paid_refused": true,
+  "prep_spend_usd": 0.0,
+  "recorded_at_utc": "2026-12-19T23:51:40.300301+00:00",
+  "sealed_test_accessed": false,
+  "stop_before_paid_execution": true,
+  "t013_started": false,
+  "task": "IPR-03-R1",
+  "working_tree": "dirty"
+}

@@ -1,0 +1,23 @@
+{
+  "adjusted_observational_association": {
+    "detail": "Corrected T012-D analysis never ran: Modal calibration timed out before acceptance. Do not cite as 'inconclusive'.",
+    "reason": "computational_failure",
+    "status": "not_evaluated"
+  },
+  "affect_specific_claims": false,
+  "causal_claims": false,
+  "discriminant_pattern_distinctness": {
+    "detail": "T012 uncentered mean expert-mass cosine is ~0.99 by construction. Do not cite as 'failed' evidence of pattern non-distinctness.",
+    "reason": "uninformative_metric",
+    "status": "not_evaluated"
+  },
+  "f9_lexical_specificity": "not_met",
+  "further_t012_computation_authorized": false,
+  "ipr03_cleared": false,
+  "ok": true,
+  "phase4_must_not_cite_either_label_as_evidence": true,
+  "probe_exceeds_flags": "replaced_by_ci_based_flags_ac1_1",
+  "supersedes": "execution_records/t012/scientific_closeout/research_lead_decision.json labels for association/discriminant only; historical file preserved",
+  "t013_started": false,
+  "task": "IPR-03-R1"
+}

@@ -1,0 +1,177 @@
+{
+  "baseline": "afc817063b867b93dead2c6c1bab06653cf004c0",
+  "findings": {
+    "F1": {
+      "acs": [
+        "AC1.1",
+        "AC1.2",
+        "AC1.3",
+        "AC1.4"
+      ],
+      "blocks": "T013",
+      "empirically_verified": false,
+      "evidence": [
+        "claim_boundaries.json",
+        "cpu_prep_smoke.json",
+        "lexical_controls plan in cpu_prep_smoke"
+      ],
+      "implemented": true,
+      "pending": "Modal CPU production residualized directions + \u2265200 perms",
+      "severity": "Major"
+    },
+    "F10": {
+      "registered": true,
+      "severity": "Advisory"
+    },
+    "F11": {
+      "prepared_in_engineering_gates": true,
+      "severity": "Advisory"
+    },
+    "F12": {
+      "registered": true,
+      "severity": "Advisory"
+    },
+    "F13": {
+      "registered": true,
+      "severity": "Advisory"
+    },
+    "F2": {
+      "acs": [
+        "AC2.1",
+        "AC2.2",
+        "AC2.3",
+        "AC2.4"
+      ],
+      "blocks": "T013",
+      "empirically_verified": false,
+      "evidence": [
+        "contrast_plan in cpu_prep_smoke.json",
+        "claim_narrowing"
+      ],
+      "implemented": true,
+      "pending": "Nine-contrast nested production run on discovery activations",
+      "severity": "Major"
+    },
+    "F3": {
+      "acs": [
+        "AC3.1",
+        "AC3.2",
+        "AC3.3",
+        "AC3.4",
+        "AC3.5",
+        "AC3.6"
+      ],
+      "blocks": "T013",
+      "empirically_verified": true,
+      "evidence": [
+        "fn2_lock.json",
+        "tests/test_ipr03_r1.py lock hash"
+      ],
+      "implemented": true,
+      "pending": null,
+      "severity": "Major"
+    },
+    "F4": {
+      "acs": [
+        "P2-F1",
+        "P2-F2",
+        "F11_natural_value_patching_prep"
+      ],
+      "blocks": "T013_execution",
+      "empirically_verified": false,
+      "evidence": [
+        "engineering_prep_smoke.json"
+      ],
+      "implemented": true,
+      "pending": "Owner-authorized Modal GPU engineering validation",
+      "severity": "Major"
+    },
+    "F5": {
+      "blocks": "T014-T017_at_deadlines",
+      "empirically_verified": false,
+      "evidence": [
+        "future_bindings.json"
+      ],
+      "implemented": false,
+      "pending": "Registered only \u2014 do not implement T014\u2013T017 science now",
+      "severity": "Major"
+    },
+    "F6": {
+      "empirically_verified": true,
+      "evidence": [
+        "t012_supersession_notice.md",
+        "claim_boundaries.json"
+      ],
+      "implemented": true,
+      "pending": null,
+      "severity": "Minor"
+    },
+    "F7": {
+      "empirically_verified": "partial",
+      "evidence": [
+        "last_token_identity_plan.json",
+        "qualitative_findings_archive.json"
+      ],
+      "implemented": true,
+      "pending": "F7(iv) before T017 lock; production last-token tables on discovery",
+      "severity": "Minor"
+    },
+    "F8": {
+      "blocks": "any_Phase4_paid_run",
+      "empirically_verified": "partial",
+      "evidence": [
+        "infrastructure_prep.json",
+        "tests/test_ipr03_r1.py FunctionTimeoutError archive"
+      ],
+      "implemented": true,
+      "pending": "Target-hardware full-size benchmark \u226450% timeout before production",
+      "severity": "Minor"
+    },
+    "F9": {
+      "empirically_verified": true,
+      "evidence": [
+        "audit_dispositions.json",
+        "README.md",
+        "ROADMAP.md"
+      ],
+      "implemented": true,
+      "pending": null,
+      "severity": "Minor"
+    }
+  },
+  "future_bindings": {
+    "F10_reproducibility_scope": {
+      "deadline": "advisory",
+      "register": true
+    },
+    "F11_natural_value_patching": {
+      "deadline": "advisory",
+      "register": true
+    },
+    "F12_steermoe_expert_contrasts": {
+      "deadline": "advisory",
+      "register": true
+    },
+    "F13_pilot_power_validation_topics": {
+      "deadline": "advisory",
+      "register": true
+    },
+    "F5_a_clamp_coverage": {
+      "also": "T015",
+      "deadline": "T014"
+    },
+    "F5_b_replay_fidelity_fn3": {
+      "deadline": "T016_lock"
+    },
+    "F5_c_h3_readout_orthogonalization": {
+      "deadline": "T017_lock"
+    },
+    "F5_d_attention_frozen_variant": {
+      "deadline": "T014"
+    },
+    "F7_iv_human_validation_or_source_labelled": {
+      "deadline": "T017_lock"
+    }
+  },
+  "task": "IPR-03-R1"
+}

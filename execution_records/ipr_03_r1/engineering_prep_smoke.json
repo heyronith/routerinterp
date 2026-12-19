@@ -1,0 +1,153 @@
+{
+  "natural_value_patching": {
+    "alongside": "additive_steering",
+    "id": "F11-natural-value-patching",
+    "kind": "set_projection_to_natural_high_or_low_within_range",
+    "paid_execution_authorized": false,
+    "report": [
+      "per_prompt_effect_distributions",
+      "means"
+    ],
+    "status": "prepared_control_not_t013_execution"
+  },
+  "ok": true,
+  "p2f1": {
+    "executable_prep": true,
+    "gate": "P2-F1",
+    "iteration_policy": "t_plus_1_signed_expert_weight_shift",
+    "kind": "expert_targeted_representation_positive_control",
+    "layers": [
+      8,
+      9,
+      10
+    ],
+    "not_t013_science": true,
+    "paid_execution_authorized": false,
+    "requirements": {
+      "comparisons": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "inference": "prompt_clustered_95ci_excludes_0",
+      "match_controls_on": "realized_norm",
+      "n_doses_min": 3,
+      "n_isotropic_controls_min": 32,
+      "n_prompts_min": 8,
+      "report": [
+        "reinjection_survival",
+        "B_minus_C",
+        "D_minus_A",
+        "interaction"
+      ]
+    }
+  },
+  "p2f2": {
+    "archive_per_intervention": [
+      "realized_l2_norm",
+      "cosine_with_intended_direction"
+    ],
+    "executable_prep": true,
+    "gate": "P2-F2",
+    "kind": "bf16_numerical_realization",
+    "match_all_controls_on_realized_delta": true,
+    "not_t013_science": true,
+    "paid_execution_authorized": false,
+    "pre_register_minimum_dose": {
+      "directional_cosine": 0.95,
+      "realized_over_requested": 0.95
+    }
+  },
+  "paid_refused": true,
+  "smoke": {
+    "accepted_doses": [
+      0.05,
+      0.25,
+      0.5,
+      1.0,
+      2.0
+    ],
+    "direction_dim": 64,
+    "direction_norm": 1.0,
+    "n_isotropic_controls_placeholder": 32,
+    "n_prompts_placeholder": 8,
+    "realizations": [
+      {
+        "accepted_dose": true,
+        "bf16_quantize_approx": true,
+        "directional_cosine": 0.9999999736165347,
+        "dose": 0.05,
+        "ok": true,
+        "realized_norm": 0.0499991819016633,
+        "realized_over_requested": 0.9999836380332661,
+        "requested_norm": 0.05,
+        "seed": 1,
+        "thresholds": {
+          "directional_cosine_min": 0.95,
+          "realized_over_requested_min": 0.95
+        }
+      },
+      {
+        "accepted_dose": true,
+        "bf16_quantize_approx": true,
+        "directional_cosine": 0.9999999841865936,
+        "dose": 0.25,
+        "ok": true,
+        "realized_norm": 0.24998949042275417,
+        "realized_over_requested": 0.9999579616910167,
+        "requested_norm": 0.25,
+        "seed": 2,
+        "thresholds": {
+          "directional_cosine_min": 0.95,
+          "realized_over_requested_min": 0.95
+        }
+      },
+      {
+        "accepted_dose": true,
+        "bf16_quantize_approx": true,
+        "directional_cosine": 0.9999999841865936,
+        "dose": 0.5,
+        "ok": true,
+        "realized_norm": 0.49997898084550835,
+        "realized_over_requested": 0.9999579616910167,
+        "requested_norm": 0.5,
+        "seed": 3,
+        "thresholds": {
+          "directional_cosine_min": 0.95,
+          "realized_over_requested_min": 0.95
+        }
+      },
+      {
+        "accepted_dose": true,
+        "bf16_quantize_approx": true,
+        "directional_cosine": 0.9999999841865936,
+        "dose": 1.0,
+        "ok": true,
+        "realized_norm": 0.9999579616910167,
+        "realized_over_requested": 0.9999579616910167,
+        "requested_norm": 1.0,
+        "seed": 4,
+        "thresholds": {
+          "directional_cosine_min": 0.95,
+          "realized_over_requested_min": 0.95
+        }
+      },
+      {
+        "accepted_dose": true,
+        "bf16_quantize_approx": true,
+        "directional_cosine": 0.9999999841865936,
+        "dose": 2.0,
+        "ok": true,
+        "realized_norm": 1.9999159233820334,
+        "realized_over_requested": 0.9999579616910167,
+        "requested_norm": 2.0,
+        "seed": 5,
+        "thresholds": {
+          "directional_cosine_min": 0.95,
+          "realized_over_requested_min": 0.95
+        }
+      }
+    ]
+  }
+}

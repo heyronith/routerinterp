@@ -1,0 +1,16 @@
+{
+  "checkpoint": {
+    "chunk_id": "prep_smoke",
+    "ok": true,
+    "path": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/ipr_03_r1/checkpoints/chunk_prep_smoke.json"
+  },
+  "runtime": {
+    "fraction_of_timeout": 382.3575,
+    "gate": "F8_i_full_size_benchmark_before_production",
+    "max_allowed_fraction": 0.5,
+    "max_allowed_seconds": 3600.0,
+    "ok": false,
+    "projected_seconds": 2752974.0,
+    "timeout_seconds": 7200.0
+  }
+}

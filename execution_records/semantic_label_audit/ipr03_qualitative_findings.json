@@ -1,0 +1,25 @@
+{
+  "also_see": "execution_records/semantic_label_audit/",
+  "findings": [
+    {
+      "attribution": "IPR-03 external reviewer, finding F7",
+      "id": "QF1",
+      "text": "Reported-speech style in neutral items (about 3.2 verbs per item)."
+    },
+    {
+      "attribution": "IPR-03 external reviewer, finding F7",
+      "id": "QF2",
+      "text": "Stock phrases in synthetic stories."
+    },
+    {
+      "attribution": "IPR-03 external reviewer, finding F7",
+      "id": "QF3",
+      "text": "Reused character names across items."
+    }
+  ],
+  "invented": false,
+  "ok": true,
+  "prior_stub_preserved": "execution_records/t009_construct_amendment/qualitative_findings.json (status=not_located) is not overwritten",
+  "source": "reviews/IPR-03.md Section A (external reviewer statement)",
+  "status": "archived_with_attributable_provenance"
+}

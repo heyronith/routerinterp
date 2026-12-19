@@ -1,0 +1,9 @@
+{
+  "executable_on": "existing discovery activations + texts; no new extraction",
+  "length_sensitivity": "required for AC1.2 and natural contrasts (F7 ii)",
+  "natural_contrasts": "stratified_or_matched_on_last_token_identity (AC3.4)",
+  "ok": true,
+  "paid_execution_authorized": false,
+  "required": "table of last-token identity \u00d7 category for discovery and validation",
+  "status": "prepared"
+}

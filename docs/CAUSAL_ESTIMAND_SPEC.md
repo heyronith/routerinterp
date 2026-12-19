@@ -73,7 +73,7 @@ This document operationalizes F1–F4. It does **not** change the primary resear
 | Allowable out-of-range rate per strength level | Freeze before confirmatory testing (value TBD on validation) | Yes |
 | Random draws per ensemble (planning) | 32 | Initial planning target |
 | H1-only sweep ensemble size | Consider 100 after pilot benchmarking | Recommended; lock after pilot |
-| Token positions (primary) | All story tokens (design-review guidance) | Confirm in T006/T013 |
+| Token positions (primary) | **Last story token** (IPR-03-R1 F-N2 lock) | Locked in `execution_records/ipr_03_r1/fn2_lock.json`; all-token requires prior ≥3-position report |
 | Token positions (secondary) | Single position | Confirm in T006/T013 |
 
 **Finalized principle:** Do not claim reliable per-prompt tail percentiles from 32 draws.
@@ -82,13 +82,13 @@ This document operationalizes F1–F4. It does **not** change the primary resear
 
 H1 support for an affect direction requires that, at matched natural-range strengths under the primary scaling scheme:
 
-1. **Magnitude superiority (IPR-01-F-N2):** the affect-induced routing change (primary: TVD) exceeds the corresponding effects of the **isotropic random**, **covariance-shaped random**, and **non-affective semantic** control ensembles under the pre-specified control-relative criterion; **and**
-2. **Discriminant / pattern specificity (IPR-01-F-N2):** natural correspondence and discriminant-pattern distinctness hold as specified above (discriminant affective directions are **not** required to be beaten on magnitude alone); **and**
+1. **Magnitude superiority (IPR-01-F-N2 / IPR-03-F3):** the affect-induced routing change (primary: per-prompt window TVD, topic-aggregated) exceeds the **isotropic**, **covariance-shaped (discovery-only)**, **non-affective semantic**, and **lexical-control (≥32)** ensembles under the locked control-relative criterion, with controls matched on **realized** δ; **and**
+2. **Discriminant / pattern specificity (IPR-01-F-N2 / IPR-03-F3):** natural correspondence uses **baseline-centered signed expert-weight shift vectors** (25 experts × layers 8–10) at iteration t+1; the T012 uncentered-cosine criterion is **retired** and is not evidence; **and**
 3. Natural routing contrasts used for correspondence are measured at the **same router window, iteration, and token-selection policy** as the intervention (finalize operational match before **T013**).
 
 If the affect effect lies within a pre-set equivalence bound of the matched random-direction null at every strength in the natural range, H1 is **contradicted** (or **inconclusive** if intervals span both the equivalence bound and the minimum meaningful effect). Exact equivalence bounds and multiplicity handling are locked after the scientific pilot (see Statistical safeguards).
 
-**Open before T013 (F-N2):** lock the exact magnitude-versus-discriminant wording and the matched natural-contrast measurement recipe in the tagged confirmatory preparation materials if any residual ambiguity remains after instrumentation.
+**F-N2 lock (IPR-03-R1):** hash-bound recipe at `execution_records/ipr_03_r1/fn2_lock.json` (AC3.1–AC3.6). T013 analysis must load this lock by hash; CI fails if missing or altered. Pilot settings remain separate from confirmatory locks; sealed-test results are never used for selection.
 
 ---
 

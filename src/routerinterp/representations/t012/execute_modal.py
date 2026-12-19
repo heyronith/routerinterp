@@ -135,6 +135,54 @@ def build_cpu_payload(
     }
 
 
+def _is_poll_still_running(exc: BaseException) -> bool:
+    """Builtin TimeoutError = poll wait; Modal FunctionTimeoutError = terminal."""
+    name = type(exc).__name__
+    if name == "FunctionTimeoutError":
+        return False
+    # Modal may nest the name; never treat FunctionTimeout as "still running".
+    if "FunctionTimeout" in name:
+        return False
+    return isinstance(exc, TimeoutError)
+
+
+def archive_monitor_failure(
+    *,
+    app_id: str,
+    function_call_id: str,
+    error: BaseException,
+    partial: dict[str, Any] | None = None,
+    failure_dir: Any | None = None,
+) -> dict[str, Any]:
+    """Persist monitor failure artifacts on any exception (F8 iii)."""
+    from pathlib import Path
+
+    payload = {
+        "ok": False,
+        "app_id": app_id,
+        "function_call_id": function_call_id,
+        "error": {
+            "type": type(error).__name__,
+            "message": str(error),
+        },
+        "partial": partial or {},
+        "archived_at_unix": time.time(),
+    }
+    if failure_dir is not None:
+        out = Path(failure_dir)
+        out.mkdir(parents=True, exist_ok=True)
+        (out / "monitor_failure.json").write_text(
+            json.dumps(payload, indent=2, sort_keys=True, default=str) + "\n",
+            encoding="utf-8",
+        )
+        (out / "FAILURE.md").write_text(
+            f"# Monitor failure\n\n`{type(error).__name__}`: {error}\n",
+            encoding="utf-8",
+        )
+        payload["failure_dir"] = str(out)
+    return payload
+
+
 def monitor_until_termination(
     *,
     app_id: str,
@@ -146,8 +194,13 @@ def monitor_until_termination(
     poll_fn=None,
     stop_fn=None,
     billing_fetch_fn=None,
+    failure_dir: Any | None = None,
 ) -> dict[str, Any]:
-    """Poll FC with expenditure + aggregate watchdogs; verified stop."""
+    """Poll FC with expenditure + aggregate watchdogs; verified stop.
+
+    Archives failure artifacts on any exception, including Modal
+    ``FunctionTimeoutError`` (IPR-03-F8 iii).
+    """
     poll = poll_fn or (
         (backend.poll_call if backend is not None else None) or poll_function_call
     )
@@ -174,66 +227,98 @@ def monitor_until_termination(
     last: dict[str, Any] = {}
     last_burn = 0.0
     result_payload: Any = None
-    while True:
-        agg.check(stage="poll")
-        # Approximate spend from wall time using resource estimate
-        elapsed = time.time() - started
-        config = load_compute_config()
-        spec = extraction_resource_spec()
-        est = estimate_cost(spec, config)
-        burn = float(est.total_usd) * min(
-            1.0, elapsed / max(spec.max_runtime_seconds, 1.0)
+    try:
+        while True:
+            agg.check(stage="poll")
+            elapsed = time.time() - started
+            config = load_compute_config()
+            spec = extraction_resource_spec()
+            est = estimate_cost(spec, config)
+            burn = float(est.total_usd) * min(
+                1.0, elapsed / max(spec.max_runtime_seconds, 1.0)
+            )
+            delta = max(0.0, burn - last_burn)
+            last_burn = burn
+            if delta > 0:
+                spend.record(delta, stage="poll")
+            try:
+                result_payload = poll(function_call_id, timeout_seconds=30.0)
+                if isinstance(result_payload, dict):
+                    last = result_payload
+                    status = str(
+                        result_payload.get("status")
+                        or result_payload.get("state")
+                        or "success"
+                    ).lower()
+                else:
+                    last = {"status": "success", "result": result_payload}
+                    status = "success"
+                if status in {"success", "completed", "done"} or (
+                    isinstance(result_payload, dict) and result_payload.get("ok")
+                ):
+                    break
+                if status in {"failed", "cancelled", "terminated", "timeout"}:
+                    stop(app_id)
+                    raise PreflightError(
+                        f"Modal call ended with status={status}: {last}"
+                    )
+            except Exception as exc:  # noqa: BLE001
+                if _is_poll_still_running(exc):
+                    last = {"status": "running", "polled_at_unix": time.time()}
+                    time.sleep(1.0)
+                    continue
+                # Terminal errors (including FunctionTimeoutError)
+                raise
+            time.sleep(1.0)
+        termination = stop(app_id)
+        billing = None
+        if billing_fetch_fn is not None:
+            billing = billing_fetch_fn()
+        else:
+            try:
+                billing = measure_app_billing(app_id)
+            except Exception as exc:  # noqa: BLE001
+                billing = {"ok": False, "error": str(exc), "app_id": app_id}
+        return {
+            "ok": True,
+            "app_id": app_id,
+            "function_call_id": function_call_id,
+            "final_poll": last,
+            "termination": termination,
+            "billing": billing,
+            "cancel_reasons": cancel_reasons,
+            "elapsed_seconds": time.time() - started,
+        }
+    except BaseException as exc:
+        termination = None
+        try:
+            termination = stop(app_id)
+        except Exception as stop_exc:  # noqa: BLE001
+            termination = {"ok": False, "error": str(stop_exc)}
+        failure = archive_monitor_failure(
+            app_id=app_id,
+            function_call_id=function_call_id,
+            error=exc,
+            partial={
+                "last_poll": last,
+                "cancel_reasons": cancel_reasons,
+                "elapsed_seconds": time.time() - started,
+                "termination": termination,
+            },
+            failure_dir=failure_dir,
         )
-        delta = max(0.0, burn - last_burn)
-        last_burn = burn
-        if delta > 0:
-            spend.record(delta, stage="poll")
-        try:
-            result_payload = poll(function_call_id, timeout_seconds=30.0)
-            # FunctionCall.get returns the worker payload on success.
-            if isinstance(result_payload, dict):
-                last = result_payload
-                status = str(
-                    result_payload.get("status")
-                    or result_payload.get("state")
-                    or "success"
-                ).lower()
-            else:
-                last = {"status": "success", "result": result_payload}
-                status = "success"
-            if status in {"success", "completed", "done"} or (
-                isinstance(result_payload, dict) and result_payload.get("ok")
-            ):
-                break
-            if status in {"failed", "cancelled", "terminated", "timeout"}:
-                stop(app_id)
-                raise PreflightError(
-                    f"Modal call ended with status={status}: {last}"
-                )
-        except TimeoutError:
-            # Still running — continue watchdog loop.
-            last = {"status": "running", "polled_at_unix": time.time()}
-            continue
-        time.sleep(1.0)
-    termination = stop(app_id)
-    billing = None
-    if billing_fetch_fn is not None:
-        billing = billing_fetch_fn()
-    else:
-        try:
-            billing = measure_app_billing(app_id)
-        except Exception as exc:  # noqa: BLE001
-            billing = {"ok": False, "error": str(exc), "app_id": app_id}
-    return {
-        "ok": True,
-        "app_id": app_id,
-        "function_call_id": function_call_id,
-        "final_poll": last,
-        "termination": termination,
-        "billing": billing,
-        "cancel_reasons": cancel_reasons,
-        "elapsed_seconds": time.time() - started,
-    }
+        return {
+            "ok": False,
+            "app_id": app_id,
+            "function_call_id": function_call_id,
+            "final_poll": last,
+            "termination": termination,
+            "billing": None,
+            "cancel_reasons": cancel_reasons,
+            "elapsed_seconds": time.time() - started,
+            "error": failure["error"],
+            "failure_archive": failure,
+        }
 
 
 def launch_gpu_extraction_live(

@@ -1,6 +1,6 @@
 # Roadmap
 
-**Status:** Phase 1 **complete**. IPR-01 **CLEARED**. **T005–T008 complete**. **IPR-02 CLEARED**. **T009–T010** discovery extraction path executed through T010-R8. **T011** / **T011-R1** representation validation executed. **T011-R2 scientific closeout PASS** (research-lead) at baseline `027672f…` — representation reproducibility only; affect specificity and causal validity not claimed; evidence `execution_records/t011_r2/scientific_closeout/`. **T012 scientific closeout QUALIFIED_COMPLETE** (research-lead) at baseline `3b2bc5a…` — technical router visibility PASS; adjusted association inconclusive; discriminant-pattern distinctness failed; calibration incomplete (timeout); no causal/affect-specific claims; no further T012 compute; evidence `execution_records/t012/scientific_closeout/`. **IPR-03 ready for external review** (not started). **T013** not started.  
+**Status:** Phase 1 **complete**. IPR-01 **CLEARED**. **T005–T008 complete**. **IPR-02 CLEARED**. **T009–T012** executed; T012 scientific closeout **QUALIFIED_COMPLETE** (labels corrected under IPR-03-F6: association **not evaluated**; discriminant metric **not evaluated**). **IPR-03** external review archived at `afc8170…` — **APPROVE WITH CONDITIONS**; gate **NOT CLEARED**. **IPR-03-R1** integrated pre-causal remediation prep (`$0`) — F1–F4/F6–F9 implemented; F-N2 lock hash-bound; F5/F7(iv)/F10–F13 registered at deadlines; stop before paid execution; evidence `execution_records/ipr_03_r1/`. **T013** not started.  
 
 
 **Budget (T005-P-R1 / T005-M):** project target **$100** (≤$30 credits; overrun needs explicit user approval, not auto-abandon); personal max **$70**; conservative planning **$55** (historical platform ≈**$5.06** + phase ceilings). Ledger auth ≈**$13.05** ≠ platform billed. Fail-closed authorizations preserved. Huginn-500B only; replication deferred. H1 confirmatory (power-gated); H2 confirmatory gated on H1; H3 pre-registered exploratory.
@@ -15,7 +15,7 @@ Paid compute is not authorized until a later task and explicit user approval. No
 | --- | --- | --- | --- |
 | IPR-01 | T004 | Novelty, methodology, dataset design, and feasibility | **CLEARED** (final re-review `reviews/IPR-01-FINAL.md`; original FAIL preserved in `reviews/IPR-01.md` Section A) |
 | IPR-02 | T008 | Architecture mapping, instrumentation, and measurement correctness | **CLEARED** (verbatim review `reviews/IPR-02.md`; response `reviews/IPR-02-RESPONSE.md`) |
-| IPR-03 | T012 | Representation validity and confounding variables | **Ready for external review** (after T012 qualified closeout at `3b2bc5a…`; review not started) |
+| IPR-03 | T012 | Representation validity and confounding variables | **APPROVE WITH CONDITIONS** (review at `afc8170…`); gate **NOT CLEARED** pending C1–C4 verification after IPR-03-R1 |
 | IPR-04 | T017 | Causal evidence, statistical validity, confirmatory protocol lock, and scaling justification | Pending |
 | IPR-05 | T022 | Replication, robustness, and alternative explanations | Pending |
 | IPR-06 | T026 | Manuscript claims and reproducibility | Pending |
@@ -26,7 +26,7 @@ No publication release occurs until IPR-06 is cleared.
 
 | ID | Requirement | Deadline |
 | --- | --- | --- |
-| F-N2 | Distinguish routing **magnitude** superiority (vs random + semantic) from **discriminant-pattern** specificity; match natural contrasts to intervention window/iteration/token policy | Before **T013** |
+| F-N2 | Distinguish routing **magnitude** superiority (vs random + semantic + lexical) from **discriminant-pattern** specificity; match natural contrasts to intervention window/iteration/token policy | **Locked** in IPR-03-R1 (`execution_records/ipr_03_r1/fn2_lock.json`); enforce before **T013** |
 | F-N3 | Specify replay fidelity metrics; state H3 readout orientation and +k = amplification | Before **T016** and the **T017** lock |
 | F-N6 | Word-level NRC VAD v2.1 matching, coverage, and discovery-only residualization finalized in `docs/T009_VAD_WORD_LEVEL.md`; Ye et al. / H200 attributions unchanged. T010 still unauthorized. | Before **T010** |
 
@@ -128,22 +128,22 @@ IPR-02 cleared. T009 construct-selection amendment and T010 readiness are execut
 | T009-A-R1 | Dataset preparation remediation (`$0`) | **Accepted with conditions** — evidence `execution_records/t009_a_r1/` |
 | T009-B | Dataset finalization (`$0`) | **Executed** — evidence `execution_records/t009_b/` |
 | T009-B-R1 | Scientific dataset remediation (`$0`) | **Executed** — evidence `execution_records/t009_b_r1/` |
-| T009 construct amendment | Replace calmness with relaxation as second primary; T010 readiness (`$0`) | **Executed** — evidence `execution_records/t009_construct_amendment/`; awaiting independent audit |
+| T009 construct amendment | Replace calmness with relaxation as second primary; T010 readiness (`$0`) | **Executed** — evidence `execution_records/t009_construct_amendment/`; research-lead disposition recorded (IPR-03-R1 F9); inspected at IPR-03 |
 | T009 | Dataset preparation | **Construct amendment executed**; audit pending |
-| T010-A | Representation extraction implementation (`$0`; pretrained run unauthorized) | **Executed** — evidence `execution_records/t010_a/`; awaiting independent audit |
-| T010-A-R1 | Pretrained extraction readiness (`$0`; GPU run unauthorized) | **Executed** — evidence `execution_records/t010_a_r1/`; awaiting independent audit |
-| T010-A-R2 | Executable Modal runner (`$0`; GPU run unauthorized) | **Executed** — evidence `execution_records/t010_a_r2/`; awaiting independent audit |
-| T010-A-R3 | Production lifecycle safety (`$0`; GPU run unauthorized) | **Executed** — evidence `execution_records/t010_a_r3/`; awaiting independent audit |
-| T010 | Representation extraction smoke test (`$1` authorized; full run disabled) | **Attempted** — app created and terminated; spawn failed before extraction; evidence `execution_records/t010/`; awaiting independent audit |
-| T010-R1 | Targeted launch correction (`$0` additional; no retry) | **Executed** — evidence `execution_records/t010_r1/`; awaiting independent audit |
-| T010-R2 | Pretrained smoke execution (revised `$2` cumulative ceiling; one additional smoke run) | **Attempted** — launch failed before detached app creation; evidence `execution_records/t010_r2/`; awaiting independent audit |
-| T010-R3 | Execution readiness correction (no additional paid execution) | **Executed** — evidence `execution_records/t010_r3/`; awaiting independent audit |
-| T010-R4 | Pretrained smoke execution (`$3` cumulative planning budget; one smoke run) | **Attempted** — provenance failure before extraction; evidence `execution_records/t010_r4/`; awaiting independent audit |
-| T010-R5 | Checkpoint provenance correction (no additional paid execution) | **Executed** — evidence `execution_records/t010_r5/`; awaiting independent audit |
-| T010-R6 | Pretrained smoke execution (`$4` cumulative planning budget; one smoke run) | **Attempted** — extraction failed before narrative capture; evidence `execution_records/t010_r6/`; awaiting independent audit |
-| T010-R7 | Remote integration validation and smoke execution | **Executed** — CPU integration passed; GPU smoke not launched; evidence `execution_records/t010_r7/`; awaiting independent audit |
-| T010-R8 | Pretrained smoke execution (`$5` cumulative planning budget; one smoke run) | **Executed** — 48 vectors of dimension 1536 extracted; evidence `execution_records/t010_r8/`; awaiting independent audit |
-| T011 | Representation validation (end-of-core decodability; lexical, stylistic, topic, VAD, discriminant controls) | **Executed** — evidence `execution_records/t011/`; awaiting independent audit |
+| T010-A | Representation extraction implementation (`$0`; pretrained run unauthorized) | **Executed** — evidence `execution_records/t010_a/`; research-lead disposition recorded (IPR-03-R1 F9); inspected at IPR-03 |
+| T010-A-R1 | Pretrained extraction readiness (`$0`; GPU run unauthorized) | **Executed** — evidence `execution_records/t010_a_r1/`; research-lead disposition recorded (IPR-03-R1 F9); inspected at IPR-03 |
+| T010-A-R2 | Executable Modal runner (`$0`; GPU run unauthorized) | **Executed** — evidence `execution_records/t010_a_r2/`; research-lead disposition recorded (IPR-03-R1 F9); inspected at IPR-03 |
+| T010-A-R3 | Production lifecycle safety (`$0`; GPU run unauthorized) | **Executed** — evidence `execution_records/t010_a_r3/`; research-lead disposition recorded (IPR-03-R1 F9); inspected at IPR-03 |
+| T010 | Representation extraction smoke test (`$1` authorized; full run disabled) | **Attempted** — app created and terminated; spawn failed before extraction; evidence `execution_records/t010/`; research-lead disposition recorded (IPR-03-R1 F9); inspected at IPR-03 |
+| T010-R1 | Targeted launch correction (`$0` additional; no retry) | **Executed** — evidence `execution_records/t010_r1/`; research-lead disposition recorded (IPR-03-R1 F9); inspected at IPR-03 |
+| T010-R2 | Pretrained smoke execution (revised `$2` cumulative ceiling; one additional smoke run) | **Attempted** — launch failed before detached app creation; evidence `execution_records/t010_r2/`; research-lead disposition recorded (IPR-03-R1 F9); inspected at IPR-03 |
+| T010-R3 | Execution readiness correction (no additional paid execution) | **Executed** — evidence `execution_records/t010_r3/`; research-lead disposition recorded (IPR-03-R1 F9); inspected at IPR-03 |
+| T010-R4 | Pretrained smoke execution (`$3` cumulative planning budget; one smoke run) | **Attempted** — provenance failure before extraction; evidence `execution_records/t010_r4/`; research-lead disposition recorded (IPR-03-R1 F9); inspected at IPR-03 |
+| T010-R5 | Checkpoint provenance correction (no additional paid execution) | **Executed** — evidence `execution_records/t010_r5/`; research-lead disposition recorded (IPR-03-R1 F9); inspected at IPR-03 |
+| T010-R6 | Pretrained smoke execution (`$4` cumulative planning budget; one smoke run) | **Attempted** — extraction failed before narrative capture; evidence `execution_records/t010_r6/`; research-lead disposition recorded (IPR-03-R1 F9); inspected at IPR-03 |
+| T010-R7 | Remote integration validation and smoke execution | **Executed** — CPU integration passed; GPU smoke not launched; evidence `execution_records/t010_r7/`; research-lead disposition recorded (IPR-03-R1 F9); inspected at IPR-03 |
+| T010-R8 | Pretrained smoke execution (`$5` cumulative planning budget; one smoke run) | **Executed** — 48 vectors of dimension 1536 extracted; evidence `execution_records/t010_r8/`; research-lead disposition recorded (IPR-03-R1 F9); inspected at IPR-03 |
+| T011 | Representation validation (end-of-core decodability; lexical, stylistic, topic, VAD, discriminant controls) | **Executed** — evidence `execution_records/t011/`; research-lead disposition recorded (IPR-03-R1 F9); inspected at IPR-03 |
 | T011-R1 | Corrected nested discovery analysis (Modal CPU; `$30` cumulative) | **Executed** — 24/24 iterations, 4800/4800 perms; evidence `execution_records/t011_r1/`; stop for independent audit |
 | T011-R2 | Session reproducibility and scientific feasibility plan (`$0`) | **Executed (planning only)** — paired re-extraction design, frozen acceptance criteria, residualization audit; evidence `execution_records/t011_r2/` |
 | T011-R2-A | Reproducibility protocol finalization (`$0`) | **Executed (protocol only)** — corrected session-probe/precision/grouping/aggregation; evidence `execution_records/t011_r2/protocol/` |
@@ -164,7 +164,8 @@ IPR-02 cleared. T009 construct-selection amendment and T010 readiness are execut
 | T012-D-R2 | Integrated calibration and analysis closeout | **Executed** — one Modal calibration at `cdd9169…` timed out (7200s) before acceptance; analysis not run; measured `$1.051341`; evidence `t012_d/r2_closeout/`; auth restored off |
 | T012 scientific closeout | Artifact-bound research-lead archive + expenditure + claim boundaries (`$0`) | **QUALIFIED_COMPLETE** — technical visibility PASS; association inconclusive; discriminant distinctness failed; calibration incomplete; no causal/affect claims; no further T012 compute; evidence `execution_records/t012/scientific_closeout/` |
 | T012 | Router visibility (observational association after correction) | **Qualified complete** (research-lead); see scientific closeout; no further T012 computation authorized |
-| IPR-03 | Phase 3 external review | **Ready for external review** (not started; schedule under research-lead) |
+| IPR-03 | Phase 3 external review | **APPROVE WITH CONDITIONS** at `afc8170…`; **NOT CLEARED** |
+| IPR-03-R1 | Integrated pre-causal remediation (`$0` prep) | **Prep complete** — F1–F4/F6–F9 + F8 infra; F5/F7(iv)/F10–F13 registered; evidence `execution_records/ipr_03_r1/`; stop before paid execution |
 
 ## Phase 4 — Causal experiments
 
