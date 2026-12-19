@@ -239,7 +239,11 @@ def t012_d_calibration_worker(payload: dict[str, Any]) -> dict[str, Any]:
     seal = seal_calibration_artifacts(
         retrieved_dir=output_dir, git_commit_sha=sha, billing=None
     )
-    provenance = verify_routing_input_provenance(root=root)
+    committed = payload.get("committed_manifest")
+    provenance = verify_routing_input_provenance(
+        root=root,
+        manifest=committed if isinstance(committed, dict) else None,
+    )
     acceptance = write_calibration_acceptance(
         output_dir / "acceptance.json",
         suite_result=suite,

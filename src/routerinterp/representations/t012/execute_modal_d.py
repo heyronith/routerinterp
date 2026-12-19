@@ -116,12 +116,22 @@ def build_cpu_analysis_payload(
     }
 
 
-def build_calibration_payload(*, git_commit_sha: str) -> dict[str, Any]:
+def build_calibration_payload(
+    *,
+    git_commit_sha: str,
+    root: Path | None = None,
+) -> dict[str, Any]:
+    root = root or repo_root()
     auth = build_auth_payload(
         git_commit_sha=git_commit_sha,
         run_id=CALIBRATION_RUN_ID,
         calibration=True,
     )
+    manifest = build_routing_activation_manifest(root)
+    if not manifest.get("ok"):
+        raise PreflightError(
+            "committed routing/activation manifest required for calibration"
+        )
     return {
         **auth,
         "task_id": TASK_ID,
@@ -133,6 +143,18 @@ def build_calibration_payload(*, git_commit_sha: str) -> dict[str, Any]:
         "n_null_resamples": N_NULL_RESAMPLES_MIN,
         "no_automatic_retries": True,
         "hypothesis_family_unchanged": True,
+        "committed_manifest": {
+            "ok": True,
+            "n_records": manifest["n_records"],
+            "record_ids": manifest["record_ids"],
+            "records": manifest["records"],
+            "source": manifest.get("source"),
+            "routing_volume_remote": manifest.get("routing_volume_remote")
+            or REUSE_ROUTING_VOLUME_REMOTE,
+            "loaded_from_committed_prep_manifest": bool(
+                manifest.get("loaded_from_committed_prep_manifest")
+            ),
+        },
     }
 
 
@@ -221,7 +243,7 @@ def launch_calibration_live(
         amount_usd=PROJECTED_CALIBRATION_CPU_ENVELOPE_USD,
     )
     try:
-        payload = build_calibration_payload(git_commit_sha=sha)
+        payload = build_calibration_payload(git_commit_sha=sha, root=root)
         out = calibration_evidence_dir(root)
         out.mkdir(parents=True, exist_ok=True)
         if backend is not None:
