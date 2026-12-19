@@ -4,10 +4,10 @@ from __future__ import annotations
 
 from routerinterp.representations.t011.spec import N_BOOTSTRAP as FROZEN_N_BOOTSTRAP
 
-TASK_ID = "T011-R2-D"
-TASK_LABEL = "T011-R2-D"
-PARENT_TASK_ID = "T011-R2-C"
-BASELINE = "405f6dc8aeb157c73d5fdeac1d33fd834a73cb5c"
+TASK_ID = "T011-R2-D-R1"
+TASK_LABEL = "T011-R2-D-R1"
+PARENT_TASK_ID = "T011-R2-D"
+BASELINE = "b5df7773033bd6a8af89c59f9491a62bfc9a1b37"
 BASELINE_COMMIT = BASELINE
 # Frozen Path-C extraction commit (do not overwrite with analysis implementation SHA).
 EXECUTION_SHA_T011_R2_B = "e0dce79d2adc358718cf2c64917d5ea9e448811c"
@@ -76,7 +76,10 @@ PILOT_PLANNING_CEILING_USD = 15.0  # cumulative T011-R2 expenditure ceiling
 PROJECT_CUMULATIVE_CEILING_USD = 30.0
 # Disabled after T011-R2-B extraction; historical provenance retained.
 GPU_EXECUTION_AUTHORIZED = False
+# Modal CPU analysis: $2.50 envelope owner-approved; research-lead gate still closed.
+CPU_ANALYSIS_AUTHORIZED = False
 PAID_EXECUTE_ENV = "T011_R2_PAID_EXECUTE"
+CPU_ANALYSIS_EXECUTE_ENV = "T011_R2_CPU_ANALYSIS_EXECUTE"
 AUTH_PROPAGATION_ENV = "T011_R2_AUTH_TOKEN"
 PAIRED_EXTRACTION_RUN_ID = "T011-R2-B-paired-path-c-extraction"
 
@@ -107,9 +110,12 @@ ANALYSIS_CPU_MEMORY_GIB = 32.0
 ANALYSIS_CPU_MAX_RUNTIME_SECONDS = 3600.0
 ANALYSIS_CPU_STARTUP_TIMEOUT_SECONDS = 300.0
 ANALYSIS_CPU_WATCHDOG_SECONDS = 4000.0  # runtime + startup + buffer
-ANALYSIS_CPU_RUN_ID = "T011-R2-D-cpu-analysis-prep"
-# Conservative single-container envelope for genuine analyze on preserved activations.
+ANALYSIS_CPU_RUN_ID = "T011-R2-D-R1-cpu-analysis"
+# Owner-approved single-container envelope for genuine analyze on preserved activations.
 ANALYSIS_CPU_PROJECTED_ENVELOPE_USD = 2.50
+ANALYSIS_CPU_VOLUME_REMOTE = f"{VOLUME_REMOTE_PREFIX}/cpu_analysis"
+# Lifetime project Modal budget is a planning target, not an auto-stop threshold.
+LIFETIME_PROJECT_PLANNING_TARGET_USD = 100.0
 
 # Extraction pins (Path-C; match T010-B-R1 identity).
 EXTRACTION_PINS = {

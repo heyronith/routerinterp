@@ -421,6 +421,7 @@ def cmd_closeout(
     billing: dict[str, Any] | None = None,
     require_artifacts: bool = True,
     append_ledger: bool = True,
+    require_committed_extraction_seal: bool = False,
 ) -> dict[str, Any]:
     sha, tree = require_verified_git_sha(allow_dirty=False)
     return record_execution_status(
@@ -436,6 +437,7 @@ def cmd_closeout(
         require_artifacts=require_artifacts,
         require_clean_tree=True,
         append_ledger=append_ledger,
+        require_committed_extraction_seal=require_committed_extraction_seal,
     )
 
 

@@ -33,6 +33,7 @@ from routerinterp.representations.t011_r2.spec import (
     ANALYSIS_CPU_RUN_ID,
     ANALYSIS_CPU_STARTUP_TIMEOUT_SECONDS,
     ANALYSIS_CPU_WATCHDOG_SECONDS,
+    CPU_ANALYSIS_AUTHORIZED,
     EXECUTION_SHA_T011_R2_B,
     GPU_EXECUTION_AUTHORIZED,
     MODELS_VOLUME_NAME,
@@ -78,7 +79,8 @@ def projected_analysis_cpu_envelope() -> dict[str, Any]:
         "run_id": ANALYSIS_CPU_RUN_ID,
         "app_name": ANALYSIS_CPU_APP_NAME,
         "gpu": None,
-        "paid_execution_authorized": False,
+        "paid_execution_authorized": bool(CPU_ANALYSIS_AUTHORIZED),
+        "cpu_analysis_authorized": bool(CPU_ANALYSIS_AUTHORIZED),
         "preparation_budget_usd": 0.0,
         "resource_spec": {
             "cpu_cores": ANALYSIS_CPU_CORES,

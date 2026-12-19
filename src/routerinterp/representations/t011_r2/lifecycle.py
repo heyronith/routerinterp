@@ -748,6 +748,7 @@ def record_execution_status(
     require_clean_tree: bool = True,
     append_ledger: bool = True,
     run_id: str | None = None,
+    require_committed_extraction_seal: bool = False,
 ) -> dict[str, Any]:
     """Record actual execution status, spend, provenance, and science results.
 
@@ -773,8 +774,12 @@ def record_execution_status(
             raise PreflightError("closeout requires artifact_dir")
         artifact_dir = Path(artifact_dir)
         # Git-committed 530dab1 seal for historical extraction when matched;
-        # analyze always sealed at runtime (R2-F2).
-        stage_hash_report = verify_closeout_artifact_seals(artifact_dir)
+        # analyze always sealed at runtime (R2-F2). CPU analysis production
+        # closeout prohibits the runtime reseal fallback.
+        stage_hash_report = verify_closeout_artifact_seals(
+            artifact_dir,
+            require_committed_extraction_seal=require_committed_extraction_seal,
+        )
         # Load canonical payloads from sealed files (CLI must not bypass hashes).
         launch = json.loads(
             (artifact_dir / "launch.json").read_text(encoding="utf-8")

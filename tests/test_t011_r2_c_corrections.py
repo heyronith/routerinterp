@@ -56,7 +56,7 @@ def _scenario(
 
 
 def test_task_id_and_gpu_disabled() -> None:
-    assert TASK_ID == "T011-R2-D"
+    assert TASK_ID == "T011-R2-D-R1"
     assert GPU_EXECUTION_AUTHORIZED is False
     assert EXECUTION_SHA_T011_R2_B.startswith("e0dce79")
 

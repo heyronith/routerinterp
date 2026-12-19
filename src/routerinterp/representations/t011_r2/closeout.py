@@ -170,10 +170,16 @@ def verify_stage_hashes(
     return {"ok": True, "verified": verified, "source": str(hashes_path)}
 
 
-def verify_closeout_artifact_seals(artifact_dir: Path) -> dict[str, Any]:
+def verify_closeout_artifact_seals(
+    artifact_dir: Path,
+    *,
+    require_committed_extraction_seal: bool = False,
+) -> dict[str, Any]:
     """Bind historical extraction to 530dab1 when matched; else require stage seals.
 
     Analyze must always be sealed at execution time into stage_hashes.json.
+    When ``require_committed_extraction_seal`` is True (CPU analysis production
+    closeout), refuse the runtime-stage-hash fallback for launch/monitor/retrieve.
     """
     artifact_dir = Path(artifact_dir)
     required_files = ("launch.json", "monitor.json", "retrieve.json", "analyze.json")
@@ -211,6 +217,13 @@ def verify_closeout_artifact_seals(artifact_dir: Path) -> dict[str, Any]:
                 **analyze_seal["verified"],
             },
         }
+
+    if require_committed_extraction_seal:
+        raise PreflightError(
+            "CPU analysis closeout requires launch/monitor/retrieve to match "
+            "the committed 530dab1 paired_extraction seal; runtime resealing "
+            "fallback is prohibited for this run"
+        )
 
     # Synthetic / non-historical path: all four stages sealed when they ran.
     stage = verify_stage_hashes(artifact_dir)

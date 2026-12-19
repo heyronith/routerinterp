@@ -1,7 +1,8 @@
-"""T011-R2 Modal CPU analysis app skeleton (preparation only; no paid launch).
+"""T011-R2 Modal CPU analysis app (executable path; launch gated by auth).
 
-Reuses T011-R1 CPU Modal patterns and T011-R2 volume naming. Paid analyze is
-refused until explicitly authorized after research-lead approval.
+Reuses T011-R1 CPU Modal image/volume patterns and T011-R2 volume naming.
+The remote entrypoint runs integrity → analyze → seal. Paid/detached launch
+remains refused until ``CPU_ANALYSIS_AUTHORIZED`` after research-lead verification.
 """
 
 from __future__ import annotations
@@ -15,8 +16,12 @@ from routerinterp.representations.t011_r2.cpu_analysis_prep import (
 from routerinterp.representations.t011_r2.spec import (
     ANALYSIS_CPU_APP_NAME,
     ANALYSIS_CPU_WATCHDOG_SECONDS,
+    CPU_ANALYSIS_AUTHORIZED,
+    EVIDENCE_DIRNAME,
     GPU_EXECUTION_AUTHORIZED,
     MODELS_VOLUME_NAME,
+    PAIRED_EXTRACTION_DIRNAME,
+    PARENT_EVIDENCE_DIRNAME,
     TASK_ID,
 )
 from routerinterp.representations.t011_r2.t010_reuse import VOLUME_MOUNT
@@ -48,7 +53,30 @@ def build_image() -> Any:
             }
         )
         .add_local_dir("src", remote_path="/root/src")
+        .add_local_dir("configs", remote_path="/root/configs")
         .add_local_file("pyproject.toml", remote_path="/root/pyproject.toml")
+        .add_local_file(
+            f"execution_records/{PARENT_EVIDENCE_DIRNAME}/directions.json",
+            remote_path=(
+                f"/root/execution_records/{PARENT_EVIDENCE_DIRNAME}/directions.json"
+            ),
+        )
+        .add_local_dir(
+            f"execution_records/{EVIDENCE_DIRNAME}/{PAIRED_EXTRACTION_DIRNAME}",
+            remote_path=(
+                f"/root/execution_records/{EVIDENCE_DIRNAME}/{PAIRED_EXTRACTION_DIRNAME}"
+            ),
+        )
+        .add_local_file(
+            f"execution_records/{EVIDENCE_DIRNAME}/sample_pilot.json",
+            remote_path=(
+                f"/root/execution_records/{EVIDENCE_DIRNAME}/sample_pilot.json"
+            ),
+        )
+        .add_local_file(
+            "tests/fixtures/t011_r2_pilot_discovery_rows.json",
+            remote_path="/root/tests/fixtures/t011_r2_pilot_discovery_rows.json",
+        )
     )
 
 
@@ -72,11 +100,21 @@ def build_app() -> Any:
         retries=0,
     )
     def analyze_preserved_activations(payload: dict[str, Any]) -> dict[str, Any]:
-        """Placeholder remote entrypoint — not invoked under T011-R2-D $0 prep."""
-        raise RuntimeError(
-            f"{TASK_ID} refuses paid/remote analyze during preparation-only phase; "
-            f"watchdog_seconds={ANALYSIS_CPU_WATCHDOG_SECONDS}"
+        """Remote CPU analysis: integrity, genuine analyze, dual-SHA, seal."""
+        from routerinterp.representations.t011_r2.execute_cpu_analysis import (
+            run_remote_cpu_analysis_body,
         )
+
+        if not payload.get("allow_synthetic_fixture") and not CPU_ANALYSIS_AUTHORIZED:
+            raise RuntimeError(
+                f"{TASK_ID} refuses remote analyze while "
+                "CPU_ANALYSIS_AUTHORIZED=False "
+                f"(watchdog_seconds={ANALYSIS_CPU_WATCHDOG_SECONDS})"
+            )
+        volume.reload()
+        result = run_remote_cpu_analysis_body(payload)
+        volume.commit()
+        return result
 
     return app
 
@@ -86,17 +124,15 @@ def preparation_summary() -> dict[str, Any]:
         "app_name": APP_NAME,
         "task": TASK_ID,
         "gpu": None,
-        "resource_kwargs": {
-            k: CPU_KWARGS.get(k)
-            for k in ("cpu", "memory", "timeout", "retries", "max_containers")
-            if k in CPU_KWARGS or True
-        },
         "cpu_cores": CPU_SPEC.cpu_cores,
         "memory_gib": CPU_SPEC.memory_gib,
         "max_runtime_seconds": CPU_SPEC.max_runtime_seconds,
         "watchdog_seconds": ANALYSIS_CPU_WATCHDOG_SECONDS,
         "volume": MODELS_VOLUME_NAME,
         "volume_mount": VOLUME_MOUNT,
-        "paid_execution_authorized": False,
-        "entrypoint_refuses_until_authorized": True,
+        "cpu_analysis_authorized": bool(CPU_ANALYSIS_AUTHORIZED),
+        "paid_execution_authorized": bool(CPU_ANALYSIS_AUTHORIZED),
+        "entrypoint": "analyze_preserved_activations",
+        "entrypoint_executable": True,
+        "launch_refused_until_authorized": not CPU_ANALYSIS_AUTHORIZED,
     }
