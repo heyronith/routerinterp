@@ -335,42 +335,64 @@ def t012_b_routing_orchestrator(payload: dict[str, Any]) -> dict[str, Any]:
     return summary
 
 
-def launch_detached_routing_extraction(payload: dict[str, Any]) -> dict[str, Any]:
+_gpu_runtime: dict[str, Any] | None = None
+
+
+def get_gpu_runtime() -> dict[str, Any]:
+    global _gpu_runtime
+    if _gpu_runtime is not None:
+        return _gpu_runtime
     if modal is None:
         raise RuntimeError("modal SDK is not installed")
     if not paid_gpu_extraction_permitted():
         raise PreflightError("launch refused: GPU paid gates inactive")
     image = _build_image()
     volume = modal.Volume.from_name(MODELS_VOLUME, create_if_missing=False)
-    app = modal.App(APP_NAME)
-
-    @app.function(
+    app = modal.App(name=APP_NAME)
+    registered = app.function(
         image=image,
-        gpu=GPU_SPEC.gpu,
-        cpu=GPU_SPEC.cpu_cores,
-        memory=int(GPU_SPEC.memory_gib * 1024),
-        timeout=int(GPU_SPEC.max_runtime_seconds),
-        retries=0,
         volumes={VOLUME_MOUNT: volume},
         env={
             PAID_EXECUTE_ENV: "1",
             "ROUTERINTERP_REQUIRE_REMOTE_LAYOUT": "1",
             "ROUTERINTERP_ROOT": "/root",
-            # Do not inject empty AUTH_PROPAGATION_ENV
         },
-    )
-    def orchestrator(body: dict[str, Any]) -> dict[str, Any]:
-        return t012_b_routing_orchestrator(body)
+        **GPU_KWARGS,
+    )(t012_b_routing_orchestrator)
+    _gpu_runtime = {
+        "app": app,
+        "orchestrator": registered,
+        "volume": volume,
+    }
+    return _gpu_runtime
 
+
+def launch_detached_routing_extraction(payload: dict[str, Any]) -> dict[str, Any]:
+    if modal is None:
+        raise RuntimeError("modal SDK is not installed")
+    if not paid_gpu_extraction_permitted():
+        raise PreflightError("launch refused: GPU paid gates inactive")
+    reset_t012_b_runtime()
+    global _gpu_runtime
+    _gpu_runtime = None
+    runtime = get_gpu_runtime()
+    app = runtime["app"]
+    volume = runtime["volume"]
+    volume.hydrate()
+    volume.info()
     app_id = open_detached_app_context(app)
-    call = orchestrator.spawn(payload)
-    function_call_id = str(
-        getattr(call, "object_id", None) or getattr(call, "call_id", "")
-    )
-    if not function_call_id:
+    try:
+        call = runtime["orchestrator"].spawn(payload)
+        function_call_id = str(
+            getattr(call, "object_id", None) or getattr(call, "call_id", "") or call
+        )
+        if not function_call_id:
+            raise RuntimeError("Modal spawn returned no function_call_id")
+    except BaseException:
         close_detached_app_context()
-        stop_and_verify_by_app_id(app_id)
-        raise RuntimeError("Modal spawn returned no function_call_id")
+        if is_modal_app_id(app_id):
+            stop_and_verify_by_app_id(app_id)
+        raise
     return {
         "ok": True,
         "app_id": app_id,

@@ -181,16 +181,21 @@ def t012_b_cpu_analysis_worker(payload: dict[str, Any]) -> dict[str, Any]:
     return summary
 
 
-def launch_detached_cpu_analysis(payload: dict[str, Any]) -> dict[str, Any]:
+_cpu_runtime: dict[str, Any] | None = None
+
+
+def get_cpu_runtime() -> dict[str, Any]:
+    global _cpu_runtime
+    if _cpu_runtime is not None:
+        return _cpu_runtime
     if modal is None:
         raise RuntimeError("modal is not installed")
     if not CPU_ROUTING_ANALYSIS_AUTHORIZED:
         raise PreflightError("CPU analysis launch refused: not authorized")
     image = build_image()
     volume = modal.Volume.from_name(MODELS_VOLUME_NAME, create_if_missing=False)
-    app = modal.App(APP_NAME)
-
-    @app.function(
+    app = modal.App(name=APP_NAME)
+    registered = app.function(
         image=image,
         cpu=CPU_SPEC.cpu_cores,
         memory=int(CPU_SPEC.memory_gib * 1024),
@@ -201,18 +206,35 @@ def launch_detached_cpu_analysis(payload: dict[str, Any]) -> dict[str, Any]:
             CPU_ANALYSIS_EXECUTE_ENV: "1",
             "ROUTERINTERP_ROOT": "/root",
         },
-    )
-    def orchestrator(body: dict[str, Any]) -> dict[str, Any]:
-        return t012_b_cpu_analysis_worker(body)
+    )(t012_b_cpu_analysis_worker)
+    _cpu_runtime = {"app": app, "orchestrator": registered, "volume": volume}
+    return _cpu_runtime
 
+
+def launch_detached_cpu_analysis(payload: dict[str, Any]) -> dict[str, Any]:
+    if modal is None:
+        raise RuntimeError("modal is not installed")
+    if not CPU_ROUTING_ANALYSIS_AUTHORIZED:
+        raise PreflightError("CPU analysis launch refused: not authorized")
+    global _cpu_runtime
+    close_detached_app_context()
+    _cpu_runtime = None
+    runtime = get_cpu_runtime()
+    app = runtime["app"]
+    volume = runtime["volume"]
+    volume.hydrate()
+    volume.info()
     app_id = open_detached_app_context(app)
-    call = orchestrator.spawn(payload)
-    function_call_id = str(
-        getattr(call, "object_id", None) or getattr(call, "call_id", "")
-    )
-    if not function_call_id:
+    try:
+        call = runtime["orchestrator"].spawn(payload)
+        function_call_id = str(
+            getattr(call, "object_id", None) or getattr(call, "call_id", "") or call
+        )
+        if not function_call_id:
+            raise RuntimeError("Modal spawn returned no function_call_id")
+    except BaseException:
         close_detached_app_context()
-        raise RuntimeError("Modal spawn returned no function_call_id")
+        raise
     return {
         "ok": True,
         "app_id": app_id,
