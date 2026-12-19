@@ -29,12 +29,16 @@ from routerinterp.representations.t011_r2.spec import (
 )
 
 
-def test_task_and_auth_gates() -> None:
+def test_task_and_auth_gates(monkeypatch: pytest.MonkeyPatch) -> None:
     assert TASK_ID == "T011-R2-D-R2"
     assert GPU_EXECUTION_AUTHORIZED is False
-    assert CPU_ANALYSIS_AUTHORIZED is False
-    with pytest.raises(PreflightError, match="not authorized"):
-        require_cpu_analysis_authorization()
+    if not CPU_ANALYSIS_AUTHORIZED:
+        with pytest.raises(PreflightError, match="not authorized"):
+            require_cpu_analysis_authorization()
+    else:
+        monkeypatch.delenv("T011_R2_CPU_ANALYSIS_EXECUTE", raising=False)
+        with pytest.raises(PreflightError, match="T011_R2_CPU_ANALYSIS_EXECUTE"):
+            require_cpu_analysis_authorization()
 
 
 def test_packaging_and_preflight() -> None:
@@ -55,7 +59,7 @@ def test_packaging_and_preflight() -> None:
     assert preflight["projected_envelope_usd"] == pytest.approx(
         ANALYSIS_CPU_PROJECTED_ENVELOPE_USD
     )
-    assert preflight["stop_at_authorization_gate"] is True
+    assert preflight["stop_at_authorization_gate"] is (not CPU_ANALYSIS_AUTHORIZED)
     assert preflight["n_bootstrap"] == N_BOOTSTRAP
     assert path_c_volume_paths()["path_c_extraction_app_id"] == PATH_C_EXTRACTION_APP_ID
 
@@ -100,11 +104,21 @@ def test_synthetic_production_path_smoke(tmp_path: Path) -> None:
         "git_committed_extraction_plus_runtime_analyze"
     )
     assert result["committed_seal_gate"]["fallback_reseal_refused"] is True
+    # Smoke never sets execute env, so paid launch remains blocked.
     assert result["authorization_gate"]["launch_blocked"] is True
     assert result["frozen_protocol"]["envelope_usd"] == pytest.approx(2.5)
 
 
-def test_launch_refuses_without_auth() -> None:
+def test_launch_refuses_without_auth(monkeypatch: pytest.MonkeyPatch) -> None:
+    if CPU_ANALYSIS_AUTHORIZED:
+        monkeypatch.setattr(
+            "routerinterp.representations.t011_r2.execute_cpu_analysis.CPU_ANALYSIS_AUTHORIZED",
+            False,
+        )
+        monkeypatch.setattr(
+            "routerinterp.representations.t011_r2.spec.CPU_ANALYSIS_AUTHORIZED",
+            False,
+        )
     with pytest.raises(PreflightError, match="not authorized"):
         launch_detached_cpu_analysis()
 
@@ -114,7 +128,9 @@ def test_modal_job_summary() -> None:
 
     summary = preparation_summary()
     assert summary["entrypoint_executable"] is True
-    assert summary["launch_refused_until_authorized"] is True
+    assert summary["launch_refused_until_authorized"] is (
+        not CPU_ANALYSIS_AUTHORIZED
+    )
     assert summary["gpu"] is None
     assert summary["historical_activations_packaged"].endswith("t010_b_r1/artifacts")
     assert "T011_R2_CPU_ANALYSIS_EXECUTE" in summary["worker_env_keys"]
