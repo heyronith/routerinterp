@@ -127,6 +127,7 @@ def run_t012_d_r2_prep(*, root: Path | None = None) -> dict[str, Any]:
     summary = {
         "ok": bool(
             not unresolved
+            and not PAID_EXECUTION_AUTHORIZED
             and not GPU_REEXTRACTION_AUTHORIZED
             and STATISTICAL_AMENDMENT["id"] == AMENDMENT_ID
         ),

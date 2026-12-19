@@ -57,12 +57,16 @@ def test_pins_and_auth_off() -> None:
     assert PROTOCOL_AUTHORITATIVE_COMMIT.startswith("b9457e3")
     assert N_PRIMARY_TESTS == 9
     assert STATISTICAL_AMENDMENT["exploratory"] is True
-    # GPU must stay off; paid CPU may be True only during authorized R2 window.
-    from routerinterp.representations.t012.spec_d import GPU_REEXTRACTION_AUTHORIZED
+    from routerinterp.representations.t012.spec_d import (
+        CALIBRATION_AUTHORIZED,
+        GPU_REEXTRACTION_AUTHORIZED,
+    )
 
     assert GPU_REEXTRACTION_AUTHORIZED is False
-    if not (CPU_ANALYSIS_AUTHORIZED and PAID_EXECUTION_AUTHORIZED):
-        assert cpu_analysis_permitted() is False
+    assert CPU_ANALYSIS_AUTHORIZED is False
+    assert PAID_EXECUTION_AUTHORIZED is False
+    assert CALIBRATION_AUTHORIZED is False
+    assert cpu_analysis_permitted() is False
     assert abs(T012_B_ATTRIBUTABLE_USD - 0.138474) < 1e-9
 
 

@@ -25,17 +25,22 @@ from routerinterp.representations.t012.readiness_d import (
 )
 from routerinterp.representations.t012.spec_d import (
     AMENDMENT_ID,
+    CALIBRATION_AUTHORIZED,
+    CPU_ANALYSIS_AUTHORIZED,
     GPU_REEXTRACTION_AUTHORIZED,
+    PAID_EXECUTION_AUTHORIZED,
     STATISTICAL_AMENDMENT,
 )
 
 
 def test_baseline_auth_and_amendment() -> None:
     assert READINESS_BASELINE.startswith("2eb9cb9")
+    assert PAID_EXECUTION_AUTHORIZED is False
+    assert CALIBRATION_AUTHORIZED is False
+    assert CPU_ANALYSIS_AUTHORIZED is False
     assert GPU_REEXTRACTION_AUTHORIZED is False
     assert STATISTICAL_AMENDMENT["id"] == AMENDMENT_ID
     assert STATISTICAL_AMENDMENT["exploratory"] is True
-    # Paid CPU may be enabled for authorized R2 Modal execution; GPU never.
 
 
 def test_mc_bounded_checks_cover_all_scenarios() -> None:

@@ -1,0 +1,167 @@
+{
+  "analysis": null,
+  "analysis_gated": false,
+  "auth_at_launch": {
+    "CALIBRATION_AUTHORIZED": true,
+    "CPU_ANALYSIS_AUTHORIZED": true,
+    "GPU_REEXTRACTION_AUTHORIZED": false,
+    "PAID_EXECUTION_AUTHORIZED": true
+  },
+  "auth_disabled_after": true,
+  "billing": {
+    "analysis": null,
+    "calibration": {
+      "app_id": "ap-nfm6nSfjAauF58PikV2bdl",
+      "measured_usd": 1.051341,
+      "ok": true,
+      "present": true,
+      "source": "modal_billing_unique_object_id_hourly_recent",
+      "uncertain": false,
+      "unique_entry": {
+        "cost_usd": 1.051341,
+        "descriptions": [
+          "routerinterp-t012-d-cpu-synthetic-calibration"
+        ],
+        "object_id": "ap-nfm6nSfjAauF58PikV2bdl",
+        "profiles": [
+          "ronithworks"
+        ],
+        "resources": [
+          "CPU",
+          "Memory"
+        ]
+      }
+    }
+  },
+  "calibration": {
+    "accepted": false,
+    "launch": {
+      "ci": {
+        "conclusion": "success",
+        "mocked": false,
+        "ok": true,
+        "run_id": 50534729602,
+        "sha": "cdd9169ceb1776cd52dbe2094a7d0e796deeab86",
+        "url": "https://github.com/heyronith/routerinterp/actions/runs/50534729602"
+      },
+      "launch": {
+        "app_id": "ap-nfm6nSfjAauF58PikV2bdl",
+        "app_name": "routerinterp-t012-d-cpu-synthetic-calibration",
+        "detached": true,
+        "function_call_id": "fc-01MA7ZD5JX15S1W849MB8TJ6SK",
+        "ok": true,
+        "poll_helper": "routerinterp.representations.t011_r2.t010_reuse",
+        "run_id": "T012-D-synthetic-calibration"
+      },
+      "ok": true,
+      "state": {
+        "app_id": "ap-nfm6nSfjAauF58PikV2bdl",
+        "app_name": "routerinterp-t012-d-cpu-synthetic-calibration",
+        "artifact_volume_remote": "t012/T012-D-synthetic-calibration",
+        "calibration": true,
+        "ci": {
+          "conclusion": "success",
+          "mocked": false,
+          "ok": true,
+          "run_id": 50534729602,
+          "sha": "cdd9169ceb1776cd52dbe2094a7d0e796deeab86",
+          "url": "https://github.com/heyronith/routerinterp/actions/runs/50534729602"
+        },
+        "detached": true,
+        "function_call_id": "fc-01MA7ZD5JX15S1W849MB8TJ6SK",
+        "git_commit_sha": "cdd9169ceb1776cd52dbe2094a7d0e796deeab86",
+        "launched_at_unix": 1797711631.9303622,
+        "projected_envelope_usd": 3.0,
+        "recovery_without_relaunch": true,
+        "reservation": {
+          "ledger_path": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/results/budget_ledger.json",
+          "ok": true,
+          "reserved_usd": 3.0,
+          "run_id": "T012-D-synthetic-calibration"
+        },
+        "run_id": "T012-D-synthetic-calibration",
+        "task": "T012-D",
+        "watchdog_seconds": 8000.0
+      }
+    },
+    "monitor": {
+      "app_id": "ap-nfm6nSfjAauF58PikV2bdl",
+      "billing": {
+        "app_id": "ap-nfm6nSfjAauF58PikV2bdl",
+        "measured_usd": 1.051341,
+        "ok": true,
+        "present": true,
+        "source": "modal_billing_unique_object_id_hourly_recent",
+        "uncertain": false,
+        "unique_entry": {
+          "cost_usd": 1.051341,
+          "descriptions": [
+            "routerinterp-t012-d-cpu-synthetic-calibration"
+          ],
+          "object_id": "ap-nfm6nSfjAauF58PikV2bdl",
+          "profiles": [
+            "ronithworks"
+          ],
+          "resources": [
+            "CPU",
+            "Memory"
+          ]
+        }
+      },
+      "error": {
+        "message": "Task's current input in-01MA7ZD5K5HVKCWDGPB3DHTSC4:1797711631988-0 hit its timeout of 7200s",
+        "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 26, in <module>\n  File \"/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/src/routerinterp/representations/t012/execute_modal_d.py\", line 292, in recover_monitor_from_launch_state\n    return monitor_until_termination(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/src/routerinterp/representations/t012/execute_modal.py\", line 192, in monitor_until_termination\n    result_payload = poll(function_call_id, timeout_seconds=30.0)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/src/routerinterp/representations/t011_r2/t010_reuse.py\", line 40, in poll_function_call\n    return t010_poll(function_call_id, timeout_seconds=timeout_seconds)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/modal_jobs/t010_runtime.py\", line 413, in poll_function_call\n    return FunctionCall.from_id(function_call_id).get(timeout=timeout_seconds)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/.venv/lib/python3.12/site-packages/modal/_object.py\", line 49, in wrapped\n    return await method(self, *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/.venv/lib/python3.12/site-packages/modal/_functions.py\", line 2450, in get\n    return await self._invocation().poll_function(timeout=timeout, index=index)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/.venv/lib/python3.12/site-packages/modal/_functions.py\", line 286, in poll_function\n    return await _process_result(\n           ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/.venv/lib/python3.12/site-packages/modal/_utils/function_utils.py\", line 550, in _process_result\n    raise FunctionTimeoutError(result.exception)\nmodal.exception.FunctionTimeoutError: Task's current input in-01MA7ZD5K5HVKCWDGPB3DHTSC4:1797711631988-0 hit its timeout of 7200s\n",
+        "type": "FunctionTimeoutError"
+      },
+      "function_call_id": "fc-01MA7ZD5JX15S1W849MB8TJ6SK",
+      "ok": false
+    }
+  },
+  "ci": {
+    "conclusion": "success",
+    "mocked": false,
+    "ok": true,
+    "run_id": 50534729602,
+    "sha": "cdd9169ceb1776cd52dbe2094a7d0e796deeab86",
+    "url": "https://github.com/heyronith/routerinterp/actions/runs/50534729602"
+  },
+  "failed": true,
+  "git_commit_sha": "cdd9169ceb1776cd52dbe2094a7d0e796deeab86",
+  "measured_expenditure_usd": {
+    "analysis": 0.0,
+    "calibration": 1.051341,
+    "combined": 1.051341,
+    "envelope_usd": 7.0,
+    "within_envelope": true
+  },
+  "no_automatic_retries": true,
+  "no_gpu": true,
+  "no_ipr03": true,
+  "no_methodology_redesign": true,
+  "no_t013": true,
+  "ok": false,
+  "reason": "calibration_modal_function_timeout_7200s",
+  "recorded_at_utc": "2026-12-19T22:22:20.506078+00:00",
+  "stop_for_scientific_audit": true,
+  "task": "T012-D-R2",
+  "unresolved_findings": [
+    "modal_full_calibration_exceeded_7200s_function_timeout_before_acceptance",
+    "local_monitor_exited_without_writing_artifacts_on_FunctionTimeoutError",
+    "genuine_cpu_analysis_not_run_because_calibration_acceptance_gate_failed"
+  ],
+  "verified_termination": {
+    "analysis": null,
+    "calibration": {
+      "app_id": "ap-nfm6nSfjAauF58PikV2bdl",
+      "app_id_matched": true,
+      "evidence_app_id": "ap-nfm6nSfjAauF58PikV2bdl",
+      "method": "app.stop+info",
+      "ok": true,
+      "state": "STOPPED",
+      "stopped_at": "2026-12-19 22:21:53.804722+00:00",
+      "stopped_by": "ronithworks",
+      "verified": true,
+      "version": null
+    }
+  }
+}

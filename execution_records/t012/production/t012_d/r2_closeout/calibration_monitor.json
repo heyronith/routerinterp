@@ -1,0 +1,45 @@
+{
+  "app_id": "ap-nfm6nSfjAauF58PikV2bdl",
+  "billing": {
+    "app_id": "ap-nfm6nSfjAauF58PikV2bdl",
+    "measured_usd": 1.051341,
+    "ok": true,
+    "present": true,
+    "source": "modal_billing_unique_object_id_hourly_recent",
+    "uncertain": false,
+    "unique_entry": {
+      "cost_usd": 1.051341,
+      "descriptions": [
+        "routerinterp-t012-d-cpu-synthetic-calibration"
+      ],
+      "object_id": "ap-nfm6nSfjAauF58PikV2bdl",
+      "profiles": [
+        "ronithworks"
+      ],
+      "resources": [
+        "CPU",
+        "Memory"
+      ]
+    }
+  },
+  "error": {
+    "message": "Task's current input in-01MA7ZD5K5HVKCWDGPB3DHTSC4:1797711631988-0 hit its timeout of 7200s",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 26, in <module>\n  File \"/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/src/routerinterp/representations/t012/execute_modal_d.py\", line 292, in recover_monitor_from_launch_state\n    return monitor_until_termination(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/src/routerinterp/representations/t012/execute_modal.py\", line 192, in monitor_until_termination\n    result_payload = poll(function_call_id, timeout_seconds=30.0)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/src/routerinterp/representations/t011_r2/t010_reuse.py\", line 40, in poll_function_call\n    return t010_poll(function_call_id, timeout_seconds=timeout_seconds)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/modal_jobs/t010_runtime.py\", line 413, in poll_function_call\n    return FunctionCall.from_id(function_call_id).get(timeout=timeout_seconds)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/.venv/lib/python3.12/site-packages/modal/_object.py\", line 49, in wrapped\n    return await method(self, *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/.venv/lib/python3.12/site-packages/modal/_functions.py\", line 2450, in get\n    return await self._invocation().poll_function(timeout=timeout, index=index)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/.venv/lib/python3.12/site-packages/modal/_functions.py\", line 286, in poll_function\n    return await _process_result(\n           ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/.venv/lib/python3.12/site-packages/modal/_utils/function_utils.py\", line 550, in _process_result\n    raise FunctionTimeoutError(result.exception)\nmodal.exception.FunctionTimeoutError: Task's current input in-01MA7ZD5K5HVKCWDGPB3DHTSC4:1797711631988-0 hit its timeout of 7200s\n",
+    "type": "FunctionTimeoutError"
+  },
+  "function_call_id": "fc-01MA7ZD5JX15S1W849MB8TJ6SK",
+  "ok": false,
+  "reason": "calibration_modal_function_timeout_7200s",
+  "termination": {
+    "app_id": "ap-nfm6nSfjAauF58PikV2bdl",
+    "app_id_matched": true,
+    "evidence_app_id": "ap-nfm6nSfjAauF58PikV2bdl",
+    "method": "app.stop+info",
+    "ok": true,
+    "state": "STOPPED",
+    "stopped_at": "2026-12-19 22:21:53.804722+00:00",
+    "stopped_by": "ronithworks",
+    "verified": true,
+    "version": null
+  }
+}

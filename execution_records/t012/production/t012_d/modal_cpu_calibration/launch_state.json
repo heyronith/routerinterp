@@ -1,0 +1,29 @@
+{
+  "app_id": "ap-nfm6nSfjAauF58PikV2bdl",
+  "app_name": "routerinterp-t012-d-cpu-synthetic-calibration",
+  "artifact_volume_remote": "t012/T012-D-synthetic-calibration",
+  "calibration": true,
+  "ci": {
+    "conclusion": "success",
+    "mocked": false,
+    "ok": true,
+    "run_id": 50534729602,
+    "sha": "cdd9169ceb1776cd52dbe2094a7d0e796deeab86",
+    "url": "https://github.com/heyronith/routerinterp/actions/runs/50534729602"
+  },
+  "detached": true,
+  "function_call_id": "fc-01MA7ZD5JX15S1W849MB8TJ6SK",
+  "git_commit_sha": "cdd9169ceb1776cd52dbe2094a7d0e796deeab86",
+  "launched_at_unix": 1797711631.9303622,
+  "projected_envelope_usd": 3.0,
+  "recovery_without_relaunch": true,
+  "reservation": {
+    "ledger_path": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/results/budget_ledger.json",
+    "ok": true,
+    "reserved_usd": 3.0,
+    "run_id": "T012-D-synthetic-calibration"
+  },
+  "run_id": "T012-D-synthetic-calibration",
+  "task": "T012-D",
+  "watchdog_seconds": 8000.0
+}

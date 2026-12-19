@@ -154,6 +154,8 @@ def run_t012_d_r1_prep(*, root: Path | None = None) -> dict[str, Any]:
             and leverage["ok"]
             and envelope.get("ok")
             and not cal_unit.get("declares_calibration_success")
+            and not CPU_ANALYSIS_AUTHORIZED
+            and not PAID_EXECUTION_AUTHORIZED
             and not GPU_REEXTRACTION_AUTHORIZED
         ),
         "task": READINESS_TASK_ID,
@@ -194,9 +196,8 @@ def run_t012_d_r1_prep(*, root: Path | None = None) -> dict[str, Any]:
 - Envelope justification: {env_s}
 - Calibration acceptance required for analysis: \
 {REQUIRE_CALIBRATION_ACCEPTANCE_FOR_ANALYSIS}
-- Paid auth flags: CPU={CPU_ANALYSIS_AUTHORIZED} PAID={PAID_EXECUTION_AUTHORIZED} \
-CAL={CALIBRATION_AUTHORIZED} GPU={GPU_REEXTRACTION_AUTHORIZED}
-- Prep spend: $0 (env gates still block without execute tokens)
+- Paid auth: **disabled**
+- Prep spend: $0
 
 ## Stop
 

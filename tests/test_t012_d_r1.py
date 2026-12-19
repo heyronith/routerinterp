@@ -260,13 +260,14 @@ def test_ci_gate_and_envelope() -> None:
     assert "justification" in env
 
 
-def test_auth_flags_gpu_off() -> None:
+def test_auth_flags_remain_off() -> None:
     from routerinterp.representations.t012.spec_d import GPU_REEXTRACTION_AUTHORIZED
 
     assert GPU_REEXTRACTION_AUTHORIZED is False
+    assert CPU_ANALYSIS_AUTHORIZED is False
+    assert PAID_EXECUTION_AUTHORIZED is False
+    assert CALIBRATION_AUTHORIZED is False
     assert READINESS_BASELINE.startswith("30e87bc")
-    # Paid CPU flags may be True only during authorized T012-D-R2 execution.
-    _ = (CPU_ANALYSIS_AUTHORIZED, PAID_EXECUTION_AUTHORIZED, CALIBRATION_AUTHORIZED)
 
 
 def test_worker_auth_requires_acceptance(monkeypatch: pytest.MonkeyPatch) -> None:
