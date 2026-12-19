@@ -1,0 +1,39 @@
+{
+  "attempt1": {
+    "app_id": "ap-tCVxIGt0XEBGrO7SS76tQz",
+    "evidence": "execution_records/t011_r2/cpu_analysis_attempt1_torch_startup_failure",
+    "failure": "ModuleNotFoundError: No module named 'torch' (representations package init import chain)",
+    "function_call_id": "fc-01MA6ETMK2KQC54ZRQE9PMQ3DR",
+    "launch_commit": "13ba914c678f029b556b316a31294807bbb82ce9",
+    "measured_usd": 0.000352,
+    "scientific_analysis_produced": false
+  },
+  "attempt2_authorized_success": {
+    "app_id": "ap-rRozoEszhwKepVBlPBFW3J",
+    "evidence": "execution_records/t011_r2/cpu_analysis_authorized_run",
+    "function_call_id": "fc-01MA6JVNS295EYY3H1E5K39TP8",
+    "launch_commit": "38897068047e0f36d1519cdb5446e1406c842689",
+    "measured_usd": 0.017622,
+    "scientific_analysis_produced": true
+  },
+  "authorized_envelope_usd": 2.5,
+  "automatic_retry": false,
+  "correction": {
+    "changes": [
+      "Pin CPU torch==2.6.0 on Modal analysis image",
+      "CI green with CPU_ANALYSIS_AUTHORIZED=False before re-authorization"
+    ],
+    "commits": [
+      "e827eca7ee679a025643e414c61c2f512104a951",
+      "d46669ecc1ea498a872d0aaff88410e2b8bb9454"
+    ]
+  },
+  "deviation_id": "T011-R2-D-R2-RELAUNCH-01",
+  "note": "Attempt 1 never produced analysis outputs. Reservation was released. One corrected relaunch used the same owner-approved $2.50 envelope after image fix and CI verification. This is a documented engineering deviation, not an automatic scientific retry.",
+  "owner_approved_corrected_relaunch": true,
+  "post_run_closeout_corrections_no_relaunch": [
+    "Nested volume-get artifact directory resolution for hash gate",
+    "Hourly Modal billing fallback for same-day object_id measurement",
+    "Resume-after-disconnect terminal-call monitor path"
+  ]
+}

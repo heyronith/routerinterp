@@ -1,0 +1,115 @@
+{
+  "activation": {
+    "historical_versus_session_a": {
+      "category_medians": {
+        "calmness": 1.0,
+        "desperation": 1.0,
+        "frustration": 1.0,
+        "relaxation": 1.0
+      },
+      "ci95_high": 1.0,
+      "ci95_low": 1.0,
+      "decision": "pass",
+      "n_bootstrap": 2000,
+      "observed_median": 1.0,
+      "primary_construct_medians": {
+        "desperation": 1.0,
+        "relaxation": 1.0
+      }
+    },
+    "historical_versus_session_b": {
+      "category_medians": {
+        "calmness": 1.0,
+        "desperation": 1.0,
+        "frustration": 1.0,
+        "relaxation": 1.0
+      },
+      "ci95_high": 1.0,
+      "ci95_low": 1.0,
+      "decision": "pass",
+      "n_bootstrap": 2000,
+      "observed_median": 1.0,
+      "primary_construct_medians": {
+        "desperation": 1.0,
+        "relaxation": 1.0
+      }
+    },
+    "session_a_versus_session_b": {
+      "category_medians": {
+        "calmness": 1.0,
+        "desperation": 1.0,
+        "frustration": 1.0,
+        "relaxation": 1.0
+      },
+      "ci95_high": 1.0,
+      "ci95_low": 1.0,
+      "decision": "pass",
+      "n_bootstrap": 2000,
+      "observed_median": 1.0,
+      "primary_construct_medians": {
+        "desperation": 1.0,
+        "relaxation": 1.0
+      }
+    }
+  },
+  "analysis_implementation_sha": "38897068047e0f36d1519cdb5446e1406c842689",
+  "analyze_sha256": "4d6181f28b6b48b9b8a6894a18aa5172237db02d59c624a645346aec304ff073",
+  "baseline_sha": "027672fc439e5757a510421856e9ff95da2bfe91",
+  "component_decisions": {
+    "activation": "pass",
+    "direction_identical_sample": "pass",
+    "projection_identical_sample": "pass",
+    "session_probe": "pass"
+  },
+  "direction_identical_sample": {
+    "decision": "pass",
+    "every_contrast_median_meets_threshold": {
+      "historical_versus_session_a": true,
+      "historical_versus_session_b": true,
+      "session_a_versus_session_b": true
+    },
+    "pairwise_median_across_contrasts": {
+      "historical_versus_session_a": 1.0,
+      "historical_versus_session_b": 1.0,
+      "session_a_versus_session_b": 1.0
+    }
+  },
+  "dual_sha_differ": true,
+  "execution_sha": "e0dce79d2adc358718cf2c64917d5ea9e448811c",
+  "genuine_retrieved_activations": true,
+  "identity_gate": {
+    "criterion": "require_identical_record_ids_and_texts",
+    "n_records": 120,
+    "n_text_hashes": 120,
+    "ok": true
+  },
+  "n_bootstrap": 2000,
+  "original_evidence_modified": false,
+  "original_evidence_paths": {
+    "activation_integrity": "execution_records/t011_r2/cpu_analysis_authorized_run/retrieved/activation_integrity.json",
+    "analyze_json": "execution_records/t011_r2/cpu_analysis_authorized_run/retrieved/analyze.json",
+    "attempt1_report": "execution_records/t011_r2/cpu_analysis_attempt1_torch_startup_failure/REPORT.md",
+    "authorized_run_report": "execution_records/t011_r2/cpu_analysis_authorized_run/REPORT.md",
+    "paired_extraction": "execution_records/t011_r2/paired_extraction",
+    "stage_hashes": "execution_records/t011_r2/cpu_analysis_authorized_run/retrieved/stage_hashes.json"
+  },
+  "original_evidence_preserved": true,
+  "projection_identical_sample": {
+    "decision": "pass",
+    "every_contrast_median_meets_threshold": true,
+    "median_across_contrasts": 1.0,
+    "spearman": "tie_aware_average_ranks"
+  },
+  "research_lead_scientific_verdict": "PASS",
+  "session_probe": {
+    "ci95_high": 0.5,
+    "ci95_low": 0.5,
+    "decision": "pass",
+    "grouping": "topic",
+    "n_bootstrap": 2000,
+    "n_topics": 15,
+    "oof_auroc": 0.5
+  },
+  "synthetic": false,
+  "unified_decision": "pass"
+}

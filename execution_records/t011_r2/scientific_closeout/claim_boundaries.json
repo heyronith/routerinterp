@@ -1,0 +1,26 @@
+{
+  "established_by_t011_r2": {
+    "representation_reproducibility": {
+      "evidence": "execution_records/t011_r2/cpu_analysis_authorized_run/retrieved/analyze.json",
+      "scope": "Paired Path-C end-of-core activations for identical pilot records reproduce across two independent controlled sessions and match historical Path-C captures under frozen T011-R2 gates (activation / direction / projection / session-probe).",
+      "status": "PASS"
+    }
+  },
+  "forbidden_overclaims": [
+    "Do not treat session-probe AUROC\u22480.5 alone as affect specificity evidence",
+    "Do not treat activation cosine=1.0 as causal mechanism evidence",
+    "Do not treat T011-R2 PASS as IPR-03 clearance or T012 completion"
+  ],
+  "not_established_by_t011_r2": {
+    "affect_specificity": {
+      "pointer": "execution_records/t011_r1/",
+      "reason": "T011-R2 gates session reproducibility of representations. Affect-discriminant / lexical-control specificity claims remain those of T011 / T011-R1 discovery analysis; this closeout does not re-open or extend those claims.",
+      "status": "NOT_CLAIMED"
+    },
+    "causal_validity": {
+      "reason": "No interventions, route freezing, replay, or confirmatory causal protocol were executed. Causal validity is deferred to Phase 4 (T013\u2013T017) after IPR-03.",
+      "status": "NOT_CLAIMED"
+    }
+  },
+  "research_lead_scientific_verdict": "PASS"
+}

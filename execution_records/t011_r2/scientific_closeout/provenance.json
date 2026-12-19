@@ -1,0 +1,15 @@
+{
+  "additional_computational_experiment": false,
+  "baseline_sha": "027672fc439e5757a510421856e9ff95da2bfe91",
+  "budget_usd": 0.0,
+  "cpu_analysis_authorized": false,
+  "gpu_execution_authorized": false,
+  "gpu_jobs_executed": false,
+  "original_evidence_preserved": true,
+  "permutation_rerun": false,
+  "recorded_at_utc": "2026-12-19T16:01:39.491344+00:00",
+  "research_lead_scientific_verdict": "PASS",
+  "t012_started": false,
+  "task": "T011-R2-scientific-closeout",
+  "test_narratives_accessed": false
+}

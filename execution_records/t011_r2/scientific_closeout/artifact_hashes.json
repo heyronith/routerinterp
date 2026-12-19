@@ -1,0 +1,46 @@
+{
+  "CLAIM_BOUNDARIES.md": {
+    "bytes": 1586,
+    "sha256": "5219a59e81f1e20ac647d020bc89bbc65b5f4f2b8951dee7feda421374f7f79c"
+  },
+  "RELAUNCH_DEVIATION.md": {
+    "bytes": 1711,
+    "sha256": "3184a4b9c36d457b8576203715fa4a9d1039fb0dd3074a1849524392ba7bd100"
+  },
+  "REPORT.md": {
+    "bytes": 2990,
+    "sha256": "d271c56e02903bdfce9804b82cf67930012a698ae0408d974159105536b7c17b"
+  },
+  "acceptance_summary.json": {
+    "bytes": 3579,
+    "sha256": "0150a0cc30bb090afca2f34c3e2cb193c5e7a87dea5ae2a35d81cda07ad6143d"
+  },
+  "claim_boundaries.json": {
+    "bytes": 1398,
+    "sha256": "95adc5a5516b0288f5fc3c8fad81931d99e238601e9080027379c529d229cf38"
+  },
+  "expenditure_reconciliation.json": {
+    "bytes": 2502,
+    "sha256": "f372f373d05e3b69161e5be4af3566e1c6abe7a57d55a8699367bc0b1285a58c"
+  },
+  "original_analyze.json": {
+    "bytes": 95271,
+    "path": "execution_records/t011_r2/cpu_analysis_authorized_run/retrieved/analyze.json",
+    "preserved_in_place": true,
+    "sha256": "4d6181f28b6b48b9b8a6894a18aa5172237db02d59c624a645346aec304ff073"
+  },
+  "original_stage_hashes.json": {
+    "bytes": 153,
+    "path": "execution_records/t011_r2/cpu_analysis_authorized_run/retrieved/stage_hashes.json",
+    "preserved_in_place": true,
+    "sha256": "cc75ca316192bae06cfe5fc2374715d9c57bf783874f12ae5c42913fca1264cf"
+  },
+  "provenance.json": {
+    "bytes": 512,
+    "sha256": "cd1d36e889ba1f4dc68e798c872bfee4fc9654c8a1360fc149d327ad9ba6b5bd"
+  },
+  "relaunch_deviation.json": {
+    "bytes": 1775,
+    "sha256": "46868edc0030926918c1223dabf86428a8c9afcca23a77a83e0815ff0f820d98"
+  }
+}

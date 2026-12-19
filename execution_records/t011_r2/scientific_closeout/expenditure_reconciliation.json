@@ -1,0 +1,68 @@
+{
+  "apps": {
+    "attempt1_torch_startup_failure": {
+      "app_id": "ap-tCVxIGt0XEBGrO7SS76tQz",
+      "ledger_run_id": "T011-R2-D-R2-cpu-analysis-attempt1-torch-startup",
+      "measured_usd": 0.000352,
+      "scientific_output": false,
+      "source": "modal_billing_unique_object_id_hourly_recent"
+    },
+    "authorized_success_run": {
+      "app_id": "ap-rRozoEszhwKepVBlPBFW3J",
+      "function_call_id": "fc-01MA6JVNS295EYY3H1E5K39TP8",
+      "ledger_run_id": "T011-R2-D-R2-cpu-analysis",
+      "measured_usd": 0.017622,
+      "scientific_output": true,
+      "source": "modal_billing_unique_object_id_hourly_recent"
+    },
+    "paired_path_c_extraction": {
+      "ledger_run_id": "T011-R2-B-paired-path-c-extraction",
+      "measured_usd": 0.238578,
+      "note": "GPU paired extraction; preserved under paired_extraction/",
+      "scientific_output": true
+    }
+  },
+  "budget_this_closeout_usd": 0.0,
+  "caller_supplied_estimate": false,
+  "ceilings": {
+    "cpu_analysis_envelope_usd": 2.5,
+    "t011_family_usd": 30.0,
+    "t011_r2_usd": 15.0
+  },
+  "ledger_append_attempt1": {
+    "already_present": false,
+    "amount_usd": 0.000352,
+    "ledger_path": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/results/budget_ledger.json",
+    "ok": true,
+    "run_id": "T011-R2-D-R2-cpu-analysis-attempt1-torch-startup"
+  },
+  "ledger_snapshot": {
+    "consumed": {
+      "T010-A-pretrained-extraction-smoke": 0.8055675999999999,
+      "T010-B-R1-pretrained-extraction-resume": 5.8503436,
+      "T010-B-pretrained-extraction-full": 5.8503436,
+      "T010-R2-pretrained-extraction-smoke": 0.8055675999999999,
+      "T010-R4-pretrained-extraction-smoke": 0.8055675999999999,
+      "T010-R6-pretrained-extraction-smoke": 0.8055675999999999,
+      "T010-R8-pretrained-extraction-smoke": 0.8055675999999999,
+      "T011-R1-modal-cpu-corrected-analysis": 12.191959,
+      "T011-R2-B-paired-path-c-extraction": 0.238578,
+      "T011-R2-D-R2-cpu-analysis": 0.017622,
+      "T011-R2-D-R2-cpu-analysis-attempt1-torch-startup": 0.000352
+    },
+    "consumed_usd": 28.1770362,
+    "reserved": {}
+  },
+  "source": "archived_modal_unique_object_id_billing_plus_ledger",
+  "sums_usd": {
+    "cpu_analysis_attempts_total": 0.017974,
+    "t011_family_ledger_rows_approx": 12.448511,
+    "t011_r1_ledger_row": 12.191959,
+    "t011_r2_ledger_attributable_approx": 0.256552
+  },
+  "within_ceilings": {
+    "cpu_envelope_2_50": true,
+    "t011_family_30": true,
+    "t011_r2_15": true
+  }
+}

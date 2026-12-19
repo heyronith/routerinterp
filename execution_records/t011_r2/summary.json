@@ -11,6 +11,13 @@
   "recorded_at_utc": "2026-12-18T02:45:46.072390+00:00",
   "residualization_addendum_indirect_dependency": true,
   "residualization_primary_path_indirect_dependency": false,
+  "scientific_closeout": {
+    "baseline_sha": "027672fc439e5757a510421856e9ff95da2bfe91",
+    "evidence": "execution_records/t011_r2/scientific_closeout/",
+    "t012_started": false,
+    "verdict": "PASS"
+  },
+  "scientific_closeout_recorded_at_utc": "2026-12-19T16:01:39.492614+00:00",
   "t012_started": false,
   "task": "T011-R2",
   "test_narratives_accessed": false,
