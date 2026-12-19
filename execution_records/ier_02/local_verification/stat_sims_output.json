@@ -1,0 +1,49 @@
+{
+ "design": {
+  "n_topics": 15,
+  "records_per_topic": 8,
+  "n_t": 7,
+  "rows": 840,
+  "bootstrap_B_per_test": 500,
+  "n_permutations": 500,
+  "alpha": 0.05,
+  "inference": "routerinterp.representations.t012.inference.topic_clustered_tie_aware_inference @45455d8"
+ },
+ "S1_pure_null": {
+  "n_sims": 300,
+  "t012c_reject_rate": 0.0767,
+  "t012c_reject_mc_se": 0.0154,
+  "t012c_observed_median": 0.0102,
+  "row_shuffle_control_reject_rate": 0.07,
+  "row_shuffle_control_reject_mc_se": 0.0147,
+  "trajectory_perm_reject_rate": 0.05,
+  "trajectory_perm_reject_mc_se": 0.0126
+ },
+ "S2_depth_confound_null_within_t": {
+  "n_sims": 200,
+  "t012c_reject_rate": 0.13,
+  "t012c_reject_mc_se": 0.0238,
+  "t012c_observed_median": 0.0589,
+  "row_shuffle_control_reject_rate": 0.05,
+  "row_shuffle_control_reject_mc_se": 0.0154,
+  "trajectory_perm_reject_rate": 0.07,
+  "trajectory_perm_reject_mc_se": 0.018
+ },
+ "S3_topic_confound_null_within_topic": {
+  "n_sims": 200,
+  "t012c_reject_rate": 0.28,
+  "t012c_reject_mc_se": 0.0317,
+  "t012c_observed_median": 0.1143,
+  "trajectory_perm_reject_rate": 0.06,
+  "trajectory_perm_reject_mc_se": 0.0168
+ },
+ "S4_signal_only_off_contrast_records": {
+  "n_sims": 200,
+  "t012c_reject_rate": 0.875,
+  "t012c_reject_mc_se": 0.0234,
+  "t012c_observed_median": 0.2674,
+  "masked_reject_rate": 0.095,
+  "masked_reject_mc_se": 0.0207
+ },
+ "runtime_s": 764.1
+}

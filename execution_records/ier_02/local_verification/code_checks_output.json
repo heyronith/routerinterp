@@ -1,0 +1,103 @@
+{
+ "data": "repository synthetic smoke inputs (24 records, dim 32); no genuine data",
+ "1_contrast_masks": {
+  "canonical_masks": {
+   "desperation_versus_other_affect_on_pilot_subset": {
+    "records_in_contrast_mask": 24,
+    "expected_primary_rows": 168
+   },
+   "relaxation_versus_other_affect_on_pilot_subset": {
+    "records_in_contrast_mask": 24,
+    "expected_primary_rows": 168
+   },
+   "relaxation_versus_calmness_on_pilot_subset": {
+    "records_in_contrast_mask": 12,
+    "expected_primary_rows": 84
+   }
+  },
+  "primary_rows_used_by_t012c": {
+   "desperation_versus_other_affect_on_pilot_subset/layer8": 168,
+   "desperation_versus_other_affect_on_pilot_subset/layer9": 168,
+   "desperation_versus_other_affect_on_pilot_subset/layer10": 168,
+   "relaxation_versus_other_affect_on_pilot_subset/layer8": 168,
+   "relaxation_versus_other_affect_on_pilot_subset/layer9": 168,
+   "relaxation_versus_other_affect_on_pilot_subset/layer10": 168,
+   "relaxation_versus_calmness_on_pilot_subset/layer8": 168,
+   "relaxation_versus_calmness_on_pilot_subset/layer9": 168,
+   "relaxation_versus_calmness_on_pilot_subset/layer10": 168
+  },
+  "relaxation_vs_calmness_uses_off_contrast_records": true,
+  "contrast_mask_and_labels_referenced_in_t012": false
+ },
+ "2_confounders": {
+  "texts_none_lexical_result": {
+   "ok": false,
+   "reason": "texts_unavailable"
+  },
+  "analysis_ok_despite_missing_lexical_control": true,
+  "production_payload_template_has_texts": false,
+  "decision_fields": [
+   "holm_rejected_any",
+   "interpretation",
+   "n_rejected_holm",
+   "null_association_is_valid",
+   "pseudo_p_used"
+  ],
+  "decision_uses_only_primary_bootstrap_p": true,
+  "semantic_non_affect_parameters": [
+   "activations",
+   "n_directions",
+   "seed"
+  ],
+  "semantic_controls_can_exclude_affect_directions": false
+ },
+ "3_input_guards": {
+  "runs_with_19_of_24_records": true,
+  "missing_topics_collapse_to_n_topics": 1,
+  "missing_categories_discriminant_evaluated": 9,
+  "missing_categories_still_ok": true
+ },
+ "4_seed_streams": {
+  "n_streams": 333,
+  "n_distinct_seeds": 279,
+  "n_colliding_seeds": 9,
+  "per_t_seed_omits_contrast": true,
+  "examples": {
+   "20274227": [
+    "desperation_versus_other_affect_on_pilot_subset/layer8:per_t0",
+    "relaxation_versus_other_affect_on_pilot_subset/layer8:per_t0",
+    "relaxation_versus_calmness_on_pilot_subset/layer8:per_t0"
+   ],
+   "20274228": [
+    "desperation_versus_other_affect_on_pilot_subset/layer8:per_t1",
+    "desperation_versus_other_affect_on_pilot_subset/layer9:per_t0",
+    "relaxation_versus_other_affect_on_pilot_subset/layer8:per_t1",
+    "relaxation_versus_other_affect_on_pilot_subset/layer9:per_t0",
+    "relaxation_versus_calmness_on_pilot_subset/layer8:per_t1",
+    "relaxation_versus_calmness_on_pilot_subset/layer9:per_t0"
+   ],
+   "20274229": [
+    "desperation_versus_other_affect_on_pilot_subset/layer8:per_t2",
+    "desperation_versus_other_affect_on_pilot_subset/layer9:per_t1",
+    "desperation_versus_other_affect_on_pilot_subset/layer10:per_t0",
+    "relaxation_versus_other_affect_on_pilot_subset/layer8:per_t2",
+    "relaxation_versus_other_affect_on_pilot_subset/layer9:per_t1",
+    "relaxation_versus_other_affect_on_pilot_subset/layer10:per_t0",
+    "relaxation_versus_calmness_on_pilot_subset/layer8:per_t2",
+    "relaxation_versus_calmness_on_pilot_subset/layer9:per_t1",
+    "relaxation_versus_calmness_on_pilot_subset/layer10:per_t0"
+   ],
+   "20274230": [
+    "desperation_versus_other_affect_on_pilot_subset/layer8:per_t3",
+    "desperation_versus_other_affect_on_pilot_subset/layer9:per_t2",
+    "desperation_versus_other_affect_on_pilot_subset/layer10:per_t1",
+    "relaxation_versus_other_affect_on_pilot_subset/layer8:per_t3",
+    "relaxation_versus_other_affect_on_pilot_subset/layer9:per_t2",
+    "relaxation_versus_other_affect_on_pilot_subset/layer10:per_t1",
+    "relaxation_versus_calmness_on_pilot_subset/layer8:per_t3",
+    "relaxation_versus_calmness_on_pilot_subset/layer9:per_t2",
+    "relaxation_versus_calmness_on_pilot_subset/layer10:per_t1"
+   ]
+  }
+ }
+}

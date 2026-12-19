@@ -1,0 +1,23 @@
+{
+ "audit_commit": "45455d89bbf69eccc61e949a8c04e3d4fd4645b5",
+ "budget_usd": 0.0,
+ "commands": [
+  "python local_verification/stat_sims.py",
+  "python local_verification/code_checks.py",
+  "python local_verification/admin_checks.py <checkout @45455d8>",
+  "holm reference check (holm_check_output.json)"
+ ],
+ "genuine_statistics_recomputed": false,
+ "gpu_jobs": 0,
+ "historical_evidence_modified": false,
+ "measured_cost_usd": 0.0,
+ "modal_calls": 0,
+ "production_code_modified": false,
+ "recorded_at_utc": "2026-12-19T18:42:13.406469+00:00",
+ "review": "IER-02",
+ "reviewer": "external research agent (Claude), read-only",
+ "seeds": {
+  "code_checks": "repository smoke seed 20261219",
+  "stat_sims": "scenario_index*1000+sim (generator), +1/+3/+7 for permutation/masked/shuffle"
+ }
+}

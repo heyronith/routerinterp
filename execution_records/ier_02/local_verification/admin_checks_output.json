@@ -1,0 +1,101 @@
+{
+ "head": "45455d89bbf69eccc61e949a8c04e3d4fd4645b5",
+ "seals": {
+  "artifact_hashes.json": {
+   "n": 31,
+   "mismatch_or_missing": {
+    "authorized_branch_isolated.json": false,
+    "gates_report.json": false,
+    "protocol/protocol_archive.json": false,
+    "routing_extraction_attempt1_inference_mode_failure/monitor.log": "missing",
+    "routing_extraction_attempt2_weight_renorm/monitor.log": "missing"
+   }
+  },
+  "t012_c/corrected_analysis_prep/summary.json": {
+   "n": 8,
+   "mismatch_or_missing": {
+    "summary.json": false
+   }
+  }
+ },
+ "patched_vs_original": {
+  "retrieved_analyze_sha": "818495f33dbd9175f7e6a3c7471bbae5767202d45da93dc29936375f5844c63a",
+  "statistical_results_sha": "818495f33dbd9175f7e6a3c7471bbae5767202d45da93dc29936375f5844c63a",
+  "original_modal_analyze_sha": "4063a5cf0f68dd27c27beb198c2c428c07f4f479759c18249402d9b213b05b06",
+  "original_seal_first_commit": "45455d8 2026-12-19T11:53:10-06:00",
+  "retrieve_record_contains_output_hash": false,
+  "integrity_verification_original_holm_rejected_any_layer": 1,
+  "original_file_holm_rejected_any_layer": false,
+  "production_REPORT_asserts_positive": true
+ },
+ "chronology": {
+  "analysis_launched_utc": "2026-12-19T16:55:13.348850+00:00",
+  "analysis_stopped_utc": "2026-12-19 16:57:23.578742+00:00",
+  "analysis_git_commit": "268d0bdbf49878501e42edbfadb3d40bf3153771",
+  "protocol_archive_versions": {
+   "4b523e2": {
+    "recorded_at_utc": "2026-12-19T17:06:02.604894+00:00",
+    "commit_time": "2026-12-19T11:06:05-06:00"
+   },
+   "b9457e3": {
+    "recorded_at_utc": "2026-12-19T16:30:28.696817+00:00",
+    "commit_time": "2026-12-19T10:30:33-06:00"
+   }
+  },
+  "archive_content_identical_except_timestamp": true,
+  "committed_archive_recorded_after_analysis_stop": true,
+  "t012c_verifier_protocol_timestamp": "2026-12-19T17:28:56.168343+00:00",
+  "t012c_verifier_timestamp_matches_any_committed_version": false,
+  "t012c_verifier_analysis_launch_timestamp": null,
+  "t012c_verifier_ok": 1,
+  "amendment_recorded_utc": "2026-12-19T17:29:00.597363+00:00"
+ },
+ "billing": {
+  "every_launch_app_billed": true,
+  "every_billed_t012_app_has_launch_record": true,
+  "recomputed_t012_total": 0.138474,
+  "recorded_total": 0.156449,
+  "recomputed_gpu": 0.11627,
+  "recomputed_cpu": 0.022204,
+  "excluded_rows": {
+   "ap-rRozoEszhwKepVBlPBFW3J": 0.01762211,
+   "ap-tCVxIGt0XEBGrO7SS76tQz": 0.00035242
+  },
+  "billing_recorded_utc": "2026-12-19T17:06:00.191831+00:00",
+  "billing_interval": "daily (2026-12-19), fetched same day",
+  "cpu_app_had_billing_rows_at_retrieve": false,
+  "t012_in_configs_authorizations_toml": false
+ },
+ "technical_visibility": {
+  "n_records": 120,
+  "n_sites": 24,
+  "activation_coverify": {
+   "n_observed": 120,
+   "n_reference": 120,
+   "n_mismatches": 0,
+   "bitwise_match": 1
+  },
+  "extractor_is_mock": 0,
+  "analysis_records_with_24_sites": {
+   "n_records_with_24_sites": 120,
+   "ok": true
+  },
+  "routing_trace_hash_manifest_in_repo": false
+ },
+ "ci_by_commit": {
+  "e9abd67": [],
+  "1a6b232": [],
+  "8040275": [],
+  "268d0bd": [],
+  "4b523e2": [
+   {
+    "conclusion": "failure"
+   }
+  ],
+  "45455d8": [
+   {
+    "conclusion": "success"
+   }
+  ]
+ }
+}

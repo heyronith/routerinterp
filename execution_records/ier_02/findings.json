@@ -1,0 +1,190 @@
+{
+ "audit_commit": "45455d89bbf69eccc61e949a8c04e3d4fd4645b5",
+ "findings": [
+  {
+   "area": "contrast_masks",
+   "blocks": "paid T012-C run",
+   "id": "F1",
+   "references": [
+    "src/routerinterp/representations/t012/analysis_corrected.py:71-130",
+    "src/routerinterp/representations/t011_r2/contrasts.py:62"
+   ],
+   "severity": "Major",
+   "summary": "Primary/adjusted/control computations use all records for every contrast; relaxation_vs_calmness includes 60 off-contrast records (3/9 Holm tests)"
+  },
+  {
+   "area": "confounder_adjustment",
+   "blocks": "paid T012-C run",
+   "id": "F2",
+   "references": [
+    "src/routerinterp/representations/t012/analysis_corrected.py:242-305,454-466",
+    "src/routerinterp/representations/t012/confounds.py"
+   ],
+   "severity": "Major",
+   "summary": "Holm decision uses only unadjusted pooled statistic; lexical silently skipped without texts; semantic controls not orthogonal to affect directions; depth only sign-consistency; depth/topic confounding false rejection 13%/28%"
+  },
+  {
+   "area": "null_calibration",
+   "blocks": "paid T012-C run",
+   "id": "F3",
+   "references": [
+    "src/routerinterp/representations/t012/inference.py:52-66",
+    "src/routerinterp/representations/t012/analysis_corrected.py:326-390"
+   ],
+   "severity": "Major",
+   "summary": "Percentile-bootstrap p (CI inversion) mislabelled under_H0; 7.7%\u00b11.5% at nominal 5% with 15 clusters; row-shuffle and random-direction controls not matched to primary construction"
+  },
+  {
+   "area": "protocol_chronology_and_claims",
+   "blocks": "paid T012-C run",
+   "id": "F4",
+   "references": [
+    "execution_records/t012/production/protocol/protocol_archive.json",
+    "src/routerinterp/representations/t012/verify_integrity.py:98-125",
+    "execution_records/t012/production/t012_c/T012_B_ASSOCIATION_CLAIM_STATUS.md",
+    "execution_records/t012/production/REPORT.md"
+   ],
+   "severity": "Major",
+   "summary": "Pre-registration exists at b9457e3, but protocol archive/gates/branch records rewritten post-result; chronology check self-asserted (null launch time, uncommitted 17:28:56 archive); T012-C framed as route to positive claims; production REPORT still asserts Holm rejection"
+  },
+  {
+   "area": "raw_artifact_integrity",
+   "blocks": "paid T012-C run",
+   "id": "F5",
+   "references": [
+    "src/routerinterp/representations/t012/verify_integrity.py:81-84",
+    "src/routerinterp/representations/t012/analysis.py:72-101",
+    "execution_records/t012/production/artifact_hashes.json"
+   ],
+   "severity": "Major",
+   "summary": "Patched analyze in canonical retrieved path; original seal post hoc (first committed 45455d8); inverted original_holm field; production seal mismatches 3 files and lists 2 uncommitted logs; no routing-trace manifest; loaders verify nothing"
+  },
+  {
+   "area": "modal_readiness",
+   "blocks": "paid T012-C run",
+   "id": "F6",
+   "references": [
+    "src/routerinterp/representations/t012/execute_t012_c.py:300-325",
+    "modal_jobs/t012_b_cpu_analysis.py:16,147"
+   ],
+   "severity": "Major",
+   "summary": "No T012-C Modal worker/app; T012-B worker hardcodes T012-B analysis; payload lacks texts; no authorization/launch/monitor/billing/seal path"
+  },
+  {
+   "area": "expenditure_attribution",
+   "blocks": "T012 closeout",
+   "id": "F7",
+   "references": [
+    "execution_records/t012/production/measured_billing.json"
+   ],
+   "severity": "Minor",
+   "summary": "Recorded T012-B total $0.156449 includes T011-R2 rows ($0.017975); correct $0.138474 (GPU 0.11627, CPU 0.022204); same-day billing fetch; spend not in ledger/registry"
+  },
+  {
+   "area": "process",
+   "blocks": "T012 closeout",
+   "id": "F8",
+   "references": [],
+   "severity": "Minor",
+   "summary": "Paid runs launched from commits with no CI; archive commit CI failed lint; T012-C prep from dirty tree"
+  },
+  {
+   "area": "reproducibility",
+   "blocks": null,
+   "id": "F9",
+   "references": [],
+   "severity": "Minor",
+   "summary": "9 bootstrap seeds shared across tests; per-t seeds omit contrast"
+  },
+  {
+   "area": "discriminant_and_diagnostics",
+   "blocks": null,
+   "id": "F10",
+   "references": [],
+   "severity": "Advisory",
+   "summary": "Discriminant cosine on uncentered iter1 profiles (~0.99 by construction); same-iteration diagnostic mislabelled"
+  },
+  {
+   "area": "estimand",
+   "blocks": null,
+   "id": "F11",
+   "references": [],
+   "severity": "Advisory",
+   "summary": "Signed projection vs unsigned TVD may miss symmetric effects; any variant exploratory"
+  }
+ ],
+ "mandatory_blocking": [
+  "M1 contrast masks",
+  "M2 matched-null permutation p for Holm; matched controls",
+  "M3 pre-declared adjusted estimand; texts fail-closed; affect-orthogonal semantic controls",
+  "M4 exploratory labelling; T012-B association withdrawn notice; b9457e3 authoritative; real chronology check",
+  "M5 integrity fixes; routing manifest; loader assertions",
+  "M6 T012-C Modal worker/launcher with full lifecycle; CI-green launch commit"
+ ],
+ "mandatory_non_blocking": [
+  "F7 billing correction and ledger",
+  "F8 deviations recorded"
+ ],
+ "optional": [
+  "F9",
+  "F10",
+  "F11",
+  "parallelize keys"
+ ],
+ "review": "IER-02",
+ "synthetic_calibration": {
+  "S1_pure_null": {
+   "n_sims": 300,
+   "row_shuffle_control_reject_mc_se": 0.0147,
+   "row_shuffle_control_reject_rate": 0.07,
+   "t012c_observed_median": 0.0102,
+   "t012c_reject_mc_se": 0.0154,
+   "t012c_reject_rate": 0.0767,
+   "trajectory_perm_reject_mc_se": 0.0126,
+   "trajectory_perm_reject_rate": 0.05
+  },
+  "S2_depth_confound_null_within_t": {
+   "n_sims": 200,
+   "row_shuffle_control_reject_mc_se": 0.0154,
+   "row_shuffle_control_reject_rate": 0.05,
+   "t012c_observed_median": 0.0589,
+   "t012c_reject_mc_se": 0.0238,
+   "t012c_reject_rate": 0.13,
+   "trajectory_perm_reject_mc_se": 0.018,
+   "trajectory_perm_reject_rate": 0.07
+  },
+  "S3_topic_confound_null_within_topic": {
+   "n_sims": 200,
+   "t012c_observed_median": 0.1143,
+   "t012c_reject_mc_se": 0.0317,
+   "t012c_reject_rate": 0.28,
+   "trajectory_perm_reject_mc_se": 0.0168,
+   "trajectory_perm_reject_rate": 0.06
+  },
+  "S4_signal_only_off_contrast_records": {
+   "masked_reject_mc_se": 0.0207,
+   "masked_reject_rate": 0.095,
+   "n_sims": 200,
+   "t012c_observed_median": 0.2674,
+   "t012c_reject_mc_se": 0.0234,
+   "t012c_reject_rate": 0.875
+  },
+  "design": {
+   "alpha": 0.05,
+   "bootstrap_B_per_test": 500,
+   "inference": "routerinterp.representations.t012.inference.topic_clustered_tie_aware_inference @45455d8",
+   "n_permutations": 500,
+   "n_t": 7,
+   "n_topics": 15,
+   "records_per_topic": 8,
+   "rows": 840
+  },
+  "runtime_s": 764.1
+ },
+ "verdict": {
+  "t012_b_association": "NOT ESTABLISHED (as executed Holm 0/3; post-hoc patch retired)",
+  "t012_b_technical_router_visibility": "VERIFIED (independent of association)",
+  "t012_c_analyses": "EXPLORATORY (post-result)",
+  "t012_c_paid_cpu_run": "NOT READY \u2014 do not authorize at 45455d8"
+ }
+}
