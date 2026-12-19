@@ -1,0 +1,27 @@
+{
+  "baseline": "a5adad194b7df7dc74c95d8680955edc88aaf895",
+  "git_commit_sha": "a5adad194b7df7dc74c95d8680955edc88aaf895",
+  "infrastructure_reuse": {
+    "execution": [
+      "T010/T011-R2 Path-C Modal L40S patterns",
+      "detached launch + launch_state persistence",
+      "AggregateWatchdog + ExpenditureWatchdog",
+      "verified termination + stage-hash sealing + measured billing"
+    ],
+    "instrumentation": [
+      "routerinterp.instrumentation.hooks.InstrumentationRecord.routing",
+      "routerinterp.runtime.moe.RoutingTrace",
+      "routerinterp.architecture.mapping.PRIMARY_ROUTING_MEASUREMENT_LAYERS"
+    ],
+    "representations": [
+      "frozen T011-R1 directions.json",
+      "T011-R2 discovery pilot sample_pilot.json (120 records)",
+      "T011-R2 prescribed contrasts"
+    ]
+  },
+  "paid_execution_authorized": false,
+  "preparation_budget_usd": 0.0,
+  "recorded_at_utc": "2026-12-19T16:17:02.189334+00:00",
+  "task": "T012-A",
+  "working_tree": "dirty"
+}

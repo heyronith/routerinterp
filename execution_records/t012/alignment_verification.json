@@ -1,0 +1,14 @@
+{
+  "axes_verified": [
+    "token",
+    "layer",
+    "recurrent_iteration",
+    "expert",
+    "top_k_slot"
+  ],
+  "errors": [],
+  "n_sites_checked": 24,
+  "note": "Synthetic verification uses reduced n_experts for CPU speed; production extraction must use Huginn n_experts pin.",
+  "ok": true,
+  "production_expert_count_pin": 128
+}

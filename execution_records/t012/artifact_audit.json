@@ -1,0 +1,196 @@
+{
+  "additional_routing_extraction_necessary": true,
+  "avoid_unnecessary_model_extraction": {
+    "do_not_rerun_full_discovery_extraction": true,
+    "do_not_rerun_t011_r1_analysis": true,
+    "preferred_paid_job": "Single discovery-pilot co-extraction that persists routing traces (layers 8\u201310, all iterations) aligned to existing record_ids/text_sha256; optional activation hash check against T011-R2 Path-C seals without recomputing scientific gates.",
+    "reuse_discovery_pilot_records": true,
+    "reuse_frozen_t011_r1_directions": true,
+    "reuse_path_c_instrumentation": true
+  },
+  "conclusion": "Additional routing-trace extraction is necessary because archived T010/T011 artifacts lack router_logits / expert indices / routing weights. Full re-extraction of discovery corpora or T011 analysis reruns are unnecessary: reuse the 120-record pilot, frozen directions, and Path-C hooked instrumentation.",
+  "frozen_directions_present": true,
+  "instrumentation_reuse": {
+    "RoutingTrace_fields": [
+      "scores",
+      "indices",
+      "tokens_per_expert",
+      "router_logits"
+    ],
+    "hooks_InstrumentationRecord_routing": true,
+    "note": "T007/T008 instrumentation already captures per-(iteration, layer) RoutingTrace during hooked forwards; T010/T011 extraction paths persisted end-of-core activations only and discarded routing.",
+    "primary_routing_window_layers": [
+      8,
+      9,
+      10
+    ]
+  },
+  "n_files_scanned": 8,
+  "n_with_routing_fields": 0,
+  "ok": true,
+  "paired_activations_root_present": true,
+  "pilot_sample_present": true,
+  "t010_b_r1_samples": [
+    {
+      "has_end_of_core_activation_markers": false,
+      "has_routing_fields": false,
+      "ok": true,
+      "path": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t010_b_r1/artifacts/extraction/primary/checkpoint.json",
+      "top_keys": [
+        "completed",
+        "identity",
+        "pool",
+        "terminated",
+        "termination_reason"
+      ]
+    },
+    {
+      "has_end_of_core_activation_markers": true,
+      "has_routing_fields": false,
+      "ok": true,
+      "path": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t010_b_r1/artifacts/extraction/primary/ep-discovery-anxiety-11ddec92-014925bd0109.json",
+      "top_keys": [
+        "capture",
+        "covariates",
+        "direction_estimated",
+        "last_token_index",
+        "n_tokens",
+        "partition",
+        "pool",
+        "record_id",
+        "research_category",
+        "special_token_policy",
+        "text_sha256",
+        "token_metadata",
+        "topic_or_scenario_family",
+        "truncated"
+      ]
+    }
+  ],
+  "t011_r2_activation_samples": [
+    {
+      "has_end_of_core_activation_markers": false,
+      "has_routing_fields": false,
+      "ok": true,
+      "path": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t011_r2/paired_extraction/activations/t011_r2_session_a_controlled/checkpoint.json",
+      "top_keys": [
+        "binding",
+        "completed_ids",
+        "container_id",
+        "extractor_kind",
+        "launch_id",
+        "model_init_id",
+        "n_completed",
+        "n_pending",
+        "pending_ids",
+        "pid",
+        "run_id",
+        "session_id",
+        "status",
+        "updated_at_unix"
+      ]
+    },
+    {
+      "has_end_of_core_activation_markers": true,
+      "has_routing_fields": false,
+      "ok": true,
+      "path": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t011_r2/paired_extraction/activations/t011_r2_session_a_controlled/ep-discovery-calmness-11ddec92-03c3ccdaea2f.json",
+      "top_keys": [
+        "activation_sha256",
+        "container_id",
+        "execution_sha",
+        "extractor_kind",
+        "model_dim",
+        "model_init_id",
+        "n_iterations",
+        "record_id",
+        "run_id",
+        "session_id",
+        "shape",
+        "text_sha256"
+      ]
+    },
+    {
+      "has_end_of_core_activation_markers": true,
+      "has_routing_fields": false,
+      "ok": true,
+      "path": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t011_r2/paired_extraction/activations/t011_r2_session_a_controlled/ep-discovery-calmness-11ddec92-1547ae6c795d.json",
+      "top_keys": [
+        "activation_sha256",
+        "container_id",
+        "execution_sha",
+        "extractor_kind",
+        "model_dim",
+        "model_init_id",
+        "n_iterations",
+        "record_id",
+        "run_id",
+        "session_id",
+        "shape",
+        "text_sha256"
+      ]
+    },
+    {
+      "has_end_of_core_activation_markers": false,
+      "has_routing_fields": false,
+      "ok": true,
+      "path": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t011_r2/paired_extraction/activations/t011_r2_session_b_controlled/checkpoint.json",
+      "top_keys": [
+        "binding",
+        "completed_ids",
+        "container_id",
+        "extractor_kind",
+        "launch_id",
+        "model_init_id",
+        "n_completed",
+        "n_pending",
+        "pending_ids",
+        "pid",
+        "run_id",
+        "session_id",
+        "status",
+        "updated_at_unix"
+      ]
+    },
+    {
+      "has_end_of_core_activation_markers": true,
+      "has_routing_fields": false,
+      "ok": true,
+      "path": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t011_r2/paired_extraction/activations/t011_r2_session_b_controlled/ep-discovery-calmness-11ddec92-03c3ccdaea2f.json",
+      "top_keys": [
+        "activation_sha256",
+        "container_id",
+        "execution_sha",
+        "extractor_kind",
+        "model_dim",
+        "model_init_id",
+        "n_iterations",
+        "record_id",
+        "run_id",
+        "session_id",
+        "shape",
+        "text_sha256"
+      ]
+    },
+    {
+      "has_end_of_core_activation_markers": true,
+      "has_routing_fields": false,
+      "ok": true,
+      "path": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/t011_r2/paired_extraction/activations/t011_r2_session_b_controlled/ep-discovery-calmness-11ddec92-1547ae6c795d.json",
+      "top_keys": [
+        "activation_sha256",
+        "container_id",
+        "execution_sha",
+        "extractor_kind",
+        "model_dim",
+        "model_init_id",
+        "n_iterations",
+        "record_id",
+        "run_id",
+        "session_id",
+        "shape",
+        "text_sha256"
+      ]
+    }
+  ]
+}

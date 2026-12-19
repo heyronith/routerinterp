@@ -1,0 +1,18 @@
+{
+  "execution": [
+    "T010/T011-R2 Path-C Modal L40S patterns",
+    "detached launch + launch_state persistence",
+    "AggregateWatchdog + ExpenditureWatchdog",
+    "verified termination + stage-hash sealing + measured billing"
+  ],
+  "instrumentation": [
+    "routerinterp.instrumentation.hooks.InstrumentationRecord.routing",
+    "routerinterp.runtime.moe.RoutingTrace",
+    "routerinterp.architecture.mapping.PRIMARY_ROUTING_MEASUREMENT_LAYERS"
+  ],
+  "representations": [
+    "frozen T011-R1 directions.json",
+    "T011-R2 discovery pilot sample_pilot.json (120 records)",
+    "T011-R2 prescribed contrasts"
+  ]
+}

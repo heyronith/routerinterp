@@ -1,0 +1,22 @@
+{
+  "discriminant_pattern_specificity": {
+    "definition": "Affect-linked change in routing *pattern* \u2014 expert-mass profile shape distinctness across contrasts (cosine of mass profiles) and natural correspondence of routing shifts to the matched affect contrast. Discriminant affective directions are not required to be beaten on magnitude alone.",
+    "distinctness_rule": "Contrast A vs B mass-profile cosine below discriminant_pattern_distinctness_cosine_max indicates pattern-level separation (prespecified).",
+    "natural_correspondence": "Same router window (layers 8\u201310), iteration t+1, and last-token policy as the projection measurement at end-of-core iteration t.",
+    "primary_metric": "cosine_of_expert_mass_profiles_across_contrasts"
+  },
+  "forbidden_collapse": "Do not treat a large TVD alone as discriminant-pattern specificity. Do not treat pattern cosine alone as magnitude superiority.",
+  "ipR01_f_n2": true,
+  "magnitude_superiority": {
+    "association_metric": "topic_clustered_spearman_|projection_t|_vs_routing_tvd_proxy",
+    "controls_that_must_be_exceeded_in_causal_H1": [
+      "isotropic_random",
+      "covariance_shaped_random_discovery_only",
+      "non_affective_semantic"
+    ],
+    "definition": "Affect-linked change in routing *size* \u2014 primary metric TVD between mean expert-mass distributions of contrast arms (or abs Spearman of scalar projection vs routing-magnitude summary). Magnitude alone is insufficient for affect-specific claims.",
+    "observational_note": "T012 reports observational associations only; control-relative causal magnitude superiority is deferred to T013+ interventions.",
+    "primary_metric": "total_variation_distance_of_mean_expert_mass"
+  },
+  "setting": "observational_t012"
+}

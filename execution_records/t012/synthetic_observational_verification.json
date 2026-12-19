@@ -1,0 +1,78 @@
+{
+  "negative_control_abs_ci95_high_max": 0.25,
+  "negative_controls": {
+    "future_to_past_t_plus_1_to_t": {
+      "ci95_high": 0.02003399760121738,
+      "ci95_low": -0.19920891598834783,
+      "grouping": "topic",
+      "n_bootstrap": 200,
+      "n_bootstrap_requested": 200,
+      "n_topics": 15,
+      "observed": -0.09106336041749508,
+      "paired_records_stay_together": true
+    },
+    "random_direction_projection": {
+      "ci95_high": 0.12499649738863114,
+      "ci95_low": -0.05765544508269806,
+      "grouping": "topic",
+      "n_bootstrap": 200,
+      "n_bootstrap_requested": 200,
+      "n_topics": 15,
+      "observed": 0.04054639117649679,
+      "paired_records_stay_together": true
+    },
+    "same_iteration_t_to_t": {
+      "ci95_high": 0.01755377621998186,
+      "ci95_low": -0.19939585825316467,
+      "grouping": "topic",
+      "n_bootstrap": 200,
+      "n_bootstrap_requested": 200,
+      "n_topics": 15,
+      "observed": -0.08264348761290354,
+      "paired_records_stay_together": true
+    },
+    "shuffle_projection_within_topic": {
+      "ci95_high": 0.12804255045177612,
+      "ci95_low": -0.011850820339927418,
+      "grouping": "topic",
+      "n_bootstrap": 200,
+      "n_bootstrap_requested": 200,
+      "n_topics": 15,
+      "observed": 0.055564616903400005,
+      "paired_records_stay_together": true
+    }
+  },
+  "notes": [
+    "Synthetic planted signal expects primary association; negative controls are not required to fail magnitude gates here \u2014 they validate that the estimand machinery runs and is topic-clustered.",
+    "Paid analysis must use frozen N_BOOTSTRAP and must not tune thresholds after seeing associations."
+  ],
+  "ok": true,
+  "primary_ci_excludes_zero": false,
+  "primary_t_to_t_plus_1": {
+    "ci95_high": 0.04137114479916878,
+    "ci95_low": -0.21882226008731828,
+    "grouping": "topic",
+    "n_bootstrap": 200,
+    "n_bootstrap_requested": 200,
+    "n_topics": 15,
+    "observed": -0.0746419845269612,
+    "paired_records_stay_together": true
+  },
+  "production_n_bootstrap": 2000,
+  "routing_window_layers": [
+    8,
+    9,
+    10
+  ],
+  "synthetic": true,
+  "valid_t_range": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "verification_n_bootstrap": 200
+}

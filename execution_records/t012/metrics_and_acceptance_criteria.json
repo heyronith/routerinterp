@@ -1,0 +1,59 @@
+{
+  "acceptance": {
+    "alignment_axes": [
+      "token",
+      "layer",
+      "recurrent_iteration",
+      "expert",
+      "top_k_slot"
+    ],
+    "alignment_required": true,
+    "controls_prespecified": [
+      "topic",
+      "lexical_tfidf",
+      "semantic_non_affect",
+      "recurrence_depth",
+      "previous_routing"
+    ],
+    "forbid_causal_interventions": true,
+    "forbid_sealed_test_access": true,
+    "negative_controls_prespecified": [
+      "shuffle_projection_within_topic",
+      "same_iteration_t_to_t",
+      "random_direction_projection",
+      "future_to_past_t_plus_1_to_t"
+    ],
+    "observational_association": {
+      "discriminant_pattern_distinctness_cosine_max": 0.95,
+      "discriminant_pattern_metric": "cosine_of_expert_mass_profiles_across_contrasts",
+      "grouping": "topic",
+      "magnitude_metric": "total_variation_distance_of_mean_expert_mass",
+      "magnitude_spearman_abs_ci95_low_min": 0.0,
+      "min_valid_bootstrap_replicates": 2000,
+      "n_bootstrap": 2000,
+      "negative_control_spearman_abs_ci95_high_max": 0.25,
+      "paired_records_stay_together": true,
+      "primary_estimand": "topic_clustered_spearman_of_projection_at_t_vs_routing_magnitude_at_t_plus_1",
+      "require_ci_excludes_zero_for_magnitude_pass": true
+    },
+    "preserve_frozen_t011_r1_directions": true,
+    "require_discovery_partition": true,
+    "require_identical_record_ids_and_texts": true,
+    "routing_fields_required": [
+      "router_logits",
+      "expert_indices",
+      "routing_weights",
+      "tokens_per_expert"
+    ]
+  },
+  "claim_boundaries": {
+    "does_not_establish": [
+      "Causal influence of representations on routing (requires T013+ interventions).",
+      "Affect specificity beyond the locked T011/T011-R1 discovery claims.",
+      "IPR-03 clearance."
+    ],
+    "establishes": "Whether frozen affect projections at iteration t are observationally associated with expert routing at early recurrent layers of iteration t+1 on the discovery pilot, under prespecified magnitude vs discriminant-pattern criteria (IPR-01-F-N2).",
+    "observational_only": true
+  },
+  "frozen_before_examining_new_associations": true
+}

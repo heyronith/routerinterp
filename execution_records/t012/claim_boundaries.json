@@ -1,0 +1,9 @@
+{
+  "does_not_establish": [
+    "Causal influence of representations on routing (requires T013+ interventions).",
+    "Affect specificity beyond the locked T011/T011-R1 discovery claims.",
+    "IPR-03 clearance."
+  ],
+  "establishes": "Whether frozen affect projections at iteration t are observationally associated with expert routing at early recurrent layers of iteration t+1 on the discovery pilot, under prespecified magnitude vs discriminant-pattern criteria (IPR-01-F-N2).",
+  "observational_only": true
+}

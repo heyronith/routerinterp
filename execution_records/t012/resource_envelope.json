@@ -1,0 +1,52 @@
+{
+  "analysis_cpu": {
+    "gpu": null,
+    "justification": "CPU observational analysis / bootstrap on retrieved routing artifacts after extraction; separate from GPU extract.",
+    "projected_envelope_usd": 2.5
+  },
+  "app_name": "routerinterp-t012-a-routing-visibility",
+  "execution_requirements": {
+    "artifact_sealing": true,
+    "detached": true,
+    "discovery_partition_only": true,
+    "measured_billing_by_app_id": true,
+    "no_causal_interventions": true,
+    "persistent_launch_state": true,
+    "platform": "Modal",
+    "verified_termination": true
+  },
+  "extraction_gpu": {
+    "projected_usd": {
+      "conservative_envelope_usd": 4.0,
+      "expected_from_pricing": 2.601416,
+      "justification": "One L40S Path-C co-extraction over the 120-record discovery pilot persisting RoutingTrace at layers 8\u201310 for all iterations; 1.5\u00d7 Modal pricing estimate floored at $4.00."
+    },
+    "resource_spec": {
+      "cpu_cores": 8.0,
+      "gpu": "L40S",
+      "max_containers": 1,
+      "max_runtime_seconds": 2400.0,
+      "memory_gib": 48.0,
+      "retries": 0,
+      "single_use_containers": true,
+      "startup_timeout_seconds": 300.0,
+      "watchdog_seconds": 2800.0
+    }
+  },
+  "gpu_routing_extraction_authorized": false,
+  "models_volume": "routerinterp-models",
+  "ok": true,
+  "paid_execution_authorized": false,
+  "pilot_n_records": 120,
+  "preparation_budget_usd": 0.0,
+  "pricing_retrieved_date": "2026-12-13",
+  "routing_window_layers": [
+    8,
+    9,
+    10
+  ],
+  "run_id": "T012-A-routing-extraction-pilot",
+  "stop": "Preparation only. Stop before new paid execution for research-lead authorization.",
+  "task": "T012-A",
+  "volume_remote_prefix": "t012"
+}

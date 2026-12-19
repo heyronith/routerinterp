@@ -1,6 +1,6 @@
 # Roadmap
 
-**Status:** Phase 1 **complete**. IPR-01 **CLEARED**. **T005–T008 complete**. **IPR-02 CLEARED**. **T009–T010** discovery extraction path executed through T010-R8. **T011** / **T011-R1** representation validation executed. **T011-R2 scientific closeout PASS** (research-lead) at baseline `027672f…` — representation reproducibility only; affect specificity and causal validity not claimed; evidence `execution_records/t011_r2/scientific_closeout/`. **T012** not started. IPR-03 pending after T012.  
+**Status:** Phase 1 **complete**. IPR-01 **CLEARED**. **T005–T008 complete**. **IPR-02 CLEARED**. **T009–T010** discovery extraction path executed through T010-R8. **T011** / **T011-R1** representation validation executed. **T011-R2 scientific closeout PASS** (research-lead) at baseline `027672f…` — representation reproducibility only; affect specificity and causal validity not claimed; evidence `execution_records/t011_r2/scientific_closeout/`. **T012-A** router-visibility validation and execution preparation executed (`$0`); stop before paid routing co-extraction; evidence `execution_records/t012/`. **T013** / IPR-03 not started.  
 
 
 **Budget (T005-P-R1 / T005-M):** project target **$100** (≤$30 credits; overrun needs explicit user approval, not auto-abandon); personal max **$70**; conservative planning **$55** (historical platform ≈**$5.06** + phase ceilings). Ledger auth ≈**$13.05** ≠ platform billed. Fail-closed authorizations preserved. Huginn-500B only; replication deferred. H1 confirmatory (power-gated); H2 confirmatory gated on H1; H3 pre-registered exploratory.
@@ -156,7 +156,8 @@ IPR-02 cleared. T009 construct-selection amendment and T010 readiness are execut
 | T011-R2-D / D-R1 / D-R2 | CPU analysis prep → executable path → execution-gate amendment (`$0` corrections) | **Executed** — evidence `execution_records/t011_r2/analysis_preparation/`, `cpu_analysis_*` |
 | T011-R2-D-R2 run | Authorized Modal CPU analysis (`$2.50` envelope) | **Executed** — unified decision pass; measured `$0.017622` (+ failed attempt `$0.000352`); evidence `execution_records/t011_r2/cpu_analysis_authorized_run/` |
 | T011-R2 scientific closeout | Artifact-bound acceptance archive + expenditure + claim boundaries (`$0`) | **PASS** (research-lead) — representation reproducibility only; evidence `execution_records/t011_r2/scientific_closeout/`; affect specificity and causal validity **not** claimed |
-| T012 | Router visibility | Not started |
+| T012-A | Router visibility validation and execution preparation (`$0`) | **Executed (prep only)** — audit (routing extraction necessary; reuse pilot/directions/instrumentation); alignment + F-N2 magnitude vs discriminant; prespecified controls/estimands/negative controls; synthetic verification; Modal resource envelope; evidence `execution_records/t012/`; **stop before paid execution** |
+| T012 | Router visibility (paid extraction / observational analysis) | Not started — awaits research-lead authorization after T012-A |
 | IPR-03 | Phase 3 external review | Pending (after T012) |
 
 ## Phase 4 — Causal experiments

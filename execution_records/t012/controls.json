@@ -1,0 +1,63 @@
+{
+  "acceptance_controls_list": [
+    "topic",
+    "lexical_tfidf",
+    "semantic_non_affect",
+    "recurrence_depth",
+    "previous_routing"
+  ],
+  "claim_boundaries": {
+    "does_not_establish": [
+      "Causal influence of representations on routing (requires T013+ interventions).",
+      "Affect specificity beyond the locked T011/T011-R1 discovery claims.",
+      "IPR-03 clearance."
+    ],
+    "establishes": "Whether frozen affect projections at iteration t are observationally associated with expert routing at early recurrent layers of iteration t+1 on the discovery pilot, under prespecified magnitude vs discriminant-pattern criteria (IPR-01-F-N2).",
+    "observational_only": true
+  },
+  "contrasts": [
+    "desperation_versus_other_affect_on_pilot_subset",
+    "relaxation_versus_other_affect_on_pilot_subset",
+    "relaxation_versus_calmness_on_pilot_subset"
+  ],
+  "controls": {
+    "lexical_tfidf": {
+      "gate_status": "prespecified_reporting_plus_sensitivity",
+      "implementation": "Reuse T011 lexical TF-IDF residualization machinery on discovery texts; report projection\u2194routing associations before/after residualizing projections on TF-IDF PCs.",
+      "role": "surface_form_confound"
+    },
+    "previous_routing": {
+      "implementation": "Partial out routing magnitude/profile at iteration t when predicting routing at t+1 from projection at t; report incremental association beyond previous-routing baseline.",
+      "role": "autoregressive_routing_confound"
+    },
+    "recurrence_depth": {
+      "implementation": "Stratify or residualize associations by source iteration t; require consistency of sign across a majority of t\u2208VALID_T_RANGE.",
+      "role": "iteration_index_confound"
+    },
+    "semantic_non_affect": {
+      "implementation": "Project activations onto discovery-only non-affective semantic directions (topic/style) and compare association magnitudes to affect directions. Observational analogue of F-N2 non-affective semantic ensemble (causal H1 deferred).",
+      "role": "non_affective_semantic_direction_control"
+    },
+    "topic": {
+      "covariate_adjustment": "Primary estimands are within the topic-clustered design; optional residualization on topic indicators is reporting-only and not a gate.",
+      "implementation": "Topic-clustered bootstrap; paired records within a topic stay together across arms.",
+      "role": "clustering_unit_for_uncertainty"
+    }
+  },
+  "locked_before_examining_associations": true,
+  "negative_controls": {
+    "future_to_past_t_plus_1_to_t": {
+      "prespecified": true
+    },
+    "random_direction_projection": {
+      "prespecified": true
+    },
+    "same_iteration_t_to_t": {
+      "prespecified": true
+    },
+    "shuffle_projection_within_topic": {
+      "prespecified": true
+    }
+  },
+  "partition": "discovery_only"
+}
