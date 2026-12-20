@@ -1,0 +1,25 @@
+{
+  "n_files": 3,
+  "ok": true,
+  "sha256": {
+    "IPR-03-R4_2-C-gpu-benchmark-retry-35ba8b98a3a1/artifact_seal.json": "3eba2f59ba2b7f14e1af27aeb8e41c114ad0b42a8d7ba66f0217522ce01200d8",
+    "IPR-03-R4_2-C-gpu-benchmark-retry-35ba8b98a3a1/benchmark.json": "ff621ec1dec3cca4830ebfca238ad60e90ebe48092433baca3ff0eb3c975805f",
+    "IPR-03-R4_2-C-gpu-benchmark-retry-35ba8b98a3a1/runtime_inventory.json": "0d370ff61f8681aace28fb7db27a31cfedff16873eeb28db4b54552a2c4e55f5"
+  },
+  "worker_seal": {
+    "expected_nested_directory": "IPR-03-R4_2-C-gpu-benchmark-retry-35ba8b98a3a1",
+    "layout": "nested_download_directory",
+    "n_files": 2,
+    "ok": true,
+    "resolved_directory": "execution_records/ipr_03_r4_2_c/lifecycle/gpu/IPR-03-R4.2-C-gpu-benchmark-retry/retrieved/IPR-03-R4_2-C-gpu-benchmark-retry-35ba8b98a3a1",
+    "run_identity": {
+      "execution_git_sha": "0d0f8e62bdec344c3f7c70743e8a0de74d41a9eb",
+      "ok": true,
+      "output_path": "ipr03_r4_2/gpu_benchmark/IPR-03-R4_2-C-gpu-benchmark-retry-35ba8b98a3a1",
+      "record": "benchmark.json",
+      "run_id": "IPR-03-R4.2-C-gpu-benchmark-retry"
+    },
+    "seal_verified": true,
+    "unique_resolution": true
+  }
+}

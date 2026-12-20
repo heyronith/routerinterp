@@ -1,0 +1,101 @@
+{
+  "task": "IPR-03-R4.2-D",
+  "run_id": "IPR-03-R4.2-C-gpu-benchmark-retry",
+  "execution_git_sha": "0d0f8e62bdec344c3f7c70743e8a0de74d41a9eb",
+  "app_id": "ap-89RL9mCVCrm0tkmd1Y2o2j",
+  "function_call_id": "fc-01MAAFEDNZVM2X3BVK9KNWRH3J",
+  "remote_output_path": "ipr03_r4_2/gpu_benchmark/IPR-03-R4_2-C-gpu-benchmark-retry-35ba8b98a3a1",
+  "local_retrieved_directory": "execution_records/ipr_03_r4_2_c/lifecycle/gpu/IPR-03-R4.2-C-gpu-benchmark-retry/retrieved/IPR-03-R4_2-C-gpu-benchmark-retry-35ba8b98a3a1",
+  "launches": 1,
+  "workload_completed": true,
+  "lifecycle_complete": true,
+  "launch_exit_code": 0,
+  "launch_stderr_bytes": 0,
+  "termination": {
+    "verified": true,
+    "state": "STOPPED",
+    "stopped_at": "2026-12-20 19:40:29.930904+00:00",
+    "created_at": "2026-12-20 13:39:10-06:00",
+    "stopped_at_local": "2026-12-20 13:40:29-06:00"
+  },
+  "artifact_seal": {
+    "seal_verified": true,
+    "layout": "nested_download_directory",
+    "unique_resolution": true,
+    "n_files": 2,
+    "verified_files": {
+      "benchmark.json": "ff621ec1dec3cca4830ebfca238ad60e90ebe48092433baca3ff0eb3c975805f",
+      "runtime_inventory.json": "0d370ff61f8681aace28fb7db27a31cfedff16873eeb28db4b54552a2c4e55f5"
+    }
+  },
+  "run_identity": {
+    "ok": true,
+    "run_id_matches": true,
+    "output_path_matches": true,
+    "execution_git_sha_matches_authorization_commit": true
+  },
+  "checkpoint_provenance": {
+    "checkpoint_id": "checkpoint_0119210",
+    "hub_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+    "manifest_sha256": "9737e9164c83537845fc809a1f5217655f7587e3e0c29b632c77ff02dc33b421",
+    "hub_revision_source": "t008_pinned_revision_after_manifest_verification",
+    "validated_against_pins": true
+  },
+  "model_load_overhead_seconds": 44.42864844100001,
+  "total_condition_forwards": 24,
+  "sequence_lengths": [
+    {
+      "sequence_length": 127,
+      "n_packs": 2,
+      "n_condition_forwards": 8,
+      "wall_seconds": 5.145091561000001,
+      "measured_seconds_per_forward": 0.6431364451250001,
+      "exact_length_source": true
+    },
+    {
+      "sequence_length": 173,
+      "n_packs": 2,
+      "n_condition_forwards": 8,
+      "wall_seconds": 5.730840458000003,
+      "measured_seconds_per_forward": 0.7163550572500004,
+      "exact_length_source": true
+    },
+    {
+      "sequence_length": 202,
+      "n_packs": 2,
+      "n_condition_forwards": 8,
+      "wall_seconds": 6.097490763000003,
+      "measured_seconds_per_forward": 0.7621863453750004,
+      "exact_length_source": true
+    }
+  ],
+  "memory_consumption": {
+    "cuda_device": "NVIDIA L40S",
+    "cuda_peak_allocated_bytes": 18767813632,
+    "cuda_peak_reserved_bytes": 20057161728,
+    "process_peak_rss_bytes": 21650071552,
+    "current_rss_error": "ModuleNotFoundError: No module named 'psutil'"
+  },
+  "billing": {
+    "lifecycle_measured_usd": "0.02706930",
+    "lifecycle_lookup_attempt": 2,
+    "rechecks": [
+      {"file": "execution_records/ipr_03_r4_2_d/billing_report_recheck_1.json", "queried_at_utc": "2026-12-20T19:40:56Z", "measured_usd": "0.02706930"},
+      {"file": "execution_records/ipr_03_r4_2_d/billing_report_recheck_2.json", "queried_at_utc": "2026-12-20T19:42:02Z", "measured_usd": "0.04886580"},
+      {"file": "execution_records/ipr_03_r4_2_d/billing_report_recheck_3.json", "queried_at_utc": "2026-12-20T19:46:11Z", "measured_usd": "0.04886580"},
+      {"file": "execution_records/ipr_03_r4_2_d/billing_report_recheck_4.json", "queried_at_utc": "2026-12-20T19:47:46Z", "measured_usd": "0.04886580"},
+      {"file": "execution_records/ipr_03_r4_2_d/billing_report_recheck_5.json", "queried_at_utc": "2026-12-20T19:48:14Z", "measured_usd": "0.04886580"}
+    ],
+    "stable_measured_usd": "0.04886580",
+    "stable_resource_rows": [
+      {"resource": "L40S", "cost_usd": "0.03792825"},
+      {"resource": "Memory", "cost_usd": "0.00732065"},
+      {"resource": "CPU", "cost_usd": "0.00361690"}
+    ],
+    "reservation_usd": 1.75,
+    "within_reservation": true,
+    "ledger_recorded_usd": 0.0488658,
+    "reservation_released": true
+  },
+  "benchmark_authorization_after_execution": "disabled"
+}

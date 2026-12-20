@@ -1,0 +1,8 @@
+{
+  "generated_by": "benchmark_worker",
+  "n_files": 2,
+  "sha256": {
+    "benchmark.json": "ff621ec1dec3cca4830ebfca238ad60e90ebe48092433baca3ff0eb3c975805f",
+    "runtime_inventory.json": "0d370ff61f8681aace28fb7db27a31cfedff16873eeb28db4b54552a2c4e55f5"
+  }
+}

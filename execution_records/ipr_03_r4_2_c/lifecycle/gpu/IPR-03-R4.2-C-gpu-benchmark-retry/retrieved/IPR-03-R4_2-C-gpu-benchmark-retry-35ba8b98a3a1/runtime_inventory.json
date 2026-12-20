@@ -1,0 +1,111 @@
+{
+  "authentication": {
+    "discovery_text_sha256": "267ac52c165c1f21db035f161888e2b1cdb9af585fe29ba1584b83fdeaf8aa9a",
+    "evidence_files_verified": 840,
+    "evidence_manifest_sha256": "f00ebd26aac7a5b66b3a67dd682d9931f9206139cad2c2fe99db13beb17f5fbf",
+    "git_checkout_used": false
+  },
+  "dependencies": {
+    "numpy": {
+      "available": true,
+      "version": "2.4.5"
+    },
+    "safetensors": {
+      "available": true,
+      "version": "0.8.0"
+    },
+    "torch": {
+      "available": true,
+      "version": "2.6.0+cu124"
+    }
+  },
+  "discovery_evidence": {
+    "n_records": 840,
+    "path": "execution_records/t010_b_r1/artifacts/extraction/primary",
+    "sha256": "699ff4456ba332fceccd7818b2cee266d2be983d43f3a3d48217ceabbb7dac81"
+  },
+  "files": {
+    "configs/dataset_qc.toml": {
+      "bytes": 3451,
+      "sha256": "8cf9d3441334a116b9e72bdb29bb3bcfb118ce8f2d877347aac2a9e6545abf26"
+    },
+    "configs/model.toml": {
+      "bytes": 4399,
+      "sha256": "7478b0bdaab8b0d34cd76fbb574bb22210316ac323550450daef9259bc0bbed0"
+    },
+    "execution_records/ipr_03_r4_2/inputs/committed_evidence_manifest.json": {
+      "bytes": 152488,
+      "sha256": "f00ebd26aac7a5b66b3a67dd682d9931f9206139cad2c2fe99db13beb17f5fbf"
+    },
+    "execution_records/ipr_03_r4_2/inputs/discovery_texts.json": {
+      "bytes": 834184,
+      "sha256": "267ac52c165c1f21db035f161888e2b1cdb9af585fe29ba1584b83fdeaf8aa9a"
+    },
+    "execution_records/t012/production/t012_d/prep/routing_activation_manifest.json": {
+      "bytes": 82573,
+      "sha256": "3150d53a474e7e7d46cc8c023924394558cdfe1c553c1cccdd22642a86c72521"
+    },
+    "modal_jobs/ipr03_r4_cpu_benchmark.py": {
+      "bytes": 13371,
+      "sha256": "ecfba1aa09bab0534915ae999710ab942ba238f2c9ab739d98c4bc71d45b4959"
+    },
+    "modal_jobs/ipr03_r4_gpu_benchmark.py": {
+      "bytes": 11211,
+      "sha256": "16c32b880a15c2dc7a0fe89a79c97532797f67a023cb67586a0d5681c99a0848"
+    },
+    "pyproject.toml": {
+      "bytes": 1544,
+      "sha256": "43a4a2c3c3d4346e0ea7f1c446b3c4aaaecf66bc7b4338a540ec2b7abda79fe0"
+    },
+    "src/routerinterp/fidelity/numerical_policy.py": {
+      "bytes": 11359,
+      "sha256": "75f95f556bd95fb0bf8260d6a5741274b3db877e4c4e0e25be75b75ac4ed3b49"
+    },
+    "src/routerinterp/instrumentation/conditions.py": {
+      "bytes": 23246,
+      "sha256": "eec1431c82a7ad50ac8a629f72c4ca3ccc1c3f3656f983e27b7ab4260c77f9e2"
+    },
+    "src/routerinterp/models/checkpoint.py": {
+      "bytes": 5097,
+      "sha256": "af35c0f30550c50babdab475a43cdfdfcf9d6c34982d9d31a9525d1eae1cf338"
+    },
+    "src/routerinterp/representations/ipr03_r2/authorization.py": {
+      "bytes": 2711,
+      "sha256": "149b74ff471a6bf62313902b0453ac051b35523fb1103a200f9da224a13e7d2e"
+    },
+    "src/routerinterp/representations/ipr03_r2/nine_contrast.py": {
+      "bytes": 20601,
+      "sha256": "25996905461318bc1d2057ad9e43e34865a1daa5a664716a5caa60a71eabb330"
+    },
+    "src/routerinterp/representations/ipr03_r4/benchmark.py": {
+      "bytes": 32411,
+      "sha256": "cd647dc290edf6d41d89245d9a294216c97e9ba1654deef1c25b6a1e10f19a2c"
+    },
+    "src/routerinterp/representations/ipr03_r4/engineering_model.py": {
+      "bytes": 35839,
+      "sha256": "08ab8bfb9a3a872c5a6126769bbe9b64a457c692d21fd6034a701ea5aad0e44b"
+    },
+    "src/routerinterp/representations/ipr03_r4/integrity.py": {
+      "bytes": 14454,
+      "sha256": "0f8e6898a5efbdb690884fad831dec3570ef9b56eb1590875c3ced17c3cf8e29"
+    },
+    "src/routerinterp/representations/ipr03_r4/lifecycle.py": {
+      "bytes": 22742,
+      "sha256": "20509485a2db4ca5663fb2de0eaddeefc39ef0dd3b2212dfaceb008b8a44fcae"
+    },
+    "src/routerinterp/runtime/huginn.py": {
+      "bytes": 22871,
+      "sha256": "8f0451c6ed320cdcb39dbe7878e3212c19f4cf7b12881da7ef54723c7dfdd269"
+    }
+  },
+  "git_checkout_required": false,
+  "kind": "gpu",
+  "missing": [],
+  "model_artifact": {
+    "path": "/models/moe_huginn/500b",
+    "present": true,
+    "source": "modal_volume"
+  },
+  "ok": true,
+  "root": "/root"
+}

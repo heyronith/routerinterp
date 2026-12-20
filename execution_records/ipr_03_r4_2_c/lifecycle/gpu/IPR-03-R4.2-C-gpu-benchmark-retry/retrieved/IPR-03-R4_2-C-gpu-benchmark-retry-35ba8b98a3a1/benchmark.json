@@ -1,0 +1,73 @@
+{
+  "app_name": "routerinterp-ipr03-r4-gpu-benchmark",
+  "benchmark_task": "IPR-03-R4.2-D",
+  "checkpoint_provenance": {
+    "checkpoint_id": "checkpoint_0119210",
+    "hub_revision": "f1321d5272a11348d5093ad7ab1d310eb9de2e11",
+    "manifest_sha256": "9737e9164c83537845fc809a1f5217655f7587e3e0c29b632c77ff02dc33b421",
+    "provenance_binding": {
+      "checkpoint_id_source": "verified_artifact_manifest.source.checkpoint_id",
+      "hub_revision_source": "t008_pinned_revision_after_manifest_verification",
+      "manifest_sha256_source": "verified_artifact_manifest.manifest_sha256",
+      "method": "t008_verified_checkpoint_provenance_binding",
+      "validated_against_pins": true
+    }
+  },
+  "condition_forwards_by_sequence_length": {
+    "127": 8,
+    "173": 8,
+    "202": 8
+  },
+  "env": "IPR03_R4_BENCHMARK_EXECUTE",
+  "execution_git_sha": "0d0f8e62bdec344c3f7c70743e8a0de74d41a9eb",
+  "input_source": "authenticated_committed_discovery_token_ids",
+  "memory_consumption": {
+    "child_peak_is_maximum_of_children": true,
+    "cuda_device": "NVIDIA L40S",
+    "cuda_peak_allocated_bytes": 18767813632,
+    "cuda_peak_reserved_bytes": 20057161728,
+    "current_rss_error": "ModuleNotFoundError: No module named 'psutil'",
+    "largest_child_peak_rss_bytes": 0,
+    "platform": "Linux",
+    "process_peak_rss_bytes": 21650071552
+  },
+  "model_artifact": "/models/moe_huginn/500b",
+  "model_load_overhead_seconds": 44.42864844100001,
+  "ok": true,
+  "output_path": "ipr03_r4_2/gpu_benchmark/IPR-03-R4_2-C-gpu-benchmark-retry-35ba8b98a3a1",
+  "pinned_image_id": "im-9L567yuhHDNcr53kiOtBEC",
+  "run_id": "IPR-03-R4.2-C-gpu-benchmark-retry",
+  "sequence_lengths": [
+    {
+      "exact_length_source": true,
+      "measured_seconds_per_forward": 0.6431364451250001,
+      "n_condition_forwards": 8,
+      "n_packs": 2,
+      "sequence_length": 127,
+      "token_policy": "last_story_token",
+      "wall_seconds": 5.145091561000001
+    },
+    {
+      "exact_length_source": true,
+      "measured_seconds_per_forward": 0.7163550572500004,
+      "n_condition_forwards": 8,
+      "n_packs": 2,
+      "sequence_length": 173,
+      "token_policy": "last_story_token",
+      "wall_seconds": 5.730840458000003
+    },
+    {
+      "exact_length_source": true,
+      "measured_seconds_per_forward": 0.7621863453750004,
+      "n_condition_forwards": 8,
+      "n_packs": 2,
+      "sequence_length": 202,
+      "token_policy": "last_story_token",
+      "wall_seconds": 6.097490763000003
+    }
+  ],
+  "setup_overhead_seconds": 3.093400000153679e-05,
+  "task": "IPR-03-R4",
+  "total_condition_forwards": 24,
+  "workload": "path_c_abcd_packs"
+}

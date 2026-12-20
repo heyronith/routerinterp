@@ -1,0 +1,25 @@
+Building image im-nkL9cJvm1P5v6kC1dxSAOF
+
+=> Step 0: FROM base
+
+=> Step 1: COPY . /
+Saving image...
+Image saved, took 1.18s
+
+Built image im-nkL9cJvm1P5v6kC1dxSAOF in 2.96s
+
+
+Building image im-CHs6ZzuNNx3k0Sjn4P4IIN
+
+=> Step 0: FROM base
+
+=> Step 1: ENV PYTHONPATH=/root
+
+=> Step 2: ENV ROUTERINTERP_ROOT=/root
+Saving image...
+Image saved, took 452.52ms
+
+Built image im-CHs6ZzuNNx3k0Sjn4P4IIN in 1.17s
+
+
+Stopping app - user stopped from SDK.
