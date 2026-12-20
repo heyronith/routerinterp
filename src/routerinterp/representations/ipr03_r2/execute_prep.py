@@ -47,7 +47,10 @@ from routerinterp.representations.t011_r1.linear import standardize_fit
 def _prep_git_sha(root: Path) -> str:
     """Record HEAD for prep archives; allow dirty trees before commit."""
     try:
-        return require_verified_git_sha(root)
+        verified = require_verified_git_sha(root)
+        if isinstance(verified, (tuple, list)):
+            return str(verified[0])
+        return str(verified)
     except Exception:
         sha = subprocess.check_output(
             ["git", "rev-parse", "HEAD"], cwd=root, text=True

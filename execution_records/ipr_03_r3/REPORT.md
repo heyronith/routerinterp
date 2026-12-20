@@ -1,7 +1,7 @@
 # IPR-03-R3 — Principal Scientist Production Contract
 
 - Baseline: `40458798517c9cdd65b46ab3504439a27669ed75`
-- Implementation git: `('a23e3cb3da1fda6101e20db82e77ea9983988610', 'clean')`
+- Implementation git: `e1852cdb1394b89836f061909e9cb3712e214843`
 - Prep spend: **$0**
 - Paid auth: **disabled**
 - IPR-03 gate: **NOT CLEARED**
