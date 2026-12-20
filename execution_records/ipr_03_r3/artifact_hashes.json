@@ -2,7 +2,7 @@
   "ACCEPTANCE_SUITE_CORRESPONDENCE.md": "c52e6b569f96c8dae8d41320b2e03c5a82e80f8f94f273d3bda3e3bf9d3c86a4",
   "FINDING_MATRIX.json": "506c2b2c0b906ca601229ce69f38ee6d54e5287e8db48dcafbb1f054e37c85da",
   "FINDING_MATRIX.md": "6f40ac116d59fab5fe6ac80f760ad967dbe766196fa23b4c703188a9c4c37e8b",
-  "REPORT.md": "c7a67c8121eb73afa3ae5197a0ae5457aade44ccb547f05c1718c3cdc8916c5c",
+  "REPORT.md": "f5c4d5502be8263020e0b1500bf370dfa8119b477faf36de8bf967bd965a240a",
   "adversarial_launch_rejection.json": "d369deb322329dde93d2e9c05d1effb7075fbc5668c7f1d0351c2003ad985e5b",
   "artifact_lock.json": "134035fb23270dded4fce26d6f563b8e1a57efd443bbd1bbfd97d340c762f6a5",
   "artifact_lock_expected_sha256.txt": "20da7792d6c0f6bb997ea86b5254d888dd88922ce71dd518009f56095990a4e1",
@@ -27,5 +27,5 @@
   "paid_execution_refused.json": "1e2103229107ee0ada9b6f6c08ac5edf09cc36e326d07d54cddfa93f5aa5a30f",
   "residual_mapping_validation.json": "050935b40b89192e190791a129a948b3daeba3bcb78f019b9bc63ec48f6530d2",
   "resource_envelopes.json": "f8d490db193a86722b3493705b3ef9d44f34d24fafec1eb7240f7f782aaac426",
-  "summary.json": "2c006567b9fbc50e4ed46fde42b3b5bf590ce8b29554d502cba4423a1773da5d"
+  "summary.json": "ccb14894af0762c7c19f1a37f8657791ba13fd6f43cc11c770941b80457a4d8a"
 }
