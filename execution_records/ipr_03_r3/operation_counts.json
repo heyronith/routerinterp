@@ -1,0 +1,19 @@
+{
+  "fixed_43_usd_not_assumed": true,
+  "fixed_6_25_usd_not_assumed": true,
+  "fraction_of_timeout": 4.399305555555555,
+  "n_bootstrap": 2000,
+  "n_contrasts": 15,
+  "n_iterations": 7,
+  "n_permutations": 200,
+  "n_records": 240,
+  "ok": true,
+  "parallelism_assumed_cores": 8.0,
+  "projected_compute_seconds": 152040.0,
+  "projected_usd": 4.22,
+  "projected_wall_seconds": 31675.0,
+  "requires_target_hardware_benchmark": true,
+  "timeout_seconds": 7200.0,
+  "within_50pct_timeout": false,
+  "workload": "cpu_representation_analysis"
+}

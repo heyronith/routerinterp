@@ -1,4 +1,4 @@
-"""Contrast masks for the nine missing T011-R1 contrasts (AC2.1)."""
+"""Contrast masks for IPR-03 required contrast families."""
 
 from __future__ import annotations
 
@@ -18,7 +18,16 @@ OTHER_AFFECT = frozenset(
         "fear",
     }
 )
-NEUTRAL_ALIASES = frozenset({"neutral", "primary_neutral", "denoising_neutral"})
+# Primary-neutral comparisons exclude denoising neutrals (B8 / AT8b)
+PRIMARY_NEUTRAL = frozenset({"neutral", "primary_neutral"})
+KNOWN_CONTRASTS = frozenset(MISSING_CONTRASTS) | {
+    "desperation_versus_other_affect",
+    "relaxation_versus_other_affect",
+    "relaxation_versus_calmness",
+    "calmness_versus_other_affect",
+    "frustration_versus_other_affect",
+    "anxiety_versus_other_affect",
+}
 
 
 def _cat(record: dict[str, Any]) -> str:
@@ -34,15 +43,8 @@ def contrast_mask(
     records: list[dict[str, Any]],
     contrast: str,
 ) -> tuple[np.ndarray, np.ndarray]:
-    """Return (include_mask, binary_labels) for a named contrast.
-
-    Labels are 1 for the first named arm, 0 for the comparison arm.
-    """
-    if contrast not in MISSING_CONTRASTS and contrast not in {
-        "desperation_versus_other_affect",
-        "relaxation_versus_other_affect",
-        "relaxation_versus_calmness",
-    }:
+    """Return (include_mask, binary_labels). Label 1 = first named arm."""
+    if contrast not in KNOWN_CONTRASTS:
         raise ValueError(f"unknown contrast: {contrast}")
 
     cats = [_cat(r) for r in records]
@@ -59,24 +61,21 @@ def contrast_mask(
                 include[i] = True
                 labels[i] = 0
 
-    if contrast == "fear_versus_other_affect":
-        _set("fear", OTHER_AFFECT - {"fear"})
+    if contrast.endswith("_versus_other_affect"):
+        pos = contrast[: -len("_versus_other_affect")]
+        _set(pos, OTHER_AFFECT - {pos})
+    elif contrast == "relaxation_versus_calmness":
+        _set("relaxation", {"calmness"})
     elif contrast.startswith("desperation_versus_"):
         target = contrast.split("desperation_versus_", 1)[1]
-        if target == "other_affect":
-            _set("desperation", OTHER_AFFECT - {"desperation"})
-        elif target == "primary_neutral":
-            _set("desperation", NEUTRAL_ALIASES)
+        if target == "primary_neutral":
+            _set("desperation", PRIMARY_NEUTRAL)
         else:
             _set("desperation", {target})
     elif contrast.startswith("relaxation_versus_"):
         target = contrast.split("relaxation_versus_", 1)[1]
-        if target == "other_affect":
-            _set("relaxation", OTHER_AFFECT - {"relaxation"})
-        elif target == "primary_neutral":
-            _set("relaxation", NEUTRAL_ALIASES)
-        elif target == "calmness":
-            _set("relaxation", {"calmness"})
+        if target == "primary_neutral":
+            _set("relaxation", PRIMARY_NEUTRAL)
         else:
             _set("relaxation", {target})
     else:
@@ -88,7 +87,6 @@ def contrast_mask(
 def audit_category_coverage(
     records: list[dict[str, Any]],
 ) -> dict[str, Any]:
-    """Per-category counts for session-provenance audit (AC2 / F1)."""
     counts: dict[str, int] = {}
     sessions: dict[str, set[str]] = {}
     for r in records:

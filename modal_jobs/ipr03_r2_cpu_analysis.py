@@ -1,4 +1,4 @@
-"""Modal CPU analysis app for IPR-03-R2 — genuine worker; launch gated."""
+"""Modal CPU analysis for IPR-03-R3 — lifecycle + resource kwargs + auth env."""
 
 from __future__ import annotations
 
@@ -6,7 +6,12 @@ from typing import Any
 
 from routerinterp.execution.budget import PreflightError, function_kwargs_from_spec
 from routerinterp.execution.budget_types import ResourceSpec
-from routerinterp.representations.ipr03_r2.authorization import require_cpu_authorized
+from routerinterp.execution.modal_cancel import stop_and_verify_app
+from routerinterp.representations.ipr03_r2.authorization import (
+    CPU_ANALYSIS_EXECUTE_ENV,
+    PAID_EXECUTE_ENV,
+    require_cpu_authorized,
+)
 from routerinterp.representations.ipr03_r2.cpu_worker import cpu_analysis_worker
 from routerinterp.representations.ipr03_r2.spec import (
     CPU_APP_NAME,
@@ -80,10 +85,7 @@ def build_image() -> Any:
     return (
         modal.Image.debian_slim(python_version="3.12")
         .pip_install("numpy==2.5.5")
-        .pip_install(
-            "torch==2.6.0",
-            index_url="https://download.pytorch.org/whl/cpu",
-        )
+        .pip_install("torch==2.6.0", index_url="https://download.pytorch.org/whl/cpu")
         .env(
             {
                 "PYTHONPATH": "/root/src",
@@ -112,24 +114,19 @@ def get_cpu_runtime() -> dict[str, Any]:
     kwargs = function_kwargs_from_spec(CPU_SPEC)
     registered = app.function(
         image=image,
-        cpu=CPU_SPEC.cpu_cores,
-        memory=int(CPU_SPEC.memory_gib * 1024),
-        timeout=int(CPU_SPEC.max_runtime_seconds),
-        retries=0,
+        **kwargs,
         volumes={MODAL_VOLUME_MOUNT: volume},
-        env={"ROUTERINTERP_ROOT": "/root"},
+        env={
+            "ROUTERINTERP_ROOT": "/root",
+            PAID_EXECUTE_ENV: "1",
+            CPU_ANALYSIS_EXECUTE_ENV: "1",
+        },
     )(cpu_analysis_worker)
-    _cpu_runtime = {
-        "app": app,
-        "orchestrator": registered,
-        "volume": volume,
-        "kwargs": kwargs,
-    }
+    _cpu_runtime = {"app": app, "orchestrator": registered, "volume": volume}
     return _cpu_runtime
 
 
 def launch_detached_cpu_analysis(payload: dict[str, Any]) -> dict[str, Any]:
-    """Detached launcher. Refuses only when unauthorized — no placeholder branch."""
     if modal is None:
         raise RuntimeError("modal is not installed")
     require_cpu_authorized()
@@ -137,11 +134,10 @@ def launch_detached_cpu_analysis(payload: dict[str, Any]) -> dict[str, Any]:
     close_detached_app_context()
     _cpu_runtime = None
     runtime = get_cpu_runtime()
-    app = runtime["app"]
     volume = runtime["volume"]
     volume.hydrate()
     volume.info()
-    app_id = open_detached_app_context(app)
+    app_id = open_detached_app_context(runtime["app"])
     try:
         call = runtime["orchestrator"].spawn(payload)
         function_call_id = str(
@@ -160,9 +156,7 @@ def launch_detached_cpu_analysis(payload: dict[str, Any]) -> dict[str, Any]:
         "task": TASK_ID,
         "detached": True,
         "placeholder": False,
+        "billing": {"status": "reserved_pending_retrieval"},
+        "retrieve": {"status": "pending_after_termination"},
+        "stop_and_verify": stop_and_verify_app.__name__,
     }
-
-
-def run_cpu_worker_local(payload: dict[str, Any]) -> dict[str, Any]:
-    """In-process worker entry (tests / mocked authorization)."""
-    return cpu_analysis_worker(payload)

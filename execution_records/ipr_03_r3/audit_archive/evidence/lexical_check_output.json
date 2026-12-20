@@ -1,0 +1,9 @@
+{
+ "n": 32,
+ "pairwise_cosine_min": 0.962,
+ "pairwise_cosine_median": 0.977,
+ "cosine_with_class_direction_min": 0.909,
+ "cosine_with_class_direction_median": 0.926
+}
+tfidf-split direction identical across seeds: True | norm: 1.0
+unit_difference_of_means norm on class labels: 1.0

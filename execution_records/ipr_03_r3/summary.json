@@ -1,0 +1,30 @@
+{
+  "baseline": "40458798517c9cdd65b46ab3504439a27669ed75",
+  "blockers_resolved_in_code": [
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "B6",
+    "B7",
+    "B8",
+    "B9"
+  ],
+  "derived_total_usd_estimate": 12.02,
+  "fixed_43_usd_not_assumed": true,
+  "fixed_6_25_usd_not_assumed": true,
+  "git_commit_sha": "40458798517c9cdd65b46ab3504439a27669ed75",
+  "ipr03_cleared": false,
+  "label": "IPR-03-R3 \u2014 Principal Scientist Production Contract",
+  "n_required_contrasts": 15,
+  "ok": true,
+  "paid_refused": true,
+  "prep_spend_usd": 0.0,
+  "recorded_at_utc": "2026-12-20T01:32:16.565360+00:00",
+  "sealed_test_accessed": false,
+  "stop_before_benchmarking": true,
+  "stop_before_paid_execution": true,
+  "t013_started": false,
+  "task": "IPR-03-R3"
+}

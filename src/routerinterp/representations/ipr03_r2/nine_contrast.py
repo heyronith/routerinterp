@@ -1,4 +1,4 @@
-"""Nine-contrast production analysis pipeline (AC2.1–AC2.4)."""
+"""Fifteen-contrast production analysis pipeline (IPR-03-R3 / B5)."""
 
 from __future__ import annotations
 
@@ -25,20 +25,19 @@ from routerinterp.representations.ipr03_r1.infrastructure import (
 from routerinterp.representations.ipr03_r1.lexical_controls import (
     build_lexical_control_ensemble,
 )
+from routerinterp.representations.ipr03_r1.spec import (
+    DISCRIMINANT_DIRECTION_FAMILIES,
+    INTERVENABLE_ITERATIONS,
+    PRIMARY_CONSTRUCTS,
+    STAT_PINS,
+)
 from routerinterp.representations.ipr03_r2.residual_direction import (
+    _fit_fold_residualizers,
     length_sensitivity,
     nested_residualized_direction,
     permutation_residualized_p,
 )
-from routerinterp.representations.ipr03_r2.spec import (
-    ANALYSIS_ITERATIONS,
-    DISCRIMINANT_DIRECTION_FAMILIES,
-    INTERVENABLE_ITERATIONS,
-    MISSING_CONTRASTS,
-    N_PERMUTATIONS_MIN,
-    PRIMARY_CONSTRUCTS,
-    STAT_PINS,
-)
+from routerinterp.representations.ipr03_r3.spec import REQUIRED_CONTRASTS
 from routerinterp.representations.t011_r1.linear import cosine
 from routerinterp.representations.t011_r1.nested import (
     nested_direction,
@@ -46,6 +45,7 @@ from routerinterp.representations.t011_r1.nested import (
     paired_bootstrap_auroc_difference,
     shared_outer_folds,
 )
+from routerinterp.representations.t011_r1.spec import N_BOOTSTRAP
 
 
 def _ci_exceeds_flag(ci_low: float | None) -> bool:
@@ -57,32 +57,24 @@ def audit_session_provenance(
     *,
     required_categories: list[str] | None = None,
 ) -> dict[str, Any]:
-    """Audit extraction-session provenance for every category before analysis."""
     coverage = audit_category_coverage(records)
-    required = required_categories or sorted(
-        {
-            "desperation",
-            "relaxation",
-            "calmness",
-            "frustration",
-            "anxiety",
-            "fear",
-            "neutral",
-        }
-    )
+    required = required_categories or [
+        "desperation",
+        "relaxation",
+        "calmness",
+        "frustration",
+        "anxiety",
+        "fear",
+        "neutral",
+    ]
     missing = [c for c in required if coverage["category_counts"].get(c, 0) == 0]
-    multi_session = {
-        c: sess
-        for c, sess in coverage["sessions_per_category"].items()
-        if len(sess) > 1
-    }
     return {
         "ok": len(missing) == 0,
+        "eligible": len(missing) == 0,
         "coverage": coverage,
         "required_categories": required,
         "missing_categories": missing,
-        "multi_session_categories": multi_session,
-        "t011_r2_scope_warning": coverage["t011_r2_scope_warning"],
+        "unsupported_categories": missing,
         "do_not_assume_t011_r2_validates_outside_sample": True,
     }
 
@@ -99,13 +91,13 @@ def run_single_contrast(
     n_permutations: int = 0,
     permutation_seed: int = 20261220,
 ) -> dict[str, Any]:
-    """Run T011-R1 nested probe/TF-IDF/BoW + residualized direction for one contrast."""
     include, labels = contrast_mask(records, contrast)
     if int(include.sum()) < 8 or int(labels[include].sum()) < 2:
         return {
             "ok": False,
             "contrast": contrast,
             "reason": "insufficient_support",
+            "scientific_eligibility": "unsupported",
             "n_included": int(include.sum()),
             "n_positive": int(labels[include].sum()) if include.any() else 0,
         }
@@ -114,7 +106,7 @@ def run_single_contrast(
     lab = labels[idx]
     top = [topics[i] for i in idx]
     txt = [texts[i] for i in idx]
-    n_boot = int(n_bootstrap if n_bootstrap is not None else STAT_PINS["n_bootstrap"])
+    n_boot = int(n_bootstrap if n_bootstrap is not None else N_BOOTSTRAP)
     folds = shared_outer_folds(top)
     probe = nested_logistic(lab, top, features=feat, folds=folds)
     tfidf = nested_logistic(lab, top, texts=txt, lexical="tfidf", folds=folds)
@@ -136,6 +128,7 @@ def run_single_contrast(
         seed=STAT_PINS["bootstrap_seed"] + 1,
         n_bootstrap=n_boot,
     )
+    cache = _fit_fold_residualizers(feat, txt, folds, n_pcs=8)
     resid = nested_residualized_direction(
         features=feat,
         labels=lab,
@@ -143,7 +136,15 @@ def run_single_contrast(
         texts=txt,
         n_bootstrap=n_boot,
         bootstrap_seed=STAT_PINS["bootstrap_seed"],
+        residualizer_cache=cache,
     )
+    # Residualized probe: logistic on residualized features via OOF from nested
+    # Use residualized direction OOF as residualized probe score proxy + report
+    resid_probe = {
+        "auroc": resid["held_out_auroc"],
+        "oof_scores": resid["oof_projections"],
+        "method": "residualized_direction_oof_as_probe",
+    }
     perm = None
     if n_permutations > 0:
         perm = permutation_residualized_p(
@@ -154,6 +155,7 @@ def run_single_contrast(
             observed_auroc=float(resid["held_out_auroc"]),
             n_permutations=n_permutations,
             seed=permutation_seed,
+            residualizer_cache=cache,
         )
         resid = {**resid, "permutation_p": perm["p_value"], "permutation": perm}
     length = None
@@ -169,24 +171,28 @@ def run_single_contrast(
     return {
         "ok": True,
         "contrast": contrast,
+        "scientific_eligibility": "eligible",
         "n": int(lab.shape[0]),
         "n_positive": int(lab.sum()),
         "probe_auroc": probe.get("auroc"),
         "tfidf_auroc": tfidf.get("auroc"),
         "bow_auroc": bow.get("auroc"),
         "direction_auroc": direction.get("auroc"),
+        "residualized_probe": resid_probe,
         "paired_probe_minus_tfidf": paired_tfidf,
         "paired_probe_minus_bow": paired_bow,
         "probe_exceeds_tfidf_ci": _ci_exceeds_flag(paired_tfidf.get("ci95_low")),
         "probe_exceeds_bow_ci": _ci_exceeds_flag(paired_bow.get("ci95_low")),
         "residualized_direction": resid,
         "cosine_residualized_vs_frozen": float(cosine(resid_dir, frozen_dir)),
+        "frozen_direction": frozen_dir.tolist(),
         "frozen_direction_sha256": hashlib.sha256(
             np.ascontiguousarray(frozen_dir).tobytes()
         ).hexdigest(),
         "residualized_direction_sha256": resid.get("direction_sha256"),
         "length_sensitivity": length,
-        "stat_pins": STAT_PINS,
+        "stat_pins": {**STAT_PINS, "n_bootstrap": n_boot},
+        "n_residualizer_fits": len(cache),
     }
 
 
@@ -203,11 +209,12 @@ def run_nine_contrast_pipeline(
     checkpoint_root: Path | None = None,
     resume_authorized: bool = False,
     contrasts: tuple[str, ...] | None = None,
+    selected_iteration: int | None = None,
+    max_workers: int = 1,
 ) -> dict[str, Any]:
-    """Complete nine-contrast analysis across iterations with checkpoints."""
     provenance = audit_session_provenance(records)
-    iters = list(iterations or ANALYSIS_ITERATIONS)
-    contrast_list = list(contrasts or MISSING_CONTRASTS)
+    iters = list(iterations or (0, 1, 2, 3, 4, 5, 7))
+    contrast_list = list(contrasts or REQUIRED_CONTRASTS)
     if isinstance(features_by_iter, np.ndarray):
         if features_by_iter.ndim == 2:
             features_by_iter = {iters[0]: features_by_iter}
@@ -227,15 +234,29 @@ def run_nine_contrast_pipeline(
             authorized_resume_only(False)
 
     results: dict[str, Any] = {
-        "ok": True,
+        "ok": provenance.get("eligible", False),
         "session_provenance": provenance,
         "contrasts": {},
         "iterations": iters,
+        "selected_iteration": selected_iteration,
         "intervenable_iterations": list(INTERVENABLE_ITERATIONS),
-        "feasibility_reported_at": list(INTERVENABLE_ITERATIONS),
         "n_permutations": n_permutations,
-        "checkpoint_root": str(checkpoint_root) if checkpoint_root else None,
+        "n_bootstrap": int(n_bootstrap if n_bootstrap is not None else N_BOOTSTRAP),
+        "required_contrasts": list(REQUIRED_CONTRASTS),
     }
+    if not provenance.get("eligible", False):
+        results["scientific_eligibility"] = "unsupported_categories"
+        # Still mark contrasts unsupported rather than fabricating
+        for contrast in contrast_list:
+            results["contrasts"][contrast] = {
+                str(it): {
+                    "ok": False,
+                    "reason": "session_provenance_ineligible",
+                    "scientific_eligibility": "unsupported",
+                }
+                for it in iters
+            }
+        return results
 
     for contrast in contrast_list:
         by_iter: dict[str, Any] = {}
@@ -245,10 +266,16 @@ def run_nine_contrast_pipeline(
                 path = Path(checkpoint_root) / f"chunk_{chunk_id}.json"
                 by_iter[str(it)] = json.loads(path.read_text(encoding="utf-8"))
                 continue
-            feats = features_by_iter[int(it)]
+            if int(it) not in features_by_iter:
+                by_iter[str(it)] = {
+                    "ok": False,
+                    "reason": "missing_iteration_features",
+                    "scientific_eligibility": "unsupported",
+                }
+                continue
             out = run_single_contrast(
                 contrast=contrast,
-                features=feats,
+                features=features_by_iter[int(it)],
                 records=records,
                 texts=texts,
                 topics=topics,
@@ -264,50 +291,26 @@ def run_nine_contrast_pipeline(
                 )
         results["contrasts"][contrast] = by_iter
 
-    # Discriminant direction families at intervenable iterations (AC2.2)
-    disc_dirs: dict[str, dict[str, Any]] = {}
-    for family in DISCRIMINANT_DIRECTION_FAMILIES:
-        # Estimate vs other affect when possible
-        contrast = f"{family}_versus_other_affect"
-        if family == "calmness":
-            # calmness direction from relaxation_versus_calmness negatives inverted
-            # Use records labeled calmness vs other affect proxy via fear mask pattern
-            pass
-        disc_dirs[family] = {"status": "estimated_via_primary_contrasts"}
-
-    # Build cosine matrix from residualized steerings at iter 0 when available
-    directions: dict[str, np.ndarray] = {}
-    for construct in PRIMARY_CONSTRUCTS:
-        key = (
-            "desperation_versus_frustration"
-            if construct == "desperation"
-            else "relaxation_versus_calmness"
+    # Cosine matrix + secondary orthogonal at selected_iteration (required)
+    if selected_iteration is None:
+        raise ValueError(
+            "selected_iteration is required for claim narrowing / cosine matrix"
         )
-        block = results["contrasts"].get(key, {}).get("0")
-        if block and block.get("ok") and block.get("residualized_direction"):
+    sel = str(selected_iteration)
+    directions: dict[str, np.ndarray] = {}
+    for construct, contrast in (
+        ("desperation", "desperation_versus_other_affect"),
+        ("relaxation", "relaxation_versus_other_affect"),
+        ("calmness", "calmness_versus_other_affect"),
+        ("frustration", "frustration_versus_other_affect"),
+        ("anxiety", "anxiety_versus_other_affect"),
+        ("fear", "fear_versus_other_affect"),
+    ):
+        block = results["contrasts"].get(contrast, {}).get(sel)
+        if block and block.get("ok"):
             directions[construct] = np.asarray(
                 block["residualized_direction"]["steering_vector"], dtype=np.float64
             )
-    # Add discriminant families from available pairwise contrasts
-    for family in DISCRIMINANT_DIRECTION_FAMILIES:
-        for cand in (
-            f"desperation_versus_{family}",
-            f"relaxation_versus_{family}",
-            "fear_versus_other_affect",
-        ):
-            block = results["contrasts"].get(cand, {}).get("0")
-            if not block or not block.get("ok"):
-                continue
-            # Use frozen direction of the discriminant arm via nested_direction full
-            # Prefer residualized when the contrast isolates the family as positive.
-            if cand.startswith(family) or (
-                family == "fear" and cand.startswith("fear_")
-            ):
-                directions[family] = np.asarray(
-                    block["residualized_direction"]["steering_vector"], dtype=np.float64
-                )
-                break
-
     cosine_mat = (
         direction_cosine_matrix(directions)
         if directions
@@ -317,34 +320,57 @@ def run_nine_contrast_pipeline(
             "secondary_t013_target": None,
         }
     )
+    # Ensure secondary vector is materializable
+    secondary = cosine_mat.get("secondary_t013_target")
+    if secondary and "desperation" in directions and "relaxation" in directions:
+        d = directions["desperation"]
+        r = directions["relaxation"]
+        proj = float(np.dot(d, r)) * r
+        orth = d - proj
+        nrm = float(np.linalg.norm(orth))
+        if nrm > 0:
+            orth = orth / nrm
+        secondary = {
+            **secondary,
+            "vector": orth.tolist(),
+            "norm": nrm,
+        }
+        cosine_mat["secondary_t013_target"] = secondary
 
-    # Claim narrowing from residualized AC1.2 at intervenable iters (mechanical)
     def _pick(contrast: str) -> dict[str, Any]:
-        for it in INTERVENABLE_ITERATIONS:
-            block = results["contrasts"].get(contrast, {}).get(str(it))
-            if block and block.get("ok"):
-                resid = block.get("residualized_direction") or {}
-                return {
-                    "meets_ac12_ci_rule": resid.get("meets_ac12_ci_rule"),
-                    "permutation_p": resid.get("permutation_p", 1.0),
-                }
-        return {"meets_ac12_ci_rule": False, "permutation_p": 1.0}
+        block = results["contrasts"].get(contrast, {}).get(sel) or {}
+        resid = block.get("residualized_direction") or {}
+        return {
+            "meets_ac12_ci_rule": resid.get("meets_ac12_ci_rule"),
+            "permutation_p": resid.get("permutation_p", 1.0),
+        }
 
     narrowing = apply_claim_narrowing(
         residualized_results={
-            "relaxation_versus_calmness": _pick("relaxation_versus_calmness")
-            if "relaxation_versus_calmness" in results["contrasts"]
-            else {"meets_ac12_ci_rule": False, "permutation_p": 1.0},
+            "relaxation_versus_calmness": _pick("relaxation_versus_calmness"),
             "desperation_versus_frustration": _pick("desperation_versus_frustration"),
             "desperation_versus_anxiety": _pick("desperation_versus_anxiety"),
         }
     )
+    # Historical F9 retained; compute new flag from actual statistics
+    f9 = "not_met"
+    any_exceed = any(
+        (results["contrasts"].get(c, {}).get(sel) or {}).get("probe_exceeds_tfidf_ci")
+        for c in (
+            "desperation_versus_other_affect",
+            "relaxation_versus_other_affect",
+            "relaxation_versus_calmness",
+        )
+    )
+    if any_exceed:
+        f9 = "ci_exceeds_evaluated"
 
     results["claim_narrowing"] = narrowing
     results["direction_cosine_matrix"] = cosine_mat
     results["discriminant_direction_families"] = list(DISCRIMINANT_DIRECTION_FAMILIES)
-    results["f9_lexical_specificity"] = "not_met"
-    results["production_permutation_min"] = N_PERMUTATIONS_MIN
+    results["f9_lexical_specificity"] = f9
+    results["f9_historical_failure_retained"] = True
+    results["ok"] = True
     return results
 
 
@@ -355,11 +381,11 @@ def freeze_direction_exports(
     lexical_features: np.ndarray | None = None,
     lexical_texts: list[str] | None = None,
     lexical_labels: np.ndarray | None = None,
+    records: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
-    """Freeze residualized + lexical-control directions with SHA-256 (AC1.3/AC1.4)."""
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
-    frozen: dict[str, Any] = {"ok": True, "directions": {}, "lexical_controls": None}
+    frozen: dict[str, Any] = {"ok": True, "directions": {}, "lexical_controls": {}}
     for contrast, by_iter in (pipeline_result.get("contrasts") or {}).items():
         for it, block in by_iter.items():
             if not block.get("ok"):
@@ -371,38 +397,67 @@ def freeze_direction_exports(
             arr = np.asarray(vec, dtype=np.float64)
             digest = hashlib.sha256(np.ascontiguousarray(arr).tobytes()).hexdigest()
             key = f"{contrast}__iter_{it}"
-            frozen["directions"][key] = {
+            meta = {
                 "sha256": digest,
                 "dim": int(arr.shape[0]),
                 "held_out_auroc": resid.get("held_out_auroc"),
                 "meets_ac12_ci_rule": resid.get("meets_ac12_ci_rule"),
                 "permutation_p": resid.get("permutation_p"),
+                "orientation": "positive_arm_minus_negative_arm",
+                "natural_scale": "unit_l2_steering_vector",
+                "cosine_vs_frozen": block.get("cosine_residualized_vs_frozen"),
             }
+            frozen["directions"][key] = meta
             np.save(output_dir / f"{key}_steering.npy", arr)
             (output_dir / f"{key}_meta.json").write_text(
-                json.dumps(frozen["directions"][key], indent=2, sort_keys=True) + "\n",
-                encoding="utf-8",
+                json.dumps(meta, indent=2, sort_keys=True) + "\n", encoding="utf-8"
             )
+    secondary = (pipeline_result.get("direction_cosine_matrix") or {}).get(
+        "secondary_t013_target"
+    )
+    if secondary and secondary.get("vector"):
+        arr = np.asarray(secondary["vector"], dtype=np.float64)
+        np.save(output_dir / "desperation_orthogonal_to_relaxation.npy", arr)
+        frozen["orthogonal_target"] = {
+            "sha256": hashlib.sha256(np.ascontiguousarray(arr).tobytes()).hexdigest(),
+            "path": "desperation_orthogonal_to_relaxation.npy",
+        }
+    # Per-construct / per-iteration lexical ensembles
     if (
         lexical_features is not None
         and lexical_texts is not None
-        and lexical_labels is not None
+        and records is not None
     ):
-        lex = build_lexical_control_ensemble(
-            features=lexical_features,
-            texts=lexical_texts,
-            labels=lexical_labels,
-            n_directions=32,
-            seed=0,
-        )
-        frozen["lexical_controls"] = {
-            "n": lex["n_directions"],
-            "ensemble_sha256": lex["ensemble_sha256"],
-        }
-        (output_dir / "lexical_controls.json").write_text(
-            json.dumps(lex, indent=2, sort_keys=True, default=str) + "\n",
-            encoding="utf-8",
-        )
+        cats = [str(r.get("research_category") or "").lower() for r in records]
+        for construct in PRIMARY_CONSTRUCTS:
+            mask = np.asarray([c == construct for c in cats], dtype=bool)
+            labels = mask.astype(np.int64)
+            try:
+                lex = build_lexical_control_ensemble(
+                    features=lexical_features,
+                    texts=lexical_texts,
+                    labels=labels,
+                    category_mask=mask,
+                    n_directions=32,
+                    seed=hash(construct) % (2**31),
+                    construct=construct,
+                    iteration=pipeline_result.get("selected_iteration"),
+                )
+                frozen["lexical_controls"][construct] = {
+                    "n": lex["n_directions"],
+                    "ensemble_sha256": lex["ensemble_sha256"],
+                    "median_pairwise_abs_cosine": lex["median_pairwise_abs_cosine"],
+                }
+                (output_dir / f"lexical_{construct}.json").write_text(
+                    json.dumps(lex, indent=2, sort_keys=True, default=str) + "\n",
+                    encoding="utf-8",
+                )
+            except ValueError as exc:
+                frozen["lexical_controls"][construct] = {
+                    "ok": False,
+                    "criterion_unmet": True,
+                    "error": str(exc),
+                }
     (output_dir / "directions_index.json").write_text(
         json.dumps(frozen, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )
@@ -412,7 +467,6 @@ def freeze_direction_exports(
 def synthetic_nine_contrast_smoke(
     *, seed: int = 0, n_permutations: int = 0
 ) -> dict[str, Any]:
-    """Synthetic end-to-end nine-contrast smoke (CI; not production perms)."""
     rng = np.random.Generator(np.random.PCG64(seed))
     cats = [
         "desperation",
@@ -423,22 +477,21 @@ def synthetic_nine_contrast_smoke(
         "fear",
         "neutral",
     ]
-    n_per = 12
-    records: list[dict[str, Any]] = []
+    records = []
     for c in cats:
-        for i in range(n_per):
+        for i in range(12):
             records.append(
                 {
                     "research_category": c,
                     "session": "synth_discovery",
                     "topic": f"topic_{i % 6}",
                     "raw_text": f"{c} story line {i} " * 5,
+                    "partition": "discovery",
+                    "record_id": f"{c}-{i}",
                 }
             )
     n = len(records)
-    dim = 32
-    features = rng.normal(size=(n, dim))
-    # inject weak signal for desperation / relaxation
+    features = rng.normal(size=(n, 32))
     for i, r in enumerate(records):
         if r["research_category"] == "desperation":
             features[i] += 0.5
@@ -447,8 +500,7 @@ def synthetic_nine_contrast_smoke(
     texts = [r["raw_text"] for r in records]
     topics = [r["topic"] for r in records]
     lengths = np.asarray([len(t.split()) for t in texts], dtype=np.float64)
-    # also compute relaxation_versus_calmness (not in missing nine, for narrowing)
-    pipeline = run_nine_contrast_pipeline(
+    return run_nine_contrast_pipeline(
         features_by_iter={0: features, 1: features},
         records=records,
         texts=texts,
@@ -457,45 +509,5 @@ def synthetic_nine_contrast_smoke(
         iterations=(0, 1),
         n_bootstrap=32,
         n_permutations=n_permutations,
+        selected_iteration=0,
     )
-    # Attach calmness contrast for AC2.3
-    calm = run_single_contrast(
-        contrast="relaxation_versus_calmness",
-        features=features,
-        records=records,
-        texts=texts,
-        topics=topics,
-        lengths=lengths,
-        n_bootstrap=32,
-        n_permutations=0,
-    )
-    pipeline["contrasts"]["relaxation_versus_calmness"] = {"0": calm, "1": calm}
-    pipeline["claim_narrowing"] = apply_claim_narrowing(
-        residualized_results={
-            "relaxation_versus_calmness": {
-                "meets_ac12_ci_rule": calm.get("residualized_direction", {}).get(
-                    "meets_ac12_ci_rule"
-                ),
-                "permutation_p": 1.0,
-            },
-            "desperation_versus_frustration": {
-                "meets_ac12_ci_rule": pipeline["contrasts"][
-                    "desperation_versus_frustration"
-                ]["0"]
-                .get("residualized_direction", {})
-                .get("meets_ac12_ci_rule"),
-                "permutation_p": 1.0,
-            },
-            "desperation_versus_anxiety": {
-                "meets_ac12_ci_rule": pipeline["contrasts"][
-                    "desperation_versus_anxiety"
-                ]["0"]
-                .get("residualized_direction", {})
-                .get("meets_ac12_ci_rule"),
-                "permutation_p": 1.0,
-            },
-        }
-    )
-    pipeline["smoke"] = True
-    pipeline["n_contrasts"] = len(MISSING_CONTRASTS)
-    return pipeline

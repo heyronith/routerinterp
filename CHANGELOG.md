@@ -4,6 +4,15 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### IPR-03-R3 — Principal Scientist production contract (2026-12-19)
+
+- Resolved engineering blockers B1–B9 in executable production paths (not prep scaffolds).
+- Fifteen-contrast CPU union with integrity gates, fold-cached residualization, and workload-derived envelopes (fixed $6.25/$43 not assumed).
+- Dual F-N2 methodology + artifact locks with external digest pins; window-TVD decision table.
+- Genuine GPU P2-F1/F2 Path-C paths refuse synthetic results when authorized; no caller-supplied production model factory.
+- Corrected independent acceptance suite (`tests/test_ipr03_r3_acceptance.py`) with correspondence to archived original 26 tests.
+- Evidence `execution_records/ipr_03_r3/`. Budget `$0`. Gate **NOT CLEARED**. Stop for production-readiness audit.
+
 ### IPR-03-R2 — Complete production implementation (2026-12-19)
 
 - Genuine Modal CPU/GPU workers and detached launchers (authorized branch is not a placeholder).

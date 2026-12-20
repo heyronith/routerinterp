@@ -1,4 +1,4 @@
-"""Modal GPU engineering app for IPR-03-R2 — genuine worker; launch gated."""
+"""Modal GPU engineering for IPR-03-R3 — lifecycle + resource kwargs + auth env."""
 
 from __future__ import annotations
 
@@ -6,11 +6,15 @@ from typing import Any
 
 from routerinterp.execution.budget import PreflightError, function_kwargs_from_spec
 from routerinterp.execution.budget_types import ResourceSpec
-from routerinterp.representations.ipr03_r2.authorization import require_gpu_authorized
+from routerinterp.execution.modal_cancel import stop_and_verify_app
+from routerinterp.representations.ipr03_r2.authorization import (
+    GPU_ENGINEERING_EXECUTE_ENV,
+    PAID_EXECUTE_ENV,
+    require_gpu_authorized,
+)
 from routerinterp.representations.ipr03_r2.gpu_worker import gpu_engineering_worker
 from routerinterp.representations.ipr03_r2.spec import (
     GPU_APP_NAME,
-    GPU_MEMORY_GIB,
     GPU_TIMEOUT_SECONDS,
     GPU_TYPE,
     MODAL_VOLUME_MOUNT,
@@ -27,7 +31,7 @@ APP_NAME = GPU_APP_NAME
 
 GPU_SPEC = ResourceSpec(
     cpu_cores=4.0,
-    memory_gib=GPU_MEMORY_GIB,
+    memory_gib=48.0,
     gpu=GPU_TYPE,
     max_runtime_seconds=GPU_TIMEOUT_SECONDS,
     startup_overhead_seconds=300.0,
@@ -41,10 +45,9 @@ GPU_SPEC = ResourceSpec(
     single_use_containers=True,
 )
 
-_detached_app_id: str | None = None
+_gpu_runtime: dict[str, Any] | None = None
 _app_run_cm: Any | None = None
 _app_run_active = False
-_gpu_runtime: dict[str, Any] | None = None
 
 
 def close_detached_app_context() -> None:
@@ -57,7 +60,7 @@ def close_detached_app_context() -> None:
 
 
 def open_detached_app_context(app: Any) -> str:
-    global _app_run_cm, _app_run_active, _detached_app_id
+    global _app_run_cm, _app_run_active
     from routerinterp.execution.modal_cancel import is_modal_app_id
 
     if _app_run_active:
@@ -70,24 +73,17 @@ def open_detached_app_context(app: Any) -> str:
     if not is_modal_app_id(app_id):
         close_detached_app_context()
         raise RuntimeError(f"missing Modal app_id after detach: {app_id!r}")
-    _detached_app_id = app_id
     return app_id
 
 
 def build_image() -> Any:
     if modal is None:
         raise RuntimeError("modal is not installed")
-    # Reuse pytorch runtime image patterns from existing L40S jobs where possible
     return (
         modal.Image.debian_slim(python_version="3.12")
         .pip_install("numpy==2.5.5")
         .pip_install("torch==2.6.0")
-        .env(
-            {
-                "PYTHONPATH": "/root/src",
-                "ROUTERINTERP_ROOT": "/root",
-            }
-        )
+        .env({"PYTHONPATH": "/root/src", "ROUTERINTERP_ROOT": "/root"})
         .add_local_dir("src", remote_path="/root/src")
         .add_local_dir("configs", remote_path="/root/configs")
         .add_local_file("pyproject.toml", remote_path="/root/pyproject.toml")
@@ -107,25 +103,19 @@ def get_gpu_runtime() -> dict[str, Any]:
     kwargs = function_kwargs_from_spec(GPU_SPEC)
     registered = app.function(
         image=image,
-        gpu=GPU_TYPE,
-        cpu=GPU_SPEC.cpu_cores,
-        memory=int(GPU_SPEC.memory_gib * 1024),
-        timeout=int(GPU_SPEC.max_runtime_seconds),
-        retries=0,
+        **kwargs,
         volumes={MODAL_VOLUME_MOUNT: volume},
-        env={"ROUTERINTERP_ROOT": "/root"},
+        env={
+            "ROUTERINTERP_ROOT": "/root",
+            PAID_EXECUTE_ENV: "1",
+            GPU_ENGINEERING_EXECUTE_ENV: "1",
+        },
     )(gpu_engineering_worker)
-    _gpu_runtime = {
-        "app": app,
-        "orchestrator": registered,
-        "volume": volume,
-        "kwargs": kwargs,
-    }
+    _gpu_runtime = {"app": app, "orchestrator": registered, "volume": volume}
     return _gpu_runtime
 
 
 def launch_detached_gpu_engineering(payload: dict[str, Any]) -> dict[str, Any]:
-    """Detached launcher. Refuses only when unauthorized — no placeholder branch."""
     if modal is None:
         raise RuntimeError("modal is not installed")
     require_gpu_authorized()
@@ -133,11 +123,10 @@ def launch_detached_gpu_engineering(payload: dict[str, Any]) -> dict[str, Any]:
     close_detached_app_context()
     _gpu_runtime = None
     runtime = get_gpu_runtime()
-    app = runtime["app"]
     volume = runtime["volume"]
     volume.hydrate()
     volume.info()
-    app_id = open_detached_app_context(app)
+    app_id = open_detached_app_context(runtime["app"])
     try:
         call = runtime["orchestrator"].spawn(payload)
         function_call_id = str(
@@ -157,8 +146,7 @@ def launch_detached_gpu_engineering(payload: dict[str, Any]) -> dict[str, Any]:
         "detached": True,
         "placeholder": False,
         "not_t013_science": True,
+        "billing": {"status": "reserved_pending_retrieval"},
+        "retrieve": {"status": "pending_after_termination"},
+        "stop_and_verify": stop_and_verify_app.__name__,
     }
-
-
-def run_gpu_worker_local(payload: dict[str, Any]) -> dict[str, Any]:
-    return gpu_engineering_worker(payload)

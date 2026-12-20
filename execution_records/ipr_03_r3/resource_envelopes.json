@@ -1,0 +1,60 @@
+{
+  "batch_size": 1,
+  "benchmark_detail": {
+    "executable_entry_points": [
+      "modal_jobs/ipr03_r3_cpu_benchmark.py",
+      "modal_jobs/ipr03_r3_gpu_benchmark.py"
+    ],
+    "fixed_6_25_usd_not_assumed": true,
+    "gate": "F8_i_full_size_benchmark_before_production",
+    "ok": true,
+    "paid_execution_authorized": false,
+    "projected_usd": 0.06,
+    "projected_wall_seconds": 225.26666666666668,
+    "purpose": "measure seconds/unit on target hardware before production",
+    "workload": "target_hardware_benchmark"
+  },
+  "chunking_required": true,
+  "cost_model_version": "ipr03-r3-ops-v1",
+  "cpu_detail": {
+    "fixed_43_usd_not_assumed": true,
+    "fixed_6_25_usd_not_assumed": true,
+    "fraction_of_timeout": 4.399305555555555,
+    "n_bootstrap": 2000,
+    "n_contrasts": 15,
+    "n_iterations": 7,
+    "n_permutations": 200,
+    "n_records": 240,
+    "ok": true,
+    "parallelism_assumed_cores": 8.0,
+    "projected_compute_seconds": 152040.0,
+    "projected_usd": 4.22,
+    "projected_wall_seconds": 31675.0,
+    "requires_target_hardware_benchmark": true,
+    "timeout_seconds": 7200.0,
+    "within_50pct_timeout": false,
+    "workload": "cpu_representation_analysis"
+  },
+  "cpu_representation_analysis_usd": 4.22,
+  "do_not_repeat_t012_calibration": true,
+  "fixed_43_usd_not_assumed": true,
+  "fixed_6_25_usd_not_assumed": true,
+  "gpu_detail": {
+    "fixed_43_usd_not_assumed": true,
+    "fixed_6_25_usd_not_assumed": true,
+    "fraction_of_timeout": 7.04,
+    "ok": true,
+    "projected_usd": 7.74,
+    "projected_wall_seconds": 25344.0,
+    "required_chunks_for_50pct_gate": 15,
+    "timeout_seconds": 3600.0,
+    "within_50pct_timeout": false,
+    "workload": "gpu_engineering_validation"
+  },
+  "gpu_engineering_validation_usd": 7.74,
+  "hardware_benchmark_usd": 0.06,
+  "ok": true,
+  "paid_execution_authorized": false,
+  "separate_justifications": true,
+  "total_derived_usd": 12.02
+}

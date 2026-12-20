@@ -1,0 +1,8 @@
+{
+ "commit": "40458798517c9cdd65b46ab3504439a27669ed75",
+ "host": "local CPU sandbox, single thread (OMP/OPENBLAS/MKL=1)",
+ "one_fold_tfidf_pc_residualization_seconds_n240_d1536": 0.25,
+ "nested_residualized_direction_seconds_n240_d1536_boot32 (one permutation refit)": 1.24,
+ "run_single_contrast_seconds_n240_d1536_boot200": "did not finish within 1200 s (killed by timeout)",
+ "data": "synthetic, 150 alphabetic words per text, 60 topics"
+}

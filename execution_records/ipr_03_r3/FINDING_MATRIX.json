@@ -1,0 +1,379 @@
+{
+  "acceptance_suite": {
+    "correspondence": "execution_records/ipr_03_r3/ACCEPTANCE_SUITE_CORRESPONDENCE.md",
+    "original_preserved": "execution_records/ipr_03_r3/audit_archive/evidence/test_ipr03_r2_readiness.py",
+    "replacement": "tests/test_ipr03_r3_acceptance.py"
+  },
+  "baseline": "40458798517c9cdd65b46ab3504439a27669ed75",
+  "blockers": {
+    "B1": {
+      "acs": [
+        "P2-F1"
+      ],
+      "empirically_verified": false,
+      "evidence": [
+        "engineering_p2.py",
+        "gpu_worker.py",
+        "tests/test_ipr03_r3_acceptance.py::test_at1_*",
+        "engineering_smoke.json"
+      ],
+      "resolved_in_code": true,
+      "synthetic_validated": true,
+      "title": "Genuine GPU P2-F1 pretrained forwards"
+    },
+    "B2": {
+      "acs": [
+        "P2-F2"
+      ],
+      "empirically_verified": false,
+      "evidence": [
+        "bf16_realization.py",
+        "engineering_p2.py",
+        "tests/test_ipr03_r3_acceptance.py::test_at2_*"
+      ],
+      "resolved_in_code": true,
+      "synthetic_validated": true,
+      "title": "Genuine GPU P2-F2 realized perturbation measurement"
+    },
+    "B3": {
+      "acs": [
+        "AC1.1",
+        "AC1.4"
+      ],
+      "empirically_verified": false,
+      "evidence": [
+        "cpu_worker.py",
+        "tests/test_ipr03_r3_acceptance.py::test_at3*",
+        "tests/test_ipr03_r3_acceptance.py::test_at8*"
+      ],
+      "resolved_in_code": true,
+      "synthetic_validated": true,
+      "title": "CPU analysis integrity + runtime gates"
+    },
+    "B4": {
+      "acs": [
+        "AC1.2"
+      ],
+      "empirically_verified": false,
+      "evidence": [
+        "residual_direction.py",
+        "cost_model.py",
+        "resource_envelopes.json"
+      ],
+      "resolved_in_code": true,
+      "synthetic_validated": true,
+      "title": "CPU optimization (fold cache, no bootstrap-in-perm)"
+    },
+    "B5": {
+      "acs": [
+        "AC1.1",
+        "AC1.2",
+        "AC1.3",
+        "AC2.1",
+        "AC2.2"
+      ],
+      "empirically_verified": false,
+      "evidence": [
+        "nine_contrast.py",
+        "ipr03_r3/spec.py REQUIRED_CONTRASTS",
+        "tests/test_ipr03_r3_acceptance.py::test_at5*",
+        "nine_contrast_smoke.json"
+      ],
+      "n_required_contrasts": 15,
+      "resolved_in_code": true,
+      "synthetic_validated": true,
+      "title": "Fifteen-contrast union + residualized directions"
+    },
+    "B6": {
+      "acs": [
+        "AC2.3",
+        "AC2.4"
+      ],
+      "empirically_verified": false,
+      "evidence": [
+        "lexical_controls.py",
+        "tests/test_ipr03_r3_acceptance.py::test_at6*"
+      ],
+      "resolved_in_code": true,
+      "synthetic_validated": true,
+      "title": "Lexical control ensembles (within-category, \u226532)"
+    },
+    "B7": {
+      "acs": [],
+      "empirically_verified": false,
+      "evidence": [
+        "authorization.py",
+        "modal_jobs/ipr03_r3_cpu_analysis.py",
+        "modal_jobs/ipr03_r3_gpu_engineering.py",
+        "tests/test_ipr03_r3_acceptance.py::test_at7*",
+        "adversarial_launch_rejection.json"
+      ],
+      "resolved_in_code": true,
+      "synthetic_validated": true,
+      "title": "T011-R2 execution lifecycle + task-specific auth"
+    },
+    "B8": {
+      "acs": [],
+      "empirically_verified": false,
+      "evidence": [
+        "cost_model.py",
+        "resource_envelopes.json"
+      ],
+      "resolved_in_code": true,
+      "synthetic_validated": true,
+      "title": "Workload-derived cost envelopes (not fixed $6.25)"
+    },
+    "B9": {
+      "acs": [
+        "AC3.1",
+        "AC3.2",
+        "AC3.3",
+        "AC3.4",
+        "AC3.5",
+        "AC3.6"
+      ],
+      "empirically_verified": false,
+      "evidence": [
+        "fn2_ops.py",
+        "fn2_pins.py",
+        "methodology_lock.json",
+        "artifact_lock.json",
+        "tests/test_ipr03_r3_acceptance.py::test_at9*",
+        "fn2_ops_smoke.json"
+      ],
+      "resolved_in_code": true,
+      "synthetic_validated": true,
+      "title": "Dual F-N2 locks + natural contrasts + decision table"
+    }
+  },
+  "findings": {
+    "F1": {
+      "acs": [
+        "AC1.1",
+        "AC1.2",
+        "AC1.3",
+        "AC1.4"
+      ],
+      "blockers": [
+        "B3",
+        "B4",
+        "B5"
+      ],
+      "empirically_verified": false,
+      "evidence": [
+        "residual_direction.py",
+        "nine_contrast_smoke.json",
+        "cpu_worker.py"
+      ],
+      "implemented": true,
+      "pending": "Owner-authorized Modal CPU residualization \u2265200 perms on discovery activations",
+      "severity": "Major",
+      "synthetic_validated": true
+    },
+    "F10": {
+      "evidence": [
+        "future_bindings.json"
+      ],
+      "implemented": false,
+      "pending": "Registered; T015+ only",
+      "severity": "Advisory"
+    },
+    "F11": {
+      "evidence": [
+        "future_bindings.json"
+      ],
+      "implemented": false,
+      "pending": "Registered; T015+ only",
+      "severity": "Advisory"
+    },
+    "F12": {
+      "evidence": [
+        "future_bindings.json"
+      ],
+      "implemented": false,
+      "pending": "Registered; T016+ only",
+      "severity": "Advisory"
+    },
+    "F13": {
+      "evidence": [
+        "future_bindings.json"
+      ],
+      "implemented": false,
+      "pending": "Registered; T017+ only",
+      "severity": "Advisory"
+    },
+    "F2": {
+      "acs": [
+        "AC2.1",
+        "AC2.2",
+        "AC2.3",
+        "AC2.4"
+      ],
+      "blockers": [
+        "B5",
+        "B6"
+      ],
+      "empirically_verified": false,
+      "evidence": [
+        "nine_contrast.py",
+        "nine_contrast_smoke.json"
+      ],
+      "implemented": true,
+      "pending": "Owner-authorized fifteen-contrast production on discovery activations",
+      "severity": "Major",
+      "synthetic_validated": true
+    },
+    "F3": {
+      "acs": [
+        "AC3.1",
+        "AC3.2",
+        "AC3.3",
+        "AC3.4",
+        "AC3.5",
+        "AC3.6"
+      ],
+      "blockers": [
+        "B9"
+      ],
+      "empirically_verified": false,
+      "evidence": [
+        "fn2_ops.py",
+        "methodology_lock.json",
+        "artifact_lock.json",
+        "fn2_ops_smoke.json"
+      ],
+      "implemented": true,
+      "pending": "Owner-authorized discovery analysis then artifact lock; no sealed-test selection",
+      "severity": "Major",
+      "synthetic_validated": true
+    },
+    "F4": {
+      "acs": [
+        "P2-F1",
+        "P2-F2"
+      ],
+      "blockers": [
+        "B1",
+        "B2"
+      ],
+      "empirically_verified": false,
+      "evidence": [
+        "bf16_realization.py",
+        "engineering_p2.py",
+        "gpu_worker.py",
+        "engineering_smoke.json"
+      ],
+      "implemented": true,
+      "pending": "Owner-authorized Modal GPU on pinned pretrained model",
+      "severity": "Major",
+      "synthetic_validated": true
+    },
+    "F5": {
+      "empirically_verified": false,
+      "evidence": [
+        "future_bindings.json"
+      ],
+      "implemented": false,
+      "pending": "Registered at T014\u2013T017 deadlines only",
+      "severity": "Major",
+      "synthetic_validated": false
+    },
+    "F6": {
+      "empirically_verified": true,
+      "evidence": [
+        "inherited from IPR-03-R1 records; not reopened"
+      ],
+      "implemented": true,
+      "pending": null,
+      "severity": "Minor",
+      "synthetic_validated": true
+    },
+    "F7": {
+      "empirically_verified": "partial",
+      "evidence": [
+        "fn2_ops natural matching",
+        "nine_contrast length_sensitivity"
+      ],
+      "implemented": true,
+      "pending": "F7(iv) before T017; production last-token tables on discovery",
+      "severity": "Minor",
+      "synthetic_validated": true
+    },
+    "F8": {
+      "blockers": [
+        "B7",
+        "B8"
+      ],
+      "empirically_verified": "partial",
+      "evidence": [
+        "cpu_worker checkpoints+failure archive",
+        "cost_model.py",
+        "resource_envelopes.json"
+      ],
+      "implemented": true,
+      "pending": "Target-hardware full-size benchmark \u226450% timeout before production",
+      "severity": "Minor",
+      "synthetic_validated": true
+    },
+    "F9": {
+      "empirically_verified": true,
+      "evidence": [
+        "inherited R1 ledger/README/ROADMAP corrections"
+      ],
+      "implemented": true,
+      "note": "Historical F9 failure retained as historical evidence; new findings from actual statistics only",
+      "pending": null,
+      "severity": "Minor",
+      "synthetic_validated": true
+    }
+  },
+  "future_bindings": {
+    "F10_reproducibility_scope": {
+      "deadline": "advisory",
+      "register": true
+    },
+    "F11_natural_value_patching": {
+      "deadline": "advisory",
+      "register": true
+    },
+    "F12_steermoe_expert_contrasts": {
+      "deadline": "advisory",
+      "register": true
+    },
+    "F13_pilot_power_validation_topics": {
+      "deadline": "advisory",
+      "register": true
+    },
+    "F5_a_clamp_coverage": {
+      "also": "T015",
+      "deadline": "T014"
+    },
+    "F5_b_replay_fidelity_fn3": {
+      "deadline": "T016_lock"
+    },
+    "F5_c_h3_readout_orthogonalization": {
+      "deadline": "T017_lock"
+    },
+    "F5_d_attention_frozen_variant": {
+      "deadline": "T014"
+    },
+    "F7_iv_human_validation_or_source_labelled": {
+      "deadline": "T017_lock"
+    }
+  },
+  "modal_workers": {
+    "cpu": "modal_jobs/ipr03_r3_cpu_analysis.py",
+    "gpu": "modal_jobs/ipr03_r3_gpu_engineering.py",
+    "placeholder_on_authorized_branch": false,
+    "r2_compat": {
+      "cpu": "modal_jobs/ipr03_r2_cpu_analysis.py",
+      "gpu": "modal_jobs/ipr03_r2_gpu_engineering.py"
+    }
+  },
+  "status_key": {
+    "empirically_verified": "pending owner-authorized Modal execution",
+    "implemented": "production code paths present",
+    "synthetic_validated": "CI/smoke with synthetic or mocked services"
+  },
+  "task": "IPR-03-R3"
+}

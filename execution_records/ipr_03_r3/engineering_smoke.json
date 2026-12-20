@@ -1,0 +1,69 @@
+{
+  "fixture_only": true,
+  "not_production_entry_point": true,
+  "not_t013_science": true,
+  "ok": true,
+  "p2f1": {
+    "gate": "P2-F1",
+    "match_controls_on": "realized_norm",
+    "not_t013_science": true,
+    "spec": {
+      "executable_prep": true,
+      "gate": "P2-F1",
+      "iteration_policy": "t_plus_1_signed_expert_weight_shift",
+      "kind": "expert_targeted_representation_positive_control",
+      "layers": [
+        8,
+        9,
+        10
+      ],
+      "not_t013_science": true,
+      "paid_execution_authorized": false,
+      "requirements": {
+        "comparisons": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "inference": "prompt_clustered_95ci_excludes_0",
+        "match_controls_on": "realized_norm",
+        "n_doses_min": 3,
+        "n_isotropic_controls_min": 32,
+        "n_prompts_min": 8,
+        "report": [
+          "reinjection_survival",
+          "B_minus_C",
+          "D_minus_A",
+          "interaction"
+        ]
+      }
+    }
+  },
+  "p2f2": {
+    "gate": "P2-F2",
+    "realization_smoke": {
+      "accepted_dose": true,
+      "definition": "modified_bf16_state_minus_original_bf16_state",
+      "directional_cosine": 0.9999585947942936,
+      "realized_over_requested": 1.0000263201279305
+    },
+    "spec": {
+      "archive_per_intervention": [
+        "realized_l2_norm",
+        "cosine_with_intended_direction"
+      ],
+      "executable_prep": true,
+      "gate": "P2-F2",
+      "kind": "bf16_numerical_realization",
+      "match_all_controls_on_realized_delta": true,
+      "not_t013_science": true,
+      "paid_execution_authorized": false,
+      "pre_register_minimum_dose": {
+        "directional_cosine": 0.95,
+        "realized_over_requested": 0.95
+      }
+    }
+  },
+  "paid_refused": true
+}

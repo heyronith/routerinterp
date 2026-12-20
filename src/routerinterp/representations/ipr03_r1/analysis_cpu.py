@@ -169,6 +169,7 @@ def direction_cosine_matrix(directions: dict[str, np.ndarray]) -> dict[str, Any]
         secondary = {
             "name": "desperation_orthogonal_to_relaxation",
             "norm": nrm,
+            "vector": orth.tolist(),
             "direction_sha256": hashlib.sha256(
                 np.ascontiguousarray(orth).tobytes()
             ).hexdigest(),

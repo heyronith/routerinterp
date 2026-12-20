@@ -54,7 +54,11 @@ def load_checkpoint_manifest(root: Path) -> dict[str, Any]:
     manifest = Path(root) / "checkpoint_manifest.json"
     if not manifest.is_file():
         return {"ok": True, "chunks": [], "resume": False}
-    return json.loads(manifest.read_text(encoding="utf-8"))
+    data = json.loads(manifest.read_text(encoding="utf-8"))
+    chunks = [c for c in (data.get("chunks") or []) if c != "__start__"]
+    data["chunks"] = chunks
+    data["chunks_excluding_start"] = chunks
+    return data
 
 
 def vectorized_wild_multiplier(

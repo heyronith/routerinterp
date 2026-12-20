@@ -1,0 +1,36 @@
+{
+  "decision": {
+    "decision": "inconclusive",
+    "magnitude_outcome": "mixed_or_underpowered",
+    "ok": true,
+    "pattern_outcome": "mixed_or_underpowered",
+    "router_logit_matched_controls": "secondary_geometric_analysis",
+    "statistics": {
+      "affect_tvd": 29.134400226963844,
+      "floor": 0.02,
+      "lexical_tvd": 0.01,
+      "random_tvd": 29.398099360327233,
+      "semantic_tvd": 0.02
+    }
+  },
+  "ok": true,
+  "pattern": {
+    "magnitude": {
+      "affect": 29.134400226963844,
+      "affect_exceeds_random_mean": false,
+      "discriminant": 15.35047619898235,
+      "metric": "window_tvd",
+      "random_mean": 29.969404961566546
+    },
+    "magnitude_vs_pattern_distinct": true,
+    "ok": true,
+    "pattern": {
+      "cosine_affect_vs_discriminant": 0.12998810570702915,
+      "cosine_affect_vs_natural": -0.01604967063363542,
+      "cosine_discriminant_vs_natural": 0.2540671438460986,
+      "cosine_random_vs_natural_mean": 0.02990579039371727,
+      "distinct_from_discriminant": true,
+      "distinct_from_random": false
+    }
+  }
+}

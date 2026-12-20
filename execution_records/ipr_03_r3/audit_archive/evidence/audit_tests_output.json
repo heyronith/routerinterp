@@ -1,0 +1,118 @@
+{
+ "cpu_1_runtime_gate_default_payload": {
+  "cost_model_projected_wall_seconds": 32091,
+  "cost_model_fraction_of_timeout": 4.46,
+  "worker": {
+   "raised": true,
+   "type": "PreflightError",
+   "message": "runtime projection exceeds 50% timeout: {'ok': False, 'projected_seconds': 32090.0, 'timeout_seconds': 7200.0, 'fraction_of_timeout': 4.456944444444445, 'max_allowed_fraction': 0.5, 'max_allowed_secon"
+  },
+  "required": "authorized worker completes on valid inputs"
+ },
+ "cpu_2_checkpoint_self_rejection_fresh_run": {
+  "worker": {
+   "raised": true,
+   "type": "PreflightError",
+   "message": "checkpoint resume requires explicit authorization flag"
+  },
+  "required": "fresh run (no prior chunks) must not demand resume authorization"
+ },
+ "cpu_3_completes_only_with_both_bypasses": {
+  "ok": true,
+  "contrasts_with_exported_directions": [
+   "desperation_versus_anxiety",
+   "desperation_versus_fear",
+   "desperation_versus_frustration",
+   "desperation_versus_primary_neutral",
+   "fear_versus_other_affect",
+   "relaxation_versus_anxiety",
+   "relaxation_versus_fear",
+   "relaxation_versus_frustration",
+   "relaxation_versus_primary_neutral"
+  ],
+  "primary_other_affect_directions_exported": [],
+  "relaxation_versus_calmness_computed": false,
+  "discriminant_family_directions_in_cosine_matrix": [
+   "desperation",
+   "fear"
+  ],
+  "required_families": [
+   "calmness",
+   "frustration",
+   "anxiety",
+   "fear"
+  ],
+  "secondary_orthogonal_target": null,
+  "f9_field": "not_met",
+  "relaxation_claim_label": "low-arousal positive affect",
+  "session_provenance_ok_flag_ignored": true,
+  "default_n_bootstrap_when_unset": 200,
+  "frozen_t011_r1_n_bootstrap": 2000
+ },
+ "cpu_4_input_integrity": {
+  "texts_misaligned_with_records": true,
+  "records_from_sealed_test_partition": true,
+  "nan_in_features": true,
+  "duplicate_record_ids": true,
+  "no_activation_hash_or_manifest_check": "verify_input_integrity checks only presence/lengths",
+  "required": "all four refused; inputs bound to committed activation/text manifests"
+ },
+ "cpu_5_primary_neutral_contrast_includes_denoising_neutrals": true,
+ "cpu_6_lexical_controls_tied_scores_silent_random_fallback": {
+  "note": "repo-style short synthetic texts: TF-IDF class scores tie, median split is all-True, code silently substitutes a random split (see lexical_check_output.json for the tie-free case)",
+  "pairwise_cosine_min": -0.618,
+  "pairwise_cosine_median": 0.052,
+  "mean_abs_cosine_with_class_direction": 0.279,
+  "production_labels": "1 if category in {desperation, relaxation} else 0 (pooled, opposite valence)",
+  "blend": "0.7 * identical TF-IDF-split direction + 0.3 * bootstrap of the class direction",
+  "required": ">=32 distinct within-category lexical directions, not collinear with the class direction"
+ },
+ "fn2_7_lock_and_metrics": {
+  "placeholder_lexical_sha_accepted": true,
+  "altered_lock_resealed_accepted": true,
+  "pinned_lock_hash_in_code": false,
+  "affect_identical_to_discriminant__distinct_from_random": true,
+  "natural_contrast_used_in_pattern_metric": false,
+  "last_token_identity_examples": {
+   "rope.": "str:rope.",
+   "rope .": "str:."
+  },
+  "required": "pinned lock hash; real ensemble hash; pattern metric vs natural contrast; model-token identity"
+ },
+ "auth_8_propagation": {
+  "r2_flags_true__launcher_refuses": false,
+  "r2_flags_true__worker_permitted_in_container_without_env": false,
+  "r1_flags_only__r2_launcher_refuses": false,
+  "env_vars_forwarded_to_container": false,
+  "spec_kwargs_applied_to_function(max_containers/single_use)": false,
+  "required": "launch permitted iff the container will also be permitted; one task's authorization cannot launch another's"
+ },
+ "gpu_9_pretrained_branch": {
+  "model_forward_calls": 0,
+  "state_perturbed": "torch.zeros(model_dim) (not a model hidden state)",
+  "p2f2_on_zero_state": {
+   "realized_over_requested": 0.9996213755794564,
+   "directional_cosine": 0.9999988515571587,
+   "accepted_dose": true
+  },
+  "same_dose_on_realistic_state(|x|=30)": {
+   "realized_over_requested": 0.0,
+   "directional_cosine": 0.0,
+   "accepted_dose": false
+  },
+  "abcd_expert_mass_when_not_supplied": {
+   "A": 0.1,
+   "B": 0.2,
+   "C": 0.12,
+   "D": 0.18
+  },
+  "reinjection_survival_ratio": 0.9000000000000001,
+  "routing_measured": false,
+  "model_factory_must_be_in_process_callable": true,
+  "required": "Path-C forward passes on >=8 prompts x >=3 doses with measured routing, A-D, reinjection"
+ },
+ "gpu_10_synthetic_p2f1_effect_hardcoded": {
+  "source": "engineering_p2.run_p2f1_synthetic: treat_effect = 0.15 * dose; control_effects = 0.02 * N(0,1)",
+  "ci_excludes_0_all_doses": true
+ }
+}
