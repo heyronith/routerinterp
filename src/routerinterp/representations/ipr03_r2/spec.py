@@ -1,0 +1,57 @@
+"""Frozen IPR-03-R2 pins. Paid authorization remains disabled."""
+
+from __future__ import annotations
+
+from routerinterp.representations.ipr03_r1.spec import (  # noqa: F401 — re-export shared pins
+    ANALYSIS_ITERATIONS,
+    BATCH_SIZE,
+    CLAIM_NARROWING,
+    DISCRIMINANT_DIRECTION_FAMILIES,
+    FUNCTION_TIMEOUT_SECONDS,
+    FUTURE_BINDINGS,
+    INTERVENABLE_ITERATIONS,
+    IPR03_REVIEW_PATH,
+    MISSING_CONTRASTS,
+    N_ISOTROPIC_CONTROLS_P2F1,
+    N_LEXICAL_CONTROL_DIRECTIONS,
+    N_PERMUTATIONS_MIN,
+    P2F1_MIN_DOSES,
+    P2F1_MIN_PROMPTS,
+    PRIMARY_CONSTRUCTS,
+    REALIZED_COSINE_MIN,
+    REALIZED_NORM_RATIO_MIN,
+    RUNTIME_TIMEOUT_FRACTION_MAX,
+    STAT_PINS,
+    TOKEN_POLICY,
+    TOKEN_POLICY_RATIONALE,
+)
+
+TASK_ID = "IPR-03-R2"
+TASK_LABEL = "IPR-03-R2 — Complete Production Implementation"
+BASELINE = "f57c5cdc5e99ba20303762edbe28b145a5c3133c"
+EVIDENCE_DIRNAME = "ipr_03_r2"
+
+# Authorization — preparation only ($0); keep paid off
+PAID_EXECUTION_AUTHORIZED = False
+CPU_ANALYSIS_AUTHORIZED = False
+GPU_ENGINEERING_AUTHORIZED = False
+HARDWARE_BENCHMARK_AUTHORIZED = False
+PAID_EXECUTE_ENV = "IPR03_R2_PAID_EXECUTE"
+CPU_ANALYSIS_EXECUTE_ENV = "IPR03_R2_CPU_ANALYSIS_EXECUTE"
+GPU_ENGINEERING_EXECUTE_ENV = "IPR03_R2_GPU_ENGINEERING_EXECUTE"
+BENCHMARK_EXECUTE_ENV = "IPR03_R2_BENCHMARK_EXECUTE"
+
+# Modal resource pins (planning; not authorized to spend)
+CPU_APP_NAME = "routerinterp-ipr03-r2-cpu-analysis"
+GPU_APP_NAME = "routerinterp-ipr03-r2-gpu-engineering"
+CPU_CORES = 8.0
+CPU_MEMORY_GIB = 32.0
+CPU_TIMEOUT_SECONDS = 7200.0
+GPU_TYPE = "L40S"
+GPU_MEMORY_GIB = 48.0
+GPU_TIMEOUT_SECONDS = 3600.0
+MODAL_VOLUME_NAME = "routerinterp-models"
+MODAL_VOLUME_MOUNT = "/models"
+
+# Cost model: operation-count driven; envelopes are derived estimates, not fixed $43
+COST_MODEL_VERSION = "ipr03-r2-ops-v1"

@@ -1,0 +1,72 @@
+{
+  "batch_invariance_demonstrated": false,
+  "batch_size": 1,
+  "benchmark_detail": {
+    "fixed_43_usd_not_assumed": true,
+    "gate": "F8_i_full_size_benchmark_before_production",
+    "ok": true,
+    "projected_usd": 0.03,
+    "projected_wall_seconds": 165.5,
+    "purpose": "measure seconds/unit on target hardware before production",
+    "workload": "target_hardware_benchmark"
+  },
+  "cost_model_version": "ipr03-r2-ops-v1",
+  "cpu_detail": {
+    "counts": {
+      "gpu_forward_units": 792,
+      "n_contrasts": 9,
+      "n_iterations": 7,
+      "n_permutations": 200,
+      "nested_contrast_iter_units": 63,
+      "permutation_refit_units": 12600,
+      "version": "ipr03-r2-ops-v1"
+    },
+    "fixed_43_usd_not_assumed": true,
+    "fraction_of_timeout": 4.45703125,
+    "note": "Estimate only; full-size target-hardware benchmark required before production",
+    "ok": true,
+    "priors": {
+      "cpu_core_hour_usd": 0.1,
+      "seconds_per_nested_contrast_iter": 45.0,
+      "seconds_per_perm_refit": 12.0
+    },
+    "projected_compute_seconds": 154035.0,
+    "projected_usd": 4.28,
+    "projected_wall_seconds": 32090.625,
+    "timeout_seconds": 7200.0,
+    "within_50pct_timeout": false,
+    "workload": "cpu_representation_analysis"
+  },
+  "cpu_representation_analysis_usd": 4.28,
+  "do_not_repeat_t012_calibration": true,
+  "fixed_43_usd_not_assumed": true,
+  "gpu_detail": {
+    "counts": {
+      "gpu_forward_units": 792,
+      "n_contrasts": 9,
+      "n_iterations": 7,
+      "n_permutations": 200,
+      "nested_contrast_iter_units": 63,
+      "permutation_refit_units": 12600,
+      "version": "ipr03-r2-ops-v1"
+    },
+    "fixed_43_usd_not_assumed": true,
+    "fraction_of_timeout": 1.76,
+    "ok": true,
+    "priors": {
+      "l40s_hour_usd": 1.1,
+      "seconds_per_prompt_dose": 8.0
+    },
+    "projected_usd": 1.94,
+    "projected_wall_seconds": 6336.0,
+    "timeout_seconds": 3600.0,
+    "within_50pct_timeout": false,
+    "workload": "gpu_engineering_validation"
+  },
+  "gpu_engineering_validation_usd": 1.94,
+  "hardware_benchmark_usd": 0.03,
+  "ok": true,
+  "paid_execution_authorized": false,
+  "separate_justifications": true,
+  "total_derived_usd": 6.25
+}

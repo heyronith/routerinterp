@@ -1,0 +1,8 @@
+{
+  "atol": 1e-06,
+  "distinguishes_readout_from_steering": true,
+  "max_abs_score_mismatch": 2.220446049250313e-16,
+  "ok": true,
+  "readout_norm": 1.0,
+  "steering_norm": 1.0
+}

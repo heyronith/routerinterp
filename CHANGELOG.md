@@ -4,6 +4,15 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### IPR-03-R2 — Complete production implementation (2026-12-19)
+
+- Genuine Modal CPU/GPU workers and detached launchers (authorized branch is not a placeholder).
+- Nine-contrast nested pipeline with session provenance, checkpoints, residualized activation-space steering vectors, and direction exports.
+- P2-F1/P2-F2 realized BF16 perturbation = modified BF16 state − original BF16 state; controls matched on realized norms.
+- F-N2 natural matching, signed expert-weight shift metrics, decision-table enforcement.
+- Workload cost estimates derived from operation counts and priors (fixed $43 envelope not assumed).
+- Evidence `execution_records/ipr_03_r2/`. Budget `$0`. Gate **NOT CLEARED**. Stop before benchmarking/paid execution.
+
 ### IPR-03-R1 — Integrated pre-causal remediation (2026-12-19)
 
 - Archived `reviews/IPR-03.md` Section A verbatim (APPROVE WITH CONDITIONS).

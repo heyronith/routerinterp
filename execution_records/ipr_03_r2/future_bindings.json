@@ -1,0 +1,34 @@
+{
+  "F10_reproducibility_scope": {
+    "deadline": "advisory",
+    "register": true
+  },
+  "F11_natural_value_patching": {
+    "deadline": "advisory",
+    "register": true
+  },
+  "F12_steermoe_expert_contrasts": {
+    "deadline": "advisory",
+    "register": true
+  },
+  "F13_pilot_power_validation_topics": {
+    "deadline": "advisory",
+    "register": true
+  },
+  "F5_a_clamp_coverage": {
+    "also": "T015",
+    "deadline": "T014"
+  },
+  "F5_b_replay_fidelity_fn3": {
+    "deadline": "T016_lock"
+  },
+  "F5_c_h3_readout_orthogonalization": {
+    "deadline": "T017_lock"
+  },
+  "F5_d_attention_frozen_variant": {
+    "deadline": "T014"
+  },
+  "F7_iv_human_validation_or_source_labelled": {
+    "deadline": "T017_lock"
+  }
+}

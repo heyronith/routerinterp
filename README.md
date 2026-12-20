@@ -105,6 +105,7 @@ pip install -e ".[huginn-planning]"
 - **T012** — Technical router visibility PASS; adjusted association **not evaluated** (calibration timeout); discriminant metric **not evaluated** (uninformative); no further T012 compute.
 - **IPR-03** — External review archived (`reviews/IPR-03.md`); verdict **APPROVE WITH CONDITIONS**; gate **NOT CLEARED**.
 - **IPR-03-R1** — Integrated pre-causal remediation prep (`$0`); F-N2 lock + executable CPU/GPU prep; stop before paid execution. Evidence `execution_records/ipr_03_r1/`.
+- **IPR-03-R2** — Complete production implementation (`$0`); genuine Modal CPU/GPU workers; nine-contrast + residualized steering + P2-F1/F2 BF16 paths; stop before benchmarking/paid execution. Evidence `execution_records/ipr_03_r2/`.
 - **T013** — Not started. Sealed test untouched. IPR-04–IPR-06 pending.
 
 See `ROADMAP.md` for the full task list and `reviews/` for gate procedure.

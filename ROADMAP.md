@@ -1,6 +1,6 @@
 # Roadmap
 
-**Status:** Phase 1 **complete**. IPR-01 **CLEARED**. **T005–T008 complete**. **IPR-02 CLEARED**. **T009–T012** executed; T012 scientific closeout **QUALIFIED_COMPLETE** (labels corrected under IPR-03-F6: association **not evaluated**; discriminant metric **not evaluated**). **IPR-03** external review archived at `afc8170…` — **APPROVE WITH CONDITIONS**; gate **NOT CLEARED**. **IPR-03-R1** integrated pre-causal remediation prep (`$0`) — F1–F4/F6–F9 implemented; F-N2 lock hash-bound; F5/F7(iv)/F10–F13 registered at deadlines; stop before paid execution; evidence `execution_records/ipr_03_r1/`. **T013** not started.  
+**Status:** Phase 1 **complete**. IPR-01 **CLEARED**. **T005–T008 complete**. **IPR-02 CLEARED**. **T009–T012** executed; T012 scientific closeout **QUALIFIED_COMPLETE** (labels corrected under IPR-03-F6: association **not evaluated**; discriminant metric **not evaluated**). **IPR-03** external review archived at `afc8170…` — **APPROVE WITH CONDITIONS**; gate **NOT CLEARED**. **IPR-03-R1** prep complete. **IPR-03-R2** production implementation complete (`$0`) — genuine Modal CPU/GPU workers; nine-contrast/residualization/P2-F1/F2 paths; derived envelopes; evidence `execution_records/ipr_03_r2/`; stop before benchmarking/paid execution. IPR-03 gate **NOT CLEARED**. **T013** not started.  
 
 
 **Budget (T005-P-R1 / T005-M):** project target **$100** (≤$30 credits; overrun needs explicit user approval, not auto-abandon); personal max **$70**; conservative planning **$55** (historical platform ≈**$5.06** + phase ceilings). Ledger auth ≈**$13.05** ≠ platform billed. Fail-closed authorizations preserved. Huginn-500B only; replication deferred. H1 confirmatory (power-gated); H2 confirmatory gated on H1; H3 pre-registered exploratory.
@@ -166,6 +166,7 @@ IPR-02 cleared. T009 construct-selection amendment and T010 readiness are execut
 | T012 | Router visibility (observational association after correction) | **Qualified complete** (research-lead); see scientific closeout; no further T012 computation authorized |
 | IPR-03 | Phase 3 external review | **APPROVE WITH CONDITIONS** at `afc8170…`; **NOT CLEARED** |
 | IPR-03-R1 | Integrated pre-causal remediation (`$0` prep) | **Prep complete** — F1–F4/F6–F9 + F8 infra; F5/F7(iv)/F10–F13 registered; evidence `execution_records/ipr_03_r1/`; stop before paid execution |
+| IPR-03-R2 | Complete production implementation (`$0`) | **Implementation complete** — genuine Modal workers; nine-contrast + activation-space residualization + P2 BF16 paths; derived cost envelopes; evidence `execution_records/ipr_03_r2/`; stop before benchmarking/paid execution; IPR-03 **NOT CLEARED** |
 
 ## Phase 4 — Causal experiments
 

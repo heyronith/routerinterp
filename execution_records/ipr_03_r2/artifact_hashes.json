@@ -1,0 +1,16 @@
+{
+  "FINDING_MATRIX.json": "d52590268e785eb38a6c17f9cac9454d6cf3066176c84f3af06fd63848756762",
+  "FINDING_MATRIX.md": "f6cb86f9b16a82b38f2e267a368854f8e86d86770de2a0a764b5042c91568bc6",
+  "REPORT.md": "86bcfecce9f972e7b1119c53e520f01a858a8ea7ef63f83c048abedeeb897d03",
+  "adversarial_launch_rejection.json": "327e44ba8edd78c11186de5caa0cfb2766397b540858efe1437143d2166ae1ee",
+  "engineering_smoke.json": "24cfe3c1761476f24fdc96f4d41dbb3ceb36293abd29191726c3b8ee99665373",
+  "fn2_enforcement.json": "4947299b92b1e0b6cab89e904ef6cb2dd7d68242d5f2b1aa7eb6936a170b0fd2",
+  "fn2_lock.json": "a7b93a26f98f981c474f49a0212ae816aa45bdd506b71d35a34aba35939da7d1",
+  "fn2_ops_smoke.json": "fac6848df337aebca7d626314c792370f10ad5ee9cb19d6667e945fab81a9a71",
+  "future_bindings.json": "2babe9f762da1a9b62e125a5d03e06b46c9749185751b2cad896e07c0ba818a7",
+  "nine_contrast_smoke.json": "1a95233eaffdf5d00d845ce8eaca7e1d6cffd1bbe0fc16b11c427a3786c3e3ac",
+  "paid_execution_refused.json": "7c2ecb05dd2503e48f9219eefa15bcff32407548a3aeba2ed1288fb600417a66",
+  "residual_mapping_validation.json": "050935b40b89192e190791a129a948b3daeba3bcb78f019b9bc63ec48f6530d2",
+  "resource_envelopes.json": "9a3f50c0ade24adff8da6f0685dae3e0d900efdc8387803d413d8ffd21a97b6c",
+  "summary.json": "2ee2c8da1a6593bbf03df94c3b5be01652f93c642c6e04cb758fd0761e4c17c1"
+}

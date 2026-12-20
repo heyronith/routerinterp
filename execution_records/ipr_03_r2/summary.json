@@ -1,0 +1,17 @@
+{
+  "baseline": "f57c5cdc5e99ba20303762edbe28b145a5c3133c",
+  "derived_total_usd_estimate": 6.25,
+  "fixed_43_usd_not_assumed": true,
+  "git_commit_sha": "f57c5cdc5e99ba20303762edbe28b145a5c3133c",
+  "ipr03_cleared": false,
+  "label": "IPR-03-R2 \u2014 Complete Production Implementation",
+  "ok": true,
+  "paid_refused": true,
+  "prep_spend_usd": 0.0,
+  "recorded_at_utc": "2026-12-20T00:09:12.259363+00:00",
+  "sealed_test_accessed": false,
+  "stop_before_benchmarking": true,
+  "stop_before_paid_execution": true,
+  "t013_started": false,
+  "task": "IPR-03-R2"
+}

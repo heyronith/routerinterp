@@ -1,0 +1,141 @@
+{
+  "decision": {
+    "decision": "generic_sensitivity",
+    "magnitude_outcome": "exceeds_random_but_not_lexical_or_semantic",
+    "ok": true,
+    "pattern_outcome": "any",
+    "router_logit_matched_controls": "secondary_geometric_analysis"
+  },
+  "matching": {
+    "insufficient_support_cells": 0,
+    "matching_attrition": {
+      "negative_unmatched": 0,
+      "positive_unmatched": 0
+    },
+    "n_matched_pairs": 12,
+    "n_negative": 12,
+    "n_positive": 12,
+    "negative_category": "frustration",
+    "ok": true,
+    "overlap": 12,
+    "pairs": [
+      {
+        "last_token_identity": "str:endtoken0",
+        "negative_index": 4,
+        "positive_index": 0,
+        "topic": "t0"
+      },
+      {
+        "last_token_identity": "str:endtoken0",
+        "negative_index": 6,
+        "positive_index": 2,
+        "topic": "t0"
+      },
+      {
+        "last_token_identity": "str:endtoken1",
+        "negative_index": 5,
+        "positive_index": 1,
+        "topic": "t0"
+      },
+      {
+        "last_token_identity": "str:endtoken1",
+        "negative_index": 7,
+        "positive_index": 3,
+        "topic": "t0"
+      },
+      {
+        "last_token_identity": "str:endtoken0",
+        "negative_index": 12,
+        "positive_index": 8,
+        "topic": "t1"
+      },
+      {
+        "last_token_identity": "str:endtoken0",
+        "negative_index": 14,
+        "positive_index": 10,
+        "topic": "t1"
+      },
+      {
+        "last_token_identity": "str:endtoken1",
+        "negative_index": 13,
+        "positive_index": 9,
+        "topic": "t1"
+      },
+      {
+        "last_token_identity": "str:endtoken1",
+        "negative_index": 15,
+        "positive_index": 11,
+        "topic": "t1"
+      },
+      {
+        "last_token_identity": "str:endtoken0",
+        "negative_index": 20,
+        "positive_index": 16,
+        "topic": "t2"
+      },
+      {
+        "last_token_identity": "str:endtoken0",
+        "negative_index": 22,
+        "positive_index": 18,
+        "topic": "t2"
+      },
+      {
+        "last_token_identity": "str:endtoken1",
+        "negative_index": 21,
+        "positive_index": 17,
+        "topic": "t2"
+      },
+      {
+        "last_token_identity": "str:endtoken1",
+        "negative_index": 23,
+        "positive_index": 19,
+        "topic": "t2"
+      }
+    ],
+    "positive_category": "desperation",
+    "token_policy": "last_story_token"
+  },
+  "ok": true,
+  "pattern": {
+    "magnitude": {
+      "affect": 8.268994500493294,
+      "affect_exceeds_random_mean": false,
+      "discriminant": 1.8775027030407838,
+      "random_mean": 8.674783791788325
+    },
+    "magnitude_vs_pattern_distinct": true,
+    "ok": true,
+    "pattern": {
+      "cosine_affect_vs_discriminant": 0.8952274235751684,
+      "cosine_affect_vs_random_mean": 0.03416647926277068,
+      "distinct_from_random": true
+    }
+  },
+  "signed_shift_demo": [
+    0.5197418059549498,
+    0.0765537771973197,
+    -0.3841696993911119,
+    0.053493786952185096,
+    -0.29716560543509074,
+    0.40293693404386743,
+    0.6514066729861976,
+    0.010799388535975729,
+    0.17985886271934282,
+    0.5761667060859897,
+    0.5977911851754119,
+    -0.2782889733250662,
+    0.3675767783611392,
+    -0.6030597261178695,
+    0.3309223671392053,
+    0.3824146679232312,
+    -0.1942545373168928,
+    -0.4710792796147276,
+    0.6403485573878566,
+    -0.41528021697722317,
+    0.07248633932658854,
+    -0.6419325711954889,
+    0.04072579515529906,
+    0.7856562945350497,
+    -0.2196773559396028
+  ]
+}

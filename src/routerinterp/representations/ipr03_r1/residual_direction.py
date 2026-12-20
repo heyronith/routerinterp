@@ -101,11 +101,18 @@ def nested_residualized_direction(
         mean, scale = standardize_fit(resid_train)
         tr = standardize_apply(resid_train, mean, scale)
         te = standardize_apply(resid_test, mean, scale)
-        direction = unit_difference_of_means(tr, labels[train_idx])
-        fold_dirs.append(direction)
-        oof[test_idx] = projections(te, direction)
+        readout = unit_difference_of_means(tr, labels[train_idx])
+        # Map standardized readout → activation-space steering (IPR-03-R2 fix)
+        scale_arr = np.asarray(scale, dtype=np.float64).reshape(-1)
+        safe = np.where(scale_arr > 0, scale_arr, 1.0)
+        steering = readout / safe
+        sn = float(np.linalg.norm(steering))
+        if sn > 0:
+            steering = steering / sn
+        fold_dirs.append(steering)
+        oof[test_idx] = projections(te, readout)
 
-    # Deployable direction: mean of unit fold directions (train-fold residualizers)
+    # Deployable direction: mean of unit fold steerings in activation space
     stack = np.stack(fold_dirs, axis=0)
     full_direction = stack.mean(axis=0)
     nrm = float(np.linalg.norm(full_direction))
@@ -113,8 +120,8 @@ def nested_residualized_direction(
         full_direction = full_direction / nrm
 
     finite = np.isfinite(oof)
-    held_auroc = float(auroc(labels[finite], oof[finite])) if finite.any() else float(
-        "nan"
+    held_auroc = (
+        float(auroc(labels[finite], oof[finite])) if finite.any() else float("nan")
     )
     boot = clustered_bootstrap_auroc(
         labels, oof, topics, seed=bootstrap_seed, n_bootstrap=n_bootstrap
@@ -135,6 +142,11 @@ def nested_residualized_direction(
         "n_outer_folds": len(folds),
         "inner_fold_seed_fn": "inner_seed",
         "nuisance_fit_train_only": True,
+        "maps_standardized_to_activation_space": True,
+        "steering_vector": full_direction.tolist(),
+        "readout_note": (
+            "oof uses standardized readout; full_direction is activation-space steering"
+        ),
     }
 
 
@@ -193,8 +205,10 @@ def length_sensitivity(
 ) -> dict[str, Any]:
     """Length AUROC and residualized-vs-length correlation (F7 ii / AC1)."""
     finite = np.isfinite(residualized_oof) & np.isfinite(lengths)
-    length_auroc = float(auroc(labels[finite], lengths[finite])) if finite.any() else (
-        float("nan")
+    length_auroc = (
+        float(auroc(labels[finite], lengths[finite]))
+        if finite.any()
+        else (float("nan"))
     )
     # Partial: residualize oof on length within topics (simple global OLS)
     if finite.sum() < 4:

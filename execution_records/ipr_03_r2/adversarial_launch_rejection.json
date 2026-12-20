@@ -1,0 +1,12 @@
+{
+  "cpu": {
+    "message": "IPR-03-R2 CPU analysis launch refused: not authorized",
+    "ok": true,
+    "refused": true
+  },
+  "gpu": {
+    "message": "IPR-03-R2 GPU engineering launch refused: not authorized",
+    "ok": true,
+    "refused": true
+  }
+}

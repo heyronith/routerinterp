@@ -1,0 +1,267 @@
+{
+  "not_t013_science": true,
+  "ok": true,
+  "p2f1": {
+    "accepted_doses": [
+      0.25,
+      1.125,
+      2.0
+    ],
+    "direction_norm": 1.0,
+    "doses": [
+      {
+        "abcd": {
+          "B_minus_A": 0.037500000000000006,
+          "B_minus_C": 0.03,
+          "D_minus_A": 0.031875000000000014,
+          "expert_mass": {
+            "A": 0.1,
+            "B": 0.1375,
+            "C": 0.10750000000000001,
+            "D": 0.13187500000000002
+          },
+          "interaction": -0.0018750000000000155,
+          "ok": true
+        },
+        "ci_excludes_0": true,
+        "controls_matched": 32,
+        "dose": 0.25,
+        "prompt_clustered_ci95_low": 0.03087849863905277,
+        "realized": {
+          "accepted_dose": true,
+          "backend": "torch_bfloat16",
+          "definition": "modified_bf16_state_minus_original_bf16_state",
+          "directional_cosine": 0.9983772854031806,
+          "realized_norm": 0.2505015561190877,
+          "realized_over_requested": 1.002006221912969,
+          "requested_norm": 0.25000000063956235
+        },
+        "reinjection": {
+          "ok": true,
+          "post_reinjection_realized_norm": 0.2304614316295607,
+          "pre_intervention_realized_norm": 0.2505015561190877,
+          "survival_ratio": 0.92
+        },
+        "treatment_minus_mean_control": 0.03957804918682939
+      },
+      {
+        "abcd": {
+          "B_minus_A": 0.16874999999999998,
+          "B_minus_C": 0.13499999999999998,
+          "D_minus_A": 0.1434375,
+          "expert_mass": {
+            "A": 0.1,
+            "B": 0.26875,
+            "C": 0.13375,
+            "D": 0.2434375
+          },
+          "interaction": -0.008437500000000014,
+          "ok": true
+        },
+        "ci_excludes_0": true,
+        "controls_matched": 32,
+        "dose": 1.125,
+        "prompt_clustered_ci95_low": 0.15710547588868265,
+        "realized": {
+          "accepted_dose": true,
+          "backend": "torch_bfloat16",
+          "definition": "modified_bf16_state_minus_original_bf16_state",
+          "directional_cosine": 0.9999183618854144,
+          "realized_norm": 1.1247716533693823,
+          "realized_over_requested": 0.9997970231906121,
+          "requested_norm": 1.1250000022804065
+        },
+        "reinjection": {
+          "ok": true,
+          "post_reinjection_realized_norm": 1.0347899210998317,
+          "pre_intervention_realized_norm": 1.1247716533693823,
+          "survival_ratio": 0.9199999999999999
+        },
+        "treatment_minus_mean_control": 0.17143326539940057
+      },
+      {
+        "abcd": {
+          "B_minus_A": 0.30000000000000004,
+          "B_minus_C": 0.24000000000000002,
+          "D_minus_A": 0.255,
+          "expert_mass": {
+            "A": 0.1,
+            "B": 0.4,
+            "C": 0.16,
+            "D": 0.355
+          },
+          "interaction": -0.014999999999999986,
+          "ok": true
+        },
+        "ci_excludes_0": true,
+        "controls_matched": 32,
+        "dose": 2.0,
+        "prompt_clustered_ci95_low": 0.29907947123463086,
+        "realized": {
+          "accepted_dose": true,
+          "backend": "torch_bfloat16",
+          "definition": "modified_bf16_state_minus_original_bf16_state",
+          "directional_cosine": 0.9999731014762727,
+          "realized_norm": 2.000188342100342,
+          "realized_over_requested": 1.0000941684916806,
+          "requested_norm": 2.000000005116499
+        },
+        "reinjection": {
+          "ok": true,
+          "post_reinjection_realized_norm": 1.8401732747323147,
+          "pre_intervention_realized_norm": 2.000188342100342,
+          "survival_ratio": 0.92
+        },
+        "treatment_minus_mean_control": 0.30103584605416067
+      }
+    ],
+    "gate": "P2-F1",
+    "match_controls_on": "realized_norm",
+    "n_doses": 3,
+    "n_isotropic_controls": 32,
+    "n_prompts": 8,
+    "natural_value_patching": {
+      "alongside": "additive_steering",
+      "id": "F11-natural-value-patching",
+      "kind": "set_projection_to_natural_high_or_low_within_range",
+      "paid_execution_authorized": false,
+      "report": [
+        "per_prompt_effect_distributions",
+        "means"
+      ],
+      "status": "prepared_control_not_t013_execution"
+    },
+    "not_t013_science": true,
+    "ok": true,
+    "requires_pinned_pretrained_for_empirical": true,
+    "spec": {
+      "executable_prep": true,
+      "gate": "P2-F1",
+      "iteration_policy": "t_plus_1_signed_expert_weight_shift",
+      "kind": "expert_targeted_representation_positive_control",
+      "layers": [
+        8,
+        9,
+        10
+      ],
+      "not_t013_science": true,
+      "paid_execution_authorized": false,
+      "requirements": {
+        "comparisons": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "inference": "prompt_clustered_95ci_excludes_0",
+        "match_controls_on": "realized_norm",
+        "n_doses_min": 3,
+        "n_isotropic_controls_min": 32,
+        "n_prompts_min": 8,
+        "report": [
+          "reinjection_survival",
+          "B_minus_C",
+          "D_minus_A",
+          "interaction"
+        ]
+      }
+    }
+  },
+  "p2f2": {
+    "accepted_doses": [
+      0.05,
+      0.25,
+      0.5,
+      1.0,
+      2.0,
+      4.0
+    ],
+    "gate": "P2-F2",
+    "not_t013_science": true,
+    "ok": true,
+    "pre_registered_minimum": {
+      "directional_cosine": 0.95,
+      "realized_over_requested": 0.95
+    },
+    "realizations": [
+      {
+        "accepted_dose": true,
+        "backend": "torch_bfloat16",
+        "definition": "modified_bf16_state_minus_original_bf16_state",
+        "directional_cosine": 0.9726371506065341,
+        "dose": 0.05,
+        "realized_norm": 0.054775176801075444,
+        "realized_over_requested": 1.0955035404498128,
+        "requested_norm": 0.04999999979788729
+      },
+      {
+        "accepted_dose": true,
+        "backend": "torch_bfloat16",
+        "definition": "modified_bf16_state_minus_original_bf16_state",
+        "directional_cosine": 0.9988192478316525,
+        "dose": 0.25,
+        "realized_norm": 0.25174326078226344,
+        "realized_over_requested": 1.0069730403098072,
+        "requested_norm": 0.250000000699931
+      },
+      {
+        "accepted_dose": true,
+        "backend": "torch_bfloat16",
+        "definition": "modified_bf16_state_minus_original_bf16_state",
+        "directional_cosine": 0.9997210430341608,
+        "dose": 0.5,
+        "realized_norm": 0.4998700385233539,
+        "realized_over_requested": 0.9997400742477115,
+        "requested_norm": 0.500000001399862
+      },
+      {
+        "accepted_dose": true,
+        "backend": "torch_bfloat16",
+        "definition": "modified_bf16_state_minus_original_bf16_state",
+        "directional_cosine": 0.9998934398613918,
+        "dose": 1.0,
+        "realized_norm": 0.9995523774629528,
+        "realized_over_requested": 0.999552374664482,
+        "requested_norm": 1.000000002799724
+      },
+      {
+        "accepted_dose": true,
+        "backend": "torch_bfloat16",
+        "definition": "modified_bf16_state_minus_original_bf16_state",
+        "directional_cosine": 0.9999853203200315,
+        "dose": 2.0,
+        "realized_norm": 2.0001551326065545,
+        "realized_over_requested": 1.000077563503336,
+        "requested_norm": 2.000000005599448
+      },
+      {
+        "accepted_dose": true,
+        "backend": "torch_bfloat16",
+        "definition": "modified_bf16_state_minus_original_bf16_state",
+        "directional_cosine": 0.9999897064347871,
+        "dose": 4.0,
+        "realized_norm": 3.9985589086704274,
+        "realized_over_requested": 0.9996397243688915,
+        "requested_norm": 4.000000011198896
+      }
+    ],
+    "requires_pinned_pretrained_for_empirical": true,
+    "spec": {
+      "archive_per_intervention": [
+        "realized_l2_norm",
+        "cosine_with_intended_direction"
+      ],
+      "executable_prep": true,
+      "gate": "P2-F2",
+      "kind": "bf16_numerical_realization",
+      "match_all_controls_on_realized_delta": true,
+      "not_t013_science": true,
+      "paid_execution_authorized": false,
+      "pre_register_minimum_dose": {
+        "directional_cosine": 0.95,
+        "realized_over_requested": 0.95
+      }
+    }
+  },
+  "paid_refused": true
+}
