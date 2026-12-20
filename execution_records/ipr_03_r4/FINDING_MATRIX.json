@@ -61,6 +61,8 @@
       "synthetic_validated": true
     }
   },
+  "ci_run_url": "https://github.com/heyronith/routerinterp/actions/runs/50570479385",
+  "ci_status": "success",
   "expenditure_usd": 0.0,
   "findings": {
     "F1": {
@@ -196,7 +198,8 @@
       "deadline": "T017_lock"
     }
   },
-  "implementation_git": "ab2f5ebb0c35db1548326be56692610eec58efd5",
+  "git_sha": "6bc4a3064af7c0b200c72a5c9b6ed4436b10d8e3",
+  "implementation_git": "6bc4a3064af7c0b200c72a5c9b6ed4436b10d8e3",
   "methodology_lock_sha256": "b8aa49a7f542ab241fda58cf77f4b7473395648adc405b490149a56bbd60d072",
   "modal_executed": false,
   "n_required_contrasts": 15,
