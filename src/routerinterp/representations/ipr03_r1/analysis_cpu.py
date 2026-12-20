@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import hashlib
+import itertools
+import string
 from typing import Any
 
 import numpy as np
@@ -187,10 +189,20 @@ def run_cpu_prep_smoke(*, seed: int = 0) -> dict[str, Any]:
     labels = np.asarray([i % 2 for i in range(n)], dtype=np.int64)
     features = rng.normal(size=(n, dim))
     features[labels == 1] += 0.4
-    texts = [
-        f"{'desperate ' if y else 'calm '}story {i} words" * 3
-        for i, y in enumerate(labels)
+    # Diverse overlapping tokens so TF-IDF density varies within category
+    vocab = ["".join(t) for t in itertools.product(string.ascii_lowercase, repeat=4)][
+        :2000
     ]
+    texts = []
+    for i, y in enumerate(labels):
+        stem = "desperate" if int(y) == 1 else "calm"
+        # Shared pool + idiosyncratic words → non-constant TF-IDF row mass
+        shared = [vocab[k] for k in range(12)]
+        uniq = [vocab[(i * 37 + k) % len(vocab)] for k in range(20 + (i % 8))]
+        rng_i = np.random.Generator(np.random.PCG64(seed + i + 11))
+        bag = shared + uniq
+        words = [stem] + list(rng_i.choice(bag, size=40, replace=True))
+        texts.append(" ".join(words))
     lengths = np.asarray([len(t.split()) for t in texts], dtype=np.float64)
     smoke = smoke_nested_contrast(
         features=features,

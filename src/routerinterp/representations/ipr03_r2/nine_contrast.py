@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import hashlib
+import itertools
 import json
+import string
 from pathlib import Path
 from typing import Any
 
@@ -497,7 +499,20 @@ def synthetic_nine_contrast_smoke(
             features[i] += 0.5
         if r["research_category"] == "relaxation":
             features[i] -= 0.4
-    texts = [r["raw_text"] for r in records]
+    vocab = ["".join(t) for t in itertools.product(string.ascii_lowercase, repeat=4)][
+        :2000
+    ]
+    texts = []
+    for i, r in enumerate(records):
+        shared = [vocab[k] for k in range(12)]
+        uniq = [vocab[(i * 41 + k) % len(vocab)] for k in range(20 + (i % 9))]
+        rng_i = np.random.Generator(np.random.PCG64(seed + i + 7))
+        bag = shared + uniq
+        words = [r["research_category"]] + list(
+            rng_i.choice(bag, size=40, replace=True)
+        )
+        texts.append(" ".join(words))
+        r["raw_text"] = texts[-1]
     topics = [r["topic"] for r in records]
     lengths = np.asarray([len(t.split()) for t in texts], dtype=np.float64)
     return run_nine_contrast_pipeline(
