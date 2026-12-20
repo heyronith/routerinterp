@@ -188,6 +188,15 @@ def build_image() -> Any:
     return image
 
 
+def benchmark_function_kwargs(spec: Any) -> dict[str, Any]:
+    """Modal function settings using the supported single-use container option."""
+    kwargs = function_kwargs_from_spec(spec)
+    kwargs.pop("max_inputs", None)
+    if spec.single_use_containers:
+        kwargs["single_use_containers"] = True
+    return kwargs
+
+
 def registration_spec() -> dict[str, Any]:
     return {
         "app_name": APP_NAME,
@@ -219,7 +228,7 @@ def _spawn_registered(payload: dict[str, Any]) -> dict[str, Any]:
     app = modal.App(name=APP_NAME)
     registered = app.function(
         image=image,
-        **function_kwargs_from_spec(GPU_BENCHMARK_SPEC),
+        **benchmark_function_kwargs(GPU_BENCHMARK_SPEC),
         volumes={VOLUME_MOUNT: volume},
         env={
             "ROUTERINTERP_ROOT": "/root",
@@ -273,27 +282,32 @@ def launch_detached_gpu_benchmark(
     run_id = str(payload.get("run_id") or "")
     remote = output_path("gpu", run_id)
     chosen = backend if backend is not None else production_backend()
-    return execute_lifecycle(
-        kind="gpu_benchmark",
-        payload={
-            **payload,
-            "output_path": remote,
-            "execution_git_sha": payload.get("execution_git_sha")
-            or local_execution_git_sha(),
-        },
-        backend=chosen,
-        output_dir=Path(
-            output_dir
-            or payload.get("lifecycle_dir")
-            or f"execution_records/ipr_03_r4_2/lifecycle/gpu/{run_id}"
-        ),
-        remote_volume_path=remote,
-        reservation_usd=GPU_BENCHMARK_CEILING_USD,
-        run_id=run_id,
-        poll_timeout_seconds=GPU_BENCHMARK_TIMEOUT_SECONDS + 300.0,
-        require_artifact_seal=True,
-        hourly_usd=GPU_HOURLY_USD,
-    )
+    from modal_jobs.ipr03_r4_gpu_engineering import close_detached_app_context
+
+    try:
+        return execute_lifecycle(
+            kind="gpu_benchmark",
+            payload={
+                **payload,
+                "output_path": remote,
+                "execution_git_sha": payload.get("execution_git_sha")
+                or local_execution_git_sha(),
+            },
+            backend=chosen,
+            output_dir=Path(
+                output_dir
+                or payload.get("lifecycle_dir")
+                or f"execution_records/ipr_03_r4_2_c/lifecycle/gpu/{run_id}"
+            ),
+            remote_volume_path=remote,
+            reservation_usd=GPU_BENCHMARK_CEILING_USD,
+            run_id=run_id,
+            poll_timeout_seconds=GPU_BENCHMARK_TIMEOUT_SECONDS + 300.0,
+            require_artifact_seal=True,
+            hourly_usd=GPU_HOURLY_USD,
+        )
+    finally:
+        close_detached_app_context()
 
 
 def launch_command() -> str:
@@ -303,5 +317,5 @@ def launch_command() -> str:
         "from modal_jobs.ipr03_r4_gpu_benchmark import "
         "launch_detached_gpu_benchmark; "
         'print(launch_detached_gpu_benchmark({"run_id": '
-        '"IPR-03-R4.2-gpu-benchmark"}))\''
+        '"IPR-03-R4.2-C-gpu-benchmark-retry"}))\''
     )

@@ -1,0 +1,34 @@
+{
+  "IPR-03-R4.2-cpu-benchmark": {
+    "expected_nested_directory": "IPR-03-R4_2-cpu-benchmark-80b31767ed7a",
+    "layout": "nested_download_directory",
+    "n_files": 2,
+    "ok": true,
+    "resolved_directory": "execution_records/ipr_03_r4_2/lifecycle/cpu/IPR-03-R4.2-cpu-benchmark/retrieved/IPR-03-R4_2-cpu-benchmark-80b31767ed7a",
+    "run_identity": {
+      "execution_git_sha": "1b1326f2e1415e488c6901afc13dc0ac6260e5c1",
+      "ok": true,
+      "output_path": "ipr03_r4_2/cpu_benchmark/IPR-03-R4_2-cpu-benchmark-80b31767ed7a",
+      "record": "benchmark.json",
+      "run_id": "IPR-03-R4.2-cpu-benchmark"
+    },
+    "seal_verified": true,
+    "unique_resolution": true
+  },
+  "IPR-03-R4.2-gpu-benchmark": {
+    "expected_nested_directory": "IPR-03-R4_2-gpu-benchmark-40218bba02d9",
+    "layout": "nested_download_directory",
+    "n_files": 1,
+    "ok": true,
+    "resolved_directory": "execution_records/ipr_03_r4_2/lifecycle/gpu/IPR-03-R4.2-gpu-benchmark/retrieved/IPR-03-R4_2-gpu-benchmark-40218bba02d9",
+    "run_identity": {
+      "execution_git_sha": null,
+      "ok": true,
+      "output_path": "ipr03_r4_2/gpu_benchmark/IPR-03-R4_2-gpu-benchmark-40218bba02d9",
+      "record": "failure.json",
+      "run_id": "IPR-03-R4.2-gpu-benchmark"
+    },
+    "seal_verified": true,
+    "unique_resolution": true
+  }
+}

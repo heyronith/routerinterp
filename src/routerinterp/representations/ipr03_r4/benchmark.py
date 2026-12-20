@@ -244,6 +244,164 @@ def verify_artifact_seal(directory: Path) -> dict[str, Any]:
     return {"ok": True, "n_files": len(expected), "seal_verified": True}
 
 
+def resolve_retrieved_benchmark_directory(
+    retrieve_dir: Path,
+    *,
+    remote_volume_path: str,
+) -> dict[str, Any]:
+    """Resolve the one directory that contains the worker-generated seal.
+
+    ``modal volume get`` downloads a remote directory into a subdirectory named
+    after that remote directory. The download root itself is accepted only when
+    it directly contains the worker seal. Exactly one of these locations may
+    contain the seal.
+    """
+    retrieve_dir = Path(retrieve_dir)
+    expected_name = Path(str(remote_volume_path).rstrip("/")).name
+    if not expected_name or expected_name in {".", ".."}:
+        raise PreflightError("remote benchmark output path has no directory name")
+
+    candidates: list[Path] = []
+    if (retrieve_dir / "artifact_seal.json").is_file():
+        candidates.append(retrieve_dir)
+    nested = retrieve_dir / expected_name
+    if nested.is_dir() and (nested / "artifact_seal.json").is_file():
+        candidates.append(nested)
+
+    unexpected = []
+    if retrieve_dir.is_dir():
+        for child in sorted(retrieve_dir.iterdir()):
+            if (
+                child.is_dir()
+                and child.name != expected_name
+                and (child / "artifact_seal.json").is_file()
+            ):
+                unexpected.append(child.name)
+    if unexpected:
+        raise PreflightError(
+            "retrieved output contains a worker seal outside the expected "
+            f"download directory {expected_name!r}: {unexpected}"
+        )
+    if not candidates:
+        raise PreflightError(
+            "retrieved output lacks worker-generated artifact_seal.json in "
+            f"the expected download directory {expected_name!r}"
+        )
+    if len(candidates) != 1:
+        raise PreflightError(
+            "retrieved output has more than one worker seal location; "
+            "refusing ambiguous artifact resolution"
+        )
+    resolved = candidates[0]
+    return {
+        "directory": resolved,
+        "layout": "download_root"
+        if resolved == retrieve_dir
+        else "nested_download_directory",
+        "expected_nested_directory": expected_name,
+        "unique": True,
+    }
+
+
+def verify_retrieved_run_identity(
+    directory: Path,
+    *,
+    kind: str,
+    run_id: str,
+    remote_volume_path: str,
+    execution_git_sha: str | None = None,
+) -> dict[str, Any]:
+    """Require the retrieved benchmark artifact to identify the launched run."""
+    directory = Path(directory)
+    expected_kind = kind.removesuffix("_benchmark")
+    result_path = directory / "benchmark.json"
+    failure_path = directory / "failure.json"
+    if result_path.is_file() and failure_path.is_file():
+        raise PreflightError(
+            "retrieved output contains both benchmark.json and failure.json"
+        )
+    if result_path.is_file():
+        record_path = result_path
+    elif failure_path.is_file():
+        record_path = failure_path
+    else:
+        raise PreflightError(
+            "retrieved output lacks benchmark.json or failure.json for run identity"
+        )
+    record = json.loads(record_path.read_text(encoding="utf-8"))
+    if not isinstance(record, dict):
+        raise PreflightError(f"{record_path.name} must be a JSON object")
+    if record.get("run_id") != run_id:
+        raise PreflightError(
+            f"retrieved run_id {record.get('run_id')!r} != launched run_id {run_id!r}"
+        )
+    if record_path == result_path:
+        if record.get("output_path") != remote_volume_path:
+            raise PreflightError(
+                f"retrieved output_path {record.get('output_path')!r} != "
+                f"expected {remote_volume_path!r}"
+            )
+    else:
+        recorded_kind = record.get("kind")
+        if recorded_kind is not None and recorded_kind != expected_kind:
+            raise PreflightError(
+                f"retrieved failure kind {recorded_kind!r} "
+                f"!= expected {expected_kind!r}"
+            )
+        if "output_path" in record and record.get("output_path") != remote_volume_path:
+            raise PreflightError(
+                f"retrieved output_path {record.get('output_path')!r} != "
+                f"expected {remote_volume_path!r}"
+            )
+    recorded_sha = record.get("execution_git_sha")
+    if (
+        execution_git_sha
+        and recorded_sha is not None
+        and recorded_sha != execution_git_sha
+    ):
+        raise PreflightError(
+            f"retrieved execution_git_sha {recorded_sha!r} != "
+            f"launched {execution_git_sha!r}"
+        )
+    return {
+        "ok": True,
+        "record": record_path.name,
+        "run_id": run_id,
+        "output_path": remote_volume_path,
+        "execution_git_sha": recorded_sha,
+    }
+
+
+def verify_retrieved_benchmark_artifacts(
+    retrieve_dir: Path,
+    *,
+    kind: str,
+    run_id: str,
+    remote_volume_path: str,
+    execution_git_sha: str | None = None,
+) -> dict[str, Any]:
+    resolution = resolve_retrieved_benchmark_directory(
+        retrieve_dir, remote_volume_path=remote_volume_path
+    )
+    directory = Path(resolution["directory"])
+    seal = verify_artifact_seal(directory)
+    identity = verify_retrieved_run_identity(
+        directory,
+        kind=kind,
+        run_id=run_id,
+        remote_volume_path=remote_volume_path,
+        execution_git_sha=execution_git_sha,
+    )
+    return {
+        **seal,
+        "resolved_directory": str(directory),
+        "layout": resolution["layout"],
+        "expected_nested_directory": resolution["expected_nested_directory"],
+        "unique_resolution": True,
+        "run_identity": identity,
+    }
+
+
 def load_manifest_authenticated_evidence(root: Path) -> dict[str, dict[str, Any]]:
     """Authenticate discovery evidence against a pinned manifest, without Git."""
     manifest_path = root / EVIDENCE_MANIFEST

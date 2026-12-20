@@ -147,7 +147,9 @@ def test_default_production_launch_uses_registered_modal_worker(
     remote = output_path(kind, run_id)
     volume = tmp_path / "volume"
     volume.mkdir()
-    (volume / "benchmark.json").write_text('{"ok": true}\n')
+    (volume / "benchmark.json").write_text(
+        json.dumps({"ok": True, "run_id": run_id, "output_path": remote}) + "\n"
+    )
     (volume / "runtime_inventory.json").write_text('{"ok": true}\n')
     write_artifact_seal(volume)
 

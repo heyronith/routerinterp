@@ -1,0 +1,80 @@
+{
+  "archived_fixture": "execution_records/ipr_03_r4_2_b/billing_report_today_hourly.json",
+  "combined_measured_usd": "0.18787235",
+  "ledger_entries_match": true,
+  "ledger_reserved": {},
+  "new_paid_execution": false,
+  "query": "modal billing report --for today --resolution h --show-resources --json",
+  "query_ok": true,
+  "runs": {
+    "IPR-03-R4.2-cpu-benchmark": {
+      "app_id": "ap-StfgQIFTrtdyrzpnIhmcpm",
+      "measured_usd_decimal": "0.15853728",
+      "n_resource_rows": 3,
+      "reserved_usd": 1.0,
+      "rows": [
+        {
+          "cost": "0.00000771",
+          "description": "routerinterp-ipr03-r4-cpu-benchmark",
+          "environment": "main",
+          "interval_start": "2026-12-20T18:00:00",
+          "object_id": "ap-StfgQIFTrtdyrzpnIhmcpm",
+          "resource": "Network Egress"
+        },
+        {
+          "cost": "0.10245404",
+          "description": "routerinterp-ipr03-r4-cpu-benchmark",
+          "environment": "main",
+          "interval_start": "2026-12-20T18:00:00",
+          "object_id": "ap-StfgQIFTrtdyrzpnIhmcpm",
+          "resource": "CPU"
+        },
+        {
+          "cost": "0.05607553",
+          "description": "routerinterp-ipr03-r4-cpu-benchmark",
+          "environment": "main",
+          "interval_start": "2026-12-20T18:00:00",
+          "object_id": "ap-StfgQIFTrtdyrzpnIhmcpm",
+          "resource": "Memory"
+        }
+      ],
+      "source": "modal_billing_report_for_today_hourly_resources",
+      "within_reservation": true
+    },
+    "IPR-03-R4.2-gpu-benchmark": {
+      "app_id": "ap-j3ngdiNX1tuhxjvfs7VYLI",
+      "measured_usd_decimal": "0.02933507",
+      "n_resource_rows": 3,
+      "reserved_usd": 1.75,
+      "rows": [
+        {
+          "cost": "0.02277496",
+          "description": "routerinterp-ipr03-r4-gpu-benchmark",
+          "environment": "main",
+          "interval_start": "2026-12-20T18:00:00",
+          "object_id": "ap-j3ngdiNX1tuhxjvfs7VYLI",
+          "resource": "L40S"
+        },
+        {
+          "cost": "0.00216534",
+          "description": "routerinterp-ipr03-r4-gpu-benchmark",
+          "environment": "main",
+          "interval_start": "2026-12-20T18:00:00",
+          "object_id": "ap-j3ngdiNX1tuhxjvfs7VYLI",
+          "resource": "CPU"
+        },
+        {
+          "cost": "0.00439477",
+          "description": "routerinterp-ipr03-r4-gpu-benchmark",
+          "environment": "main",
+          "interval_start": "2026-12-20T18:00:00",
+          "object_id": "ap-j3ngdiNX1tuhxjvfs7VYLI",
+          "resource": "Memory"
+        }
+      ],
+      "source": "modal_billing_report_for_today_hourly_resources",
+      "within_reservation": true
+    }
+  },
+  "task": "IPR-03-R4.2-C"
+}

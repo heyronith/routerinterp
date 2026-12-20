@@ -143,7 +143,144 @@ class ProductionModalBackend:
         return stop_and_verify_app(app_id)
 
     def capture_billing(self, app_id: str) -> dict[str, Any]:
-        return measure_app_billing(app_id, billing_unique=self.billing_unique)
+        if self.billing_unique is not None:
+            return measure_app_billing(app_id, billing_unique=self.billing_unique)
+        return measure_benchmark_billing(app_id)
+
+
+HOURLY_BILLING_COMMAND = (
+    "billing",
+    "report",
+    "--for",
+    "today",
+    "--resolution",
+    "h",
+    "--show-resources",
+    "--json",
+)
+
+
+def fetch_today_hourly_billing() -> dict[str, Any]:
+    """Run the hourly billing query that returned the archived benchmark rows."""
+    import subprocess
+
+    from routerinterp.representations.t011_r2.expenditure import _modal_bin
+
+    cmd = [_modal_bin(), *HOURLY_BILLING_COMMAND]
+    proc = subprocess.run(cmd, capture_output=True, text=True)
+    rows: list[dict[str, Any]] = []
+    parse_error = None
+    if proc.returncode == 0:
+        try:
+            parsed = json.loads(proc.stdout or "[]")
+            if isinstance(parsed, list):
+                rows = [row for row in parsed if isinstance(row, dict)]
+            else:
+                parse_error = f"unexpected JSON type {type(parsed).__name__}"
+        except json.JSONDecodeError as exc:
+            parse_error = f"{type(exc).__name__}: {exc}"
+    return {
+        "ok": proc.returncode == 0 and parse_error is None,
+        "cmd": cmd,
+        "returncode": int(proc.returncode),
+        "stderr": (proc.stderr or "")[-4000:],
+        "rows": rows,
+        "parse_error": parse_error,
+        "query": (
+            "modal billing report --for today --resolution h --show-resources --json"
+        ),
+    }
+
+
+def deduplicate_resource_rows(
+    rows: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    """Keep one row per object, interval, resource, and environment.
+
+    Repeated copies of the same charge are collapsed. Copies that disagree on
+    cost are rejected.
+    """
+    from decimal import Decimal, InvalidOperation
+
+    unique: dict[tuple[str, str, str, str], dict[str, Any]] = {}
+    for row in rows:
+        key = (
+            str(row.get("object_id") or ""),
+            str(row.get("interval_start") or ""),
+            str(row.get("resource") or ""),
+            str(row.get("environment") or ""),
+        )
+        try:
+            cost = Decimal(str(row.get("cost")))
+        except (InvalidOperation, ValueError) as exc:
+            raise PreflightError(f"billing row has invalid cost: {row}") from exc
+        if not cost.is_finite() or cost < 0:
+            raise PreflightError(f"billing row has invalid cost: {row}")
+        previous = unique.get(key)
+        if previous is not None and Decimal(str(previous.get("cost"))) != cost:
+            raise PreflightError(
+                f"duplicate billing rows disagree on cost for {key}: "
+                f"{previous.get('cost')} != {row.get('cost')}"
+            )
+        unique[key] = dict(row)
+    return list(unique.values())
+
+
+def measure_benchmark_billing(
+    app_id: str,
+    *,
+    report: dict[str, Any] | None = None,
+    attempts: int = 6,
+    wait_seconds: float = 10.0,
+) -> dict[str, Any]:
+    """Measure one app's expenditure from the hourly resource billing report."""
+    from decimal import Decimal
+
+    app_id = str(app_id)
+    if not app_id:
+        raise PreflightError("measure_benchmark_billing requires app_id")
+    attempts = max(int(attempts), 1)
+    last: dict[str, Any] = {}
+    for attempt in range(1, attempts + 1):
+        fetched = report if report is not None else fetch_today_hourly_billing()
+        last = fetched
+        if not fetched.get("ok"):
+            raise PreflightError(
+                f"Modal hourly billing fetch failed for app_id={app_id}: "
+                f"returncode={fetched.get('returncode')}, "
+                f"parse_error={fetched.get('parse_error')}"
+            )
+        rows = deduplicate_resource_rows(
+            [row for row in fetched.get("rows") or [] if isinstance(row, dict)]
+        )
+        selected = [row for row in rows if str(row.get("object_id") or "") == app_id]
+        if selected:
+            measured = sum((Decimal(str(row["cost"])) for row in selected), Decimal(0))
+            return {
+                "ok": True,
+                "app_id": app_id,
+                "measured_usd": float(measured),
+                "measured_usd_decimal": format(measured, "f"),
+                "present": True,
+                "rows": selected,
+                "n_resource_rows": len(selected),
+                "source": "modal_billing_report_for_today_hourly_resources",
+                "query": fetched.get(
+                    "query",
+                    "modal billing report --for today --resolution h "
+                    "--show-resources --json",
+                ),
+                "attempt": attempt,
+                "uncertain": False,
+            }
+        if report is not None or attempt == attempts:
+            break
+        time.sleep(wait_seconds)
+    raise PreflightError(
+        f"no Modal billing rows for app_id={app_id}; "
+        "refusing caller-supplied expenditure substitute; "
+        f"query={last.get('query')}"
+    )
 
 
 def _write(path: Path, payload: dict[str, Any]) -> None:
@@ -443,11 +580,17 @@ def execute_lifecycle(
     integrity = artifact_integrity(retrieve_dir)
     if require_artifact_seal:
         from routerinterp.representations.ipr03_r4.benchmark import (
-            verify_artifact_seal,
+            verify_retrieved_benchmark_artifacts,
         )
 
         try:
-            seal_check = verify_artifact_seal(retrieve_dir)
+            seal_check = verify_retrieved_benchmark_artifacts(
+                retrieve_dir,
+                kind=kind,
+                run_id=str(run_id or payload.get("run_id") or ""),
+                remote_volume_path=remote_volume_path,
+                execution_git_sha=payload.get("execution_git_sha"),
+            )
         except Exception as exc:  # noqa: BLE001
             seal_check = {
                 "ok": False,

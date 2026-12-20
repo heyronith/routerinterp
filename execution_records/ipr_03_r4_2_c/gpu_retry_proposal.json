@@ -1,0 +1,27 @@
+{
+  "task": "IPR-03-R4.2-C",
+  "status": "prepared_awaiting_authorization",
+  "executed": false,
+  "kind": "gpu_benchmark",
+  "run_id": "IPR-03-R4.2-C-gpu-benchmark-retry",
+  "previous_failed_run_id": "IPR-03-R4.2-gpu-benchmark",
+  "remote_output_path": "ipr03_r4_2/gpu_benchmark/IPR-03-R4_2-C-gpu-benchmark-retry-35ba8b98a3a1",
+  "local_lifecycle_directory": "execution_records/ipr_03_r4_2_c/lifecycle/gpu/IPR-03-R4.2-C-gpu-benchmark-retry",
+  "proposed_maximum_expenditure_usd": 1.75,
+  "reservation_usd": 1.75,
+  "previous_failed_gpu_measured_usd": 0.02933507,
+  "resources": {
+    "gpu": "L40S",
+    "cpu_cores": 4.0,
+    "memory_gib": 48.0,
+    "maximum_worker_runtime_seconds": 1800,
+    "max_containers": 1,
+    "automatic_retries": 0,
+    "single_use_containers": true
+  },
+  "sequence_lengths": [127, 173, 202],
+  "cpu_benchmark_included": false,
+  "launch_command": "IPR03_R4_PAID_EXECUTE=1 IPR03_R4_BENCHMARK_EXECUTE=1 .venv/bin/python -c 'from modal_jobs.ipr03_r4_gpu_benchmark import launch_detached_gpu_benchmark; print(launch_detached_gpu_benchmark({\"run_id\": \"IPR-03-R4.2-C-gpu-benchmark-retry\"}))'",
+  "launch_requires_separate_authorization": true,
+  "authorization_currently_enabled": false
+}

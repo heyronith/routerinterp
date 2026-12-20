@@ -393,14 +393,19 @@ def test_authorized_benchmark_launch_uses_lifecycle(kind, tmp_path, monkeypatch)
     monkeypatch.setenv(auth.BENCHMARK_EXECUTE_ENV, "1")
     volume = tmp_path / "remote"
     volume.mkdir()
-    (volume / "benchmark.json").write_text('{"ok": true}\n')
     from routerinterp.representations.ipr03_r4.benchmark import (
         output_path,
         write_artifact_seal,
     )
 
-    write_artifact_seal(volume)
     remote = output_path(kind, f"r41-{kind}-benchmark")
+    (volume / "benchmark.json").write_text(
+        json.dumps(
+            {"ok": True, "run_id": f"r41-{kind}-benchmark", "output_path": remote}
+        )
+        + "\n"
+    )
+    write_artifact_seal(volume)
     backend = MockExternalBackend(
         call_results={"fc-mock-ipr03-r4": {"ok": True}},
         volume_trees={remote: volume},

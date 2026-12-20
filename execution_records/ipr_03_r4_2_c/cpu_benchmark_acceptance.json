@@ -1,0 +1,19 @@
+{
+  "task": "IPR-03-R4.2-C",
+  "acceptance_source": "IPR-03-R4.2-C authorization: CPU benchmark measurements are accepted. Do not repeat the CPU benchmark.",
+  "cpu_benchmark_measurements": "accepted",
+  "cpu_rerun": false,
+  "run_id": "IPR-03-R4.2-cpu-benchmark",
+  "app_id": "ap-StfgQIFTrtdyrzpnIhmcpm",
+  "function_call_id": "fc-01MAAB299PBN7JV8JRVZKFMXET",
+  "execution_git_sha": "1b1326f2e1415e488c6901afc13dc0ac6260e5c1",
+  "evidence_commit": "0b91aa6b067ddf77229a36b59b3f5bfae87a4063",
+  "measured_usd": 0.15853728,
+  "original_evidence": [
+    "execution_records/ipr_03_r4_2_b/REPORT.md",
+    "execution_records/ipr_03_r4_2_b/cpu_verification.json",
+    "execution_records/ipr_03_r4_2/lifecycle/cpu/IPR-03-R4.2-cpu-benchmark/"
+  ],
+  "original_lifecycle_failure_preserved": "execution_records/ipr_03_r4_2/lifecycle/cpu/IPR-03-R4.2-cpu-benchmark/failures/lifecycle_failure.json",
+  "qualification": "The accepted CPU measurements use bootstrap count 32 and 2 permutations, and the parallel speedups cover four nested logistic units. They are not a measurement of full production performance."
+}

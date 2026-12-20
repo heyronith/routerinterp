@@ -532,6 +532,120 @@ class PathCEngineeringAdapter:
         }
 
 
+def bind_path_c_checkpoint_provenance(
+    artifact_dir: Any,
+    load_meta: dict[str, Any] | None,
+) -> dict[str, Any]:
+    """Bind verified artifact provenance using the T008 checkpoint binding.
+
+    The checkpoint ID and manifest SHA come from the verified artifact
+    manifest. The hub revision comes from ``PROVENANCE.json`` when that file
+    is present, and otherwise from the pinned revision used by T008 after
+    manifest verification. All three values are checked against the pins.
+    Numerical-policy provenance validation is applied to the result.
+    """
+    import json
+    from pathlib import Path
+
+    from routerinterp.instrumentation.geometry import assert_checkpoint_provenance
+    from routerinterp.models.checkpoint import verify_local_checkpoint
+    from routerinterp.models.pins import load_huginn_pins
+    from routerinterp.representations.runtime import bind_verified_checkpoint_provenance
+
+    artifact = Path(artifact_dir)
+    manifest = verify_local_checkpoint(artifact)
+    pins = load_huginn_pins()
+    source = manifest.get("source")
+    actual_checkpoint = (
+        source.get("checkpoint_id") if isinstance(source, dict) else None
+    )
+    if not isinstance(actual_checkpoint, str) or not actual_checkpoint:
+        raise PreflightError(
+            "verified artifact manifest lacks a non-empty source.checkpoint_id"
+        )
+    actual_manifest = manifest.get("manifest_sha256")
+    if not isinstance(actual_manifest, str) or len(actual_manifest) != 64:
+        raise PreflightError("verified artifact manifest lacks manifest_sha256")
+
+    meta = dict(load_meta or {})
+    loaded_manifest = meta.get("manifest_sha256")
+    if loaded_manifest is not None and loaded_manifest != actual_manifest:
+        raise PreflightError(
+            f"loaded manifest_sha256 {loaded_manifest!r} != "
+            f"verified artifact manifest_sha256 {actual_manifest!r}"
+        )
+    existing_checkpoint = meta.get("checkpoint_id")
+    if existing_checkpoint is not None and existing_checkpoint != actual_checkpoint:
+        raise PreflightError(
+            f"loaded checkpoint_id {existing_checkpoint!r} != "
+            f"verified artifact checkpoint_id {actual_checkpoint!r}"
+        )
+    meta["manifest_sha256"] = actual_manifest
+    meta["checkpoint_id"] = actual_checkpoint
+
+    revision_source = "t008_pinned_revision_after_manifest_verification"
+    provenance_path = artifact / "PROVENANCE.json"
+    if provenance_path.is_file():
+        provenance = json.loads(provenance_path.read_text(encoding="utf-8"))
+        if not isinstance(provenance, dict):
+            raise PreflightError("PROVENANCE.json must be an object")
+        recorded_manifest = provenance.get("manifest_sha256")
+        if recorded_manifest != actual_manifest:
+            raise PreflightError(
+                f"PROVENANCE.json manifest_sha256 {recorded_manifest!r} != "
+                f"verified artifact manifest_sha256 {actual_manifest!r}"
+            )
+        recorded_revision = provenance.get("hub_revision")
+        if not isinstance(recorded_revision, str) or not recorded_revision:
+            raise PreflightError("PROVENANCE.json lacks a non-empty hub_revision")
+        existing_revision = meta.get("hub_revision")
+        if existing_revision is not None and existing_revision != recorded_revision:
+            raise PreflightError(
+                f"loaded hub_revision {existing_revision!r} != "
+                f"PROVENANCE.json hub_revision {recorded_revision!r}"
+            )
+        meta["hub_revision"] = recorded_revision
+        revision_source = "artifact_PROVENANCE.json"
+
+    try:
+        bound = bind_verified_checkpoint_provenance(meta)
+    except Exception as exc:
+        raise PreflightError(
+            f"checkpoint provenance binding failed: {type(exc).__name__}: {exc}"
+        ) from exc
+
+    if bound.get("checkpoint_id") != actual_checkpoint:
+        raise PreflightError("bound checkpoint_id differs from the artifact manifest")
+    if bound.get("manifest_sha256") != actual_manifest:
+        raise PreflightError("bound manifest_sha256 differs from the artifact manifest")
+    revision = bound.get("hub_revision")
+    if not isinstance(revision, str) or not revision:
+        raise PreflightError("bound provenance lacks a non-empty hub_revision")
+    if revision != pins.hub_revision:
+        raise PreflightError(
+            f"hub_revision {revision!r} != pinned {pins.hub_revision!r}"
+        )
+
+    checked = assert_checkpoint_provenance(
+        bound,
+        expected_manifest_sha256=pins.manifest_sha256,
+        expected_checkpoint_id=pins.checkpoint_id,
+        expected_hub_revision=pins.hub_revision,
+    )
+    if checked.get("hub_revision") != pins.hub_revision:
+        raise PreflightError(
+            "numerical-policy provenance lacks the pinned hub_revision"
+        )
+    bound["provenance_binding"] = {
+        "method": "t008_verified_checkpoint_provenance_binding",
+        "checkpoint_id_source": "verified_artifact_manifest.source.checkpoint_id",
+        "manifest_sha256_source": "verified_artifact_manifest.manifest_sha256",
+        "hub_revision_source": revision_source,
+        "validated_against_pins": True,
+    }
+    return bound
+
+
 def load_verified_path_c_engineering_model(
     model_path: str,
     *,
@@ -554,7 +668,9 @@ def load_verified_path_c_engineering_model(
         device = "cuda" if torch.cuda.is_available() else "cpu"
     model, meta = load_pretrained_shared_model(artifact, device=device)
     path_meta = apply_locked_path_c(model)
+    meta = bind_path_c_checkpoint_provenance(artifact, meta)
     meta = {**meta, "path_c": path_meta, "artifact_dir": str(artifact)}
+    model.load_meta = dict(meta)
     return PathCEngineeringAdapter(model=model, load_meta=meta)
 
 
