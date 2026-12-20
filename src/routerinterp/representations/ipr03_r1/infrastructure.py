@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import threading
 from pathlib import Path
 from typing import Any
 
@@ -17,6 +18,8 @@ from routerinterp.representations.ipr03_r1.spec import (
     RUNTIME_TIMEOUT_FRACTION_MAX,
 )
 
+_CHECKPOINT_LOCK = threading.Lock()
+
 
 def write_chunk_checkpoint(
     root: Path,
@@ -24,29 +27,37 @@ def write_chunk_checkpoint(
     chunk_id: str,
     payload: dict[str, Any],
 ) -> dict[str, Any]:
+    """Write a chunk artifact and update the manifest (thread-safe)."""
     root = Path(root)
     root.mkdir(parents=True, exist_ok=True)
     path = root / f"chunk_{chunk_id}.json"
     path.write_text(json.dumps(payload, indent=2, sort_keys=True, default=str) + "\n")
     manifest = root / "checkpoint_manifest.json"
-    entries: list[str] = []
-    if manifest.is_file():
-        entries = list(json.loads(manifest.read_text()).get("chunks") or [])
-    if chunk_id not in entries:
-        entries.append(chunk_id)
-    manifest.write_text(
-        json.dumps(
-            {
-                "ok": True,
-                "chunks": entries,
-                "resume_authorized_explicitly": True,
-                "automatic_retry_forbidden": True,
-            },
-            indent=2,
-            sort_keys=True,
+    with _CHECKPOINT_LOCK:
+        entries: list[str] = []
+        if manifest.is_file():
+            raw = manifest.read_text(encoding="utf-8").strip()
+            if raw:
+                entries = list(json.loads(raw).get("chunks") or [])
+        if chunk_id not in entries:
+            entries.append(chunk_id)
+        # Atomic replace avoids empty-file reads under concurrent writers
+        tmp = manifest.with_suffix(".json.tmp")
+        tmp.write_text(
+            json.dumps(
+                {
+                    "ok": True,
+                    "chunks": entries,
+                    "resume_authorized_explicitly": True,
+                    "automatic_retry_forbidden": True,
+                },
+                indent=2,
+                sort_keys=True,
+            )
+            + "\n",
+            encoding="utf-8",
         )
-        + "\n"
-    )
+        tmp.replace(manifest)
     return {"ok": True, "path": str(path), "chunk_id": chunk_id}
 
 
