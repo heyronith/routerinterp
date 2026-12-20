@@ -1,0 +1,32 @@
+{
+  "task": "IPR-03-R4.2-D",
+  "title": "GPU Benchmark Retry",
+  "baseline": "bcd6f38266dd1674f0d69b50621aa003672a1e57",
+  "principal_scientist_recovery_audit": "passed",
+  "owner_authorized_expenditure_ceiling_usd": 1.75,
+  "scope": "gpu_benchmark_only",
+  "run_id": "IPR-03-R4.2-C-gpu-benchmark-retry",
+  "gpu_reservation_usd": 1.75,
+  "resources": {
+    "gpu": "L40S",
+    "cpu_cores": 4.0,
+    "memory_gib": 48.0
+  },
+  "maximum_worker_runtime_seconds": 1800,
+  "max_containers": 1,
+  "launches": 1,
+  "automatic_retries": 0,
+  "cpu_rerun": false,
+  "authorization_flags": {
+    "PAID_EXECUTION_AUTHORIZED": true,
+    "HARDWARE_BENCHMARK_AUTHORIZED": true,
+    "CPU_ANALYSIS_AUTHORIZED": false,
+    "GPU_ENGINEERING_AUTHORIZED": false
+  },
+  "disable_benchmark_authorization_after_execution": true,
+  "production_analysis": "not_authorized",
+  "t013": "not_authorized",
+  "ipr03_clearance": "not_authorized",
+  "sealed_test_access": "not_authorized",
+  "additional_retries": "not_authorized"
+}

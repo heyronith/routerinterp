@@ -110,10 +110,21 @@ def _run_gpu_benchmark(payload: dict[str, Any]) -> dict[str, Any]:
         sequence_lengths=GPU_SEQUENCE_LENGTHS,
         n_packs_per_length=int(payload.get("n_packs_per_length") or 2),
     )
+    load_meta = dict(getattr(model, "load_meta", {}) or {})
+    checkpoint_provenance = {
+        key: load_meta.get(key)
+        for key in (
+            "checkpoint_id",
+            "hub_revision",
+            "manifest_sha256",
+            "provenance_binding",
+        )
+    }
+    sequence_rows = measured.get("sequence_lengths") or []
     result = {
         **measured,
         "task": TASK_ID,
-        "benchmark_task": "IPR-03-R4.2",
+        "benchmark_task": "IPR-03-R4.2-D",
         "app_name": APP_NAME,
         "run_id": run_id,
         "output_path": remote,
@@ -121,6 +132,12 @@ def _run_gpu_benchmark(payload: dict[str, Any]) -> dict[str, Any]:
         "memory_consumption": memory_consumption(include_gpu=True),
         "model_artifact": str(artifact),
         "model_load_overhead_seconds": load_seconds,
+        "checkpoint_provenance": checkpoint_provenance,
+        "total_condition_forwards": int(getattr(model, "n_condition_forwards", 0)),
+        "condition_forwards_by_sequence_length": {
+            str(row["sequence_length"]): row["n_condition_forwards"]
+            for row in sequence_rows
+        },
         "pinned_image_id": PINNED_PATH_C_IMAGE_ID,
         "env": BENCHMARK_EXECUTE_ENV,
     }

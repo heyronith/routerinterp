@@ -438,15 +438,20 @@ def test_launch_closes_detached_context_after_lifecycle(kind, tmp_path, monkeypa
     assert closed == [True]
 
 
-def test_paid_authorization_remains_disabled(monkeypatch):
+def test_benchmark_authorization_does_not_authorize_production(monkeypatch):
     from routerinterp.representations.ipr03_r4 import spec
 
     monkeypatch.setenv(auth.PAID_EXECUTE_ENV, "1")
     monkeypatch.setenv(auth.BENCHMARK_EXECUTE_ENV, "1")
-    assert spec.PAID_EXECUTION_AUTHORIZED is False
-    assert spec.HARDWARE_BENCHMARK_AUTHORIZED is False
+    monkeypatch.setenv(auth.CPU_ANALYSIS_EXECUTE_ENV, "1")
+    monkeypatch.setenv(auth.GPU_ENGINEERING_EXECUTE_ENV, "1")
     assert spec.CPU_ANALYSIS_AUTHORIZED is False
     assert spec.GPU_ENGINEERING_AUTHORIZED is False
+    assert auth.cpu_analysis_permitted() is False
+    assert auth.gpu_engineering_permitted() is False
+    assert spec.PAID_EXECUTION_AUTHORIZED == spec.HARDWARE_BENCHMARK_AUTHORIZED
+    monkeypatch.delenv(auth.PAID_EXECUTE_ENV, raising=False)
+    monkeypatch.delenv(auth.BENCHMARK_EXECUTE_ENV, raising=False)
     assert auth.benchmark_permitted() is False
     with pytest.raises(PreflightError, match="not authorized"):
         gpu_bench.launch_detached_gpu_benchmark(
