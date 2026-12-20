@@ -1,63 +1,262 @@
-"""Executable target-hardware GPU benchmark entry (F8 i) — DO NOT RUN under $0."""
+"""Target-hardware GPU benchmark registration and detached launch.
+
+The default launch uses ProductionModalBackend with the registered spawn
+function. Paid execution remains disabled until benchmark authorization.
+"""
 
 from __future__ import annotations
 
+import time
 from pathlib import Path
 from typing import Any
 
-from routerinterp.execution.budget import PreflightError
+from routerinterp.execution.budget import PreflightError, function_kwargs_from_spec
+from routerinterp.execution.budget_types import ResourceSpec
+from routerinterp.fidelity.calibration_runtime import (
+    attach_current_source_to_existing_image,
+)
 from routerinterp.representations.ipr03_r2.authorization import (
+    BENCHMARK_EXECUTE_ENV,
+    PAID_EXECUTE_ENV,
     require_benchmark_authorized,
+)
+from routerinterp.representations.ipr03_r4.benchmark import (
+    DISCOVERY_EVIDENCE,
+    DISCOVERY_TEXT_FILE,
+    EVIDENCE_MANIFEST,
+    GPU_BENCHMARK_CEILING_USD,
+    GPU_BENCHMARK_TIMEOUT_SECONDS,
+    GPU_HOURLY_USD,
+    GPU_SEQUENCE_LENGTHS,
+    GPU_TYPE,
+    ROUTING_MANIFEST,
+    VOLUME_MOUNT,
+    benchmark_gpu_workload,
+    load_authenticated_discovery,
+    output_path,
+    persist_benchmark_failure,
+    persist_benchmark_output,
+    verify_runtime_inventory,
 )
 from routerinterp.representations.ipr03_r4.lifecycle import (
     ProductionModalBackend,
     execute_lifecycle,
 )
 from routerinterp.representations.ipr03_r4.spec import (
-    BENCHMARK_EXECUTE_ENV,
     GPU_BENCHMARK_APP_NAME,
+    MODAL_VOLUME_NAME,
+    PINNED_PATH_C_IMAGE_ID,
     TASK_ID,
 )
+from routerinterp.representations.t011_r2.t010_reuse import resolve_model_artifact_dir
+
+try:
+    import modal
+except ImportError:  # pragma: no cover
+    modal = None  # type: ignore[assignment]
 
 APP_NAME = GPU_BENCHMARK_APP_NAME
 
+GPU_BENCHMARK_SPEC = ResourceSpec(
+    cpu_cores=4.0,
+    memory_gib=48.0,
+    gpu=GPU_TYPE,
+    max_runtime_seconds=GPU_BENCHMARK_TIMEOUT_SECONDS,
+    startup_overhead_seconds=300.0,
+    scaledown_window_seconds=10.0,
+    startup_timeout_seconds=300.0,
+    max_containers=1,
+    min_containers=0,
+    retries=0,
+    network_egress_gib=2.0,
+    storage_gib_months=1.0,
+    single_use_containers=True,
+)
+
 
 def run_gpu_benchmark_remote(payload: dict[str, Any]) -> dict[str, Any]:
-    """Remote body — times a small A–D pack on Path-C and returns s/forward."""
-    import time
-
     require_benchmark_authorized()
+    try:
+        return _run_gpu_benchmark(payload)
+    except Exception as exc:
+        run_id = str(payload.get("run_id") or "")
+        if run_id:
+            persist_benchmark_failure(kind="gpu", run_id=run_id, exc=exc)
+        raise
+
+
+def _run_gpu_benchmark(payload: dict[str, Any]) -> dict[str, Any]:
     from routerinterp.representations.ipr03_r4.engineering_model import (
         load_verified_path_c_engineering_model,
     )
 
-    model_path = payload.get("model_path")
-    if not model_path:
-        raise PreflightError("gpu benchmark requires model_path")
-    model = load_verified_path_c_engineering_model(str(model_path))
-    import numpy as np
-
-    direction = np.zeros(int(model.cfg.model_dim), dtype=np.float64)
-    direction[0] = 1.0
-    tokens = list(range(16))
-    t0 = time.perf_counter()
-    n = int(payload.get("n_packs") or 2)
-    for i in range(n):
-        model.run_abcd_pack(
-            tokens=tokens, direction=direction, dose=0.5, prompt_index=i
-        )
-    elapsed = time.perf_counter() - t0
-    forwards = int(model.n_condition_forwards)
-    return {
-        "ok": True,
+    run_id = str(payload.get("run_id") or "")
+    remote = output_path("gpu", run_id)
+    inventory = verify_runtime_inventory("gpu")
+    data = load_authenticated_discovery()
+    artifact = resolve_model_artifact_dir(
+        payload.get("model_path"),
+        volume_mount=VOLUME_MOUNT,
+        require_exists=True,
+    )
+    started = time.perf_counter()
+    model = load_verified_path_c_engineering_model(str(artifact))
+    load_seconds = time.perf_counter() - started
+    measured = benchmark_gpu_workload(
+        model,
+        token_batches=data["token_batches"],
+        sequence_lengths=GPU_SEQUENCE_LENGTHS,
+        n_packs_per_length=int(payload.get("n_packs_per_length") or 2),
+    )
+    result = {
+        **measured,
         "task": TASK_ID,
+        "benchmark_task": "IPR-03-R4.2",
         "app_name": APP_NAME,
-        "measured_seconds_per_forward": elapsed / max(forwards, 1),
-        "n_packs": n,
-        "n_condition_forwards": forwards,
+        "run_id": run_id,
+        "output_path": remote,
+        "model_artifact": str(artifact),
+        "model_load_overhead_seconds": load_seconds,
+        "pinned_image_id": PINNED_PATH_C_IMAGE_ID,
         "env": BENCHMARK_EXECUTE_ENV,
-        "note": "target-hardware rates for GPU runtime / chunking gate",
     }
+    inventory["model_artifact"] = {
+        "path": str(artifact),
+        "present": Path(artifact).exists(),
+        "source": "modal_volume",
+    }
+    persisted = persist_benchmark_output(
+        kind="gpu",
+        run_id=run_id,
+        result=result,
+        inventory=inventory,
+    )
+    return {**result, "persisted": persisted, "status": "completed"}
+
+
+def image_contents() -> list[dict[str, str]]:
+    return [
+        {"local": "src/routerinterp", "remote": "/root/routerinterp", "kind": "python"},
+        {"local": "src", "remote": "/root/src", "kind": "directory"},
+        {"local": "modal_jobs", "remote": "/root/modal_jobs", "kind": "directory"},
+        {"local": "configs", "remote": "/root/configs", "kind": "directory"},
+        {"local": "pyproject.toml", "remote": "/root/pyproject.toml", "kind": "file"},
+        {
+            "local": str(DISCOVERY_EVIDENCE),
+            "remote": f"/root/{DISCOVERY_EVIDENCE}",
+            "kind": "directory",
+        },
+        {
+            "local": str(ROUTING_MANIFEST),
+            "remote": f"/root/{ROUTING_MANIFEST}",
+            "kind": "file",
+        },
+        {
+            "local": str(DISCOVERY_TEXT_FILE),
+            "remote": f"/root/{DISCOVERY_TEXT_FILE}",
+            "kind": "file",
+        },
+        {
+            "local": str(EVIDENCE_MANIFEST),
+            "remote": f"/root/{EVIDENCE_MANIFEST}",
+            "kind": "file",
+        },
+    ]
+
+
+def build_image() -> Any:
+    if modal is None:
+        raise RuntimeError("modal is not installed")
+    image = attach_current_source_to_existing_image(
+        modal.Image.from_id(PINNED_PATH_C_IMAGE_ID)
+    )
+    image = image.env({"PYTHONPATH": "/root", "ROUTERINTERP_ROOT": "/root"})
+    for item in image_contents():
+        if item["kind"] == "python":
+            continue
+        local = Path(item["local"])
+        if not local.exists():
+            raise PreflightError(f"benchmark image input missing locally: {local}")
+        if item["kind"] == "directory":
+            image = image.add_local_dir(item["local"], remote_path=item["remote"])
+        else:
+            image = image.add_local_file(item["local"], remote_path=item["remote"])
+    return image
+
+
+def registration_spec() -> dict[str, Any]:
+    return {
+        "app_name": APP_NAME,
+        "function": run_gpu_benchmark_remote.__name__,
+        "image": PINNED_PATH_C_IMAGE_ID,
+        "resources": {
+            "gpu": GPU_TYPE,
+            "cpu_cores": 4.0,
+            "memory_gib": 48.0,
+            "timeout_seconds": GPU_BENCHMARK_TIMEOUT_SECONDS,
+            "max_containers": 1,
+            "retries": 0,
+            "single_use_containers": True,
+        },
+        "authorization_env": {PAID_EXECUTE_ENV: "1", BENCHMARK_EXECUTE_ENV: "1"},
+        "volume": MODAL_VOLUME_NAME,
+        "volume_mount": VOLUME_MOUNT,
+        "image_contents": image_contents(),
+        "reservation_usd": GPU_BENCHMARK_CEILING_USD,
+    }
+
+
+def _spawn_registered(payload: dict[str, Any]) -> dict[str, Any]:
+    if modal is None:
+        raise RuntimeError("modal is not installed")
+    require_benchmark_authorized()
+    image = build_image()
+    volume = modal.Volume.from_name(MODAL_VOLUME_NAME, create_if_missing=False)
+    app = modal.App(name=APP_NAME)
+    registered = app.function(
+        image=image,
+        **function_kwargs_from_spec(GPU_BENCHMARK_SPEC),
+        volumes={VOLUME_MOUNT: volume},
+        env={
+            "ROUTERINTERP_ROOT": "/root",
+            "PYTHONPATH": "/root",
+            PAID_EXECUTE_ENV: "1",
+            BENCHMARK_EXECUTE_ENV: "1",
+        },
+    )(run_gpu_benchmark_remote)
+    from modal_jobs.ipr03_r4_gpu_engineering import (
+        close_detached_app_context,
+        open_detached_app_context,
+    )
+
+    close_detached_app_context()
+    volume.hydrate()
+    app_id = open_detached_app_context(app)
+    from routerinterp.execution.modal_cancel import stop_and_verify_by_app_id
+
+    try:
+        call = registered.spawn(payload)
+    except BaseException:
+        close_detached_app_context()
+        stop_and_verify_by_app_id(app_id)
+        raise
+    function_call_id = str(
+        getattr(call, "object_id", None) or getattr(call, "call_id", "") or ""
+    )
+    if not function_call_id:
+        close_detached_app_context()
+        stop_and_verify_by_app_id(app_id)
+        raise PreflightError("Modal spawn returned no function_call_id")
+    return {
+        "app_id": app_id,
+        "function_call_id": function_call_id,
+        "app_name": APP_NAME,
+        "output_path": output_path("gpu", str(payload.get("run_id") or "")),
+    }
+
+
+def production_backend() -> ProductionModalBackend:
+    return ProductionModalBackend(spawn_fn=_spawn_registered)
 
 
 def launch_detached_gpu_benchmark(
@@ -66,19 +265,34 @@ def launch_detached_gpu_benchmark(
     backend: Any | None = None,
     output_dir: str | Path | None = None,
 ) -> dict[str, Any]:
-    """Launch the authorized GPU benchmark through the lifecycle."""
     require_benchmark_authorized()
-    chosen = backend or ProductionModalBackend()
+    run_id = str(payload.get("run_id") or "")
+    remote = output_path("gpu", run_id)
+    chosen = backend if backend is not None else production_backend()
     return execute_lifecycle(
         kind="gpu_benchmark",
-        payload=payload,
+        payload={**payload, "output_path": remote},
         backend=chosen,
         output_dir=Path(
-            output_dir or payload.get("lifecycle_dir") or "/tmp/ipr03_r4_gpu_benchmark"
+            output_dir
+            or payload.get("lifecycle_dir")
+            or f"execution_records/ipr_03_r4_2/lifecycle/gpu/{run_id}"
         ),
-        remote_volume_path=str(
-            payload.get("remote_volume_path") or "ipr03_r4/gpu_benchmark"
-        ),
-        reservation_usd=float(payload.get("reservation_usd") or 0.0),
-        run_id=payload.get("run_id"),
+        remote_volume_path=remote,
+        reservation_usd=GPU_BENCHMARK_CEILING_USD,
+        run_id=run_id,
+        poll_timeout_seconds=GPU_BENCHMARK_TIMEOUT_SECONDS + 300.0,
+        require_artifact_seal=True,
+        hourly_usd=GPU_HOURLY_USD,
+    )
+
+
+def launch_command() -> str:
+    return (
+        "IPR03_R4_PAID_EXECUTE=1 IPR03_R4_BENCHMARK_EXECUTE=1 "
+        ".venv/bin/python -c '"
+        "from modal_jobs.ipr03_r4_gpu_benchmark import "
+        "launch_detached_gpu_benchmark; "
+        'print(launch_detached_gpu_benchmark({"run_id": '
+        '"IPR-03-R4.2-gpu-benchmark"}))\''
     )

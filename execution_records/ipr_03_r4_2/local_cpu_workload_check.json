@@ -1,0 +1,218 @@
+{
+  "complete_nested_contrast": {
+    "n_units": 1,
+    "unit_results": [
+      {
+        "contrast": "fear_versus_other_affect",
+        "iteration": 0,
+        "ok": true,
+        "scientific_eligibility": "eligible",
+        "seconds": 532.2907052079681
+      }
+    ],
+    "wall_seconds": 532.2940087500028
+  },
+  "contrasts": [
+    "fear_versus_other_affect"
+  ],
+  "dim": 1536,
+  "host": "local macOS development machine",
+  "includes": [
+    "nested_logistic",
+    "tfidf",
+    "bag_of_words",
+    "residualized_direction",
+    "paired_bootstrap",
+    "permutations",
+    "length_sensitivity"
+  ],
+  "input_load_overhead_seconds": 1.1268879160052165,
+  "input_source": "authenticated_committed_discovery",
+  "iterations": [
+    0
+  ],
+  "n_bootstrap": 32,
+  "n_permutations": 2,
+  "n_records": 840,
+  "ok": true,
+  "parallel_iterations": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "parallel_throughput": [
+    {
+      "linear_scaling_assumed": false,
+      "measured_speedup_vs_serial": 1.0,
+      "n_units": 4,
+      "process_pool_startup_overhead_seconds": 0.0,
+      "summed_unit_seconds": 108.49146537610795,
+      "unit_results": [
+        {
+          "auroc": 0.9195972222222222,
+          "computation": "nested_logistic",
+          "contrast": "fear_versus_other_affect",
+          "dim": 1536,
+          "iteration": 0,
+          "n_fits": 85,
+          "n_included": 720,
+          "ok": true,
+          "seconds": 22.417371792020276
+        },
+        {
+          "auroc": 0.9177222222222222,
+          "computation": "nested_logistic",
+          "contrast": "fear_versus_other_affect",
+          "dim": 1536,
+          "iteration": 1,
+          "n_fits": 85,
+          "n_included": 720,
+          "ok": true,
+          "seconds": 25.629414499970153
+        },
+        {
+          "auroc": 0.9390694444444444,
+          "computation": "nested_logistic",
+          "contrast": "fear_versus_other_affect",
+          "dim": 1536,
+          "iteration": 2,
+          "n_fits": 85,
+          "n_included": 720,
+          "ok": true,
+          "seconds": 27.303947667009197
+        },
+        {
+          "auroc": 0.9393472222222222,
+          "computation": "nested_logistic",
+          "contrast": "fear_versus_other_affect",
+          "dim": 1536,
+          "iteration": 3,
+          "n_fits": 85,
+          "n_included": 720,
+          "ok": true,
+          "seconds": 33.14073141710833
+        }
+      ],
+      "units_per_second": 0.03686917931602778,
+      "wall_seconds": 108.4917015839601,
+      "workers": 1
+    },
+    {
+      "linear_scaling_assumed": false,
+      "measured_speedup_vs_serial": 1.0518724022486825,
+      "n_units": 4,
+      "process_pool_startup_overhead_seconds": 1.8178544999100268,
+      "summed_unit_seconds": 203.12579037400428,
+      "unit_results": [
+        {
+          "auroc": 0.9195972222222222,
+          "computation": "nested_logistic",
+          "contrast": "fear_versus_other_affect",
+          "dim": 1536,
+          "iteration": 0,
+          "n_fits": 85,
+          "n_included": 720,
+          "ok": true,
+          "seconds": 51.02963125007227
+        },
+        {
+          "auroc": 0.9177222222222222,
+          "computation": "nested_logistic",
+          "contrast": "fear_versus_other_affect",
+          "dim": 1536,
+          "iteration": 1,
+          "n_fits": 85,
+          "n_included": 720,
+          "ok": true,
+          "seconds": 50.61063670797739
+        },
+        {
+          "auroc": 0.9390694444444444,
+          "computation": "nested_logistic",
+          "contrast": "fear_versus_other_affect",
+          "dim": 1536,
+          "iteration": 2,
+          "n_fits": 85,
+          "n_included": 720,
+          "ok": true,
+          "seconds": 50.50878145801835
+        },
+        {
+          "auroc": 0.9393472222222222,
+          "computation": "nested_logistic",
+          "contrast": "fear_versus_other_affect",
+          "dim": 1536,
+          "iteration": 3,
+          "n_fits": 85,
+          "n_included": 720,
+          "ok": true,
+          "seconds": 50.97674095793627
+        }
+      ],
+      "units_per_second": 0.03878167221608758,
+      "wall_seconds": 103.14150399994105,
+      "workers": 2
+    },
+    {
+      "linear_scaling_assumed": false,
+      "measured_speedup_vs_serial": 1.3348183927368453,
+      "n_units": 4,
+      "process_pool_startup_overhead_seconds": 1.4119767500087619,
+      "summed_unit_seconds": 317.0201092080679,
+      "unit_results": [
+        {
+          "auroc": 0.9195972222222222,
+          "computation": "nested_logistic",
+          "contrast": "fear_versus_other_affect",
+          "dim": 1536,
+          "iteration": 0,
+          "n_fits": 85,
+          "n_included": 720,
+          "ok": true,
+          "seconds": 79.50860091706272
+        },
+        {
+          "auroc": 0.9177222222222222,
+          "computation": "nested_logistic",
+          "contrast": "fear_versus_other_affect",
+          "dim": 1536,
+          "iteration": 1,
+          "n_fits": 85,
+          "n_included": 720,
+          "ok": true,
+          "seconds": 78.9717556249816
+        },
+        {
+          "auroc": 0.9390694444444444,
+          "computation": "nested_logistic",
+          "contrast": "fear_versus_other_affect",
+          "dim": 1536,
+          "iteration": 2,
+          "n_fits": 85,
+          "n_included": 720,
+          "ok": true,
+          "seconds": 78.77647858299315
+        },
+        {
+          "auroc": 0.9393472222222222,
+          "computation": "nested_logistic",
+          "contrast": "fear_versus_other_affect",
+          "dim": 1536,
+          "iteration": 3,
+          "n_fits": 85,
+          "n_included": 720,
+          "ok": true,
+          "seconds": 79.76327408303041
+        }
+      ],
+      "units_per_second": 0.04921365867614674,
+      "wall_seconds": 81.2782489170786,
+      "workers": 4
+    }
+  ],
+  "parallel_unit_computation": "nested_logistic",
+  "purpose": "Local CPU check that the bounded benchmark workload completes and records measured parallel throughput. This is not a target-hardware benchmark result and incurred no paid expenditure.",
+  "wall_seconds": 829.5749497920042,
+  "workload": "nested_contrast_analysis"
+}

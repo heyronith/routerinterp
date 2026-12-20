@@ -1,0 +1,30 @@
+{
+  "task": "IPR-03-R4.2",
+  "note": "These production blockers are registered separately and are not claimed resolved by benchmark readiness.",
+  "blockers": [
+    {
+      "id": "cpu_chunk_aggregation_before_artifact_lock",
+      "status": "unresolved",
+      "resolved": false,
+      "description": "An assigned CPU chunk can proceed to direction export and artifact locking from the units in that chunk before every chunk has been aggregated."
+    },
+    {
+      "id": "gpu_engineering_input_authentication",
+      "status": "unresolved",
+      "resolved": false,
+      "description": "The GPU engineering worker does not yet authenticate its activation and routing-label inputs against committed discovery evidence."
+    },
+    {
+      "id": "natural_routing_shifts_from_matched_pairs",
+      "status": "unresolved",
+      "resolved": false,
+      "description": "Natural routing shifts are not yet computed from the actual matched pairs at the locked iteration and token position."
+    },
+    {
+      "id": "t012_routing_trace_coverage_and_integrity",
+      "status": "unresolved",
+      "resolved": false,
+      "description": "The committed T012 routing manifest covers 120 records from four categories and does not list per-trace routing hashes. Coverage and integrity of the available routing traces have not been verified."
+    }
+  ]
+}

@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import threading
 import time
 import traceback
 from dataclasses import dataclass, field
@@ -203,6 +204,8 @@ def execute_lifecycle(
     reservation_usd: float = 0.0,
     run_id: str | None = None,
     reserve: bool = True,
+    require_artifact_seal: bool = False,
+    hourly_usd: float = 0.0,
 ) -> dict[str, Any]:
     """Full orchestration boundary used in production and mocked tests."""
     output_dir = Path(output_dir)
@@ -218,11 +221,38 @@ def execute_lifecycle(
         reservation["reserved"] = True
     _write(output_dir / "reservation.json", reservation)
 
-    launch = backend.spawn(payload)
+    try:
+        launch = backend.spawn(payload)
+    except BaseException as exc:
+        app_id = str(getattr(backend, "last_app_id", "") or "")
+        stop_evidence: dict[str, Any] = {"attempted": False}
+        if app_id:
+            try:
+                stop_evidence = {**backend.stop_app(app_id), "attempted": True}
+            except Exception as stop_exc:  # noqa: BLE001
+                stop_evidence = {
+                    "attempted": True,
+                    "verified": False,
+                    "error": f"{type(stop_exc).__name__}: {stop_exc}",
+                }
+        _write(
+            output_dir / "failures" / "launch_failure.json",
+            {
+                "ok": False,
+                "kind": kind,
+                "app_id": app_id,
+                "error": {"type": type(exc).__name__, "message": str(exc)},
+                "traceback": traceback.format_exc(),
+                "stop": stop_evidence,
+                "reservation": reservation,
+            },
+        )
+        raise
     app_id = str(launch.get("app_id") or "")
     fc_id = str(launch.get("function_call_id") or "")
     if not app_id or not fc_id:
         raise PreflightError(f"launch missing app_id/function_call_id: {launch}")
+    launched_at = time.monotonic()
 
     _write(
         output_dir / "launch.json",
@@ -267,6 +297,55 @@ def execute_lifecycle(
         stop_fn=_stop,
     )
     aggregate.start()
+    poller = aggregate.start_background_poller(interval_seconds=1.0)
+    expenditure_samples: list[dict[str, Any]] = [
+        {
+            "elapsed_seconds": 0.0,
+            "accrued_usd_from_elapsed_time": 0.0,
+            "ceiling_usd": float(reservation_usd),
+        }
+    ]
+    monitor_trips: list[str] = []
+
+    def _monitor_expenditure() -> None:
+        while not expenditure_stop.wait(5.0):
+            elapsed = time.monotonic() - launched_at
+            accrued = elapsed / 3600.0 * float(hourly_usd)
+            sample = {
+                "elapsed_seconds": elapsed,
+                "accrued_usd_from_elapsed_time": accrued,
+                "ceiling_usd": float(reservation_usd),
+            }
+            expenditure_samples.append(sample)
+            if (
+                float(reservation_usd) > 0.0
+                and float(hourly_usd) > 0.0
+                and accrued >= float(reservation_usd)
+            ):
+                monitor_trips.append("expenditure_ceiling")
+                _stop()
+                return
+            try:
+                expenditure.record(
+                    max(0.0, accrued - expenditure.accrued_usd),
+                    stage="active_expenditure_monitor",
+                )
+            except PreflightError:
+                monitor_trips.append("expenditure_watchdog")
+                _stop()
+                return
+            if elapsed > float(poll_timeout_seconds):
+                monitor_trips.append("hard_runtime_limit")
+                _stop()
+                return
+
+    expenditure_stop = threading.Event()
+    expenditure_thread = threading.Thread(
+        target=_monitor_expenditure,
+        name="ipr03-expenditure-monitor",
+        daemon=True,
+    )
+    expenditure_thread.start()
     failure: BaseException | None = None
     monitor_result: Any = None
     try:
@@ -274,6 +353,12 @@ def execute_lifecycle(
         aggregate.mark_stage("monitor_start")
         monitor_result = backend.poll_call(fc_id, timeout_seconds=poll_timeout_seconds)
         aggregate.raise_if_failed()
+        if time.monotonic() - launched_at > float(poll_timeout_seconds):
+            raise PreflightError("hard runtime limit exceeded during monitoring")
+        if monitor_trips:
+            raise PreflightError(
+                f"monitoring limit reached: {', '.join(monitor_trips)}"
+            )
         _write(
             output_dir / "monitor.json",
             {
@@ -298,15 +383,28 @@ def execute_lifecycle(
             },
         )
     finally:
+        expenditure_stop.set()
+        expenditure_thread.join(timeout=2.0)
         if not stop_attempted:
             _stop()
         elif not _termination_verified(stop, app_id):
             _stop()
         try:
-            aggregate.stop_background_poller(None)
+            aggregate.stop_background_poller(poller)
         except Exception:  # noqa: BLE001
             pass
         _write(output_dir / "stop_and_verify.json", stop)
+        _write(
+            output_dir / "expenditure_monitor.json",
+            {
+                "hourly_usd": float(hourly_usd),
+                "ceiling_usd": float(reservation_usd),
+                "hard_runtime_limit_seconds": float(poll_timeout_seconds),
+                "samples": expenditure_samples,
+                "trips": list(monitor_trips),
+                "watchdog_events": expenditure.events,
+            },
+        )
 
     billing: dict[str, Any]
     try:
@@ -318,7 +416,20 @@ def execute_lifecycle(
             "measured_usd": None,
             "error": f"{type(exc).__name__}: {exc}",
         }
+    measured = billing.get("measured_usd")
+    reconciliation = {
+        "app_id": app_id,
+        "run_id": reservation.get("run_id") or run_id,
+        "reserved_usd": float(reservation_usd),
+        "measured_usd": measured,
+        "within_reservation": (
+            measured is not None and float(measured) <= float(reservation_usd) + 1e-9
+        ),
+        "source": billing.get("source"),
+    }
+    billing = {**billing, "reconciliation": reconciliation}
     _write(output_dir / "billing.json", billing)
+    _write(output_dir / "billing_reconciliation.json", reconciliation)
 
     retrieve_dir = output_dir / "retrieved"
     retrieve: dict[str, Any]
@@ -330,12 +441,32 @@ def execute_lifecycle(
             "error": f"{type(exc).__name__}: {exc}",
         }
     integrity = artifact_integrity(retrieve_dir)
+    if require_artifact_seal:
+        from routerinterp.representations.ipr03_r4.benchmark import (
+            verify_artifact_seal,
+        )
+
+        try:
+            seal_check = verify_artifact_seal(retrieve_dir)
+        except Exception as exc:  # noqa: BLE001
+            seal_check = {
+                "ok": False,
+                "seal_verified": False,
+                "error": f"{type(exc).__name__}: {exc}",
+            }
+        integrity = {**integrity, "worker_seal": seal_check}
+        if not seal_check.get("ok"):
+            integrity["ok"] = False
     retrieve = {**retrieve, "artifact_integrity": integrity}
     _write(output_dir / "retrieve.json", retrieve)
     _write(output_dir / "artifact_hashes.json", integrity)
 
     verified = _termination_verified(stop, app_id)
-    billing_ok = bool(billing.get("ok")) and billing.get("measured_usd") is not None
+    billing_ok = (
+        bool(billing.get("ok"))
+        and billing.get("measured_usd") is not None
+        and bool(reconciliation["within_reservation"])
+    )
     retrieve_ok = int(retrieve.get("returncode") or 0) == 0 and bool(integrity["ok"])
     complete = failure is None and verified and billing_ok and retrieve_ok
     summary = {

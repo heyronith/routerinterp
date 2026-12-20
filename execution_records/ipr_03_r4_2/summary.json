@@ -1,0 +1,69 @@
+{
+  "task": "IPR-03-R4.2",
+  "baseline": "bb0deda2f8c2136d96ff3397d04840ae884208fa",
+  "preparation_budget_usd": 0.0,
+  "preparation_expenditure_usd": 0.0,
+  "paid_benchmark_execution": "not_run",
+  "ipr03_gate": "NOT_CLEARED",
+  "t013": "not_started",
+  "sealed_test_access": false,
+  "benchmark_authorization_enabled": false,
+  "maximum_proposed_expenditure_usd": 2.75,
+  "hardware_benchmark_envelope_usd": 3.0,
+  "cpu": {
+    "app_name": "routerinterp-ipr03-r4-cpu-benchmark",
+    "function": "run_cpu_benchmark_remote",
+    "reservation_usd": 1.0,
+    "conservative_limit_estimate_usd": 0.5010224,
+    "resources": {
+      "cpu_cores": 8.0,
+      "memory_gib": 32.0,
+      "gpu": null,
+      "timeout_seconds": 1800,
+      "max_containers": 1,
+      "retries": 0,
+      "single_use_containers": true
+    },
+    "image": "debian_slim_python_3.12 with numpy==2.5.5, scikit-learn==1.6.1, torch==2.6.0 CPU",
+    "output_path": "ipr03_r4_2/cpu_benchmark/IPR-03-R4_2-cpu-benchmark-80b31767ed7a",
+    "launch_command": "IPR03_R4_PAID_EXECUTE=1 IPR03_R4_BENCHMARK_EXECUTE=1 .venv/bin/python -c 'from modal_jobs.ipr03_r4_cpu_benchmark import launch_detached_cpu_benchmark; print(launch_detached_cpu_benchmark({\"run_id\": \"IPR-03-R4.2-cpu-benchmark\"}))'"
+  },
+  "gpu": {
+    "app_name": "routerinterp-ipr03-r4-gpu-benchmark",
+    "function": "run_gpu_benchmark_remote",
+    "reservation_usd": 1.75,
+    "conservative_limit_estimate_usd": 1.6722356,
+    "resources": {
+      "gpu": "L40S",
+      "cpu_cores": 4.0,
+      "memory_gib": 48.0,
+      "timeout_seconds": 1800,
+      "max_containers": 1,
+      "retries": 0,
+      "single_use_containers": true
+    },
+    "image": "pinned Path-C image",
+    "output_path": "ipr03_r4_2/gpu_benchmark/IPR-03-R4_2-gpu-benchmark-40218bba02d9",
+    "launch_command": "IPR03_R4_PAID_EXECUTE=1 IPR03_R4_BENCHMARK_EXECUTE=1 .venv/bin/python -c 'from modal_jobs.ipr03_r4_gpu_benchmark import launch_detached_gpu_benchmark; print(launch_detached_gpu_benchmark({\"run_id\": \"IPR-03-R4.2-gpu-benchmark\"}))'"
+  },
+  "remote_inputs": {
+    "discovery_texts": {
+      "path": "execution_records/ipr_03_r4_2/inputs/discovery_texts.json",
+      "sha256": "267ac52c165c1f21db035f161888e2b1cdb9af585fe29ba1584b83fdeaf8aa9a",
+      "n_records": 840,
+      "partition": "discovery"
+    },
+    "committed_evidence_manifest": {
+      "path": "execution_records/ipr_03_r4_2/inputs/committed_evidence_manifest.json",
+      "sha256": "f00ebd26aac7a5b66b3a67dd682d9931f9206139cad2c2fe99db13beb17f5fbf",
+      "n_records": 840
+    },
+    "git_checkout_required": false
+  },
+  "worker_artifacts": [
+    "benchmark.json",
+    "runtime_inventory.json",
+    "artifact_seal.json"
+  ],
+  "outstanding_blockers": "execution_records/ipr_03_r4_2/outstanding_blockers.json"
+}

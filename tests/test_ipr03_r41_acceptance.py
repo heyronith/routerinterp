@@ -394,7 +394,13 @@ def test_authorized_benchmark_launch_uses_lifecycle(kind, tmp_path, monkeypatch)
     volume = tmp_path / "remote"
     volume.mkdir()
     (volume / "benchmark.json").write_text('{"ok": true}\n')
-    remote = f"ipr03_r4/{kind}_benchmark"
+    from routerinterp.representations.ipr03_r4.benchmark import (
+        output_path,
+        write_artifact_seal,
+    )
+
+    write_artifact_seal(volume)
+    remote = output_path(kind, f"r41-{kind}-benchmark")
     backend = MockExternalBackend(
         call_results={"fc-mock-ipr03-r4": {"ok": True}},
         volume_trees={remote: volume},
@@ -417,6 +423,7 @@ def test_authorized_benchmark_launch_uses_lifecycle(kind, tmp_path, monkeypatch)
 
 
 def test_cpu_benchmark_measures_nested_analysis_at_discovery_dimension():
+
     from modal_jobs.ipr03_r4_cpu_benchmark import benchmark_nested_analysis
 
     out = benchmark_nested_analysis(
@@ -424,7 +431,10 @@ def test_cpu_benchmark_measures_nested_analysis_at_discovery_dimension():
     )
     assert out["workload"] == "nested_contrast_analysis"
     assert out["dim"] == 1536
+    assert out["n_records"] == 56
+    assert out["ok"] is True
     assert out["measured_seconds_per_nested_unit"] > 0
+    assert out["residualized_direction_present"] is True
     assert "residualized_direction" in out["includes"]
 
 
