@@ -26,6 +26,7 @@ from routerinterp.representations.ipr03_r1.infrastructure import (
 )
 from routerinterp.representations.ipr03_r1.lexical_controls import (
     build_lexical_control_ensemble,
+    stable_lexical_seed,
 )
 from routerinterp.representations.ipr03_r1.spec import (
     DISCRIMINANT_DIRECTION_FAMILIES,
@@ -409,6 +410,9 @@ def freeze_direction_exports(
     lexical_texts: list[str] | None = None,
     lexical_labels: np.ndarray | None = None,
     records: list[dict[str, Any]] | None = None,
+    lexical_features_by_iter: dict[int, np.ndarray] | None = None,
+    lexical_topics: list[str] | None = None,
+    production_lexical: bool = False,
 ) -> dict[str, Any]:
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -450,6 +454,20 @@ def freeze_direction_exports(
             "path": "desperation_orthogonal_to_relaxation.npy",
         }
     # Per-construct / per-iteration lexical ensembles
+    lexical_iteration = pipeline_result.get("selected_iteration")
+    if production_lexical:
+        if lexical_iteration is None:
+            raise ValueError("production lexical controls require selected_iteration")
+        lexical_iteration = int(lexical_iteration)
+        available = {
+            int(key): value for key, value in (lexical_features_by_iter or {}).items()
+        }
+        if lexical_iteration not in available:
+            raise ValueError(
+                "production lexical controls require activations at intervention "
+                f"iteration {lexical_iteration}"
+            )
+        lexical_features = np.asarray(available[lexical_iteration], dtype=np.float64)
     if (
         lexical_features is not None
         and lexical_texts is not None
@@ -466,14 +484,31 @@ def freeze_direction_exports(
                     labels=labels,
                     category_mask=mask,
                     n_directions=32,
-                    seed=hash(construct) % (2**31),
+                    seed=(
+                        stable_lexical_seed(construct, lexical_iteration)
+                        if production_lexical
+                        else hash(construct) % (2**31)
+                    ),
                     construct=construct,
-                    iteration=pipeline_result.get("selected_iteration"),
+                    iteration=lexical_iteration,
+                    topics=lexical_topics,
+                    require_held_out_predictability=production_lexical,
                 )
                 frozen["lexical_controls"][construct] = {
                     "n": lex["n_directions"],
                     "ensemble_sha256": lex["ensemble_sha256"],
                     "median_pairwise_abs_cosine": lex["median_pairwise_abs_cosine"],
+                    "iteration": lexical_iteration,
+                    "seed": lex.get("seed"),
+                    "held_out_predictability_required": bool(production_lexical),
+                    "min_held_out_lexical_predictability": (
+                        min(
+                            float(item["held_out_lexical_predictability"])
+                            for item in lex["directions"]
+                        )
+                        if production_lexical
+                        else None
+                    ),
                 }
                 (output_dir / f"lexical_{construct}.json").write_text(
                     json.dumps(lex, indent=2, sort_keys=True, default=str) + "\n",

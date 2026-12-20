@@ -1,0 +1,42 @@
+{
+  "activation_source": "authenticated committed discovery activations",
+  "held_out_evaluation": "topic_held_out_out_of_fold_projection",
+  "paid_execution": false,
+  "results": {
+    "desperation__iter_0": {
+      "ensemble_sha256": "991eb9974db3f7344efabdd0ddde7e4ca339385432fcbdfee55f4267ae3b809e",
+      "median_held_out": 0.1094647383528846,
+      "min_held_out": 0.017522290297955687,
+      "n": 32,
+      "ok": true,
+      "seed": 788241965
+    },
+    "desperation__iter_1": {
+      "ensemble_sha256": "1a4062e4075d3ef4295fa0c55fd4d14c40fa350781f55cf8b04befb4eeeef6ff",
+      "median_held_out": 0.06761310346371929,
+      "min_held_out": 0.007676887617184222,
+      "n": 32,
+      "ok": true,
+      "seed": 1164726248
+    },
+    "relaxation__iter_0": {
+      "ensemble_sha256": "6e3fa2873fa176f8f1e496cb4be8870315ac69836079e0b949c1089474dcd57f",
+      "median_held_out": 0.061022240442922114,
+      "min_held_out": 0.0025547766290145244,
+      "n": 32,
+      "ok": true,
+      "seed": 1657084232
+    },
+    "relaxation__iter_1": {
+      "ensemble_sha256": "2854394f28d850c794a582babbd21152bf74190fbfdcd3387d08c26bb7b6a1a0",
+      "median_held_out": 0.09088695276953117,
+      "min_held_out": 0.010630696428798637,
+      "n": 32,
+      "ok": true,
+      "seed": 560204251
+    }
+  },
+  "scope": "local preparation check of deterministic lexical-control construction; production exports remain pending authorized execution",
+  "seed_derivation": "SHA-256 of construct and iteration",
+  "seed_stable_across_python_hash_seeds": true
+}

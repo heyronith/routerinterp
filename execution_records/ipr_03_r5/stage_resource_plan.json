@@ -1,0 +1,91 @@
+{
+  "paid_execution_authorized": false,
+  "stages": {
+    "cpu_statistical_analysis": {
+      "benchmark_source": "execution_records/ipr_03_r4_2/lifecycle/cpu/IPR-03-R4.2-cpu-benchmark/retrieved/IPR-03-R4_2-cpu-benchmark-80b31767ed7a/benchmark.json",
+      "benchmark_unit_bootstrap": 32,
+      "benchmark_unit_permutations": 2,
+      "benchmark_unit_seconds": 529.816062352,
+      "command": ".venv/bin/python modal_jobs/ipr03_r5_stages.py --stage cpu_statistical_analysis",
+      "cpu_cores": 8,
+      "entrypoint": "modal_jobs/ipr03_r5_stages.py",
+      "historical_envelope_usd": 25.0,
+      "hourly_usd": 0.633024,
+      "limitation": "The accepted CPU benchmark measured a complete unit at 32 bootstrap replicates and 2 permutations. It did not separate bootstrap and permutation cost, so production duration at 2,000 bootstrap replicates and 200 permutations remains unmeasured. The historical $25 envelope is retained as the proposed ceiling, and bounded chunks are required.",
+      "measured_process_speedup_4_workers": 2.312078539,
+      "memory_gib": 32,
+      "n_bootstrap": 2000,
+      "n_permutations": 200,
+      "n_units": 105,
+      "parallel_backend": "ProcessPoolExecutor",
+      "proposed_ceiling_usd": 25.0,
+      "reduced_setting_serial_seconds_for_105_units": 55633.354397279,
+      "stage": "cpu_statistical_analysis",
+      "timeout_seconds_per_invocation": 7200.0
+    },
+    "gpu_engineering_validation": {
+      "benchmark_source": "execution_records/ipr_03_r4_2_d/gpu_verification.json",
+      "checkpoint_overhead_fraction": 0.1,
+      "checkpoint_overhead_seconds": 250.3463639030001,
+      "command": ".venv/bin/python modal_jobs/ipr03_r5_stages.py --stage gpu_engineering_validation",
+      "cpu_cores": 4,
+      "entrypoint": "modal_jobs/ipr03_r5_stages.py",
+      "forward_seconds": 2414.606342148001,
+      "gpu": "L40S",
+      "historical_envelope_usd": 15.0,
+      "hourly_usd": 2.563056,
+      "limitation": "Checkpoint overhead was not separately timed by the GPU benchmark; a 10% allowance is included.",
+      "measured_seconds_per_forward_by_sequence_length": {
+        "127": 0.6431364451250001,
+        "173": 0.7163550572500004,
+        "202": 0.7621863453750004
+      },
+      "memory_gib": 48,
+      "model_load_seconds_per_invocation": 44.428648441,
+      "model_load_seconds_total": 88.857296882,
+      "n_condition_forwards": 3168,
+      "n_engineering_packs": 792,
+      "planning_rate_basis": "slowest measured sequence length, 202 tokens",
+      "planning_seconds_per_forward": 0.7621863453750004,
+      "projected_invocations": 2,
+      "projected_seconds": 2753.810002933001,
+      "projected_usd": 1.9606025696881795,
+      "proposed_ceiling_usd": 2.95,
+      "stage": "gpu_engineering_validation",
+      "timeout_seconds_per_invocation": 3600.0
+    },
+    "routing_trace_audit_and_reextraction": {
+      "audit": {
+        "cpu_cores": 8,
+        "hourly_usd": 0.633024,
+        "maximum_runtime_seconds": 1800.0,
+        "memory_gib": 32,
+        "proposed_ceiling_usd": 0.63,
+        "resource": "CPU",
+        "volume_directory": "t012/T012-B-routing-extraction-pilot"
+      },
+      "command": ".venv/bin/python modal_jobs/ipr03_r5_stages.py --stage routing_trace_audit",
+      "entrypoint": "modal_jobs/ipr03_r5_stages.py",
+      "reextraction": {
+        "authorization": "separate authorization required; not launched",
+        "justification": "The committed T012 routing manifest contains 120 records from calmness, desperation, frustration and relaxation. Natural contrasts also require anxiety and fear, and each natural-contrast category has 120 discovery records. Records without routing traces cannot contribute matched-pair routing differences.",
+        "n_records": 600,
+        "natural_contrast_categories": [
+          "anxiety",
+          "calmness",
+          "desperation",
+          "fear",
+          "frustration",
+          "relaxation"
+        ],
+        "proportional_usd": 0.69237,
+        "proposed_ceiling_usd": 1.39,
+        "reference_cost_usd": 0.138474,
+        "reference_records": 120,
+        "required": true
+      },
+      "stage": "routing_trace_audit_and_reextraction"
+    }
+  },
+  "task": "IPR-03-R5"
+}

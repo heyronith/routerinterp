@@ -65,6 +65,7 @@ def compute_natural_contrasts(
     *,
     fixture_inputs: bool,
     trace_dir: str | Path | None = None,
+    intervention_iteration: int | None = None,
 ) -> dict[str, Any]:
     """Match natural contrasts and, when traces are present, routing differences."""
     root = repo_root()
@@ -112,24 +113,34 @@ def compute_natural_contrasts(
         manifest = json.loads(manifest_raw)
         manifest_sha = hashlib.sha256(manifest_raw).hexdigest()
         if trace_dir is not None:
+            from routerinterp.representations.ipr03_r5.routing import (
+                load_window_profiles,
+                measurement_iteration,
+            )
+
+            if intervention_iteration is None:
+                raise PreflightError(
+                    "natural routing contrasts require the locked "
+                    "intervention iteration"
+                )
             directory = Path(trace_dir)
             for rid, meta in (manifest.get("records") or {}).items():
                 rel = meta.get("routing_json_volume_relpath")
-                if not rel:
-                    continue
-                path = directory / str(rel)
-                if not path.is_file():
+                if rel and not (directory / str(rel)).is_file():
                     raise PreflightError(f"authenticated routing trace missing: {rel}")
-                loaded = _load_trace(path, expected_sha256=meta.get("routing_sha256"))
-                trace_hashes[rid] = loaded["sha256"]
-                sites = loaded["data"].get("sites") or loaded["data"].get("routing")
-                if isinstance(sites, dict):
-                    vectors = []
-                    for site in sites.values():
-                        if isinstance(site, dict) and "indices" in site:
-                            vectors.append(_dense(site, 25))
-                    if vectors:
-                        routing_by_record[rid] = np.stack(vectors)
+            routing_by_record, trace_audit = load_window_profiles(
+                directory,
+                manifest=manifest,
+                evidence=evidence,
+                measurement_iteration_value=measurement_iteration(
+                    intervention_iteration
+                ),
+            )
+            trace_hashes = {
+                rid: row["retrospective_routing_sha256"]
+                for rid, row in trace_audit.items()
+                if "retrospective_routing_sha256" in row
+            }
     matches = {}
     missing_ids = [
         str(r["record_id"])
@@ -153,7 +164,8 @@ def compute_natural_contrasts(
                 negative_category=negative,
                 tokenizer_ids_by_record=tokenizer_ids,
             )
-            matches[f"{positive}_versus_{negative}"].pop("pairs", None)
+            if fixture_inputs:
+                matches[f"{positive}_versus_{negative}"].pop("pairs", None)
 
     routing_status = (
         "computed_from_authenticated_traces"
@@ -171,27 +183,30 @@ def compute_natural_contrasts(
     if not fixture_inputs:
         body["routing_manifest"] = str(ROUTING_MANIFEST)
         body["routing_manifest_sha256"] = manifest_sha
-    if routing_by_record:
-        shifts = {}
-        index = {str(r["record_id"]): i for i, r in enumerate(enriched)}
-        for positive, negative in NATURAL_PAIRS:
-            pos = [
-                routing_by_record[rid]
-                for rid, i in index.items()
-                if rid in routing_by_record
-                and str(enriched[i]["research_category"]).lower() == positive
-            ]
-            neg = [
-                routing_by_record[rid]
-                for rid, i in index.items()
-                if rid in routing_by_record
-                and str(enriched[i]["research_category"]).lower() == negative
-            ]
-            if pos and neg:
-                shifts[f"{positive}_versus_{negative}"] = (
-                    np.mean(pos, axis=0) - np.mean(neg, axis=0)
-                ).tolist()
-        body["routing_shifts"] = shifts
+    if not fixture_inputs and trace_dir is not None:
+        from routerinterp.representations.ipr03_r5.routing import matched_pair_routing
+
+        paired = matched_pair_routing(
+            enriched,
+            tokenizer_ids_by_record=tokenizer_ids,
+            profiles=routing_by_record,
+            intervention_iteration=int(intervention_iteration),
+        )
+        body["matched_pair_routing"] = paired
+        body["routing_shifts"] = {
+            name: row["signed_routing_difference"]
+            for name, row in paired["contrasts"].items()
+            if row["signed_routing_difference"] is not None
+        }
+        body["routing_trace_hash_provenance"] = (
+            "retrospective_audit_hash; not an original extraction-time seal"
+        )
+        body["routing_status"] = (
+            "computed_from_matched_pairs"
+            if body["routing_shifts"]
+            else "matched_pair_routing_unavailable"
+        )
+    body.pop("natural_contrast_sha256", None)
     canonical = json.dumps(body, sort_keys=True, separators=(",", ":"), default=str)
     body["natural_contrast_sha256"] = hashlib.sha256(canonical.encode()).hexdigest()
     return body

@@ -29,6 +29,7 @@ from routerinterp.representations.ipr03_r2.spec import TASK_ID
 from routerinterp.representations.ipr03_r4.chunking import build_chunk_plan
 from routerinterp.representations.ipr03_r4.engineering_model import (
     load_verified_path_c_engineering_model,
+    paired_prompt_comparison,
     run_p2_engineering_campaign,
 )
 from routerinterp.representations.ipr03_r4.spec import (
@@ -88,6 +89,12 @@ def _merge_dose_chunks(parts: list[dict[str, Any]]) -> dict[str, Any]:
         survival = [s for piece in pieces for s in piece["prompt_reinjection"]]
         realizations = [r for piece in pieces for r in piece["prompt_realizations"]]
         matches = [m for piece in pieces for m in piece["controls_matched_by_prompt"]]
+        prompt_archive = [
+            item for piece in pieces for item in piece.get("prompt_archive") or []
+        ]
+        control_archive = [
+            item for piece in pieces for item in piece.get("control_archive") or []
+        ]
         treat_mass = {
             key: float(np.mean([m[key] for m in masses]))
             for key in ("A", "B", "C", "D")
@@ -134,6 +141,12 @@ def _merge_dose_chunks(parts: list[dict[str, Any]]) -> dict[str, Any]:
                 )
                 if len(ctrl)
                 else False,
+                "prompt_archive": prompt_archive,
+                "control_archive": control_archive,
+                "paired_prompt_comparison": paired_prompt_comparison(
+                    effects,
+                    [match.get("control_effects_B_minus_C") or [] for match in matches],
+                ),
             }
         )
     forwards = sum(int(part.get("chunk_condition_forwards") or 0) for part in parts)
@@ -192,8 +205,43 @@ def gpu_engineering_worker(
         if dim <= 0:
             raise PreflightError("model.cfg.model_dim missing")
 
-        acts = np.asarray(payload["activations"], dtype=np.float64)
-        routed = np.asarray(payload["routed_to_expert"])
+        input_authentication: dict[str, Any] | None = None
+        if fixture_model is None:
+            from routerinterp.representations.ipr03_r4.benchmark import (
+                load_authenticated_discovery,
+            )
+            from routerinterp.representations.ipr03_r5.engineering_inputs import (
+                authenticate_engineering_inputs,
+            )
+
+            production_payload = dict(payload)
+            if "activations" not in production_payload:
+                discovery = load_authenticated_discovery()
+                iteration = int(getattr(model, "intervention_iteration", 0))
+                production_payload["activations"] = discovery["features_by_iter"][
+                    iteration
+                ].tolist()
+                production_payload["activation_record_ids"] = [
+                    str(record["record_id"]) for record in discovery["records"]
+                ]
+            trace_dir = Path(
+                str(
+                    payload.get("routing_trace_dir")
+                    or "/models/t012/T012-B-routing-extraction-pilot"
+                )
+            )
+            input_authentication = authenticate_engineering_inputs(
+                production_payload,
+                trace_dir=trace_dir,
+                intervention_iteration=int(getattr(model, "intervention_iteration", 0)),
+            )
+            acts = np.asarray(input_authentication["activations"], dtype=np.float64)
+            routed = np.asarray(input_authentication["routed_to_expert"])
+            token_batches = input_authentication["token_batches"]
+        else:
+            acts = np.asarray(payload["activations"], dtype=np.float64)
+            routed = np.asarray(payload["routed_to_expert"])
+            token_batches = payload.get("token_batches")
         if acts.shape[1] != dim:
             raise PreflightError(f"activation dim {acts.shape[1]} != model dim {dim}")
 
@@ -201,10 +249,15 @@ def gpu_engineering_worker(
         n_doses = int(payload.get("n_doses") or P2F1_MIN_DOSES)
         n_controls = int(payload.get("n_controls") or N_ISOTROPIC_CONTROLS_P2F1)
         doses = list(payload.get("doses") or np.linspace(0.25, 2.0, n_doses))
-        token_batches = payload.get("token_batches")
-        if not token_batches:
-            # Deterministic token ids from prompt index (fixture-safe)
+        if fixture_model is not None and not token_batches:
+            # Fixture-only token ids. Production refuses missing authenticated prompts.
             token_batches = [list(range(8 + i, 8 + i + 16)) for i in range(n_prompts)]
+        if not token_batches:
+            raise PreflightError(
+                "production GPU engineering requires authenticated token batches"
+            )
+        if fixture_model is None:
+            n_prompts = len(token_batches)
         if len(token_batches) < P2F1_MIN_PROMPTS:
             raise PreflightError("P2-F1 requires ≥8 token batches/prompts")
 
@@ -336,6 +389,31 @@ def gpu_engineering_worker(
         result["natural_value_patching"] = natural_value_patching_prep()
         result["min_packs_gate"] = MIN_ENGINEERING_PACKS
         result["min_forwards_gate"] = MIN_CONDITION_FORWARDS
+        if input_authentication is not None:
+            result["input_authentication"] = {
+                key: value
+                for key, value in input_authentication.items()
+                if key not in {"activations", "routed_to_expert", "token_batches"}
+            }
+        for row in result["p2f1"]["doses"]:
+            archive_path = output_dir / (
+                f"prompt_control_archive_dose_{float(row['dose']):g}.json"
+            )
+            archive_path.write_text(
+                json.dumps(
+                    {
+                        "dose": row["dose"],
+                        "prompt_archive": row.get("prompt_archive") or [],
+                        "control_archive": row.get("control_archive") or [],
+                        "paired_prompt_comparison": row.get("paired_prompt_comparison"),
+                    },
+                    indent=2,
+                    sort_keys=True,
+                    default=str,
+                )
+                + "\n",
+                encoding="utf-8",
+            )
 
         (output_dir / "engineering.json").write_text(
             json.dumps(result, indent=2, sort_keys=True, default=str) + "\n",
@@ -351,9 +429,21 @@ def gpu_engineering_worker(
             "termination_checked": False,
             "verified_termination": False,
         }
+        summary["run_id"] = payload.get("run_id")
+        summary["output_path"] = payload.get("output_path")
         (output_dir / "summary.json").write_text(
             json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8"
         )
+        from routerinterp.representations.ipr03_r4.benchmark import write_artifact_seal
+
+        write_artifact_seal(output_dir)
+        if str(output_dir).startswith("/models/"):
+            try:
+                import modal
+
+                modal.Volume.from_name("routerinterp-models").commit()
+            except Exception:  # noqa: BLE001
+                pass
         return {**summary, "result": result}
     except Exception as exc:  # noqa: BLE001
         failure_dir.mkdir(parents=True, exist_ok=True)

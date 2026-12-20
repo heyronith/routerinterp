@@ -1,0 +1,42 @@
+{
+  "task": "IPR-03-R5",
+  "ipr03_cleared": false,
+  "paid_execution_authorized": false,
+  "pending_empirical_acceptance": [
+    {
+      "id": "cpu_production_analysis_execution",
+      "status": "pending",
+      "criterion": "Authorized Modal execution completes all 105 frozen contrast/iteration units with 2,000 bootstrap replicates and at least 200 permutations, aggregates authenticated checkpoints, exports directions and lexical controls, and writes the artifact lock."
+    },
+    {
+      "id": "cpu_production_runtime",
+      "status": "pending",
+      "criterion": "Production runtime at 2,000 bootstrap replicates and 200 permutations is measured. The accepted benchmark used 32 bootstrap replicates and 2 permutations."
+    },
+    {
+      "id": "gpu_engineering_routing_labels",
+      "status": "unresolved",
+      "criterion": "Authenticated routing labels for target expert 0 must contain routed and unrouted states. In the downloaded T012 traces, expert 0 is not selected at the last story token in layers 8-10 at intervention iteration 0 for any of the 120 records. At iteration 1 it is selected for one record. Production GPU engineering refuses this degenerate label set."
+    },
+    {
+      "id": "gpu_engineering_execution",
+      "status": "pending",
+      "criterion": "Authorized Modal execution completes the P2-F1/P2-F2 campaign with authenticated inputs, disjoint estimation and evaluation prompts, realized-norm matching, A-D computation, archived prompt and control evidence, and paired prompt-level comparisons."
+    },
+    {
+      "id": "volume_side_routing_audit",
+      "status": "pending",
+      "criterion": "The routing-trace audit executes on Modal against the mounted volume. Preparation inspected files downloaded from that volume."
+    },
+    {
+      "id": "targeted_routing_reextraction",
+      "status": "pending_separate_authorization",
+      "criterion": "600 natural-contrast discovery records lack T012 routing traces, including all 120 anxiety and all 120 fear records. Re-extraction requires separate authorization."
+    },
+    {
+      "id": "billing_settlement",
+      "status": "pending",
+      "criterion": "Each future paid stage records initial billing as provisional and completes a documented settlement recheck before final expenditure reconciliation."
+    }
+  ]
+}

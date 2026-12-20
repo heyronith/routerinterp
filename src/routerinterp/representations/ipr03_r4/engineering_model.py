@@ -7,6 +7,8 @@ from caller-supplied constants.
 
 from __future__ import annotations
 
+import hashlib
+import json
 from dataclasses import dataclass, field
 from typing import Any, Protocol
 
@@ -674,6 +676,45 @@ def load_verified_path_c_engineering_model(
     return PathCEngineeringAdapter(model=model, load_meta=meta)
 
 
+def paired_prompt_comparison(
+    treatment_effects: list[float],
+    control_effects_by_prompt: list[list[float]],
+) -> dict[str, Any]:
+    """Pair each prompt's treatment effect with that prompt's isotropic controls."""
+    if len(treatment_effects) != len(control_effects_by_prompt):
+        raise PreflightError("paired comparison requires controls for every prompt")
+    rows = []
+    differences = []
+    for index, (treatment, controls) in enumerate(
+        zip(treatment_effects, control_effects_by_prompt, strict=True)
+    ):
+        if not controls:
+            raise PreflightError(f"prompt {index} has no isotropic control effects")
+        control_mean = float(np.mean(np.asarray(controls, dtype=np.float64)))
+        difference = float(treatment) - control_mean
+        differences.append(difference)
+        rows.append(
+            {
+                "prompt_index": index,
+                "treatment_B_minus_C": float(treatment),
+                "isotropic_control_mean_B_minus_C": control_mean,
+                "n_controls": len(controls),
+                "paired_difference": difference,
+            }
+        )
+    values = np.asarray(differences, dtype=np.float64)
+    mean = float(values.mean())
+    se = float(values.std(ddof=1) / np.sqrt(len(values))) if len(values) > 1 else 0.0
+    return {
+        "unit": "prompt",
+        "comparison": "treatment_B_minus_C_minus_mean_isotropic_control_B_minus_C",
+        "prompts": rows,
+        "mean_paired_difference": mean,
+        "ci95": [mean - 1.96 * se, mean + 1.96 * se],
+        "n_prompts": len(rows),
+    }
+
+
 def run_p2_engineering_campaign(
     model: EngineeringModel,
     *,
@@ -715,6 +756,8 @@ def run_p2_engineering_campaign(
         prompt_survival = []
         prompt_matches = []
         control_effects: list[float] = []
+        prompt_archives = []
+        control_archives = []
         # Full grid: prompts × (1 treatment + n_controls) per dose → ≥8×3×33 packs
         for pi, tokens in enumerate(token_batches):
             treat = model.run_abcd_pack(
@@ -751,7 +794,25 @@ def run_p2_engineering_campaign(
             prompt_reinj.append(treat["reinjection_post_norm"])
             prompt_realizations.append(realized_treat)
             prompt_survival.append(treat.get("reinjection") or {})
+            prompt_archives.append(
+                {
+                    "prompt_index": pi,
+                    "token_sequence_sha256": hashlib.sha256(
+                        json.dumps(
+                            [int(x) for x in np.asarray(tokens).reshape(-1)],
+                            separators=(",", ":"),
+                        ).encode()
+                    ).hexdigest(),
+                    "kind": "treatment",
+                    "realized": realized_treat,
+                    "expert_mass": treat["expert_mass"],
+                    "expert_weight_profiles": treat.get("expert_weight_profiles"),
+                    "reinjection": treat.get("reinjection"),
+                    "conditions": ["A", "B", "C", "D"],
+                }
+            )
             n_control_matched = 0
+            prompt_control_effects = []
             for ci, ctrl in enumerate(controls):
                 planned = matched["controls"][ci]
                 scale = float(planned.get("scale") or 0.0)
@@ -777,12 +838,34 @@ def run_p2_engineering_campaign(
                 n_control_matched += 1
                 cm = cpack["expert_mass"]
                 control_effects.append(float(cm["B"] - cm["C"]))
+                prompt_control_effects.append(float(cm["B"] - cm["C"]))
+                control_archives.append(
+                    {
+                        "prompt_index": pi,
+                        "token_sequence_sha256": hashlib.sha256(
+                            json.dumps(
+                                [int(x) for x in np.asarray(tokens).reshape(-1)],
+                                separators=(",", ":"),
+                            ).encode()
+                        ).hexdigest(),
+                        "control_index": ci,
+                        "kind": "isotropic_control",
+                        "requested_scale": scale,
+                        "realized": cpack["realized"],
+                        "expert_mass": cm,
+                        "expert_weight_profiles": cpack.get("expert_weight_profiles"),
+                        "reinjection": cpack.get("reinjection"),
+                        "effect_B_minus_C": float(cm["B"] - cm["C"]),
+                        "conditions": ["A", "B", "C", "D"],
+                    }
+                )
             prompt_matches.append(
                 {
                     "prompt_index": pi,
                     "n_controls": len(controls),
                     "n_matched": n_control_matched,
                     "carried_state_norm": float(np.linalg.norm(carried_arr)),
+                    "control_effects_B_minus_C": prompt_control_effects,
                 }
             )
 
@@ -870,6 +953,12 @@ def run_p2_engineering_campaign(
                 "ci95": [ci_low, ci_high],
                 "ci_excludes_0": bool(ci_low > 0 or ci_high < 0),
                 "exceeds_isotropic_controls": exceeds_controls,
+                "prompt_archive": prompt_archives,
+                "control_archive": control_archives,
+                "paired_prompt_comparison": paired_prompt_comparison(
+                    prompt_effects,
+                    [match["control_effects_B_minus_C"] for match in prompt_matches],
+                ),
             }
         )
 

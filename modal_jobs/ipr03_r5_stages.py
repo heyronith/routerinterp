@@ -1,0 +1,353 @@
+"""Executable IPR-03-R5 stages. Paid execution is refused until authorization."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT / "src") not in sys.path:
+    sys.path.insert(0, str(ROOT / "src"))
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from routerinterp.execution.budget import PreflightError  # noqa: E402
+from routerinterp.representations.ipr03_r2.authorization import (  # noqa: E402
+    CPU_ANALYSIS_EXECUTE_ENV,
+    GPU_ENGINEERING_EXECUTE_ENV,
+    PAID_EXECUTE_ENV,
+    require_cpu_authorized,
+    require_gpu_authorized,
+)
+from routerinterp.representations.ipr03_r4.benchmark import (  # noqa: E402
+    DISCOVERY_EVIDENCE,
+    DISCOVERY_TEXT_FILE,
+    EVIDENCE_MANIFEST,
+    ROUTING_MANIFEST,
+    write_artifact_seal,
+)
+from routerinterp.representations.ipr03_r5.planning import stage_plan  # noqa: E402
+
+STAGES = (
+    "cpu_statistical_analysis",
+    "gpu_engineering_validation",
+    "routing_trace_audit",
+)
+
+PACKAGED_INPUTS = (
+    ("src", "/root/src", "directory"),
+    ("modal_jobs", "/root/modal_jobs", "directory"),
+    ("configs", "/root/configs", "directory"),
+    ("pyproject.toml", "/root/pyproject.toml", "file"),
+    (str(DISCOVERY_EVIDENCE), f"/root/{DISCOVERY_EVIDENCE}", "directory"),
+    (str(ROUTING_MANIFEST), f"/root/{ROUTING_MANIFEST}", "file"),
+    (str(DISCOVERY_TEXT_FILE), f"/root/{DISCOVERY_TEXT_FILE}", "file"),
+    (str(EVIDENCE_MANIFEST), f"/root/{EVIDENCE_MANIFEST}", "file"),
+    (
+        "execution_records/ipr_03_r4_1/methodology_lock.json",
+        "/root/execution_records/ipr_03_r4_1/methodology_lock.json",
+        "file",
+    ),
+    (
+        "execution_records/ipr_03_r4_1/methodology_lock_expected_sha256.txt",
+        "/root/execution_records/ipr_03_r4_1/methodology_lock_expected_sha256.txt",
+        "file",
+    ),
+)
+
+
+def image_contents() -> list[dict[str, str]]:
+    return [
+        {"local": local, "remote": remote, "kind": kind}
+        for local, remote, kind in PACKAGED_INPUTS
+    ]
+
+
+def require_stage_authorized(stage: str) -> None:
+    if stage not in STAGES:
+        raise PreflightError(f"unknown IPR-03-R5 stage: {stage}")
+    if stage == "gpu_engineering_validation":
+        require_gpu_authorized()
+    else:
+        require_cpu_authorized()
+
+
+def routing_trace_audit_worker(payload: dict[str, Any]) -> dict[str, Any]:
+    require_stage_authorized("routing_trace_audit")
+    from routerinterp.representations.ipr03_r5.routing import (
+        audit_routing_trace_directory,
+    )
+
+    trace_dir = Path(
+        str(payload.get("trace_dir") or "/models/t012/T012-B-routing-extraction-pilot")
+    )
+    output_dir = Path(
+        str(payload.get("output_dir") or "/models/ipr03_r5/routing_audit")
+    )
+    output_dir.mkdir(parents=True, exist_ok=True)
+    audit = audit_routing_trace_directory(
+        trace_dir,
+        intervention_iteration=int(payload.get("selected_iteration", 0)),
+    )
+    audit["run_id"] = payload.get("run_id")
+    audit["output_path"] = payload.get("output_path")
+    (output_dir / "routing_trace_audit.json").write_text(
+        json.dumps(audit, indent=2, sort_keys=True, default=str) + "\n",
+        encoding="utf-8",
+    )
+    write_artifact_seal(output_dir)
+    return {
+        "ok": bool(audit["ok"]),
+        "output_dir": str(output_dir),
+        "n_routing_files_present": audit["n_routing_files_present"],
+        "missing_natural_categories": audit["missing_natural_categories"],
+    }
+
+
+def describe() -> dict[str, Any]:
+    plan = stage_plan(600)
+    return {
+        "task": "IPR-03-R5",
+        "paid_execution_authorized": False,
+        "authorization_environment": {
+            "paid": PAID_EXECUTE_ENV,
+            "cpu": CPU_ANALYSIS_EXECUTE_ENV,
+            "gpu": GPU_ENGINEERING_EXECUTE_ENV,
+        },
+        "image_contents": image_contents(),
+        "lifecycle": "R4.2-D launch, monitoring, termination and nested retrieval",
+        "billing": "initial billing is provisional; settlement recheck required",
+        "plan": plan,
+    }
+
+
+def remote_output_path(stage: str, run_id: str) -> str:
+    safe = "".join(ch if ch.isalnum() or ch in "-_" else "_" for ch in run_id)
+    return f"ipr03_r5/{stage}/{safe}"
+
+
+def cpu_stage_worker(payload: dict[str, Any]) -> dict[str, Any]:
+    require_stage_authorized("cpu_statistical_analysis")
+    from routerinterp.representations.ipr03_r2.cpu_worker import cpu_analysis_worker
+
+    run_id = str(payload["run_id"])
+    remote = remote_output_path("cpu_statistical_analysis", run_id)
+    return cpu_analysis_worker(
+        {
+            **payload,
+            "run_id": run_id,
+            "output_path": remote,
+            "output_dir": f"/models/{remote}",
+            "fn2_lock_path": payload.get("fn2_lock_path")
+            or "/root/execution_records/ipr_03_r4_1/methodology_lock.json",
+            "routing_trace_dir": "/models/t012/T012-B-routing-extraction-pilot",
+            "measured_seconds_per_nested_unit": payload.get(
+                "measured_seconds_per_nested_unit", 34.479919854999935
+            ),
+            "measured_seconds_per_perm": payload.get(
+                "measured_seconds_per_perm", 529.816062352 / 2.0
+            ),
+        }
+    )
+
+
+def gpu_stage_worker(payload: dict[str, Any]) -> dict[str, Any]:
+    require_stage_authorized("gpu_engineering_validation")
+    from routerinterp.representations.ipr03_r2.gpu_worker import gpu_engineering_worker
+    from routerinterp.representations.t011_r2.t010_reuse import (
+        resolve_model_artifact_dir,
+    )
+
+    run_id = str(payload["run_id"])
+    remote = remote_output_path("gpu_engineering_validation", run_id)
+    artifact = resolve_model_artifact_dir(
+        payload.get("model_path"), volume_mount="/models", require_exists=True
+    )
+    return gpu_engineering_worker(
+        {
+            **payload,
+            "run_id": run_id,
+            "output_path": remote,
+            "output_dir": f"/models/{remote}",
+            "use_pretrained": True,
+            "model_path": str(artifact),
+            "routing_trace_dir": "/models/t012/T012-B-routing-extraction-pilot",
+        }
+    )
+
+
+def audit_stage_worker(payload: dict[str, Any]) -> dict[str, Any]:
+    run_id = str(payload["run_id"])
+    remote = remote_output_path("routing_trace_audit", run_id)
+    return routing_trace_audit_worker(
+        {
+            **payload,
+            "run_id": run_id,
+            "output_path": remote,
+            "output_dir": f"/models/{remote}",
+        }
+    )
+
+
+def _build_stage_image(stage: str) -> Any:
+    import modal
+
+    if stage == "gpu_engineering_validation":
+        from routerinterp.fidelity.calibration_runtime import (
+            attach_current_source_to_existing_image,
+        )
+        from routerinterp.representations.ipr03_r4.spec import PINNED_PATH_C_IMAGE_ID
+
+        image = attach_current_source_to_existing_image(
+            modal.Image.from_id(PINNED_PATH_C_IMAGE_ID)
+        )
+    else:
+        image = (
+            modal.Image.debian_slim(python_version="3.12")
+            .pip_install("numpy==2.5.5", "scikit-learn==1.6.1")
+            .pip_install(
+                "torch==2.6.0", index_url="https://download.pytorch.org/whl/cpu"
+            )
+        )
+    image = image.env({"PYTHONPATH": "/root/src:/root", "ROUTERINTERP_ROOT": "/root"})
+    for item in image_contents():
+        local = ROOT / item["local"]
+        if not local.exists():
+            raise PreflightError(f"stage image input missing locally: {local}")
+        if item["kind"] == "directory":
+            image = image.add_local_dir(str(local), remote_path=item["remote"])
+        else:
+            image = image.add_local_file(str(local), remote_path=item["remote"])
+    return image
+
+
+def launch_stage(
+    stage: str,
+    *,
+    run_id: str,
+    payload: dict[str, Any] | None = None,
+    reservation_usd: float,
+) -> dict[str, Any]:
+    """Launch one stage through the R4.2-D lifecycle after authorization."""
+    require_stage_authorized(stage)
+    import modal
+
+    from modal_jobs.ipr03_r4_cpu_analysis import CPU_SPEC
+    from modal_jobs.ipr03_r4_gpu_engineering import (
+        GPU_SPEC,
+        close_detached_app_context,
+        open_detached_app_context,
+    )
+    from routerinterp.execution.budget import function_kwargs_from_spec
+    from routerinterp.representations.ipr03_r4.benchmark import (
+        CPU_HOURLY_USD,
+        GPU_HOURLY_USD,
+    )
+    from routerinterp.representations.ipr03_r4.lifecycle import ProductionModalBackend
+    from routerinterp.representations.ipr03_r4.spec import (
+        MODAL_VOLUME_MOUNT,
+        MODAL_VOLUME_NAME,
+    )
+    from routerinterp.representations.ipr03_r5.lifecycle import execute_r5_lifecycle
+
+    workers = {
+        "cpu_statistical_analysis": cpu_stage_worker,
+        "gpu_engineering_validation": gpu_stage_worker,
+        "routing_trace_audit": audit_stage_worker,
+    }
+    resource = GPU_SPEC if stage == "gpu_engineering_validation" else CPU_SPEC
+    kind = {
+        "cpu_statistical_analysis": "cpu",
+        "gpu_engineering_validation": "gpu",
+        "routing_trace_audit": "routing_audit",
+    }[stage]
+    execute_env = (
+        GPU_ENGINEERING_EXECUTE_ENV
+        if stage == "gpu_engineering_validation"
+        else CPU_ANALYSIS_EXECUTE_ENV
+    )
+    remote = remote_output_path(stage, run_id)
+    volume = modal.Volume.from_name(MODAL_VOLUME_NAME, create_if_missing=False)
+    app = modal.App(name=f"routerinterp-ipr03-r5-{stage.replace('_', '-')}")
+    kwargs = function_kwargs_from_spec(resource)
+    kwargs.pop("max_inputs", None)
+    kwargs["single_use_containers"] = True
+    registered = app.function(
+        image=_build_stage_image(stage),
+        **kwargs,
+        volumes={MODAL_VOLUME_MOUNT: volume},
+        env={"ROUTERINTERP_ROOT": "/root", PAID_EXECUTE_ENV: "1", execute_env: "1"},
+    )(workers[stage])
+
+    def spawn(call_payload: dict[str, Any]) -> dict[str, Any]:
+        close_detached_app_context()
+        app_id = open_detached_app_context(app)
+        try:
+            call = registered.spawn(call_payload)
+        except BaseException:
+            close_detached_app_context()
+            raise
+        return {
+            "app_id": app_id,
+            "function_call_id": str(getattr(call, "object_id", "") or ""),
+        }
+
+    try:
+        return execute_r5_lifecycle(
+            kind=kind,
+            payload={**(payload or {}), "run_id": run_id, "output_path": remote},
+            backend=ProductionModalBackend(spawn_fn=spawn),
+            output_dir=ROOT / "execution_records/ipr_03_r5/lifecycle" / stage / run_id,
+            remote_volume_path=remote,
+            reservation_usd=float(reservation_usd),
+            run_id=run_id,
+            poll_timeout_seconds=float(resource.max_runtime_seconds) + 300.0,
+            hourly_usd=(
+                GPU_HOURLY_USD
+                if stage == "gpu_engineering_validation"
+                else CPU_HOURLY_USD
+            ),
+        )
+    finally:
+        close_detached_app_context()
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--stage", choices=STAGES)
+    parser.add_argument("--describe", action="store_true")
+    parser.add_argument("--run-id")
+    parser.add_argument("--reservation-usd", type=float)
+    parser.add_argument("--selected-iteration", type=int)
+    parser.add_argument("--assigned-chunk")
+    args = parser.parse_args(argv)
+    if args.describe or args.stage is None:
+        print(json.dumps(describe(), indent=2, sort_keys=True))
+        return 0
+    require_stage_authorized(args.stage)
+    if not args.run_id or args.reservation_usd is None:
+        raise PreflightError("stage launch requires --run-id and --reservation-usd")
+    payload: dict[str, Any] = {}
+    if args.selected_iteration is not None:
+        payload["selected_iteration"] = args.selected_iteration
+    if args.assigned_chunk is not None:
+        payload["assigned_chunk"] = args.assigned_chunk
+    result = launch_stage(
+        args.stage,
+        run_id=args.run_id,
+        payload=payload,
+        reservation_usd=args.reservation_usd,
+    )
+    print(json.dumps(result, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        raise SystemExit(main())
+    except PreflightError as exc:
+        print(str(exc), file=sys.stderr)
+        raise SystemExit(2) from exc

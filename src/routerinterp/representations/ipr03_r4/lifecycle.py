@@ -326,6 +326,8 @@ def _authorize(kind: str) -> None:
         require_gpu_authorized()
     elif kind in {"cpu_benchmark", "gpu_benchmark"}:
         require_benchmark_authorized()
+    elif kind == "routing_audit":
+        require_cpu_authorized()
     else:
         raise PreflightError(f"unknown lifecycle kind: {kind}")
 

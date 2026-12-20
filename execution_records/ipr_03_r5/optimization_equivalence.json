@@ -1,0 +1,15 @@
+{
+  "cache_hits": 120,
+  "cache_misses": 50,
+  "comparison": "run_single_contrast reference versus same function with lexical matrix cache",
+  "contrast": "desperation_versus_anxiety",
+  "input": "authenticated committed discovery records",
+  "iteration": 0,
+  "n_bootstrap": 8,
+  "n_permutations": 2,
+  "optimized_seconds": 60.07341312500648,
+  "outputs_identical": true,
+  "paid_execution": false,
+  "reference_seconds": 61.360743333003484,
+  "scope": "local preparation equivalence check at reduced resampling counts; production resampling counts remain 2000 bootstrap replicates and at least 200 permutations"
+}

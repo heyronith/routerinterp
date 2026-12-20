@@ -3,8 +3,14 @@
 from __future__ import annotations
 
 import json
+import os
 import threading
 from pathlib import Path
+
+try:
+    import fcntl
+except ImportError:  # pragma: no cover
+    fcntl = None  # type: ignore[assignment]
 from typing import Any
 
 import numpy as np
@@ -33,31 +39,42 @@ def write_chunk_checkpoint(
     path = root / f"chunk_{chunk_id}.json"
     path.write_text(json.dumps(payload, indent=2, sort_keys=True, default=str) + "\n")
     manifest = root / "checkpoint_manifest.json"
-    with _CHECKPOINT_LOCK:
-        entries: list[str] = []
-        if manifest.is_file():
-            raw = manifest.read_text(encoding="utf-8").strip()
-            if raw:
-                entries = list(json.loads(raw).get("chunks") or [])
-        if chunk_id not in entries:
-            entries.append(chunk_id)
-        # Atomic replace avoids empty-file reads under concurrent writers
-        tmp = manifest.with_suffix(".json.tmp")
-        tmp.write_text(
-            json.dumps(
-                {
-                    "ok": True,
-                    "chunks": entries,
-                    "resume_authorized_explicitly": True,
-                    "automatic_retry_forbidden": True,
-                },
-                indent=2,
-                sort_keys=True,
+    lock_path = root / "checkpoint_manifest.lock"
+    with _CHECKPOINT_LOCK, lock_path.open("a+", encoding="utf-8") as lock_file:
+        if fcntl is not None:
+            fcntl.flock(lock_file.fileno(), fcntl.LOCK_EX)
+        try:
+            entries: list[str] = []
+            if manifest.is_file():
+                raw = manifest.read_text(encoding="utf-8").strip()
+                if raw:
+                    entries = list(json.loads(raw).get("chunks") or [])
+            if chunk_id not in entries:
+                entries.append(chunk_id)
+            # Atomic replace avoids empty-file reads under concurrent writers.
+            # The temporary name is unique per process so processes cannot
+            # replace one another's temporary file.
+            tmp = manifest.with_name(
+                f"checkpoint_manifest.{os.getpid()}.{threading.get_ident()}.tmp"
             )
-            + "\n",
-            encoding="utf-8",
-        )
-        tmp.replace(manifest)
+            tmp.write_text(
+                json.dumps(
+                    {
+                        "ok": True,
+                        "chunks": entries,
+                        "resume_authorized_explicitly": True,
+                        "automatic_retry_forbidden": True,
+                    },
+                    indent=2,
+                    sort_keys=True,
+                )
+                + "\n",
+                encoding="utf-8",
+            )
+            tmp.replace(manifest)
+        finally:
+            if fcntl is not None:
+                fcntl.flock(lock_file.fileno(), fcntl.LOCK_UN)
     return {"ok": True, "path": str(path), "chunk_id": chunk_id}
 
 
@@ -123,6 +140,4 @@ def authorized_resume_only(resume_flag: bool) -> None:
     from routerinterp.execution.budget import PreflightError
 
     if not resume_flag:
-        raise PreflightError(
-            "checkpoint resume requires explicit authorization flag"
-        )
+        raise PreflightError("checkpoint resume requires explicit authorization flag")

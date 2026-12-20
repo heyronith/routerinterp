@@ -44,6 +44,77 @@ def _within_category_lexical_score(
     return full
 
 
+def stable_lexical_seed(construct: str, iteration: int | None) -> int:
+    """Process-independent seed derived from SHA-256 of construct and iteration."""
+    material = f"ipr03-lexical-control|{construct}|{iteration}".encode()
+    return int.from_bytes(hashlib.sha256(material).digest()[:4], "big") % (2**31)
+
+
+def _held_out_lexical_predictability(
+    *,
+    features: np.ndarray,
+    cat_idx: np.ndarray,
+    y_lex: np.ndarray,
+    score_sub: np.ndarray,
+    cols: np.ndarray,
+    topics: list[str] | None,
+    seed: int,
+) -> dict[str, Any]:
+    """Topic-held-out correlation of lexical projections with lexical score."""
+    from routerinterp.representations.t011.analysis import topic_folds
+    from routerinterp.representations.t011_r1.spec import N_OUTER_FOLDS, OUTER_FOLD_SEED
+
+    if topics is None:
+        local_topics = [f"row_{i}" for i in range(len(cat_idx))]
+        grouping = "row_index"
+    else:
+        local_topics = [str(topics[int(i)]) for i in cat_idx]
+        grouping = "topic"
+    n_groups = len(set(local_topics))
+    n_folds = min(int(N_OUTER_FOLDS), n_groups)
+    if n_folds < 2:
+        raise ValueError("held-out lexical predictability requires at least two groups")
+    folds = topic_folds(local_topics, n_folds=n_folds, seed=OUTER_FOLD_SEED)
+    rng = np.random.Generator(np.random.PCG64(seed))
+    held_projection = np.full(len(cat_idx), np.nan)
+    fold_rows = []
+    for fold_i, (train_idx, test_idx) in enumerate(folds):
+        if train_idx.size < 4 or test_idx.size < 2:
+            continue
+        y_train = y_lex[train_idx]
+        if y_train.sum() < 2 or (1 - y_train).sum() < 2:
+            continue
+        boot = rng.choice(train_idx.size, size=train_idx.size, replace=True)
+        feat_b = features[cat_idx][train_idx][boot][:, cols]
+        y_b = y_train[boot]
+        if y_b.sum() < 2 or (1 - y_b).sum() < 2:
+            continue
+        direction = unit_difference_of_means(feat_b, y_b)
+        held_projection[test_idx] = features[cat_idx][test_idx][:, cols] @ direction
+        fold_rows.append(
+            {
+                "fold": fold_i,
+                "n_train": int(train_idx.size),
+                "n_test": int(test_idx.size),
+            }
+        )
+    valid = np.isfinite(held_projection)
+    if int(valid.sum()) < 4 or float(np.std(held_projection[valid])) == 0.0:
+        raise ValueError("held-out lexical predictability could not be evaluated")
+    if float(np.std(score_sub[valid])) == 0.0:
+        raise ValueError("held-out lexical target is constant")
+    correlation = float(np.corrcoef(score_sub[valid], held_projection[valid])[0, 1])
+    if not np.isfinite(correlation):
+        raise ValueError("held-out lexical predictability is not finite")
+    return {
+        "held_out_lexical_predictability": correlation,
+        "held_out_grouping": grouping,
+        "n_held_out": int(valid.sum()),
+        "folds": fold_rows,
+        "evaluation": "topic_held_out_out_of_fold_projection",
+    }
+
+
 def build_lexical_control_ensemble(
     *,
     features: np.ndarray,
@@ -54,6 +125,8 @@ def build_lexical_control_ensemble(
     category_mask: np.ndarray | None = None,
     construct: str | None = None,
     iteration: int | None = None,
+    topics: list[str] | None = None,
+    require_held_out_predictability: bool = False,
 ) -> dict[str, Any]:
     """≥32 distinct within-category lexical-predictive directions.
 
@@ -86,9 +159,11 @@ def build_lexical_control_ensemble(
     if y_lex.sum() < 2 or (1 - y_lex).sum() < 2:
         raise ValueError("degenerate lexical target after within-category split")
 
-    class_dir = unit_difference_of_means(features[cat_idx], labels[cat_idx]) if (
-        labels[cat_idx].sum() >= 2 and (labels[cat_idx] == 0).sum() >= 2
-    ) else np.zeros(features.shape[1])
+    class_dir = (
+        unit_difference_of_means(features[cat_idx], labels[cat_idx])
+        if (labels[cat_idx].sum() >= 2 and (labels[cat_idx] == 0).sum() >= 2)
+        else np.zeros(features.shape[1])
+    )
 
     attempts = 0
     while len(dirs) < n_directions and attempts < n_directions * 20:
@@ -119,6 +194,23 @@ def build_lexical_control_ensemble(
         # Reject near-duplicates of existing controls
         if any(abs(float(np.dot(d, np.asarray(x["direction"])))) >= 0.5 for x in dirs):
             continue
+        held_out: dict[str, Any] | None = None
+        if require_held_out_predictability:
+            try:
+                held_out = _held_out_lexical_predictability(
+                    features=features,
+                    cat_idx=cat_idx,
+                    y_lex=y_lex,
+                    score_sub=score_sub,
+                    cols=np.asarray(cols),
+                    topics=topics,
+                    seed=seed + attempts,
+                )
+            except ValueError:
+                continue
+            if float(held_out["held_out_lexical_predictability"]) <= 0.0:
+                continue
+        entry_held_out = held_out or {}
         dirs.append(
             {
                 "index": len(dirs),
@@ -132,6 +224,8 @@ def build_lexical_control_ensemble(
                     if np.std(features[cat_idx] @ d) > 0
                     else 0.0
                 ),
+                **entry_held_out,
+                "seed": int(seed),
             }
         )
 
@@ -161,6 +255,10 @@ def build_lexical_control_ensemble(
         ),
         "effective_rank_proxy": float(np.linalg.matrix_rank(mat, tol=1e-6)),
         "directions": dirs,
+        "seed": int(seed),
+        "seed_derivation": "sha256_or_explicit",
+        "held_out_predictability_required": bool(require_held_out_predictability),
+        "activation_iteration": iteration,
         "ensemble_sha256": hashlib.sha256(
             json.dumps([d["sha256"] for d in dirs], separators=(",", ":")).encode()
         ).hexdigest(),

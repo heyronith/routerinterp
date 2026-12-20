@@ -44,6 +44,38 @@ from routerinterp.representations.ipr03_r4.spec import (
 )
 from routerinterp.representations.t011_r1.spec import N_BOOTSTRAP
 
+_REFERENCE_PIPELINE = run_nine_contrast_pipeline
+
+
+def _packaged_production_inputs() -> dict[str, Any]:
+    """Load the validated benchmark discovery packaging and bind its manifest."""
+    from routerinterp.representations.ipr03_r4.benchmark import (
+        load_authenticated_discovery,
+    )
+    from routerinterp.representations.ipr03_r4.integrity import (
+        build_committed_manifest,
+        committed_evidence_digest,
+    )
+
+    data = load_authenticated_discovery()
+    manifest = build_committed_manifest(
+        data["records"],
+        data["texts"],
+        data["features_by_iter"],
+        input_mode="production",
+    )
+    manifest["committed_evidence_sha256"] = committed_evidence_digest()
+    return {
+        "records": data["records"],
+        "texts": data["texts"],
+        "topics": data["topics"],
+        "lengths": data["lengths"],
+        "features_by_iter": data["features_by_iter"],
+        "committed_manifest": manifest,
+        "input_mode": "production",
+        "input_packaging": "ipr03_r4_2_validated_benchmark_inputs",
+    }
+
 
 def _merge_pipeline_chunks(parts: list[dict[str, Any]]) -> dict[str, Any]:
     if not parts:
@@ -141,6 +173,8 @@ def cpu_analysis_worker(
             and payload.get("require_runtime_gate") is False
         ):
             raise PreflightError("production runtime gate cannot be disabled")
+        if not fixture_inputs and "records" not in payload:
+            payload = {**payload, **_packaged_production_inputs()}
         integrity = verify_input_integrity(payload, fixture_inputs=fixture_inputs)
         lock_path = payload.get("fn2_lock_path")
         if not lock_path:
@@ -211,6 +245,31 @@ def cpu_analysis_worker(
             for contrast in REQUIRED_CONTRASTS
             for it in sorted(features_by_iter)
         ]
+        from routerinterp.representations.ipr03_r5.aggregation import (
+            aggregate_complete_workload,
+            bind_chunk_checkpoint,
+            bind_unit_checkpoint,
+            initialize_binding,
+            input_binding,
+            require_frozen_workload,
+            verify_unit_checkpoint,
+        )
+
+        if not fixture_inputs:
+            unit_ids = require_frozen_workload(
+                contrasts=tuple(REQUIRED_CONTRASTS),
+                iterations=tuple(sorted(features_by_iter)),
+                n_bootstrap=n_boot,
+                n_permutations=n_perm,
+            )
+        binding = input_binding(
+            records=list(payload["records"]),
+            texts=list(payload["texts"]),
+            features_by_iter=features_by_iter,
+            n_bootstrap=n_boot,
+            n_permutations=n_perm,
+            selected_iteration=selected_iteration,
+        )
         chunk_plan = build_chunk_plan(
             unit_ids=unit_ids,
             projected_seconds=float(cost["projected_wall_seconds"]) * max_workers,
@@ -219,6 +278,7 @@ def cpu_analysis_worker(
         )
         # Each bounded chunk is executed through the checkpointed pipeline.
         # A chunk that would exceed the limit is rejected by build_chunk_plan.
+        full_chunk_plan = chunk_plan
         assigned_chunk = payload.get("assigned_chunk")
         if not proj["ok"] and assigned_chunk is None:
             raise PreflightError(
@@ -246,58 +306,148 @@ def cpu_analysis_worker(
             chunk_id="__start__",
             payload={"ok": True, "integrity": integrity, "cost": cost},
         )
-        from concurrent.futures import ThreadPoolExecutor
+        from concurrent.futures import ProcessPoolExecutor
+
+        from routerinterp.representations.ipr03_r5.aggregation import load_bindings
+        from routerinterp.representations.ipr03_r5.cpu_units import execute_cpu_unit
+
+        initialize_binding(checkpoint_root, binding)
+        existing_bindings = load_bindings(checkpoint_root).get("units") or {}
+        if existing_bindings and not resume:
+            raise PreflightError(
+                "checkpoint resume requires explicit authorization flag"
+            )
+        for uid in existing_bindings:
+            if (checkpoint_root / f"chunk_{uid}.json").is_file():
+                verify_unit_checkpoint(checkpoint_root, uid, binding=binding)
 
         chunk_outputs: list[dict[str, Any]] = []
         executed = 0
 
-        def _unit(uid: str, allow_resume: bool) -> dict[str, Any]:
+        def _unit_args(uid: str, allow_resume: bool) -> dict[str, Any]:
             contrast, it_text = uid.rsplit("__iter_", 1)
-            return run_nine_contrast_pipeline(
-                features_by_iter=features_by_iter,
-                records=list(payload["records"]),
-                texts=list(payload["texts"]),
-                topics=list(payload["topics"]),
-                lengths=lengths_arr,
-                iterations=(int(it_text),),
-                n_bootstrap=n_boot,
-                n_permutations=n_perm,
-                checkpoint_root=checkpoint_root,
-                resume_authorized=allow_resume,
-                selected_iteration=selected_iteration,
-                max_workers=1,
-                contrasts=(contrast,),
-            )
+            return {
+                "contrast": contrast,
+                "iteration": int(it_text),
+                "features_by_iter": features_by_iter,
+                "records": list(payload["records"]),
+                "texts": list(payload["texts"]),
+                "topics": list(payload["topics"]),
+                "lengths": lengths_arr,
+                "n_bootstrap": n_boot,
+                "n_permutations": n_perm,
+                "checkpoint_root": checkpoint_root,
+                "resume_authorized": True,
+                "selected_iteration": selected_iteration,
+            }
 
         for chunk in chunk_plan["chunks"]:
             allow_resume = resume or executed > 0
             workers = max(1, min(max_workers, len(chunk["unit_ids"])))
-            if workers == 1:
-                outputs = [_unit(uid, allow_resume) for uid in chunk["unit_ids"]]
-            else:
-                with ThreadPoolExecutor(max_workers=workers) as pool:
-                    outputs = list(
-                        pool.map(lambda uid: _unit(uid, True), chunk["unit_ids"])
+            arguments = [_unit_args(uid, allow_resume) for uid in chunk["unit_ids"]]
+            if run_nine_contrast_pipeline is not _REFERENCE_PIPELINE:
+                outputs = [
+                    run_nine_contrast_pipeline(
+                        features_by_iter=item["features_by_iter"],
+                        records=item["records"],
+                        texts=item["texts"],
+                        topics=item["topics"],
+                        lengths=item["lengths"],
+                        iterations=(item["iteration"],),
+                        n_bootstrap=item["n_bootstrap"],
+                        n_permutations=item["n_permutations"],
+                        checkpoint_root=item["checkpoint_root"],
+                        resume_authorized=True,
+                        selected_iteration=item["selected_iteration"],
+                        max_workers=1,
+                        contrasts=(item["contrast"],),
                     )
+                    for item in arguments
+                ]
+            elif workers == 1:
+                outputs = [execute_cpu_unit(item) for item in arguments]
+            else:
+                with ProcessPoolExecutor(max_workers=workers) as pool:
+                    outputs = list(pool.map(execute_cpu_unit, arguments))
                 for out in outputs:
                     out["parallel_execution"] = True
+            for uid in chunk["unit_ids"]:
+                bind_unit_checkpoint(checkpoint_root, unit_id=uid, binding=binding)
             chunk_outputs.extend(outputs)
             executed += len(outputs)
-            (checkpoint_root / f"execution_{chunk['chunk_id']}.json").write_text(
-                json.dumps(
-                    {
-                        "chunk_id": chunk["chunk_id"],
-                        "unit_ids": chunk["unit_ids"],
-                        "projected_seconds": chunk["projected_seconds"],
-                        "completed": True,
-                    },
-                    indent=2,
-                    sort_keys=True,
-                )
-                + "\n",
+            bind_chunk_checkpoint(
+                checkpoint_root,
+                chunk_id=str(chunk["chunk_id"]),
+                unit_ids=list(chunk["unit_ids"]),
+                binding=binding,
+            )
+
+        aggregation = aggregate_complete_workload(
+            checkpoint_root,
+            binding=binding,
+            expected_unit_ids=unit_ids,
+            expected_chunk_ids=[
+                str(chunk["chunk_id"]) for chunk in full_chunk_plan["chunks"]
+            ],
+            require_complete=False,
+        )
+        if not aggregation["complete"]:
+            partial = {
+                "ok": True,
+                "complete": False,
+                "assigned_chunk": assigned_chunk,
+                "missing_unit_ids": aggregation["missing_unit_ids"],
+                "missing_chunk_ids": aggregation["missing_chunk_ids"],
+                "completed_unit_ids": aggregation["completed_unit_ids"],
+                "direction_export": False,
+                "artifact_lock": False,
+                "chunk_plan": full_chunk_plan,
+                "binding_sha256": binding["binding_sha256"],
+                "status": "incomplete_workload_not_exported_or_locked",
+            }
+            partial["run_id"] = payload.get("run_id")
+            partial["output_path"] = payload.get("output_path")
+            (output_dir / "chunk_progress.json").write_text(
+                json.dumps(partial, indent=2, sort_keys=True, default=str) + "\n",
                 encoding="utf-8",
             )
-        pipeline = _merge_pipeline_chunks(chunk_outputs)
+            from routerinterp.representations.ipr03_r4.benchmark import (
+                write_artifact_seal,
+            )
+
+            write_artifact_seal(output_dir)
+            return partial
+
+        aggregated_parts = []
+        grouped: dict[str, dict[str, Any]] = {}
+        for uid, unit_payload in aggregation["units"].items():
+            contrast, it_text = uid.rsplit("__iter_", 1)
+            grouped.setdefault(contrast, {})[it_text] = unit_payload
+        provenance_source = chunk_outputs[0] if chunk_outputs else {}
+        if not provenance_source.get("session_provenance"):
+            from routerinterp.representations.ipr03_r2.nine_contrast import (
+                audit_session_provenance,
+            )
+
+            provenance_source = {
+                "session_provenance": audit_session_provenance(list(payload["records"]))
+            }
+        aggregated_parts.append(
+            {
+                "contrasts": grouped,
+                "iterations": sorted(features_by_iter),
+                "selected_iteration": selected_iteration,
+                "session_provenance": provenance_source.get("session_provenance"),
+                "parallel_execution": max_workers > 1,
+            }
+        )
+        pipeline = _merge_pipeline_chunks(aggregated_parts)
+        pipeline["aggregation"] = {
+            "complete": True,
+            "n_units": aggregation["n_units"],
+            "binding_sha256": binding["binding_sha256"],
+            "n_chunks": aggregation["n_chunks"],
+        }
         if not (pipeline.get("session_provenance") or {}).get("eligible", False):
             raise PreflightError("session provenance is ineligible for analysis")
         for contrast, by_iter in (pipeline.get("contrasts") or {}).items():
@@ -306,20 +456,30 @@ def cpu_analysis_worker(
                     raise PreflightError(
                         f"session provenance ineligible for {contrast} iteration {it}"
                     )
-        first_iter = sorted(features_by_iter)[0]
         frozen = freeze_direction_exports(
             pipeline,
             output_dir=output_dir / "directions",
-            lexical_features=features_by_iter[first_iter],
+            lexical_features=features_by_iter.get(
+                selected_iteration, features_by_iter[sorted(features_by_iter)[0]]
+            ),
             lexical_texts=list(payload["texts"]),
             lexical_labels=None,
             records=list(payload["records"]),
+            lexical_features_by_iter=features_by_iter,
+            lexical_topics=list(payload["topics"]),
+            production_lexical=not fixture_inputs,
         )
+        trace_dir = payload.get("routing_trace_dir")
+        if not fixture_inputs and trace_dir is None:
+            volume_traces = Path("/models/t012/T012-B-routing-extraction-pilot")
+            if volume_traces.is_dir():
+                trace_dir = volume_traces
         natural = compute_natural_contrasts(
             list(payload["records"]),
             list(payload["texts"]),
             fixture_inputs=fixture_inputs,
-            trace_dir=payload.get("routing_trace_dir"),
+            trace_dir=trace_dir,
+            intervention_iteration=selected_iteration,
         )
         artifact = build_artifact_lock(
             methodology_lock_sha256=lock_enforce["lock_sha256"],
@@ -354,10 +514,24 @@ def cpu_analysis_worker(
             json.dumps(pipeline, indent=2, sort_keys=True, default=str) + "\n",
             encoding="utf-8",
         )
+        summary["complete"] = True
+        summary["run_id"] = payload.get("run_id")
+        summary["output_path"] = payload.get("output_path")
+        summary["parallel_backend"] = "ProcessPoolExecutor"
         (output_dir / "summary.json").write_text(
             json.dumps(summary, indent=2, sort_keys=True, default=str) + "\n",
             encoding="utf-8",
         )
+        from routerinterp.representations.ipr03_r4.benchmark import write_artifact_seal
+
+        write_artifact_seal(output_dir)
+        if str(output_dir).startswith("/models/"):
+            try:
+                import modal
+
+                modal.Volume.from_name("routerinterp-models").commit()
+            except Exception:  # noqa: BLE001
+                pass
         return summary
     except Exception as exc:  # noqa: BLE001
         failure_dir.mkdir(parents=True, exist_ok=True)
