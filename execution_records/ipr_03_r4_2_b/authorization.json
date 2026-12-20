@@ -1,0 +1,27 @@
+{
+  "task": "IPR-03-R4.2-B",
+  "title": "Authorized Hardware Benchmark Execution",
+  "baseline": "0cd89763a1bef56719d27e1692a3270bbba86ac0",
+  "principal_scientist_benchmark_readiness": "approved",
+  "owner_authorized_expenditure_ceiling_usd": 2.75,
+  "scope": "benchmark_only",
+  "cpu_reservation_usd": 1.0,
+  "gpu_reservation_usd": 1.75,
+  "maximum_worker_runtime_seconds": 1800,
+  "max_containers_per_benchmark": 1,
+  "automatic_retries": 0,
+  "execution_order": ["cpu", "gpu"],
+  "gpu_requires_verified_cpu_completion": true,
+  "authorization_flags": {
+    "PAID_EXECUTION_AUTHORIZED": true,
+    "HARDWARE_BENCHMARK_AUTHORIZED": true,
+    "CPU_ANALYSIS_AUTHORIZED": false,
+    "GPU_ENGINEERING_AUTHORIZED": false
+  },
+  "disable_benchmark_authorization_after_execution": true,
+  "production_analysis": "not_authorized",
+  "t013": "not_authorized",
+  "ipr03_clearance": "not_authorized",
+  "sealed_test_access": "not_authorized",
+  "additional_paid_runs": "not_authorized"
+}

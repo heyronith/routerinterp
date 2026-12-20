@@ -33,6 +33,8 @@ from routerinterp.representations.ipr03_r4.benchmark import (
     VOLUME_MOUNT,
     benchmark_gpu_workload,
     load_authenticated_discovery,
+    local_execution_git_sha,
+    memory_consumption,
     output_path,
     persist_benchmark_failure,
     persist_benchmark_output,
@@ -115,6 +117,8 @@ def _run_gpu_benchmark(payload: dict[str, Any]) -> dict[str, Any]:
         "app_name": APP_NAME,
         "run_id": run_id,
         "output_path": remote,
+        "execution_git_sha": payload.get("execution_git_sha"),
+        "memory_consumption": memory_consumption(include_gpu=True),
         "model_artifact": str(artifact),
         "model_load_overhead_seconds": load_seconds,
         "pinned_image_id": PINNED_PATH_C_IMAGE_ID,
@@ -271,7 +275,12 @@ def launch_detached_gpu_benchmark(
     chosen = backend if backend is not None else production_backend()
     return execute_lifecycle(
         kind="gpu_benchmark",
-        payload={**payload, "output_path": remote},
+        payload={
+            **payload,
+            "output_path": remote,
+            "execution_git_sha": payload.get("execution_git_sha")
+            or local_execution_git_sha(),
+        },
         backend=chosen,
         output_dir=Path(
             output_dir

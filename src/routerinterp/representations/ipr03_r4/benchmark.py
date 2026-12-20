@@ -593,6 +593,67 @@ def benchmark_gpu_workload(
     }
 
 
+def local_execution_git_sha() -> str | None:
+    """Read the launcher checkout SHA for run provenance."""
+    import subprocess
+
+    try:
+        sha = subprocess.check_output(
+            ["git", "rev-parse", "HEAD"],
+            cwd=repo_root(),
+            text=True,
+            stderr=subprocess.DEVNULL,
+        ).strip()
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    return sha or None
+
+
+def memory_consumption(*, include_gpu: bool = False) -> dict[str, Any]:
+    """Record peak process memory. Linux reports ru_maxrss in KiB."""
+    import platform
+    import resource
+
+    scale = 1 if platform.system() == "Darwin" else 1024
+    own = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * scale
+    children = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss * scale
+    result: dict[str, Any] = {
+        "platform": platform.system(),
+        "process_peak_rss_bytes": int(own),
+        "largest_child_peak_rss_bytes": int(children),
+        "child_peak_is_maximum_of_children": True,
+    }
+    try:
+        import psutil
+
+        process = psutil.Process()
+        current = process.memory_info().rss
+        child_current = sum(
+            child.memory_info().rss for child in process.children(recursive=True)
+        )
+        result["process_current_rss_bytes"] = int(current)
+        result["children_current_rss_bytes"] = int(child_current)
+    except Exception as exc:  # noqa: BLE001
+        result["current_rss_error"] = f"{type(exc).__name__}: {exc}"
+    if include_gpu:
+        try:
+            import torch
+
+            if torch.cuda.is_available():
+                result["cuda_device"] = torch.cuda.get_device_name(0)
+                result["cuda_peak_allocated_bytes"] = int(
+                    torch.cuda.max_memory_allocated()
+                )
+                result["cuda_peak_reserved_bytes"] = int(
+                    torch.cuda.max_memory_reserved()
+                )
+            else:
+                result["cuda_available"] = False
+        except Exception as exc:  # noqa: BLE001
+            result["cuda_memory_error"] = f"{type(exc).__name__}: {exc}"
+    return result
+
+
 def persist_benchmark_output(
     *,
     kind: str,

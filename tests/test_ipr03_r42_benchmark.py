@@ -359,11 +359,37 @@ def test_benchmark_budget_stays_within_envelope():
     assert gpu_bench.registration_spec()["reservation_usd"] == GPU_BENCHMARK_CEILING_USD
 
 
-def test_unauthorized_default_launch_refuses_before_modal():
+def test_unauthorized_default_launch_refuses_before_modal(monkeypatch):
+    monkeypatch.delenv(auth.PAID_EXECUTE_ENV, raising=False)
+    monkeypatch.delenv(auth.BENCHMARK_EXECUTE_ENV, raising=False)
     with pytest.raises(PreflightError, match="not authorized"):
         cpu_bench.launch_detached_cpu_benchmark({"run_id": "unauthorized"})
     with pytest.raises(PreflightError, match="not authorized"):
         gpu_bench.launch_detached_gpu_benchmark({"run_id": "unauthorized"})
+
+
+def test_benchmark_authorization_does_not_authorize_production_analysis(monkeypatch):
+    from routerinterp.representations.ipr03_r4 import spec
+
+    monkeypatch.setenv(auth.PAID_EXECUTE_ENV, "1")
+    monkeypatch.setenv(auth.CPU_ANALYSIS_EXECUTE_ENV, "1")
+    monkeypatch.setenv(auth.GPU_ENGINEERING_EXECUTE_ENV, "1")
+    assert spec.CPU_ANALYSIS_AUTHORIZED is False
+    assert spec.GPU_ENGINEERING_AUTHORIZED is False
+    assert auth.cpu_analysis_permitted() is False
+    assert auth.gpu_engineering_permitted() is False
+    with pytest.raises(PreflightError, match="not authorized"):
+        auth.require_cpu_authorized()
+    with pytest.raises(PreflightError, match="not authorized"):
+        auth.require_gpu_authorized()
+
+
+def test_memory_consumption_is_recorded():
+    from routerinterp.representations.ipr03_r4.benchmark import memory_consumption
+
+    measured = memory_consumption()
+    assert measured["process_peak_rss_bytes"] > 0
+    assert measured["largest_child_peak_rss_bytes"] >= 0
 
 
 def test_outstanding_production_blockers_are_registered_as_unresolved():
