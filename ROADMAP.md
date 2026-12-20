@@ -169,6 +169,7 @@ IPR-02 cleared. T009 construct-selection amendment and T010 readiness are execut
 | IPR-03-R2 | Complete production implementation (`$0`) | **Implementation complete** — genuine Modal workers; nine-contrast + activation-space residualization + P2 BF16 paths; derived cost envelopes; evidence `execution_records/ipr_03_r2/`; stop before benchmarking/paid execution; IPR-03 **NOT CLEARED** |
 | IPR-03-R3 | Principal Scientist production contract (`$0`) | **Superseded by R4** — historical evidence retained; readiness claims withdrawn (`execution_records/ipr_03_r4/SUPERSESSION_NOTICE.md`); IPR-03 **NOT CLEARED** |
 | IPR-03-R4 | Authorized production implementation (`$0`) | **Implementation complete (prep)** — T008/T010/T011 reuse; Path-C GPU + parallel CPU; dual locks; lifecycle; acceptance `tests/test_ipr03_r4_acceptance.py`; benchmark entrypoints not executed; evidence `execution_records/ipr_03_r4/`; stop for principal-scientist audit; paid auth off; IPR-03 **NOT CLEARED** |
+| IPR-03-R4.1 | Production integration corrections (`$0`) | T007-aligned Path-C adapter tested on miniature Huginn; authorized benchmark lifecycle paths; bounded chunks; T011-R2 reservation, watchdogs, billing and retrieval; authenticated production manifests; methodology lock without precomputed ensemble hash; evidence `execution_records/ipr_03_r4_1/`; IPR-03 **NOT CLEARED** |
 
 ## Phase 4 — Causal experiments
 

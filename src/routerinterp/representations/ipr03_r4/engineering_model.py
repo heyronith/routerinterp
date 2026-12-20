@@ -34,6 +34,180 @@ from routerinterp.representations.ipr03_r4.spec import (
     P2F1_MIN_PROMPTS,
 )
 
+ROUTING_STAGES = frozenset({"prelude", "recurrent", "coda"})
+
+
+def parse_routing_index(key: Any) -> tuple[str, int, int]:
+    """Interpret runtime RoutingIndex as (stage, iteration, physical_layer_id)."""
+    if not isinstance(key, tuple) or len(key) != 3:
+        raise PreflightError(f"malformed RoutingIndex {key!r}; expected 3-tuple")
+    stage, iteration, layer = key
+    if not isinstance(stage, str) or stage not in ROUTING_STAGES:
+        raise PreflightError(f"malformed RoutingIndex stage in {key!r}")
+    if isinstance(iteration, bool) or not isinstance(iteration, int):
+        raise PreflightError(f"malformed RoutingIndex iteration in {key!r}")
+    if isinstance(layer, bool) or not isinstance(layer, int):
+        raise PreflightError(f"malformed RoutingIndex physical layer in {key!r}")
+    return stage, int(iteration), int(layer)
+
+
+def _token_vector(state: Any, token_position: int) -> Any:
+    import torch
+
+    if not isinstance(state, torch.Tensor) or state.ndim != 3:
+        raise PreflightError("carried state must be a B×L×D tensor")
+    if int(state.shape[0]) != 1:
+        raise PreflightError("carried state batch size must be 1")
+    if token_position < 0 or token_position >= int(state.shape[1]):
+        raise PreflightError("token position outside captured state")
+    return state[0, token_position, :].detach()
+
+
+def realized_from_intervention_tensors(
+    pre: Any,
+    post: Any,
+    requested_delta: Any,
+) -> dict[str, Any]:
+    """Realized δ is the BF16 difference of actual post and pre intervention tensors."""
+    import torch
+
+    from routerinterp.representations.ipr03_r2.spec import (
+        REALIZED_COSINE_MIN,
+        REALIZED_NORM_RATIO_MIN,
+    )
+
+    pre_bf = pre.detach().to(dtype=torch.bfloat16).float().cpu().numpy()
+    post_bf = post.detach().to(dtype=torch.bfloat16).float().cpu().numpy()
+    realized = (post_bf.astype(np.float64) - pre_bf.astype(np.float64)).reshape(-1)
+    req = np.asarray(requested_delta, dtype=np.float64).reshape(-1)
+    if req.shape != realized.shape:
+        raise PreflightError(
+            f"requested delta dim {req.shape[0]} != "
+            f"intervention dim {realized.shape[0]}"
+        )
+    req_n = float(np.linalg.norm(req))
+    real_n = float(np.linalg.norm(realized))
+    ratio = real_n / req_n if req_n > 0 else 0.0
+    cos = (
+        float(np.dot(req, realized) / (req_n * real_n))
+        if req_n > 0 and real_n > 0
+        else 0.0
+    )
+    return {
+        "ok": True,
+        "backend": "actual_pre_post_intervention_tensors_bf16",
+        "definition": "modified_bf16_state_minus_original_bf16_state",
+        "requested_norm": req_n,
+        "realized_norm": real_n,
+        "realized_over_requested": ratio,
+        "directional_cosine": cos,
+        "accepted_dose": bool(
+            ratio >= REALIZED_NORM_RATIO_MIN and cos >= REALIZED_COSINE_MIN
+        ),
+        "thresholds": {
+            "realized_over_requested_min": REALIZED_NORM_RATIO_MIN,
+            "directional_cosine_min": REALIZED_COSINE_MIN,
+        },
+        "realized_vector": realized.tolist(),
+        "source_tensors": ["pre_intervention_state", "post_intervention_state"],
+    }
+
+
+def dense_routing_profile(
+    routing: dict[Any, Any],
+    *,
+    iteration: int,
+    layers: tuple[int, ...],
+    token_position: int,
+    n_experts: int,
+) -> np.ndarray:
+    """Dense expert weights at the last story token, including unselected zeros."""
+    found: dict[int, np.ndarray] = {}
+    for key, trace in routing.items():
+        stage, it, layer = parse_routing_index(key)
+        if stage != "recurrent" or it != int(iteration) or layer not in layers:
+            continue
+        indices = trace.indices.detach().cpu().numpy()
+        scores = trace.scores.detach().float().cpu().numpy()
+        if indices.ndim != 3 or scores.shape != indices.shape:
+            raise PreflightError(f"routing trace shape invalid at {key!r}")
+        if token_position >= indices.shape[1]:
+            raise PreflightError(f"token position missing from routing trace {key!r}")
+        vec = np.zeros(n_experts, dtype=np.float64)
+        for expert, score in zip(
+            indices[0, token_position].reshape(-1),
+            scores[0, token_position].reshape(-1),
+            strict=True,
+        ):
+            expert_id = int(expert)
+            if expert_id < 0 or expert_id >= n_experts:
+                raise PreflightError(f"expert index {expert_id} outside {n_experts}")
+            vec[expert_id] = float(score)
+        found[layer] = vec
+    missing = [layer for layer in layers if layer not in found]
+    if missing:
+        raise PreflightError(
+            f"routing window missing recurrent iteration {iteration} layers {missing}"
+        )
+    return np.stack([found[layer] for layer in layers], axis=0)
+
+
+def _injection_at(pack: Any, boundary_iteration: int) -> Any:
+    matches = [
+        rec
+        for rec in pack.injection_records
+        if int(rec.iteration) == int(boundary_iteration)
+    ]
+    if len(matches) != 1:
+        raise PreflightError(
+            f"expected one injection boundary at iteration {boundary_iteration}, "
+            f"found {len(matches)}"
+        )
+    return matches[0]
+
+
+def reinjection_at_boundary(
+    baseline: Any,
+    intervened: Any,
+    *,
+    boundary_iteration: int,
+    token_position: int,
+) -> dict[str, Any]:
+    """Survival of the intervention across the next input-injection boundary."""
+    import torch
+
+    a = _injection_at(baseline, boundary_iteration)
+    b = _injection_at(intervened, boundary_iteration)
+    before = (
+        _token_vector(b.before_injection, token_position).float()
+        - _token_vector(a.before_injection, token_position).float()
+    )
+    after = (
+        _token_vector(b.after_injection, token_position).float()
+        - _token_vector(a.after_injection, token_position).float()
+    )
+    retained = (
+        _token_vector(b.retained_contribution, token_position).float()
+        - _token_vector(a.retained_contribution, token_position).float()
+    )
+    before_norm = float(torch.linalg.vector_norm(before).item())
+    after_norm = float(torch.linalg.vector_norm(after).item())
+    retained_norm = float(torch.linalg.vector_norm(retained).item())
+    result = reinjection_survival(before_norm, after_norm)
+    result.update(
+        {
+            "boundary_iteration": int(boundary_iteration),
+            "token_position": int(token_position),
+            "boundary": "input_injection_before_and_after",
+            "retained_contribution_delta_norm": retained_norm,
+            "retained_matches_after_injection": bool(
+                abs(retained_norm - after_norm) <= 1e-3 * max(after_norm, 1.0)
+                or abs(retained_norm - after_norm) <= 1e-3
+            ),
+        }
+    )
+    return result
+
 
 class EngineeringModel(Protocol):
     """Minimal surface every engineering backend must expose."""
@@ -152,6 +326,10 @@ class InstrumentedTorchFixture:
             "expert_mass": masses,
             "reinjection_post_norm": float(post_norms["B"]),
             "realized": realized,
+            "carried_state": original.numpy().tolist(),
+            "reinjection": reinjection_survival(
+                float(realized["realized_norm"]), float(post_norms["B"])
+            ),
             "n_condition_forwards_in_pack": ABCD_CONDITIONS_PER_PACK,
             "source": "instrumented_torch_fixture_forwards",
         }
@@ -166,6 +344,9 @@ class PathCEngineeringAdapter:
     n_condition_forwards: int = 0
     clamp_layers: tuple[int, ...] = (8, 9, 10)
     intervention_iteration: int = 0
+    allow_cpu_fixture: bool = False
+    target_expert: int = 0
+    token_policy: str = "last_story_token"
 
     @property
     def cfg(self) -> Any:
@@ -174,6 +355,25 @@ class PathCEngineeringAdapter:
     def parameters(self):
         return self.model.parameters()
 
+    def measurement_layers(self) -> tuple[int, ...]:
+        from routerinterp.instrumentation.geometry import (
+            assert_intervention_window,
+            is_cpu_fixture_model,
+        )
+
+        if is_cpu_fixture_model(self.model):
+            if not self.allow_cpu_fixture:
+                raise PreflightError(
+                    "miniature Huginn fixture is not permitted "
+                    "on the production adapter"
+                )
+            window = assert_intervention_window(
+                self.model,
+                intervention_iteration=self.intervention_iteration,
+            )
+            return tuple(int(x) for x in window["primary_measurement_layers"])
+        return tuple(self.clamp_layers)
+
     def run_abcd_pack(
         self,
         *,
@@ -181,6 +381,7 @@ class PathCEngineeringAdapter:
         direction: np.ndarray,
         dose: float,
         prompt_index: int,
+        story_token_index: int | None = None,
     ) -> dict[str, Any]:
         import torch
 
@@ -188,42 +389,60 @@ class PathCEngineeringAdapter:
         from routerinterp.instrumentation.hooks import snapshot_routing
 
         del prompt_index
+        if self.token_policy != "last_story_token":
+            raise PreflightError(f"unsupported token policy {self.token_policy!r}")
+        with torch.inference_mode():
+            return self._run_abcd_pack_inference(
+                tokens=tokens,
+                direction=direction,
+                dose=dose,
+                story_token_index=story_token_index,
+                run_causal_condition=run_causal_condition,
+                snapshot_routing=snapshot_routing,
+            )
+
+    def _run_abcd_pack_inference(
+        self,
+        *,
+        tokens: Any,
+        direction: np.ndarray,
+        dose: float,
+        story_token_index: int | None,
+        run_causal_condition: Any,
+        snapshot_routing: Any,
+    ) -> dict[str, Any]:
+        import torch
+
         device = next(self.model.parameters()).device
         dtype = next(self.model.parameters()).dtype
         tok = torch.as_tensor(tokens, device=device)
         if tok.ndim == 1:
             tok = tok.unsqueeze(0)
-        delta = torch.as_tensor(direction * float(dose), device=device, dtype=dtype)
+        if tok.ndim != 2 or int(tok.shape[0]) != 1:
+            raise PreflightError("A–D pack requires token tensor with batch size 1")
+        seq_len = int(tok.shape[1])
+        token_pos = seq_len - 1 if story_token_index is None else int(story_token_index)
+        if token_pos < 0 or token_pos >= seq_len:
+            raise PreflightError(f"last story token index {token_pos} outside sequence")
+        token_positions = [token_pos]
 
-        # Capture carried state for P2-F2 (end-of-core before intervention)
-        pack_probe = run_causal_condition(
-            self.model,
-            tok,
-            condition="A",
-            intervention_iteration=self.intervention_iteration,
-            allow_cpu_fixture=False,
-            load_meta=self.load_meta,
-        )
-        self.n_condition_forwards += 1
-        eoc_key = max(pack_probe.end_of_core_states)
-        original = pack_probe.end_of_core_states[eoc_key].detach().float().reshape(-1)
-        # Truncate/pad to direction dim
         d = np.asarray(direction, dtype=np.float64).reshape(-1)
-        if original.numel() < d.shape[0]:
-            pad = torch.zeros(d.shape[0] - original.numel())
-            original_v = torch.cat([original.cpu(), pad], dim=0)
-        else:
-            original_v = original.cpu()[: d.shape[0]]
-        realized = realized_bf16_perturbation(original_v, d * float(dose))
+        dim = int(self.model.cfg.model_dim)
+        if d.shape[0] != dim:
+            raise PreflightError(f"direction dim {d.shape[0]} != model dim {dim}")
+        requested = d * float(dose)
+        delta = torch.as_tensor(requested, device=device, dtype=dtype)
+        layers = self.measurement_layers()
 
-        packs = {}
+        packs: dict[str, Any] = {}
         baseline_routing = None
         replay_routing = None
         for cond in ("A", "B", "C", "D"):
             kwargs: dict[str, Any] = {
                 "condition": cond,
                 "intervention_iteration": self.intervention_iteration,
-                "allow_cpu_fixture": False,
+                "token_positions": token_positions,
+                "allow_cpu_fixture": self.allow_cpu_fixture,
                 "load_meta": self.load_meta,
             }
             if cond in ("B", "C"):
@@ -238,41 +457,78 @@ class PathCEngineeringAdapter:
             self.n_condition_forwards += 1
             if cond == "A":
                 baseline_routing = snapshot_routing(pack.routing)
-                # A already counted via probe; avoid double-count confusion:
-                # probe was separate; this A is the pack A.
             if cond == "B":
                 replay_routing = snapshot_routing(pack.routing)
             packs[cond] = pack
 
-        def _expert0_mass(pack: Any) -> float:
-            masses = []
-            for key, trace in pack.routing.items():
-                it, layer = key[0], key[1]
-                if it != self.intervention_iteration + 1:
-                    continue
-                if int(layer) not in self.clamp_layers:
-                    continue
-                # weight on expert 0 if selected
-                idx = trace.indices.detach().float().cpu().numpy().reshape(-1)
-                scores = trace.scores.detach().float().cpu().numpy().reshape(-1)
-                for i, s in zip(idx, scores, strict=False):
-                    if int(i) == 0:
-                        masses.append(float(s))
-            return float(np.mean(masses)) if masses else 0.0
+        it = int(self.intervention_iteration)
+        pre_states = packs["A"].extras.get("end_of_core_pre_intervention") or {}
+        if it not in pre_states:
+            raise PreflightError(
+                f"carried state missing at selected intervention iteration {it}"
+            )
+        carried = _token_vector(pre_states[it], token_pos)
 
-        expert_mass = {c: _expert0_mass(packs[c]) for c in ("A", "B", "C", "D")}
-        # Reinjection: norm of end-of-core delta after next injection boundary
-        post = packs["B"].end_of_core_states[eoc_key].detach().float().reshape(-1)
-        pre = original
-        n = min(post.numel(), pre.numel())
-        post_norm = float(torch.linalg.vector_norm(post[:n] - pre[:n]).item())
+        meta = packs["B"].extras.get("intervention_meta") or {}
+        if not meta:
+            raise PreflightError("condition B did not record intervention tensors")
+        if list(meta.get("token_positions") or []) != token_positions:
+            raise PreflightError(
+                "intervention token positions do not match locked last_story_token"
+            )
+        if packs["B"].intervention_iteration != it:
+            raise PreflightError(
+                "condition B intervention iteration differs from selected iteration"
+            )
+        pre_tensor = meta.get("pre_intervention_state")
+        post_tensor = meta.get("post_intervention_state")
+        if pre_tensor is None or post_tensor is None:
+            raise PreflightError("intervention metadata lacks pre/post tensors")
+        pre_token = _token_vector(pre_tensor, token_pos)
+        post_token = _token_vector(post_tensor, token_pos)
+        if not torch.equal(pre_token, carried):
+            raise PreflightError(
+                "intervention pre-state differs from carried state "
+                "at selected iteration"
+            )
+        realized = realized_from_intervention_tensors(pre_token, post_token, requested)
 
+        n_experts = int(self.model.cfg.num_experts)
+        profiles: dict[str, list[list[float]]] = {}
+        expert_mass: dict[str, float] = {}
+        for cond in ("A", "B", "C", "D"):
+            profile = dense_routing_profile(
+                packs[cond].routing,
+                iteration=it + 1,
+                layers=layers,
+                token_position=token_pos,
+                n_experts=n_experts,
+            )
+            profiles[cond] = profile.tolist()
+            if not 0 <= int(self.target_expert) < n_experts:
+                raise PreflightError(f"target expert {self.target_expert} out of range")
+            expert_mass[cond] = float(profile[:, int(self.target_expert)].mean())
+
+        reinj = reinjection_at_boundary(
+            packs["A"],
+            packs["B"],
+            boundary_iteration=it + 1,
+            token_position=token_pos,
+        )
         return {
             "expert_mass": expert_mass,
-            "reinjection_post_norm": post_norm,
+            "expert_weight_profiles": profiles,
+            "reinjection_post_norm": reinj["post_reinjection_realized_norm"],
+            "reinjection": reinj,
             "realized": realized,
-            "n_condition_forwards_in_pack": ABCD_CONDITIONS_PER_PACK + 1,  # +probe
+            "carried_state": carried.detach().float().cpu().numpy().tolist(),
+            "intervention_iteration": it,
+            "token_positions": token_positions,
+            "token_policy": self.token_policy,
+            "measurement_layers": list(layers),
+            "n_condition_forwards_in_pack": ABCD_CONDITIONS_PER_PACK,
             "source": "path_c_run_causal_condition",
+            "inference_mode": True,
         }
 
 
@@ -311,13 +567,14 @@ def run_p2_engineering_campaign(
     doses: list[float] | None = None,
     n_controls: int = N_ISOTROPIC_CONTROLS_P2F1,
     seed: int = 0,
+    enforce_full_grid: bool = True,
 ) -> dict[str, Any]:
     """P2-F1/P2-F2 campaign: all masses from ``run_abcd_pack`` only."""
     acts = np.asarray(activations, dtype=np.float64)
     routed = np.asarray(routed_to_expert)
     direction = expert_targeted_direction(acts, routed)
     dim = int(direction.shape[0])
-    if len(token_batches) < P2F1_MIN_PROMPTS:
+    if enforce_full_grid and len(token_batches) < P2F1_MIN_PROMPTS:
         raise PreflightError(
             f"P2-F1 requires ≥{P2F1_MIN_PROMPTS} prompts, got {len(token_batches)}"
         )
@@ -326,38 +583,21 @@ def run_p2_engineering_campaign(
         if doses is not None
         else list(np.linspace(0.25, 2.0, P2F1_MIN_DOSES))
     )
-    if len(dose_list) < P2F1_MIN_DOSES:
+    if enforce_full_grid and len(dose_list) < P2F1_MIN_DOSES:
         raise PreflightError(f"P2-F1 requires ≥{P2F1_MIN_DOSES} doses")
+    if not dose_list:
+        raise PreflightError("P2-F1 requires at least one dose")
 
     controls = isotropic_controls(dim, n_controls, seed=seed)
-    p0 = next(model.parameters())
-    if hasattr(p0, "detach"):
-        original_state = p0.detach().float().cpu().numpy().reshape(-1)[:dim]
-        if original_state.size < dim:
-            original_state = np.pad(original_state, (0, dim - original_state.size))
-    else:
-        original_state = np.ones(dim)
 
     dose_rows = []
     n_packs = 0
     for dose in dose_list:
-        # Probe realization once per dose on first prompt state
-        probe = model.run_abcd_pack(
-            tokens=token_batches[0],
-            direction=direction,
-            dose=float(dose),
-            prompt_index=0,
-        )
-        n_packs += 1
-        realized_ref = probe["realized"]
-        matched = match_controls_on_realized_norm(
-            float(realized_ref["realized_norm"]),
-            controls,
-            original_state=original_state,
-        )
-
         prompt_masses = []
         prompt_reinj = []
+        prompt_realizations = []
+        prompt_survival = []
+        prompt_matches = []
         control_effects: list[float] = []
         # Full grid: prompts × (1 treatment + n_controls) per dose → ≥8×3×33 packs
         for pi, tokens in enumerate(token_batches):
@@ -368,10 +608,37 @@ def run_p2_engineering_campaign(
                 prompt_index=pi,
             )
             n_packs += 1
+            realized_treat = treat["realized"]
+            if not realized_treat.get("accepted_dose"):
+                raise PreflightError(
+                    "P2-F2 realization rejected for prompt "
+                    f"{pi} dose {dose}: ratio="
+                    f"{realized_treat.get('realized_over_requested')} cosine="
+                    f"{realized_treat.get('directional_cosine')}"
+                )
+            carried = treat.get("carried_state")
+            if carried is None:
+                raise PreflightError(
+                    f"prompt {pi} did not return its genuine carried state"
+                )
+            carried_arr = np.asarray(carried, dtype=np.float64).reshape(-1)
+            if carried_arr.shape[0] != dim:
+                raise PreflightError(
+                    f"carried state dim {carried_arr.shape[0]} != direction dim {dim}"
+                )
+            matched = match_controls_on_realized_norm(
+                float(realized_treat["realized_norm"]),
+                controls,
+                original_state=carried_arr,
+            )
             prompt_masses.append(treat["expert_mass"])
             prompt_reinj.append(treat["reinjection_post_norm"])
+            prompt_realizations.append(realized_treat)
+            prompt_survival.append(treat.get("reinjection") or {})
+            n_control_matched = 0
             for ci, ctrl in enumerate(controls):
-                scale = float(matched["controls"][ci].get("scale") or float(dose))
+                planned = matched["controls"][ci]
+                scale = float(planned.get("scale") or 0.0)
                 cpack = model.run_abcd_pack(
                     tokens=tokens,
                     direction=ctrl,
@@ -379,18 +646,64 @@ def run_p2_engineering_campaign(
                     prompt_index=pi,
                 )
                 n_packs += 1
+                actual = float(cpack["realized"]["realized_norm"])
+                target = float(realized_treat["realized_norm"])
+                rel = abs(actual - target) / max(target, 1e-12)
+                if not planned.get("matched") or rel > float(matched["atol_frac"]):
+                    raise PreflightError(
+                        "control matching failed for prompt "
+                        f"{pi}, control {ci}, dose {dose}: relative norm error {rel}"
+                    )
+                if not cpack["realized"].get("accepted_dose"):
+                    raise PreflightError(
+                        f"control realization rejected for prompt {pi}, control {ci}"
+                    )
+                n_control_matched += 1
                 cm = cpack["expert_mass"]
                 control_effects.append(float(cm["B"] - cm["C"]))
+            prompt_matches.append(
+                {
+                    "prompt_index": pi,
+                    "n_controls": len(controls),
+                    "n_matched": n_control_matched,
+                    "carried_state_norm": float(np.linalg.norm(carried_arr)),
+                }
+            )
+
+        realized_ref = {
+            key: float(np.mean([r[key] for r in prompt_realizations]))
+            for key in (
+                "requested_norm",
+                "realized_norm",
+                "realized_over_requested",
+                "directional_cosine",
+            )
+        }
+        realized_ref["accepted_dose"] = all(
+            bool(r["accepted_dose"]) for r in prompt_realizations
+        )
+        realized_ref["backend"] = prompt_realizations[0].get("backend")
+        realized_ref["definition"] = prompt_realizations[0].get("definition")
 
         treat_mass = {
             k: float(np.mean([m[k] for m in prompt_masses]))
             for k in ("A", "B", "C", "D")
         }
         abcd = abcd_comparison_metrics(expert_mass=treat_mass)
-        reinj = reinjection_survival(
-            float(realized_ref["realized_norm"]),
-            float(np.mean(prompt_reinj)),
-        )
+        ratios = [
+            float(s["survival_ratio"])
+            for s in prompt_survival
+            if isinstance(s, dict) and "survival_ratio" in s
+        ]
+        if len(ratios) != len(token_batches):
+            raise PreflightError("reinjection survival missing from an executed pack")
+        reinj = {
+            "ok": True,
+            "boundary": "input_injection_before_and_after",
+            "survival_ratio": float(np.mean(ratios)),
+            "prompt_survival_ratio": ratios,
+            "post_reinjection_realized_norm": float(np.mean(prompt_reinj)),
+        }
         prompt_effects = [float(m["B"] - m["C"]) for m in prompt_masses]
         pe = np.asarray(prompt_effects, dtype=np.float64)
         mean_e = float(pe.mean())
@@ -416,10 +729,27 @@ def run_p2_engineering_campaign(
                         "definition",
                     )
                 },
-                "controls_matched": matched["n_matched"],
+                "controls_matched": int(sum(m["n_matched"] for m in prompt_matches)),
+                "controls_matched_by_prompt": prompt_matches,
+                "prompt_realizations": [
+                    {
+                        key: r[key]
+                        for key in (
+                            "requested_norm",
+                            "realized_norm",
+                            "realized_over_requested",
+                            "directional_cosine",
+                            "accepted_dose",
+                            "backend",
+                        )
+                    }
+                    for r in prompt_realizations
+                ],
                 "abcd": abcd,
                 "reinjection": reinj,
                 "prompt_effects_B_minus_C": prompt_effects,
+                "prompt_expert_mass": prompt_masses,
+                "prompt_reinjection": prompt_survival,
                 "control_effects_B_minus_C": control_effects,
                 "ci95": [ci_low, ci_high],
                 "ci_excludes_0": bool(ci_low > 0 or ci_high < 0),
@@ -428,11 +758,11 @@ def run_p2_engineering_campaign(
         )
 
     n_forwards = int(getattr(model, "n_condition_forwards", 0))
-    if n_packs < MIN_ENGINEERING_PACKS:
+    if enforce_full_grid and n_packs < MIN_ENGINEERING_PACKS:
         raise PreflightError(
             f"engineering packs {n_packs} < required {MIN_ENGINEERING_PACKS}"
         )
-    if n_forwards < MIN_CONDITION_FORWARDS:
+    if enforce_full_grid and n_forwards < MIN_CONDITION_FORWARDS:
         raise PreflightError(
             f"condition forwards {n_forwards} < required {MIN_CONDITION_FORWARDS}"
         )

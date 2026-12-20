@@ -131,17 +131,16 @@ def test_at3a_authorized_fresh_run_passes_runtime_gate_for_small_workload(
     tmp_path, authorized_cpu
 ):
     """F8(i): gate uses submitted workload + measured rates (no fixture bypass)."""
-    cpu_worker.cpu_analysis_worker(_payload(tmp_path))
+    cpu_worker.cpu_analysis_worker(_payload(tmp_path), fixture_inputs=True)
 
 
 def test_at3b_fresh_run_does_not_require_resume_authorization(tmp_path, authorized_cpu):
     p = _payload(tmp_path)
-    p["require_runtime_gate"] = False
-    cpu_worker.cpu_analysis_worker(p)
+    cpu_worker.cpu_analysis_worker(p, fixture_inputs=True)
 
 
 def _run(tmp_path, authorized_cpu):
-    return cpu_worker.cpu_analysis_worker(_payload(tmp_path))
+    return cpu_worker.cpu_analysis_worker(_payload(tmp_path), fixture_inputs=True)
 
 
 def test_at5a_primary_residualized_directions_exported(tmp_path, authorized_cpu):
@@ -182,7 +181,7 @@ def test_at5d_default_bootstrap_matches_frozen_pins(
     p = _payload(tmp_path)
     p.pop("n_bootstrap", None)
     with pytest.raises(RuntimeError):
-        cpu_worker.cpu_analysis_worker(p)
+        cpu_worker.cpu_analysis_worker(p, fixture_inputs=True)
     assert seen["n_bootstrap"] == N_BOOTSTRAP
 
 
@@ -202,7 +201,7 @@ def test_at8_input_integrity_refuses(tmp_path, mutation):
     else:
         p["records"] = p["records"][:-1] + [p["records"][0]]
     with pytest.raises(PreflightError):
-        cpu_worker.verify_input_integrity(p)
+        cpu_worker.verify_input_integrity(p, fixture_inputs=True)
 
 
 def test_at8b_primary_neutral_excludes_denoising_neutrals():
@@ -220,7 +219,7 @@ def test_at8_missing_manifest_refused(tmp_path):
     p = _payload(tmp_path)
     p.pop("committed_manifest")
     with pytest.raises(PreflightError):
-        cpu_worker.verify_input_integrity(p)
+        cpu_worker.verify_input_integrity(p, fixture_inputs=True)
 
 
 # --------------------------------------------------------------------------- lexical
@@ -311,7 +310,7 @@ def test_at9d_cpu_worker_requires_fn2_lock(tmp_path, authorized_cpu):
     p = _payload(tmp_path)
     p.pop("fn2_lock_path", None)
     with pytest.raises(PreflightError):
-        cpu_worker.cpu_analysis_worker(p)
+        cpu_worker.cpu_analysis_worker(p, fixture_inputs=True)
 
 
 # ----- auth / lifecycle ------------------------------------------------------
@@ -381,6 +380,9 @@ def test_at7d_launch_path_has_lifecycle(job):
 
 
 def test_at7d_lifecycle_e2e_with_mocked_modal(tmp_path, monkeypatch):
+    import routerinterp.execution.approvals as approvals
+
+    monkeypatch.setattr(approvals, "ledger_path", lambda: tmp_path / "ledger.json")
     monkeypatch.setattr(auth, "PAID_EXECUTION_AUTHORIZED", True)
     monkeypatch.setattr(auth, "CPU_ANALYSIS_AUTHORIZED", True)
     monkeypatch.setenv(auth.PAID_EXECUTE_ENV, "1")
@@ -414,23 +416,35 @@ def test_at1_pretrained_branch_runs_forward_passes(tmp_path, monkeypatch):
     model = InstrumentedTorchFixture(dim=32, seed=0)
     rng = np.random.default_rng(0)
     doses = [0.25, 1.0, 2.0]
-    out = gpu_worker.gpu_engineering_worker(
-        {
-            "output_dir": str(tmp_path / "g"),
-            "use_pretrained": True,
-            "model_path": "/m",
-            "allow_test_fixture_loader": True,
-            "model_factory": lambda _p: model,
-            "activations": rng.normal(size=(40, 32)).tolist(),
-            "routed_to_expert": (rng.random(40) > 0.5).tolist(),
-            "n_prompts": 8,
-            "n_doses": 3,
-            "n_controls": 32,
-            "doses": doses,
-            "chunking_authorized": True,
-            "seed": 0,
-        }
+    from routerinterp.representations.ipr03_r2.cost_model import (
+        estimate_gpu_engineering_cost,
     )
+    from routerinterp.representations.ipr03_r4.chunking import build_chunk_plan
+
+    payload = {
+        "output_dir": str(tmp_path / "g"),
+        "use_pretrained": True,
+        "model_path": "/m",
+        "activations": rng.normal(size=(40, 32)).tolist(),
+        "routed_to_expert": (rng.random(40) > 0.5).tolist(),
+        "n_prompts": 8,
+        "n_doses": 3,
+        "n_controls": 32,
+        "doses": doses,
+        "seed": 0,
+    }
+    cost = estimate_gpu_engineering_cost()
+    plan = build_chunk_plan(
+        unit_ids=[f"dose_{di}_prompt_{pi}" for di in range(3) for pi in range(8)],
+        projected_seconds=float(cost["projected_wall_seconds"]),
+        timeout_seconds=float(cost["timeout_seconds"]),
+    )
+    out = {}
+    for chunk in plan["chunks"]:
+        out = gpu_worker.gpu_engineering_worker(
+            {**payload, "assigned_chunk": chunk["chunk_id"]},
+            fixture_model=model,
+        )
     assert out["n_engineering_packs"] >= MIN_ENGINEERING_PACKS
     assert out["n_condition_forwards"] >= MIN_CONDITION_FORWARDS
     assert model.n_condition_forwards >= MIN_CONDITION_FORWARDS
@@ -505,7 +519,7 @@ def test_b3_no_fixture_workload_gate_relaxed(tmp_path, authorized_cpu):
     p["measured_seconds_per_perm"] = 10.0
     p["require_runtime_gate"] = True
     with pytest.raises(PreflightError, match="runtime projection"):
-        cpu_worker.cpu_analysis_worker(p)
+        cpu_worker.cpu_analysis_worker(p, fixture_inputs=True)
 
 
 def test_benchmark_entrypoints_exist_and_refuse_unauthorized():

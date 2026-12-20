@@ -1,23 +1,32 @@
 """IPR-03-R4 launch → monitor → stop_and_verify → billing → retrieve.
 
-Reuses T011-R2 / T010 ExternalModalBackend patterns. Tests may mock only the
-external Modal surface; orchestration and scientific workers remain real.
+Reuses T011-R2 reservation, watchdog, termination, billing and retrieval
+components. Tests may mock only the external Modal surface.
 """
 
 from __future__ import annotations
 
+import hashlib
 import json
 import time
+import traceback
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Protocol
 
 from routerinterp.execution.budget import PreflightError
+from routerinterp.execution.watchdog import AggregateWatchdog
 from routerinterp.representations.ipr03_r2.authorization import (
+    require_benchmark_authorized,
     require_cpu_authorized,
     require_gpu_authorized,
 )
 from routerinterp.representations.ipr03_r4.spec import TASK_ID
+from routerinterp.representations.t011_r2.expenditure import (
+    measure_app_billing,
+    reserve_t011_r2_launch,
+)
+from routerinterp.representations.t011_r2.safeguards import ExpenditureWatchdog
 from routerinterp.representations.t011_r2.t010_reuse import (
     modal_volume_get_directory,
     poll_function_call,
@@ -56,6 +65,8 @@ class MockExternalBackend:
     volume_trees: dict[str, Path] = field(default_factory=dict)
     stopped: list[str] = field(default_factory=list)
     billing_log: list[str] = field(default_factory=list)
+    poll_error: Exception | None = None
+    stop_verified: bool = True
 
     def spawn(self, payload: dict[str, Any]) -> dict[str, Any]:
         del payload
@@ -65,6 +76,8 @@ class MockExternalBackend:
         self, function_call_id: str, *, timeout_seconds: float | None = None
     ) -> Any:
         del timeout_seconds
+        if self.poll_error is not None:
+            raise self.poll_error
         if function_call_id not in self.call_results:
             raise PreflightError(
                 f"mocked backend missing result for {function_call_id}"
@@ -86,16 +99,19 @@ class MockExternalBackend:
 
     def stop_app(self, app_id: str) -> dict[str, Any]:
         self.stopped.append(app_id)
-        return {"ok": True, "app_id": app_id, "verified_termination": True}
+        return {
+            "ok": self.stop_verified,
+            "app_id": app_id,
+            "verified": self.stop_verified,
+            "verified_termination": self.stop_verified,
+        }
 
     def capture_billing(self, app_id: str) -> dict[str, Any]:
         self.billing_log.append(app_id)
-        return {
-            "ok": True,
-            "app_id": app_id,
-            "measured_usd": 0.0,
-            "status": "captured",
-        }
+        return measure_app_billing(
+            app_id,
+            billing_unique={app_id: {"cost_usd": 0.0, "object_id": app_id}},
+        )
 
 
 @dataclass
@@ -104,6 +120,7 @@ class ProductionModalBackend:
 
     contacted_modal: bool = True
     spawn_fn: Any = None
+    billing_unique: dict[str, dict[str, Any]] | None = None
 
     def spawn(self, payload: dict[str, Any]) -> dict[str, Any]:
         if self.spawn_fn is None:
@@ -125,12 +142,54 @@ class ProductionModalBackend:
         return stop_and_verify_app(app_id)
 
     def capture_billing(self, app_id: str) -> dict[str, Any]:
-        return {
-            "ok": True,
-            "app_id": app_id,
-            "status": "pending_platform_query",
-            "note": "billing capture via Modal usage APIs after termination",
-        }
+        return measure_app_billing(app_id, billing_unique=self.billing_unique)
+
+
+def _write(path: Path, payload: dict[str, Any]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        json.dumps(payload, indent=2, sort_keys=True, default=str) + "\n",
+        encoding="utf-8",
+    )
+
+
+def _termination_verified(stop: dict[str, Any], app_id: str) -> bool:
+    if not isinstance(stop, dict):
+        return False
+    verified = stop.get("verified")
+    if verified is None:
+        verified = stop.get("verified_termination")
+    if verified is not True:
+        return False
+    observed = stop.get("app_id")
+    return observed is None or str(observed) == str(app_id)
+
+
+def artifact_integrity(directory: Path) -> dict[str, Any]:
+    directory = Path(directory)
+    hashes = {}
+    if directory.is_dir():
+        for path in sorted(directory.rglob("*")):
+            if path.is_file():
+                hashes[str(path.relative_to(directory))] = hashlib.sha256(
+                    path.read_bytes()
+                ).hexdigest()
+    return {
+        "ok": bool(hashes),
+        "n_files": len(hashes),
+        "sha256": hashes,
+    }
+
+
+def _authorize(kind: str) -> None:
+    if kind == "cpu":
+        require_cpu_authorized()
+    elif kind == "gpu":
+        require_gpu_authorized()
+    elif kind in {"cpu_benchmark", "gpu_benchmark"}:
+        require_benchmark_authorized()
+    else:
+        raise PreflightError(f"unknown lifecycle kind: {kind}")
 
 
 def execute_lifecycle(
@@ -141,17 +200,23 @@ def execute_lifecycle(
     output_dir: Path,
     poll_timeout_seconds: float = 30.0,
     remote_volume_path: str = "ipr03_r4/outputs",
+    reservation_usd: float = 0.0,
+    run_id: str | None = None,
+    reserve: bool = True,
 ) -> dict[str, Any]:
-    """Full orchestration boundary used in production (and synthetic E2E tests)."""
+    """Full orchestration boundary used in production and mocked tests."""
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
+    _authorize(kind)
 
-    if kind == "cpu":
-        require_cpu_authorized()
-    elif kind == "gpu":
-        require_gpu_authorized()
-    else:
-        raise PreflightError(f"unknown lifecycle kind: {kind}")
+    reservation: dict[str, Any] = {"reserved": False}
+    if reserve:
+        reservation = reserve_t011_r2_launch(
+            run_id=run_id or f"IPR-03-R4.1-{kind}-{int(time.time() * 1000)}",
+            amount_usd=float(reservation_usd),
+        )
+        reservation["reserved"] = True
+    _write(output_dir / "reservation.json", reservation)
 
     launch = backend.spawn(payload)
     app_id = str(launch.get("app_id") or "")
@@ -159,60 +224,155 @@ def execute_lifecycle(
     if not app_id or not fc_id:
         raise PreflightError(f"launch missing app_id/function_call_id: {launch}")
 
-    launch_record = {
-        "ok": True,
-        "task": TASK_ID,
-        "kind": kind,
-        "app_id": app_id,
-        "function_call_id": fc_id,
-        "detached": True,
-        "backend_contacted_modal": backend.contacted_modal,
-        "timestamp": time.time(),
-    }
-    (output_dir / "launch.json").write_text(
-        json.dumps(launch_record, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    _write(
+        output_dir / "launch.json",
+        {
+            "ok": True,
+            "task": TASK_ID,
+            "kind": kind,
+            "app_id": app_id,
+            "function_call_id": fc_id,
+            "detached": True,
+            "backend_contacted_modal": backend.contacted_modal,
+            "reservation": reservation,
+            "timestamp": time.time(),
+        },
     )
 
-    monitor = {
-        "ok": True,
-        "function_call_id": fc_id,
-        "result": backend.poll_call(fc_id, timeout_seconds=poll_timeout_seconds),
-    }
-    (output_dir / "monitor.json").write_text(
-        json.dumps(monitor, indent=2, sort_keys=True, default=str) + "\n",
-        encoding="utf-8",
-    )
+    stop: dict[str, Any] = {}
+    stop_attempted = False
 
-    stop = backend.stop_app(app_id)
-    (output_dir / "stop_and_verify.json").write_text(
-        json.dumps(stop, indent=2, sort_keys=True) + "\n", encoding="utf-8"
-    )
+    def _stop() -> dict[str, Any]:
+        nonlocal stop, stop_attempted
+        stop_attempted = True
+        try:
+            stop = backend.stop_app(app_id)
+        except Exception as exc:  # noqa: BLE001
+            stop = {
+                "ok": False,
+                "verified": False,
+                "app_id": app_id,
+                "error": f"{type(exc).__name__}: {exc}",
+            }
+        return stop
 
-    billing = backend.capture_billing(app_id)
-    (output_dir / "billing.json").write_text(
-        json.dumps(billing, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    expenditure = ExpenditureWatchdog(
+        ceiling_usd=max(float(reservation_usd), 0.0),
+        already_spent_usd=0.0,
+        projected_envelope_usd=max(float(reservation_usd), 0.0),
+        on_trip=lambda _reason: _stop(),
     )
+    aggregate = AggregateWatchdog(
+        limit_seconds=max(float(poll_timeout_seconds), 1.0),
+        stop_fn=_stop,
+    )
+    aggregate.start()
+    failure: BaseException | None = None
+    monitor_result: Any = None
+    try:
+        expenditure.record(0.0, stage="monitor_start")
+        aggregate.mark_stage("monitor_start")
+        monitor_result = backend.poll_call(fc_id, timeout_seconds=poll_timeout_seconds)
+        aggregate.raise_if_failed()
+        _write(
+            output_dir / "monitor.json",
+            {
+                "ok": True,
+                "function_call_id": fc_id,
+                "result": monitor_result,
+                "watchdog": "t011_r2_expenditure_and_aggregate",
+            },
+        )
+    except BaseException as exc:  # noqa: BLE001
+        failure = exc
+        _write(
+            output_dir / "failures" / "monitor_failure.json",
+            {
+                "ok": False,
+                "task": TASK_ID,
+                "kind": kind,
+                "app_id": app_id,
+                "function_call_id": fc_id,
+                "error": {"type": type(exc).__name__, "message": str(exc)},
+                "traceback": traceback.format_exc(),
+            },
+        )
+    finally:
+        if not stop_attempted:
+            _stop()
+        elif not _termination_verified(stop, app_id):
+            _stop()
+        try:
+            aggregate.stop_background_poller(None)
+        except Exception:  # noqa: BLE001
+            pass
+        _write(output_dir / "stop_and_verify.json", stop)
+
+    billing: dict[str, Any]
+    try:
+        billing = backend.capture_billing(app_id)
+    except Exception as exc:  # noqa: BLE001
+        billing = {
+            "ok": False,
+            "app_id": app_id,
+            "measured_usd": None,
+            "error": f"{type(exc).__name__}: {exc}",
+        }
+    _write(output_dir / "billing.json", billing)
 
     retrieve_dir = output_dir / "retrieved"
-    retrieve = backend.volume_get(remote_volume_path, retrieve_dir)
-    (output_dir / "retrieve.json").write_text(
-        json.dumps(retrieve, indent=2, sort_keys=True, default=str) + "\n",
-        encoding="utf-8",
-    )
+    retrieve: dict[str, Any]
+    try:
+        retrieve = backend.volume_get(remote_volume_path, retrieve_dir)
+    except Exception as exc:  # noqa: BLE001
+        retrieve = {
+            "returncode": 1,
+            "error": f"{type(exc).__name__}: {exc}",
+        }
+    integrity = artifact_integrity(retrieve_dir)
+    retrieve = {**retrieve, "artifact_integrity": integrity}
+    _write(output_dir / "retrieve.json", retrieve)
+    _write(output_dir / "artifact_hashes.json", integrity)
 
+    verified = _termination_verified(stop, app_id)
+    billing_ok = bool(billing.get("ok")) and billing.get("measured_usd") is not None
+    retrieve_ok = int(retrieve.get("returncode") or 0) == 0 and bool(integrity["ok"])
+    complete = failure is None and verified and billing_ok and retrieve_ok
     summary = {
-        "ok": bool(stop.get("ok")) and bool(billing.get("ok")),
+        "ok": complete,
         "task": TASK_ID,
         "kind": kind,
         "app_id": app_id,
         "function_call_id": fc_id,
-        "verified_termination": bool(stop.get("verified_termination")),
+        "verified_termination": verified,
+        "stop_attempted": stop_attempted,
         "billing": billing,
         "retrieve_dest": str(retrieve_dir),
-        "monitor_ok": True,
-        "lifecycle_complete": True,
+        "artifact_integrity": integrity,
+        "reservation": reservation,
+        "monitor_ok": failure is None,
+        "lifecycle_complete": complete,
+        "failure": None
+        if failure is None
+        else {"type": type(failure).__name__, "message": str(failure)},
     }
-    (output_dir / "lifecycle_summary.json").write_text(
-        json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8"
-    )
+    _write(output_dir / "lifecycle_summary.json", summary)
+    if failure is not None:
+        _write(
+            output_dir / "failures" / "lifecycle_failure.json",
+            {**summary, "archived": True},
+        )
+        raise PreflightError(
+            f"lifecycle failed during monitoring: {type(failure).__name__}: {failure}"
+        ) from failure
+    if not complete:
+        _write(
+            output_dir / "failures" / "lifecycle_failure.json",
+            {**summary, "archived": True},
+        )
+        raise PreflightError(
+            "lifecycle incomplete: "
+            f"verified_termination={verified}, billing_ok={billing_ok}, "
+            f"retrieve_ok={retrieve_ok}"
+        )
     return summary

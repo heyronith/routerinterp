@@ -20,9 +20,7 @@ from routerinterp.representations.ipr03_r2.spec import TOKEN_POLICY
 # External pins — prefer committed R4 pin file; tests may override module attr
 from routerinterp.representations.ipr03_r4 import pins as _r4_pins
 
-METHODOLOGY_LOCK_EXPECTED_SHA256: str | None = (
-    _r4_pins.METHODOLOGY_LOCK_EXPECTED_SHA256
-)
+METHODOLOGY_LOCK_EXPECTED_SHA256: str | None = _r4_pins.METHODOLOGY_LOCK_EXPECTED_SHA256
 ARTIFACT_LOCK_EXPECTED_SHA256: str | None = None
 PLACEHOLDER_HASHES = {chr(98) * 64, chr(97) * 64, chr(99) * 64}
 
@@ -269,7 +267,12 @@ def enforce_fn2_lock(
         .get("lexical_control", {})
         .get("ensemble_sha256")
     )
-    if ens in PLACEHOLDER_HASHES or ens is None:
+    lexical = (
+        (lock.get("ac3_2_magnitude_rule") or {})
+        .get("ensembles", {})
+        .get("lexical_control", {})
+    )
+    if "ensemble_sha256" in lexical and ens in PLACEHOLDER_HASHES:
         raise PreflightError(f"F-N2 lock has placeholder ensemble hash: {ens!r}")
     digest = body_digest(lock)
     stored = str(lock.get("lock_sha256") or "")

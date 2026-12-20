@@ -1,0 +1,21 @@
+{
+  "task": "IPR-03-R4.1",
+  "baseline": "cb828be96a7c0768153cf49b193778dd83eb484b",
+  "expenditure_usd": 0,
+  "paid_execution_authorized": false,
+  "ipr03_cleared": false,
+  "t013_started": false,
+  "sealed_test_accessed": false,
+  "paid_benchmark_executed": false,
+  "historical_evidence_preserved": ["execution_records/ipr_03_r4"],
+  "acceptance_tests": [
+    "tests/test_ipr03_r4_acceptance.py",
+    "tests/test_ipr03_r41_acceptance.py"
+  ],
+  "unresolved": [
+    "Natural-contrast routing shifts await authenticated T012 routing trace files, which are stored on the volume and are not committed locally.",
+    "Target-hardware benchmarking and empirical GPU/CPU execution were not run under the $0 budget.",
+    "Deferred findings F5, F7(iv), and F10-F13 remain unresolved.",
+    "IPR-03 is not cleared."
+  ]
+}

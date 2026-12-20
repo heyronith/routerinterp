@@ -2,11 +2,16 @@
 
 from __future__ import annotations
 
+from pathlib import Path
 from typing import Any
 
 from routerinterp.execution.budget import PreflightError
 from routerinterp.representations.ipr03_r2.authorization import (
     require_benchmark_authorized,
+)
+from routerinterp.representations.ipr03_r4.lifecycle import (
+    ProductionModalBackend,
+    execute_lifecycle,
 )
 from routerinterp.representations.ipr03_r4.spec import (
     BENCHMARK_EXECUTE_ENV,
@@ -55,9 +60,25 @@ def run_gpu_benchmark_remote(payload: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def launch_detached_gpu_benchmark(payload: dict[str, Any]) -> dict[str, Any]:
+def launch_detached_gpu_benchmark(
+    payload: dict[str, Any],
+    *,
+    backend: Any | None = None,
+    output_dir: str | Path | None = None,
+) -> dict[str, Any]:
+    """Launch the authorized GPU benchmark through the lifecycle."""
     require_benchmark_authorized()
-    raise PreflightError(
-        "IPR-03-R4 GPU benchmark entry is implemented but paid launch is not "
-        "authorized under the $0 prep budget; do not execute"
+    chosen = backend or ProductionModalBackend()
+    return execute_lifecycle(
+        kind="gpu_benchmark",
+        payload=payload,
+        backend=chosen,
+        output_dir=Path(
+            output_dir or payload.get("lifecycle_dir") or "/tmp/ipr03_r4_gpu_benchmark"
+        ),
+        remote_volume_path=str(
+            payload.get("remote_volume_path") or "ipr03_r4/gpu_benchmark"
+        ),
+        reservation_usd=float(payload.get("reservation_usd") or 0.0),
+        run_id=payload.get("run_id"),
     )

@@ -1,0 +1,122 @@
+{
+  "ac3_1_token_policy": {
+    "all_token_requires_prior_report_at_ge_3_positions": true,
+    "applies_to": [
+      "direction_estimation",
+      "natural_ranges",
+      "intervention",
+      "routing_window",
+      "natural_contrasts"
+    ],
+    "policy": "last_story_token",
+    "rationale": "All T011/T012 direction, natural-range, routing and correspondence measurements used last-token only. Lock last_story_token as primary for directions, intervention, natural ranges, routing and natural correspondence."
+  },
+  "ac3_2_magnitude_rule": {
+    "ensembles": {
+      "covariance_shaped_discovery_only": {
+        "n_min": 32
+      },
+      "isotropic": {
+        "n_min": 32
+      },
+      "lexical_control": {
+        "ensemble_hash_binding": "empirical_artifact_lock",
+        "n_min": 32
+      },
+      "non_affective_semantic": {
+        "n_min": 32
+      }
+    },
+    "inference": "topic_clustered_95ci",
+    "match_on": "realized_delta_norm",
+    "minimum_meaningful_effect": {
+      "floor": 0.02,
+      "metric": "topic_aggregated_tvd",
+      "note": "Pilot floor; confirmatory lock may revise without sealed-test peeking"
+    },
+    "multiplicity": "holm_within_primary_family",
+    "realized_cosine_min": 0.95,
+    "realized_norm_ratio_min": 0.95,
+    "statistic": "per_prompt_window_tvd_aggregated_within_topic",
+    "strength_grid": {
+      "confirmatory_lock_separate": true,
+      "pilot_levels": [
+        0.25,
+        0.5,
+        1.0,
+        1.5,
+        2.0
+      ],
+      "sealed_test_never_used_for_selection": true,
+      "units": "natural_sd_mapped_to_l2"
+    }
+  },
+  "ac3_3_pattern_rule": {
+    "compare": [
+      "affect_intervention",
+      "discriminant_intervention",
+      "random_ensembles"
+    ],
+    "generalization": "held_out_validation_topics",
+    "iteration": "t_plus_1",
+    "metric": "baseline_centered_signed_expert_weight_shift_vector",
+    "null": "random_ensembles",
+    "shape": "25_experts_x_window_layers_8_10",
+    "t012_uncentered_cosine_not_evidence": true,
+    "t012_uncentered_cosine_retired": true
+  },
+  "ac3_4_natural_contrasts": {
+    "matching": [
+      "topic",
+      "last_token_identity"
+    ],
+    "partition": "discovery_only",
+    "report": [
+      "overlap",
+      "matching_attrition",
+      "insufficient_support"
+    ],
+    "same_window_iteration_token_policy_as_intervention": true
+  },
+  "ac3_5_decision_table": {
+    "magnitude_vs_pattern_distinct": true,
+    "outcomes": {
+      "contradicted": {
+        "magnitude": "within_equivalence_of_random_null",
+        "pattern": "any"
+      },
+      "generic_sensitivity": {
+        "magnitude": "exceeds_random_but_not_lexical_or_semantic",
+        "pattern": "any"
+      },
+      "inconclusive": {
+        "magnitude": "mixed_or_underpowered",
+        "pattern": "mixed_or_underpowered"
+      },
+      "supported": {
+        "magnitude": "exceeds_all_required_ensembles",
+        "pattern": "corresponds_and_distinct_from_random"
+      }
+    },
+    "router_logit_matched_controls": {
+      "interpretation": "Equal first-order router-logit change; distinguishes generic router geometry from direction-specific effects",
+      "match": "equal_first_order_norm_Wr_D_delta",
+      "status": "secondary_geometric_analysis"
+    }
+  },
+  "ac3_6_enforcement": {
+    "ci_fails_if_missing_or_altered": true,
+    "load_by_hash": true
+  },
+  "id": "IPR-03-R1-FN2-LOCK-v1",
+  "lock_sha256": "794a350dc547f587d603973e5df0b3e9b0439042857f4db64e9f27f8baf4b6c4",
+  "pilot_vs_confirmatory": {
+    "pilot_settings_separate_from_confirmatory_locks": true,
+    "sealed_test_never_used_for_selection": true
+  },
+  "routing_trace_audit": {
+    "existing_t012_traces": "120_records_x_24_sites_layers_8_10_iters_0_7",
+    "new_extraction_launched": false,
+    "sufficiency_for_natural_contrast_prep": "usable_for_methodology_lock_and_overlap_tables; no_new_extraction_authorized"
+  }
+}

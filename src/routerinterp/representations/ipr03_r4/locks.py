@@ -25,18 +25,29 @@ def enforce_methodology_lock(
     *,
     expected_sha256: str | None = None,
 ) -> dict[str, Any]:
-    """Refuse placeholder ensembles; require committed external digest pin."""
+    """Require the committed external digest pin.
+
+    The methodology lock fixes the lexical-ensemble recipe. The hash of the
+    ensemble actually produced by analysis belongs in the empirical artifact
+    lock, so the methodology lock does not require a precomputed ensemble hash.
+    A placeholder hash that is present is still refused.
+    """
     if not Path(path).is_file():
         raise PreflightError(f"methodology lock missing: {path}")
     lock = json.loads(Path(path).read_text(encoding="utf-8"))
-    ens = (
+    lexical = (
         (lock.get("ac3_2_magnitude_rule") or {})
         .get("ensembles", {})
         .get("lexical_control", {})
-        .get("ensemble_sha256")
     )
-    if ens in PLACEHOLDER_HASHES or ens is None:
-        raise PreflightError(f"methodology lock has placeholder ensemble hash: {ens!r}")
+    if (
+        "ensemble_sha256" in lexical
+        and lexical.get("ensemble_sha256") in PLACEHOLDER_HASHES
+    ):
+        raise PreflightError(
+            "methodology lock has placeholder ensemble hash: "
+            f"{lexical.get('ensemble_sha256')!r}"
+        )
     digest = body_digest(lock)
     stored = str(lock.get("lock_sha256") or "")
     if digest != stored:
@@ -70,12 +81,21 @@ def enforce_methodology_lock(
 def write_methodology_lock(
     path: Path,
     *,
-    lexical_ensemble_sha256: str,
+    lexical_ensemble_sha256: str | None = None,
     commit_pin: bool = False,
 ) -> dict[str, Any]:
-    if lexical_ensemble_sha256 in PLACEHOLDER_HASHES:
+    if (
+        lexical_ensemble_sha256 in PLACEHOLDER_HASHES
+        and lexical_ensemble_sha256 is not None
+    ):
         raise PreflightError("refusing placeholder lexical ensemble hash in lock")
     lock = build_fn2_lock(lexical_ensemble_sha256=lexical_ensemble_sha256)
+    if lexical_ensemble_sha256 is None:
+        lexical = lock["ac3_2_magnitude_rule"]["ensembles"]["lexical_control"]
+        lexical.pop("ensemble_sha256", None)
+        lexical["ensemble_hash_binding"] = "empirical_artifact_lock"
+        body = {k: v for k, v in lock.items() if k != "lock_sha256"}
+        lock["lock_sha256"] = body_digest(body)
     write_fn2_lock(path, lock)
     digest = body_digest(lock)
     if commit_pin:
@@ -98,18 +118,28 @@ def build_artifact_lock(
     natural_contrast_summaries: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Post-analysis artifact lock: directions, ensembles, natural contrasts."""
+    ensembles = {}
+    for key, value in (lexical_ensembles or {}).items():
+        digest = (value or {}).get("ensemble_sha256")
+        if digest in PLACEHOLDER_HASHES or digest is None:
+            raise PreflightError(
+                f"artifact lock requires actual ensemble hash for {key}: {digest!r}"
+            )
+        ensembles[key] = {
+            "ensemble_sha256": digest,
+            "n": (value or {}).get("n") or (value or {}).get("n_directions"),
+        }
+    if (
+        natural_contrast_summaries
+        and natural_contrast_summaries.get("caller_supplied_summaries_accepted") is True
+    ):
+        raise PreflightError("artifact lock refuses caller-supplied natural contrasts")
     body = {
         "kind": "ipr03_r4_artifact_lock",
         "methodology_lock_sha256": methodology_lock_sha256,
         "directions": direction_exports.get("directions") or {},
         "orthogonal_target": direction_exports.get("orthogonal_target"),
-        "lexical_ensembles": {
-            k: {
-                "ensemble_sha256": (v or {}).get("ensemble_sha256"),
-                "n": (v or {}).get("n") or (v or {}).get("n_directions"),
-            }
-            for k, v in (lexical_ensembles or {}).items()
-        },
+        "lexical_ensembles": ensembles,
         "natural_contrasts": natural_contrast_summaries or {},
     }
     canonical = json.dumps(body, sort_keys=True, separators=(",", ":"))
