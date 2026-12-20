@@ -1,0 +1,7 @@
+{
+  "message": "Paid Modal runs await owner authorization.",
+  "ok": true,
+  "paid_execution_authorized": false,
+  "refused": true,
+  "task_env": "IPR03_R4_PAID_EXECUTE"
+}

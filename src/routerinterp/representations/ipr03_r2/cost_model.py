@@ -64,8 +64,13 @@ def estimate_cpu_analysis_cost_for_workload(
     n_records: int,
     measured_seconds_per_nested_unit: float | None = None,
     measured_seconds_per_perm: float | None = None,
+    parallel_workers: int = 1,
 ) -> dict[str, Any]:
-    """Project from submitted workload + measured rates (B3/B4)."""
+    """Project from submitted workload + measured rates (B3/B4).
+
+    Parallelism credit applies only when ``parallel_workers > 1`` and the
+    pipeline actually uses a worker pool. No silent 8×0.6 assumption.
+    """
     nested_rate = float(
         measured_seconds_per_nested_unit
         if measured_seconds_per_nested_unit is not None
@@ -82,7 +87,10 @@ def estimate_cpu_analysis_cost_for_workload(
     perm_s = n_contrasts * n_iterations * n_permutations * perm_rate * scale
     # Bootstrap cost folded into nested_rate for production pins
     _ = n_bootstrap
-    wall_s = (nested_s + perm_s) / max(CPU_CORES * 0.6, 1.0)
+    workers = max(1, int(parallel_workers))
+    # Efficiency discount only when genuine multi-worker execution is requested
+    eff = 0.85 if workers > 1 else 1.0
+    wall_s = (nested_s + perm_s) / max(workers * eff, 1.0)
     usd = ((nested_s + perm_s) / 3600.0) * PRIOR_CPU_CORE_HOUR_USD
     return {
         "ok": True,
@@ -99,7 +107,8 @@ def estimate_cpu_analysis_cost_for_workload(
         "n_permutations": n_permutations,
         "n_bootstrap": n_bootstrap,
         "n_records": n_records,
-        "parallelism_assumed_cores": CPU_CORES,
+        "parallel_workers": workers,
+        "parallelism_efficiency": eff,
         "requires_target_hardware_benchmark": measured_seconds_per_nested_unit is None,
         "fixed_6_25_usd_not_assumed": True,
         "fixed_43_usd_not_assumed": True,

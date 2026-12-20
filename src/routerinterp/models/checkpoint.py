@@ -140,13 +140,14 @@ def manifest_path(artifact_dir: str | Path) -> Path:
 
 
 def load_verified_path_c_model(model_path: str):
-    """Production Path-C loader entry (weights on Modal volume)."""
-    from pathlib import Path as _P
+    """Production Path-C loader — delegates to IPR-03-R4 engineering adapter.
 
-    from routerinterp.execution.budget import PreflightError
-    if not _P(model_path).exists():
-        raise PreflightError(f"Path-C checkpoint missing: {model_path}")
-    raise PreflightError(
-        "load_verified_path_c_model requires Modal volume Path-C runtime; "
-        "use allow_test_fixture_loader for CI fixtures"
+    Verifies the artifact directory, loads via T010/T011
+    ``load_pretrained_shared_model``, and applies the locked Path-C numerical
+    policy. Does not accept stub placeholders.
+    """
+    from routerinterp.representations.ipr03_r4.engineering_model import (
+        load_verified_path_c_engineering_model,
     )
+
+    return load_verified_path_c_engineering_model(model_path)

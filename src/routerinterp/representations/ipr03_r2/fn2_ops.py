@@ -17,8 +17,12 @@ from routerinterp.representations.ipr03_r1.fn2_lock import (
 )
 from routerinterp.representations.ipr03_r2.spec import TOKEN_POLICY
 
-# External pins — set by execute_prep after methodology lock is written
-METHODOLOGY_LOCK_EXPECTED_SHA256: str | None = None
+# External pins — prefer committed R4 pin file; tests may override module attr
+from routerinterp.representations.ipr03_r4 import pins as _r4_pins
+
+METHODOLOGY_LOCK_EXPECTED_SHA256: str | None = (
+    _r4_pins.METHODOLOGY_LOCK_EXPECTED_SHA256
+)
 ARTIFACT_LOCK_EXPECTED_SHA256: str | None = None
 PLACEHOLDER_HASHES = {chr(98) * 64, chr(97) * 64, chr(99) * 64}
 
@@ -275,9 +279,11 @@ def enforce_fn2_lock(
         )
     expected = expected_sha256 or METHODOLOGY_LOCK_EXPECTED_SHA256
     if expected is None:
+        expected = _r4_pins.load_methodology_lock_expected_sha256()
+    if expected is None:
         raise PreflightError(
             "F-N2 lock requires external expected digest pin "
-            "(METHODOLOGY_LOCK_EXPECTED_SHA256)"
+            "(ipr03_r4/methodology_lock_expected_sha256.txt)"
         )
     if digest != expected:
         raise PreflightError(

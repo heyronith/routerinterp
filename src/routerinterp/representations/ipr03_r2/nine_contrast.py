@@ -260,38 +260,63 @@ def run_nine_contrast_pipeline(
             }
         return results
 
+    # Build work units (contrast, iteration) then execute sequentially or in parallel.
+    work: list[tuple[str, int]] = []
     for contrast in contrast_list:
-        by_iter: dict[str, Any] = {}
         for it in iters:
-            chunk_id = f"{contrast}__iter_{it}"
-            if chunk_id in done and checkpoint_root is not None:
-                path = Path(checkpoint_root) / f"chunk_{chunk_id}.json"
-                by_iter[str(it)] = json.loads(path.read_text(encoding="utf-8"))
-                continue
-            if int(it) not in features_by_iter:
-                by_iter[str(it)] = {
+            work.append((contrast, int(it)))
+
+    def _run_unit(contrast: str, it: int) -> tuple[str, str, dict[str, Any]]:
+        chunk_id = f"{contrast}__iter_{it}"
+        if chunk_id in done and checkpoint_root is not None:
+            path = Path(checkpoint_root) / f"chunk_{chunk_id}.json"
+            return contrast, str(it), json.loads(path.read_text(encoding="utf-8"))
+        if int(it) not in features_by_iter:
+            return (
+                contrast,
+                str(it),
+                {
                     "ok": False,
                     "reason": "missing_iteration_features",
                     "scientific_eligibility": "unsupported",
-                }
-                continue
-            out = run_single_contrast(
-                contrast=contrast,
-                features=features_by_iter[int(it)],
-                records=records,
-                texts=texts,
-                topics=topics,
-                lengths=lengths,
-                n_bootstrap=n_bootstrap,
-                n_permutations=n_permutations,
-                permutation_seed=STAT_PINS["permutation_seed"] + 1000 * int(it),
+                },
             )
-            by_iter[str(it)] = out
-            if checkpoint_root is not None:
-                write_chunk_checkpoint(
-                    Path(checkpoint_root), chunk_id=chunk_id, payload=out
-                )
-        results["contrasts"][contrast] = by_iter
+        out = run_single_contrast(
+            contrast=contrast,
+            features=features_by_iter[int(it)],
+            records=records,
+            texts=texts,
+            topics=topics,
+            lengths=lengths,
+            n_bootstrap=n_bootstrap,
+            n_permutations=n_permutations,
+            permutation_seed=STAT_PINS["permutation_seed"] + 1000 * int(it),
+        )
+        if checkpoint_root is not None:
+            write_chunk_checkpoint(
+                Path(checkpoint_root), chunk_id=chunk_id, payload=out
+            )
+        return contrast, str(it), out
+
+    workers = max(1, int(max_workers))
+    unit_outputs: list[tuple[str, str, dict[str, Any]]] = []
+    if workers == 1:
+        for contrast, it in work:
+            unit_outputs.append(_run_unit(contrast, it))
+    else:
+        from concurrent.futures import ThreadPoolExecutor, as_completed
+
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            futs = [pool.submit(_run_unit, c, it) for c, it in work]
+            for fut in as_completed(futs):
+                unit_outputs.append(fut.result())
+
+    for contrast in contrast_list:
+        results["contrasts"][contrast] = {}
+    for contrast, it_s, out in unit_outputs:
+        results["contrasts"][contrast][it_s] = out
+    results["max_workers_used"] = workers
+    results["parallel_execution"] = workers > 1
 
     # Cosine matrix + secondary orthogonal at selected_iteration (required)
     if selected_iteration is None:

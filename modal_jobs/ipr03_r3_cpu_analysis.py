@@ -1,4 +1,4 @@
-"""Modal CPU analysis for IPR-03-R3 — lifecycle + resource kwargs + auth env."""
+"""RETIRED — use modal_jobs/ipr03_r4_cpu_analysis.py."""
 
 from __future__ import annotations
 
@@ -6,157 +6,41 @@ from typing import Any
 
 from routerinterp.execution.budget import PreflightError, function_kwargs_from_spec
 from routerinterp.execution.budget_types import ResourceSpec
-from routerinterp.execution.modal_cancel import stop_and_verify_app
-from routerinterp.representations.ipr03_r2.authorization import (
-    CPU_ANALYSIS_EXECUTE_ENV,
-    PAID_EXECUTE_ENV,
-    require_cpu_authorized,
-)
-from routerinterp.representations.ipr03_r2.cpu_worker import cpu_analysis_worker
-from routerinterp.representations.ipr03_r3.spec import (
-    CPU_APP_NAME,
-    CPU_CORES,
-    CPU_MEMORY_GIB,
-    CPU_TIMEOUT_SECONDS,
-    MODAL_VOLUME_MOUNT,
-    MODAL_VOLUME_NAME,
-    TASK_ID,
-)
 
-try:
-    import modal
-except ImportError:  # pragma: no cover
-    modal = None  # type: ignore[assignment]
+stop_and_verify = "retired_use_ipr03_r4_stop_and_verify"
+billing = "retired_use_ipr03_r4_billing"
+retrieve = "retired_use_ipr03_r4_retrieve"
+monitor = "retired_use_ipr03_r4_monitor"
 
-APP_NAME = CPU_APP_NAME
-
-CPU_SPEC = ResourceSpec(
-    cpu_cores=CPU_CORES,
-    memory_gib=CPU_MEMORY_GIB,
+_SPEC = ResourceSpec(
+    cpu_cores=1.0,
+    memory_gib=1.0,
     gpu=None,
-    max_runtime_seconds=CPU_TIMEOUT_SECONDS,
-    startup_overhead_seconds=300.0,
+    max_runtime_seconds=60.0,
+    startup_overhead_seconds=10.0,
     scaledown_window_seconds=10.0,
-    startup_timeout_seconds=300.0,
+    startup_timeout_seconds=10.0,
     max_containers=1,
     min_containers=0,
     retries=0,
-    network_egress_gib=1.0,
-    storage_gib_months=2.0,
     single_use_containers=True,
 )
 
-_detached_app_id: str | None = None
-_app_run_cm: Any | None = None
-_app_run_active = False
-_cpu_runtime: dict[str, Any] | None = None
+
+class _RetiredApp:
+    def function(self, **kwargs: Any):  # noqa: ANN401
+        def deco(fn: Any) -> Any:
+            return fn
+
+        return deco
 
 
-def close_detached_app_context() -> None:
-    global _app_run_cm, _app_run_active
-    cm = _app_run_cm
-    _app_run_cm = None
-    _app_run_active = False
-    if cm is not None:
-        cm.__exit__(None, None, None)
-
-
-def open_detached_app_context(app: Any) -> str:
-    global _app_run_cm, _app_run_active, _detached_app_id
-    from routerinterp.execution.modal_cancel import is_modal_app_id
-
-    if _app_run_active:
-        raise PreflightError("detached app.run context is already active")
-    cm = app.run(detach=True)
-    cm.__enter__()
-    _app_run_cm = cm
-    _app_run_active = True
-    app_id = str(getattr(app, "app_id", "") or "")
-    if not is_modal_app_id(app_id):
-        close_detached_app_context()
-        raise RuntimeError(f"missing Modal app_id after detach: {app_id!r}")
-    _detached_app_id = app_id
-    return app_id
-
-
-def build_image() -> Any:
-    if modal is None:
-        raise RuntimeError("modal is not installed")
-    return (
-        modal.Image.debian_slim(python_version="3.12")
-        .pip_install("numpy==2.5.5")
-        .pip_install("torch==2.6.0", index_url="https://download.pytorch.org/whl/cpu")
-        .env(
-            {
-                "PYTHONPATH": "/root/src",
-                "ROUTERINTERP_ROOT": "/root",
-                "OMP_NUM_THREADS": "1",
-                "OPENBLAS_NUM_THREADS": "1",
-                "MKL_NUM_THREADS": "1",
-            }
-        )
-        .add_local_dir("src", remote_path="/root/src")
-        .add_local_dir("configs", remote_path="/root/configs")
-        .add_local_file("pyproject.toml", remote_path="/root/pyproject.toml")
-    )
-
-
-def get_cpu_runtime() -> dict[str, Any]:
-    global _cpu_runtime
-    if _cpu_runtime is not None:
-        return _cpu_runtime
-    if modal is None:
-        raise RuntimeError("modal is not installed")
-    require_cpu_authorized()
-    image = build_image()
-    volume = modal.Volume.from_name(MODAL_VOLUME_NAME, create_if_missing=False)
-    app = modal.App(name=APP_NAME)
-    kwargs = function_kwargs_from_spec(CPU_SPEC)
-    registered = app.function(
-        image=image,
-        **kwargs,
-        volumes={MODAL_VOLUME_MOUNT: volume},
-        env={
-            "ROUTERINTERP_ROOT": "/root",
-            PAID_EXECUTE_ENV: "1",
-            CPU_ANALYSIS_EXECUTE_ENV: "1",
-        },
-    )(cpu_analysis_worker)
-    _cpu_runtime = {"app": app, "orchestrator": registered, "volume": volume}
-    return _cpu_runtime
+_app = _RetiredApp()
+_retired = _app.function(**function_kwargs_from_spec(_SPEC))(lambda payload: payload)
 
 
 def launch_detached_cpu_analysis(payload: dict[str, Any]) -> dict[str, Any]:
-    if modal is None:
-        raise RuntimeError("modal is not installed")
-    require_cpu_authorized()
-    global _cpu_runtime
-    close_detached_app_context()
-    _cpu_runtime = None
-    runtime = get_cpu_runtime()
-    volume = runtime["volume"]
-    volume.hydrate()
-    volume.info()
-    app_id = open_detached_app_context(runtime["app"])
-    try:
-        call = runtime["orchestrator"].spawn(payload)
-        function_call_id = str(
-            getattr(call, "object_id", None) or getattr(call, "call_id", "") or call
-        )
-        if not function_call_id:
-            raise RuntimeError("Modal spawn returned no function_call_id")
-    except BaseException:
-        close_detached_app_context()
-        raise
-    return {
-        "ok": True,
-        "app_id": app_id,
-        "function_call_id": function_call_id,
-        "app_name": APP_NAME,
-        "task": TASK_ID,
-        "detached": True,
-        "placeholder": False,
-        "billing": {"status": "reserved_pending_retrieval"},
-        "retrieve": {"status": "pending_after_termination"},
-        "stop_and_verify": stop_and_verify_app.__name__,
-    }
+    del payload
+    raise PreflightError(
+        "IPR-03-R3 CPU analysis is retired; use ipr03_r4_cpu_analysis.py"
+    )

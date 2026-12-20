@@ -1,6 +1,6 @@
-"""Paid-execution gates for IPR-03-R3 (disabled by default).
+"""Paid-execution gates for IPR-03-R4 (disabled by default).
 
-Task-specific env pins; R1/R2 env cannot authorize R3 workers.
+Task-specific env pins; R1/R2/R3 env cannot authorize R4 workers.
 """
 
 from __future__ import annotations
@@ -9,7 +9,7 @@ import os
 from typing import Any
 
 from routerinterp.execution.budget import PreflightError
-from routerinterp.representations.ipr03_r3.spec import (
+from routerinterp.representations.ipr03_r4.spec import (
     BENCHMARK_EXECUTE_ENV,
     CPU_ANALYSIS_AUTHORIZED,
     CPU_ANALYSIS_EXECUTE_ENV,
@@ -20,18 +20,22 @@ from routerinterp.representations.ipr03_r3.spec import (
     PAID_EXECUTION_AUTHORIZED,
 )
 
-# Re-export for launchers / tests
 __all__ = [
     "BENCHMARK_EXECUTE_ENV",
     "CPU_ANALYSIS_EXECUTE_ENV",
     "GPU_ENGINEERING_EXECUTE_ENV",
     "PAID_EXECUTE_ENV",
+    "PAID_EXECUTION_AUTHORIZED",
+    "CPU_ANALYSIS_AUTHORIZED",
+    "GPU_ENGINEERING_AUTHORIZED",
+    "HARDWARE_BENCHMARK_AUTHORIZED",
     "benchmark_permitted",
     "cpu_analysis_permitted",
     "gpu_engineering_permitted",
     "refuse_paid_execution",
     "require_cpu_authorized",
     "require_gpu_authorized",
+    "require_benchmark_authorized",
 ]
 
 
@@ -75,11 +79,15 @@ def refuse_paid_execution() -> dict[str, Any]:
 
 
 def require_cpu_authorized() -> None:
-    """Launcher check must match worker permission under Modal-set env (B7/AT7a)."""
     if not cpu_analysis_permitted():
-        raise PreflightError("IPR-03-R3 CPU analysis launch refused: not authorized")
+        raise PreflightError("IPR-03-R4 CPU analysis launch refused: not authorized")
 
 
 def require_gpu_authorized() -> None:
     if not gpu_engineering_permitted():
-        raise PreflightError("IPR-03-R3 GPU engineering launch refused: not authorized")
+        raise PreflightError("IPR-03-R4 GPU engineering launch refused: not authorized")
+
+
+def require_benchmark_authorized() -> None:
+    if not benchmark_permitted():
+        raise PreflightError("IPR-03-R4 benchmark launch refused: not authorized")
