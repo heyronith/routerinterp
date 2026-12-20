@@ -24,7 +24,7 @@ def _within_category_lexical_score(
     *,
     category_mask: np.ndarray,
 ) -> np.ndarray:
-    """Cross-fitted TF-IDF score within a single category (high vs low lexical density)."""
+    """Cross-fitted TF-IDF score within one category (lexical density)."""
     idx = np.where(category_mask)[0]
     if len(idx) < 8:
         raise ValueError("insufficient within-category samples for lexical target")
@@ -127,9 +127,11 @@ def build_lexical_control_ensemble(
                 "iteration": iteration,
                 "sha256": _sha256_array(d),
                 "direction": d.tolist(),
-                "lexical_predictability_proxy": float(np.corrcoef(score_sub, features[cat_idx] @ d)[0, 1])
-                if np.std(features[cat_idx] @ d) > 0
-                else 0.0,
+                "lexical_predictability_proxy": (
+                    float(np.corrcoef(score_sub, features[cat_idx] @ d)[0, 1])
+                    if np.std(features[cat_idx] @ d) > 0
+                    else 0.0
+                ),
             }
         )
 
