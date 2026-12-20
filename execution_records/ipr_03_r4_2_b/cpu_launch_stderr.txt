@@ -1,0 +1,50 @@
+/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/modal_jobs/ipr03_r4_cpu_benchmark.py:196: DeprecationError: 2025-12-16: The `max_inputs` parameter is deprecated. Please set `single_use_containers=True` instead.
+  registered = app.function(
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/modal_jobs/ipr03_r4_cpu_benchmark.py", line 252, in launch_detached_cpu_benchmark
+    return execute_lifecycle(
+           ^^^^^^^^^^^^^^^^^^
+  File "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/src/routerinterp/representations/ipr03_r4/lifecycle.py", line 504, in execute_lifecycle
+    raise PreflightError(
+routerinterp.execution.budget_types.PreflightError: lifecycle incomplete: verified_termination=True, billing_ok=False, retrieve_ok=False
+an error occurred during closing of asynchronous generator <async_generator object _App.run at 0x110a20b80>
+asyncgen: <async_generator object _App.run at 0x110a20b80>
+Traceback (most recent call last):
+  File "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/.venv/lib/python3.12/site-packages/modal/runner.py", line 498, in _run_app
+    yield app
+  File "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/.venv/lib/python3.12/site-packages/modal/app.py", line 595, in run
+    yield self
+GeneratorExit
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/.venv/lib/python3.12/site-packages/modal/runner.py", line 533, in _run_app
+    await _status_based_disconnect(load_context.client, running_app.app_id, e)
+  File "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/.venv/lib/python3.12/site-packages/modal/runner.py", line 368, in _status_based_disconnect
+    await _disconnect(client, app_id, reason, exc_str)
+  File "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/.venv/lib/python3.12/site-packages/modal/runner.py", line 343, in _disconnect
+    await client._stub.AppClientDisconnect(req_disconnect)
+          ^^^^^^^^^^^^
+  File "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/.venv/lib/python3.12/site-packages/modal/client.py", line 171, in _stub
+    raise ClientClosed(id(self))
+modal.exception.ClientClosed: 4547705840
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/.venv/lib/python3.12/site-packages/modal/app.py", line 592, in run
+    async with _run_app(
+               ^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.13_4/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 231, in __aexit__
+    await self.gen.athrow(value)
+  File "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/.venv/lib/python3.12/site-packages/modal/runner.py", line 433, in _run_app
+    async with app._set_local_app(load_context.client, running_app), TaskContext(grace=logs_timeout) as tc:
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.13_4/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 267, in __aexit__
+    raise RuntimeError("generator didn't stop after athrow()")
+RuntimeError: generator didn't stop after athrow()
+an error occurred during closing of asynchronous generator <async_generator object _run_app at 0x1109ad2d0>
+asyncgen: <async_generator object _run_app at 0x1109ad2d0>
+RuntimeError: aclose(): asynchronous generator is already running

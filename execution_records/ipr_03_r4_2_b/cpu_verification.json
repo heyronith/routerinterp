@@ -1,0 +1,51 @@
+{
+  "task": "IPR-03-R4.2-B",
+  "kind": "cpu",
+  "run_id": "IPR-03-R4.2-cpu-benchmark",
+  "execution_git_sha": "1b1326f2e1415e488c6901afc13dc0ac6260e5c1",
+  "app_id": "ap-StfgQIFTrtdyrzpnIhmcpm",
+  "function_call_id": "fc-01MAAB299PBN7JV8JRVZKFMXET",
+  "remote_output_path": "ipr03_r4_2/cpu_benchmark/IPR-03-R4_2-cpu-benchmark-80b31767ed7a",
+  "workload_completed": true,
+  "worker_status_from_function_result": "completed",
+  "termination": {
+    "verified": true,
+    "state": "STOPPED",
+    "stopped_at": "2026-12-20 18:36:01.192917+00:00"
+  },
+  "run_identity": {
+    "benchmark_run_id_matches": true,
+    "execution_git_sha_matches_authorization_commit": true,
+    "output_path_matches": true
+  },
+  "artifact_seal": {
+    "lifecycle_check_ok": false,
+    "lifecycle_error": "retrieved output lacks worker-generated artifact_seal.json",
+    "cause": "modal volume get placed the remote directory inside retrieved/IPR-03-R4_2-cpu-benchmark-80b31767ed7a, and the lifecycle seal check inspected the parent retrieved directory",
+    "nested_directory_seal_verified": true,
+    "verified_files": {
+      "benchmark.json": "7a11eb8275aaca6b8288cfad43f57cd808a2d1b41ef3fef283e0023acdca9893",
+      "runtime_inventory.json": "3acf8be1ac8d9c59e751d48e8cad89c427dc34b6de3c6576b85a31f9c9e8cd44"
+    }
+  },
+  "billing": {
+    "lifecycle_measured_usd": null,
+    "lifecycle_error": "no Modal billing rows for app_id=ap-StfgQIFTrtdyrzpnIhmcpm",
+    "cli_hourly_report_measured_usd": 0.15853728,
+    "earlier_query_at_utc": "2026-12-20T18:36:50Z",
+    "earlier_query_measured_usd": 0.15467314,
+    "cli_rows": [
+      {"resource": "Network Egress", "cost_usd": 0.00000771},
+      {"resource": "CPU", "cost_usd": 0.10245404},
+      {"resource": "Memory", "cost_usd": 0.05607553}
+    ],
+    "reserved_usd": 1.0,
+    "within_reservation": true,
+    "source": "modal billing report --for today --resolution h --show-resources --json",
+    "queried_at_utc": "2026-12-20T18:40:07Z",
+    "rechecked_at_utc": "2026-12-20T18:41:01Z",
+    "recheck_measured_usd": 0.15853728
+  },
+  "lifecycle_complete": false,
+  "original_lifecycle_failure_archived": "execution_records/ipr_03_r4_2/lifecycle/cpu/IPR-03-R4.2-cpu-benchmark/failures/lifecycle_failure.json"
+}

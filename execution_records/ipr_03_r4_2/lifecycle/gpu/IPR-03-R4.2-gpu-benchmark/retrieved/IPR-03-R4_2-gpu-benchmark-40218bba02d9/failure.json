@@ -1,0 +1,11 @@
+{
+  "error": {
+    "message": "provenance.checkpoint_id must be a non-empty string",
+    "type": "NumericalPolicyMismatchError"
+  },
+  "kind": "gpu",
+  "ok": false,
+  "run_id": "IPR-03-R4.2-gpu-benchmark",
+  "status": "failed",
+  "traceback": "Traceback (most recent call last):\n  File \"/root/modal_jobs/ipr03_r4_gpu_benchmark.py\", line 82, in run_gpu_benchmark_remote\n    return _run_gpu_benchmark(payload)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/modal_jobs/ipr03_r4_gpu_benchmark.py\", line 107, in _run_gpu_benchmark\n    measured = benchmark_gpu_workload(\n               ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/routerinterp/representations/ipr03_r4/benchmark.py\", line 567, in benchmark_gpu_workload\n    model.run_abcd_pack(\n  File \"/root/routerinterp/representations/ipr03_r4/engineering_model.py\", line 395, in run_abcd_pack\n    return self._run_abcd_pack_inference(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/routerinterp/representations/ipr03_r4/engineering_model.py\", line 456, in _run_abcd_pack_inference\n    pack = run_causal_condition(self.model, tok, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/site-packages/torch/utils/_contextlib.py\", line 116, in decorate_context\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/routerinterp/instrumentation/conditions.py\", line 120, in run_causal_condition\n    runtime = assert_causal_runtime_policy(\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/routerinterp/instrumentation/geometry.py\", line 299, in assert_causal_runtime_policy\n    provenance = assert_checkpoint_provenance(\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/routerinterp/instrumentation/geometry.py\", line 192, in assert_checkpoint_provenance\n    raise NumericalPolicyMismatchError(\nrouterinterp.fidelity.numerical_policy.NumericalPolicyMismatchError: provenance.checkpoint_id must be a non-empty string\n"
+}

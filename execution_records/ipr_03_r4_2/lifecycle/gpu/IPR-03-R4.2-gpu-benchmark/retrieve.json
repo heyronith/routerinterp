@@ -1,0 +1,27 @@
+{
+  "artifact_integrity": {
+    "n_files": 2,
+    "ok": false,
+    "sha256": {
+      "IPR-03-R4_2-gpu-benchmark-40218bba02d9/artifact_seal.json": "6d39a805c76f846b4e5cd30f6da838ecbc9a8a3aeaf294a0c8fc580063a60690",
+      "IPR-03-R4_2-gpu-benchmark-40218bba02d9/failure.json": "44cb2ecf2283a88cc9775f43e20086065c555ba5e49e836cf8220c0ca9b8a526"
+    },
+    "worker_seal": {
+      "error": "PreflightError: retrieved output lacks worker-generated artifact_seal.json",
+      "ok": false,
+      "seal_verified": false
+    }
+  },
+  "cmd": [
+    "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/.venv/bin/modal",
+    "volume",
+    "get",
+    "--force",
+    "routerinterp-models",
+    "ipr03_r4_2/gpu_benchmark/IPR-03-R4_2-gpu-benchmark-40218bba02d9",
+    "execution_records/ipr_03_r4_2/lifecycle/gpu/IPR-03-R4.2-gpu-benchmark/retrieved"
+  ],
+  "returncode": 0,
+  "stderr": "",
+  "stdout": "\u2713 Finished downloading files to local!\n"
+}

@@ -1,0 +1,17 @@
+{
+  "app_id": "ap-j3ngdiNX1tuhxjvfs7VYLI",
+  "backend_contacted_modal": true,
+  "detached": true,
+  "function_call_id": "fc-01MAABWXB1TFDYK2PG7VV28RNN",
+  "kind": "gpu_benchmark",
+  "ok": true,
+  "reservation": {
+    "ledger_path": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/results/budget_ledger.json",
+    "ok": true,
+    "reserved": true,
+    "reserved_usd": 1.75,
+    "run_id": "IPR-03-R4.2-gpu-benchmark"
+  },
+  "task": "IPR-03-R4",
+  "timestamp": 1797791839.481484
+}

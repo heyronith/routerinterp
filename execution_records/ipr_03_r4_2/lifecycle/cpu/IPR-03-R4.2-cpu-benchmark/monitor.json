@@ -1,0 +1,251 @@
+{
+  "function_call_id": "fc-01MAAB299PBN7JV8JRVZKFMXET",
+  "ok": true,
+  "result": {
+    "app_name": "routerinterp-ipr03-r4-cpu-benchmark",
+    "benchmark_task": "IPR-03-R4.2",
+    "complete_nested_contrast": {
+      "n_units": 1,
+      "unit_results": [
+        {
+          "contrast": "fear_versus_other_affect",
+          "iteration": 0,
+          "ok": true,
+          "scientific_eligibility": "eligible",
+          "seconds": 529.780812589
+        }
+      ],
+      "wall_seconds": 529.816062352
+    },
+    "contrasts": [
+      "fear_versus_other_affect"
+    ],
+    "dim": 1536,
+    "env": "IPR03_R4_BENCHMARK_EXECUTE",
+    "execution_git_sha": "1b1326f2e1415e488c6901afc13dc0ac6260e5c1",
+    "includes": [
+      "nested_logistic",
+      "tfidf",
+      "bag_of_words",
+      "residualized_direction",
+      "paired_bootstrap",
+      "permutations",
+      "length_sensitivity"
+    ],
+    "input_load_overhead_seconds": 2.6678503190000002,
+    "input_source": "authenticated_committed_discovery",
+    "iterations": [
+      0
+    ],
+    "memory_consumption": {
+      "child_peak_is_maximum_of_children": true,
+      "current_rss_error": "ModuleNotFoundError: No module named 'psutil'",
+      "largest_child_peak_rss_bytes": 1307844608,
+      "platform": "Linux",
+      "process_peak_rss_bytes": 2151665664
+    },
+    "n_bootstrap": 32,
+    "n_permutations": 2,
+    "n_records": 840,
+    "ok": true,
+    "output_path": "ipr03_r4_2/cpu_benchmark/IPR-03-R4_2-cpu-benchmark-80b31767ed7a",
+    "parallel_iterations": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "parallel_throughput": [
+      {
+        "linear_scaling_assumed": false,
+        "measured_speedup_vs_serial": 1.0,
+        "n_units": 4,
+        "process_pool_startup_overhead_seconds": 0.0,
+        "summed_unit_seconds": 126.2078170719999,
+        "unit_results": [
+          {
+            "auroc": 0.9195972222222222,
+            "computation": "nested_logistic",
+            "contrast": "fear_versus_other_affect",
+            "dim": 1536,
+            "iteration": 0,
+            "n_fits": 85,
+            "n_included": 720,
+            "ok": true,
+            "seconds": 31.690324540999995
+          },
+          {
+            "auroc": 0.9177222222222222,
+            "computation": "nested_logistic",
+            "contrast": "fear_versus_other_affect",
+            "dim": 1536,
+            "iteration": 1,
+            "n_fits": 85,
+            "n_included": 720,
+            "ok": true,
+            "seconds": 30.059573066999974
+          },
+          {
+            "auroc": 0.9390694444444444,
+            "computation": "nested_logistic",
+            "contrast": "fear_versus_other_affect",
+            "dim": 1536,
+            "iteration": 2,
+            "n_fits": 85,
+            "n_included": 720,
+            "ok": true,
+            "seconds": 29.977999608999994
+          },
+          {
+            "auroc": 0.9393472222222222,
+            "computation": "nested_logistic",
+            "contrast": "fear_versus_other_affect",
+            "dim": 1536,
+            "iteration": 3,
+            "n_fits": 85,
+            "n_included": 720,
+            "ok": true,
+            "seconds": 34.479919854999935
+          }
+        ],
+        "units_per_second": 0.031693724093770206,
+        "wall_seconds": 126.20795171199995,
+        "workers": 1
+      },
+      {
+        "linear_scaling_assumed": false,
+        "measured_speedup_vs_serial": 1.7812339203831857,
+        "n_units": 4,
+        "process_pool_startup_overhead_seconds": 0.21734061400002247,
+        "summed_unit_seconds": 139.4178163009999,
+        "unit_results": [
+          {
+            "auroc": 0.9195972222222222,
+            "computation": "nested_logistic",
+            "contrast": "fear_versus_other_affect",
+            "dim": 1536,
+            "iteration": 0,
+            "n_fits": 85,
+            "n_included": 720,
+            "ok": true,
+            "seconds": 35.656107528999996
+          },
+          {
+            "auroc": 0.9177222222222222,
+            "computation": "nested_logistic",
+            "contrast": "fear_versus_other_affect",
+            "dim": 1536,
+            "iteration": 1,
+            "n_fits": 85,
+            "n_included": 720,
+            "ok": true,
+            "seconds": 35.16011794799999
+          },
+          {
+            "auroc": 0.9390694444444444,
+            "computation": "nested_logistic",
+            "contrast": "fear_versus_other_affect",
+            "dim": 1536,
+            "iteration": 2,
+            "n_fits": 85,
+            "n_included": 720,
+            "ok": true,
+            "seconds": 33.63649873899999
+          },
+          {
+            "auroc": 0.9393472222222222,
+            "computation": "nested_logistic",
+            "contrast": "fear_versus_other_affect",
+            "dim": 1536,
+            "iteration": 3,
+            "n_fits": 85,
+            "n_included": 720,
+            "ok": true,
+            "seconds": 34.965092084999924
+          }
+        ],
+        "units_per_second": 0.056453936419089336,
+        "wall_seconds": 70.85422653799992,
+        "workers": 2
+      },
+      {
+        "linear_scaling_assumed": false,
+        "measured_speedup_vs_serial": 2.3120785393452965,
+        "n_units": 4,
+        "process_pool_startup_overhead_seconds": 0.19354724499999065,
+        "summed_unit_seconds": 216.198961156,
+        "unit_results": [
+          {
+            "auroc": 0.9195972222222222,
+            "computation": "nested_logistic",
+            "contrast": "fear_versus_other_affect",
+            "dim": 1536,
+            "iteration": 0,
+            "n_fits": 85,
+            "n_included": 720,
+            "ok": true,
+            "seconds": 54.16951420800001
+          },
+          {
+            "auroc": 0.9177222222222222,
+            "computation": "nested_logistic",
+            "contrast": "fear_versus_other_affect",
+            "dim": 1536,
+            "iteration": 1,
+            "n_fits": 85,
+            "n_included": 720,
+            "ok": true,
+            "seconds": 54.25898462800001
+          },
+          {
+            "auroc": 0.9390694444444444,
+            "computation": "nested_logistic",
+            "contrast": "fear_versus_other_affect",
+            "dim": 1536,
+            "iteration": 2,
+            "n_fits": 85,
+            "n_included": 720,
+            "ok": true,
+            "seconds": 53.974456583000006
+          },
+          {
+            "auroc": 0.9393472222222222,
+            "computation": "nested_logistic",
+            "contrast": "fear_versus_other_affect",
+            "dim": 1536,
+            "iteration": 3,
+            "n_fits": 85,
+            "n_included": 720,
+            "ok": true,
+            "seconds": 53.79600573699997
+          }
+        ],
+        "units_per_second": 0.07327837930913705,
+        "wall_seconds": 54.58636009300005,
+        "workers": 4
+      }
+    ],
+    "parallel_unit_computation": "nested_logistic",
+    "persisted": {
+      "artifact_seal": {
+        "generated_by": "benchmark_worker",
+        "n_files": 2,
+        "sha256": {
+          "benchmark.json": "7a11eb8275aaca6b8288cfad43f57cd808a2d1b41ef3fef283e0023acdca9893",
+          "runtime_inventory.json": "3acf8be1ac8d9c59e751d48e8cad89c427dc34b6de3c6576b85a31f9c9e8cd44"
+        }
+      },
+      "artifacts": [
+        "benchmark.json",
+        "runtime_inventory.json",
+        "artifact_seal.json"
+      ],
+      "output_path": "ipr03_r4_2/cpu_benchmark/IPR-03-R4_2-cpu-benchmark-80b31767ed7a"
+    },
+    "run_id": "IPR-03-R4.2-cpu-benchmark",
+    "status": "completed",
+    "task": "IPR-03-R4",
+    "workload": "nested_contrast_analysis"
+  },
+  "watchdog": "t011_r2_expenditure_and_aggregate"
+}

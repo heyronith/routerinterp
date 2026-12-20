@@ -1,0 +1,49 @@
+{
+  "task": "IPR-03-R4.2-B",
+  "kind": "gpu",
+  "run_id": "IPR-03-R4.2-gpu-benchmark",
+  "execution_git_sha": "1b1326f2e1415e488c6901afc13dc0ac6260e5c1",
+  "app_id": "ap-j3ngdiNX1tuhxjvfs7VYLI",
+  "function_call_id": "fc-01MAABWXB1TFDYK2PG7VV28RNN",
+  "remote_output_path": "ipr03_r4_2/gpu_benchmark/IPR-03-R4_2-gpu-benchmark-40218bba02d9",
+  "workload_completed": false,
+  "failure": {
+    "type": "NumericalPolicyMismatchError",
+    "message": "provenance.checkpoint_id must be a non-empty string",
+    "archived": "execution_records/ipr_03_r4_2/lifecycle/gpu/IPR-03-R4.2-gpu-benchmark/retrieved/IPR-03-R4_2-gpu-benchmark-40218bba02d9/failure.json"
+  },
+  "forward_times_measured": false,
+  "rerun_attempted": false,
+  "termination": {
+    "verified": true,
+    "state": "STOPPED",
+    "stopped_at": "2026-12-20 18:38:06.459081+00:00"
+  },
+  "artifact_seal": {
+    "lifecycle_check_ok": false,
+    "lifecycle_error": "retrieved output lacks worker-generated artifact_seal.json",
+    "cause": "modal volume get placed the remote directory inside retrieved/IPR-03-R4_2-gpu-benchmark-40218bba02d9, and the lifecycle seal check inspected the parent retrieved directory",
+    "nested_directory_seal_verified": true,
+    "verified_files": {
+      "failure.json": "44cb2ecf2283a88cc9775f43e20086065c555ba5e49e836cf8220c0ca9b8a526"
+    }
+  },
+  "billing": {
+    "lifecycle_measured_usd": null,
+    "lifecycle_error": "no Modal billing rows for app_id=ap-j3ngdiNX1tuhxjvfs7VYLI",
+    "cli_hourly_report_measured_usd": 0.02933507,
+    "cli_rows": [
+      {"resource": "L40S", "cost_usd": 0.02277496},
+      {"resource": "Memory", "cost_usd": 0.00439477},
+      {"resource": "CPU", "cost_usd": 0.00216534}
+    ],
+    "reserved_usd": 1.75,
+    "within_reservation": true,
+    "source": "modal billing report --for today --resolution h --show-resources --json",
+    "queried_at_utc": "2026-12-20T18:40:07Z",
+    "rechecked_at_utc": "2026-12-20T18:41:01Z",
+    "recheck_measured_usd": 0.02933507
+  },
+  "lifecycle_complete": false,
+  "original_lifecycle_failure_archived": "execution_records/ipr_03_r4_2/lifecycle/gpu/IPR-03-R4.2-gpu-benchmark/failures/lifecycle_failure.json"
+}

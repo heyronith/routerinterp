@@ -1,0 +1,28 @@
+{
+  "artifact_integrity": {
+    "n_files": 3,
+    "ok": false,
+    "sha256": {
+      "IPR-03-R4_2-cpu-benchmark-80b31767ed7a/artifact_seal.json": "e5e5cd893619e8c8abdf50d44624535ae2afca0fba913d269ed0a701d894bfe8",
+      "IPR-03-R4_2-cpu-benchmark-80b31767ed7a/benchmark.json": "7a11eb8275aaca6b8288cfad43f57cd808a2d1b41ef3fef283e0023acdca9893",
+      "IPR-03-R4_2-cpu-benchmark-80b31767ed7a/runtime_inventory.json": "3acf8be1ac8d9c59e751d48e8cad89c427dc34b6de3c6576b85a31f9c9e8cd44"
+    },
+    "worker_seal": {
+      "error": "PreflightError: retrieved output lacks worker-generated artifact_seal.json",
+      "ok": false,
+      "seal_verified": false
+    }
+  },
+  "cmd": [
+    "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/.venv/bin/modal",
+    "volume",
+    "get",
+    "--force",
+    "routerinterp-models",
+    "ipr03_r4_2/cpu_benchmark/IPR-03-R4_2-cpu-benchmark-80b31767ed7a",
+    "execution_records/ipr_03_r4_2/lifecycle/cpu/IPR-03-R4.2-cpu-benchmark/retrieved"
+  ],
+  "returncode": 0,
+  "stderr": "",
+  "stdout": "\u2713 Finished downloading files to local!\n"
+}

@@ -1,0 +1,68 @@
+{
+  "authorized_ceiling_usd": 2.75,
+  "combined_measured_usd": 0.18787235,
+  "queried_at_utc": "2026-12-20T18:40:07Z",
+  "runs": {
+    "IPR-03-R4.2-cpu-benchmark": {
+      "app_id": "ap-StfgQIFTrtdyrzpnIhmcpm",
+      "measured_usd": 0.15853728,
+      "rows": [
+        {
+          "cost": "0.00000771",
+          "description": "routerinterp-ipr03-r4-cpu-benchmark",
+          "environment": "main",
+          "interval_start": "2026-12-20T18:00:00",
+          "object_id": "ap-StfgQIFTrtdyrzpnIhmcpm",
+          "resource": "Network Egress"
+        },
+        {
+          "cost": "0.05607553",
+          "description": "routerinterp-ipr03-r4-cpu-benchmark",
+          "environment": "main",
+          "interval_start": "2026-12-20T18:00:00",
+          "object_id": "ap-StfgQIFTrtdyrzpnIhmcpm",
+          "resource": "Memory"
+        },
+        {
+          "cost": "0.10245404",
+          "description": "routerinterp-ipr03-r4-cpu-benchmark",
+          "environment": "main",
+          "interval_start": "2026-12-20T18:00:00",
+          "object_id": "ap-StfgQIFTrtdyrzpnIhmcpm",
+          "resource": "CPU"
+        }
+      ]
+    },
+    "IPR-03-R4.2-gpu-benchmark": {
+      "app_id": "ap-j3ngdiNX1tuhxjvfs7VYLI",
+      "measured_usd": 0.02933507,
+      "rows": [
+        {
+          "cost": "0.02277496",
+          "description": "routerinterp-ipr03-r4-gpu-benchmark",
+          "environment": "main",
+          "interval_start": "2026-12-20T18:00:00",
+          "object_id": "ap-j3ngdiNX1tuhxjvfs7VYLI",
+          "resource": "L40S"
+        },
+        {
+          "cost": "0.00439477",
+          "description": "routerinterp-ipr03-r4-gpu-benchmark",
+          "environment": "main",
+          "interval_start": "2026-12-20T18:00:00",
+          "object_id": "ap-j3ngdiNX1tuhxjvfs7VYLI",
+          "resource": "Memory"
+        },
+        {
+          "cost": "0.00216534",
+          "description": "routerinterp-ipr03-r4-gpu-benchmark",
+          "environment": "main",
+          "interval_start": "2026-12-20T18:00:00",
+          "object_id": "ap-j3ngdiNX1tuhxjvfs7VYLI",
+          "resource": "CPU"
+        }
+      ]
+    }
+  },
+  "source": "modal billing report --for today --resolution h --show-resources --json"
+}

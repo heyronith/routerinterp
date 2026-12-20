@@ -1,0 +1,48 @@
+{
+  "app_id": "ap-StfgQIFTrtdyrzpnIhmcpm",
+  "artifact_integrity": {
+    "n_files": 3,
+    "ok": false,
+    "sha256": {
+      "IPR-03-R4_2-cpu-benchmark-80b31767ed7a/artifact_seal.json": "e5e5cd893619e8c8abdf50d44624535ae2afca0fba913d269ed0a701d894bfe8",
+      "IPR-03-R4_2-cpu-benchmark-80b31767ed7a/benchmark.json": "7a11eb8275aaca6b8288cfad43f57cd808a2d1b41ef3fef283e0023acdca9893",
+      "IPR-03-R4_2-cpu-benchmark-80b31767ed7a/runtime_inventory.json": "3acf8be1ac8d9c59e751d48e8cad89c427dc34b6de3c6576b85a31f9c9e8cd44"
+    },
+    "worker_seal": {
+      "error": "PreflightError: retrieved output lacks worker-generated artifact_seal.json",
+      "ok": false,
+      "seal_verified": false
+    }
+  },
+  "billing": {
+    "app_id": "ap-StfgQIFTrtdyrzpnIhmcpm",
+    "error": "PreflightError: no Modal billing rows for app_id=ap-StfgQIFTrtdyrzpnIhmcpm; refusing caller-supplied expenditure substitute",
+    "measured_usd": null,
+    "ok": false,
+    "reconciliation": {
+      "app_id": "ap-StfgQIFTrtdyrzpnIhmcpm",
+      "measured_usd": null,
+      "reserved_usd": 1.0,
+      "run_id": "IPR-03-R4.2-cpu-benchmark",
+      "source": null,
+      "within_reservation": false
+    }
+  },
+  "failure": null,
+  "function_call_id": "fc-01MAAB299PBN7JV8JRVZKFMXET",
+  "kind": "cpu_benchmark",
+  "lifecycle_complete": false,
+  "monitor_ok": true,
+  "ok": false,
+  "reservation": {
+    "ledger_path": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/results/budget_ledger.json",
+    "ok": true,
+    "reserved": true,
+    "reserved_usd": 1.0,
+    "run_id": "IPR-03-R4.2-cpu-benchmark"
+  },
+  "retrieve_dest": "execution_records/ipr_03_r4_2/lifecycle/cpu/IPR-03-R4.2-cpu-benchmark/retrieved",
+  "stop_attempted": true,
+  "task": "IPR-03-R4",
+  "verified_termination": true
+}

@@ -1,0 +1,17 @@
+{
+  "app_id": "ap-StfgQIFTrtdyrzpnIhmcpm",
+  "backend_contacted_modal": true,
+  "detached": true,
+  "function_call_id": "fc-01MAAB299PBN7JV8JRVZKFMXET",
+  "kind": "cpu_benchmark",
+  "ok": true,
+  "reservation": {
+    "ledger_path": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/results/budget_ledger.json",
+    "ok": true,
+    "reserved": true,
+    "reserved_usd": 1.0,
+    "run_id": "IPR-03-R4.2-cpu-benchmark"
+  },
+  "task": "IPR-03-R4",
+  "timestamp": 1797790966.9721842
+}

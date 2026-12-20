@@ -1,0 +1,14 @@
+{
+  "app_id": "ap-StfgQIFTrtdyrzpnIhmcpm",
+  "error": "PreflightError: no Modal billing rows for app_id=ap-StfgQIFTrtdyrzpnIhmcpm; refusing caller-supplied expenditure substitute",
+  "measured_usd": null,
+  "ok": false,
+  "reconciliation": {
+    "app_id": "ap-StfgQIFTrtdyrzpnIhmcpm",
+    "measured_usd": null,
+    "reserved_usd": 1.0,
+    "run_id": "IPR-03-R4.2-cpu-benchmark",
+    "source": null,
+    "within_reservation": false
+  }
+}

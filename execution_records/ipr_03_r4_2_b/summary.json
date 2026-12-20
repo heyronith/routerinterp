@@ -1,0 +1,57 @@
+{
+  "task": "IPR-03-R4.2-B",
+  "baseline": "0cd89763a1bef56719d27e1692a3270bbba86ac0",
+  "execution_sha": "1b1326f2e1415e488c6901afc13dc0ac6260e5c1",
+  "authorization_ci": "https://github.com/heyronith/routerinterp/actions/runs/50661857368",
+  "authorized_ceiling_usd": 2.75,
+  "measured_expenditure_usd": 0.18787235,
+  "benchmark_authorization_after_execution": "disabled",
+  "ipr03_gate": "NOT_CLEARED",
+  "production_analysis": "not_run",
+  "t013": "not_started",
+  "sealed_test_access": false,
+  "cpu": {
+    "run_id": "IPR-03-R4.2-cpu-benchmark",
+    "app_id": "ap-StfgQIFTrtdyrzpnIhmcpm",
+    "function_call_id": "fc-01MAAB299PBN7JV8JRVZKFMXET",
+    "workload": "completed",
+    "termination_verified": true,
+    "measured_usd": 0.15853728,
+    "reservation_usd": 1.0,
+    "remote_output_path": "ipr03_r4_2/cpu_benchmark/IPR-03-R4_2-cpu-benchmark-80b31767ed7a",
+    "nested_artifact_seal_verified": true,
+    "input_load_overhead_seconds": 2.667850319,
+    "complete_nested_contrast_seconds": 529.816062352,
+    "parallel_throughput": [
+      {"workers": 1, "wall_seconds": 126.207951712, "units_per_second": 0.031693724094, "measured_speedup": 1.0},
+      {"workers": 2, "wall_seconds": 70.854226538, "units_per_second": 0.056453936419, "measured_speedup": 1.781233920, "process_pool_startup_overhead_seconds": 0.217340614},
+      {"workers": 4, "wall_seconds": 54.586360093, "units_per_second": 0.073278379309, "measured_speedup": 2.312078539, "process_pool_startup_overhead_seconds": 0.193547245}
+    ],
+    "process_peak_rss_bytes": 2151665664,
+    "largest_child_peak_rss_bytes": 1307844608
+  },
+  "gpu": {
+    "run_id": "IPR-03-R4.2-gpu-benchmark",
+    "app_id": "ap-j3ngdiNX1tuhxjvfs7VYLI",
+    "function_call_id": "fc-01MAABWXB1TFDYK2PG7VV28RNN",
+    "workload": "failed",
+    "failure": "NumericalPolicyMismatchError: provenance.checkpoint_id must be a non-empty string",
+    "termination_verified": true,
+    "measured_usd": 0.02933507,
+    "reservation_usd": 1.75,
+    "remote_output_path": "ipr03_r4_2/gpu_benchmark/IPR-03-R4_2-gpu-benchmark-40218bba02d9",
+    "nested_artifact_seal_verified": true,
+    "forward_times": "not_measured"
+  },
+  "ledger": {
+    "reservations_released": true,
+    "outstanding_reserved_usd": 0,
+    "consumed_usd_after_reconciliation": 29.55472355
+  },
+  "unresolved_findings": [
+    "GPU benchmark failed because checkpoint provenance lacked a non-empty checkpoint_id.",
+    "Lifecycle retrieval checked the parent download directory and did not locate the nested worker seal.",
+    "Lifecycle billing lookup did not find billing rows returned by the Modal CLI hourly report.",
+    "Four production blockers remain unresolved in execution_records/ipr_03_r4_2/outstanding_blockers.json."
+  ]
+}

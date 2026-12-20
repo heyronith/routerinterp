@@ -1,0 +1,50 @@
+[
+  {
+    "object_id": "ap-StfgQIFTrtdyrzpnIhmcpm",
+    "description": "routerinterp-ipr03-r4-cpu-benchmark",
+    "environment": "main",
+    "interval_start": "2026-12-20T18:00:00",
+    "resource": "Network Egress",
+    "cost": "0.00000771"
+  },
+  {
+    "object_id": "ap-StfgQIFTrtdyrzpnIhmcpm",
+    "description": "routerinterp-ipr03-r4-cpu-benchmark",
+    "environment": "main",
+    "interval_start": "2026-12-20T18:00:00",
+    "resource": "Memory",
+    "cost": "0.05607553"
+  },
+  {
+    "object_id": "ap-StfgQIFTrtdyrzpnIhmcpm",
+    "description": "routerinterp-ipr03-r4-cpu-benchmark",
+    "environment": "main",
+    "interval_start": "2026-12-20T18:00:00",
+    "resource": "CPU",
+    "cost": "0.10245404"
+  },
+  {
+    "object_id": "ap-j3ngdiNX1tuhxjvfs7VYLI",
+    "description": "routerinterp-ipr03-r4-gpu-benchmark",
+    "environment": "main",
+    "interval_start": "2026-12-20T18:00:00",
+    "resource": "L40S",
+    "cost": "0.02277496"
+  },
+  {
+    "object_id": "ap-j3ngdiNX1tuhxjvfs7VYLI",
+    "description": "routerinterp-ipr03-r4-gpu-benchmark",
+    "environment": "main",
+    "interval_start": "2026-12-20T18:00:00",
+    "resource": "Memory",
+    "cost": "0.00439477"
+  },
+  {
+    "object_id": "ap-j3ngdiNX1tuhxjvfs7VYLI",
+    "description": "routerinterp-ipr03-r4-gpu-benchmark",
+    "environment": "main",
+    "interval_start": "2026-12-20T18:00:00",
+    "resource": "CPU",
+    "cost": "0.00216534"
+  }
+]

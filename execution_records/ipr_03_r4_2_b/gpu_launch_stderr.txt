@@ -1,0 +1,93 @@
+/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/modal_jobs/ipr03_r4_gpu_benchmark.py:220: DeprecationError: 2025-12-16: The `max_inputs` parameter is deprecated. Please set `single_use_containers=True` instead.
+  registered = app.function(
+Traceback (most recent call last):
+  File "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/src/routerinterp/representations/ipr03_r4/lifecycle.py", line 354, in execute_lifecycle
+    monitor_result = backend.poll_call(fc_id, timeout_seconds=poll_timeout_seconds)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/src/routerinterp/representations/ipr03_r4/lifecycle.py", line 134, in poll_call
+    return poll_function_call(function_call_id, timeout_seconds=timeout_seconds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/src/routerinterp/representations/t011_r2/t010_reuse.py", line 40, in poll_function_call
+    return t010_poll(function_call_id, timeout_seconds=timeout_seconds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/modal_jobs/t010_runtime.py", line 413, in poll_function_call
+    return FunctionCall.from_id(function_call_id).get(timeout=timeout_seconds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/.venv/lib/python3.12/site-packages/modal/_object.py", line 49, in wrapped
+    return await method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/.venv/lib/python3.12/site-packages/modal/_functions.py", line 2450, in get
+    return await self._invocation().poll_function(timeout=timeout, index=index)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/.venv/lib/python3.12/site-packages/modal/_functions.py", line 286, in poll_function
+    return await _process_result(
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/.venv/lib/python3.12/site-packages/modal/_utils/function_utils.py", line 588, in _process_result
+    raise exc_with_hints(exc)
+  File "<ta-01MAABWXHT71R70HARERJMCSMR>:/root/modal_jobs/ipr03_r4_gpu_benchmark.py", line 82, in run_gpu_benchmark_remote
+  File "<ta-01MAABWXHT71R70HARERJMCSMR>:/root/modal_jobs/ipr03_r4_gpu_benchmark.py", line 107, in _run_gpu_benchmark
+  File "<ta-01MAABWXHT71R70HARERJMCSMR>:/root/routerinterp/representations/ipr03_r4/benchmark.py", line 567, in benchmark_gpu_workload
+  File "<ta-01MAABWXHT71R70HARERJMCSMR>:/root/routerinterp/representations/ipr03_r4/engineering_model.py", line 395, in run_abcd_pack
+  File "<ta-01MAABWXHT71R70HARERJMCSMR>:/root/routerinterp/representations/ipr03_r4/engineering_model.py", line 456, in _run_abcd_pack_inference
+  File "<ta-01MAABWXHT71R70HARERJMCSMR>:/usr/local/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+  File "<ta-01MAABWXHT71R70HARERJMCSMR>:/root/routerinterp/instrumentation/conditions.py", line 120, in run_causal_condition
+  File "<ta-01MAABWXHT71R70HARERJMCSMR>:/root/routerinterp/instrumentation/geometry.py", line 299, in assert_causal_runtime_policy
+  File "<ta-01MAABWXHT71R70HARERJMCSMR>:/root/routerinterp/instrumentation/geometry.py", line 192, in assert_checkpoint_provenance
+routerinterp.fidelity.numerical_policy.NumericalPolicyMismatchError: provenance.checkpoint_id must be a non-empty string
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/modal_jobs/ipr03_r4_gpu_benchmark.py", line 276, in launch_detached_gpu_benchmark
+    return execute_lifecycle(
+           ^^^^^^^^^^^^^^^^^^
+  File "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/src/routerinterp/representations/ipr03_r4/lifecycle.py", line 496, in execute_lifecycle
+    raise PreflightError(
+routerinterp.execution.budget_types.PreflightError: lifecycle failed during monitoring: NumericalPolicyMismatchError: provenance.checkpoint_id must be a non-empty string
+an error occurred during closing of asynchronous generator <async_generator object _run_app at 0x10ef00f70>
+asyncgen: <async_generator object _run_app at 0x10ef00f70>
+Traceback (most recent call last):
+  File "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/.venv/lib/python3.12/site-packages/modal/runner.py", line 498, in _run_app
+    yield app
+GeneratorExit
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/.venv/lib/python3.12/site-packages/modal/runner.py", line 533, in _run_app
+    await _status_based_disconnect(load_context.client, running_app.app_id, e)
+  File "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/.venv/lib/python3.12/site-packages/modal/runner.py", line 368, in _status_based_disconnect
+    await _disconnect(client, app_id, reason, exc_str)
+  File "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/.venv/lib/python3.12/site-packages/modal/runner.py", line 343, in _disconnect
+    await client._stub.AppClientDisconnect(req_disconnect)
+          ^^^^^^^^^^^^
+  File "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/.venv/lib/python3.12/site-packages/modal/client.py", line 171, in _stub
+    raise ClientClosed(id(self))
+modal.exception.ClientClosed: 4533363360
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/.venv/lib/python3.12/site-packages/modal/runner.py", line 433, in _run_app
+    async with app._set_local_app(load_context.client, running_app), TaskContext(grace=logs_timeout) as tc:
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.13_4/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 267, in __aexit__
+    raise RuntimeError("generator didn't stop after athrow()")
+RuntimeError: generator didn't stop after athrow()
+an error occurred during closing of asynchronous generator <async_generator object _App.run at 0x10ef543a0>
+asyncgen: <async_generator object _App.run at 0x10ef543a0>
+Traceback (most recent call last):
+  File "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/.venv/lib/python3.12/site-packages/modal/app.py", line 595, in run
+    yield self
+GeneratorExit
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/.venv/lib/python3.12/site-packages/modal/app.py", line 592, in run
+    async with _run_app(
+               ^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.13_4/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 231, in __aexit__
+    await self.gen.athrow(value)
+RuntimeError: athrow(): asynchronous generator is already running
