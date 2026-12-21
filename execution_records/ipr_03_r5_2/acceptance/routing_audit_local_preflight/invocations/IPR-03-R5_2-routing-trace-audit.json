@@ -1,0 +1,8 @@
+{
+  "campaign_id": "IPR-03-R5_2-routing-trace-audit",
+  "checkpoint_identity_sha256": "eba85caf025c0db4dd3e62b34df5b5d3287b0e528bd119118fc3c840a47c1313",
+  "execution_git_sha": "0000000000000000000000000000000000000000",
+  "invocation_id": "IPR-03-R5_2-routing-trace-audit",
+  "resume": false,
+  "stage": "routing_trace_audit"
+}

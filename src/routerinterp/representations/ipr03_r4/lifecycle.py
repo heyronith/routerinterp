@@ -122,6 +122,7 @@ class ProductionModalBackend:
     contacted_modal: bool = True
     spawn_fn: Any = None
     billing_unique: dict[str, dict[str, Any]] | None = None
+    last_app_id: str = ""
 
     def spawn(self, payload: dict[str, Any]) -> dict[str, Any]:
         if self.spawn_fn is None:
@@ -327,7 +328,11 @@ def _authorize(kind: str) -> None:
     elif kind in {"cpu_benchmark", "gpu_benchmark"}:
         require_benchmark_authorized()
     elif kind == "routing_audit":
-        require_cpu_authorized()
+        from routerinterp.representations.ipr03_r5.audit_authorization import (
+            require_routing_audit_authorized,
+        )
+
+        require_routing_audit_authorized(require_invocation=False)
     elif kind == "calibration":
         from routerinterp.representations.ipr03_r5.calibration import (
             calibration_permitted,
@@ -384,6 +389,12 @@ def execute_lifecycle(
         launch = backend.spawn(payload)
     except BaseException as exc:
         app_id = str(getattr(backend, "last_app_id", "") or "")
+        persisted_app = output_dir / "app_identity.json"
+        if not app_id and persisted_app.is_file():
+            app_id = str(
+                json.loads(persisted_app.read_text(encoding="utf-8")).get("app_id")
+                or ""
+            )
         stop_evidence: dict[str, Any] = {"attempted": False}
         if app_id:
             try:
@@ -409,7 +420,44 @@ def execute_lifecycle(
         raise
     app_id = str(launch.get("app_id") or "")
     fc_id = str(launch.get("function_call_id") or "")
+    _write(
+        output_dir / "launch_identity.json",
+        {
+            "app_id": app_id,
+            "function_call_id": fc_id,
+            "run_id": run_id,
+            "execution_git_sha": payload.get("execution_git_sha"),
+            "detached": True,
+            "persisted_before_monitoring": True,
+            "timestamp": time.time(),
+        },
+    )
     if not app_id or not fc_id:
+        stop_evidence = {"attempted": False}
+        if app_id:
+            try:
+                stop_evidence = {**backend.stop_app(app_id), "attempted": True}
+            except Exception as stop_exc:  # noqa: BLE001
+                stop_evidence = {
+                    "attempted": True,
+                    "verified": False,
+                    "error": f"{type(stop_exc).__name__}: {stop_exc}",
+                }
+        _write(
+            output_dir / "failures" / "launch_failure.json",
+            {
+                "ok": False,
+                "kind": kind,
+                "app_id": app_id,
+                "function_call_id": fc_id,
+                "error": {
+                    "type": "PreflightError",
+                    "message": f"launch missing app_id/function_call_id: {launch}",
+                },
+                "stop": stop_evidence,
+                "reservation": reservation,
+            },
+        )
         raise PreflightError(f"launch missing app_id/function_call_id: {launch}")
     launched_at = time.monotonic()
 

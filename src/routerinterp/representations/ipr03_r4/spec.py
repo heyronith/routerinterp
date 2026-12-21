@@ -42,6 +42,7 @@ SUPERSEDES = ("IPR-03-R1", "IPR-03-R2", "IPR-03-R3")
 
 # IPR-03-R4.2-D GPU benchmark retry has ended. Benchmark authorization is disabled.
 # Production CPU analysis and GPU engineering remain unauthorized.
+# IPR-03-R5.2 audit authorization is separate: ipr03_r5/audit_authorization.py.
 PAID_EXECUTION_AUTHORIZED = False
 CPU_ANALYSIS_AUTHORIZED = False
 GPU_ENGINEERING_AUTHORIZED = False

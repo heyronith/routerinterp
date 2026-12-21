@@ -112,6 +112,12 @@ def require_stage_authorized(stage: str) -> None:
                 "targeted routing re-extraction refused: "
                 "separate authorization required"
             )
+    elif stage == "routing_trace_audit":
+        from routerinterp.representations.ipr03_r5.audit_authorization import (
+            require_routing_audit_authorized,
+        )
+
+        require_routing_audit_authorized(require_invocation=False)
     else:
         require_cpu_authorized()
 
@@ -127,17 +133,47 @@ def _bind_stage_identity(payload: dict[str, Any], stage: str, output_dir: Path) 
 
     if str(output_dir).startswith("/models/"):
         volume_reload()
+    binding = None
+    if stage == "routing_trace_audit" and payload.get("execution_git_sha"):
+        binding = {"execution_git_sha": str(payload["execution_git_sha"])}
     bind_campaign_checkpoints(
         output_dir,
         stage=stage,
         campaign_id=str(campaign_id),
         invocation_id=str(payload.get("invocation_id") or campaign_id),
         resume=bool(payload.get("resume_authorized")),
+        scientific_binding=binding,
     )
 
 
 def routing_trace_audit_worker(payload: dict[str, Any]) -> dict[str, Any]:
     require_stage_authorized("routing_trace_audit")
+    from routerinterp.representations.ipr03_r5.audit_authorization import (
+        require_routing_audit_authorized,
+    )
+
+    invocation_id = str(payload.get("invocation_id") or "")
+    require_routing_audit_authorized(invocation_id)
+    execution_git_sha = str(payload.get("execution_git_sha") or "")
+    if len(execution_git_sha) != 40:
+        raise PreflightError("routing audit requires the execution git SHA")
+    trace_dir_for_hash = Path(
+        str(payload.get("trace_dir") or "/models/t012/T012-B-routing-extraction-pilot")
+    )
+    import hashlib
+
+    def _trace_hashes() -> dict[str, str]:
+        if not trace_dir_for_hash.is_dir():
+            return {}
+        return {
+            str(path.relative_to(trace_dir_for_hash)): hashlib.sha256(
+                path.read_bytes()
+            ).hexdigest()
+            for path in sorted(trace_dir_for_hash.rglob("*"))
+            if path.is_file()
+        }
+
+    hashes_before = _trace_hashes()
     from routerinterp.representations.ipr03_r5.routing import (
         audit_routing_trace_directory,
     )
@@ -148,6 +184,10 @@ def routing_trace_audit_worker(payload: dict[str, Any]) -> dict[str, Any]:
     output_dir = Path(
         str(payload.get("output_dir") or "/models/ipr03_r5/routing_audit")
     )
+    if output_dir.resolve() == trace_dir.resolve() or (
+        trace_dir.resolve() in output_dir.resolve().parents
+    ):
+        raise PreflightError("routing audit output must be outside the trace directory")
     output_dir.mkdir(parents=True, exist_ok=True)
     if int(payload.get("selected_iteration", 0)) != 0:
         raise PreflightError("routing audit intervention iteration is fixed at 0")
@@ -176,6 +216,26 @@ def routing_trace_audit_worker(payload: dict[str, Any]) -> dict[str, Any]:
     audit["invocation_id"] = payload.get("invocation_id")
     audit["output_path"] = payload.get("output_path")
     audit["complete"] = True
+    audit["execution_git_sha"] = execution_git_sha
+    audit["task"] = "IPR-03-R5.2"
+    hashes_after = _trace_hashes()
+    audit["existing_trace_integrity"] = {
+        "n_files_before": len(hashes_before),
+        "n_files_after": len(hashes_after),
+        "unchanged": hashes_before == hashes_after,
+        "sha256_before": hashes_before,
+        "sha256_after": hashes_after,
+    }
+    if output_dir.resolve() == trace_dir_for_hash.resolve() or (
+        trace_dir_for_hash.resolve() in output_dir.resolve().parents
+    ):
+        raise PreflightError("routing audit output must be outside the trace directory")
+    if hashes_before != hashes_after:
+        raise PreflightError("existing routing traces changed during the audit")
+    selection["execution_git_sha"] = execution_git_sha
+    (output_dir / "engineering_expert_selection.json").write_text(
+        json.dumps(selection, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
     (output_dir / "routing_trace_audit.json").write_text(
         json.dumps(audit, indent=2, sort_keys=True, default=str) + "\n",
         encoding="utf-8",
@@ -444,8 +504,60 @@ def launch_stage(
         "cpu_production_statistics_calibration": (
             "ROUTERINTERP_IPR03_R5_1_CALIBRATION_EXECUTE"
         ),
+        "routing_trace_audit": "IPR03_R5_2_ROUTING_AUDIT_EXECUTE",
     }.get(stage, CPU_ANALYSIS_EXECUTE_ENV)
     remote = remote_output_path(stage, campaign_id)
+    execution_git_sha = ""
+    lifecycle_root = ROOT / "execution_records/ipr_03_r5_1/lifecycle"
+    if stage == "routing_trace_audit":
+        from routerinterp.representations.ipr03_r4.benchmark import (
+            local_execution_git_sha,
+        )
+        from routerinterp.representations.ipr03_r5.audit_authorization import (
+            AUTHORIZED_CAMPAIGN_ID,
+            AUTHORIZED_CEILING_USD,
+            require_routing_audit_authorized,
+        )
+
+        require_routing_audit_authorized(invocation_id)
+        if campaign_id != AUTHORIZED_CAMPAIGN_ID:
+            raise PreflightError(
+                "routing audit campaign differs from the authorized campaign"
+            )
+        if reservation > AUTHORIZED_CEILING_USD:
+            raise PreflightError("routing audit reservation exceeds $0.63")
+        execution_git_sha = str(local_execution_git_sha() or "")
+        if len(execution_git_sha) != 40:
+            raise PreflightError("execution git SHA is unavailable")
+        import subprocess
+
+        dirty = subprocess.check_output(
+            ["git", "status", "--porcelain"],
+            cwd=ROOT,
+            text=True,
+        ).strip()
+        if dirty:
+            raise PreflightError(
+                "routing audit requires a clean checkout at the execution SHA"
+            )
+        from routerinterp.representations.ipr03_r5.campaign import _ledger_path
+
+        stage_ledger = _ledger_path(stage, None)
+        if stage_ledger.is_file():
+            recorded = json.loads(stage_ledger.read_text(encoding="utf-8"))
+            for campaign in recorded.get("campaigns", {}).values():
+                if invocation_id in campaign.get("invocations", {}):
+                    raise PreflightError(
+                        "routing audit invocation is already recorded in the "
+                        "stage ledger; recover without launching a duplicate worker"
+                    )
+        lifecycle_root = ROOT / "execution_records/ipr_03_r5_2/lifecycle"
+        previous = lifecycle_root / stage / campaign_id / invocation_id
+        if previous.exists() and any(previous.iterdir()):
+            raise PreflightError(
+                "routing audit invocation already has launch evidence; "
+                "use recovery and do not launch a duplicate worker"
+            )
     budget = reserve_invocation(
         stage,
         campaign_id=campaign_id,
@@ -457,26 +569,145 @@ def launch_stage(
     kwargs = function_kwargs_from_spec(resource)
     kwargs.pop("max_inputs", None)
     kwargs["single_use_containers"] = True
+    if stage == "routing_trace_audit":
+        kwargs["retries"] = 0
+        kwargs["max_containers"] = 1
+        kwargs["timeout"] = 1800
+        kwargs["cpu"] = 8.0
+        kwargs["memory"] = 32 * 1024
+    function_env = {
+        "ROUTERINTERP_ROOT": "/root",
+        PAID_EXECUTE_ENV: "1",
+        execute_env: "1",
+    }
+    if stage == "routing_trace_audit":
+        function_env["IPR03_R5_2_ROUTING_AUDIT_INVOCATION"] = invocation_id
     registered = app.function(
         image=_build_stage_image(stage),
         **kwargs,
         volumes={MODAL_VOLUME_MOUNT: volume},
-        env={"ROUTERINTERP_ROOT": "/root", PAID_EXECUTE_ENV: "1", execute_env: "1"},
+        env=function_env,
     )(workers[stage])
+
+    lifecycle_dir = lifecycle_root / stage / campaign_id / invocation_id
+    backend = ProductionModalBackend(spawn_fn=None)
+
+    def persist(name: str, record: dict[str, Any]) -> None:
+        lifecycle_dir.mkdir(parents=True, exist_ok=True)
+        path = lifecycle_dir / name
+        temporary = path.with_suffix(path.suffix + ".tmp")
+        temporary.write_text(
+            json.dumps(record, indent=2, sort_keys=True, default=str) + "\n",
+            encoding="utf-8",
+        )
+        temporary.replace(path)
 
     def spawn(call_payload: dict[str, Any]) -> dict[str, Any]:
         close_detached_app_context()
-        app_id = open_detached_app_context(app)
+        persist(
+            "launch_intent.json",
+            {
+                "stage": stage,
+                "campaign_id": campaign_id,
+                "invocation_id": invocation_id,
+                "execution_git_sha": execution_git_sha,
+                "detached": True,
+                "status": "opening_detached_app",
+            },
+        )
         try:
-            call = registered.spawn(call_payload)
+            app_id = open_detached_app_context(app)
+        except BaseException as exc:
+            observed = str(getattr(app, "app_id", "") or "")
+            stop: dict[str, Any] = {"attempted": False}
+            if observed:
+                from routerinterp.representations.t011_r2.t010_reuse import (
+                    stop_and_verify_app,
+                )
+
+                try:
+                    stop = {**stop_and_verify_app(observed), "attempted": True}
+                except Exception as stop_exc:  # noqa: BLE001
+                    stop = {
+                        "attempted": True,
+                        "verified": False,
+                        "error": f"{type(stop_exc).__name__}: {stop_exc}",
+                    }
+            persist(
+                "app_creation_failure.json",
+                {
+                    "app_id": observed or None,
+                    "error": f"{type(exc).__name__}: {exc}",
+                    "stop": stop,
+                    "invocation_id": invocation_id,
+                },
+            )
+            raise
+        backend.last_app_id = app_id
+        try:
+            persist_app_identity = {
+                "app_id": app_id,
+                "function_call_id": None,
+                "invocation_id": invocation_id,
+                "campaign_id": campaign_id,
+                "execution_git_sha": execution_git_sha,
+                "detached": True,
+                "status": "app_created_before_spawn",
+            }
+            persist("app_identity.json", persist_app_identity)
         except BaseException:
+            from routerinterp.representations.t011_r2.t010_reuse import (
+                stop_and_verify_app,
+            )
+
+            stop_and_verify_app(app_id)
             close_detached_app_context()
             raise
+        try:
+            call = registered.spawn(call_payload)
+        except BaseException as exc:
+            from routerinterp.representations.t011_r2.t010_reuse import (
+                stop_and_verify_app,
+            )
+
+            try:
+                stop = stop_and_verify_app(app_id)
+            except Exception as stop_exc:  # noqa: BLE001
+                stop = {
+                    "verified": False,
+                    "app_id": app_id,
+                    "error": f"{type(stop_exc).__name__}: {stop_exc}",
+                }
+            persist(
+                "spawn_failure.json",
+                {
+                    "app_id": app_id,
+                    "error": f"{type(exc).__name__}: {exc}",
+                    "stop": stop,
+                    "invocation_id": invocation_id,
+                },
+            )
+            close_detached_app_context()
+            raise
+        function_call_id = str(getattr(call, "object_id", "") or "")
+        persist(
+            "launch_identity.json",
+            {
+                "app_id": app_id,
+                "function_call_id": function_call_id,
+                "invocation_id": invocation_id,
+                "campaign_id": campaign_id,
+                "execution_git_sha": execution_git_sha,
+                "detached": True,
+                "persisted_immediately_after_spawn": True,
+            },
+        )
         return {
             "app_id": app_id,
-            "function_call_id": str(getattr(call, "object_id", "") or ""),
+            "function_call_id": function_call_id,
         }
 
+    backend.spawn_fn = spawn
     try:
         result = execute_r5_lifecycle(
             kind=kind,
@@ -487,15 +718,14 @@ def launch_stage(
                 "campaign_id": campaign_id,
                 "output_path": remote,
                 "timeout_seconds": limits["timeout_seconds"],
+                **(
+                    {"execution_git_sha": execution_git_sha}
+                    if execution_git_sha
+                    else {}
+                ),
             },
-            backend=ProductionModalBackend(spawn_fn=spawn),
-            output_dir=(
-                ROOT
-                / "execution_records/ipr_03_r5_1/lifecycle"
-                / stage
-                / campaign_id
-                / invocation_id
-            ),
+            backend=backend,
+            output_dir=lifecycle_dir,
             remote_volume_path=remote,
             reservation_usd=reservation,
             run_id=invocation_id,
@@ -526,7 +756,35 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--assigned-component")
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--settle", action="store_true")
+    parser.add_argument(
+        "--recover",
+        action="store_true",
+        help="reconnect to the persisted routing-audit app without launching",
+    )
     args = parser.parse_args(argv)
+    if args.recover:
+        if args.stage != "routing_trace_audit":
+            raise PreflightError("recovery is available only for the routing audit")
+        from routerinterp.representations.ipr03_r4.lifecycle import (
+            ProductionModalBackend,
+        )
+        from routerinterp.representations.ipr03_r5.audit_authorization import (
+            AUTHORIZED_CAMPAIGN_ID,
+        )
+        from routerinterp.representations.ipr03_r5.audit_recovery import (
+            lifecycle_directory,
+            recover_audit,
+        )
+
+        recovered = recover_audit(
+            lifecycle_directory(ROOT),
+            backend=ProductionModalBackend(),
+            remote_volume_path=remote_output_path(
+                "routing_trace_audit", AUTHORIZED_CAMPAIGN_ID
+            ),
+        )
+        print(json.dumps(recovered, indent=2, sort_keys=True, default=str))
+        return 0
     if args.describe or args.stage is None:
         print(json.dumps(describe(), indent=2, sort_keys=True))
         return 0
@@ -537,9 +795,14 @@ def main(argv: list[str] | None = None) -> int:
 
         if not invocation_id:
             raise PreflightError("settlement requires an invocation identity")
+        lifecycle_name = (
+            "ipr_03_r5_2" if args.stage == "routing_trace_audit" else "ipr_03_r5_1"
+        )
         settlement_path = (
             ROOT
-            / "execution_records/ipr_03_r5_1/lifecycle"
+            / "execution_records"
+            / lifecycle_name
+            / "lifecycle"
             / args.stage
             / campaign_id
             / invocation_id

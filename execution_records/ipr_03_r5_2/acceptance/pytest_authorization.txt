@@ -1,0 +1,33 @@
+.................................s...................................... [  6%]
+........................................................................ [ 13%]
+........................................................................ [ 19%]
+........................................................................ [ 26%]
+........................................................................ [ 32%]
+........................................................................ [ 39%]
+......s................................................................. [ 46%]
+........................................................................ [ 52%]
+........................................................................ [ 59%]
+........................................................................ [ 65%]
+........................................................................ [ 72%]
+........................................................................ [ 78%]
+..s..................................................................... [ 85%]
+........................................................................ [ 92%]
+........................................................................ [ 98%]
+..............                                                           [100%]
+=============================== warnings summary ===============================
+src/routerinterp/datasets/isolation.py:17
+  /Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/src/routerinterp/datasets/isolation.py:17: PytestCollectionWarning: cannot collect test class 'PartitionSealedError' because it has a __init__ constructor (from: tests/test_t011.py)
+    class PartitionSealedError(RuntimeError):
+
+tests/test_t011_r1.py::test_tfidf_zero_count_matches_original_values
+tests/test_t012_c.py::test_confounds_and_ensembles
+tests/test_t012_c.py::test_corrected_smoke_and_refuse_paid
+tests/test_t012_c.py::test_prep_archive
+tests/test_t012_d.py::test_calibration_smoke_and_isolated
+tests/test_t012_d.py::test_prep_archive
+tests/test_t012_d.py::test_modal_d_lifecycle_mocked
+tests/test_t012_d_r1.py::test_modal_lifecycle_with_gates
+  /Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/src/routerinterp/representations/t011/lexical.py:56: RuntimeWarning: divide by zero encountered in log
+    tf = np.where(bow_counts > 0, 1.0 + np.log(bow_counts), 0.0)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html

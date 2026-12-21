@@ -299,6 +299,8 @@ def bind_campaign_checkpoints(
         "resume": bool(resume),
         "checkpoint_identity_sha256": identity["identity_sha256"],
     }
+    if scientific_binding and scientific_binding.get("execution_git_sha"):
+        record["execution_git_sha"] = scientific_binding["execution_git_sha"]
     (invocations / f"{record['invocation_id']}.json").write_text(
         json.dumps(record, indent=2, sort_keys=True) + "\n"
     )
