@@ -75,11 +75,11 @@ Paired inference uses prompts as the unit. Each prompt's treatment effect is com
 
 ## Acceptance evidence
 
-- `execution_records/ipr_03_r5_1/acceptance/pytest_acceptance.log` and `pytest_acceptance.xml`: 38 passed.
-- `execution_records/ipr_03_r5_1/acceptance/pytest_full.log`: full suite, 1,076 passed and 3 skipped.
+- `execution_records/ipr_03_r5_1/acceptance/pytest_acceptance.txt` and `pytest_acceptance.xml`: 38 passed.
+- `execution_records/ipr_03_r5_1/acceptance/pytest_full.txt`: full suite, 1,076 passed and 3 skipped.
 - `execution_records/ipr_03_r5_1/acceptance/production_gpu_entry_point.json`: production GPU worker branch with a miniature Path-C adapter.
 - `execution_records/ipr_03_r5_1/acceptance/routing_audit_local/`: local routing audit entry point.
-- `execution_records/ipr_03_r5_1/acceptance/refusal_*.log`: unauthorized launch refusals for all five stages.
+- `execution_records/ipr_03_r5_1/acceptance/refusal_*.txt`: unauthorized launch refusals for all five stages.
 - `execution_records/ipr_03_r5_1/acceptance/stage_entrypoint_description.json`.
 - Tests: `tests/test_ipr03_r5_1_corrections.py`, `tests/test_ipr03_r5_integration.py`.
 

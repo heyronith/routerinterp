@@ -1,0 +1,12 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.13, pytest-9.2.0, pluggy-1.7.0
+rootdir: /Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collected 38 items
+
+tests/test_ipr03_r5_1_corrections.py ..................                  [ 47%]
+tests/test_ipr03_r5_integration.py ....................                  [100%]
+
+- generated xml file: /Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/ipr_03_r5_1/acceptance/pytest_acceptance.xml -
+============================= 38 passed in 52.14s ==============================
