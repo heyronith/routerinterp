@@ -1,0 +1,32 @@
+{
+  "assigned_chunk": "chunk_0000",
+  "authorization_flags": {
+    "FIRST_PRODUCTION_CHUNK_AUTHORIZED": true,
+    "FIRST_PRODUCTION_CHUNK_PAID_EXECUTION_AUTHORIZED": true,
+    "GPU_ENGINEERING_AUTHORIZED": false,
+    "HARDWARE_BENCHMARK_AUTHORIZED": false
+  },
+  "automatic_retries": 0,
+  "baseline": "c68a4e1336c197ad16d7f7f503eb0b7a57b86897",
+  "campaign_id": "IPR-03-R5_3-production",
+  "detached": true,
+  "disable_authorization_after_execution": true,
+  "gpu_execution": "not_authorized",
+  "invocation_id": "IPR-03-R5_3-production-1",
+  "launch_command": ".venv/bin/python modal_jobs/ipr03_r5_stages.py --stage cpu_statistical_analysis --campaign-id IPR-03-R5_3-production --invocation-id IPR-03-R5_3-production-1 --assigned-chunk chunk_0000 --selected-iteration 0 --reservation-usd 1.266048",
+  "max_containers": 1,
+  "n_bootstrap": 2000,
+  "n_permutations": 200,
+  "owner_authorized_reservation_usd": 1.266048,
+  "prelaunch_correction_ci": "https://github.com/heyronith/routerinterp/actions/runs/50864261129",
+  "prelaunch_correction_ci_conclusion": "success",
+  "prelaunch_correction_sha": "09f5d08312f4ac9b8a3697ee830b6f140ebf0924",
+  "scope": "first production-analysis chunk only",
+  "sealed_test_access": "not_authorized",
+  "selected_iteration": 0,
+  "stage": "cpu_statistical_analysis",
+  "standalone_calibration": "cancelled",
+  "subsequent_production_chunks": "not_authorized",
+  "t013": "not_authorized",
+  "task": "IPR-03-R5.4"
+}

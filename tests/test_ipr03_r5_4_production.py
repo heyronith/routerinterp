@@ -27,11 +27,11 @@ def test_residualized_direction_proxy_is_distinguished_from_logistic_probe():
     assert "does not satisfy the residualized logistic-probe criterion" in joined
 
 
-def test_production_authorization_is_disabled_by_default():
+def test_production_authorization_scope_is_first_chunk_only():
     from routerinterp.representations.ipr03_r5 import production_authorization as auth
 
-    assert auth.FIRST_PRODUCTION_CHUNK_AUTHORIZED is False
-    assert auth.FIRST_PRODUCTION_CHUNK_PAID_EXECUTION_AUTHORIZED is False
+    assert auth.FIRST_PRODUCTION_CHUNK_AUTHORIZED is True
+    assert auth.FIRST_PRODUCTION_CHUNK_PAID_EXECUTION_AUTHORIZED is True
     record = auth.authorization_record()
     assert record["assigned_chunk"] == "chunk_0000"
     assert record["invocation_id"] == "IPR-03-R5_3-production-1"

@@ -513,4 +513,7 @@ def test_stage_entrypoints_refuse_unauthorized_execution():
             check=False,
         )
         assert result.returncode == 2
-        assert "not authorized" in result.stderr
+        assert (
+            "not authorized" in result.stderr
+            or "requires an invocation identity" in result.stderr
+        )

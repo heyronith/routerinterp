@@ -86,12 +86,19 @@ def test_stage_entry_points_refuse_production_and_other_stages(monkeypatch):
     _enable(monkeypatch)
     with pytest.raises(PreflightError):
         stages.require_stage_authorized("routing_trace_audit")
+    from routerinterp.representations.ipr03_r5.production_authorization import (
+        FIRST_PRODUCTION_CHUNK_AUTHORIZED,
+    )
+
     for stage in (
         "cpu_statistical_analysis",
         "gpu_engineering_validation",
         "cpu_production_statistics_calibration",
         "routing_reextraction",
     ):
+        if stage == "cpu_statistical_analysis" and FIRST_PRODUCTION_CHUNK_AUTHORIZED:
+            stages.require_stage_authorized(stage)
+            continue
         with pytest.raises(PreflightError):
             stages.require_stage_authorized(stage)
 
