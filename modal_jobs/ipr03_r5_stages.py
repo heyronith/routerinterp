@@ -35,6 +35,8 @@ STAGES = (
     "cpu_statistical_analysis",
     "gpu_engineering_validation",
     "routing_trace_audit",
+    "cpu_production_statistics_calibration",
+    "routing_reextraction",
 )
 
 PACKAGED_INPUTS = (
@@ -45,6 +47,25 @@ PACKAGED_INPUTS = (
     (str(DISCOVERY_EVIDENCE), f"/root/{DISCOVERY_EVIDENCE}", "directory"),
     (str(ROUTING_MANIFEST), f"/root/{ROUTING_MANIFEST}", "file"),
     (str(DISCOVERY_TEXT_FILE), f"/root/{DISCOVERY_TEXT_FILE}", "file"),
+    (
+        "execution_records/ipr_03_r5_1/engineering_expert_selection.json",
+        "/root/execution_records/ipr_03_r5_1/engineering_expert_selection.json",
+        "file",
+    ),
+    (
+        "execution_records/ipr_03_r4_2/lifecycle/cpu/"
+        "IPR-03-R4.2-cpu-benchmark/retrieved/"
+        "IPR-03-R4_2-cpu-benchmark-80b31767ed7a/benchmark.json",
+        "/root/execution_records/ipr_03_r4_2/lifecycle/cpu/"
+        "IPR-03-R4.2-cpu-benchmark/retrieved/"
+        "IPR-03-R4_2-cpu-benchmark-80b31767ed7a/benchmark.json",
+        "file",
+    ),
+    (
+        "execution_records/ipr_03_r4_2_d/gpu_verification.json",
+        "/root/execution_records/ipr_03_r4_2_d/gpu_verification.json",
+        "file",
+    ),
     (str(EVIDENCE_MANIFEST), f"/root/{EVIDENCE_MANIFEST}", "file"),
     (
         "execution_records/ipr_03_r4_1/methodology_lock.json",
@@ -71,8 +92,48 @@ def require_stage_authorized(stage: str) -> None:
         raise PreflightError(f"unknown IPR-03-R5 stage: {stage}")
     if stage == "gpu_engineering_validation":
         require_gpu_authorized()
+    elif stage == "cpu_production_statistics_calibration":
+        from routerinterp.representations.ipr03_r5.calibration import (
+            calibration_permitted,
+        )
+
+        if not calibration_permitted():
+            raise PreflightError(
+                "production-statistics calibration refused: "
+                "separate authorization required"
+            )
+    elif stage == "routing_reextraction":
+        from routerinterp.representations.ipr03_r5.reextraction import (
+            reextraction_permitted,
+        )
+
+        if not reextraction_permitted():
+            raise PreflightError(
+                "targeted routing re-extraction refused: "
+                "separate authorization required"
+            )
     else:
         require_cpu_authorized()
+
+
+def _bind_stage_identity(payload: dict[str, Any], stage: str, output_dir: Path) -> None:
+    campaign_id = payload.get("campaign_id")
+    if campaign_id is None:
+        return
+    from routerinterp.representations.ipr03_r5.campaign import (
+        bind_campaign_checkpoints,
+        volume_reload,
+    )
+
+    if str(output_dir).startswith("/models/"):
+        volume_reload()
+    bind_campaign_checkpoints(
+        output_dir,
+        stage=stage,
+        campaign_id=str(campaign_id),
+        invocation_id=str(payload.get("invocation_id") or campaign_id),
+        resume=bool(payload.get("resume_authorized")),
+    )
 
 
 def routing_trace_audit_worker(payload: dict[str, Any]) -> dict[str, Any]:
@@ -88,17 +149,41 @@ def routing_trace_audit_worker(payload: dict[str, Any]) -> dict[str, Any]:
         str(payload.get("output_dir") or "/models/ipr03_r5/routing_audit")
     )
     output_dir.mkdir(parents=True, exist_ok=True)
+    if int(payload.get("selected_iteration", 0)) != 0:
+        raise PreflightError("routing audit intervention iteration is fixed at 0")
+    _bind_stage_identity(payload, "routing_trace_audit", output_dir)
     audit = audit_routing_trace_directory(
         trace_dir,
-        intervention_iteration=int(payload.get("selected_iteration", 0)),
+        intervention_iteration=0,
     )
-    audit["run_id"] = payload.get("run_id")
+    from routerinterp.representations.ipr03_r5.expert_selection import (
+        frozen_selection_record,
+        select_engineering_expert,
+    )
+
+    selection = frozen_selection_record(select_engineering_expert(trace_dir=trace_dir))
+    audit["engineering_expert_selection"] = {
+        "selected_expert_id": selection["selected_expert_id"],
+        "selection_sha256": selection["selection_sha256"],
+        "direction_sha256": selection["direction_sha256"],
+        "routing_measurement_iteration": selection["routing_measurement_iteration"],
+    }
+    (output_dir / "engineering_expert_selection.json").write_text(
+        json.dumps(selection, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
+    audit["run_id"] = payload.get("campaign_id") or payload.get("run_id")
+    audit["campaign_id"] = payload.get("campaign_id")
+    audit["invocation_id"] = payload.get("invocation_id")
     audit["output_path"] = payload.get("output_path")
+    audit["complete"] = True
     (output_dir / "routing_trace_audit.json").write_text(
         json.dumps(audit, indent=2, sort_keys=True, default=str) + "\n",
         encoding="utf-8",
     )
     write_artifact_seal(output_dir)
+    from routerinterp.representations.ipr03_r5.campaign import persist_if_volume
+
+    persist_if_volume(output_dir)
     return {
         "ok": bool(audit["ok"]),
         "output_dir": str(output_dir),
@@ -110,7 +195,7 @@ def routing_trace_audit_worker(payload: dict[str, Any]) -> dict[str, Any]:
 def describe() -> dict[str, Any]:
     plan = stage_plan(600)
     return {
-        "task": "IPR-03-R5",
+        "task": "IPR-03-R5.1",
         "paid_execution_authorized": False,
         "authorization_environment": {
             "paid": PAID_EXECUTE_ENV,
@@ -124,32 +209,37 @@ def describe() -> dict[str, Any]:
     }
 
 
-def remote_output_path(stage: str, run_id: str) -> str:
-    safe = "".join(ch if ch.isalnum() or ch in "-_" else "_" for ch in run_id)
-    return f"ipr03_r5/{stage}/{safe}"
+def remote_output_path(stage: str, campaign_id: str) -> str:
+    from routerinterp.representations.ipr03_r5.campaign import campaign_output_path
+
+    return campaign_output_path(stage, campaign_id)
+
+
+def _campaign(payload: dict[str, Any]) -> str:
+    return str(payload.get("campaign_id") or payload["run_id"])
 
 
 def cpu_stage_worker(payload: dict[str, Any]) -> dict[str, Any]:
     require_stage_authorized("cpu_statistical_analysis")
     from routerinterp.representations.ipr03_r2.cpu_worker import cpu_analysis_worker
 
-    run_id = str(payload["run_id"])
+    run_id = _campaign(payload)
     remote = remote_output_path("cpu_statistical_analysis", run_id)
+    cleaned = {
+        key: value
+        for key, value in payload.items()
+        if key not in {"measured_seconds_per_nested_unit", "measured_seconds_per_perm"}
+    }
     return cpu_analysis_worker(
         {
-            **payload,
+            **cleaned,
+            "campaign_id": run_id,
             "run_id": run_id,
             "output_path": remote,
             "output_dir": f"/models/{remote}",
             "fn2_lock_path": payload.get("fn2_lock_path")
             or "/root/execution_records/ipr_03_r4_1/methodology_lock.json",
             "routing_trace_dir": "/models/t012/T012-B-routing-extraction-pilot",
-            "measured_seconds_per_nested_unit": payload.get(
-                "measured_seconds_per_nested_unit", 34.479919854999935
-            ),
-            "measured_seconds_per_perm": payload.get(
-                "measured_seconds_per_perm", 529.816062352 / 2.0
-            ),
         }
     )
 
@@ -161,7 +251,7 @@ def gpu_stage_worker(payload: dict[str, Any]) -> dict[str, Any]:
         resolve_model_artifact_dir,
     )
 
-    run_id = str(payload["run_id"])
+    run_id = _campaign(payload)
     remote = remote_output_path("gpu_engineering_validation", run_id)
     artifact = resolve_model_artifact_dir(
         payload.get("model_path"), volume_mount="/models", require_exists=True
@@ -169,6 +259,7 @@ def gpu_stage_worker(payload: dict[str, Any]) -> dict[str, Any]:
     return gpu_engineering_worker(
         {
             **payload,
+            "campaign_id": run_id,
             "run_id": run_id,
             "output_path": remote,
             "output_dir": f"/models/{remote}",
@@ -179,12 +270,73 @@ def gpu_stage_worker(payload: dict[str, Any]) -> dict[str, Any]:
     )
 
 
+def calibration_stage_worker(payload: dict[str, Any]) -> dict[str, Any]:
+    require_stage_authorized("cpu_production_statistics_calibration")
+    from routerinterp.representations.ipr03_r5.calibration import run_calibration
+
+    campaign_id = _campaign(payload)
+    remote = remote_output_path("cpu_production_statistics_calibration", campaign_id)
+    output_dir = Path(f"/models/{remote}")
+    _bind_stage_identity(
+        {**payload, "campaign_id": campaign_id},
+        "cpu_production_statistics_calibration",
+        output_dir,
+    )
+    return run_calibration(
+        {
+            **payload,
+            "campaign_id": campaign_id,
+            "output_path": remote,
+            "output_dir": str(output_dir),
+        }
+    )
+
+
+def reextraction_stage_worker(payload: dict[str, Any]) -> dict[str, Any]:
+    require_stage_authorized("routing_reextraction")
+    from routerinterp.representations.ipr03_r5.reextraction import (
+        INTEGRATED_OUTPUT,
+        integrate_routing_manifests,
+        run_targeted_reextraction,
+    )
+
+    campaign_id = _campaign(payload)
+    remote = remote_output_path("routing_reextraction", campaign_id)
+    output_dir = Path(f"/models/{remote}")
+    _bind_stage_identity(
+        {**payload, "campaign_id": campaign_id}, "routing_reextraction", output_dir
+    )
+    result = run_targeted_reextraction(
+        {
+            **payload,
+            "campaign_id": campaign_id,
+            "output_path": remote,
+            "output_dir": str(output_dir),
+        }
+    )
+    if result.get("complete"):
+        result["manifest_integration"] = integrate_routing_manifests(
+            existing_trace_dir=Path("/models/t012/T012-B-routing-extraction-pilot"),
+            reextraction_dir=output_dir,
+            integrated_dir=INTEGRATED_OUTPUT / campaign_id,
+        )
+        (output_dir / "summary.json").write_text(
+            json.dumps(result, indent=2, sort_keys=True, default=str) + "\n"
+        )
+        write_artifact_seal(output_dir)
+        from routerinterp.representations.ipr03_r5.campaign import persist_if_volume
+
+        persist_if_volume(output_dir)
+    return result
+
+
 def audit_stage_worker(payload: dict[str, Any]) -> dict[str, Any]:
-    run_id = str(payload["run_id"])
+    run_id = _campaign(payload)
     remote = remote_output_path("routing_trace_audit", run_id)
     return routing_trace_audit_worker(
         {
             **payload,
+            "campaign_id": run_id,
             "run_id": run_id,
             "output_path": remote,
             "output_dir": f"/models/{remote}",
@@ -195,7 +347,7 @@ def audit_stage_worker(payload: dict[str, Any]) -> dict[str, Any]:
 def _build_stage_image(stage: str) -> Any:
     import modal
 
-    if stage == "gpu_engineering_validation":
+    if stage in {"gpu_engineering_validation", "routing_reextraction"}:
         from routerinterp.fidelity.calibration_runtime import (
             attach_current_source_to_existing_image,
         )
@@ -213,6 +365,12 @@ def _build_stage_image(stage: str) -> Any:
             )
         )
     image = image.env({"PYTHONPATH": "/root/src:/root", "ROUTERINTERP_ROOT": "/root"})
+    if stage == "routing_reextraction":
+        from routerinterp.representations.remote_fs import (
+            attach_extraction_runtime_files,
+        )
+
+        image = attach_extraction_runtime_files(image)
     for item in image_contents():
         local = ROOT / item["local"]
         if not local.exists():
@@ -230,9 +388,22 @@ def launch_stage(
     run_id: str,
     payload: dict[str, Any] | None = None,
     reservation_usd: float,
+    campaign_id: str | None = None,
 ) -> dict[str, Any]:
-    """Launch one stage through the R4.2-D lifecycle after authorization."""
+    """Launch one invocation of a campaign through the R4.2-D lifecycle."""
     require_stage_authorized(stage)
+    import dataclasses
+
+    from routerinterp.representations.ipr03_r5.campaign import (
+        invocation_reservation,
+        reserve_invocation,
+        stage_limits,
+    )
+
+    campaign_id = campaign_id or run_id
+    invocation_id = run_id
+    reservation = invocation_reservation(stage, reservation_usd)
+    limits = stage_limits()[stage]
     import modal
 
     from modal_jobs.ipr03_r4_cpu_analysis import CPU_SPEC
@@ -242,10 +413,6 @@ def launch_stage(
         open_detached_app_context,
     )
     from routerinterp.execution.budget import function_kwargs_from_spec
-    from routerinterp.representations.ipr03_r4.benchmark import (
-        CPU_HOURLY_USD,
-        GPU_HOURLY_USD,
-    )
     from routerinterp.representations.ipr03_r4.lifecycle import ProductionModalBackend
     from routerinterp.representations.ipr03_r4.spec import (
         MODAL_VOLUME_MOUNT,
@@ -257,19 +424,34 @@ def launch_stage(
         "cpu_statistical_analysis": cpu_stage_worker,
         "gpu_engineering_validation": gpu_stage_worker,
         "routing_trace_audit": audit_stage_worker,
+        "cpu_production_statistics_calibration": calibration_stage_worker,
+        "routing_reextraction": reextraction_stage_worker,
     }
-    resource = GPU_SPEC if stage == "gpu_engineering_validation" else CPU_SPEC
+    base = GPU_SPEC if limits["resource"] == "gpu" else CPU_SPEC
+    resource = dataclasses.replace(
+        base, max_runtime_seconds=float(limits["timeout_seconds"])
+    )
     kind = {
         "cpu_statistical_analysis": "cpu",
         "gpu_engineering_validation": "gpu",
         "routing_trace_audit": "routing_audit",
+        "cpu_production_statistics_calibration": "calibration",
+        "routing_reextraction": "routing_reextraction",
     }[stage]
-    execute_env = (
-        GPU_ENGINEERING_EXECUTE_ENV
-        if stage == "gpu_engineering_validation"
-        else CPU_ANALYSIS_EXECUTE_ENV
+    execute_env = {
+        "gpu_engineering_validation": GPU_ENGINEERING_EXECUTE_ENV,
+        "routing_reextraction": "ROUTERINTERP_IPR03_R5_1_REEXTRACTION_EXECUTE",
+        "cpu_production_statistics_calibration": (
+            "ROUTERINTERP_IPR03_R5_1_CALIBRATION_EXECUTE"
+        ),
+    }.get(stage, CPU_ANALYSIS_EXECUTE_ENV)
+    remote = remote_output_path(stage, campaign_id)
+    budget = reserve_invocation(
+        stage,
+        campaign_id=campaign_id,
+        invocation_id=invocation_id,
+        reservation_usd=reservation,
     )
-    remote = remote_output_path(stage, run_id)
     volume = modal.Volume.from_name(MODAL_VOLUME_NAME, create_if_missing=False)
     app = modal.App(name=f"routerinterp-ipr03-r5-{stage.replace('_', '-')}")
     kwargs = function_kwargs_from_spec(resource)
@@ -296,21 +478,37 @@ def launch_stage(
         }
 
     try:
-        return execute_r5_lifecycle(
+        result = execute_r5_lifecycle(
             kind=kind,
-            payload={**(payload or {}), "run_id": run_id, "output_path": remote},
+            payload={
+                **(payload or {}),
+                "run_id": invocation_id,
+                "invocation_id": invocation_id,
+                "campaign_id": campaign_id,
+                "output_path": remote,
+                "timeout_seconds": limits["timeout_seconds"],
+            },
             backend=ProductionModalBackend(spawn_fn=spawn),
-            output_dir=ROOT / "execution_records/ipr_03_r5/lifecycle" / stage / run_id,
-            remote_volume_path=remote,
-            reservation_usd=float(reservation_usd),
-            run_id=run_id,
-            poll_timeout_seconds=float(resource.max_runtime_seconds) + 300.0,
-            hourly_usd=(
-                GPU_HOURLY_USD
-                if stage == "gpu_engineering_validation"
-                else CPU_HOURLY_USD
+            output_dir=(
+                ROOT
+                / "execution_records/ipr_03_r5_1/lifecycle"
+                / stage
+                / campaign_id
+                / invocation_id
             ),
+            remote_volume_path=remote,
+            reservation_usd=reservation,
+            run_id=invocation_id,
+            poll_timeout_seconds=float(resource.max_runtime_seconds) + 300.0,
+            hourly_usd=float(limits["hourly_usd"]),
         )
+        return {
+            **result,
+            "campaign_id": campaign_id,
+            "invocation_id": invocation_id,
+            "stage_budget": budget,
+            "worker_timeout_seconds": limits["timeout_seconds"],
+        }
     finally:
         close_detached_app_context()
 
@@ -319,25 +517,63 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--stage", choices=STAGES)
     parser.add_argument("--describe", action="store_true")
-    parser.add_argument("--run-id")
+    parser.add_argument("--run-id", help="invocation identity")
+    parser.add_argument("--invocation-id")
+    parser.add_argument("--campaign-id")
     parser.add_argument("--reservation-usd", type=float)
     parser.add_argument("--selected-iteration", type=int)
     parser.add_argument("--assigned-chunk")
+    parser.add_argument("--assigned-component")
+    parser.add_argument("--resume", action="store_true")
+    parser.add_argument("--settle", action="store_true")
     args = parser.parse_args(argv)
     if args.describe or args.stage is None:
         print(json.dumps(describe(), indent=2, sort_keys=True))
         return 0
+    invocation_id = args.invocation_id or args.run_id
+    campaign_id = args.campaign_id or invocation_id
+    if args.settle:
+        from routerinterp.representations.ipr03_r5.campaign import settle_invocation
+
+        if not invocation_id:
+            raise PreflightError("settlement requires an invocation identity")
+        settlement_path = (
+            ROOT
+            / "execution_records/ipr_03_r5_1/lifecycle"
+            / args.stage
+            / campaign_id
+            / invocation_id
+            / "billing_settlement.json"
+        )
+        if not settlement_path.is_file():
+            raise PreflightError("settled billing record is missing")
+        settlement = json.loads(settlement_path.read_text(encoding="utf-8"))
+        if not settlement.get("final_reconciliation_allowed"):
+            raise PreflightError("billing settlement is not stable")
+        result = settle_invocation(
+            args.stage,
+            campaign_id=campaign_id,
+            invocation_id=invocation_id,
+            settled_usd=float(settlement["settled_measured_usd"]),
+        )
+        print(json.dumps(result, indent=2, sort_keys=True, default=str))
+        return 0
     require_stage_authorized(args.stage)
-    if not args.run_id or args.reservation_usd is None:
-        raise PreflightError("stage launch requires --run-id and --reservation-usd")
-    payload: dict[str, Any] = {}
+    if not invocation_id or args.reservation_usd is None:
+        raise PreflightError(
+            "stage launch requires an invocation identity and --reservation-usd"
+        )
+    payload: dict[str, Any] = {"resume_authorized": bool(args.resume)}
     if args.selected_iteration is not None:
         payload["selected_iteration"] = args.selected_iteration
     if args.assigned_chunk is not None:
         payload["assigned_chunk"] = args.assigned_chunk
+    if args.assigned_component is not None:
+        payload["assigned_component"] = args.assigned_component
     result = launch_stage(
         args.stage,
-        run_id=args.run_id,
+        run_id=invocation_id,
+        campaign_id=campaign_id,
         payload=payload,
         reservation_usd=args.reservation_usd,
     )

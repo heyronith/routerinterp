@@ -1,0 +1,24 @@
+{
+  "adapter_intervention_iteration": 0,
+  "adapter_target_expert_after_execution": 4,
+  "chunk_plan_n_chunks": 2,
+  "completed": false,
+  "direction_sha256": "6e53422bbcc62028cfe055b14865ec7f9c290853b6c210a9a0e9a988d204ef4b",
+  "entry_point": "routerinterp.representations.ipr03_r2.gpu_worker.gpu_engineering_worker",
+  "evaluation_record_ids": [
+    "ep-discovery-anxiety-11ddec92-014925bd0109",
+    "ep-discovery-calmness-1295a29c-2233a5f3c672",
+    "ep-discovery-desperation-2578ea9d-37c7dd3f79ae",
+    "ep-discovery-fear-1c175b86-01ab45a7eee9",
+    "ep-discovery-frustration-2895e4b6-070d8ee2d00c",
+    "ep-discovery-neutral-1d345920-298242146caa",
+    "ep-discovery-relaxation-29d61760-24c460700b60",
+    "ep-discovery-anxiety-315dc175-3c88710f02fd"
+  ],
+  "model": "miniature Huginn, dimension 1536, 25 experts; not pretrained",
+  "n_condition_forwards_executed": 4,
+  "production_branch": "fixture_model=None; production loader replaced by miniature Path-C adapter",
+  "refusal": "P2-F2 realization rejected for prompt 0 dose 0.25: ratio=1.070475962508009 cosine=0.9360617927529802",
+  "selected_expert_id": 4,
+  "selection_sha256": "1ed52f5c22136d9635b2ba2b9dcc2b9e904d8c04b7b14208dfe1b0d02d6234ff"
+}

@@ -525,6 +525,7 @@ class PathCEngineeringAdapter:
             "realized": realized,
             "carried_state": carried.detach().float().cpu().numpy().tolist(),
             "intervention_iteration": it,
+            "target_expert": int(self.target_expert),
             "token_positions": token_positions,
             "token_policy": self.token_policy,
             "measurement_layers": list(layers),
@@ -704,14 +705,35 @@ def paired_prompt_comparison(
         )
     values = np.asarray(differences, dtype=np.float64)
     mean = float(values.mean())
-    se = float(values.std(ddof=1) / np.sqrt(len(values))) if len(values) > 1 else 0.0
+    n = int(len(values))
+    se = float(values.std(ddof=1) / np.sqrt(n)) if n > 1 else 0.0
+    critical = 1.96
+    p_value = None
+    if n > 1:
+        try:
+            from scipy import stats
+
+            critical = float(stats.t.ppf(0.975, df=n - 1))
+            if se > 0:
+                p_value = float(2.0 * stats.t.sf(abs(mean / se), df=n - 1))
+            else:
+                p_value = 0.0 if mean != 0 else 1.0
+        except ImportError:
+            critical = 1.96
+    ci_low = mean - critical * se
+    ci_high = mean + critical * se
     return {
         "unit": "prompt",
         "comparison": "treatment_B_minus_C_minus_mean_isotropic_control_B_minus_C",
         "prompts": rows,
         "mean_paired_difference": mean,
-        "ci95": [mean - 1.96 * se, mean + 1.96 * se],
-        "n_prompts": len(rows),
+        "standard_error": se,
+        "ci95": [ci_low, ci_high],
+        "ci_method": "paired_prompt_student_t" if n > 1 else "single_prompt",
+        "degrees_of_freedom": max(n - 1, 0),
+        "two_sided_p": p_value,
+        "ci_excludes_0": bool(ci_low > 0 or ci_high < 0),
+        "n_prompts": n,
     }
 
 
@@ -804,6 +826,8 @@ def run_p2_engineering_campaign(
                         ).encode()
                     ).hexdigest(),
                     "kind": "treatment",
+                    "target_expert": treat.get("target_expert"),
+                    "intervention_iteration": treat.get("intervention_iteration"),
                     "realized": realized_treat,
                     "expert_mass": treat["expert_mass"],
                     "expert_weight_profiles": treat.get("expert_weight_profiles"),
@@ -850,6 +874,8 @@ def run_p2_engineering_campaign(
                         ).hexdigest(),
                         "control_index": ci,
                         "kind": "isotropic_control",
+                        "target_expert": cpack.get("target_expert"),
+                        "intervention_iteration": cpack.get("intervention_iteration"),
                         "requested_scale": scale,
                         "realized": cpack["realized"],
                         "expert_mass": cm,

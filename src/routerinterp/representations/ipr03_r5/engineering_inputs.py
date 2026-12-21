@@ -126,10 +126,43 @@ def authenticate_engineering_inputs(
                 f"discovery activation differs from committed evidence: {rid}"
             )
 
-    label_evidence = routing_labels_from_traces(
-        trace_dir, intervention_iteration=iteration
+    from routerinterp.representations.ipr03_r5.expert_selection import (
+        ENGINEERING_INTERVENTION_ITERATION,
+        frozen_selection_record,
+        select_engineering_expert,
     )
-    labels = label_evidence["labels"]
+
+    if iteration != ENGINEERING_INTERVENTION_ITERATION:
+        raise PreflightError(
+            "engineering intervention iteration is fixed at "
+            f"{ENGINEERING_INTERVENTION_ITERATION}, got {iteration}"
+        )
+    if "target_expert" in payload or "target_expert_id" in payload:
+        raise PreflightError(
+            "caller-supplied target expert is refused; the engineering expert "
+            "is selected from discovery routing traces"
+        )
+    selection = select_engineering_expert(trace_dir=trace_dir, root=root)
+    frozen_path = (
+        repo_root() / "execution_records/ipr_03_r5_1/engineering_expert_selection.json"
+    )
+    if frozen_path.is_file():
+        frozen = json.loads(frozen_path.read_text(encoding="utf-8"))
+        if frozen.get("selection_sha256") != selection["selection_sha256"]:
+            raise PreflightError(
+                "engineering expert selection differs from frozen selection evidence"
+            )
+    labels = {rid: bool(value) for rid, value in selection["routing_labels"].items()}
+    label_evidence = {
+        "target_expert_id": selection["selected_expert_id"],
+        "rule": (
+            "selected expert is present at the last story token in at least one "
+            "of recurrent layers 8-10 at routing measurement iteration 1"
+        ),
+        "routing_measurement_iteration": selection["routing_measurement_iteration"],
+        "manifest_sha256": selection["routing_manifest_sha256"],
+        "hash_provenance": selection["trace_hash_provenance"],
+    }
     estimation_ids = [rid for rid in supplied_ids if rid in labels]
     if len(estimation_ids) < 4:
         raise PreflightError(
@@ -175,10 +208,17 @@ def authenticate_engineering_inputs(
         not in estimation_sequences
     ]
     requested = payload.get("evaluation_record_ids")
+    reserved = [str(x) for x in selection["evaluation_record_ids"]]
     if requested is None:
-        evaluation_ids = evaluation_candidates[:P2F1_MIN_PROMPTS]
+        evaluation_ids = reserved
     else:
         evaluation_ids = [str(x) for x in requested]
+        if evaluation_ids != reserved:
+            raise PreflightError(
+                "evaluation prompts differ from the prompts reserved before "
+                "expert selection"
+            )
+    del evaluation_candidates
     if len(evaluation_ids) != len(set(evaluation_ids)):
         raise PreflightError("engineering evaluation record ids contain duplicates")
     if len(evaluation_ids) < P2F1_MIN_PROMPTS:
@@ -235,4 +275,9 @@ def authenticate_engineering_inputs(
             "execution_records/ipr_03_r4_2/inputs/committed_evidence_manifest.json"
         ),
         "prompt_source": "committed discovery token ids",
+        "selected_expert_id": int(selection["selected_expert_id"]),
+        "direction": selection["direction"],
+        "direction_sha256": selection["direction_sha256"],
+        "expert_selection": frozen_selection_record(selection),
+        "routing_measurement_iteration": selection["routing_measurement_iteration"],
     }

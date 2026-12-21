@@ -120,6 +120,7 @@ def verify_retrieved_stage_artifacts(
     *,
     run_id: str,
     remote_volume_path: str,
+    campaign_id: str | None = None,
 ) -> dict[str, Any]:
     from routerinterp.representations.ipr03_r4.benchmark import (
         resolve_retrieved_benchmark_directory,
@@ -133,7 +134,12 @@ def verify_retrieved_stage_artifacts(
     seal = verify_artifact_seal(directory)
     candidates = [
         directory / name
-        for name in ("summary.json", "chunk_progress.json", "routing_trace_audit.json")
+        for name in (
+            "summary.json",
+            "chunk_progress.json",
+            "routing_trace_audit.json",
+            "production_statistics_calibration.json",
+        )
         if (directory / name).is_file()
     ]
     if len(candidates) != 1:
@@ -150,9 +156,34 @@ def verify_retrieved_stage_artifacts(
             "retrieved stage output does not contain exactly one run record"
         )
     record = json.loads(candidates[0].read_text(encoding="utf-8"))
-    if record.get("run_id") != run_id:
+    expected_identity = campaign_id if campaign_id is not None else run_id
+    if campaign_id is not None and record.get("campaign_id") != campaign_id:
         raise PreflightError(
-            f"retrieved run_id {record.get('run_id')!r} != launched run_id {run_id!r}"
+            f"retrieved campaign_id {record.get('campaign_id')!r} != "
+            f"campaign {campaign_id!r}"
+        )
+    if record.get("run_id") != expected_identity:
+        raise PreflightError(
+            f"retrieved run_id {record.get('run_id')!r} != "
+            f"expected identity {expected_identity!r}"
+        )
+    identity_path = directory / "campaign_identity.json"
+    if campaign_id is not None:
+        if not identity_path.is_file():
+            raise PreflightError("retrieved campaign output lacks campaign identity")
+        identity = json.loads(identity_path.read_text(encoding="utf-8"))
+        if identity.get("campaign_id") != campaign_id:
+            raise PreflightError(
+                "retrieved checkpoint identity belongs to another campaign"
+            )
+    invocation_ids = (
+        sorted(path.stem for path in (directory / "invocations").glob("*.json"))
+        if (directory / "invocations").is_dir()
+        else []
+    )
+    if campaign_id is not None and run_id not in invocation_ids:
+        raise PreflightError(
+            f"retrieved campaign output does not record invocation {run_id!r}"
         )
     if record.get("output_path") != remote_volume_path:
         raise PreflightError(
@@ -167,8 +198,16 @@ def verify_retrieved_stage_artifacts(
             "ok": True,
             "record": candidates[0].name,
             "run_id": run_id,
+            "campaign_id": campaign_id,
+            "invocation_ids": invocation_ids,
+            "complete": record.get("complete", True),
             "output_path": remote_volume_path,
         },
+        "final_artifacts": sorted(
+            str(path.relative_to(directory))
+            for path in directory.rglob("*")
+            if path.is_file()
+        ),
     }
 
 
@@ -188,6 +227,7 @@ def execute_r5_lifecycle(**kwargs: Any) -> dict[str, Any]:
         output_dir / "retrieved",
         run_id=str(kwargs.get("run_id") or kwargs["payload"].get("run_id") or ""),
         remote_volume_path=str(kwargs.get("remote_volume_path")),
+        campaign_id=kwargs["payload"].get("campaign_id"),
     )
     (output_dir / "stage_artifact_verification.json").write_text(
         json.dumps(stage_verification, indent=2, sort_keys=True, default=str) + "\n",

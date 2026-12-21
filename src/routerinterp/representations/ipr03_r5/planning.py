@@ -100,6 +100,18 @@ def cpu_analysis_envelope() -> dict[str, Any]:
         "benchmark_unit_bootstrap": CPU_BENCHMARK_BOOTSTRAP,
         "benchmark_unit_permutations": CPU_BENCHMARK_PERMUTATIONS,
         "reduced_setting_serial_seconds_for_105_units": serial_seconds,
+        "reduced_setting_interpretation": (
+            "duration of complete units at the benchmark's reduced bootstrap and "
+            "permutation counts; it is not a permutation-specific runtime"
+        ),
+        "component_estimate": __import__(
+            "routerinterp.representations.ipr03_r5.costs",
+            fromlist=["cpu_component_estimate"],
+        ).cpu_component_estimate(),
+        "calibration": __import__(
+            "routerinterp.representations.ipr03_r5.costs",
+            fromlist=["calibration_plan"],
+        ).calibration_plan(),
         "measured_process_speedup_4_workers": CPU_PROCESS_SPEEDUP_4_WORKERS,
         "hourly_usd": CPU_HOURLY_USD,
         "proposed_ceiling_usd": ENVELOPE_CPU_ANALYSIS_USD,
@@ -136,7 +148,9 @@ def routing_stage_envelope(
             "memory_gib": 32,
             "maximum_runtime_seconds": audit_seconds,
             "hourly_usd": CPU_HOURLY_USD,
-            "proposed_ceiling_usd": round(max(audit_usd * 2, 0.50), 2),
+            "proposed_ceiling_usd": 0.63,
+            "timeout_cost_usd": audit_usd,
+            "worker_limit_seconds": audit_seconds,
             "volume_directory": "t012/T012-B-routing-extraction-pilot",
         },
         "reextraction": {
@@ -161,7 +175,7 @@ def routing_stage_envelope(
 
 def stage_plan(n_records_requiring_reextraction: int) -> dict[str, Any]:
     return {
-        "task": "IPR-03-R5",
+        "task": "IPR-03-R5.1",
         "paid_execution_authorized": False,
         "stages": {
             "cpu_statistical_analysis": {

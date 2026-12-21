@@ -6,6 +6,7 @@ counters, and synthetic ``use_pretrained=False`` under authorization.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import traceback
 from pathlib import Path
@@ -17,9 +18,6 @@ from routerinterp.execution.budget import PreflightError
 from routerinterp.representations.ipr03_r1.infrastructure import write_chunk_checkpoint
 from routerinterp.representations.ipr03_r2.authorization import (
     gpu_engineering_permitted,
-)
-from routerinterp.representations.ipr03_r2.cost_model import (
-    estimate_gpu_engineering_cost,
 )
 from routerinterp.representations.ipr03_r2.engineering_p2 import (
     abcd_comparison_metrics,
@@ -39,6 +37,7 @@ from routerinterp.representations.ipr03_r4.spec import (
     P2F1_MIN_DOSES,
     P2F1_MIN_PROMPTS,
 )
+from routerinterp.representations.ipr03_r5.costs import measured_gpu_engineering_cost
 
 _FORBIDDEN_PAYLOAD_KEYS = (
     "expert_mass_by_dose",
@@ -70,6 +69,108 @@ def _load_engineering_model(
     return load_verified_path_c_engineering_model(str(model_path))
 
 
+def validate_complete_p2_workload(result: dict[str, Any]) -> dict[str, Any]:
+    """Require the complete production P2-F1/P2-F2 grid and paired inference."""
+    p2f1 = result.get("p2f1") or {}
+    rows = list(p2f1.get("doses") or [])
+    if int(result.get("n_engineering_packs") or 0) != MIN_ENGINEERING_PACKS:
+        raise PreflightError(
+            "P2-F1 engineering pack count "
+            f"{result.get('n_engineering_packs')} != {MIN_ENGINEERING_PACKS}"
+        )
+    if int(result.get("n_condition_forwards") or 0) != MIN_CONDITION_FORWARDS:
+        raise PreflightError(
+            "P2-F2 condition forward count "
+            f"{result.get('n_condition_forwards')} != {MIN_CONDITION_FORWARDS}"
+        )
+    required_doses = [float(x) for x in np.linspace(0.25, 2.0, P2F1_MIN_DOSES)]
+    if [float(row["dose"]) for row in rows] != required_doses:
+        raise PreflightError("P2-F1 dose grid differs from the production grid")
+    if int(p2f1.get("n_prompts") or 0) != P2F1_MIN_PROMPTS:
+        raise PreflightError("P2-F1 prompt count differs from the production count")
+    if int(p2f1.get("n_isotropic_controls") or 0) != N_ISOTROPIC_CONTROLS_P2F1:
+        raise PreflightError("P2-F1 isotropic control count differs from production")
+    realizations = list((result.get("p2f2") or {}).get("realizations") or [])
+    if len(realizations) != P2F1_MIN_DOSES or not all(
+        bool(item.get("accepted_dose")) for item in realizations
+    ):
+        raise PreflightError("P2-F2 realizations are incomplete or rejected")
+    for row in rows:
+        treatment = list(row.get("prompt_archive") or [])
+        controls = list(row.get("control_archive") or [])
+        if len(treatment) != P2F1_MIN_PROMPTS:
+            raise PreflightError(f"dose {row['dose']} lacks treatment prompt archives")
+        if len(controls) != P2F1_MIN_PROMPTS * N_ISOTROPIC_CONTROLS_P2F1:
+            raise PreflightError(f"dose {row['dose']} lacks isotropic control archives")
+        for item in treatment + controls:
+            if list(item.get("conditions") or []) != ["A", "B", "C", "D"]:
+                raise PreflightError("A-D conditions are incomplete in an archive")
+            if set(item.get("expert_mass") or {}) != {"A", "B", "C", "D"}:
+                raise PreflightError("A-D expert masses are incomplete in an archive")
+        if len(row.get("prompt_realizations") or []) != P2F1_MIN_PROMPTS or not all(
+            bool(item.get("accepted_dose")) for item in row["prompt_realizations"]
+        ):
+            raise PreflightError(
+                f"dose {row['dose']} has incomplete P2-F2 realizations"
+            )
+        paired = row.get("paired_prompt_comparison") or {}
+        if paired.get("unit") != "prompt":
+            raise PreflightError("paired inference must use prompts as the unit")
+        if int(paired.get("n_prompts") or 0) != P2F1_MIN_PROMPTS:
+            raise PreflightError("paired prompt inference has an incomplete prompt set")
+        if len(paired.get("prompts") or []) != P2F1_MIN_PROMPTS:
+            raise PreflightError("paired prompt comparison rows are incomplete")
+        if any(
+            int(item.get("n_controls") or 0) != N_ISOTROPIC_CONTROLS_P2F1
+            for item in paired["prompts"]
+        ):
+            raise PreflightError("paired prompt inference lacks matched controls")
+        if paired.get("ci_method") != "paired_prompt_student_t":
+            raise PreflightError("paired prompt inference lacks the Student-t interval")
+    return {
+        "ok": True,
+        "n_engineering_packs": MIN_ENGINEERING_PACKS,
+        "n_condition_forwards": MIN_CONDITION_FORWARDS,
+        "n_prompts": P2F1_MIN_PROMPTS,
+        "n_doses": P2F1_MIN_DOSES,
+        "n_isotropic_controls": N_ISOTROPIC_CONTROLS_P2F1,
+        "inference_unit": "prompt",
+    }
+
+
+def verify_measurement_expert(
+    result: dict[str, Any], expected_expert: int
+) -> dict[str, Any]:
+    observed: set[int] = set()
+    iterations: set[int] = set()
+    count = 0
+    for row in (result.get("p2f1") or {}).get("doses") or []:
+        for item in list(row.get("prompt_archive") or []) + list(
+            row.get("control_archive") or []
+        ):
+            if item.get("target_expert") is None:
+                raise PreflightError("A-D measurement archive lacks target expert")
+            observed.add(int(item["target_expert"]))
+            iterations.add(int(item["intervention_iteration"]))
+            count += 1
+    if observed != {int(expected_expert)}:
+        raise PreflightError(
+            f"A-D measurements used experts {sorted(observed)}; "
+            f"selected expert is {expected_expert}"
+        )
+    if iterations != {0}:
+        raise PreflightError(
+            f"A-D measurements used intervention iterations {sorted(iterations)}"
+        )
+    return {
+        "ok": True,
+        "selected_expert_id": int(expected_expert),
+        "observed_experts": sorted(observed),
+        "intervention_iterations": sorted(iterations),
+        "n_archived_measurements": count,
+    }
+
+
 def _merge_dose_chunks(parts: list[dict[str, Any]]) -> dict[str, Any]:
     """Combine prompt/dose chunk results and recompute dose-level statistics."""
     if not parts:
@@ -92,6 +193,17 @@ def _merge_dose_chunks(parts: list[dict[str, Any]]) -> dict[str, Any]:
         prompt_archive = [
             item for piece in pieces for item in piece.get("prompt_archive") or []
         ]
+        paired = paired_prompt_comparison(
+            effects,
+            [match.get("control_effects_B_minus_C") or [] for match in matches],
+        )
+        if len(prompt_archive) == len(paired["prompts"]):
+            for paired_row, archive_row in zip(
+                paired["prompts"], prompt_archive, strict=True
+            ):
+                paired_row["token_sequence_sha256"] = archive_row.get(
+                    "token_sequence_sha256"
+                )
         control_archive = [
             item for piece in pieces for item in piece.get("control_archive") or []
         ]
@@ -143,10 +255,7 @@ def _merge_dose_chunks(parts: list[dict[str, Any]]) -> dict[str, Any]:
                 else False,
                 "prompt_archive": prompt_archive,
                 "control_archive": control_archive,
-                "paired_prompt_comparison": paired_prompt_comparison(
-                    effects,
-                    [match.get("control_effects_B_minus_C") or [] for match in matches],
-                ),
+                "paired_prompt_comparison": paired,
             }
         )
     forwards = sum(int(part.get("chunk_condition_forwards") or 0) for part in parts)
@@ -162,7 +271,29 @@ def _merge_dose_chunks(parts: list[dict[str, Any]]) -> dict[str, Any]:
         raise PreflightError(f"P2-F1 requires ≥{P2F1_MIN_DOSES} doses")
     merged["n_engineering_packs"] = packs
     merged["n_condition_forwards"] = forwards
-    merged["p2f1"] = {**parts[0]["p2f1"], "doses": rows, "n_doses": len(rows)}
+    prompt_counts = {
+        len(row.get("prompt_archive") or [])
+        for row in rows
+        if row.get("prompt_archive")
+    }
+    control_counts = {
+        int(match.get("n_controls") or 0)
+        for row in rows
+        for match in row.get("controls_matched_by_prompt") or []
+    }
+    merged["p2f1"] = {
+        **parts[0]["p2f1"],
+        "doses": rows,
+        "n_doses": len(rows),
+        "n_prompts": max(prompt_counts)
+        if prompt_counts
+        else parts[0]["p2f1"].get("n_prompts"),
+        "n_isotropic_controls": (
+            max(control_counts)
+            if control_counts
+            else parts[0]["p2f1"].get("n_isotropic_controls")
+        ),
+    }
     merged["p2f2"] = {
         "gate": "P2-F2",
         "realizations": [r["realized"] for r in rows],
@@ -199,7 +330,6 @@ def gpu_engineering_worker(
                 "use EngineeringModel.run_abcd_pack"
             )
 
-        cost = estimate_gpu_engineering_cost()
         model = _load_engineering_model(payload, fixture_model=fixture_model)
         dim = int(getattr(getattr(model, "cfg", None), "model_dim", 0) or 0)
         if dim <= 0:
@@ -217,9 +347,8 @@ def gpu_engineering_worker(
             production_payload = dict(payload)
             if "activations" not in production_payload:
                 discovery = load_authenticated_discovery()
-                iteration = int(getattr(model, "intervention_iteration", 0))
                 production_payload["activations"] = discovery["features_by_iter"][
-                    iteration
+                    0
                 ].tolist()
                 production_payload["activation_record_ids"] = [
                     str(record["record_id"]) for record in discovery["records"]
@@ -233,11 +362,37 @@ def gpu_engineering_worker(
             input_authentication = authenticate_engineering_inputs(
                 production_payload,
                 trace_dir=trace_dir,
-                intervention_iteration=int(getattr(model, "intervention_iteration", 0)),
+                intervention_iteration=0,
             )
             acts = np.asarray(input_authentication["activations"], dtype=np.float64)
             routed = np.asarray(input_authentication["routed_to_expert"])
             token_batches = input_authentication["token_batches"]
+            model.intervention_iteration = 0
+            model.target_expert = int(input_authentication["selected_expert_id"])
+            from routerinterp.representations.ipr03_r1.engineering_gates import (
+                expert_targeted_direction,
+            )
+
+            recomputed = expert_targeted_direction(acts, routed)
+            if (
+                hashlib.sha256(
+                    np.ascontiguousarray(recomputed, dtype=np.float64).tobytes()
+                ).hexdigest()
+                != input_authentication["direction_sha256"]
+            ):
+                raise PreflightError(
+                    "target direction differs from frozen expert-selection direction"
+                )
+            (output_dir / "engineering_expert_selection.json").write_text(
+                json.dumps(
+                    input_authentication["expert_selection"],
+                    indent=2,
+                    sort_keys=True,
+                    default=str,
+                )
+                + "\n",
+                encoding="utf-8",
+            )
         else:
             acts = np.asarray(payload["activations"], dtype=np.float64)
             routed = np.asarray(payload["routed_to_expert"])
@@ -249,6 +404,27 @@ def gpu_engineering_worker(
         n_doses = int(payload.get("n_doses") or P2F1_MIN_DOSES)
         n_controls = int(payload.get("n_controls") or N_ISOTROPIC_CONTROLS_P2F1)
         doses = list(payload.get("doses") or np.linspace(0.25, 2.0, n_doses))
+        if fixture_model is None:
+            required_doses = [float(x) for x in np.linspace(0.25, 2.0, P2F1_MIN_DOSES)]
+            if n_prompts < P2F1_MIN_PROMPTS:
+                raise PreflightError("caller-supplied prompt count weakens P2-F1")
+            if n_doses < P2F1_MIN_DOSES or len(doses) < P2F1_MIN_DOSES:
+                raise PreflightError("caller-supplied dose count weakens P2-F1")
+            if n_controls < N_ISOTROPIC_CONTROLS_P2F1:
+                raise PreflightError("caller-supplied control count weakens P2-F1")
+            if "doses" in payload and [float(x) for x in doses] != required_doses:
+                raise PreflightError(
+                    "caller-supplied doses differ from the production dose grid"
+                )
+            if "seed" in payload and int(payload["seed"]) != 0:
+                raise PreflightError(
+                    "caller-supplied isotropic-control seed differs from production"
+                )
+            n_prompts = P2F1_MIN_PROMPTS
+            n_doses = P2F1_MIN_DOSES
+            n_controls = N_ISOTROPIC_CONTROLS_P2F1
+            doses = required_doses
+        cost = measured_gpu_engineering_cost(n_controls=n_controls)
         if fixture_model is not None and not token_batches:
             # Fixture-only token ids. Production refuses missing authenticated prompts.
             token_batches = [list(range(8 + i, 8 + i + 16)) for i in range(n_prompts)]
@@ -277,6 +453,37 @@ def gpu_engineering_worker(
         checkpoint_root = output_dir / "checkpoints"
         parts = []
         resume = bool(payload.get("resume_authorized"))
+        if str(output_dir).startswith("/models/"):
+            from routerinterp.representations.ipr03_r5.campaign import volume_reload
+
+            volume_reload()
+        campaign_id = payload.get("campaign_id")
+        if campaign_id is not None:
+            from routerinterp.representations.ipr03_r5.campaign import (
+                bind_campaign_checkpoints,
+            )
+
+            bind_campaign_checkpoints(
+                output_dir,
+                stage="gpu_engineering_validation",
+                campaign_id=str(campaign_id),
+                invocation_id=str(payload.get("invocation_id") or campaign_id),
+                resume=resume,
+                scientific_binding={
+                    "selected_expert_id": (input_authentication or {}).get(
+                        "selected_expert_id"
+                    ),
+                    "direction_sha256": (input_authentication or {}).get(
+                        "direction_sha256"
+                    ),
+                    "evaluation_record_ids": (input_authentication or {}).get(
+                        "evaluation_record_ids"
+                    ),
+                    "unit_ids": unit_ids,
+                    "n_controls": n_controls,
+                    "doses": doses,
+                },
+            )
         full_plan = plan
         assigned_chunk = payload.get("assigned_chunk")
         limit = float(cost["timeout_seconds"]) * 0.5
@@ -293,6 +500,19 @@ def gpu_engineering_worker(
                 "execute bounded chunks as separate assigned invocations. "
                 f"chunk plan has {plan['n_chunks']} chunks"
             )
+        existing_chunks = [
+            chunk["chunk_id"]
+            for chunk in full_plan["chunks"]
+            if (checkpoint_root / f"{chunk['chunk_id']}.json").is_file()
+        ]
+        if existing_chunks and not resume:
+            assigned_existing = (
+                assigned_chunk is not None and str(assigned_chunk) in existing_chunks
+            )
+            if assigned_chunk is None or assigned_existing:
+                raise PreflightError(
+                    "GPU campaign checkpoints exist; resume authorization is required"
+                )
         if assigned_chunk is not None:
             selected = [
                 chunk
@@ -357,6 +577,12 @@ def gpu_engineering_worker(
                 encoding="utf-8",
             )
             parts.append(part)
+            if str(output_dir).startswith("/models/"):
+                from routerinterp.representations.ipr03_r5.campaign import (
+                    persist_if_volume,
+                )
+
+                persist_if_volume(output_dir)
         completed_ids = {
             chunk["chunk_id"]
             for chunk in full_plan["chunks"]
@@ -377,12 +603,35 @@ def gpu_engineering_worker(
                     int(part.get("chunk_condition_forwards") or 0) for part in parts
                 ),
             }
+            partial["run_id"] = payload.get("campaign_id") or payload.get("run_id")
+            partial["campaign_id"] = payload.get("campaign_id")
+            partial["invocation_id"] = payload.get("invocation_id")
+            partial["output_path"] = payload.get("output_path")
+            if input_authentication is not None:
+                partial["selected_expert_id"] = input_authentication[
+                    "selected_expert_id"
+                ]
             (output_dir / "chunk_progress.json").write_text(
                 json.dumps(partial, indent=2, sort_keys=True, default=str) + "\n",
                 encoding="utf-8",
             )
+            from routerinterp.representations.ipr03_r4.benchmark import (
+                write_artifact_seal,
+            )
+            from routerinterp.representations.ipr03_r5.campaign import persist_if_volume
+
+            write_artifact_seal(output_dir)
+            persist_if_volume(output_dir)
             return partial
         result = _merge_dose_chunks(parts)
+        if fixture_model is None:
+            result["workload_validation"] = validate_complete_p2_workload(result)
+        if input_authentication is not None:
+            expected_expert = int(input_authentication["selected_expert_id"])
+            result["selected_expert_id"] = expected_expert
+            result["measurement_expert_consistency"] = verify_measurement_expert(
+                result, expected_expert
+            )
         result["complete"] = True
         result["chunk_plan"] = full_plan
         result["cost_estimate"] = cost
@@ -429,8 +678,15 @@ def gpu_engineering_worker(
             "termination_checked": False,
             "verified_termination": False,
         }
-        summary["run_id"] = payload.get("run_id")
+        summary["run_id"] = payload.get("campaign_id") or payload.get("run_id")
+        summary["campaign_id"] = payload.get("campaign_id")
+        summary["invocation_id"] = payload.get("invocation_id")
         summary["output_path"] = payload.get("output_path")
+        if input_authentication is not None:
+            summary["selected_expert_id"] = input_authentication["selected_expert_id"]
+            summary["direction_sha256"] = input_authentication["direction_sha256"]
+        if (output_dir / "chunk_progress.json").is_file():
+            (output_dir / "chunk_progress.json").unlink()
         (output_dir / "summary.json").write_text(
             json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8"
         )

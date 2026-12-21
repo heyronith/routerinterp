@@ -1,0 +1,65 @@
+{
+  "cpu_production_statistics": {
+    "benchmark_components": {
+      "complete_unit_bootstrap": 32,
+      "complete_unit_permutations": 2,
+      "complete_unit_seconds": 529.816062352,
+      "input_load_seconds": 2.6678503190000002,
+      "nested_logistic_max_seconds": 54.25898462800001,
+      "nested_logistic_seconds": [
+        31.690324540999995,
+        30.059573066999974,
+        29.977999608999994,
+        34.479919854999935,
+        35.656107528999996,
+        35.16011794799999,
+        33.63649873899999,
+        34.965092084999924,
+        54.16951420800001,
+        54.25898462800001,
+        53.974456583000006,
+        53.79600573699997
+      ],
+      "source": "execution_records/ipr_03_r4_2/lifecycle/cpu/IPR-03-R4.2-cpu-benchmark/retrieved/IPR-03-R4_2-cpu-benchmark-80b31767ed7a/benchmark.json"
+    },
+    "calibration_required": true,
+    "calibration_result": "execution_records/ipr_03_r5_1/production_statistics_calibration.json",
+    "complete_benchmark_duration_used_as_permutation_rate": false,
+    "hourly_usd": 0.633024,
+    "limitation": "The accepted benchmark reports nested-logistic timings and the duration of a complete unit at 32 bootstrap replicates and 2 permutations. Bootstrap and permutation components were not timed separately. Production duration is estimated after the bounded component calibration.",
+    "n_bootstrap": 2000,
+    "n_permutations": 200,
+    "n_units": 105,
+    "parallel_workers": 8,
+    "projected_usd": null,
+    "projected_wall_seconds": null,
+    "status": "pending_production_statistics_calibration",
+    "timeout_seconds": 7200.0,
+    "workload": "cpu_statistical_analysis"
+  },
+  "gpu_engineering": {
+    "checkpoint_overhead_fraction": 0.1,
+    "fraction_of_timeout": 0.7649472230369447,
+    "gpu_forward_units": 3168,
+    "measured_seconds_per_forward_by_sequence_length": {
+      "127": 0.6431364451250001,
+      "173": 0.7163550572500004,
+      "202": 0.7621863453750004
+    },
+    "model_load_seconds_per_invocation": 44.428648441,
+    "n_engineering_packs": 792,
+    "obsolete_prior_seconds_per_forward_used": false,
+    "ok": true,
+    "projected_compute_seconds": 2753.810002933001,
+    "projected_invocations": 2,
+    "projected_usd": 1.9606025696881795,
+    "projected_wall_seconds": 2753.810002933001,
+    "required_chunks_for_50pct_gate": 2,
+    "required_condition_forwards": 3168,
+    "seconds_per_forward": 0.7621863453750004,
+    "source": "accepted IPR-03-R4.2-D GPU benchmark",
+    "timeout_seconds": 3600.0,
+    "within_50pct_timeout": false,
+    "workload": "gpu_engineering_validation"
+  }
+}

@@ -214,26 +214,71 @@ def cpu_analysis_worker(
 
         checkpoint_root = output_dir / "checkpoints"
         resume = bool(payload.get("resume_authorized"))
+        if str(output_dir).startswith("/models/"):
+            from routerinterp.representations.ipr03_r5.campaign import volume_reload
+
+            volume_reload()
+        if payload.get("campaign_id") is not None:
+            from routerinterp.representations.ipr03_r5.campaign import (
+                bind_campaign_checkpoints,
+            )
+
+            bind_campaign_checkpoints(
+                output_dir,
+                stage="cpu_statistical_analysis",
+                campaign_id=str(payload["campaign_id"]),
+                invocation_id=str(
+                    payload.get("invocation_id") or payload["campaign_id"]
+                ),
+                resume=resume,
+                scientific_binding={
+                    "n_bootstrap": n_boot,
+                    "n_permutations": n_perm,
+                    "selected_iteration": selected_iteration,
+                },
+            )
         max_workers = int(payload.get("max_workers") or DEFAULT_MAX_WORKERS)
 
         measured_nested = payload.get("measured_seconds_per_nested_unit")
         measured_perm = payload.get("measured_seconds_per_perm")
-        if measured_nested is None or measured_perm is None:
-            raise PreflightError(
-                "runtime gate requires measured_seconds_per_nested_unit and "
-                "measured_seconds_per_perm from target-hardware benchmark "
-                "(no fixture bypass)"
+        if not fixture_inputs:
+            if measured_nested is not None or measured_perm is not None:
+                raise PreflightError(
+                    "caller-supplied CPU timing rates are refused for production"
+                )
+            from routerinterp.representations.ipr03_r5.costs import (
+                cpu_component_estimate,
             )
-        cost = estimate_cpu_analysis_cost_for_workload(
-            n_contrasts=len(REQUIRED_CONTRASTS),
-            n_iterations=len(features_by_iter),
-            n_permutations=n_perm,
-            n_bootstrap=n_boot,
-            n_records=integrity["n_records"],
-            measured_seconds_per_nested_unit=measured_nested,
-            measured_seconds_per_perm=measured_perm,
-            parallel_workers=max_workers if max_workers > 1 else 1,
-        )
+
+            cost = cpu_component_estimate(
+                n_bootstrap=n_boot,
+                n_permutations=n_perm,
+                parallel_workers=max_workers,
+            )
+            if cost.get("projected_wall_seconds") is None:
+                raise PreflightError(
+                    "production CPU analysis requires the bounded "
+                    "production-statistics calibration; component-level "
+                    "bootstrap and permutation rates are not yet measured"
+                )
+            cost["ok"] = True
+        else:
+            if measured_nested is None or measured_perm is None:
+                raise PreflightError(
+                    "runtime gate requires measured_seconds_per_nested_unit and "
+                    "measured_seconds_per_perm from target-hardware benchmark "
+                    "(no fixture bypass)"
+                )
+            cost = estimate_cpu_analysis_cost_for_workload(
+                n_contrasts=len(REQUIRED_CONTRASTS),
+                n_iterations=len(features_by_iter),
+                n_permutations=n_perm,
+                n_bootstrap=n_boot,
+                n_records=integrity["n_records"],
+                measured_seconds_per_nested_unit=measured_nested,
+                measured_seconds_per_perm=measured_perm,
+                parallel_workers=max_workers if max_workers > 1 else 1,
+            )
         timeout = float(payload.get("timeout_seconds") or 7200.0)
         proj = project_runtime(
             seconds_per_unit=1.0,
@@ -381,6 +426,12 @@ def cpu_analysis_worker(
                 unit_ids=list(chunk["unit_ids"]),
                 binding=binding,
             )
+            if str(output_dir).startswith("/models/"):
+                from routerinterp.representations.ipr03_r5.campaign import (
+                    persist_if_volume,
+                )
+
+                persist_if_volume(output_dir)
 
         aggregation = aggregate_complete_workload(
             checkpoint_root,
@@ -405,7 +456,9 @@ def cpu_analysis_worker(
                 "binding_sha256": binding["binding_sha256"],
                 "status": "incomplete_workload_not_exported_or_locked",
             }
-            partial["run_id"] = payload.get("run_id")
+            partial["run_id"] = payload.get("campaign_id") or payload.get("run_id")
+            partial["campaign_id"] = payload.get("campaign_id")
+            partial["invocation_id"] = payload.get("invocation_id")
             partial["output_path"] = payload.get("output_path")
             (output_dir / "chunk_progress.json").write_text(
                 json.dumps(partial, indent=2, sort_keys=True, default=str) + "\n",
@@ -416,6 +469,12 @@ def cpu_analysis_worker(
             )
 
             write_artifact_seal(output_dir)
+            if str(output_dir).startswith("/models/"):
+                from routerinterp.representations.ipr03_r5.campaign import (
+                    persist_if_volume,
+                )
+
+                persist_if_volume(output_dir)
             return partial
 
         aggregated_parts = []
@@ -515,8 +574,12 @@ def cpu_analysis_worker(
             encoding="utf-8",
         )
         summary["complete"] = True
-        summary["run_id"] = payload.get("run_id")
+        summary["run_id"] = payload.get("campaign_id") or payload.get("run_id")
+        summary["campaign_id"] = payload.get("campaign_id")
+        summary["invocation_id"] = payload.get("invocation_id")
         summary["output_path"] = payload.get("output_path")
+        if (output_dir / "chunk_progress.json").is_file():
+            (output_dir / "chunk_progress.json").unlink()
         summary["parallel_backend"] = "ProcessPoolExecutor"
         (output_dir / "summary.json").write_text(
             json.dumps(summary, indent=2, sort_keys=True, default=str) + "\n",

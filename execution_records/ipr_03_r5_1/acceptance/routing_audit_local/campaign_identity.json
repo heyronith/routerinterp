@@ -1,0 +1,6 @@
+{
+  "campaign_id": "audit-local",
+  "identity_sha256": "f1d1aa87759414cfc3f39384a3d6f87d62cb4c2d0ec0704bb884846e89f174b2",
+  "scientific_binding": {},
+  "stage": "routing_trace_audit"
+}

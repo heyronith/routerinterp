@@ -389,15 +389,20 @@ def test_downloaded_trace_audit_and_engineering_authentication():
     )
 
     data = load_authenticated_discovery()
-    with pytest.raises(PreflightError):
-        authenticate_engineering_inputs(
-            {
-                "activations": data["features_by_iter"][0].tolist(),
-                "activation_record_ids": [r["record_id"] for r in data["records"]],
-            },
-            trace_dir=TRACE_DIR,
-            intervention_iteration=0,
-        )
+    authenticated = authenticate_engineering_inputs(
+        {
+            "activations": data["features_by_iter"][0].tolist(),
+            "activation_record_ids": [r["record_id"] for r in data["records"]],
+        },
+        trace_dir=TRACE_DIR,
+        intervention_iteration=0,
+    )
+    assert authenticated["selected_expert_id"] == 4
+    assert authenticated["routing_measurement_iteration"] == 1
+    labels = np.asarray(authenticated["routed_to_expert"])
+    assert int(labels.sum()) >= 20
+    assert int((~labels).sum()) >= 20
+    assert len(authenticated["evaluation_record_ids"]) >= 8
 
 
 def test_engineering_authentication_rejects_changed_activation(tmp_path):

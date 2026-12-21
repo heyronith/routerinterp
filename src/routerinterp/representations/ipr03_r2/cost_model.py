@@ -7,7 +7,6 @@ from typing import Any
 from routerinterp.representations.ipr03_r2.spec import (
     CPU_CORES,
     CPU_TIMEOUT_SECONDS,
-    GPU_TIMEOUT_SECONDS,
     RUNTIME_TIMEOUT_FRACTION_MAX,
 )
 from routerinterp.representations.ipr03_r3.spec import REQUIRED_CONTRASTS
@@ -129,21 +128,18 @@ def estimate_cpu_analysis_cost(counts: dict[str, Any] | None = None) -> dict[str
 def estimate_gpu_engineering_cost(
     counts: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
+    from routerinterp.representations.ipr03_r5.costs import (
+        measured_gpu_engineering_cost,
+    )
+
     c = counts or operation_counts()
-    gpu_s = c["gpu_forward_units"] * PRIOR_GPU_SECONDS_PER_FORWARD
-    # Chunk so each chunk ≤ 50% of timeout
-    max_chunk = GPU_TIMEOUT_SECONDS * RUNTIME_TIMEOUT_FRACTION_MAX
-    n_chunks = int(max(1, -(-int(gpu_s) // int(max_chunk))))  # ceil
-    usd = (gpu_s / 3600.0) * PRIOR_GPU_L40S_HOUR_USD
+    estimate = measured_gpu_engineering_cost(
+        n_controls=int(c.get("n_controls_p2f1", 32)),
+        n_prompts=int(c.get("n_prompts_p2f1", 8)),
+        n_doses=int(c.get("n_doses_p2f1", 3)),
+    )
     return {
-        "ok": True,
-        "workload": "gpu_engineering_validation",
-        "projected_wall_seconds": gpu_s,
-        "projected_usd": round(usd, 2),
-        "timeout_seconds": GPU_TIMEOUT_SECONDS,
-        "fraction_of_timeout": gpu_s / GPU_TIMEOUT_SECONDS,
-        "within_50pct_timeout": gpu_s <= max_chunk,
-        "required_chunks_for_50pct_gate": n_chunks,
+        **estimate,
         "fixed_6_25_usd_not_assumed": True,
         "fixed_43_usd_not_assumed": True,
     }

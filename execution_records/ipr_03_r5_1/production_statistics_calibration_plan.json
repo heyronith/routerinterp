@@ -1,0 +1,51 @@
+{
+  "authorization": "separate authorization required",
+  "bounded": true,
+  "checkpoint_identity": "campaign_id",
+  "checkpointable": true,
+  "command": ".venv/bin/python modal_jobs/ipr03_r5_stages.py --stage cpu_production_statistics_calibration --campaign-id <campaign-id> --invocation-id <invocation-id> --reservation-usd 0.50",
+  "components": [
+    {
+      "bootstrap": 0,
+      "contents": [
+        "nested_logistic_probe",
+        "tfidf",
+        "bag_of_words",
+        "nested_direction",
+        "length_sensitivity"
+      ],
+      "name": "fixed_component",
+      "permutations": 0
+    },
+    {
+      "name": "bootstrap",
+      "purpose": "estimate seconds per bootstrap replicate",
+      "replicate_counts": [
+        32,
+        128
+      ]
+    },
+    {
+      "name": "permutation",
+      "permutation_counts": [
+        2,
+        8
+      ],
+      "purpose": "estimate seconds per permutation"
+    }
+  ],
+  "contrast": "fear_versus_other_affect",
+  "iteration": 0,
+  "paid_execution_authorized": false,
+  "production_targets": {
+    "n_bootstrap": 2000,
+    "n_permutations": 200
+  },
+  "proposed_ceiling_usd": 0.5,
+  "resource": {
+    "cpu_cores": 8,
+    "memory_gib": 32,
+    "timeout_seconds": 1800
+  },
+  "stage": "cpu_production_statistics_calibration"
+}

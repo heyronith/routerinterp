@@ -328,6 +328,26 @@ def _authorize(kind: str) -> None:
         require_benchmark_authorized()
     elif kind == "routing_audit":
         require_cpu_authorized()
+    elif kind == "calibration":
+        from routerinterp.representations.ipr03_r5.calibration import (
+            calibration_permitted,
+        )
+
+        if not calibration_permitted():
+            raise PreflightError(
+                "production-statistics calibration refused: "
+                "separate authorization required"
+            )
+    elif kind == "routing_reextraction":
+        from routerinterp.representations.ipr03_r5.reextraction import (
+            reextraction_permitted,
+        )
+
+        if not reextraction_permitted():
+            raise PreflightError(
+                "targeted routing re-extraction refused: "
+                "separate authorization required"
+            )
     else:
         raise PreflightError(f"unknown lifecycle kind: {kind}")
 

@@ -109,8 +109,39 @@ def compute_natural_contrasts(
         manifest_path = root / ROUTING_MANIFEST
         if not manifest_path.is_file():
             raise PreflightError("committed T012 routing manifest missing")
+        integrated_manifest = None
+        if trace_dir is not None:
+            candidate = Path(trace_dir) / "integrated_routing_manifest.json"
+            if candidate.is_file():
+                integrated_manifest = candidate
+                manifest_path = candidate
         manifest_raw = manifest_path.read_bytes()
         manifest = json.loads(manifest_raw)
+        if integrated_manifest is not None:
+            original_sha = hashlib.sha256(
+                (root / ROUTING_MANIFEST).read_bytes()
+            ).hexdigest()
+            if manifest.get("original_manifest_sha256") != original_sha:
+                raise PreflightError(
+                    "integrated routing manifest is not bound to the committed manifest"
+                )
+            original = json.loads((root / ROUTING_MANIFEST).read_text(encoding="utf-8"))
+            for rid, meta in (original.get("records") or {}).items():
+                integrated_meta = (manifest.get("records") or {}).get(rid) or {}
+                if integrated_meta.get("routing_hash_provenance") != (
+                    "retrospective_audit_hash"
+                ):
+                    raise PreflightError(
+                        f"existing trace lost its retrospective hash label: {rid}"
+                    )
+                for key in (
+                    "activation_sha256_reference",
+                    "text_sha256",
+                ):
+                    if integrated_meta.get(key) != meta.get(key):
+                        raise PreflightError(
+                            f"integrated manifest changes existing reference: {rid}"
+                        )
         manifest_sha = hashlib.sha256(manifest_raw).hexdigest()
         if trace_dir is not None:
             from routerinterp.representations.ipr03_r5.routing import (

@@ -1,0 +1,10 @@
+{
+  "generated_by": "benchmark_worker",
+  "n_files": 4,
+  "sha256": {
+    "campaign_identity.json": "ba5a18e1be3dbaa6087feca3dd71e95d131953056e0d5456ee1a77edbe67764f",
+    "engineering_expert_selection.json": "1ec48d7d197bde2180c333421f8c1dee60c61e821d7e475e5f52f7428a6f6e7b",
+    "invocations/audit-local-1.json": "66ce14c15d6be70ab0935b60bb40f73d51bebff85b647d8f2f9cb695687d2447",
+    "routing_trace_audit.json": "1e7516f1f0fe2c62acb1da1e4cb3eaf74a6a3c9122bc42f3af79ba1675793a76"
+  }
+}
