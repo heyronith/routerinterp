@@ -1,0 +1,8 @@
+{
+  "campaign_id": "IPR-03-R5_3-production",
+  "detached": true,
+  "execution_git_sha": "7c106a3ded7f9139695082fa11e8bedf85e1c280",
+  "invocation_id": "IPR-03-R5_3-production-1",
+  "stage": "cpu_statistical_analysis",
+  "status": "opening_detached_app"
+}

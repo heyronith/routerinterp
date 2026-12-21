@@ -1,0 +1,32 @@
+{
+  "final_artifacts": [
+    "artifact_seal.json",
+    "campaign_identity.json",
+    "checkpoints/checkpoint_manifest.json",
+    "checkpoints/checkpoint_manifest.lock",
+    "checkpoints/chunk___start__.json",
+    "checkpoints/chunk_fear_versus_other_affect__iter_0.json",
+    "checkpoints/chunk_fear_versus_other_affect__iter_0.timing.json",
+    "checkpoints/execution_chunk_0000.json",
+    "checkpoints/r5_checkpoint_bindings.json",
+    "chunk_progress.json",
+    "invocations/IPR-03-R5_3-production-1.json",
+    "production_runtime_measurement.json"
+  ],
+  "layout": "nested_download_directory",
+  "n_files": 11,
+  "ok": true,
+  "resolved_directory": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/ipr_03_r5_4/lifecycle/cpu_statistical_analysis/IPR-03-R5_3-production/IPR-03-R5_3-production-1/retrieved/IPR-03-R5_3-production",
+  "run_identity": {
+    "campaign_id": "IPR-03-R5_3-production",
+    "complete": false,
+    "invocation_ids": [
+      "IPR-03-R5_3-production-1"
+    ],
+    "ok": true,
+    "output_path": "ipr03_r5_1/cpu_statistical_analysis/IPR-03-R5_3-production",
+    "record": "chunk_progress.json",
+    "run_id": "IPR-03-R5_3-production-1"
+  },
+  "seal_verified": true
+}

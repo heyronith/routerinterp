@@ -1,0 +1,30 @@
+{
+  "task": "IPR-03-R5.4",
+  "status": "disabled_after_execution",
+  "execution_git_sha": "7c106a3ded7f9139695082fa11e8bedf85e1c280",
+  "app_id": "ap-u6WJsYClEh75OoUhqcAPXy",
+  "function_call_id": "fc-01MAD3R650T936PPCPZAZGPHDK",
+  "campaign_id": "IPR-03-R5_3-production",
+  "invocation_id": "IPR-03-R5_3-production-1",
+  "assigned_chunk": "chunk_0000",
+  "modal_production_invocations": 1,
+  "authorization_record_at_launch": "execution_records/ipr_03_r5_4/authorization.json",
+  "authorization_flags": {
+    "FIRST_PRODUCTION_CHUNK_AUTHORIZED": false,
+    "FIRST_PRODUCTION_CHUNK_PAID_EXECUTION_AUTHORIZED": false,
+    "PAID_EXECUTION_AUTHORIZED": false,
+    "CPU_ANALYSIS_AUTHORIZED": false,
+    "GPU_ENGINEERING_AUTHORIZED": false,
+    "HARDWARE_BENCHMARK_AUTHORIZED": false
+  },
+  "post_execution_check": {
+    "authorization_environment_variables_set": true,
+    "first_production_chunk_permitted": false,
+    "lifecycle_cpu_authorization": "refused: IPR-03-R4 CPU analysis launch refused: not authorized"
+  },
+  "subsequent_production_chunks": "not_authorized",
+  "standalone_calibration": "cancelled",
+  "gpu_execution": "not_authorized",
+  "t013": "not_authorized",
+  "sealed_test_access": "not_authorized"
+}

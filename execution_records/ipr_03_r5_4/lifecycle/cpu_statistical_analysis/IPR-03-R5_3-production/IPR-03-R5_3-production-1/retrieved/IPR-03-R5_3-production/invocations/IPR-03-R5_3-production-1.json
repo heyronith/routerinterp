@@ -1,0 +1,8 @@
+{
+  "campaign_id": "IPR-03-R5_3-production",
+  "checkpoint_identity_sha256": "d419b2a6301a06809e614e36b50f79701aee4f891b957841833e477636a3bfc6",
+  "execution_git_sha": "7c106a3ded7f9139695082fa11e8bedf85e1c280",
+  "invocation_id": "IPR-03-R5_3-production-1",
+  "resume": false,
+  "stage": "cpu_statistical_analysis"
+}

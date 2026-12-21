@@ -717,7 +717,12 @@ def test_paid_authorization_and_ledger_unchanged():
         audit_run = "IPR-03-R5_2-routing-trace-audit"
         audit_cost = float(ledger["consumed"].get(audit_run, 0.0))
         assert audit_cost <= 0.63
-        assert ledger["consumed_usd"] == pytest.approx(29.60358935 + audit_cost)
+        production_run = "IPR-03-R5_3-production-1"
+        production_cost = float(ledger["consumed"].get(production_run, 0.0))
+        assert production_cost <= 1.266048
+        assert ledger["consumed_usd"] == pytest.approx(
+            29.60358935 + audit_cost + production_cost
+        )
         assert ledger["reserved"] == {}
     else:
         # The local ledger is excluded from version control.

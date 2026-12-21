@@ -1,0 +1,72 @@
+{
+  "execution_git_sha": "7c106a3ded7f9139695082fa11e8bedf85e1c280",
+  "artifact_seal_sha256": "cd6535081455d13e1429723cec57e8dfbb5dc840e837ecb646d5a5fe31e6c2b1",
+  "seal_entries": 11,
+  "seal_mismatches": [],
+  "seal_verified": true,
+  "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+  "checkpoint_directory_ignored_by": ".gitignore pattern checkpoints/",
+  "checkpoint_files_force_added_to_git": true,
+  "files": {
+    "artifact_seal.json": {
+      "sha256": "cd6535081455d13e1429723cec57e8dfbb5dc840e837ecb646d5a5fe31e6c2b1",
+      "bytes": 1326,
+      "repository_path": "execution_records/ipr_03_r5_4/lifecycle/cpu_statistical_analysis/IPR-03-R5_3-production/IPR-03-R5_3-production-1/retrieved/IPR-03-R5_3-production/artifact_seal.json"
+    },
+    "campaign_identity.json": {
+      "sha256": "d0972cf4cd6de964e010eba24c36593340ec3ee5251a375e609978ccf3bb8978",
+      "bytes": 354,
+      "repository_path": "execution_records/ipr_03_r5_4/lifecycle/cpu_statistical_analysis/IPR-03-R5_3-production/IPR-03-R5_3-production-1/retrieved/IPR-03-R5_3-production/campaign_identity.json"
+    },
+    "checkpoints/checkpoint_manifest.json": {
+      "sha256": "edc5d1e28e62a8950c7cfe405b2afc44922b8bfc2a3a8f1d7b28f6811afd30ed",
+      "bytes": 169,
+      "repository_path": "execution_records/ipr_03_r5_4/lifecycle/cpu_statistical_analysis/IPR-03-R5_3-production/IPR-03-R5_3-production-1/retrieved/IPR-03-R5_3-production/checkpoints/checkpoint_manifest.json"
+    },
+    "checkpoints/checkpoint_manifest.lock": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "repository_path": "execution_records/ipr_03_r5_4/lifecycle/cpu_statistical_analysis/IPR-03-R5_3-production/IPR-03-R5_3-production-1/retrieved/IPR-03-R5_3-production/checkpoints/checkpoint_manifest.lock"
+    },
+    "checkpoints/chunk___start__.json": {
+      "sha256": "46a37914211a94ab3494796ad658d5ae4ad70eabc331980618a1131d4cf6af48",
+      "bytes": 2451,
+      "repository_path": "execution_records/ipr_03_r5_4/lifecycle/cpu_statistical_analysis/IPR-03-R5_3-production/IPR-03-R5_3-production-1/retrieved/IPR-03-R5_3-production/checkpoints/chunk___start__.json"
+    },
+    "checkpoints/chunk_fear_versus_other_affect__iter_0.json": {
+      "sha256": "a142f1fd6d67258b95cafc836b6c3b5a0da88f1282cc70445ff74e008a9e6a1a",
+      "bytes": 697558,
+      "repository_path": "execution_records/ipr_03_r5_4/lifecycle/cpu_statistical_analysis/IPR-03-R5_3-production/IPR-03-R5_3-production-1/retrieved/IPR-03-R5_3-production/checkpoints/chunk_fear_versus_other_affect__iter_0.json"
+    },
+    "checkpoints/chunk_fear_versus_other_affect__iter_0.timing.json": {
+      "sha256": "baabdabd1b24ff5f0bc060b54bb392b8937dc4cfe53816a5fdb0a700811e8247",
+      "bytes": 575,
+      "repository_path": "execution_records/ipr_03_r5_4/lifecycle/cpu_statistical_analysis/IPR-03-R5_3-production/IPR-03-R5_3-production-1/retrieved/IPR-03-R5_3-production/checkpoints/chunk_fear_versus_other_affect__iter_0.timing.json"
+    },
+    "checkpoints/execution_chunk_0000.json": {
+      "sha256": "61410a3e3bb5f5782eb7eef7750f18b6e476c6d8f3fa87376407cdc7e737da7b",
+      "bytes": 200,
+      "repository_path": "execution_records/ipr_03_r5_4/lifecycle/cpu_statistical_analysis/IPR-03-R5_3-production/IPR-03-R5_3-production-1/retrieved/IPR-03-R5_3-production/checkpoints/execution_chunk_0000.json"
+    },
+    "checkpoints/r5_checkpoint_bindings.json": {
+      "sha256": "745a8e852bd1fdf2a24dc8e264203084959846dc9afb477e19b556cdc9fd4b89",
+      "bytes": 128780,
+      "repository_path": "execution_records/ipr_03_r5_4/lifecycle/cpu_statistical_analysis/IPR-03-R5_3-production/IPR-03-R5_3-production-1/retrieved/IPR-03-R5_3-production/checkpoints/r5_checkpoint_bindings.json"
+    },
+    "chunk_progress.json": {
+      "sha256": "9564d1cc005680e8a0d0b4d3dc85513eae7454919d2e9905c49ea89edf1835f7",
+      "bytes": 12466,
+      "repository_path": "execution_records/ipr_03_r5_4/lifecycle/cpu_statistical_analysis/IPR-03-R5_3-production/IPR-03-R5_3-production-1/retrieved/IPR-03-R5_3-production/chunk_progress.json"
+    },
+    "invocations/IPR-03-R5_3-production-1.json": {
+      "sha256": "a3d7e89da2bb90d0ed9e61238b09d8d5ac2203da88c27c5fbc7a823bd7e86ff6",
+      "bytes": 318,
+      "repository_path": "execution_records/ipr_03_r5_4/lifecycle/cpu_statistical_analysis/IPR-03-R5_3-production/IPR-03-R5_3-production-1/retrieved/IPR-03-R5_3-production/invocations/IPR-03-R5_3-production-1.json"
+    },
+    "production_runtime_measurement.json": {
+      "sha256": "ab616a71feb06c84b71fd27ec5e382dce94126f5daa0d96d8c63ff5682a3279b",
+      "bytes": 1163,
+      "repository_path": "execution_records/ipr_03_r5_4/lifecycle/cpu_statistical_analysis/IPR-03-R5_3-production/IPR-03-R5_3-production-1/retrieved/IPR-03-R5_3-production/production_runtime_measurement.json"
+    }
+  }
+}

@@ -1,0 +1,1778 @@
+{
+  "ceiling_usd": 1.266048,
+  "hard_runtime_limit_seconds": 7500.0,
+  "hourly_usd": 0.633024,
+  "samples": [
+    {
+      "accrued_usd_from_elapsed_time": 0.0,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 0.0
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.0008793795326355287,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 5.001020999974571
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.001759413637070749,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 10.005764542031102
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.0026389865423652905,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 15.007885250030085
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.003518727902557124,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 20.010963959037326
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.0043986911360751465,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 25.015304459026083
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.005278628916753829,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 30.019500209018588
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.006158728624092154,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 35.024616834009066
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.007037998432571478,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 40.02501383400522
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.007918103290443868,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 45.030159750021994
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.008798161609439217,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 50.035040999995545
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.009677530555116031,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 55.03600179206114
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.010557630694667865,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 60.041120875044726
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.011437730995465594,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 65.0462408750318
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.012317794494533893,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 70.05115158401895
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.013197711232961212,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 75.05522766697686
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.014077804448826853,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 80.06030737503897
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.014957673058435712,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 85.06410974997561
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.015837332953361795,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 90.06672516698018
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.016717097135998962,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 95.06993366696406
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.017596886361247246,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 100.07328458398115
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.01847678566954002,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 105.07726154197007
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.01935658255842058,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 110.08065604197327
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.020236089523724785,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 115.0824017500272
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.021116008101260086,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 120.08648829197045
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.021996107163799072,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 125.09160124999471
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.02287535720505074,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 130.091885834001
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.02375483477570139,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 135.0934643750079
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.024634934365928153,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 140.09858033398632
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.02551503450547999,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 145.1036994169699
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.02639493097116139,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 150.10766020906158
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.02727501560021749,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 155.1126910840394
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.02815499004352875,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 160.1170953339897
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.029034620624352584,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 165.11954404204153
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.029914538256745803,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 170.12362520897295
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.030794157679116335,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 175.12601045903284
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.031674258045849446,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 180.13113083399367
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.03255417419083784,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 185.1352035420714
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.03343427198590672,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 190.14030929200817
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.034313848027134,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 195.14244783401955
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.03519385368926335,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 200.14702962501906
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.03607309130442785,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 205.14724354201462
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.03695301588971863,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 210.15136424999218
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.03783274710237086,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 215.15438525006175
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.03871284620165434,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 220.1594984170515
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.03959226636792755,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 225.16075050004292
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.04047208779386003,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 230.16428454197012
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.041351483100753296,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 235.16539524996188
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.04223158195826005,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 240.17050704197027
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.0431116602936701,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 245.1755021250574
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.04399153948305254,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 250.17936466704123
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.04487118430690199,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 255.18189437501132
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.045750440868837706,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 260.18221604207065
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.0466302545358274,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 265.185705958982
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.04750979225115545,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 270.18762654205784
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.048389821930202546,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 275.19234491698444
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.04926914834456768,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 280.1930638339836
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.05014836444113298,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 285.19315537496004
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.05102837676339122,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 290.19777504203375
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.05190834585817802,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 295.2021488749888
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.05278810792353399,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 300.2053453340195
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.05366775964171499,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 305.2079142499715
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.05454711126714275,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 310.20877654198557
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.05542643830415817,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 315.2094989999896
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.05630589452502959,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 320.2109561250545
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.0571859912650709,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 325.216055875062
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.05806546340683004,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 330.21760354202706
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.05894469177562645,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 335.21776487503666
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.059824226999984874,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 340.21967129199766
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.06070356470469455,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 345.2204544170527
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.06158294691887979,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 350.22149066696875
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.062462317798790856,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 355.2224624590017
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.06334163495219246,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 360.2231287090108
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.06422109405244021,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 365.22460220905486
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.06510119134197037,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 370.22970508399885
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.06598058815088438,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 375.23082433396485
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.06685991843355427,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 380.2315652499674
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.06774001757680832,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 385.23667866701726
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.06862006902345741,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 390.24152083403897
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.06949937175058173,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 395.2421050419798
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.07037931219084531,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 400.2463159170002
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.07125932918745355,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 405.25096216704696
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.07213898336018722,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 410.25354504201096
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.07301870199287575,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 415.2564944999758
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.07389880098227375,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 420.2616070420481
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.07477890001562185,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 425.26671983406413
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.07565899870449286,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 430.2718306670431
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.07653897821060175,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 435.27626370906364
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.07741907741960695,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 440.2813775000395
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.07829917637962983,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 445.28648987505585
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.0791788312850835,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 450.28907691698987
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.08005893058219361,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 455.2941912090173
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.08093903016486675,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 460.29930712503847
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.08181913740413037,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 465.3044665839989
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.08269923640812381,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 470.3095792090753
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.08357933640839456,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 475.31469749996904
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.08445901209956366,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 480.31740275002085
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.0853391107152937,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 485.3225131670479
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.08621920952882989,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 490.32762470899615
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.08709844869719131,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 495.32784745900426
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.0879781704730182,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 500.3308147919597
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.08885790200077238,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 505.3338375840103
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.08973790579460286,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 510.33840875001624
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.0906178505357327,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 515.3426440840121
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.09149709410731273,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 520.3428918750724
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.09237716425893584,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 525.3478404170601
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.09325684559156185,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 530.3505777500104
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.09413680430458592,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 535.3548925420037
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.09501604253519512,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 540.3551099590259
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.09589614567862467,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 545.3602461250266
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.09677624453613144,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 550.365357917035
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.09765623412366031,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 555.3698482919717
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.09853549379198988,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 560.3701876250561
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.09941559379983471,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 565.3753059590235
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.10029520416643768,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 570.3776397090405
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.10117530347814323,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 575.3827540840721
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.10205518759824782,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 580.3866446670145
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.10293529494002755,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 585.3918047089828
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.10381521825786869,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 590.3959182089893
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.10469490555446381,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 595.3986894589616
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.1055744680706058,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 600.4007510839729
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.10645369578739726,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 605.400908709038
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.1073335950810946,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 610.4048855840228
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.10821368837026497,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 615.4099657089682
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.10909432370084353,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 620.4181284169899
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.10997469191585935,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 625.4247720419662
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.11085563821949168,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 630.4347032500664
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.11173578286872378,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 635.4400754590752
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.1126155059120003,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 640.4430500000017
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.11349536672610612,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 645.4468080420047
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.11437475757107146,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 650.4478933750652
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.1152544292472649,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 655.4505757919978
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.11613411924002567,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 660.4533623750322
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.11701382769614746,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 665.4562539589824
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.11789357988493146,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 670.4593942500651
+    },
+    {
+      "accrued_usd_from_elapsed_time": 0.11877340673254984,
+      "ceiling_usd": 1.266048,
+      "elapsed_seconds": 675.4629591250559
+    }
+  ],
+  "trips": [],
+  "watchdog_events": [
+    {
+      "accrued_usd": 0.0,
+      "at_unix": 1797883959.440656,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0,
+      "stage": "monitor_start"
+    },
+    {
+      "accrued_usd": 0.0008793795326355287,
+      "at_unix": 1797883964.4407492,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008793795326355287,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.001759413637070749,
+      "at_unix": 1797883969.445444,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008800341044352204,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.0026389865423652905,
+      "at_unix": 1797883974.447544,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008795729052945415,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.003518727902557124,
+      "at_unix": 1797883979.4505951,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008797413601918332,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.0043986911360751465,
+      "at_unix": 1797883984.454902,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008799632335180227,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.005278628916753829,
+      "at_unix": 1797883989.459071,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008799377806786822,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.006158728624092154,
+      "at_unix": 1797883994.4641569,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008800997073383256,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.007037998432571478,
+      "at_unix": 1797883999.464524,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008792698084793237,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.007918103290443868,
+      "at_unix": 1797884004.469635,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008801048578723899,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.008798161609439217,
+      "at_unix": 1797884009.474493,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008800583189953488,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.009677530555116031,
+      "at_unix": 1797884014.475422,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008793689456768148,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.010557630694667865,
+      "at_unix": 1797884019.4805188,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008801001395518336,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.011437730995465594,
+      "at_unix": 1797884024.4856021,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008801003007977287,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.012317794494533893,
+      "at_unix": 1797884029.4904819,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008800634990682992,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.013197711232961212,
+      "at_unix": 1797884034.494529,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.000879916738427319,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.014077804448826853,
+      "at_unix": 1797884039.49959,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008800932158656415,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.014957673058435712,
+      "at_unix": 1797884044.5033479,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008798686096088588,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.015837332953361795,
+      "at_unix": 1797884049.505928,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008796598949260825,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.016717097135998962,
+      "at_unix": 1797884054.509106,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008797641826371674,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.017596886361247246,
+      "at_unix": 1797884059.509888,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008797892252482842,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.01847678566954002,
+      "at_unix": 1797884064.51005,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008798993082927732,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.01935658255842058,
+      "at_unix": 1797884069.5107021,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008797968888805616,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.020236089523724785,
+      "at_unix": 1797884074.510447,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008795069653042033,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.021116008101260086,
+      "at_unix": 1797884079.513072,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008799185775353012,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.021996107163799072,
+      "at_unix": 1797884084.517113,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008800990625389866,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.02287535720505074,
+      "at_unix": 1797884089.516603,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008792500412516668,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.02375483477570139,
+      "at_unix": 1797884094.517601,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008794775706506518,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.024634934365928153,
+      "at_unix": 1797884099.522285,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008800995902267621,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.02551503450547999,
+      "at_unix": 1797884104.5270689,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008801001395518371,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.02639493097116139,
+      "at_unix": 1797884109.5307782,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008798964656814012,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.02727501560021749,
+      "at_unix": 1797884114.5356128,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008800846290560986,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.02815499004352875,
+      "at_unix": 1797884119.5398989,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008799744433112613,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.029034620624352584,
+      "at_unix": 1797884124.542191,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008796305808238328,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.029914538256745803,
+      "at_unix": 1797884129.546165,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008799176323932185,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.030794157679116335,
+      "at_unix": 1797884134.548474,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008796194223705325,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.031674258045849446,
+      "at_unix": 1797884139.553499,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008801003667331109,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.03255417419083784,
+      "at_unix": 1797884144.557504,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008799161449883908,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.03343427198590672,
+      "at_unix": 1797884149.562546,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008800977950688821,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.034313848027134,
+      "at_unix": 1797884154.564621,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008795760412272785,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.03519385368926335,
+      "at_unix": 1797884159.5691829,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008800056621293545,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.03607309130442785,
+      "at_unix": 1797884164.569309,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008792376151645007,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.03695301588971863,
+      "at_unix": 1797884169.573379,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008799245852907783,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.03783274710237086,
+      "at_unix": 1797884174.5763469,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008797312126522308,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.03871284620165434,
+      "at_unix": 1797884179.5814111,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008800990992834795,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.03959226636792755,
+      "at_unix": 1797884184.582619,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008794201662732093,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.04047208779386003,
+      "at_unix": 1797884189.586098,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008798214259324796,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.041351483100753296,
+      "at_unix": 1797884194.5871592,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008793953068932658,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.04223158195826005,
+      "at_unix": 1797884199.5922182,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008800988575067559,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.0431116602936701,
+      "at_unix": 1797884204.597167,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008800783354100464,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.04399153948305254,
+      "at_unix": 1797884209.6009831,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008798791893824404,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.04487118430690199,
+      "at_unix": 1797884214.60346,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008796448238494528,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.045750440868837706,
+      "at_unix": 1797884219.603735,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008792565619357151,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.0466302545358274,
+      "at_unix": 1797884224.607169,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008798136669896928,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.04750979225115545,
+      "at_unix": 1797884229.609042,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008795377153280534,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.048389821930202546,
+      "at_unix": 1797884234.6137118,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008800296790470938,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.04926914834456768,
+      "at_unix": 1797884239.6143901,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008793264143651322,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.05014836444113298,
+      "at_unix": 1797884244.614429,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008792160965652995,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.05102837676339122,
+      "at_unix": 1797884249.61901,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008800123222582404,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.05190834585817802,
+      "at_unix": 1797884254.623369,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008799690947868047,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.05278810792353399,
+      "at_unix": 1797884259.6264782,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008797620653559698,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.05366775964171499,
+      "at_unix": 1797884264.628999,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.000879651718180996,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.05454711126714275,
+      "at_unix": 1797884269.629813,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008793516254277586,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.05542643830415817,
+      "at_unix": 1797884274.630485,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008793270370154246,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.05630589452502959,
+      "at_unix": 1797884279.6318982,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008794562208714191,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.0571859912650709,
+      "at_unix": 1797884284.636947,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008800967400413098,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.05806546340683004,
+      "at_unix": 1797884289.638447,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008794721417591383,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.05894469177562645,
+      "at_unix": 1797884294.63856,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008792283687964128,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.059824226999984874,
+      "at_unix": 1797884299.640417,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008795352243584215,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.06070356470469455,
+      "at_unix": 1797884304.641151,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008793377047096734,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.06158294691887979,
+      "at_unix": 1797884309.642133,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008793822141852439,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.062462317798790856,
+      "at_unix": 1797884314.64306,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.000879370879911065,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.06334163495219246,
+      "at_unix": 1797884319.643685,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008793171534016014,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.06422109405244021,
+      "at_unix": 1797884324.6451042,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008794591002477536,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.06510119134197037,
+      "at_unix": 1797884329.650163,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008800972895301601,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.06598058815088438,
+      "at_unix": 1797884334.651232,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008793968089140097,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.06685991843355427,
+      "at_unix": 1797884339.65193,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008793302826698851,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.06774001757680832,
+      "at_unix": 1797884344.656991,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008800991432540567,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.06862006902345741,
+      "at_unix": 1797884349.6617851,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008800514466490855,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.06949937175058173,
+      "at_unix": 1797884354.6623209,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008793027271243176,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.07037931219084531,
+      "at_unix": 1797884359.6664908,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008799404402635852,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.07125932918745355,
+      "at_unix": 1797884364.671084,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008800169966082377,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.07213898336018722,
+      "at_unix": 1797884369.673616,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008796541727336682,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.07301870199287575,
+      "at_unix": 1797884374.676517,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008797186326885281,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.07389880098227375,
+      "at_unix": 1797884379.68158,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008800989893980038,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.07477890001562185,
+      "at_unix": 1797884384.686646,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008800990333480974,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.07565899870449286,
+      "at_unix": 1797884389.691707,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008800986888710116,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.07653897821060175,
+      "at_unix": 1797884394.696091,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008799795061088939,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.07741907741960695,
+      "at_unix": 1797884399.701157,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008800992090051973,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.07829917637962983,
+      "at_unix": 1797884404.706223,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008800989600228765,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.0791788312850835,
+      "at_unix": 1797884409.70876,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008796549054536779,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.08005893058219361,
+      "at_unix": 1797884414.713835,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008800992971101096,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.08093903016486675,
+      "at_unix": 1797884419.718936,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008800995826731411,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.08181913740413037,
+      "at_unix": 1797884424.7240052,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008801072392636139,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.08269923640812381,
+      "at_unix": 1797884429.7290702,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008800990039934398,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.08357933640839456,
+      "at_unix": 1797884434.734139,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008801000002707504,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.08445901209956366,
+      "at_unix": 1797884439.736796,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008796756911691045,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.0853391107152937,
+      "at_unix": 1797884444.741857,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008800986157300322,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.08621920952882989,
+      "at_unix": 1797884449.746921,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008800988135361926,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.08709844869719131,
+      "at_unix": 1797884454.747095,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008792391683614259,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.0879781704730182,
+      "at_unix": 1797884459.7500129,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008797217758268888,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.08885790200077238,
+      "at_unix": 1797884464.7529879,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008797315277541823,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.08973790579460286,
+      "at_unix": 1797884469.7575119,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008800037938304778,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.0906178505357327,
+      "at_unix": 1797884474.7616892,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008799447411298317,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.09149709410731273,
+      "at_unix": 1797884479.761899,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008792435715800351,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.09237716425893584,
+      "at_unix": 1797884484.766797,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008800701516231135,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.09325684559156185,
+      "at_unix": 1797884489.7694862,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008796813326260033,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.09413680430458592,
+      "at_unix": 1797884494.7737532,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008799587130240705,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.09501604253519512,
+      "at_unix": 1797884499.773946,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008792382306092028,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.09589614567862467,
+      "at_unix": 1797884504.779011,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008801031434295531,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.09677624453613144,
+      "at_unix": 1797884509.784075,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008800988575067697,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.09765623412366031,
+      "at_unix": 1797884514.788516,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008799895875288705,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.09853549379198988,
+      "at_unix": 1797884519.788807,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008792596683295656,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.09941559379983471,
+      "at_unix": 1797884524.793877,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008801000078448307,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.10029520416643768,
+      "at_unix": 1797884529.796161,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008796103666029731,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.10117530347814323,
+      "at_unix": 1797884534.801228,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008800993117055456,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.10205518759824782,
+      "at_unix": 1797884539.805109,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008798841201045904,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.10293529494002755,
+      "at_unix": 1797884544.8101819,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008801073417797345,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.10381521825786869,
+      "at_unix": 1797884549.8142478,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008799233178411331,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.10469490555446381,
+      "at_unix": 1797884554.816968,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008796872965951275,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.1055744680706058,
+      "at_unix": 1797884559.818979,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008795625161419907,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.10645369578739726,
+      "at_unix": 1797884564.819096,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008792277167914558,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.1073335950810946,
+      "at_unix": 1797884569.82302,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008798992936973338,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.10821368837026497,
+      "at_unix": 1797884574.828043,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008800932891703805,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.10909432370084353,
+      "at_unix": 1797884579.836185,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008806353305785553,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.10997469191585935,
+      "at_unix": 1797884584.842763,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008803682150158171,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.11085563821949168,
+      "at_unix": 1797884589.8526452,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008809463036323351,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.11173578286872378,
+      "at_unix": 1797884594.857961,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.000880144649232098,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.1126155059120003,
+      "at_unix": 1797884599.860895,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008797230432765202,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.11349536672610612,
+      "at_unix": 1797884604.864674,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008798608141058206,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.11437475757107146,
+      "at_unix": 1797884609.8656352,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008793908449653415,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.1152544292472649,
+      "at_unix": 1797884614.868269,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008796716761934331,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.11613411924002567,
+      "at_unix": 1797884619.8710148,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008796899927607793,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.11701382769614746,
+      "at_unix": 1797884624.873912,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.000879708456121786,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.11789357988493146,
+      "at_unix": 1797884629.8769448,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008797521887839999,
+      "stage": "active_expenditure_monitor"
+    },
+    {
+      "accrued_usd": 0.11877340673254984,
+      "at_unix": 1797884634.880457,
+      "ceiling_usd": 1.266048,
+      "cumulative_usd": 1.266048,
+      "delta_usd": 0.0008798268476183785,
+      "stage": "active_expenditure_monitor"
+    }
+  ]
+}

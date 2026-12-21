@@ -1,0 +1,31 @@
+{
+  "app_id": "ap-u6WJsYClEh75OoUhqcAPXy",
+  "attempt": 1,
+  "measured_usd": 0.11898158,
+  "measured_usd_decimal": "0.11898158",
+  "n_resource_rows": 2,
+  "ok": true,
+  "present": true,
+  "queried_at_utc": "2026-12-21T20:25:35.180489+00:00",
+  "query": "modal billing report --for today --resolution h --show-resources --json",
+  "rows": [
+    {
+      "cost": "0.04801244",
+      "description": "routerinterp-ipr03-r5-cpu-statistical-analysis",
+      "environment": "main",
+      "interval_start": "2026-12-21T20:00:00",
+      "object_id": "ap-u6WJsYClEh75OoUhqcAPXy",
+      "resource": "Memory"
+    },
+    {
+      "cost": "0.07096914",
+      "description": "routerinterp-ipr03-r5-cpu-statistical-analysis",
+      "environment": "main",
+      "interval_start": "2026-12-21T20:00:00",
+      "object_id": "ap-u6WJsYClEh75OoUhqcAPXy",
+      "resource": "CPU"
+    }
+  ],
+  "source": "modal_billing_report_for_today_hourly_resources",
+  "uncertain": false
+}

@@ -1,0 +1,18 @@
+{
+  "n_files": 12,
+  "ok": true,
+  "sha256": {
+    "IPR-03-R5_3-production/artifact_seal.json": "cd6535081455d13e1429723cec57e8dfbb5dc840e837ecb646d5a5fe31e6c2b1",
+    "IPR-03-R5_3-production/campaign_identity.json": "d0972cf4cd6de964e010eba24c36593340ec3ee5251a375e609978ccf3bb8978",
+    "IPR-03-R5_3-production/checkpoints/checkpoint_manifest.json": "edc5d1e28e62a8950c7cfe405b2afc44922b8bfc2a3a8f1d7b28f6811afd30ed",
+    "IPR-03-R5_3-production/checkpoints/checkpoint_manifest.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "IPR-03-R5_3-production/checkpoints/chunk___start__.json": "46a37914211a94ab3494796ad658d5ae4ad70eabc331980618a1131d4cf6af48",
+    "IPR-03-R5_3-production/checkpoints/chunk_fear_versus_other_affect__iter_0.json": "a142f1fd6d67258b95cafc836b6c3b5a0da88f1282cc70445ff74e008a9e6a1a",
+    "IPR-03-R5_3-production/checkpoints/chunk_fear_versus_other_affect__iter_0.timing.json": "baabdabd1b24ff5f0bc060b54bb392b8937dc4cfe53816a5fdb0a700811e8247",
+    "IPR-03-R5_3-production/checkpoints/execution_chunk_0000.json": "61410a3e3bb5f5782eb7eef7750f18b6e476c6d8f3fa87376407cdc7e737da7b",
+    "IPR-03-R5_3-production/checkpoints/r5_checkpoint_bindings.json": "745a8e852bd1fdf2a24dc8e264203084959846dc9afb477e19b556cdc9fd4b89",
+    "IPR-03-R5_3-production/chunk_progress.json": "9564d1cc005680e8a0d0b4d3dc85513eae7454919d2e9905c49ea89edf1835f7",
+    "IPR-03-R5_3-production/invocations/IPR-03-R5_3-production-1.json": "a3d7e89da2bb90d0ed9e61238b09d8d5ac2203da88c27c5fbc7a823bd7e86ff6",
+    "IPR-03-R5_3-production/production_runtime_measurement.json": "ab616a71feb06c84b71fd27ec5e382dce94126f5daa0d96d8c63ff5682a3279b"
+  }
+}

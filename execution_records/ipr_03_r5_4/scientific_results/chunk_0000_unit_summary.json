@@ -1,0 +1,95 @@
+{
+  "execution_git_sha": "7c106a3ded7f9139695082fa11e8bedf85e1c280",
+  "campaign_id": "IPR-03-R5_3-production",
+  "invocation_id": "IPR-03-R5_3-production-1",
+  "unit_id": "fear_versus_other_affect__iter_0",
+  "chunk_id": "chunk_0000",
+  "ok": true,
+  "contrast": "fear_versus_other_affect",
+  "n": 720,
+  "n_positive": 120,
+  "scientific_eligibility": "eligible",
+  "n_bootstrap": 2000,
+  "n_permutations": 200,
+  "probe_auroc": 0.9195972222222222,
+  "tfidf_auroc": 0.9199861111111111,
+  "bow_auroc": 0.9198194444444444,
+  "direction_auroc": 0.8622222222222222,
+  "paired_probe_minus_tfidf": {
+    "ci95_high": 0.0310173611111111,
+    "ci95_low": -0.031938194444444463,
+    "cluster": "topic",
+    "mean": -0.0005566250000000004,
+    "n_bootstrap": 2000,
+    "observed_difference": -0.00038888888888888307,
+    "paired": true,
+    "seed": 20261217
+  },
+  "paired_probe_minus_bow": {
+    "ci95_high": 0.03128298611111104,
+    "ci95_low": -0.03150555555555553,
+    "cluster": "topic",
+    "mean": -0.0006084305555555556,
+    "n_bootstrap": 2000,
+    "observed_difference": -0.00022222222222223476,
+    "paired": true,
+    "seed": 20261218
+  },
+  "probe_exceeds_tfidf_ci": false,
+  "probe_exceeds_bow_ci": false,
+  "residualized_direction": {
+    "held_out_auroc": 0.6618055555555555,
+    "ci95_low": 0.6027812499999999,
+    "ci95_high": 0.7189180555555555,
+    "meets_ac12_ci_rule": true,
+    "permutation_p": 0.004975124378109453,
+    "direction_sha256": "19429cd5e09677971f84573e77a2fac9f52c6cd30570ae340d981733097a52b4",
+    "method": "nested_tfidf_pc_activation_residualized_difference_of_means",
+    "n_outer_folds": 5
+  },
+  "residualized_direction_permutation": {
+    "bootstrap_inside_permutation": false,
+    "n_ge": 0,
+    "n_permutations": 200,
+    "n_residualizer_fits": 5,
+    "observed_auroc": 0.6618055555555555,
+    "ok": true,
+    "p_value": 0.004975124378109453,
+    "residualizer_cached_across_permutations": true,
+    "residualizer_refit_each_permute": false
+  },
+  "cosine_residualized_vs_frozen": 0.6441004259476358,
+  "frozen_direction_sha256": "bfdfcd5ca49f4e8ea295a49b9e76eedee68180fad39d6f9cdfe53819eefe3260",
+  "residualized_probe_key": {
+    "auroc": 0.6618055555555555,
+    "genuine_residualized_logistic_probe": false,
+    "interpretation": "These scores are residualized direction projections. They are not genuine residualized logistic-probe results, and this proxy does not satisfy the residualized logistic-probe criterion.",
+    "method": "residualized_direction_oof_as_probe",
+    "result_kind": "residualized_direction_score_proxy",
+    "satisfies_residualized_logistic_probe_criterion": false,
+    "score_source": "residualized_direction_out_of_fold_projection"
+  },
+  "residualized_direction_score_proxy": {
+    "auroc": 0.6618055555555555,
+    "genuine_residualized_logistic_probe": false,
+    "interpretation": "These scores are residualized direction projections. They are not genuine residualized logistic-probe results, and this proxy does not satisfy the residualized logistic-probe criterion.",
+    "method": "residualized_direction_oof_as_probe",
+    "result_kind": "residualized_direction_score_proxy",
+    "satisfies_residualized_logistic_probe_criterion": false,
+    "score_source": "residualized_direction_out_of_fold_projection"
+  },
+  "genuine_residualized_logistic_probe": {
+    "computed": false,
+    "criterion_satisfied": false,
+    "interpretation": "No genuine residualized logistic probe was fitted. The residualized direction score proxy does not satisfy the residualized logistic-probe criterion.",
+    "status": "not_computed"
+  },
+  "length_sensitivity": {
+    "length_auroc": 0.46455555555555555,
+    "n": 720,
+    "ok": true,
+    "residualized_oof_length_residual_auroc": 0.6613888888888889
+  },
+  "source_checkpoint": "execution_records/ipr_03_r5_4/lifecycle/cpu_statistical_analysis/IPR-03-R5_3-production/IPR-03-R5_3-production-1/retrieved/IPR-03-R5_3-production/checkpoints/chunk_fear_versus_other_affect__iter_0.json",
+  "source_checkpoint_sha256": "a142f1fd6d67258b95cafc836b6c3b5a0da88f1282cc70445ff74e008a9e6a1a"
+}

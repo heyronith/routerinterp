@@ -1,0 +1,32 @@
+{
+  "app_id": "ap-u6WJsYClEh75OoUhqcAPXy",
+  "owner_authorized_reservation_usd": "1.266048",
+  "provisional_measured_usd": "0.10855283",
+  "settled_measured_usd": "0.11898158",
+  "settled_resource_costs_usd": {
+    "CPU": "0.07096914",
+    "Memory": "0.04801244"
+  },
+  "within_reservation": true,
+  "run_id": "IPR-03-R5_3-production-1",
+  "reservations_released": true,
+  "project_ledger": {
+    "path": "results/budget_ledger.json",
+    "consumed_entry_usd": 0.11898158,
+    "consumed_usd": 29.73385155,
+    "consumed_usd_before_reconciliation": 29.61486997,
+    "reserved": {},
+    "reserved_usd": 0
+  },
+  "stage_ledger": {
+    "path": "execution_records/ipr_03_r5_1/stage_budgets/cpu_statistical_analysis.json",
+    "ceiling_usd": 25.0,
+    "committed_usd": "0.11898158",
+    "invocation": {
+      "reserved_usd": "1.266048",
+      "settled_usd": "0.11898158",
+      "status": "settled"
+    }
+  },
+  "stage_and_project_amounts_agree": true
+}

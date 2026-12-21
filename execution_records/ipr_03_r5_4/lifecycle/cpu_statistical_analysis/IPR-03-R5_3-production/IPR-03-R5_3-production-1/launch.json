@@ -1,0 +1,17 @@
+{
+  "app_id": "ap-u6WJsYClEh75OoUhqcAPXy",
+  "backend_contacted_modal": true,
+  "detached": true,
+  "function_call_id": "fc-01MAD3R650T936PPCPZAZGPHDK",
+  "kind": "cpu",
+  "ok": true,
+  "reservation": {
+    "ledger_path": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/results/budget_ledger.json",
+    "ok": true,
+    "reserved": true,
+    "reserved_usd": 1.266048,
+    "run_id": "IPR-03-R5_3-production-1"
+  },
+  "task": "IPR-03-R4",
+  "timestamp": 1797883959.439738
+}

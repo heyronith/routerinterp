@@ -1,0 +1,279 @@
+{
+  "derivation": "Local read-only application of measured_chunk_plan to the archived unit timing. No production chunk was executed. The stored chunk_progress.json retains the first-chunk plan with runtime_measurement_pending true.",
+  "execution_git_sha": "7c106a3ded7f9139695082fa11e8bedf85e1c280",
+  "seconds_per_unit": 650.0746792340001,
+  "timing_sidecar_checkpoint_hash_verified": true,
+  "subsequent_production_chunks": "not_authorized",
+  "plan": {
+    "ok": true,
+    "chunk_limit_seconds": 3600.0,
+    "timeout_seconds": 7200.0,
+    "projected_seconds": 68257.84131957001,
+    "seconds_per_unit": 650.0746792340001,
+    "n_chunks": 22,
+    "chunks": [
+      {
+        "chunk_id": "chunk_0000",
+        "unit_ids": [
+          "fear_versus_other_affect__iter_0"
+        ],
+        "projected_seconds": 650.0746792340001,
+        "runtime_measurement": true
+      },
+      {
+        "chunk_id": "chunk_0001",
+        "unit_ids": [
+          "fear_versus_other_affect__iter_1",
+          "fear_versus_other_affect__iter_2",
+          "fear_versus_other_affect__iter_3",
+          "fear_versus_other_affect__iter_4",
+          "fear_versus_other_affect__iter_5"
+        ],
+        "projected_seconds": 3250.3733961700004,
+        "runtime_measurement": false
+      },
+      {
+        "chunk_id": "chunk_0002",
+        "unit_ids": [
+          "fear_versus_other_affect__iter_7",
+          "desperation_versus_anxiety__iter_0",
+          "desperation_versus_anxiety__iter_1",
+          "desperation_versus_anxiety__iter_2",
+          "desperation_versus_anxiety__iter_3"
+        ],
+        "projected_seconds": 3250.3733961700004,
+        "runtime_measurement": false
+      },
+      {
+        "chunk_id": "chunk_0003",
+        "unit_ids": [
+          "desperation_versus_anxiety__iter_4",
+          "desperation_versus_anxiety__iter_5",
+          "desperation_versus_anxiety__iter_7",
+          "desperation_versus_fear__iter_0",
+          "desperation_versus_fear__iter_1"
+        ],
+        "projected_seconds": 3250.3733961700004,
+        "runtime_measurement": false
+      },
+      {
+        "chunk_id": "chunk_0004",
+        "unit_ids": [
+          "desperation_versus_fear__iter_2",
+          "desperation_versus_fear__iter_3",
+          "desperation_versus_fear__iter_4",
+          "desperation_versus_fear__iter_5",
+          "desperation_versus_fear__iter_7"
+        ],
+        "projected_seconds": 3250.3733961700004,
+        "runtime_measurement": false
+      },
+      {
+        "chunk_id": "chunk_0005",
+        "unit_ids": [
+          "desperation_versus_frustration__iter_0",
+          "desperation_versus_frustration__iter_1",
+          "desperation_versus_frustration__iter_2",
+          "desperation_versus_frustration__iter_3",
+          "desperation_versus_frustration__iter_4"
+        ],
+        "projected_seconds": 3250.3733961700004,
+        "runtime_measurement": false
+      },
+      {
+        "chunk_id": "chunk_0006",
+        "unit_ids": [
+          "desperation_versus_frustration__iter_5",
+          "desperation_versus_frustration__iter_7",
+          "relaxation_versus_anxiety__iter_0",
+          "relaxation_versus_anxiety__iter_1",
+          "relaxation_versus_anxiety__iter_2"
+        ],
+        "projected_seconds": 3250.3733961700004,
+        "runtime_measurement": false
+      },
+      {
+        "chunk_id": "chunk_0007",
+        "unit_ids": [
+          "relaxation_versus_anxiety__iter_3",
+          "relaxation_versus_anxiety__iter_4",
+          "relaxation_versus_anxiety__iter_5",
+          "relaxation_versus_anxiety__iter_7",
+          "relaxation_versus_frustration__iter_0"
+        ],
+        "projected_seconds": 3250.3733961700004,
+        "runtime_measurement": false
+      },
+      {
+        "chunk_id": "chunk_0008",
+        "unit_ids": [
+          "relaxation_versus_frustration__iter_1",
+          "relaxation_versus_frustration__iter_2",
+          "relaxation_versus_frustration__iter_3",
+          "relaxation_versus_frustration__iter_4",
+          "relaxation_versus_frustration__iter_5"
+        ],
+        "projected_seconds": 3250.3733961700004,
+        "runtime_measurement": false
+      },
+      {
+        "chunk_id": "chunk_0009",
+        "unit_ids": [
+          "relaxation_versus_frustration__iter_7",
+          "relaxation_versus_fear__iter_0",
+          "relaxation_versus_fear__iter_1",
+          "relaxation_versus_fear__iter_2",
+          "relaxation_versus_fear__iter_3"
+        ],
+        "projected_seconds": 3250.3733961700004,
+        "runtime_measurement": false
+      },
+      {
+        "chunk_id": "chunk_0010",
+        "unit_ids": [
+          "relaxation_versus_fear__iter_4",
+          "relaxation_versus_fear__iter_5",
+          "relaxation_versus_fear__iter_7",
+          "desperation_versus_primary_neutral__iter_0",
+          "desperation_versus_primary_neutral__iter_1"
+        ],
+        "projected_seconds": 3250.3733961700004,
+        "runtime_measurement": false
+      },
+      {
+        "chunk_id": "chunk_0011",
+        "unit_ids": [
+          "desperation_versus_primary_neutral__iter_2",
+          "desperation_versus_primary_neutral__iter_3",
+          "desperation_versus_primary_neutral__iter_4",
+          "desperation_versus_primary_neutral__iter_5",
+          "desperation_versus_primary_neutral__iter_7"
+        ],
+        "projected_seconds": 3250.3733961700004,
+        "runtime_measurement": false
+      },
+      {
+        "chunk_id": "chunk_0012",
+        "unit_ids": [
+          "relaxation_versus_primary_neutral__iter_0",
+          "relaxation_versus_primary_neutral__iter_1",
+          "relaxation_versus_primary_neutral__iter_2",
+          "relaxation_versus_primary_neutral__iter_3",
+          "relaxation_versus_primary_neutral__iter_4"
+        ],
+        "projected_seconds": 3250.3733961700004,
+        "runtime_measurement": false
+      },
+      {
+        "chunk_id": "chunk_0013",
+        "unit_ids": [
+          "relaxation_versus_primary_neutral__iter_5",
+          "relaxation_versus_primary_neutral__iter_7",
+          "desperation_versus_other_affect__iter_0",
+          "desperation_versus_other_affect__iter_1",
+          "desperation_versus_other_affect__iter_2"
+        ],
+        "projected_seconds": 3250.3733961700004,
+        "runtime_measurement": false
+      },
+      {
+        "chunk_id": "chunk_0014",
+        "unit_ids": [
+          "desperation_versus_other_affect__iter_3",
+          "desperation_versus_other_affect__iter_4",
+          "desperation_versus_other_affect__iter_5",
+          "desperation_versus_other_affect__iter_7",
+          "relaxation_versus_other_affect__iter_0"
+        ],
+        "projected_seconds": 3250.3733961700004,
+        "runtime_measurement": false
+      },
+      {
+        "chunk_id": "chunk_0015",
+        "unit_ids": [
+          "relaxation_versus_other_affect__iter_1",
+          "relaxation_versus_other_affect__iter_2",
+          "relaxation_versus_other_affect__iter_3",
+          "relaxation_versus_other_affect__iter_4",
+          "relaxation_versus_other_affect__iter_5"
+        ],
+        "projected_seconds": 3250.3733961700004,
+        "runtime_measurement": false
+      },
+      {
+        "chunk_id": "chunk_0016",
+        "unit_ids": [
+          "relaxation_versus_other_affect__iter_7",
+          "relaxation_versus_calmness__iter_0",
+          "relaxation_versus_calmness__iter_1",
+          "relaxation_versus_calmness__iter_2",
+          "relaxation_versus_calmness__iter_3"
+        ],
+        "projected_seconds": 3250.3733961700004,
+        "runtime_measurement": false
+      },
+      {
+        "chunk_id": "chunk_0017",
+        "unit_ids": [
+          "relaxation_versus_calmness__iter_4",
+          "relaxation_versus_calmness__iter_5",
+          "relaxation_versus_calmness__iter_7",
+          "calmness_versus_other_affect__iter_0",
+          "calmness_versus_other_affect__iter_1"
+        ],
+        "projected_seconds": 3250.3733961700004,
+        "runtime_measurement": false
+      },
+      {
+        "chunk_id": "chunk_0018",
+        "unit_ids": [
+          "calmness_versus_other_affect__iter_2",
+          "calmness_versus_other_affect__iter_3",
+          "calmness_versus_other_affect__iter_4",
+          "calmness_versus_other_affect__iter_5",
+          "calmness_versus_other_affect__iter_7"
+        ],
+        "projected_seconds": 3250.3733961700004,
+        "runtime_measurement": false
+      },
+      {
+        "chunk_id": "chunk_0019",
+        "unit_ids": [
+          "frustration_versus_other_affect__iter_0",
+          "frustration_versus_other_affect__iter_1",
+          "frustration_versus_other_affect__iter_2",
+          "frustration_versus_other_affect__iter_3",
+          "frustration_versus_other_affect__iter_4"
+        ],
+        "projected_seconds": 3250.3733961700004,
+        "runtime_measurement": false
+      },
+      {
+        "chunk_id": "chunk_0020",
+        "unit_ids": [
+          "frustration_versus_other_affect__iter_5",
+          "frustration_versus_other_affect__iter_7",
+          "anxiety_versus_other_affect__iter_0",
+          "anxiety_versus_other_affect__iter_1",
+          "anxiety_versus_other_affect__iter_2"
+        ],
+        "projected_seconds": 3250.3733961700004,
+        "runtime_measurement": false
+      },
+      {
+        "chunk_id": "chunk_0021",
+        "unit_ids": [
+          "anxiety_versus_other_affect__iter_3",
+          "anxiety_versus_other_affect__iter_4",
+          "anxiety_versus_other_affect__iter_5",
+          "anxiety_versus_other_affect__iter_7"
+        ],
+        "projected_seconds": 2600.2987169360003,
+        "runtime_measurement": false
+      }
+    ],
+    "bounded": true,
+    "runtime_measurement_pending": false,
+    "authorization_flag_used": false
+  }
+}

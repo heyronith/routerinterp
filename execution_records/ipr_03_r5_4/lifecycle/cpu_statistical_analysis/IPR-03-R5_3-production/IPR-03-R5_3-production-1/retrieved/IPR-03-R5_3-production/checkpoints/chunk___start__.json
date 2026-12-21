@@ -1,0 +1,72 @@
+{
+  "cost": {
+    "benchmark_components": {
+      "complete_unit_bootstrap": 32,
+      "complete_unit_permutations": 2,
+      "complete_unit_seconds": 529.816062352,
+      "input_load_seconds": 2.6678503190000002,
+      "nested_logistic_max_seconds": 54.25898462800001,
+      "nested_logistic_seconds": [
+        31.690324540999995,
+        30.059573066999974,
+        29.977999608999994,
+        34.479919854999935,
+        35.656107528999996,
+        35.16011794799999,
+        33.63649873899999,
+        34.965092084999924,
+        54.16951420800001,
+        54.25898462800001,
+        53.974456583000006,
+        53.79600573699997
+      ],
+      "source": "execution_records/ipr_03_r4_2/lifecycle/cpu/IPR-03-R4.2-cpu-benchmark/retrieved/IPR-03-R4_2-cpu-benchmark-80b31767ed7a/benchmark.json"
+    },
+    "calibration_required": true,
+    "calibration_result": "execution_records/ipr_03_r5_1/production_statistics_calibration.json",
+    "complete_benchmark_duration_used_as_permutation_rate": false,
+    "hourly_usd": 0.633024,
+    "limitation": "The accepted benchmark reports nested-logistic timings and the duration of a complete unit at 32 bootstrap replicates and 2 permutations. Bootstrap and permutation components were not timed separately. Production duration is estimated after the bounded component calibration.",
+    "n_bootstrap": 2000,
+    "n_permutations": 200,
+    "n_units": 105,
+    "ok": true,
+    "parallel_workers": 8,
+    "projected_usd": null,
+    "projected_wall_seconds": null,
+    "standalone_calibration": "cancelled",
+    "status": "runtime_measurement_in_first_production_chunk",
+    "timeout_seconds": 7200.0,
+    "workload": "cpu_statistical_analysis"
+  },
+  "integrity": {
+    "category_counts": {
+      "anxiety": 120,
+      "calmness": 120,
+      "desperation": 120,
+      "fear": 120,
+      "frustration": 120,
+      "neutral": 120,
+      "relaxation": 120
+    },
+    "committed_evidence_root": "execution_records/t010_b_r1/artifacts/extraction/primary",
+    "committed_evidence_sha256": "6ff154cd985e14e6fd87f78212e08a44f9ddc0e4a0c5a880f55b27e0c473e1a8",
+    "input_mode": "production",
+    "iterations": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      7
+    ],
+    "manifest_bound": true,
+    "manifest_sha256": "c3a843da27509758b4ce8fc159f6cfdff85bcde9363c21ba7b2b98f63e38ea08",
+    "n_iterations": 7,
+    "n_records": 840,
+    "ok": true,
+    "production_authenticated": true
+  },
+  "ok": true
+}

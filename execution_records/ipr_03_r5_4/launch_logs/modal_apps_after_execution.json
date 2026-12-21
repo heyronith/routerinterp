@@ -1,0 +1,10 @@
+[
+  {
+    "app_id": "ap-u6WJsYClEh75OoUhqcAPXy",
+    "description": "routerinterp-ipr03-r5-cpu-statistical-analysis",
+    "state": "stopped",
+    "tasks": "0",
+    "created_at": "2026-12-21 14:12:34-06:00",
+    "stopped_at": "2026-12-21 14:23:59-06:00"
+  }
+]
