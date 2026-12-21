@@ -1,0 +1,10 @@
+{
+  "campaign_id": "IPR-03-R5_3-production",
+  "expenditure_usd": 0,
+  "invocation_id": "IPR-03-R5_3-production-1",
+  "lifecycle_files": [],
+  "modal_worker_launched": false,
+  "reason": "The lifecycle authorization check refused the launch before any Modal app was created. The lifecycle directory contains no files, and no application identity or remote output exists. The reservation is released so the same authorized invocation can be launched once. The reserved ledger state is preserved in stage_ledger_after_refused_launch.json.",
+  "released": true,
+  "reserved_usd": "1.266048"
+}

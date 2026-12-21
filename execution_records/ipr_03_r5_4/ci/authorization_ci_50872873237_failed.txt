@@ -1,0 +1,53 @@
+Lint and test (CPU)	Fetch pinned Huginn tokenizer (JSON only; no weights)	﻿2026-12-21T18:47:04.1250990Z ##[group]Run python -c "from routerinterp.fidelity.tokenizer_prompts import ensure_pinned_tokenizer; t=ensure_pinned_tokenizer(); print(t.tokenizer_dir, t.vocab_size)"
+Lint and test (CPU)	Fetch pinned Huginn tokenizer (JSON only; no weights)	2026-12-21T18:47:04.1251639Z ^[[36;1mpython -c "from routerinterp.fidelity.tokenizer_prompts import ensure_pinned_tokenizer; t=ensure_pinned_tokenizer(); print(t.tokenizer_dir, t.vocab_size)"^[[0m
+Lint and test (CPU)	Fetch pinned Huginn tokenizer (JSON only; no weights)	2026-12-21T18:47:04.1286951Z shell: /usr/bin/bash -e {0}
+Lint and test (CPU)	Fetch pinned Huginn tokenizer (JSON only; no weights)	2026-12-21T18:47:04.1287099Z env:
+Lint and test (CPU)	Fetch pinned Huginn tokenizer (JSON only; no weights)	2026-12-21T18:47:04.1287259Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+Lint and test (CPU)	Fetch pinned Huginn tokenizer (JSON only; no weights)	2026-12-21T18:47:04.1287884Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+Lint and test (CPU)	Fetch pinned Huginn tokenizer (JSON only; no weights)	2026-12-21T18:47:04.1288117Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+Lint and test (CPU)	Fetch pinned Huginn tokenizer (JSON only; no weights)	2026-12-21T18:47:04.1288341Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+Lint and test (CPU)	Fetch pinned Huginn tokenizer (JSON only; no weights)	2026-12-21T18:47:04.1288550Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+Lint and test (CPU)	Fetch pinned Huginn tokenizer (JSON only; no weights)	2026-12-21T18:47:04.1288761Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+Lint and test (CPU)	Fetch pinned Huginn tokenizer (JSON only; no weights)	2026-12-21T18:47:04.1288993Z ##[endgroup]
+Lint and test (CPU)	Fetch pinned Huginn tokenizer (JSON only; no weights)	2026-12-21T18:47:05.5014653Z HTTP Error 429 thrown while requesting HEAD https://huggingface.co/IFM/LoopedLM-P1-moe-huginn-500b/resolve/f1321d5272a11348d5093ad7ab1d310eb9de2e11/tokenizer/tokenizer.json
+Lint and test (CPU)	Fetch pinned Huginn tokenizer (JSON only; no weights)	2026-12-21T18:47:05.5015151Z Retrying in 1s [Retry 1/5].
+Lint and test (CPU)	Fetch pinned Huginn tokenizer (JSON only; no weights)	2026-12-21T18:47:06.5142541Z HTTP Error 429 thrown while requesting HEAD https://huggingface.co/IFM/LoopedLM-P1-moe-huginn-500b/resolve/f1321d5272a11348d5093ad7ab1d310eb9de2e11/tokenizer/tokenizer.json
+Lint and test (CPU)	Fetch pinned Huginn tokenizer (JSON only; no weights)	2026-12-21T18:47:06.5143045Z Retrying in 2s [Retry 2/5].
+Lint and test (CPU)	Fetch pinned Huginn tokenizer (JSON only; no weights)	2026-12-21T18:47:08.5271738Z HTTP Error 429 thrown while requesting HEAD https://huggingface.co/IFM/LoopedLM-P1-moe-huginn-500b/resolve/f1321d5272a11348d5093ad7ab1d310eb9de2e11/tokenizer/tokenizer.json
+Lint and test (CPU)	Fetch pinned Huginn tokenizer (JSON only; no weights)	2026-12-21T18:47:08.5272266Z Retrying in 4s [Retry 3/5].
+Lint and test (CPU)	Fetch pinned Huginn tokenizer (JSON only; no weights)	2026-12-21T18:47:12.5400041Z HTTP Error 429 thrown while requesting HEAD https://huggingface.co/IFM/LoopedLM-P1-moe-huginn-500b/resolve/f1321d5272a11348d5093ad7ab1d310eb9de2e11/tokenizer/tokenizer.json
+Lint and test (CPU)	Fetch pinned Huginn tokenizer (JSON only; no weights)	2026-12-21T18:47:20.5694125Z Retrying in 8s [Retry 4/5].
+Lint and test (CPU)	Fetch pinned Huginn tokenizer (JSON only; no weights)	2026-12-21T18:47:20.5694689Z HTTP Error 429 thrown while requesting HEAD https://huggingface.co/IFM/LoopedLM-P1-moe-huginn-500b/resolve/f1321d5272a11348d5093ad7ab1d310eb9de2e11/tokenizer/tokenizer.json
+Lint and test (CPU)	Fetch pinned Huginn tokenizer (JSON only; no weights)	2026-12-21T18:47:20.5695099Z Retrying in 8s [Retry 5/5].
+Lint and test (CPU)	Fetch pinned Huginn tokenizer (JSON only; no weights)	2026-12-21T18:47:28.6174826Z HTTP Error 429 thrown while requesting HEAD https://huggingface.co/IFM/LoopedLM-P1-moe-huginn-500b/resolve/f1321d5272a11348d5093ad7ab1d310eb9de2e11/tokenizer/tokenizer.json
+Lint and test (CPU)	Fetch pinned Huginn tokenizer (JSON only; no weights)	2026-12-21T18:47:28.6176304Z httpx2.HTTPStatusError: Client error '429 Too Many Requests' for url 'https://huggingface.co/IFM/LoopedLM-P1-moe-huginn-500b/resolve/f1321d5272a11348d5093ad7ab1d310eb9de2e11/tokenizer/tokenizer.json'
+Lint and test (CPU)	Fetch pinned Huginn tokenizer (JSON only; no weights)	2026-12-21T18:47:28.6176875Z For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429
+Lint and test (CPU)	Fetch pinned Huginn tokenizer (JSON only; no weights)	2026-12-21T18:47:28.6177116Z 
+Lint and test (CPU)	Fetch pinned Huginn tokenizer (JSON only; no weights)	2026-12-21T18:47:28.6177419Z The above exception was the direct cause of the following exception:
+Lint and test (CPU)	Fetch pinned Huginn tokenizer (JSON only; no weights)	2026-12-21T18:47:28.6177619Z 
+Lint and test (CPU)	Fetch pinned Huginn tokenizer (JSON only; no weights)	2026-12-21T18:47:28.6177818Z huggingface_hub.errors.HfHubHTTPError: (Amz CF ID: R1SDlEAFZAkRI9iTMyUHEdEyTmH7e8XcHIyQrkJhO31T8OYyyRGYNA==)
+Lint and test (CPU)	Fetch pinned Huginn tokenizer (JSON only; no weights)	2026-12-21T18:47:28.6178173Z 
+Lint and test (CPU)	Fetch pinned Huginn tokenizer (JSON only; no weights)	2026-12-21T18:47:28.6178591Z 429 Too Many Requests for url: https://huggingface.co/IFM/LoopedLM-P1-moe-huginn-500b/resolve/f1321d5272a11348d5093ad7ab1d310eb9de2e11/tokenizer/tokenizer.json.
+Lint and test (CPU)	Fetch pinned Huginn tokenizer (JSON only; no weights)	2026-12-21T18:47:28.6179070Z 
+Lint and test (CPU)	Fetch pinned Huginn tokenizer (JSON only; no weights)	2026-12-21T18:47:28.6179224Z The above exception was the direct cause of the following exception:
+Lint and test (CPU)	Fetch pinned Huginn tokenizer (JSON only; no weights)	2026-12-21T18:47:28.6179449Z 
+Lint and test (CPU)	Fetch pinned Huginn tokenizer (JSON only; no weights)	2026-12-21T18:47:28.6179538Z Traceback (most recent call last):
+Lint and test (CPU)	Fetch pinned Huginn tokenizer (JSON only; no weights)	2026-12-21T18:47:28.6184486Z   File "<string>", line 1, in <module>
+Lint and test (CPU)	Fetch pinned Huginn tokenizer (JSON only; no weights)	2026-12-21T18:47:28.6184928Z   File "/home/runner/work/routerinterp/routerinterp/src/routerinterp/fidelity/tokenizer_prompts.py", line 69, in ensure_pinned_tokenizer
+Lint and test (CPU)	Fetch pinned Huginn tokenizer (JSON only; no weights)	2026-12-21T18:47:28.6185670Z     cached = hf_hub_download(
+Lint and test (CPU)	Fetch pinned Huginn tokenizer (JSON only; no weights)	2026-12-21T18:47:28.6185830Z              ^^^^^^^^^^^^^^^^
+Lint and test (CPU)	Fetch pinned Huginn tokenizer (JSON only; no weights)	2026-12-21T18:47:28.6186160Z   File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
+Lint and test (CPU)	Fetch pinned Huginn tokenizer (JSON only; no weights)	2026-12-21T18:47:28.6186704Z     return fn(*args, **kwargs)
+Lint and test (CPU)	Fetch pinned Huginn tokenizer (JSON only; no weights)	2026-12-21T18:47:28.6186847Z            ^^^^^^^^^^^^^^^^^^^
+Lint and test (CPU)	Fetch pinned Huginn tokenizer (JSON only; no weights)	2026-12-21T18:47:28.6187145Z   File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/huggingface_hub/utils/_http.py", line 277, in _inner
+Lint and test (CPU)	Fetch pinned Huginn tokenizer (JSON only; no weights)	2026-12-21T18:47:28.6187637Z     return fn(*args, **kwargs)
+Lint and test (CPU)	Fetch pinned Huginn tokenizer (JSON only; no weights)	2026-12-21T18:47:28.6187769Z            ^^^^^^^^^^^^^^^^^^^
+Lint and test (CPU)	Fetch pinned Huginn tokenizer (JSON only; no weights)	2026-12-21T18:47:28.6188084Z   File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/huggingface_hub/file_download.py", line 1060, in hf_hub_download
+Lint and test (CPU)	Fetch pinned Huginn tokenizer (JSON only; no weights)	2026-12-21T18:47:28.6188412Z     return _hf_hub_download_to_cache_dir(
+Lint and test (CPU)	Fetch pinned Huginn tokenizer (JSON only; no weights)	2026-12-21T18:47:28.6188574Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Lint and test (CPU)	Fetch pinned Huginn tokenizer (JSON only; no weights)	2026-12-21T18:47:28.6188939Z   File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/huggingface_hub/file_download.py", line 1207, in _hf_hub_download_to_cache_dir
+Lint and test (CPU)	Fetch pinned Huginn tokenizer (JSON only; no weights)	2026-12-21T18:47:28.6189347Z     _raise_on_head_call_error(head_call_error, force_download, local_files_only)
+Lint and test (CPU)	Fetch pinned Huginn tokenizer (JSON only; no weights)	2026-12-21T18:47:28.6189759Z   File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/huggingface_hub/file_download.py", line 2004, in _raise_on_head_call_error
+Lint and test (CPU)	Fetch pinned Huginn tokenizer (JSON only; no weights)	2026-12-21T18:47:28.6190112Z     raise LocalEntryNotFoundError(
+Lint and test (CPU)	Fetch pinned Huginn tokenizer (JSON only; no weights)	2026-12-21T18:47:28.6190634Z huggingface_hub.errors.LocalEntryNotFoundError: An error happened while trying to locate the file on the Hub and we cannot find the requested files in the local cache. Please check your connection and try again or make sure your Internet connection is on.
+Lint and test (CPU)	Fetch pinned Huginn tokenizer (JSON only; no weights)	2026-12-21T18:47:28.8568245Z ##[error]Process completed with exit code 1.

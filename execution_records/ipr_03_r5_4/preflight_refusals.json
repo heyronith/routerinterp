@@ -1,0 +1,31 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "cause": "The local launcher did not have the production authorization environment variables IPR03_R4_PAID_EXECUTE, IPR03_R5_4_PRODUCTION_EXECUTE and IPR03_R5_4_PRODUCTION_INVOCATION.",
+      "command": ".venv/bin/python modal_jobs/ipr03_r5_stages.py --stage cpu_statistical_analysis --campaign-id IPR-03-R5_3-production --invocation-id IPR-03-R5_3-production-1 --assigned-chunk chunk_0000 --selected-iteration 0 --reservation-usd 1.266048",
+      "exit_code": 2,
+      "message": "IPR-03-R5.4 production analysis refused: authorization is limited to invocation IPR-03-R5_3-production-1, campaign IPR-03-R5_3-production, and chunk chunk_0000",
+      "reservation_created": false
+    },
+    {
+      "attempt": 2,
+      "cause": "The lifecycle authorization check for kind cpu calls require_cpu_authorized, which requires the general PAID_EXECUTION_AUTHORIZED and CPU_ANALYSIS_AUTHORIZED flags. Those flags remain false. The restricted first-chunk authorization was not recognized by that lifecycle check.",
+      "command": "IPR03_R4_PAID_EXECUTE=1 IPR03_R5_4_PRODUCTION_EXECUTE=1 IPR03_R5_4_PRODUCTION_INVOCATION=IPR-03-R5_3-production-1 .venv/bin/python modal_jobs/ipr03_r5_stages.py --stage cpu_statistical_analysis --campaign-id IPR-03-R5_3-production --invocation-id IPR-03-R5_3-production-1 --assigned-chunk chunk_0000 --selected-iteration 0 --reservation-usd 1.266048",
+      "exit_code": 2,
+      "message": "IPR-03-R4 CPU analysis launch refused: not authorized",
+      "reservation_created": true,
+      "reservation_usd": "1.266048",
+      "stage_ledger": "execution_records/ipr_03_r5_1/stage_budgets/cpu_statistical_analysis.json"
+    }
+  ],
+  "execution_sha": "a788ebc17764b664ef9c28e355427b5f12f53eeb",
+  "lifecycle_directory_created": true,
+  "lifecycle_directory_files": [],
+  "modal_apps_observed": "no running apps listed",
+  "modal_worker_launched": false,
+  "project_ledger_consumed_usd": 29.61486997,
+  "project_ledger_reserved": {},
+  "remote_output_directory": "ipr03_r5_1/cpu_statistical_analysis: absent",
+  "task": "IPR-03-R5.4"
+}

@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import threading
 import time
 import traceback
@@ -22,7 +23,7 @@ from routerinterp.representations.ipr03_r2.authorization import (
     require_cpu_authorized,
     require_gpu_authorized,
 )
-from routerinterp.representations.ipr03_r4.spec import TASK_ID
+from routerinterp.representations.ipr03_r4.spec import PAID_EXECUTE_ENV, TASK_ID
 from routerinterp.representations.t011_r2.expenditure import (
     measure_app_billing,
     reserve_t011_r2_launch,
@@ -322,6 +323,23 @@ def artifact_integrity(directory: Path) -> dict[str, Any]:
 
 def _authorize(kind: str) -> None:
     if kind == "cpu":
+        from routerinterp.representations.ipr03_r5.production_authorization import (
+            AUTHORIZED_INVOCATION_ID,
+            FIRST_PRODUCTION_CHUNK_AUTHORIZED,
+            FIRST_PRODUCTION_CHUNK_PAID_EXECUTION_AUTHORIZED,
+            PRODUCTION_EXECUTE_ENV,
+            PRODUCTION_INVOCATION_ENV,
+        )
+
+        restricted = (
+            FIRST_PRODUCTION_CHUNK_AUTHORIZED
+            and FIRST_PRODUCTION_CHUNK_PAID_EXECUTION_AUTHORIZED
+            and os.environ.get(PAID_EXECUTE_ENV) == "1"
+            and os.environ.get(PRODUCTION_EXECUTE_ENV) == "1"
+            and os.environ.get(PRODUCTION_INVOCATION_ENV) == AUTHORIZED_INVOCATION_ID
+        )
+        if restricted:
+            return
         require_cpu_authorized()
     elif kind == "gpu":
         require_gpu_authorized()

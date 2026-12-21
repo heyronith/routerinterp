@@ -126,3 +126,28 @@ def test_production_launch_uses_one_container_and_no_retries():
     assert '["retries"] = 0' in block
     assert 'kwargs["max_containers"] = 1' in block
     assert "open_detached_app_context(app)" in source
+
+
+def test_lifecycle_accepts_restricted_first_chunk_authorization(monkeypatch):
+    from routerinterp.representations.ipr03_r4 import lifecycle
+    from routerinterp.representations.ipr03_r4.spec import PAID_EXECUTE_ENV
+    from routerinterp.representations.ipr03_r5 import production_authorization as auth
+
+    monkeypatch.setattr(auth, "FIRST_PRODUCTION_CHUNK_AUTHORIZED", True)
+    monkeypatch.setattr(auth, "FIRST_PRODUCTION_CHUNK_PAID_EXECUTION_AUTHORIZED", True)
+    monkeypatch.setenv(PAID_EXECUTE_ENV, "1")
+    monkeypatch.setenv(auth.PRODUCTION_EXECUTE_ENV, "1")
+    monkeypatch.setenv(auth.PRODUCTION_INVOCATION_ENV, auth.AUTHORIZED_INVOCATION_ID)
+    lifecycle._authorize("cpu")
+
+    monkeypatch.setenv(auth.PRODUCTION_INVOCATION_ENV, "another-invocation")
+    with pytest.raises(PreflightError, match="not authorized"):
+        lifecycle._authorize("cpu")
+
+    monkeypatch.setenv(auth.PRODUCTION_INVOCATION_ENV, auth.AUTHORIZED_INVOCATION_ID)
+    monkeypatch.setattr(auth, "FIRST_PRODUCTION_CHUNK_AUTHORIZED", False)
+    with pytest.raises(PreflightError, match="not authorized"):
+        lifecycle._authorize("cpu")
+
+    with pytest.raises(PreflightError):
+        lifecycle._authorize("gpu")
