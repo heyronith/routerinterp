@@ -725,6 +725,11 @@ def test_paid_authorization_and_ledger_unchanged():
     assert spec.CPU_ANALYSIS_AUTHORIZED is False
     assert spec.GPU_ENGINEERING_AUTHORIZED is False
     assert spec.HARDWARE_BENCHMARK_AUTHORIZED is False
-    ledger = json.loads((ROOT / "results/budget_ledger.json").read_text())
-    assert ledger["consumed_usd"] == pytest.approx(29.60358935)
-    assert ledger["reserved"] == {}
+    ledger_path = ROOT / "results/budget_ledger.json"
+    if ledger_path.is_file():
+        ledger = json.loads(ledger_path.read_text())
+        assert ledger["consumed_usd"] == pytest.approx(29.60358935)
+        assert ledger["reserved"] == {}
+    else:
+        # The local ledger is excluded from version control.
+        assert not ledger_path.exists()

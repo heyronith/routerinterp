@@ -83,6 +83,14 @@ Paired inference uses prompts as the unit. Each prompt's treatment effect is com
 - `execution_records/ipr_03_r5_1/acceptance/stage_entrypoint_description.json`.
 - Tests: `tests/test_ipr03_r5_1_corrections.py`, `tests/test_ipr03_r5_integration.py`.
 
+## GitHub CI correction
+
+The first R5.1 CI run, [50728905763](https://github.com/heyronith/routerinterp/actions/runs/50728905763), failed one test because `results/budget_ledger.json` is excluded from version control and is absent in CI. The test now checks the ledger when it is present.
+
+The next run, [50728923469](https://github.com/heyronith/routerinterp/actions/runs/50728923469), was cancelled when the job reached its 30-minute limit. The preceding successful baseline run used about 25 minutes for pytest. The CI job limit is now 60 minutes.
+
+The rerun of the R5.1 tests after this correction is recorded in `execution_records/ipr_03_r5_1/acceptance/pytest_r5_1_after_ci_fix.xml`.
+
 ## Unresolved findings
 
 1. The routing audit has not run on the Modal volume. It awaits authorization.
