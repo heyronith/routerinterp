@@ -1,0 +1,13 @@
+{
+  "configured_worker_max_containers": 8,
+  "modal_profile": "ronithworks",
+  "orchestrator_hourly_usd": 0.06314399999999999,
+  "other_running_apps": 0,
+  "r54_app": "ap-u6WJsYClEh75OoUhqcAPXy",
+  "r54_app_state": "stopped",
+  "r54_remote_checkpoint_matches_accepted": true,
+  "r54_remote_checkpoint_sha256": "a142f1fd6d67258b95cafc836b6c3b5a0da88f1282cc70445ff74e008a9e6a1a",
+  "r55_remote_output_present_before_launch": false,
+  "volume": "routerinterp-models",
+  "worker_hourly_usd": 0.633024
+}

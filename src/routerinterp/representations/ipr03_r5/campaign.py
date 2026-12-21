@@ -223,6 +223,78 @@ def reserve_invocation(
         }
 
 
+def reserve_parallel_campaign(
+    *,
+    campaign_id: str,
+    invocation_id: str,
+    reservation_usd: float,
+    campaign_ceiling_usd: float,
+    ledger_dir: Path | None = None,
+) -> dict[str, Any]:
+    """Reserve a multi-container campaign within its ceiling and the stage ceiling.
+
+    The single-container invocation limit does not apply to a campaign that
+    runs several containers and orchestrator generations. The cumulative
+    stage ceiling and the campaign ceiling both remain enforced.
+    """
+    stage = "cpu_statistical_analysis"
+    campaign_id = safe_identity(campaign_id)
+    invocation_id = safe_identity(invocation_id)
+    amount = Decimal(str(reservation_usd))
+    if not amount.is_finite() or amount <= 0:
+        raise PreflightError("reservation must be positive and finite")
+    if amount > Decimal(str(campaign_ceiling_usd)):
+        raise PreflightError(
+            f"reservation ${amount} exceeds campaign ceiling ${campaign_ceiling_usd}"
+        )
+    path = _ledger_path(stage, ledger_dir)
+    with _locked(path):
+        ledger = _load_ledger(path, stage)
+        ceiling = Decimal(str(stage_limits()[stage]["ceiling_usd"]))
+        committed = Decimal("0")
+        for campaign in ledger["campaigns"].values():
+            for invocation in campaign["invocations"].values():
+                if invocation.get("settled_usd") is not None:
+                    committed += Decimal(str(invocation["settled_usd"]))
+                else:
+                    committed += Decimal(str(invocation["reserved_usd"]))
+                if invocation_id in campaign["invocations"]:
+                    raise PreflightError(
+                        f"invocation {invocation_id} already exists in the stage ledger"
+                    )
+        if committed + amount > ceiling:
+            raise PreflightError(
+                f"cumulative {stage} commitment ${committed + amount} exceeds "
+                f"stage ceiling ${ceiling}"
+            )
+        campaign = ledger["campaigns"].setdefault(
+            campaign_id,
+            {
+                "invocations": {},
+                "output_path": f"ipr03_r5_5/{stage}/{campaign_id}",
+            },
+        )
+        campaign["invocations"][invocation_id] = {
+            "reserved_usd": format(amount, "f"),
+            "settled_usd": None,
+            "status": "reserved",
+        }
+        ledger["committed_usd"] = format(committed + amount, "f")
+        temporary = path.with_suffix(".json.tmp")
+        temporary.write_text(json.dumps(ledger, indent=2, sort_keys=True) + "\n")
+        temporary.replace(path)
+        return {
+            "stage": stage,
+            "campaign_id": campaign_id,
+            "invocation_id": invocation_id,
+            "reserved_usd": format(amount, "f"),
+            "committed_usd": ledger["committed_usd"],
+            "ceiling_usd": format(ceiling, "f"),
+            "campaign_ceiling_usd": format(Decimal(str(campaign_ceiling_usd)), "f"),
+            "ledger": str(path),
+        }
+
+
 def settle_invocation(
     stage: str,
     *,

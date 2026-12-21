@@ -93,6 +93,7 @@ def run_single_contrast(
     n_bootstrap: int | None = None,
     n_permutations: int = 0,
     permutation_seed: int = 20261220,
+    compute_genuine_residualized_logistic_probe: bool = False,
 ) -> dict[str, Any]:
     include, labels = contrast_mask(records, contrast)
     if int(include.sum()) < 8 or int(labels[include].sum()) < 2:
@@ -180,7 +181,7 @@ def run_single_contrast(
         )
     frozen_dir = np.asarray(direction["full_direction"], dtype=np.float64)
     resid_dir = np.asarray(resid["steering_vector"], dtype=np.float64)
-    return {
+    result = {
         "ok": True,
         "contrast": contrast,
         "scientific_eligibility": "eligible",
@@ -217,6 +218,23 @@ def run_single_contrast(
         "stat_pins": {**STAT_PINS, "n_bootstrap": n_boot},
         "n_residualizer_fits": len(cache),
     }
+    if compute_genuine_residualized_logistic_probe:
+        from routerinterp.representations.ipr03_r5.residualized_logistic_probe import (
+            nested_residualized_logistic_probe,
+        )
+
+        result["genuine_residualized_logistic_probe"] = (
+            nested_residualized_logistic_probe(
+                features=feat,
+                labels=lab,
+                topics=top,
+                texts=txt,
+                n_bootstrap=n_boot,
+                bootstrap_seed=STAT_PINS["bootstrap_seed"],
+                folds=folds,
+            )
+        )
+    return result
 
 
 def run_nine_contrast_pipeline(

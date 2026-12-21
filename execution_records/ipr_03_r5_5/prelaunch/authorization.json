@@ -1,0 +1,27 @@
+{
+  "authorization_flags": {
+    "GPU_ENGINEERING_AUTHORIZED": false,
+    "HARDWARE_BENCHMARK_AUTHORIZED": false,
+    "PARALLEL_CAMPAIGN_AUTHORIZED": true,
+    "PARALLEL_CAMPAIGN_PAID_EXECUTION_AUTHORIZED": true
+  },
+  "automatic_retries": 0,
+  "baseline": "b5b8cf4c830d11b8c1efbad55798966ae634e8ce",
+  "campaign_id": "IPR-03-R5_5-production",
+  "concurrent_cpu_containers": 8,
+  "cpu_cores_per_container": 8,
+  "detached": true,
+  "gpu_engineering_validation": "not_authorized",
+  "hardware_benchmarking": "not_authorized",
+  "invocation_id": "IPR-03-R5_5-production-1",
+  "maximum_worker_timeout_seconds": 7200,
+  "memory_gib_per_container": 32,
+  "n_bootstrap": 2000,
+  "n_permutations": 200,
+  "owner_authorized_additional_expenditure_ceiling_usd": 15.0,
+  "routing_reextraction": "not_authorized",
+  "sealed_test_access": "not_authorized",
+  "standalone_calibration": "cancelled",
+  "t013": "not_authorized",
+  "task": "IPR-03-R5.5"
+}

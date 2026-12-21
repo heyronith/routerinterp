@@ -1,0 +1,109 @@
+"""Authorization for the IPR-03-R5.5 parallel CPU production campaign."""
+
+from __future__ import annotations
+
+import os
+from typing import Any
+
+from routerinterp.execution.budget import PreflightError
+from routerinterp.representations.ipr03_r4.spec import (
+    GPU_ENGINEERING_AUTHORIZED,
+    HARDWARE_BENCHMARK_AUTHORIZED,
+    PAID_EXECUTE_ENV,
+)
+from routerinterp.representations.ipr03_r5.parallel_campaign import (
+    CAMPAIGN_CEILING_USD,
+    CAMPAIGN_ID,
+    INVOCATION_ID,
+    N_BOOTSTRAP,
+    N_PERMUTATIONS,
+    N_WORKERS,
+    SELECTED_ITERATION,
+)
+
+TASK_ID = "IPR-03-R5.5"
+
+# Enabled for the IPR-03-R5.5 parallel campaign under the owner-authorized
+# additional expenditure ceiling of $15. Disable after the campaign ends.
+PARALLEL_CAMPAIGN_AUTHORIZED = True
+PARALLEL_CAMPAIGN_PAID_EXECUTION_AUTHORIZED = True
+CAMPAIGN_EXECUTE_ENV = "IPR03_R5_5_CAMPAIGN_EXECUTE"
+CAMPAIGN_INVOCATION_ENV = "IPR03_R5_5_CAMPAIGN_INVOCATION"
+
+
+def parallel_campaign_permitted(
+    *,
+    campaign_id: str | None,
+    invocation_id: str | None,
+) -> bool:
+    if not (
+        PARALLEL_CAMPAIGN_AUTHORIZED
+        and PARALLEL_CAMPAIGN_PAID_EXECUTION_AUTHORIZED
+        and os.environ.get(PAID_EXECUTE_ENV) == "1"
+        and os.environ.get(CAMPAIGN_EXECUTE_ENV) == "1"
+        and os.environ.get(CAMPAIGN_INVOCATION_ENV) == INVOCATION_ID
+    ):
+        return False
+    if GPU_ENGINEERING_AUTHORIZED or HARDWARE_BENCHMARK_AUTHORIZED:
+        return False
+    return campaign_id == CAMPAIGN_ID and invocation_id == INVOCATION_ID
+
+
+def require_parallel_campaign_authorized(payload: dict[str, Any]) -> None:
+    if not parallel_campaign_permitted(
+        campaign_id=payload.get("campaign_id"),
+        invocation_id=payload.get("invocation_id"),
+    ):
+        raise PreflightError(
+            "IPR-03-R5.5 parallel production campaign refused: authorization is "
+            f"limited to campaign {CAMPAIGN_ID} and invocation {INVOCATION_ID}"
+        )
+    if int(payload.get("n_bootstrap", N_BOOTSTRAP)) != N_BOOTSTRAP:
+        raise PreflightError("parallel campaign requires 2,000 bootstrap replicates")
+    if int(payload.get("n_permutations", N_PERMUTATIONS)) != N_PERMUTATIONS:
+        raise PreflightError("parallel campaign requires 200 permutations")
+    if int(payload.get("selected_iteration", SELECTED_ITERATION)) != SELECTED_ITERATION:
+        raise PreflightError("parallel campaign selected iteration is fixed at 0")
+    from routerinterp.representations.ipr03_r4.spec import (
+        CPU_ANALYSIS_AUTHORIZED,
+        PAID_EXECUTION_AUTHORIZED,
+    )
+
+    if CPU_ANALYSIS_AUTHORIZED or PAID_EXECUTION_AUTHORIZED:
+        raise PreflightError(
+            "parallel campaign requires general paid authorization to remain disabled"
+        )
+    if int(payload.get("n_workers", N_WORKERS)) != N_WORKERS:
+        raise PreflightError("parallel campaign uses eight concurrent CPU containers")
+
+
+def authorization_record() -> dict[str, Any]:
+    return {
+        "task": TASK_ID,
+        "baseline": "b5b8cf4c830d11b8c1efbad55798966ae634e8ce",
+        "campaign_id": CAMPAIGN_ID,
+        "invocation_id": INVOCATION_ID,
+        "owner_authorized_additional_expenditure_ceiling_usd": CAMPAIGN_CEILING_USD,
+        "concurrent_cpu_containers": N_WORKERS,
+        "cpu_cores_per_container": 8,
+        "memory_gib_per_container": 32,
+        "maximum_worker_timeout_seconds": 7200,
+        "automatic_retries": 0,
+        "detached": True,
+        "n_bootstrap": N_BOOTSTRAP,
+        "n_permutations": N_PERMUTATIONS,
+        "authorization_flags": {
+            "PARALLEL_CAMPAIGN_AUTHORIZED": PARALLEL_CAMPAIGN_AUTHORIZED,
+            "PARALLEL_CAMPAIGN_PAID_EXECUTION_AUTHORIZED": (
+                PARALLEL_CAMPAIGN_PAID_EXECUTION_AUTHORIZED
+            ),
+            "GPU_ENGINEERING_AUTHORIZED": GPU_ENGINEERING_AUTHORIZED,
+            "HARDWARE_BENCHMARK_AUTHORIZED": HARDWARE_BENCHMARK_AUTHORIZED,
+        },
+        "routing_reextraction": "not_authorized",
+        "gpu_engineering_validation": "not_authorized",
+        "standalone_calibration": "cancelled",
+        "hardware_benchmarking": "not_authorized",
+        "t013": "not_authorized",
+        "sealed_test_access": "not_authorized",
+    }

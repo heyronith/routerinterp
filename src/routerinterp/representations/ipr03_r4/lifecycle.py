@@ -351,6 +351,18 @@ def _authorize(kind: str) -> None:
         )
 
         require_routing_audit_authorized(require_invocation=False)
+    elif kind == "parallel_campaign":
+        from routerinterp.representations.ipr03_r5.parallel_authorization import (
+            require_parallel_campaign_authorized,
+        )
+        from routerinterp.representations.ipr03_r5.parallel_campaign import (
+            CAMPAIGN_ID,
+            INVOCATION_ID,
+        )
+
+        require_parallel_campaign_authorized(
+            {"campaign_id": CAMPAIGN_ID, "invocation_id": INVOCATION_ID}
+        )
     elif kind == "calibration":
         from routerinterp.representations.ipr03_r5.calibration import (
             calibration_permitted,
