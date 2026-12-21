@@ -241,6 +241,8 @@ def cpu_analysis_worker(
 
         measured_nested = payload.get("measured_seconds_per_nested_unit")
         measured_perm = payload.get("measured_seconds_per_perm")
+        runtime_measurement = None
+        measure_first_chunk = False
         if not fixture_inputs:
             if measured_nested is not None or measured_perm is not None:
                 raise PreflightError(
@@ -255,11 +257,63 @@ def cpu_analysis_worker(
                 n_permutations=n_perm,
                 parallel_workers=max_workers,
             )
-            if cost.get("projected_wall_seconds") is None:
+            from routerinterp.representations.ipr03_r5.aggregation import (
+                input_binding as _input_binding,
+            )
+            from routerinterp.representations.ipr03_r5.runtime_measurement import (
+                load_runtime_measurement,
+            )
+
+            if payload.get("selected_iteration") is None:
+                raise PreflightError("selected_iteration is required")
+            preliminary_binding = _input_binding(
+                records=list(payload["records"]),
+                texts=list(payload["texts"]),
+                features_by_iter=features_by_iter,
+                n_bootstrap=n_boot,
+                n_permutations=n_perm,
+                selected_iteration=int(payload["selected_iteration"]),
+            )
+            runtime_measurement = load_runtime_measurement(
+                output_dir,
+                binding_sha256=preliminary_binding["binding_sha256"],
+            )
+            if runtime_measurement is not None:
+                if (
+                    int(runtime_measurement["n_bootstrap"]) != n_boot
+                    or int(runtime_measurement["n_permutations"]) != n_perm
+                ):
+                    raise PreflightError(
+                        "production runtime measurement uses different "
+                        "statistical settings"
+                    )
+                per_unit = float(runtime_measurement["seconds_per_unit"])
+                serial = per_unit * int(cost["n_units"])
+                # Production units run sequentially so each completed unit is
+                # checkpointed and committed before the next unit starts.
+                speedup = 1.0
+                cost = {
+                    **cost,
+                    "projected_wall_seconds": serial,
+                    "projected_serial_seconds": serial,
+                    "seconds_per_unit": per_unit,
+                    "runtime_measurement": runtime_measurement,
+                    "status": "estimated_from_first_production_chunk",
+                    "calibration_required": False,
+                    "parallel_speedup": speedup,
+                }
+            elif payload.get("assigned_chunk") == "chunk_0000":
+                measure_first_chunk = True
+                cost = {
+                    **cost,
+                    "status": "runtime_measurement_in_first_production_chunk",
+                    "standalone_calibration": "cancelled",
+                }
+            else:
                 raise PreflightError(
-                    "production CPU analysis requires the bounded "
-                    "production-statistics calibration; component-level "
-                    "bootstrap and permutation rates are not yet measured"
+                    "production CPU analysis requires the runtime measurement "
+                    "from the first production-analysis chunk chunk_0000; "
+                    "standalone production-statistics calibration is cancelled"
                 )
             cost["ok"] = True
         else:
@@ -280,11 +334,20 @@ def cpu_analysis_worker(
                 parallel_workers=max_workers if max_workers > 1 else 1,
             )
         timeout = float(payload.get("timeout_seconds") or 7200.0)
-        proj = project_runtime(
-            seconds_per_unit=1.0,
-            n_units=int(max(1, round(float(cost["projected_wall_seconds"])))),
-            timeout_seconds=timeout,
-        )
+        if not fixture_inputs and timeout > 7200.0:
+            raise PreflightError("production CPU timeout cannot exceed 7200 seconds")
+        if measure_first_chunk:
+            proj = {
+                "ok": True,
+                "status": "first chunk measures runtime within the worker timeout",
+                "timeout_seconds": timeout,
+            }
+        else:
+            proj = project_runtime(
+                seconds_per_unit=1.0,
+                n_units=int(max(1, round(float(cost["projected_wall_seconds"])))),
+                timeout_seconds=timeout,
+            )
         unit_ids = [
             f"{contrast}__iter_{it}"
             for contrast in REQUIRED_CONTRASTS
@@ -315,12 +378,54 @@ def cpu_analysis_worker(
             n_permutations=n_perm,
             selected_iteration=selected_iteration,
         )
-        chunk_plan = build_chunk_plan(
-            unit_ids=unit_ids,
-            projected_seconds=float(cost["projected_wall_seconds"]) * max_workers,
-            timeout_seconds=timeout,
-            requested_plan=payload.get("chunk_plan"),
-        )
+        if measure_first_chunk:
+            from routerinterp.representations.ipr03_r1.spec import (
+                RUNTIME_TIMEOUT_FRACTION_MAX,
+            )
+            from routerinterp.representations.ipr03_r5.runtime_measurement import (
+                first_chunk_plan,
+            )
+
+            if payload.get("chunk_plan") is not None:
+                raise PreflightError(
+                    "the first production chunk uses the fixed measurement plan"
+                )
+            chunk_plan = first_chunk_plan(
+                unit_ids,
+                timeout_seconds=timeout,
+                limit_fraction=float(RUNTIME_TIMEOUT_FRACTION_MAX),
+            )
+        elif runtime_measurement is not None:
+            from routerinterp.representations.ipr03_r1.spec import (
+                RUNTIME_TIMEOUT_FRACTION_MAX,
+            )
+            from routerinterp.representations.ipr03_r5.runtime_measurement import (
+                measured_chunk_plan,
+            )
+
+            if payload.get("chunk_plan") is not None:
+                raise PreflightError(
+                    "production chunks follow the plan derived from the "
+                    "first-chunk runtime measurement"
+                )
+            if payload.get("assigned_chunk") is None:
+                raise PreflightError(
+                    "production CPU analysis executes one assigned bounded chunk "
+                    "per invocation"
+                )
+            chunk_plan = measured_chunk_plan(
+                unit_ids,
+                seconds_per_unit=float(runtime_measurement["seconds_per_unit"]),
+                timeout_seconds=timeout,
+                limit_fraction=float(RUNTIME_TIMEOUT_FRACTION_MAX),
+            )
+        else:
+            chunk_plan = build_chunk_plan(
+                unit_ids=unit_ids,
+                projected_seconds=float(cost["projected_wall_seconds"]) * max_workers,
+                timeout_seconds=timeout,
+                requested_plan=payload.get("chunk_plan"),
+            )
         # Each bounded chunk is executed through the checkpointed pipeline.
         # A chunk that would exceed the limit is rejected by build_chunk_plan.
         full_chunk_plan = chunk_plan
@@ -365,6 +470,18 @@ def cpu_analysis_worker(
         for uid in existing_bindings:
             if (checkpoint_root / f"chunk_{uid}.json").is_file():
                 verify_unit_checkpoint(checkpoint_root, uid, binding=binding)
+        if not fixture_inputs and resume:
+            for uid in unit_ids:
+                if uid in existing_bindings:
+                    continue
+                if not (checkpoint_root / f"chunk_{uid}.json").is_file():
+                    continue
+                saved_unit = json.loads(
+                    (checkpoint_root / f"chunk_{uid}.json").read_text(encoding="utf-8")
+                )
+                if isinstance(saved_unit, dict) and saved_unit.get("ok"):
+                    bind_unit_checkpoint(checkpoint_root, unit_id=uid, binding=binding)
+            existing_bindings = load_bindings(checkpoint_root).get("units") or {}
 
         chunk_outputs: list[dict[str, Any]] = []
         executed = 0
@@ -386,11 +503,72 @@ def cpu_analysis_worker(
                 "selected_iteration": selected_iteration,
             }
 
+        import time as _time
+
+        from routerinterp.representations.ipr03_r1.spec import (
+            RUNTIME_TIMEOUT_FRACTION_MAX as _LIMIT_FRACTION,
+        )
+
+        invocation_started = _time.perf_counter()
+        unit_timings: list[dict[str, Any]] = []
+        stopped_for_timeout = False
+        chunk_limit = timeout * float(_LIMIT_FRACTION)
+
         for chunk in chunk_plan["chunks"]:
             allow_resume = resume or executed > 0
             workers = max(1, min(max_workers, len(chunk["unit_ids"])))
             arguments = [_unit_args(uid, allow_resume) for uid in chunk["unit_ids"]]
-            if run_nine_contrast_pipeline is not _REFERENCE_PIPELINE:
+            completed_in_chunk: list[str] = []
+            if not fixture_inputs and run_nine_contrast_pipeline is _REFERENCE_PIPELINE:
+                outputs = []
+                measured_unit = (
+                    float(runtime_measurement["seconds_per_unit"])
+                    if runtime_measurement is not None
+                    else None
+                )
+                for uid, item in zip(chunk["unit_ids"], arguments, strict=True):
+                    elapsed = _time.perf_counter() - invocation_started
+                    if (
+                        measured_unit is not None
+                        and completed_in_chunk
+                        and elapsed + measured_unit > chunk_limit
+                    ):
+                        stopped_for_timeout = True
+                        break
+                    if (
+                        uid in existing_bindings
+                        and (checkpoint_root / f"chunk_{uid}.json").is_file()
+                    ):
+                        outputs.append(
+                            verify_unit_checkpoint(
+                                checkpoint_root, uid, binding=binding
+                            )
+                        )
+                        completed_in_chunk.append(uid)
+                        continue
+                    unit_started = _time.perf_counter()
+                    output = execute_cpu_unit(item)
+                    duration = _time.perf_counter() - unit_started
+                    outputs.append(output)
+                    bind_unit_checkpoint(checkpoint_root, unit_id=uid, binding=binding)
+                    completed_in_chunk.append(uid)
+                    unit_timings.append(
+                        {
+                            "unit_id": uid,
+                            "seconds": duration,
+                            "n_bootstrap": n_boot,
+                            "n_permutations": n_perm,
+                        }
+                    )
+                    if measured_unit is None:
+                        measured_unit = duration
+                    if str(output_dir).startswith("/models/"):
+                        from routerinterp.representations.ipr03_r5.campaign import (
+                            persist_if_volume,
+                        )
+
+                        persist_if_volume(output_dir)
+            elif run_nine_contrast_pipeline is not _REFERENCE_PIPELINE:
                 outputs = [
                     run_nine_contrast_pipeline(
                         features_by_iter=item["features_by_iter"],
@@ -416,16 +594,45 @@ def cpu_analysis_worker(
                     outputs = list(pool.map(execute_cpu_unit, arguments))
                 for out in outputs:
                     out["parallel_execution"] = True
-            for uid in chunk["unit_ids"]:
-                bind_unit_checkpoint(checkpoint_root, unit_id=uid, binding=binding)
             chunk_outputs.extend(outputs)
             executed += len(outputs)
-            bind_chunk_checkpoint(
-                checkpoint_root,
-                chunk_id=str(chunk["chunk_id"]),
-                unit_ids=list(chunk["unit_ids"]),
-                binding=binding,
-            )
+            if not fixture_inputs and run_nine_contrast_pipeline is _REFERENCE_PIPELINE:
+                if list(completed_in_chunk) == list(chunk["unit_ids"]):
+                    bind_chunk_checkpoint(
+                        checkpoint_root,
+                        chunk_id=str(chunk["chunk_id"]),
+                        unit_ids=list(chunk["unit_ids"]),
+                        binding=binding,
+                    )
+                if measure_first_chunk and unit_timings:
+                    from routerinterp.representations.ipr03_r5 import (
+                        runtime_measurement as measurement_module,
+                    )
+
+                    write_runtime_measurement = (
+                        measurement_module.write_runtime_measurement
+                    )
+
+                    write_runtime_measurement(
+                        output_dir,
+                        binding_sha256=binding["binding_sha256"],
+                        unit_timings=unit_timings,
+                        n_bootstrap=n_boot,
+                        n_permutations=n_perm,
+                        timeout_seconds=timeout,
+                        limit_fraction=float(_LIMIT_FRACTION),
+                        invocation_id=payload.get("invocation_id"),
+                        campaign_id=payload.get("campaign_id"),
+                    )
+            else:
+                for uid in chunk["unit_ids"]:
+                    bind_unit_checkpoint(checkpoint_root, unit_id=uid, binding=binding)
+                bind_chunk_checkpoint(
+                    checkpoint_root,
+                    chunk_id=str(chunk["chunk_id"]),
+                    unit_ids=list(chunk["unit_ids"]),
+                    binding=binding,
+                )
             if str(output_dir).startswith("/models/"):
                 from routerinterp.representations.ipr03_r5.campaign import (
                     persist_if_volume,
@@ -437,9 +644,11 @@ def cpu_analysis_worker(
             checkpoint_root,
             binding=binding,
             expected_unit_ids=unit_ids,
-            expected_chunk_ids=[
-                str(chunk["chunk_id"]) for chunk in full_chunk_plan["chunks"]
-            ],
+            expected_chunk_ids=(
+                None
+                if not fixture_inputs
+                else [str(chunk["chunk_id"]) for chunk in full_chunk_plan["chunks"]]
+            ),
             require_complete=False,
         )
         if not aggregation["complete"]:
@@ -455,6 +664,17 @@ def cpu_analysis_worker(
                 "chunk_plan": full_chunk_plan,
                 "binding_sha256": binding["binding_sha256"],
                 "status": "incomplete_workload_not_exported_or_locked",
+                "stopped_for_timeout_safeguard": stopped_for_timeout,
+                "runtime_measurement": (
+                    json.loads(
+                        (output_dir / "production_runtime_measurement.json").read_text(
+                            encoding="utf-8"
+                        )
+                    )
+                    if (output_dir / "production_runtime_measurement.json").is_file()
+                    else None
+                ),
+                "completed_statistical_computations_preserved": True,
             }
             partial["run_id"] = payload.get("campaign_id") or payload.get("run_id")
             partial["campaign_id"] = payload.get("campaign_id")

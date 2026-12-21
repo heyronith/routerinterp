@@ -1,0 +1,114 @@
+{
+  "accepted_benchmark_reference": {
+    "complete_unit_bootstrap": 32,
+    "complete_unit_permutations": 2,
+    "complete_unit_seconds": 529.816062352,
+    "interpretation": "Duration of one complete unit at the reduced benchmark settings. It is not a component-specific rate.",
+    "source": "execution_records/ipr_03_r4_2/lifecycle/cpu/IPR-03-R4.2-cpu-benchmark/retrieved/IPR-03-R4_2-cpu-benchmark-80b31767ed7a/benchmark.json"
+  },
+  "budget_assessment": {
+    "amendment_approved": false,
+    "amendment_basis": "Four component invocations, each bounded by the 1,800-second timeout, cost at most 4 * $0.316512 = $1.266048. Rounding up gives $1.27.",
+    "amendment_status": "superseded by cancellation of the standalone stage",
+    "budget_amendment_required_for_bounded_worst_case": true,
+    "consistency": "The proposed $0.50 ceiling covers one invocation at its 1,800-second timeout, which costs $0.316512. It does not cover two invocations that each reserve the timeout cost, because those reservations total $0.633024. The accepted benchmark unit at 32 bootstrap replicates and 2 permutations took 529.816 seconds. Four times that reference duration is 2,119.264 seconds, below the 2,843.494 seconds that $0.50 can buy, but the components with 128 bootstrap replicates and 8 permutations have not been timed. Completion within $0.50 is therefore not established.",
+    "four_component_invocations_at_timeout_usd": 1.266048,
+    "four_times_reference_unit_cost_usd": 0.3726514256159027,
+    "four_times_reference_unit_seconds": 2119.264249408,
+    "one_invocation_timeout_cost_usd": 0.316512,
+    "one_invocation_within_ceiling": true,
+    "proposed_amended_ceiling_usd": 1.27,
+    "two_full_timeout_reservations_usd": 0.633024,
+    "two_full_timeout_reservations_within_ceiling": false
+  },
+  "calibration_permitted_now": false,
+  "cancellation_instruction": "Cancel the standalone CPU production-statistics calibration stage. Instead, integrate runtime measurement into the first authorized production-analysis chunk. Preserve completed statistical computations for subsequent aggregation. Maintain all statistical requirements, checkpointing, timeout safeguards and expenditure monitoring. Do not initiate paid execution until the principal-scientist audit and owner authorization.",
+  "checkpointing": {
+    "checkpoint_identity": "campaign_id",
+    "completed_component_resume": "requires --resume and a new invocation identity",
+    "component_timing_checkpoint": "checkpoints/<component_id>.timing.json",
+    "limitation": "The unit checkpoint is written after the complete contrast unit. A component interrupted before completion restarts that component, and the interrupted attempt is still billed.",
+    "unit_checkpoint_root": "checkpoints/<component_id>/"
+  },
+  "components": [
+    {
+      "component_id": "bootstrap_32_perm_0",
+      "n_bootstrap": 32,
+      "n_permutations": 0
+    },
+    {
+      "component_id": "bootstrap_128_perm_0",
+      "n_bootstrap": 128,
+      "n_permutations": 0
+    },
+    {
+      "component_id": "bootstrap_32_perm_2",
+      "n_bootstrap": 32,
+      "n_permutations": 2
+    },
+    {
+      "component_id": "bootstrap_32_perm_8",
+      "n_bootstrap": 32,
+      "n_permutations": 8
+    }
+  ],
+  "executed": false,
+  "execution_location": "standalone stage cancelled; no execution",
+  "paid_execution_authorized": false,
+  "previous_plan_command_issue": "The IPR-03-R5.1 calibration command requested --reservation-usd 0.50. The invocation limit is the timeout cost of $0.316512, so that reservation is refused.",
+  "proposed_ceiling_usd": 0.5,
+  "remote_output_path": "ipr03_r5_1/cpu_production_statistics_calibration/IPR-03-R5_3-calibration",
+  "replacement": "execution_records/ipr_03_r5_3/integrated_runtime_measurement.json",
+  "resource_limits": {
+    "ceiling_usd": 0.5,
+    "cpu_cores": 8,
+    "hourly_usd": 0.633024,
+    "memory_gib": 32,
+    "resource": "cpu",
+    "timeout_seconds": 1800
+  },
+  "runtime_supported_by_proposed_ceiling_seconds": 2843.494085532302,
+  "stage": "cpu_production_statistics_calibration",
+  "standalone_calibration_status": "cancelled",
+  "superseded_launch_commands": [
+    {
+      "command": ".venv/bin/python modal_jobs/ipr03_r5_stages.py --stage cpu_production_statistics_calibration --campaign-id IPR-03-R5_3-calibration --invocation-id IPR-03-R5_3-calibration-1 --assigned-component bootstrap_32_perm_0 --reservation-usd 0.316512",
+      "component_id": "bootstrap_32_perm_0",
+      "n_bootstrap": 32,
+      "n_permutations": 0,
+      "order": 1,
+      "requires_authorization": true,
+      "status": "cancelled; do not launch"
+    },
+    {
+      "command": ".venv/bin/python modal_jobs/ipr03_r5_stages.py --stage cpu_production_statistics_calibration --campaign-id IPR-03-R5_3-calibration --invocation-id IPR-03-R5_3-calibration-2 --assigned-component bootstrap_128_perm_0 --reservation-usd 0.316512 --resume",
+      "component_id": "bootstrap_128_perm_0",
+      "n_bootstrap": 128,
+      "n_permutations": 0,
+      "order": 2,
+      "requires_authorization": true,
+      "status": "cancelled; do not launch"
+    },
+    {
+      "command": ".venv/bin/python modal_jobs/ipr03_r5_stages.py --stage cpu_production_statistics_calibration --campaign-id IPR-03-R5_3-calibration --invocation-id IPR-03-R5_3-calibration-3 --assigned-component bootstrap_32_perm_2 --reservation-usd 0.316512 --resume",
+      "component_id": "bootstrap_32_perm_2",
+      "n_bootstrap": 32,
+      "n_permutations": 2,
+      "order": 3,
+      "requires_authorization": true,
+      "status": "cancelled; do not launch"
+    },
+    {
+      "command": ".venv/bin/python modal_jobs/ipr03_r5_stages.py --stage cpu_production_statistics_calibration --campaign-id IPR-03-R5_3-calibration --invocation-id IPR-03-R5_3-calibration-4 --assigned-component bootstrap_32_perm_8 --reservation-usd 0.316512 --resume",
+      "component_id": "bootstrap_32_perm_8",
+      "n_bootstrap": 32,
+      "n_permutations": 8,
+      "order": 4,
+      "requires_authorization": true,
+      "status": "cancelled; do not launch"
+    }
+  ],
+  "superseded_recovery_command": ".venv/bin/python modal_jobs/ipr03_r5_stages.py --stage cpu_production_statistics_calibration --recover --campaign-id IPR-03-R5_3-calibration --invocation-id <invocation-id>",
+  "task": "IPR-03-R5.3",
+  "timeout_cost_usd": 0.316512
+}

@@ -83,6 +83,11 @@ def run_calibration(
     *,
     unit_runner: Any | None = None,
 ) -> dict[str, Any]:
+    from routerinterp.representations.ipr03_r5.runtime_measurement import (
+        refuse_standalone_calibration,
+    )
+
+    refuse_standalone_calibration()
     output_dir = Path(str(payload["output_dir"]))
     output_dir.mkdir(parents=True, exist_ok=True)
     checkpoint_dir = output_dir / "checkpoints"

@@ -330,6 +330,28 @@ def gpu_engineering_worker(
                 "use EngineeringModel.run_abcd_pack"
             )
 
+        if payload.get("allow_test_fixture_loader") or "model_factory" in payload:
+            raise PreflightError(
+                "production GPU worker refuses fixture loader privileges in the payload"
+            )
+
+        if fixture_model is None:
+            from routerinterp.execution.budget_types import repo_root
+            from routerinterp.representations.ipr03_r5.routing_preflight import (
+                routing_integrity_preflight,
+            )
+
+            routing_integrity_preflight(
+                Path(
+                    str(
+                        payload.get("routing_trace_dir")
+                        or "/models/t012/T012-B-routing-extraction-pilot"
+                    )
+                ),
+                root=repo_root(),
+                output_dir=output_dir,
+            )
+
         model = _load_engineering_model(payload, fixture_model=fixture_model)
         dim = int(getattr(getattr(model, "cfg", None), "model_dim", 0) or 0)
         if dim <= 0:

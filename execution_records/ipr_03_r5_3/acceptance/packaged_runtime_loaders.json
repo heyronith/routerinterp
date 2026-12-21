@@ -1,0 +1,40 @@
+{
+  "committed_discovery_records": 840,
+  "git_checkout_present": false,
+  "git_on_path": false,
+  "ok": true,
+  "runtime_root": "/tmp/ipr03_r5_3_packaged",
+  "stages": {
+    "cpu_production_statistics_calibration": {
+      "loader": "_packaged_production_inputs used by run_calibration",
+      "n_records": 840,
+      "ok": true
+    },
+    "cpu_statistical_analysis": {
+      "loader": "_packaged_production_inputs and verify_input_integrity",
+      "n_records": 840,
+      "natural_contrasts_loaded": true,
+      "ok": true
+    },
+    "gpu_engineering_validation": {
+      "loader": "routing_integrity_preflight, load_authenticated_discovery and authenticate_engineering_inputs",
+      "matching_frozen_hashes": 120,
+      "ok": true,
+      "preflight_verified_records": 120,
+      "selected_expert_id": 4,
+      "selection_matches_frozen": true
+    },
+    "routing_reextraction": {
+      "executed_reextraction": false,
+      "loader": "reextraction_targets",
+      "n_targets": 600,
+      "ok": true
+    },
+    "routing_trace_audit": {
+      "loader": "audit_routing_trace_directory and select_engineering_expert",
+      "n_routing_files_present": 120,
+      "ok": true,
+      "selected_expert_id": 4
+    }
+  }
+}

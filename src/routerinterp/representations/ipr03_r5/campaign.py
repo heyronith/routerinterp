@@ -238,10 +238,21 @@ def settle_invocation(
             invocation = ledger["campaigns"][campaign_id]["invocations"][invocation_id]
         except KeyError as exc:
             raise PreflightError("settlement refers to an unknown invocation") from exc
-        invocation["settled_usd"] = format(Decimal(str(settled_usd)), "f")
+        amount = Decimal(str(settled_usd))
+        if not amount.is_finite() or amount < 0:
+            raise PreflightError("settled expenditure must be finite and nonnegative")
+        invocation["settled_usd"] = format(amount, "f")
         invocation["status"] = "settled"
+        committed = Decimal("0")
+        for campaign in ledger["campaigns"].values():
+            for row in campaign["invocations"].values():
+                if row.get("settled_usd") is not None:
+                    committed += Decimal(str(row["settled_usd"]))
+                else:
+                    committed += Decimal(str(row["reserved_usd"]))
+        ledger["committed_usd"] = format(committed, "f")
         path.write_text(json.dumps(ledger, indent=2, sort_keys=True) + "\n")
-    return invocation
+    return {**invocation, "committed_usd": ledger["committed_usd"]}
 
 
 def checkpoint_identity(

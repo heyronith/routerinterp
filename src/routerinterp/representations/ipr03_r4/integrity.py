@@ -8,7 +8,6 @@ from __future__ import annotations
 
 import hashlib
 import json
-import subprocess
 from collections import Counter
 from functools import lru_cache
 from pathlib import Path
@@ -17,7 +16,6 @@ from typing import Any
 import numpy as np
 
 from routerinterp.execution.budget import PreflightError
-from routerinterp.execution.budget_types import repo_root
 from routerinterp.representations.ipr03_r4.spec import (
     ANALYSIS_ITERATIONS,
     EXPECTED_CATEGORY_COUNT,
@@ -43,59 +41,31 @@ def _manifest_digest(manifest: dict[str, Any]) -> str:
 
 
 @lru_cache(maxsize=1)
-def _tracked_files() -> frozenset[str]:
-    root = repo_root()
-    try:
-        out = subprocess.check_output(
-            ["git", "ls-files", str(COMMITTED_EXTRACTION_ROOT)],
-            cwd=root,
-            text=True,
-        )
-    except (OSError, subprocess.CalledProcessError) as exc:
-        raise PreflightError(
-            f"cannot list committed discovery evidence: {exc}"
-        ) from exc
-    return frozenset(line.strip() for line in out.splitlines() if line.strip())
-
-
-@lru_cache(maxsize=1)
 def load_committed_discovery_evidence() -> dict[str, dict[str, Any]]:
-    """Load committed primary discovery records and their iteration activations."""
-    root = repo_root()
-    evidence: dict[str, dict[str, Any]] = {}
-    tracked = _tracked_files()
+    """Load primary discovery records authenticated by the pinned manifest.
+
+    Authentication uses the pinned manifest and file hashes. It does not invoke
+    Git, so it works in the packaged Modal runtime.
+    """
+    from routerinterp.representations.ipr03_r4.benchmark import (
+        DISCOVERY_RECORDS,
+        load_manifest_authenticated_evidence,
+        runtime_root,
+    )
+
+    root = runtime_root()
     directory = root / COMMITTED_EXTRACTION_ROOT
     if not directory.is_dir():
         raise PreflightError(f"committed discovery evidence missing: {directory}")
-    for path in sorted(directory.glob("ep-discovery-*.json")):
-        rel = str(path.relative_to(root))
-        if rel not in tracked:
-            raise PreflightError(f"discovery evidence is not committed: {rel}")
-        raw = path.read_bytes()
-        record = json.loads(raw)
-        rid = str(record.get("record_id") or "")
-        if not rid:
-            continue
-        iterations = {}
-        for item in (record.get("capture") or {}).get("iterations") or []:
-            iterations[int(item["recurrent_iteration"])] = {
-                "last_token_values": item.get("last_token_values"),
-                "last_token_sha256": item.get("last_token_sha256"),
-            }
-        evidence[rid] = {
-            "path": rel,
-            "file_sha256": hashlib.sha256(raw).hexdigest(),
-            "text_sha256": record.get("text_sha256"),
-            "research_category": record.get("research_category"),
-            "partition": record.get("partition"),
-            "pool": record.get("pool"),
-            "topic": record.get("topic_or_scenario_family"),
-            "last_token_index": record.get("last_token_index"),
-            "token_ids": (record.get("token_metadata") or {}).get("token_ids"),
-            "iterations": iterations,
-        }
-    if not evidence:
-        raise PreflightError("committed discovery evidence contains no records")
+    evidence = load_manifest_authenticated_evidence(root)
+    if len(evidence) != DISCOVERY_RECORDS:
+        raise PreflightError(
+            f"committed discovery evidence contains {len(evidence)} records, "
+            f"expected {DISCOVERY_RECORDS}"
+        )
+    for rid, row in evidence.items():
+        if row.get("partition") != "discovery" or row.get("pool") != "primary":
+            raise PreflightError(f"record {rid} is not primary discovery evidence")
     return evidence
 
 
@@ -205,10 +175,15 @@ def _production_integrity(payload: dict[str, Any]) -> dict[str, Any]:
     committed = payload["committed_manifest"]
     if committed.get("input_mode") == "fixture":
         raise PreflightError("production input refuses a fixture manifest")
-    if "expected_category_count" in payload or "expected_category_count" in committed:
-        supplied = payload.get(
-            "expected_category_count", committed.get("expected_category_count")
+    supplied_values = [
+        value
+        for value in (
+            payload.get("expected_category_count"),
+            committed.get("expected_category_count"),
         )
+        if value is not None
+    ]
+    for supplied in supplied_values:
         if int(supplied) != EXPECTED_CATEGORY_COUNT:
             raise PreflightError(
                 "production category count cannot be overridden: "

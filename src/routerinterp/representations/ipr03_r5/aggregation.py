@@ -312,7 +312,10 @@ def aggregate_complete_workload(
                 f"checkpoint set contains unexpected chunks: {unexpected_chunks}"
             )
 
-    missing_units = [uid for uid in expected if uid not in set(seen_units)]
+    # Completed units bound individually remain available for aggregation even
+    # when their chunk stopped before its chunk checkpoint was written.
+    covered_units = set(seen_units) | set(data.get("units") or {})
+    missing_units = [uid for uid in expected if uid not in covered_units]
     missing_chunks: list[str] = []
     if expected_chunk_ids is not None:
         missing_chunks = [cid for cid in expected_chunk_ids if cid not in chunks]
@@ -322,7 +325,7 @@ def aggregate_complete_workload(
             "complete": False,
             "missing_unit_ids": missing_units,
             "missing_chunk_ids": missing_chunks,
-            "completed_unit_ids": sorted(set(seen_units)),
+            "completed_unit_ids": sorted(covered_units),
             "direction_export": False,
             "artifact_lock": False,
         }

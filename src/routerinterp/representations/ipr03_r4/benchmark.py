@@ -446,11 +446,17 @@ def load_manifest_authenticated_evidence(root: Path) -> dict[str, dict[str, Any]
                 "last_token_values": values,
                 "last_token_sha256": expected,
             }
+        if not rid:
+            raise PreflightError(f"discovery evidence has no record_id: {rel}")
+        if rid in evidence:
+            raise PreflightError(f"duplicate discovery evidence record_id: {rid}")
         evidence[rid] = {
             "path": rel,
             "file_sha256": digest,
             "text_sha256": record.get("text_sha256"),
             "research_category": record.get("research_category"),
+            "partition": record.get("partition"),
+            "pool": record.get("pool"),
             "topic": record.get("topic_or_scenario_family"),
             "last_token_index": record.get("last_token_index"),
             "token_ids": (record.get("token_metadata") or {}).get("token_ids"),

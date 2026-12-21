@@ -3,9 +3,6 @@
 from __future__ import annotations
 
 import json
-import time
-import traceback
-from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -32,14 +29,6 @@ def _read(path: Path) -> dict[str, Any]:
     if not path.is_file():
         return {}
     return json.loads(path.read_text(encoding="utf-8"))
-
-
-def _write(path: Path, record: dict[str, Any]) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(
-        json.dumps(record, indent=2, sort_keys=True, default=str) + "\n",
-        encoding="utf-8",
-    )
 
 
 def persisted_identity(directory: Path) -> dict[str, Any]:
@@ -95,107 +84,14 @@ def recover_audit(
 
     This function never calls ``backend.spawn``.
     """
-    directory = Path(directory)
-    identity = persisted_identity(directory)
-    app_id = str(identity.get("app_id") or "")
-    fc_id = str(identity.get("function_call_id") or "")
-    recovery_dir = (
-        directory / "recovery" / datetime.now(UTC).strftime("%Y%m%dT%H%M%S%fZ")
+    from routerinterp.representations.ipr03_r5.stage_recovery import recover_stage
+
+    persisted_identity(directory)
+    return recover_stage(
+        directory,
+        backend=backend,
+        remote_volume_path=remote_volume_path,
+        invocation_id=AUTHORIZED_INVOCATION_ID,
+        campaign_id=AUTHORIZED_CAMPAIGN_ID,
+        poll_timeout_seconds=poll_timeout_seconds,
     )
-    recovery_dir.mkdir(parents=True, exist_ok=False)
-    record: dict[str, Any] = {
-        "identity": identity,
-        "spawn_called": False,
-        "duplicate_worker_launched": False,
-        "started_at": time.time(),
-    }
-    _write(recovery_dir / "recovery_identity.json", record)
-    if not app_id:
-        record["status"] = "no_persisted_app_id"
-        record["note"] = "No app ID was persisted. Recovery refuses to launch a worker."
-        _write(recovery_dir / "recovery.json", record)
-        return record
-
-    monitor: dict[str, Any]
-    if fc_id:
-        try:
-            result = backend.poll_call(fc_id, timeout_seconds=poll_timeout_seconds)
-            monitor = {"ok": True, "function_call_id": fc_id, "result": result}
-        except BaseException as exc:  # noqa: BLE001
-            monitor = {
-                "ok": False,
-                "function_call_id": fc_id,
-                "error": f"{type(exc).__name__}: {exc}",
-                "traceback": traceback.format_exc(),
-            }
-    else:
-        monitor = {
-            "ok": False,
-            "function_call_id": None,
-            "error": (
-                "function call ID was not persisted; recovery did not start a call"
-            ),
-        }
-    _write(recovery_dir / "monitor.json", monitor)
-
-    try:
-        stop = backend.stop_app(app_id)
-    except Exception as exc:  # noqa: BLE001
-        stop = {
-            "ok": False,
-            "verified": False,
-            "app_id": app_id,
-            "error": f"{type(exc).__name__}: {exc}",
-        }
-    _write(recovery_dir / "stop_and_verify.json", stop)
-
-    try:
-        billing = backend.capture_billing(app_id)
-    except Exception as exc:  # noqa: BLE001
-        billing = {
-            "ok": False,
-            "app_id": app_id,
-            "measured_usd": None,
-            "error": f"{type(exc).__name__}: {exc}",
-        }
-    _write(recovery_dir / "billing.json", billing)
-
-    retrieve_dir = recovery_dir / "retrieved"
-    try:
-        retrieve = backend.volume_get(remote_volume_path, retrieve_dir)
-    except Exception as exc:  # noqa: BLE001
-        retrieve = {"returncode": 1, "error": f"{type(exc).__name__}: {exc}"}
-    _write(recovery_dir / "retrieve.json", retrieve)
-
-    from routerinterp.representations.ipr03_r5.lifecycle import (
-        mark_initial_billing_provisional,
-        verify_retrieved_stage_artifacts,
-    )
-
-    verification: dict[str, Any]
-    try:
-        verification = verify_retrieved_stage_artifacts(
-            retrieve_dir,
-            run_id=AUTHORIZED_INVOCATION_ID,
-            remote_volume_path=remote_volume_path,
-            campaign_id=AUTHORIZED_CAMPAIGN_ID,
-        )
-    except Exception as exc:  # noqa: BLE001
-        verification = {"ok": False, "error": f"{type(exc).__name__}: {exc}"}
-    _write(recovery_dir / "stage_artifact_verification.json", verification)
-    if (recovery_dir / "billing.json").is_file():
-        mark_initial_billing_provisional(recovery_dir)
-    record.update(
-        {
-            "status": "recovered",
-            "monitor_ok": bool(monitor.get("ok")),
-            "termination": stop,
-            "billing": billing,
-            "retrieval": retrieve,
-            "artifact_verification": verification,
-            "recovery_directory": str(recovery_dir),
-            "finished_at": time.time(),
-        }
-    )
-    _write(recovery_dir / "recovery.json", record)
-    return record

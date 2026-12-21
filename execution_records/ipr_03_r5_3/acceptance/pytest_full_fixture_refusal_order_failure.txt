@@ -1,0 +1,50 @@
+.................................s........F............................. [  6%]
+........................................................................ [ 12%]
+........................................................................ [ 19%]
+........................................................................ [ 25%]
+........................................................................ [ 32%]
+........................................................................ [ 38%]
+....................s................................................... [ 45%]
+........................................................................ [ 51%]
+........................................................................ [ 58%]
+........................................................................ [ 64%]
+........................................................................ [ 71%]
+........................................................................ [ 77%]
+................s....................................................... [ 84%]
+........................................................................ [ 90%]
+........................................................................ [ 97%]
+............................                                             [100%]
+=================================== FAILURES ===================================
+_________________ test_unauthorized_fixture_loader_is_refused __________________
+
+tmp_path = PosixPath('/private/var/folders/8g/l5nm356n3kz0qlghrlwq_9yh0000gn/T/pytest-of-ronny/pytest-1170/test_unauthorized_fixture_load0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10f9e4980>
+
+    def test_unauthorized_fixture_loader_is_refused(tmp_path, monkeypatch):
+        monkeypatch.setattr(gpu_worker, "gpu_engineering_permitted", lambda: True)
+>       with pytest.raises(PreflightError, match="fixture loader"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'fixture loader'
+E         Actual message: 'routing trace missing for expert selection: ep-discovery-calmness-11ddec92-03c3ccdaea2f'
+
+tests/test_ipr03_r41_acceptance.py:227: AssertionError
+=============================== warnings summary ===============================
+src/routerinterp/datasets/isolation.py:17
+  /Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/src/routerinterp/datasets/isolation.py:17: PytestCollectionWarning: cannot collect test class 'PartitionSealedError' because it has a __init__ constructor (from: tests/test_t011.py)
+    class PartitionSealedError(RuntimeError):
+
+tests/test_t011_r1.py::test_tfidf_zero_count_matches_original_values
+tests/test_t012_c.py::test_confounds_and_ensembles
+tests/test_t012_c.py::test_corrected_smoke_and_refuse_paid
+tests/test_t012_c.py::test_prep_archive
+tests/test_t012_d.py::test_calibration_smoke_and_isolated
+tests/test_t012_d.py::test_prep_archive
+tests/test_t012_d.py::test_modal_d_lifecycle_mocked
+tests/test_t012_d_r1.py::test_modal_lifecycle_with_gates
+  /Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/src/routerinterp/representations/t011/lexical.py:56: RuntimeWarning: divide by zero encountered in log
+    tf = np.where(bow_counts > 0, 1.0 + np.log(bow_counts), 0.0)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_ipr03_r41_acceptance.py::test_unauthorized_fixture_loader_is_refused

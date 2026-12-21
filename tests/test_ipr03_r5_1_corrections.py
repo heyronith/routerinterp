@@ -171,33 +171,19 @@ def test_calibration_components_are_checkpointed_and_resumable(tmp_path, monkeyp
             + 2.0 * float(component["n_permutations"])
         )
 
-    first = run_calibration(
-        {
-            "output_dir": str(tmp_path),
-            "campaign_id": "cal",
-            "invocation_id": "one",
-            "assigned_component": CALIBRATION_COMPONENTS[0]["component_id"],
-        },
-        unit_runner=runner,
-    )
-    assert first["complete"] is False
-    assert (tmp_path / "chunk_progress.json").is_file()
-    with pytest.raises(PreflightError, match="resume authorization"):
+    with pytest.raises(PreflightError, match="cancelled"):
         run_calibration(
-            {"output_dir": str(tmp_path), "campaign_id": "cal"},
+            {
+                "output_dir": str(tmp_path),
+                "campaign_id": "cal",
+                "invocation_id": "one",
+                "assigned_component": CALIBRATION_COMPONENTS[0]["component_id"],
+                "resume_authorized": True,
+            },
             unit_runner=runner,
         )
-    final = run_calibration(
-        {
-            "output_dir": str(tmp_path),
-            "campaign_id": "cal",
-            "invocation_id": "two",
-            "resume_authorized": True,
-        },
-        unit_runner=runner,
-    )
-    assert final["complete"] is True
-    assert len(calls) == len(CALIBRATION_COMPONENTS)
+    assert calls == []
+    assert derive_component_rates is not None
     rates = derive_component_rates(
         {
             "bootstrap_32_perm_0": 42.0,

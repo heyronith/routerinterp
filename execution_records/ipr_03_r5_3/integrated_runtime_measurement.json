@@ -1,0 +1,44 @@
+{
+  "authorization_required": "principal-scientist audit and owner authorization",
+  "executed": false,
+  "expenditure_monitoring": {
+    "cpu_cores": 8,
+    "hourly_usd": 0.633024,
+    "lifecycle": "launch, monitor, stop and verify, billing capture, retrieval",
+    "memory_gib": 32,
+    "settlement": "committed expenditure is recomputed from settled amounts and outstanding reservations",
+    "stage_ceiling_usd": 25.0,
+    "timeout_cost_per_invocation_usd": 1.266048
+  },
+  "paid_execution_authorized": false,
+  "prepared_first_chunk_command_not_authorized": ".venv/bin/python modal_jobs/ipr03_r5_stages.py --stage cpu_statistical_analysis --campaign-id IPR-03-R5_3-production --invocation-id IPR-03-R5_3-production-1 --assigned-chunk chunk_0000 --selected-iteration 0 --reservation-usd 1.266048",
+  "prepared_later_chunk_command_not_authorized": ".venv/bin/python modal_jobs/ipr03_r5_stages.py --stage cpu_statistical_analysis --campaign-id IPR-03-R5_3-production --invocation-id <new-invocation-id> --assigned-chunk <later-chunk-id> --selected-iteration 0 --reservation-usd 1.266048 --resume",
+  "production_execution": "sequential units, so completed units are preserved individually",
+  "runtime_measurement": {
+    "artifact": "production_runtime_measurement.json in the campaign output directory",
+    "assigned_chunk": "chunk_0000",
+    "location": "first authorized production-analysis chunk",
+    "n_bootstrap": 2000,
+    "n_permutations": 200,
+    "stage": "cpu_statistical_analysis",
+    "statistical_settings": "frozen production settings; no reduced bootstrap or permutation counts",
+    "units_in_first_chunk": 1
+  },
+  "standalone_cpu_production_statistics_calibration": "cancelled",
+  "subsequent_chunks": {
+    "aggregation": "bound completed units remain available for aggregation, including units whose chunk stopped before its chunk checkpoint",
+    "completed_units": "each completed unit is hash-bound and committed to the volume before the next unit starts",
+    "first_chunk_identity_retained": "chunk_0000 contains the first production unit",
+    "plan": "derived from the measured duration of the first production unit",
+    "resume": "requires --resume and a new invocation identity in the same campaign"
+  },
+  "task": "IPR-03-R5.3",
+  "timeout_safeguards": {
+    "between_units": "a later unit is not started when elapsed time plus the measured unit duration would exceed the chunk limit",
+    "chunk_limit_rule": "50% of the worker timeout",
+    "chunk_limit_seconds": 3600,
+    "incomplete_first_unit": "a unit interrupted before completion has no unit checkpoint and is repeated on an authorized resume",
+    "measured_unit_above_limit": "later chunks are refused and the completed first-chunk computation remains preserved",
+    "worker_timeout_seconds": 7200
+  }
+}

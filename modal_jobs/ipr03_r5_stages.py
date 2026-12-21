@@ -53,6 +53,11 @@ PACKAGED_INPUTS = (
         "file",
     ),
     (
+        "execution_records/ipr_03_r5/routing_trace_local_audit.json",
+        "/root/execution_records/ipr_03_r5/routing_trace_local_audit.json",
+        "file",
+    ),
+    (
         "execution_records/ipr_03_r4_2/lifecycle/cpu/"
         "IPR-03-R4.2-cpu-benchmark/retrieved/"
         "IPR-03-R4_2-cpu-benchmark-80b31767ed7a/benchmark.json",
@@ -93,15 +98,11 @@ def require_stage_authorized(stage: str) -> None:
     if stage == "gpu_engineering_validation":
         require_gpu_authorized()
     elif stage == "cpu_production_statistics_calibration":
-        from routerinterp.representations.ipr03_r5.calibration import (
-            calibration_permitted,
+        from routerinterp.representations.ipr03_r5.runtime_measurement import (
+            refuse_standalone_calibration,
         )
 
-        if not calibration_permitted():
-            raise PreflightError(
-                "production-statistics calibration refused: "
-                "separate authorization required"
-            )
+        refuse_standalone_calibration()
     elif stage == "routing_reextraction":
         from routerinterp.representations.ipr03_r5.reextraction import (
             reextraction_permitted,
@@ -146,6 +147,12 @@ def _bind_stage_identity(payload: dict[str, Any], stage: str, output_dir: Path) 
     )
 
 
+from routerinterp.representations.ipr03_r5.failure_artifacts import (  # noqa: E402
+    sealed_stage_worker,
+)
+
+
+@sealed_stage_worker("routing_trace_audit")
 def routing_trace_audit_worker(payload: dict[str, Any]) -> dict[str, Any]:
     require_stage_authorized("routing_trace_audit")
     from routerinterp.representations.ipr03_r5.audit_authorization import (
@@ -279,6 +286,7 @@ def _campaign(payload: dict[str, Any]) -> str:
     return str(payload.get("campaign_id") or payload["run_id"])
 
 
+@sealed_stage_worker("cpu_statistical_analysis")
 def cpu_stage_worker(payload: dict[str, Any]) -> dict[str, Any]:
     require_stage_authorized("cpu_statistical_analysis")
     from routerinterp.representations.ipr03_r2.cpu_worker import cpu_analysis_worker
@@ -304,6 +312,7 @@ def cpu_stage_worker(payload: dict[str, Any]) -> dict[str, Any]:
     )
 
 
+@sealed_stage_worker("gpu_engineering_validation")
 def gpu_stage_worker(payload: dict[str, Any]) -> dict[str, Any]:
     require_stage_authorized("gpu_engineering_validation")
     from routerinterp.representations.ipr03_r2.gpu_worker import gpu_engineering_worker
@@ -330,7 +339,13 @@ def gpu_stage_worker(payload: dict[str, Any]) -> dict[str, Any]:
     )
 
 
+@sealed_stage_worker("cpu_production_statistics_calibration")
 def calibration_stage_worker(payload: dict[str, Any]) -> dict[str, Any]:
+    from routerinterp.representations.ipr03_r5.runtime_measurement import (
+        refuse_standalone_calibration,
+    )
+
+    refuse_standalone_calibration()
     require_stage_authorized("cpu_production_statistics_calibration")
     from routerinterp.representations.ipr03_r5.calibration import run_calibration
 
@@ -352,6 +367,7 @@ def calibration_stage_worker(payload: dict[str, Any]) -> dict[str, Any]:
     )
 
 
+@sealed_stage_worker("routing_reextraction")
 def reextraction_stage_worker(payload: dict[str, Any]) -> dict[str, Any]:
     require_stage_authorized("routing_reextraction")
     from routerinterp.representations.ipr03_r5.reextraction import (
@@ -390,6 +406,7 @@ def reextraction_stage_worker(payload: dict[str, Any]) -> dict[str, Any]:
     return result
 
 
+@sealed_stage_worker("routing_trace_audit")
 def audit_stage_worker(payload: dict[str, Any]) -> dict[str, Any]:
     run_id = _campaign(payload)
     remote = remote_output_path("routing_trace_audit", run_id)
@@ -763,26 +780,50 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
     if args.recover:
-        if args.stage != "routing_trace_audit":
-            raise PreflightError("recovery is available only for the routing audit")
         from routerinterp.representations.ipr03_r4.lifecycle import (
             ProductionModalBackend,
         )
-        from routerinterp.representations.ipr03_r5.audit_authorization import (
-            AUTHORIZED_CAMPAIGN_ID,
-        )
-        from routerinterp.representations.ipr03_r5.audit_recovery import (
-            lifecycle_directory,
-            recover_audit,
-        )
 
-        recovered = recover_audit(
-            lifecycle_directory(ROOT),
-            backend=ProductionModalBackend(),
-            remote_volume_path=remote_output_path(
-                "routing_trace_audit", AUTHORIZED_CAMPAIGN_ID
-            ),
-        )
+        if args.stage == "routing_trace_audit":
+            from routerinterp.representations.ipr03_r5.audit_authorization import (
+                AUTHORIZED_CAMPAIGN_ID,
+            )
+            from routerinterp.representations.ipr03_r5.audit_recovery import (
+                lifecycle_directory,
+                recover_audit,
+            )
+
+            recovered = recover_audit(
+                lifecycle_directory(ROOT),
+                backend=ProductionModalBackend(),
+                remote_volume_path=remote_output_path(
+                    "routing_trace_audit", AUTHORIZED_CAMPAIGN_ID
+                ),
+            )
+        else:
+            from routerinterp.representations.ipr03_r5.campaign import safe_identity
+            from routerinterp.representations.ipr03_r5.stage_recovery import (
+                recover_stage,
+            )
+
+            if args.stage not in STAGES:
+                raise PreflightError("recovery requires a known stage")
+            recovery_invocation = args.invocation_id or args.run_id
+            if not recovery_invocation:
+                raise PreflightError("recovery requires an invocation identity")
+            recovery_invocation = safe_identity(recovery_invocation)
+            recovery_campaign = safe_identity(args.campaign_id or recovery_invocation)
+            recovered = recover_stage(
+                ROOT
+                / "execution_records/ipr_03_r5_1/lifecycle"
+                / args.stage
+                / recovery_campaign
+                / recovery_invocation,
+                backend=ProductionModalBackend(),
+                remote_volume_path=remote_output_path(args.stage, recovery_campaign),
+                invocation_id=recovery_invocation,
+                campaign_id=recovery_campaign,
+            )
         print(json.dumps(recovered, indent=2, sort_keys=True, default=str))
         return 0
     if args.describe or args.stage is None:

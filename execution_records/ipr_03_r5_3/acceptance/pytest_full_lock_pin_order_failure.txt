@@ -1,0 +1,64 @@
+.................................s...................................... [  6%]
+........................................................................ [ 12%]
+.............................F.......................................... [ 19%]
+........................................................................ [ 25%]
+........................................................................ [ 32%]
+........................................................................ [ 38%]
+.......................s................................................ [ 45%]
+........................................................................ [ 51%]
+........................................................................ [ 58%]
+........................................................................ [ 64%]
+........................................................................ [ 71%]
+........................................................................ [ 77%]
+...................s.................................................... [ 84%]
+........................................................................ [ 90%]
+........................................................................ [ 97%]
+...............................                                          [100%]
+=================================== FAILURES ===================================
+_______ test_first_production_chunk_measures_runtime_and_preserves_unit ________
+
+tmp_path = PosixPath('/private/var/folders/8g/l5nm356n3kz0qlghrlwq_9yh0000gn/T/pytest-of-ronny/pytest-1178/test_first_production_chunk_me0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12715ad80>
+
+    def test_first_production_chunk_measures_runtime_and_preserves_unit(
+        tmp_path, monkeypatch
+    ):
+        from routerinterp.representations.ipr03_r2 import cpu_worker
+        from routerinterp.representations.ipr03_r4.spec import (
+            N_BOOTSTRAP_DEFAULT,
+            N_PERMUTATIONS_DEFAULT,
+        )
+        from routerinterp.representations.ipr03_r5 import cpu_units
+        from routerinterp.representations.ipr03_r5.aggregation import load_bindings
+    
+        monkeypatch.setattr(cpu_worker, "cpu_analysis_permitted", lambda: True)
+        calls = []
+        monkeypatch.setattr(cpu_units, "execute_cpu_unit", _fake_unit(calls))
+        output = tmp_path / "production"
+    
+>       with pytest.raises(PreflightError, match="first production-analysis chunk"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'first production-analysis chunk'
+E         Actual message: 'methodology lock external digest mismatch: expected=d434fcd7a5180f07ce5c397077f4ee254256cb61bbb174fa9563015f79edfdaa got=794a350dc547f587d603973e5df0b3e9b0439042857f4db64e9f27f8baf4b6c4'
+
+tests/test_ipr03_r5_3_runtime.py:463: AssertionError
+=============================== warnings summary ===============================
+src/routerinterp/datasets/isolation.py:17
+  /Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/src/routerinterp/datasets/isolation.py:17: PytestCollectionWarning: cannot collect test class 'PartitionSealedError' because it has a __init__ constructor (from: tests/test_t011.py)
+    class PartitionSealedError(RuntimeError):
+
+tests/test_t011_r1.py::test_tfidf_zero_count_matches_original_values
+tests/test_t012_c.py::test_confounds_and_ensembles
+tests/test_t012_c.py::test_corrected_smoke_and_refuse_paid
+tests/test_t012_c.py::test_prep_archive
+tests/test_t012_d.py::test_calibration_smoke_and_isolated
+tests/test_t012_d.py::test_prep_archive
+tests/test_t012_d.py::test_modal_d_lifecycle_mocked
+tests/test_t012_d_r1.py::test_modal_lifecycle_with_gates
+  /Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/src/routerinterp/representations/t011/lexical.py:56: RuntimeWarning: divide by zero encountered in log
+    tf = np.where(bow_counts > 0, 1.0 + np.log(bow_counts), 0.0)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_ipr03_r5_3_runtime.py::test_first_production_chunk_measures_runtime_and_preserves_unit
