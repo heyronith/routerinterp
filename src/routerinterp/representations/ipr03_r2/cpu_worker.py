@@ -159,7 +159,20 @@ def cpu_analysis_worker(
     output_dir.mkdir(parents=True, exist_ok=True)
     failure_dir = output_dir / "failures"
     try:
-        if not cpu_analysis_permitted():
+        if not fixture_inputs:
+            from routerinterp.representations.ipr03_r5.production_authorization import (
+                require_first_production_chunk_authorized,
+            )
+
+            require_first_production_chunk_authorized(payload)
+            execution_git_sha = str(payload.get("execution_git_sha") or "")
+            if len(execution_git_sha) != 40 or any(
+                ch not in "0123456789abcdef" for ch in execution_git_sha
+            ):
+                raise PreflightError(
+                    "production analysis requires the exact execution git SHA"
+                )
+        elif not cpu_analysis_permitted():
             raise PreflightError(
                 "IPR-03 CPU analysis worker refused: authorization flags not set"
             )
@@ -235,6 +248,11 @@ def cpu_analysis_worker(
                     "n_bootstrap": n_boot,
                     "n_permutations": n_perm,
                     "selected_iteration": selected_iteration,
+                    **(
+                        {"execution_git_sha": payload.get("execution_git_sha")}
+                        if not fixture_inputs
+                        else {}
+                    ),
                 },
             )
         max_workers = int(payload.get("max_workers") or DEFAULT_MAX_WORKERS)
@@ -278,6 +296,33 @@ def cpu_analysis_worker(
                 output_dir,
                 binding_sha256=preliminary_binding["binding_sha256"],
             )
+            if runtime_measurement is None:
+                from routerinterp.representations.ipr03_r5.aggregation import (
+                    frozen_unit_ids,
+                )
+                from routerinterp.representations.ipr03_r5.runtime_measurement import (
+                    load_unit_timing,
+                )
+
+                sidecar = load_unit_timing(
+                    output_dir / "checkpoints",
+                    unit_id=frozen_unit_ids()[0],
+                    binding_sha256=preliminary_binding["binding_sha256"],
+                )
+                if sidecar is not None:
+                    runtime_measurement = {
+                        **sidecar,
+                        "source": "completed-unit timing stored alongside checkpoint",
+                        "seconds_per_unit": float(sidecar["seconds"]),
+                        "unit_timings": [sidecar],
+                        "recovered_from_unit_timing": True,
+                    }
+                    recovered_path = output_dir / "production_runtime_measurement.json"
+                    recovered_path.write_text(
+                        json.dumps(runtime_measurement, indent=2, sort_keys=True)
+                        + "\n",
+                        encoding="utf-8",
+                    )
             if runtime_measurement is not None:
                 if (
                     int(runtime_measurement["n_bootstrap"]) != n_boot
@@ -550,6 +595,45 @@ def cpu_analysis_worker(
                     output = execute_cpu_unit(item)
                     duration = _time.perf_counter() - unit_started
                     outputs.append(output)
+                    checkpoint_file = checkpoint_root / f"chunk_{uid}.json"
+                    if checkpoint_file.is_file():
+                        checkpoint_payload = json.loads(
+                            checkpoint_file.read_text(encoding="utf-8")
+                        )
+                        checkpoint_payload["execution_git_sha"] = payload.get(
+                            "execution_git_sha"
+                        )
+                        checkpoint_payload["invocation_id"] = payload.get(
+                            "invocation_id"
+                        )
+                        checkpoint_payload["campaign_id"] = payload.get("campaign_id")
+                        checkpoint_file.write_text(
+                            json.dumps(
+                                checkpoint_payload,
+                                indent=2,
+                                sort_keys=True,
+                                default=str,
+                            )
+                            + "\n",
+                            encoding="utf-8",
+                        )
+                    from routerinterp.representations.ipr03_r5 import (
+                        runtime_measurement as timing_module,
+                    )
+
+                    write_unit_timing = timing_module.write_unit_timing
+
+                    timing_record = write_unit_timing(
+                        checkpoint_root,
+                        unit_id=uid,
+                        seconds=duration,
+                        n_bootstrap=n_boot,
+                        n_permutations=n_perm,
+                        binding_sha256=binding["binding_sha256"],
+                        execution_git_sha=payload.get("execution_git_sha"),
+                        invocation_id=payload.get("invocation_id"),
+                        campaign_id=payload.get("campaign_id"),
+                    )
                     bind_unit_checkpoint(checkpoint_root, unit_id=uid, binding=binding)
                     completed_in_chunk.append(uid)
                     unit_timings.append(
@@ -558,6 +642,9 @@ def cpu_analysis_worker(
                             "seconds": duration,
                             "n_bootstrap": n_boot,
                             "n_permutations": n_perm,
+                            "checkpoint_sha256": timing_record["checkpoint_sha256"],
+                            "timing_path": f"checkpoints/chunk_{uid}.timing.json",
+                            "execution_git_sha": payload.get("execution_git_sha"),
                         }
                     )
                     if measured_unit is None:
@@ -623,6 +710,7 @@ def cpu_analysis_worker(
                         limit_fraction=float(_LIMIT_FRACTION),
                         invocation_id=payload.get("invocation_id"),
                         campaign_id=payload.get("campaign_id"),
+                        execution_git_sha=payload.get("execution_git_sha"),
                     )
             else:
                 for uid in chunk["unit_ids"]:
@@ -680,6 +768,7 @@ def cpu_analysis_worker(
             partial["campaign_id"] = payload.get("campaign_id")
             partial["invocation_id"] = payload.get("invocation_id")
             partial["output_path"] = payload.get("output_path")
+            partial["execution_git_sha"] = payload.get("execution_git_sha")
             (output_dir / "chunk_progress.json").write_text(
                 json.dumps(partial, indent=2, sort_keys=True, default=str) + "\n",
                 encoding="utf-8",
@@ -798,6 +887,7 @@ def cpu_analysis_worker(
         summary["campaign_id"] = payload.get("campaign_id")
         summary["invocation_id"] = payload.get("invocation_id")
         summary["output_path"] = payload.get("output_path")
+        summary["execution_git_sha"] = payload.get("execution_git_sha")
         if (output_dir / "chunk_progress.json").is_file():
             (output_dir / "chunk_progress.json").unlink()
         summary["parallel_backend"] = "ProcessPoolExecutor"
@@ -823,6 +913,9 @@ def cpu_analysis_worker(
             "task": TASK_ID,
             "error": {"type": type(exc).__name__, "message": str(exc)},
             "traceback": traceback.format_exc(),
+            "execution_git_sha": payload.get("execution_git_sha"),
+            "campaign_id": payload.get("campaign_id"),
+            "invocation_id": payload.get("invocation_id"),
         }
         (failure_dir / "worker_failure.json").write_text(
             json.dumps(evidence, indent=2, sort_keys=True) + "\n",

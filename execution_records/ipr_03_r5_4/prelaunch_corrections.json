@@ -1,0 +1,51 @@
+{
+  "task": "IPR-03-R5.4",
+  "baseline": "c68a4e1336c197ad16d7f7f503eb0b7a57b86897",
+  "scope": "first production-analysis chunk chunk_0000 only",
+  "owner_authorized_reservation_usd": 1.266048,
+  "completed_unit_timing": {
+    "path": "checkpoints/chunk_<unit_id>.timing.json",
+    "written_immediately_after_unit_checkpoint": true,
+    "includes_checkpoint_sha256": true,
+    "recovery": "If production_runtime_measurement.json is absent, the measurement is recovered from the timing file stored alongside the completed unit checkpoint. A timing file whose checkpoint hash differs is refused."
+  },
+  "execution_sha_binding": [
+    "unit checkpoint",
+    "completed-unit timing file",
+    "production_runtime_measurement.json",
+    "chunk_progress.json",
+    "campaign invocation record",
+    "failure record",
+    "launch identity"
+  ],
+  "residualized_probe_distinction": {
+    "residualized_probe_field": "retained and labeled as residualized_direction_score_proxy",
+    "method": "residualized_direction_oof_as_probe",
+    "genuine_residualized_logistic_probe": false,
+    "satisfies_residualized_logistic_probe_criterion": false,
+    "genuine_result_status": "not_computed",
+    "statement": "Residualized direction scores are a proxy. They are not genuine residualized logistic-probe results, and the proxy does not satisfy the residualized logistic-probe criterion."
+  },
+  "authorization": {
+    "campaign_id": "IPR-03-R5_3-production",
+    "invocation_id": "IPR-03-R5_3-production-1",
+    "assigned_chunk": "chunk_0000",
+    "selected_iteration": 0,
+    "resume": "refused",
+    "subsequent_production_chunks": "refused",
+    "enabled_in_this_correction_record": false
+  },
+  "launch_safeguards": {
+    "detached": true,
+    "max_containers": 1,
+    "automatic_retries": 0,
+    "timeout_seconds": 7200,
+    "cpu_cores": 8,
+    "memory_gib": 32
+  },
+  "statistical_requirements": {
+    "n_bootstrap": 2000,
+    "n_permutations": 200
+  },
+  "paid_execution": "not started by the correction commit"
+}

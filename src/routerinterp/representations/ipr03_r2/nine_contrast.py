@@ -141,12 +141,21 @@ def run_single_contrast(
         bootstrap_seed=STAT_PINS["bootstrap_seed"],
         residualizer_cache=cache,
     )
-    # Residualized probe: logistic on residualized features via OOF from nested
-    # Use residualized direction OOF as residualized probe score proxy + report
+    # The scores below are out-of-fold projections onto the residualized
+    # direction. They are a proxy and are not a fitted residualized logistic probe.
     resid_probe = {
         "auroc": resid["held_out_auroc"],
         "oof_scores": resid["oof_projections"],
         "method": "residualized_direction_oof_as_probe",
+        "score_source": "residualized_direction_out_of_fold_projection",
+        "result_kind": "residualized_direction_score_proxy",
+        "genuine_residualized_logistic_probe": False,
+        "satisfies_residualized_logistic_probe_criterion": False,
+        "interpretation": (
+            "These scores are residualized direction projections. They are not "
+            "genuine residualized logistic-probe results, and this proxy does "
+            "not satisfy the residualized logistic-probe criterion."
+        ),
     }
     perm = None
     if n_permutations > 0:
@@ -182,6 +191,17 @@ def run_single_contrast(
         "bow_auroc": bow.get("auroc"),
         "direction_auroc": direction.get("auroc"),
         "residualized_probe": resid_probe,
+        "residualized_direction_score_proxy": resid_probe,
+        "genuine_residualized_logistic_probe": {
+            "computed": False,
+            "status": "not_computed",
+            "criterion_satisfied": False,
+            "interpretation": (
+                "No genuine residualized logistic probe was fitted. "
+                "The residualized direction score proxy does not satisfy "
+                "the residualized logistic-probe criterion."
+            ),
+        },
         "paired_probe_minus_tfidf": paired_tfidf,
         "paired_probe_minus_bow": paired_bow,
         "probe_exceeds_tfidf_ci": _ci_exceeds_flag(paired_tfidf.get("ci95_low")),

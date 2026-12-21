@@ -19,7 +19,6 @@ from routerinterp.representations.ipr03_r2.authorization import (  # noqa: E402
     CPU_ANALYSIS_EXECUTE_ENV,
     GPU_ENGINEERING_EXECUTE_ENV,
     PAID_EXECUTE_ENV,
-    require_cpu_authorized,
     require_gpu_authorized,
 )
 from routerinterp.representations.ipr03_r4.benchmark import (  # noqa: E402
@@ -120,7 +119,19 @@ def require_stage_authorized(stage: str) -> None:
 
         require_routing_audit_authorized(require_invocation=False)
     else:
-        require_cpu_authorized()
+        from routerinterp.representations.ipr03_r5.production_authorization import (
+            FIRST_PRODUCTION_CHUNK_AUTHORIZED,
+            FIRST_PRODUCTION_CHUNK_PAID_EXECUTION_AUTHORIZED,
+        )
+
+        if not (
+            FIRST_PRODUCTION_CHUNK_AUTHORIZED
+            and FIRST_PRODUCTION_CHUNK_PAID_EXECUTION_AUTHORIZED
+        ):
+            raise PreflightError(
+                "IPR-03-R5.4 production analysis refused: not authorized; "
+                "authorization is disabled"
+            )
 
 
 def _bind_stage_identity(payload: dict[str, Any], stage: str, output_dir: Path) -> None:
@@ -289,6 +300,14 @@ def _campaign(payload: dict[str, Any]) -> str:
 @sealed_stage_worker("cpu_statistical_analysis")
 def cpu_stage_worker(payload: dict[str, Any]) -> dict[str, Any]:
     require_stage_authorized("cpu_statistical_analysis")
+    from routerinterp.representations.ipr03_r5.production_authorization import (
+        require_first_production_chunk_authorized,
+    )
+
+    require_first_production_chunk_authorized(payload)
+    execution_git_sha = str(payload.get("execution_git_sha") or "")
+    if len(execution_git_sha) != 40:
+        raise PreflightError("production analysis requires the execution git SHA")
     from routerinterp.representations.ipr03_r2.cpu_worker import cpu_analysis_worker
 
     run_id = _campaign(payload)
@@ -575,6 +594,63 @@ def launch_stage(
                 "routing audit invocation already has launch evidence; "
                 "use recovery and do not launch a duplicate worker"
             )
+    if stage == "cpu_statistical_analysis":
+        from routerinterp.representations.ipr03_r4.benchmark import (
+            local_execution_git_sha,
+        )
+        from routerinterp.representations.ipr03_r5.production_authorization import (
+            AUTHORIZED_CAMPAIGN_ID,
+            AUTHORIZED_RESERVATION_USD,
+            require_first_production_chunk_authorized,
+        )
+
+        require_first_production_chunk_authorized(
+            {
+                **(payload or {}),
+                "campaign_id": campaign_id,
+                "invocation_id": invocation_id,
+            }
+        )
+        if campaign_id != AUTHORIZED_CAMPAIGN_ID:
+            raise PreflightError(
+                "production campaign differs from the authorized campaign"
+            )
+        if abs(float(reservation) - AUTHORIZED_RESERVATION_USD) > 1e-9:
+            raise PreflightError(
+                "production reservation must equal the owner-authorized $1.266048"
+            )
+        execution_git_sha = str(local_execution_git_sha() or "")
+        if len(execution_git_sha) != 40:
+            raise PreflightError("execution git SHA is unavailable")
+        import subprocess
+
+        dirty = subprocess.check_output(
+            ["git", "status", "--porcelain"],
+            cwd=ROOT,
+            text=True,
+        ).strip()
+        if dirty:
+            raise PreflightError(
+                "production analysis requires a clean checkout at the execution SHA"
+            )
+        from routerinterp.representations.ipr03_r5.campaign import _ledger_path
+
+        stage_ledger = _ledger_path(stage, None)
+        if stage_ledger.is_file():
+            recorded = json.loads(stage_ledger.read_text(encoding="utf-8"))
+            for campaign in recorded.get("campaigns", {}).values():
+                if invocation_id in campaign.get("invocations", {}):
+                    raise PreflightError(
+                        "production invocation is already recorded in the stage "
+                        "ledger; recover without launching a duplicate worker"
+                    )
+        lifecycle_root = ROOT / "execution_records/ipr_03_r5_4/lifecycle"
+        previous = lifecycle_root / stage / campaign_id / invocation_id
+        if previous.exists() and any(previous.iterdir()):
+            raise PreflightError(
+                "production invocation already has launch evidence; "
+                "use recovery and do not launch a duplicate worker"
+            )
     budget = reserve_invocation(
         stage,
         campaign_id=campaign_id,
@@ -592,6 +668,12 @@ def launch_stage(
         kwargs["timeout"] = 1800
         kwargs["cpu"] = 8.0
         kwargs["memory"] = 32 * 1024
+    if stage == "cpu_statistical_analysis":
+        kwargs["retries"] = 0
+        kwargs["max_containers"] = 1
+        kwargs["timeout"] = 7200
+        kwargs["cpu"] = 8.0
+        kwargs["memory"] = 32 * 1024
     function_env = {
         "ROUTERINTERP_ROOT": "/root",
         PAID_EXECUTE_ENV: "1",
@@ -599,6 +681,14 @@ def launch_stage(
     }
     if stage == "routing_trace_audit":
         function_env["IPR03_R5_2_ROUTING_AUDIT_INVOCATION"] = invocation_id
+    if stage == "cpu_statistical_analysis":
+        from routerinterp.representations.ipr03_r5.production_authorization import (
+            PRODUCTION_EXECUTE_ENV,
+            PRODUCTION_INVOCATION_ENV,
+        )
+
+        function_env[PRODUCTION_EXECUTE_ENV] = "1"
+        function_env[PRODUCTION_INVOCATION_ENV] = invocation_id
     registered = app.function(
         image=_build_stage_image(stage),
         **kwargs,
@@ -813,9 +903,14 @@ def main(argv: list[str] | None = None) -> int:
                 raise PreflightError("recovery requires an invocation identity")
             recovery_invocation = safe_identity(recovery_invocation)
             recovery_campaign = safe_identity(args.campaign_id or recovery_invocation)
+            recovery_root = (
+                "execution_records/ipr_03_r5_4/lifecycle"
+                if args.stage == "cpu_statistical_analysis"
+                else "execution_records/ipr_03_r5_1/lifecycle"
+            )
             recovered = recover_stage(
                 ROOT
-                / "execution_records/ipr_03_r5_1/lifecycle"
+                / recovery_root
                 / args.stage
                 / recovery_campaign
                 / recovery_invocation,
@@ -836,9 +931,10 @@ def main(argv: list[str] | None = None) -> int:
 
         if not invocation_id:
             raise PreflightError("settlement requires an invocation identity")
-        lifecycle_name = (
-            "ipr_03_r5_2" if args.stage == "routing_trace_audit" else "ipr_03_r5_1"
-        )
+        lifecycle_name = {
+            "routing_trace_audit": "ipr_03_r5_2",
+            "cpu_statistical_analysis": "ipr_03_r5_4",
+        }.get(args.stage, "ipr_03_r5_1")
         settlement_path = (
             ROOT
             / "execution_records"

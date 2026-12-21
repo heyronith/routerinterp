@@ -34,6 +34,78 @@ def measurement_path(output_dir: Path) -> Path:
     return Path(output_dir) / MEASUREMENT_FILE
 
 
+def unit_timing_path(checkpoint_root: Path, unit_id: str) -> Path:
+    return Path(checkpoint_root) / f"chunk_{unit_id}.timing.json"
+
+
+def write_unit_timing(
+    checkpoint_root: Path,
+    *,
+    unit_id: str,
+    seconds: float,
+    n_bootstrap: int,
+    n_permutations: int,
+    binding_sha256: str,
+    execution_git_sha: str | None,
+    invocation_id: str | None,
+    campaign_id: str | None,
+) -> dict[str, Any]:
+    """Persist a completed unit's duration beside its checkpoint."""
+    import hashlib
+
+    checkpoint = Path(checkpoint_root) / f"chunk_{unit_id}.json"
+    if not checkpoint.is_file():
+        raise PreflightError(f"unit checkpoint missing before timing record: {unit_id}")
+    if float(seconds) <= 0:
+        raise PreflightError("unit timing must be positive")
+    record = {
+        "unit_id": unit_id,
+        "seconds": float(seconds),
+        "n_bootstrap": int(n_bootstrap),
+        "n_permutations": int(n_permutations),
+        "binding_sha256": binding_sha256,
+        "checkpoint_sha256": hashlib.sha256(checkpoint.read_bytes()).hexdigest(),
+        "checkpoint_path": checkpoint.name,
+        "execution_git_sha": execution_git_sha,
+        "invocation_id": invocation_id,
+        "campaign_id": campaign_id,
+        "stored_alongside_checkpoint": True,
+    }
+    path = unit_timing_path(checkpoint_root, unit_id)
+    temporary = path.with_suffix(".json.tmp")
+    temporary.write_text(
+        json.dumps(record, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
+    temporary.replace(path)
+    return record
+
+
+def load_unit_timing(
+    checkpoint_root: Path, *, unit_id: str, binding_sha256: str
+) -> dict[str, Any] | None:
+    import hashlib
+
+    path = unit_timing_path(checkpoint_root, unit_id)
+    if not path.is_file():
+        return None
+    record = json.loads(path.read_text(encoding="utf-8"))
+    if record.get("unit_id") != unit_id:
+        raise PreflightError(f"unit timing identity differs for {unit_id}")
+    if record.get("binding_sha256") != binding_sha256:
+        raise PreflightError(f"unit timing for {unit_id} belongs to another workload")
+    checkpoint = Path(checkpoint_root) / f"chunk_{unit_id}.json"
+    if not checkpoint.is_file():
+        raise PreflightError(f"unit checkpoint missing for timing record: {unit_id}")
+    digest = hashlib.sha256(checkpoint.read_bytes()).hexdigest()
+    if digest != record.get("checkpoint_sha256"):
+        raise PreflightError(
+            f"unit timing for {unit_id} does not match its checkpoint hash"
+        )
+    if record.get("seconds") is None or float(record["seconds"]) <= 0:
+        raise PreflightError(f"unit timing for {unit_id} has no duration")
+    return record
+
+
 def load_runtime_measurement(
     output_dir: Path, *, binding_sha256: str
 ) -> dict[str, Any] | None:
@@ -154,6 +226,7 @@ def write_runtime_measurement(
     limit_fraction: float,
     invocation_id: str | None,
     campaign_id: str | None,
+    execution_git_sha: str | None = None,
 ) -> dict[str, Any]:
     if not unit_timings:
         raise PreflightError("runtime measurement requires a completed unit")
@@ -177,6 +250,7 @@ def write_runtime_measurement(
         "unit_within_chunk_limit": seconds_per_unit <= limit,
         "invocation_id": invocation_id,
         "campaign_id": campaign_id,
+        "execution_git_sha": execution_git_sha,
         "recorded_at": time.time(),
         "completed_statistical_computations_preserved": True,
     }

@@ -399,9 +399,23 @@ def _production_payload(output_dir: Path, **extra):
             ROOT / "execution_records/ipr_03_r4_1/methodology_lock.json"
         ),
         "campaign_id": "IPR-03-R5_3-production",
-        "invocation_id": "first",
+        "invocation_id": "IPR-03-R5_3-production-1",
+        "execution_git_sha": "c68a4e1336c197ad16d7f7f503eb0b7a57b86897",
         **extra,
     }
+
+
+def _authorize_first_chunk(monkeypatch):
+    from routerinterp.representations.ipr03_r4.spec import PAID_EXECUTE_ENV
+    from routerinterp.representations.ipr03_r5 import production_authorization as auth
+
+    monkeypatch.setattr(auth, "FIRST_PRODUCTION_CHUNK_AUTHORIZED", True)
+    monkeypatch.setattr(
+        auth, "FIRST_PRODUCTION_CHUNK_PAID_EXECUTION_AUTHORIZED", True
+    )
+    monkeypatch.setenv(PAID_EXECUTE_ENV, "1")
+    monkeypatch.setenv(auth.PRODUCTION_EXECUTE_ENV, "1")
+    monkeypatch.setenv(auth.PRODUCTION_INVOCATION_ENV, auth.AUTHORIZED_INVOCATION_ID)
 
 
 def _fake_unit(calls):
@@ -461,12 +475,12 @@ def test_first_production_chunk_measures_runtime_and_preserves_unit(
     ).read_text().strip()
     monkeypatch.setattr(r4_pins, "METHODOLOGY_LOCK_EXPECTED_SHA256", committed_pin)
     monkeypatch.setattr(fn2_ops, "METHODOLOGY_LOCK_EXPECTED_SHA256", committed_pin)
-    monkeypatch.setattr(cpu_worker, "cpu_analysis_permitted", lambda: True)
+    _authorize_first_chunk(monkeypatch)
     calls = []
     monkeypatch.setattr(cpu_units, "execute_cpu_unit", _fake_unit(calls))
     output = tmp_path / "production"
 
-    with pytest.raises(PreflightError, match="first production-analysis chunk"):
+    with pytest.raises(PreflightError, match="authorization is limited"):
         cpu_worker.cpu_analysis_worker(
             _production_payload(output), fixture_inputs=False
         )
@@ -505,28 +519,57 @@ def test_first_production_chunk_measures_runtime_and_preserves_unit(
     first_unit = calls[0]["unit_id"]
     checkpoint = output / "checkpoints" / f"chunk_{first_unit}.json"
     checkpoint_hash = checkpoint.read_bytes()
-    later = cpu_worker.cpu_analysis_worker(
-        _production_payload(
-            output,
-            assigned_chunk="chunk_0001",
-            invocation_id="second",
-            resume_authorized=True,
-        ),
-        fixture_inputs=False,
-    )
-    assert later["complete"] is False
-    assert later["chunk_plan"]["runtime_measurement_pending"] is False
-    assert later["chunk_plan"]["chunks"][0]["unit_ids"] == [first_unit]
-    assert first_unit not in [call["unit_id"] for call in calls[1:]]
+    execution_sha = "c68a4e1336c197ad16d7f7f503eb0b7a57b86897"
+    assert json.loads(checkpoint.read_text())["execution_git_sha"] == execution_sha
+    assert measurement["execution_git_sha"] == execution_sha
+    assert result["execution_git_sha"] == execution_sha
+    timing_path = output / "checkpoints" / f"chunk_{first_unit}.timing.json"
+    timing = json.loads(timing_path.read_text())
+    assert timing["unit_id"] == first_unit
+    assert timing["seconds"] > 0
+    assert timing["execution_git_sha"] == execution_sha
+    assert timing["checkpoint_sha256"] == __import__("hashlib").sha256(
+        checkpoint_hash
+    ).hexdigest()
+
+    with pytest.raises(PreflightError, match="authorization is limited"):
+        cpu_worker.cpu_analysis_worker(
+            _production_payload(
+                output,
+                assigned_chunk="chunk_0001",
+                invocation_id="second",
+                resume_authorized=True,
+            ),
+            fixture_inputs=False,
+        )
+    assert len(calls) == 1
     assert checkpoint.read_bytes() == checkpoint_hash
-    assert first_unit in later["completed_unit_ids"]
-    plan_units = [
-        uid for chunk in later["chunk_plan"]["chunks"] for uid in chunk["unit_ids"]
-    ]
-    assert len(plan_units) == 105
-    assert len(set(plan_units)) == 105
-    for chunk in later["chunk_plan"]["chunks"]:
-        assert chunk["projected_seconds"] <= later["chunk_plan"]["chunk_limit_seconds"]
+
+    from routerinterp.representations.ipr03_r5.runtime_measurement import (
+        load_unit_timing,
+        measured_chunk_plan,
+    )
+
+    (output / "production_runtime_measurement.json").unlink()
+    recovered = load_unit_timing(
+        output / "checkpoints",
+        unit_id=first_unit,
+        binding_sha256=measurement["binding_sha256"],
+    )
+    assert recovered["seconds"] == timing["seconds"]
+    from routerinterp.representations.ipr03_r5.aggregation import frozen_unit_ids
+
+    plan = measured_chunk_plan(
+        frozen_unit_ids(),
+        seconds_per_unit=2000.0,
+        timeout_seconds=7200,
+        limit_fraction=0.5,
+    )
+    assert plan["chunks"][0]["unit_ids"] == [first_unit]
+    plan_units = [uid for chunk in plan["chunks"] for uid in chunk["unit_ids"]]
+    assert len(plan_units) == len(set(plan_units)) == 105
+    for chunk in plan["chunks"]:
+        assert chunk["projected_seconds"] <= plan["chunk_limit_seconds"]
 
 
 def test_production_analysis_remains_unauthorized():
