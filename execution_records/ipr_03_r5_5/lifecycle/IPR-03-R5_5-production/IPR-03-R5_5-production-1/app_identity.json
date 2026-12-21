@@ -1,0 +1,8 @@
+{
+  "app_id": "ap-xdFaYrErPcIcuI0mUzFxYu",
+  "campaign_id": "IPR-03-R5_5-production",
+  "detached": true,
+  "execution_git_sha": "5cbcea9b81eec824cb3bc7b5dc34298cbe62f6b5",
+  "invocation_id": "IPR-03-R5_5-production-1",
+  "status": "app_created_before_spawn"
+}

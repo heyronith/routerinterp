@@ -649,7 +649,7 @@ def test_campaign_reservation_enforces_cumulative_ceilings(tmp_path):
     ledger = tmp_path / "cpu_statistical_analysis.json"
     shutil.copy(
         ROOT
-        / "execution_records/ipr_03_r5_1/stage_budgets/cpu_statistical_analysis.json",
+        / "execution_records/ipr_03_r5_4/ledger/stage_ledger_after_reconciliation.json",
         ledger,
     )
     with pytest.raises(PreflightError, match="campaign ceiling"):
@@ -712,6 +712,36 @@ def test_parallel_authorization_path_and_scope(monkeypatch):
     monkeypatch.setenv(auth.CAMPAIGN_INVOCATION_ENV, "other")
     with pytest.raises(PreflightError):
         _authorize("parallel_campaign")
+
+
+def test_parallel_authorization_is_disabled_after_the_failed_invocation():
+    assert auth.PARALLEL_CAMPAIGN_AUTHORIZED is False
+    assert auth.PARALLEL_CAMPAIGN_PAID_EXECUTION_AUTHORIZED is False
+
+
+def test_remote_module_import_does_not_require_local_image_inputs(
+    tmp_path, monkeypatch
+):
+    import importlib.util
+
+    import modal
+
+    remote_root = tmp_path / "root"
+    shutil.copytree(ROOT / "src" / "routerinterp", remote_root / "src" / "routerinterp")
+    shutil.copy(
+        ROOT / "modal_jobs" / "ipr03_r5_5_campaign.py",
+        remote_root / "ipr03_r5_5_campaign.py",
+    )
+    monkeypatch.setattr(modal, "is_local", lambda: False)
+    monkeypatch.syspath_prepend(str(remote_root / "src"))
+    spec = importlib.util.spec_from_file_location(
+        "ipr03_r5_5_campaign_remote", remote_root / "ipr03_r5_5_campaign.py"
+    )
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    assert module.campaign_worker is not None
+    assert module.campaign_orchestrator is not None
+    assert not (tmp_path / "src").exists()
 
 
 def test_disabled_parallel_authorization_refuses(monkeypatch):

@@ -1,0 +1,27 @@
+{
+  "campaigns": {
+    "IPR-03-R5_3-production": {
+      "invocations": {
+        "IPR-03-R5_3-production-1": {
+          "reserved_usd": "1.266048",
+          "settled_usd": "0.11898158",
+          "status": "settled"
+        }
+      },
+      "output_path": "ipr03_r5_1/cpu_statistical_analysis/IPR-03-R5_3-production"
+    },
+    "IPR-03-R5_5-production": {
+      "invocations": {
+        "IPR-03-R5_5-production-1": {
+          "reserved_usd": "15.0",
+          "settled_usd": null,
+          "status": "reserved"
+        }
+      },
+      "output_path": "ipr03_r5_5/cpu_statistical_analysis/IPR-03-R5_5-production"
+    }
+  },
+  "ceiling_usd": 25.0,
+  "committed_usd": "15.11898158",
+  "stage": "cpu_statistical_analysis"
+}

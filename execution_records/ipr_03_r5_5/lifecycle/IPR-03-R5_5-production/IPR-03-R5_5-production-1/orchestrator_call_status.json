@@ -1,0 +1,9 @@
+{
+  "call_graph": "[InputInfo(input_id='in-01MADDCTPE91VT3YVCR8ZN7FH9', function_call_id='fc-01MADDCTP3TBZ8513HKPRHVAH1', task_id='', status=<InputStatus.TERMINATED: 3>, function_name='campaign_orchestrator', module_name='ipr03_r5_5_campaign', children=[])]",
+  "error": {
+    "message": "",
+    "type": "RemoteError"
+  },
+  "function_call_id": "fc-01MADDCTP3TBZ8513HKPRHVAH1",
+  "status": "failed"
+}

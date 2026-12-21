@@ -58,14 +58,19 @@ volume = modal.Volume.from_name(MODAL_VOLUME_NAME, create_if_missing=False)
 
 
 def build_image() -> modal.Image:
-    from modal_jobs.ipr03_r5_stages import image_contents
-
     image = (
         modal.Image.debian_slim(python_version="3.12")
         .pip_install("numpy==2.5.5", "scikit-learn==1.6.1")
         .pip_install("torch==2.6.0", index_url="https://download.pytorch.org/whl/cpu")
         .env({"PYTHONPATH": "/root/src:/root", "ROUTERINTERP_ROOT": "/root"})
     )
+    if not modal.is_local():
+        # The remote container imports this module from /root. Its image is
+        # already built, and the local source paths used below do not exist
+        # beside /root/ipr03_r5_5_campaign.py.
+        return image
+    from modal_jobs.ipr03_r5_stages import image_contents
+
     for item in image_contents():
         local = ROOT / item["local"]
         if not local.exists():

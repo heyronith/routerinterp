@@ -1,0 +1,17 @@
+{
+  "app_id": "ap-xdFaYrErPcIcuI0mUzFxYu",
+  "campaign_id": "IPR-03-R5_5-production",
+  "configuration": {
+    "automatic_retries": 0,
+    "concurrent_cpu_containers": 8,
+    "cpu_cores_per_container": 8.0,
+    "memory_mib_per_container": 32768,
+    "orchestrator_timeout_seconds": 7200,
+    "worker_timeout_seconds": 7200
+  },
+  "detached": true,
+  "execution_git_sha": "5cbcea9b81eec824cb3bc7b5dc34298cbe62f6b5",
+  "function_call_id": "fc-01MADDCTP3TBZ8513HKPRHVAH1",
+  "invocation_id": "IPR-03-R5_5-production-1",
+  "persisted_immediately_after_spawn": true
+}

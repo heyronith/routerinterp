@@ -1,0 +1,28 @@
+{
+  "app_id": "ap-xdFaYrErPcIcuI0mUzFxYu",
+  "billing_rows": [
+    {
+      "cost": "0.00031520",
+      "interval_start": "2026-12-21T23:00:00",
+      "resource": "CPU"
+    },
+    {
+      "cost": "0.00010662",
+      "interval_start": "2026-12-21T23:00:00",
+      "resource": "Memory"
+    }
+  ],
+  "billing_source": "modal billing report --for today --resolution h --show-resources --json",
+  "invocation_id": "IPR-03-R5_5-production-1",
+  "ledgers_agree": true,
+  "project_consumed_usd": 29.73427337,
+  "project_previous_consumed_usd": 29.73385155,
+  "project_reserved": {},
+  "project_reserved_usd": 0.0,
+  "reservation_usd": "15.0",
+  "settled_usd": "0.00042182",
+  "stage_invocation_status": "settled",
+  "stage_ledger_committed_usd": "0.11940340",
+  "unused_reservation_released_usd": "14.99957818",
+  "within_campaign_ceiling": true
+}

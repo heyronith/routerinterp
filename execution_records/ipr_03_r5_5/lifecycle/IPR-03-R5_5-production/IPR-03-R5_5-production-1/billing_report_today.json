@@ -1,0 +1,50 @@
+[
+  {
+    "object_id": "ap-RV1yTqK9sLdUn64smisyPo",
+    "description": "routerinterp-ipr03-r5-routing-trace-audit",
+    "environment": "main",
+    "interval_start": "2026-12-21T14:00:00",
+    "resource": "Memory",
+    "cost": "0.00455208"
+  },
+  {
+    "object_id": "ap-RV1yTqK9sLdUn64smisyPo",
+    "description": "routerinterp-ipr03-r5-routing-trace-audit",
+    "environment": "main",
+    "interval_start": "2026-12-21T14:00:00",
+    "resource": "CPU",
+    "cost": "0.00672854"
+  },
+  {
+    "object_id": "ap-u6WJsYClEh75OoUhqcAPXy",
+    "description": "routerinterp-ipr03-r5-cpu-statistical-analysis",
+    "environment": "main",
+    "interval_start": "2026-12-21T20:00:00",
+    "resource": "Memory",
+    "cost": "0.04801244"
+  },
+  {
+    "object_id": "ap-u6WJsYClEh75OoUhqcAPXy",
+    "description": "routerinterp-ipr03-r5-cpu-statistical-analysis",
+    "environment": "main",
+    "interval_start": "2026-12-21T20:00:00",
+    "resource": "CPU",
+    "cost": "0.07096914"
+  },
+  {
+    "object_id": "ap-xdFaYrErPcIcuI0mUzFxYu",
+    "description": "routerinterp-ipr03-r5-5-parallel-cpu-production",
+    "environment": "main",
+    "interval_start": "2026-12-21T23:00:00",
+    "resource": "Memory",
+    "cost": "0.00010662"
+  },
+  {
+    "object_id": "ap-xdFaYrErPcIcuI0mUzFxYu",
+    "description": "routerinterp-ipr03-r5-5-parallel-cpu-production",
+    "environment": "main",
+    "interval_start": "2026-12-21T23:00:00",
+    "resource": "CPU",
+    "cost": "0.00031520"
+  }
+]

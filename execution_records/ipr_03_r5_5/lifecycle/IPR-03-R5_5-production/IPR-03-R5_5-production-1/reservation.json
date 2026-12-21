@@ -1,0 +1,20 @@
+{
+  "ceiling_usd": 15.0,
+  "execution_git_sha": "5cbcea9b81eec824cb3bc7b5dc34298cbe62f6b5",
+  "project_ledger": {
+    "ledger_path": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/results/budget_ledger.json",
+    "ok": true,
+    "reserved_usd": 15.0,
+    "run_id": "IPR-03-R5_5-production-1"
+  },
+  "stage_ledger": {
+    "campaign_ceiling_usd": "15.0",
+    "campaign_id": "IPR-03-R5_5-production",
+    "ceiling_usd": "25.0",
+    "committed_usd": "15.11898158",
+    "invocation_id": "IPR-03-R5_5-production-1",
+    "ledger": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/ipr_03_r5_1/stage_budgets/cpu_statistical_analysis.json",
+    "reserved_usd": "15.0",
+    "stage": "cpu_statistical_analysis"
+  }
+}
