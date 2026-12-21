@@ -1,0 +1,18 @@
+{
+  "duplicate_worker_launched": false,
+  "identity": {
+    "app_id": "ap-RV1yTqK9sLdUn64smisyPo",
+    "campaign_id": "IPR-03-R5_2-routing-trace-audit",
+    "execution_git_sha": "5657deaff0bc1e26c96b88add14b0186bf3b6266",
+    "function_call_id": "fc-01MACGS5FKRNMYFPP4W32VN1ZK",
+    "invocation_id": "IPR-03-R5_2-routing-trace-audit",
+    "sources": [
+      "launch_intent.json",
+      "app_identity.json",
+      "launch_identity.json",
+      "launch.json"
+    ]
+  },
+  "spawn_called": false,
+  "started_at": 1797864092.848593
+}

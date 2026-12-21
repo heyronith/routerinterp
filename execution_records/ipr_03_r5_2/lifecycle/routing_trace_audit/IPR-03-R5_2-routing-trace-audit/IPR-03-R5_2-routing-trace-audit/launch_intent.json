@@ -1,0 +1,8 @@
+{
+  "campaign_id": "IPR-03-R5_2-routing-trace-audit",
+  "detached": true,
+  "execution_git_sha": "5657deaff0bc1e26c96b88add14b0186bf3b6266",
+  "invocation_id": "IPR-03-R5_2-routing-trace-audit",
+  "stage": "routing_trace_audit",
+  "status": "opening_detached_app"
+}

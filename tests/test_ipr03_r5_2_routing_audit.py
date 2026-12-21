@@ -22,7 +22,18 @@ def _enable(monkeypatch: pytest.MonkeyPatch, invocation: str = INVOCATION) -> No
     monkeypatch.setenv(audit_auth.ROUTING_AUDIT_INVOCATION_ENV, invocation)
 
 
+def test_audit_authorization_is_disabled_after_execution(monkeypatch):
+    _enable(monkeypatch)
+    assert audit_auth.ROUTING_AUDIT_AUTHORIZED is False
+    assert audit_auth.ROUTING_AUDIT_PAID_EXECUTION_AUTHORIZED is False
+    assert not audit_auth.routing_audit_permitted(INVOCATION)
+    with pytest.raises(PreflightError):
+        audit_auth.require_routing_audit_authorized(INVOCATION)
+
+
 def test_audit_authorization_is_limited_to_exact_invocation(monkeypatch):
+    monkeypatch.setattr(audit_auth, "ROUTING_AUDIT_AUTHORIZED", True)
+    monkeypatch.setattr(audit_auth, "ROUTING_AUDIT_PAID_EXECUTION_AUTHORIZED", True)
     _enable(monkeypatch)
     assert audit_auth.routing_audit_permitted(INVOCATION)
     assert not audit_auth.routing_audit_permitted("IPR-03-R5.2-other")
@@ -73,7 +84,8 @@ def test_stage_entry_points_refuse_production_and_other_stages(monkeypatch):
     from modal_jobs import ipr03_r5_stages as stages
 
     _enable(monkeypatch)
-    stages.require_stage_authorized("routing_trace_audit")
+    with pytest.raises(PreflightError):
+        stages.require_stage_authorized("routing_trace_audit")
     for stage in (
         "cpu_statistical_analysis",
         "gpu_engineering_validation",
@@ -93,6 +105,10 @@ def test_audit_worker_refuses_other_invocation_and_missing_sha(monkeypatch):
     _enable(monkeypatch)
     with pytest.raises(PreflightError, match="refused"):
         stages.routing_trace_audit_worker({"invocation_id": "other"})
+    with pytest.raises(PreflightError, match="refused"):
+        stages.routing_trace_audit_worker({"invocation_id": INVOCATION})
+    monkeypatch.setattr(audit_auth, "ROUTING_AUDIT_AUTHORIZED", True)
+    monkeypatch.setattr(audit_auth, "ROUTING_AUDIT_PAID_EXECUTION_AUTHORIZED", True)
     with pytest.raises(PreflightError, match="execution git SHA"):
         stages.routing_trace_audit_worker({"invocation_id": INVOCATION})
 
@@ -158,6 +174,8 @@ class _Backend:
 def test_spawn_failure_stops_persisted_app(monkeypatch, tmp_path):
     from routerinterp.representations.ipr03_r4.lifecycle import execute_lifecycle
 
+    monkeypatch.setattr(audit_auth, "ROUTING_AUDIT_AUTHORIZED", True)
+    monkeypatch.setattr(audit_auth, "ROUTING_AUDIT_PAID_EXECUTION_AUTHORIZED", True)
     _enable(monkeypatch)
     (tmp_path / "app_identity.json").write_text(
         json.dumps({"app_id": "ap-persisted"}), encoding="utf-8"
@@ -185,6 +203,8 @@ def test_spawn_failure_stops_persisted_app(monkeypatch, tmp_path):
 def test_missing_function_call_id_stops_app(monkeypatch, tmp_path):
     from routerinterp.representations.ipr03_r4.lifecycle import execute_lifecycle
 
+    monkeypatch.setattr(audit_auth, "ROUTING_AUDIT_AUTHORIZED", True)
+    monkeypatch.setattr(audit_auth, "ROUTING_AUDIT_PAID_EXECUTION_AUTHORIZED", True)
     _enable(monkeypatch)
     backend = _Backend(lambda _payload: {"app_id": "ap-missing-call"})
     with pytest.raises(PreflightError, match="missing"):
@@ -314,6 +334,11 @@ def test_authorization_record_matches_scope():
     assert record["invocation_id"] == INVOCATION
     assert record["owner_authorized_expenditure_ceiling_usd"] == 0.63
     assert record["authorization_flags"]["CPU_ANALYSIS_AUTHORIZED"] is False
-    assert record["authorization_flags"]["ROUTING_AUDIT_AUTHORIZED"] is (
-        audit_auth.ROUTING_AUDIT_AUTHORIZED
-    )
+    assert record["authorization_flags"]["ROUTING_AUDIT_AUTHORIZED"] is True
+    disabled = ROOT / "execution_records/ipr_03_r5_2/authorization_disabled.json"
+    if disabled.is_file():
+        after = json.loads(disabled.read_text())
+        assert after["authorization_flags"]["ROUTING_AUDIT_AUTHORIZED"] is False
+        assert after["authorization_flags"]["ROUTING_AUDIT_AUTHORIZED"] is (
+            audit_auth.ROUTING_AUDIT_AUTHORIZED
+        )

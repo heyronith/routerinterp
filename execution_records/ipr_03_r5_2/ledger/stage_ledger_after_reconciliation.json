@@ -1,0 +1,17 @@
+{
+  "campaigns": {
+    "IPR-03-R5_2-routing-trace-audit": {
+      "invocations": {
+        "IPR-03-R5_2-routing-trace-audit": {
+          "reserved_usd": "0.63",
+          "settled_usd": "0.01128062",
+          "status": "settled"
+        }
+      },
+      "output_path": "ipr03_r5_1/routing_trace_audit/IPR-03-R5_2-routing-trace-audit"
+    }
+  },
+  "ceiling_usd": 0.63,
+  "committed_usd": "0.01128062",
+  "stage": "routing_trace_audit"
+}

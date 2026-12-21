@@ -1,0 +1,8 @@
+{
+  "campaign_id": "IPR-03-R5_2-routing-trace-audit",
+  "identity_sha256": "b4c3d2fe1423a2fa04c26fca5d149bf4533c7691a7f1df2cbcf1857abf717169",
+  "scientific_binding": {
+    "execution_git_sha": "5657deaff0bc1e26c96b88add14b0186bf3b6266"
+  },
+  "stage": "routing_trace_audit"
+}

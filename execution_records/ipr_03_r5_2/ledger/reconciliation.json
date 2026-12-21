@@ -1,0 +1,29 @@
+{
+  "app_id": "ap-RV1yTqK9sLdUn64smisyPo",
+  "owner_authorized_ceiling_usd": "0.63",
+  "project_ledger": {
+    "consumed_entry_usd": 0.01128062,
+    "consumed_usd": 29.61486997,
+    "path": "results/budget_ledger.json",
+    "reservation_present": false,
+    "reserved": {},
+    "reserved_usd": 0
+  },
+  "reservations_released": true,
+  "run_id": "IPR-03-R5_2-routing-trace-audit",
+  "settled_measured_usd": "0.01128062",
+  "stage_and_project_amounts_agree": true,
+  "stage_ledger": {
+    "ceiling_usd": 0.63,
+    "committed_usd": "0.01128062",
+    "committed_usd_before_recomputation": "0.63",
+    "committed_usd_recomputation": "settle_invocation left committed_usd at the reserved amount. committed_usd was recomputed from settled invocation amounts.",
+    "invocation": {
+      "reserved_usd": "0.63",
+      "settled_usd": "0.01128062",
+      "status": "settled"
+    },
+    "path": "execution_records/ipr_03_r5_1/stage_budgets/routing_trace_audit.json"
+  },
+  "within_ceiling": true
+}

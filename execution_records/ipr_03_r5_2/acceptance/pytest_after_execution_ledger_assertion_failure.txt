@@ -1,0 +1,56 @@
+.................................s...................................... [  6%]
+......................................................................F. [ 13%]
+........................................................................ [ 19%]
+........................................................................ [ 26%]
+........................................................................ [ 32%]
+........................................................................ [ 39%]
+.......s................................................................ [ 46%]
+........................................................................ [ 52%]
+........................................................................ [ 59%]
+........................................................................ [ 65%]
+........................................................................ [ 72%]
+........................................................................ [ 78%]
+...s.................................................................... [ 85%]
+........................................................................ [ 92%]
+........................................................................ [ 98%]
+...............                                                          [100%]
+=================================== FAILURES ===================================
+_________________ test_paid_authorization_and_ledger_unchanged _________________
+
+    def test_paid_authorization_and_ledger_unchanged():
+        from routerinterp.representations.ipr03_r4 import spec
+    
+        assert spec.PAID_EXECUTION_AUTHORIZED is False
+        assert spec.CPU_ANALYSIS_AUTHORIZED is False
+        assert spec.GPU_ENGINEERING_AUTHORIZED is False
+        assert spec.HARDWARE_BENCHMARK_AUTHORIZED is False
+        ledger_path = ROOT / "results/budget_ledger.json"
+        if ledger_path.is_file():
+            ledger = json.loads(ledger_path.read_text())
+>           assert ledger["consumed_usd"] == pytest.approx(29.60358935)
+E           assert 29.61486997 == 29.60358935 ± 3.0e-05
+E             
+E             comparison failed
+E             Obtained: 29.61486997
+E             Expected: 29.60358935 ± 3.0e-05
+
+tests/test_ipr03_r5_1_corrections.py:731: AssertionError
+=============================== warnings summary ===============================
+src/routerinterp/datasets/isolation.py:17
+  /Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/src/routerinterp/datasets/isolation.py:17: PytestCollectionWarning: cannot collect test class 'PartitionSealedError' because it has a __init__ constructor (from: tests/test_t011.py)
+    class PartitionSealedError(RuntimeError):
+
+tests/test_t011_r1.py::test_tfidf_zero_count_matches_original_values
+tests/test_t012_c.py::test_confounds_and_ensembles
+tests/test_t012_c.py::test_corrected_smoke_and_refuse_paid
+tests/test_t012_c.py::test_prep_archive
+tests/test_t012_d.py::test_calibration_smoke_and_isolated
+tests/test_t012_d.py::test_prep_archive
+tests/test_t012_d.py::test_modal_d_lifecycle_mocked
+tests/test_t012_d_r1.py::test_modal_lifecycle_with_gates
+  /Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/src/routerinterp/representations/t011/lexical.py:56: RuntimeWarning: divide by zero encountered in log
+    tf = np.where(bow_counts > 0, 1.0 + np.log(bow_counts), 0.0)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_ipr03_r5_1_corrections.py::test_paid_authorization_and_ledger_unchanged

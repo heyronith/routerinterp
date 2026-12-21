@@ -1,0 +1,37 @@
+{
+  "app_id": "ap-RV1yTqK9sLdUn64smisyPo",
+  "authorization_flags": {
+    "CPU_ANALYSIS_AUTHORIZED": false,
+    "GPU_ENGINEERING_AUTHORIZED": false,
+    "HARDWARE_BENCHMARK_AUTHORIZED": false,
+    "PAID_EXECUTION_AUTHORIZED": false,
+    "ROUTING_AUDIT_AUTHORIZED": false,
+    "ROUTING_AUDIT_PAID_EXECUTION_AUTHORIZED": false
+  },
+  "authorization_record_at_launch": "execution_records/ipr_03_r5_2/authorization.json",
+  "automatic_retries": 0,
+  "baseline": "c1bd80a4818fc43f7e07901d2dc5727d8e21a751",
+  "calibration": "not_authorized",
+  "campaign_id": "IPR-03-R5_2-routing-trace-audit",
+  "cpu_production": "prohibited",
+  "disable_authorization_after_execution": true,
+  "execution_git_sha": "5657deaff0bc1e26c96b88add14b0186bf3b6266",
+  "function_call_id": "fc-01MACGS5FKRNMYFPP4W32VN1ZK",
+  "gpu_engineering": "not_authorized",
+  "invocation_id": "IPR-03-R5_2-routing-trace-audit",
+  "launches": 1,
+  "max_containers": 1,
+  "maximum_worker_runtime_seconds": 1800,
+  "owner_authorized_expenditure_ceiling_usd": 0.63,
+  "read_existing_traces_without_modification": true,
+  "reextraction": "not_authorized",
+  "resources": {
+    "cpu_cores": 8,
+    "memory_gib": 32
+  },
+  "scope": "one routing-trace audit",
+  "sealed_test_access": "not_authorized",
+  "status": "disabled_after_execution",
+  "t013": "not_authorized",
+  "task": "IPR-03-R5.2"
+}

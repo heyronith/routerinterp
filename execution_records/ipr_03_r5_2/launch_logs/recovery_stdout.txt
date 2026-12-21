@@ -1,0 +1,82 @@
+{
+  "artifact_verification": {
+    "error": "PreflightError: retrieved output lacks worker-generated artifact_seal.json in the expected download directory 'IPR-03-R5_2-routing-trace-audit'",
+    "ok": false
+  },
+  "billing": {
+    "app_id": "ap-RV1yTqK9sLdUn64smisyPo",
+    "attempt": 1,
+    "measured_usd": 0.005639,
+    "measured_usd_decimal": "0.00563900",
+    "n_resource_rows": 2,
+    "ok": true,
+    "present": true,
+    "query": "modal billing report --for today --resolution h --show-resources --json",
+    "rows": [
+      {
+        "cost": "0.00336349",
+        "description": "routerinterp-ipr03-r5-routing-trace-audit",
+        "environment": "main",
+        "interval_start": "2026-12-21T14:00:00",
+        "object_id": "ap-RV1yTqK9sLdUn64smisyPo",
+        "resource": "CPU"
+      },
+      {
+        "cost": "0.00227551",
+        "description": "routerinterp-ipr03-r5-routing-trace-audit",
+        "environment": "main",
+        "interval_start": "2026-12-21T14:00:00",
+        "object_id": "ap-RV1yTqK9sLdUn64smisyPo",
+        "resource": "Memory"
+      }
+    ],
+    "source": "modal_billing_report_for_today_hourly_resources",
+    "uncertain": false
+  },
+  "duplicate_worker_launched": false,
+  "finished_at": 1797864138.7060401,
+  "identity": {
+    "app_id": "ap-RV1yTqK9sLdUn64smisyPo",
+    "campaign_id": "IPR-03-R5_2-routing-trace-audit",
+    "execution_git_sha": "5657deaff0bc1e26c96b88add14b0186bf3b6266",
+    "function_call_id": "fc-01MACGS5FKRNMYFPP4W32VN1ZK",
+    "invocation_id": "IPR-03-R5_2-routing-trace-audit",
+    "sources": [
+      "launch_intent.json",
+      "app_identity.json",
+      "launch_identity.json",
+      "launch.json"
+    ]
+  },
+  "monitor_ok": false,
+  "recovery_directory": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/ipr_03_r5_2/lifecycle/routing_trace_audit/IPR-03-R5_2-routing-trace-audit/IPR-03-R5_2-routing-trace-audit/recovery/20261221T144155806805Z",
+  "retrieval": {
+    "cmd": [
+      "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/.venv/bin/modal",
+      "volume",
+      "get",
+      "--force",
+      "routerinterp-models",
+      "ipr03_r5_1/routing_trace_audit/IPR-03-R5_2-routing-trace-audit",
+      "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/execution_records/ipr_03_r5_2/lifecycle/routing_trace_audit/IPR-03-R5_2-routing-trace-audit/IPR-03-R5_2-routing-trace-audit/recovery/20261221T144155806805Z/retrieved"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "\u2713 Finished downloading files to local!\n"
+  },
+  "spawn_called": false,
+  "started_at": 1797864115.8069692,
+  "status": "recovered",
+  "termination": {
+    "app_id": "ap-RV1yTqK9sLdUn64smisyPo",
+    "app_id_matched": true,
+    "evidence_app_id": "ap-RV1yTqK9sLdUn64smisyPo",
+    "method": "app.stop+info",
+    "ok": true,
+    "state": "STOPPED",
+    "stopped_at": "2026-12-21 14:42:15.541059+00:00",
+    "stopped_by": "ronithworks",
+    "verified": true,
+    "version": null
+  }
+}

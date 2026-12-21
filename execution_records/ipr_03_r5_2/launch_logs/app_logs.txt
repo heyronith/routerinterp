@@ -1,0 +1,43 @@
+Traceback (most recent call last):
+  File "/root/src/routerinterp/representations/ipr03_r4/integrity.py", line 49, in _tracked_files
+    out = subprocess.check_output(
+          ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/local/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'git'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/pkg/modal/_runtime/container_io_manager.py", line 1000, in handle_input_exception
+    yield
+  File "/pkg/modal/_container_entrypoint.py", line 189, in run_input_sync
+    values = io_context.call_function_sync()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/pkg/modal/_runtime/container_io_manager.py", line 275, in call_function_sync
+    expected_value_or_values = self.finalized_function.callable(*args, **kwargs)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ipr03_r5_stages.py", line 396, in audit_stage_worker
+    return routing_trace_audit_worker(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ipr03_r5_stages.py", line 195, in routing_trace_audit_worker
+    audit = audit_routing_trace_directory(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/src/routerinterp/representations/ipr03_r5/routing.py", line 294, in audit_routing_trace_directory
+    evidence = load_committed_discovery_evidence()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/src/routerinterp/representations/ipr03_r4/integrity.py", line 66, in load_committed_discovery_evidence
+    tracked = _tracked_files()
+              ^^^^^^^^^^^^^^^^
+  File "/root/src/routerinterp/representations/ipr03_r4/integrity.py", line 55, in _tracked_files
+    raise PreflightError(
+routerinterp.execution.budget_types.PreflightError: cannot list committed discovery evidence: [Errno 2] No such file or directory: 'git'
+Stopping app - user stopped from SDK.

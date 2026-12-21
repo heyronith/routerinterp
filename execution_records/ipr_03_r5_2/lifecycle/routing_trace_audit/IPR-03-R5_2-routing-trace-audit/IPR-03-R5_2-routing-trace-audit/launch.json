@@ -1,0 +1,17 @@
+{
+  "app_id": "ap-RV1yTqK9sLdUn64smisyPo",
+  "backend_contacted_modal": true,
+  "detached": true,
+  "function_call_id": "fc-01MACGS5FKRNMYFPP4W32VN1ZK",
+  "kind": "routing_audit",
+  "ok": true,
+  "reservation": {
+    "ledger_path": "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/results/budget_ledger.json",
+    "ok": true,
+    "reserved": true,
+    "reserved_usd": 0.63,
+    "run_id": "IPR-03-R5_2-routing-trace-audit"
+  },
+  "task": "IPR-03-R4",
+  "timestamp": 1797864068.5255291
+}

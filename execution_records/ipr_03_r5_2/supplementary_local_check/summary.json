@@ -1,0 +1,168 @@
+{
+  "audit_ok": true,
+  "category_counts": {
+    "calmness": 30,
+    "desperation": 30,
+    "frustration": 30,
+    "relaxation": 30
+  },
+  "context": "Supplementary local computation on a read-only download of the Modal volume traces taken after the failed audit. This is not output from the Modal worker, which failed before writing an audit result.",
+  "hash_statement": "Routing-file SHA-256 values in this audit were computed after extraction. They are retrospective audit hashes and are not original extraction-time seals. The committed manifest lists activation and text hashes and no per-trace routing hashes.",
+  "missing_natural_categories": [
+    "anxiety",
+    "fear"
+  ],
+  "n_manifest_records": 120,
+  "n_natural_category_records_without_trace": 600,
+  "n_routing_files_present": 120,
+  "retrospective_hash_comparison": {
+    "all_match": true,
+    "frozen_records": 120,
+    "hash_provenance": "computed_during_retrospective_audit",
+    "matching_records": 120,
+    "mismatches": [],
+    "missing_from_remote": [],
+    "remote_records": 120,
+    "remote_verified_records": 120,
+    "unexpected_in_remote": []
+  },
+  "selection_reproduction": {
+    "all_match": true,
+    "direction_sha256": "6e53422bbcc62028cfe055b14865ec7f9c290853b6c210a9a0e9a988d204ef4b",
+    "expert_4_reproduced": true,
+    "fields": {
+      "candidates": {
+        "frozen_present": true,
+        "match": true,
+        "reproduced_present": true
+      },
+      "direction": {
+        "frozen_present": true,
+        "match": true,
+        "reproduced_present": true
+      },
+      "direction_activation_iteration": {
+        "frozen_present": true,
+        "match": true,
+        "reproduced_present": true
+      },
+      "direction_sha256": {
+        "frozen_present": true,
+        "match": true,
+        "reproduced_present": true
+      },
+      "disjoint_selection_and_evaluation": {
+        "frozen_present": true,
+        "match": true,
+        "reproduced_present": true
+      },
+      "eligibility": {
+        "frozen_present": true,
+        "match": true,
+        "reproduced_present": true
+      },
+      "engineering_intervention_iteration": {
+        "frozen_present": true,
+        "match": true,
+        "reproduced_present": true
+      },
+      "evaluation_record_ids": {
+        "frozen_present": true,
+        "match": true,
+        "reproduced_present": true
+      },
+      "evaluation_reserved_before_selection": {
+        "frozen_present": true,
+        "match": true,
+        "reproduced_present": true
+      },
+      "evaluation_token_sequence_sha256": {
+        "frozen_present": true,
+        "match": true,
+        "reproduced_present": true
+      },
+      "layers": {
+        "frozen_present": true,
+        "match": true,
+        "reproduced_present": true
+      },
+      "n_experts_evaluated": {
+        "frozen_present": true,
+        "match": true,
+        "reproduced_present": true
+      },
+      "routing_labels": {
+        "frozen_present": true,
+        "match": true,
+        "reproduced_present": true
+      },
+      "routing_manifest_sha256": {
+        "frozen_present": true,
+        "match": true,
+        "reproduced_present": true
+      },
+      "routing_measurement_iteration": {
+        "frozen_present": true,
+        "match": true,
+        "reproduced_present": true
+      },
+      "selected_expert_id": {
+        "frozen_present": true,
+        "match": true,
+        "reproduced_present": true
+      },
+      "selected_support": {
+        "frozen_present": true,
+        "match": true,
+        "reproduced_present": true
+      },
+      "selection_record_ids": {
+        "frozen_present": true,
+        "match": true,
+        "reproduced_present": true
+      },
+      "selection_rule": {
+        "frozen_present": true,
+        "match": true,
+        "reproduced_present": true
+      },
+      "selection_scope": {
+        "frozen_present": true,
+        "match": true,
+        "reproduced_present": true
+      },
+      "selection_sha256": {
+        "frozen_present": true,
+        "match": true,
+        "reproduced_present": true
+      },
+      "token_policy": {
+        "frozen_present": true,
+        "match": true,
+        "reproduced_present": true
+      },
+      "trace_hashes": {
+        "frozen_present": true,
+        "match": true,
+        "reproduced_present": true
+      }
+    },
+    "frozen_selected_expert_id": 4,
+    "mismatched_fields": [],
+    "n_evaluation_prompts": 8,
+    "selected_expert_id": 4,
+    "selected_support": {
+      "eligible": true,
+      "expert_id": 4,
+      "minimum_class_support": 60,
+      "n_routed": 60,
+      "n_routed_topics": 15,
+      "n_unrouted": 60,
+      "n_unrouted_topics": 15
+    },
+    "selection_sha256": "1ed52f5c22136d9635b2ba2b9dcc2b9e904d8c04b7b14208dfe1b0d02d6234ff",
+    "source": "supplementary local check of volume traces downloaded after the failed Modal audit"
+  },
+  "trace_directory": "/tmp/ipr03_r5_2_traces_after/T012-B-routing-extraction-pilot",
+  "verified_records": 120
+}

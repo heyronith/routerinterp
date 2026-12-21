@@ -728,7 +728,10 @@ def test_paid_authorization_and_ledger_unchanged():
     ledger_path = ROOT / "results/budget_ledger.json"
     if ledger_path.is_file():
         ledger = json.loads(ledger_path.read_text())
-        assert ledger["consumed_usd"] == pytest.approx(29.60358935)
+        audit_run = "IPR-03-R5_2-routing-trace-audit"
+        audit_cost = float(ledger["consumed"].get(audit_run, 0.0))
+        assert audit_cost <= 0.63
+        assert ledger["consumed_usd"] == pytest.approx(29.60358935 + audit_cost)
         assert ledger["reserved"] == {}
     else:
         # The local ledger is excluded from version control.

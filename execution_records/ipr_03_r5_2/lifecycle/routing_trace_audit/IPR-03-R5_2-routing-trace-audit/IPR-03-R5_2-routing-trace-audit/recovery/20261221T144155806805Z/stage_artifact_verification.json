@@ -1,0 +1,4 @@
+{
+  "error": "PreflightError: retrieved output lacks worker-generated artifact_seal.json in the expected download directory 'IPR-03-R5_2-routing-trace-audit'",
+  "ok": false
+}
