@@ -2,9 +2,9 @@
   "authorization_flags": {
     "GPU_ENGINEERING_AUTHORIZED": false,
     "HARDWARE_BENCHMARK_AUTHORIZED": false,
-    "OWNER_LAUNCH_AUTHORIZATION_RECORDED": false,
-    "RECOVERY_AUTHORIZED": false,
-    "RECOVERY_PAID_EXECUTION_AUTHORIZED": false
+    "OWNER_LAUNCH_AUTHORIZATION_RECORDED": true,
+    "RECOVERY_AUTHORIZED": true,
+    "RECOVERY_PAID_EXECUTION_AUTHORIZED": true
   },
   "automatic_retries_of_scientific_failures": 0,
   "baseline": "24b10fd777599a95e8c803f9bf4dfa6606e14ed4",
@@ -24,7 +24,7 @@
   "orchestrator_nonpreemptible": true,
   "orchestrator_price_multiplier": 3.0,
   "original_cumulative_campaign_ceiling_usd": 15.0,
-  "owner_launch_authorization_recorded": false,
+  "owner_launch_authorization_recorded": true,
   "preserved_invocations": [
     "IPR-03-R5_5-production-1",
     "IPR-03-R5_6-production-1"

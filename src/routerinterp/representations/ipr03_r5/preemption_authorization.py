@@ -28,11 +28,12 @@ from routerinterp.representations.ipr03_r5.preemption_recovery import (
     TASK_ID,
 )
 
-# IPR-03-R5.7 requires owner authorization before paid execution.
-# No owner authorization for this invocation has been recorded.
-RECOVERY_AUTHORIZED = False
-RECOVERY_PAID_EXECUTION_AUTHORIZED = False
-OWNER_LAUNCH_AUTHORIZATION_RECORDED = False
+# The owner authorized R5.7 execution with a maximum additional expenditure
+# of $13.28611446 on 2026-12-22. Principal-scientist pre-launch review passed.
+# Disable these flags after the campaign ends.
+RECOVERY_AUTHORIZED = True
+RECOVERY_PAID_EXECUTION_AUTHORIZED = True
+OWNER_LAUNCH_AUTHORIZATION_RECORDED = True
 CAMPAIGN_EXECUTE_ENV = "IPR03_R5_7_CAMPAIGN_EXECUTE"
 CAMPAIGN_INVOCATION_ENV = "IPR03_R5_7_CAMPAIGN_INVOCATION"
 

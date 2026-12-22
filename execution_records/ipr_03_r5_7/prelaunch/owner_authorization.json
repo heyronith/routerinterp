@@ -1,0 +1,16 @@
+{
+  "task": "IPR-03-R5.7",
+  "authorized_by": "owner",
+  "authorization_text": "I authorize R5.7 execution with a maximum additional expenditure of $13.28611446.\n\nPrincipal-scientist pre-launch review has passed. Record authorization, verify full CI at the authorized execution SHA, and immediately launch the detached Modal campaign.\n\nPreserve all 29 completed statistical units and the logistic-probe supplement. Compute only the remaining 76 units using eight concurrent workers and the non-preemptible orchestrator.\n\nReport launch IDs immediately and progress every 15 minutes. All previous scientific acceptance criteria and expenditure controls remain binding.",
+  "authorized_additional_expenditure_usd": 13.28611446,
+  "original_cumulative_campaign_ceiling_usd": 15.0,
+  "r55_settled_usd": 0.00042182,
+  "r56_settled_usd": 1.71346372,
+  "principal_scientist_prelaunch_review": "passed",
+  "invocation_id": "IPR-03-R5_7-production-1",
+  "campaign_id": "IPR-03-R5_6-production",
+  "reviewed_implementation_commit": "6cce36a2f0883300b2e0203b8cc66fd939dc096a",
+  "execution_mode": "detached Modal execution",
+  "launch_condition": "full CI succeeds at the authorized execution SHA",
+  "recorded_at": "2026-12-22T01:57:00-06:00"
+}

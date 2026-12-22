@@ -70,11 +70,25 @@ def test_additional_ceiling_preserves_original_cumulative_ceiling():
     assert total == pytest.approx(15.0, abs=1e-9)
 
 
+def test_owner_authorization_is_recorded_for_r57():
+    auth = preemption_authorization
+    assert auth.OWNER_LAUNCH_AUTHORIZATION_RECORDED is True
+    assert auth.RECOVERY_AUTHORIZED is True
+    assert auth.RECOVERY_PAID_EXECUTION_AUTHORIZED is True
+    record = json.loads(
+        (
+            ROOT / "execution_records/ipr_03_r5_7/prelaunch/owner_authorization.json"
+        ).read_text()
+    )
+    assert record["authorized_by"] == "owner"
+    assert record["authorized_additional_expenditure_usd"] == 13.28611446
+    assert record["principal_scientist_prelaunch_review"] == "passed"
+    assert record["invocation_id"] == preemption_recovery.INVOCATION_ID
+
+
 def test_paid_execution_requires_owner_authorization(monkeypatch):
     auth = preemption_authorization
-    assert auth.OWNER_LAUNCH_AUTHORIZATION_RECORDED is False
-    assert auth.RECOVERY_AUTHORIZED is False
-    assert auth.RECOVERY_PAID_EXECUTION_AUTHORIZED is False
+    monkeypatch.setattr(auth, "OWNER_LAUNCH_AUTHORIZATION_RECORDED", False)
     monkeypatch.setenv("IPR03_R4_PAID_EXECUTE", "1")
     monkeypatch.setenv(auth.CAMPAIGN_EXECUTE_ENV, "1")
     monkeypatch.setenv(auth.CAMPAIGN_INVOCATION_ENV, preemption_recovery.INVOCATION_ID)
@@ -535,6 +549,9 @@ print(json.dumps({
 def test_launch_refuses_without_owner_authorization(monkeypatch):
     import modal_jobs.ipr03_r5_7_campaign as job
 
+    monkeypatch.setattr(
+        preemption_authorization, "OWNER_LAUNCH_AUTHORIZATION_RECORDED", False
+    )
     monkeypatch.setenv("IPR03_R4_PAID_EXECUTE", "1")
     monkeypatch.setenv(preemption_authorization.CAMPAIGN_EXECUTE_ENV, "1")
     monkeypatch.setenv(

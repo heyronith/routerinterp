@@ -1,6 +1,6 @@
 # IPR-03-R5.7 — Preemption-Resilient Production Completion
 
-Status: implementation prepared for review. Paid execution has not started. Owner authorization for the additional expenditure of $13.28611446 has not been recorded, and the R5.7 paid-execution flags are disabled.
+Status: owner authorization for R5.7 execution with a maximum additional expenditure of $13.28611446 is recorded in `owner_authorization.json`. The owner reported that principal-scientist pre-launch review passed. Launch requires successful full validation at the authorized execution SHA.
 
 ## Identity
 
@@ -64,4 +64,4 @@ Projected R5.7 cost for 76 units and final aggregation, including the orchestrat
 
 ## Launch
 
-No R5.7 Modal application has been launched. Launch requires recorded owner authorization, successful full validation at the exact execution SHA, and the other pre-launch checks.
+Launch requires successful full validation at the exact authorized execution SHA and the other pre-launch checks. Owner authorization is recorded.
