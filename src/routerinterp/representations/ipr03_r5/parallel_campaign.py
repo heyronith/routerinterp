@@ -4,10 +4,13 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import os
 import time
 from pathlib import Path
 from typing import Any
+
+import numpy as np
 
 from routerinterp.execution.budget import PreflightError
 from routerinterp.representations.ipr03_r5.aggregation import (
@@ -16,10 +19,19 @@ from routerinterp.representations.ipr03_r5.aggregation import (
     frozen_unit_ids,
 )
 
-TASK_ID = "IPR-03-R5.5"
-CAMPAIGN_ID = "IPR-03-R5_5-production"
-INVOCATION_ID = "IPR-03-R5_5-production-1"
-REMOTE_OUTPUT = f"ipr03_r5_5/cpu_statistical_analysis/{CAMPAIGN_ID}"
+TASK_ID = "IPR-03-R5.6"
+CAMPAIGN_ID = "IPR-03-R5_6-production"
+INVOCATION_ID = "IPR-03-R5_6-production-1"
+REMOTE_OUTPUT = f"ipr03_r5_6/cpu_statistical_analysis/{CAMPAIGN_ID}"
+FAILED_R55_CAMPAIGN_ID = "IPR-03-R5_5-production"
+FAILED_R55_INVOCATION_ID = "IPR-03-R5_5-production-1"
+FAILED_R55_APP_ID = "ap-xdFaYrErPcIcuI0mUzFxYu"
+FAILED_R55_COST_USD = 0.00042182
+ORIGINAL_CAMPAIGN_CEILING_USD = 15.0
+RECOVERY_CEILING_USD = 14.99957818
+SCIENTIFIC_DIR = "scientific"
+LIFECYCLE_DIR = "lifecycle"
+PILOT_CONCURRENCY = 2
 R54_REMOTE_OUTPUT = "ipr03_r5_1/cpu_statistical_analysis/IPR-03-R5_3-production"
 R54_UNIT_ID = "fear_versus_other_affect__iter_0"
 R54_UNIT_SHA256 = "a142f1fd6d67258b95cafc836b6c3b5a0da88f1282cc70445ff74e008a9e6a1a"
@@ -32,7 +44,7 @@ WORKER_CPU = 8.0
 WORKER_MEMORY_MIB = 32 * 1024
 WORKER_TIMEOUT_SECONDS = 7200
 ORCHESTRATOR_TIMEOUT_SECONDS = 7200
-CAMPAIGN_CEILING_USD = 15.0
+CAMPAIGN_CEILING_USD = RECOVERY_CEILING_USD
 N_BOOTSTRAP = 2000
 N_PERMUTATIONS = 200
 SELECTED_ITERATION = 0
@@ -141,7 +153,7 @@ def bind_campaign(
     output_dir = Path(output_dir)
     if not valid_sha(execution_git_sha):
         raise PreflightError("campaign invocation requires the exact execution git SHA")
-    path = output_dir / "campaign_identity.json"
+    path = scientific_dir(output_dir) / "campaign_identity.json"
     if path.is_file():
         previous = read_json(path)
         if previous.get("identity_sha256") != identity["identity_sha256"]:
@@ -160,7 +172,7 @@ def bind_campaign(
         "stage": "cpu_statistical_analysis",
     }
     atomic_write_json(
-        output_dir
+        lifecycle_dir(output_dir)
         / "invocations"
         / f"{invocation_id}__generation_{int(generation):03d}.json",
         record,
@@ -168,10 +180,18 @@ def bind_campaign(
     return record
 
 
+def scientific_dir(output_dir: Path) -> Path:
+    return Path(output_dir) / SCIENTIFIC_DIR
+
+
+def lifecycle_dir(output_dir: Path) -> Path:
+    return Path(output_dir) / LIFECYCLE_DIR
+
+
 def unit_dir(output_dir: Path, unit_id: str) -> Path:
     if "/" in unit_id or ".." in unit_id or not unit_id:
         raise PreflightError(f"invalid unit identity: {unit_id!r}")
-    return Path(output_dir) / "units" / unit_id
+    return Path(output_dir) / SCIENTIFIC_DIR / "units" / unit_id
 
 
 def write_unit_result(
@@ -203,7 +223,7 @@ def write_unit_result(
         "unit_id": unit_id,
         "kind": kind,
         "status": "completed",
-        "result_path": f"units/{unit_id}/result.json",
+        "result_path": f"{SCIENTIFIC_DIR}/units/{unit_id}/result.json",
         "result_sha256": file_digest(result_path),
         "binding_sha256": binding_sha256,
         "seconds": float(seconds),
@@ -273,7 +293,7 @@ def import_r54_unit(source_checkpoint: Path, output_dir: Path) -> dict[str, Any]
         "unit_id": R54_UNIT_ID,
         "kind": "accepted_r54_statistical_unit",
         "status": "completed",
-        "result_path": f"units/{R54_UNIT_ID}/result.json",
+        "result_path": f"{SCIENTIFIC_DIR}/units/{R54_UNIT_ID}/result.json",
         "result_sha256": R54_UNIT_SHA256,
         "accepted_source_sha256": R54_UNIT_SHA256,
         "binding_sha256": R54_BINDING_SHA256,
@@ -295,23 +315,132 @@ def import_r54_unit(source_checkpoint: Path, output_dir: Path) -> dict[str, Any]
     return completion
 
 
-def genuine_probe_available(record: dict[str, Any] | None) -> bool:
-    if not isinstance(record, dict):
+def _finite_number(value: Any) -> bool:
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
         return False
-    return (
-        record.get("computed") is True
-        and record.get("genuine_residualized_logistic_probe") is True
-        and record.get("result_kind") == "genuine_residualized_logistic_probe"
-        and record.get("uses_residualized_direction_projection") is False
-        and record.get("estimator") == "l2_logistic_regression"
-        and record.get("auroc") is not None
-    )
+    return math.isfinite(float(value))
+
+
+def genuine_probe_problems(
+    record: dict[str, Any] | None,
+    *,
+    n_bootstrap: int = N_BOOTSTRAP,
+    n_outer_folds: int = 5,
+) -> list[str]:
+    """List reasons a genuine residualized logistic-probe result is invalid."""
+    if not isinstance(record, dict):
+        return ["probe result is missing"]
+    problems: list[str] = []
+    if record.get("ok") is not True:
+        problems.append("probe did not report success")
+    if record.get("computed") is not True or record.get("status") != "computed":
+        problems.append("probe was not computed")
+    if (
+        record.get("genuine_residualized_logistic_probe") is not True
+        or record.get("result_kind") != "genuine_residualized_logistic_probe"
+        or record.get("uses_residualized_direction_projection") is not False
+        or record.get("estimator") != "l2_logistic_regression"
+        or record.get("method")
+        != "nested_tfidf_pc_activation_residualized_logistic_probe"
+    ):
+        problems.append("result is not a genuine residualized logistic probe")
+    for flag in (
+        "topic_grouped_cross_validation",
+        "fold_local_nuisance_fitting",
+        "fold_local_preprocessing",
+        "nuisance_fit_train_only",
+    ):
+        if record.get(flag) is not True:
+            problems.append(f"{flag} is not confirmed")
+
+    auroc = record.get("auroc")
+    if not _finite_number(auroc) or not 0.0 <= float(auroc) <= 1.0:
+        problems.append("AUROC is missing or not finite within [0, 1]")
+    low = record.get("ci95_low")
+    high = record.get("ci95_high")
+    if (
+        not _finite_number(low)
+        or not _finite_number(high)
+        or not 0.0 <= float(low) <= float(high) <= 1.0
+    ):
+        problems.append("bootstrap interval is missing, non-finite or unordered")
+    if record.get("n_bootstrap") != n_bootstrap:
+        problems.append(f"bootstrap replicate count differs from {n_bootstrap}")
+
+    scores = record.get("oof_scores")
+    if not isinstance(scores, list) or not scores:
+        problems.append("out-of-fold scores are missing")
+        scores = []
+    elif not all(_finite_number(score) for score in scores):
+        problems.append("out-of-fold scores contain non-finite values")
+    if record.get("n_finite_scores") != len(scores):
+        problems.append("out-of-fold score coverage is incomplete")
+    if scores:
+        digest = hashlib.sha256(
+            np.ascontiguousarray(np.asarray(scores, dtype=np.float64)).tobytes()
+        ).hexdigest()
+        if digest != record.get("oof_scores_sha256"):
+            problems.append("out-of-fold score hash differs from the scores")
+
+    folds = record.get("fold_models")
+    if not isinstance(folds, list) or len(folds) != n_outer_folds:
+        problems.append(f"outer fold records do not cover {n_outer_folds} folds")
+        folds = folds if isinstance(folds, list) else []
+    if record.get("n_outer_folds") != n_outer_folds:
+        problems.append("recorded outer fold count differs from the required count")
+    if sorted(fold.get("fold") for fold in folds if isinstance(fold, dict)) != list(
+        range(len(folds))
+    ):
+        problems.append("outer fold indices are incomplete or duplicated")
+    held_out = 0
+    for fold in folds:
+        if not isinstance(fold, dict):
+            problems.append("outer fold record is malformed")
+            continue
+        if fold.get("estimator") != "l2_logistic_regression":
+            problems.append(f"outer fold {fold.get('fold')} is not logistic regression")
+        if int(fold.get("n_train") or 0) <= 0 or int(fold.get("n_test") or 0) <= 0:
+            problems.append(f"outer fold {fold.get('fold')} has an empty partition")
+        held_out += int(fold.get("n_test") or 0)
+        if fold.get("outer_train_test_index_overlap") != 0 or fold.get(
+            "outer_train_test_topic_overlap"
+        ):
+            problems.append(f"outer fold {fold.get('fold')} has train/test overlap")
+        if fold.get("nuisance_fit_scope") != "outer_training_rows":
+            problems.append(f"outer fold {fold.get('fold')} nuisance fit is not local")
+        inner = fold.get("inner_folds")
+        if not isinstance(inner, list) or not inner:
+            problems.append(f"outer fold {fold.get('fold')} has no inner folds")
+            continue
+        for item in inner:
+            if (
+                item.get("overlap_with_inner_validation") != 0
+                or item.get("nuisance_fit_scope") != "inner_training_rows"
+            ):
+                problems.append(
+                    f"outer fold {fold.get('fold')} inner nuisance fit is not local"
+                )
+    if scores and held_out != len(scores):
+        problems.append("held-out fold rows do not cover every out-of-fold score")
+    selected = record.get("selected_c")
+    if not isinstance(selected, list) or len(selected) != len(folds):
+        problems.append("selected regularization values do not match the outer folds")
+    return problems
+
+
+def genuine_probe_available(record: dict[str, Any] | None) -> bool:
+    return not genuine_probe_problems(record)
 
 
 def work_items() -> list[str]:
     """Supplement for the accepted unit first, then the remaining frozen units."""
     remaining = [uid for uid in frozen_unit_ids() if uid != R54_UNIT_ID]
     return [SUPPLEMENT_ID, *remaining]
+
+
+def pilot_work_items() -> list[str]:
+    """The R5.4 logistic-probe supplement and one full production unit."""
+    return work_items()[:2]
 
 
 def next_assignments(
@@ -377,7 +506,7 @@ def aggregate_units(
 ) -> dict[str, Any]:
     output_dir = Path(output_dir)
     expected = frozen_unit_ids()
-    units_root = output_dir / "units"
+    units_root = output_dir / SCIENTIFIC_DIR / "units"
     present = (
         sorted(path.name for path in units_root.iterdir() if path.is_dir())
         if units_root.is_dir()
@@ -418,6 +547,7 @@ def aggregate_units(
     probe_missing: list[str] = []
     probes: dict[str, dict[str, Any]] = {}
     supplement_record = None
+    probe_problems: dict[str, list[str]] = {}
     if supplement is None:
         probe_missing.append(R54_UNIT_ID)
     else:
@@ -429,8 +559,13 @@ def aggregate_units(
         if supplement_payload.get("unit_id") != R54_UNIT_ID:
             raise PreflightError("R5.4 supplement names a different unit")
         probe = supplement_payload.get("genuine_residualized_logistic_probe")
+        if supplement_payload.get("accepted_statistics_recomputed") is not False:
+            raise PreflightError(
+                "R5.4 supplement does not preserve accepted statistics"
+            )
         if not genuine_probe_available(probe):
             probe_missing.append(R54_UNIT_ID)
+            probe_problems[R54_UNIT_ID] = genuine_probe_problems(probe)
         else:
             probes[R54_UNIT_ID] = probe
         supplement_record = supplement_completion
@@ -442,6 +577,7 @@ def aggregate_units(
             probes[unit_id] = probe
         else:
             probe_missing.append(unit_id)
+            probe_problems[unit_id] = genuine_probe_problems(probe)
 
     complete = not missing and not probe_missing and len(units) == len(expected)
     status = {
@@ -452,6 +588,7 @@ def aggregate_units(
         "missing_unit_ids": missing,
         "n_genuine_residualized_logistic_probes": len(probes),
         "missing_genuine_residualized_logistic_probe_unit_ids": probe_missing,
+        "invalid_genuine_residualized_logistic_probe_problems": probe_problems,
         "duplicate_unit_ids": [],
         "unexpected_unit_ids": unexpected,
         "r54_unit_sha256": (completions.get(R54_UNIT_ID, {}).get("result_sha256")),

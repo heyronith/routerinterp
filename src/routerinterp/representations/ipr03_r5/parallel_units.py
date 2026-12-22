@@ -30,6 +30,7 @@ from routerinterp.representations.ipr03_r5.parallel_campaign import (
     atomic_write_json,
     file_digest,
     import_r54_unit,
+    lifecycle_dir,
     load_completed_unit,
     r54_identity_compatible,
     read_json,
@@ -185,7 +186,7 @@ def execute_assignment(
     started_unix = time.time()
     directory = unit_dir(output_dir, unit_id)
     try:
-        assignment_path = output_dir / "assignments" / f"{unit_id}.json"
+        assignment_path = lifecycle_dir(output_dir) / "assignments" / f"{unit_id}.json"
         if not assignment_path.is_file():
             raise PreflightError(f"unit {unit_id} has no persisted assignment")
         assignment = read_json(assignment_path)
@@ -250,7 +251,7 @@ def execute_assignment(
         }
     except Exception as exc:  # noqa: BLE001
         atomic_write_json(
-            output_dir / "failures" / f"{unit_id or 'unknown'}.json",
+            lifecycle_dir(output_dir) / "failures" / f"{unit_id or 'unknown'}.json",
             {
                 "ok": False,
                 "unit_id": unit_id,
@@ -289,5 +290,5 @@ def prepare_campaign(
         "source_checkpoint": str(source),
         "source_checkpoint_sha256": file_digest(source),
     }
-    atomic_write_json(output_dir / "r54_compatibility.json", record)
+    atomic_write_json(lifecycle_dir(output_dir) / "r54_compatibility.json", record)
     return record

@@ -1,0 +1,33 @@
+{
+  "authorization_flags": {
+    "GPU_ENGINEERING_AUTHORIZED": false,
+    "HARDWARE_BENCHMARK_AUTHORIZED": false,
+    "OWNER_LAUNCH_AUTHORIZATION_RECORDED": false,
+    "PARALLEL_CAMPAIGN_AUTHORIZED": false,
+    "PARALLEL_CAMPAIGN_PAID_EXECUTION_AUTHORIZED": false
+  },
+  "automatic_retries": 0,
+  "baseline": "8c87e72a349c58b8ba5851dc70eb6c00a931ea63",
+  "campaign_id": "IPR-03-R5_6-production",
+  "concurrent_cpu_containers": 8,
+  "cpu_cores_per_container": 8,
+  "detached": true,
+  "explicit_owner_authorization_required_before_launch": true,
+  "failed_invocation_cost_usd": 0.00042182,
+  "failed_invocation_preserved": "IPR-03-R5_5-production-1",
+  "gpu_engineering_validation": "not_authorized",
+  "hardware_benchmarking": "not_authorized",
+  "invocation_id": "IPR-03-R5_6-production-1",
+  "maximum_worker_timeout_seconds": 7200,
+  "memory_gib_per_container": 32,
+  "n_bootstrap": 2000,
+  "n_permutations": 200,
+  "original_cumulative_campaign_ceiling_usd": 15.0,
+  "owner_launch_authorization_recorded": false,
+  "proposed_remaining_expenditure_ceiling_usd": 14.99957818,
+  "routing_reextraction": "not_authorized",
+  "sealed_test_access": "not_authorized",
+  "standalone_calibration": "cancelled",
+  "t013": "not_authorized",
+  "task": "IPR-03-R5.6"
+}

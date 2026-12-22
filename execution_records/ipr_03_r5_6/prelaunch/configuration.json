@@ -1,0 +1,211 @@
+{
+  "app_name": "routerinterp-ipr03-r5-6-parallel-production-recovery",
+  "campaign_id": "IPR-03-R5_6-production",
+  "failed_invocation_preserved": "IPR-03-R5_5-production-1",
+  "invocation_id": "IPR-03-R5_6-production-1",
+  "lifecycle_directory": "lifecycle",
+  "n_work_items": 105,
+  "packaged_inputs": [
+    {
+      "kind": "directory",
+      "local": "src",
+      "remote": "/root/src"
+    },
+    {
+      "kind": "directory",
+      "local": "modal_jobs",
+      "remote": "/root/modal_jobs"
+    },
+    {
+      "kind": "directory",
+      "local": "configs",
+      "remote": "/root/configs"
+    },
+    {
+      "kind": "file",
+      "local": "pyproject.toml",
+      "remote": "/root/pyproject.toml"
+    },
+    {
+      "kind": "directory",
+      "local": "execution_records/t010_b_r1/artifacts/extraction/primary",
+      "remote": "/root/execution_records/t010_b_r1/artifacts/extraction/primary"
+    },
+    {
+      "kind": "file",
+      "local": "execution_records/t012/production/t012_d/prep/routing_activation_manifest.json",
+      "remote": "/root/execution_records/t012/production/t012_d/prep/routing_activation_manifest.json"
+    },
+    {
+      "kind": "file",
+      "local": "execution_records/ipr_03_r4_2/inputs/discovery_texts.json",
+      "remote": "/root/execution_records/ipr_03_r4_2/inputs/discovery_texts.json"
+    },
+    {
+      "kind": "file",
+      "local": "execution_records/ipr_03_r5_1/engineering_expert_selection.json",
+      "remote": "/root/execution_records/ipr_03_r5_1/engineering_expert_selection.json"
+    },
+    {
+      "kind": "file",
+      "local": "execution_records/ipr_03_r5/routing_trace_local_audit.json",
+      "remote": "/root/execution_records/ipr_03_r5/routing_trace_local_audit.json"
+    },
+    {
+      "kind": "file",
+      "local": "execution_records/ipr_03_r4_2/lifecycle/cpu/IPR-03-R4.2-cpu-benchmark/retrieved/IPR-03-R4_2-cpu-benchmark-80b31767ed7a/benchmark.json",
+      "remote": "/root/execution_records/ipr_03_r4_2/lifecycle/cpu/IPR-03-R4.2-cpu-benchmark/retrieved/IPR-03-R4_2-cpu-benchmark-80b31767ed7a/benchmark.json"
+    },
+    {
+      "kind": "file",
+      "local": "execution_records/ipr_03_r4_2_d/gpu_verification.json",
+      "remote": "/root/execution_records/ipr_03_r4_2_d/gpu_verification.json"
+    },
+    {
+      "kind": "file",
+      "local": "execution_records/ipr_03_r4_2/inputs/committed_evidence_manifest.json",
+      "remote": "/root/execution_records/ipr_03_r4_2/inputs/committed_evidence_manifest.json"
+    },
+    {
+      "kind": "file",
+      "local": "execution_records/ipr_03_r4_1/methodology_lock.json",
+      "remote": "/root/execution_records/ipr_03_r4_1/methodology_lock.json"
+    },
+    {
+      "kind": "file",
+      "local": "execution_records/ipr_03_r4_1/methodology_lock_expected_sha256.txt",
+      "remote": "/root/execution_records/ipr_03_r4_1/methodology_lock_expected_sha256.txt"
+    },
+    {
+      "kind": "file",
+      "local": "execution_records/ipr_03_r5_4/lifecycle/cpu_statistical_analysis/IPR-03-R5_3-production/IPR-03-R5_3-production-1/retrieved/IPR-03-R5_3-production/campaign_identity.json",
+      "remote": "/root/execution_records/ipr_03_r5_4/lifecycle/cpu_statistical_analysis/IPR-03-R5_3-production/IPR-03-R5_3-production-1/retrieved/IPR-03-R5_3-production/campaign_identity.json"
+    },
+    {
+      "kind": "file",
+      "local": "execution_records/ipr_03_r5_4/lifecycle/cpu_statistical_analysis/IPR-03-R5_3-production/IPR-03-R5_3-production-1/retrieved/IPR-03-R5_3-production/checkpoints/chunk_fear_versus_other_affect__iter_0.json",
+      "remote": "/root/execution_records/ipr_03_r5_4/lifecycle/cpu_statistical_analysis/IPR-03-R5_3-production/IPR-03-R5_3-production-1/retrieved/IPR-03-R5_3-production/checkpoints/chunk_fear_versus_other_affect__iter_0.json"
+    }
+  ],
+  "paid_launch_performed": false,
+  "parallel_concurrency": 8,
+  "pilot_concurrency": 2,
+  "pilot_work_items": [
+    "supplement__fear_versus_other_affect__iter_0",
+    "fear_versus_other_affect__iter_1"
+  ],
+  "recovery_ceiling_usd": 14.99957818,
+  "remote_output": "ipr03_r5_6/cpu_statistical_analysis/IPR-03-R5_6-production",
+  "scientific_directory": "scientific",
+  "task": "IPR-03-R5.6",
+  "work_items": [
+    "supplement__fear_versus_other_affect__iter_0",
+    "fear_versus_other_affect__iter_1",
+    "fear_versus_other_affect__iter_2",
+    "fear_versus_other_affect__iter_3",
+    "fear_versus_other_affect__iter_4",
+    "fear_versus_other_affect__iter_5",
+    "fear_versus_other_affect__iter_7",
+    "desperation_versus_anxiety__iter_0",
+    "desperation_versus_anxiety__iter_1",
+    "desperation_versus_anxiety__iter_2",
+    "desperation_versus_anxiety__iter_3",
+    "desperation_versus_anxiety__iter_4",
+    "desperation_versus_anxiety__iter_5",
+    "desperation_versus_anxiety__iter_7",
+    "desperation_versus_fear__iter_0",
+    "desperation_versus_fear__iter_1",
+    "desperation_versus_fear__iter_2",
+    "desperation_versus_fear__iter_3",
+    "desperation_versus_fear__iter_4",
+    "desperation_versus_fear__iter_5",
+    "desperation_versus_fear__iter_7",
+    "desperation_versus_frustration__iter_0",
+    "desperation_versus_frustration__iter_1",
+    "desperation_versus_frustration__iter_2",
+    "desperation_versus_frustration__iter_3",
+    "desperation_versus_frustration__iter_4",
+    "desperation_versus_frustration__iter_5",
+    "desperation_versus_frustration__iter_7",
+    "relaxation_versus_anxiety__iter_0",
+    "relaxation_versus_anxiety__iter_1",
+    "relaxation_versus_anxiety__iter_2",
+    "relaxation_versus_anxiety__iter_3",
+    "relaxation_versus_anxiety__iter_4",
+    "relaxation_versus_anxiety__iter_5",
+    "relaxation_versus_anxiety__iter_7",
+    "relaxation_versus_frustration__iter_0",
+    "relaxation_versus_frustration__iter_1",
+    "relaxation_versus_frustration__iter_2",
+    "relaxation_versus_frustration__iter_3",
+    "relaxation_versus_frustration__iter_4",
+    "relaxation_versus_frustration__iter_5",
+    "relaxation_versus_frustration__iter_7",
+    "relaxation_versus_fear__iter_0",
+    "relaxation_versus_fear__iter_1",
+    "relaxation_versus_fear__iter_2",
+    "relaxation_versus_fear__iter_3",
+    "relaxation_versus_fear__iter_4",
+    "relaxation_versus_fear__iter_5",
+    "relaxation_versus_fear__iter_7",
+    "desperation_versus_primary_neutral__iter_0",
+    "desperation_versus_primary_neutral__iter_1",
+    "desperation_versus_primary_neutral__iter_2",
+    "desperation_versus_primary_neutral__iter_3",
+    "desperation_versus_primary_neutral__iter_4",
+    "desperation_versus_primary_neutral__iter_5",
+    "desperation_versus_primary_neutral__iter_7",
+    "relaxation_versus_primary_neutral__iter_0",
+    "relaxation_versus_primary_neutral__iter_1",
+    "relaxation_versus_primary_neutral__iter_2",
+    "relaxation_versus_primary_neutral__iter_3",
+    "relaxation_versus_primary_neutral__iter_4",
+    "relaxation_versus_primary_neutral__iter_5",
+    "relaxation_versus_primary_neutral__iter_7",
+    "desperation_versus_other_affect__iter_0",
+    "desperation_versus_other_affect__iter_1",
+    "desperation_versus_other_affect__iter_2",
+    "desperation_versus_other_affect__iter_3",
+    "desperation_versus_other_affect__iter_4",
+    "desperation_versus_other_affect__iter_5",
+    "desperation_versus_other_affect__iter_7",
+    "relaxation_versus_other_affect__iter_0",
+    "relaxation_versus_other_affect__iter_1",
+    "relaxation_versus_other_affect__iter_2",
+    "relaxation_versus_other_affect__iter_3",
+    "relaxation_versus_other_affect__iter_4",
+    "relaxation_versus_other_affect__iter_5",
+    "relaxation_versus_other_affect__iter_7",
+    "relaxation_versus_calmness__iter_0",
+    "relaxation_versus_calmness__iter_1",
+    "relaxation_versus_calmness__iter_2",
+    "relaxation_versus_calmness__iter_3",
+    "relaxation_versus_calmness__iter_4",
+    "relaxation_versus_calmness__iter_5",
+    "relaxation_versus_calmness__iter_7",
+    "calmness_versus_other_affect__iter_0",
+    "calmness_versus_other_affect__iter_1",
+    "calmness_versus_other_affect__iter_2",
+    "calmness_versus_other_affect__iter_3",
+    "calmness_versus_other_affect__iter_4",
+    "calmness_versus_other_affect__iter_5",
+    "calmness_versus_other_affect__iter_7",
+    "frustration_versus_other_affect__iter_0",
+    "frustration_versus_other_affect__iter_1",
+    "frustration_versus_other_affect__iter_2",
+    "frustration_versus_other_affect__iter_3",
+    "frustration_versus_other_affect__iter_4",
+    "frustration_versus_other_affect__iter_5",
+    "frustration_versus_other_affect__iter_7",
+    "anxiety_versus_other_affect__iter_0",
+    "anxiety_versus_other_affect__iter_1",
+    "anxiety_versus_other_affect__iter_2",
+    "anxiety_versus_other_affect__iter_3",
+    "anxiety_versus_other_affect__iter_4",
+    "anxiety_versus_other_affect__iter_5",
+    "anxiety_versus_other_affect__iter_7"
+  ],
+  "worker_cpu": 8.0,
+  "worker_memory_mib": 32768,
+  "worker_timeout_seconds": 7200
+}

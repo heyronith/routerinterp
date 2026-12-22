@@ -14,12 +14,18 @@ from routerinterp.representations.ipr03_r5.parallel_campaign import (
     INVOCATION_ID,
     N_WORKERS,
     ORCHESTRATOR_HOURLY_USD,
+    PILOT_CONCURRENCY,
     R54_UNIT_SECONDS,
+    R54_UNIT_SHA256,
+    SUPPLEMENT_ID,
     WORKER_HOURLY_USD,
     atomic_write_json,
+    genuine_probe_problems,
+    lifecycle_dir,
     load_completed_unit,
     next_assignments,
     observed_concurrency_limit,
+    pilot_work_items,
     project_campaign_cost,
     read_json,
     work_items,
@@ -29,10 +35,14 @@ STATE_FILE = "campaign_state.json"
 HANDOFF_AFTER_SECONDS = 6300.0
 POLL_SECONDS = 15.0
 BUDGET_STOP_MARGIN_USD = 0.25
+WORKER_STARTUP_ALLOWANCE_SECONDS = 120.0
+WORKER_SHUTDOWN_ALLOWANCE_SECONDS = 60.0
+ORCHESTRATOR_SHUTDOWN_ALLOWANCE_SECONDS = 60.0
+AGGREGATION_RESERVE_SECONDS = 900.0
 
 
 def state_path(output_dir: Path) -> Path:
-    return Path(output_dir) / "orchestration" / STATE_FILE
+    return lifecycle_dir(output_dir) / "orchestration" / STATE_FILE
 
 
 def load_state(output_dir: Path) -> dict[str, Any] | None:
@@ -46,14 +56,21 @@ def save_state(output_dir: Path, state: dict[str, Any]) -> None:
     state["updated_at_unix"] = time.time()
     atomic_write_json(state_path(output_dir), state)
     atomic_write_json(
-        Path(output_dir) / "orchestration" / "history" / f"{time.time_ns()}.json",
+        lifecycle_dir(output_dir)
+        / "orchestration"
+        / "history"
+        / f"{time.time_ns()}.json",
         state,
     )
 
 
 def initial_state(*, execution_git_sha: str, binding_sha256: str) -> dict[str, Any]:
     return {
-        "task": "IPR-03-R5.5",
+        "task": "IPR-03-R5.6",
+        "pilot_unit_ids": pilot_work_items(),
+        "pilot_complete": False,
+        "phase": "pilot",
+        "worker_calls_started": 0,
         "campaign_id": CAMPAIGN_ID,
         "invocation_id": INVOCATION_ID,
         "execution_git_sha": execution_git_sha,
@@ -81,15 +98,90 @@ def initial_state(*, execution_git_sha: str, binding_sha256: str) -> dict[str, A
 
 
 def accrued_cost(state: dict[str, Any], *, now: float | None = None) -> float:
+    """Estimate cumulative cost, including every billable overhead component.
+
+    Included: finished worker calls, active worker calls from assignment time
+    (which includes container startup), the active final-aggregation call,
+    startup and shutdown allowances for every worker call, every orchestrator
+    generation including overlap during handoff, and orchestrator shutdown.
+    """
     now = time.time() if now is None else now
     worker_seconds = float(state.get("worker_container_seconds", 0.0))
     for item in (state.get("active") or {}).values():
         worker_seconds += max(0.0, now - float(item["assigned_at_unix"]))
-    orchestrator_seconds = float(state.get("orchestrator_seconds", 0.0))
+    aggregation_call = state.get("aggregation_call")
+    if aggregation_call:
+        worker_seconds += max(0.0, now - float(aggregation_call["assigned_at_unix"]))
+    calls_started = int(state.get("worker_calls_started", 0))
+    worker_seconds += calls_started * (
+        WORKER_STARTUP_ALLOWANCE_SECONDS + WORKER_SHUTDOWN_ALLOWANCE_SECONDS
+    )
+
+    orchestrator_seconds = 0.0
+    recorded = state.get("orchestrators") or []
+    for index, item in enumerate(recorded):
+        start = item.get("started_at_unix", item.get("spawned_at_unix"))
+        if start is None:
+            continue
+        end = item.get("finished_at_unix")
+        if end is None:
+            if int(item.get("generation", -1)) < int(state.get("owner_generation", 0)):
+                # A predecessor finishes shortly after transferring ownership.
+                later = [
+                    other.get("started_at_unix", other.get("spawned_at_unix"))
+                    for other in recorded[index + 1 :]
+                ]
+                later = [value for value in later if value is not None]
+                end = min(later) if later else now
+                end = float(end) + ORCHESTRATOR_SHUTDOWN_ALLOWANCE_SECONDS
+            else:
+                end = now
+        orchestrator_seconds += max(0.0, float(end) - float(start))
+    if not recorded:
+        orchestrator_seconds = float(state.get("orchestrator_seconds", 0.0))
+    orchestrator_seconds += max(1, len(recorded)) * (
+        ORCHESTRATOR_SHUTDOWN_ALLOWANCE_SECONDS
+    )
+    state["cost_components"] = {
+        "worker_seconds_including_startup_and_shutdown": worker_seconds,
+        "orchestrator_seconds_including_overlap_and_shutdown": orchestrator_seconds,
+        "worker_calls_started": calls_started,
+    }
     return (
         worker_seconds / 3600.0 * WORKER_HOURLY_USD
         + orchestrator_seconds / 3600.0 * ORCHESTRATOR_HOURLY_USD
     )
+
+
+def pilot_validation(output_dir: Path, state: dict[str, Any]) -> list[str]:
+    """Check that both pilot results are durable, hash-bound and valid."""
+    problems: list[str] = []
+    for unit_id in state.get("pilot_unit_ids") or pilot_work_items():
+        if unit_id not in state["completed"]:
+            problems.append(f"pilot item {unit_id} is incomplete")
+            continue
+        loaded = load_completed_unit(
+            output_dir, unit_id, binding_sha256=state["binding_sha256"]
+        )
+        if loaded is None:
+            problems.append(f"pilot item {unit_id} has no durable result")
+            continue
+        payload, completion = loaded
+        if completion.get("result_sha256") != state["completed"][unit_id].get(
+            "result_sha256"
+        ):
+            problems.append(f"pilot item {unit_id} hash differs from orchestration")
+        if payload.get("ok") is not True:
+            problems.append(f"pilot item {unit_id} did not succeed")
+        probe = payload.get("genuine_residualized_logistic_probe")
+        for problem in genuine_probe_problems(probe):
+            problems.append(f"pilot item {unit_id}: {problem}")
+        if unit_id == SUPPLEMENT_ID and (
+            payload.get("accepted_statistics_recomputed") is not False
+            or payload.get("source_checkpoint_sha256") != R54_UNIT_SHA256
+        ):
+            problems.append("R5.4 supplement is not bound to the accepted checkpoint")
+    return problems
 
 
 def refresh_completed(output_dir: Path, state: dict[str, Any]) -> None:
@@ -295,6 +387,9 @@ def run_orchestration(
                         "function_call_id": call_id,
                         "assigned_at_unix": clock(),
                     }
+                    state["worker_calls_started"] = (
+                        int(state.get("worker_calls_started", 0)) + 1
+                    )
             else:
                 status, value = poll_worker(aggregation_call["function_call_id"])
                 if status != "pending":
@@ -328,12 +423,31 @@ def run_orchestration(
         )
         state["accrued_cost_estimate_usd"] = cost
         state["projection"] = projection
+        pilot_ids = list(state.get("pilot_unit_ids") or pilot_work_items())
+        if not state.get("pilot_complete"):
+            if all(unit_id in state["completed"] for unit_id in pilot_ids):
+                problems = pilot_validation(output_dir, state)
+                if problems:
+                    state["status"] = "stopped_pilot_validation_failure"
+                    state["stop_reason"] = "; ".join(problems)
+                    state["pilot_problems"] = problems
+                    save_state(output_dir, state)
+                    commit_volume()
+                    return state
+                state["pilot_complete"] = True
+                state["phase"] = "parallel"
+                state["pilot_validated_at_unix"] = clock()
+        configured = N_WORKERS if state.get("pilot_complete") else PILOT_CONCURRENCY
         concurrency = observed_concurrency_limit(
-            configured=N_WORKERS,
+            configured=configured,
             remaining_budget_usd=remaining_budget,
             seconds_per_unit=float(state["seconds_per_unit_estimate"]),
         )
         state["allocation_concurrency"] = concurrency
+        state["configured_concurrency_for_phase"] = configured
+        candidates = list(state["pending"])
+        if not state.get("pilot_complete"):
+            candidates = [unit_id for unit_id in candidates if unit_id in pilot_ids]
         if concurrency == 0 and not state["active"] and state["pending"]:
             state["status"] = "stopped_budget"
             state["stop_reason"] = (
@@ -379,7 +493,7 @@ def run_orchestration(
             return {**state, "handed_off": True}
 
         for unit_id in next_assignments(
-            pending=state["pending"],
+            pending=candidates,
             active_count=len(state["active"]),
             concurrency=concurrency,
         ):
@@ -391,7 +505,9 @@ def run_orchestration(
                 "generation": generation,
                 "execution_git_sha": state["execution_git_sha"],
             }
-            assignment_path = output_dir / "assignments" / f"{unit_id}.json"
+            assignment_path = (
+                lifecycle_dir(output_dir) / "assignments" / f"{unit_id}.json"
+            )
             if assignment_path.is_file():
                 state["status"] = "stopped_duplicate_assignment"
                 state["stop_reason"] = f"unit {unit_id} already has an assignment"
@@ -415,6 +531,9 @@ def run_orchestration(
             state["assignments"].append(dict(assignment))
             state["active"][unit_id] = dict(assignment)
             state["pending"].remove(unit_id)
+            state["worker_calls_started"] = (
+                int(state.get("worker_calls_started", 0)) + 1
+            )
         state["max_active_workers"] = max(
             int(state.get("max_active_workers", 0)), len(state["active"])
         )

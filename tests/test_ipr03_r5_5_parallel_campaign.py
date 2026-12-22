@@ -72,6 +72,7 @@ def _synthetic_inputs(seed: int = 3) -> dict:
 def _enable(monkeypatch):
     monkeypatch.setattr(auth, "PARALLEL_CAMPAIGN_AUTHORIZED", True)
     monkeypatch.setattr(auth, "PARALLEL_CAMPAIGN_PAID_EXECUTION_AUTHORIZED", True)
+    monkeypatch.setattr(auth, "OWNER_LAUNCH_AUTHORIZATION_RECORDED", True)
     monkeypatch.setenv("IPR03_R4_PAID_EXECUTE", "1")
     monkeypatch.setenv(auth.CAMPAIGN_EXECUTE_ENV, "1")
     monkeypatch.setenv(auth.CAMPAIGN_INVOCATION_ENV, campaign.INVOCATION_ID)
@@ -96,6 +97,57 @@ def _write_unit(root: Path, unit_id: str, payload: dict | None = None, seconds=1
         invocation_id=campaign.INVOCATION_ID,
         worker_id=f"worker-{unit_id}",
     )
+
+
+def valid_probe() -> dict:
+    import hashlib
+
+    scores = [0.1 * (i % 10) for i in range(10)]
+    folds = []
+    for fold in range(5):
+        folds.append(
+            {
+                "fold": fold,
+                "estimator": "l2_logistic_regression",
+                "n_train": 8,
+                "n_test": 2,
+                "outer_train_test_index_overlap": 0,
+                "outer_train_test_topic_overlap": [],
+                "nuisance_fit_scope": "outer_training_rows",
+                "inner_folds": [
+                    {
+                        "overlap_with_inner_validation": 0,
+                        "nuisance_fit_scope": "inner_training_rows",
+                    }
+                ],
+            }
+        )
+    return {
+        "ok": True,
+        "computed": True,
+        "status": "computed",
+        "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+        "genuine_residualized_logistic_probe": True,
+        "result_kind": "genuine_residualized_logistic_probe",
+        "uses_residualized_direction_projection": False,
+        "estimator": "l2_logistic_regression",
+        "topic_grouped_cross_validation": True,
+        "fold_local_nuisance_fitting": True,
+        "fold_local_preprocessing": True,
+        "nuisance_fit_train_only": True,
+        "auroc": 0.5,
+        "ci95_low": 0.4,
+        "ci95_high": 0.6,
+        "n_bootstrap": 2000,
+        "oof_scores": scores,
+        "oof_scores_sha256": hashlib.sha256(
+            np.ascontiguousarray(np.asarray(scores, dtype=np.float64)).tobytes()
+        ).hexdigest(),
+        "n_finite_scores": len(scores),
+        "fold_models": folds,
+        "n_outer_folds": 5,
+        "selected_c": [1.0] * 5,
+    }
 
 
 class FakeModal:
@@ -134,20 +186,14 @@ class FakeModal:
             self.running -= 1
             return "failed", "simulated worker failure"
         if not (campaign.unit_dir(self.root, unit_id) / "completion.json").is_file():
-            probe = {
-                "computed": True,
-                "genuine_residualized_logistic_probe": True,
-                "result_kind": "genuine_residualized_logistic_probe",
-                "uses_residualized_direction_projection": False,
-                "estimator": "l2_logistic_regression",
-                "auroc": 0.5,
-            }
+            probe = valid_probe()
             payload = {"ok": True, "unit_id": unit_id}
             if unit_id == campaign.SUPPLEMENT_ID:
                 payload.update(
                     {
                         "unit_id": campaign.R54_UNIT_ID,
                         "source_checkpoint_sha256": campaign.R54_UNIT_SHA256,
+                        "accepted_statistics_recomputed": False,
                         "genuine_residualized_logistic_probe": probe,
                     }
                 )
@@ -244,11 +290,15 @@ def test_campaign_identity_excludes_invocation_execution_sha(tmp_path):
         generation=1,
     )
     assert record["execution_git_sha"] == "2" * 40
-    stored = json.loads((tmp_path / "campaign_identity.json").read_text())
+    stored = json.loads(
+        (campaign.scientific_dir(tmp_path) / "campaign_identity.json").read_text()
+    )
     assert stored == identity
     first = json.loads(
         (
-            tmp_path / "invocations" / f"{campaign.INVOCATION_ID}__generation_000.json"
+            campaign.lifecycle_dir(tmp_path)
+            / "invocations"
+            / f"{campaign.INVOCATION_ID}__generation_000.json"
         ).read_text()
     )
     assert first["execution_git_sha"] == "1" * 40
@@ -328,13 +378,13 @@ def test_genuine_probe_is_logistic_regression_with_fold_local_nuisance_fitting()
         labels=labels[idx],
         topics=[data["topics"][i] for i in idx],
         texts=[data["texts"][i] for i in idx],
-        n_bootstrap=40,
+        n_bootstrap=2000,
     )
     assert campaign.genuine_probe_available(probe)
     assert probe["ok"] is True
     assert probe["method"] == "nested_tfidf_pc_activation_residualized_logistic_probe"
     assert probe["topic_grouped_cross_validation"] is True
-    assert probe["n_bootstrap"] == 40
+    assert probe["n_bootstrap"] == 2000
     for fold in probe["fold_models"]:
         assert fold["estimator"] == "l2_logistic_regression"
         assert fold["outer_train_test_index_overlap"] == 0
@@ -458,7 +508,10 @@ def test_orchestration_completes_all_units_with_eight_workers(tmp_path):
     units = [unit for unit in fake.spawned if unit != "__final_aggregation__"]
     assert sorted(units) == sorted(campaign.work_items())
     assert len(units) == len(set(units))
-    assignments = sorted(path.stem for path in (tmp_path / "assignments").iterdir())
+    assignments = sorted(
+        path.stem
+        for path in (campaign.lifecycle_dir(tmp_path) / "assignments").iterdir()
+    )
     assert assignments == sorted(campaign.work_items())
     aggregation = campaign.aggregate_units(tmp_path, binding_sha256=BINDING)
     assert aggregation["complete"] is True
@@ -514,7 +567,7 @@ def test_handoff_transfers_ownership_and_successor_adopts_active_calls(tmp_path)
     stored = orch.load_state(tmp_path)
     assert stored["owner_generation"] == 1
     active_before = dict(stored["active"])
-    assert len(active_before) == 8
+    assert len(active_before) == campaign.PILOT_CONCURRENCY
     with pytest.raises(PreflightError, match="does not own"):
         _run(tmp_path, dict(stored), fake, caller_generation=0)
 
@@ -541,8 +594,8 @@ def test_interruption_preserves_completed_units_and_refuses_duplicate_assignment
     root = tmp_path / "duplicate"
     state = _prepared(root)
     unit = campaign.work_items()[0]
-    (root / "assignments").mkdir(parents=True)
-    (root / "assignments" / f"{unit}.json").write_text("{}")
+    (campaign.lifecycle_dir(root) / "assignments").mkdir(parents=True)
+    (campaign.lifecycle_dir(root) / "assignments" / f"{unit}.json").write_text("{}")
     fake = FakeModal(root)
     result = _run(root, state, fake)
     assert result["status"] == "stopped_duplicate_assignment"
@@ -788,7 +841,7 @@ def test_unrelated_execution_stages_remain_prohibited(monkeypatch):
 
 def test_modal_configuration_matches_authorization():
     sys.path.insert(0, str(ROOT))
-    import modal_jobs.ipr03_r5_5_campaign as job
+    import modal_jobs.ipr03_r5_6_campaign as job
 
     assert job.campaign_worker is not None
     assert job.campaign_orchestrator is not None
@@ -796,8 +849,8 @@ def test_modal_configuration_matches_authorization():
     assert campaign.WORKER_CPU == 8.0
     assert campaign.WORKER_MEMORY_MIB == 32768
     assert campaign.WORKER_TIMEOUT_SECONDS == 7200
-    assert campaign.CAMPAIGN_CEILING_USD == 15.0
-    source = (ROOT / "modal_jobs/ipr03_r5_5_campaign.py").read_text()
+    assert campaign.CAMPAIGN_CEILING_USD == 14.99957818
+    source = (ROOT / "modal_jobs/ipr03_r5_6_campaign.py").read_text()
     assert source.count("retries=0") == 2
     assert "max_containers=N_WORKERS" in source
     assert "app.run(detach=True)" not in source
@@ -805,7 +858,8 @@ def test_modal_configuration_matches_authorization():
     record = auth.authorization_record()
     assert record["automatic_retries"] == 0
     assert record["detached"] is True
-    assert record["owner_authorized_additional_expenditure_ceiling_usd"] == 15.0
+    assert record["proposed_remaining_expenditure_ceiling_usd"] == 14.99957818
+    assert record["explicit_owner_authorization_required_before_launch"] is True
 
 
 def test_worker_refuses_unassigned_and_duplicate_work(tmp_path, monkeypatch):
@@ -816,19 +870,21 @@ def test_worker_refuses_unassigned_and_duplicate_work(tmp_path, monkeypatch):
     payload = _payload(unit_id=unit, worker_id="worker-a", execution_git_sha=SHA)
     with pytest.raises(PreflightError, match="no persisted assignment"):
         parallel_units.execute_assignment(payload, output_dir=tmp_path)
-    (tmp_path / "assignments").mkdir()
-    (tmp_path / "assignments" / f"{unit}.json").write_text(
+    (campaign.lifecycle_dir(tmp_path) / "assignments").mkdir(parents=True)
+    (campaign.lifecycle_dir(tmp_path) / "assignments" / f"{unit}.json").write_text(
         json.dumps({"unit_id": unit, "worker_id": "worker-b"})
     )
     with pytest.raises(PreflightError, match="another worker"):
         parallel_units.execute_assignment(payload, output_dir=tmp_path)
-    (tmp_path / "assignments" / f"{unit}.json").write_text(
+    (campaign.lifecycle_dir(tmp_path) / "assignments" / f"{unit}.json").write_text(
         json.dumps({"unit_id": unit, "worker_id": "worker-a"})
     )
     _write_unit(tmp_path, unit)
     with pytest.raises(PreflightError, match="duplicate refused"):
         parallel_units.execute_assignment(payload, output_dir=tmp_path)
-    failure = json.loads((tmp_path / "failures" / f"{unit}.json").read_text())
+    failure = json.loads(
+        (campaign.lifecycle_dir(tmp_path) / "failures" / f"{unit}.json").read_text()
+    )
     assert failure["automatic_retry"] is False
 
 
@@ -863,7 +919,7 @@ def test_packaged_runtime_loads_production_inputs_without_git(tmp_path):
     assert loaded["binding"] == campaign.R54_BINDING_SHA256
     assert loaded["iterations"] == [0, 1, 2, 3, 4, 5, 7]
 
-    import modal_jobs.ipr03_r5_5_campaign as job
+    import modal_jobs.ipr03_r5_6_campaign as job
     from modal_jobs.ipr03_r5_stages import image_contents
 
     packaged = {item["local"] for item in image_contents()}

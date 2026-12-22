@@ -21,14 +21,15 @@ from routerinterp.representations.ipr03_r5.parallel_campaign import (
     SELECTED_ITERATION,
 )
 
-TASK_ID = "IPR-03-R5.5"
+TASK_ID = "IPR-03-R5.6"
 
-# Disabled after IPR-03-R5.5 invocation IPR-03-R5_5-production-1 failed during
-# container startup. A further invocation requires new authorization.
+# IPR-03-R5.6 requires explicit owner authorization before launch. These flags
+# stay disabled until that authorization is recorded.
 PARALLEL_CAMPAIGN_AUTHORIZED = False
 PARALLEL_CAMPAIGN_PAID_EXECUTION_AUTHORIZED = False
-CAMPAIGN_EXECUTE_ENV = "IPR03_R5_5_CAMPAIGN_EXECUTE"
-CAMPAIGN_INVOCATION_ENV = "IPR03_R5_5_CAMPAIGN_INVOCATION"
+OWNER_LAUNCH_AUTHORIZATION_RECORDED = False
+CAMPAIGN_EXECUTE_ENV = "IPR03_R5_6_CAMPAIGN_EXECUTE"
+CAMPAIGN_INVOCATION_ENV = "IPR03_R5_6_CAMPAIGN_INVOCATION"
 
 
 def parallel_campaign_permitted(
@@ -39,6 +40,7 @@ def parallel_campaign_permitted(
     if not (
         PARALLEL_CAMPAIGN_AUTHORIZED
         and PARALLEL_CAMPAIGN_PAID_EXECUTION_AUTHORIZED
+        and OWNER_LAUNCH_AUTHORIZATION_RECORDED
         and os.environ.get(PAID_EXECUTE_ENV) == "1"
         and os.environ.get(CAMPAIGN_EXECUTE_ENV) == "1"
         and os.environ.get(CAMPAIGN_INVOCATION_ENV) == INVOCATION_ID
@@ -55,7 +57,7 @@ def require_parallel_campaign_authorized(payload: dict[str, Any]) -> None:
         invocation_id=payload.get("invocation_id"),
     ):
         raise PreflightError(
-            "IPR-03-R5.5 parallel production campaign refused: authorization is "
+            "IPR-03-R5.6 parallel production recovery refused: authorization is "
             f"limited to campaign {CAMPAIGN_ID} and invocation {INVOCATION_ID}"
         )
     if int(payload.get("n_bootstrap", N_BOOTSTRAP)) != N_BOOTSTRAP:
@@ -80,10 +82,15 @@ def require_parallel_campaign_authorized(payload: dict[str, Any]) -> None:
 def authorization_record() -> dict[str, Any]:
     return {
         "task": TASK_ID,
-        "baseline": "b5b8cf4c830d11b8c1efbad55798966ae634e8ce",
+        "baseline": "8c87e72a349c58b8ba5851dc70eb6c00a931ea63",
         "campaign_id": CAMPAIGN_ID,
         "invocation_id": INVOCATION_ID,
-        "owner_authorized_additional_expenditure_ceiling_usd": CAMPAIGN_CEILING_USD,
+        "failed_invocation_preserved": "IPR-03-R5_5-production-1",
+        "original_cumulative_campaign_ceiling_usd": 15.0,
+        "failed_invocation_cost_usd": 0.00042182,
+        "proposed_remaining_expenditure_ceiling_usd": CAMPAIGN_CEILING_USD,
+        "explicit_owner_authorization_required_before_launch": True,
+        "owner_launch_authorization_recorded": OWNER_LAUNCH_AUTHORIZATION_RECORDED,
         "concurrent_cpu_containers": N_WORKERS,
         "cpu_cores_per_container": 8,
         "memory_gib_per_container": 32,
@@ -96,6 +103,9 @@ def authorization_record() -> dict[str, Any]:
             "PARALLEL_CAMPAIGN_AUTHORIZED": PARALLEL_CAMPAIGN_AUTHORIZED,
             "PARALLEL_CAMPAIGN_PAID_EXECUTION_AUTHORIZED": (
                 PARALLEL_CAMPAIGN_PAID_EXECUTION_AUTHORIZED
+            ),
+            "OWNER_LAUNCH_AUTHORIZATION_RECORDED": (
+                OWNER_LAUNCH_AUTHORIZATION_RECORDED
             ),
             "GPU_ENGINEERING_AUTHORIZED": GPU_ENGINEERING_AUTHORIZED,
             "HARDWARE_BENCHMARK_AUTHORIZED": HARDWARE_BENCHMARK_AUTHORIZED,

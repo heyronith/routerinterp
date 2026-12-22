@@ -19,9 +19,11 @@ from routerinterp.representations.ipr03_r5.parallel_campaign import (
     R54_UNIT_ID,
     R54_UNIT_SHA256,
     SELECTED_ITERATION,
+    SUPPLEMENT_ID,
     aggregate_units,
     atomic_write_json,
     file_digest,
+    scientific_dir,
     unit_dir,
 )
 from routerinterp.representations.ipr03_r5.parallel_units import load_inputs
@@ -48,13 +50,14 @@ def final_aggregation(
     )
 
     started = time.perf_counter()
-    output_dir = Path(output_dir)
+    campaign_dir = Path(output_dir)
+    output_dir = scientific_dir(campaign_dir)
     inputs = load_inputs()
     binding_sha256 = inputs["binding"]["binding_sha256"]
     aggregation = aggregate_units(
-        output_dir, binding_sha256=binding_sha256, require_complete=True
+        campaign_dir, binding_sha256=binding_sha256, require_complete=True
     )
-    r54_path = unit_dir(output_dir, R54_UNIT_ID) / "result.json"
+    r54_path = unit_dir(campaign_dir, R54_UNIT_ID) / "result.json"
     if file_digest(r54_path) != R54_UNIT_SHA256:
         raise PreflightError("accepted R5.4 unit changed before aggregation")
 
@@ -66,7 +69,7 @@ def final_aggregation(
                 R54_UNIT_ID
             ]
             unit["genuine_residualized_logistic_probe_source"] = {
-                "supplement": f"units/supplement__{R54_UNIT_ID}/result.json",
+                "supplement": f"units/{SUPPLEMENT_ID}/result.json",
                 "supplement_sha256": aggregation["supplement_sha256"],
                 "accepted_checkpoint_sha256": R54_UNIT_SHA256,
                 "accepted_statistics_recomputed": False,
@@ -163,7 +166,9 @@ def final_aggregation(
     summary = {
         "ok": True,
         "complete": True,
-        "task": "IPR-03-R5.5",
+        "task": "IPR-03-R5.6",
+        "sealed_directory": "scientific",
+        "lifecycle_directory_excluded_from_seal": "lifecycle",
         "campaign_id": CAMPAIGN_ID,
         "execution_git_sha": execution_git_sha,
         "n_units": aggregation["n_completed_units"],
@@ -187,5 +192,12 @@ def final_aggregation(
         "ipr03_cleared": False,
     }
     atomic_write_json(output_dir / "summary.json", summary)
-    write_artifact_seal(output_dir)
-    return summary
+    seal = write_artifact_seal(output_dir)
+    from routerinterp.representations.ipr03_r4.benchmark import verify_artifact_seal
+
+    verification = verify_artifact_seal(output_dir)
+    return {
+        **summary,
+        "artifact_seal_files": seal["n_files"],
+        "artifact_seal_verified": verification["seal_verified"],
+    }
