@@ -71,6 +71,8 @@ huggingface/
 # Large activation tensors and dumps
 *.npy
 *.npz
+# Proposed canonical IPR-03 direction arrays are small immutable artifacts.
+!execution_records/ipr_03_canonical_directions/directions/*.npy
 *.h5
 *.hdf5
 *.pt.gz

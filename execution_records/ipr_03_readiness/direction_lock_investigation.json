@@ -1,0 +1,80 @@
+{
+  "comparison": "Final IPR-03-R5.9 direction exports compared with archived IPR-03-R5.8 partial direction exports",
+  "source_comparison": "execution_records/ipr_03_r5_9/final_direction_export_comparison.json",
+  "direction_files_compared": 214,
+  "identical_files": 210,
+  "different_files": {
+    "desperation_orthogonal_to_relaxation.npy": {
+      "r58_partial_sha256": "70db4e1785488e0e2eb77c51d0ef24b873dc314c5db4cb32a6473d4597ec8a01",
+      "r59_final_sha256": "cf27aba24b1453b3b63832e214918014a79967b68ad2b265c585fe5ddbc899e5",
+      "r59_content_sha256": "951a3106ef14905bd3eef9b1e5d1b44966a2f7c1d07511ff8e83954e3bdb938e",
+      "coordinates_that_differ": 1070,
+      "coordinates": 1536,
+      "maximum_ulp_difference": 1,
+      "maximum_absolute_difference": 1.3877787807814457e-17,
+      "l2_difference": 1.2987652857545073e-16,
+      "cosine_similarity": 1.0000000000000002,
+      "sign_changes": 0
+    },
+    "directions_index.json": {
+      "r58_partial_sha256": "7f83bf505428f5e0d673b46d19ac1040cdc12d5e1c3d23903b36c07093204fab",
+      "r59_final_sha256": "e8507398d5dff89d6a884141a3d3639c47e9532a4e4de75bce5d77a7bd20d094",
+      "difference": "Two lexical ensemble hashes, the orthogonal target hash, two minimum held-out predictability values and one median pairwise cosine."
+    },
+    "lexical_desperation.json": {
+      "r58_partial_sha256": "71f81116943f5818cc9b0d059d46c1a755cb66c858e62c9d332118d018d31f29",
+      "r59_final_sha256": "17afd9b4d4bef008c39326eedb4d1debd2aeb2401fb47a2cfc13502a77308451",
+      "direction_hashes_identical": 17,
+      "directions": 32,
+      "differing_coordinates": 6885,
+      "maximum_absolute_difference": 2.7755575615628914e-17,
+      "minimum_cosine_similarity": 0.9999999999999998,
+      "nonzero_support_identical": true,
+      "held_out_predictability_differences": 26,
+      "proxy_differences": 8,
+      "maximum_numeric_metric_difference": 1.6653345369377348e-16
+    },
+    "lexical_relaxation.json": {
+      "r58_partial_sha256": "81426a4eee337fb04241d2f255b5366a582648f381799901fff1e8e898ec8f5e",
+      "r59_final_sha256": "9241f559922282e0a505192581a9068eb781470e173bfcfa2ab8ca6cbdaab9d9",
+      "direction_hashes_identical": 19,
+      "directions": 32,
+      "differing_coordinates": 7512,
+      "maximum_absolute_difference": 2.7755575615628914e-17,
+      "minimum_cosine_similarity": 0.9999999999999998,
+      "nonzero_support_identical": true,
+      "held_out_predictability_differences": 27,
+      "proxy_differences": 7
+    }
+  },
+  "environment_observations": [
+    "Linux arm64 reproduced the archived R5.8 orthogonal array byte for byte and reproduced all 32 lexical direction hashes in each lexical file.",
+    "Linux arm64 lexical predictability metrics still differed from the archived files at a maximum absolute difference of 3.3306690738754696e-16.",
+    "Linux arm64 with 8 or 1 BLAS threads reproduced the default arm64 outputs.",
+    "OPENBLAS_CORETYPE=armv8 changed orthogonal and lexical direction coordinates.",
+    "The final R5.9 environment was Linux x86_64, Python 3.12.10, NumPy 2.5.5 and SciPy OpenBLAS 0.3.34.237.2 with the SkylakeX kernel."
+  ],
+  "implementation_paths": {
+    "orthogonal_projection": "src/routerinterp/representations/ipr03_r2/nine_contrast.py uses np.dot and np.linalg.norm",
+    "lexical_normalization": "src/routerinterp/representations/t011/linear.py unit_difference_of_means uses np.linalg.norm",
+    "lexical_predictability": "src/routerinterp/representations/ipr03_r1/lexical_controls.py uses matrix products and np.corrcoef",
+    "lexical_duplicate_rejection": "src/routerinterp/representations/ipr03_r1/lexical_controls.py compares absolute dot products with 0.5"
+  },
+  "scientific_equivalence": "The differing direction vectors agree to within a few units in the last place, preserve signs and nonzero support, and have cosine similarity at least 0.9999999999999998. Differing scalar metrics differ by at most 1.6653345369377348e-16.",
+  "bitwise_reproducibility": "Bitwise equality across execution environments was not achieved for these four files. Exact file hashes remain the identity check for the frozen canonical files.",
+  "unit_export_consistency": {
+    "exported_steering_arrays_checked": 105,
+    "arrays_differing_from_unit_steering_vectors": 0
+  },
+  "canonical_set": {
+    "directory": "execution_records/ipr_03_canonical_directions",
+    "manifest_sha256": "421c4aba1748fd46584bf9c6d7ca8d402f7c2e6dbc148f734d448468f4bea60c",
+    "source": "sealed IPR-03-R5.9 direction exports",
+    "direction_files": 214,
+    "direction_arrays": 106,
+    "direction_files_matching_source_seal": 214,
+    "status": "proposed_for_independent_principal_scientist_review"
+  },
+  "historical_artifacts_preserved": true,
+  "recommendation": "Accept the sealed IPR-03-R5.9 direction exports as the canonical immutable direction set, subject to independent principal-scientist review. Subsequent stages should load and verify these files instead of regenerating them."
+}

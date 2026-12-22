@@ -64,7 +64,10 @@ def realized_bf16_perturbation(
             else torch.as_tensor(requested_delta, dtype=torch.float32)
         )
         orig_bf16 = orig_t.to(dtype=torch.bfloat16)
-        modified_bf16 = (orig_bf16.float() + req_t.float()).to(dtype=torch.bfloat16)
+        # The intervention adds the perturbation after casting it to the
+        # carried-state dtype. Match that arithmetic when planning controls.
+        requested_bf16 = req_t.to(dtype=torch.bfloat16)
+        modified_bf16 = (orig_bf16 + requested_bf16).to(dtype=torch.bfloat16)
         realized_t = modified_bf16.float() - orig_bf16.float()
         realized = realized_t.detach().cpu().numpy().astype(np.float64).reshape(-1)
         req = req_t.detach().float().cpu().numpy().astype(np.float64).reshape(-1)

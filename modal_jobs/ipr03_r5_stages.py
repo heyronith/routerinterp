@@ -72,6 +72,11 @@ PACKAGED_INPUTS = (
     ),
     (str(EVIDENCE_MANIFEST), f"/root/{EVIDENCE_MANIFEST}", "file"),
     (
+        "execution_records/ipr_03_canonical_directions",
+        "/root/execution_records/ipr_03_canonical_directions",
+        "directory",
+    ),
+    (
         "execution_records/ipr_03_r4_1/methodology_lock.json",
         "/root/execution_records/ipr_03_r4_1/methodology_lock.json",
         "file",
@@ -651,6 +656,50 @@ def launch_stage(
                 "production invocation already has launch evidence; "
                 "use recovery and do not launch a duplicate worker"
             )
+    if stage in {"gpu_engineering_validation", "routing_reextraction"}:
+        from routerinterp.representations.ipr03_r4.benchmark import (
+            local_execution_git_sha,
+        )
+
+        execution_git_sha = str(local_execution_git_sha() or "")
+        if len(execution_git_sha) != 40:
+            raise PreflightError("execution git SHA is unavailable")
+        import subprocess
+
+        dirty = subprocess.check_output(
+            ["git", "status", "--porcelain", "--untracked-files=no"],
+            cwd=ROOT,
+            text=True,
+        ).strip()
+        if dirty:
+            raise PreflightError(
+                f"{stage} requires a clean tracked checkout at the execution SHA"
+            )
+        from routerinterp.representations.ipr03_r5.campaign import _ledger_path
+
+        stage_ledger = _ledger_path(stage, None)
+        if stage_ledger.is_file():
+            recorded = json.loads(stage_ledger.read_text(encoding="utf-8"))
+            for campaign in recorded.get("campaigns", {}).values():
+                if invocation_id in campaign.get("invocations", {}):
+                    raise PreflightError(
+                        f"{stage} invocation is already recorded in the stage "
+                        "ledger; recover without launching a duplicate worker"
+                    )
+        previous = lifecycle_root / stage / campaign_id / invocation_id
+        if previous.exists() and any(previous.iterdir()):
+            raise PreflightError(
+                f"{stage} invocation already has launch evidence; "
+                "use recovery and do not launch a duplicate worker"
+            )
+        from routerinterp.execution.approvals import Ledger, ledger_path
+
+        if not ledger_path().is_file():
+            raise PreflightError(
+                "project budget ledger is missing; restore the recorded ledger "
+                "before reserving expenditure"
+            )
+        Ledger.load(ledger_path())
     budget = reserve_invocation(
         stage,
         campaign_id=campaign_id,
@@ -662,6 +711,9 @@ def launch_stage(
     kwargs = function_kwargs_from_spec(resource)
     kwargs.pop("max_inputs", None)
     kwargs["single_use_containers"] = True
+    if stage in {"gpu_engineering_validation", "routing_reextraction"}:
+        kwargs["retries"] = 0
+        kwargs["max_containers"] = 1
     if stage == "routing_trace_audit":
         kwargs["retries"] = 0
         kwargs["max_containers"] = 1

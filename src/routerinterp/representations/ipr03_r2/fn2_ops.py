@@ -73,6 +73,7 @@ def natural_contrast_matching(
         by_topic_tok[(topic, tok)][cat].append(i)
     pairs = []
     attrition_pos = attrition_neg = insufficient = 0
+    unsupported_pos = unsupported_neg = 0
     n_pos = sum(
         1
         for r in records
@@ -88,6 +89,8 @@ def natural_contrast_matching(
         neg = arms.get(negative_category) or []
         if not pos or not neg:
             insufficient += 1
+            unsupported_pos += len(pos)
+            unsupported_neg += len(neg)
             continue
         n_match = min(len(pos), len(neg))
         attrition_pos += len(pos) - n_match
@@ -109,6 +112,14 @@ def natural_contrast_matching(
         "matching_attrition": {
             "positive_unmatched": attrition_pos,
             "negative_unmatched": attrition_neg,
+            "positive_in_cells_without_negative": unsupported_pos,
+            "negative_in_cells_without_positive": unsupported_neg,
+            "positive_unmatched_including_unsupported_cells": (
+                attrition_pos + unsupported_pos
+            ),
+            "negative_unmatched_including_unsupported_cells": (
+                attrition_neg + unsupported_neg
+            ),
         },
         "insufficient_support_cells": insufficient,
         "coverage": len(pairs) / max(min(n_pos, n_neg), 1),

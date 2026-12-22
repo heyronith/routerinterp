@@ -352,6 +352,7 @@ def bind_campaign_checkpoints(
     invocation_id: str,
     resume: bool,
     scientific_binding: dict[str, Any] | None = None,
+    continuation: bool = False,
 ) -> dict[str, Any]:
     """Bind checkpoints to the campaign and record each invocation separately."""
     output_dir = Path(output_dir)

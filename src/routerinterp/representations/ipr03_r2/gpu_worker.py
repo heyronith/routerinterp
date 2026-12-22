@@ -127,6 +127,25 @@ def validate_complete_p2_workload(result: dict[str, Any]) -> dict[str, Any]:
             raise PreflightError("paired prompt inference lacks matched controls")
         if paired.get("ci_method") != "paired_prompt_student_t":
             raise PreflightError("paired prompt inference lacks the Student-t interval")
+        if float(paired["ci95"][0]) <= 0:
+            raise PreflightError(
+                f"dose {row['dose']} paired prompt comparison "
+                "lower bound is not above zero"
+            )
+        if row.get("control_matching_complete") is False:
+            raise PreflightError(
+                f"dose {row['dose']} has controls that are not matched on realized norm"
+            )
+        if row.get("routing_reproduction_verified") is False:
+            raise PreflightError(
+                f"dose {row['dose']} did not reproduce clamped or replayed routing"
+            )
+        for item in treatment + controls:
+            condition_c = item.get("condition_C_realization")
+            if not isinstance(condition_c, dict) or "realized_norm" not in condition_c:
+                raise PreflightError(
+                    f"dose {row['dose']} lacks archived condition C realization"
+                )
     return {
         "ok": True,
         "n_engineering_packs": MIN_ENGINEERING_PACKS,
@@ -214,7 +233,12 @@ def _merge_dose_chunks(parts: list[dict[str, Any]]) -> dict[str, Any]:
         pe = np.asarray(effects, dtype=np.float64)
         mean_e = float(pe.mean())
         se = float(pe.std(ddof=1) / np.sqrt(len(pe))) if len(pe) > 1 else 0.0
-        ci_low, ci_high = mean_e - 1.96 * se, mean_e + 1.96 * se
+        from routerinterp.representations.ipr03_r4.engineering_model import (
+            student_t_critical,
+        )
+
+        critical = student_t_critical(len(pe))
+        ci_low, ci_high = mean_e - critical * se, mean_e + critical * se
         ctrl = np.asarray(controls, dtype=np.float64)
         realized = {
             key: float(np.mean([r[key] for r in realizations]))
@@ -256,6 +280,22 @@ def _merge_dose_chunks(parts: list[dict[str, Any]]) -> dict[str, Any]:
                 "prompt_archive": prompt_archive,
                 "control_archive": control_archive,
                 "paired_prompt_comparison": paired,
+                "rejected_realizations": [
+                    item
+                    for piece in pieces
+                    for item in piece.get("rejected_realizations") or []
+                ],
+                "control_matching_complete": all(
+                    bool(piece.get("control_matching_complete", True))
+                    for piece in pieces
+                ),
+                "p2f1_paired_lower_bound_above_zero": bool(
+                    float(paired["ci95"][0]) > 0
+                ),
+                "routing_reproduction_verified": all(
+                    bool((item.get("routing_reproduction") or {}).get("ok"))
+                    for item in prompt_archive + control_archive
+                ),
             }
         )
     forwards = sum(int(part.get("chunk_condition_forwards") or 0) for part in parts)
@@ -301,6 +341,17 @@ def _merge_dose_chunks(parts: list[dict[str, Any]]) -> dict[str, Any]:
     return merged
 
 
+def verify_chunk_checkpoint(path: Path) -> None:
+    """Reject a resumed GPU checkpoint whose recorded hash differs."""
+    sidecar = Path(path).with_suffix(".sha256")
+    if not sidecar.is_file():
+        raise PreflightError(f"GPU checkpoint hash is missing: {Path(path).name}")
+    expected = sidecar.read_text(encoding="utf-8").strip()
+    observed = hashlib.sha256(Path(path).read_bytes()).hexdigest()
+    if observed != expected:
+        raise PreflightError(f"GPU checkpoint hash mismatch: {Path(path).name}")
+
+
 def gpu_engineering_worker(
     payload: dict[str, Any],
     *,
@@ -308,6 +359,7 @@ def gpu_engineering_worker(
 ) -> dict[str, Any]:
     output_dir = Path(str(payload.get("output_dir") or "/tmp/ipr03_r4_gpu"))
     output_dir.mkdir(parents=True, exist_ok=True)
+    frozen_direction: np.ndarray | None = None
     failure_dir = output_dir / "failures"
     try:
         if not gpu_engineering_permitted():
@@ -394,17 +446,27 @@ def gpu_engineering_worker(
             from routerinterp.representations.ipr03_r1.engineering_gates import (
                 expert_targeted_direction,
             )
+            from routerinterp.representations.ipr03_r5.canonical_directions import (
+                load_frozen_expert_direction,
+            )
 
-            recomputed = expert_targeted_direction(acts, routed)
-            if (
-                hashlib.sha256(
-                    np.ascontiguousarray(recomputed, dtype=np.float64).tobytes()
-                ).hexdigest()
-                != input_authentication["direction_sha256"]
-            ):
+            frozen_direction = load_frozen_expert_direction()
+            authenticated_direction = np.asarray(
+                input_authentication["direction"], dtype=np.float64
+            )
+            if hashlib.sha256(
+                np.ascontiguousarray(frozen_direction).tobytes()
+            ).hexdigest() != input_authentication[
+                "direction_sha256"
+            ] or not np.array_equal(frozen_direction, authenticated_direction):
                 raise PreflightError(
-                    "target direction differs from frozen expert-selection direction"
+                    "frozen expert-selection direction differs from authenticated input"
                 )
+            recomputed = expert_targeted_direction(acts, routed)
+            input_authentication["recomputed_direction_matches_frozen"] = bool(
+                np.array_equal(recomputed, frozen_direction)
+            )
+            input_authentication["direction_source"] = "frozen_expert_selection"
             (output_dir / "engineering_expert_selection.json").write_text(
                 json.dumps(
                     input_authentication["expert_selection"],
@@ -491,6 +553,7 @@ def gpu_engineering_worker(
                 campaign_id=str(campaign_id),
                 invocation_id=str(payload.get("invocation_id") or campaign_id),
                 resume=resume,
+                continuation=payload.get("assigned_chunk") is not None,
                 scientific_binding={
                     "selected_expert_id": (input_authentication or {}).get(
                         "selected_expert_id"
@@ -552,10 +615,14 @@ def gpu_engineering_worker(
             if assigned_chunk is not None and chunk["chunk_id"] != str(assigned_chunk):
                 saved = checkpoint_root / f"{chunk['chunk_id']}.json"
                 if saved.is_file():
+                    verify_chunk_checkpoint(saved)
                     parts.append(json.loads(saved.read_text(encoding="utf-8")))
                 continue
             chunk_path = checkpoint_root / f"{chunk['chunk_id']}.json"
-            if resume and chunk_path.is_file():
+            if chunk_path.is_file() and (
+                resume or payload.get("assigned_chunk") is not None
+            ):
+                verify_chunk_checkpoint(chunk_path)
                 parts.append(json.loads(chunk_path.read_text(encoding="utf-8")))
                 continue
             by_dose: dict[int, list[int]] = {}
@@ -575,6 +642,10 @@ def gpu_engineering_worker(
                         n_controls=n_controls,
                         seed=int(payload.get("seed") or 0),
                         enforce_full_grid=False,
+                        frozen_direction=(
+                            frozen_direction if fixture_model is None else None
+                        ),
+                        prompt_indices=prompt_ids,
                     )
                 )
             part = dict(subparts[0])
@@ -596,6 +667,10 @@ def gpu_engineering_worker(
             )
             chunk_path.write_text(
                 json.dumps(part, indent=2, sort_keys=True, default=str) + "\n",
+                encoding="utf-8",
+            )
+            chunk_path.with_suffix(".sha256").write_text(
+                hashlib.sha256(chunk_path.read_bytes()).hexdigest() + "\n",
                 encoding="utf-8",
             )
             parts.append(part)
@@ -646,6 +721,10 @@ def gpu_engineering_worker(
             persist_if_volume(output_dir)
             return partial
         result = _merge_dose_chunks(parts)
+        (output_dir / "engineering_result_before_gate_validation.json").write_text(
+            json.dumps(result, indent=2, sort_keys=True, default=str) + "\n",
+            encoding="utf-8",
+        )
         if fixture_model is None:
             result["workload_validation"] = validate_complete_p2_workload(result)
         if input_authentication is not None:
@@ -716,12 +795,9 @@ def gpu_engineering_worker(
 
         write_artifact_seal(output_dir)
         if str(output_dir).startswith("/models/"):
-            try:
-                import modal
+            import modal
 
-                modal.Volume.from_name("routerinterp-models").commit()
-            except Exception:  # noqa: BLE001
-                pass
+            modal.Volume.from_name("routerinterp-models").commit()
         return {**summary, "result": result}
     except Exception as exc:  # noqa: BLE001
         failure_dir.mkdir(parents=True, exist_ok=True)

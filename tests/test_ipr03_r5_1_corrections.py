@@ -547,6 +547,12 @@ def test_complete_workload_and_paired_inference_validation():
             "expert_mass": mass,
             "target_expert": expert,
             "intervention_iteration": 0,
+            "condition_C_realization": {
+                "realized_norm": 1.0,
+                "directional_cosine": 1.0,
+                "accepted_dose": True,
+            },
+            "routing_reproduction": {"ok": True},
         }
 
     def result(n_controls=32):
@@ -660,7 +666,10 @@ def test_production_gpu_entry_point_propagates_selected_expert(tmp_path, monkeyp
                 }
             )
     except PreflightError as exc:
-        if "P2-F2 realization rejected" not in str(exc):
+        if (
+            "P2-F2 realization rejected" not in str(exc)
+            and "P2-F2 realizations are incomplete or rejected" not in str(exc)
+        ):
             raise
         rejection = str(exc)
     assert adapter.target_expert == 4
@@ -672,7 +681,20 @@ def test_production_gpu_entry_point_propagates_selected_expert(tmp_path, monkeyp
     ]
     if rejection is not None:
         failure = json.loads((output / "failures" / "worker_failure.json").read_text())
-        assert "P2-F2 realization rejected" in failure["error"]["message"]
+        assert (
+            "P2-F2 realization rejected" in failure["error"]["message"]
+            or "P2-F2 realizations are incomplete or rejected"
+            in failure["error"]["message"]
+        )
+        saved = output / "engineering_result_before_gate_validation.json"
+        if saved.is_file():
+            recorded = json.loads(saved.read_text())
+            rejected = [
+                item
+                for row in recorded["p2f1"]["doses"]
+                for item in row.get("rejected_realizations") or []
+            ]
+            assert rejected
         return
     assert result["n_engineering_packs"] == 792
     assert result["n_condition_forwards"] == 3168
@@ -736,6 +758,8 @@ def test_paid_authorization_and_ledger_unchanged():
             + campaign_cost
             + recovery_cost
             + completion_cost
+            + float(ledger["consumed"].get("IPR-03-R5_8-production-1", 0.0))
+            + float(ledger["consumed"].get("IPR-03-R5_9-production-1", 0.0))
         )
         assert ledger["reserved"] == {}
     else:

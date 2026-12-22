@@ -494,6 +494,19 @@ class PathCEngineeringAdapter:
                 "at selected iteration"
             )
         realized = realized_from_intervention_tensors(pre_token, post_token, requested)
+        meta_c = packs["C"].extras.get("intervention_meta") or {}
+        condition_c_realization = None
+        if (
+            meta_c.get("pre_intervention_state") is not None
+            and meta_c.get("post_intervention_state") is not None
+        ):
+            condition_c_realization = realized_from_intervention_tensors(
+                _token_vector(meta_c["pre_intervention_state"], token_pos),
+                _token_vector(meta_c["post_intervention_state"], token_pos),
+                requested,
+            )
+            condition_c_realization.pop("realized_vector", None)
+        realized.pop("realized_vector", None)
 
         n_experts = int(self.model.cfg.num_experts)
         profiles: dict[str, list[list[float]]] = {}
@@ -511,6 +524,25 @@ class PathCEngineeringAdapter:
                 raise PreflightError(f"target expert {self.target_expert} out of range")
             expert_mass[cond] = float(profile[:, int(self.target_expert)].mean())
 
+        routing_reproduction = {
+            "condition_C_matches_condition_A": profiles["C"] == profiles["A"],
+            "condition_D_matches_condition_B": profiles["D"] == profiles["B"],
+            "measurement_iteration": it + 1,
+            "measurement_layers": list(layers),
+            "condition_C_override_sites": [
+                list(site)
+                for site in packs["C"].extras.get("overrides_applied_sites") or []
+            ],
+            "condition_D_override_sites": [
+                list(site)
+                for site in packs["D"].extras.get("overrides_applied_sites") or []
+            ],
+        }
+        routing_reproduction["ok"] = bool(
+            routing_reproduction["condition_C_matches_condition_A"]
+            and routing_reproduction["condition_D_matches_condition_B"]
+        )
+
         reinj = reinjection_at_boundary(
             packs["A"],
             packs["B"],
@@ -523,6 +555,8 @@ class PathCEngineeringAdapter:
             "reinjection_post_norm": reinj["post_reinjection_realized_norm"],
             "reinjection": reinj,
             "realized": realized,
+            "condition_C_realization": condition_c_realization,
+            "routing_reproduction": routing_reproduction,
             "carried_state": carried.detach().float().cpu().numpy().tolist(),
             "intervention_iteration": it,
             "target_expert": int(self.target_expert),
@@ -677,6 +711,62 @@ def load_verified_path_c_engineering_model(
     return PathCEngineeringAdapter(model=model, load_meta=meta)
 
 
+# Two-sided 95% Student-t critical values for degrees of freedom 1 through 30.
+STUDENT_T_975 = {
+    1: 12.706204736432095,
+    2: 4.302652729911275,
+    3: 3.182446305284263,
+    4: 2.7764451051977987,
+    5: 2.570581835636314,
+    6: 2.4469118487916806,
+    7: 2.3646242515927844,
+    8: 2.306004135204166,
+    9: 2.2621571628540993,
+    10: 2.2281388519649385,
+    11: 2.200985160082949,
+    12: 2.1788128296634177,
+    13: 2.1603686564610127,
+    14: 2.1447866879169273,
+    15: 2.131449545559323,
+    16: 2.1199052992210112,
+    17: 2.1098155778331806,
+    18: 2.10092204024096,
+    19: 2.093024054408263,
+    20: 2.0859634472658364,
+    21: 2.079613844727662,
+    22: 2.0738730679040147,
+    23: 2.0686576104190406,
+    24: 2.0638985616280205,
+    25: 2.059538552753294,
+    26: 2.055529438642871,
+    27: 2.0518305164802833,
+    28: 2.048407141795244,
+    29: 2.045229642132703,
+    30: 2.0422724563012373,
+}
+
+
+def student_t_critical(n: int) -> float:
+    """Two-sided 95% Student-t critical value for n observations."""
+    if n <= 1:
+        return 0.0
+    df = int(n) - 1
+    try:
+        from scipy import stats
+
+        return float(stats.t.ppf(0.975, df=df))
+    except ImportError:
+        if df in STUDENT_T_975:
+            return STUDENT_T_975[df]
+        z = 1.959963984540054
+        return float(
+            z
+            + (z**3 + z) / (4 * df)
+            + (5 * z**5 + 16 * z**3 + 3 * z) / (96 * df**2)
+            + (3 * z**7 + 19 * z**5 + 17 * z**3 - 15 * z) / (384 * df**3)
+        )
+
+
 def paired_prompt_comparison(
     treatment_effects: list[float],
     control_effects_by_prompt: list[list[float]],
@@ -707,13 +797,12 @@ def paired_prompt_comparison(
     mean = float(values.mean())
     n = int(len(values))
     se = float(values.std(ddof=1) / np.sqrt(n)) if n > 1 else 0.0
-    critical = 1.96
+    critical = student_t_critical(n)
     p_value = None
     if n > 1:
         try:
             from scipy import stats
 
-            critical = float(stats.t.ppf(0.975, df=n - 1))
             if se > 0:
                 p_value = float(2.0 * stats.t.sf(abs(mean / se), df=n - 1))
             else:
@@ -747,11 +836,25 @@ def run_p2_engineering_campaign(
     n_controls: int = N_ISOTROPIC_CONTROLS_P2F1,
     seed: int = 0,
     enforce_full_grid: bool = True,
+    frozen_direction: np.ndarray | None = None,
+    prompt_indices: list[int] | None = None,
 ) -> dict[str, Any]:
     """P2-F1/P2-F2 campaign: all masses from ``run_abcd_pack`` only."""
     acts = np.asarray(activations, dtype=np.float64)
     routed = np.asarray(routed_to_expert)
-    direction = expert_targeted_direction(acts, routed)
+    if frozen_direction is None:
+        direction = expert_targeted_direction(acts, routed)
+        direction_source = "recomputed_expert_targeted_direction"
+    else:
+        direction = np.asarray(frozen_direction, dtype=np.float64).reshape(-1)
+        direction_source = "frozen_expert_selection"
+    prompt_ids = (
+        list(range(len(token_batches)))
+        if prompt_indices is None
+        else [int(index) for index in prompt_indices]
+    )
+    if len(prompt_ids) != len(token_batches):
+        raise PreflightError("prompt indices do not match the token batches")
     dim = int(direction.shape[0])
     if enforce_full_grid and len(token_batches) < P2F1_MIN_PROMPTS:
         raise PreflightError(
@@ -781,7 +884,9 @@ def run_p2_engineering_campaign(
         prompt_archives = []
         control_archives = []
         # Full grid: prompts × (1 treatment + n_controls) per dose → ≥8×3×33 packs
-        for pi, tokens in enumerate(token_batches):
+        rejected_realizations = []
+        for local_pi, tokens in enumerate(token_batches):
+            pi = prompt_ids[local_pi]
             treat = model.run_abcd_pack(
                 tokens=tokens,
                 direction=direction,
@@ -791,11 +896,16 @@ def run_p2_engineering_campaign(
             n_packs += 1
             realized_treat = treat["realized"]
             if not realized_treat.get("accepted_dose"):
-                raise PreflightError(
-                    "P2-F2 realization rejected for prompt "
-                    f"{pi} dose {dose}: ratio="
-                    f"{realized_treat.get('realized_over_requested')} cosine="
-                    f"{realized_treat.get('directional_cosine')}"
+                rejected_realizations.append(
+                    {
+                        "prompt_index": pi,
+                        "dose": float(dose),
+                        "kind": "treatment",
+                        "realized_over_requested": realized_treat.get(
+                            "realized_over_requested"
+                        ),
+                        "directional_cosine": realized_treat.get("directional_cosine"),
+                    }
                 )
             carried = treat.get("carried_state")
             if carried is None:
@@ -829,6 +939,8 @@ def run_p2_engineering_campaign(
                     "target_expert": treat.get("target_expert"),
                     "intervention_iteration": treat.get("intervention_iteration"),
                     "realized": realized_treat,
+                    "condition_C_realization": treat.get("condition_C_realization"),
+                    "routing_reproduction": treat.get("routing_reproduction"),
                     "expert_mass": treat["expert_mass"],
                     "expert_weight_profiles": treat.get("expert_weight_profiles"),
                     "reinjection": treat.get("reinjection"),
@@ -850,16 +962,26 @@ def run_p2_engineering_campaign(
                 actual = float(cpack["realized"]["realized_norm"])
                 target = float(realized_treat["realized_norm"])
                 rel = abs(actual - target) / max(target, 1e-12)
-                if not planned.get("matched") or rel > float(matched["atol_frac"]):
-                    raise PreflightError(
-                        "control matching failed for prompt "
-                        f"{pi}, control {ci}, dose {dose}: relative norm error {rel}"
-                    )
+                control_matched = bool(planned.get("matched")) and rel <= float(
+                    matched["atol_frac"]
+                )
                 if not cpack["realized"].get("accepted_dose"):
-                    raise PreflightError(
-                        f"control realization rejected for prompt {pi}, control {ci}"
+                    rejected_realizations.append(
+                        {
+                            "prompt_index": pi,
+                            "control_index": ci,
+                            "dose": float(dose),
+                            "kind": "isotropic_control",
+                            "realized_over_requested": cpack["realized"].get(
+                                "realized_over_requested"
+                            ),
+                            "directional_cosine": cpack["realized"].get(
+                                "directional_cosine"
+                            ),
+                        }
                     )
-                n_control_matched += 1
+                if control_matched:
+                    n_control_matched += 1
                 cm = cpack["expert_mass"]
                 control_effects.append(float(cm["B"] - cm["C"]))
                 prompt_control_effects.append(float(cm["B"] - cm["C"]))
@@ -877,6 +999,10 @@ def run_p2_engineering_campaign(
                         "target_expert": cpack.get("target_expert"),
                         "intervention_iteration": cpack.get("intervention_iteration"),
                         "requested_scale": scale,
+                        "realized_norm_relative_error": rel,
+                        "matched_on_realized_norm": control_matched,
+                        "condition_C_realization": cpack.get("condition_C_realization"),
+                        "routing_reproduction": cpack.get("routing_reproduction"),
                         "realized": cpack["realized"],
                         "expert_mass": cm,
                         "expert_weight_profiles": cpack.get("expert_weight_profiles"),
@@ -933,7 +1059,8 @@ def run_p2_engineering_campaign(
         pe = np.asarray(prompt_effects, dtype=np.float64)
         mean_e = float(pe.mean())
         se = float(pe.std(ddof=1) / np.sqrt(len(pe))) if len(pe) > 1 else 0.0
-        ci_low, ci_high = mean_e - 1.96 * se, mean_e + 1.96 * se
+        critical = student_t_critical(len(pe))
+        ci_low, ci_high = mean_e - critical * se, mean_e + critical * se
         ctrl_arr = np.asarray(control_effects, dtype=np.float64)
         exceeds_controls = (
             mean_e > float(np.percentile(ctrl_arr, 95)) if len(ctrl_arr) else False
@@ -981,6 +1108,11 @@ def run_p2_engineering_campaign(
                 "exceeds_isotropic_controls": exceeds_controls,
                 "prompt_archive": prompt_archives,
                 "control_archive": control_archives,
+                "rejected_realizations": rejected_realizations,
+                "control_matching_complete": all(
+                    match["n_matched"] == match["n_controls"]
+                    for match in prompt_matches
+                ),
                 "paired_prompt_comparison": paired_prompt_comparison(
                     prompt_effects,
                     [match["control_effects_B_minus_C"] for match in prompt_matches],
@@ -1020,4 +1152,8 @@ def run_p2_engineering_campaign(
         },
         "measurements_from": "run_abcd_pack",
         "refused_caller_supplied_masses": True,
+        "direction_source": direction_source,
+        "direction_sha256": hashlib.sha256(
+            np.ascontiguousarray(direction, dtype=np.float64).tobytes()
+        ).hexdigest(),
     }

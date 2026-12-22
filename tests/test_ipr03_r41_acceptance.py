@@ -185,16 +185,20 @@ def test_mismatched_control_perturbation_norm_is_refused():
 
     adapter.run_abcd_pack = mismatched
     rng = np.random.default_rng(2)
-    with pytest.raises(PreflightError, match="control matching failed"):
-        run_p2_engineering_campaign(
-            adapter,
-            activations=rng.normal(size=(20, 64)),
-            routed_to_expert=rng.random(20) > 0.5,
-            token_batches=[list(range(1 + i, 13 + i)) for i in range(8)],
-            doses=[1.0],
-            n_controls=1,
-            enforce_full_grid=False,
-        )
+    result = run_p2_engineering_campaign(
+        adapter,
+        activations=rng.normal(size=(20, 64)),
+        routed_to_expert=rng.random(20) > 0.5,
+        token_batches=[list(range(1 + i, 13 + i)) for i in range(8)],
+        doses=[1.0],
+        n_controls=1,
+        enforce_full_grid=False,
+    )
+    row = result["p2f1"]["doses"][0]
+    assert row["control_matching_complete"] is False
+    assert all(
+        item["matched_on_realized_norm"] is False for item in row["control_archive"]
+    )
 
 
 def test_unsuccessful_realization_is_refused():
@@ -210,16 +214,21 @@ def test_unsuccessful_realization_is_refused():
 
     adapter.run_abcd_pack = rejected
     rng = np.random.default_rng(3)
-    with pytest.raises(PreflightError, match="realization rejected"):
-        run_p2_engineering_campaign(
-            adapter,
-            activations=rng.normal(size=(20, 64)),
-            routed_to_expert=rng.random(20) > 0.5,
-            token_batches=[list(range(1 + i, 13 + i)) for i in range(8)],
-            doses=[1.0],
-            n_controls=1,
-            enforce_full_grid=False,
-        )
+    result = run_p2_engineering_campaign(
+        adapter,
+        activations=rng.normal(size=(20, 64)),
+        routed_to_expert=rng.random(20) > 0.5,
+        token_batches=[list(range(1 + i, 13 + i)) for i in range(8)],
+        doses=[1.0],
+        n_controls=1,
+        enforce_full_grid=False,
+    )
+    row = result["p2f1"]["doses"][0]
+    assert row["realized"]["accepted_dose"] is False
+    assert len(row["rejected_realizations"]) == 16
+    assert all(
+        item["realized"]["accepted_dose"] is False for item in row["prompt_archive"]
+    )
 
 
 def test_unauthorized_fixture_loader_is_refused(tmp_path, monkeypatch):

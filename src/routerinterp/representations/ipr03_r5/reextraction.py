@@ -196,6 +196,42 @@ def run_targeted_reextraction(
                 activation_sha256=activation_sha,
             )
             recorded = (manifest.get("records") or {}).get(rid) or {}
+            if not recorded:
+                # The trace was written before its manifest entry. Recover the
+                # entry only after the trace itself has passed verification.
+                activation_path = output_dir / f"{rid}.npy"
+                if not activation_path.is_file():
+                    raise PreflightError(
+                        f"re-extraction activation checkpoint is missing: {rid}"
+                    )
+                saved_activation = np.asarray(
+                    np.load(activation_path), dtype=np.float64
+                )
+                saved_sha = hashlib.sha256(
+                    np.ascontiguousarray(saved_activation).tobytes()
+                ).hexdigest()
+                if saved_sha != activation_sha:
+                    raise PreflightError(
+                        f"re-extraction activation checkpoint differs: {rid}"
+                    )
+                recorded = {
+                    "record_id": rid,
+                    "research_category": ref["research_category"],
+                    "topic": ref["topic"],
+                    "text_sha256": ref["text_sha256"],
+                    "activation_sha256_reference": activation_sha,
+                    "routing_json_volume_relpath": path.name,
+                    "activation_npy_volume_relpath": f"{rid}.npy",
+                    "routing_sha256": checked["routing_sha256"],
+                    "routing_hash_provenance": "recorded_at_reextraction_time",
+                    "recovered_after_interrupted_checkpoint": True,
+                }
+                manifest.setdefault("records", {})[rid] = recorded
+                manifest["n_records"] = len(manifest["records"])
+                manifest_path.write_text(
+                    json.dumps(manifest, indent=2, sort_keys=True) + "\n",
+                    encoding="utf-8",
+                )
             if recorded.get("routing_sha256") != checked["routing_sha256"]:
                 raise PreflightError(f"re-extraction checkpoint hash mismatch: {rid}")
             continue
@@ -235,11 +271,17 @@ def run_targeted_reextraction(
             "activation_sha256": observed,
             "routing": result["routing"],
         }
-        path.write_text(
+        activation_path = output_dir / f"{rid}.npy"
+        activation_tmp = output_dir / f"{rid}.npy.tmp"
+        with activation_tmp.open("wb") as handle:
+            np.save(handle, activations)
+        activation_tmp.replace(activation_path)
+        trace_tmp = path.with_suffix(path.suffix + ".tmp")
+        trace_tmp.write_text(
             json.dumps(routing_payload, indent=2, sort_keys=True, default=str) + "\n",
             encoding="utf-8",
         )
-        np.save(output_dir / f"{rid}.npy", activations)
+        trace_tmp.replace(path)
         checked = _verify_trace(
             path,
             rid=rid,
@@ -265,9 +307,11 @@ def run_targeted_reextraction(
                 "n_records": len(manifest["records"]),
             }
         )
-        manifest_path.write_text(
+        manifest_tmp = manifest_path.with_suffix(".json.tmp")
+        manifest_tmp.write_text(
             json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8"
         )
+        manifest_tmp.replace(manifest_path)
         extracted.append(rid)
         persist_if_volume(output_dir)
 
