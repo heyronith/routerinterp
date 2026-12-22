@@ -1,0 +1,16 @@
+{
+  "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+  "completed_at_unix": 1797927362.184829,
+  "execution_git_sha": "5b929a4d4a5d7cc655d07669a7d9452c307cf990",
+  "invocation_id": "IPR-03-R5_7-production-1",
+  "kind": "statistical_unit",
+  "n_bootstrap": 2000,
+  "n_permutations": 200,
+  "ok": true,
+  "result_path": "scientific/units/relaxation_versus_fear__iter_3/result.json",
+  "result_sha256": "cba821268125cf6df170040f504d305c3d445462bfbbc0ad1bcf6ea81a62eca0",
+  "seconds": 153.31997259300002,
+  "status": "completed",
+  "unit_id": "relaxation_versus_fear__iter_3",
+  "worker_id": "r57-worker-0016-relaxation_versus_fear__iter_3"
+}

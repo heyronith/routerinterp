@@ -1,0 +1,12 @@
+{
+  "function_call_id": "fc-01MAED1RM6T8Y8N131SKS9XZYT",
+  "status": "done",
+  "result": {
+    "ok": true,
+    "unit_id": "desperation_versus_primary_neutral__iter_0",
+    "worker_id": "r57-worker-0020-desperation_versus_primary_neutral__iter_0",
+    "seconds": 152.833445714,
+    "result_sha256": "9110e082cd5ba5af9f13c7cbeadf5b9ffb941b2bb6667d5e195b1f156e2ff59f",
+    "recomputed": false
+  }
+}

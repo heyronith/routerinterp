@@ -1,0 +1,13 @@
+{
+  "checked_at_unix": 1797926863.776317,
+  "function_accepts_nonpreemptible": true,
+  "modal_version": "1.7.0",
+  "nonpreemptible_default": false,
+  "ok": true,
+  "orchestrator_hourly_usd": 0.189432,
+  "orchestrator_nonpreemptible": true,
+  "orchestrator_price_multiplier": 3.0,
+  "pinned_modal_version": "1.7.0",
+  "scheduler_placement_forwards_nonpreemptible": true,
+  "worker_nonpreemptible": false
+}

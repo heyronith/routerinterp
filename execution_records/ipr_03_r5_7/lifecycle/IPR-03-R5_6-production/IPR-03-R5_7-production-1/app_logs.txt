@@ -1,0 +1,1 @@
+Stopping app - user stopped from SDK.

@@ -1,0 +1,29 @@
+{
+  "consumed": {
+    "IPR-03-R4.2-C-gpu-benchmark-retry": 0.0488658,
+    "IPR-03-R4.2-cpu-benchmark": 0.15853728,
+    "IPR-03-R4.2-gpu-benchmark": 0.02933507,
+    "IPR-03-R5_2-routing-trace-audit": 0.01128062,
+    "IPR-03-R5_3-production-1": 0.11898158,
+    "IPR-03-R5_5-production-1": 0.00042182,
+    "IPR-03-R5_6-production-1": 1.71346372,
+    "T010-A-pretrained-extraction-smoke": 0.8055675999999999,
+    "T010-B-R1-pretrained-extraction-resume": 5.8503436,
+    "T010-B-pretrained-extraction-full": 5.8503436,
+    "T010-R2-pretrained-extraction-smoke": 0.8055675999999999,
+    "T010-R4-pretrained-extraction-smoke": 0.8055675999999999,
+    "T010-R6-pretrained-extraction-smoke": 0.8055675999999999,
+    "T010-R8-pretrained-extraction-smoke": 0.8055675999999999,
+    "T011-R1-modal-cpu-corrected-analysis": 12.191959,
+    "T011-R2-B-paired-path-c-extraction": 0.238578,
+    "T011-R2-D-R2-cpu-analysis": 0.017622,
+    "T011-R2-D-R2-cpu-analysis-attempt1-torch-startup": 0.000352,
+    "T012-B-routing-extraction-pilot": 0.138474,
+    "T012-D-synthetic-calibration": 1.051341
+  },
+  "consumed_usd": 31.44773709,
+  "reserved": {
+    "IPR-03-R5_7-production-1": 13.28611446
+  },
+  "reserved_usd": 13.28611446
+}

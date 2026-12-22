@@ -1,0 +1,41 @@
+{
+  "app_id": "ap-2CNB87fzwbYciZRxcIe0mQ",
+  "billing_retrieved_at": "2026-12-22T02:25:19-06:00",
+  "billing_rows": [
+    {
+      "cost": "0.52461821",
+      "description": "routerinterp-ipr03-r5-7-preemption-resilient-production-completi",
+      "environment": "main",
+      "interval_start": "2026-12-22T08:00:00",
+      "object_id": "ap-2CNB87fzwbYciZRxcIe0mQ",
+      "resource": "CPU"
+    },
+    {
+      "cost": "0.34595996",
+      "description": "routerinterp-ipr03-r5-7-preemption-resilient-production-completi",
+      "environment": "main",
+      "interval_start": "2026-12-22T08:00:00",
+      "object_id": "ap-2CNB87fzwbYciZRxcIe0mQ",
+      "resource": "Memory"
+    }
+  ],
+  "billing_source": "modal billing report --for today --resolution h --show-resources --json",
+  "campaign_state_estimate_usd": 0.8569911832913256,
+  "cumulative_within_original_ceiling": true,
+  "execution_git_sha": "5b929a4d4a5d7cc655d07669a7d9452c307cf990",
+  "invocation_id": "IPR-03-R5_7-production-1",
+  "ledgers_agree": true,
+  "original_cumulative_campaign_ceiling_usd": "15.0",
+  "prior_r55_and_r56_settled_usd": "1.71388554",
+  "project_consumed_usd": 32.31831526,
+  "project_previous_consumed_usd": 31.44773709,
+  "project_reserved": {},
+  "project_reserved_usd": 0.0,
+  "r55_r56_r57_settled_usd": "2.58446371",
+  "reservation_usd": "13.28611446",
+  "settled_usd": "0.87057817",
+  "stage_invocation_status": "settled",
+  "stage_ledger_committed_usd": "2.70344529",
+  "unused_reservation_released_usd": "12.41553629",
+  "within_campaign_ceiling": true
+}

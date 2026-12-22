@@ -1,0 +1,331 @@
+{
+  "unit_id": "desperation_versus_primary_neutral__iter_0",
+  "function_call_id": "fc-01MAED1RM6T8Y8N131SKS9XZYT",
+  "completion_completed_at": "2026-12-22T02:16:58.357444-06:00",
+  "completion_result_sha256": "9110e082cd5ba5af9f13c7cbeadf5b9ffb941b2bb6667d5e195b1f156e2ff59f",
+  "result_file_sha256": "9110e082cd5ba5af9f13c7cbeadf5b9ffb941b2bb6667d5e195b1f156e2ff59f",
+  "worker_call_output": {
+    "function_call_id": "fc-01MAED1RM6T8Y8N131SKS9XZYT",
+    "status": "done",
+    "result": {
+      "ok": true,
+      "unit_id": "desperation_versus_primary_neutral__iter_0",
+      "worker_id": "r57-worker-0020-desperation_versus_primary_neutral__iter_0",
+      "seconds": 152.833445714,
+      "result_sha256": "9110e082cd5ba5af9f13c7cbeadf5b9ffb941b2bb6667d5e195b1f156e2ff59f",
+      "recomputed": false
+    }
+  },
+  "orchestration_history": [
+    {
+      "updated_at": "2026-12-22T02:08:08.292097-06:00",
+      "status": "running",
+      "unit_in_completed": false,
+      "unit_in_active": false,
+      "unit_in_failed": false,
+      "completed_work_items": 29,
+      "active_workers": 0,
+      "stop_reason": null
+    },
+    {
+      "updated_at": "2026-12-22T02:08:45.586628-06:00",
+      "status": "running",
+      "unit_in_completed": false,
+      "unit_in_active": false,
+      "unit_in_failed": false,
+      "completed_work_items": 29,
+      "active_workers": 8,
+      "stop_reason": null
+    },
+    {
+      "updated_at": "2026-12-22T02:09:05.513881-06:00",
+      "status": "running",
+      "unit_in_completed": false,
+      "unit_in_active": false,
+      "unit_in_failed": false,
+      "completed_work_items": 29,
+      "active_workers": 8,
+      "stop_reason": null
+    },
+    {
+      "updated_at": "2026-12-22T02:09:24.069690-06:00",
+      "status": "running",
+      "unit_in_completed": false,
+      "unit_in_active": false,
+      "unit_in_failed": false,
+      "completed_work_items": 29,
+      "active_workers": 8,
+      "stop_reason": null
+    },
+    {
+      "updated_at": "2026-12-22T02:09:42.183271-06:00",
+      "status": "running",
+      "unit_in_completed": false,
+      "unit_in_active": false,
+      "unit_in_failed": false,
+      "completed_work_items": 29,
+      "active_workers": 8,
+      "stop_reason": null
+    },
+    {
+      "updated_at": "2026-12-22T02:10:00.597968-06:00",
+      "status": "running",
+      "unit_in_completed": false,
+      "unit_in_active": false,
+      "unit_in_failed": false,
+      "completed_work_items": 29,
+      "active_workers": 8,
+      "stop_reason": null
+    },
+    {
+      "updated_at": "2026-12-22T02:10:24.144874-06:00",
+      "status": "running",
+      "unit_in_completed": false,
+      "unit_in_active": false,
+      "unit_in_failed": false,
+      "completed_work_items": 30,
+      "active_workers": 8,
+      "stop_reason": null
+    },
+    {
+      "updated_at": "2026-12-22T02:10:46.993421-06:00",
+      "status": "running",
+      "unit_in_completed": false,
+      "unit_in_active": false,
+      "unit_in_failed": false,
+      "completed_work_items": 31,
+      "active_workers": 8,
+      "stop_reason": null
+    },
+    {
+      "updated_at": "2026-12-22T02:11:14.607244-06:00",
+      "status": "running",
+      "unit_in_completed": false,
+      "unit_in_active": false,
+      "unit_in_failed": false,
+      "completed_work_items": 33,
+      "active_workers": 8,
+      "stop_reason": null
+    },
+    {
+      "updated_at": "2026-12-22T02:11:53.249406-06:00",
+      "status": "running",
+      "unit_in_completed": false,
+      "unit_in_active": false,
+      "unit_in_failed": false,
+      "completed_work_items": 37,
+      "active_workers": 8,
+      "stop_reason": null
+    },
+    {
+      "updated_at": "2026-12-22T02:12:12.472881-06:00",
+      "status": "running",
+      "unit_in_completed": false,
+      "unit_in_active": false,
+      "unit_in_failed": false,
+      "completed_work_items": 37,
+      "active_workers": 8,
+      "stop_reason": null
+    },
+    {
+      "updated_at": "2026-12-22T02:12:30.645822-06:00",
+      "status": "running",
+      "unit_in_completed": false,
+      "unit_in_active": false,
+      "unit_in_failed": false,
+      "completed_work_items": 37,
+      "active_workers": 8,
+      "stop_reason": null
+    },
+    {
+      "updated_at": "2026-12-22T02:12:48.585870-06:00",
+      "status": "running",
+      "unit_in_completed": false,
+      "unit_in_active": false,
+      "unit_in_failed": false,
+      "completed_work_items": 37,
+      "active_workers": 8,
+      "stop_reason": null
+    },
+    {
+      "updated_at": "2026-12-22T02:13:07.050993-06:00",
+      "status": "running",
+      "unit_in_completed": false,
+      "unit_in_active": false,
+      "unit_in_failed": false,
+      "completed_work_items": 37,
+      "active_workers": 8,
+      "stop_reason": null
+    },
+    {
+      "updated_at": "2026-12-22T02:13:29.828436-06:00",
+      "status": "running",
+      "unit_in_completed": false,
+      "unit_in_active": false,
+      "unit_in_failed": false,
+      "completed_work_items": 38,
+      "active_workers": 8,
+      "stop_reason": null
+    },
+    {
+      "updated_at": "2026-12-22T02:13:53.450143-06:00",
+      "status": "running",
+      "unit_in_completed": false,
+      "unit_in_active": false,
+      "unit_in_failed": false,
+      "completed_work_items": 39,
+      "active_workers": 8,
+      "stop_reason": null
+    },
+    {
+      "updated_at": "2026-12-22T02:14:26.501155-06:00",
+      "status": "running",
+      "unit_in_completed": false,
+      "unit_in_active": true,
+      "unit_in_failed": false,
+      "completed_work_items": 42,
+      "active_workers": 8,
+      "stop_reason": null
+    },
+    {
+      "updated_at": "2026-12-22T02:14:56.952123-06:00",
+      "status": "running",
+      "unit_in_completed": false,
+      "unit_in_active": true,
+      "unit_in_failed": false,
+      "completed_work_items": 44,
+      "active_workers": 8,
+      "stop_reason": null
+    },
+    {
+      "updated_at": "2026-12-22T02:15:20.731154-06:00",
+      "status": "running",
+      "unit_in_completed": false,
+      "unit_in_active": true,
+      "unit_in_failed": false,
+      "completed_work_items": 45,
+      "active_workers": 8,
+      "stop_reason": null
+    },
+    {
+      "updated_at": "2026-12-22T02:15:40.745575-06:00",
+      "status": "running",
+      "unit_in_completed": false,
+      "unit_in_active": true,
+      "unit_in_failed": false,
+      "completed_work_items": 45,
+      "active_workers": 8,
+      "stop_reason": null
+    },
+    {
+      "updated_at": "2026-12-22T02:15:59.500579-06:00",
+      "status": "running",
+      "unit_in_completed": false,
+      "unit_in_active": true,
+      "unit_in_failed": false,
+      "completed_work_items": 45,
+      "active_workers": 8,
+      "stop_reason": null
+    },
+    {
+      "updated_at": "2026-12-22T02:16:23.071159-06:00",
+      "status": "running",
+      "unit_in_completed": false,
+      "unit_in_active": true,
+      "unit_in_failed": false,
+      "completed_work_items": 46,
+      "active_workers": 8,
+      "stop_reason": null
+    },
+    {
+      "updated_at": "2026-12-22T02:16:42.221651-06:00",
+      "status": "running",
+      "unit_in_completed": false,
+      "unit_in_active": true,
+      "unit_in_failed": false,
+      "completed_work_items": 46,
+      "active_workers": 8,
+      "stop_reason": null
+    },
+    {
+      "updated_at": "2026-12-22T02:17:02.184059-06:00",
+      "status": "stopped_worker_failure",
+      "unit_in_completed": false,
+      "unit_in_active": false,
+      "unit_in_failed": true,
+      "completed_work_items": 49,
+      "active_workers": 4,
+      "stop_reason": "worker failure for desperation_versus_primary_neutral__iter_0: worker returned without a durable completion record"
+    },
+    {
+      "updated_at": "2026-12-22T02:17:22.298215-06:00",
+      "status": "stopped_worker_failure",
+      "unit_in_completed": true,
+      "unit_in_active": false,
+      "unit_in_failed": true,
+      "completed_work_items": 51,
+      "active_workers": 3,
+      "stop_reason": "worker failure for desperation_versus_primary_neutral__iter_0: worker returned without a durable completion record"
+    },
+    {
+      "updated_at": "2026-12-22T02:17:41.444869-06:00",
+      "status": "stopped_worker_failure",
+      "unit_in_completed": true,
+      "unit_in_active": false,
+      "unit_in_failed": true,
+      "completed_work_items": 52,
+      "active_workers": 2,
+      "stop_reason": "worker failure for desperation_versus_primary_neutral__iter_0: worker returned without a durable completion record"
+    },
+    {
+      "updated_at": "2026-12-22T02:18:00.472538-06:00",
+      "status": "stopped_worker_failure",
+      "unit_in_completed": true,
+      "unit_in_active": false,
+      "unit_in_failed": true,
+      "completed_work_items": 53,
+      "active_workers": 1,
+      "stop_reason": "worker failure for desperation_versus_primary_neutral__iter_0: worker returned without a durable completion record"
+    },
+    {
+      "updated_at": "2026-12-22T02:18:18.176113-06:00",
+      "status": "stopped_worker_failure",
+      "unit_in_completed": true,
+      "unit_in_active": false,
+      "unit_in_failed": true,
+      "completed_work_items": 53,
+      "active_workers": 1,
+      "stop_reason": "worker failure for desperation_versus_primary_neutral__iter_0: worker returned without a durable completion record"
+    },
+    {
+      "updated_at": "2026-12-22T02:18:36.617637-06:00",
+      "status": "stopped_worker_failure",
+      "unit_in_completed": true,
+      "unit_in_active": false,
+      "unit_in_failed": true,
+      "completed_work_items": 53,
+      "active_workers": 1,
+      "stop_reason": "worker failure for desperation_versus_primary_neutral__iter_0: worker returned without a durable completion record"
+    },
+    {
+      "updated_at": "2026-12-22T02:18:54.175863-06:00",
+      "status": "stopped_worker_failure",
+      "unit_in_completed": true,
+      "unit_in_active": false,
+      "unit_in_failed": true,
+      "completed_work_items": 53,
+      "active_workers": 1,
+      "stop_reason": "worker failure for desperation_versus_primary_neutral__iter_0: worker returned without a durable completion record"
+    },
+    {
+      "updated_at": "2026-12-22T02:19:12.192276-06:00",
+      "status": "stopped_worker_failure",
+      "unit_in_completed": true,
+      "unit_in_active": false,
+      "unit_in_failed": true,
+      "completed_work_items": 54,
+      "active_workers": 0,
+      "stop_reason": "worker failure for desperation_versus_primary_neutral__iter_0: worker returned without a durable completion record"
+    }
+  ]
+}

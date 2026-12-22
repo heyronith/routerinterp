@@ -73,8 +73,8 @@ def test_additional_ceiling_preserves_original_cumulative_ceiling():
 def test_owner_authorization_is_recorded_for_r57():
     auth = preemption_authorization
     assert auth.OWNER_LAUNCH_AUTHORIZATION_RECORDED is True
-    assert auth.RECOVERY_AUTHORIZED is True
-    assert auth.RECOVERY_PAID_EXECUTION_AUTHORIZED is True
+    assert auth.RECOVERY_AUTHORIZED is False
+    assert auth.RECOVERY_PAID_EXECUTION_AUTHORIZED is False
     record = json.loads(
         (
             ROOT / "execution_records/ipr_03_r5_7/prelaunch/owner_authorization.json"
@@ -558,6 +558,16 @@ def test_launch_refuses_without_owner_authorization(monkeypatch):
         preemption_authorization.CAMPAIGN_INVOCATION_ENV,
         preemption_recovery.INVOCATION_ID,
     )
+    before = (
+        sorted(path.name for path in job.LIFECYCLE_DIR.iterdir())
+        if job.LIFECYCLE_DIR.exists()
+        else None
+    )
     with pytest.raises(PreflightError, match="owner authorization"):
         job.launch()
-    assert not job.LIFECYCLE_DIR.exists()
+    after = (
+        sorted(path.name for path in job.LIFECYCLE_DIR.iterdir())
+        if job.LIFECYCLE_DIR.exists()
+        else None
+    )
+    assert after == before
