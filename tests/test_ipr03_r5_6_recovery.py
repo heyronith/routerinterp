@@ -233,9 +233,12 @@ def test_orchestrator_to_worker_path_checks_authorization(monkeypatch, tmp_path)
     assert proc.returncode == 0, proc.stderr[-3000:]
     inputs = json.loads(proc.stdout.strip().splitlines()[-1])
     assert inputs["binding"] == campaign.R54_BINDING_SHA256
-    assert inputs["lock"] == (
-        ROOT / "execution_records/ipr_03_r4_1/methodology_lock_expected_sha256.txt"
-    ).read_text().strip()
+    assert (
+        inputs["lock"]
+        == (ROOT / "execution_records/ipr_03_r4_1/methodology_lock_expected_sha256.txt")
+        .read_text()
+        .strip()
+    )
     assert inputs["integrity"] is True
 
 
@@ -520,11 +523,68 @@ def test_scientific_seal_survives_later_lifecycle_updates(tmp_path):
         verify_artifact_seal(scientific)
 
 
-def test_duplicate_running_worker_check_reports_current_state():
+def _mock_modal_cli(
+    monkeypatch, job, *, apps, containers, volume_listing, volume_code=0
+):
+    def run(command, *args, **kwargs):
+        command = list(command)
+        if command[3:5] == ["app", "list"]:
+            return subprocess.CompletedProcess(command, 0, json.dumps(apps), "")
+        if command[3:5] == ["container", "list"]:
+            return subprocess.CompletedProcess(command, 0, json.dumps(containers), "")
+        if command[3:5] == ["volume", "ls"]:
+            return subprocess.CompletedProcess(command, volume_code, volume_listing, "")
+        raise AssertionError(f"unexpected command: {command}")
+
+    monkeypatch.setattr(job.subprocess, "run", run)
+    monkeypatch.setattr(
+        job.subprocess,
+        "check_output",
+        lambda command, *args, **kwargs: run(command).stdout,
+    )
+
+
+def test_duplicate_running_worker_check_reports_current_state(monkeypatch):
     import modal_jobs.ipr03_r5_6_campaign as job
 
+    _mock_modal_cli(
+        monkeypatch,
+        job,
+        apps=[
+            {
+                "app_id": campaign.FAILED_R55_APP_ID,
+                "state": "stopped",
+                "tasks": "0",
+            }
+        ],
+        containers=[],
+        volume_listing="",
+        volume_code=1,
+    )
     result = job.duplicate_running_workers()
+    assert result["ok"] is True, result
+
+    _mock_modal_cli(
+        monkeypatch,
+        job,
+        apps=[{"app_id": "ap-running", "state": "ephemeral (detached)", "tasks": "3"}],
+        containers=[{"container_id": "ta-running"}],
+        volume_listing="",
+        volume_code=1,
+    )
+    blocked = job.duplicate_running_workers()
+    assert blocked["ok"] is False
+    assert blocked["running"]["apps"][0]["app_id"] == "ap-running"
+
+    _mock_modal_cli(
+        monkeypatch,
+        job,
+        apps=[],
+        containers=[],
+        volume_listing=f"ipr03_r5_6/cpu_statistical_analysis/{campaign.CAMPAIGN_ID}\n",
+    )
+    assert job.duplicate_running_workers()["ok"] is False
+    result = blocked
     assert result["new_invocation_id"] == "IPR-03-R5_6-production-1"
     assert result["failed_r55_invocation_id"] == "IPR-03-R5_5-production-1"
     assert result["running"]["remote_output_exists"] is False
-    assert result["ok"] is True, result

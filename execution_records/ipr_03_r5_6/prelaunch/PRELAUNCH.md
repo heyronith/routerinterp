@@ -40,6 +40,10 @@ The accepted R5.4 checkpoint on the remote volume still has SHA-256 `a142f1fd6d6
 - Full suite: 1,170 passed, 3 skipped.
 - `ruff check .`: passed.
 
+## CI
+
+GitHub CI for preparation commit `0b034538d11b349aad2424d1c312d24585cb2745` failed: https://github.com/heyronith/routerinterp/actions/runs/50961843686. The failing test, `test_duplicate_running_worker_check_reports_current_state`, called `modal app list`, and the CI runner has no Modal token: `Error: Token missing. Could not authenticate client.` The test now supplies controlled Modal CLI responses and checks that running applications, running containers and an existing remote output each block launch. The live duplicate-worker check is recorded separately in `duplicate_worker_check.json`.
+
 ## Launch
 
-Launch remains blocked until explicit owner authorization is recorded.
+Launch remains blocked until explicit owner authorization is recorded. No Modal application was launched for R5.6.
