@@ -6,6 +6,12 @@ historical durations from ``.github/ci/test_durations.json``. Tests without a
 recorded duration receive the median recorded duration of their file, or the
 median of all recorded durations when the file has no history.
 
+Tests from one file stay together, in their original collection order, so
+tests that depend on earlier tests in the same file keep that order. A file
+whose recorded duration exceeds ``SPLIT_FILE_SECONDS`` is divided by test,
+because keeping it together would prevent the full suite from finishing
+within the runtime target.
+
 Selected tests keep their original collection order inside each shard.
 """
 
@@ -21,6 +27,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_DURATIONS = ROOT / ".github" / "ci" / "test_durations.json"
+SPLIT_FILE_SECONDS = 480.0
 
 
 def pytest_addoption(parser: pytest.Parser) -> None:
@@ -86,18 +93,37 @@ def assign_shards(
     if len(set(node_ids)) != len(node_ids):
         raise ValueError("collected node IDs are not unique")
     estimates = estimated_durations(node_ids, durations)
+    by_file: dict[str, list[str]] = {}
+    for node_id in node_ids:
+        by_file.setdefault(node_id.split("::", 1)[0], []).append(node_id)
+
+    groups: list[tuple[str, list[str]]] = []
+    for file_name, members in by_file.items():
+        file_seconds = sum(estimates[node_id] for node_id in members)
+        if file_seconds > SPLIT_FILE_SECONDS and len(members) > 1:
+            groups.extend((node_id, [node_id]) for node_id in members)
+        else:
+            groups.append((file_name, members))
+
     loads = [0.0] * shard_count
     counts = [0] * shard_count
     assignment: dict[str, int] = {}
-    ordered = sorted(node_ids, key=lambda node_id: (-estimates[node_id], node_id))
-    for node_id in ordered:
+    ordered = sorted(
+        groups,
+        key=lambda group: (
+            -sum(estimates[node_id] for node_id in group[1]),
+            group[0],
+        ),
+    )
+    for _, members in ordered:
         target = min(
             range(shard_count),
             key=lambda index: (loads[index], counts[index], index),
         )
-        assignment[node_id] = target + 1
-        loads[target] += estimates[node_id]
-        counts[target] += 1
+        for node_id in members:
+            assignment[node_id] = target + 1
+        loads[target] += sum(estimates[node_id] for node_id in members)
+        counts[target] += len(members)
     return assignment
 
 
