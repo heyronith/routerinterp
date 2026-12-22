@@ -29,11 +29,33 @@ from routerinterp.representations.ipr03_r5.parallel_campaign import (
 from routerinterp.representations.ipr03_r5.parallel_units import load_inputs
 
 
+def run_routing_preflight_before_outputs(
+    campaign_dir: Path,
+    *,
+    volume_root: Path = Path("/models"),
+) -> dict[str, Any]:
+    """Run the routing-integrity preflight and record it outside scientific output."""
+    from routerinterp.execution.budget_types import repo_root
+    from routerinterp.representations.ipr03_r5.parallel_campaign import lifecycle_dir
+    from routerinterp.representations.ipr03_r5.routing_preflight import (
+        routing_integrity_preflight,
+    )
+
+    trace_dir = Path(volume_root) / "t012/T012-B-routing-extraction-pilot"
+    record_dir = lifecycle_dir(Path(campaign_dir)) / "routing_integrity_preflight"
+    return routing_integrity_preflight(
+        trace_dir,
+        root=Path(repo_root()),
+        output_dir=record_dir,
+    )
+
+
 def final_aggregation(
     output_dir: Path,
     *,
     execution_git_sha: str,
     volume_root: Path = Path("/models"),
+    preflight_before_outputs: bool = False,
 ) -> dict[str, Any]:
     from routerinterp.execution.budget_types import repo_root
     from routerinterp.representations.ipr03_r2.cpu_worker import _merge_pipeline_chunks
@@ -60,6 +82,16 @@ def final_aggregation(
     r54_path = unit_dir(campaign_dir, R54_UNIT_ID) / "result.json"
     if file_digest(r54_path) != R54_UNIT_SHA256:
         raise PreflightError("accepted R5.4 unit changed before aggregation")
+
+    preflight = None
+    if preflight_before_outputs:
+        preflight = run_routing_preflight_before_outputs(
+            campaign_dir, volume_root=volume_root
+        )
+        if not preflight.get("ok", True):
+            raise PreflightError(
+                "routing-integrity preflight failed before aggregation"
+            )
 
     units = {}
     for unit_id, payload in aggregation["units"].items():
@@ -118,11 +150,14 @@ def final_aggregation(
         production_lexical=True,
     )
     trace_dir = Path(volume_root) / "t012/T012-B-routing-extraction-pilot"
-    preflight = routing_integrity_preflight(
-        trace_dir,
-        root=Path(repo_root()),
-        output_dir=output_dir,
-    )
+    if preflight is None:
+        preflight = routing_integrity_preflight(
+            trace_dir,
+            root=Path(repo_root()),
+            output_dir=output_dir,
+        )
+    else:
+        atomic_write_json(output_dir / "routing_integrity_preflight.json", preflight)
     if not preflight.get("ok", True):
         raise PreflightError("routing-integrity preflight failed before aggregation")
     natural = compute_natural_contrasts(

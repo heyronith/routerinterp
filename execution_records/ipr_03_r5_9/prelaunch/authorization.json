@@ -1,0 +1,20 @@
+{
+  "task": "IPR-03-R5.9",
+  "baseline": "9fc814071a53d183c5c65ca193b266c007243611",
+  "campaign_id": "IPR-03-R5_6-production",
+  "invocation_id": "IPR-03-R5_9-production-1",
+  "proposed_maximum_additional_expenditure_usd": 0.949536,
+  "explicit_owner_authorization_required_before_launch": true,
+  "owner_launch_authorization_recorded": false,
+  "authorization_flags": {
+    "AGGREGATION_AUTHORIZED": false,
+    "AGGREGATION_PAID_EXECUTION_AUTHORIZED": false,
+    "OWNER_LAUNCH_AUTHORIZATION_RECORDED": false,
+    "GPU_ENGINEERING_AUTHORIZED": false,
+    "HARDWARE_BENCHMARK_AUTHORIZED": false
+  },
+  "statistical_recomputation": "not_authorized",
+  "gpu_execution": "not_authorized",
+  "t013": "not_authorized",
+  "sealed_test_access": "not_authorized"
+}

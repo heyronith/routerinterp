@@ -1,0 +1,185 @@
+{
+  "n_files": 30,
+  "files": [
+    {
+      "path": "execution_records/ipr_03_r5_9/prelaunch/PRELAUNCH.md",
+      "sha256": "247b6d7f774a7d75568252a8a4de076bb8b9d1d3a54ca337ce93a76c97171bf8",
+      "bytes": 9907,
+      "git_ignored": false
+    },
+    {
+      "path": "execution_records/ipr_03_r5_9/prelaunch/aggregation_only_tests.txt",
+      "sha256": "341d5dca33250b815baddbafb6001e174c20bf1716bb74f3d612e77777db8938",
+      "bytes": 80,
+      "git_ignored": false
+    },
+    {
+      "path": "execution_records/ipr_03_r5_9/prelaunch/authorization.json",
+      "sha256": "b5deb005ce9f6c6becd2dfa39328009bb494595ee627d694cc453b3e3be6a239",
+      "bytes": 757,
+      "git_ignored": false
+    },
+    {
+      "path": "execution_records/ipr_03_r5_9/prelaunch/cost_estimate.json",
+      "sha256": "7eb0dbb1a33b61f015dfe9cc062cc2f3d66f4bef2f0595b160441422feb0df56",
+      "bytes": 633,
+      "git_ignored": false
+    },
+    {
+      "path": "execution_records/ipr_03_r5_9/prelaunch/diagnostics/amd64-direction.npy",
+      "sha256": "acf841009f9d7259f4bbab3bcfb297e77cfa177b2e0374d524b59a87c640a357",
+      "bytes": 12416,
+      "git_ignored": true
+    },
+    {
+      "path": "execution_records/ipr_03_r5_9/prelaunch/diagnostics/amd64.json",
+      "sha256": "a71382cf71ad3b697e1856e6cf923cb0d04cd262381da72114b70f2e95489dfc",
+      "bytes": 42636,
+      "git_ignored": false
+    },
+    {
+      "path": "execution_records/ipr_03_r5_9/prelaunch/diagnostics/arm64-direction.npy",
+      "sha256": "7cb311d23c725780ee7ab58d002ece9fd9159f8ed93f88a9303a53d8c4756b41",
+      "bytes": 12416,
+      "git_ignored": true
+    },
+    {
+      "path": "execution_records/ipr_03_r5_9/prelaunch/diagnostics/arm64.json",
+      "sha256": "20ca049850a079646b14be99f2b66c9436dabd57ce227e99e212932849c47f6d",
+      "bytes": 42726,
+      "git_ignored": false
+    },
+    {
+      "path": "execution_records/ipr_03_r5_9/prelaunch/diagnostics/corrected-amd64-direction.npy",
+      "sha256": "acf841009f9d7259f4bbab3bcfb297e77cfa177b2e0374d524b59a87c640a357",
+      "bytes": 12416,
+      "git_ignored": true
+    },
+    {
+      "path": "execution_records/ipr_03_r5_9/prelaunch/diagnostics/corrected-amd64.json",
+      "sha256": "a71382cf71ad3b697e1856e6cf923cb0d04cd262381da72114b70f2e95489dfc",
+      "bytes": 42636,
+      "git_ignored": false
+    },
+    {
+      "path": "execution_records/ipr_03_r5_9/prelaunch/diagnostics/corrected-arm64-direction.npy",
+      "sha256": "acf841009f9d7259f4bbab3bcfb297e77cfa177b2e0374d524b59a87c640a357",
+      "bytes": 12416,
+      "git_ignored": true
+    },
+    {
+      "path": "execution_records/ipr_03_r5_9/prelaunch/diagnostics/corrected-arm64.json",
+      "sha256": "a1165ee93499a324c6b46498fcab2d1442135603a9607cd39694ef87a57c1e1c",
+      "bytes": 42687,
+      "git_ignored": false
+    },
+    {
+      "path": "execution_records/ipr_03_r5_9/prelaunch/direction_diagnosis.json",
+      "sha256": "0d7af2fb46fc3dadb18c07f8a5afdd613cb639e7993a03374d4b482f6440c0ba",
+      "bytes": 281953,
+      "git_ignored": false
+    },
+    {
+      "path": "execution_records/ipr_03_r5_9/prelaunch/local_aggregation/aggregation_state.json",
+      "sha256": "689458516278d757eccff0292845785506c15a8838a12e3caaaec363f3f0fcd2",
+      "bytes": 572,
+      "git_ignored": false
+    },
+    {
+      "path": "execution_records/ipr_03_r5_9/prelaunch/local_aggregation/artifact_seal.json",
+      "sha256": "f82beb28d3133fdd22e1d670504ca56aff6dbfb620e9a86651869e9e8b11b420",
+      "bytes": 71104,
+      "git_ignored": false
+    },
+    {
+      "path": "execution_records/ipr_03_r5_9/prelaunch/local_aggregation/genuine_residualized_logistic_probes.json",
+      "sha256": "fa2fcfa212d63b62c2f82aa8d7059fe9fe1a4be3e47f606cfceeda408e289cac",
+      "bytes": 54434,
+      "git_ignored": false
+    },
+    {
+      "path": "execution_records/ipr_03_r5_9/prelaunch/local_aggregation/partial_direction_comparison.json",
+      "sha256": "e734a6987b261fcf28face023ced16b0005e63c3397558640848d775fe56c6d6",
+      "bytes": 64785,
+      "git_ignored": false
+    },
+    {
+      "path": "execution_records/ipr_03_r5_9/prelaunch/local_aggregation/preserved_import.json",
+      "sha256": "106a5c341f896bab1e4acd729f4be87dfeff16079f7d45191f912eac81d8fbaa",
+      "bytes": 53010,
+      "git_ignored": false
+    },
+    {
+      "path": "execution_records/ipr_03_r5_9/prelaunch/local_aggregation/routing_integrity_preflight.json",
+      "sha256": "0373c0ab4ecdd48ada9d877fb5935524b42221e1a2a7f085608a8a066aec0253",
+      "bytes": 5512,
+      "git_ignored": false
+    },
+    {
+      "path": "execution_records/ipr_03_r5_9/prelaunch/local_aggregation/summary.json",
+      "sha256": "8f19c5e8383f4436bf890cb6fd60e646a4282c5f0c760065d05500a6dd498089",
+      "bytes": 1519,
+      "git_ignored": false
+    },
+    {
+      "path": "execution_records/ipr_03_r5_9/prelaunch/preserved_r5_8_manifest.json",
+      "sha256": "87187baf462298f9a5023796da71fccb7ee008eefe742e01769338bddc812d29",
+      "bytes": 452817,
+      "git_ignored": false
+    },
+    {
+      "path": "execution_records/ipr_03_r5_9/prelaunch/related_tests.txt",
+      "sha256": "b2cace8d442dfd18f85561da7ba0822d6c7c22d40c04361fb9e32fe98ee722ed",
+      "bytes": 160,
+      "git_ignored": false
+    },
+    {
+      "path": "execution_records/ipr_03_r5_9/prelaunch/reproduced_r58_direction.json",
+      "sha256": "00d2f41e73594b075b781be8e5128f319c7822211432ffa83e2791ce71fce48d",
+      "bytes": 40502,
+      "git_ignored": false
+    },
+    {
+      "path": "src/routerinterp/representations/ipr03_r1/engineering_gates.py",
+      "sha256": "f67fcdd8ffe26b2948660a6402881b13d7185be3e56fa86372e99e7142da0045",
+      "bytes": 5658,
+      "git_ignored": false
+    },
+    {
+      "path": "src/routerinterp/representations/ipr03_r5/parallel_aggregation.py",
+      "sha256": "19c9945e0af7c737c47c977139858c46d1787efdb17c2a5f8501288b30c034f0",
+      "bytes": 9048,
+      "git_ignored": false
+    },
+    {
+      "path": "src/routerinterp/representations/ipr03_r5/aggregation_only.py",
+      "sha256": "e8c46fd0663a3cbf3547f99cc39558852aabd0a98af7d5baa596391f28dc3209",
+      "bytes": 16676,
+      "git_ignored": false
+    },
+    {
+      "path": "src/routerinterp/representations/ipr03_r5/aggregation_only_authorization.py",
+      "sha256": "8b8f7b57f80b3ee112e265088b0e427a6a3984c6fe3dab32b2e3c24f52f118ea",
+      "bytes": 3223,
+      "git_ignored": false
+    },
+    {
+      "path": "modal_jobs/ipr03_r5_9_aggregation.py",
+      "sha256": "d3300e59b03511443bd8ee6b7e76a80f051d837e1ac24fedad15b68a748ab8c4",
+      "bytes": 8594,
+      "git_ignored": false
+    },
+    {
+      "path": "modal_jobs/ipr03_r5_9_image.py",
+      "sha256": "f3433a87037f449e00b679b83a6e5754d224382116d912f88387d4c8368d6810",
+      "bytes": 1693,
+      "git_ignored": false
+    },
+    {
+      "path": "tests/test_ipr03_r5_9_aggregation_only.py",
+      "sha256": "65050013fc92f89d18a063fd618900752532c0250252eb7770bbae623b0a6fb1",
+      "bytes": 15542,
+      "git_ignored": false
+    }
+  ]
+}

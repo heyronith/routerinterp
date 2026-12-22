@@ -1,0 +1,20 @@
+{
+  "resources": {
+    "containers": 1,
+    "cpu_cores": 8,
+    "memory_gib": 32,
+    "nonpreemptible": true,
+    "price_multiplier": 3.0,
+    "statistical_workers": 0
+  },
+  "standard_hourly_usd": 0.633024,
+  "nonpreemptible_hourly_usd": 1.899072,
+  "observed_r58_aggregation_seconds": 75.19155192375183,
+  "observed_duration_cost_usd": 0.039665047470817574,
+  "proposed_timeout_seconds": 1800,
+  "timeout_cost_usd": 0.949536,
+  "proposed_maximum_additional_expenditure_usd": 0.949536,
+  "prior_r55_to_r58_expenditure_usd": 7.85532005,
+  "cumulative_at_proposed_maximum_usd": 8.80485605,
+  "original_cumulative_ceiling_usd": 15.0
+}

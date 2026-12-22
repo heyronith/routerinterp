@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 from typing import Any
 
 import numpy as np
@@ -25,7 +26,11 @@ def expert_targeted_direction(
     if pos.shape[0] < 2 or neg.shape[0] < 2:
         raise ValueError("need ≥2 positive and negative states for expert direction")
     d = pos.mean(axis=0) - neg.mean(axis=0)
-    nrm = float(np.linalg.norm(d))
+    # The Euclidean norm uses an exactly rounded sum of squares. np.linalg.norm
+    # uses the linked BLAS kernel, which on Linux arm64 returned a value one
+    # unit in the last place below the correctly rounded norm and changed the
+    # normalized direction bytes.
+    nrm = math.sqrt(math.fsum(float(value) * float(value) for value in np.ravel(d)))
     return d / nrm if nrm > 0 else d
 
 

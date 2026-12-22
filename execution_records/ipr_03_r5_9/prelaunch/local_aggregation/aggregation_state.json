@@ -1,0 +1,17 @@
+{
+  "artifact_seal_verified": true,
+  "automatic_retry": false,
+  "campaign_id": "IPR-03-R5_6-production",
+  "execution_git_sha": "9fc814071a53d183c5c65ca193b266c007243611",
+  "finished_at_unix": 1797955864.225246,
+  "invocation_id": "IPR-03-R5_9-production-1",
+  "n_genuine_residualized_logistic_probes": 105,
+  "n_units": 105,
+  "routing_integrity_preflight_ok": true,
+  "started_at_unix": 1797955845.9760482,
+  "statistical_workers_launched": 0,
+  "status": "completed",
+  "task": "IPR-03-R5.9",
+  "updated_at_unix": 1797955864.2252522,
+  "verified_directories": 106
+}
