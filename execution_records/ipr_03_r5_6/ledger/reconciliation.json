@@ -1,0 +1,42 @@
+{
+  "app_id": "ap-AncB2g4NKZE3momCf8st50",
+  "billing_note": "Modal billing report for application ap-AncB2g4NKZE3momCf8st50 after verified termination. The in-campaign estimate is retained separately.",
+  "billing_retrieved_at": "2026-12-22T00:49:32-06:00",
+  "billing_rows": [
+    {
+      "cost": "1.02644280",
+      "description": "routerinterp-ipr03-r5-6-parallel-production-recovery",
+      "environment": "main",
+      "interval_start": "2026-12-22T06:00:00",
+      "object_id": "ap-AncB2g4NKZE3momCf8st50",
+      "resource": "CPU"
+    },
+    {
+      "cost": "0.68702092",
+      "description": "routerinterp-ipr03-r5-6-parallel-production-recovery",
+      "environment": "main",
+      "interval_start": "2026-12-22T06:00:00",
+      "object_id": "ap-AncB2g4NKZE3momCf8st50",
+      "resource": "Memory"
+    }
+  ],
+  "billing_source": "modal billing report --for today --resolution h --show-resources --json",
+  "campaign_state_estimate_usd": 2.334623761425686,
+  "cumulative_within_original_ceiling": true,
+  "execution_git_sha": "a9e74480180572a8d66b997b278229b6a5bbe069",
+  "invocation_id": "IPR-03-R5_6-production-1",
+  "ledgers_agree": true,
+  "original_cumulative_campaign_ceiling_usd": "15.0",
+  "project_consumed_usd": 31.44773709,
+  "project_previous_consumed_usd": 29.73427337,
+  "project_reserved": {},
+  "project_reserved_usd": 0.0,
+  "r55_plus_r56_settled_usd": "1.71388554",
+  "r55_settled_usd": "0.00042182",
+  "reservation_usd": "14.99957818",
+  "settled_usd": "1.71346372",
+  "stage_invocation_status": "settled",
+  "stage_ledger_committed_usd": "1.83286712",
+  "unused_reservation_released_usd": "13.28611446",
+  "within_campaign_ceiling": true
+}

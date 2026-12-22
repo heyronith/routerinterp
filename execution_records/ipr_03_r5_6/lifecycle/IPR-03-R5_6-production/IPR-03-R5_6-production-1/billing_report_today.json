@@ -1,0 +1,18 @@
+[
+  {
+    "object_id": "ap-AncB2g4NKZE3momCf8st50",
+    "description": "routerinterp-ipr03-r5-6-parallel-production-recovery",
+    "environment": "main",
+    "interval_start": "2026-12-22T06:00:00",
+    "resource": "CPU",
+    "cost": "1.02644280"
+  },
+  {
+    "object_id": "ap-AncB2g4NKZE3momCf8st50",
+    "description": "routerinterp-ipr03-r5-6-parallel-production-recovery",
+    "environment": "main",
+    "interval_start": "2026-12-22T06:00:00",
+    "resource": "Memory",
+    "cost": "0.68702092"
+  }
+]

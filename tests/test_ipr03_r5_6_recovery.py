@@ -64,8 +64,8 @@ def test_recovery_ceiling_preserves_original_cumulative_ceiling():
 
 def test_owner_authorization_is_recorded_for_r56():
     assert auth.OWNER_LAUNCH_AUTHORIZATION_RECORDED is True
-    assert auth.PARALLEL_CAMPAIGN_AUTHORIZED is True
-    assert auth.PARALLEL_CAMPAIGN_PAID_EXECUTION_AUTHORIZED is True
+    assert auth.PARALLEL_CAMPAIGN_AUTHORIZED is False
+    assert auth.PARALLEL_CAMPAIGN_PAID_EXECUTION_AUTHORIZED is False
     record = auth.authorization_record()
     assert record["proposed_remaining_expenditure_ceiling_usd"] == 14.99957818
     assert record["owner_launch_authorization_recorded"] is True

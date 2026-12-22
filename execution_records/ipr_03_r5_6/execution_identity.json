@@ -1,0 +1,26 @@
+{
+  "task": "IPR-03-R5.6",
+  "campaign_id": "IPR-03-R5_6-production",
+  "invocation_id": "IPR-03-R5_6-production-1",
+  "execution_git_sha": "a9e74480180572a8d66b997b278229b6a5bbe069",
+  "execution_sha_ci": {
+    "run_id": 50975801089,
+    "url": "https://github.com/heyronith/routerinterp/actions/runs/50975801089",
+    "conclusion": "success"
+  },
+  "ci01_integration_commit": "23c9d14720e23f52e41c5f420fe2d2e5772f47ed",
+  "ci01_integration_full_validation": {
+    "run_id": 50988848557,
+    "url": "https://github.com/heyronith/routerinterp/actions/runs/50988848557",
+    "conclusion": "success"
+  },
+  "ci01_integration_fast_validation": {
+    "run_id": 50988848283,
+    "url": "https://github.com/heyronith/routerinterp/actions/runs/50988848283",
+    "conclusion": "success"
+  },
+  "app_id": "ap-AncB2g4NKZE3momCf8st50",
+  "orchestrator_function_call_id": "fc-01MAE6APHPT8HVG5TQD5FF323B",
+  "execution_worktree": "/tmp/routerinterp-r56-execution",
+  "note": "The execution SHA identifies the code launched on Modal. Later CI-01 integration and evidence commits do not change that execution identity."
+}

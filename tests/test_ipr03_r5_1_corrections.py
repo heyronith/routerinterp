@@ -723,8 +723,15 @@ def test_paid_authorization_and_ledger_unchanged():
         campaign_run = "IPR-03-R5_5-production-1"
         campaign_cost = float(ledger["consumed"].get(campaign_run, 0.0))
         assert campaign_cost <= 15.0
+        recovery_run = "IPR-03-R5_6-production-1"
+        recovery_cost = float(ledger["consumed"].get(recovery_run, 0.0))
+        assert recovery_cost <= 14.99957818
         assert ledger["consumed_usd"] == pytest.approx(
-            29.60358935 + audit_cost + production_cost + campaign_cost
+            29.60358935
+            + audit_cost
+            + production_cost
+            + campaign_cost
+            + recovery_cost
         )
         assert ledger["reserved"] == {}
     else:

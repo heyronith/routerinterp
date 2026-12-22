@@ -24,9 +24,11 @@ from routerinterp.representations.ipr03_r5.parallel_campaign import (
 TASK_ID = "IPR-03-R5.6"
 
 # The owner authorized the remaining $14.99957818 expenditure for IPR-03-R5.6
-# on 2026-12-21. Disable these flags after the campaign ends.
-PARALLEL_CAMPAIGN_AUTHORIZED = True
-PARALLEL_CAMPAIGN_PAID_EXECUTION_AUTHORIZED = True
+# on 2026-12-21. Disabled after invocation IPR-03-R5_6-production-1 ended
+# following an unexpected orchestrator failure. A further invocation requires
+# new authorization.
+PARALLEL_CAMPAIGN_AUTHORIZED = False
+PARALLEL_CAMPAIGN_PAID_EXECUTION_AUTHORIZED = False
 OWNER_LAUNCH_AUTHORIZATION_RECORDED = True
 CAMPAIGN_EXECUTE_ENV = "IPR03_R5_6_CAMPAIGN_EXECUTE"
 CAMPAIGN_INVOCATION_ENV = "IPR03_R5_6_CAMPAIGN_INVOCATION"
