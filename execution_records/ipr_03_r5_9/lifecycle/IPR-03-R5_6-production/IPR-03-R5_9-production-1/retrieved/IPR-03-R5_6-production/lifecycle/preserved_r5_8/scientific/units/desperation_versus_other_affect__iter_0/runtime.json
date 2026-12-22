@@ -1,0 +1,11 @@
+{
+  "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+  "finished_at_unix": 1797950081.2358172,
+  "function_call_id": "fc-01MAF22Y2HHT1NG1X5ZA8MHWNK",
+  "invocation_id": "IPR-03-R5_8-production-1",
+  "modal_task_id": "ta-01MAF22NVS24ZYZ8N5FRW9KRHR",
+  "seconds_including_input_load": 757.546321621,
+  "started_at_unix": 1797949323.6350129,
+  "unit_id": "desperation_versus_other_affect__iter_0",
+  "worker_id": "r58-worker-0009-desperation_versus_other_affect__iter_0"
+}

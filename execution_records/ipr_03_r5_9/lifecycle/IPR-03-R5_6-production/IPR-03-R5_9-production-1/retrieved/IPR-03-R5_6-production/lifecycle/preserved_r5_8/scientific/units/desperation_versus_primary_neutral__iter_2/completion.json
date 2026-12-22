@@ -1,0 +1,16 @@
+{
+  "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+  "completed_at_unix": 1797927453.2648883,
+  "execution_git_sha": "5b929a4d4a5d7cc655d07669a7d9452c307cf990",
+  "invocation_id": "IPR-03-R5_7-production-1",
+  "kind": "statistical_unit",
+  "n_bootstrap": 2000,
+  "n_permutations": 200,
+  "ok": true,
+  "result_path": "scientific/units/desperation_versus_primary_neutral__iter_2/result.json",
+  "result_sha256": "d6abd88d1706cc4fe84116e824efbae569845725995f62526ba4432ff9428327",
+  "seconds": 157.541776693,
+  "status": "completed",
+  "unit_id": "desperation_versus_primary_neutral__iter_2",
+  "worker_id": "r57-worker-0022-desperation_versus_primary_neutral__iter_2"
+}

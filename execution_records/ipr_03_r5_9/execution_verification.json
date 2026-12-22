@@ -1,0 +1,78 @@
+{
+  "aggregation_state": {
+    "artifact_seal_verified": true,
+    "automatic_retry": false,
+    "campaign_id": "IPR-03-R5_6-production",
+    "execution_git_sha": "60e526d017a2975f445800eefdc3c44816a8796d",
+    "finished_at_unix": 1797959498.635306,
+    "invocation_id": "IPR-03-R5_9-production-1",
+    "n_genuine_residualized_logistic_probes": 105,
+    "n_units": 105,
+    "routing_integrity_preflight_ok": true,
+    "started_at_unix": 1797959305.0242496,
+    "statistical_workers_launched": 0,
+    "status": "completed",
+    "task": "IPR-03-R5.9",
+    "updated_at_unix": 1797959498.6353137,
+    "verified_directories": 106
+  },
+  "artifact_seal": {
+    "n_files": 537,
+    "ok": true,
+    "seal_verified": true
+  },
+  "execution_git_sha": "60e526d017a2975f445800eefdc3c44816a8796d",
+  "genuine_probes": {
+    "methods": {
+      "nested_tfidf_pc_activation_residualized_logistic_probe": 105
+    },
+    "n_units": 105,
+    "result_kinds": {
+      "genuine_residualized_logistic_probe": 105
+    }
+  },
+  "invocation_id": "IPR-03-R5_9-production-1",
+  "output_durable_directories": 106,
+  "output_statistical_units": 105,
+  "r5_9_archive": {
+    "n_files": 984,
+    "n_git_ignored_files": 106,
+    "ok": true,
+    "partial_direction_files": 214
+  },
+  "remote_r5_8_source_after_execution": {
+    "n_files": 984,
+    "n_git_ignored_files": 106,
+    "ok": true,
+    "partial_direction_files": 214
+  },
+  "routing_integrity_preflight": {
+    "all_compared_selection_fields_match": true,
+    "compared_selection_fields": 23,
+    "direction_sha256": "6e53422bbcc62028cfe055b14865ec7f9c290853b6c210a9a0e9a988d204ef4b",
+    "frozen_selection_file_sha256": "1ec48d7d197bde2180c333421f8c1dee60c61e821d7e475e5f52f7428a6f6e7b",
+    "ok": true,
+    "problems": [],
+    "retrospective_matching_records": 120,
+    "retrospective_records": 120,
+    "scientific_record_equals_lifecycle_record": true,
+    "selection_all_match": true
+  },
+  "scientific_input_files_differing_from_archive": [],
+  "source_durable_directories": 106,
+  "summary": {
+    "artifact_lock_sha256": "4a62635aaf9dede5cb4091a09f680a7c22120be619b6b06f8c32627425bee5fa",
+    "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+    "complete": true,
+    "direction_exports": 105,
+    "execution_git_sha": "60e526d017a2975f445800eefdc3c44816a8796d",
+    "ipr03_cleared": false,
+    "n_genuine_residualized_logistic_probes": 105,
+    "n_units": 105,
+    "ok": true,
+    "r54_unit_sha256": "a142f1fd6d67258b95cafc836b6c3b5a0da88f1282cc70445ff74e008a9e6a1a",
+    "r54_unit_unchanged": true,
+    "routing_integrity_preflight_ok": true
+  },
+  "task": "IPR-03-R5.9"
+}

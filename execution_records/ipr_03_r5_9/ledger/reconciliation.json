@@ -1,0 +1,45 @@
+{
+  "task": "IPR-03-R5.9",
+  "invocation_id": "IPR-03-R5_9-production-1",
+  "app_id": "ap-SelmZlgYHtoA4TazpEEeM2",
+  "execution_git_sha": "60e526d017a2975f445800eefdc3c44816a8796d",
+  "billing_source": "modal billing report --for today --resolution h --show-resources --json",
+  "billing_retrieved_at": "2026-12-22T11:13:28-06:00",
+  "billing_rechecked_at": "2026-12-22T11:13:46-06:00",
+  "billing_rechecked_unchanged": true,
+  "billing_rows": [
+    {
+      "object_id": "ap-SelmZlgYHtoA4TazpEEeM2",
+      "description": "routerinterp-ipr03-r5-9-aggregation-only-recovery",
+      "environment": "main",
+      "interval_start": "2026-12-22T17:00:00",
+      "resource": "Memory",
+      "cost": "0.04223995"
+    },
+    {
+      "object_id": "ap-SelmZlgYHtoA4TazpEEeM2",
+      "description": "routerinterp-ipr03-r5-9-aggregation-only-recovery",
+      "environment": "main",
+      "interval_start": "2026-12-22T17:00:00",
+      "resource": "CPU",
+      "cost": "0.06243593"
+    }
+  ],
+  "billed_cpu_usd": "0.06243593",
+  "billed_memory_usd": "0.04223995",
+  "reservation_usd": "0.949536",
+  "settled_usd": "0.10467588",
+  "unused_reservation_released_usd": "0.84486012",
+  "within_additional_ceiling": true,
+  "prior_r55_r56_r57_r58_settled_usd": "7.85532005",
+  "r55_through_r59_settled_usd": "7.95999593",
+  "original_cumulative_campaign_ceiling_usd": "15.0",
+  "cumulative_within_original_ceiling": true,
+  "project_previous_consumed_usd": 37.5891716,
+  "project_consumed_usd": 37.69384748,
+  "project_reserved": {},
+  "project_reserved_usd": 0.0,
+  "stage_ledger_committed_usd": "8.07897751",
+  "stage_invocation_status": "settled",
+  "ledgers_agree": true
+}

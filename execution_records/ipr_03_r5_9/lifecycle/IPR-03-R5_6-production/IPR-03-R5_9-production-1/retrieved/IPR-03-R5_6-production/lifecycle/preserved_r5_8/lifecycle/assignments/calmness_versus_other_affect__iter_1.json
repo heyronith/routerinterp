@@ -1,0 +1,12 @@
+{
+  "assigned_at_unix": 1797950742.257295,
+  "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+  "function_call_id": "fc-01MAF3E97Y0B6VY15MW44PE5V6",
+  "generation": 0,
+  "invocation_id": "IPR-03-R5_8-production-1",
+  "kind": "unit",
+  "spawn_attempted_at_unix": 1797950743.0043032,
+  "stage": "spawned",
+  "unit_id": "calmness_versus_other_affect__iter_1",
+  "worker_id": "r58-worker-0031-calmness_versus_other_affect__iter_1"
+}

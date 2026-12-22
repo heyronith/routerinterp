@@ -1,0 +1,10 @@
+{
+  "entries": 1,
+  "function_call_id": "fc-01MAF5XJ99XW2JDJZS66P287D5",
+  "generation": null,
+  "invocation_id": "IPR-03-R5_8-production-1",
+  "kind": "final_aggregation",
+  "started_at_unix": 1797953348.1274307,
+  "unit_id": "__final_aggregation__",
+  "worker_id": "final-aggregation"
+}

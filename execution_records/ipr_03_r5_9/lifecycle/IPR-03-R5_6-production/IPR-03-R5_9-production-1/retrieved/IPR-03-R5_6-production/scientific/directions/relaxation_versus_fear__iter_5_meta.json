@@ -1,0 +1,10 @@
+{
+  "cosine_vs_frozen": 0.6466196692293081,
+  "dim": 1536,
+  "held_out_auroc": 0.7097222222222223,
+  "meets_ac12_ci_rule": true,
+  "natural_scale": "unit_l2_steering_vector",
+  "orientation": "positive_arm_minus_negative_arm",
+  "permutation_p": 0.004975124378109453,
+  "sha256": "bd87e812ef11baf8f1d1f5608a44c0e72ca2203d3a8cbc851bc7ba035c936c1d"
+}

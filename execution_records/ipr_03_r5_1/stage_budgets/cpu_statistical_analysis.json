@@ -36,12 +36,17 @@
           "reserved_usd": "12.41553629",
           "settled_usd": "5.27085634",
           "status": "settled"
+        },
+        "IPR-03-R5_9-production-1": {
+          "reserved_usd": "0.949536",
+          "settled_usd": "0.10467588",
+          "status": "settled"
         }
       },
       "output_path": "ipr03_r5_5/cpu_statistical_analysis/IPR-03-R5_6-production"
     }
   },
   "ceiling_usd": 25.0,
-  "committed_usd": "7.97430163",
+  "committed_usd": "8.07897751",
   "stage": "cpu_statistical_analysis"
 }

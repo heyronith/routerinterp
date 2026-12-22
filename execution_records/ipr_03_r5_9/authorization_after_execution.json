@@ -1,0 +1,10 @@
+{
+  "task": "IPR-03-R5.9",
+  "invocation_id": "IPR-03-R5_9-production-1",
+  "owner_launch_authorization_recorded": true,
+  "owner_authorized_additional_expenditure_usd": 0.949536,
+  "aggregation_terminal_status": "completed",
+  "AGGREGATION_AUTHORIZED": false,
+  "AGGREGATION_PAID_EXECUTION_AUTHORIZED": false,
+  "further_invocation_requires_new_authorization": true
+}

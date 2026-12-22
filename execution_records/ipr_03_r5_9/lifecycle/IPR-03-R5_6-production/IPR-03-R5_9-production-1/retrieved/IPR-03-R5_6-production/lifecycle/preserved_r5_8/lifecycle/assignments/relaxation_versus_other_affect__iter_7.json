@@ -1,0 +1,12 @@
+{
+  "assigned_at_unix": 1797950101.377167,
+  "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+  "function_call_id": "fc-01MAF2TQFD1HNWPJW1C4VW7NVH",
+  "generation": 0,
+  "invocation_id": "IPR-03-R5_8-production-1",
+  "kind": "unit",
+  "spawn_attempted_at_unix": 1797950102.062551,
+  "stage": "spawned",
+  "unit_id": "relaxation_versus_other_affect__iter_7",
+  "worker_id": "r58-worker-0022-relaxation_versus_other_affect__iter_7"
+}

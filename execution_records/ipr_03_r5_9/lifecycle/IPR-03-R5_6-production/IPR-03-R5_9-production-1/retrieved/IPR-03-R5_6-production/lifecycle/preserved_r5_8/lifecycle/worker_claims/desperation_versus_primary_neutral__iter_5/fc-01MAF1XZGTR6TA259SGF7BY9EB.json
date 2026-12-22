@@ -1,0 +1,10 @@
+{
+  "entries": 1,
+  "function_call_id": "fc-01MAF1XZGTR6TA259SGF7BY9EB",
+  "generation": null,
+  "invocation_id": "IPR-03-R5_8-production-1",
+  "kind": "unit",
+  "started_at_unix": 1797949169.0779383,
+  "unit_id": "desperation_versus_primary_neutral__iter_5",
+  "worker_id": "r58-worker-0000-desperation_versus_primary_neutral__iter_5"
+}

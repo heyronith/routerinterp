@@ -1,0 +1,15 @@
+Installed 35 packages in 125ms
+Traceback (most recent call last):
+  File "/private/tmp/routerinterp-r59/modal_jobs/ipr03_r5_9_aggregation.py", line 26, in <module>
+    from routerinterp.representations.ipr03_r4.spec import (  # noqa: E402
+  File "/private/tmp/routerinterp-r59/src/routerinterp/representations/__init__.py", line 3, in <module>
+    from routerinterp.representations.authorization import (
+  File "/private/tmp/routerinterp-r59/src/routerinterp/representations/authorization.py", line 17, in <module>
+    from routerinterp.representations.spec import (
+  File "/private/tmp/routerinterp-r59/src/routerinterp/representations/spec.py", line 6, in <module>
+    from routerinterp.fidelity.numerical_policy import (
+  File "/private/tmp/routerinterp-r59/src/routerinterp/fidelity/__init__.py", line 11, in <module>
+    from routerinterp.fidelity.calibration import calibration_readiness_report
+  File "/private/tmp/routerinterp-r59/src/routerinterp/fidelity/calibration.py", line 11, in <module>
+    import torch
+ModuleNotFoundError: No module named 'torch'

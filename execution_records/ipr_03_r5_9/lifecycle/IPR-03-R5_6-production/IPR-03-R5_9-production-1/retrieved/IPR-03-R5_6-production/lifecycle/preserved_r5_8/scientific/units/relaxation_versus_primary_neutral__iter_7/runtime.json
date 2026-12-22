@@ -1,0 +1,11 @@
+{
+  "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+  "finished_at_unix": 1797949455.4142556,
+  "function_call_id": "fc-01MAF22VHQRHT1HV30AXB29BND",
+  "invocation_id": "IPR-03-R5_8-production-1",
+  "modal_task_id": "ta-01MAF22MSQ7Q6SS6JJH1NRW6GR",
+  "seconds_including_input_load": 134.395672819,
+  "started_at_unix": 1797949320.970927,
+  "unit_id": "relaxation_versus_primary_neutral__iter_7",
+  "worker_id": "r58-worker-0008-relaxation_versus_primary_neutral__iter_7"
+}

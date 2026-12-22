@@ -1,0 +1,16 @@
+{
+  "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+  "completed_at_unix": 1797949455.411722,
+  "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+  "invocation_id": "IPR-03-R5_8-production-1",
+  "kind": "statistical_unit",
+  "n_bootstrap": 2000,
+  "n_permutations": 200,
+  "ok": true,
+  "result_path": "scientific/units/relaxation_versus_primary_neutral__iter_7/result.json",
+  "result_sha256": "50fcaa8debf2b786acd8f55ca8313ad5e0c0a5608c0fe72ee364c23f1da4765f",
+  "seconds": 134.395672819,
+  "status": "completed",
+  "unit_id": "relaxation_versus_primary_neutral__iter_7",
+  "worker_id": "r58-worker-0008-relaxation_versus_primary_neutral__iter_7"
+}

@@ -1,0 +1,20 @@
+{
+  "ceiling_usd": 0.949536,
+  "execution_git_sha": "60e526d017a2975f445800eefdc3c44816a8796d",
+  "project_ledger": {
+    "ledger_path": "/private/tmp/routerinterp-r59/results/budget_ledger.json",
+    "ok": true,
+    "reserved_usd": 0.949536,
+    "run_id": "IPR-03-R5_9-production-1"
+  },
+  "stage_ledger": {
+    "campaign_ceiling_usd": "0.949536",
+    "campaign_id": "IPR-03-R5_6-production",
+    "ceiling_usd": "25.0",
+    "committed_usd": "8.92383763",
+    "invocation_id": "IPR-03-R5_9-production-1",
+    "ledger": "/private/tmp/routerinterp-r59/execution_records/ipr_03_r5_1/stage_budgets/cpu_statistical_analysis.json",
+    "reserved_usd": "0.949536",
+    "stage": "cpu_statistical_analysis"
+  }
+}

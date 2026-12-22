@@ -1,0 +1,11 @@
+{
+  "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+  "finished_at_unix": 1797950620.5620828,
+  "function_call_id": "fc-01MAF36JPGWNC8HPTAX2F1X43F",
+  "invocation_id": "IPR-03-R5_8-production-1",
+  "modal_task_id": "ta-01MAF36EDVQHFN9G7TXYE76DVR",
+  "seconds_including_input_load": 127.48500996799999,
+  "started_at_unix": 1797950493.0370505,
+  "unit_id": "relaxation_versus_calmness__iter_3",
+  "worker_id": "r58-worker-0026-relaxation_versus_calmness__iter_3"
+}

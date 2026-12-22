@@ -1,0 +1,11 @@
+{
+  "execution_git_sha": "5b929a4d4a5d7cc655d07669a7d9452c307cf990",
+  "finished_at_unix": 1797927461.4069598,
+  "function_call_id": "fc-01MAED3DVJPYV56QWS37N8SNQB",
+  "invocation_id": "IPR-03-R5_7-production-1",
+  "modal_task_id": "ta-01MAED2H46DQ7B8QRPQ72521MR",
+  "seconds_including_input_load": 141.82889363500001,
+  "started_at_unix": 1797927319.54433,
+  "unit_id": "desperation_versus_primary_neutral__iter_3",
+  "worker_id": "r57-worker-0023-desperation_versus_primary_neutral__iter_3"
+}

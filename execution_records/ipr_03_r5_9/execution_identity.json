@@ -1,0 +1,64 @@
+{
+  "task": "IPR-03-R5.9",
+  "campaign_id": "IPR-03-R5_6-production",
+  "invocation_id": "IPR-03-R5_9-production-1",
+  "execution_git_sha": "60e526d017a2975f445800eefdc3c44816a8796d",
+  "reviewed_implementation_commit": "8830a390a1892c7291138f9d3641d622590bb603",
+  "baseline_sha": "9fc814071a53d183c5c65ca193b266c007243611",
+  "execution_sha_full_validation": {
+    "run_id": 51116152601,
+    "url": "https://github.com/heyronith/routerinterp/actions/runs/51116152601",
+    "conclusion": "success"
+  },
+  "execution_sha_fast_validation": {
+    "run_id": 51116152595,
+    "url": "https://github.com/heyronith/routerinterp/actions/runs/51116152595",
+    "conclusion": "success"
+  },
+  "app_id": "ap-SelmZlgYHtoA4TazpEEeM2",
+  "app_name": "routerinterp-ipr03-r5-9-aggregation-only-recovery",
+  "aggregation_function_call_id": "fc-01MAFBKBFYSDAGS0NN94R6KA2R",
+  "container_id": "ta-01MAFBKBSXP1M4FK8Z0RJR6Q0R",
+  "configuration": {
+    "containers": 1,
+    "cpu_cores": 8,
+    "memory_mib": 32768,
+    "timeout_seconds": 1800,
+    "nonpreemptible": true,
+    "automatic_retries": 0,
+    "statistical_workers": 0,
+    "detached": true
+  },
+  "remote_output": "ipr03_r5_9/cpu_statistical_analysis/IPR-03-R5_6-production",
+  "source_remote_output": "ipr03_r5_8/cpu_statistical_analysis/IPR-03-R5_6-production",
+  "application_created_at": "2026-12-22T11:08:13-06:00",
+  "launched_at": "2026-12-22T11:08:18-06:00",
+  "application_stopped_at": "2026-12-22T11:11:42-06:00",
+  "execution_worktree": "/tmp/routerinterp-r59",
+  "owner_authorized_additional_expenditure_usd": 0.949536,
+  "remote_aggregation_invocations": 1,
+  "local_launch_command_attempts_before_remote_launch": [
+    {
+      "time": "2026-12-22T11:07:33-06:00",
+      "result": "ModuleNotFoundError: No module named 'modal'",
+      "remote_application_created": false
+    },
+    {
+      "time": "2026-12-22T11:07:42-06:00",
+      "result": "ModuleNotFoundError: No module named 'numpy'",
+      "remote_application_created": false
+    },
+    {
+      "time": "2026-12-22T11:07:51-06:00",
+      "result": "ModuleNotFoundError: No module named 'torch'",
+      "remote_application_created": false
+    },
+    {
+      "time": "2026-12-22T11:08:02-06:00",
+      "result": "IPR-03-R5.9 aggregation-only recovery refused: owner authorization is required and execution is limited to invocation IPR-03-R5_9-production-1",
+      "cause": "The local launch command did not set IPR03_R5_9_AGGREGATION_EXECUTE and IPR03_R5_9_AGGREGATION_INVOCATION, which the authorization check requires.",
+      "remote_application_created": false
+    }
+  ],
+  "note": "The execution SHA identifies the code launched on Modal. Later evidence commits do not change that execution identity."
+}

@@ -1,0 +1,19 @@
+{
+  "app_id": "ap-SelmZlgYHtoA4TazpEEeM2",
+  "campaign_id": "IPR-03-R5_6-production",
+  "configuration": {
+    "automatic_retries": 0,
+    "ceiling_usd": 0.949536,
+    "containers": 1,
+    "cpu_cores": 8.0,
+    "memory_mib": 32768,
+    "nonpreemptible": true,
+    "timeout_seconds": 1800
+  },
+  "detached": true,
+  "execution_git_sha": "60e526d017a2975f445800eefdc3c44816a8796d",
+  "function_call_id": "fc-01MAFBKBFYSDAGS0NN94R6KA2R",
+  "invocation_id": "IPR-03-R5_9-production-1",
+  "launched_at_unix": 1797959298.4758,
+  "statistical_workers": 0
+}

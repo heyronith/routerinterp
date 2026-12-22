@@ -1,0 +1,16 @@
+{
+  "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+  "completed_at_unix": 1797950481.4103653,
+  "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+  "invocation_id": "IPR-03-R5_8-production-1",
+  "kind": "statistical_unit",
+  "n_bootstrap": 2000,
+  "n_permutations": 200,
+  "ok": true,
+  "result_path": "scientific/units/relaxation_versus_calmness__iter_1/result.json",
+  "result_sha256": "3f3096b43c44bcc68aefd5c6e50f96adb999d2767f5b334c2f4214402b5abe2c",
+  "seconds": 209.007324772,
+  "status": "completed",
+  "unit_id": "relaxation_versus_calmness__iter_1",
+  "worker_id": "r58-worker-0024-relaxation_versus_calmness__iter_1"
+}

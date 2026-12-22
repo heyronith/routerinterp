@@ -1,0 +1,11 @@
+{
+  "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+  "finished_at_unix": 1797952880.3797147,
+  "function_call_id": "fc-01MAF4SM3JBMD2Y85A2GTFZBEX",
+  "invocation_id": "IPR-03-R5_8-production-1",
+  "modal_task_id": "ta-01MAF4S015JY12HRTDNVZW78XR",
+  "seconds_including_input_load": 715.969278606,
+  "started_at_unix": 1797952164.3632772,
+  "unit_id": "anxiety_versus_other_affect__iter_5",
+  "worker_id": "r58-worker-0049-anxiety_versus_other_affect__iter_5"
+}

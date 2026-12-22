@@ -1,0 +1,52 @@
+{
+  "campaigns": {
+    "IPR-03-R5_3-production": {
+      "invocations": {
+        "IPR-03-R5_3-production-1": {
+          "reserved_usd": "1.266048",
+          "settled_usd": "0.11898158",
+          "status": "settled"
+        }
+      },
+      "output_path": "ipr03_r5_1/cpu_statistical_analysis/IPR-03-R5_3-production"
+    },
+    "IPR-03-R5_5-production": {
+      "invocations": {
+        "IPR-03-R5_5-production-1": {
+          "reserved_usd": "15.0",
+          "settled_usd": "0.00042182",
+          "status": "settled"
+        }
+      },
+      "output_path": "ipr03_r5_5/cpu_statistical_analysis/IPR-03-R5_5-production"
+    },
+    "IPR-03-R5_6-production": {
+      "invocations": {
+        "IPR-03-R5_6-production-1": {
+          "reserved_usd": "14.99957818",
+          "settled_usd": "1.71346372",
+          "status": "settled"
+        },
+        "IPR-03-R5_7-production-1": {
+          "reserved_usd": "13.28611446",
+          "settled_usd": "0.87057817",
+          "status": "settled"
+        },
+        "IPR-03-R5_8-production-1": {
+          "reserved_usd": "12.41553629",
+          "settled_usd": "5.27085634",
+          "status": "settled"
+        },
+        "IPR-03-R5_9-production-1": {
+          "reserved_usd": "0.949536",
+          "settled_usd": "0.10467588",
+          "status": "settled"
+        }
+      },
+      "output_path": "ipr03_r5_5/cpu_statistical_analysis/IPR-03-R5_6-production"
+    }
+  },
+  "ceiling_usd": 25.0,
+  "committed_usd": "8.07897751",
+  "stage": "cpu_statistical_analysis"
+}

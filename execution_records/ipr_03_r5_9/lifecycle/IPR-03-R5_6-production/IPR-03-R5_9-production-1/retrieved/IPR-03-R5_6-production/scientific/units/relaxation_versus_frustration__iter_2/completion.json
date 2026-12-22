@@ -1,0 +1,16 @@
+{
+  "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+  "completed_at_unix": 1797927195.570821,
+  "execution_git_sha": "5b929a4d4a5d7cc655d07669a7d9452c307cf990",
+  "invocation_id": "IPR-03-R5_7-production-1",
+  "kind": "statistical_unit",
+  "n_bootstrap": 2000,
+  "n_permutations": 200,
+  "ok": true,
+  "result_path": "scientific/units/relaxation_versus_frustration__iter_2/result.json",
+  "result_sha256": "02012b032f9d2c1b97d25f35b7efe5dd20f99436d8030ef7191c93a536ea75f9",
+  "seconds": 172.03818242600002,
+  "status": "completed",
+  "unit_id": "relaxation_versus_frustration__iter_2",
+  "worker_id": "r57-worker-0008-relaxation_versus_frustration__iter_2"
+}

@@ -1,0 +1,21 @@
+{
+  "app_id": "ap-SelmZlgYHtoA4TazpEEeM2",
+  "app_name": "routerinterp-ipr03-r5-9-aggregation-only-recovery",
+  "verified": true,
+  "state": "STOPPED",
+  "created_at": "2026-12-22 11:08:13-06:00",
+  "stopped_at": "2026-12-22 11:11:42-06:00",
+  "tasks_after_execution": 0,
+  "active_containers_after_execution": 0,
+  "function_call_id": "fc-01MAFBKBFYSDAGS0NN94R6KA2R",
+  "function_call_successful_return": true,
+  "aggregation_state": "completed",
+  "other_applications_running": false,
+  "sources": [
+    "app_list_after_execution.json",
+    "app_list_recheck.json",
+    "containers_after_execution.txt",
+    "containers_recheck.txt",
+    "function_call_result.json"
+  ]
+}

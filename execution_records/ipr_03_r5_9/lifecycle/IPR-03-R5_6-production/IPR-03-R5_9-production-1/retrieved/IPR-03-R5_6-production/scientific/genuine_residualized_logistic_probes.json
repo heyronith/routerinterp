@@ -1,0 +1,1686 @@
+{
+  "n_units": 105,
+  "r54_supplement_sha256": "f4fb5561e9f9c56ee097725263a3f70358ea1fff1477f4e504a4149df4322358",
+  "units": {
+    "anxiety_versus_other_affect__iter_0": {
+      "auroc": 0.7617638888888889,
+      "ci95_high": 0.8084052083333333,
+      "ci95_low": 0.7107774305555555,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "57a1ef848f30702ddc9c7507dccefedfd9998634ff157667f87e0238fa06febf",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "anxiety_versus_other_affect__iter_1": {
+      "auroc": 0.7194305555555556,
+      "ci95_high": 0.7664166666666666,
+      "ci95_low": 0.6685829861111111,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "b5d5d7d3ba7c954cc6c98b64d1fbe3531c51f3ce4f287e4a8cbf5587b5d6fd81",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.1,
+        1.0,
+        0.01,
+        10.0
+      ]
+    },
+    "anxiety_versus_other_affect__iter_2": {
+      "auroc": 0.7432638888888888,
+      "ci95_high": 0.7959895833333333,
+      "ci95_low": 0.6865743055555555,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "52d343ac42ea7342852b2d3ea36d455d9982b5c9c4d90016fe21b8b15b6b808d",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        10.0
+      ]
+    },
+    "anxiety_versus_other_affect__iter_3": {
+      "auroc": 0.7972777777777778,
+      "ci95_high": 0.8415510416666666,
+      "ci95_low": 0.7492201388888889,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "4b760a9e877a66648353cb28ff15395bfe38c6b584f648655ef49cfcf6c33fca",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "anxiety_versus_other_affect__iter_4": {
+      "auroc": 0.839125,
+      "ci95_high": 0.8782520833333333,
+      "ci95_low": 0.7963607638888889,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "89afa2d12a6bf5d60209a24bb614d9da9048c6f0a78da7ecf6bead3bebe6744a",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "anxiety_versus_other_affect__iter_5": {
+      "auroc": 0.8406805555555555,
+      "ci95_high": 0.8821069444444444,
+      "ci95_low": 0.7964381944444444,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "b0ab3725dcefb7e78500a6e089989f26ff2ed3ddc284b93812b624b89892082b",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "anxiety_versus_other_affect__iter_7": {
+      "auroc": 0.8190833333333334,
+      "ci95_high": 0.865023611111111,
+      "ci95_low": 0.7710409722222222,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "1cce0ba32b287058355dd90cf56b79923082937755a8ea6dc8a2dc32ae2200b5",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "calmness_versus_other_affect__iter_0": {
+      "auroc": 0.7622083333333334,
+      "ci95_high": 0.8083954861111111,
+      "ci95_low": 0.7150461805555556,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "7f83a1b0a1e23ec67afffce7652f33a16844a362bec0ec9cec672b8deb1a208c",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "calmness_versus_other_affect__iter_1": {
+      "auroc": 0.7546388888888889,
+      "ci95_high": 0.8060277777777778,
+      "ci95_low": 0.7041756944444445,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "8d339442eff426cff13f3f722de3b1d02bafb2dabeed51095d777a1a68cf6fab",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "calmness_versus_other_affect__iter_2": {
+      "auroc": 0.785375,
+      "ci95_high": 0.8327121527777778,
+      "ci95_low": 0.7376243055555556,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "ed9f46673d43a2ea44d4daf27f7eb9bbe548fbdf1748ce73dd37d75eec1bf08d",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "calmness_versus_other_affect__iter_3": {
+      "auroc": 0.8362916666666667,
+      "ci95_high": 0.8762878472222222,
+      "ci95_low": 0.7921635416666667,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "bf041a9748e925cb0950c9304646bd4497ed6f2cab0b4be9c2edafc4bfb17f7c",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "calmness_versus_other_affect__iter_4": {
+      "auroc": 0.8525,
+      "ci95_high": 0.8905993055555556,
+      "ci95_low": 0.8090670138888888,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "17631e3b9941eb183f32af47d047a56c82b54156dc0b839529845fc554affae3",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "calmness_versus_other_affect__iter_5": {
+      "auroc": 0.8454166666666667,
+      "ci95_high": 0.8842375,
+      "ci95_low": 0.8041642361111111,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "9f2da002ab8c02d758830e0639a670413124576416ebe9a877d9054b3b747607",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "calmness_versus_other_affect__iter_7": {
+      "auroc": 0.8705972222222222,
+      "ci95_high": 0.9043333333333333,
+      "ci95_low": 0.8339277777777777,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "46ad99d0c80f36270d72b320485f093446c26ff07ed641c8f9cc244b86d8d72a",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "desperation_versus_anxiety__iter_0": {
+      "auroc": 0.7594444444444445,
+      "ci95_high": 0.8218819444444444,
+      "ci95_low": 0.6893038194444444,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "6ac4db3e62aa7d9c9c990ce30987e7364c064f1ce9cb22d1a0cfb842015ce9cf",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "desperation_versus_anxiety__iter_1": {
+      "auroc": 0.7579861111111111,
+      "ci95_high": 0.811532986111111,
+      "ci95_low": 0.6998611111111112,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "a4e41878eb431ab28003390273819565429acd26b150300f6debb7719745cd44",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "desperation_versus_anxiety__iter_2": {
+      "auroc": 0.7930555555555555,
+      "ci95_high": 0.8469461805555556,
+      "ci95_low": 0.7366631944444445,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "f2352567d2ccfa44b822fc11e72c186e07bc8fca912160746c6d7594e8cbf3c4",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "desperation_versus_anxiety__iter_3": {
+      "auroc": 0.7978472222222223,
+      "ci95_high": 0.8545295138888889,
+      "ci95_low": 0.7386770833333334,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "c6aa848b27f9b6dbb9adea2c545f879f87c617de8126307d0fb27ccd64b72a8b",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "desperation_versus_anxiety__iter_4": {
+      "auroc": 0.8180555555555555,
+      "ci95_high": 0.8718784722222221,
+      "ci95_low": 0.7627708333333333,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "f779aa0a13500b55b4d6b8a57d4832a6d565295637155c167539dfe7bcde353c",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "desperation_versus_anxiety__iter_5": {
+      "auroc": 0.7824305555555555,
+      "ci95_high": 0.8383420138888888,
+      "ci95_low": 0.7241614583333333,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "de8f00e69e1ab6ff54aa0af877d8d211d49bc8a7b3ab0d68b4b58c74441287a3",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.1,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "desperation_versus_anxiety__iter_7": {
+      "auroc": 0.8149305555555556,
+      "ci95_high": 0.8714635416666666,
+      "ci95_low": 0.7527013888888888,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "256def3cbb9853974ab08eb0070db1007c6f7246456ec4514a6a2b38e96e1846",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "desperation_versus_fear__iter_0": {
+      "auroc": 0.6995138888888889,
+      "ci95_high": 0.7564618055555555,
+      "ci95_low": 0.6392222222222222,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "5b75bdc0b7b83f2630048f37d7f94370e131f028ac46a28c0bef82d96aefc813",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "desperation_versus_fear__iter_1": {
+      "auroc": 0.6909722222222222,
+      "ci95_high": 0.7495138888888889,
+      "ci95_low": 0.6271527777777778,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "3eb66b8836340a6787b1ceafae0892f0199d7b347f2b642735d85b9e115b2b8f",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "desperation_versus_fear__iter_2": {
+      "auroc": 0.7695833333333333,
+      "ci95_high": 0.8183420138888888,
+      "ci95_low": 0.7137378472222222,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "40c326d105ecdbb7cb845095acc8783e29e5bc9234ef400cc707ade6a30bff72",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "desperation_versus_fear__iter_3": {
+      "auroc": 0.7674305555555555,
+      "ci95_high": 0.8189687499999999,
+      "ci95_low": 0.7055381944444445,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "65e40bd3683722e0bc11a80c871544a0d09021f3b137621387aa603ad3726307",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "desperation_versus_fear__iter_4": {
+      "auroc": 0.7820138888888889,
+      "ci95_high": 0.8318784722222222,
+      "ci95_low": 0.7270069444444444,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "dd912a5a80252992d0cb1a101965b3653dbd229f02dc083d9c579e71be5fea21",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "desperation_versus_fear__iter_5": {
+      "auroc": 0.7810416666666666,
+      "ci95_high": 0.8315381944444443,
+      "ci95_low": 0.7270798611111111,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "7a80af843b8e59f3de007a7e7141373a8b7245665ee0583aa305d10ed53f49ed",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "desperation_versus_fear__iter_7": {
+      "auroc": 0.8245833333333333,
+      "ci95_high": 0.8752100694444445,
+      "ci95_low": 0.7683298611111111,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "6b5a6d3ac570c3586776e92d52b556554a42fbac20922ee874b804d8e8627e33",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "desperation_versus_frustration__iter_0": {
+      "auroc": 0.7778472222222222,
+      "ci95_high": 0.8340329861111111,
+      "ci95_low": 0.7170104166666667,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "641809194d9ac8790b9403d14352842a6ebcf7d042ec4960f97a190a5ab7eee0",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "desperation_versus_frustration__iter_1": {
+      "auroc": 0.7865972222222222,
+      "ci95_high": 0.8401423611111111,
+      "ci95_low": 0.7281180555555555,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "683cd2197aaf23de010de39934929c5eb5d511679b60b7dd3bab1aa9ef730bd1",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "desperation_versus_frustration__iter_2": {
+      "auroc": 0.8429861111111111,
+      "ci95_high": 0.8904861111111111,
+      "ci95_low": 0.7883107638888889,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "1081b61b52fec09c48107b328e6d137e8ed08431ac045593503cd43c9f283588",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "desperation_versus_frustration__iter_3": {
+      "auroc": 0.8645833333333334,
+      "ci95_high": 0.9076475694444444,
+      "ci95_low": 0.8173559027777778,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "bb8d73fd6d7b5819ad95c269366a0ff3a5da50f41c807b8701fcc85f62fb1f94",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "desperation_versus_frustration__iter_4": {
+      "auroc": 0.863125,
+      "ci95_high": 0.9028541666666666,
+      "ci95_low": 0.82096875,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "69714e58f90764b142720140758f84042698d78ac6f86cdc41a427f005190f2a",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "desperation_versus_frustration__iter_5": {
+      "auroc": 0.8602083333333334,
+      "ci95_high": 0.9043090277777778,
+      "ci95_low": 0.8152777777777778,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "887960b237119fe1a75ba898ca682c73d516a718e4674f185057e3db63eb4cfd",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "desperation_versus_frustration__iter_7": {
+      "auroc": 0.8684722222222222,
+      "ci95_high": 0.9082847222222221,
+      "ci95_low": 0.8240277777777778,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "bf5bd92d839c28373e4fe04618b6d0e0c24d8ca74823be86e270ecb79b3b44ad",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "desperation_versus_other_affect__iter_0": {
+      "auroc": 0.7867083333333333,
+      "ci95_high": 0.8316305555555554,
+      "ci95_low": 0.7367312500000001,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "5d884f379172a9cb7973fbb765034d991743b9a126a588cb68f85751c59df4f6",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "desperation_versus_other_affect__iter_1": {
+      "auroc": 0.8307777777777777,
+      "ci95_high": 0.8735017361111111,
+      "ci95_low": 0.7822496527777778,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "cdff93c76fe33ed97d54d843d3a0c0598e798c7763e9a104c6bcc3255aebdbb1",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "desperation_versus_other_affect__iter_2": {
+      "auroc": 0.8515833333333334,
+      "ci95_high": 0.8892781249999999,
+      "ci95_low": 0.8097604166666666,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "d499386650c6dd64ad9bb6ef1405f3af5e2773d012cf66e17f3aa5e83c5978a1",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "desperation_versus_other_affect__iter_3": {
+      "auroc": 0.8400138888888888,
+      "ci95_high": 0.8827145833333333,
+      "ci95_low": 0.7909493055555555,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "124f653e766a70beb775d0c5f2639633e0806cb1e9b5e385811e2bae86f8f213",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "desperation_versus_other_affect__iter_4": {
+      "auroc": 0.8264305555555556,
+      "ci95_high": 0.8687996527777777,
+      "ci95_low": 0.7794427083333334,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "114b8f3faea1c05206f73675396460853f93e83df0bb9091c8ab83ed02aa56e4",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "desperation_versus_other_affect__iter_5": {
+      "auroc": 0.8245555555555556,
+      "ci95_high": 0.8690965277777777,
+      "ci95_low": 0.7784305555555555,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "8678e1ce1c8d1e1e9851e1b0a23a5f2af762546186504ddc331dfb4a821ed0ee",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "desperation_versus_other_affect__iter_7": {
+      "auroc": 0.8363333333333334,
+      "ci95_high": 0.8757819444444445,
+      "ci95_low": 0.7930802083333334,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "888d5bf4dc68cb8b7069b0b00ca2362ea38493fa15981e574a424bd77629fe61",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "desperation_versus_primary_neutral__iter_0": {
+      "auroc": 0.7525,
+      "ci95_high": 0.8119583333333332,
+      "ci95_low": 0.6872795138888889,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "866cac87c8adbb950eeef9b5ade1e48af3a133bad90513728d862ab1d6631076",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.1,
+        0.01,
+        0.1,
+        10.0,
+        0.01
+      ]
+    },
+    "desperation_versus_primary_neutral__iter_1": {
+      "auroc": 0.6972222222222222,
+      "ci95_high": 0.7591874999999999,
+      "ci95_low": 0.6320052083333333,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "aa2754d535be237adf118ce09753cb051ea9e17ca90825cb3a2029f7d1d4edaf",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.1
+      ]
+    },
+    "desperation_versus_primary_neutral__iter_2": {
+      "auroc": 0.6783333333333333,
+      "ci95_high": 0.7522378472222222,
+      "ci95_low": 0.6068020833333334,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "28c487714cba7106945ec2f902a97cd453ac4605292e6a746c6c2686fc7cffa0",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "desperation_versus_primary_neutral__iter_3": {
+      "auroc": 0.7407638888888889,
+      "ci95_high": 0.8020902777777777,
+      "ci95_low": 0.6763750000000001,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "a579b3b5c701a538c6c4f5589602fa9ea934cac55caffa5ab0e33d2581e6f03c",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        1.0,
+        0.1
+      ]
+    },
+    "desperation_versus_primary_neutral__iter_4": {
+      "auroc": 0.7850694444444445,
+      "ci95_high": 0.8420850694444444,
+      "ci95_low": 0.722703125,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "f3523cffda479822a211a3c22e75c6054b1d7dec9df67d6decdfaf20e996e3bd",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "desperation_versus_primary_neutral__iter_5": {
+      "auroc": 0.8202083333333333,
+      "ci95_high": 0.8731944444444445,
+      "ci95_low": 0.7622187500000001,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "a634eaca669825d55168f145ed2e5c19b7504319458deee9d90bb30eb5ce0a5d",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "desperation_versus_primary_neutral__iter_7": {
+      "auroc": 0.841875,
+      "ci95_high": 0.8909791666666667,
+      "ci95_low": 0.7868055555555555,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "e0e5dc638824833541294d95aa280fb1db42a9da2a24642daf24b795bd6ac99b",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "fear_versus_other_affect__iter_0": {
+      "auroc": 0.7665555555555555,
+      "ci95_high": 0.8132100694444444,
+      "ci95_low": 0.7138878472222222,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "9305c2f2623ba6d588e564eb3bcedcf4c3755fdea36a74c72bc1d8f371d13f01",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "fear_versus_other_affect__iter_1": {
+      "auroc": 0.7481111111111111,
+      "ci95_high": 0.79975,
+      "ci95_low": 0.6955934027777777,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "761c63f93ac537d63e41a4e831a8c967fb5bcce6ec117e30e9b71028fd06e9d2",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.1
+      ]
+    },
+    "fear_versus_other_affect__iter_2": {
+      "auroc": 0.798375,
+      "ci95_high": 0.8457652777777778,
+      "ci95_low": 0.7475673611111111,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "0c9014d24199553c1a7b8fa12b38e59ee6eed14cfe629d957635965ba3bea82d",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "fear_versus_other_affect__iter_3": {
+      "auroc": 0.8115416666666667,
+      "ci95_high": 0.8566010416666666,
+      "ci95_low": 0.7650236111111111,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "5529d7ab8fa934c76275e074f13f59ab310aab91af0a49d5eb74b7d7af6c6a5b",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "fear_versus_other_affect__iter_4": {
+      "auroc": 0.8277916666666667,
+      "ci95_high": 0.8691701388888888,
+      "ci95_low": 0.7832243055555556,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "c43f64b2f5bb98489b13674900b10e3e9badceab73a8f4de2bf992b42fd90be6",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "fear_versus_other_affect__iter_5": {
+      "auroc": 0.8207777777777778,
+      "ci95_high": 0.8663923611111111,
+      "ci95_low": 0.7714413194444445,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "8aad9cb6821f3f3f9e5f5595c242186e7f4a0c6c21faf6b98efc596df5320762",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "fear_versus_other_affect__iter_7": {
+      "auroc": 0.8421944444444445,
+      "ci95_high": 0.8843753472222222,
+      "ci95_low": 0.798371875,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "d3a19d8a1987e1d472b4dc41ff3e9ab1bee67054ec23ea2602b0630b68bdc1ed",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "frustration_versus_other_affect__iter_0": {
+      "auroc": 0.8546944444444444,
+      "ci95_high": 0.8947815972222222,
+      "ci95_low": 0.8106378472222222,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "2c9c6eb93670442281c1091de970ab8d771e813b4c455b2cd3e3508367c82a3d",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "frustration_versus_other_affect__iter_1": {
+      "auroc": 0.8637083333333333,
+      "ci95_high": 0.9013072916666667,
+      "ci95_low": 0.8225475694444445,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "0b3fcecddecd78077c0511b453ce084ee8574620e24b17e3989a06b015e500d1",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "frustration_versus_other_affect__iter_2": {
+      "auroc": 0.9209305555555556,
+      "ci95_high": 0.9431878472222222,
+      "ci95_low": 0.8967052083333333,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "f81f3ee94d21a46d0497550ffc35a3dadf93cae236ba605db5afc082aaba630d",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.1,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "frustration_versus_other_affect__iter_3": {
+      "auroc": 0.9287361111111111,
+      "ci95_high": 0.9544864583333333,
+      "ci95_low": 0.900875,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "f699b576b995941e66d180e49191cb25327f28a87bd592e61feff2d72b70d7fe",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.1,
+        0.01,
+        0.01,
+        0.01,
+        0.1
+      ]
+    },
+    "frustration_versus_other_affect__iter_4": {
+      "auroc": 0.9416111111111111,
+      "ci95_high": 0.9682114583333333,
+      "ci95_low": 0.9101045138888889,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "2a01d82acdc5420ca11891655e4fc3c544ea93384dc76bd8ed10f656b5be9fd2",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        1.0,
+        0.1,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "frustration_versus_other_affect__iter_5": {
+      "auroc": 0.9321111111111111,
+      "ci95_high": 0.9604180555555556,
+      "ci95_low": 0.8989975694444444,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "0a68c7310f41765686098afa1b498cda65313551f292e35725819d183b410656",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.1
+      ]
+    },
+    "frustration_versus_other_affect__iter_7": {
+      "auroc": 0.9355972222222222,
+      "ci95_high": 0.9588763888888889,
+      "ci95_low": 0.908771875,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "6748f8059e80b6533eb4e1325db3846e7db1e606c53e9459563694de36b6f657",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "relaxation_versus_anxiety__iter_0": {
+      "auroc": 0.7392361111111111,
+      "ci95_high": 0.7936840277777777,
+      "ci95_low": 0.6728298611111112,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "965ed1f761799e81fe52609b5589c5cf33a0712213da262ab401dc70cd222be3",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "relaxation_versus_anxiety__iter_1": {
+      "auroc": 0.7178472222222222,
+      "ci95_high": 0.7825746527777777,
+      "ci95_low": 0.6484652777777777,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "e8421f27271a2119732c615720a5fc02143e0093a75c7e327c682b89e132c9c3",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        10.0,
+        0.01,
+        0.01,
+        0.1
+      ]
+    },
+    "relaxation_versus_anxiety__iter_2": {
+      "auroc": 0.7372916666666667,
+      "ci95_high": 0.798751736111111,
+      "ci95_low": 0.6724947916666667,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "975bec471dab957bc4a146c500f512e0ab18bfd5ee59bfe1fd727e914e34e4f4",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        1.0,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "relaxation_versus_anxiety__iter_3": {
+      "auroc": 0.7938194444444444,
+      "ci95_high": 0.8499322916666666,
+      "ci95_low": 0.7335364583333334,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "6e84bf8e21ed8afe1ff998fbd7d16d8cde604f7d3bb86489bace971953140f7d",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.1,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "relaxation_versus_anxiety__iter_4": {
+      "auroc": 0.8363888888888888,
+      "ci95_high": 0.8876440972222222,
+      "ci95_low": 0.7828454861111112,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "991d9f2daf1ee814e9c942c60bb88544347ff810cde650a8a4ab2423ecdbc314",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.1,
+        0.01,
+        0.01,
+        0.1
+      ]
+    },
+    "relaxation_versus_anxiety__iter_5": {
+      "auroc": 0.8564583333333333,
+      "ci95_high": 0.8988211805555555,
+      "ci95_low": 0.8104739583333334,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "3ee1070782e7f116109760ce740a231734fa329b29b359408a36bc1d45372d1f",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.1,
+        0.01,
+        0.01
+      ]
+    },
+    "relaxation_versus_anxiety__iter_7": {
+      "auroc": 0.8668055555555556,
+      "ci95_high": 0.9113194444444445,
+      "ci95_low": 0.8181944444444444,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "de03afa3de6bb211b84dc1d62920a2aacbd6ef0165a970530be388a5cf8c346a",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.1,
+        0.01,
+        0.01
+      ]
+    },
+    "relaxation_versus_calmness__iter_0": {
+      "auroc": 0.6799305555555556,
+      "ci95_high": 0.7474340277777778,
+      "ci95_low": 0.614234375,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "caa8b40cdfcd0e9c4da8e80decd8198798d77d5fc87aeedc478c1b2517fc45d0",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "relaxation_versus_calmness__iter_1": {
+      "auroc": 0.6275,
+      "ci95_high": 0.6989600694444444,
+      "ci95_low": 0.5578454861111112,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "3b63b1c6bfd936551b3ddbca455672bb36b010573909b29b39463f245e96ab26",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        10.0,
+        0.01
+      ]
+    },
+    "relaxation_versus_calmness__iter_2": {
+      "auroc": 0.67625,
+      "ci95_high": 0.7433350694444444,
+      "ci95_low": 0.6079809027777778,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "880427da056b99c59c985bd318cfe5753a132d31321587fbf7ca09dd7a7c5347",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "relaxation_versus_calmness__iter_3": {
+      "auroc": 0.7090277777777778,
+      "ci95_high": 0.7784184027777777,
+      "ci95_low": 0.6402621527777778,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "43255f999df3ea8e9294c9b9fe052fac6d4dc1ffe591de692b4b5c115ae102fc",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "relaxation_versus_calmness__iter_4": {
+      "auroc": 0.7635416666666667,
+      "ci95_high": 0.8211145833333333,
+      "ci95_low": 0.7038767361111111,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "4a9f6f365770a6d02fec7de4cb40bba5d998c12ffc53fe72ab1845c2852d2425",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "relaxation_versus_calmness__iter_5": {
+      "auroc": 0.7317361111111111,
+      "ci95_high": 0.7988385416666666,
+      "ci95_low": 0.6609722222222222,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "40b4c71888844fc06de310dc3e54b5a521d33a47308d98735869df798b2b90c9",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.1,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "relaxation_versus_calmness__iter_7": {
+      "auroc": 0.7835416666666667,
+      "ci95_high": 0.8369236111111109,
+      "ci95_low": 0.72784375,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "bebd68b47de4d0c7751d98d3cc44386de9fe22f4172a5e9d66cb5248f4e396b3",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "relaxation_versus_fear__iter_0": {
+      "auroc": 0.7269444444444444,
+      "ci95_high": 0.7951440972222221,
+      "ci95_low": 0.6556909722222223,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "d7a0da435c0680dee70ae35ccba00537b5847b6fddf77a0af5a8c6885dafbc58",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "relaxation_versus_fear__iter_1": {
+      "auroc": 0.7348611111111111,
+      "ci95_high": 0.7961163194444444,
+      "ci95_low": 0.6710347222222222,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "2b61999cb71191a0ae98361b342e087e961806f781b5fff8784b516ebfd43899",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.1,
+        0.01,
+        0.01
+      ]
+    },
+    "relaxation_versus_fear__iter_2": {
+      "auroc": 0.7445833333333334,
+      "ci95_high": 0.8079184027777777,
+      "ci95_low": 0.6733246527777778,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "122b0933e91375ea0b5aa2d5f998bfba5df936534a58b2986a8b98ce7a68fc64",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "relaxation_versus_fear__iter_3": {
+      "auroc": 0.8163888888888889,
+      "ci95_high": 0.8670868055555555,
+      "ci95_low": 0.7635329861111111,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "7dc96cd084cd06e05e7d261948ab3b0377d0ad717709be65a24d2dda994d61b0",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.1,
+        0.01,
+        0.1
+      ]
+    },
+    "relaxation_versus_fear__iter_4": {
+      "auroc": 0.8284027777777778,
+      "ci95_high": 0.8781961805555556,
+      "ci95_low": 0.7762465277777778,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "7fa569a1d9ccbc0e01d78ff42f44b881beb6b292ba95c903f46f37814680f8f7",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "relaxation_versus_fear__iter_5": {
+      "auroc": 0.8313194444444445,
+      "ci95_high": 0.8782656249999999,
+      "ci95_low": 0.7847881944444445,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "5d45acce839fead0591abd0dd5695a3b279be8e2b316abb053442351bf973840",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.1,
+        0.01,
+        0.1,
+        0.01,
+        0.1
+      ]
+    },
+    "relaxation_versus_fear__iter_7": {
+      "auroc": 0.850625,
+      "ci95_high": 0.9011822916666666,
+      "ci95_low": 0.7952065972222222,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "56277247b7d67f4a2b5e2fb6db576d93905e75933ae6e47acfa25320edf8cf4f",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.1,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "relaxation_versus_frustration__iter_0": {
+      "auroc": 0.7270833333333333,
+      "ci95_high": 0.7937534722222221,
+      "ci95_low": 0.6626961805555556,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "5a75e08a3c299958a9b60346d928742b2c0a6f4f9ce486ec2353d6423d92b44b",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "relaxation_versus_frustration__iter_1": {
+      "auroc": 0.7549305555555555,
+      "ci95_high": 0.8141024305555555,
+      "ci95_low": 0.6944305555555556,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "2dfc706f7e77c9dbd74586b3db414c80ae79c1588a7478394b0084427fb1bb18",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.1,
+        0.1,
+        0.1,
+        0.01,
+        0.1
+      ]
+    },
+    "relaxation_versus_frustration__iter_2": {
+      "auroc": 0.795,
+      "ci95_high": 0.8504965277777777,
+      "ci95_low": 0.7377013888888888,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "c590649110ec967cb9929a24249c74ec91826ca793bae973a57eafcf53d36ad9",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.1,
+        0.01,
+        0.01
+      ]
+    },
+    "relaxation_versus_frustration__iter_3": {
+      "auroc": 0.8165972222222222,
+      "ci95_high": 0.8704895833333333,
+      "ci95_low": 0.7565937500000001,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "9d306cdd36ea7e9f727888bfa62c7a725d2f5722c3fbd1424bbdc9d408e3b255",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        1.0
+      ]
+    },
+    "relaxation_versus_frustration__iter_4": {
+      "auroc": 0.8485416666666666,
+      "ci95_high": 0.8983333333333333,
+      "ci95_low": 0.7970833333333334,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "a15a65c8559d0e9fd585d3916771e50034a0b887eb0f57c60c8901b653aac8ad",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "relaxation_versus_frustration__iter_5": {
+      "auroc": 0.8411111111111111,
+      "ci95_high": 0.8927795138888889,
+      "ci95_low": 0.7889322916666667,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "8026b476541853d5a034d2ddf5fcf927676ee11a6aad04e373d57875053c21e1",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "relaxation_versus_frustration__iter_7": {
+      "auroc": 0.8309027777777778,
+      "ci95_high": 0.8841822916666666,
+      "ci95_low": 0.774921875,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "c03475994356d5d2e57574c4805e08d6916d2cc8da9b4d9ebe71baa76c742959",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "relaxation_versus_other_affect__iter_0": {
+      "auroc": 0.6593055555555556,
+      "ci95_high": 0.7241527777777776,
+      "ci95_low": 0.5949416666666667,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "eb80b20b75308f769bcc7c4ce0d426b4a44d326b218cbde7acec033ba95054eb",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.1
+      ]
+    },
+    "relaxation_versus_other_affect__iter_1": {
+      "auroc": 0.6700138888888889,
+      "ci95_high": 0.7297239583333334,
+      "ci95_low": 0.6156888888888888,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "69b9fefafa58fcd894f6a7dc667c5b7ced24d273d04753abb4ee77f2e4c367ff",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.1,
+        0.1,
+        0.01,
+        0.1
+      ]
+    },
+    "relaxation_versus_other_affect__iter_2": {
+      "auroc": 0.6764166666666667,
+      "ci95_high": 0.7375197916666667,
+      "ci95_low": 0.6133326388888889,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "b42ec8e98994322bd2a083780aebd8e01320571bfdb7ec9a1797a7546b54a056",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.1,
+        0.01,
+        0.01
+      ]
+    },
+    "relaxation_versus_other_affect__iter_3": {
+      "auroc": 0.7137777777777777,
+      "ci95_high": 0.780865625,
+      "ci95_low": 0.6490774305555556,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "59e1ad0a5432474a5e95273258532ac7dd9c3ebe90f1938a02cdc31a91ae4c7f",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "relaxation_versus_other_affect__iter_4": {
+      "auroc": 0.7577638888888889,
+      "ci95_high": 0.8204875,
+      "ci95_low": 0.6921118055555555,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "6581e7aba9eb7bd57ad01c64eb890754fa079bbb069194274e6c24eeb2d44e03",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "relaxation_versus_other_affect__iter_5": {
+      "auroc": 0.7502222222222222,
+      "ci95_high": 0.8117850694444444,
+      "ci95_low": 0.6872149305555555,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "06caeb997118dfe0b4884a62433a48e7d2cd3184f4333f1c57684c7e41301eef",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "relaxation_versus_other_affect__iter_7": {
+      "auroc": 0.7655,
+      "ci95_high": 0.8238295138888888,
+      "ci95_low": 0.7061548611111111,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "d93c1fef2250f8585c552dee4e95dc6accf492150d43606c29e6f6885d281c30",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.1,
+        0.01,
+        0.01
+      ]
+    },
+    "relaxation_versus_primary_neutral__iter_0": {
+      "auroc": 0.6532638888888889,
+      "ci95_high": 0.7236145833333333,
+      "ci95_low": 0.5779774305555555,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "8bd8ccf5a0fe64e9cf49417bbde940e8496aac0f689ac31e0ab75cf3f14ffa86",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        10.0
+      ]
+    },
+    "relaxation_versus_primary_neutral__iter_1": {
+      "auroc": 0.6267361111111112,
+      "ci95_high": 0.6987517361111111,
+      "ci95_low": 0.5568680555555555,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "718626eac55972d7fd371c7c4c4b34d6380942757988d79d90f5d85af947a74d",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "relaxation_versus_primary_neutral__iter_2": {
+      "auroc": 0.5995833333333334,
+      "ci95_high": 0.6704270833333332,
+      "ci95_low": 0.5293020833333334,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "1f8d887eedb5dd07a58d32f11ab2b3fec96b21c9403a4b705e537b67239a9457",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.1,
+        0.01,
+        10.0,
+        0.01,
+        0.01
+      ]
+    },
+    "relaxation_versus_primary_neutral__iter_3": {
+      "auroc": 0.6603472222222222,
+      "ci95_high": 0.7171597222222221,
+      "ci95_low": 0.5993020833333333,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "18ec71afe2dfdaf80b148c999ae6a364a6b0f09ee9d15b20bb1a6bd519facdb2",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "relaxation_versus_primary_neutral__iter_4": {
+      "auroc": 0.6943055555555555,
+      "ci95_high": 0.7615434027777778,
+      "ci95_low": 0.6281822916666667,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "4a3827fa97c795b8ee756a0993505c6f9396685a7b5511768058f258c3688500",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "relaxation_versus_primary_neutral__iter_5": {
+      "auroc": 0.7224305555555556,
+      "ci95_high": 0.7856944444444445,
+      "ci95_low": 0.6580520833333333,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "e9acbb9aa289916fb902eb273d6f452529b8ceea03874be1f875a5a2e03ebd14",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        0.01,
+        0.1,
+        0.1,
+        0.01,
+        0.01
+      ]
+    },
+    "relaxation_versus_primary_neutral__iter_7": {
+      "auroc": 0.74,
+      "ci95_high": 0.7984097222222222,
+      "ci95_low": 0.6789513888888888,
+      "method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "n_bootstrap": 2000,
+      "oof_scores_sha256": "0e84eb46817aaa2f09a070c18bc534f61fd2ceff6602a563ee17e6ffdabde0b1",
+      "result_kind": "genuine_residualized_logistic_probe",
+      "selected_c": [
+        10.0,
+        0.01,
+        1.0,
+        0.01,
+        0.01
+      ]
+    }
+  }
+}

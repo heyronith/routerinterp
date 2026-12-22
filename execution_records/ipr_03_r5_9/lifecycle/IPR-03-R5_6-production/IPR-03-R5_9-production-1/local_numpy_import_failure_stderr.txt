@@ -1,0 +1,17 @@
+Installed 29 packages in 24ms
+Traceback (most recent call last):
+  File "/private/tmp/routerinterp-r59/modal_jobs/ipr03_r5_9_aggregation.py", line 26, in <module>
+    from routerinterp.representations.ipr03_r4.spec import (  # noqa: E402
+  File "/private/tmp/routerinterp-r59/src/routerinterp/representations/__init__.py", line 3, in <module>
+    from routerinterp.representations.authorization import (
+  File "/private/tmp/routerinterp-r59/src/routerinterp/representations/authorization.py", line 17, in <module>
+    from routerinterp.representations.spec import (
+  File "/private/tmp/routerinterp-r59/src/routerinterp/representations/spec.py", line 5, in <module>
+    from routerinterp.datasets.t009b_r1 import PRIMARY_HASHES
+  File "/private/tmp/routerinterp-r59/src/routerinterp/datasets/t009b_r1.py", line 24, in <module>
+    from routerinterp.datasets.engineering_fixture import (
+  File "/private/tmp/routerinterp-r59/src/routerinterp/datasets/engineering_fixture.py", line 10, in <module>
+    from routerinterp.datasets.sample import canonical_jsonl_hash
+  File "/private/tmp/routerinterp-r59/src/routerinterp/datasets/sample.py", line 10, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'

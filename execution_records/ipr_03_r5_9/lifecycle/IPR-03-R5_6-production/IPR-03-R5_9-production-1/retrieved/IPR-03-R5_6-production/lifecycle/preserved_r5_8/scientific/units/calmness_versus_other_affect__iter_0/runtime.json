@@ -1,0 +1,11 @@
+{
+  "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+  "finished_at_unix": 1797951453.710157,
+  "function_call_id": "fc-01MAF3CF0AB3BHDDFK030AKH8Y",
+  "invocation_id": "IPR-03-R5_8-production-1",
+  "modal_task_id": "ta-01MAF3E85A2VYW7689Q68CT9AR",
+  "seconds_including_input_load": 705.308850152,
+  "started_at_unix": 1797950748.351734,
+  "unit_id": "calmness_versus_other_affect__iter_0",
+  "worker_id": "r58-worker-0030-calmness_versus_other_affect__iter_0"
+}

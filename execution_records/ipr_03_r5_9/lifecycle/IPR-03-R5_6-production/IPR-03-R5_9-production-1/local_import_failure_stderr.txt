@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/private/tmp/routerinterp-r59/modal_jobs/ipr03_r5_9_aggregation.py", line 23, in <module>
+    import modal  # noqa: E402
+    ^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'modal'

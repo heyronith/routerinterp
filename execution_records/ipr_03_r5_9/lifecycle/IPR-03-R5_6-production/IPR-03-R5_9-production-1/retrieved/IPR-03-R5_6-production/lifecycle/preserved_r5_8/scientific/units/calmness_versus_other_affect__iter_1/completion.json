@@ -1,0 +1,16 @@
+{
+  "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+  "completed_at_unix": 1797951481.383609,
+  "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+  "invocation_id": "IPR-03-R5_8-production-1",
+  "kind": "statistical_unit",
+  "n_bootstrap": 2000,
+  "n_permutations": 200,
+  "ok": true,
+  "result_path": "scientific/units/calmness_versus_other_affect__iter_1/result.json",
+  "result_sha256": "34f0a27b30d684d076e358a4419a1cef8709d04321771d17f65ec85c4dc6ba19",
+  "seconds": 735.088463058,
+  "status": "completed",
+  "unit_id": "calmness_versus_other_affect__iter_1",
+  "worker_id": "r58-worker-0031-calmness_versus_other_affect__iter_1"
+}

@@ -1,0 +1,977 @@
+{
+  "archive_directory": "lifecycle/preserved_r5_8",
+  "archived_files_copied": 0,
+  "invocation_id": "IPR-03-R5_9-production-1",
+  "scientific_input_files_copied": 318,
+  "source_check": {
+    "n_files": 984,
+    "n_git_ignored_files": 106,
+    "ok": true,
+    "partial_direction_files": 214
+  },
+  "source_execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+  "source_invocation_id": "IPR-03-R5_8-production-1",
+  "statistical_units_recomputed": false,
+  "statistical_units_requiring_recomputation": 0,
+  "supplement_verified": true,
+  "task": "IPR-03-R5.9",
+  "units": [
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "779ba5bcb813318cc899c3f4254f7c1d8712a355a9075f066acd1d8e18343ebc",
+      "unit_id": "anxiety_versus_other_affect__iter_0"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "c6ff3b6b4abd7235be002d318e2b4f32e33ebcce3319fad3dffd5d5edebcb8de",
+      "unit_id": "anxiety_versus_other_affect__iter_1"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "65550a48ea75eb0fc25b4acc136e3b4af0e3491cdd55648e46b7aeb3af847583",
+      "unit_id": "anxiety_versus_other_affect__iter_2"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "ec1ce7c8f468eff5a03fd2109477bf7ef68a4e984b785eed3d32440f202e4698",
+      "unit_id": "anxiety_versus_other_affect__iter_3"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "a70a31dd848d205dee683492feb0ac8d17bd54dd1c3444991c30cbf1d97914e1",
+      "unit_id": "anxiety_versus_other_affect__iter_4"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "3da48d64d3de53940f60e996b9cc22ba8b3c83122f3c28e511fedb77b882b98e",
+      "unit_id": "anxiety_versus_other_affect__iter_5"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "219b676b0a3cf62d7e725e6baba99edd0f1cc8b48bfba5ab990af6ec25118b37",
+      "unit_id": "anxiety_versus_other_affect__iter_7"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "1d3ad0e037237d07d712651a87f429eea0b7a6dcc222ce01b3b8f14ba9c53376",
+      "unit_id": "calmness_versus_other_affect__iter_0"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "34f0a27b30d684d076e358a4419a1cef8709d04321771d17f65ec85c4dc6ba19",
+      "unit_id": "calmness_versus_other_affect__iter_1"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "055ecd87efd80e340609c732456fa4ea03daa5904639be7709be84d64e5636f2",
+      "unit_id": "calmness_versus_other_affect__iter_2"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "64c61eb759761e3164e1a32b32ab7b330bce53138fdf2306ee35cb83060cd280",
+      "unit_id": "calmness_versus_other_affect__iter_3"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "7a142a7f85034fe6757e740c53a2708650126f1c141f62970ab305c8ed25977c",
+      "unit_id": "calmness_versus_other_affect__iter_4"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "9afbac49cb5fc129507cd1d2b13b819e00575cd1e50ac1625b09977c4a3ed667",
+      "unit_id": "calmness_versus_other_affect__iter_5"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "314b8d121bb7f73827e54149c8298b4e4432ade85f3fd9d23e74a836e0633b1c",
+      "unit_id": "calmness_versus_other_affect__iter_7"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "a9e74480180572a8d66b997b278229b6a5bbe069",
+      "invocation_id": "IPR-03-R5_6-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "ec9dc23b35cb212e776da054dab4507dce9327a49db1e086ad1ea44161a22e2a",
+      "unit_id": "desperation_versus_anxiety__iter_0"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "a9e74480180572a8d66b997b278229b6a5bbe069",
+      "invocation_id": "IPR-03-R5_6-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "84bbace7dbcfaf2e5a45853ec3733eabb117ee52ebdf6531b73ba12bbbf2163e",
+      "unit_id": "desperation_versus_anxiety__iter_1"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "a9e74480180572a8d66b997b278229b6a5bbe069",
+      "invocation_id": "IPR-03-R5_6-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "727da46235568dfcbcd521a69544079493e36d7cf3c29c984e6b372b3ee87cb6",
+      "unit_id": "desperation_versus_anxiety__iter_2"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "a9e74480180572a8d66b997b278229b6a5bbe069",
+      "invocation_id": "IPR-03-R5_6-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "785f6083c2bebc1cc644a10b0fcdf9b1758c9d7a91d50f4187b7534a916d69e3",
+      "unit_id": "desperation_versus_anxiety__iter_3"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "a9e74480180572a8d66b997b278229b6a5bbe069",
+      "invocation_id": "IPR-03-R5_6-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "6acbb4b127f2e8f80e93cff2d185b7e9e02520a946d3d5e0629e72b9bc0cff73",
+      "unit_id": "desperation_versus_anxiety__iter_4"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "a9e74480180572a8d66b997b278229b6a5bbe069",
+      "invocation_id": "IPR-03-R5_6-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "fe8d3407fa372cd1738e7b235df5ed2c45f7e6add551682cff65fb265f7cb9f5",
+      "unit_id": "desperation_versus_anxiety__iter_5"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "a9e74480180572a8d66b997b278229b6a5bbe069",
+      "invocation_id": "IPR-03-R5_6-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "4fc2cafa91476b3fd22c6966d1d8395f4fa0f5ab05e1e938f2a3c1cefb956319",
+      "unit_id": "desperation_versus_anxiety__iter_7"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "a9e74480180572a8d66b997b278229b6a5bbe069",
+      "invocation_id": "IPR-03-R5_6-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "e6ac5197c3fffcbfe12d0a989d0c0c9f449d5b3ea3c2ec9456c01fade2a576ae",
+      "unit_id": "desperation_versus_fear__iter_0"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "a9e74480180572a8d66b997b278229b6a5bbe069",
+      "invocation_id": "IPR-03-R5_6-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "4973f394ad3abf78f38927975bdcc10a92392489043d28aea4ceb69de8aa2771",
+      "unit_id": "desperation_versus_fear__iter_1"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "a9e74480180572a8d66b997b278229b6a5bbe069",
+      "invocation_id": "IPR-03-R5_6-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "a096e6c9c657d833ee4a40e64a832111a60ef35b05bab427e15d5ee6e1689d8b",
+      "unit_id": "desperation_versus_fear__iter_2"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "a9e74480180572a8d66b997b278229b6a5bbe069",
+      "invocation_id": "IPR-03-R5_6-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "d2b9ae05f597e4ef029d8257620147ec58617eb699a08e1bcd18fcc13acd8815",
+      "unit_id": "desperation_versus_fear__iter_3"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "a9e74480180572a8d66b997b278229b6a5bbe069",
+      "invocation_id": "IPR-03-R5_6-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "c32419792850dbf291004dbbf884f5adb8cfa694b18d06d1e58f7da1467b0dd2",
+      "unit_id": "desperation_versus_fear__iter_4"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "a9e74480180572a8d66b997b278229b6a5bbe069",
+      "invocation_id": "IPR-03-R5_6-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "999ac906cb4d88df2a092826729f53e409185a345ba1fd8d7e7f75ab7d99cda6",
+      "unit_id": "desperation_versus_fear__iter_5"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "a9e74480180572a8d66b997b278229b6a5bbe069",
+      "invocation_id": "IPR-03-R5_6-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "ef9af63de7089d4540582ed42b9909aa2238c3902a299ea4f6f484e8fc94c59b",
+      "unit_id": "desperation_versus_fear__iter_7"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "a9e74480180572a8d66b997b278229b6a5bbe069",
+      "invocation_id": "IPR-03-R5_6-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "66bad08f8f3cd567a06154654b1e99f37dc0de36d4feb0f6a3a907db306680c7",
+      "unit_id": "desperation_versus_frustration__iter_0"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "a9e74480180572a8d66b997b278229b6a5bbe069",
+      "invocation_id": "IPR-03-R5_6-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "b4ee7807cedda486421b3a18204889152e7264a3305c7c2c8316cdb653470fca",
+      "unit_id": "desperation_versus_frustration__iter_1"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "a9e74480180572a8d66b997b278229b6a5bbe069",
+      "invocation_id": "IPR-03-R5_6-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "8247155be04b6cdf9f98925bb6f678707b7a87605257fa793fde4f23ae2bc69a",
+      "unit_id": "desperation_versus_frustration__iter_2"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "a9e74480180572a8d66b997b278229b6a5bbe069",
+      "invocation_id": "IPR-03-R5_6-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "6e87c3cdb2ab24da1628a4aaff3fb3308ab3473aa8abb602ea8dd295d1fb8369",
+      "unit_id": "desperation_versus_frustration__iter_3"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "a9e74480180572a8d66b997b278229b6a5bbe069",
+      "invocation_id": "IPR-03-R5_6-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "ff42d5f3d1247504adeda76ebe385dc3b4a36cec79675ab01462530d9ef3264f",
+      "unit_id": "desperation_versus_frustration__iter_4"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "a9e74480180572a8d66b997b278229b6a5bbe069",
+      "invocation_id": "IPR-03-R5_6-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "eee29f7baef340df0b3a36bbebf4f91c65f332fc23062e90b7c9383a5a4fa834",
+      "unit_id": "desperation_versus_frustration__iter_5"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "a9e74480180572a8d66b997b278229b6a5bbe069",
+      "invocation_id": "IPR-03-R5_6-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "6f9d0cabf5d0610f8c71df4be3c742f968f9ee7ff30eea18102f7f46dd040e41",
+      "unit_id": "desperation_versus_frustration__iter_7"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "292845c13b86a6dcd86138f03bbc8b0c5a25ae80a15ec84ae14d35cc0a2079c0",
+      "unit_id": "desperation_versus_other_affect__iter_0"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "f10dea1b0621143b0e03a7ff5a606d728fe92c6f8b91fc45e9a5416a173cc7b4",
+      "unit_id": "desperation_versus_other_affect__iter_1"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "e3cc70669df331492c38df349ed431c33d387e1ec0efd97ecec83cdc76d47432",
+      "unit_id": "desperation_versus_other_affect__iter_2"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "1ee44db58f82addc27c7fe786b448840861236f1b6ab276c0f188ce5ca26afae",
+      "unit_id": "desperation_versus_other_affect__iter_3"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "fe8b989c7f370b0348a701f5a8ea4468198f757349ffb8b8da38db17580d56be",
+      "unit_id": "desperation_versus_other_affect__iter_4"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "7732aa474cd185f0e04f569343e3714682a8ef0eb6707f15bfc02007d5da1146",
+      "unit_id": "desperation_versus_other_affect__iter_5"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "0dd992e29edd29261f36adf4b2a5a552ebf0639ac6460cbaf020f01c2bf315b3",
+      "unit_id": "desperation_versus_other_affect__iter_7"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "5b929a4d4a5d7cc655d07669a7d9452c307cf990",
+      "invocation_id": "IPR-03-R5_7-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "9110e082cd5ba5af9f13c7cbeadf5b9ffb941b2bb6667d5e195b1f156e2ff59f",
+      "unit_id": "desperation_versus_primary_neutral__iter_0"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "5b929a4d4a5d7cc655d07669a7d9452c307cf990",
+      "invocation_id": "IPR-03-R5_7-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "233ed87c3d11e6d2b5c8716bb967891a81f395da7d85f94086be4bbc7503e840",
+      "unit_id": "desperation_versus_primary_neutral__iter_1"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "5b929a4d4a5d7cc655d07669a7d9452c307cf990",
+      "invocation_id": "IPR-03-R5_7-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "d6abd88d1706cc4fe84116e824efbae569845725995f62526ba4432ff9428327",
+      "unit_id": "desperation_versus_primary_neutral__iter_2"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "5b929a4d4a5d7cc655d07669a7d9452c307cf990",
+      "invocation_id": "IPR-03-R5_7-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "a92a8dece8f73ee89a3757558ad6d12122d9b43c55c26bf441a05ebb71336252",
+      "unit_id": "desperation_versus_primary_neutral__iter_3"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "5b929a4d4a5d7cc655d07669a7d9452c307cf990",
+      "invocation_id": "IPR-03-R5_7-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "9572540a6fc0bca4857012295f34ff90f5dc4ec35bfdf21d3b30529ed28b6fa9",
+      "unit_id": "desperation_versus_primary_neutral__iter_4"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "feb2af02958355901cd17c71f548f5027fec394092771be8da5b4ec8c04de9fa",
+      "unit_id": "desperation_versus_primary_neutral__iter_5"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "74c7d4eb8b6eecd7826cb335a9ddbb07ac70ad1f557d9330383b609465a33ae7",
+      "unit_id": "desperation_versus_primary_neutral__iter_7"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "7c106a3ded7f9139695082fa11e8bedf85e1c280",
+      "invocation_id": "IPR-03-R5_3-production-1",
+      "probe_method": null,
+      "result_sha256": "a142f1fd6d67258b95cafc836b6c3b5a0da88f1282cc70445ff74e008a9e6a1a",
+      "unit_id": "fear_versus_other_affect__iter_0"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "a9e74480180572a8d66b997b278229b6a5bbe069",
+      "invocation_id": "IPR-03-R5_6-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "0f0d2187f00bb16d4f777780e2e0ab74f78e17c37d775c3218b001f27e750d5a",
+      "unit_id": "fear_versus_other_affect__iter_1"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "a9e74480180572a8d66b997b278229b6a5bbe069",
+      "invocation_id": "IPR-03-R5_6-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "5c9ae1d4f67181aa9efed809e05e1a9f2ed41765bafc4824a38bf3f0bca4c528",
+      "unit_id": "fear_versus_other_affect__iter_2"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "a9e74480180572a8d66b997b278229b6a5bbe069",
+      "invocation_id": "IPR-03-R5_6-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "21ab9b862ba169c03c042415fdf43d5ca8fa7efea5b9c1b7419e2fd0de321721",
+      "unit_id": "fear_versus_other_affect__iter_3"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "a9e74480180572a8d66b997b278229b6a5bbe069",
+      "invocation_id": "IPR-03-R5_6-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "421fdb2fc2162376869c8b74f0f1778bbac34a5e4f610dee2e3834f066fbca16",
+      "unit_id": "fear_versus_other_affect__iter_4"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "a9e74480180572a8d66b997b278229b6a5bbe069",
+      "invocation_id": "IPR-03-R5_6-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "f0dc7345bc955d58ef0b9dcf24fb3e33958582313a886b396428f2018a1544bf",
+      "unit_id": "fear_versus_other_affect__iter_5"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "a9e74480180572a8d66b997b278229b6a5bbe069",
+      "invocation_id": "IPR-03-R5_6-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "8d58865784e2839362be27ebbb0e945ac2b9c0a2a2ef8e9216ba35ec26c83c55",
+      "unit_id": "fear_versus_other_affect__iter_7"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "14601c310538b4a9674cce5b7748a355cc28c93e13ab003ea7774c8483b056af",
+      "unit_id": "frustration_versus_other_affect__iter_0"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "42ee9df999a663e1556f79647dbaf28ee27db3841988134f0a29219937a45663",
+      "unit_id": "frustration_versus_other_affect__iter_1"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "c80340bd775113fb44fdcd95eef0bffb5f74002169be85420d83788039aa77fe",
+      "unit_id": "frustration_versus_other_affect__iter_2"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "51cff169d88ba4f912fd1b41c84623ef07c7e1e1032161b3197517d773147345",
+      "unit_id": "frustration_versus_other_affect__iter_3"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "a5e5a2c473125f76003f51a5a21ef076024d2cfe451c891c8dab1d22c2ccf676",
+      "unit_id": "frustration_versus_other_affect__iter_4"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "97806e27d1bce14ce99ee6d257be33847e792568c809fac2f5b44f9e266d271f",
+      "unit_id": "frustration_versus_other_affect__iter_5"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "56e42f9d89b9f65c32e67e9530de0f571efe7a3b07e59a0f6b18e49139bc8457",
+      "unit_id": "frustration_versus_other_affect__iter_7"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "a9e74480180572a8d66b997b278229b6a5bbe069",
+      "invocation_id": "IPR-03-R5_6-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "55760739a3f6255400696591bcc5ad6f40644906c9476524aff5d2a936c241d1",
+      "unit_id": "relaxation_versus_anxiety__iter_0"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "5b929a4d4a5d7cc655d07669a7d9452c307cf990",
+      "invocation_id": "IPR-03-R5_7-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "104ee664a9782f6915602bfe4c6532147a90235195513892b962b8da3f17f8fb",
+      "unit_id": "relaxation_versus_anxiety__iter_1"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "5b929a4d4a5d7cc655d07669a7d9452c307cf990",
+      "invocation_id": "IPR-03-R5_7-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "2c968440c7d59123f9c62a50685391df743fdf09776862d77dceb1092f667271",
+      "unit_id": "relaxation_versus_anxiety__iter_2"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "5b929a4d4a5d7cc655d07669a7d9452c307cf990",
+      "invocation_id": "IPR-03-R5_7-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "e102d129f85a2d6b06668dc5eb249d9d4fae091ba5093e75055e2df6bd4c7ae3",
+      "unit_id": "relaxation_versus_anxiety__iter_3"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "5b929a4d4a5d7cc655d07669a7d9452c307cf990",
+      "invocation_id": "IPR-03-R5_7-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "f9e0267fdecb758d6896c52b9abaca6f32c6b17d554d19cb8f995b1c48a44acc",
+      "unit_id": "relaxation_versus_anxiety__iter_4"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "5b929a4d4a5d7cc655d07669a7d9452c307cf990",
+      "invocation_id": "IPR-03-R5_7-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "b68c6fbb7a5fb2a349176a3a5cc2a1e008246b63e9945c7c6a41ea0fc09d9be4",
+      "unit_id": "relaxation_versus_anxiety__iter_5"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "5b929a4d4a5d7cc655d07669a7d9452c307cf990",
+      "invocation_id": "IPR-03-R5_7-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "e7e07d734a6c5e3b880cac9f46b3532b2e923b1bc5194f5764b3b02e67af7058",
+      "unit_id": "relaxation_versus_anxiety__iter_7"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "c499cd6b253d6fd008fdac3560c0c88a57ad33df79f2ac55887d22260b0559f0",
+      "unit_id": "relaxation_versus_calmness__iter_0"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "3f3096b43c44bcc68aefd5c6e50f96adb999d2767f5b334c2f4214402b5abe2c",
+      "unit_id": "relaxation_versus_calmness__iter_1"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "a0c6b67ff4fd489534990ffb6c4c174b1955ddd069bc8b1744206a91264fd0de",
+      "unit_id": "relaxation_versus_calmness__iter_2"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "56f6f58067469a0b3b70f59bf835de89ef4ad58c4503b56ed8f6eea80dd6eab9",
+      "unit_id": "relaxation_versus_calmness__iter_3"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "5db2625efccd50117b4ee7b3f421df1f714475ffdc1e987227559261c69dd5d3",
+      "unit_id": "relaxation_versus_calmness__iter_4"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "68b59bf93b84f0eadfad570f2270331f9cca6b9582f6cb5a40b6974ac52b1987",
+      "unit_id": "relaxation_versus_calmness__iter_5"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "6c5b50644f65527d227467eba9f06bc4c9acf644d20807ef05fc83dffab254f7",
+      "unit_id": "relaxation_versus_calmness__iter_7"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "5b929a4d4a5d7cc655d07669a7d9452c307cf990",
+      "invocation_id": "IPR-03-R5_7-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "296de9bc6b2acdaa696e9b803141ece1c950719f6f38c94ece1b818c4f84a35d",
+      "unit_id": "relaxation_versus_fear__iter_0"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "5b929a4d4a5d7cc655d07669a7d9452c307cf990",
+      "invocation_id": "IPR-03-R5_7-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "49eb2ec73ad6deed480c2e0d1de41bb60496543ca16dffae91208e1ce13eb123",
+      "unit_id": "relaxation_versus_fear__iter_1"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "5b929a4d4a5d7cc655d07669a7d9452c307cf990",
+      "invocation_id": "IPR-03-R5_7-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "25dee93313aa50d400e9cf095b4f692abd48f1d6ce697472dc5677308bcd74b1",
+      "unit_id": "relaxation_versus_fear__iter_2"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "5b929a4d4a5d7cc655d07669a7d9452c307cf990",
+      "invocation_id": "IPR-03-R5_7-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "cba821268125cf6df170040f504d305c3d445462bfbbc0ad1bcf6ea81a62eca0",
+      "unit_id": "relaxation_versus_fear__iter_3"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "5b929a4d4a5d7cc655d07669a7d9452c307cf990",
+      "invocation_id": "IPR-03-R5_7-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "f6127b30893edf41a62c156f4f6c743ccd18037e3baad8e8c3398f4eea2d4f77",
+      "unit_id": "relaxation_versus_fear__iter_4"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "5b929a4d4a5d7cc655d07669a7d9452c307cf990",
+      "invocation_id": "IPR-03-R5_7-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "a4ab7c05dbd53a3be72dd50222571fa8d900928c6bd8eb4a457d400028a8d079",
+      "unit_id": "relaxation_versus_fear__iter_5"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "5b929a4d4a5d7cc655d07669a7d9452c307cf990",
+      "invocation_id": "IPR-03-R5_7-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "1c807bfaca442a919697d69fbd29252252e24ad3248d615500c0eb9d3d0cbedb",
+      "unit_id": "relaxation_versus_fear__iter_7"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "5b929a4d4a5d7cc655d07669a7d9452c307cf990",
+      "invocation_id": "IPR-03-R5_7-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "22e448ff7d56f9310011e6501f412ae7859fc75d66e1c1403bd88abcb37be36e",
+      "unit_id": "relaxation_versus_frustration__iter_0"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "5b929a4d4a5d7cc655d07669a7d9452c307cf990",
+      "invocation_id": "IPR-03-R5_7-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "100f9af72e42df4097424e3907208047eb8119dedc5cf3f6dfbd1b0fe2582511",
+      "unit_id": "relaxation_versus_frustration__iter_1"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "5b929a4d4a5d7cc655d07669a7d9452c307cf990",
+      "invocation_id": "IPR-03-R5_7-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "02012b032f9d2c1b97d25f35b7efe5dd20f99436d8030ef7191c93a536ea75f9",
+      "unit_id": "relaxation_versus_frustration__iter_2"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "5b929a4d4a5d7cc655d07669a7d9452c307cf990",
+      "invocation_id": "IPR-03-R5_7-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "f1521d9f21d4f67bad93dda2e69945b7da09e5dbc2c88f23a6e220707531e61e",
+      "unit_id": "relaxation_versus_frustration__iter_3"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "5b929a4d4a5d7cc655d07669a7d9452c307cf990",
+      "invocation_id": "IPR-03-R5_7-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "1e266b5bb2d12c9d8363a209c416a750449ffc981ff5606dba6c636c7e267ce9",
+      "unit_id": "relaxation_versus_frustration__iter_4"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "5b929a4d4a5d7cc655d07669a7d9452c307cf990",
+      "invocation_id": "IPR-03-R5_7-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "1b570836eedd8610f543397c820bd110313cc25af9f68e5a92de0c467178b2d6",
+      "unit_id": "relaxation_versus_frustration__iter_5"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "5b929a4d4a5d7cc655d07669a7d9452c307cf990",
+      "invocation_id": "IPR-03-R5_7-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "6186d09b71f8d55022eed886274271461b606f98325e14ec8e8f7e96fc91d4f8",
+      "unit_id": "relaxation_versus_frustration__iter_7"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "cd0b85e4f112788f9da2c23a8881019e48a2e9ac3fe230c03ba54b2d07dd2f66",
+      "unit_id": "relaxation_versus_other_affect__iter_0"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "2693c43c869c0dea4690f2de4f6ede77d45b43bd794fe02864d4e7da64a5cfc7",
+      "unit_id": "relaxation_versus_other_affect__iter_1"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "6938d49993cfd78b928a5bfbb03f0e4b9a4fac2787e701f2c964a3642f1ecb0f",
+      "unit_id": "relaxation_versus_other_affect__iter_2"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "2974a878f6da49cdff056d5a6fde493a0ca096f102cff24fdbd76b5c15898061",
+      "unit_id": "relaxation_versus_other_affect__iter_3"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "d30996b81040acd02869012c6134bb28e1cf77d0faf8367887db807f0d2fde6c",
+      "unit_id": "relaxation_versus_other_affect__iter_4"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "1246a1b6b46a83afbde616b8e5e1ec38d9a4aea48dfd7d7a28a8f17bf261ccb9",
+      "unit_id": "relaxation_versus_other_affect__iter_5"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "7d36dd4242c2b6579dc883ce69fc7f953cf39fc27f7093a3024b9d88134d4461",
+      "unit_id": "relaxation_versus_other_affect__iter_7"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "13c78589db86e2681c6702ac8013e875036f79c4c30b1d025debed8011e6a2b6",
+      "unit_id": "relaxation_versus_primary_neutral__iter_0"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "cda5267b350df9bec8d721e021a8a5c43a446a9a5f656c6886f8e7d7a79c5f57",
+      "unit_id": "relaxation_versus_primary_neutral__iter_1"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "4231993b2009c2a0303201c3a31419b0267ced737df2e1f7d5432c68e9fcd87b",
+      "unit_id": "relaxation_versus_primary_neutral__iter_2"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "792001fc3009f0aa62b080369f9acffed8c350962ffc3d088ffb3c3d6126645c",
+      "unit_id": "relaxation_versus_primary_neutral__iter_3"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "f403a970af4aa5bbb9cbdcc2ec40c56cfff068e3d85c7ad67fe5ddcc05fba159",
+      "unit_id": "relaxation_versus_primary_neutral__iter_4"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "509964d701ae43a1dd3e9c65f8bdc92258625a813365229e409765dc1c814295",
+      "unit_id": "relaxation_versus_primary_neutral__iter_5"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "50fcaa8debf2b786acd8f55ca8313ad5e0c0a5608c0fe72ee364c23f1da4765f",
+      "unit_id": "relaxation_versus_primary_neutral__iter_7"
+    },
+    {
+      "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+      "completion_status": "completed",
+      "execution_git_sha": "a9e74480180572a8d66b997b278229b6a5bbe069",
+      "invocation_id": "IPR-03-R5_6-production-1",
+      "probe_method": "nested_tfidf_pc_activation_residualized_logistic_probe",
+      "result_sha256": "f4fb5561e9f9c56ee097725263a3f70358ea1fff1477f4e504a4149df4322358",
+      "unit_id": "supplement__fear_versus_other_affect__iter_0"
+    }
+  ],
+  "verified_directories": 106,
+  "verified_source_directories": 106,
+  "verified_statistical_units": 105
+}

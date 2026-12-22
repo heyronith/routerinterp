@@ -266,8 +266,16 @@ def test_missing_partial_direction_array_is_rejected():
 def test_owner_authorization_is_recorded_for_r59():
     auth = aggregation_only_authorization
     assert auth.OWNER_LAUNCH_AUTHORIZATION_RECORDED is True
-    assert auth.AGGREGATION_AUTHORIZED is True
-    assert auth.AGGREGATION_PAID_EXECUTION_AUTHORIZED is True
+    assert auth.AGGREGATION_AUTHORIZED is False
+    assert auth.AGGREGATION_PAID_EXECUTION_AUTHORIZED is False
+    closed = json.loads(
+        (
+            ROOT / "execution_records/ipr_03_r5_9/authorization_after_execution.json"
+        ).read_text()
+    )
+    assert closed["AGGREGATION_AUTHORIZED"] is False
+    assert closed["AGGREGATION_PAID_EXECUTION_AUTHORIZED"] is False
+    assert closed["further_invocation_requires_new_authorization"] is True
     record = json.loads(
         (
             ROOT / "execution_records/ipr_03_r5_9/prelaunch/owner_authorization.json"
@@ -359,9 +367,19 @@ def test_launch_refuses_without_owner_authorization(monkeypatch):
     monkeypatch.setattr(
         aggregation_only_authorization, "OWNER_LAUNCH_AUTHORIZATION_RECORDED", False
     )
+    before = (
+        sorted(path.name for path in job.LIFECYCLE_DIR.iterdir())
+        if job.LIFECYCLE_DIR.exists()
+        else None
+    )
     with pytest.raises(PreflightError, match="owner authorization"):
         job.launch()
-    assert not job.LIFECYCLE_DIR.exists()
+    after = (
+        sorted(path.name for path in job.LIFECYCLE_DIR.iterdir())
+        if job.LIFECYCLE_DIR.exists()
+        else None
+    )
+    assert after == before
 
 
 def test_preflight_failure_writes_no_scientific_output(tmp_path, monkeypatch):

@@ -1,0 +1,80 @@
+{
+  "blas": {
+    "detection method": "pkgconfig",
+    "found": true,
+    "include directory": "/opt/_internal/cpython-3.12.16/lib/python3.12/site-packages/scipy_openblas64/include",
+    "lib directory": "/opt/_internal/cpython-3.12.16/lib/python3.12/site-packages/scipy_openblas64/lib",
+    "name": "scipy-openblas",
+    "openblas configuration": "OpenBLAS 0.3.34.237.2  USE64BITINT DYNAMIC_ARCH NO_AFFINITY SkylakeX MAX_THREADS=64",
+    "pc file directory": "/project/.openblas",
+    "version": "0.3.34.237.2"
+  },
+  "cpu_architecture": "x86_64",
+  "cpu_count": 24,
+  "cpuinfo": {
+    "flags": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm pni pclmulqdq monitor ssse3 fma cx16 pcid sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a avx512f avx512dq rdseed adx smap clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm flush_l1d",
+    "model name": "unknown"
+  },
+  "execution_git_sha": "60e526d017a2975f445800eefdc3c44816a8796d",
+  "installed_packages": {
+    "numpy": "2.5.5",
+    "scikit-learn": "1.6.1",
+    "scipy": "1.18.1",
+    "scipy-openblas64": null,
+    "torch": "2.6.0+cpu"
+  },
+  "invocation_id": "IPR-03-R5_9-production-1",
+  "lapack": {
+    "detection method": "pkgconfig",
+    "found": true,
+    "include directory": "/opt/_internal/cpython-3.12.16/lib/python3.12/site-packages/scipy_openblas64/include",
+    "lib directory": "/opt/_internal/cpython-3.12.16/lib/python3.12/site-packages/scipy_openblas64/lib",
+    "name": "scipy-openblas",
+    "openblas configuration": "OpenBLAS 0.3.34.237.2  USE64BITINT DYNAMIC_ARCH NO_AFFINITY SkylakeX MAX_THREADS=64",
+    "pc file directory": "/project/.openblas",
+    "version": "0.3.34.237.2"
+  },
+  "numpy_machine_information": {
+    "build": {
+      "cpu": "x86_64",
+      "endian": "little",
+      "family": "x86_64",
+      "system": "linux"
+    },
+    "host": {
+      "cpu": "x86_64",
+      "endian": "little",
+      "family": "x86_64",
+      "system": "linux"
+    }
+  },
+  "numpy_simd_extensions": {
+    "baseline": [
+      "X86_V2"
+    ],
+    "found": [
+      "X86_V3",
+      "X86_V4",
+      "AVX512_ICL"
+    ],
+    "not found": [
+      "AVX512_SPR"
+    ]
+  },
+  "numpy_version": "2.5.5",
+  "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+  "processor": "",
+  "python_version": "3.12.10",
+  "recorded_at_unix": 1797959303.708181,
+  "task": "IPR-03-R5.9",
+  "thread_environment": {
+    "MKL_NUM_THREADS": "8",
+    "MODAL_CLOUD_PROVIDER": "CLOUD_PROVIDER_UNSPECIFIED",
+    "MODAL_REGION": "us-central",
+    "MODAL_TASK_ID": "ta-01MAFBKBSXP1M4FK8Z0RJR6Q0R",
+    "NPY_DISABLE_CPU_FEATURES": null,
+    "OMP_NUM_THREADS": "8",
+    "OPENBLAS_CORETYPE": null,
+    "OPENBLAS_NUM_THREADS": "8"
+  }
+}

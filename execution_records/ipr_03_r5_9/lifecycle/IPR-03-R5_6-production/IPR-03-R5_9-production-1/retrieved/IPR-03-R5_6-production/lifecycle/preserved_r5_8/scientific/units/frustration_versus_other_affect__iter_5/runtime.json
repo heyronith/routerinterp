@@ -1,0 +1,11 @@
+{
+  "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+  "finished_at_unix": 1797952283.7300537,
+  "function_call_id": "fc-01MAF465R6NAR7TRT4XPQBFAXZ",
+  "invocation_id": "IPR-03-R5_8-production-1",
+  "modal_task_id": "ta-01MAF45T7B3QCNQCV0133PD4GR",
+  "seconds_including_input_load": 756.662370063,
+  "started_at_unix": 1797951527.0144432,
+  "unit_id": "frustration_versus_other_affect__iter_5",
+  "worker_id": "r58-worker-0042-frustration_versus_other_affect__iter_5"
+}

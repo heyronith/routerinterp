@@ -1,0 +1,12 @@
+{
+  "assigned_at_unix": 1797951425.298744,
+  "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+  "function_call_id": "fc-01MAF4343WWMX4GT1FGXJM6BBF",
+  "generation": 0,
+  "invocation_id": "IPR-03-R5_8-production-1",
+  "kind": "unit",
+  "spawn_attempted_at_unix": 1797951425.9991155,
+  "stage": "spawned",
+  "unit_id": "frustration_versus_other_affect__iter_1",
+  "worker_id": "r58-worker-0038-frustration_versus_other_affect__iter_1"
+}

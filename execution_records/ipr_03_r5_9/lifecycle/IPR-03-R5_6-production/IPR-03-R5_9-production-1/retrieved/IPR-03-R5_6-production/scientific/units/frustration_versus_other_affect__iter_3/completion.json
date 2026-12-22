@@ -1,0 +1,16 @@
+{
+  "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+  "completed_at_unix": 1797952140.3879826,
+  "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+  "invocation_id": "IPR-03-R5_8-production-1",
+  "kind": "statistical_unit",
+  "n_bootstrap": 2000,
+  "n_permutations": 200,
+  "ok": true,
+  "result_path": "scientific/units/frustration_versus_other_affect__iter_3/result.json",
+  "result_sha256": "51cff169d88ba4f912fd1b41c84623ef07c7e1e1032161b3197517d773147345",
+  "seconds": 654.025620091,
+  "status": "completed",
+  "unit_id": "frustration_versus_other_affect__iter_3",
+  "worker_id": "r58-worker-0040-frustration_versus_other_affect__iter_3"
+}
