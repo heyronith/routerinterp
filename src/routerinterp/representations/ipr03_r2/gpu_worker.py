@@ -84,6 +84,8 @@ def validate_complete_p2_workload(result: dict[str, Any]) -> dict[str, Any]:
             f"{result.get('n_condition_forwards')} != {MIN_CONDITION_FORWARDS}"
         )
     required_doses = [float(x) for x in np.linspace(0.25, 2.0, P2F1_MIN_DOSES)]
+    if required_doses[0] != 0.25:
+        raise PreflightError("minimum engineering dose is not the registered 0.25")
     if [float(row["dose"]) for row in rows] != required_doses:
         raise PreflightError("P2-F1 dose grid differs from the production grid")
     if int(p2f1.get("n_prompts") or 0) != P2F1_MIN_PROMPTS:

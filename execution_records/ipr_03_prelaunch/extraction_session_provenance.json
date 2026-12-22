@@ -1,0 +1,78 @@
+{
+  "categories": [
+    {
+      "category": "anxiety",
+      "discovery_extraction_session": "t010_b_primary_discovery",
+      "independent_reextraction_evidence": false,
+      "n_discovery_records": 120,
+      "status": "no_independent_reextraction_evidence",
+      "t011_r2_pilot_records": 0
+    },
+    {
+      "category": "calmness",
+      "discovery_extraction_session": "t010_b_primary_discovery",
+      "independent_reextraction_evidence": true,
+      "n_discovery_records": 120,
+      "status": "previously_validated_by_t011_r2_paired_reextraction",
+      "t011_r2_pilot_records": 30
+    },
+    {
+      "category": "desperation",
+      "discovery_extraction_session": "t010_b_primary_discovery",
+      "independent_reextraction_evidence": true,
+      "n_discovery_records": 120,
+      "status": "previously_validated_by_t011_r2_paired_reextraction",
+      "t011_r2_pilot_records": 30
+    },
+    {
+      "category": "fear",
+      "discovery_extraction_session": "t010_b_primary_discovery",
+      "independent_reextraction_evidence": false,
+      "n_discovery_records": 120,
+      "status": "no_independent_reextraction_evidence",
+      "t011_r2_pilot_records": 0
+    },
+    {
+      "category": "frustration",
+      "discovery_extraction_session": "t010_b_primary_discovery",
+      "independent_reextraction_evidence": true,
+      "n_discovery_records": 120,
+      "status": "previously_validated_by_t011_r2_paired_reextraction",
+      "t011_r2_pilot_records": 30
+    },
+    {
+      "category": "neutral",
+      "discovery_extraction_session": "t010_b_primary_discovery",
+      "independent_reextraction_evidence": false,
+      "n_discovery_records": 120,
+      "status": "no_independent_reextraction_evidence",
+      "t011_r2_pilot_records": 0
+    },
+    {
+      "category": "relaxation",
+      "discovery_extraction_session": "t010_b_primary_discovery",
+      "independent_reextraction_evidence": true,
+      "n_discovery_records": 120,
+      "status": "previously_validated_by_t011_r2_paired_reextraction",
+      "t011_r2_pilot_records": 30
+    }
+  ],
+  "categories_without_independent_reextraction": [
+    "anxiety",
+    "fear",
+    "neutral"
+  ],
+  "claim": "T011-R2 paired Path-C re-extraction covers calmness, desperation, frustration and relaxation only. Anxiety, fear and neutral lack independent re-extraction evidence.",
+  "missing_categories": [],
+  "n_discovery_records": 840,
+  "ok": true,
+  "previously_validated_categories": [
+    "calmness",
+    "desperation",
+    "frustration",
+    "relaxation"
+  ],
+  "session_does_not_separate_category": true,
+  "shared_discovery_session": true,
+  "t011_r2_validates_only_pilot_categories": true
+}

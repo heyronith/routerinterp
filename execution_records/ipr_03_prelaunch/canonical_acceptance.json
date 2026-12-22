@@ -1,0 +1,20 @@
+{
+  "accepted": true,
+  "accepted_by": "principal_scientist",
+  "artifact_set": "canonical R5.9 direction artifacts",
+  "baseline": "c28f3e2b6af3d7da8f804715220750e4a640987a",
+  "canonical_manifest_rewritten": false,
+  "canonical_manifest_sha256": "421c4aba1748fd46584bf9c6d7ca8d402f7c2e6dbc148f734d448468f4bea60c",
+  "canonical_verification": {
+    "artifact_lock_sha256": "4a62635aaf9dede5cb4091a09f680a7c22120be619b6b06f8c32627425bee5fa",
+    "manifest_sha256": "421c4aba1748fd46584bf9c6d7ca8d402f7c2e6dbc148f734d448468f4bea60c",
+    "n_direction_arrays": 106,
+    "n_direction_files": 214,
+    "n_files": 216,
+    "ok": true,
+    "status": "proposed_for_independent_principal_scientist_review"
+  },
+  "directions_regenerated": false,
+  "historical_r5_9_seal_rewritten": false,
+  "load_requires_exact_hash": true
+}

@@ -1,0 +1,23 @@
+{
+  "clamp_and_replay_fidelity_required": true,
+  "dose_grid": [
+    0.25,
+    1.125,
+    2.0
+  ],
+  "minimum_engineering_dose": 0.25,
+  "n_condition_forwards": 3168,
+  "n_isotropic_controls": 32,
+  "n_packs": 792,
+  "n_prompts": 8,
+  "preserve_rejected_realizations": true,
+  "pretrained_gates_evaluated": false,
+  "prompt_clustered_inference": "paired prompt Student-t; lower bound > 0",
+  "prompt_independence": "evaluation prompts disjoint from direction estimation",
+  "realized_cosine_min": 0.95,
+  "realized_norm_matching": true,
+  "realized_norm_ratio_min": 0.95,
+  "reinjection_survival_required": true,
+  "retrospective_dose_increase": false,
+  "status": "prepared_pending_authorized_execution"
+}

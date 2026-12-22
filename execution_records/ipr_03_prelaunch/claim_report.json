@@ -1,0 +1,1256 @@
+{
+  "claim_labels": {
+    "desperation": "source-labelled desperation",
+    "relaxation": "source-labelled relaxation"
+  },
+  "established_affect_specificity_claimed": false,
+  "f9_lexical_specificity": "F9 lexical specificity: not met",
+  "joint_disagreements_with_stored_audit": [],
+  "joint_rule": "ci95_low > 0.5 and permutation_p <= 0.05",
+  "n_statistical_units": 105,
+  "ok": true,
+  "primary_lexical_contrasts": [
+    {
+      "ci95_low": 0.641846875,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.7536597222222222,
+      "length_residual_auroc": 0.6983055555555555,
+      "lexical_specificity": "F9 lexical specificity: not met",
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "desperation_versus_other_affect__iter_0"
+    },
+    {
+      "ci95_low": 0.5411729166666667,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.3177152777777778,
+      "length_residual_auroc": 0.6091944444444445,
+      "lexical_specificity": "F9 lexical specificity: not met",
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "relaxation_versus_other_affect__iter_0"
+    },
+    {
+      "ci95_low": 0.5366649305555555,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.4671180555555556,
+      "length_residual_auroc": 0.6052777777777778,
+      "lexical_specificity": "F9 lexical specificity: not met",
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "relaxation_versus_calmness__iter_0"
+    }
+  ],
+  "relaxation_versus_fear_iter_0_joint_ac12": false,
+  "selected_iteration": 0,
+  "selected_iteration_units": [
+    {
+      "ci95_low": 0.6526940972222223,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.5387152777777777,
+      "length_residual_auroc": 0.7066527777777778,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "anxiety_versus_other_affect__iter_0"
+    },
+    {
+      "ci95_low": 0.6818329861111111,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.35546527777777776,
+      "length_residual_auroc": 0.7120694444444444,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "calmness_versus_other_affect__iter_0"
+    },
+    {
+      "ci95_low": 0.6236631944444445,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.7005555555555556,
+      "length_residual_auroc": 0.6530555555555555,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "desperation_versus_anxiety__iter_0"
+    },
+    {
+      "ci95_low": 0.5674045138888889,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.7519097222222222,
+      "length_residual_auroc": 0.5786111111111111,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "desperation_versus_fear__iter_0"
+    },
+    {
+      "ci95_low": 0.6545138888888888,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.6759375,
+      "length_residual_auroc": 0.6970138888888889,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "desperation_versus_frustration__iter_0"
+    },
+    {
+      "ci95_low": 0.641846875,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.7536597222222222,
+      "length_residual_auroc": 0.6983055555555555,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "desperation_versus_other_affect__iter_0"
+    },
+    {
+      "ci95_low": 0.6104791666666666,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.9633333333333334,
+      "length_residual_auroc": 0.5719444444444445,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "desperation_versus_primary_neutral__iter_0"
+    },
+    {
+      "ci95_low": 0.6027812499999999,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.46455555555555555,
+      "length_residual_auroc": 0.6613888888888889,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "fear_versus_other_affect__iter_0"
+    },
+    {
+      "ci95_low": 0.7144809027777779,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.5698888888888889,
+      "length_residual_auroc": 0.7642638888888889,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "frustration_versus_other_affect__iter_0"
+    },
+    {
+      "ci95_low": 0.5788871527777778,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.3030555555555556,
+      "length_residual_auroc": 0.6413194444444444,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "relaxation_versus_anxiety__iter_0"
+    },
+    {
+      "ci95_low": 0.5366649305555555,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.4671180555555556,
+      "length_residual_auroc": 0.6052777777777778,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "relaxation_versus_calmness__iter_0"
+    },
+    {
+      "ci95_low": 0.5025590277777777,
+      "ci_only_flag_is_not_the_joint_rule": true,
+      "joint_ac12": false,
+      "length_auroc": 0.36114583333333333,
+      "length_residual_auroc": 0.5697222222222222,
+      "permutation_p": 0.05472636815920398,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "relaxation_versus_fear__iter_0"
+    },
+    {
+      "ci95_low": 0.5269340277777778,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.2853125,
+      "length_residual_auroc": 0.5727083333333334,
+      "permutation_p": 0.01990049751243781,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "relaxation_versus_frustration__iter_0"
+    },
+    {
+      "ci95_low": 0.5411729166666667,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.3177152777777778,
+      "length_residual_auroc": 0.6091944444444445,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "relaxation_versus_other_affect__iter_0"
+    },
+    {
+      "ci95_low": 0.47777430555555556,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": false,
+      "length_auroc": 0.8519444444444444,
+      "length_residual_auroc": 0.5288888888888889,
+      "permutation_p": 0.10945273631840796,
+      "stored_meets_ac12_ci_rule": false,
+      "unit_id": "relaxation_versus_primary_neutral__iter_0"
+    }
+  ],
+  "source_labelled_terminology": true,
+  "stored_meets_ac12_ci_rule_is_ci_only": true,
+  "units": [
+    {
+      "ci95_low": 0.6526940972222223,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.5387152777777777,
+      "length_residual_auroc": 0.7066527777777778,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "anxiety_versus_other_affect__iter_0"
+    },
+    {
+      "ci95_low": 0.615303125,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.5387152777777777,
+      "length_residual_auroc": 0.6755277777777777,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "anxiety_versus_other_affect__iter_1"
+    },
+    {
+      "ci95_low": 0.6323739583333333,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.5387152777777777,
+      "length_residual_auroc": 0.6965416666666666,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "anxiety_versus_other_affect__iter_2"
+    },
+    {
+      "ci95_low": 0.6736489583333333,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.5387152777777777,
+      "length_residual_auroc": 0.7305694444444445,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "anxiety_versus_other_affect__iter_3"
+    },
+    {
+      "ci95_low": 0.7127430555555555,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.5387152777777777,
+      "length_residual_auroc": 0.7613194444444444,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "anxiety_versus_other_affect__iter_4"
+    },
+    {
+      "ci95_low": 0.7005055555555556,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.5387152777777777,
+      "length_residual_auroc": 0.757125,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "anxiety_versus_other_affect__iter_5"
+    },
+    {
+      "ci95_low": 0.6911503472222222,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.5387152777777777,
+      "length_residual_auroc": 0.7458888888888889,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "anxiety_versus_other_affect__iter_7"
+    },
+    {
+      "ci95_low": 0.6818329861111111,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.35546527777777776,
+      "length_residual_auroc": 0.7120694444444444,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "calmness_versus_other_affect__iter_0"
+    },
+    {
+      "ci95_low": 0.6897586805555556,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.35546527777777776,
+      "length_residual_auroc": 0.7281388888888889,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "calmness_versus_other_affect__iter_1"
+    },
+    {
+      "ci95_low": 0.66883125,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.35546527777777776,
+      "length_residual_auroc": 0.7059166666666666,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "calmness_versus_other_affect__iter_2"
+    },
+    {
+      "ci95_low": 0.7419416666666666,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.35546527777777776,
+      "length_residual_auroc": 0.769375,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "calmness_versus_other_affect__iter_3"
+    },
+    {
+      "ci95_low": 0.7656010416666666,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.35546527777777776,
+      "length_residual_auroc": 0.7947222222222222,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "calmness_versus_other_affect__iter_4"
+    },
+    {
+      "ci95_low": 0.7353027777777777,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.35546527777777776,
+      "length_residual_auroc": 0.7730277777777778,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "calmness_versus_other_affect__iter_5"
+    },
+    {
+      "ci95_low": 0.7791190972222222,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.35546527777777776,
+      "length_residual_auroc": 0.8069861111111111,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "calmness_versus_other_affect__iter_7"
+    },
+    {
+      "ci95_low": 0.6236631944444445,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.7005555555555556,
+      "length_residual_auroc": 0.6530555555555555,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "desperation_versus_anxiety__iter_0"
+    },
+    {
+      "ci95_low": 0.6379809027777779,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.7005555555555556,
+      "length_residual_auroc": 0.6723611111111111,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "desperation_versus_anxiety__iter_1"
+    },
+    {
+      "ci95_low": 0.6684027777777778,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.7005555555555556,
+      "length_residual_auroc": 0.7152083333333333,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "desperation_versus_anxiety__iter_2"
+    },
+    {
+      "ci95_low": 0.711248263888889,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.7005555555555556,
+      "length_residual_auroc": 0.7528472222222222,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "desperation_versus_anxiety__iter_3"
+    },
+    {
+      "ci95_low": 0.7136111111111111,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.7005555555555556,
+      "length_residual_auroc": 0.7534722222222222,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "desperation_versus_anxiety__iter_4"
+    },
+    {
+      "ci95_low": 0.7261649305555556,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.7005555555555556,
+      "length_residual_auroc": 0.7617361111111111,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "desperation_versus_anxiety__iter_5"
+    },
+    {
+      "ci95_low": 0.7481909722222223,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.7005555555555556,
+      "length_residual_auroc": 0.785625,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "desperation_versus_anxiety__iter_7"
+    },
+    {
+      "ci95_low": 0.5674045138888889,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.7519097222222222,
+      "length_residual_auroc": 0.5786111111111111,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "desperation_versus_fear__iter_0"
+    },
+    {
+      "ci95_low": 0.5633263888888889,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.7519097222222222,
+      "length_residual_auroc": 0.5744444444444444,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "desperation_versus_fear__iter_1"
+    },
+    {
+      "ci95_low": 0.6340729166666667,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.7519097222222222,
+      "length_residual_auroc": 0.6569444444444444,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "desperation_versus_fear__iter_2"
+    },
+    {
+      "ci95_low": 0.6720121527777778,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.7519097222222222,
+      "length_residual_auroc": 0.7004861111111111,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "desperation_versus_fear__iter_3"
+    },
+    {
+      "ci95_low": 0.6981927083333334,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.7519097222222222,
+      "length_residual_auroc": 0.7213194444444444,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "desperation_versus_fear__iter_4"
+    },
+    {
+      "ci95_low": 0.705625,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.7519097222222222,
+      "length_residual_auroc": 0.7238888888888889,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "desperation_versus_fear__iter_5"
+    },
+    {
+      "ci95_low": 0.7342864583333333,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.7519097222222222,
+      "length_residual_auroc": 0.7516666666666667,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "desperation_versus_fear__iter_7"
+    },
+    {
+      "ci95_low": 0.6545138888888888,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.6759375,
+      "length_residual_auroc": 0.6970138888888889,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "desperation_versus_frustration__iter_0"
+    },
+    {
+      "ci95_low": 0.6940954861111112,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.6759375,
+      "length_residual_auroc": 0.7311805555555555,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "desperation_versus_frustration__iter_1"
+    },
+    {
+      "ci95_low": 0.74284375,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.6759375,
+      "length_residual_auroc": 0.7811805555555555,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "desperation_versus_frustration__iter_2"
+    },
+    {
+      "ci95_low": 0.7644427083333334,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.6759375,
+      "length_residual_auroc": 0.8011805555555556,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "desperation_versus_frustration__iter_3"
+    },
+    {
+      "ci95_low": 0.7814548611111112,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.6759375,
+      "length_residual_auroc": 0.8152083333333333,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "desperation_versus_frustration__iter_4"
+    },
+    {
+      "ci95_low": 0.7892291666666666,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.6759375,
+      "length_residual_auroc": 0.8213888888888888,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "desperation_versus_frustration__iter_5"
+    },
+    {
+      "ci95_low": 0.7848559027777778,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.6759375,
+      "length_residual_auroc": 0.8180555555555555,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "desperation_versus_frustration__iter_7"
+    },
+    {
+      "ci95_low": 0.641846875,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.7536597222222222,
+      "length_residual_auroc": 0.6983055555555555,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "desperation_versus_other_affect__iter_0"
+    },
+    {
+      "ci95_low": 0.6851659722222223,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.7536597222222222,
+      "length_residual_auroc": 0.7374583333333333,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "desperation_versus_other_affect__iter_1"
+    },
+    {
+      "ci95_low": 0.7473965277777778,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.7536597222222222,
+      "length_residual_auroc": 0.7949583333333333,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "desperation_versus_other_affect__iter_2"
+    },
+    {
+      "ci95_low": 0.7399427083333333,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.7536597222222222,
+      "length_residual_auroc": 0.792,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "desperation_versus_other_affect__iter_3"
+    },
+    {
+      "ci95_low": 0.7322829861111111,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.7536597222222222,
+      "length_residual_auroc": 0.7803611111111111,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "desperation_versus_other_affect__iter_4"
+    },
+    {
+      "ci95_low": 0.7458194444444445,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.7536597222222222,
+      "length_residual_auroc": 0.7924166666666667,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "desperation_versus_other_affect__iter_5"
+    },
+    {
+      "ci95_low": 0.761371875,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.7536597222222222,
+      "length_residual_auroc": 0.8000555555555555,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "desperation_versus_other_affect__iter_7"
+    },
+    {
+      "ci95_low": 0.6104791666666666,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.9633333333333334,
+      "length_residual_auroc": 0.5719444444444445,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "desperation_versus_primary_neutral__iter_0"
+    },
+    {
+      "ci95_low": 0.5829826388888889,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.9633333333333334,
+      "length_residual_auroc": 0.5734027777777778,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "desperation_versus_primary_neutral__iter_1"
+    },
+    {
+      "ci95_low": 0.5838003472222222,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.9633333333333334,
+      "length_residual_auroc": 0.5754861111111111,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "desperation_versus_primary_neutral__iter_2"
+    },
+    {
+      "ci95_low": 0.6036770833333334,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.9633333333333334,
+      "length_residual_auroc": 0.5804166666666667,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "desperation_versus_primary_neutral__iter_3"
+    },
+    {
+      "ci95_low": 0.6311076388888889,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.9633333333333334,
+      "length_residual_auroc": 0.5888888888888889,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "desperation_versus_primary_neutral__iter_4"
+    },
+    {
+      "ci95_low": 0.6660972222222222,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.9633333333333334,
+      "length_residual_auroc": 0.608125,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "desperation_versus_primary_neutral__iter_5"
+    },
+    {
+      "ci95_low": 0.7325642361111112,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.9633333333333334,
+      "length_residual_auroc": 0.6386111111111111,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "desperation_versus_primary_neutral__iter_7"
+    },
+    {
+      "ci95_low": 0.6027812499999999,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.46455555555555555,
+      "length_residual_auroc": 0.6613888888888889,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "fear_versus_other_affect__iter_0"
+    },
+    {
+      "ci95_low": 0.6080729166666666,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.46455555555555555,
+      "length_residual_auroc": 0.6654305555555555,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "fear_versus_other_affect__iter_1"
+    },
+    {
+      "ci95_low": 0.6253194444444444,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.46455555555555555,
+      "length_residual_auroc": 0.6903333333333334,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "fear_versus_other_affect__iter_2"
+    },
+    {
+      "ci95_low": 0.642540625,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.46455555555555555,
+      "length_residual_auroc": 0.7046805555555555,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "fear_versus_other_affect__iter_3"
+    },
+    {
+      "ci95_low": 0.7089125,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.46455555555555555,
+      "length_residual_auroc": 0.765625,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "fear_versus_other_affect__iter_4"
+    },
+    {
+      "ci95_low": 0.6476482638888889,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.46455555555555555,
+      "length_residual_auroc": 0.7158888888888889,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "fear_versus_other_affect__iter_5"
+    },
+    {
+      "ci95_low": 0.6650388888888888,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.46455555555555555,
+      "length_residual_auroc": 0.7319722222222222,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "fear_versus_other_affect__iter_7"
+    },
+    {
+      "ci95_low": 0.7144809027777779,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.5698888888888889,
+      "length_residual_auroc": 0.7642638888888889,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "frustration_versus_other_affect__iter_0"
+    },
+    {
+      "ci95_low": 0.7079993055555556,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.5698888888888889,
+      "length_residual_auroc": 0.7635277777777778,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "frustration_versus_other_affect__iter_1"
+    },
+    {
+      "ci95_low": 0.7464277777777778,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.5698888888888889,
+      "length_residual_auroc": 0.8005138888888889,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "frustration_versus_other_affect__iter_2"
+    },
+    {
+      "ci95_low": 0.7780927083333333,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.5698888888888889,
+      "length_residual_auroc": 0.8258055555555556,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "frustration_versus_other_affect__iter_3"
+    },
+    {
+      "ci95_low": 0.8204225694444445,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.5698888888888889,
+      "length_residual_auroc": 0.8609861111111111,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "frustration_versus_other_affect__iter_4"
+    },
+    {
+      "ci95_low": 0.8054548611111112,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.5698888888888889,
+      "length_residual_auroc": 0.8479166666666667,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "frustration_versus_other_affect__iter_5"
+    },
+    {
+      "ci95_low": 0.8208041666666667,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.5698888888888889,
+      "length_residual_auroc": 0.8612638888888889,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "frustration_versus_other_affect__iter_7"
+    },
+    {
+      "ci95_low": 0.5788871527777778,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.3030555555555556,
+      "length_residual_auroc": 0.6413194444444444,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "relaxation_versus_anxiety__iter_0"
+    },
+    {
+      "ci95_low": 0.571734375,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.3030555555555556,
+      "length_residual_auroc": 0.634375,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "relaxation_versus_anxiety__iter_1"
+    },
+    {
+      "ci95_low": 0.573609375,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.3030555555555556,
+      "length_residual_auroc": 0.631875,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "relaxation_versus_anxiety__iter_2"
+    },
+    {
+      "ci95_low": 0.6224965277777779,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.3030555555555556,
+      "length_residual_auroc": 0.6697916666666667,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "relaxation_versus_anxiety__iter_3"
+    },
+    {
+      "ci95_low": 0.6757586805555557,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.3030555555555556,
+      "length_residual_auroc": 0.7088194444444444,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "relaxation_versus_anxiety__iter_4"
+    },
+    {
+      "ci95_low": 0.65671875,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.3030555555555556,
+      "length_residual_auroc": 0.7093055555555555,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "relaxation_versus_anxiety__iter_5"
+    },
+    {
+      "ci95_low": 0.7051371527777778,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.3030555555555556,
+      "length_residual_auroc": 0.7590972222222222,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "relaxation_versus_anxiety__iter_7"
+    },
+    {
+      "ci95_low": 0.5366649305555555,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.4671180555555556,
+      "length_residual_auroc": 0.6052777777777778,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "relaxation_versus_calmness__iter_0"
+    },
+    {
+      "ci95_low": 0.5458298611111111,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.4671180555555556,
+      "length_residual_auroc": 0.6141666666666666,
+      "permutation_p": 0.009950248756218905,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "relaxation_versus_calmness__iter_1"
+    },
+    {
+      "ci95_low": 0.5736753472222222,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.4671180555555556,
+      "length_residual_auroc": 0.6539583333333333,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "relaxation_versus_calmness__iter_2"
+    },
+    {
+      "ci95_low": 0.5946371527777778,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.4671180555555556,
+      "length_residual_auroc": 0.6684027777777778,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "relaxation_versus_calmness__iter_3"
+    },
+    {
+      "ci95_low": 0.6304097222222221,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.4671180555555556,
+      "length_residual_auroc": 0.6903472222222222,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "relaxation_versus_calmness__iter_4"
+    },
+    {
+      "ci95_low": 0.6328350694444445,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.4671180555555556,
+      "length_residual_auroc": 0.6913194444444445,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "relaxation_versus_calmness__iter_5"
+    },
+    {
+      "ci95_low": 0.6844374999999999,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.4671180555555556,
+      "length_residual_auroc": 0.7404166666666666,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "relaxation_versus_calmness__iter_7"
+    },
+    {
+      "ci95_low": 0.5025590277777777,
+      "ci_only_flag_is_not_the_joint_rule": true,
+      "joint_ac12": false,
+      "length_auroc": 0.36114583333333333,
+      "length_residual_auroc": 0.5697222222222222,
+      "permutation_p": 0.05472636815920398,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "relaxation_versus_fear__iter_0"
+    },
+    {
+      "ci95_low": 0.5199947916666667,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.36114583333333333,
+      "length_residual_auroc": 0.5874305555555556,
+      "permutation_p": 0.024875621890547265,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "relaxation_versus_fear__iter_1"
+    },
+    {
+      "ci95_low": 0.5925694444444445,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.36114583333333333,
+      "length_residual_auroc": 0.655,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "relaxation_versus_fear__iter_2"
+    },
+    {
+      "ci95_low": 0.6194930555555556,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.36114583333333333,
+      "length_residual_auroc": 0.6804861111111111,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "relaxation_versus_fear__iter_3"
+    },
+    {
+      "ci95_low": 0.6613819444444444,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.36114583333333333,
+      "length_residual_auroc": 0.7171527777777778,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "relaxation_versus_fear__iter_4"
+    },
+    {
+      "ci95_low": 0.6301996527777778,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.36114583333333333,
+      "length_residual_auroc": 0.6974305555555556,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "relaxation_versus_fear__iter_5"
+    },
+    {
+      "ci95_low": 0.6781163194444444,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.36114583333333333,
+      "length_residual_auroc": 0.7323611111111111,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "relaxation_versus_fear__iter_7"
+    },
+    {
+      "ci95_low": 0.5269340277777778,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.2853125,
+      "length_residual_auroc": 0.5727083333333334,
+      "permutation_p": 0.01990049751243781,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "relaxation_versus_frustration__iter_0"
+    },
+    {
+      "ci95_low": 0.5928402777777777,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.2853125,
+      "length_residual_auroc": 0.6367361111111111,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "relaxation_versus_frustration__iter_1"
+    },
+    {
+      "ci95_low": 0.6061059027777779,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.2853125,
+      "length_residual_auroc": 0.6505555555555556,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "relaxation_versus_frustration__iter_2"
+    },
+    {
+      "ci95_low": 0.6323611111111112,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.2853125,
+      "length_residual_auroc": 0.6650694444444445,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "relaxation_versus_frustration__iter_3"
+    },
+    {
+      "ci95_low": 0.6565850694444445,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.2853125,
+      "length_residual_auroc": 0.6836805555555555,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "relaxation_versus_frustration__iter_4"
+    },
+    {
+      "ci95_low": 0.625890625,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.2853125,
+      "length_residual_auroc": 0.6711111111111111,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "relaxation_versus_frustration__iter_5"
+    },
+    {
+      "ci95_low": 0.71,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.2853125,
+      "length_residual_auroc": 0.7371527777777778,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "relaxation_versus_frustration__iter_7"
+    },
+    {
+      "ci95_low": 0.5411729166666667,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.3177152777777778,
+      "length_residual_auroc": 0.6091944444444445,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "relaxation_versus_other_affect__iter_0"
+    },
+    {
+      "ci95_low": 0.5486364583333333,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.3177152777777778,
+      "length_residual_auroc": 0.5964027777777777,
+      "permutation_p": 0.009950248756218905,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "relaxation_versus_other_affect__iter_1"
+    },
+    {
+      "ci95_low": 0.6209840277777778,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.3177152777777778,
+      "length_residual_auroc": 0.6653472222222222,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "relaxation_versus_other_affect__iter_2"
+    },
+    {
+      "ci95_low": 0.6312993055555556,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.3177152777777778,
+      "length_residual_auroc": 0.6842361111111112,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "relaxation_versus_other_affect__iter_3"
+    },
+    {
+      "ci95_low": 0.6382854166666667,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.3177152777777778,
+      "length_residual_auroc": 0.6954166666666667,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "relaxation_versus_other_affect__iter_4"
+    },
+    {
+      "ci95_low": 0.6470267361111111,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.3177152777777778,
+      "length_residual_auroc": 0.7029166666666666,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "relaxation_versus_other_affect__iter_5"
+    },
+    {
+      "ci95_low": 0.6752625,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.3177152777777778,
+      "length_residual_auroc": 0.7206805555555555,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "relaxation_versus_other_affect__iter_7"
+    },
+    {
+      "ci95_low": 0.47777430555555556,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": false,
+      "length_auroc": 0.8519444444444444,
+      "length_residual_auroc": 0.5288888888888889,
+      "permutation_p": 0.10945273631840796,
+      "stored_meets_ac12_ci_rule": false,
+      "unit_id": "relaxation_versus_primary_neutral__iter_0"
+    },
+    {
+      "ci95_low": 0.4848524305555556,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": false,
+      "length_auroc": 0.8519444444444444,
+      "length_residual_auroc": 0.5526388888888889,
+      "permutation_p": 0.0845771144278607,
+      "stored_meets_ac12_ci_rule": false,
+      "unit_id": "relaxation_versus_primary_neutral__iter_1"
+    },
+    {
+      "ci95_low": 0.4825,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": false,
+      "length_auroc": 0.8519444444444444,
+      "length_residual_auroc": 0.5520138888888889,
+      "permutation_p": 0.04975124378109453,
+      "stored_meets_ac12_ci_rule": false,
+      "unit_id": "relaxation_versus_primary_neutral__iter_2"
+    },
+    {
+      "ci95_low": 0.49235069444444446,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": false,
+      "length_auroc": 0.8519444444444444,
+      "length_residual_auroc": 0.5413194444444445,
+      "permutation_p": 0.06965174129353234,
+      "stored_meets_ac12_ci_rule": false,
+      "unit_id": "relaxation_versus_primary_neutral__iter_3"
+    },
+    {
+      "ci95_low": 0.5312447916666667,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.8519444444444444,
+      "length_residual_auroc": 0.5613888888888889,
+      "permutation_p": 0.009950248756218905,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "relaxation_versus_primary_neutral__iter_4"
+    },
+    {
+      "ci95_low": 0.5454826388888889,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.8519444444444444,
+      "length_residual_auroc": 0.5509027777777777,
+      "permutation_p": 0.009950248756218905,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "relaxation_versus_primary_neutral__iter_5"
+    },
+    {
+      "ci95_low": 0.6026336805555556,
+      "ci_only_flag_is_not_the_joint_rule": false,
+      "joint_ac12": true,
+      "length_auroc": 0.8519444444444444,
+      "length_residual_auroc": 0.5759722222222222,
+      "permutation_p": 0.004975124378109453,
+      "stored_meets_ac12_ci_rule": true,
+      "unit_id": "relaxation_versus_primary_neutral__iter_7"
+    }
+  ],
+  "units_recomputed": false
+}

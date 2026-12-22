@@ -1,0 +1,35 @@
+{
+  "before_any_phase4_paid_run": [
+    "F8"
+  ],
+  "before_t013": [
+    "F1",
+    "F2",
+    "F3",
+    "F6",
+    "F7(i)",
+    "F7(ii)",
+    "F7(iii)",
+    "F9"
+  ],
+  "before_t013_execution": [
+    "F4"
+  ],
+  "f6_labels": {
+    "adjusted_association": "not evaluated (computational failure)",
+    "discriminant_pattern_distinctness": "not evaluated (uninformative metric)"
+  },
+  "f7_iii": "execution_records/ipr_03_r1/qualitative_findings_archive.json",
+  "f9": "execution_records/ipr_03_r1/audit_dispositions.json",
+  "later": {
+    "F10": "advisory",
+    "F11": "advisory",
+    "F12": "advisory",
+    "F13": "advisory",
+    "F5(a)": "T014/T015",
+    "F5(b)": "T016 lock",
+    "F5(c)": "T017 lock",
+    "F5(d)": "T014",
+    "F7(iv)": "T017 lock"
+  }
+}

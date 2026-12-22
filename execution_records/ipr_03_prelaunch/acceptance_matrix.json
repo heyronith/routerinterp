@@ -1,0 +1,25 @@
+{
+  "f1": {
+    "joint_ac12_applied": true,
+    "lexical_specificity": "F9 lexical specificity: not met",
+    "status": "representation_evidence_assembled",
+    "units_recomputed": false
+  },
+  "f2": {
+    "source_labelled_claims": true,
+    "status": "discriminant_units_retained",
+    "units_recomputed": false
+  },
+  "f3": {
+    "empirical_intervention_results": "not_executed",
+    "natural_routing_differences": "pending_remaining_600_traces",
+    "status": "methodology_and_controls_implemented",
+    "validation_generalization": "prepared_for_t013"
+  },
+  "f4": {
+    "pretrained_gates": "not_evaluated",
+    "status": "execution_prepared"
+  },
+  "ipr03_cleared": false,
+  "t013_started": false
+}

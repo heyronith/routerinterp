@@ -1,0 +1,8 @@
+{
+  "error": "IPR-03 pre-launch campaign refuses paid execution until owner authorization",
+  "error_type": "PreflightError",
+  "ok": false,
+  "paid_execution_authorized": false,
+  "stage": "campaign_launch",
+  "traceback": "Traceback (most recent call last):\n  File \"/private/tmp/routerinterp-r59/src/routerinterp/representations/ipr03_prelaunch/campaign.py\", line 114, in run_campaign_dry_run\n    refuse_paid_launch()\n  File \"/private/tmp/routerinterp-r59/src/routerinterp/representations/ipr03_prelaunch/campaign.py\", line 81, in refuse_paid_launch\n    raise PreflightError(\nrouterinterp.execution.budget_types.PreflightError: IPR-03 pre-launch campaign refuses paid execution until owner authorization\n"
+}

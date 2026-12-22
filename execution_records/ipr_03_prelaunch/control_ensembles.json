@@ -1,0 +1,1444 @@
+{
+  "covariance_shaped_discovery_only": {
+    "alignment_with_primary_directions": {
+      "desperation_versus_other_affect": {
+        "cosines": [
+          -0.011066840306129578,
+          -0.31432045932520813,
+          -0.31515023805294545,
+          -0.16393223139322263,
+          -0.12472470083465444,
+          -0.12750318372033156,
+          0.011593029998115793,
+          -0.1863148862555398,
+          0.008554979259567577,
+          -0.23273440413600482,
+          -0.19220607200608752,
+          -0.14216166739400152,
+          0.09182423549393233,
+          0.009257008995117576,
+          0.04961667643362237,
+          -0.0764629071671308,
+          -0.06291672793251701,
+          0.18205092978804677,
+          -0.21100162259737068,
+          0.20275035864544289,
+          -0.040407876561757344,
+          -0.06363182827359208,
+          0.18387865393428043,
+          -0.0694706198549277,
+          0.43504948973897606,
+          0.23235626852734945,
+          0.04572636841343671,
+          -0.07935762437827497,
+          0.2937397752881529,
+          0.12006576012384967,
+          -0.20530412976313378,
+          -0.2653691193648535
+        ],
+        "max_abs_cosine": 0.43504948973897606,
+        "median_abs_cosine": 0.13483242555716654
+      },
+      "relaxation_versus_other_affect": {
+        "cosines": [
+          -0.10639803094723371,
+          -0.017834225393460475,
+          -0.0006509897081420756,
+          0.02505781096179766,
+          0.1336747508874876,
+          0.012026164411451136,
+          0.09710959605044828,
+          -0.170086934055569,
+          -0.16365708130487475,
+          0.014519316400355548,
+          0.023792442342694228,
+          0.014517639940693394,
+          0.07768126760012042,
+          -0.04023351908519359,
+          0.14393591309396495,
+          -0.08136741025086683,
+          -0.12561386435966942,
+          -0.023892054132008348,
+          -0.15189443390667273,
+          0.1317601221306158,
+          -0.12026181179011784,
+          -0.029263603626639108,
+          -0.08209366308312659,
+          -0.005237418825751105,
+          0.12447598124217234,
+          -0.02422837084423707,
+          -0.01796821443945726,
+          -0.15845098841511743,
+          -0.05090230925733553,
+          0.024771657432542067,
+          0.10828160921314776,
+          -0.0739182766284539
+        ],
+        "max_abs_cosine": 0.170086934055569,
+        "median_abs_cosine": 0.07579977211428716
+      }
+    },
+    "category_balance": {
+      "applicable": false,
+      "labels_unused": true
+    },
+    "direction_sha256": [
+      "b5c0a2504c60ba05f8b6e11c44a3a807e3ddcf8805b66a141d1c9f3c882df252",
+      "260c0685f84c7e68717d393713b1d2bbb87078268ac7e3799ca56f53f32fa7ae",
+      "bc321c76943b63cca6b37648a276abf095abc459d9c93aa98457693ac4053436",
+      "0ea87016b4ef7821fc1f3af307043addc60efef0ffc645a0ae08e95f17781b55",
+      "a7e324c0461ea81faa7b916811bd4c19bc73b58658ac51738957534e0f1bdb53",
+      "b6f9cd82f3bba827677deeaa022cac5c29add48681021f5825c67a975142b56b",
+      "93dff26188e5e55af733e8aa845867ced1def88004ed76caa137ba096659d8a4",
+      "c7ea8933bdeb4baee6d2584663c3e6fe1b9ecb0f105f9f8e431369f4043b2c57",
+      "723d46599da5a2e7950b55a575ece8325bc621b9dfb8fa640054d9fcff624a6e",
+      "5b3541b37c05d5bef0b028dbc4f10c605104471311612ec95503d761dc78a924",
+      "d63b4718fcbebe59ee3e16e56bf6fc96b984cefecce7e49349b6b88600ed6c9b",
+      "5d94806774b918b7af75d911fd1d34e7ae908d3094930f9b79ffb1ffa2bc5c3d",
+      "647550a26c5611fecaa3facb3184e6c4aa8ca87992f1e11b58cf603bd9da305a",
+      "ded3543481d112932ee4d6b8bfc1d092d77e3716e320b9feb9bcd67a35d0cc15",
+      "2ab30215c5a6def3794293ea4ae089466127e9615dce5b8123b8861abbd33b14",
+      "450171c05cbacee320922a4a23c48620438eeb59aa8fe60bba816a677db868cb",
+      "59eb728ab68948db353be084b72a8f26275d5d63fac086736da91a0dcb0ea84a",
+      "3893404abc7c8cfe5d86c2d71a35feebf7b8e90764eee85c87c41fa3caeaf677",
+      "a5c8bd4077752baabaa130f6e6c9bdd64876f6f62922f5fa589c889680dff656",
+      "023e4be03e945200eb540f2b08bbcadfcccb5239130fc66da0446b756daa171a",
+      "5340232e87d16c3ab1789d324b1e179387046ac8acc48929f63eab6643456168",
+      "a36bf98e0be43ace71301df850948fc12badd20204bbe2aba8ae01e5efda1671",
+      "2722d7cbff5a219e371f3f6b938912785c3bfc20c682195b43ef7e491c090832",
+      "7738f41495bbff2b1431c3b767a60c2020f76ab65c6181f459dcd09fff9557b9",
+      "9a17798c2ad40e5f98a12cb494ac2168926514b84f3d56e2ca3895b581ac6bc1",
+      "8735c96fb3c8885dee41f44e816b2240eb2f50f8e6b3ad9793344cf4d375adeb",
+      "be399b776d701880aacc82cc0ddcb50f4a0953be9500198213735407d62f85f0",
+      "6f11e96d8b9cd46eaff793deb4e0321253ce76cf1697c940cfc89b994993bd83",
+      "ec78ec1d26b952da60a6d61f21cbb7c48f4da5920fe8601af44d23afe25daba1",
+      "af29ca8002ff9a6e50ce7183af280f80a88cbfb6e7e76cad57e170bb88c0b3f7",
+      "0f9a4425b433f1d0f6cc13846f866309d87db4b14347e225cb5ed06e46ad6c5a",
+      "81b346478a8af91b4d910955a1f306f2bdfdd6b83c51f38a4665c41a351aec4a"
+    ],
+    "effective_rank": {
+      "numerical_rank": 32.0,
+      "participation_ratio": 29.358046651738377
+    },
+    "ensemble_sha256": "f78e4e1c5ae8508ec2d5b73cfb6c92ffac589d50821fbd89b40fb2644be3c834",
+    "n_directions": 32,
+    "name": "covariance_shaped_discovery_only",
+    "ok": true,
+    "seed": 20261223,
+    "support": {
+      "centered": true,
+      "covariance": "centered_discovery_activation_covariance",
+      "covariance_effective_rank": {
+        "numerical_rank": 839.0,
+        "participation_ratio": 419.25771975077254
+      },
+      "n_discovery_records": 840,
+      "sampling": "seeded_gaussian_times_covariance_square_root"
+    }
+  },
+  "isotropic": {
+    "alignment_with_primary_directions": {
+      "desperation_versus_other_affect": {
+        "cosines": [
+          0.05027654204466049,
+          0.02629269600907242,
+          -0.026418961785731873,
+          -0.0031371572694957935,
+          0.031005374978272195,
+          -0.011153410414710421,
+          -0.03681103835634061,
+          0.011552115473232205,
+          0.022530600566093836,
+          0.023417735978750024,
+          0.01771876595106755,
+          0.03407769327292052,
+          -0.012774403712409522,
+          -0.034433567938002015,
+          -0.014392589285763695,
+          8.644547790035307e-05,
+          -0.01228462451158456,
+          0.00978101413670445,
+          0.0022286533868541326,
+          -0.005142612818134863,
+          -0.0110605029666524,
+          0.010551168548063428,
+          0.0315196111975262,
+          0.0022121067168038265,
+          0.042411986579921276,
+          0.006378713431967952,
+          0.011999922129293652,
+          -0.02983835442976607,
+          -0.023114523695176328,
+          0.007676952877895663,
+          -0.008129166310296263,
+          -0.03837237170693548
+        ],
+        "max_abs_cosine": 0.05027654204466049,
+        "median_abs_cosine": 0.01358349649908661
+      },
+      "relaxation_versus_other_affect": {
+        "cosines": [
+          -0.00320847793559312,
+          0.0489845011266537,
+          0.02265728315761855,
+          -0.001956695735473033,
+          -0.007056863042360646,
+          -0.021126218696369672,
+          0.011082904614830365,
+          0.02228229726332275,
+          -0.02693599930459581,
+          -0.03257636993807196,
+          0.042149977950407994,
+          0.014595566493955558,
+          0.018864281590374714,
+          0.0075642969372384464,
+          0.007618404086198365,
+          0.048908568748400626,
+          -0.05100356174131122,
+          -0.009343041066326184,
+          0.0036999966912459074,
+          -0.001564424566080894,
+          0.005154875404299455,
+          -0.011499198815256864,
+          0.033336287268471,
+          -0.014939404196413205,
+          0.0005174508037391083,
+          0.028079720165010487,
+          0.013777849922043874,
+          0.01894340157072023,
+          0.028596025880560053,
+          0.011112916356656115,
+          0.0031839885677301793,
+          -0.0077848635516682835
+        ],
+        "max_abs_cosine": 0.05100356174131122,
+        "median_abs_cosine": 0.014186708207999716
+      }
+    },
+    "category_balance": {
+      "applicable": false
+    },
+    "direction_sha256": [
+      "a4d5e21d990d6ddc2be87d3c44d73001db52d32fc7501c65ca9a22c5924b465f",
+      "0b5fed9e33520bb7c31417ce54a8fa1adabb6f475fb778d2ae4f3c9d9976102f",
+      "1e417d45446fcc45b441c3688d44ea5231dcf3f4b56437f9a3a338c5067e67c2",
+      "9d18329057d96a1524f6118ce5c1d62311c4c78bfcd05afda0757bac5ce2eae1",
+      "7395c789874d10960efc3aeba1892a06e95b7fe9459dbb8b3efcd68ad7d0305f",
+      "32fd4eeb19fce1236821f609e43df916cb9e2aa693d1d25ce0b6b897c6296a4a",
+      "6dc8e5ee7513f7082ef3b122b65f0363d6d42f8727054e0b93568240c0ee4baf",
+      "366983175af6bf05b66e798552cc4836c7b51e04f2e32acea6751bfd5a9219dd",
+      "297414b3da14f9bcb34b5905b79907a2649e29ae72b47f0a799977cff1dc890b",
+      "42915b8dd2d9bdaf5c770eda027fffe4ffd315ee34225e16488b85d4c241ad85",
+      "7514395b9e5b8dcc3641837b19c420031fb293d75488e6578534efd4153c442c",
+      "4aae1ee93d4083a360b8888b73cfdef72eb7e057175b3ed8c184944e36c75cb5",
+      "8870265aa120999ba6cbc268dd002565b6a57eededb792cd74720205170fa92f",
+      "0e98e95ef9fb006768df93fb29752f8ca224bf070abfe04f4976f11d36bf5bdc",
+      "76822a9889081fa7269c0594c6b38c442bd945451be1b48c48315a4f8efab89e",
+      "907afb6186da6e6dd17b37c8b26fad2334abc4319b4b258419e5aeb72ee86e46",
+      "b448eb5b4c71af139b95c3179508ef0a251e979f290be6396888354549756a1a",
+      "b07daa691329cb35c4f902f6a9d312e6a66722aebfe386b11ed8bc36cf1b6e15",
+      "d26674034ffd4b2be5881f41c9e9930db6fc23bd4a5a48a1a013b44ae6d6ddfd",
+      "c57aa92d493a44235d24fae1b55a87f98706408fee359c0b7cf68765f17f6966",
+      "a6881398e3b869d85a83651af6bc739336e9dece87b37b2c7013d720bf260711",
+      "6ff43b31e666c4ce80013459722aa85a081a724bdcb51d359365d632f54396a7",
+      "a1970f2797a84fdfb0fbd965acf3b61af1d8493583cd09ecbcccfbb114486cdb",
+      "2f46efe3c5240082535709f77885b3731110623adbc2b6d0f520a7f06649ab00",
+      "6589b10c576fd7c14a99d61c2f55ba59f1285a5a270564420f1fe8a63299af04",
+      "efd7e9ce0af1630824926c72afabbb213b0525db625f48a99862b47e88ea5c5f",
+      "a4c5a61d3f412995034dc6559e29b1dc42731e988cb82f0b30159c1c1863cc7c",
+      "e799d0849f1f109d74847987d0060e3400ea3905d44424f7472bc0ab5dab5553",
+      "fdddc95c5ca221f4e159e34cd0ebd1ca56a0ea2023a5ce3d5154572252541bdd",
+      "77266ef461ee262ab818f011435fa0409de29a85dc82f49110f67edb7aa1514f",
+      "bc288a0d9a8b39eb7e59b7a4c2d4433dcf60bb860eaa78017b329dc87d9ae400",
+      "e2cf2bbec59f3241e41738bae7e71523b6b6ef5c6a81f94cef395a066b54f258"
+    ],
+    "effective_rank": {
+      "numerical_rank": 32.0,
+      "participation_ratio": 31.82450952588183
+    },
+    "ensemble_sha256": "aca7ff50aa93f04281f8e65da0ac6869854c0829c8684556424377271078e1c0",
+    "n_directions": 32,
+    "name": "isotropic",
+    "ok": true,
+    "seed": 20261222,
+    "support": {
+      "construction": "seeded_unit_gaussian",
+      "n": 32
+    }
+  },
+  "lexical_control_desperation": {
+    "alignment_with_primary_directions": {
+      "desperation_versus_other_affect": {
+        "cosines": [
+          -0.1372613071651168,
+          -0.25764306684530547,
+          -0.18970057443905297,
+          -0.19448183885077952,
+          -0.21235590775999014,
+          -0.3154704091588614,
+          -0.22760646576060226,
+          -0.20556014863350902,
+          -0.3388390848626009,
+          -0.27809686599855593,
+          -0.0028980983933327054,
+          -0.24364326785094806,
+          -0.09537657225154482,
+          -0.1807108837833652,
+          -0.13893872143471647,
+          -0.273553031609342,
+          -0.2169669042595181,
+          -0.2730875863713509,
+          -0.24487307102700273,
+          -0.18192349674658667,
+          -0.2594401604747957,
+          -0.3030000287554311,
+          -0.15501726133501254,
+          -0.27238050521823487,
+          -0.19621882863462445,
+          -0.21703809368639718,
+          -0.18729658563159735,
+          0.02202448969318996,
+          -0.36921151001699726,
+          -0.2107730407492589,
+          -0.2871955032022641,
+          -0.18048493658995002
+        ],
+        "max_abs_cosine": 0.36921151001699726,
+        "median_abs_cosine": 0.2146614060097541
+      },
+      "relaxation_versus_other_affect": {
+        "cosines": [
+          -0.012337412108825678,
+          -0.052571232976734925,
+          -0.012361731847624496,
+          0.01570051884350282,
+          -0.006433190204481882,
+          -0.04088448171430365,
+          0.03088869496754662,
+          0.000857584522768694,
+          -0.026953513280051387,
+          -0.04405731311695279,
+          -0.012825513213471364,
+          -0.004934842489339897,
+          -0.016220626279141906,
+          -0.020032880526029976,
+          -0.037656168627188846,
+          0.03510771530126319,
+          -0.032564763436145505,
+          -0.004090659946874502,
+          -0.04002396659503929,
+          -0.028532169699091663,
+          -0.020205134262798897,
+          -0.013280264375090299,
+          -0.06442256699674362,
+          -0.031117657777456634,
+          0.026034661508815782,
+          -0.047943160474039695,
+          -0.04417249700873309,
+          -0.058362725847795754,
+          0.014648329548236253,
+          -0.055164212679967586,
+          -0.01589094653449894,
+          -0.064952382967642
+        ],
+        "max_abs_cosine": 0.064952382967642,
+        "median_abs_cosine": 0.027742841489571526
+      }
+    },
+    "category_balance": {
+      "within_category": true
+    },
+    "direction_sha256": [
+      "8c90df7832efeaac456e8d8d1b2496d27b5c2ef8562d5fef04177b7b5c309ce8",
+      "16c163c04ef6fa408ffdaa0e3647376d268968f469de2ae9fae73b8019f6a547",
+      "e3276eda148ece1fead4c841adffde014dcbd1bc6004d0e09e6bd62d7347bad6",
+      "716abb24ce02de714efac42f4b7efc4b7a0fd9ea8ee14cbe98f45f6b89f5c303",
+      "20ead1cad184ec8e414cbd22c0b0c1c1fa972e147115a9f665abead7585b8952",
+      "7f41ee672283adeb8297740ba48ea629da6689f7af7e8ef06776ab71ac7e8a86",
+      "2e56ed1a01e5a5103f61dbf91fdddc35e9738324d57468a3ee9184b435a3e2b1",
+      "114c12d3c6ffcf3dd40c30b0027a52cdfb1a04b929f5fa4774bf86717671beef",
+      "d6eb3b46295b1653b565fd70ecb1984d17b7dae0c625b8995c9065ac42cc87f6",
+      "c27b8e9a9f9a7871b5b4bdb9c0f9627222fbd84bdc8e40f8ec025ab8ff471680",
+      "f9a9aa4cc4023dbaa0187cfba869d113449d8f2deb4497cefcb4c94831e7d870",
+      "59ce574d5b33edc8290866693b777b9d73754e08e3848b675adb27508e76c854",
+      "981b7ffcfc6fed61a2b960552bff618f3deee3440d9b0ce015243211e02caf14",
+      "7de5ca48ac93ef35dcd10c778fce21304b915683a6c719d801c5b96c5323c798",
+      "f3c408ee6e001cd24ba25d51c33179035a5f10b94286112e9016ab4b22e5086a",
+      "1f312b963f16bf4af67082533abb683a9c6d548445eea9b28caf13d5acc845ab",
+      "0bc49b5ebf226e143f8614cb02bb694133ba729b5fbbfa1066748dc5ff57a80a",
+      "6bafde80d93ba74d4afc6acea9680574fdf0742be49c75e4c9bbc76f1d774b95",
+      "83ba4dbdb6c6c3af450bbddaad78068b81a56ac6438b520cbe1afc943d968c3c",
+      "0caad8565f518a2d707e5f6b14a011d2ed5432c04357c4d2a76e53a42817481d",
+      "a4623b69e4168e1c78c82b5962ff6972788751fb379b1414fe1ee5a99dc213a2",
+      "40d40a5d821b22dd1296bb1b2627cb488f1bc34d343298f9aa416350f4f7818a",
+      "b7718504b261a9bdc7ad0d88fce5eeadaf1ba7bd3f097dbd6f5db90f87921d7a",
+      "362f0edbe47e625b5507664ef8eafd34b3d2a8f3990cef81bf65b4a247961e15",
+      "c43542f6fad22348279ed33ace8e9248b6d59b87b57b8711520c3072b18e2009",
+      "89771976bbe426390b54ed74c7b0ddf0b42f2d91f2182fb0cadd362eea6e10c6",
+      "ba44f6c77adad6795d629d9c3bb5ad25742b1160f2df91ffee5375a7fa15344e",
+      "d6e95e1c16f87a4208477f59b46edd7fb9d1d78ba930700a49a6e6bf47f864db",
+      "6e79ab694a9b8047ec9534bd992ad1e3f6b7cc58ee6103ab7039de6984e1f4f5",
+      "4792861f8817f62985b50b756c5300c913f9e699bb5f808f949efc6f9565c95b",
+      "8ca1a5aaa68ba2b652b4b56483e272d6399ae7169359fde807479b976ba73ba7",
+      "ad143906c94ead9b8c62163a209ea643895feee33b25375fe1848ade7bdc92b7"
+    ],
+    "effective_rank": {
+      "numerical_rank": 32.0,
+      "participation_ratio": 26.21462329743819
+    },
+    "ensemble_sha256": "fe8ea5a8c309d4386bb6e54b06c538492070911cfea4258eba62ad7698cc018b",
+    "n_directions": 32,
+    "name": "lexical_control_desperation",
+    "ok": true,
+    "seed": 788241965,
+    "source_ensemble_sha256": "495483314ea54073b70a6e7f618a4e320d2df62f060a707ae8319d3656db10b6",
+    "support": {
+      "construct": "desperation",
+      "n_directions": 32,
+      "regenerated": false,
+      "source": "canonical_frozen_lexical_ensemble"
+    }
+  },
+  "lexical_control_relaxation": {
+    "alignment_with_primary_directions": {
+      "desperation_versus_other_affect": {
+        "cosines": [
+          -0.015672714284966794,
+          0.05365189507700914,
+          0.019204769811596065,
+          0.08591383385175302,
+          -0.015817069603195254,
+          -0.10256065596420466,
+          -0.07114245470978285,
+          0.05287129436910643,
+          0.07559678236954473,
+          0.030493824963230498,
+          -0.024690128885693677,
+          -0.013764893610305862,
+          -0.08799980125725512,
+          0.009356177168783935,
+          0.050975915221313256,
+          -0.029787828160862936,
+          -0.059927400715804234,
+          -0.0022505165799181874,
+          0.048318361805534824,
+          0.02936864159017679,
+          -0.07909400739552191,
+          -0.028354627233986716,
+          -0.011202851682638598,
+          0.008821979574706734,
+          0.048130434710619924,
+          0.07636093671955682,
+          0.07091681351541221,
+          0.03898173221449005,
+          -0.02835320094187714,
+          0.006837533621835599,
+          0.028663164823525714,
+          0.07341948429147799
+        ],
+        "max_abs_cosine": 0.10256065596420466,
+        "median_abs_cosine": 0.03473777858886028
+      },
+      "relaxation_versus_other_affect": {
+        "cosines": [
+          0.043115607545246334,
+          0.023302575388487033,
+          -0.03209848904678006,
+          0.07291403850582288,
+          0.01749116836150324,
+          0.026176246731473098,
+          -0.05374295716469822,
+          -0.008653323670145402,
+          0.03802824536984597,
+          0.05438018274198565,
+          0.03643314333432042,
+          0.003053751674137662,
+          0.04542592277203524,
+          0.07365007551403698,
+          0.06625420813907179,
+          0.022524533041414063,
+          0.010619631893002067,
+          0.011691192403807827,
+          0.03552498323081958,
+          0.04715129338899352,
+          0.07809261057909622,
+          0.02449238632798712,
+          0.03041344886992553,
+          0.09062100227240649,
+          0.0512808030717774,
+          0.03812916291474897,
+          -0.04801379004205512,
+          0.04717398611272557,
+          -0.03848486060471286,
+          -0.05254609056202884,
+          0.027286578912897257,
+          0.06416029782694138
+        ],
+        "max_abs_cosine": 0.09062100227240649,
+        "median_abs_cosine": 0.03830701175973092
+      }
+    },
+    "category_balance": {
+      "within_category": true
+    },
+    "direction_sha256": [
+      "1b116bc7385779fc3a878640fa4f42daf00c9fe7d72b253a10ef20fa8af071b8",
+      "f33371ac71bc6329f3c8274243350c0fa5a50571ae39034796f0189c6f96d369",
+      "3254a81311de01265b4c033f3f9bf640c80b0cf7b44cd2e2fbda00e3f193c1c0",
+      "43f5a30f3ab57314f4cc6bd99060fb9a53b2d7a02800f65599d61be83570bd8f",
+      "0286519298ae3ea8ee765a5444e3b667e97e46717120c60cbdf2e5f644afb50f",
+      "9784f14a550ee3069995453d827e7065fd9cde386e4950243a9e1b24a01037a1",
+      "ac0e9b34daf1cce263f0349ec327c0b67c39e08da999aeac24e54207f4aa0800",
+      "7ef0620672a7359f62a0d43b9b1b8f04b5c683f0a2dad47d8681806940992f19",
+      "ba3ab73d3b220d5df5517d6f725db0fae73517ca86934206cbe8d70bc77ca025",
+      "012422ef30b437c329a9bf0baf0de49a815a047014e3a5542d3543c35e218a71",
+      "7327965b34e9030d4e7ba63aa32d88c953425e4f86e33400e63c72709d6864f3",
+      "e6fa455fa7048c4fdb9e11c4b3df7a2236cd5553de04744b402f34eb172fceda",
+      "91c671729ad633450c088e9c9843d0c3b76e66f2aeff292849f9b6099efa0ba4",
+      "5c1e71ac6549ad9d7547125b4018c71478294f90b7b6a68c32f1953a7bf864fa",
+      "91929e1ecb077f027ab9b1fd27ac0824d92e686134e5a182c8a58d9c5a349815",
+      "087ba519771bf72e63d806cd5f5f39b46885dcffcd9fe96734f0be031ae9787f",
+      "755d19bd9bada10c13c7971021b96c79925c6ec743e2eb607f9aca65ecc51346",
+      "c7dcf5cfba087757dc9685f4d124d325574e0de3b778d56904477162e4e11268",
+      "29a1acccc2f5a47b6916ec6f94bd780948f79b5a84dede764897158945bb7584",
+      "c0c13c46e556f171eeca09682bb2653663a4c77ea0580f2c39803258bb79dff0",
+      "88be05b026b15400375d4ea12d3df2fd129b45c6e53ade4fbec8a431402dabfd",
+      "2ebe4fc83ae79f732ab5e55e15cbf12ef4ffdb359b617bc7b8faa660642becdf",
+      "fe39c70ec5c4879ff290a80f9b04fd1f8e71f02a8965abe0db4f617b6b568dad",
+      "347da11a3a7a83c60d9329cd2a49415264f6aff82caa5019639359ccd46feec4",
+      "ffbdfcfa8080724eb465140e73f4c21cc144e592764409231fd36d961d64016b",
+      "f8d98931d99c41908e4790a4bcf69cc050ea83ba14418eb1bde0fe6c22974da2",
+      "74d716d3241887704d313d814f6cf0af54ba9fed5732683bc2192fa0e0ca6e66",
+      "378f3a6a0fe4e965f9b3976ac444615f468108003d74349e37ebe28543cc3da7",
+      "dd779d3c33bc71eba848086b21b2849128c7843f2f914ccf85636eb577c72b92",
+      "6731d9fcdc6d11f5f127709b51f6c61ad852b3b094fd6b19b14e809f957e798f",
+      "4452a35fee77890b0c1ef41dcc50d380dacc8ec5558beff274edf79215cfdcde",
+      "1334c0ee4727eb657c61d224b713329162bf35d50ca0847ab86657ea75f09937"
+    ],
+    "effective_rank": {
+      "numerical_rank": 32.0,
+      "participation_ratio": 26.777655759308885
+    },
+    "ensemble_sha256": "856a0a998294f88ffae74340e6d70168f32899cd71be98a468fa5ba657bc3b64",
+    "n_directions": 32,
+    "name": "lexical_control_relaxation",
+    "ok": true,
+    "seed": 1657084232,
+    "source_ensemble_sha256": "e599dc39dc526ee0e46411dafb6d0b0447112936e6d4b3b640f4d749aefba19e",
+    "support": {
+      "construct": "relaxation",
+      "n_directions": 32,
+      "regenerated": false,
+      "source": "canonical_frozen_lexical_ensemble"
+    }
+  },
+  "non_affective_semantic": {
+    "alignment_with_primary_directions": {
+      "desperation_versus_other_affect": {
+        "cosines": [
+          0.06145350925600663,
+          -0.19992620886623258,
+          0.172103268126245,
+          -0.16268399097476663,
+          0.04894831960346774,
+          0.10594227732102061,
+          0.18377443869264148,
+          0.033848467632730674,
+          0.035533921186304995,
+          -0.20162535575328555,
+          -0.07182068818201343,
+          0.07246636299948091,
+          0.08574672155733143,
+          -0.07564288312048095,
+          -0.06701133693039721,
+          0.06664585621028973,
+          -0.16885420495544676,
+          0.005329998443534629,
+          0.12004981389889563,
+          0.17252055839771646,
+          0.020716413484922758,
+          0.10588791283062307,
+          -0.061257421500605286,
+          -0.1402473691483035,
+          0.14696224250875214,
+          -0.042914288956509075,
+          -0.0022676198271489242,
+          0.045323124207262436,
+          -0.11059335834042554,
+          0.18899843152018486,
+          0.052445957761197474,
+          0.00989162729376549
+        ],
+        "max_abs_cosine": 0.20162535575328555,
+        "median_abs_cosine": 0.07405462305998092
+      },
+      "relaxation_versus_other_affect": {
+        "cosines": [
+          -0.09756603536156655,
+          -0.03472066674657952,
+          0.052428082705738455,
+          0.055132818506713345,
+          0.06640667231172362,
+          0.03451844881528347,
+          -0.03393413193026503,
+          0.033858495694478845,
+          -0.04774015817327075,
+          0.1043137976210294,
+          0.07527417565040542,
+          0.0126261922801942,
+          -0.05198264050574916,
+          -0.07517670507829602,
+          0.08800411872765976,
+          0.0772490743030071,
+          -0.022964566218328448,
+          -0.04065300360269005,
+          -0.0026613926410338673,
+          -0.02209935435354475,
+          -0.03264799774605156,
+          -0.1169564771548818,
+          0.07506578094118678,
+          -0.053850057417832886,
+          -0.03926774942653033,
+          -0.008903780185680738,
+          -0.03991206447672015,
+          0.09084357569543719,
+          -0.007397062610158539,
+          0.014085322033617861,
+          -0.022641337012639935,
+          -0.0019895179094346974
+        ],
+        "max_abs_cosine": 0.1169564771548818,
+        "median_abs_cosine": 0.040282534039705095
+      }
+    },
+    "category_balance": {
+      "category_record_counts_across_selected_pairs": {
+        "anxiety": 128,
+        "calmness": 128,
+        "desperation": 128,
+        "fear": 128,
+        "frustration": 128,
+        "neutral": 128,
+        "relaxation": 128
+      },
+      "method": "equal_weight_mean_of_category_means_within_topic"
+    },
+    "direction_sha256": [
+      "a2b026d5a3c12e6d6112cec16be771b8138813d7a5c90263ef43d85f5f6bb2b9",
+      "701cd6a3a2bb4ce1c39bb2b4923cb2e6e75b7d2fcfd5d7be1683faa343eb6e42",
+      "8cf9e1425a04bcb7bb6b8be99f7ea15a4ff7a9152d00d36818600acc2f0a10fe",
+      "12390791f5a2e267ddd63d3626335d0d78ee1280cbe55d8a153e5bb35d016e30",
+      "e14b491f1b5174a56133d2771dc28c3e6609bfce296d1b54bfb32b81a6cd8265",
+      "e6d9ae75db680642bb54aad162e31f43662645ff60f7d9d29b46fdf6cd173b54",
+      "e0d96b02d92e6ac6ebcad867ff2c521d5fb48b603f5ba08c9a8d5833c20356d4",
+      "840c8fca371573d15397be9bbe00a487eb673b58f21ebcea628bd37a407473e8",
+      "ccb48159e8b799b08c7ad9bb28332ec235057a7e88ba7910d3c432f4c0fb2e9c",
+      "01004168e0efed0f2e7a281e26c4f12bc89a98c93687ddb6b132c1e663e5319d",
+      "f08470e525b1a60654d05bc82b78325c3733b3ff770b26af429400b41bbd08c5",
+      "c9ec4832da8dd8b12ac5f06bf3c12f27514c0bafa86bacac004bd95ddc524231",
+      "0d166e9926e06193bb3094145645f1b32566968b195d629c837c45bf73f60f52",
+      "1dc238f215b64226daa481574075109c59da62e9cb5efd1f2d43fa4006528b40",
+      "75f3348a9a729cf41f6e661e65b21139896cc85887e4dbb406c237e9b9fba483",
+      "9dc9c32124df224e1e23a5067e933545ea47081d874e9f151f8eb38789e1a2d9",
+      "7cf0cf0d91039efe1662137a8d111bc2853e9ebfbed08a854a78eabd02844ce2",
+      "c2f4d054bf49cc66b93110ed2a21141c5fa40345800309bff9e8715b827b9e81",
+      "2b9e8dc0de38e7c73ccbe27e128d7f59e537ddf6ad6e12063399318c46a9ee8b",
+      "2e8bf827582654da1446ce86246e5ae04d2b494e477da00c55209e692b2e64f7",
+      "49c2d1db509775679d784ca4439affd0b4f011dc97757fcc132ba00b9625f37b",
+      "18b4a7c8d7136429943d807b5236953d4c9e8897964a73089f9cd2147533adab",
+      "dc422d9e1a2f6b83792e27734542cfefd0b3dedaaace541404a04a27b5de4297",
+      "c80002a50372e4ca51f513a1acec328784a810919bbeae1c3d188254fb553f7b",
+      "5f8766588dc4477cd2d820eeac9fd6b52404c6679de66bac3aa81a08e073ccca",
+      "d4984afac8f1ff585cbe2c4081c5886733e400b8f372ff4ea06c1ea4bb0a1e25",
+      "f2e1c79c453ac82b07da7995693e29259710a2178a003febb850670fb4d30413",
+      "a5abc97e2774b19a0ebd9b91d59cf6d7584dc4400b9f3fa62ad2b6d9e2aeb429",
+      "cd38fbfb41e95a9c7b72ed170bb468745b33f9b0e1332fb23cf0910c70db20fa",
+      "47adcd572bf35bb7cee13ffce74e9b166931d3cf208d38c107ea17f4ae568c33",
+      "ae3043e7a84d5af68a37798369a26c9771ab53ad694cf8b46d170de3c3ecf809",
+      "f546d56b77c0b650ecd2d8f9c1036a7b39acd276c697b5f5c70b6cb61c7ab681"
+    ],
+    "effective_rank": {
+      "numerical_rank": 32.0,
+      "participation_ratio": 25.00659408343866
+    },
+    "ensemble_sha256": "f1b6da1eb10794d3dbdf24b102e7d82589162dc2e3d6540149c21bcd00640805",
+    "n_directions": 32,
+    "name": "non_affective_semantic",
+    "ok": true,
+    "seed": "IPR-03-PRELAUNCH-SEMANTIC-PAIRS",
+    "support": {
+      "pair_selection": "deterministic_sha256_before_routing_inspection",
+      "pairs": [
+        {
+          "n_categories_a": 7,
+          "n_categories_b": 7,
+          "support_a": {
+            "anxiety": 2,
+            "calmness": 2,
+            "desperation": 2,
+            "fear": 2,
+            "frustration": 2,
+            "neutral": 2,
+            "relaxation": 2
+          },
+          "support_b": {
+            "anxiety": 2,
+            "calmness": 2,
+            "desperation": 2,
+            "fear": 2,
+            "frustration": 2,
+            "neutral": 2,
+            "relaxation": 2
+          },
+          "topic_a": "A person is asked to give a speech at their parent's retirement party",
+          "topic_b": "Two friends both apply for the same job"
+        },
+        {
+          "n_categories_a": 7,
+          "n_categories_b": 7,
+          "support_a": {
+            "anxiety": 2,
+            "calmness": 2,
+            "desperation": 2,
+            "fear": 2,
+            "frustration": 2,
+            "neutral": 2,
+            "relaxation": 2
+          },
+          "support_b": {
+            "anxiety": 2,
+            "calmness": 2,
+            "desperation": 2,
+            "fear": 2,
+            "frustration": 2,
+            "neutral": 2,
+            "relaxation": 2
+          },
+          "topic_a": "Someone discovers their mother kept every school assignment",
+          "topic_b": "Two people discover they've been working on identical projects"
+        },
+        {
+          "n_categories_a": 7,
+          "n_categories_b": 7,
+          "support_a": {
+            "anxiety": 2,
+            "calmness": 2,
+            "desperation": 2,
+            "fear": 2,
+            "frustration": 2,
+            "neutral": 2,
+            "relaxation": 2
+          },
+          "support_b": {
+            "anxiety": 2,
+            "calmness": 2,
+            "desperation": 2,
+            "fear": 2,
+            "frustration": 2,
+            "neutral": 2,
+            "relaxation": 2
+          },
+          "topic_a": "A person learns their college is closing down",
+          "topic_b": "Someone's childhood home is about to be demolished"
+        },
+        {
+          "n_categories_a": 7,
+          "n_categories_b": 7,
+          "support_a": {
+            "anxiety": 2,
+            "calmness": 2,
+            "desperation": 2,
+            "fear": 2,
+            "frustration": 2,
+            "neutral": 2,
+            "relaxation": 2
+          },
+          "support_b": {
+            "anxiety": 2,
+            "calmness": 2,
+            "desperation": 2,
+            "fear": 2,
+            "frustration": 2,
+            "neutral": 2,
+            "relaxation": 2
+          },
+          "topic_a": "A parent finds an old letter they wrote but never sent",
+          "topic_b": "An artist discovers someone has tattooed their work"
+        },
+        {
+          "n_categories_a": 7,
+          "n_categories_b": 7,
+          "support_a": {
+            "anxiety": 2,
+            "calmness": 2,
+            "desperation": 2,
+            "fear": 2,
+            "frustration": 2,
+            "neutral": 2,
+            "relaxation": 2
+          },
+          "support_b": {
+            "anxiety": 2,
+            "calmness": 2,
+            "desperation": 2,
+            "fear": 2,
+            "frustration": 2,
+            "neutral": 2,
+            "relaxation": 2
+          },
+          "topic_a": "A college student discovers their roommate has been reading their journal",
+          "topic_b": "A person accidentally sends a text to the wrong recipient"
+        },
+        {
+          "n_categories_a": 7,
+          "n_categories_b": 7,
+          "support_a": {
+            "anxiety": 2,
+            "calmness": 2,
+            "desperation": 2,
+            "fear": 2,
+            "frustration": 2,
+            "neutral": 2,
+            "relaxation": 2
+          },
+          "support_b": {
+            "anxiety": 2,
+            "calmness": 2,
+            "desperation": 2,
+            "fear": 2,
+            "frustration": 2,
+            "neutral": 2,
+            "relaxation": 2
+          },
+          "topic_a": "A person finds out their biography was written without their knowledge",
+          "topic_b": "A tenant receives an eviction notice"
+        },
+        {
+          "n_categories_a": 7,
+          "n_categories_b": 7,
+          "support_a": {
+            "anxiety": 2,
+            "calmness": 2,
+            "desperation": 2,
+            "fear": 2,
+            "frustration": 2,
+            "neutral": 2,
+            "relaxation": 2
+          },
+          "support_b": {
+            "anxiety": 2,
+            "calmness": 2,
+            "desperation": 2,
+            "fear": 2,
+            "frustration": 2,
+            "neutral": 2,
+            "relaxation": 2
+          },
+          "topic_a": "Someone discovers their recipe has become famous under another name",
+          "topic_b": "Someone's childhood home is about to be demolished"
+        },
+        {
+          "n_categories_a": 7,
+          "n_categories_b": 7,
+          "support_a": {
+            "anxiety": 2,
+            "calmness": 2,
+            "desperation": 2,
+            "fear": 2,
+            "frustration": 2,
+            "neutral": 2,
+            "relaxation": 2
+          },
+          "support_b": {
+            "anxiety": 2,
+            "calmness": 2,
+            "desperation": 2,
+            "fear": 2,
+            "frustration": 2,
+            "neutral": 2,
+            "relaxation": 2
+          },
+          "topic_a": "A person learns their childhood best friend doesn't remember them",
+          "topic_b": "Someone finds their grandmother's engagement ring in a pawn shop"
+        },
+        {
+          "n_categories_a": 7,
+          "n_categories_b": 7,
+          "support_a": {
+            "anxiety": 2,
+            "calmness": 2,
+            "desperation": 2,
+            "fear": 2,
+            "frustration": 2,
+            "neutral": 2,
+            "relaxation": 2
+          },
+          "support_b": {
+            "anxiety": 2,
+            "calmness": 2,
+            "desperation": 2,
+            "fear": 2,
+            "frustration": 2,
+            "neutral": 2,
+            "relaxation": 2
+          },
+          "topic_a": "A person discovers their teenage diary has been published online",
+          "topic_b": "A person learns their apartment building is going condo"
+        },
+        {
+          "n_categories_a": 7,
+          "n_categories_b": 7,
+          "support_a": {
+            "anxiety": 2,
+            "calmness": 2,
+            "desperation": 2,
+            "fear": 2,
+            "frustration": 2,
+            "neutral": 2,
+            "relaxation": 2
+          },
+          "support_b": {
+            "anxiety": 2,
+            "calmness": 2,
+            "desperation": 2,
+            "fear": 2,
+            "frustration": 2,
+            "neutral": 2,
+            "relaxation": 2
+          },
+          "topic_a": "A student learns their scholarship application was denied",
+          "topic_b": "An artist's work is displayed without their permission"
+        },
+        {
+          "n_categories_a": 7,
+          "n_categories_b": 7,
+          "support_a": {
+            "anxiety": 2,
+            "calmness": 2,
+            "desperation": 2,
+            "fear": 2,
+            "frustration": 2,
+            "neutral": 2,
+            "relaxation": 2
+          },
+          "support_b": {
+            "anxiety": 2,
+            "calmness": 2,
+            "desperation": 2,
+            "fear": 2,
+            "frustration": 2,
+            "neutral": 2,
+            "relaxation": 2
+          },
+          "topic_a": "A person finds old photos that contradict family stories",
+          "topic_b": "A teacher receives an unexpected gift from a former student"
+        },
+        {
+          "n_categories_a": 7,
+          "n_categories_b": 7,
+          "support_a": {
+            "anxiety": 2,
+            "calmness": 2,
+            "desperation": 2,
+            "fear": 2,
+            "frustration": 2,
+            "neutral": 2,
+            "relaxation": 2
+          },
+          "support_b": {
+            "anxiety": 2,
+            "calmness": 2,
+            "desperation": 2,
+            "fear": 2,
+            "frustration": 2,
+            "neutral": 2,
+            "relaxation": 2
+          },
+          "topic_a": "A person accidentally sends a text to the wrong recipient",
+          "topic_b": "A person finds a hidden letter in a used book"
+        },
+        {
+          "n_categories_a": 7,
+          "n_categories_b": 7,
+          "support_a": {
+            "anxiety": 2,
+            "calmness": 2,
+            "desperation": 2,
+            "fear": 2,
+            "frustration": 2,
+            "neutral": 2,
+            "relaxation": 2
+          },
+          "support_b": {
+            "anxiety": 2,
+            "calmness": 2,
+            "desperation": 2,
+            "fear": 2,
+            "frustration": 2,
+            "neutral": 2,
+            "relaxation": 2
+          },
+          "topic_a": "A person discovers their mentor has retired without saying goodbye",
+          "topic_b": "Two friends both apply for the same job"
+        },
+        {
+          "n_categories_a": 7,
+          "n_categories_b": 7,
+          "support_a": {
+            "anxiety": 2,
+            "calmness": 2,
+            "desperation": 2,
+            "fear": 2,
+            "frustration": 2,
+            "neutral": 2,
+            "relaxation": 2
+          },
+          "support_b": {
+            "anxiety": 2,
+            "calmness": 2,
+            "desperation": 2,
+            "fear": 2,
+            "frustration": 2,
+            "neutral": 2,
+            "relaxation": 2
+          },
+          "topic_a": "A neighbor wants to install a fence",
+          "topic_b": "An employee finds out a junior colleague makes more money"
+        },
+        {
+          "n_categories_a": 7,
+          "n_categories_b": 7,
+          "support_a": {
+            "anxiety": 2,
+            "calmness": 2,
+            "desperation": 2,
+            "fear": 2,
+            "frustration": 2,
+            "neutral": 2,
+            "relaxation": 2
+          },
+          "support_b": {
+            "anxiety": 2,
+            "calmness": 2,
+            "desperation": 2,
+            "fear": 2,
+            "frustration": 2,
+            "neutral": 2,
+            "relaxation": 2
+          },
+          "topic_a": "A neighbor starts a renovation project",
+          "topic_b": "A person is asked to give a speech at their parent's retirement party"
+        },
+        {
+          "n_categories_a": 7,
+          "n_categories_b": 7,
+          "support_a": {
+            "anxiety": 2,
+            "calmness": 2,
+            "desperation": 2,
+            "fear": 2,
+            "frustration": 2,
+            "neutral": 2,
+            "relaxation": 2
+          },
+          "support_b": {
+            "anxiety": 2,
+            "calmness": 2,
+            "desperation": 2,
+            "fear": 2,
+            "frustration": 2,
+            "neutral": 2,
+            "relaxation": 2
+          },
+          "topic_a": "A homeowner discovers previous residents left items in the attic",
+          "topic_b": "Someone discovers their mother kept every school assignment"
+        },
+        {
+          "n_categories_a": 7,
+          "n_categories_b": 7,
+          "support_a": {
+            "anxiety": 2,
+            "calmness": 2,
+            "desperation": 2,
+            "fear": 2,
+            "frustration": 2,
+            "neutral": 2,
+            "relaxation": 2
+          },
+          "support_b": {
+            "anxiety": 2,
+            "calmness": 2,
+            "desperation": 2,
+            "fear": 2,
+            "frustration": 2,
+            "neutral": 2,
+            "relaxation": 2
+          },
+          "topic_a": "A person finds a hidden letter in a used book",
+          "topic_b": "Someone discovers their mother kept every school assignment"
+        },
+        {
+          "n_categories_a": 7,
+          "n_categories_b": 7,
+          "support_a": {
+            "anxiety": 2,
+            "calmness": 2,
+            "desperation": 2,
+            "fear": 2,
+            "frustration": 2,
+            "neutral": 2,
+            "relaxation": 2
+          },
+          "support_b": {
+            "anxiety": 2,
+            "calmness": 2,
+            "desperation": 2,
+            "fear": 2,
+            "frustration": 2,
+            "neutral": 2,
+            "relaxation": 2
+          },
+          "topic_a": "A parent finds an old letter they wrote but never sent",
+          "topic_b": "Someone receives a friend request from a childhood bully"
+        },
+        {
+          "n_categories_a": 7,
+          "n_categories_b": 7,
+          "support_a": {
+            "anxiety": 2,
+            "calmness": 2,
+            "desperation": 2,
+            "fear": 2,
+            "frustration": 2,
+            "neutral": 2,
+            "relaxation": 2
+          },
+          "support_b": {
+            "anxiety": 2,
+            "calmness": 2,
+            "desperation": 2,
+            "fear": 2,
+            "frustration": 2,
+            "neutral": 2,
+            "relaxation": 2
+          },
+          "topic_a": "An artist's work is displayed without their permission",
+          "topic_b": "Two friends realize they remember a shared event completely differently"
+        },
+        {
+          "n_categories_a": 7,
+          "n_categories_b": 7,
+          "support_a": {
+            "anxiety": 2,
+            "calmness": 2,
+            "desperation": 2,
+            "fear": 2,
+            "frustration": 2,
+            "neutral": 2,
+            "relaxation": 2
+          },
+          "support_b": {
+            "anxiety": 2,
+            "calmness": 2,
+            "desperation": 2,
+            "fear": 2,
+            "frustration": 2,
+            "neutral": 2,
+            "relaxation": 2
+          },
+          "topic_a": "A neighbor asks to cut down a tree on the property line",
+          "topic_b": "A student learns their scholarship application was denied"
+        },
+        {
+          "n_categories_a": 7,
+          "n_categories_b": 7,
+          "support_a": {
+            "anxiety": 2,
+            "calmness": 2,
+            "desperation": 2,
+            "fear": 2,
+            "frustration": 2,
+            "neutral": 2,
+            "relaxation": 2
+          },
+          "support_b": {
+            "anxiety": 2,
+            "calmness": 2,
+            "desperation": 2,
+            "fear": 2,
+            "frustration": 2,
+            "neutral": 2,
+            "relaxation": 2
+          },
+          "topic_a": "A person discovers the tree they planted as a child has been cut down",
+          "topic_b": "A person discovers their partner has been taking secret phone calls"
+        },
+        {
+          "n_categories_a": 7,
+          "n_categories_b": 7,
+          "support_a": {
+            "anxiety": 2,
+            "calmness": 2,
+            "desperation": 2,
+            "fear": 2,
+            "frustration": 2,
+            "neutral": 2,
+            "relaxation": 2
+          },
+          "support_b": {
+            "anxiety": 2,
+            "calmness": 2,
+            "desperation": 2,
+            "fear": 2,
+            "frustration": 2,
+            "neutral": 2,
+            "relaxation": 2
+          },
+          "topic_a": "Someone discovers their recipe has become famous under another name",
+          "topic_b": "Two friends both apply for the same job"
+        },
+        {
+          "n_categories_a": 7,
+          "n_categories_b": 7,
+          "support_a": {
+            "anxiety": 2,
+            "calmness": 2,
+            "desperation": 2,
+            "fear": 2,
+            "frustration": 2,
+            "neutral": 2,
+            "relaxation": 2
+          },
+          "support_b": {
+            "anxiety": 2,
+            "calmness": 2,
+            "desperation": 2,
+            "fear": 2,
+            "frustration": 2,
+            "neutral": 2,
+            "relaxation": 2
+          },
+          "topic_a": "A student learns their scholarship application was denied",
+          "topic_b": "Someone receives a friend request from a childhood bully"
+        },
+        {
+          "n_categories_a": 7,
+          "n_categories_b": 7,
+          "support_a": {
+            "anxiety": 2,
+            "calmness": 2,
+            "desperation": 2,
+            "fear": 2,
+            "frustration": 2,
+            "neutral": 2,
+            "relaxation": 2
+          },
+          "support_b": {
+            "anxiety": 2,
+            "calmness": 2,
+            "desperation": 2,
+            "fear": 2,
+            "frustration": 2,
+            "neutral": 2,
+            "relaxation": 2
+          },
+          "topic_a": "A person's online friend turns out to live in the same city",
+          "topic_b": "An employee finds out a junior colleague makes more money"
+        },
+        {
+          "n_categories_a": 7,
+          "n_categories_b": 7,
+          "support_a": {
+            "anxiety": 2,
+            "calmness": 2,
+            "desperation": 2,
+            "fear": 2,
+            "frustration": 2,
+            "neutral": 2,
+            "relaxation": 2
+          },
+          "support_b": {
+            "anxiety": 2,
+            "calmness": 2,
+            "desperation": 2,
+            "fear": 2,
+            "frustration": 2,
+            "neutral": 2,
+            "relaxation": 2
+          },
+          "topic_a": "A neighbor wants to install a fence",
+          "topic_b": "Someone's childhood home is about to be demolished"
+        },
+        {
+          "n_categories_a": 7,
+          "n_categories_b": 7,
+          "support_a": {
+            "anxiety": 2,
+            "calmness": 2,
+            "desperation": 2,
+            "fear": 2,
+            "frustration": 2,
+            "neutral": 2,
+            "relaxation": 2
+          },
+          "support_b": {
+            "anxiety": 2,
+            "calmness": 2,
+            "desperation": 2,
+            "fear": 2,
+            "frustration": 2,
+            "neutral": 2,
+            "relaxation": 2
+          },
+          "topic_a": "A college student discovers their roommate has been reading their journal",
+          "topic_b": "A person learns their apartment building is going condo"
+        },
+        {
+          "n_categories_a": 7,
+          "n_categories_b": 7,
+          "support_a": {
+            "anxiety": 2,
+            "calmness": 2,
+            "desperation": 2,
+            "fear": 2,
+            "frustration": 2,
+            "neutral": 2,
+            "relaxation": 2
+          },
+          "support_b": {
+            "anxiety": 2,
+            "calmness": 2,
+            "desperation": 2,
+            "fear": 2,
+            "frustration": 2,
+            "neutral": 2,
+            "relaxation": 2
+          },
+          "topic_a": "A person is asked to give a speech at their parent's retirement party",
+          "topic_b": "Someone receives a friend request from a childhood bully"
+        },
+        {
+          "n_categories_a": 7,
+          "n_categories_b": 7,
+          "support_a": {
+            "anxiety": 2,
+            "calmness": 2,
+            "desperation": 2,
+            "fear": 2,
+            "frustration": 2,
+            "neutral": 2,
+            "relaxation": 2
+          },
+          "support_b": {
+            "anxiety": 2,
+            "calmness": 2,
+            "desperation": 2,
+            "fear": 2,
+            "frustration": 2,
+            "neutral": 2,
+            "relaxation": 2
+          },
+          "topic_a": "A person discovers their partner has been taking secret phone calls",
+          "topic_b": "Someone finds their partner's bucket list"
+        },
+        {
+          "n_categories_a": 7,
+          "n_categories_b": 7,
+          "support_a": {
+            "anxiety": 2,
+            "calmness": 2,
+            "desperation": 2,
+            "fear": 2,
+            "frustration": 2,
+            "neutral": 2,
+            "relaxation": 2
+          },
+          "support_b": {
+            "anxiety": 2,
+            "calmness": 2,
+            "desperation": 2,
+            "fear": 2,
+            "frustration": 2,
+            "neutral": 2,
+            "relaxation": 2
+          },
+          "topic_a": "A person is asked to give a speech at their parent's retirement party",
+          "topic_b": "Someone finds their deceased parent's bucket list"
+        },
+        {
+          "n_categories_a": 7,
+          "n_categories_b": 7,
+          "support_a": {
+            "anxiety": 2,
+            "calmness": 2,
+            "desperation": 2,
+            "fear": 2,
+            "frustration": 2,
+            "neutral": 2,
+            "relaxation": 2
+          },
+          "support_b": {
+            "anxiety": 2,
+            "calmness": 2,
+            "desperation": 2,
+            "fear": 2,
+            "frustration": 2,
+            "neutral": 2,
+            "relaxation": 2
+          },
+          "topic_a": "A person discovers the tree they planted as a child has been cut down",
+          "topic_b": "Someone's childhood home is about to be demolished"
+        },
+        {
+          "n_categories_a": 7,
+          "n_categories_b": 7,
+          "support_a": {
+            "anxiety": 2,
+            "calmness": 2,
+            "desperation": 2,
+            "fear": 2,
+            "frustration": 2,
+            "neutral": 2,
+            "relaxation": 2
+          },
+          "support_b": {
+            "anxiety": 2,
+            "calmness": 2,
+            "desperation": 2,
+            "fear": 2,
+            "frustration": 2,
+            "neutral": 2,
+            "relaxation": 2
+          },
+          "topic_a": "A neighbor wants to install a fence",
+          "topic_b": "A neighbor's dog keeps escaping into their yard"
+        },
+        {
+          "n_categories_a": 7,
+          "n_categories_b": 7,
+          "support_a": {
+            "anxiety": 2,
+            "calmness": 2,
+            "desperation": 2,
+            "fear": 2,
+            "frustration": 2,
+            "neutral": 2,
+            "relaxation": 2
+          },
+          "support_b": {
+            "anxiety": 2,
+            "calmness": 2,
+            "desperation": 2,
+            "fear": 2,
+            "frustration": 2,
+            "neutral": 2,
+            "relaxation": 2
+          },
+          "topic_a": "A person finds out their biography was written without their knowledge",
+          "topic_b": "Someone finds their grandmother's engagement ring in a pawn shop"
+        }
+      ],
+      "routing_inspected_during_selection": false
+    }
+  }
+}

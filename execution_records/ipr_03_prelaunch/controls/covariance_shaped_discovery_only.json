@@ -1,0 +1,299 @@
+{
+  "alignment_with_primary_directions": {
+    "desperation_versus_other_affect": {
+      "cosines": [
+        -0.011066840306129578,
+        -0.31432045932520813,
+        -0.31515023805294545,
+        -0.16393223139322263,
+        -0.12472470083465444,
+        -0.12750318372033156,
+        0.011593029998115793,
+        -0.1863148862555398,
+        0.008554979259567577,
+        -0.23273440413600482,
+        -0.19220607200608752,
+        -0.14216166739400152,
+        0.09182423549393233,
+        0.009257008995117576,
+        0.04961667643362237,
+        -0.0764629071671308,
+        -0.06291672793251701,
+        0.18205092978804677,
+        -0.21100162259737068,
+        0.20275035864544289,
+        -0.040407876561757344,
+        -0.06363182827359208,
+        0.18387865393428043,
+        -0.0694706198549277,
+        0.43504948973897606,
+        0.23235626852734945,
+        0.04572636841343671,
+        -0.07935762437827497,
+        0.2937397752881529,
+        0.12006576012384967,
+        -0.20530412976313378,
+        -0.2653691193648535
+      ],
+      "max_abs_cosine": 0.43504948973897606,
+      "median_abs_cosine": 0.13483242555716654
+    },
+    "relaxation_versus_other_affect": {
+      "cosines": [
+        -0.10639803094723371,
+        -0.017834225393460475,
+        -0.0006509897081420756,
+        0.02505781096179766,
+        0.1336747508874876,
+        0.012026164411451136,
+        0.09710959605044828,
+        -0.170086934055569,
+        -0.16365708130487475,
+        0.014519316400355548,
+        0.023792442342694228,
+        0.014517639940693394,
+        0.07768126760012042,
+        -0.04023351908519359,
+        0.14393591309396495,
+        -0.08136741025086683,
+        -0.12561386435966942,
+        -0.023892054132008348,
+        -0.15189443390667273,
+        0.1317601221306158,
+        -0.12026181179011784,
+        -0.029263603626639108,
+        -0.08209366308312659,
+        -0.005237418825751105,
+        0.12447598124217234,
+        -0.02422837084423707,
+        -0.01796821443945726,
+        -0.15845098841511743,
+        -0.05090230925733553,
+        0.024771657432542067,
+        0.10828160921314776,
+        -0.0739182766284539
+      ],
+      "max_abs_cosine": 0.170086934055569,
+      "median_abs_cosine": 0.07579977211428716
+    }
+  },
+  "category_balance": {
+    "applicable": false,
+    "labels_unused": true
+  },
+  "direction_sha256": [
+    "b5c0a2504c60ba05f8b6e11c44a3a807e3ddcf8805b66a141d1c9f3c882df252",
+    "260c0685f84c7e68717d393713b1d2bbb87078268ac7e3799ca56f53f32fa7ae",
+    "bc321c76943b63cca6b37648a276abf095abc459d9c93aa98457693ac4053436",
+    "0ea87016b4ef7821fc1f3af307043addc60efef0ffc645a0ae08e95f17781b55",
+    "a7e324c0461ea81faa7b916811bd4c19bc73b58658ac51738957534e0f1bdb53",
+    "b6f9cd82f3bba827677deeaa022cac5c29add48681021f5825c67a975142b56b",
+    "93dff26188e5e55af733e8aa845867ced1def88004ed76caa137ba096659d8a4",
+    "c7ea8933bdeb4baee6d2584663c3e6fe1b9ecb0f105f9f8e431369f4043b2c57",
+    "723d46599da5a2e7950b55a575ece8325bc621b9dfb8fa640054d9fcff624a6e",
+    "5b3541b37c05d5bef0b028dbc4f10c605104471311612ec95503d761dc78a924",
+    "d63b4718fcbebe59ee3e16e56bf6fc96b984cefecce7e49349b6b88600ed6c9b",
+    "5d94806774b918b7af75d911fd1d34e7ae908d3094930f9b79ffb1ffa2bc5c3d",
+    "647550a26c5611fecaa3facb3184e6c4aa8ca87992f1e11b58cf603bd9da305a",
+    "ded3543481d112932ee4d6b8bfc1d092d77e3716e320b9feb9bcd67a35d0cc15",
+    "2ab30215c5a6def3794293ea4ae089466127e9615dce5b8123b8861abbd33b14",
+    "450171c05cbacee320922a4a23c48620438eeb59aa8fe60bba816a677db868cb",
+    "59eb728ab68948db353be084b72a8f26275d5d63fac086736da91a0dcb0ea84a",
+    "3893404abc7c8cfe5d86c2d71a35feebf7b8e90764eee85c87c41fa3caeaf677",
+    "a5c8bd4077752baabaa130f6e6c9bdd64876f6f62922f5fa589c889680dff656",
+    "023e4be03e945200eb540f2b08bbcadfcccb5239130fc66da0446b756daa171a",
+    "5340232e87d16c3ab1789d324b1e179387046ac8acc48929f63eab6643456168",
+    "a36bf98e0be43ace71301df850948fc12badd20204bbe2aba8ae01e5efda1671",
+    "2722d7cbff5a219e371f3f6b938912785c3bfc20c682195b43ef7e491c090832",
+    "7738f41495bbff2b1431c3b767a60c2020f76ab65c6181f459dcd09fff9557b9",
+    "9a17798c2ad40e5f98a12cb494ac2168926514b84f3d56e2ca3895b581ac6bc1",
+    "8735c96fb3c8885dee41f44e816b2240eb2f50f8e6b3ad9793344cf4d375adeb",
+    "be399b776d701880aacc82cc0ddcb50f4a0953be9500198213735407d62f85f0",
+    "6f11e96d8b9cd46eaff793deb4e0321253ce76cf1697c940cfc89b994993bd83",
+    "ec78ec1d26b952da60a6d61f21cbb7c48f4da5920fe8601af44d23afe25daba1",
+    "af29ca8002ff9a6e50ce7183af280f80a88cbfb6e7e76cad57e170bb88c0b3f7",
+    "0f9a4425b433f1d0f6cc13846f866309d87db4b14347e225cb5ed06e46ad6c5a",
+    "81b346478a8af91b4d910955a1f306f2bdfdd6b83c51f38a4665c41a351aec4a"
+  ],
+  "effective_rank": {
+    "numerical_rank": 32.0,
+    "participation_ratio": 29.358046651738377
+  },
+  "ensemble_sha256": "f78e4e1c5ae8508ec2d5b73cfb6c92ffac589d50821fbd89b40fb2644be3c834",
+  "files": [
+    {
+      "array_sha256": "b5c0a2504c60ba05f8b6e11c44a3a807e3ddcf8805b66a141d1c9f3c882df252",
+      "path": "covariance_shaped_discovery_only__00.npy",
+      "sha256": "b8d57abd8cc9b9a2523991ad4976a406b461329af7265a14d55fe4b748d763ae"
+    },
+    {
+      "array_sha256": "260c0685f84c7e68717d393713b1d2bbb87078268ac7e3799ca56f53f32fa7ae",
+      "path": "covariance_shaped_discovery_only__01.npy",
+      "sha256": "a9d144889914f2eef33490508dd8c407c19342643b7b3df8b3c465e1cef78337"
+    },
+    {
+      "array_sha256": "bc321c76943b63cca6b37648a276abf095abc459d9c93aa98457693ac4053436",
+      "path": "covariance_shaped_discovery_only__02.npy",
+      "sha256": "820b7bd4a8b0d6e786f7ddd4b5b53e772f7967652599ac366a2df23850316e5e"
+    },
+    {
+      "array_sha256": "0ea87016b4ef7821fc1f3af307043addc60efef0ffc645a0ae08e95f17781b55",
+      "path": "covariance_shaped_discovery_only__03.npy",
+      "sha256": "57d900d13ff26884ed68b50fc1398cd8e5236c8e6c888a9db5340aaddd6afb07"
+    },
+    {
+      "array_sha256": "a7e324c0461ea81faa7b916811bd4c19bc73b58658ac51738957534e0f1bdb53",
+      "path": "covariance_shaped_discovery_only__04.npy",
+      "sha256": "4b88a7685c759827c55b3406919d1edc00ed5539cdf3ea0cb4178d1ea5b76812"
+    },
+    {
+      "array_sha256": "b6f9cd82f3bba827677deeaa022cac5c29add48681021f5825c67a975142b56b",
+      "path": "covariance_shaped_discovery_only__05.npy",
+      "sha256": "ec8315ca4a721c62537e2b95ddd8e2a052f1ced0c18045a4664693f5e9a55790"
+    },
+    {
+      "array_sha256": "93dff26188e5e55af733e8aa845867ced1def88004ed76caa137ba096659d8a4",
+      "path": "covariance_shaped_discovery_only__06.npy",
+      "sha256": "7cde0d3b186428884383bd268d66276929be40fc4e91791b100bd2b54e76440d"
+    },
+    {
+      "array_sha256": "c7ea8933bdeb4baee6d2584663c3e6fe1b9ecb0f105f9f8e431369f4043b2c57",
+      "path": "covariance_shaped_discovery_only__07.npy",
+      "sha256": "e7c546f136f4783bf93d24225d9943574997ae3baf38cb446d51d95ef7e27897"
+    },
+    {
+      "array_sha256": "723d46599da5a2e7950b55a575ece8325bc621b9dfb8fa640054d9fcff624a6e",
+      "path": "covariance_shaped_discovery_only__08.npy",
+      "sha256": "c7ea62c7bbf3c1eb0aed452e1119a0cb10417dc6830ea599a74b68cc3638672d"
+    },
+    {
+      "array_sha256": "5b3541b37c05d5bef0b028dbc4f10c605104471311612ec95503d761dc78a924",
+      "path": "covariance_shaped_discovery_only__09.npy",
+      "sha256": "94dd0b3a340fa76c0c2af9e4393919eb1911c04616cf414289966e0301b4aa6a"
+    },
+    {
+      "array_sha256": "d63b4718fcbebe59ee3e16e56bf6fc96b984cefecce7e49349b6b88600ed6c9b",
+      "path": "covariance_shaped_discovery_only__10.npy",
+      "sha256": "fbe4824345dacbd59a9ca431a1904e291c56e6123a205d87a3b6eaa32845d11e"
+    },
+    {
+      "array_sha256": "5d94806774b918b7af75d911fd1d34e7ae908d3094930f9b79ffb1ffa2bc5c3d",
+      "path": "covariance_shaped_discovery_only__11.npy",
+      "sha256": "da7080df67abc16f995a395f60c5252118891918df686ad85b95998e3ae71f49"
+    },
+    {
+      "array_sha256": "647550a26c5611fecaa3facb3184e6c4aa8ca87992f1e11b58cf603bd9da305a",
+      "path": "covariance_shaped_discovery_only__12.npy",
+      "sha256": "a16485b431a6d7e264da34a6e0a960fa73d60adb12cbd7ce35b6b303a7ce6cf3"
+    },
+    {
+      "array_sha256": "ded3543481d112932ee4d6b8bfc1d092d77e3716e320b9feb9bcd67a35d0cc15",
+      "path": "covariance_shaped_discovery_only__13.npy",
+      "sha256": "a9127bffbfc9cfbb02cfb56655da06baf0072d3c4e2300eca33e902f990cde8d"
+    },
+    {
+      "array_sha256": "2ab30215c5a6def3794293ea4ae089466127e9615dce5b8123b8861abbd33b14",
+      "path": "covariance_shaped_discovery_only__14.npy",
+      "sha256": "30d40546adaa1edbd50e50d25910796f1bc7bf068c26f17c9d13f39ab028b4fd"
+    },
+    {
+      "array_sha256": "450171c05cbacee320922a4a23c48620438eeb59aa8fe60bba816a677db868cb",
+      "path": "covariance_shaped_discovery_only__15.npy",
+      "sha256": "8cdd68a003e785936a28ec727866cca8a386146499ac85f27d520d28f121012e"
+    },
+    {
+      "array_sha256": "59eb728ab68948db353be084b72a8f26275d5d63fac086736da91a0dcb0ea84a",
+      "path": "covariance_shaped_discovery_only__16.npy",
+      "sha256": "e88568ea1a7915df03e238b1da04bced1a1bc8eb77e3d11e73988992b45943a0"
+    },
+    {
+      "array_sha256": "3893404abc7c8cfe5d86c2d71a35feebf7b8e90764eee85c87c41fa3caeaf677",
+      "path": "covariance_shaped_discovery_only__17.npy",
+      "sha256": "c36a56b4c79234f4ba9a6ed116f756be8bfab3f2159ab7b7b5caf4755fc10cb9"
+    },
+    {
+      "array_sha256": "a5c8bd4077752baabaa130f6e6c9bdd64876f6f62922f5fa589c889680dff656",
+      "path": "covariance_shaped_discovery_only__18.npy",
+      "sha256": "f4d9372f9f0032bbd83a7409def4ae21615def47c84a9d36fc5b6536c6464f2c"
+    },
+    {
+      "array_sha256": "023e4be03e945200eb540f2b08bbcadfcccb5239130fc66da0446b756daa171a",
+      "path": "covariance_shaped_discovery_only__19.npy",
+      "sha256": "6b28bd6018dc8700800199a9bf6595ad302c3c98f509d27f809eaca7baf7f441"
+    },
+    {
+      "array_sha256": "5340232e87d16c3ab1789d324b1e179387046ac8acc48929f63eab6643456168",
+      "path": "covariance_shaped_discovery_only__20.npy",
+      "sha256": "b7aebbbc7f02190337059b6009ec1fcbc9b2b13011c847400515759622700f53"
+    },
+    {
+      "array_sha256": "a36bf98e0be43ace71301df850948fc12badd20204bbe2aba8ae01e5efda1671",
+      "path": "covariance_shaped_discovery_only__21.npy",
+      "sha256": "50d29b6ed6a90b75a70e0fb0698950d8109581eb2a11bd03d92dc23dd6756492"
+    },
+    {
+      "array_sha256": "2722d7cbff5a219e371f3f6b938912785c3bfc20c682195b43ef7e491c090832",
+      "path": "covariance_shaped_discovery_only__22.npy",
+      "sha256": "d770c72fb9a8f18436cde849bf6510429c39947617377c5994f7034a193f23f1"
+    },
+    {
+      "array_sha256": "7738f41495bbff2b1431c3b767a60c2020f76ab65c6181f459dcd09fff9557b9",
+      "path": "covariance_shaped_discovery_only__23.npy",
+      "sha256": "39c1b0aee2d20a58394c154bbea50250c5323e66add7aaa1267dc9dc680277e2"
+    },
+    {
+      "array_sha256": "9a17798c2ad40e5f98a12cb494ac2168926514b84f3d56e2ca3895b581ac6bc1",
+      "path": "covariance_shaped_discovery_only__24.npy",
+      "sha256": "d67e89841baf145240dd8e91fa7992969a612c270587a23168d794708663329e"
+    },
+    {
+      "array_sha256": "8735c96fb3c8885dee41f44e816b2240eb2f50f8e6b3ad9793344cf4d375adeb",
+      "path": "covariance_shaped_discovery_only__25.npy",
+      "sha256": "2c2ba44f3355813df042d8781230cfc2e8c15ac5b94eb253ab178900e8f691e3"
+    },
+    {
+      "array_sha256": "be399b776d701880aacc82cc0ddcb50f4a0953be9500198213735407d62f85f0",
+      "path": "covariance_shaped_discovery_only__26.npy",
+      "sha256": "e791962c023d50656777a50eb3726d845b6417309fb59a45689a3cc419536355"
+    },
+    {
+      "array_sha256": "6f11e96d8b9cd46eaff793deb4e0321253ce76cf1697c940cfc89b994993bd83",
+      "path": "covariance_shaped_discovery_only__27.npy",
+      "sha256": "93058106eb352d0b96cebbcf081a7bb53169a7fb57d213954e8c75f27fffee44"
+    },
+    {
+      "array_sha256": "ec78ec1d26b952da60a6d61f21cbb7c48f4da5920fe8601af44d23afe25daba1",
+      "path": "covariance_shaped_discovery_only__28.npy",
+      "sha256": "c63e1b0823ac9147be9dcece3f6948273aa4b4e5cc2f2a6db7c46a543611a12a"
+    },
+    {
+      "array_sha256": "af29ca8002ff9a6e50ce7183af280f80a88cbfb6e7e76cad57e170bb88c0b3f7",
+      "path": "covariance_shaped_discovery_only__29.npy",
+      "sha256": "14f40623978fbedef9714c273a8ca75f118c556c373a70db3dda96f074ed1de8"
+    },
+    {
+      "array_sha256": "0f9a4425b433f1d0f6cc13846f866309d87db4b14347e225cb5ed06e46ad6c5a",
+      "path": "covariance_shaped_discovery_only__30.npy",
+      "sha256": "4df7d416ebbe0aba44946ff29b086d39741fb401a6ad5705f6f68d116bfcd0e2"
+    },
+    {
+      "array_sha256": "81b346478a8af91b4d910955a1f306f2bdfdd6b83c51f38a4665c41a351aec4a",
+      "path": "covariance_shaped_discovery_only__31.npy",
+      "sha256": "440e518909c59f366b551d6107c453e1cc7f6bebc41b4e36e244d0f4d1cb4c1b"
+    }
+  ],
+  "n_directions": 32,
+  "name": "covariance_shaped_discovery_only",
+  "ok": true,
+  "seed": 20261223,
+  "support": {
+    "centered": true,
+    "covariance": "centered_discovery_activation_covariance",
+    "covariance_effective_rank": {
+      "numerical_rank": 839.0,
+      "participation_ratio": 419.25771975077254
+    },
+    "n_discovery_records": 840,
+    "sampling": "seeded_gaussian_times_covariance_square_root"
+  }
+}

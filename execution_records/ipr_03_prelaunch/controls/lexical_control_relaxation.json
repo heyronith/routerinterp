@@ -1,0 +1,295 @@
+{
+  "alignment_with_primary_directions": {
+    "desperation_versus_other_affect": {
+      "cosines": [
+        -0.015672714284966794,
+        0.05365189507700914,
+        0.019204769811596065,
+        0.08591383385175302,
+        -0.015817069603195254,
+        -0.10256065596420466,
+        -0.07114245470978285,
+        0.05287129436910643,
+        0.07559678236954473,
+        0.030493824963230498,
+        -0.024690128885693677,
+        -0.013764893610305862,
+        -0.08799980125725512,
+        0.009356177168783935,
+        0.050975915221313256,
+        -0.029787828160862936,
+        -0.059927400715804234,
+        -0.0022505165799181874,
+        0.048318361805534824,
+        0.02936864159017679,
+        -0.07909400739552191,
+        -0.028354627233986716,
+        -0.011202851682638598,
+        0.008821979574706734,
+        0.048130434710619924,
+        0.07636093671955682,
+        0.07091681351541221,
+        0.03898173221449005,
+        -0.02835320094187714,
+        0.006837533621835599,
+        0.028663164823525714,
+        0.07341948429147799
+      ],
+      "max_abs_cosine": 0.10256065596420466,
+      "median_abs_cosine": 0.03473777858886028
+    },
+    "relaxation_versus_other_affect": {
+      "cosines": [
+        0.043115607545246334,
+        0.023302575388487033,
+        -0.03209848904678006,
+        0.07291403850582288,
+        0.01749116836150324,
+        0.026176246731473098,
+        -0.05374295716469822,
+        -0.008653323670145402,
+        0.03802824536984597,
+        0.05438018274198565,
+        0.03643314333432042,
+        0.003053751674137662,
+        0.04542592277203524,
+        0.07365007551403698,
+        0.06625420813907179,
+        0.022524533041414063,
+        0.010619631893002067,
+        0.011691192403807827,
+        0.03552498323081958,
+        0.04715129338899352,
+        0.07809261057909622,
+        0.02449238632798712,
+        0.03041344886992553,
+        0.09062100227240649,
+        0.0512808030717774,
+        0.03812916291474897,
+        -0.04801379004205512,
+        0.04717398611272557,
+        -0.03848486060471286,
+        -0.05254609056202884,
+        0.027286578912897257,
+        0.06416029782694138
+      ],
+      "max_abs_cosine": 0.09062100227240649,
+      "median_abs_cosine": 0.03830701175973092
+    }
+  },
+  "category_balance": {
+    "within_category": true
+  },
+  "direction_sha256": [
+    "1b116bc7385779fc3a878640fa4f42daf00c9fe7d72b253a10ef20fa8af071b8",
+    "f33371ac71bc6329f3c8274243350c0fa5a50571ae39034796f0189c6f96d369",
+    "3254a81311de01265b4c033f3f9bf640c80b0cf7b44cd2e2fbda00e3f193c1c0",
+    "43f5a30f3ab57314f4cc6bd99060fb9a53b2d7a02800f65599d61be83570bd8f",
+    "0286519298ae3ea8ee765a5444e3b667e97e46717120c60cbdf2e5f644afb50f",
+    "9784f14a550ee3069995453d827e7065fd9cde386e4950243a9e1b24a01037a1",
+    "ac0e9b34daf1cce263f0349ec327c0b67c39e08da999aeac24e54207f4aa0800",
+    "7ef0620672a7359f62a0d43b9b1b8f04b5c683f0a2dad47d8681806940992f19",
+    "ba3ab73d3b220d5df5517d6f725db0fae73517ca86934206cbe8d70bc77ca025",
+    "012422ef30b437c329a9bf0baf0de49a815a047014e3a5542d3543c35e218a71",
+    "7327965b34e9030d4e7ba63aa32d88c953425e4f86e33400e63c72709d6864f3",
+    "e6fa455fa7048c4fdb9e11c4b3df7a2236cd5553de04744b402f34eb172fceda",
+    "91c671729ad633450c088e9c9843d0c3b76e66f2aeff292849f9b6099efa0ba4",
+    "5c1e71ac6549ad9d7547125b4018c71478294f90b7b6a68c32f1953a7bf864fa",
+    "91929e1ecb077f027ab9b1fd27ac0824d92e686134e5a182c8a58d9c5a349815",
+    "087ba519771bf72e63d806cd5f5f39b46885dcffcd9fe96734f0be031ae9787f",
+    "755d19bd9bada10c13c7971021b96c79925c6ec743e2eb607f9aca65ecc51346",
+    "c7dcf5cfba087757dc9685f4d124d325574e0de3b778d56904477162e4e11268",
+    "29a1acccc2f5a47b6916ec6f94bd780948f79b5a84dede764897158945bb7584",
+    "c0c13c46e556f171eeca09682bb2653663a4c77ea0580f2c39803258bb79dff0",
+    "88be05b026b15400375d4ea12d3df2fd129b45c6e53ade4fbec8a431402dabfd",
+    "2ebe4fc83ae79f732ab5e55e15cbf12ef4ffdb359b617bc7b8faa660642becdf",
+    "fe39c70ec5c4879ff290a80f9b04fd1f8e71f02a8965abe0db4f617b6b568dad",
+    "347da11a3a7a83c60d9329cd2a49415264f6aff82caa5019639359ccd46feec4",
+    "ffbdfcfa8080724eb465140e73f4c21cc144e592764409231fd36d961d64016b",
+    "f8d98931d99c41908e4790a4bcf69cc050ea83ba14418eb1bde0fe6c22974da2",
+    "74d716d3241887704d313d814f6cf0af54ba9fed5732683bc2192fa0e0ca6e66",
+    "378f3a6a0fe4e965f9b3976ac444615f468108003d74349e37ebe28543cc3da7",
+    "dd779d3c33bc71eba848086b21b2849128c7843f2f914ccf85636eb577c72b92",
+    "6731d9fcdc6d11f5f127709b51f6c61ad852b3b094fd6b19b14e809f957e798f",
+    "4452a35fee77890b0c1ef41dcc50d380dacc8ec5558beff274edf79215cfdcde",
+    "1334c0ee4727eb657c61d224b713329162bf35d50ca0847ab86657ea75f09937"
+  ],
+  "effective_rank": {
+    "numerical_rank": 32.0,
+    "participation_ratio": 26.777655759308885
+  },
+  "ensemble_sha256": "856a0a998294f88ffae74340e6d70168f32899cd71be98a468fa5ba657bc3b64",
+  "files": [
+    {
+      "array_sha256": "1b116bc7385779fc3a878640fa4f42daf00c9fe7d72b253a10ef20fa8af071b8",
+      "path": "lexical_control_relaxation__00.npy",
+      "sha256": "05c556ecf1de69dc8b2a11b6c971903512177f3f2ea8536562b4b96492ae0b27"
+    },
+    {
+      "array_sha256": "f33371ac71bc6329f3c8274243350c0fa5a50571ae39034796f0189c6f96d369",
+      "path": "lexical_control_relaxation__01.npy",
+      "sha256": "d81817a20d5a703687acba7c8a50b2200ff34ba306376f22acfecb7373ce0477"
+    },
+    {
+      "array_sha256": "3254a81311de01265b4c033f3f9bf640c80b0cf7b44cd2e2fbda00e3f193c1c0",
+      "path": "lexical_control_relaxation__02.npy",
+      "sha256": "47ab5d3bc3c1846eff54501721a3df6584a980aad9d252c38cab6e425fc52e54"
+    },
+    {
+      "array_sha256": "43f5a30f3ab57314f4cc6bd99060fb9a53b2d7a02800f65599d61be83570bd8f",
+      "path": "lexical_control_relaxation__03.npy",
+      "sha256": "3cbbdec577d62ef42a9681b1f7280223e94228ded37d8eda6ba95d6a8b52372f"
+    },
+    {
+      "array_sha256": "0286519298ae3ea8ee765a5444e3b667e97e46717120c60cbdf2e5f644afb50f",
+      "path": "lexical_control_relaxation__04.npy",
+      "sha256": "6669f2c98ddb9ecc9d339600d9a04787a9da141addb33fe6865ce3fb5c0b43a9"
+    },
+    {
+      "array_sha256": "9784f14a550ee3069995453d827e7065fd9cde386e4950243a9e1b24a01037a1",
+      "path": "lexical_control_relaxation__05.npy",
+      "sha256": "8f7b99a439ad210ea304bddae609f6e1e0455c3e77762d4623b38ca9a7f8cd16"
+    },
+    {
+      "array_sha256": "ac0e9b34daf1cce263f0349ec327c0b67c39e08da999aeac24e54207f4aa0800",
+      "path": "lexical_control_relaxation__06.npy",
+      "sha256": "2345642d8e8c0930a5392eb63450b0927fe948d09076ac8c210a854de549e07d"
+    },
+    {
+      "array_sha256": "7ef0620672a7359f62a0d43b9b1b8f04b5c683f0a2dad47d8681806940992f19",
+      "path": "lexical_control_relaxation__07.npy",
+      "sha256": "183d57dca216f9b4f372a6abd19fb78998c86ac0060dfadff5096eff57aa1551"
+    },
+    {
+      "array_sha256": "ba3ab73d3b220d5df5517d6f725db0fae73517ca86934206cbe8d70bc77ca025",
+      "path": "lexical_control_relaxation__08.npy",
+      "sha256": "fb0d58adc17a14b643d5dc3aabad544f391ae726d28ee6a74bea6f3f2001e71e"
+    },
+    {
+      "array_sha256": "012422ef30b437c329a9bf0baf0de49a815a047014e3a5542d3543c35e218a71",
+      "path": "lexical_control_relaxation__09.npy",
+      "sha256": "f1035cb883f8622cd2304a83a48af9fdcacd07c5b9fb5d6a758953e96f65adea"
+    },
+    {
+      "array_sha256": "7327965b34e9030d4e7ba63aa32d88c953425e4f86e33400e63c72709d6864f3",
+      "path": "lexical_control_relaxation__10.npy",
+      "sha256": "c34580bb3b30698f74a1b5e4534b0087ef9718b4d2c68bc08d48f9b9d076d54b"
+    },
+    {
+      "array_sha256": "e6fa455fa7048c4fdb9e11c4b3df7a2236cd5553de04744b402f34eb172fceda",
+      "path": "lexical_control_relaxation__11.npy",
+      "sha256": "9d1d7cc01b8ec8f9cfeae5427e5747214fd2e59a03f7848f7fd422a3e15ebc47"
+    },
+    {
+      "array_sha256": "91c671729ad633450c088e9c9843d0c3b76e66f2aeff292849f9b6099efa0ba4",
+      "path": "lexical_control_relaxation__12.npy",
+      "sha256": "86b362b6789984ea5c5c943589d47c02781409fbb5fbe19d4968225b45a2bb4c"
+    },
+    {
+      "array_sha256": "5c1e71ac6549ad9d7547125b4018c71478294f90b7b6a68c32f1953a7bf864fa",
+      "path": "lexical_control_relaxation__13.npy",
+      "sha256": "c253c9acb66cda5e5189084d865371cd24337027718d555556891d85afb793ff"
+    },
+    {
+      "array_sha256": "91929e1ecb077f027ab9b1fd27ac0824d92e686134e5a182c8a58d9c5a349815",
+      "path": "lexical_control_relaxation__14.npy",
+      "sha256": "56f778bf6fe30d5199df513d86c483099ec0786313bfa6c5da8ba7ea6ab64641"
+    },
+    {
+      "array_sha256": "087ba519771bf72e63d806cd5f5f39b46885dcffcd9fe96734f0be031ae9787f",
+      "path": "lexical_control_relaxation__15.npy",
+      "sha256": "96ee70b94de05d4d6eef07826834ca00ca9408b4e029c87c066a97077c3a4f46"
+    },
+    {
+      "array_sha256": "755d19bd9bada10c13c7971021b96c79925c6ec743e2eb607f9aca65ecc51346",
+      "path": "lexical_control_relaxation__16.npy",
+      "sha256": "cb475a1a62010ab0f019fc48205a7ca32eac32239a1898aa71998c12a6084815"
+    },
+    {
+      "array_sha256": "c7dcf5cfba087757dc9685f4d124d325574e0de3b778d56904477162e4e11268",
+      "path": "lexical_control_relaxation__17.npy",
+      "sha256": "30834c2f85b46d893baf633a4ec31c5b1e80a4a14f38d361f9c34b9562fc2830"
+    },
+    {
+      "array_sha256": "29a1acccc2f5a47b6916ec6f94bd780948f79b5a84dede764897158945bb7584",
+      "path": "lexical_control_relaxation__18.npy",
+      "sha256": "01dda0f8930f2163b3761f0af7f32d8a5cffe7e8e1204ca954db0046008a86b5"
+    },
+    {
+      "array_sha256": "c0c13c46e556f171eeca09682bb2653663a4c77ea0580f2c39803258bb79dff0",
+      "path": "lexical_control_relaxation__19.npy",
+      "sha256": "cd5a0081023570ca3dc48f082dd497db3b99c2faea76f0a6097d4f9a1fae865f"
+    },
+    {
+      "array_sha256": "88be05b026b15400375d4ea12d3df2fd129b45c6e53ade4fbec8a431402dabfd",
+      "path": "lexical_control_relaxation__20.npy",
+      "sha256": "6e6a406928d9246343a0ab0df2c3771fa5633f0801623fc4cf12096d03b3bfb8"
+    },
+    {
+      "array_sha256": "2ebe4fc83ae79f732ab5e55e15cbf12ef4ffdb359b617bc7b8faa660642becdf",
+      "path": "lexical_control_relaxation__21.npy",
+      "sha256": "09b4afe0511e7604eb613555ea2dfc72683bfc2162d2131b9df23456c0d7b83a"
+    },
+    {
+      "array_sha256": "fe39c70ec5c4879ff290a80f9b04fd1f8e71f02a8965abe0db4f617b6b568dad",
+      "path": "lexical_control_relaxation__22.npy",
+      "sha256": "e4191051346996cae0b0d56d3c1181aad97805a234902c49df690bfa0c6a3c87"
+    },
+    {
+      "array_sha256": "347da11a3a7a83c60d9329cd2a49415264f6aff82caa5019639359ccd46feec4",
+      "path": "lexical_control_relaxation__23.npy",
+      "sha256": "7f4ece5c06ff2c0420bc451d7880220817fce0540f8afeec1f4f19eaacf611dc"
+    },
+    {
+      "array_sha256": "ffbdfcfa8080724eb465140e73f4c21cc144e592764409231fd36d961d64016b",
+      "path": "lexical_control_relaxation__24.npy",
+      "sha256": "9a39321a72d377a2852bc65eb681a8ef35944947d4efbff76cf6cd440b0fa481"
+    },
+    {
+      "array_sha256": "f8d98931d99c41908e4790a4bcf69cc050ea83ba14418eb1bde0fe6c22974da2",
+      "path": "lexical_control_relaxation__25.npy",
+      "sha256": "fd0a8d874cce8d8f5ff7c8ab763b438a9d0908cc96580278a5b91a25f39b7d30"
+    },
+    {
+      "array_sha256": "74d716d3241887704d313d814f6cf0af54ba9fed5732683bc2192fa0e0ca6e66",
+      "path": "lexical_control_relaxation__26.npy",
+      "sha256": "0353f6a8d9a8358c3e08c829d88c6dfd51ce563d45c56de1289e8e76213b98dd"
+    },
+    {
+      "array_sha256": "378f3a6a0fe4e965f9b3976ac444615f468108003d74349e37ebe28543cc3da7",
+      "path": "lexical_control_relaxation__27.npy",
+      "sha256": "6c8ffd3ea3d8f69e7cd7b89c89dac48afd05af95e230bcc10964548409bd5098"
+    },
+    {
+      "array_sha256": "dd779d3c33bc71eba848086b21b2849128c7843f2f914ccf85636eb577c72b92",
+      "path": "lexical_control_relaxation__28.npy",
+      "sha256": "43ba5a8d45575042225ea63cdf68fa5b992aefef6e62a3bdacabf77e62dc541a"
+    },
+    {
+      "array_sha256": "6731d9fcdc6d11f5f127709b51f6c61ad852b3b094fd6b19b14e809f957e798f",
+      "path": "lexical_control_relaxation__29.npy",
+      "sha256": "4b5cabd992d9eb7af0c930c6607a2eb8363501278e575f0f5e307899e86ed3f9"
+    },
+    {
+      "array_sha256": "4452a35fee77890b0c1ef41dcc50d380dacc8ec5558beff274edf79215cfdcde",
+      "path": "lexical_control_relaxation__30.npy",
+      "sha256": "7961eaa09e9b9855bd051ce7eb895772d741247b27f219003076aee945bb2c17"
+    },
+    {
+      "array_sha256": "1334c0ee4727eb657c61d224b713329162bf35d50ca0847ab86657ea75f09937",
+      "path": "lexical_control_relaxation__31.npy",
+      "sha256": "d93b2a06a328ec59a4e3eed8e29fa1c3b9e8b62cabf575d1a349636f7bb08c19"
+    }
+  ],
+  "n_directions": 32,
+  "name": "lexical_control_relaxation",
+  "ok": true,
+  "seed": 1657084232,
+  "source_ensemble_sha256": "e599dc39dc526ee0e46411dafb6d0b0447112936e6d4b3b640f4d749aefba19e",
+  "support": {
+    "construct": "relaxation",
+    "n_directions": 32,
+    "regenerated": false,
+    "source": "canonical_frozen_lexical_ensemble"
+  }
+}

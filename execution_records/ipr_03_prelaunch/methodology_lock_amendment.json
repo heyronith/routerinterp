@@ -1,0 +1,126 @@
+{
+  "ac3_1_token_policy": "last_story_token",
+  "ac3_2_magnitude_rule": {
+    "ensembles": {
+      "covariance_shaped_discovery_only": {
+        "ensemble_sha256": "f78e4e1c5ae8508ec2d5b73cfb6c92ffac589d50821fbd89b40fb2644be3c834",
+        "n": 32
+      },
+      "isotropic": {
+        "ensemble_sha256": "aca7ff50aa93f04281f8e65da0ac6869854c0829c8684556424377271078e1c0",
+        "n": 32
+      },
+      "lexical_control_desperation": {
+        "ensemble_sha256": "fe8ea5a8c309d4386bb6e54b06c538492070911cfea4258eba62ad7698cc018b",
+        "n": 32
+      },
+      "lexical_control_relaxation": {
+        "ensemble_sha256": "856a0a998294f88ffae74340e6d70168f32899cd71be98a468fa5ba657bc3b64",
+        "n": 32
+      },
+      "non_affective_semantic": {
+        "ensemble_sha256": "f1b6da1eb10794d3dbdf24b102e7d82589162dc2e3d6540149c21bcd00640805",
+        "n": 32
+      }
+    },
+    "equivalence_bounds": [
+      -0.02,
+      0.02
+    ],
+    "equivalence_requires_interval_contained_in_bounds": true,
+    "failure_to_reject_does_not_establish_equivalence": true,
+    "inference": "paired_topic_clustered_95ci",
+    "match_on": "realized_delta_norm",
+    "minimum_meaningful_effect": {
+      "floor": 0.02,
+      "metric": "topic_aggregated_tvd"
+    },
+    "multiplicity": "holm_within_primary_family",
+    "statistic": "per_prompt_window_tvd_aggregated_within_topic",
+    "strength_grid": {
+      "pilot_levels": [
+        0.25,
+        0.5,
+        1.0,
+        1.5,
+        2.0
+      ],
+      "units": "natural_sd_mapped_to_l2"
+    }
+  },
+  "ac3_3_pattern_rule": {
+    "correspondence": "signed_cosine_to_frozen_discovery_natural_target",
+    "inconclusive_when": [
+      "missing_support",
+      "zero_norm_target",
+      "insufficient_precision"
+    ],
+    "metric": "baseline_centered_signed_expert_mass_shift",
+    "random_reference": "random_control_distribution",
+    "requires_positive_correspondence": true,
+    "requires_superiority_over_random_and_discriminant": true,
+    "uncertainty": "paired_topic_resampling",
+    "unregistered_thresholds_removed": [
+      "0.9",
+      "0.05"
+    ],
+    "window": "t_plus_1_layers_8_10"
+  },
+  "ac3_4_natural_contrasts": {
+    "length_sensitivity": true,
+    "matching": [
+      "topic",
+      "last_token_identity"
+    ],
+    "partition": "discovery_only",
+    "report": [
+      "overlap",
+      "matching_attrition",
+      "unsupported_strata"
+    ]
+  },
+  "ac3_5_decision_table": {
+    "basis": "statistical_outcomes",
+    "outcomes": [
+      "supported",
+      "generic_sensitivity",
+      "inconclusive",
+      "contradicted"
+    ]
+  },
+  "ac3_6_enforcement": {
+    "load_by_hash": true,
+    "tag_before_t013": true,
+    "tag_created_by_this_task": false
+  },
+  "f4_engineering": {
+    "dose_grid": [
+      0.25,
+      1.125,
+      2.0
+    ],
+    "minimum_engineering_dose": 0.25,
+    "preserve_rejected_realizations": true,
+    "realized_cosine_min": 0.95,
+    "realized_norm_ratio_min": 0.95,
+    "retrospective_dose_increase_forbidden": true
+  },
+  "historical_lock_rewritten": false,
+  "historical_methodology_lock_sha256": "794a350dc547f587d603973e5df0b3e9b0439042857f4db64e9f27f8baf4b6c4",
+  "id": "IPR-03-PRELAUNCH-METHODOLOGY-AMENDMENT-v1",
+  "lock_sha256": "f92634a0d42b9b97a4a7c723e16be644021082bfa46e164616302f5b0ce923ac",
+  "residualizer_permutation": {
+    "cached_residualizer_accepted": true,
+    "conditional_exchangeability": "Permutation p-values treat topic-blocked labels as exchangeable conditional on the training-fold residualizer. The residualizer is label-independent and is fit on training folds only. Each permutation re-estimates the label-dependent direction from the cached residualized features. Under that condition, caching the residualizer is equivalent to refitting the same label-independent transform on each permutation.",
+    "direction_reestimated_each_permutation": true,
+    "nuisance_fit_label_independent": true,
+    "nuisance_fit_training_fold_only": true
+  },
+  "supersedes_for_t013_only": "execution_records/ipr_03_r4_1/methodology_lock.json",
+  "validation_generalization": {
+    "executed": false,
+    "fit_directions_on_validation": false,
+    "partition": "held_out_validation_topics",
+    "select_thresholds_on_validation": false
+  }
+}

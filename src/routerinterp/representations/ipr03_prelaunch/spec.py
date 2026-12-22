@@ -1,0 +1,93 @@
+"""Registered pins for the IPR-03 pre-launch amendment.
+
+Historical methodology and artifact locks remain unchanged. This module
+records the versioned amendment used before any T013 forward pass.
+"""
+
+from __future__ import annotations
+
+from routerinterp.representations.ipr03_r1.spec import (
+    N_ISOTROPIC_CONTROLS_P2F1,
+    N_LEXICAL_CONTROL_DIRECTIONS,
+    REALIZED_COSINE_MIN,
+    REALIZED_NORM_RATIO_MIN,
+)
+
+BASELINE = "c28f3e2b6af3d7da8f804715220750e4a640987a"
+CANONICAL_MANIFEST_SHA256 = (
+    "421c4aba1748fd46584bf9c6d7ca8d402f7c2e6dbc148f734d448468f4bea60c"
+)
+HISTORICAL_METHODOLOGY_LOCK_SHA256 = (
+    "794a350dc547f587d603973e5df0b3e9b0439042857f4db64e9f27f8baf4b6c4"
+)
+HISTORICAL_ARTIFACT_LOCK_SHA256 = (
+    "4a62635aaf9dede5cb4091a09f680a7c22120be619b6b06f8c32627425bee5fa"
+)
+
+SELECTED_ITERATION = 0
+N_CONTROL_DIRECTIONS = 32
+ISOTROPIC_SEED = 20261222
+COVARIANCE_SEED = 20261223
+SEMANTIC_PAIR_SEED = "IPR-03-PRELAUNCH-SEMANTIC-PAIRS"
+LEXICAL_ENSEMBLE_CONSTRUCTS = ("desperation", "relaxation")
+
+MAGNITUDE_FLOOR = 0.02
+EQUIVALENCE_BOUNDS = (-MAGNITUDE_FLOOR, MAGNITUDE_FLOOR)
+NATURAL_SD_STRENGTH_GRID = (0.25, 0.5, 1.0, 1.5, 2.0)
+PATTERN_BOOTSTRAP = 2000
+MAGNITUDE_BOOTSTRAP = 2000
+INFERENCE_SEED = 20261224
+MIN_PATTERN_TOPICS = 2
+
+ENGINEERING_DOSE_GRID = (0.25, 1.125, 2.0)
+MINIMUM_ENGINEERING_DOSE = 0.25
+ENGINEERING_PROMPTS = 8
+ENGINEERING_CONTROLS = N_ISOTROPIC_CONTROLS_P2F1
+ENGINEERING_PACKS = ENGINEERING_PROMPTS * len(ENGINEERING_DOSE_GRID) * (
+    1 + ENGINEERING_CONTROLS
+)
+ENGINEERING_FORWARDS = ENGINEERING_PACKS * 4
+
+PRIMARY_LEXICAL_CONTRASTS = (
+    "desperation_versus_other_affect",
+    "relaxation_versus_other_affect",
+    "relaxation_versus_calmness",
+)
+F9_LEXICAL_SPECIFICITY = "F9 lexical specificity: not met"
+
+T011_R2_REEXTRACTED_CATEGORIES = (
+    "calmness",
+    "desperation",
+    "frustration",
+    "relaxation",
+)
+DISCOVERY_CATEGORIES = (
+    "anxiety",
+    "calmness",
+    "desperation",
+    "fear",
+    "frustration",
+    "neutral",
+    "relaxation",
+)
+
+PAID_EXECUTION_AUTHORIZED = False
+T013_STARTED = False
+SEALED_TEST_ACCESSED = False
+
+__all__ = [
+    "BASELINE",
+    "CANONICAL_MANIFEST_SHA256",
+    "ENGINEERING_DOSE_GRID",
+    "ENGINEERING_FORWARDS",
+    "ENGINEERING_PACKS",
+    "EQUIVALENCE_BOUNDS",
+    "F9_LEXICAL_SPECIFICITY",
+    "MAGNITUDE_FLOOR",
+    "MINIMUM_ENGINEERING_DOSE",
+    "N_CONTROL_DIRECTIONS",
+    "N_LEXICAL_CONTROL_DIRECTIONS",
+    "REALIZED_COSINE_MIN",
+    "REALIZED_NORM_RATIO_MIN",
+    "SELECTED_ITERATION",
+]

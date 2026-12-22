@@ -4,6 +4,14 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### IPR-03 — Final integrated pre-execution preparation (2026-12-22)
+
+- Recorded principal-scientist acceptance of the canonical R5.9 direction artifacts without rewriting the sealed set.
+- Applied the joint AC1.2 rule in claim reporting and retained “F9 lexical specificity: not met”.
+- Implemented F3 control ensembles, topic-clustered magnitude inference, and signed-cosine pattern inference.
+- Prepared the resumable pre-T013 campaign, runtime bound, and proposed expenditure ceilings. Paid execution remains unauthorized.
+- Evidence: `execution_records/ipr_03_prelaunch/`. Gate **NOT CLEARED**. T013 not started.
+
 ### IPR-03-R3 — Principal Scientist production contract (2026-12-19)
 
 - Resolved engineering blockers B1–B9 in executable production paths (not prep scaffolds).

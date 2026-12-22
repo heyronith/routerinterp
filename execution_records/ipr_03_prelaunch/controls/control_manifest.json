@@ -1,0 +1,30 @@
+{
+  "ensembles": {
+    "covariance_shaped_discovery_only": {
+      "ensemble_sha256": "f78e4e1c5ae8508ec2d5b73cfb6c92ffac589d50821fbd89b40fb2644be3c834",
+      "meta_sha256": "37ca033405383f814f5e2606781ba097f378670d60f4eae0cc7a5ede31be8ebe",
+      "n_directions": 32
+    },
+    "isotropic": {
+      "ensemble_sha256": "aca7ff50aa93f04281f8e65da0ac6869854c0829c8684556424377271078e1c0",
+      "meta_sha256": "938f4e7db390a46a6ed3a25218383bdcc18cf766b9ca3957b4656c79a2a6a69a",
+      "n_directions": 32
+    },
+    "lexical_control_desperation": {
+      "ensemble_sha256": "fe8ea5a8c309d4386bb6e54b06c538492070911cfea4258eba62ad7698cc018b",
+      "meta_sha256": "f01d5712ddbcae442a1a42111abefccff2c46f4c1e01a824c4b2360e59020702",
+      "n_directions": 32
+    },
+    "lexical_control_relaxation": {
+      "ensemble_sha256": "856a0a998294f88ffae74340e6d70168f32899cd71be98a468fa5ba657bc3b64",
+      "meta_sha256": "eb1003633dc5bcfe70ba3eb2036c6a5c3f589f63a7d780334dbab3ad54ac9156",
+      "n_directions": 32
+    },
+    "non_affective_semantic": {
+      "ensemble_sha256": "f1b6da1eb10794d3dbdf24b102e7d82589162dc2e3d6540149c21bcd00640805",
+      "meta_sha256": "e1df0635378890511afc512982b8bb7e21529aa60934d5bdb61888cc61e21b40",
+      "n_directions": 32
+    }
+  },
+  "ok": true
+}

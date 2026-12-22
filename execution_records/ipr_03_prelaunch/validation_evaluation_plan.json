@@ -1,0 +1,13 @@
+{
+  "execute_during": "T013",
+  "execute_during_prelaunch": false,
+  "fit_directions_on_validation": false,
+  "n_topics": 20,
+  "natural_target": "frozen_discovery_natural_contrast",
+  "ok": true,
+  "overlap_with_discovery_topics": [],
+  "partition": "validation",
+  "select_thresholds_on_validation": false,
+  "thresholds_source": "methodology_amendment_locked_before_t013",
+  "topic_list_sha256": "f764bef5c337117eb76160bd558cdbe773e593a21f405f6559a550ddf216762c"
+}

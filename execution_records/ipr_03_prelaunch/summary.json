@@ -1,0 +1,38 @@
+{
+  "artifact_lock_amendment_sha256": "8f16009659251c2f20875311d4db1aee49df15c18406d961b5802f4c3240294d",
+  "baseline": "c28f3e2b6af3d7da8f804715220750e4a640987a",
+  "budget": {
+    "cumulative_proposed_ceiling_usd": 3.73,
+    "note": "Ceilings are proposals and do not authorize expenditure.",
+    "outstanding_benchmark_usd": 0.0,
+    "paid_execution_authorized": false,
+    "preparation_expenditure_usd": 0.0,
+    "stages": {
+      "f1_f4_evidence_assembly": {
+        "projected_usd": 0.0,
+        "proposed_ceiling_usd": 0.0
+      },
+      "integrated_routing_and_natural_contrasts": {
+        "projected_usd": 0.0,
+        "proposed_ceiling_usd": 0.0
+      },
+      "pretrained_p2_engineering_validation": {
+        "projected_usd": 1.9542762855793687,
+        "proposed_ceiling_usd": 2.94
+      },
+      "routing_reextraction": {
+        "projected_usd": 0.5233367381560161,
+        "proposed_ceiling_usd": 0.79
+      }
+    }
+  },
+  "campaign_launch_refused": true,
+  "claims_ok": true,
+  "control_manifest_sha256": "401cef2a061b94b0fbbc06b32887960213c0bb8f89f1ac426b5d5617310e321f",
+  "controls_ok": true,
+  "methodology_amendment_sha256": "f92634a0d42b9b97a4a7c723e16be644021082bfa46e164616302f5b0ce923ac",
+  "ok": true,
+  "provenance_ok": true,
+  "runtime_ok": true,
+  "validation_ok": true
+}

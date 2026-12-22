@@ -4,8 +4,9 @@ The canonical set is a byte-for-byte copy of the direction exports in the
 sealed IPR-03-R5.9 scientific output. Later stages load these files and check
 their SHA-256 values against the manifest. They do not regenerate the exports.
 
-The set is proposed for independent principal-scientist review. Loading it
-does not record acceptance of the direction lock.
+The principal scientist accepted this set. Loading still requires the exact
+manifest and file hashes. Acceptance is recorded separately and does not
+rewrite the sealed canonical files.
 """
 
 from __future__ import annotations

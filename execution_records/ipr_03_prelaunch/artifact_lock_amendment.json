@@ -1,0 +1,12 @@
+{
+  "canonical_directions_accepted": true,
+  "canonical_manifest_sha256": "421c4aba1748fd46584bf9c6d7ca8d402f7c2e6dbc148f734d448468f4bea60c",
+  "control_manifest_sha256": "401cef2a061b94b0fbbc06b32887960213c0bb8f89f1ac426b5d5617310e321f",
+  "historical_artifact_lock_sha256": "4a62635aaf9dede5cb4091a09f680a7c22120be619b6b06f8c32627425bee5fa",
+  "historical_canonical_manifest_rewritten": false,
+  "id": "IPR-03-PRELAUNCH-ARTIFACT-LOCK-AMENDMENT-v1",
+  "load_requires_exact_hash": true,
+  "lock_sha256": "8f16009659251c2f20875311d4db1aee49df15c18406d961b5802f4c3240294d",
+  "methodology_amendment_sha256": "f92634a0d42b9b97a4a7c723e16be644021082bfa46e164616302f5b0ce923ac",
+  "regenerate_directions": false
+}
