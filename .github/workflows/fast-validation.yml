@@ -1,0 +1,60 @@
+name: Fast validation
+
+# Early feedback targeting a runtime below five minutes. This workflow checks
+# lint, test collection and shard assignment, and runs a deterministic subset
+# of short tests. It does not replace full validation in .github/workflows/ci.yml,
+# which remains required at the exact execution SHA before paid production runs
+# and scientific acceptance.
+
+on:
+  push:
+    branches: [main, engineering/ci-optimization]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  fast-validation:
+    name: Fast validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up CPU test environment
+        uses: ./.github/actions/setup-cpu
+
+      - name: Ruff
+        run: ruff check .
+
+      - name: Verify every collected test is assigned exactly once
+        env:
+          PYTHONPATH: scripts/ci:src:.
+        run: |
+          python scripts/ci/verify_shard_coverage.py \
+            --shards 8 \
+            --output shard-evidence/shard-coverage.json \
+            --manifest-dir shard-evidence/manifests
+
+      - name: Run short-test subset
+        env:
+          PYTHONPATH: scripts/ci:src:.
+        run: |
+          python scripts/ci/fast_subset.py --output shard-evidence/fast-subset.txt
+          pytest @shard-evidence/fast-subset.txt \
+            --junitxml=shard-evidence/fast-subset-junit.xml
+
+      - name: State validation scope
+        run: |
+          echo "Fast validation is early feedback only."
+          echo "Full validation of the complete pytest suite remains required at the exact execution SHA before paid production runs and scientific acceptance."
+
+      - name: Upload fast validation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fast-validation
+          path: shard-evidence/
+          if-no-files-found: warn
