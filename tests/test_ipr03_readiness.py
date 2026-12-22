@@ -38,10 +38,18 @@ def test_canonical_direction_set_matches_sealed_r59_exports():
     assert result["n_direction_arrays"] == 106
     source = repo_root() / SOURCE / "directions"
     canonical = repo_root() / CANONICAL_DIRECTORY / "directions"
-    names = sorted(path.name for path in source.iterdir() if path.is_file())
+    seal = json.loads(
+        (repo_root() / SOURCE / "artifact_seal.json").read_text(encoding="utf-8")
+    )
+    names = sorted(path.name for path in canonical.iterdir() if path.is_file())
     assert len(names) == 214
     for name in names:
-        assert (canonical / name).read_bytes() == (source / name).read_bytes()
+        digest = hashlib.sha256((canonical / name).read_bytes()).hexdigest()
+        assert digest == seal["sha256"][f"directions/{name}"]
+        # Historical .npy exports are excluded from Git and may be absent
+        # from a clean checkout. Compare them when the local copy exists.
+        if (source / name).is_file():
+            assert (canonical / name).read_bytes() == (source / name).read_bytes()
 
 
 def test_canonical_arrays_are_available_to_git():
