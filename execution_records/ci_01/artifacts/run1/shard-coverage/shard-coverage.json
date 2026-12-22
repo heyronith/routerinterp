@@ -1,0 +1,32 @@
+{
+  "ok": true,
+  "shard_count": 8,
+  "collected_test_count": 1174,
+  "assigned_execution_count": 1174,
+  "unique_assigned_test_count": 1174,
+  "shard_test_counts": {
+    "1": 1,
+    "2": 118,
+    "3": 118,
+    "4": 121,
+    "5": 120,
+    "6": 122,
+    "7": 452,
+    "8": 122
+  },
+  "shard_estimated_seconds": {
+    "1": 45.407,
+    "2": 31.698,
+    "3": 31.698,
+    "4": 31.698,
+    "5": 31.698,
+    "6": 31.698,
+    "7": 31.698,
+    "8": 31.698
+  },
+  "historical_duration_count": 1174,
+  "duplicates": [],
+  "missing": [],
+  "unexpected": [],
+  "commit_sha": "2b9e1b03ee9e5dc9a2040d5dd7f9925213ad3a4f"
+}

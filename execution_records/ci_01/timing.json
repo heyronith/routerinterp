@@ -1,0 +1,578 @@
+{
+  "repository_visibility": "public",
+  "public_repository_standard_runner_charge_usd": 0,
+  "private_repository_linux_rate_usd_per_minute_used_for_potential_cost": 0.008,
+  "runs": [
+    {
+      "run_id": 50922839589,
+      "attempt": 1,
+      "label": "baseline successful full suite at R5.5 evidence commit",
+      "workflow": "CI",
+      "head_sha": "8c87e72a349c58b8ba5851dc70eb6c00a931ea63",
+      "head_branch": "main",
+      "conclusion": "success",
+      "url": "https://github.com/heyronith/routerinterp/actions/runs/50922839589",
+      "wall_clock_seconds_first_job_start_to_last_job_end": 2165.0,
+      "runner_minutes": 36.08,
+      "billed_minutes_rounded_up_per_job": 37,
+      "potential_private_repository_linux_cost_usd_at_0.008_per_minute": 0.296,
+      "jobs": [
+        {
+          "name": "Lint and test (CPU)",
+          "conclusion": "success",
+          "started_at": "2026-12-21T23:14:18Z",
+          "completed_at": "2026-12-21T23:50:23Z",
+          "duration_seconds": 2165.0
+        }
+      ]
+    },
+    {
+      "run_id": 50975801089,
+      "attempt": 1,
+      "label": "baseline successful full suite at R5.6 authorization commit",
+      "workflow": "CI",
+      "head_sha": "a9e74480180572a8d66b997b278229b6a5bbe069",
+      "head_branch": "main",
+      "conclusion": "success",
+      "url": "https://github.com/heyronith/routerinterp/actions/runs/50975801089",
+      "wall_clock_seconds_first_job_start_to_last_job_end": 2152.0,
+      "runner_minutes": 35.87,
+      "billed_minutes_rounded_up_per_job": 36,
+      "potential_private_repository_linux_cost_usd_at_0.008_per_minute": 0.288,
+      "jobs": [
+        {
+          "name": "Lint and test (CPU)",
+          "conclusion": "success",
+          "started_at": "2026-12-22T04:52:37Z",
+          "completed_at": "2026-12-22T05:28:29Z",
+          "duration_seconds": 2152.0
+        }
+      ]
+    },
+    {
+      "run_id": 50968905653,
+      "attempt": 1,
+      "label": "baseline failed full suite",
+      "workflow": "CI",
+      "head_sha": "f930e0d06724a446cfbdfbd6d1dc8e87d75879f3",
+      "head_branch": "main",
+      "conclusion": "failure",
+      "url": "https://github.com/heyronith/routerinterp/actions/runs/50968905653",
+      "wall_clock_seconds_first_job_start_to_last_job_end": 2593.0,
+      "runner_minutes": 43.22,
+      "billed_minutes_rounded_up_per_job": 44,
+      "potential_private_repository_linux_cost_usd_at_0.008_per_minute": 0.352,
+      "jobs": [
+        {
+          "name": "Lint and test (CPU)",
+          "conclusion": "failure",
+          "started_at": "2026-12-22T04:05:53Z",
+          "completed_at": "2026-12-22T04:49:06Z",
+          "duration_seconds": 2593.0
+        }
+      ]
+    },
+    {
+      "run_id": 50978432677,
+      "attempt": 1,
+      "label": "optimization workflow rejected before jobs started",
+      "workflow": ".github/workflows/ci.yml",
+      "head_sha": "de4211601b2c01712701fdfcdd9455b7175a1201",
+      "head_branch": "engineering/ci-optimization",
+      "conclusion": "failure",
+      "url": "https://github.com/heyronith/routerinterp/actions/runs/50978432677",
+      "wall_clock_seconds_first_job_start_to_last_job_end": null,
+      "runner_minutes": 0.0,
+      "billed_minutes_rounded_up_per_job": 0,
+      "potential_private_repository_linux_cost_usd_at_0.008_per_minute": 0.0,
+      "jobs": []
+    },
+    {
+      "run_id": 50978506979,
+      "attempt": 1,
+      "label": "first sharded run, balanced with local durations",
+      "workflow": "CI",
+      "head_sha": "2b9e1b03ee9e5dc9a2040d5dd7f9925213ad3a4f",
+      "head_branch": "engineering/ci-optimization",
+      "conclusion": "success",
+      "url": "https://github.com/heyronith/routerinterp/actions/runs/50978506979",
+      "wall_clock_seconds_first_job_start_to_last_job_end": 884.0,
+      "runner_minutes": 47.28,
+      "billed_minutes_rounded_up_per_job": 53,
+      "potential_private_repository_linux_cost_usd_at_0.008_per_minute": 0.424,
+      "jobs": [
+        {
+          "name": "Ruff",
+          "conclusion": "success",
+          "started_at": "2026-12-22T05:10:47Z",
+          "completed_at": "2026-12-22T05:11:33Z",
+          "duration_seconds": 46.0
+        },
+        {
+          "name": "Pytest shard 8/8",
+          "conclusion": "success",
+          "started_at": "2026-12-22T05:10:36Z",
+          "completed_at": "2026-12-22T05:17:46Z",
+          "duration_seconds": 430.0
+        },
+        {
+          "name": "Shard coverage",
+          "conclusion": "success",
+          "started_at": "2026-12-22T05:10:35Z",
+          "completed_at": "2026-12-22T05:11:40Z",
+          "duration_seconds": 65.0
+        },
+        {
+          "name": "Pytest shard 2/8",
+          "conclusion": "success",
+          "started_at": "2026-12-22T05:10:37Z",
+          "completed_at": "2026-12-22T05:12:01Z",
+          "duration_seconds": 84.0
+        },
+        {
+          "name": "Pytest shard 5/8",
+          "conclusion": "success",
+          "started_at": "2026-12-22T05:10:37Z",
+          "completed_at": "2026-12-22T05:19:13Z",
+          "duration_seconds": 516.0
+        },
+        {
+          "name": "Pytest shard 4/8",
+          "conclusion": "success",
+          "started_at": "2026-12-22T05:10:37Z",
+          "completed_at": "2026-12-22T05:12:22Z",
+          "duration_seconds": 105.0
+        },
+        {
+          "name": "Pytest shard 7/8",
+          "conclusion": "success",
+          "started_at": "2026-12-22T05:10:35Z",
+          "completed_at": "2026-12-22T05:19:25Z",
+          "duration_seconds": 530.0
+        },
+        {
+          "name": "Pytest shard 1/8",
+          "conclusion": "success",
+          "started_at": "2026-12-22T05:10:35Z",
+          "completed_at": "2026-12-22T05:11:21Z",
+          "duration_seconds": 46.0
+        },
+        {
+          "name": "Pytest shard 6/8",
+          "conclusion": "success",
+          "started_at": "2026-12-22T05:10:37Z",
+          "completed_at": "2026-12-22T05:25:09Z",
+          "duration_seconds": 872.0
+        },
+        {
+          "name": "Pytest shard 3/8",
+          "conclusion": "success",
+          "started_at": "2026-12-22T05:10:37Z",
+          "completed_at": "2026-12-22T05:12:57Z",
+          "duration_seconds": 140.0
+        },
+        {
+          "name": "Full validation",
+          "conclusion": "success",
+          "started_at": "2026-12-22T05:25:16Z",
+          "completed_at": "2026-12-22T05:25:19Z",
+          "duration_seconds": 3.0
+        }
+      ]
+    },
+    {
+      "run_id": 50980974426,
+      "attempt": 1,
+      "label": "sharded run balanced with CI durations; shard 6 failed",
+      "workflow": "CI",
+      "head_sha": "04bf55785980dea2665fd80c29a833bc3f6ecf70",
+      "head_branch": "engineering/ci-optimization",
+      "conclusion": "failure",
+      "url": "https://github.com/heyronith/routerinterp/actions/runs/50980974426",
+      "wall_clock_seconds_first_job_start_to_last_job_end": 484.0,
+      "runner_minutes": 44.82,
+      "billed_minutes_rounded_up_per_job": 50,
+      "potential_private_repository_linux_cost_usd_at_0.008_per_minute": 0.4,
+      "jobs": [
+        {
+          "name": "Shard coverage",
+          "conclusion": "success",
+          "started_at": "2026-12-22T05:26:43Z",
+          "completed_at": "2026-12-22T05:27:53Z",
+          "duration_seconds": 70.0
+        },
+        {
+          "name": "Pytest shard 3/8",
+          "conclusion": "success",
+          "started_at": "2026-12-22T05:26:43Z",
+          "completed_at": "2026-12-22T05:34:38Z",
+          "duration_seconds": 475.0
+        },
+        {
+          "name": "Pytest shard 6/8",
+          "conclusion": "failure",
+          "started_at": "2026-12-22T05:26:50Z",
+          "completed_at": "2026-12-22T05:28:49Z",
+          "duration_seconds": 119.0
+        },
+        {
+          "name": "Pytest shard 4/8",
+          "conclusion": "success",
+          "started_at": "2026-12-22T05:26:42Z",
+          "completed_at": "2026-12-22T05:34:05Z",
+          "duration_seconds": 443.0
+        },
+        {
+          "name": "Pytest shard 5/8",
+          "conclusion": "success",
+          "started_at": "2026-12-22T05:26:50Z",
+          "completed_at": "2026-12-22T05:34:15Z",
+          "duration_seconds": 445.0
+        },
+        {
+          "name": "Ruff",
+          "conclusion": "success",
+          "started_at": "2026-12-22T05:26:42Z",
+          "completed_at": "2026-12-22T05:27:19Z",
+          "duration_seconds": 37.0
+        },
+        {
+          "name": "Pytest shard 2/8",
+          "conclusion": "success",
+          "started_at": "2026-12-22T05:26:42Z",
+          "completed_at": "2026-12-22T05:33:02Z",
+          "duration_seconds": 380.0
+        },
+        {
+          "name": "Pytest shard 1/8",
+          "conclusion": "success",
+          "started_at": "2026-12-22T05:26:42Z",
+          "completed_at": "2026-12-22T05:33:25Z",
+          "duration_seconds": 403.0
+        },
+        {
+          "name": "Pytest shard 7/8",
+          "conclusion": "success",
+          "started_at": "2026-12-22T05:26:44Z",
+          "completed_at": "2026-12-22T05:29:34Z",
+          "duration_seconds": 170.0
+        },
+        {
+          "name": "Pytest shard 8/8",
+          "conclusion": "success",
+          "started_at": "2026-12-22T05:26:42Z",
+          "completed_at": "2026-12-22T05:29:06Z",
+          "duration_seconds": 144.0
+        },
+        {
+          "name": "Full validation",
+          "conclusion": "failure",
+          "started_at": "2026-12-22T05:34:43Z",
+          "completed_at": "2026-12-22T05:34:46Z",
+          "duration_seconds": 3.0
+        }
+      ]
+    },
+    {
+      "run_id": 50982466944,
+      "attempt": 1,
+      "label": "file-grouped shards, attempt 1",
+      "workflow": "CI",
+      "head_sha": "ca800c094c50e130ce6ba84368c713682e2c0ef4",
+      "head_branch": "engineering/ci-optimization",
+      "conclusion": "success",
+      "url": "https://github.com/heyronith/routerinterp/actions/runs/50982466944",
+      "wall_clock_seconds_first_job_start_to_last_job_end": 729.0,
+      "runner_minutes": 50.83,
+      "billed_minutes_rounded_up_per_job": 56,
+      "potential_private_repository_linux_cost_usd_at_0.008_per_minute": 0.448,
+      "jobs": [
+        {
+          "name": "Ruff",
+          "conclusion": "success",
+          "started_at": "2026-12-22T05:36:27Z",
+          "completed_at": "2026-12-22T05:37:20Z",
+          "duration_seconds": 53.0
+        },
+        {
+          "name": "Shard coverage",
+          "conclusion": "success",
+          "started_at": "2026-12-22T05:36:26Z",
+          "completed_at": "2026-12-22T05:37:17Z",
+          "duration_seconds": 51.0
+        },
+        {
+          "name": "Pytest shard 5/8",
+          "conclusion": "success",
+          "started_at": "2026-12-22T05:36:43Z",
+          "completed_at": "2026-12-22T05:43:56Z",
+          "duration_seconds": 433.0
+        },
+        {
+          "name": "Pytest shard 2/8",
+          "conclusion": "success",
+          "started_at": "2026-12-22T05:36:28Z",
+          "completed_at": "2026-12-22T05:48:27Z",
+          "duration_seconds": 719.0
+        },
+        {
+          "name": "Pytest shard 4/8",
+          "conclusion": "success",
+          "started_at": "2026-12-22T05:36:27Z",
+          "completed_at": "2026-12-22T05:40:38Z",
+          "duration_seconds": 251.0
+        },
+        {
+          "name": "Pytest shard 7/8",
+          "conclusion": "success",
+          "started_at": "2026-12-22T05:36:28Z",
+          "completed_at": "2026-12-22T05:39:16Z",
+          "duration_seconds": 168.0
+        },
+        {
+          "name": "Pytest shard 3/8",
+          "conclusion": "success",
+          "started_at": "2026-12-22T05:36:28Z",
+          "completed_at": "2026-12-22T05:47:27Z",
+          "duration_seconds": 659.0
+        },
+        {
+          "name": "Pytest shard 1/8",
+          "conclusion": "success",
+          "started_at": "2026-12-22T05:36:42Z",
+          "completed_at": "2026-12-22T05:44:01Z",
+          "duration_seconds": 439.0
+        },
+        {
+          "name": "Pytest shard 8/8",
+          "conclusion": "success",
+          "started_at": "2026-12-22T05:36:28Z",
+          "completed_at": "2026-12-22T05:38:49Z",
+          "duration_seconds": 141.0
+        },
+        {
+          "name": "Pytest shard 6/8",
+          "conclusion": "success",
+          "started_at": "2026-12-22T05:36:28Z",
+          "completed_at": "2026-12-22T05:38:42Z",
+          "duration_seconds": 134.0
+        },
+        {
+          "name": "Full validation",
+          "conclusion": "success",
+          "started_at": "2026-12-22T05:48:33Z",
+          "completed_at": "2026-12-22T05:48:35Z",
+          "duration_seconds": 2.0
+        }
+      ]
+    },
+    {
+      "run_id": 50982466944,
+      "attempt": 2,
+      "label": "file-grouped shards, attempt 2",
+      "workflow": "CI",
+      "head_sha": "ca800c094c50e130ce6ba84368c713682e2c0ef4",
+      "head_branch": "engineering/ci-optimization",
+      "conclusion": "success",
+      "url": "https://github.com/heyronith/routerinterp/actions/runs/50982466944/attempts/2",
+      "wall_clock_seconds_first_job_start_to_last_job_end": 506.0,
+      "runner_minutes": 46.65,
+      "billed_minutes_rounded_up_per_job": 54,
+      "potential_private_repository_linux_cost_usd_at_0.008_per_minute": 0.432,
+      "jobs": [
+        {
+          "name": "Ruff",
+          "conclusion": "success",
+          "started_at": "2026-12-22T05:50:05Z",
+          "completed_at": "2026-12-22T05:50:48Z",
+          "duration_seconds": 43.0
+        },
+        {
+          "name": "Pytest shard 6/8",
+          "conclusion": "success",
+          "started_at": "2026-12-22T05:50:05Z",
+          "completed_at": "2026-12-22T05:52:22Z",
+          "duration_seconds": 137.0
+        },
+        {
+          "name": "Shard coverage",
+          "conclusion": "success",
+          "started_at": "2026-12-22T05:50:21Z",
+          "completed_at": "2026-12-22T05:51:30Z",
+          "duration_seconds": 69.0
+        },
+        {
+          "name": "Pytest shard 3/8",
+          "conclusion": "success",
+          "started_at": "2026-12-22T05:50:05Z",
+          "completed_at": "2026-12-22T05:57:09Z",
+          "duration_seconds": 424.0
+        },
+        {
+          "name": "Pytest shard 4/8",
+          "conclusion": "success",
+          "started_at": "2026-12-22T05:50:12Z",
+          "completed_at": "2026-12-22T05:58:07Z",
+          "duration_seconds": 475.0
+        },
+        {
+          "name": "Pytest shard 2/8",
+          "conclusion": "success",
+          "started_at": "2026-12-22T05:50:05Z",
+          "completed_at": "2026-12-22T05:57:21Z",
+          "duration_seconds": 436.0
+        },
+        {
+          "name": "Pytest shard 7/8",
+          "conclusion": "success",
+          "started_at": "2026-12-22T05:50:05Z",
+          "completed_at": "2026-12-22T05:52:27Z",
+          "duration_seconds": 142.0
+        },
+        {
+          "name": "Pytest shard 8/8",
+          "conclusion": "success",
+          "started_at": "2026-12-22T05:50:05Z",
+          "completed_at": "2026-12-22T05:52:29Z",
+          "duration_seconds": 144.0
+        },
+        {
+          "name": "Pytest shard 1/8",
+          "conclusion": "success",
+          "started_at": "2026-12-22T05:50:06Z",
+          "completed_at": "2026-12-22T05:58:23Z",
+          "duration_seconds": 497.0
+        },
+        {
+          "name": "Pytest shard 5/8",
+          "conclusion": "success",
+          "started_at": "2026-12-22T05:50:16Z",
+          "completed_at": "2026-12-22T05:57:25Z",
+          "duration_seconds": 429.0
+        },
+        {
+          "name": "Full validation",
+          "conclusion": "success",
+          "started_at": "2026-12-22T05:58:28Z",
+          "completed_at": "2026-12-22T05:58:31Z",
+          "duration_seconds": 3.0
+        }
+      ]
+    },
+    {
+      "run_id": 50978435169,
+      "attempt": 1,
+      "label": "fast validation",
+      "workflow": "Fast validation",
+      "head_sha": "de4211601b2c01712701fdfcdd9455b7175a1201",
+      "head_branch": "engineering/ci-optimization",
+      "conclusion": "success",
+      "url": "https://github.com/heyronith/routerinterp/actions/runs/50978435169",
+      "wall_clock_seconds_first_job_start_to_last_job_end": 85.0,
+      "runner_minutes": 1.42,
+      "billed_minutes_rounded_up_per_job": 2,
+      "potential_private_repository_linux_cost_usd_at_0.008_per_minute": 0.016,
+      "jobs": [
+        {
+          "name": "Fast validation",
+          "conclusion": "success",
+          "started_at": "2026-12-22T05:10:25Z",
+          "completed_at": "2026-12-22T05:11:50Z",
+          "duration_seconds": 85.0
+        }
+      ]
+    },
+    {
+      "run_id": 50978506807,
+      "attempt": 1,
+      "label": "fast validation",
+      "workflow": "Fast validation",
+      "head_sha": "2b9e1b03ee9e5dc9a2040d5dd7f9925213ad3a4f",
+      "head_branch": "engineering/ci-optimization",
+      "conclusion": "success",
+      "url": "https://github.com/heyronith/routerinterp/actions/runs/50978506807",
+      "wall_clock_seconds_first_job_start_to_last_job_end": 113.0,
+      "runner_minutes": 1.88,
+      "billed_minutes_rounded_up_per_job": 2,
+      "potential_private_repository_linux_cost_usd_at_0.008_per_minute": 0.016,
+      "jobs": [
+        {
+          "name": "Fast validation",
+          "conclusion": "success",
+          "started_at": "2026-12-22T05:10:36Z",
+          "completed_at": "2026-12-22T05:12:29Z",
+          "duration_seconds": 113.0
+        }
+      ]
+    },
+    {
+      "run_id": 50980974355,
+      "attempt": 1,
+      "label": "fast validation",
+      "workflow": "Fast validation",
+      "head_sha": "04bf55785980dea2665fd80c29a833bc3f6ecf70",
+      "head_branch": "engineering/ci-optimization",
+      "conclusion": "success",
+      "url": "https://github.com/heyronith/routerinterp/actions/runs/50980974355",
+      "wall_clock_seconds_first_job_start_to_last_job_end": 82.0,
+      "runner_minutes": 1.37,
+      "billed_minutes_rounded_up_per_job": 2,
+      "potential_private_repository_linux_cost_usd_at_0.008_per_minute": 0.016,
+      "jobs": [
+        {
+          "name": "Fast validation",
+          "conclusion": "success",
+          "started_at": "2026-12-22T05:26:42Z",
+          "completed_at": "2026-12-22T05:28:04Z",
+          "duration_seconds": 82.0
+        }
+      ]
+    },
+    {
+      "run_id": 50982466959,
+      "attempt": 1,
+      "label": "fast validation, attempt 1",
+      "workflow": "Fast validation",
+      "head_sha": "ca800c094c50e130ce6ba84368c713682e2c0ef4",
+      "head_branch": "engineering/ci-optimization",
+      "conclusion": "success",
+      "url": "https://github.com/heyronith/routerinterp/actions/runs/50982466959",
+      "wall_clock_seconds_first_job_start_to_last_job_end": 78.0,
+      "runner_minutes": 1.3,
+      "billed_minutes_rounded_up_per_job": 2,
+      "potential_private_repository_linux_cost_usd_at_0.008_per_minute": 0.016,
+      "jobs": [
+        {
+          "name": "Fast validation",
+          "conclusion": "success",
+          "started_at": "2026-12-22T05:36:27Z",
+          "completed_at": "2026-12-22T05:37:45Z",
+          "duration_seconds": 78.0
+        }
+      ]
+    },
+    {
+      "run_id": 50982466959,
+      "attempt": 2,
+      "label": "fast validation, attempt 2",
+      "workflow": "Fast validation",
+      "head_sha": "ca800c094c50e130ce6ba84368c713682e2c0ef4",
+      "head_branch": "engineering/ci-optimization",
+      "conclusion": "success",
+      "url": "https://github.com/heyronith/routerinterp/actions/runs/50982466959/attempts/2",
+      "wall_clock_seconds_first_job_start_to_last_job_end": 91.0,
+      "runner_minutes": 1.52,
+      "billed_minutes_rounded_up_per_job": 2,
+      "potential_private_repository_linux_cost_usd_at_0.008_per_minute": 0.016,
+      "jobs": [
+        {
+          "name": "Fast validation",
+          "conclusion": "success",
+          "started_at": "2026-12-22T05:50:08Z",
+          "completed_at": "2026-12-22T05:51:39Z",
+          "duration_seconds": 91.0
+        }
+      ]
+    }
+  ]
+}

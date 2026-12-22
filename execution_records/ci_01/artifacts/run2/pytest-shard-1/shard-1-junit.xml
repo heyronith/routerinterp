@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="359.373" timestamp="2026-12-22T05:27:20.752438+00:00" hostname="runnervmee2he"><testcase classname="tests.test_ipr03_r4_acceptance" name="test_at5a_primary_residualized_directions_exported" time="355.169" /></testsuite></testsuites>
