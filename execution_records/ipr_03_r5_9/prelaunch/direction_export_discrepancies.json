@@ -1,0 +1,4692 @@
+{
+  "archived_partial_direction_files": 214,
+  "context": "Pre-launch local investigation of the four direction-export files that differed between the R5.8 partial exports and the local macOS aggregation-only test. These local runs are diagnostic and are not remote execution results. The archived R5.8 partial files were read and left unchanged.",
+  "direction_lock_acceptance": "pending comparison of the final R5.9 direction exports with the archived partial outputs",
+  "findings": [
+    "Linux arm64 with NumPy 2.5.5 and SciPy OpenBLAS 0.3.34.237.2 using the Neoverse V2 kernel reproduced the archived R5.8 desperation_orthogonal_to_relaxation.npy byte for byte.",
+    "On the same Linux arm64 runs, all 32 lexical direction hashes in lexical_desperation.json and all 32 lexical direction hashes in lexical_relaxation.json matched the archived R5.8 files. The remaining differences in those files are lexical predictability values, with maximum absolute difference 3.3306690738754696e-16, and one median pairwise cosine value.",
+    "macOS arm64 and Linux x86_64 differed from the archived orthogonal array in 183 of 1536 coordinates, with maximum absolute difference 6.938893903907228e-18, and differed in lexical direction coordinates.",
+    "Limiting the Linux arm64 container to 8 CPUs with 8 BLAS threads, or to 1 CPU with 1 BLAS thread, produced the same three differing files with the same hashes as the default Linux arm64 run. Thread count did not explain the remaining lexical predictability differences.",
+    "Setting OPENBLAS_CORETYPE=armv8 on Linux arm64 changed the orthogonal array and lexical direction coordinates relative to R5.8.",
+    "The cause of the lexical predictability differences between Linux arm64 and the archived R5.8 partial files remains unresolved before remote execution. The final comparison uses the R5.9 remote outputs.",
+    "No lexical or orthogonal normalization code was changed, and no tolerance was introduced."
+  ],
+  "implementation_paths": {
+    "desperation_orthogonal_to_relaxation.npy": "src/routerinterp/representations/ipr03_r2/nine_contrast.py computes the projection with np.dot and normalizes with float(np.linalg.norm(orth)).",
+    "directions_index.json": "Records lexical ensemble hashes, lexical predictability summaries and the orthogonal target hash, so it changes when those exports change.",
+    "lexical_desperation.json": "src/routerinterp/representations/ipr03_r1/lexical_controls.py normalizes lexical directions through unit_difference_of_means in src/routerinterp/representations/t011/linear.py, which uses float(np.linalg.norm(direction)). The file also stores correlations computed with np.corrcoef and matrix products.",
+    "lexical_relaxation.json": "Same lexical-control implementation as lexical_desperation.json."
+  },
+  "runs": {
+    "linux_arm64": {
+      "different_files": [
+        "directions_index.json",
+        "lexical_desperation.json",
+        "lexical_relaxation.json"
+      ],
+      "direction_files_compared": 214,
+      "environment": {
+        "blas": {
+          "detection method": "pkgconfig",
+          "found": true,
+          "include directory": "/opt/_internal/cpython-3.12.16/lib/python3.12/site-packages/scipy_openblas64/include",
+          "lib directory": "/opt/_internal/cpython-3.12.16/lib/python3.12/site-packages/scipy_openblas64/lib",
+          "name": "scipy-openblas",
+          "openblas configuration": "OpenBLAS 0.3.34.237.2  USE64BITINT DYNAMIC_ARCH NO_AFFINITY neoversev2 MAX_THREADS=64",
+          "pc file directory": "/project/.openblas",
+          "version": "0.3.34.237.2"
+        },
+        "machine": "aarch64",
+        "numpy": "2.5.5",
+        "platform": "Linux-7.0.12-linuxkit-aarch64-with-glibc2.41",
+        "python": "3.12.16"
+      },
+      "file_hashes": {
+        "desperation_orthogonal_to_relaxation.npy": {
+          "identical": true,
+          "local_sha256": "70db4e1785488e0e2eb77c51d0ef24b873dc314c5db4cb32a6473d4597ec8a01",
+          "r58_partial_sha256": "70db4e1785488e0e2eb77c51d0ef24b873dc314c5db4cb32a6473d4597ec8a01"
+        },
+        "directions_index.json": {
+          "identical": false,
+          "local_sha256": "e056e14b9ac31b143c1069a900f8d8f9817dcb086d79d7671f7bcb3e96ba15a3",
+          "r58_partial_sha256": "7f83bf505428f5e0d673b46d19ac1040cdc12d5e1c3d23903b36c07093204fab"
+        },
+        "lexical_desperation.json": {
+          "identical": false,
+          "local_sha256": "f547d768410ac3acb7de3e58b003c86884e70348caa078fc897b49fbe3508768",
+          "r58_partial_sha256": "71f81116943f5818cc9b0d059d46c1a755cb66c858e62c9d332118d018d31f29"
+        },
+        "lexical_relaxation.json": {
+          "identical": false,
+          "local_sha256": "14ee6d926152061ed66b0b34cfdcaf6ea74d587d49240d0e08f3a47b76cebd25",
+          "r58_partial_sha256": "81426a4eee337fb04241d2f255b5366a582648f381799901fff1e8e898ec8f5e"
+        }
+      },
+      "identical_files": 211,
+      "json_differences": {
+        "directions_index.json": {
+          "details": [
+            {
+              "local": 0.01752229029795564,
+              "path": "/lexical_controls/desperation/min_held_out_lexical_predictability",
+              "r58": 0.017522290297955705
+            },
+            {
+              "local": 0.2711040516606887,
+              "path": "/lexical_controls/relaxation/median_pairwise_abs_cosine",
+              "r58": 0.27110405166068874
+            },
+            {
+              "local": 0.0025547766290146376,
+              "path": "/lexical_controls/relaxation/min_held_out_lexical_predictability",
+              "r58": 0.0025547766290144797
+            }
+          ],
+          "differences_by_field": {
+            "median_pairwise_abs_cosine": 1,
+            "min_held_out_lexical_predictability": 2
+          },
+          "maximum_absolute_numeric_difference": 1.5785983631388945e-16,
+          "n_differences": 3
+        },
+        "lexical_desperation.json": {
+          "details": [
+            {
+              "local": 0.09165488640212116,
+              "path": "/directions/0/held_out_lexical_predictability",
+              "r58": 0.09165488640212115
+            },
+            {
+              "local": 0.48045334569806636,
+              "path": "/directions/0/lexical_predictability_proxy",
+              "r58": 0.4804533456980665
+            },
+            {
+              "local": 0.1508848300467324,
+              "path": "/directions/1/held_out_lexical_predictability",
+              "r58": 0.15088483004673242
+            },
+            {
+              "local": 0.33696563899285914,
+              "path": "/directions/1/lexical_predictability_proxy",
+              "r58": 0.3369656389928592
+            },
+            {
+              "local": 0.12068589170774145,
+              "path": "/directions/2/held_out_lexical_predictability",
+              "r58": 0.1206858917077416
+            },
+            {
+              "local": 0.4320171885228462,
+              "path": "/directions/2/lexical_predictability_proxy",
+              "r58": 0.4320171885228461
+            },
+            {
+              "local": 0.39931672521933387,
+              "path": "/directions/3/lexical_predictability_proxy",
+              "r58": 0.399316725219334
+            },
+            {
+              "local": 0.1143253246975653,
+              "path": "/directions/4/held_out_lexical_predictability",
+              "r58": 0.11432532469756529
+            },
+            {
+              "local": 0.1353984668547382,
+              "path": "/directions/5/held_out_lexical_predictability",
+              "r58": 0.13539846685473816
+            },
+            {
+              "local": 0.27248858489654476,
+              "path": "/directions/5/lexical_predictability_proxy",
+              "r58": 0.2724885848965448
+            },
+            {
+              "local": 0.01752229029795564,
+              "path": "/directions/6/held_out_lexical_predictability",
+              "r58": 0.017522290297955705
+            },
+            {
+              "local": 0.38663813757970067,
+              "path": "/directions/6/lexical_predictability_proxy",
+              "r58": 0.386638137579701
+            },
+            {
+              "local": 0.13522634689961913,
+              "path": "/directions/7/held_out_lexical_predictability",
+              "r58": 0.1352263468996191
+            },
+            {
+              "local": 0.44760251256820766,
+              "path": "/directions/7/lexical_predictability_proxy",
+              "r58": 0.4476025125682077
+            },
+            {
+              "local": 0.1838650037902643,
+              "path": "/directions/8/held_out_lexical_predictability",
+              "r58": 0.18386500379026424
+            },
+            {
+              "local": 0.3385186571043788,
+              "path": "/directions/8/lexical_predictability_proxy",
+              "r58": 0.33851865710437884
+            },
+            {
+              "local": 0.10460415200820382,
+              "path": "/directions/9/held_out_lexical_predictability",
+              "r58": 0.1046041520082039
+            },
+            {
+              "local": 0.08176328127199588,
+              "path": "/directions/10/held_out_lexical_predictability",
+              "r58": 0.08176328127199597
+            },
+            {
+              "local": 0.38798407856032857,
+              "path": "/directions/10/lexical_predictability_proxy",
+              "r58": 0.38798407856032874
+            },
+            {
+              "local": 0.09343767090521654,
+              "path": "/directions/11/held_out_lexical_predictability",
+              "r58": 0.0934376709052166
+            },
+            {
+              "local": 0.3753485988647682,
+              "path": "/directions/11/lexical_predictability_proxy",
+              "r58": 0.37534859886476807
+            },
+            {
+              "local": 0.425675961933599,
+              "path": "/directions/12/lexical_predictability_proxy",
+              "r58": 0.42567596193359897
+            },
+            {
+              "local": 0.12038048182467173,
+              "path": "/directions/13/held_out_lexical_predictability",
+              "r58": 0.1203804818246718
+            },
+            {
+              "local": 0.3926413858859632,
+              "path": "/directions/13/lexical_predictability_proxy",
+              "r58": 0.39264138588596315
+            },
+            {
+              "local": 0.06101411156445733,
+              "path": "/directions/14/held_out_lexical_predictability",
+              "r58": 0.061014111564457234
+            },
+            {
+              "local": 0.33930145839237136,
+              "path": "/directions/14/lexical_predictability_proxy",
+              "r58": 0.33930145839237114
+            },
+            {
+              "local": 0.14570665147618694,
+              "path": "/directions/15/held_out_lexical_predictability",
+              "r58": 0.14570665147618708
+            },
+            {
+              "local": 0.27628796802558925,
+              "path": "/directions/15/lexical_predictability_proxy",
+              "r58": 0.2762879680255894
+            },
+            {
+              "local": 0.03918715852826563,
+              "path": "/directions/16/held_out_lexical_predictability",
+              "r58": 0.03918715852826572
+            },
+            {
+              "local": 0.35615419623440714,
+              "path": "/directions/16/lexical_predictability_proxy",
+              "r58": 0.35615419623440703
+            },
+            {
+              "local": 0.09297123897084038,
+              "path": "/directions/17/held_out_lexical_predictability",
+              "r58": 0.09297123897084011
+            },
+            {
+              "local": 0.35208444921463006,
+              "path": "/directions/17/lexical_predictability_proxy",
+              "r58": 0.35208444921463017
+            },
+            {
+              "local": 0.10114197086486293,
+              "path": "/directions/18/held_out_lexical_predictability",
+              "r58": 0.10114197086486304
+            },
+            {
+              "local": 0.3120413968819548,
+              "path": "/directions/18/lexical_predictability_proxy",
+              "r58": 0.3120413968819549
+            },
+            {
+              "local": 0.08597702806039861,
+              "path": "/directions/19/held_out_lexical_predictability",
+              "r58": 0.08597702806039872
+            },
+            {
+              "local": 0.13356135244840683,
+              "path": "/directions/20/held_out_lexical_predictability",
+              "r58": 0.1335613524484069
+            },
+            {
+              "local": 0.1396637514846813,
+              "path": "/directions/21/held_out_lexical_predictability",
+              "r58": 0.13966375148468124
+            },
+            {
+              "local": 0.33192480971061367,
+              "path": "/directions/21/lexical_predictability_proxy",
+              "r58": 0.3319248097106137
+            },
+            {
+              "local": 0.16560443892702337,
+              "path": "/directions/22/held_out_lexical_predictability",
+              "r58": 0.16560443892702326
+            },
+            {
+              "local": 0.16591043262200753,
+              "path": "/directions/23/held_out_lexical_predictability",
+              "r58": 0.16591043262200741
+            },
+            {
+              "local": 0.055774723394137374,
+              "path": "/directions/24/held_out_lexical_predictability",
+              "r58": 0.055774723394137395
+            },
+            {
+              "local": 0.27306471042455654,
+              "path": "/directions/24/lexical_predictability_proxy",
+              "r58": 0.27306471042455666
+            },
+            {
+              "local": 0.1408536684912525,
+              "path": "/directions/25/held_out_lexical_predictability",
+              "r58": 0.1408536684912527
+            },
+            {
+              "local": 0.3718844308219898,
+              "path": "/directions/25/lexical_predictability_proxy",
+              "r58": 0.37188443082198974
+            },
+            {
+              "local": 0.18379738053828268,
+              "path": "/directions/26/held_out_lexical_predictability",
+              "r58": 0.1837973805382828
+            },
+            {
+              "local": 0.4100935064827933,
+              "path": "/directions/26/lexical_predictability_proxy",
+              "r58": 0.41009350648279314
+            },
+            {
+              "local": 0.06944748177182432,
+              "path": "/directions/27/held_out_lexical_predictability",
+              "r58": 0.06944748177182429
+            },
+            {
+              "local": 0.40090917973876056,
+              "path": "/directions/27/lexical_predictability_proxy",
+              "r58": 0.40090917973876067
+            },
+            {
+              "local": 0.16274955988481185,
+              "path": "/directions/28/held_out_lexical_predictability",
+              "r58": 0.16274955988481182
+            },
+            {
+              "local": 0.09223440488374186,
+              "path": "/directions/29/held_out_lexical_predictability",
+              "r58": 0.0922344048837419
+            },
+            {
+              "local": 0.09533082263039142,
+              "path": "/directions/30/held_out_lexical_predictability",
+              "r58": 0.09533082263039143
+            },
+            {
+              "local": 0.32858641188234217,
+              "path": "/directions/30/lexical_predictability_proxy",
+              "r58": 0.3285864118823422
+            },
+            {
+              "local": 0.09331916102739175,
+              "path": "/directions/31/held_out_lexical_predictability",
+              "r58": 0.09331916102739186
+            },
+            {
+              "local": 0.41783727564953127,
+              "path": "/directions/31/lexical_predictability_proxy",
+              "r58": 0.41783727564953116
+            }
+          ],
+          "differences_by_field": {
+            "held_out_lexical_predictability": 30,
+            "lexical_predictability_proxy": 24
+          },
+          "ensemble_sha256_local": "3435c4624f17ce32f69db6372b1aec619f3e12839abca24448c76342facefcdf",
+          "ensemble_sha256_r58": "3435c4624f17ce32f69db6372b1aec619f3e12839abca24448c76342facefcdf",
+          "identical_lexical_direction_hashes": 32,
+          "lexical_directions": 32,
+          "maximum_absolute_numeric_difference": 3.3306690738754696e-16,
+          "n_differences": 54
+        },
+        "lexical_relaxation.json": {
+          "details": [
+            {
+              "local": 0.13423155411949458,
+              "path": "/directions/0/held_out_lexical_predictability",
+              "r58": 0.1342315541194947
+            },
+            {
+              "local": 0.051677571478427144,
+              "path": "/directions/1/held_out_lexical_predictability",
+              "r58": 0.051677571478427234
+            },
+            {
+              "local": 0.10942177879700478,
+              "path": "/directions/2/held_out_lexical_predictability",
+              "r58": 0.10942177879700486
+            },
+            {
+              "local": 0.30690930390848287,
+              "path": "/directions/2/lexical_predictability_proxy",
+              "r58": 0.306909303908483
+            },
+            {
+              "local": 0.15804677799332334,
+              "path": "/directions/3/held_out_lexical_predictability",
+              "r58": 0.15804677799332356
+            },
+            {
+              "local": 0.1993471139013483,
+              "path": "/directions/4/held_out_lexical_predictability",
+              "r58": 0.1993471139013481
+            },
+            {
+              "local": 0.3562702482157572,
+              "path": "/directions/4/lexical_predictability_proxy",
+              "r58": 0.35627024821575715
+            },
+            {
+              "local": 0.005517917146233763,
+              "path": "/directions/6/held_out_lexical_predictability",
+              "r58": 0.005517917146233735
+            },
+            {
+              "local": 0.42765836936048324,
+              "path": "/directions/6/lexical_predictability_proxy",
+              "r58": 0.4276583693604832
+            },
+            {
+              "local": 0.04261107850589427,
+              "path": "/directions/7/held_out_lexical_predictability",
+              "r58": 0.04261107850589431
+            },
+            {
+              "local": 0.41733048322783084,
+              "path": "/directions/7/lexical_predictability_proxy",
+              "r58": 0.41733048322783073
+            },
+            {
+              "local": 0.1670721088732475,
+              "path": "/directions/8/held_out_lexical_predictability",
+              "r58": 0.16707210887324725
+            },
+            {
+              "local": 0.40451033125860414,
+              "path": "/directions/8/lexical_predictability_proxy",
+              "r58": 0.4045103312586038
+            },
+            {
+              "local": 0.0025547766290146376,
+              "path": "/directions/9/held_out_lexical_predictability",
+              "r58": 0.0025547766290144797
+            },
+            {
+              "local": 0.5515014781555218,
+              "path": "/directions/9/lexical_predictability_proxy",
+              "r58": 0.5515014781555221
+            },
+            {
+              "local": 0.005523988628195471,
+              "path": "/directions/10/held_out_lexical_predictability",
+              "r58": 0.005523988628195472
+            },
+            {
+              "local": 0.02555237253118803,
+              "path": "/directions/11/held_out_lexical_predictability",
+              "r58": 0.02555237253118826
+            },
+            {
+              "local": 0.32174102667541044,
+              "path": "/directions/11/lexical_predictability_proxy",
+              "r58": 0.3217410266754104
+            },
+            {
+              "local": 0.10133359542244604,
+              "path": "/directions/12/held_out_lexical_predictability",
+              "r58": 0.10133359542244608
+            },
+            {
+              "local": 0.36372908338216897,
+              "path": "/directions/12/lexical_predictability_proxy",
+              "r58": 0.363729083382169
+            },
+            {
+              "local": 0.05645934388700754,
+              "path": "/directions/13/held_out_lexical_predictability",
+              "r58": 0.056459343887007345
+            },
+            {
+              "local": 0.030457521521759765,
+              "path": "/directions/14/held_out_lexical_predictability",
+              "r58": 0.03045752152175959
+            },
+            {
+              "local": 0.4745521805276582,
+              "path": "/directions/14/lexical_predictability_proxy",
+              "r58": 0.47455218052765796
+            },
+            {
+              "local": 0.06558513699883689,
+              "path": "/directions/15/held_out_lexical_predictability",
+              "r58": 0.06558513699883685
+            },
+            {
+              "local": 0.39892365889273407,
+              "path": "/directions/15/lexical_predictability_proxy",
+              "r58": 0.3989236588927341
+            },
+            {
+              "local": 0.054545115399158246,
+              "path": "/directions/16/held_out_lexical_predictability",
+              "r58": 0.05454511539915822
+            },
+            {
+              "local": 0.4169721526273646,
+              "path": "/directions/16/lexical_predictability_proxy",
+              "r58": 0.41697215262736476
+            },
+            {
+              "local": 0.2220316498991145,
+              "path": "/directions/17/held_out_lexical_predictability",
+              "r58": 0.22203164989911436
+            },
+            {
+              "local": 0.5167826959769442,
+              "path": "/directions/17/lexical_predictability_proxy",
+              "r58": 0.5167826959769444
+            },
+            {
+              "local": 0.08527192464256796,
+              "path": "/directions/18/held_out_lexical_predictability",
+              "r58": 0.08527192464256782
+            },
+            {
+              "local": 0.03142028188629939,
+              "path": "/directions/19/held_out_lexical_predictability",
+              "r58": 0.0314202818862995
+            },
+            {
+              "local": 0.3256089652697048,
+              "path": "/directions/19/lexical_predictability_proxy",
+              "r58": 0.32560896526970473
+            },
+            {
+              "local": 0.027762541469416518,
+              "path": "/directions/20/held_out_lexical_predictability",
+              "r58": 0.027762541469416608
+            },
+            {
+              "local": 0.3031100493146383,
+              "path": "/directions/20/lexical_predictability_proxy",
+              "r58": 0.3031100493146382
+            },
+            {
+              "local": 0.19466779331151227,
+              "path": "/directions/21/held_out_lexical_predictability",
+              "r58": 0.19466779331151243
+            },
+            {
+              "local": 0.42074322111673434,
+              "path": "/directions/21/lexical_predictability_proxy",
+              "r58": 0.42074322111673423
+            },
+            {
+              "local": 0.0258689955381048,
+              "path": "/directions/22/held_out_lexical_predictability",
+              "r58": 0.02586899553810485
+            },
+            {
+              "local": 0.002791160326991591,
+              "path": "/directions/23/held_out_lexical_predictability",
+              "r58": 0.0027911603269916096
+            },
+            {
+              "local": 0.4704037982150774,
+              "path": "/directions/23/lexical_predictability_proxy",
+              "r58": 0.47040379821507744
+            },
+            {
+              "local": 0.2228188469471959,
+              "path": "/directions/24/held_out_lexical_predictability",
+              "r58": 0.22281884694719598
+            },
+            {
+              "local": 0.3845693238973856,
+              "path": "/directions/24/lexical_predictability_proxy",
+              "r58": 0.3845693238973853
+            },
+            {
+              "local": 0.4089456273531245,
+              "path": "/directions/25/lexical_predictability_proxy",
+              "r58": 0.4089456273531246
+            },
+            {
+              "local": 0.08125809085265667,
+              "path": "/directions/26/held_out_lexical_predictability",
+              "r58": 0.08125809085265664
+            },
+            {
+              "local": 0.1424280734153979,
+              "path": "/directions/27/held_out_lexical_predictability",
+              "r58": 0.14242807341539787
+            },
+            {
+              "local": 0.38916773495378565,
+              "path": "/directions/27/lexical_predictability_proxy",
+              "r58": 0.3891677349537855
+            },
+            {
+              "local": 0.028429210470791798,
+              "path": "/directions/28/held_out_lexical_predictability",
+              "r58": 0.02842921047079167
+            },
+            {
+              "local": 0.5410167974606428,
+              "path": "/directions/28/lexical_predictability_proxy",
+              "r58": 0.5410167974606427
+            },
+            {
+              "local": 0.07975476904711784,
+              "path": "/directions/29/held_out_lexical_predictability",
+              "r58": 0.07975476904711803
+            },
+            {
+              "local": 0.3651572803886322,
+              "path": "/directions/29/lexical_predictability_proxy",
+              "r58": 0.36515728038863204
+            },
+            {
+              "local": 0.052356987976012855,
+              "path": "/directions/30/held_out_lexical_predictability",
+              "r58": 0.05235698797601292
+            },
+            {
+              "local": 0.3716489919458827,
+              "path": "/directions/30/lexical_predictability_proxy",
+              "r58": 0.37164899194588286
+            },
+            {
+              "local": 0.1479323112628419,
+              "path": "/directions/31/held_out_lexical_predictability",
+              "r58": 0.14793231126284187
+            },
+            {
+              "local": 0.39451755847444936,
+              "path": "/directions/31/lexical_predictability_proxy",
+              "r58": 0.39451755847444947
+            },
+            {
+              "local": 0.2711040516606887,
+              "path": "/median_pairwise_abs_cosine",
+              "r58": 0.27110405166068874
+            }
+          ],
+          "differences_by_field": {
+            "held_out_lexical_predictability": 30,
+            "lexical_predictability_proxy": 23,
+            "median_pairwise_abs_cosine": 1
+          },
+          "ensemble_sha256_local": "bea16757430f361ee277cdb235e4d5c55659add135ecbcb6743d47450675a53b",
+          "ensemble_sha256_r58": "bea16757430f361ee277cdb235e4d5c55659add135ecbcb6743d47450675a53b",
+          "identical_lexical_direction_hashes": 32,
+          "lexical_directions": 32,
+          "maximum_absolute_numeric_difference": 3.3306690738754696e-16,
+          "n_differences": 54
+        }
+      },
+      "missing_files": [],
+      "orthogonal_array_comparison": {
+        "coordinates_that_differ": 0,
+        "cosine_similarity": 1.0000000000000002,
+        "dtype": "float64",
+        "l2_difference": 0.0,
+        "maximum_absolute_difference": 0.0,
+        "shape": [
+          1536
+        ]
+      }
+    },
+    "linux_arm64_1_cpu_1_blas_thread": {
+      "different_files": [
+        "directions_index.json",
+        "lexical_desperation.json",
+        "lexical_relaxation.json"
+      ],
+      "direction_files_compared": 214,
+      "environment": {
+        "blas": {
+          "detection method": "pkgconfig",
+          "found": true,
+          "include directory": "/opt/_internal/cpython-3.12.16/lib/python3.12/site-packages/scipy_openblas64/include",
+          "lib directory": "/opt/_internal/cpython-3.12.16/lib/python3.12/site-packages/scipy_openblas64/lib",
+          "name": "scipy-openblas",
+          "openblas configuration": "OpenBLAS 0.3.34.237.2  USE64BITINT DYNAMIC_ARCH NO_AFFINITY neoversev2 MAX_THREADS=64",
+          "pc file directory": "/project/.openblas",
+          "version": "0.3.34.237.2"
+        },
+        "machine": "aarch64",
+        "numpy": "2.5.5",
+        "platform": "Linux-7.0.12-linuxkit-aarch64-with-glibc2.41",
+        "python": "3.12.16"
+      },
+      "file_hashes": {
+        "desperation_orthogonal_to_relaxation.npy": {
+          "identical": true,
+          "local_sha256": "70db4e1785488e0e2eb77c51d0ef24b873dc314c5db4cb32a6473d4597ec8a01",
+          "r58_partial_sha256": "70db4e1785488e0e2eb77c51d0ef24b873dc314c5db4cb32a6473d4597ec8a01"
+        },
+        "directions_index.json": {
+          "identical": false,
+          "local_sha256": "e056e14b9ac31b143c1069a900f8d8f9817dcb086d79d7671f7bcb3e96ba15a3",
+          "r58_partial_sha256": "7f83bf505428f5e0d673b46d19ac1040cdc12d5e1c3d23903b36c07093204fab"
+        },
+        "lexical_desperation.json": {
+          "identical": false,
+          "local_sha256": "f547d768410ac3acb7de3e58b003c86884e70348caa078fc897b49fbe3508768",
+          "r58_partial_sha256": "71f81116943f5818cc9b0d059d46c1a755cb66c858e62c9d332118d018d31f29"
+        },
+        "lexical_relaxation.json": {
+          "identical": false,
+          "local_sha256": "14ee6d926152061ed66b0b34cfdcaf6ea74d587d49240d0e08f3a47b76cebd25",
+          "r58_partial_sha256": "81426a4eee337fb04241d2f255b5366a582648f381799901fff1e8e898ec8f5e"
+        }
+      },
+      "identical_files": 211,
+      "json_differences": {
+        "directions_index.json": {
+          "details": [
+            {
+              "local": 0.01752229029795564,
+              "path": "/lexical_controls/desperation/min_held_out_lexical_predictability",
+              "r58": 0.017522290297955705
+            },
+            {
+              "local": 0.2711040516606887,
+              "path": "/lexical_controls/relaxation/median_pairwise_abs_cosine",
+              "r58": 0.27110405166068874
+            },
+            {
+              "local": 0.0025547766290146376,
+              "path": "/lexical_controls/relaxation/min_held_out_lexical_predictability",
+              "r58": 0.0025547766290144797
+            }
+          ],
+          "differences_by_field": {
+            "median_pairwise_abs_cosine": 1,
+            "min_held_out_lexical_predictability": 2
+          },
+          "maximum_absolute_numeric_difference": 1.5785983631388945e-16,
+          "n_differences": 3
+        },
+        "lexical_desperation.json": {
+          "details": [
+            {
+              "local": 0.09165488640212116,
+              "path": "/directions/0/held_out_lexical_predictability",
+              "r58": 0.09165488640212115
+            },
+            {
+              "local": 0.48045334569806636,
+              "path": "/directions/0/lexical_predictability_proxy",
+              "r58": 0.4804533456980665
+            },
+            {
+              "local": 0.1508848300467324,
+              "path": "/directions/1/held_out_lexical_predictability",
+              "r58": 0.15088483004673242
+            },
+            {
+              "local": 0.33696563899285914,
+              "path": "/directions/1/lexical_predictability_proxy",
+              "r58": 0.3369656389928592
+            },
+            {
+              "local": 0.12068589170774145,
+              "path": "/directions/2/held_out_lexical_predictability",
+              "r58": 0.1206858917077416
+            },
+            {
+              "local": 0.4320171885228462,
+              "path": "/directions/2/lexical_predictability_proxy",
+              "r58": 0.4320171885228461
+            },
+            {
+              "local": 0.39931672521933387,
+              "path": "/directions/3/lexical_predictability_proxy",
+              "r58": 0.399316725219334
+            },
+            {
+              "local": 0.1143253246975653,
+              "path": "/directions/4/held_out_lexical_predictability",
+              "r58": 0.11432532469756529
+            },
+            {
+              "local": 0.1353984668547382,
+              "path": "/directions/5/held_out_lexical_predictability",
+              "r58": 0.13539846685473816
+            },
+            {
+              "local": 0.27248858489654476,
+              "path": "/directions/5/lexical_predictability_proxy",
+              "r58": 0.2724885848965448
+            },
+            {
+              "local": 0.01752229029795564,
+              "path": "/directions/6/held_out_lexical_predictability",
+              "r58": 0.017522290297955705
+            },
+            {
+              "local": 0.38663813757970067,
+              "path": "/directions/6/lexical_predictability_proxy",
+              "r58": 0.386638137579701
+            },
+            {
+              "local": 0.13522634689961913,
+              "path": "/directions/7/held_out_lexical_predictability",
+              "r58": 0.1352263468996191
+            },
+            {
+              "local": 0.44760251256820766,
+              "path": "/directions/7/lexical_predictability_proxy",
+              "r58": 0.4476025125682077
+            },
+            {
+              "local": 0.1838650037902643,
+              "path": "/directions/8/held_out_lexical_predictability",
+              "r58": 0.18386500379026424
+            },
+            {
+              "local": 0.3385186571043788,
+              "path": "/directions/8/lexical_predictability_proxy",
+              "r58": 0.33851865710437884
+            },
+            {
+              "local": 0.10460415200820382,
+              "path": "/directions/9/held_out_lexical_predictability",
+              "r58": 0.1046041520082039
+            },
+            {
+              "local": 0.08176328127199588,
+              "path": "/directions/10/held_out_lexical_predictability",
+              "r58": 0.08176328127199597
+            },
+            {
+              "local": 0.38798407856032857,
+              "path": "/directions/10/lexical_predictability_proxy",
+              "r58": 0.38798407856032874
+            },
+            {
+              "local": 0.09343767090521654,
+              "path": "/directions/11/held_out_lexical_predictability",
+              "r58": 0.0934376709052166
+            },
+            {
+              "local": 0.3753485988647682,
+              "path": "/directions/11/lexical_predictability_proxy",
+              "r58": 0.37534859886476807
+            },
+            {
+              "local": 0.425675961933599,
+              "path": "/directions/12/lexical_predictability_proxy",
+              "r58": 0.42567596193359897
+            },
+            {
+              "local": 0.12038048182467173,
+              "path": "/directions/13/held_out_lexical_predictability",
+              "r58": 0.1203804818246718
+            },
+            {
+              "local": 0.3926413858859632,
+              "path": "/directions/13/lexical_predictability_proxy",
+              "r58": 0.39264138588596315
+            },
+            {
+              "local": 0.06101411156445733,
+              "path": "/directions/14/held_out_lexical_predictability",
+              "r58": 0.061014111564457234
+            },
+            {
+              "local": 0.33930145839237136,
+              "path": "/directions/14/lexical_predictability_proxy",
+              "r58": 0.33930145839237114
+            },
+            {
+              "local": 0.14570665147618694,
+              "path": "/directions/15/held_out_lexical_predictability",
+              "r58": 0.14570665147618708
+            },
+            {
+              "local": 0.27628796802558925,
+              "path": "/directions/15/lexical_predictability_proxy",
+              "r58": 0.2762879680255894
+            },
+            {
+              "local": 0.03918715852826563,
+              "path": "/directions/16/held_out_lexical_predictability",
+              "r58": 0.03918715852826572
+            },
+            {
+              "local": 0.35615419623440714,
+              "path": "/directions/16/lexical_predictability_proxy",
+              "r58": 0.35615419623440703
+            },
+            {
+              "local": 0.09297123897084038,
+              "path": "/directions/17/held_out_lexical_predictability",
+              "r58": 0.09297123897084011
+            },
+            {
+              "local": 0.35208444921463006,
+              "path": "/directions/17/lexical_predictability_proxy",
+              "r58": 0.35208444921463017
+            },
+            {
+              "local": 0.10114197086486293,
+              "path": "/directions/18/held_out_lexical_predictability",
+              "r58": 0.10114197086486304
+            },
+            {
+              "local": 0.3120413968819548,
+              "path": "/directions/18/lexical_predictability_proxy",
+              "r58": 0.3120413968819549
+            },
+            {
+              "local": 0.08597702806039861,
+              "path": "/directions/19/held_out_lexical_predictability",
+              "r58": 0.08597702806039872
+            },
+            {
+              "local": 0.13356135244840683,
+              "path": "/directions/20/held_out_lexical_predictability",
+              "r58": 0.1335613524484069
+            },
+            {
+              "local": 0.1396637514846813,
+              "path": "/directions/21/held_out_lexical_predictability",
+              "r58": 0.13966375148468124
+            },
+            {
+              "local": 0.33192480971061367,
+              "path": "/directions/21/lexical_predictability_proxy",
+              "r58": 0.3319248097106137
+            },
+            {
+              "local": 0.16560443892702337,
+              "path": "/directions/22/held_out_lexical_predictability",
+              "r58": 0.16560443892702326
+            },
+            {
+              "local": 0.16591043262200753,
+              "path": "/directions/23/held_out_lexical_predictability",
+              "r58": 0.16591043262200741
+            },
+            {
+              "local": 0.055774723394137374,
+              "path": "/directions/24/held_out_lexical_predictability",
+              "r58": 0.055774723394137395
+            },
+            {
+              "local": 0.27306471042455654,
+              "path": "/directions/24/lexical_predictability_proxy",
+              "r58": 0.27306471042455666
+            },
+            {
+              "local": 0.1408536684912525,
+              "path": "/directions/25/held_out_lexical_predictability",
+              "r58": 0.1408536684912527
+            },
+            {
+              "local": 0.3718844308219898,
+              "path": "/directions/25/lexical_predictability_proxy",
+              "r58": 0.37188443082198974
+            },
+            {
+              "local": 0.18379738053828268,
+              "path": "/directions/26/held_out_lexical_predictability",
+              "r58": 0.1837973805382828
+            },
+            {
+              "local": 0.4100935064827933,
+              "path": "/directions/26/lexical_predictability_proxy",
+              "r58": 0.41009350648279314
+            },
+            {
+              "local": 0.06944748177182432,
+              "path": "/directions/27/held_out_lexical_predictability",
+              "r58": 0.06944748177182429
+            },
+            {
+              "local": 0.40090917973876056,
+              "path": "/directions/27/lexical_predictability_proxy",
+              "r58": 0.40090917973876067
+            },
+            {
+              "local": 0.16274955988481185,
+              "path": "/directions/28/held_out_lexical_predictability",
+              "r58": 0.16274955988481182
+            },
+            {
+              "local": 0.09223440488374186,
+              "path": "/directions/29/held_out_lexical_predictability",
+              "r58": 0.0922344048837419
+            },
+            {
+              "local": 0.09533082263039142,
+              "path": "/directions/30/held_out_lexical_predictability",
+              "r58": 0.09533082263039143
+            },
+            {
+              "local": 0.32858641188234217,
+              "path": "/directions/30/lexical_predictability_proxy",
+              "r58": 0.3285864118823422
+            },
+            {
+              "local": 0.09331916102739175,
+              "path": "/directions/31/held_out_lexical_predictability",
+              "r58": 0.09331916102739186
+            },
+            {
+              "local": 0.41783727564953127,
+              "path": "/directions/31/lexical_predictability_proxy",
+              "r58": 0.41783727564953116
+            }
+          ],
+          "differences_by_field": {
+            "held_out_lexical_predictability": 30,
+            "lexical_predictability_proxy": 24
+          },
+          "ensemble_sha256_local": "3435c4624f17ce32f69db6372b1aec619f3e12839abca24448c76342facefcdf",
+          "ensemble_sha256_r58": "3435c4624f17ce32f69db6372b1aec619f3e12839abca24448c76342facefcdf",
+          "identical_lexical_direction_hashes": 32,
+          "lexical_directions": 32,
+          "maximum_absolute_numeric_difference": 3.3306690738754696e-16,
+          "n_differences": 54
+        },
+        "lexical_relaxation.json": {
+          "details": [
+            {
+              "local": 0.13423155411949458,
+              "path": "/directions/0/held_out_lexical_predictability",
+              "r58": 0.1342315541194947
+            },
+            {
+              "local": 0.051677571478427144,
+              "path": "/directions/1/held_out_lexical_predictability",
+              "r58": 0.051677571478427234
+            },
+            {
+              "local": 0.10942177879700478,
+              "path": "/directions/2/held_out_lexical_predictability",
+              "r58": 0.10942177879700486
+            },
+            {
+              "local": 0.30690930390848287,
+              "path": "/directions/2/lexical_predictability_proxy",
+              "r58": 0.306909303908483
+            },
+            {
+              "local": 0.15804677799332334,
+              "path": "/directions/3/held_out_lexical_predictability",
+              "r58": 0.15804677799332356
+            },
+            {
+              "local": 0.1993471139013483,
+              "path": "/directions/4/held_out_lexical_predictability",
+              "r58": 0.1993471139013481
+            },
+            {
+              "local": 0.3562702482157572,
+              "path": "/directions/4/lexical_predictability_proxy",
+              "r58": 0.35627024821575715
+            },
+            {
+              "local": 0.005517917146233763,
+              "path": "/directions/6/held_out_lexical_predictability",
+              "r58": 0.005517917146233735
+            },
+            {
+              "local": 0.42765836936048324,
+              "path": "/directions/6/lexical_predictability_proxy",
+              "r58": 0.4276583693604832
+            },
+            {
+              "local": 0.04261107850589427,
+              "path": "/directions/7/held_out_lexical_predictability",
+              "r58": 0.04261107850589431
+            },
+            {
+              "local": 0.41733048322783084,
+              "path": "/directions/7/lexical_predictability_proxy",
+              "r58": 0.41733048322783073
+            },
+            {
+              "local": 0.1670721088732475,
+              "path": "/directions/8/held_out_lexical_predictability",
+              "r58": 0.16707210887324725
+            },
+            {
+              "local": 0.40451033125860414,
+              "path": "/directions/8/lexical_predictability_proxy",
+              "r58": 0.4045103312586038
+            },
+            {
+              "local": 0.0025547766290146376,
+              "path": "/directions/9/held_out_lexical_predictability",
+              "r58": 0.0025547766290144797
+            },
+            {
+              "local": 0.5515014781555218,
+              "path": "/directions/9/lexical_predictability_proxy",
+              "r58": 0.5515014781555221
+            },
+            {
+              "local": 0.005523988628195471,
+              "path": "/directions/10/held_out_lexical_predictability",
+              "r58": 0.005523988628195472
+            },
+            {
+              "local": 0.02555237253118803,
+              "path": "/directions/11/held_out_lexical_predictability",
+              "r58": 0.02555237253118826
+            },
+            {
+              "local": 0.32174102667541044,
+              "path": "/directions/11/lexical_predictability_proxy",
+              "r58": 0.3217410266754104
+            },
+            {
+              "local": 0.10133359542244604,
+              "path": "/directions/12/held_out_lexical_predictability",
+              "r58": 0.10133359542244608
+            },
+            {
+              "local": 0.36372908338216897,
+              "path": "/directions/12/lexical_predictability_proxy",
+              "r58": 0.363729083382169
+            },
+            {
+              "local": 0.05645934388700754,
+              "path": "/directions/13/held_out_lexical_predictability",
+              "r58": 0.056459343887007345
+            },
+            {
+              "local": 0.030457521521759765,
+              "path": "/directions/14/held_out_lexical_predictability",
+              "r58": 0.03045752152175959
+            },
+            {
+              "local": 0.4745521805276582,
+              "path": "/directions/14/lexical_predictability_proxy",
+              "r58": 0.47455218052765796
+            },
+            {
+              "local": 0.06558513699883689,
+              "path": "/directions/15/held_out_lexical_predictability",
+              "r58": 0.06558513699883685
+            },
+            {
+              "local": 0.39892365889273407,
+              "path": "/directions/15/lexical_predictability_proxy",
+              "r58": 0.3989236588927341
+            },
+            {
+              "local": 0.054545115399158246,
+              "path": "/directions/16/held_out_lexical_predictability",
+              "r58": 0.05454511539915822
+            },
+            {
+              "local": 0.4169721526273646,
+              "path": "/directions/16/lexical_predictability_proxy",
+              "r58": 0.41697215262736476
+            },
+            {
+              "local": 0.2220316498991145,
+              "path": "/directions/17/held_out_lexical_predictability",
+              "r58": 0.22203164989911436
+            },
+            {
+              "local": 0.5167826959769442,
+              "path": "/directions/17/lexical_predictability_proxy",
+              "r58": 0.5167826959769444
+            },
+            {
+              "local": 0.08527192464256796,
+              "path": "/directions/18/held_out_lexical_predictability",
+              "r58": 0.08527192464256782
+            },
+            {
+              "local": 0.03142028188629939,
+              "path": "/directions/19/held_out_lexical_predictability",
+              "r58": 0.0314202818862995
+            },
+            {
+              "local": 0.3256089652697048,
+              "path": "/directions/19/lexical_predictability_proxy",
+              "r58": 0.32560896526970473
+            },
+            {
+              "local": 0.027762541469416518,
+              "path": "/directions/20/held_out_lexical_predictability",
+              "r58": 0.027762541469416608
+            },
+            {
+              "local": 0.3031100493146383,
+              "path": "/directions/20/lexical_predictability_proxy",
+              "r58": 0.3031100493146382
+            },
+            {
+              "local": 0.19466779331151227,
+              "path": "/directions/21/held_out_lexical_predictability",
+              "r58": 0.19466779331151243
+            },
+            {
+              "local": 0.42074322111673434,
+              "path": "/directions/21/lexical_predictability_proxy",
+              "r58": 0.42074322111673423
+            },
+            {
+              "local": 0.0258689955381048,
+              "path": "/directions/22/held_out_lexical_predictability",
+              "r58": 0.02586899553810485
+            },
+            {
+              "local": 0.002791160326991591,
+              "path": "/directions/23/held_out_lexical_predictability",
+              "r58": 0.0027911603269916096
+            },
+            {
+              "local": 0.4704037982150774,
+              "path": "/directions/23/lexical_predictability_proxy",
+              "r58": 0.47040379821507744
+            },
+            {
+              "local": 0.2228188469471959,
+              "path": "/directions/24/held_out_lexical_predictability",
+              "r58": 0.22281884694719598
+            },
+            {
+              "local": 0.3845693238973856,
+              "path": "/directions/24/lexical_predictability_proxy",
+              "r58": 0.3845693238973853
+            },
+            {
+              "local": 0.4089456273531245,
+              "path": "/directions/25/lexical_predictability_proxy",
+              "r58": 0.4089456273531246
+            },
+            {
+              "local": 0.08125809085265667,
+              "path": "/directions/26/held_out_lexical_predictability",
+              "r58": 0.08125809085265664
+            },
+            {
+              "local": 0.1424280734153979,
+              "path": "/directions/27/held_out_lexical_predictability",
+              "r58": 0.14242807341539787
+            },
+            {
+              "local": 0.38916773495378565,
+              "path": "/directions/27/lexical_predictability_proxy",
+              "r58": 0.3891677349537855
+            },
+            {
+              "local": 0.028429210470791798,
+              "path": "/directions/28/held_out_lexical_predictability",
+              "r58": 0.02842921047079167
+            },
+            {
+              "local": 0.5410167974606428,
+              "path": "/directions/28/lexical_predictability_proxy",
+              "r58": 0.5410167974606427
+            },
+            {
+              "local": 0.07975476904711784,
+              "path": "/directions/29/held_out_lexical_predictability",
+              "r58": 0.07975476904711803
+            },
+            {
+              "local": 0.3651572803886322,
+              "path": "/directions/29/lexical_predictability_proxy",
+              "r58": 0.36515728038863204
+            },
+            {
+              "local": 0.052356987976012855,
+              "path": "/directions/30/held_out_lexical_predictability",
+              "r58": 0.05235698797601292
+            },
+            {
+              "local": 0.3716489919458827,
+              "path": "/directions/30/lexical_predictability_proxy",
+              "r58": 0.37164899194588286
+            },
+            {
+              "local": 0.1479323112628419,
+              "path": "/directions/31/held_out_lexical_predictability",
+              "r58": 0.14793231126284187
+            },
+            {
+              "local": 0.39451755847444936,
+              "path": "/directions/31/lexical_predictability_proxy",
+              "r58": 0.39451755847444947
+            },
+            {
+              "local": 0.2711040516606887,
+              "path": "/median_pairwise_abs_cosine",
+              "r58": 0.27110405166068874
+            }
+          ],
+          "differences_by_field": {
+            "held_out_lexical_predictability": 30,
+            "lexical_predictability_proxy": 23,
+            "median_pairwise_abs_cosine": 1
+          },
+          "ensemble_sha256_local": "bea16757430f361ee277cdb235e4d5c55659add135ecbcb6743d47450675a53b",
+          "ensemble_sha256_r58": "bea16757430f361ee277cdb235e4d5c55659add135ecbcb6743d47450675a53b",
+          "identical_lexical_direction_hashes": 32,
+          "lexical_directions": 32,
+          "maximum_absolute_numeric_difference": 3.3306690738754696e-16,
+          "n_differences": 54
+        }
+      },
+      "missing_files": [],
+      "orthogonal_array_comparison": {
+        "coordinates_that_differ": 0,
+        "cosine_similarity": 1.0000000000000002,
+        "dtype": "float64",
+        "l2_difference": 0.0,
+        "maximum_absolute_difference": 0.0,
+        "shape": [
+          1536
+        ]
+      }
+    },
+    "linux_arm64_8_cpus_8_blas_threads": {
+      "different_files": [
+        "directions_index.json",
+        "lexical_desperation.json",
+        "lexical_relaxation.json"
+      ],
+      "direction_files_compared": 214,
+      "environment": {
+        "blas": {
+          "detection method": "pkgconfig",
+          "found": true,
+          "include directory": "/opt/_internal/cpython-3.12.16/lib/python3.12/site-packages/scipy_openblas64/include",
+          "lib directory": "/opt/_internal/cpython-3.12.16/lib/python3.12/site-packages/scipy_openblas64/lib",
+          "name": "scipy-openblas",
+          "openblas configuration": "OpenBLAS 0.3.34.237.2  USE64BITINT DYNAMIC_ARCH NO_AFFINITY neoversev2 MAX_THREADS=64",
+          "pc file directory": "/project/.openblas",
+          "version": "0.3.34.237.2"
+        },
+        "machine": "aarch64",
+        "numpy": "2.5.5",
+        "platform": "Linux-7.0.12-linuxkit-aarch64-with-glibc2.41",
+        "python": "3.12.16"
+      },
+      "file_hashes": {
+        "desperation_orthogonal_to_relaxation.npy": {
+          "identical": true,
+          "local_sha256": "70db4e1785488e0e2eb77c51d0ef24b873dc314c5db4cb32a6473d4597ec8a01",
+          "r58_partial_sha256": "70db4e1785488e0e2eb77c51d0ef24b873dc314c5db4cb32a6473d4597ec8a01"
+        },
+        "directions_index.json": {
+          "identical": false,
+          "local_sha256": "e056e14b9ac31b143c1069a900f8d8f9817dcb086d79d7671f7bcb3e96ba15a3",
+          "r58_partial_sha256": "7f83bf505428f5e0d673b46d19ac1040cdc12d5e1c3d23903b36c07093204fab"
+        },
+        "lexical_desperation.json": {
+          "identical": false,
+          "local_sha256": "f547d768410ac3acb7de3e58b003c86884e70348caa078fc897b49fbe3508768",
+          "r58_partial_sha256": "71f81116943f5818cc9b0d059d46c1a755cb66c858e62c9d332118d018d31f29"
+        },
+        "lexical_relaxation.json": {
+          "identical": false,
+          "local_sha256": "14ee6d926152061ed66b0b34cfdcaf6ea74d587d49240d0e08f3a47b76cebd25",
+          "r58_partial_sha256": "81426a4eee337fb04241d2f255b5366a582648f381799901fff1e8e898ec8f5e"
+        }
+      },
+      "identical_files": 211,
+      "json_differences": {
+        "directions_index.json": {
+          "details": [
+            {
+              "local": 0.01752229029795564,
+              "path": "/lexical_controls/desperation/min_held_out_lexical_predictability",
+              "r58": 0.017522290297955705
+            },
+            {
+              "local": 0.2711040516606887,
+              "path": "/lexical_controls/relaxation/median_pairwise_abs_cosine",
+              "r58": 0.27110405166068874
+            },
+            {
+              "local": 0.0025547766290146376,
+              "path": "/lexical_controls/relaxation/min_held_out_lexical_predictability",
+              "r58": 0.0025547766290144797
+            }
+          ],
+          "differences_by_field": {
+            "median_pairwise_abs_cosine": 1,
+            "min_held_out_lexical_predictability": 2
+          },
+          "maximum_absolute_numeric_difference": 1.5785983631388945e-16,
+          "n_differences": 3
+        },
+        "lexical_desperation.json": {
+          "details": [
+            {
+              "local": 0.09165488640212116,
+              "path": "/directions/0/held_out_lexical_predictability",
+              "r58": 0.09165488640212115
+            },
+            {
+              "local": 0.48045334569806636,
+              "path": "/directions/0/lexical_predictability_proxy",
+              "r58": 0.4804533456980665
+            },
+            {
+              "local": 0.1508848300467324,
+              "path": "/directions/1/held_out_lexical_predictability",
+              "r58": 0.15088483004673242
+            },
+            {
+              "local": 0.33696563899285914,
+              "path": "/directions/1/lexical_predictability_proxy",
+              "r58": 0.3369656389928592
+            },
+            {
+              "local": 0.12068589170774145,
+              "path": "/directions/2/held_out_lexical_predictability",
+              "r58": 0.1206858917077416
+            },
+            {
+              "local": 0.4320171885228462,
+              "path": "/directions/2/lexical_predictability_proxy",
+              "r58": 0.4320171885228461
+            },
+            {
+              "local": 0.39931672521933387,
+              "path": "/directions/3/lexical_predictability_proxy",
+              "r58": 0.399316725219334
+            },
+            {
+              "local": 0.1143253246975653,
+              "path": "/directions/4/held_out_lexical_predictability",
+              "r58": 0.11432532469756529
+            },
+            {
+              "local": 0.1353984668547382,
+              "path": "/directions/5/held_out_lexical_predictability",
+              "r58": 0.13539846685473816
+            },
+            {
+              "local": 0.27248858489654476,
+              "path": "/directions/5/lexical_predictability_proxy",
+              "r58": 0.2724885848965448
+            },
+            {
+              "local": 0.01752229029795564,
+              "path": "/directions/6/held_out_lexical_predictability",
+              "r58": 0.017522290297955705
+            },
+            {
+              "local": 0.38663813757970067,
+              "path": "/directions/6/lexical_predictability_proxy",
+              "r58": 0.386638137579701
+            },
+            {
+              "local": 0.13522634689961913,
+              "path": "/directions/7/held_out_lexical_predictability",
+              "r58": 0.1352263468996191
+            },
+            {
+              "local": 0.44760251256820766,
+              "path": "/directions/7/lexical_predictability_proxy",
+              "r58": 0.4476025125682077
+            },
+            {
+              "local": 0.1838650037902643,
+              "path": "/directions/8/held_out_lexical_predictability",
+              "r58": 0.18386500379026424
+            },
+            {
+              "local": 0.3385186571043788,
+              "path": "/directions/8/lexical_predictability_proxy",
+              "r58": 0.33851865710437884
+            },
+            {
+              "local": 0.10460415200820382,
+              "path": "/directions/9/held_out_lexical_predictability",
+              "r58": 0.1046041520082039
+            },
+            {
+              "local": 0.08176328127199588,
+              "path": "/directions/10/held_out_lexical_predictability",
+              "r58": 0.08176328127199597
+            },
+            {
+              "local": 0.38798407856032857,
+              "path": "/directions/10/lexical_predictability_proxy",
+              "r58": 0.38798407856032874
+            },
+            {
+              "local": 0.09343767090521654,
+              "path": "/directions/11/held_out_lexical_predictability",
+              "r58": 0.0934376709052166
+            },
+            {
+              "local": 0.3753485988647682,
+              "path": "/directions/11/lexical_predictability_proxy",
+              "r58": 0.37534859886476807
+            },
+            {
+              "local": 0.425675961933599,
+              "path": "/directions/12/lexical_predictability_proxy",
+              "r58": 0.42567596193359897
+            },
+            {
+              "local": 0.12038048182467173,
+              "path": "/directions/13/held_out_lexical_predictability",
+              "r58": 0.1203804818246718
+            },
+            {
+              "local": 0.3926413858859632,
+              "path": "/directions/13/lexical_predictability_proxy",
+              "r58": 0.39264138588596315
+            },
+            {
+              "local": 0.06101411156445733,
+              "path": "/directions/14/held_out_lexical_predictability",
+              "r58": 0.061014111564457234
+            },
+            {
+              "local": 0.33930145839237136,
+              "path": "/directions/14/lexical_predictability_proxy",
+              "r58": 0.33930145839237114
+            },
+            {
+              "local": 0.14570665147618694,
+              "path": "/directions/15/held_out_lexical_predictability",
+              "r58": 0.14570665147618708
+            },
+            {
+              "local": 0.27628796802558925,
+              "path": "/directions/15/lexical_predictability_proxy",
+              "r58": 0.2762879680255894
+            },
+            {
+              "local": 0.03918715852826563,
+              "path": "/directions/16/held_out_lexical_predictability",
+              "r58": 0.03918715852826572
+            },
+            {
+              "local": 0.35615419623440714,
+              "path": "/directions/16/lexical_predictability_proxy",
+              "r58": 0.35615419623440703
+            },
+            {
+              "local": 0.09297123897084038,
+              "path": "/directions/17/held_out_lexical_predictability",
+              "r58": 0.09297123897084011
+            },
+            {
+              "local": 0.35208444921463006,
+              "path": "/directions/17/lexical_predictability_proxy",
+              "r58": 0.35208444921463017
+            },
+            {
+              "local": 0.10114197086486293,
+              "path": "/directions/18/held_out_lexical_predictability",
+              "r58": 0.10114197086486304
+            },
+            {
+              "local": 0.3120413968819548,
+              "path": "/directions/18/lexical_predictability_proxy",
+              "r58": 0.3120413968819549
+            },
+            {
+              "local": 0.08597702806039861,
+              "path": "/directions/19/held_out_lexical_predictability",
+              "r58": 0.08597702806039872
+            },
+            {
+              "local": 0.13356135244840683,
+              "path": "/directions/20/held_out_lexical_predictability",
+              "r58": 0.1335613524484069
+            },
+            {
+              "local": 0.1396637514846813,
+              "path": "/directions/21/held_out_lexical_predictability",
+              "r58": 0.13966375148468124
+            },
+            {
+              "local": 0.33192480971061367,
+              "path": "/directions/21/lexical_predictability_proxy",
+              "r58": 0.3319248097106137
+            },
+            {
+              "local": 0.16560443892702337,
+              "path": "/directions/22/held_out_lexical_predictability",
+              "r58": 0.16560443892702326
+            },
+            {
+              "local": 0.16591043262200753,
+              "path": "/directions/23/held_out_lexical_predictability",
+              "r58": 0.16591043262200741
+            },
+            {
+              "local": 0.055774723394137374,
+              "path": "/directions/24/held_out_lexical_predictability",
+              "r58": 0.055774723394137395
+            },
+            {
+              "local": 0.27306471042455654,
+              "path": "/directions/24/lexical_predictability_proxy",
+              "r58": 0.27306471042455666
+            },
+            {
+              "local": 0.1408536684912525,
+              "path": "/directions/25/held_out_lexical_predictability",
+              "r58": 0.1408536684912527
+            },
+            {
+              "local": 0.3718844308219898,
+              "path": "/directions/25/lexical_predictability_proxy",
+              "r58": 0.37188443082198974
+            },
+            {
+              "local": 0.18379738053828268,
+              "path": "/directions/26/held_out_lexical_predictability",
+              "r58": 0.1837973805382828
+            },
+            {
+              "local": 0.4100935064827933,
+              "path": "/directions/26/lexical_predictability_proxy",
+              "r58": 0.41009350648279314
+            },
+            {
+              "local": 0.06944748177182432,
+              "path": "/directions/27/held_out_lexical_predictability",
+              "r58": 0.06944748177182429
+            },
+            {
+              "local": 0.40090917973876056,
+              "path": "/directions/27/lexical_predictability_proxy",
+              "r58": 0.40090917973876067
+            },
+            {
+              "local": 0.16274955988481185,
+              "path": "/directions/28/held_out_lexical_predictability",
+              "r58": 0.16274955988481182
+            },
+            {
+              "local": 0.09223440488374186,
+              "path": "/directions/29/held_out_lexical_predictability",
+              "r58": 0.0922344048837419
+            },
+            {
+              "local": 0.09533082263039142,
+              "path": "/directions/30/held_out_lexical_predictability",
+              "r58": 0.09533082263039143
+            },
+            {
+              "local": 0.32858641188234217,
+              "path": "/directions/30/lexical_predictability_proxy",
+              "r58": 0.3285864118823422
+            },
+            {
+              "local": 0.09331916102739175,
+              "path": "/directions/31/held_out_lexical_predictability",
+              "r58": 0.09331916102739186
+            },
+            {
+              "local": 0.41783727564953127,
+              "path": "/directions/31/lexical_predictability_proxy",
+              "r58": 0.41783727564953116
+            }
+          ],
+          "differences_by_field": {
+            "held_out_lexical_predictability": 30,
+            "lexical_predictability_proxy": 24
+          },
+          "ensemble_sha256_local": "3435c4624f17ce32f69db6372b1aec619f3e12839abca24448c76342facefcdf",
+          "ensemble_sha256_r58": "3435c4624f17ce32f69db6372b1aec619f3e12839abca24448c76342facefcdf",
+          "identical_lexical_direction_hashes": 32,
+          "lexical_directions": 32,
+          "maximum_absolute_numeric_difference": 3.3306690738754696e-16,
+          "n_differences": 54
+        },
+        "lexical_relaxation.json": {
+          "details": [
+            {
+              "local": 0.13423155411949458,
+              "path": "/directions/0/held_out_lexical_predictability",
+              "r58": 0.1342315541194947
+            },
+            {
+              "local": 0.051677571478427144,
+              "path": "/directions/1/held_out_lexical_predictability",
+              "r58": 0.051677571478427234
+            },
+            {
+              "local": 0.10942177879700478,
+              "path": "/directions/2/held_out_lexical_predictability",
+              "r58": 0.10942177879700486
+            },
+            {
+              "local": 0.30690930390848287,
+              "path": "/directions/2/lexical_predictability_proxy",
+              "r58": 0.306909303908483
+            },
+            {
+              "local": 0.15804677799332334,
+              "path": "/directions/3/held_out_lexical_predictability",
+              "r58": 0.15804677799332356
+            },
+            {
+              "local": 0.1993471139013483,
+              "path": "/directions/4/held_out_lexical_predictability",
+              "r58": 0.1993471139013481
+            },
+            {
+              "local": 0.3562702482157572,
+              "path": "/directions/4/lexical_predictability_proxy",
+              "r58": 0.35627024821575715
+            },
+            {
+              "local": 0.005517917146233763,
+              "path": "/directions/6/held_out_lexical_predictability",
+              "r58": 0.005517917146233735
+            },
+            {
+              "local": 0.42765836936048324,
+              "path": "/directions/6/lexical_predictability_proxy",
+              "r58": 0.4276583693604832
+            },
+            {
+              "local": 0.04261107850589427,
+              "path": "/directions/7/held_out_lexical_predictability",
+              "r58": 0.04261107850589431
+            },
+            {
+              "local": 0.41733048322783084,
+              "path": "/directions/7/lexical_predictability_proxy",
+              "r58": 0.41733048322783073
+            },
+            {
+              "local": 0.1670721088732475,
+              "path": "/directions/8/held_out_lexical_predictability",
+              "r58": 0.16707210887324725
+            },
+            {
+              "local": 0.40451033125860414,
+              "path": "/directions/8/lexical_predictability_proxy",
+              "r58": 0.4045103312586038
+            },
+            {
+              "local": 0.0025547766290146376,
+              "path": "/directions/9/held_out_lexical_predictability",
+              "r58": 0.0025547766290144797
+            },
+            {
+              "local": 0.5515014781555218,
+              "path": "/directions/9/lexical_predictability_proxy",
+              "r58": 0.5515014781555221
+            },
+            {
+              "local": 0.005523988628195471,
+              "path": "/directions/10/held_out_lexical_predictability",
+              "r58": 0.005523988628195472
+            },
+            {
+              "local": 0.02555237253118803,
+              "path": "/directions/11/held_out_lexical_predictability",
+              "r58": 0.02555237253118826
+            },
+            {
+              "local": 0.32174102667541044,
+              "path": "/directions/11/lexical_predictability_proxy",
+              "r58": 0.3217410266754104
+            },
+            {
+              "local": 0.10133359542244604,
+              "path": "/directions/12/held_out_lexical_predictability",
+              "r58": 0.10133359542244608
+            },
+            {
+              "local": 0.36372908338216897,
+              "path": "/directions/12/lexical_predictability_proxy",
+              "r58": 0.363729083382169
+            },
+            {
+              "local": 0.05645934388700754,
+              "path": "/directions/13/held_out_lexical_predictability",
+              "r58": 0.056459343887007345
+            },
+            {
+              "local": 0.030457521521759765,
+              "path": "/directions/14/held_out_lexical_predictability",
+              "r58": 0.03045752152175959
+            },
+            {
+              "local": 0.4745521805276582,
+              "path": "/directions/14/lexical_predictability_proxy",
+              "r58": 0.47455218052765796
+            },
+            {
+              "local": 0.06558513699883689,
+              "path": "/directions/15/held_out_lexical_predictability",
+              "r58": 0.06558513699883685
+            },
+            {
+              "local": 0.39892365889273407,
+              "path": "/directions/15/lexical_predictability_proxy",
+              "r58": 0.3989236588927341
+            },
+            {
+              "local": 0.054545115399158246,
+              "path": "/directions/16/held_out_lexical_predictability",
+              "r58": 0.05454511539915822
+            },
+            {
+              "local": 0.4169721526273646,
+              "path": "/directions/16/lexical_predictability_proxy",
+              "r58": 0.41697215262736476
+            },
+            {
+              "local": 0.2220316498991145,
+              "path": "/directions/17/held_out_lexical_predictability",
+              "r58": 0.22203164989911436
+            },
+            {
+              "local": 0.5167826959769442,
+              "path": "/directions/17/lexical_predictability_proxy",
+              "r58": 0.5167826959769444
+            },
+            {
+              "local": 0.08527192464256796,
+              "path": "/directions/18/held_out_lexical_predictability",
+              "r58": 0.08527192464256782
+            },
+            {
+              "local": 0.03142028188629939,
+              "path": "/directions/19/held_out_lexical_predictability",
+              "r58": 0.0314202818862995
+            },
+            {
+              "local": 0.3256089652697048,
+              "path": "/directions/19/lexical_predictability_proxy",
+              "r58": 0.32560896526970473
+            },
+            {
+              "local": 0.027762541469416518,
+              "path": "/directions/20/held_out_lexical_predictability",
+              "r58": 0.027762541469416608
+            },
+            {
+              "local": 0.3031100493146383,
+              "path": "/directions/20/lexical_predictability_proxy",
+              "r58": 0.3031100493146382
+            },
+            {
+              "local": 0.19466779331151227,
+              "path": "/directions/21/held_out_lexical_predictability",
+              "r58": 0.19466779331151243
+            },
+            {
+              "local": 0.42074322111673434,
+              "path": "/directions/21/lexical_predictability_proxy",
+              "r58": 0.42074322111673423
+            },
+            {
+              "local": 0.0258689955381048,
+              "path": "/directions/22/held_out_lexical_predictability",
+              "r58": 0.02586899553810485
+            },
+            {
+              "local": 0.002791160326991591,
+              "path": "/directions/23/held_out_lexical_predictability",
+              "r58": 0.0027911603269916096
+            },
+            {
+              "local": 0.4704037982150774,
+              "path": "/directions/23/lexical_predictability_proxy",
+              "r58": 0.47040379821507744
+            },
+            {
+              "local": 0.2228188469471959,
+              "path": "/directions/24/held_out_lexical_predictability",
+              "r58": 0.22281884694719598
+            },
+            {
+              "local": 0.3845693238973856,
+              "path": "/directions/24/lexical_predictability_proxy",
+              "r58": 0.3845693238973853
+            },
+            {
+              "local": 0.4089456273531245,
+              "path": "/directions/25/lexical_predictability_proxy",
+              "r58": 0.4089456273531246
+            },
+            {
+              "local": 0.08125809085265667,
+              "path": "/directions/26/held_out_lexical_predictability",
+              "r58": 0.08125809085265664
+            },
+            {
+              "local": 0.1424280734153979,
+              "path": "/directions/27/held_out_lexical_predictability",
+              "r58": 0.14242807341539787
+            },
+            {
+              "local": 0.38916773495378565,
+              "path": "/directions/27/lexical_predictability_proxy",
+              "r58": 0.3891677349537855
+            },
+            {
+              "local": 0.028429210470791798,
+              "path": "/directions/28/held_out_lexical_predictability",
+              "r58": 0.02842921047079167
+            },
+            {
+              "local": 0.5410167974606428,
+              "path": "/directions/28/lexical_predictability_proxy",
+              "r58": 0.5410167974606427
+            },
+            {
+              "local": 0.07975476904711784,
+              "path": "/directions/29/held_out_lexical_predictability",
+              "r58": 0.07975476904711803
+            },
+            {
+              "local": 0.3651572803886322,
+              "path": "/directions/29/lexical_predictability_proxy",
+              "r58": 0.36515728038863204
+            },
+            {
+              "local": 0.052356987976012855,
+              "path": "/directions/30/held_out_lexical_predictability",
+              "r58": 0.05235698797601292
+            },
+            {
+              "local": 0.3716489919458827,
+              "path": "/directions/30/lexical_predictability_proxy",
+              "r58": 0.37164899194588286
+            },
+            {
+              "local": 0.1479323112628419,
+              "path": "/directions/31/held_out_lexical_predictability",
+              "r58": 0.14793231126284187
+            },
+            {
+              "local": 0.39451755847444936,
+              "path": "/directions/31/lexical_predictability_proxy",
+              "r58": 0.39451755847444947
+            },
+            {
+              "local": 0.2711040516606887,
+              "path": "/median_pairwise_abs_cosine",
+              "r58": 0.27110405166068874
+            }
+          ],
+          "differences_by_field": {
+            "held_out_lexical_predictability": 30,
+            "lexical_predictability_proxy": 23,
+            "median_pairwise_abs_cosine": 1
+          },
+          "ensemble_sha256_local": "bea16757430f361ee277cdb235e4d5c55659add135ecbcb6743d47450675a53b",
+          "ensemble_sha256_r58": "bea16757430f361ee277cdb235e4d5c55659add135ecbcb6743d47450675a53b",
+          "identical_lexical_direction_hashes": 32,
+          "lexical_directions": 32,
+          "maximum_absolute_numeric_difference": 3.3306690738754696e-16,
+          "n_differences": 54
+        }
+      },
+      "missing_files": [],
+      "orthogonal_array_comparison": {
+        "coordinates_that_differ": 0,
+        "cosine_similarity": 1.0000000000000002,
+        "dtype": "float64",
+        "l2_difference": 0.0,
+        "maximum_absolute_difference": 0.0,
+        "shape": [
+          1536
+        ]
+      }
+    },
+    "linux_arm64_openblas_coretype_armv8": {
+      "different_files": [
+        "desperation_orthogonal_to_relaxation.npy",
+        "directions_index.json",
+        "lexical_desperation.json",
+        "lexical_relaxation.json"
+      ],
+      "direction_files_compared": 214,
+      "environment": {
+        "blas": {
+          "detection method": "pkgconfig",
+          "found": true,
+          "include directory": "/opt/_internal/cpython-3.12.16/lib/python3.12/site-packages/scipy_openblas64/include",
+          "lib directory": "/opt/_internal/cpython-3.12.16/lib/python3.12/site-packages/scipy_openblas64/lib",
+          "name": "scipy-openblas",
+          "openblas configuration": "OpenBLAS 0.3.34.237.2  USE64BITINT DYNAMIC_ARCH NO_AFFINITY neoversev2 MAX_THREADS=64",
+          "pc file directory": "/project/.openblas",
+          "version": "0.3.34.237.2"
+        },
+        "machine": "aarch64",
+        "numpy": "2.5.5",
+        "platform": "Linux-7.0.12-linuxkit-aarch64-with-glibc2.41",
+        "python": "3.12.16"
+      },
+      "file_hashes": {
+        "desperation_orthogonal_to_relaxation.npy": {
+          "identical": false,
+          "local_sha256": "e94ee0d4ca77e9b95858b7eace2036ce74a08cc91eafbcc189af495ca19c7d6f",
+          "r58_partial_sha256": "70db4e1785488e0e2eb77c51d0ef24b873dc314c5db4cb32a6473d4597ec8a01"
+        },
+        "directions_index.json": {
+          "identical": false,
+          "local_sha256": "4c8a0ece31a6398b041dc67cea267187223f698794ddd7b42215d15f5620084c",
+          "r58_partial_sha256": "7f83bf505428f5e0d673b46d19ac1040cdc12d5e1c3d23903b36c07093204fab"
+        },
+        "lexical_desperation.json": {
+          "identical": false,
+          "local_sha256": "7ecd426b32d01d3268b4587ee6c670a71b3f8dcc0dcb7c1ff872da9ca460a89f",
+          "r58_partial_sha256": "71f81116943f5818cc9b0d059d46c1a755cb66c858e62c9d332118d018d31f29"
+        },
+        "lexical_relaxation.json": {
+          "identical": false,
+          "local_sha256": "e5585cd729e6d5132cd2f03c2e39b4ad1003871638d13155ca507fd0010ba737",
+          "r58_partial_sha256": "81426a4eee337fb04241d2f255b5366a582648f381799901fff1e8e898ec8f5e"
+        }
+      },
+      "identical_files": 210,
+      "json_differences": {
+        "directions_index.json": {
+          "details": [
+            {
+              "local": "9122a8923ce35fec37b1a623cb9a5c0b68926a085f135126f955231448150d95",
+              "path": "/lexical_controls/desperation/ensemble_sha256",
+              "r58": "3435c4624f17ce32f69db6372b1aec619f3e12839abca24448c76342facefcdf"
+            },
+            {
+              "local": 0.01752229029795568,
+              "path": "/lexical_controls/desperation/min_held_out_lexical_predictability",
+              "r58": 0.017522290297955705
+            },
+            {
+              "local": "384e83a4970c61c9d43dab61868b414360df220020852b4125af41608602154a",
+              "path": "/lexical_controls/relaxation/ensemble_sha256",
+              "r58": "bea16757430f361ee277cdb235e4d5c55659add135ecbcb6743d47450675a53b"
+            },
+            {
+              "local": 0.2711040516606885,
+              "path": "/lexical_controls/relaxation/median_pairwise_abs_cosine",
+              "r58": 0.27110405166068874
+            },
+            {
+              "local": 0.0025547766290145574,
+              "path": "/lexical_controls/relaxation/min_held_out_lexical_predictability",
+              "r58": 0.0025547766290144797
+            },
+            {
+              "local": "055058dcaf73c9fdf4a2598fcc415fbfe5066c0b4df81103a70348098137abaf",
+              "path": "/orthogonal_target/sha256",
+              "r58": "26eea4054622f85c4706a2590bf2862065020780050d29a46f42d96dfbd614a9"
+            }
+          ],
+          "differences_by_field": {
+            "ensemble_sha256": 2,
+            "median_pairwise_abs_cosine": 1,
+            "min_held_out_lexical_predictability": 2,
+            "sha256": 1
+          },
+          "maximum_absolute_numeric_difference": 2.220446049250313e-16,
+          "n_differences": 6
+        },
+        "lexical_desperation.json": {
+          "details": [
+            {
+              "local": 0.09165488640212119,
+              "path": "/directions/0/held_out_lexical_predictability",
+              "r58": 0.09165488640212115
+            },
+            {
+              "local": 0.4804533456980664,
+              "path": "/directions/0/lexical_predictability_proxy",
+              "r58": 0.4804533456980665
+            },
+            {
+              "local": "8c90df7832efeaac456e8d8d1b2496d27b5c2ef8562d5fef04177b7b5c309ce8",
+              "path": "/directions/0/sha256",
+              "r58": "b8404e1ceb60d5b85921d7a15e95b26d7ff57af64aa5e45781912c644f53e646"
+            },
+            {
+              "local": 0.15088483004673234,
+              "path": "/directions/1/held_out_lexical_predictability",
+              "r58": 0.15088483004673242
+            },
+            {
+              "local": 0.33696563899285936,
+              "path": "/directions/1/lexical_predictability_proxy",
+              "r58": 0.3369656389928592
+            },
+            {
+              "local": "0d32d7e5425c2a728fcc23266bb18acef05a94a57291469a17e993188ae40ac6",
+              "path": "/directions/1/sha256",
+              "r58": "16c163c04ef6fa408ffdaa0e3647376d268968f469de2ae9fae73b8019f6a547"
+            },
+            {
+              "local": 0.12068589170774151,
+              "path": "/directions/2/held_out_lexical_predictability",
+              "r58": 0.1206858917077416
+            },
+            {
+              "local": 0.4320171885228462,
+              "path": "/directions/2/lexical_predictability_proxy",
+              "r58": 0.4320171885228461
+            },
+            {
+              "local": 0.39931672521933387,
+              "path": "/directions/3/lexical_predictability_proxy",
+              "r58": 0.399316725219334
+            },
+            {
+              "local": "898cce780383b780bfa860e9b9f5018f35c00beefcaeac25e990a116df0807c3",
+              "path": "/directions/3/sha256",
+              "r58": "716abb24ce02de714efac42f4b7efc4b7a0fd9ea8ee14cbe98f45f6b89f5c303"
+            },
+            {
+              "local": 0.11432532469756536,
+              "path": "/directions/4/held_out_lexical_predictability",
+              "r58": 0.11432532469756529
+            },
+            {
+              "local": 0.4517087333828313,
+              "path": "/directions/4/lexical_predictability_proxy",
+              "r58": 0.4517087333828314
+            },
+            {
+              "local": "07df213df0422c90e002bb1ffe8d7b51ccc698c47c9254fed5b8a2838b491ed3",
+              "path": "/directions/4/sha256",
+              "r58": "686ff170df5019821c2c73a692cac564d1a2def0bd30d7a947c64485171c0aaf"
+            },
+            {
+              "local": 0.1353984668547383,
+              "path": "/directions/5/held_out_lexical_predictability",
+              "r58": 0.13539846685473816
+            },
+            {
+              "local": 0.2724885848965447,
+              "path": "/directions/5/lexical_predictability_proxy",
+              "r58": 0.2724885848965448
+            },
+            {
+              "local": "80cd2d4d5e6f3f73f08f5b6d1bf2e39660f99eed7a1ea96c652b3d524be4ed20",
+              "path": "/directions/5/sha256",
+              "r58": "7f41ee672283adeb8297740ba48ea629da6689f7af7e8ef06776ab71ac7e8a86"
+            },
+            {
+              "local": 0.01752229029795568,
+              "path": "/directions/6/held_out_lexical_predictability",
+              "r58": 0.017522290297955705
+            },
+            {
+              "local": 0.38663813757970095,
+              "path": "/directions/6/lexical_predictability_proxy",
+              "r58": 0.386638137579701
+            },
+            {
+              "local": "430ae00852cdad3a996691c668d5a8c3c182122ec337fe6a797722499ac55c1b",
+              "path": "/directions/6/sha256",
+              "r58": "2e56ed1a01e5a5103f61dbf91fdddc35e9738324d57468a3ee9184b435a3e2b1"
+            },
+            {
+              "local": 0.13522634689961896,
+              "path": "/directions/7/held_out_lexical_predictability",
+              "r58": 0.1352263468996191
+            },
+            {
+              "local": 0.44760251256820777,
+              "path": "/directions/7/lexical_predictability_proxy",
+              "r58": 0.4476025125682077
+            },
+            {
+              "local": "c2e97c91eca6e29a489bbd4dba7da1c72067324cfd29e1f0c03bcc7c8408cb43",
+              "path": "/directions/7/sha256",
+              "r58": "125d5c6714d6a9634997be0a0e8d0514cafe81f29db7c30eb412be099735d8c0"
+            },
+            {
+              "local": 0.18386500379026433,
+              "path": "/directions/8/held_out_lexical_predictability",
+              "r58": 0.18386500379026424
+            },
+            {
+              "local": 0.3385186571043788,
+              "path": "/directions/8/lexical_predictability_proxy",
+              "r58": 0.33851865710437884
+            },
+            {
+              "local": "f1fa2d6afdc2737873d098ec42d02315902ea1ce77c4ae1b01056b37dc87fbaa",
+              "path": "/directions/8/sha256",
+              "r58": "d6eb3b46295b1653b565fd70ecb1984d17b7dae0c625b8995c9065ac42cc87f6"
+            },
+            {
+              "local": 0.10460415200820393,
+              "path": "/directions/9/held_out_lexical_predictability",
+              "r58": 0.1046041520082039
+            },
+            {
+              "local": 0.34989991971807294,
+              "path": "/directions/9/lexical_predictability_proxy",
+              "r58": 0.3498999197180729
+            },
+            {
+              "local": "3e6b24200df58d9c228571450fade9c9e1074a345280131a0ac351755673a064",
+              "path": "/directions/9/sha256",
+              "r58": "1dc2d0ae4ccb40e7c0439f6f405cae45c93991b84cbc076719ad785ed5561730"
+            },
+            {
+              "local": 0.0817632812719959,
+              "path": "/directions/10/held_out_lexical_predictability",
+              "r58": 0.08176328127199597
+            },
+            {
+              "local": 0.3879840785603286,
+              "path": "/directions/10/lexical_predictability_proxy",
+              "r58": 0.38798407856032874
+            },
+            {
+              "local": "4709037670d80a8616ea5980428333ed68300cb845f1c26f504f4386f1e5e1d5",
+              "path": "/directions/10/sha256",
+              "r58": "f9a9aa4cc4023dbaa0187cfba869d113449d8f2deb4497cefcb4c94831e7d870"
+            },
+            {
+              "local": 0.09343767090521655,
+              "path": "/directions/11/held_out_lexical_predictability",
+              "r58": 0.0934376709052166
+            },
+            {
+              "local": 0.3753485988647681,
+              "path": "/directions/11/lexical_predictability_proxy",
+              "r58": 0.37534859886476807
+            },
+            {
+              "local": "59ce574d5b33edc8290866693b777b9d73754e08e3848b675adb27508e76c854",
+              "path": "/directions/11/sha256",
+              "r58": "33ea0eebe3ca67c09a127fe972d31270009b81d3deed4df7688b140417c6f078"
+            },
+            {
+              "local": 0.10407994820514847,
+              "path": "/directions/12/held_out_lexical_predictability",
+              "r58": 0.10407994820514846
+            },
+            {
+              "local": 0.425675961933599,
+              "path": "/directions/12/lexical_predictability_proxy",
+              "r58": 0.42567596193359897
+            },
+            {
+              "local": "cbaf4cd28cc43f373e1c12a8c1366d2f59bc0a752dd709266996eba11c1286ed",
+              "path": "/directions/12/sha256",
+              "r58": "981b7ffcfc6fed61a2b960552bff618f3deee3440d9b0ce015243211e02caf14"
+            },
+            {
+              "local": 0.39264138588596303,
+              "path": "/directions/13/lexical_predictability_proxy",
+              "r58": 0.39264138588596315
+            },
+            {
+              "local": "3c6f65e8edd30a078c1d8292de8d9d225630b0e9daa19e001a37c8e667e0f83c",
+              "path": "/directions/13/sha256",
+              "r58": "68d7799b5d1642e69c5f481b19c3a91ad742e64d305f8401b2984dbabf88c115"
+            },
+            {
+              "local": 0.061014111564457296,
+              "path": "/directions/14/held_out_lexical_predictability",
+              "r58": 0.061014111564457234
+            },
+            {
+              "local": 0.33930145839237125,
+              "path": "/directions/14/lexical_predictability_proxy",
+              "r58": 0.33930145839237114
+            },
+            {
+              "local": "bbb3d51e32791995bdfddef731b108a9d4ff739e63ee4723f5fc09fdc586bf90",
+              "path": "/directions/14/sha256",
+              "r58": "f3c408ee6e001cd24ba25d51c33179035a5f10b94286112e9016ab4b22e5086a"
+            },
+            {
+              "local": 0.145706651476187,
+              "path": "/directions/15/held_out_lexical_predictability",
+              "r58": 0.14570665147618708
+            },
+            {
+              "local": 0.27628796802558925,
+              "path": "/directions/15/lexical_predictability_proxy",
+              "r58": 0.2762879680255894
+            },
+            {
+              "local": "83196578b2e62f909499c1852f3117c1c69636100be05985ae7ca8a972379e8c",
+              "path": "/directions/15/sha256",
+              "r58": "a2f7a183d0162cd6484d1b0532f716455e92713fceb0c6b67bf33f56a1291f79"
+            },
+            {
+              "local": 0.039187158528265584,
+              "path": "/directions/16/held_out_lexical_predictability",
+              "r58": 0.03918715852826572
+            },
+            {
+              "local": 0.35615419623440714,
+              "path": "/directions/16/lexical_predictability_proxy",
+              "r58": 0.35615419623440703
+            },
+            {
+              "local": "b6671b599d9cdb4da2b36654f6656dc628a421c4e30701e03514e4f924eaccf0",
+              "path": "/directions/16/sha256",
+              "r58": "0bc49b5ebf226e143f8614cb02bb694133ba729b5fbbfa1066748dc5ff57a80a"
+            },
+            {
+              "local": 0.09297123897084031,
+              "path": "/directions/17/held_out_lexical_predictability",
+              "r58": 0.09297123897084011
+            },
+            {
+              "local": 0.35208444921463006,
+              "path": "/directions/17/lexical_predictability_proxy",
+              "r58": 0.35208444921463017
+            },
+            {
+              "local": "a09a3e382ced9d4b24627811437e0b1bdbe60064b7d9a3a7ca7e0c8e6d0d6ee8",
+              "path": "/directions/17/sha256",
+              "r58": "6bd1a7e8e7f3cecbb79ad5d2ee2e7725682f2c17bf3bd74f7522fa982f3388d2"
+            },
+            {
+              "local": 0.10114197086486294,
+              "path": "/directions/18/held_out_lexical_predictability",
+              "r58": 0.10114197086486304
+            },
+            {
+              "local": 0.31204139688195487,
+              "path": "/directions/18/lexical_predictability_proxy",
+              "r58": 0.3120413968819549
+            },
+            {
+              "local": "2603c260949dc87eeaab34546fe25783033181c4cf0f8954df9f51766c5a28e9",
+              "path": "/directions/18/sha256",
+              "r58": "83ba4dbdb6c6c3af450bbddaad78068b81a56ac6438b520cbe1afc943d968c3c"
+            },
+            {
+              "local": 0.08597702806039861,
+              "path": "/directions/19/held_out_lexical_predictability",
+              "r58": 0.08597702806039872
+            },
+            {
+              "local": "d2f0de3ac84542d5e540d579673fdcaa9b5e20bcad73d26e950bc2047c00ea71",
+              "path": "/directions/19/sha256",
+              "r58": "0caad8565f518a2d707e5f6b14a011d2ed5432c04357c4d2a76e53a42817481d"
+            },
+            {
+              "local": 0.13356135244840683,
+              "path": "/directions/20/held_out_lexical_predictability",
+              "r58": 0.1335613524484069
+            },
+            {
+              "local": 0.1396637514846813,
+              "path": "/directions/21/held_out_lexical_predictability",
+              "r58": 0.13966375148468124
+            },
+            {
+              "local": 0.33192480971061367,
+              "path": "/directions/21/lexical_predictability_proxy",
+              "r58": 0.3319248097106137
+            },
+            {
+              "local": "2c3893891df6fb2755653163507106ca098c91fb22ddd5294a8e781152f22faf",
+              "path": "/directions/21/sha256",
+              "r58": "40d40a5d821b22dd1296bb1b2627cb488f1bc34d343298f9aa416350f4f7818a"
+            },
+            {
+              "local": 0.16560443892702342,
+              "path": "/directions/22/held_out_lexical_predictability",
+              "r58": 0.16560443892702326
+            },
+            {
+              "local": 0.4263638340467748,
+              "path": "/directions/22/lexical_predictability_proxy",
+              "r58": 0.42636383404677514
+            },
+            {
+              "local": "8b6a070fda00561159983b0f6614f611888e66cb1adf2a8670b0eb511899f753",
+              "path": "/directions/22/sha256",
+              "r58": "b7718504b261a9bdc7ad0d88fce5eeadaf1ba7bd3f097dbd6f5db90f87921d7a"
+            },
+            {
+              "local": 0.16591043262200764,
+              "path": "/directions/23/held_out_lexical_predictability",
+              "r58": 0.16591043262200741
+            },
+            {
+              "local": "362f0edbe47e625b5507664ef8eafd34b3d2a8f3990cef81bf65b4a247961e15",
+              "path": "/directions/23/sha256",
+              "r58": "499db48b98b398ea2c1b8af1b613bb84b20afded80c0ee481f600e7e9196b72c"
+            },
+            {
+              "local": 0.05577472339413741,
+              "path": "/directions/24/held_out_lexical_predictability",
+              "r58": 0.055774723394137395
+            },
+            {
+              "local": "9f124e4a1f25ad21c7579fcad625a9e95867a2db408f84af01f3be318d43c88a",
+              "path": "/directions/24/sha256",
+              "r58": "528436fefbe4c6f9cca0f086fc01dd05de3878b2ae4cae934cbe784ad8725c44"
+            },
+            {
+              "local": 0.1408536684912525,
+              "path": "/directions/25/held_out_lexical_predictability",
+              "r58": 0.1408536684912527
+            },
+            {
+              "local": 0.3718844308219897,
+              "path": "/directions/25/lexical_predictability_proxy",
+              "r58": 0.37188443082198974
+            },
+            {
+              "local": "4928601da97f69504b53d8100175735b79ffb304eaacd360aab494637521eeaa",
+              "path": "/directions/25/sha256",
+              "r58": "89771976bbe426390b54ed74c7b0ddf0b42f2d91f2182fb0cadd362eea6e10c6"
+            },
+            {
+              "local": 0.18379738053828282,
+              "path": "/directions/26/held_out_lexical_predictability",
+              "r58": 0.1837973805382828
+            },
+            {
+              "local": 0.4100935064827934,
+              "path": "/directions/26/lexical_predictability_proxy",
+              "r58": 0.41009350648279314
+            },
+            {
+              "local": "4cd4d73b30bf4a30cd6c5a0a87be15f9fbb8ab9982bf6bb730ebcbc9c9b08782",
+              "path": "/directions/26/sha256",
+              "r58": "800defcb1d90d65858afafe3a9cfbbd4404513c3712cf34df9c830ca1c5687ad"
+            },
+            {
+              "local": 0.06944748177182433,
+              "path": "/directions/27/held_out_lexical_predictability",
+              "r58": 0.06944748177182429
+            },
+            {
+              "local": 0.40090917973876045,
+              "path": "/directions/27/lexical_predictability_proxy",
+              "r58": 0.40090917973876067
+            },
+            {
+              "local": "3dcad23437113f97ab0732e542320ac9424d4b326941818a8733ccdc8a45a234",
+              "path": "/directions/27/sha256",
+              "r58": "0b50309436987e039df1f88eae0a9bde4c464652f0bca67d8b28ee6c0b831642"
+            },
+            {
+              "local": 0.16274955988481188,
+              "path": "/directions/28/held_out_lexical_predictability",
+              "r58": 0.16274955988481182
+            },
+            {
+              "local": "6e79ab694a9b8047ec9534bd992ad1e3f6b7cc58ee6103ab7039de6984e1f4f5",
+              "path": "/directions/28/sha256",
+              "r58": "cfdacb437dacdb63f1596bf3ca97916406704dd06f2737f65b4f8903f52832e4"
+            },
+            {
+              "local": 0.0922344048837418,
+              "path": "/directions/29/held_out_lexical_predictability",
+              "r58": 0.0922344048837419
+            },
+            {
+              "local": 0.3587105551780339,
+              "path": "/directions/29/lexical_predictability_proxy",
+              "r58": 0.358710555178034
+            },
+            {
+              "local": "00b5f1ee1db9381a40a7d8673fac6ab674f6e3e94213917df237ca99ea8ac401",
+              "path": "/directions/29/sha256",
+              "r58": "b05de3fd4f5b9bbe69e72114cd2ba99522707760edb25ec6405a6091e9398a87"
+            },
+            {
+              "local": 0.09533082263039142,
+              "path": "/directions/30/held_out_lexical_predictability",
+              "r58": 0.09533082263039143
+            },
+            {
+              "local": 0.3285864118823421,
+              "path": "/directions/30/lexical_predictability_proxy",
+              "r58": 0.3285864118823422
+            },
+            {
+              "local": "b095f10771ad10b8ba0652bcbd6920057b09cfada83be267f3a9c1c87e56657d",
+              "path": "/directions/30/sha256",
+              "r58": "8ca1a5aaa68ba2b652b4b56483e272d6399ae7169359fde807479b976ba73ba7"
+            },
+            {
+              "local": 0.0933191610273918,
+              "path": "/directions/31/held_out_lexical_predictability",
+              "r58": 0.09331916102739186
+            },
+            {
+              "local": 0.4178372756495311,
+              "path": "/directions/31/lexical_predictability_proxy",
+              "r58": 0.41783727564953116
+            },
+            {
+              "local": "37330577d342750dcec42b08f7543c24d1894d07fba2ad70583903f4533b9a98",
+              "path": "/directions/31/sha256",
+              "r58": "ad143906c94ead9b8c62163a209ea643895feee33b25375fe1848ade7bdc92b7"
+            },
+            {
+              "local": "9122a8923ce35fec37b1a623cb9a5c0b68926a085f135126f955231448150d95",
+              "path": "/ensemble_sha256",
+              "r58": "3435c4624f17ce32f69db6372b1aec619f3e12839abca24448c76342facefcdf"
+            }
+          ],
+          "differences_by_field": {
+            "direction": 16678,
+            "ensemble_sha256": 1,
+            "held_out_lexical_predictability": 30,
+            "lexical_predictability_proxy": 27,
+            "sha256": 30
+          },
+          "ensemble_sha256_local": "9122a8923ce35fec37b1a623cb9a5c0b68926a085f135126f955231448150d95",
+          "ensemble_sha256_r58": "3435c4624f17ce32f69db6372b1aec619f3e12839abca24448c76342facefcdf",
+          "identical_lexical_direction_hashes": 2,
+          "lexical_directions": 32,
+          "maximum_absolute_numeric_difference": 3.3306690738754696e-16,
+          "n_differences": 16766
+        },
+        "lexical_relaxation.json": {
+          "details": [
+            {
+              "local": 0.13423155411949458,
+              "path": "/directions/0/held_out_lexical_predictability",
+              "r58": 0.1342315541194947
+            },
+            {
+              "local": 0.31977620235308885,
+              "path": "/directions/0/lexical_predictability_proxy",
+              "r58": 0.31977620235308907
+            },
+            {
+              "local": "c28c168b74bd8edf3810ffc5a3e89e73bf056ecedca8f6874e242ee10c95ce67",
+              "path": "/directions/0/sha256",
+              "r58": "df4ae8de7501220b850cc830c07576962fd5a2de8f5444c6e473d14f4596dd67"
+            },
+            {
+              "local": 0.05167757147842722,
+              "path": "/directions/1/held_out_lexical_predictability",
+              "r58": 0.051677571478427234
+            },
+            {
+              "local": 0.5459035960919107,
+              "path": "/directions/1/lexical_predictability_proxy",
+              "r58": 0.5459035960919111
+            },
+            {
+              "local": "775b7323a7442ce0246bff5852d80b8e97471e7d1471ea82f9e532f41c59f263",
+              "path": "/directions/1/sha256",
+              "r58": "5f6601e0b70900d5e0cbccbfda12cbb32a81b6e59bab03e30d668804c2cbe17c"
+            },
+            {
+              "local": 0.10942177879700474,
+              "path": "/directions/2/held_out_lexical_predictability",
+              "r58": 0.10942177879700486
+            },
+            {
+              "local": 0.30690930390848287,
+              "path": "/directions/2/lexical_predictability_proxy",
+              "r58": 0.306909303908483
+            },
+            {
+              "local": "4134634d03da4b4e2509b9a4109fb6238320d7e6ef650424c2f6f527ac178fef",
+              "path": "/directions/2/sha256",
+              "r58": "fe53345843417b75031072c29d6cccf7a5269e8ec7c458856ef4410c26d47ecc"
+            },
+            {
+              "local": 0.15804677799332328,
+              "path": "/directions/3/held_out_lexical_predictability",
+              "r58": 0.15804677799332356
+            },
+            {
+              "local": 0.3894069231727878,
+              "path": "/directions/3/lexical_predictability_proxy",
+              "r58": 0.3894069231727881
+            },
+            {
+              "local": "e05e2acc248a0f4098eee33ad76674cac2853704386812bac3c2becc01cb35c2",
+              "path": "/directions/3/sha256",
+              "r58": "43f5a30f3ab57314f4cc6bd99060fb9a53b2d7a02800f65599d61be83570bd8f"
+            },
+            {
+              "local": 0.19934711390134832,
+              "path": "/directions/4/held_out_lexical_predictability",
+              "r58": 0.1993471139013481
+            },
+            {
+              "local": "2200a80f1098e0fed9f7c7d2598dec666952a63f51422c2aef43a7c2aeaa0935",
+              "path": "/directions/4/sha256",
+              "r58": "0286519298ae3ea8ee765a5444e3b667e97e46717120c60cbdf2e5f644afb50f"
+            },
+            {
+              "local": "0a5c75248a7064ee0e28d80826d313235a01916678263099b0bb15f2ddce7f5a",
+              "path": "/directions/5/sha256",
+              "r58": "9784f14a550ee3069995453d827e7065fd9cde386e4950243a9e1b24a01037a1"
+            },
+            {
+              "local": 0.005517917146233751,
+              "path": "/directions/6/held_out_lexical_predictability",
+              "r58": 0.005517917146233735
+            },
+            {
+              "local": 0.4276583693604834,
+              "path": "/directions/6/lexical_predictability_proxy",
+              "r58": 0.4276583693604832
+            },
+            {
+              "local": "5ae379fd565a20c9d36ffda2f00c6063028a748b377700598fdeda74195a4d42",
+              "path": "/directions/6/sha256",
+              "r58": "ac0e9b34daf1cce263f0349ec327c0b67c39e08da999aeac24e54207f4aa0800"
+            },
+            {
+              "local": 0.042611078505894226,
+              "path": "/directions/7/held_out_lexical_predictability",
+              "r58": 0.04261107850589431
+            },
+            {
+              "local": 0.4173304832278308,
+              "path": "/directions/7/lexical_predictability_proxy",
+              "r58": 0.41733048322783073
+            },
+            {
+              "local": "960f6dbc630243fd1b6e1deaa7f6158eca534ff41d102d9d0538c985f915f7fa",
+              "path": "/directions/7/sha256",
+              "r58": "7ef0620672a7359f62a0d43b9b1b8f04b5c683f0a2dad47d8681806940992f19"
+            },
+            {
+              "local": 0.16707210887324755,
+              "path": "/directions/8/held_out_lexical_predictability",
+              "r58": 0.16707210887324725
+            },
+            {
+              "local": 0.40451033125860414,
+              "path": "/directions/8/lexical_predictability_proxy",
+              "r58": 0.4045103312586038
+            },
+            {
+              "local": "f7a3473dd71b4159bb026526eca77e25fc12bc9216960a89f25a9e25a24eb530",
+              "path": "/directions/8/sha256",
+              "r58": "ba3ab73d3b220d5df5517d6f725db0fae73517ca86934206cbe8d70bc77ca025"
+            },
+            {
+              "local": 0.0025547766290145574,
+              "path": "/directions/9/held_out_lexical_predictability",
+              "r58": 0.0025547766290144797
+            },
+            {
+              "local": 0.5515014781555218,
+              "path": "/directions/9/lexical_predictability_proxy",
+              "r58": 0.5515014781555221
+            },
+            {
+              "local": "e34a445e9b563b1b32a85b1d94f663a2f06477e2babfa8f6f899d7b84063c973",
+              "path": "/directions/9/sha256",
+              "r58": "012422ef30b437c329a9bf0baf0de49a815a047014e3a5542d3543c35e218a71"
+            },
+            {
+              "local": 0.005523988628195428,
+              "path": "/directions/10/held_out_lexical_predictability",
+              "r58": 0.005523988628195472
+            },
+            {
+              "local": 0.02555237253118795,
+              "path": "/directions/11/held_out_lexical_predictability",
+              "r58": 0.02555237253118826
+            },
+            {
+              "local": 0.3217410266754103,
+              "path": "/directions/11/lexical_predictability_proxy",
+              "r58": 0.3217410266754104
+            },
+            {
+              "local": "671d8d90bda921dcb64101fb3d5703f94e8e2c1264c232ec4d9849874e33ca1e",
+              "path": "/directions/11/sha256",
+              "r58": "806b759845e5ebf1289e3a26c31537d46e3f787d83782826140d7af6f6aa73e0"
+            },
+            {
+              "local": 0.10133359542244601,
+              "path": "/directions/12/held_out_lexical_predictability",
+              "r58": 0.10133359542244608
+            },
+            {
+              "local": 0.36372908338216897,
+              "path": "/directions/12/lexical_predictability_proxy",
+              "r58": 0.363729083382169
+            },
+            {
+              "local": 0.05645934388700754,
+              "path": "/directions/13/held_out_lexical_predictability",
+              "r58": 0.056459343887007345
+            },
+            {
+              "local": 0.43974231124089364,
+              "path": "/directions/13/lexical_predictability_proxy",
+              "r58": 0.4397423112408934
+            },
+            {
+              "local": "f8a2c58cbb69223d35cceea28e021f71371c95b201bcb6b54bfbc602c691fc15",
+              "path": "/directions/13/sha256",
+              "r58": "5c1e71ac6549ad9d7547125b4018c71478294f90b7b6a68c32f1953a7bf864fa"
+            },
+            {
+              "local": 0.030457521521759734,
+              "path": "/directions/14/held_out_lexical_predictability",
+              "r58": 0.03045752152175959
+            },
+            {
+              "local": 0.4745521805276582,
+              "path": "/directions/14/lexical_predictability_proxy",
+              "r58": 0.47455218052765796
+            },
+            {
+              "local": "bd8599d5ad63828277691f43c0731560d622f035abc30cad65462657662a5228",
+              "path": "/directions/14/sha256",
+              "r58": "f6c1fdf469572222da5b1e7d8836dc6205f6b77c108bf79abbd6c592559b9ff5"
+            },
+            {
+              "local": 0.39892365889273396,
+              "path": "/directions/15/lexical_predictability_proxy",
+              "r58": 0.3989236588927341
+            },
+            {
+              "local": "718ff5eb9c7953c76816ffe83069d0e3bd871036779cd0651dcd40fedfb5e08c",
+              "path": "/directions/15/sha256",
+              "r58": "087ba519771bf72e63d806cd5f5f39b46885dcffcd9fe96734f0be031ae9787f"
+            },
+            {
+              "local": 0.41697215262736453,
+              "path": "/directions/16/lexical_predictability_proxy",
+              "r58": 0.41697215262736476
+            },
+            {
+              "local": "1ceffaf80d3eba7cd1a16bbee18d5f1a7eaf698ceece7fd6841bddba5736a4a1",
+              "path": "/directions/16/sha256",
+              "r58": "755d19bd9bada10c13c7971021b96c79925c6ec743e2eb607f9aca65ecc51346"
+            },
+            {
+              "local": 0.22203164989911456,
+              "path": "/directions/17/held_out_lexical_predictability",
+              "r58": 0.22203164989911436
+            },
+            {
+              "local": 0.5167826959769442,
+              "path": "/directions/17/lexical_predictability_proxy",
+              "r58": 0.5167826959769444
+            },
+            {
+              "local": 0.08527192464256796,
+              "path": "/directions/18/held_out_lexical_predictability",
+              "r58": 0.08527192464256782
+            },
+            {
+              "local": 0.45160537095251846,
+              "path": "/directions/18/lexical_predictability_proxy",
+              "r58": 0.4516053709525184
+            },
+            {
+              "local": "055fb704d2577ba1534907493bccda99a42c29928769004342cae3fc31613cb5",
+              "path": "/directions/18/sha256",
+              "r58": "29a1acccc2f5a47b6916ec6f94bd780948f79b5a84dede764897158945bb7584"
+            },
+            {
+              "local": 0.0314202818862994,
+              "path": "/directions/19/held_out_lexical_predictability",
+              "r58": 0.0314202818862995
+            },
+            {
+              "local": "e98e0cd90799c02dc70880f2dba632e0f01031b4b61c5f882b48945012db4492",
+              "path": "/directions/19/sha256",
+              "r58": "f786959b3d58a2bac648335e9035437f17e06672c75eef212a7880c6a8dda5f5"
+            },
+            {
+              "local": 0.027762541469416594,
+              "path": "/directions/20/held_out_lexical_predictability",
+              "r58": 0.027762541469416608
+            },
+            {
+              "local": 0.30311004931463836,
+              "path": "/directions/20/lexical_predictability_proxy",
+              "r58": 0.3031100493146382
+            },
+            {
+              "local": "bd353a5459a15d88bd4a58c1ae6013e213cf821a012b9cbe09be8379fb8228eb",
+              "path": "/directions/20/sha256",
+              "r58": "88be05b026b15400375d4ea12d3df2fd129b45c6e53ade4fbec8a431402dabfd"
+            },
+            {
+              "local": 0.19466779331151235,
+              "path": "/directions/21/held_out_lexical_predictability",
+              "r58": 0.19466779331151243
+            },
+            {
+              "local": 0.4207432211167343,
+              "path": "/directions/21/lexical_predictability_proxy",
+              "r58": 0.42074322111673423
+            },
+            {
+              "local": "f595ac29c29c1f8d2d04a47563ed490d7a890b09a6b436d094c79d2052874785",
+              "path": "/directions/21/sha256",
+              "r58": "2ebe4fc83ae79f732ab5e55e15cbf12ef4ffdb359b617bc7b8faa660642becdf"
+            },
+            {
+              "local": 0.02586899553810466,
+              "path": "/directions/22/held_out_lexical_predictability",
+              "r58": 0.02586899553810485
+            },
+            {
+              "local": "a3e329e58e8a935c6c62878b3a034134dce9c19057337d4c195793ae6b968be7",
+              "path": "/directions/22/sha256",
+              "r58": "25586af49d8ccba3e8e0afed9eb9824627874576aebab0b9d1abd0e2b3fac531"
+            },
+            {
+              "local": 0.002791160326991529,
+              "path": "/directions/23/held_out_lexical_predictability",
+              "r58": 0.0027911603269916096
+            },
+            {
+              "local": 0.4704037982150774,
+              "path": "/directions/23/lexical_predictability_proxy",
+              "r58": 0.47040379821507744
+            },
+            {
+              "local": "11c724956f40687db42d7e72307f9d40f45e0761b8ae906f3b092c9d08650e13",
+              "path": "/directions/23/sha256",
+              "r58": "07f3dbb00bb1a19e07819deff3e55a1f3fa5407fddb8e1c8663fc011248875ae"
+            },
+            {
+              "local": 0.22281884694719584,
+              "path": "/directions/24/held_out_lexical_predictability",
+              "r58": 0.22281884694719598
+            },
+            {
+              "local": 0.3845693238973855,
+              "path": "/directions/24/lexical_predictability_proxy",
+              "r58": 0.3845693238973853
+            },
+            {
+              "local": "fec2e6fe9aed437cf178da982501802f3f3aff3d07fa67421a885b52951f561d",
+              "path": "/directions/24/sha256",
+              "r58": "ffbdfcfa8080724eb465140e73f4c21cc144e592764409231fd36d961d64016b"
+            },
+            {
+              "local": 0.046895703914195716,
+              "path": "/directions/25/held_out_lexical_predictability",
+              "r58": 0.04689570391419576
+            },
+            {
+              "local": 0.40894562735312456,
+              "path": "/directions/25/lexical_predictability_proxy",
+              "r58": 0.4089456273531246
+            },
+            {
+              "local": "e767c55f7a866c09cf3931c3842d0c2470db38e61af6f4da1cc7e1bfcd7881ad",
+              "path": "/directions/25/sha256",
+              "r58": "f8d98931d99c41908e4790a4bcf69cc050ea83ba14418eb1bde0fe6c22974da2"
+            },
+            {
+              "local": 0.0812580908526567,
+              "path": "/directions/26/held_out_lexical_predictability",
+              "r58": 0.08125809085265664
+            },
+            {
+              "local": 0.3226391301861438,
+              "path": "/directions/26/lexical_predictability_proxy",
+              "r58": 0.3226391301861439
+            },
+            {
+              "local": "4d24dc7584b6b81740367c6e2942602b77f7b37311f9dead6fb9dd7c9568498e",
+              "path": "/directions/26/sha256",
+              "r58": "74d716d3241887704d313d814f6cf0af54ba9fed5732683bc2192fa0e0ca6e66"
+            },
+            {
+              "local": 0.14242807341539804,
+              "path": "/directions/27/held_out_lexical_predictability",
+              "r58": 0.14242807341539787
+            },
+            {
+              "local": 0.3891677349537858,
+              "path": "/directions/27/lexical_predictability_proxy",
+              "r58": 0.3891677349537855
+            },
+            {
+              "local": "708d06b62a0346e3afb4309e2f44cb21c3817a315203aeb857fa5ffa16d8ab70",
+              "path": "/directions/27/sha256",
+              "r58": "25d4458e1c67bd809b6cc5087b98ab2ec51660acfc326a1dcb71b6140bcfce54"
+            },
+            {
+              "local": 0.028429210470791787,
+              "path": "/directions/28/held_out_lexical_predictability",
+              "r58": 0.02842921047079167
+            },
+            {
+              "local": "8989364ed3b28233dc02f53accdb37df07f1ea5882f4c7549bc2f106e000f034",
+              "path": "/directions/28/sha256",
+              "r58": "dd779d3c33bc71eba848086b21b2849128c7843f2f914ccf85636eb577c72b92"
+            },
+            {
+              "local": 0.07975476904711783,
+              "path": "/directions/29/held_out_lexical_predictability",
+              "r58": 0.07975476904711803
+            },
+            {
+              "local": "bc4e9eaa2622289b4ac5e51ed93c72df465136f0b630a8bc24ed904f43b46e8a",
+              "path": "/directions/29/sha256",
+              "r58": "6731d9fcdc6d11f5f127709b51f6c61ad852b3b094fd6b19b14e809f957e798f"
+            },
+            {
+              "local": 0.052356987976012806,
+              "path": "/directions/30/held_out_lexical_predictability",
+              "r58": 0.05235698797601292
+            },
+            {
+              "local": 0.3716489919458827,
+              "path": "/directions/30/lexical_predictability_proxy",
+              "r58": 0.37164899194588286
+            },
+            {
+              "local": "4452a35fee77890b0c1ef41dcc50d380dacc8ec5558beff274edf79215cfdcde",
+              "path": "/directions/30/sha256",
+              "r58": "97b69f4eac052daa4060b073899ff9e2e4488a103e01abc2e41601e30593de4c"
+            },
+            {
+              "local": 0.14793231126284193,
+              "path": "/directions/31/held_out_lexical_predictability",
+              "r58": 0.14793231126284187
+            },
+            {
+              "local": 0.3945175584744494,
+              "path": "/directions/31/lexical_predictability_proxy",
+              "r58": 0.39451755847444947
+            },
+            {
+              "local": "b42b8a4ec33303eeec2d4948f7ed12cd2e411ce364f4665f4453bacb57a86d78",
+              "path": "/directions/31/sha256",
+              "r58": "e30d7ed4e74e72966a7e29540d7e796b577479f213e77b872f53a812b43fd77c"
+            },
+            {
+              "local": "384e83a4970c61c9d43dab61868b414360df220020852b4125af41608602154a",
+              "path": "/ensemble_sha256",
+              "r58": "bea16757430f361ee277cdb235e4d5c55659add135ecbcb6743d47450675a53b"
+            },
+            {
+              "local": 0.2711040516606885,
+              "path": "/median_pairwise_abs_cosine",
+              "r58": 0.27110405166068874
+            }
+          ],
+          "differences_by_field": {
+            "direction": 16951,
+            "ensemble_sha256": 1,
+            "held_out_lexical_predictability": 29,
+            "lexical_predictability_proxy": 25,
+            "median_pairwise_abs_cosine": 1,
+            "sha256": 29
+          },
+          "ensemble_sha256_local": "384e83a4970c61c9d43dab61868b414360df220020852b4125af41608602154a",
+          "ensemble_sha256_r58": "bea16757430f361ee277cdb235e4d5c55659add135ecbcb6743d47450675a53b",
+          "identical_lexical_direction_hashes": 3,
+          "lexical_directions": 32,
+          "maximum_absolute_numeric_difference": 3.3306690738754696e-16,
+          "n_differences": 17036
+        }
+      },
+      "missing_files": [],
+      "orthogonal_array_comparison": {
+        "coordinates_that_differ": 1505,
+        "cosine_similarity": 1.0,
+        "dtype": "float64",
+        "l2_difference": 2.297484594412503e-16,
+        "maximum_absolute_difference": 2.7755575615628914e-17,
+        "shape": [
+          1536
+        ]
+      }
+    },
+    "linux_x86_64": {
+      "different_files": [
+        "desperation_orthogonal_to_relaxation.npy",
+        "directions_index.json",
+        "lexical_desperation.json",
+        "lexical_relaxation.json"
+      ],
+      "direction_files_compared": 214,
+      "environment": {
+        "blas": {
+          "detection method": "pkgconfig",
+          "found": true,
+          "include directory": "/opt/_internal/cpython-3.12.16/lib/python3.12/site-packages/scipy_openblas64/include",
+          "lib directory": "/opt/_internal/cpython-3.12.16/lib/python3.12/site-packages/scipy_openblas64/lib",
+          "name": "scipy-openblas",
+          "openblas configuration": "OpenBLAS 0.3.34.237.2  USE64BITINT DYNAMIC_ARCH NO_AFFINITY SkylakeX MAX_THREADS=64",
+          "pc file directory": "/project/.openblas",
+          "version": "0.3.34.237.2"
+        },
+        "machine": "x86_64",
+        "numpy": "2.5.5",
+        "platform": "Linux-7.0.12-linuxkit-x86_64-with-glibc2.41",
+        "python": "3.12.16"
+      },
+      "file_hashes": {
+        "desperation_orthogonal_to_relaxation.npy": {
+          "identical": false,
+          "local_sha256": "441ca51632ac3d4f2593630b9b4acc19b8f0d688b2047e671d7838ae627aada5",
+          "r58_partial_sha256": "70db4e1785488e0e2eb77c51d0ef24b873dc314c5db4cb32a6473d4597ec8a01"
+        },
+        "directions_index.json": {
+          "identical": false,
+          "local_sha256": "79cb4cca939c3621907e4e463b32074ad2c9bab117084b42fa21d1fd918906e9",
+          "r58_partial_sha256": "7f83bf505428f5e0d673b46d19ac1040cdc12d5e1c3d23903b36c07093204fab"
+        },
+        "lexical_desperation.json": {
+          "identical": false,
+          "local_sha256": "f3d95a0ca864a0e6d6c8df780451574bd9df3806f37e2cb57905e8deecf7b9e8",
+          "r58_partial_sha256": "71f81116943f5818cc9b0d059d46c1a755cb66c858e62c9d332118d018d31f29"
+        },
+        "lexical_relaxation.json": {
+          "identical": false,
+          "local_sha256": "3732b9297735931db02382f86b4968d9144f206cfe6a5106245a187907485a3a",
+          "r58_partial_sha256": "81426a4eee337fb04241d2f255b5366a582648f381799901fff1e8e898ec8f5e"
+        }
+      },
+      "identical_files": 210,
+      "json_differences": {
+        "directions_index.json": {
+          "details": [
+            {
+              "local": "131dbf98869a876cc706b11eeb95a9ecb58e9079dce630db423114db67ca5c6e",
+              "path": "/lexical_controls/desperation/ensemble_sha256",
+              "r58": "3435c4624f17ce32f69db6372b1aec619f3e12839abca24448c76342facefcdf"
+            },
+            {
+              "local": 0.298632286768207,
+              "path": "/lexical_controls/desperation/median_pairwise_abs_cosine",
+              "r58": 0.29863228676820697
+            },
+            {
+              "local": 0.017522290297955635,
+              "path": "/lexical_controls/desperation/min_held_out_lexical_predictability",
+              "r58": 0.017522290297955705
+            },
+            {
+              "local": "8721b374018f9d6d85265a63d3bba8883692a81dfd84786ec355c524fe50c274",
+              "path": "/lexical_controls/relaxation/ensemble_sha256",
+              "r58": "bea16757430f361ee277cdb235e4d5c55659add135ecbcb6743d47450675a53b"
+            },
+            {
+              "local": 0.2711040516606886,
+              "path": "/lexical_controls/relaxation/median_pairwise_abs_cosine",
+              "r58": 0.27110405166068874
+            },
+            {
+              "local": 0.002554776629014483,
+              "path": "/lexical_controls/relaxation/min_held_out_lexical_predictability",
+              "r58": 0.0025547766290144797
+            },
+            {
+              "local": "075c0c8a995493614500e69669cf188d1f8cab05a1d8dfc741289fa35eda0840",
+              "path": "/orthogonal_target/sha256",
+              "r58": "26eea4054622f85c4706a2590bf2862065020780050d29a46f42d96dfbd614a9"
+            }
+          ],
+          "differences_by_field": {
+            "ensemble_sha256": 2,
+            "median_pairwise_abs_cosine": 2,
+            "min_held_out_lexical_predictability": 2,
+            "sha256": 1
+          },
+          "maximum_absolute_numeric_difference": 1.1102230246251565e-16,
+          "n_differences": 7
+        },
+        "lexical_desperation.json": {
+          "details": [
+            {
+              "local": 0.09165488640212117,
+              "path": "/directions/0/held_out_lexical_predictability",
+              "r58": 0.09165488640212115
+            },
+            {
+              "local": 0.4804533456980662,
+              "path": "/directions/0/lexical_predictability_proxy",
+              "r58": 0.4804533456980665
+            },
+            {
+              "local": "8c90df7832efeaac456e8d8d1b2496d27b5c2ef8562d5fef04177b7b5c309ce8",
+              "path": "/directions/0/sha256",
+              "r58": "b8404e1ceb60d5b85921d7a15e95b26d7ff57af64aa5e45781912c644f53e646"
+            },
+            {
+              "local": 0.1508848300467325,
+              "path": "/directions/1/held_out_lexical_predictability",
+              "r58": 0.15088483004673242
+            },
+            {
+              "local": 0.33696563899285925,
+              "path": "/directions/1/lexical_predictability_proxy",
+              "r58": 0.3369656389928592
+            },
+            {
+              "local": "bff4ac9396ecadbd41ea6dbf82217b20a4c952933e9f378b0875d4dd9625d7eb",
+              "path": "/directions/1/sha256",
+              "r58": "16c163c04ef6fa408ffdaa0e3647376d268968f469de2ae9fae73b8019f6a547"
+            },
+            {
+              "local": 0.4320171885228459,
+              "path": "/directions/2/lexical_predictability_proxy",
+              "r58": 0.4320171885228461
+            },
+            {
+              "local": 0.1767866298174253,
+              "path": "/directions/3/held_out_lexical_predictability",
+              "r58": 0.17678662981742527
+            },
+            {
+              "local": 0.3993167252193339,
+              "path": "/directions/3/lexical_predictability_proxy",
+              "r58": 0.399316725219334
+            },
+            {
+              "local": 0.11432532469756526,
+              "path": "/directions/4/held_out_lexical_predictability",
+              "r58": 0.11432532469756529
+            },
+            {
+              "local": 0.4517087333828311,
+              "path": "/directions/4/lexical_predictability_proxy",
+              "r58": 0.4517087333828314
+            },
+            {
+              "local": 0.13539846685473808,
+              "path": "/directions/5/held_out_lexical_predictability",
+              "r58": 0.13539846685473816
+            },
+            {
+              "local": 0.272488584896545,
+              "path": "/directions/5/lexical_predictability_proxy",
+              "r58": 0.2724885848965448
+            },
+            {
+              "local": 0.017522290297955635,
+              "path": "/directions/6/held_out_lexical_predictability",
+              "r58": 0.017522290297955705
+            },
+            {
+              "local": 0.38663813757970117,
+              "path": "/directions/6/lexical_predictability_proxy",
+              "r58": 0.386638137579701
+            },
+            {
+              "local": 0.13522634689961904,
+              "path": "/directions/7/held_out_lexical_predictability",
+              "r58": 0.1352263468996191
+            },
+            {
+              "local": 0.4476025125682076,
+              "path": "/directions/7/lexical_predictability_proxy",
+              "r58": 0.4476025125682077
+            },
+            {
+              "local": "11917b7294dcf85dc101b2be3be45ab140ca42fb519f87a83375dcce2a19219a",
+              "path": "/directions/7/sha256",
+              "r58": "125d5c6714d6a9634997be0a0e8d0514cafe81f29db7c30eb412be099735d8c0"
+            },
+            {
+              "local": 0.1838650037902643,
+              "path": "/directions/8/held_out_lexical_predictability",
+              "r58": 0.18386500379026424
+            },
+            {
+              "local": 0.33851865710437873,
+              "path": "/directions/8/lexical_predictability_proxy",
+              "r58": 0.33851865710437884
+            },
+            {
+              "local": "28cc92de5e151f0eaca879e06f5d3ae8c3904c65392f67b28ce5abfdcda19710",
+              "path": "/directions/8/sha256",
+              "r58": "d6eb3b46295b1653b565fd70ecb1984d17b7dae0c625b8995c9065ac42cc87f6"
+            },
+            {
+              "local": 0.10460415200820393,
+              "path": "/directions/9/held_out_lexical_predictability",
+              "r58": 0.1046041520082039
+            },
+            {
+              "local": 0.34989991971807294,
+              "path": "/directions/9/lexical_predictability_proxy",
+              "r58": 0.3498999197180729
+            },
+            {
+              "local": "99f6550dfea0468d91009529ee6bd536974f4f7854be2ba036f18df6b73ec0c8",
+              "path": "/directions/9/sha256",
+              "r58": "1dc2d0ae4ccb40e7c0439f6f405cae45c93991b84cbc076719ad785ed5561730"
+            },
+            {
+              "local": 0.0817632812719959,
+              "path": "/directions/10/held_out_lexical_predictability",
+              "r58": 0.08176328127199597
+            },
+            {
+              "local": 0.3879840785603286,
+              "path": "/directions/10/lexical_predictability_proxy",
+              "r58": 0.38798407856032874
+            },
+            {
+              "local": 0.0934376709052165,
+              "path": "/directions/11/held_out_lexical_predictability",
+              "r58": 0.0934376709052166
+            },
+            {
+              "local": 0.3753485988647682,
+              "path": "/directions/11/lexical_predictability_proxy",
+              "r58": 0.37534859886476807
+            },
+            {
+              "local": "59ce574d5b33edc8290866693b777b9d73754e08e3848b675adb27508e76c854",
+              "path": "/directions/11/sha256",
+              "r58": "33ea0eebe3ca67c09a127fe972d31270009b81d3deed4df7688b140417c6f078"
+            },
+            {
+              "local": 0.4256759619335991,
+              "path": "/directions/12/lexical_predictability_proxy",
+              "r58": 0.42567596193359897
+            },
+            {
+              "local": 0.12038048182467187,
+              "path": "/directions/13/held_out_lexical_predictability",
+              "r58": 0.1203804818246718
+            },
+            {
+              "local": 0.39264138588596337,
+              "path": "/directions/13/lexical_predictability_proxy",
+              "r58": 0.39264138588596315
+            },
+            {
+              "local": "e5a5f6235018d1e233b376d4012848ced070f6aeda6023676f333b9ff6eda377",
+              "path": "/directions/13/sha256",
+              "r58": "68d7799b5d1642e69c5f481b19c3a91ad742e64d305f8401b2984dbabf88c115"
+            },
+            {
+              "local": 0.06101411156445724,
+              "path": "/directions/14/held_out_lexical_predictability",
+              "r58": 0.061014111564457234
+            },
+            {
+              "local": 0.3393014583923711,
+              "path": "/directions/14/lexical_predictability_proxy",
+              "r58": 0.33930145839237114
+            },
+            {
+              "local": "bbb3d51e32791995bdfddef731b108a9d4ff739e63ee4723f5fc09fdc586bf90",
+              "path": "/directions/14/sha256",
+              "r58": "f3c408ee6e001cd24ba25d51c33179035a5f10b94286112e9016ab4b22e5086a"
+            },
+            {
+              "local": 0.1457066514761871,
+              "path": "/directions/15/held_out_lexical_predictability",
+              "r58": 0.14570665147618708
+            },
+            {
+              "local": "1f312b963f16bf4af67082533abb683a9c6d548445eea9b28caf13d5acc845ab",
+              "path": "/directions/15/sha256",
+              "r58": "a2f7a183d0162cd6484d1b0532f716455e92713fceb0c6b67bf33f56a1291f79"
+            },
+            {
+              "local": 0.039187158528265514,
+              "path": "/directions/16/held_out_lexical_predictability",
+              "r58": 0.03918715852826572
+            },
+            {
+              "local": 0.35615419623440714,
+              "path": "/directions/16/lexical_predictability_proxy",
+              "r58": 0.35615419623440703
+            },
+            {
+              "local": 0.09297123897084009,
+              "path": "/directions/17/held_out_lexical_predictability",
+              "r58": 0.09297123897084011
+            },
+            {
+              "local": 0.35208444921462995,
+              "path": "/directions/17/lexical_predictability_proxy",
+              "r58": 0.35208444921463017
+            },
+            {
+              "local": "6bafde80d93ba74d4afc6acea9680574fdf0742be49c75e4c9bbc76f1d774b95",
+              "path": "/directions/17/sha256",
+              "r58": "6bd1a7e8e7f3cecbb79ad5d2ee2e7725682f2c17bf3bd74f7522fa982f3388d2"
+            },
+            {
+              "local": 0.10114197086486297,
+              "path": "/directions/18/held_out_lexical_predictability",
+              "r58": 0.10114197086486304
+            },
+            {
+              "local": 0.3120413968819546,
+              "path": "/directions/18/lexical_predictability_proxy",
+              "r58": 0.3120413968819549
+            },
+            {
+              "local": 0.08597702806039881,
+              "path": "/directions/19/held_out_lexical_predictability",
+              "r58": 0.08597702806039872
+            },
+            {
+              "local": 0.13356135244840694,
+              "path": "/directions/20/held_out_lexical_predictability",
+              "r58": 0.1335613524484069
+            },
+            {
+              "local": 0.3089010952707087,
+              "path": "/directions/20/lexical_predictability_proxy",
+              "r58": 0.30890109527070886
+            },
+            {
+              "local": 0.3319248097106139,
+              "path": "/directions/21/lexical_predictability_proxy",
+              "r58": 0.3319248097106137
+            },
+            {
+              "local": "b69e1dde0e58126feec576f3eed29773d694986f2066d358629313ad0c1ac9e4",
+              "path": "/directions/21/sha256",
+              "r58": "40d40a5d821b22dd1296bb1b2627cb488f1bc34d343298f9aa416350f4f7818a"
+            },
+            {
+              "local": 0.1656044389270233,
+              "path": "/directions/22/held_out_lexical_predictability",
+              "r58": 0.16560443892702326
+            },
+            {
+              "local": 0.4263638340467755,
+              "path": "/directions/22/lexical_predictability_proxy",
+              "r58": 0.42636383404677514
+            },
+            {
+              "local": 0.34992796753308025,
+              "path": "/directions/23/lexical_predictability_proxy",
+              "r58": 0.3499279675330806
+            },
+            {
+              "local": 0.05577472339413737,
+              "path": "/directions/24/held_out_lexical_predictability",
+              "r58": 0.055774723394137395
+            },
+            {
+              "local": 0.2730647104245567,
+              "path": "/directions/24/lexical_predictability_proxy",
+              "r58": 0.27306471042455666
+            },
+            {
+              "local": "c43542f6fad22348279ed33ace8e9248b6d59b87b57b8711520c3072b18e2009",
+              "path": "/directions/24/sha256",
+              "r58": "528436fefbe4c6f9cca0f086fc01dd05de3878b2ae4cae934cbe784ad8725c44"
+            },
+            {
+              "local": 0.3718844308219895,
+              "path": "/directions/25/lexical_predictability_proxy",
+              "r58": 0.37188443082198974
+            },
+            {
+              "local": 0.18379738053828268,
+              "path": "/directions/26/held_out_lexical_predictability",
+              "r58": 0.1837973805382828
+            },
+            {
+              "local": 0.4100935064827933,
+              "path": "/directions/26/lexical_predictability_proxy",
+              "r58": 0.41009350648279314
+            },
+            {
+              "local": "ba44f6c77adad6795d629d9c3bb5ad25742b1160f2df91ffee5375a7fa15344e",
+              "path": "/directions/26/sha256",
+              "r58": "800defcb1d90d65858afafe3a9cfbbd4404513c3712cf34df9c830ca1c5687ad"
+            },
+            {
+              "local": 0.06944748177182428,
+              "path": "/directions/27/held_out_lexical_predictability",
+              "r58": 0.06944748177182429
+            },
+            {
+              "local": 0.40090917973876083,
+              "path": "/directions/27/lexical_predictability_proxy",
+              "r58": 0.40090917973876067
+            },
+            {
+              "local": "d6e95e1c16f87a4208477f59b46edd7fb9d1d78ba930700a49a6e6bf47f864db",
+              "path": "/directions/27/sha256",
+              "r58": "0b50309436987e039df1f88eae0a9bde4c464652f0bca67d8b28ee6c0b831642"
+            },
+            {
+              "local": 0.16274955988481177,
+              "path": "/directions/28/held_out_lexical_predictability",
+              "r58": 0.16274955988481182
+            },
+            {
+              "local": 0.2752995713596724,
+              "path": "/directions/28/lexical_predictability_proxy",
+              "r58": 0.2752995713596725
+            },
+            {
+              "local": 0.09223440488374188,
+              "path": "/directions/29/held_out_lexical_predictability",
+              "r58": 0.0922344048837419
+            },
+            {
+              "local": 0.35871055517803374,
+              "path": "/directions/29/lexical_predictability_proxy",
+              "r58": 0.358710555178034
+            },
+            {
+              "local": "008d342baa654d004ceae7db202abe07c25c6b715e07dd3d6b1ff7c84128c0f7",
+              "path": "/directions/29/sha256",
+              "r58": "b05de3fd4f5b9bbe69e72114cd2ba99522707760edb25ec6405a6091e9398a87"
+            },
+            {
+              "local": 0.09533082263039142,
+              "path": "/directions/30/held_out_lexical_predictability",
+              "r58": 0.09533082263039143
+            },
+            {
+              "local": 0.3285864118823421,
+              "path": "/directions/30/lexical_predictability_proxy",
+              "r58": 0.3285864118823422
+            },
+            {
+              "local": 0.09331916102739175,
+              "path": "/directions/31/held_out_lexical_predictability",
+              "r58": 0.09331916102739186
+            },
+            {
+              "local": 0.4178372756495315,
+              "path": "/directions/31/lexical_predictability_proxy",
+              "r58": 0.41783727564953116
+            },
+            {
+              "local": "131dbf98869a876cc706b11eeb95a9ecb58e9079dce630db423114db67ca5c6e",
+              "path": "/ensemble_sha256",
+              "r58": "3435c4624f17ce32f69db6372b1aec619f3e12839abca24448c76342facefcdf"
+            },
+            {
+              "local": 0.298632286768207,
+              "path": "/median_pairwise_abs_cosine",
+              "r58": 0.29863228676820697
+            }
+          ],
+          "differences_by_field": {
+            "direction": 7301,
+            "ensemble_sha256": 1,
+            "held_out_lexical_predictability": 27,
+            "lexical_predictability_proxy": 30,
+            "median_pairwise_abs_cosine": 1,
+            "sha256": 15
+          },
+          "ensemble_sha256_local": "131dbf98869a876cc706b11eeb95a9ecb58e9079dce630db423114db67ca5c6e",
+          "ensemble_sha256_r58": "3435c4624f17ce32f69db6372b1aec619f3e12839abca24448c76342facefcdf",
+          "identical_lexical_direction_hashes": 17,
+          "lexical_directions": 32,
+          "maximum_absolute_numeric_difference": 3.885780586188048e-16,
+          "n_differences": 7375
+        },
+        "lexical_relaxation.json": {
+          "details": [
+            {
+              "local": 0.13423155411949467,
+              "path": "/directions/0/held_out_lexical_predictability",
+              "r58": 0.1342315541194947
+            },
+            {
+              "local": 0.3197762023530888,
+              "path": "/directions/0/lexical_predictability_proxy",
+              "r58": 0.31977620235308907
+            },
+            {
+              "local": "1b116bc7385779fc3a878640fa4f42daf00c9fe7d72b253a10ef20fa8af071b8",
+              "path": "/directions/0/sha256",
+              "r58": "df4ae8de7501220b850cc830c07576962fd5a2de8f5444c6e473d14f4596dd67"
+            },
+            {
+              "local": 0.05167757147842728,
+              "path": "/directions/1/held_out_lexical_predictability",
+              "r58": 0.051677571478427234
+            },
+            {
+              "local": 0.5459035960919109,
+              "path": "/directions/1/lexical_predictability_proxy",
+              "r58": 0.5459035960919111
+            },
+            {
+              "local": "7f6ca6eb13254889ec2e28e68004d2d358fe6ebef5168fe0b6f40b648b1043b3",
+              "path": "/directions/1/sha256",
+              "r58": "5f6601e0b70900d5e0cbccbfda12cbb32a81b6e59bab03e30d668804c2cbe17c"
+            },
+            {
+              "local": 0.10942177879700482,
+              "path": "/directions/2/held_out_lexical_predictability",
+              "r58": 0.10942177879700486
+            },
+            {
+              "local": 0.3069093039084829,
+              "path": "/directions/2/lexical_predictability_proxy",
+              "r58": 0.306909303908483
+            },
+            {
+              "local": "3254a81311de01265b4c033f3f9bf640c80b0cf7b44cd2e2fbda00e3f193c1c0",
+              "path": "/directions/2/sha256",
+              "r58": "fe53345843417b75031072c29d6cccf7a5269e8ec7c458856ef4410c26d47ecc"
+            },
+            {
+              "local": 0.38940692317278774,
+              "path": "/directions/3/lexical_predictability_proxy",
+              "r58": 0.3894069231727881
+            },
+            {
+              "local": 0.1993471139013482,
+              "path": "/directions/4/held_out_lexical_predictability",
+              "r58": 0.1993471139013481
+            },
+            {
+              "local": 0.3562702482157573,
+              "path": "/directions/4/lexical_predictability_proxy",
+              "r58": 0.35627024821575715
+            },
+            {
+              "local": 0.07584814273376411,
+              "path": "/directions/5/held_out_lexical_predictability",
+              "r58": 0.07584814273376413
+            },
+            {
+              "local": 0.005517917146233708,
+              "path": "/directions/6/held_out_lexical_predictability",
+              "r58": 0.005517917146233735
+            },
+            {
+              "local": 0.4276583693604833,
+              "path": "/directions/6/lexical_predictability_proxy",
+              "r58": 0.4276583693604832
+            },
+            {
+              "local": 0.04261107850589439,
+              "path": "/directions/7/held_out_lexical_predictability",
+              "r58": 0.04261107850589431
+            },
+            {
+              "local": 0.4173304832278307,
+              "path": "/directions/7/lexical_predictability_proxy",
+              "r58": 0.41733048322783073
+            },
+            {
+              "local": "c2222240dd1627fd8ad3fffb9c3bb845893f2ff6097000c2647aa0af1c735340",
+              "path": "/directions/7/sha256",
+              "r58": "7ef0620672a7359f62a0d43b9b1b8f04b5c683f0a2dad47d8681806940992f19"
+            },
+            {
+              "local": 0.16707210887324744,
+              "path": "/directions/8/held_out_lexical_predictability",
+              "r58": 0.16707210887324725
+            },
+            {
+              "local": 0.40451033125860414,
+              "path": "/directions/8/lexical_predictability_proxy",
+              "r58": 0.4045103312586038
+            },
+            {
+              "local": 0.002554776629014483,
+              "path": "/directions/9/held_out_lexical_predictability",
+              "r58": 0.0025547766290144797
+            },
+            {
+              "local": 0.5515014781555219,
+              "path": "/directions/9/lexical_predictability_proxy",
+              "r58": 0.5515014781555221
+            },
+            {
+              "local": 0.0055239886281954744,
+              "path": "/directions/10/held_out_lexical_predictability",
+              "r58": 0.005523988628195472
+            },
+            {
+              "local": 0.3302212857664371,
+              "path": "/directions/10/lexical_predictability_proxy",
+              "r58": 0.330221285766437
+            },
+            {
+              "local": "3f56502fa77db3fdc9115ef1d2f9d3f9e0012c30d7f3a87b2475a0822f140060",
+              "path": "/directions/10/sha256",
+              "r58": "7327965b34e9030d4e7ba63aa32d88c953425e4f86e33400e63c72709d6864f3"
+            },
+            {
+              "local": 0.025552372531188215,
+              "path": "/directions/11/held_out_lexical_predictability",
+              "r58": 0.02555237253118826
+            },
+            {
+              "local": 0.3217410266754106,
+              "path": "/directions/11/lexical_predictability_proxy",
+              "r58": 0.3217410266754104
+            },
+            {
+              "local": 0.1013335954224461,
+              "path": "/directions/12/held_out_lexical_predictability",
+              "r58": 0.10133359542244608
+            },
+            {
+              "local": 0.36372908338216897,
+              "path": "/directions/12/lexical_predictability_proxy",
+              "r58": 0.363729083382169
+            },
+            {
+              "local": 0.05645934388700731,
+              "path": "/directions/13/held_out_lexical_predictability",
+              "r58": 0.056459343887007345
+            },
+            {
+              "local": 0.43974231124089325,
+              "path": "/directions/13/lexical_predictability_proxy",
+              "r58": 0.4397423112408934
+            },
+            {
+              "local": 0.03045752152175958,
+              "path": "/directions/14/held_out_lexical_predictability",
+              "r58": 0.03045752152175959
+            },
+            {
+              "local": 0.4745521805276577,
+              "path": "/directions/14/lexical_predictability_proxy",
+              "r58": 0.47455218052765796
+            },
+            {
+              "local": "91929e1ecb077f027ab9b1fd27ac0824d92e686134e5a182c8a58d9c5a349815",
+              "path": "/directions/14/sha256",
+              "r58": "f6c1fdf469572222da5b1e7d8836dc6205f6b77c108bf79abbd6c592559b9ff5"
+            },
+            {
+              "local": 0.3989236588927342,
+              "path": "/directions/15/lexical_predictability_proxy",
+              "r58": 0.3989236588927341
+            },
+            {
+              "local": 0.05454511539915819,
+              "path": "/directions/16/held_out_lexical_predictability",
+              "r58": 0.05454511539915822
+            },
+            {
+              "local": 0.41697215262736487,
+              "path": "/directions/16/lexical_predictability_proxy",
+              "r58": 0.41697215262736476
+            },
+            {
+              "local": "46d10762934d67dc812c202bcee79ead68f9cac68af1db1fd9616dec5d955283",
+              "path": "/directions/16/sha256",
+              "r58": "755d19bd9bada10c13c7971021b96c79925c6ec743e2eb607f9aca65ecc51346"
+            },
+            {
+              "local": 0.22203164989911425,
+              "path": "/directions/17/held_out_lexical_predictability",
+              "r58": 0.22203164989911436
+            },
+            {
+              "local": 0.5167826959769442,
+              "path": "/directions/17/lexical_predictability_proxy",
+              "r58": 0.5167826959769444
+            },
+            {
+              "local": 0.08527192464256787,
+              "path": "/directions/18/held_out_lexical_predictability",
+              "r58": 0.08527192464256782
+            },
+            {
+              "local": 0.45160537095251857,
+              "path": "/directions/18/lexical_predictability_proxy",
+              "r58": 0.4516053709525184
+            },
+            {
+              "local": "e22fda47fc6ce3e0af830da8f05d46ec0f25699cbdc4005d551a6495c1c4dfa3",
+              "path": "/directions/18/sha256",
+              "r58": "29a1acccc2f5a47b6916ec6f94bd780948f79b5a84dede764897158945bb7584"
+            },
+            {
+              "local": 0.03142028188629954,
+              "path": "/directions/19/held_out_lexical_predictability",
+              "r58": 0.0314202818862995
+            },
+            {
+              "local": "c0c13c46e556f171eeca09682bb2653663a4c77ea0580f2c39803258bb79dff0",
+              "path": "/directions/19/sha256",
+              "r58": "f786959b3d58a2bac648335e9035437f17e06672c75eef212a7880c6a8dda5f5"
+            },
+            {
+              "local": 0.027762541469416632,
+              "path": "/directions/20/held_out_lexical_predictability",
+              "r58": 0.027762541469416608
+            },
+            {
+              "local": 0.3031100493146385,
+              "path": "/directions/20/lexical_predictability_proxy",
+              "r58": 0.3031100493146382
+            },
+            {
+              "local": 0.1946677933115124,
+              "path": "/directions/21/held_out_lexical_predictability",
+              "r58": 0.19466779331151243
+            },
+            {
+              "local": 0.4207432211167343,
+              "path": "/directions/21/lexical_predictability_proxy",
+              "r58": 0.42074322111673423
+            },
+            {
+              "local": "5ef3e273cd006a1d9f572935ac84abb6f8d065251bc8c5bfb553acc38d45edb9",
+              "path": "/directions/21/sha256",
+              "r58": "2ebe4fc83ae79f732ab5e55e15cbf12ef4ffdb359b617bc7b8faa660642becdf"
+            },
+            {
+              "local": 0.02586899553810486,
+              "path": "/directions/22/held_out_lexical_predictability",
+              "r58": 0.02586899553810485
+            },
+            {
+              "local": 0.4844299420214302,
+              "path": "/directions/22/lexical_predictability_proxy",
+              "r58": 0.4844299420214307
+            },
+            {
+              "local": "a3e329e58e8a935c6c62878b3a034134dce9c19057337d4c195793ae6b968be7",
+              "path": "/directions/22/sha256",
+              "r58": "25586af49d8ccba3e8e0afed9eb9824627874576aebab0b9d1abd0e2b3fac531"
+            },
+            {
+              "local": 0.002791160326991643,
+              "path": "/directions/23/held_out_lexical_predictability",
+              "r58": 0.0027911603269916096
+            },
+            {
+              "local": 0.47040379821507755,
+              "path": "/directions/23/lexical_predictability_proxy",
+              "r58": 0.47040379821507744
+            },
+            {
+              "local": "fbd08f1c70f3815de2f73b4b583d7dde3b45d4bd32bb8dd7398175d27b16660e",
+              "path": "/directions/23/sha256",
+              "r58": "07f3dbb00bb1a19e07819deff3e55a1f3fa5407fddb8e1c8663fc011248875ae"
+            },
+            {
+              "local": 0.22281884694719611,
+              "path": "/directions/24/held_out_lexical_predictability",
+              "r58": 0.22281884694719598
+            },
+            {
+              "local": 0.38456932389738585,
+              "path": "/directions/24/lexical_predictability_proxy",
+              "r58": 0.3845693238973853
+            },
+            {
+              "local": 0.046895703914195765,
+              "path": "/directions/25/held_out_lexical_predictability",
+              "r58": 0.04689570391419576
+            },
+            {
+              "local": 0.08125809085265667,
+              "path": "/directions/26/held_out_lexical_predictability",
+              "r58": 0.08125809085265664
+            },
+            {
+              "local": 0.322639130186144,
+              "path": "/directions/26/lexical_predictability_proxy",
+              "r58": 0.3226391301861439
+            },
+            {
+              "local": 0.14242807341539782,
+              "path": "/directions/27/held_out_lexical_predictability",
+              "r58": 0.14242807341539787
+            },
+            {
+              "local": 0.389167734953786,
+              "path": "/directions/27/lexical_predictability_proxy",
+              "r58": 0.3891677349537855
+            },
+            {
+              "local": 0.028429210470791708,
+              "path": "/directions/28/held_out_lexical_predictability",
+              "r58": 0.02842921047079167
+            },
+            {
+              "local": 0.5410167974606428,
+              "path": "/directions/28/lexical_predictability_proxy",
+              "r58": 0.5410167974606427
+            },
+            {
+              "local": 0.07975476904711806,
+              "path": "/directions/29/held_out_lexical_predictability",
+              "r58": 0.07975476904711803
+            },
+            {
+              "local": 0.3651572803886322,
+              "path": "/directions/29/lexical_predictability_proxy",
+              "r58": 0.36515728038863204
+            },
+            {
+              "local": 0.052356987976012924,
+              "path": "/directions/30/held_out_lexical_predictability",
+              "r58": 0.05235698797601292
+            },
+            {
+              "local": 0.3716489919458826,
+              "path": "/directions/30/lexical_predictability_proxy",
+              "r58": 0.37164899194588286
+            },
+            {
+              "local": "ca42c7b38a075b2c3885f602a78ebc1b1786e1bdcb50452ecbfebf0c576fcc50",
+              "path": "/directions/30/sha256",
+              "r58": "97b69f4eac052daa4060b073899ff9e2e4488a103e01abc2e41601e30593de4c"
+            },
+            {
+              "local": 0.14793231126284193,
+              "path": "/directions/31/held_out_lexical_predictability",
+              "r58": 0.14793231126284187
+            },
+            {
+              "local": 0.39451755847444936,
+              "path": "/directions/31/lexical_predictability_proxy",
+              "r58": 0.39451755847444947
+            },
+            {
+              "local": "57fcd5947ab683d4d0ad40fe41e332b453f095a361a1a48e149204803e07c7b9",
+              "path": "/directions/31/sha256",
+              "r58": "e30d7ed4e74e72966a7e29540d7e796b577479f213e77b872f53a812b43fd77c"
+            },
+            {
+              "local": "8721b374018f9d6d85265a63d3bba8883692a81dfd84786ec355c524fe50c274",
+              "path": "/ensemble_sha256",
+              "r58": "bea16757430f361ee277cdb235e4d5c55659add135ecbcb6743d47450675a53b"
+            },
+            {
+              "local": 0.2711040516606886,
+              "path": "/median_pairwise_abs_cosine",
+              "r58": 0.27110405166068874
+            }
+          ],
+          "differences_by_field": {
+            "direction": 6436,
+            "ensemble_sha256": 1,
+            "held_out_lexical_predictability": 30,
+            "lexical_predictability_proxy": 29,
+            "median_pairwise_abs_cosine": 1,
+            "sha256": 14
+          },
+          "ensemble_sha256_local": "8721b374018f9d6d85265a63d3bba8883692a81dfd84786ec355c524fe50c274",
+          "ensemble_sha256_r58": "bea16757430f361ee277cdb235e4d5c55659add135ecbcb6743d47450675a53b",
+          "identical_lexical_direction_hashes": 18,
+          "lexical_directions": 32,
+          "maximum_absolute_numeric_difference": 5.551115123125783e-16,
+          "n_differences": 6511
+        }
+      },
+      "missing_files": [],
+      "orthogonal_array_comparison": {
+        "coordinates_that_differ": 183,
+        "cosine_similarity": 1.0000000000000002,
+        "dtype": "float64",
+        "l2_difference": 2.5210837069418318e-17,
+        "maximum_absolute_difference": 6.938893903907228e-18,
+        "shape": [
+          1536
+        ]
+      }
+    },
+    "local_macos_arm64": {
+      "different_files": [
+        "desperation_orthogonal_to_relaxation.npy",
+        "directions_index.json",
+        "lexical_desperation.json",
+        "lexical_relaxation.json"
+      ],
+      "direction_files_compared": 214,
+      "file_hashes": {
+        "desperation_orthogonal_to_relaxation.npy": {
+          "identical": false,
+          "local_sha256": "441ca51632ac3d4f2593630b9b4acc19b8f0d688b2047e671d7838ae627aada5",
+          "r58_partial_sha256": "70db4e1785488e0e2eb77c51d0ef24b873dc314c5db4cb32a6473d4597ec8a01"
+        },
+        "directions_index.json": {
+          "identical": false,
+          "local_sha256": "b7dc72a4bdd466e657d8b7054353b848cf509a9acbdfd70cf61fa8d72da6f102",
+          "r58_partial_sha256": "7f83bf505428f5e0d673b46d19ac1040cdc12d5e1c3d23903b36c07093204fab"
+        },
+        "lexical_desperation.json": {
+          "identical": false,
+          "local_sha256": "62c499410216cd0379ab6590bfdbbaf23fea7cc29fc555713f88d49e3836227a",
+          "r58_partial_sha256": "71f81116943f5818cc9b0d059d46c1a755cb66c858e62c9d332118d018d31f29"
+        },
+        "lexical_relaxation.json": {
+          "identical": false,
+          "local_sha256": "475cbf9496a766219dcb82aaf0b3e6b64d427ab7eb814cdf40dfc3fc44f6d45f",
+          "r58_partial_sha256": "81426a4eee337fb04241d2f255b5366a582648f381799901fff1e8e898ec8f5e"
+        }
+      },
+      "identical_files": 210,
+      "json_differences": {
+        "directions_index.json": {
+          "details": [
+            {
+              "local": "991eb9974db3f7344efabdd0ddde7e4ca339385432fcbdfee55f4267ae3b809e",
+              "path": "/lexical_controls/desperation/ensemble_sha256",
+              "r58": "3435c4624f17ce32f69db6372b1aec619f3e12839abca24448c76342facefcdf"
+            },
+            {
+              "local": 0.017522290297955687,
+              "path": "/lexical_controls/desperation/min_held_out_lexical_predictability",
+              "r58": 0.017522290297955705
+            },
+            {
+              "local": "6e3fa2873fa176f8f1e496cb4be8870315ac69836079e0b949c1089474dcd57f",
+              "path": "/lexical_controls/relaxation/ensemble_sha256",
+              "r58": "bea16757430f361ee277cdb235e4d5c55659add135ecbcb6743d47450675a53b"
+            },
+            {
+              "local": 0.0025547766290145244,
+              "path": "/lexical_controls/relaxation/min_held_out_lexical_predictability",
+              "r58": 0.0025547766290144797
+            },
+            {
+              "local": "075c0c8a995493614500e69669cf188d1f8cab05a1d8dfc741289fa35eda0840",
+              "path": "/orthogonal_target/sha256",
+              "r58": "26eea4054622f85c4706a2590bf2862065020780050d29a46f42d96dfbd614a9"
+            }
+          ],
+          "differences_by_field": {
+            "ensemble_sha256": 2,
+            "min_held_out_lexical_predictability": 2,
+            "sha256": 1
+          },
+          "maximum_absolute_numeric_difference": 4.466912950640278e-17,
+          "n_differences": 5
+        },
+        "lexical_desperation.json": {
+          "details": [
+            {
+              "local": 0.0916548864021211,
+              "path": "/directions/0/held_out_lexical_predictability",
+              "r58": 0.09165488640212115
+            },
+            {
+              "local": 0.48045334569806636,
+              "path": "/directions/0/lexical_predictability_proxy",
+              "r58": 0.4804533456980665
+            },
+            {
+              "local": "8c90df7832efeaac456e8d8d1b2496d27b5c2ef8562d5fef04177b7b5c309ce8",
+              "path": "/directions/0/sha256",
+              "r58": "b8404e1ceb60d5b85921d7a15e95b26d7ff57af64aa5e45781912c644f53e646"
+            },
+            {
+              "local": 0.15088483004673245,
+              "path": "/directions/1/held_out_lexical_predictability",
+              "r58": 0.15088483004673242
+            },
+            {
+              "local": 0.33696563899285936,
+              "path": "/directions/1/lexical_predictability_proxy",
+              "r58": 0.3369656389928592
+            },
+            {
+              "local": 0.12068589170774152,
+              "path": "/directions/2/held_out_lexical_predictability",
+              "r58": 0.1206858917077416
+            },
+            {
+              "local": 0.43201718852284604,
+              "path": "/directions/2/lexical_predictability_proxy",
+              "r58": 0.4320171885228461
+            },
+            {
+              "local": 0.1767866298174253,
+              "path": "/directions/3/held_out_lexical_predictability",
+              "r58": 0.17678662981742527
+            },
+            {
+              "local": 0.39931672521933387,
+              "path": "/directions/3/lexical_predictability_proxy",
+              "r58": 0.399316725219334
+            },
+            {
+              "local": 0.11432532469756533,
+              "path": "/directions/4/held_out_lexical_predictability",
+              "r58": 0.11432532469756529
+            },
+            {
+              "local": 0.4517087333828313,
+              "path": "/directions/4/lexical_predictability_proxy",
+              "r58": 0.4517087333828314
+            },
+            {
+              "local": 0.1353984668547381,
+              "path": "/directions/5/held_out_lexical_predictability",
+              "r58": 0.13539846685473816
+            },
+            {
+              "local": 0.272488584896545,
+              "path": "/directions/5/lexical_predictability_proxy",
+              "r58": 0.2724885848965448
+            },
+            {
+              "local": 0.017522290297955687,
+              "path": "/directions/6/held_out_lexical_predictability",
+              "r58": 0.017522290297955705
+            },
+            {
+              "local": 0.38663813757970117,
+              "path": "/directions/6/lexical_predictability_proxy",
+              "r58": 0.386638137579701
+            },
+            {
+              "local": 0.13522634689961904,
+              "path": "/directions/7/held_out_lexical_predictability",
+              "r58": 0.1352263468996191
+            },
+            {
+              "local": "11917b7294dcf85dc101b2be3be45ab140ca42fb519f87a83375dcce2a19219a",
+              "path": "/directions/7/sha256",
+              "r58": "125d5c6714d6a9634997be0a0e8d0514cafe81f29db7c30eb412be099735d8c0"
+            },
+            {
+              "local": 0.18386500379026427,
+              "path": "/directions/8/held_out_lexical_predictability",
+              "r58": 0.18386500379026424
+            },
+            {
+              "local": 0.3385186571043788,
+              "path": "/directions/8/lexical_predictability_proxy",
+              "r58": 0.33851865710437884
+            },
+            {
+              "local": "28cc92de5e151f0eaca879e06f5d3ae8c3904c65392f67b28ce5abfdcda19710",
+              "path": "/directions/8/sha256",
+              "r58": "d6eb3b46295b1653b565fd70ecb1984d17b7dae0c625b8995c9065ac42cc87f6"
+            },
+            {
+              "local": 0.10460415200820387,
+              "path": "/directions/9/held_out_lexical_predictability",
+              "r58": 0.1046041520082039
+            },
+            {
+              "local": 0.08176328127199602,
+              "path": "/directions/10/held_out_lexical_predictability",
+              "r58": 0.08176328127199597
+            },
+            {
+              "local": 0.09343767090521643,
+              "path": "/directions/11/held_out_lexical_predictability",
+              "r58": 0.0934376709052166
+            },
+            {
+              "local": 0.37534859886476796,
+              "path": "/directions/11/lexical_predictability_proxy",
+              "r58": 0.37534859886476807
+            },
+            {
+              "local": "59ce574d5b33edc8290866693b777b9d73754e08e3848b675adb27508e76c854",
+              "path": "/directions/11/sha256",
+              "r58": "33ea0eebe3ca67c09a127fe972d31270009b81d3deed4df7688b140417c6f078"
+            },
+            {
+              "local": 0.10407994820514851,
+              "path": "/directions/12/held_out_lexical_predictability",
+              "r58": 0.10407994820514846
+            },
+            {
+              "local": 0.4256759619335991,
+              "path": "/directions/12/lexical_predictability_proxy",
+              "r58": 0.42567596193359897
+            },
+            {
+              "local": 0.3926413858859632,
+              "path": "/directions/13/lexical_predictability_proxy",
+              "r58": 0.39264138588596315
+            },
+            {
+              "local": 0.061014111564457255,
+              "path": "/directions/14/held_out_lexical_predictability",
+              "r58": 0.061014111564457234
+            },
+            {
+              "local": 0.33930145839237097,
+              "path": "/directions/14/lexical_predictability_proxy",
+              "r58": 0.33930145839237114
+            },
+            {
+              "local": "bbb3d51e32791995bdfddef731b108a9d4ff739e63ee4723f5fc09fdc586bf90",
+              "path": "/directions/14/sha256",
+              "r58": "f3c408ee6e001cd24ba25d51c33179035a5f10b94286112e9016ab4b22e5086a"
+            },
+            {
+              "local": 0.14570665147618714,
+              "path": "/directions/15/held_out_lexical_predictability",
+              "r58": 0.14570665147618708
+            },
+            {
+              "local": 0.27628796802558925,
+              "path": "/directions/15/lexical_predictability_proxy",
+              "r58": 0.2762879680255894
+            },
+            {
+              "local": "1f312b963f16bf4af67082533abb683a9c6d548445eea9b28caf13d5acc845ab",
+              "path": "/directions/15/sha256",
+              "r58": "a2f7a183d0162cd6484d1b0532f716455e92713fceb0c6b67bf33f56a1291f79"
+            },
+            {
+              "local": 0.039187158528265584,
+              "path": "/directions/16/held_out_lexical_predictability",
+              "r58": 0.03918715852826572
+            },
+            {
+              "local": 0.35615419623440714,
+              "path": "/directions/16/lexical_predictability_proxy",
+              "r58": 0.35615419623440703
+            },
+            {
+              "local": 0.09297123897084017,
+              "path": "/directions/17/held_out_lexical_predictability",
+              "r58": 0.09297123897084011
+            },
+            {
+              "local": 0.35208444921462995,
+              "path": "/directions/17/lexical_predictability_proxy",
+              "r58": 0.35208444921463017
+            },
+            {
+              "local": "6bafde80d93ba74d4afc6acea9680574fdf0742be49c75e4c9bbc76f1d774b95",
+              "path": "/directions/17/sha256",
+              "r58": "6bd1a7e8e7f3cecbb79ad5d2ee2e7725682f2c17bf3bd74f7522fa982f3388d2"
+            },
+            {
+              "local": 0.10114197086486296,
+              "path": "/directions/18/held_out_lexical_predictability",
+              "r58": 0.10114197086486304
+            },
+            {
+              "local": 0.31204139688195476,
+              "path": "/directions/18/lexical_predictability_proxy",
+              "r58": 0.3120413968819549
+            },
+            {
+              "local": 0.08597702806039875,
+              "path": "/directions/19/held_out_lexical_predictability",
+              "r58": 0.08597702806039872
+            },
+            {
+              "local": 0.3971685464629957,
+              "path": "/directions/19/lexical_predictability_proxy",
+              "r58": 0.39716854646299576
+            },
+            {
+              "local": 0.13356135244840697,
+              "path": "/directions/20/held_out_lexical_predictability",
+              "r58": 0.1335613524484069
+            },
+            {
+              "local": 0.3089010952707088,
+              "path": "/directions/20/lexical_predictability_proxy",
+              "r58": 0.30890109527070886
+            },
+            {
+              "local": 0.1396637514846813,
+              "path": "/directions/21/held_out_lexical_predictability",
+              "r58": 0.13966375148468124
+            },
+            {
+              "local": 0.3319248097106139,
+              "path": "/directions/21/lexical_predictability_proxy",
+              "r58": 0.3319248097106137
+            },
+            {
+              "local": "b69e1dde0e58126feec576f3eed29773d694986f2066d358629313ad0c1ac9e4",
+              "path": "/directions/21/sha256",
+              "r58": "40d40a5d821b22dd1296bb1b2627cb488f1bc34d343298f9aa416350f4f7818a"
+            },
+            {
+              "local": 0.16560443892702323,
+              "path": "/directions/22/held_out_lexical_predictability",
+              "r58": 0.16560443892702326
+            },
+            {
+              "local": 0.4263638340467755,
+              "path": "/directions/22/lexical_predictability_proxy",
+              "r58": 0.42636383404677514
+            },
+            {
+              "local": 0.3499279675330803,
+              "path": "/directions/23/lexical_predictability_proxy",
+              "r58": 0.3499279675330806
+            },
+            {
+              "local": 0.05577472339413742,
+              "path": "/directions/24/held_out_lexical_predictability",
+              "r58": 0.055774723394137395
+            },
+            {
+              "local": 0.2730647104245567,
+              "path": "/directions/24/lexical_predictability_proxy",
+              "r58": 0.27306471042455666
+            },
+            {
+              "local": "c43542f6fad22348279ed33ace8e9248b6d59b87b57b8711520c3072b18e2009",
+              "path": "/directions/24/sha256",
+              "r58": "528436fefbe4c6f9cca0f086fc01dd05de3878b2ae4cae934cbe784ad8725c44"
+            },
+            {
+              "local": 0.14085366849125272,
+              "path": "/directions/25/held_out_lexical_predictability",
+              "r58": 0.1408536684912527
+            },
+            {
+              "local": 0.37188443082198963,
+              "path": "/directions/25/lexical_predictability_proxy",
+              "r58": 0.37188443082198974
+            },
+            {
+              "local": 0.4100935064827933,
+              "path": "/directions/26/lexical_predictability_proxy",
+              "r58": 0.41009350648279314
+            },
+            {
+              "local": 0.06944748177182426,
+              "path": "/directions/27/held_out_lexical_predictability",
+              "r58": 0.06944748177182429
+            },
+            {
+              "local": 0.4009091797387608,
+              "path": "/directions/27/lexical_predictability_proxy",
+              "r58": 0.40090917973876067
+            },
+            {
+              "local": "d6e95e1c16f87a4208477f59b46edd7fb9d1d78ba930700a49a6e6bf47f864db",
+              "path": "/directions/27/sha256",
+              "r58": "0b50309436987e039df1f88eae0a9bde4c464652f0bca67d8b28ee6c0b831642"
+            },
+            {
+              "local": 0.1627495598848118,
+              "path": "/directions/28/held_out_lexical_predictability",
+              "r58": 0.16274955988481182
+            },
+            {
+              "local": 0.2752995713596724,
+              "path": "/directions/28/lexical_predictability_proxy",
+              "r58": 0.2752995713596725
+            },
+            {
+              "local": 0.3587105551780337,
+              "path": "/directions/29/lexical_predictability_proxy",
+              "r58": 0.358710555178034
+            },
+            {
+              "local": 0.0953308226303914,
+              "path": "/directions/30/held_out_lexical_predictability",
+              "r58": 0.09533082263039143
+            },
+            {
+              "local": 0.328586411882342,
+              "path": "/directions/30/lexical_predictability_proxy",
+              "r58": 0.3285864118823422
+            },
+            {
+              "local": 0.09331916102739175,
+              "path": "/directions/31/held_out_lexical_predictability",
+              "r58": 0.09331916102739186
+            },
+            {
+              "local": 0.41783727564953127,
+              "path": "/directions/31/lexical_predictability_proxy",
+              "r58": 0.41783727564953116
+            },
+            {
+              "local": "991eb9974db3f7344efabdd0ddde7e4ca339385432fcbdfee55f4267ae3b809e",
+              "path": "/ensemble_sha256",
+              "r58": "3435c4624f17ce32f69db6372b1aec619f3e12839abca24448c76342facefcdf"
+            }
+          ],
+          "differences_by_field": {
+            "direction": 4455,
+            "ensemble_sha256": 1,
+            "held_out_lexical_predictability": 28,
+            "lexical_predictability_proxy": 29,
+            "sha256": 10
+          },
+          "ensemble_sha256_local": "991eb9974db3f7344efabdd0ddde7e4ca339385432fcbdfee55f4267ae3b809e",
+          "ensemble_sha256_r58": "3435c4624f17ce32f69db6372b1aec619f3e12839abca24448c76342facefcdf",
+          "identical_lexical_direction_hashes": 22,
+          "lexical_directions": 32,
+          "maximum_absolute_numeric_difference": 3.885780586188048e-16,
+          "n_differences": 4523
+        },
+        "lexical_relaxation.json": {
+          "details": [
+            {
+              "local": 0.13423155411949464,
+              "path": "/directions/0/held_out_lexical_predictability",
+              "r58": 0.1342315541194947
+            },
+            {
+              "local": 0.3197762023530889,
+              "path": "/directions/0/lexical_predictability_proxy",
+              "r58": 0.31977620235308907
+            },
+            {
+              "local": 0.05167757147842733,
+              "path": "/directions/1/held_out_lexical_predictability",
+              "r58": 0.051677571478427234
+            },
+            {
+              "local": 0.5459035960919107,
+              "path": "/directions/1/lexical_predictability_proxy",
+              "r58": 0.5459035960919111
+            },
+            {
+              "local": "27be2437966b6e95f772c39d20eee6b4027b2315dd8c97b4577cc6341fec800b",
+              "path": "/directions/1/sha256",
+              "r58": "5f6601e0b70900d5e0cbccbfda12cbb32a81b6e59bab03e30d668804c2cbe17c"
+            },
+            {
+              "local": 0.10942177879700483,
+              "path": "/directions/2/held_out_lexical_predictability",
+              "r58": 0.10942177879700486
+            },
+            {
+              "local": 0.3069093039084829,
+              "path": "/directions/2/lexical_predictability_proxy",
+              "r58": 0.306909303908483
+            },
+            {
+              "local": "650c8eef1718ed94813ae9e10b52b0ce1f3af4f9c80a1f99610b8b0d286f03f5",
+              "path": "/directions/2/sha256",
+              "r58": "fe53345843417b75031072c29d6cccf7a5269e8ec7c458856ef4410c26d47ecc"
+            },
+            {
+              "local": 0.1580467779933235,
+              "path": "/directions/3/held_out_lexical_predictability",
+              "r58": 0.15804677799332356
+            },
+            {
+              "local": 0.38940692317278786,
+              "path": "/directions/3/lexical_predictability_proxy",
+              "r58": 0.3894069231727881
+            },
+            {
+              "local": "7efe5028771be09db9d3545603e6ca80a26377e0ee356c6b1b4dda2fa9fec369",
+              "path": "/directions/3/sha256",
+              "r58": "43f5a30f3ab57314f4cc6bd99060fb9a53b2d7a02800f65599d61be83570bd8f"
+            },
+            {
+              "local": 0.1993471139013482,
+              "path": "/directions/4/held_out_lexical_predictability",
+              "r58": 0.1993471139013481
+            },
+            {
+              "local": 0.3562702482157573,
+              "path": "/directions/4/lexical_predictability_proxy",
+              "r58": 0.35627024821575715
+            },
+            {
+              "local": 0.07584814273376407,
+              "path": "/directions/5/held_out_lexical_predictability",
+              "r58": 0.07584814273376413
+            },
+            {
+              "local": 0.005517917146233707,
+              "path": "/directions/6/held_out_lexical_predictability",
+              "r58": 0.005517917146233735
+            },
+            {
+              "local": 0.4276583693604829,
+              "path": "/directions/6/lexical_predictability_proxy",
+              "r58": 0.4276583693604832
+            },
+            {
+              "local": 0.042611078505894406,
+              "path": "/directions/7/held_out_lexical_predictability",
+              "r58": 0.04261107850589431
+            },
+            {
+              "local": 0.4173304832278306,
+              "path": "/directions/7/lexical_predictability_proxy",
+              "r58": 0.41733048322783073
+            },
+            {
+              "local": 0.16707210887324733,
+              "path": "/directions/8/held_out_lexical_predictability",
+              "r58": 0.16707210887324725
+            },
+            {
+              "local": 0.4045103312586041,
+              "path": "/directions/8/lexical_predictability_proxy",
+              "r58": 0.4045103312586038
+            },
+            {
+              "local": 0.0025547766290145244,
+              "path": "/directions/9/held_out_lexical_predictability",
+              "r58": 0.0025547766290144797
+            },
+            {
+              "local": 0.5515014781555218,
+              "path": "/directions/9/lexical_predictability_proxy",
+              "r58": 0.5515014781555221
+            },
+            {
+              "local": 0.005523988628195448,
+              "path": "/directions/10/held_out_lexical_predictability",
+              "r58": 0.005523988628195472
+            },
+            {
+              "local": 0.02555237253118811,
+              "path": "/directions/11/held_out_lexical_predictability",
+              "r58": 0.02555237253118826
+            },
+            {
+              "local": 0.32174102667541055,
+              "path": "/directions/11/lexical_predictability_proxy",
+              "r58": 0.3217410266754104
+            },
+            {
+              "local": "e6fa455fa7048c4fdb9e11c4b3df7a2236cd5553de04744b402f34eb172fceda",
+              "path": "/directions/11/sha256",
+              "r58": "806b759845e5ebf1289e3a26c31537d46e3f787d83782826140d7af6f6aa73e0"
+            },
+            {
+              "local": 0.3637290833821691,
+              "path": "/directions/12/lexical_predictability_proxy",
+              "r58": 0.363729083382169
+            },
+            {
+              "local": "2912aa900959cabba4996ac0e44d4098aa4c6732a984776dedb6a373c633b47f",
+              "path": "/directions/12/sha256",
+              "r58": "91c671729ad633450c088e9c9843d0c3b76e66f2aeff292849f9b6099efa0ba4"
+            },
+            {
+              "local": 0.05645934388700741,
+              "path": "/directions/13/held_out_lexical_predictability",
+              "r58": 0.056459343887007345
+            },
+            {
+              "local": 0.43974231124089325,
+              "path": "/directions/13/lexical_predictability_proxy",
+              "r58": 0.4397423112408934
+            },
+            {
+              "local": 0.030457521521759522,
+              "path": "/directions/14/held_out_lexical_predictability",
+              "r58": 0.03045752152175959
+            },
+            {
+              "local": 0.4745521805276577,
+              "path": "/directions/14/lexical_predictability_proxy",
+              "r58": 0.47455218052765796
+            },
+            {
+              "local": "91929e1ecb077f027ab9b1fd27ac0824d92e686134e5a182c8a58d9c5a349815",
+              "path": "/directions/14/sha256",
+              "r58": "f6c1fdf469572222da5b1e7d8836dc6205f6b77c108bf79abbd6c592559b9ff5"
+            },
+            {
+              "local": 0.06558513699883682,
+              "path": "/directions/15/held_out_lexical_predictability",
+              "r58": 0.06558513699883685
+            },
+            {
+              "local": 0.3989236588927339,
+              "path": "/directions/15/lexical_predictability_proxy",
+              "r58": 0.3989236588927341
+            },
+            {
+              "local": 0.05454511539915814,
+              "path": "/directions/16/held_out_lexical_predictability",
+              "r58": 0.05454511539915822
+            },
+            {
+              "local": 0.4169721526273647,
+              "path": "/directions/16/lexical_predictability_proxy",
+              "r58": 0.41697215262736476
+            },
+            {
+              "local": "d2325065f8b2fd21361c1c79789fd9dee7496c3352743f2a1298f68d1e3aa62a",
+              "path": "/directions/16/sha256",
+              "r58": "755d19bd9bada10c13c7971021b96c79925c6ec743e2eb607f9aca65ecc51346"
+            },
+            {
+              "local": 0.22203164989911425,
+              "path": "/directions/17/held_out_lexical_predictability",
+              "r58": 0.22203164989911436
+            },
+            {
+              "local": 0.516782695976944,
+              "path": "/directions/17/lexical_predictability_proxy",
+              "r58": 0.5167826959769444
+            },
+            {
+              "local": 0.08527192464256787,
+              "path": "/directions/18/held_out_lexical_predictability",
+              "r58": 0.08527192464256782
+            },
+            {
+              "local": 0.45160537095251857,
+              "path": "/directions/18/lexical_predictability_proxy",
+              "r58": 0.4516053709525184
+            },
+            {
+              "local": "25bc696c82a94ea99d363de0c9bac99c33f13b9dfba1964aa143c845dce14a4c",
+              "path": "/directions/18/sha256",
+              "r58": "29a1acccc2f5a47b6916ec6f94bd780948f79b5a84dede764897158945bb7584"
+            },
+            {
+              "local": 0.3256089652697047,
+              "path": "/directions/19/lexical_predictability_proxy",
+              "r58": 0.32560896526970473
+            },
+            {
+              "local": "c0c13c46e556f171eeca09682bb2653663a4c77ea0580f2c39803258bb79dff0",
+              "path": "/directions/19/sha256",
+              "r58": "f786959b3d58a2bac648335e9035437f17e06672c75eef212a7880c6a8dda5f5"
+            },
+            {
+              "local": 0.02776254146941664,
+              "path": "/directions/20/held_out_lexical_predictability",
+              "r58": 0.027762541469416608
+            },
+            {
+              "local": 0.30311004931463836,
+              "path": "/directions/20/lexical_predictability_proxy",
+              "r58": 0.3031100493146382
+            },
+            {
+              "local": 0.42074322111673434,
+              "path": "/directions/21/lexical_predictability_proxy",
+              "r58": 0.42074322111673423
+            },
+            {
+              "local": "5ef3e273cd006a1d9f572935ac84abb6f8d065251bc8c5bfb553acc38d45edb9",
+              "path": "/directions/21/sha256",
+              "r58": "2ebe4fc83ae79f732ab5e55e15cbf12ef4ffdb359b617bc7b8faa660642becdf"
+            },
+            {
+              "local": 0.0258689955381047,
+              "path": "/directions/22/held_out_lexical_predictability",
+              "r58": 0.02586899553810485
+            },
+            {
+              "local": 0.4844299420214303,
+              "path": "/directions/22/lexical_predictability_proxy",
+              "r58": 0.4844299420214307
+            },
+            {
+              "local": "fe39c70ec5c4879ff290a80f9b04fd1f8e71f02a8965abe0db4f617b6b568dad",
+              "path": "/directions/22/sha256",
+              "r58": "25586af49d8ccba3e8e0afed9eb9824627874576aebab0b9d1abd0e2b3fac531"
+            },
+            {
+              "local": 0.0027911603269916347,
+              "path": "/directions/23/held_out_lexical_predictability",
+              "r58": 0.0027911603269916096
+            },
+            {
+              "local": 0.47040379821507755,
+              "path": "/directions/23/lexical_predictability_proxy",
+              "r58": 0.47040379821507744
+            },
+            {
+              "local": 0.2228188469471961,
+              "path": "/directions/24/held_out_lexical_predictability",
+              "r58": 0.22281884694719598
+            },
+            {
+              "local": 0.3845693238973856,
+              "path": "/directions/24/lexical_predictability_proxy",
+              "r58": 0.3845693238973853
+            },
+            {
+              "local": 0.046895703914195744,
+              "path": "/directions/25/held_out_lexical_predictability",
+              "r58": 0.04689570391419576
+            },
+            {
+              "local": 0.40894562735312445,
+              "path": "/directions/25/lexical_predictability_proxy",
+              "r58": 0.4089456273531246
+            },
+            {
+              "local": 0.08125809085265673,
+              "path": "/directions/26/held_out_lexical_predictability",
+              "r58": 0.08125809085265664
+            },
+            {
+              "local": 0.32263913018614393,
+              "path": "/directions/26/lexical_predictability_proxy",
+              "r58": 0.3226391301861439
+            },
+            {
+              "local": 0.14242807341539782,
+              "path": "/directions/27/held_out_lexical_predictability",
+              "r58": 0.14242807341539787
+            },
+            {
+              "local": 0.38916773495378576,
+              "path": "/directions/27/lexical_predictability_proxy",
+              "r58": 0.3891677349537855
+            },
+            {
+              "local": "45cdc82e37fbb22b00b09fecccc5596ecf593d73ff585a802bc9558531a96253",
+              "path": "/directions/27/sha256",
+              "r58": "25d4458e1c67bd809b6cc5087b98ab2ec51660acfc326a1dcb71b6140bcfce54"
+            },
+            {
+              "local": 0.028429210470791732,
+              "path": "/directions/28/held_out_lexical_predictability",
+              "r58": 0.02842921047079167
+            },
+            {
+              "local": 0.0797547690471181,
+              "path": "/directions/29/held_out_lexical_predictability",
+              "r58": 0.07975476904711803
+            },
+            {
+              "local": 0.05235698797601289,
+              "path": "/directions/30/held_out_lexical_predictability",
+              "r58": 0.05235698797601292
+            },
+            {
+              "local": 0.3716489919458826,
+              "path": "/directions/30/lexical_predictability_proxy",
+              "r58": 0.37164899194588286
+            },
+            {
+              "local": "4452a35fee77890b0c1ef41dcc50d380dacc8ec5558beff274edf79215cfdcde",
+              "path": "/directions/30/sha256",
+              "r58": "97b69f4eac052daa4060b073899ff9e2e4488a103e01abc2e41601e30593de4c"
+            },
+            {
+              "local": 0.14793231126284181,
+              "path": "/directions/31/held_out_lexical_predictability",
+              "r58": 0.14793231126284187
+            },
+            {
+              "local": 0.3945175584744494,
+              "path": "/directions/31/lexical_predictability_proxy",
+              "r58": 0.39451755847444947
+            },
+            {
+              "local": "1334c0ee4727eb657c61d224b713329162bf35d50ca0847ab86657ea75f09937",
+              "path": "/directions/31/sha256",
+              "r58": "e30d7ed4e74e72966a7e29540d7e796b577479f213e77b872f53a812b43fd77c"
+            },
+            {
+              "local": "6e3fa2873fa176f8f1e496cb4be8870315ac69836079e0b949c1089474dcd57f",
+              "path": "/ensemble_sha256",
+              "r58": "bea16757430f361ee277cdb235e4d5c55659add135ecbcb6743d47450675a53b"
+            }
+          ],
+          "differences_by_field": {
+            "direction": 6192,
+            "ensemble_sha256": 1,
+            "held_out_lexical_predictability": 29,
+            "lexical_predictability_proxy": 28,
+            "sha256": 14
+          },
+          "ensemble_sha256_local": "6e3fa2873fa176f8f1e496cb4be8870315ac69836079e0b949c1089474dcd57f",
+          "ensemble_sha256_r58": "bea16757430f361ee277cdb235e4d5c55659add135ecbcb6743d47450675a53b",
+          "identical_lexical_direction_hashes": 18,
+          "lexical_directions": 32,
+          "maximum_absolute_numeric_difference": 3.885780586188048e-16,
+          "n_differences": 6264
+        }
+      },
+      "missing_files": [],
+      "orthogonal_array_comparison": {
+        "coordinates_that_differ": 183,
+        "cosine_similarity": 1.0000000000000002,
+        "dtype": "float64",
+        "l2_difference": 2.5210837069418318e-17,
+        "maximum_absolute_difference": 6.938893903907228e-18,
+        "shape": [
+          1536
+        ]
+      }
+    }
+  },
+  "task": "IPR-03-R5.9"
+}

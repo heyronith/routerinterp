@@ -274,6 +274,84 @@ def preserve_source(
     return record
 
 
+def execution_environment(execution_git_sha: str) -> dict[str, Any]:
+    """Describe the runtime that executes aggregation, including BLAS."""
+    import importlib.metadata
+    import platform
+
+    import numpy as np
+
+    configuration: dict[str, Any] = {}
+    try:
+        configuration = np.__config__.show(mode="dicts")
+    except Exception as exc:  # configuration reporting must not hide the run
+        configuration = {"error": f"{type(exc).__name__}: {exc}"}
+    dependencies = configuration.get("Build Dependencies") or {}
+    cpuinfo = {}
+    cpuinfo_path = Path("/proc/cpuinfo")
+    if cpuinfo_path.is_file():
+        for line in cpuinfo_path.read_text(errors="replace").splitlines():
+            if ":" not in line:
+                continue
+            key, value = (part.strip() for part in line.split(":", 1))
+            if key in {
+                "model name",
+                "CPU implementer",
+                "CPU architecture",
+                "CPU variant",
+                "CPU part",
+                "CPU revision",
+                "Features",
+                "flags",
+            }:
+                cpuinfo.setdefault(key, value)
+    packages = {}
+    for package in ("numpy", "scipy", "scikit-learn", "torch", "scipy-openblas64"):
+        try:
+            packages[package] = importlib.metadata.version(package)
+        except importlib.metadata.PackageNotFoundError:
+            packages[package] = None
+    thread_variables = (
+        "OPENBLAS_NUM_THREADS",
+        "OMP_NUM_THREADS",
+        "MKL_NUM_THREADS",
+        "OPENBLAS_CORETYPE",
+        "NPY_DISABLE_CPU_FEATURES",
+        "MODAL_TASK_ID",
+        "MODAL_CLOUD_PROVIDER",
+        "MODAL_REGION",
+    )
+    return {
+        "task": TASK_ID,
+        "invocation_id": INVOCATION_ID,
+        "execution_git_sha": execution_git_sha,
+        "recorded_at_unix": time.time(),
+        "cpu_architecture": platform.machine(),
+        "platform": platform.platform(),
+        "processor": platform.processor(),
+        "cpu_count": os.cpu_count(),
+        "cpuinfo": cpuinfo,
+        "python_version": platform.python_version(),
+        "numpy_version": np.__version__,
+        "blas": dependencies.get("blas"),
+        "lapack": dependencies.get("lapack"),
+        "numpy_simd_extensions": configuration.get("SIMD Extensions"),
+        "numpy_machine_information": configuration.get("Machine Information"),
+        "installed_packages": packages,
+        "thread_environment": {name: os.environ.get(name) for name in thread_variables},
+    }
+
+
+def record_execution_environment(
+    output_dir: Path, execution_git_sha: str
+) -> dict[str, Any]:
+    record = execution_environment(execution_git_sha)
+    atomic_write_json(
+        lifecycle_dir(Path(output_dir)) / "execution_environment.json", record
+    )
+    return record
+
+
 def _write_state(output_dir: Path, **fields: Any) -> dict[str, Any]:
     state = {
         "task": TASK_ID,

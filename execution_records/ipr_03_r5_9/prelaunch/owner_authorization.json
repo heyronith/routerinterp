@@ -1,0 +1,24 @@
+{
+  "task": "IPR-03-R5.9",
+  "authorized_by": "owner",
+  "authorization_text": "I authorize IPR-03-R5.9 aggregation-only execution with a maximum additional expenditure of $0.949536.\n\nPrincipal-scientist pre-launch review has passed at `8830a390a1892c7291138f9d3641d622590bb603`.\n\n- Record owner authorization and verify full CI at the resulting authorized execution SHA.\n- Launch exactly one non-preemptible aggregation container with the approved resources and 1,800-second timeout.\n- Preserve all 106 durable result directories and verify all 984 source files.\n- Require exact routing-integrity preflight success.\n- Produce and verify the final scientific artifact seal covering 105 statistical units and 105 genuine residualized logistic probes.\n- Record the actual execution environment, including CPU architecture, NumPy and BLAS versions.\n- Compare final direction exports against the archived partial outputs. Investigate the four outstanding discrepancies before accepting the direction lock.\n- Verify termination, reconcile actual billing, release the reservation and disable execution authorization.\n- Commit and push all closeout evidence.\n\nNo statistical recomputation, additional workers, automatic retries, GPU execution, benchmarks, sealed-test access or T013 work.\n\nStop for independent scientific audit.",
+  "authorized_additional_expenditure_usd": 0.949536,
+  "principal_scientist_prelaunch_review": "passed",
+  "reviewed_implementation_commit": "8830a390a1892c7291138f9d3641d622590bb603",
+  "invocation_id": "IPR-03-R5_9-production-1",
+  "campaign_id": "IPR-03-R5_6-production",
+  "baseline": "9fc814071a53d183c5c65ca193b266c007243611",
+  "execution_mode": "one detached non-preemptible aggregation container",
+  "resources": {
+    "containers": 1,
+    "cpu_cores": 8,
+    "memory_gib": 32,
+    "timeout_seconds": 1800,
+    "nonpreemptible": true,
+    "automatic_retries": 0,
+    "statistical_workers": 0
+  },
+  "launch_condition": "full CI succeeds at the authorized execution SHA",
+  "execution_environment_recording": "The aggregation container writes lifecycle/execution_environment.json with CPU architecture, NumPy version and BLAS information before aggregation begins. This lifecycle record is outside the scientific artifact seal.",
+  "recorded_at": "2026-12-22T10:53:00-06:00"
+}

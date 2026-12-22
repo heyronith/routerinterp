@@ -1,0 +1,15 @@
+Using CPython 3.12.13
+Creating virtual environment at: .venv
+   Building routerinterp @ file:///private/tmp/routerinterp-r59
+      Built routerinterp @ file:///private/tmp/routerinterp-r59
+Installed 1 package in 1ms
+Downloading pygments (1.2MiB)
+Downloading torch (63.5MiB)
+Downloading modal (1.1MiB)
+Downloading scikit-learn (10.7MiB)
+ Downloaded pygments
+ Downloaded modal
+ Downloaded scikit-learn
+ Downloaded torch
+Installed 49 packages in 314ms
+....................                                                     [100%]

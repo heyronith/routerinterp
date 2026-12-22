@@ -19,12 +19,12 @@ from routerinterp.representations.ipr03_r5.aggregation_only import (
 )
 from routerinterp.representations.ipr03_r5.parallel_campaign import CAMPAIGN_ID
 
-# R5.9 preparation is not authorized for paid execution.
-# Paid execution requires independent principal-scientist review and explicit
-# owner authorization.
-AGGREGATION_AUTHORIZED = False
-AGGREGATION_PAID_EXECUTION_AUTHORIZED = False
-OWNER_LAUNCH_AUTHORIZATION_RECORDED = False
+# The owner authorized IPR-03-R5.9 aggregation-only execution with a maximum
+# additional expenditure of $0.949536. Principal-scientist pre-launch review
+# passed at 8830a390a1892c7291138f9d3641d622590bb603.
+AGGREGATION_AUTHORIZED = True
+AGGREGATION_PAID_EXECUTION_AUTHORIZED = True
+OWNER_LAUNCH_AUTHORIZATION_RECORDED = True
 CAMPAIGN_EXECUTE_ENV = "IPR03_R5_9_AGGREGATION_EXECUTE"
 CAMPAIGN_INVOCATION_ENV = "IPR03_R5_9_AGGREGATION_INVOCATION"
 

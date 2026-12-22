@@ -4,17 +4,23 @@
   "campaign_id": "IPR-03-R5_6-production",
   "invocation_id": "IPR-03-R5_9-production-1",
   "proposed_maximum_additional_expenditure_usd": 0.949536,
+  "authorized_additional_expenditure_usd": 0.949536,
   "explicit_owner_authorization_required_before_launch": true,
-  "owner_launch_authorization_recorded": false,
+  "owner_launch_authorization_recorded": true,
+  "principal_scientist_prelaunch_review": "passed",
+  "reviewed_implementation_commit": "8830a390a1892c7291138f9d3641d622590bb603",
   "authorization_flags": {
-    "AGGREGATION_AUTHORIZED": false,
-    "AGGREGATION_PAID_EXECUTION_AUTHORIZED": false,
-    "OWNER_LAUNCH_AUTHORIZATION_RECORDED": false,
+    "AGGREGATION_AUTHORIZED": true,
+    "AGGREGATION_PAID_EXECUTION_AUTHORIZED": true,
+    "OWNER_LAUNCH_AUTHORIZATION_RECORDED": true,
     "GPU_ENGINEERING_AUTHORIZED": false,
     "HARDWARE_BENCHMARK_AUTHORIZED": false
   },
   "statistical_recomputation": "not_authorized",
+  "additional_workers": "not_authorized",
+  "automatic_retries": "not_authorized",
   "gpu_execution": "not_authorized",
+  "benchmarks": "not_authorized",
   "t013": "not_authorized",
   "sealed_test_access": "not_authorized"
 }

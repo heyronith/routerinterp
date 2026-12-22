@@ -1,10 +1,10 @@
 {
-  "n_files": 30,
+  "n_files": 34,
   "files": [
     {
       "path": "execution_records/ipr_03_r5_9/prelaunch/PRELAUNCH.md",
-      "sha256": "247b6d7f774a7d75568252a8a4de076bb8b9d1d3a54ca337ce93a76c97171bf8",
-      "bytes": 9907,
+      "sha256": "8295bbea4a269c7e0d1d55ed16fa15df1c4b01407b0b19e1ec772d2af7f1bb73",
+      "bytes": 10563,
       "git_ignored": false
     },
     {
@@ -14,9 +14,15 @@
       "git_ignored": false
     },
     {
+      "path": "execution_records/ipr_03_r5_9/prelaunch/aggregation_only_tests_after_owner_authorization.txt",
+      "sha256": "6d47a6dd73977074a2844ab9b5486640f61b7e0c153d0ad50cb977d0456490c1",
+      "bytes": 529,
+      "git_ignored": false
+    },
+    {
       "path": "execution_records/ipr_03_r5_9/prelaunch/authorization.json",
-      "sha256": "b5deb005ce9f6c6becd2dfa39328009bb494595ee627d694cc453b3e3be6a239",
-      "bytes": 757,
+      "sha256": "e2cbf9c7fa48c1f794557058f0665270e3b936000e678229f4730afe4e6fe2ea",
+      "bytes": 1055,
       "git_ignored": false
     },
     {
@@ -80,6 +86,12 @@
       "git_ignored": false
     },
     {
+      "path": "execution_records/ipr_03_r5_9/prelaunch/direction_export_discrepancies.json",
+      "sha256": "79021a189990210f3f34a593dc4b386bd5c71a00719738adaef5bc0f7fc16df7",
+      "bytes": 186432,
+      "git_ignored": false
+    },
+    {
       "path": "execution_records/ipr_03_r5_9/prelaunch/local_aggregation/aggregation_state.json",
       "sha256": "689458516278d757eccff0292845785506c15a8838a12e3caaaec363f3f0fcd2",
       "bytes": 572,
@@ -122,6 +134,12 @@
       "git_ignored": false
     },
     {
+      "path": "execution_records/ipr_03_r5_9/prelaunch/owner_authorization.json",
+      "sha256": "8a3458649c2bcf1c0533e2b07c783df4bf3a08677ac04a209de3e4cfbbb4cb1e",
+      "bytes": 2325,
+      "git_ignored": false
+    },
+    {
       "path": "execution_records/ipr_03_r5_9/prelaunch/preserved_r5_8_manifest.json",
       "sha256": "87187baf462298f9a5023796da71fccb7ee008eefe742e01769338bddc812d29",
       "bytes": 452817,
@@ -134,39 +152,21 @@
       "git_ignored": false
     },
     {
+      "path": "execution_records/ipr_03_r5_9/prelaunch/related_tests_after_owner_authorization.txt",
+      "sha256": "b8491a02de91091865b796550ad4457238ca003f06dc807923efc94e7569da5b",
+      "bytes": 191,
+      "git_ignored": false
+    },
+    {
       "path": "execution_records/ipr_03_r5_9/prelaunch/reproduced_r58_direction.json",
       "sha256": "00d2f41e73594b075b781be8e5128f319c7822211432ffa83e2791ce71fce48d",
       "bytes": 40502,
       "git_ignored": false
     },
     {
-      "path": "src/routerinterp/representations/ipr03_r1/engineering_gates.py",
-      "sha256": "f67fcdd8ffe26b2948660a6402881b13d7185be3e56fa86372e99e7142da0045",
-      "bytes": 5658,
-      "git_ignored": false
-    },
-    {
-      "path": "src/routerinterp/representations/ipr03_r5/parallel_aggregation.py",
-      "sha256": "19c9945e0af7c737c47c977139858c46d1787efdb17c2a5f8501288b30c034f0",
-      "bytes": 9048,
-      "git_ignored": false
-    },
-    {
-      "path": "src/routerinterp/representations/ipr03_r5/aggregation_only.py",
-      "sha256": "e8c46fd0663a3cbf3547f99cc39558852aabd0a98af7d5baa596391f28dc3209",
-      "bytes": 16676,
-      "git_ignored": false
-    },
-    {
-      "path": "src/routerinterp/representations/ipr03_r5/aggregation_only_authorization.py",
-      "sha256": "8b8f7b57f80b3ee112e265088b0e427a6a3984c6fe3dab32b2e3c24f52f118ea",
-      "bytes": 3223,
-      "git_ignored": false
-    },
-    {
       "path": "modal_jobs/ipr03_r5_9_aggregation.py",
-      "sha256": "d3300e59b03511443bd8ee6b7e76a80f051d837e1ac24fedad15b68a748ab8c4",
-      "bytes": 8594,
+      "sha256": "8cf02d24e8dd28607e9ec62644582e9cb1d71dddbe93daf1804bb488b7076f42",
+      "bytes": 8758,
       "git_ignored": false
     },
     {
@@ -176,9 +176,33 @@
       "git_ignored": false
     },
     {
+      "path": "src/routerinterp/representations/ipr03_r1/engineering_gates.py",
+      "sha256": "f67fcdd8ffe26b2948660a6402881b13d7185be3e56fa86372e99e7142da0045",
+      "bytes": 5658,
+      "git_ignored": false
+    },
+    {
+      "path": "src/routerinterp/representations/ipr03_r5/aggregation_only.py",
+      "sha256": "948594c6e0d5deac2ec1b6ced7ab674032b63e9b01553b78c2781a9a998b86a7",
+      "bytes": 19485,
+      "git_ignored": false
+    },
+    {
+      "path": "src/routerinterp/representations/ipr03_r5/aggregation_only_authorization.py",
+      "sha256": "7cbec4fbfa58d3cf6321e7e45135cfdd6e52e272ad371f1e12ba52cd0a7c56a3",
+      "bytes": 3270,
+      "git_ignored": false
+    },
+    {
+      "path": "src/routerinterp/representations/ipr03_r5/parallel_aggregation.py",
+      "sha256": "19c9945e0af7c737c47c977139858c46d1787efdb17c2a5f8501288b30c034f0",
+      "bytes": 9048,
+      "git_ignored": false
+    },
+    {
       "path": "tests/test_ipr03_r5_9_aggregation_only.py",
-      "sha256": "65050013fc92f89d18a063fd618900752532c0250252eb7770bbae623b0a6fb1",
-      "bytes": 15542,
+      "sha256": "3843bf88484e907ef3f6a5b69576f50e9f2a3782920252cc7b0cb2b9045adfca",
+      "bytes": 17068,
       "git_ignored": false
     }
   ]

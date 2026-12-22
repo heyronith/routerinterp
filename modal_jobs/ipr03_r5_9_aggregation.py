@@ -100,6 +100,7 @@ def _persist(name: str, payload: Any) -> None:
 )
 def aggregation_only(payload: dict[str, Any]) -> dict[str, Any]:
     from routerinterp.representations.ipr03_r5.aggregation_only import (
+        record_execution_environment,
         run_aggregation_only,
     )
 
@@ -111,11 +112,14 @@ def aggregation_only(payload: dict[str, Any]) -> dict[str, Any]:
     }
     require_aggregation_authorized(payload)
     volume.reload()
+    execution_git_sha = str(payload.get("execution_git_sha") or "")
+    record_execution_environment(OUTPUT_DIR, execution_git_sha)
+    volume.commit()
     try:
         return run_aggregation_only(
             OUTPUT_DIR,
             source_dir=SOURCE_DIR,
-            execution_git_sha=str(payload.get("execution_git_sha") or ""),
+            execution_git_sha=execution_git_sha,
             volume_root=Path(MODAL_VOLUME_MOUNT),
         )
     finally:

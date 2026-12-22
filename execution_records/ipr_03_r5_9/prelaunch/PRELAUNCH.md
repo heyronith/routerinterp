@@ -1,6 +1,8 @@
 # IPR-03-R5.9 — Aggregation-Only Recovery
 
-Status: prepared for independent principal-scientist review. Paid execution is not authorized. R5.9 authorization flags are disabled, and no Modal execution was launched.
+Status: principal-scientist pre-launch review passed at `8830a390a1892c7291138f9d3641d622590bb603`. The owner authorized IPR-03-R5.9 aggregation-only execution with a maximum additional expenditure of $0.949536. The authorization is recorded in `owner_authorization.json`, and the R5.9 authorization flags are enabled for invocation `IPR-03-R5_9-production-1`.
+
+The authorized execution adds a lifecycle record of the actual execution environment. The aggregation container writes `lifecycle/execution_environment.json` before aggregation begins. The record contains the CPU architecture, platform, CPU identification, Python version, NumPy version, BLAS and LAPACK names and versions, NumPy SIMD extensions, installed package versions and thread-related environment variables. Lifecycle files are excluded from the scientific artifact seal.
 
 ## Identity
 
@@ -135,6 +137,6 @@ The estimate is recorded in `cost_estimate.json`.
 
 ## Authorization
 
-`authorization.json` records that paid execution is disabled and that owner authorization has not been recorded. Launch requires independent principal-scientist review and explicit owner authorization.
+`authorization.json` records the owner's authorization for aggregation-only execution up to $0.949536. Launch requires full CI success at the authorized execution SHA.
 
-No paid Modal execution, statistical recomputation, GPU execution, sealed-test access or T013 work occurred.
+No paid Modal execution, statistical recomputation, GPU execution, sealed-test access or T013 work occurred during preparation.

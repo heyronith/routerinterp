@@ -263,10 +263,49 @@ def test_missing_partial_direction_array_is_rejected():
     assert aggregation_only.verify_source_files(source, manifest)["n_files"] == 984
 
 
-def test_aggregation_only_refuses_without_owner_authorization(tmp_path):
-    assert aggregation_only_authorization.AGGREGATION_AUTHORIZED is False
-    assert aggregation_only_authorization.AGGREGATION_PAID_EXECUTION_AUTHORIZED is False
-    assert aggregation_only_authorization.OWNER_LAUNCH_AUTHORIZATION_RECORDED is False
+def test_owner_authorization_is_recorded_for_r59():
+    auth = aggregation_only_authorization
+    assert auth.OWNER_LAUNCH_AUTHORIZATION_RECORDED is True
+    assert auth.AGGREGATION_AUTHORIZED is True
+    assert auth.AGGREGATION_PAID_EXECUTION_AUTHORIZED is True
+    record = json.loads(
+        (
+            ROOT / "execution_records/ipr_03_r5_9/prelaunch/owner_authorization.json"
+        ).read_text()
+    )
+    assert record["authorized_by"] == "owner"
+    assert record["authorized_additional_expenditure_usd"] == 0.949536
+    assert record["principal_scientist_prelaunch_review"] == "passed"
+    assert (
+        record["reviewed_implementation_commit"]
+        == "8830a390a1892c7291138f9d3641d622590bb603"
+    )
+    assert record["invocation_id"] == aggregation_only.INVOCATION_ID
+
+
+def test_execution_environment_records_architecture_numpy_and_blas(tmp_path):
+    record = aggregation_only.record_execution_environment(tmp_path, SHA)
+    saved = json.loads(
+        (tmp_path / "lifecycle" / "execution_environment.json").read_text()
+    )
+    assert saved == record
+    assert saved["cpu_architecture"]
+    assert saved["numpy_version"] == np.__version__
+    assert saved["blas"]["name"]
+    assert saved["execution_git_sha"] == SHA
+    assert not (tmp_path / "scientific").exists()
+
+
+def test_aggregation_only_refuses_without_owner_authorization(tmp_path, monkeypatch):
+    monkeypatch.setattr(aggregation_only_authorization, "AGGREGATION_AUTHORIZED", False)
+    monkeypatch.setattr(
+        aggregation_only_authorization,
+        "AGGREGATION_PAID_EXECUTION_AUTHORIZED",
+        False,
+    )
+    monkeypatch.setattr(
+        aggregation_only_authorization, "OWNER_LAUNCH_AUTHORIZATION_RECORDED", False
+    )
     output = tmp_path / "output"
     with pytest.raises(PreflightError, match="owner authorization"):
         aggregation_only.run_aggregation_only(
@@ -314,9 +353,12 @@ def test_modal_entry_point_defines_only_aggregation():
     assert aggregation_only.SOURCE_REMOTE_OUTPUT.startswith("ipr03_r5_8/")
 
 
-def test_launch_refuses_without_owner_authorization():
+def test_launch_refuses_without_owner_authorization(monkeypatch):
     import modal_jobs.ipr03_r5_9_aggregation as job
 
+    monkeypatch.setattr(
+        aggregation_only_authorization, "OWNER_LAUNCH_AUTHORIZATION_RECORDED", False
+    )
     with pytest.raises(PreflightError, match="owner authorization"):
         job.launch()
     assert not job.LIFECYCLE_DIR.exists()
