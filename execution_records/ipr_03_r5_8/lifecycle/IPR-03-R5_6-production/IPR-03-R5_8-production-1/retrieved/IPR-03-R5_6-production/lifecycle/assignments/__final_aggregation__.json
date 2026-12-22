@@ -1,0 +1,12 @@
+{
+  "assigned_at_unix": 1797953340.3694196,
+  "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+  "function_call_id": "fc-01MAF5XJ99XW2JDJZS66P287D5",
+  "generation": 0,
+  "invocation_id": "IPR-03-R5_8-production-1",
+  "kind": "final_aggregation",
+  "spawn_attempted_at_unix": 1797953341.1086612,
+  "stage": "spawned",
+  "unit_id": "__final_aggregation__",
+  "worker_id": "final-aggregation"
+}

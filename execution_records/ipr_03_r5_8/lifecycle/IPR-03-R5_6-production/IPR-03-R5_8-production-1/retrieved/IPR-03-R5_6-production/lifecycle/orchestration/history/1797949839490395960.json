@@ -1,0 +1,1172 @@
+{
+  "accepted_r54_unit": {
+    "execution_git_sha": "7c106a3ded7f9139695082fa11e8bedf85e1c280",
+    "invocation_id": "IPR-03-R5_3-production-1",
+    "result_sha256": "a142f1fd6d67258b95cafc836b6c3b5a0da88f1282cc70445ff74e008a9e6a1a",
+    "seconds": 650.0746792340001,
+    "worker_id": null
+  },
+  "accounted_calls": [
+    "fc-01MAF1YATYAP9KRAX49QV6EXVB",
+    "fc-01MAF1YCP1EH989RTMQSEHQSWR",
+    "fc-01MAF1XZGTR6TA259SGF7BY9EB",
+    "fc-01MAF1Y1Q6C62FTJJQFJP949JH",
+    "fc-01MAF1Y4BVZHTF64S8Z8B2WEH0",
+    "fc-01MAF1Y6DYK10021359HFG5DSP",
+    "fc-01MAF1Y8BNTFWKQJNW2RZRBSGN",
+    "fc-01MAF1YFC76BC0FRQ9CV8HD8G9",
+    "fc-01MAF22VHQRHT1HV30AXB29BND"
+  ],
+  "accrued_cost_estimate_usd": 1.4887454884868099,
+  "active": {
+    "desperation_versus_other_affect__iter_0": {
+      "assigned_at_unix": 1797949321.6327958,
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "function_call_id": "fc-01MAF22Y2HHT1NG1X5ZA8MHWNK",
+      "generation": 0,
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "kind": "unit",
+      "spawn_attempted_at_unix": 1797949322.4488804,
+      "stage": "spawned",
+      "unit_id": "desperation_versus_other_affect__iter_0",
+      "worker_id": "r58-worker-0009-desperation_versus_other_affect__iter_0"
+    },
+    "desperation_versus_other_affect__iter_1": {
+      "assigned_at_unix": 1797949344.1979914,
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "function_call_id": "fc-01MAF23TJ3KB31XJG4NW1HJJB9",
+      "generation": 0,
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "kind": "unit",
+      "spawn_attempted_at_unix": 1797949345.0348713,
+      "stage": "spawned",
+      "unit_id": "desperation_versus_other_affect__iter_1",
+      "worker_id": "r58-worker-0010-desperation_versus_other_affect__iter_1"
+    },
+    "desperation_versus_other_affect__iter_2": {
+      "assigned_at_unix": 1797949353.2409225,
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "function_call_id": "fc-01MAF23WJY4SFTZFFMXX6MDND0",
+      "generation": 0,
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "kind": "unit",
+      "spawn_attempted_at_unix": 1797949353.9915597,
+      "stage": "spawned",
+      "unit_id": "desperation_versus_other_affect__iter_2",
+      "worker_id": "r58-worker-0011-desperation_versus_other_affect__iter_2"
+    },
+    "desperation_versus_other_affect__iter_3": {
+      "assigned_at_unix": 1797949355.2730005,
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "function_call_id": "fc-01MAF23YHT9H6XN6QR69H5FGM0",
+      "generation": 0,
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "kind": "unit",
+      "spawn_attempted_at_unix": 1797949355.8382685,
+      "stage": "spawned",
+      "unit_id": "desperation_versus_other_affect__iter_3",
+      "worker_id": "r58-worker-0012-desperation_versus_other_affect__iter_3"
+    },
+    "desperation_versus_other_affect__iter_4": {
+      "assigned_at_unix": 1797949357.51917,
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "function_call_id": "fc-01MAF240QCP74VFZ5KF1DG42ND",
+      "generation": 0,
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "kind": "unit",
+      "spawn_attempted_at_unix": 1797949358.16323,
+      "stage": "spawned",
+      "unit_id": "desperation_versus_other_affect__iter_4",
+      "worker_id": "r58-worker-0013-desperation_versus_other_affect__iter_4"
+    },
+    "desperation_versus_other_affect__iter_5": {
+      "assigned_at_unix": 1797949359.4907446,
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "function_call_id": "fc-01MAF242WGQ545C88KN8TMPQRB",
+      "generation": 0,
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "kind": "unit",
+      "spawn_attempted_at_unix": 1797949360.2509305,
+      "stage": "spawned",
+      "unit_id": "desperation_versus_other_affect__iter_5",
+      "worker_id": "r58-worker-0014-desperation_versus_other_affect__iter_5"
+    },
+    "desperation_versus_other_affect__iter_7": {
+      "assigned_at_unix": 1797949368.467345,
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "function_call_id": "fc-01MAF24BMSV9VWXDDCTT8W0G5J",
+      "generation": 0,
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "kind": "unit",
+      "spawn_attempted_at_unix": 1797949369.1203015,
+      "stage": "spawned",
+      "unit_id": "desperation_versus_other_affect__iter_7",
+      "worker_id": "r58-worker-0015-desperation_versus_other_affect__iter_7"
+    },
+    "relaxation_versus_other_affect__iter_0": {
+      "assigned_at_unix": 1797949463.8361742,
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "function_call_id": "fc-01MAF278FMQG21X14G3E1N85SM",
+      "generation": 0,
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "kind": "unit",
+      "spawn_attempted_at_unix": 1797949464.3944995,
+      "stage": "spawned",
+      "unit_id": "relaxation_versus_other_affect__iter_0",
+      "worker_id": "r58-worker-0016-relaxation_versus_other_affect__iter_0"
+    }
+  },
+  "aggregation_awaiting_artifact_visibility": null,
+  "allocation_concurrency": 8,
+  "artifact_visibility_timeouts": {},
+  "assignments": [
+    {
+      "assigned_at_unix": 1797949159.8065462,
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "function_call_id": "fc-01MAF1XZGTR6TA259SGF7BY9EB",
+      "generation": 0,
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "kind": "unit",
+      "spawn_attempted_at_unix": 1797949160.3237967,
+      "stage": "spawned",
+      "unit_id": "desperation_versus_primary_neutral__iter_5",
+      "worker_id": "r58-worker-0000-desperation_versus_primary_neutral__iter_5"
+    },
+    {
+      "assigned_at_unix": 1797949161.6998544,
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "function_call_id": "fc-01MAF1Y1Q6C62FTJJQFJP949JH",
+      "generation": 0,
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "kind": "unit",
+      "spawn_attempted_at_unix": 1797949162.5122266,
+      "stage": "spawned",
+      "unit_id": "desperation_versus_primary_neutral__iter_7",
+      "worker_id": "r58-worker-0001-desperation_versus_primary_neutral__iter_7"
+    },
+    {
+      "assigned_at_unix": 1797949163.8738964,
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "function_call_id": "fc-01MAF1Y4BVZHTF64S8Z8B2WEH0",
+      "generation": 0,
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "kind": "unit",
+      "spawn_attempted_at_unix": 1797949164.4477332,
+      "stage": "spawned",
+      "unit_id": "relaxation_versus_primary_neutral__iter_0",
+      "worker_id": "r58-worker-0002-relaxation_versus_primary_neutral__iter_0"
+    },
+    {
+      "assigned_at_unix": 1797949166.5323346,
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "function_call_id": "fc-01MAF1Y6DYK10021359HFG5DSP",
+      "generation": 0,
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "kind": "unit",
+      "spawn_attempted_at_unix": 1797949167.2724047,
+      "stage": "spawned",
+      "unit_id": "relaxation_versus_primary_neutral__iter_1",
+      "worker_id": "r58-worker-0003-relaxation_versus_primary_neutral__iter_1"
+    },
+    {
+      "assigned_at_unix": 1797949168.7697725,
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "function_call_id": "fc-01MAF1Y8BNTFWKQJNW2RZRBSGN",
+      "generation": 0,
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "kind": "unit",
+      "spawn_attempted_at_unix": 1797949169.4265819,
+      "stage": "spawned",
+      "unit_id": "relaxation_versus_primary_neutral__iter_2",
+      "worker_id": "r58-worker-0004-relaxation_versus_primary_neutral__iter_2"
+    },
+    {
+      "assigned_at_unix": 1797949170.8233497,
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "function_call_id": "fc-01MAF1YATYAP9KRAX49QV6EXVB",
+      "generation": 0,
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "kind": "unit",
+      "spawn_attempted_at_unix": 1797949171.6123686,
+      "stage": "spawned",
+      "unit_id": "relaxation_versus_primary_neutral__iter_3",
+      "worker_id": "r58-worker-0005-relaxation_versus_primary_neutral__iter_3"
+    },
+    {
+      "assigned_at_unix": 1797949173.1091578,
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "function_call_id": "fc-01MAF1YCP1EH989RTMQSEHQSWR",
+      "generation": 0,
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "kind": "unit",
+      "spawn_attempted_at_unix": 1797949173.8011029,
+      "stage": "spawned",
+      "unit_id": "relaxation_versus_primary_neutral__iter_4",
+      "worker_id": "r58-worker-0006-relaxation_versus_primary_neutral__iter_4"
+    },
+    {
+      "assigned_at_unix": 1797949175.3497498,
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "function_call_id": "fc-01MAF1YFC76BC0FRQ9CV8HD8G9",
+      "generation": 0,
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "kind": "unit",
+      "spawn_attempted_at_unix": 1797949176.3295152,
+      "stage": "spawned",
+      "unit_id": "relaxation_versus_primary_neutral__iter_5",
+      "worker_id": "r58-worker-0007-relaxation_versus_primary_neutral__iter_5"
+    },
+    {
+      "assigned_at_unix": 1797949319.2596467,
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "function_call_id": "fc-01MAF22VHQRHT1HV30AXB29BND",
+      "generation": 0,
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "kind": "unit",
+      "spawn_attempted_at_unix": 1797949320.1780841,
+      "stage": "spawned",
+      "unit_id": "relaxation_versus_primary_neutral__iter_7",
+      "worker_id": "r58-worker-0008-relaxation_versus_primary_neutral__iter_7"
+    },
+    {
+      "assigned_at_unix": 1797949321.6327958,
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "function_call_id": "fc-01MAF22Y2HHT1NG1X5ZA8MHWNK",
+      "generation": 0,
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "kind": "unit",
+      "spawn_attempted_at_unix": 1797949322.4488804,
+      "stage": "spawned",
+      "unit_id": "desperation_versus_other_affect__iter_0",
+      "worker_id": "r58-worker-0009-desperation_versus_other_affect__iter_0"
+    },
+    {
+      "assigned_at_unix": 1797949344.1979914,
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "function_call_id": "fc-01MAF23TJ3KB31XJG4NW1HJJB9",
+      "generation": 0,
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "kind": "unit",
+      "spawn_attempted_at_unix": 1797949345.0348713,
+      "stage": "spawned",
+      "unit_id": "desperation_versus_other_affect__iter_1",
+      "worker_id": "r58-worker-0010-desperation_versus_other_affect__iter_1"
+    },
+    {
+      "assigned_at_unix": 1797949353.2409225,
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "function_call_id": "fc-01MAF23WJY4SFTZFFMXX6MDND0",
+      "generation": 0,
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "kind": "unit",
+      "spawn_attempted_at_unix": 1797949353.9915597,
+      "stage": "spawned",
+      "unit_id": "desperation_versus_other_affect__iter_2",
+      "worker_id": "r58-worker-0011-desperation_versus_other_affect__iter_2"
+    },
+    {
+      "assigned_at_unix": 1797949355.2730005,
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "function_call_id": "fc-01MAF23YHT9H6XN6QR69H5FGM0",
+      "generation": 0,
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "kind": "unit",
+      "spawn_attempted_at_unix": 1797949355.8382685,
+      "stage": "spawned",
+      "unit_id": "desperation_versus_other_affect__iter_3",
+      "worker_id": "r58-worker-0012-desperation_versus_other_affect__iter_3"
+    },
+    {
+      "assigned_at_unix": 1797949357.51917,
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "function_call_id": "fc-01MAF240QCP74VFZ5KF1DG42ND",
+      "generation": 0,
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "kind": "unit",
+      "spawn_attempted_at_unix": 1797949358.16323,
+      "stage": "spawned",
+      "unit_id": "desperation_versus_other_affect__iter_4",
+      "worker_id": "r58-worker-0013-desperation_versus_other_affect__iter_4"
+    },
+    {
+      "assigned_at_unix": 1797949359.4907446,
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "function_call_id": "fc-01MAF242WGQ545C88KN8TMPQRB",
+      "generation": 0,
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "kind": "unit",
+      "spawn_attempted_at_unix": 1797949360.2509305,
+      "stage": "spawned",
+      "unit_id": "desperation_versus_other_affect__iter_5",
+      "worker_id": "r58-worker-0014-desperation_versus_other_affect__iter_5"
+    },
+    {
+      "assigned_at_unix": 1797949368.467345,
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "function_call_id": "fc-01MAF24BMSV9VWXDDCTT8W0G5J",
+      "generation": 0,
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "kind": "unit",
+      "spawn_attempted_at_unix": 1797949369.1203015,
+      "stage": "spawned",
+      "unit_id": "desperation_versus_other_affect__iter_7",
+      "worker_id": "r58-worker-0015-desperation_versus_other_affect__iter_7"
+    },
+    {
+      "assigned_at_unix": 1797949463.8361742,
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "function_call_id": "fc-01MAF278FMQG21X14G3E1N85SM",
+      "generation": 0,
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "kind": "unit",
+      "spawn_attempted_at_unix": 1797949464.3944995,
+      "stage": "spawned",
+      "unit_id": "relaxation_versus_other_affect__iter_0",
+      "worker_id": "r58-worker-0016-relaxation_versus_other_affect__iter_0"
+    }
+  ],
+  "automatic_retries": 0,
+  "awaiting_artifact_visibility": {},
+  "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+  "campaign_id": "IPR-03-R5_6-production",
+  "ceiling_usd": 12.41553629,
+  "completed": {
+    "desperation_versus_anxiety__iter_0": {
+      "execution_git_sha": "a9e74480180572a8d66b997b278229b6a5bbe069",
+      "invocation_id": "IPR-03-R5_6-production-1",
+      "result_sha256": "ec9dc23b35cb212e776da054dab4507dce9327a49db1e086ad1ea44161a22e2a",
+      "seconds": 173.869535533,
+      "worker_id": "worker-0007-desperation_versus_anxiety__iter_0"
+    },
+    "desperation_versus_anxiety__iter_1": {
+      "execution_git_sha": "a9e74480180572a8d66b997b278229b6a5bbe069",
+      "invocation_id": "IPR-03-R5_6-production-1",
+      "result_sha256": "84bbace7dbcfaf2e5a45853ec3733eabb117ee52ebdf6531b73ba12bbbf2163e",
+      "seconds": 135.615357566,
+      "worker_id": "worker-0008-desperation_versus_anxiety__iter_1"
+    },
+    "desperation_versus_anxiety__iter_2": {
+      "execution_git_sha": "a9e74480180572a8d66b997b278229b6a5bbe069",
+      "invocation_id": "IPR-03-R5_6-production-1",
+      "result_sha256": "727da46235568dfcbcd521a69544079493e36d7cf3c29c984e6b372b3ee87cb6",
+      "seconds": 160.984179026,
+      "worker_id": "worker-0009-desperation_versus_anxiety__iter_2"
+    },
+    "desperation_versus_anxiety__iter_3": {
+      "execution_git_sha": "a9e74480180572a8d66b997b278229b6a5bbe069",
+      "invocation_id": "IPR-03-R5_6-production-1",
+      "result_sha256": "785f6083c2bebc1cc644a10b0fcdf9b1758c9d7a91d50f4187b7534a916d69e3",
+      "seconds": 197.32522295200002,
+      "worker_id": "worker-0010-desperation_versus_anxiety__iter_3"
+    },
+    "desperation_versus_anxiety__iter_4": {
+      "execution_git_sha": "a9e74480180572a8d66b997b278229b6a5bbe069",
+      "invocation_id": "IPR-03-R5_6-production-1",
+      "result_sha256": "6acbb4b127f2e8f80e93cff2d185b7e9e02520a946d3d5e0629e72b9bc0cff73",
+      "seconds": 179.685616926,
+      "worker_id": "worker-0011-desperation_versus_anxiety__iter_4"
+    },
+    "desperation_versus_anxiety__iter_5": {
+      "execution_git_sha": "a9e74480180572a8d66b997b278229b6a5bbe069",
+      "invocation_id": "IPR-03-R5_6-production-1",
+      "result_sha256": "fe8d3407fa372cd1738e7b235df5ed2c45f7e6add551682cff65fb265f7cb9f5",
+      "seconds": 215.73768622900002,
+      "worker_id": "worker-0012-desperation_versus_anxiety__iter_5"
+    },
+    "desperation_versus_anxiety__iter_7": {
+      "execution_git_sha": "a9e74480180572a8d66b997b278229b6a5bbe069",
+      "invocation_id": "IPR-03-R5_6-production-1",
+      "result_sha256": "4fc2cafa91476b3fd22c6966d1d8395f4fa0f5ab05e1e938f2a3c1cefb956319",
+      "seconds": 148.483129563,
+      "worker_id": "worker-0013-desperation_versus_anxiety__iter_7"
+    },
+    "desperation_versus_fear__iter_0": {
+      "execution_git_sha": "a9e74480180572a8d66b997b278229b6a5bbe069",
+      "invocation_id": "IPR-03-R5_6-production-1",
+      "result_sha256": "e6ac5197c3fffcbfe12d0a989d0c0c9f449d5b3ea3c2ec9456c01fade2a576ae",
+      "seconds": 227.44886107899998,
+      "worker_id": "worker-0014-desperation_versus_fear__iter_0"
+    },
+    "desperation_versus_fear__iter_1": {
+      "execution_git_sha": "a9e74480180572a8d66b997b278229b6a5bbe069",
+      "invocation_id": "IPR-03-R5_6-production-1",
+      "result_sha256": "4973f394ad3abf78f38927975bdcc10a92392489043d28aea4ceb69de8aa2771",
+      "seconds": 193.93440951000002,
+      "worker_id": "worker-0015-desperation_versus_fear__iter_1"
+    },
+    "desperation_versus_fear__iter_2": {
+      "execution_git_sha": "a9e74480180572a8d66b997b278229b6a5bbe069",
+      "invocation_id": "IPR-03-R5_6-production-1",
+      "result_sha256": "a096e6c9c657d833ee4a40e64a832111a60ef35b05bab427e15d5ee6e1689d8b",
+      "seconds": 176.988301508,
+      "worker_id": "worker-0016-desperation_versus_fear__iter_2"
+    },
+    "desperation_versus_fear__iter_3": {
+      "execution_git_sha": "a9e74480180572a8d66b997b278229b6a5bbe069",
+      "invocation_id": "IPR-03-R5_6-production-1",
+      "result_sha256": "d2b9ae05f597e4ef029d8257620147ec58617eb699a08e1bcd18fcc13acd8815",
+      "seconds": 150.54237523799998,
+      "worker_id": "worker-0017-desperation_versus_fear__iter_3"
+    },
+    "desperation_versus_fear__iter_4": {
+      "execution_git_sha": "a9e74480180572a8d66b997b278229b6a5bbe069",
+      "invocation_id": "IPR-03-R5_6-production-1",
+      "result_sha256": "c32419792850dbf291004dbbf884f5adb8cfa694b18d06d1e58f7da1467b0dd2",
+      "seconds": 154.871926193,
+      "worker_id": "worker-0018-desperation_versus_fear__iter_4"
+    },
+    "desperation_versus_fear__iter_5": {
+      "execution_git_sha": "a9e74480180572a8d66b997b278229b6a5bbe069",
+      "invocation_id": "IPR-03-R5_6-production-1",
+      "result_sha256": "999ac906cb4d88df2a092826729f53e409185a345ba1fd8d7e7f75ab7d99cda6",
+      "seconds": 209.84216149,
+      "worker_id": "worker-0019-desperation_versus_fear__iter_5"
+    },
+    "desperation_versus_fear__iter_7": {
+      "execution_git_sha": "a9e74480180572a8d66b997b278229b6a5bbe069",
+      "invocation_id": "IPR-03-R5_6-production-1",
+      "result_sha256": "ef9af63de7089d4540582ed42b9909aa2238c3902a299ea4f6f484e8fc94c59b",
+      "seconds": 131.20898918700001,
+      "worker_id": "worker-0020-desperation_versus_fear__iter_7"
+    },
+    "desperation_versus_frustration__iter_0": {
+      "execution_git_sha": "a9e74480180572a8d66b997b278229b6a5bbe069",
+      "invocation_id": "IPR-03-R5_6-production-1",
+      "result_sha256": "66bad08f8f3cd567a06154654b1e99f37dc0de36d4feb0f6a3a907db306680c7",
+      "seconds": 239.607975297,
+      "worker_id": "worker-0021-desperation_versus_frustration__iter_0"
+    },
+    "desperation_versus_frustration__iter_1": {
+      "execution_git_sha": "a9e74480180572a8d66b997b278229b6a5bbe069",
+      "invocation_id": "IPR-03-R5_6-production-1",
+      "result_sha256": "b4ee7807cedda486421b3a18204889152e7264a3305c7c2c8316cdb653470fca",
+      "seconds": 134.142013485,
+      "worker_id": "worker-0022-desperation_versus_frustration__iter_1"
+    },
+    "desperation_versus_frustration__iter_2": {
+      "execution_git_sha": "a9e74480180572a8d66b997b278229b6a5bbe069",
+      "invocation_id": "IPR-03-R5_6-production-1",
+      "result_sha256": "8247155be04b6cdf9f98925bb6f678707b7a87605257fa793fde4f23ae2bc69a",
+      "seconds": 249.04612447199997,
+      "worker_id": "worker-0023-desperation_versus_frustration__iter_2"
+    },
+    "desperation_versus_frustration__iter_3": {
+      "execution_git_sha": "a9e74480180572a8d66b997b278229b6a5bbe069",
+      "invocation_id": "IPR-03-R5_6-production-1",
+      "result_sha256": "6e87c3cdb2ab24da1628a4aaff3fb3308ab3473aa8abb602ea8dd295d1fb8369",
+      "seconds": 164.31038375400001,
+      "worker_id": "worker-0024-desperation_versus_frustration__iter_3"
+    },
+    "desperation_versus_frustration__iter_4": {
+      "execution_git_sha": "a9e74480180572a8d66b997b278229b6a5bbe069",
+      "invocation_id": "IPR-03-R5_6-production-1",
+      "result_sha256": "ff42d5f3d1247504adeda76ebe385dc3b4a36cec79675ab01462530d9ef3264f",
+      "seconds": 222.72233812099998,
+      "worker_id": "worker-0025-desperation_versus_frustration__iter_4"
+    },
+    "desperation_versus_frustration__iter_5": {
+      "execution_git_sha": "a9e74480180572a8d66b997b278229b6a5bbe069",
+      "invocation_id": "IPR-03-R5_6-production-1",
+      "result_sha256": "eee29f7baef340df0b3a36bbebf4f91c65f332fc23062e90b7c9383a5a4fa834",
+      "seconds": 172.19214649399999,
+      "worker_id": "worker-0026-desperation_versus_frustration__iter_5"
+    },
+    "desperation_versus_frustration__iter_7": {
+      "execution_git_sha": "a9e74480180572a8d66b997b278229b6a5bbe069",
+      "invocation_id": "IPR-03-R5_6-production-1",
+      "result_sha256": "6f9d0cabf5d0610f8c71df4be3c742f968f9ee7ff30eea18102f7f46dd040e41",
+      "seconds": 198.614961532,
+      "worker_id": "worker-0027-desperation_versus_frustration__iter_7"
+    },
+    "desperation_versus_primary_neutral__iter_0": {
+      "execution_git_sha": "5b929a4d4a5d7cc655d07669a7d9452c307cf990",
+      "invocation_id": "IPR-03-R5_7-production-1",
+      "result_sha256": "9110e082cd5ba5af9f13c7cbeadf5b9ffb941b2bb6667d5e195b1f156e2ff59f",
+      "seconds": 152.833445714,
+      "worker_id": "r57-worker-0020-desperation_versus_primary_neutral__iter_0"
+    },
+    "desperation_versus_primary_neutral__iter_1": {
+      "execution_git_sha": "5b929a4d4a5d7cc655d07669a7d9452c307cf990",
+      "invocation_id": "IPR-03-R5_7-production-1",
+      "result_sha256": "233ed87c3d11e6d2b5c8716bb967891a81f395da7d85f94086be4bbc7503e840",
+      "seconds": 137.603098513,
+      "worker_id": "r57-worker-0021-desperation_versus_primary_neutral__iter_1"
+    },
+    "desperation_versus_primary_neutral__iter_2": {
+      "execution_git_sha": "5b929a4d4a5d7cc655d07669a7d9452c307cf990",
+      "invocation_id": "IPR-03-R5_7-production-1",
+      "result_sha256": "d6abd88d1706cc4fe84116e824efbae569845725995f62526ba4432ff9428327",
+      "seconds": 157.541776693,
+      "worker_id": "r57-worker-0022-desperation_versus_primary_neutral__iter_2"
+    },
+    "desperation_versus_primary_neutral__iter_3": {
+      "execution_git_sha": "5b929a4d4a5d7cc655d07669a7d9452c307cf990",
+      "invocation_id": "IPR-03-R5_7-production-1",
+      "result_sha256": "a92a8dece8f73ee89a3757558ad6d12122d9b43c55c26bf441a05ebb71336252",
+      "seconds": 141.82889363500001,
+      "worker_id": "r57-worker-0023-desperation_versus_primary_neutral__iter_3"
+    },
+    "desperation_versus_primary_neutral__iter_4": {
+      "execution_git_sha": "5b929a4d4a5d7cc655d07669a7d9452c307cf990",
+      "invocation_id": "IPR-03-R5_7-production-1",
+      "result_sha256": "9572540a6fc0bca4857012295f34ff90f5dc4ec35bfdf21d3b30529ed28b6fa9",
+      "seconds": 155.018530127,
+      "worker_id": "r57-worker-0024-desperation_versus_primary_neutral__iter_4"
+    },
+    "desperation_versus_primary_neutral__iter_5": {
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "result_sha256": "feb2af02958355901cd17c71f548f5027fec394092771be8da5b4ec8c04de9fa",
+      "seconds": 150.903489125,
+      "worker_id": "r58-worker-0000-desperation_versus_primary_neutral__iter_5"
+    },
+    "desperation_versus_primary_neutral__iter_7": {
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "result_sha256": "74c7d4eb8b6eecd7826cb335a9ddbb07ac70ad1f557d9330383b609465a33ae7",
+      "seconds": 162.330239951,
+      "worker_id": "r58-worker-0001-desperation_versus_primary_neutral__iter_7"
+    },
+    "fear_versus_other_affect__iter_1": {
+      "execution_git_sha": "a9e74480180572a8d66b997b278229b6a5bbe069",
+      "invocation_id": "IPR-03-R5_6-production-1",
+      "result_sha256": "0f0d2187f00bb16d4f777780e2e0ab74f78e17c37d775c3218b001f27e750d5a",
+      "seconds": 709.628897693,
+      "worker_id": "worker-0001-fear_versus_other_affect__iter_1"
+    },
+    "fear_versus_other_affect__iter_2": {
+      "execution_git_sha": "a9e74480180572a8d66b997b278229b6a5bbe069",
+      "invocation_id": "IPR-03-R5_6-production-1",
+      "result_sha256": "5c9ae1d4f67181aa9efed809e05e1a9f2ed41765bafc4824a38bf3f0bca4c528",
+      "seconds": 938.4329355030001,
+      "worker_id": "worker-0002-fear_versus_other_affect__iter_2"
+    },
+    "fear_versus_other_affect__iter_3": {
+      "execution_git_sha": "a9e74480180572a8d66b997b278229b6a5bbe069",
+      "invocation_id": "IPR-03-R5_6-production-1",
+      "result_sha256": "21ab9b862ba169c03c042415fdf43d5ca8fa7efea5b9c1b7419e2fd0de321721",
+      "seconds": 665.974188492,
+      "worker_id": "worker-0003-fear_versus_other_affect__iter_3"
+    },
+    "fear_versus_other_affect__iter_4": {
+      "execution_git_sha": "a9e74480180572a8d66b997b278229b6a5bbe069",
+      "invocation_id": "IPR-03-R5_6-production-1",
+      "result_sha256": "421fdb2fc2162376869c8b74f0f1778bbac34a5e4f610dee2e3834f066fbca16",
+      "seconds": 766.7844855300001,
+      "worker_id": "worker-0004-fear_versus_other_affect__iter_4"
+    },
+    "fear_versus_other_affect__iter_5": {
+      "execution_git_sha": "a9e74480180572a8d66b997b278229b6a5bbe069",
+      "invocation_id": "IPR-03-R5_6-production-1",
+      "result_sha256": "f0dc7345bc955d58ef0b9dcf24fb3e33958582313a886b396428f2018a1544bf",
+      "seconds": 684.708429611,
+      "worker_id": "worker-0005-fear_versus_other_affect__iter_5"
+    },
+    "fear_versus_other_affect__iter_7": {
+      "execution_git_sha": "a9e74480180572a8d66b997b278229b6a5bbe069",
+      "invocation_id": "IPR-03-R5_6-production-1",
+      "result_sha256": "8d58865784e2839362be27ebbb0e945ac2b9c0a2a2ef8e9216ba35ec26c83c55",
+      "seconds": 681.388487948,
+      "worker_id": "worker-0006-fear_versus_other_affect__iter_7"
+    },
+    "relaxation_versus_anxiety__iter_0": {
+      "execution_git_sha": "a9e74480180572a8d66b997b278229b6a5bbe069",
+      "invocation_id": "IPR-03-R5_6-production-1",
+      "result_sha256": "55760739a3f6255400696591bcc5ad6f40644906c9476524aff5d2a936c241d1",
+      "seconds": 144.16078891400002,
+      "worker_id": "worker-0028-relaxation_versus_anxiety__iter_0"
+    },
+    "relaxation_versus_anxiety__iter_1": {
+      "execution_git_sha": "5b929a4d4a5d7cc655d07669a7d9452c307cf990",
+      "invocation_id": "IPR-03-R5_7-production-1",
+      "result_sha256": "104ee664a9782f6915602bfe4c6532147a90235195513892b962b8da3f17f8fb",
+      "seconds": 128.186410342,
+      "worker_id": "r57-worker-0000-relaxation_versus_anxiety__iter_1"
+    },
+    "relaxation_versus_anxiety__iter_2": {
+      "execution_git_sha": "5b929a4d4a5d7cc655d07669a7d9452c307cf990",
+      "invocation_id": "IPR-03-R5_7-production-1",
+      "result_sha256": "2c968440c7d59123f9c62a50685391df743fdf09776862d77dceb1092f667271",
+      "seconds": 111.996442892,
+      "worker_id": "r57-worker-0001-relaxation_versus_anxiety__iter_2"
+    },
+    "relaxation_versus_anxiety__iter_3": {
+      "execution_git_sha": "5b929a4d4a5d7cc655d07669a7d9452c307cf990",
+      "invocation_id": "IPR-03-R5_7-production-1",
+      "result_sha256": "e102d129f85a2d6b06668dc5eb249d9d4fae091ba5093e75055e2df6bd4c7ae3",
+      "seconds": 135.82980186400002,
+      "worker_id": "r57-worker-0002-relaxation_versus_anxiety__iter_3"
+    },
+    "relaxation_versus_anxiety__iter_4": {
+      "execution_git_sha": "5b929a4d4a5d7cc655d07669a7d9452c307cf990",
+      "invocation_id": "IPR-03-R5_7-production-1",
+      "result_sha256": "f9e0267fdecb758d6896c52b9abaca6f32c6b17d554d19cb8f995b1c48a44acc",
+      "seconds": 161.688052158,
+      "worker_id": "r57-worker-0003-relaxation_versus_anxiety__iter_4"
+    },
+    "relaxation_versus_anxiety__iter_5": {
+      "execution_git_sha": "5b929a4d4a5d7cc655d07669a7d9452c307cf990",
+      "invocation_id": "IPR-03-R5_7-production-1",
+      "result_sha256": "b68c6fbb7a5fb2a349176a3a5cc2a1e008246b63e9945c7c6a41ea0fc09d9be4",
+      "seconds": 155.422494471,
+      "worker_id": "r57-worker-0004-relaxation_versus_anxiety__iter_5"
+    },
+    "relaxation_versus_anxiety__iter_7": {
+      "execution_git_sha": "5b929a4d4a5d7cc655d07669a7d9452c307cf990",
+      "invocation_id": "IPR-03-R5_7-production-1",
+      "result_sha256": "e7e07d734a6c5e3b880cac9f46b3532b2e923b1bc5194f5764b3b02e67af7058",
+      "seconds": 123.206480696,
+      "worker_id": "r57-worker-0005-relaxation_versus_anxiety__iter_7"
+    },
+    "relaxation_versus_fear__iter_0": {
+      "execution_git_sha": "5b929a4d4a5d7cc655d07669a7d9452c307cf990",
+      "invocation_id": "IPR-03-R5_7-production-1",
+      "result_sha256": "296de9bc6b2acdaa696e9b803141ece1c950719f6f38c94ece1b818c4f84a35d",
+      "seconds": 167.690857837,
+      "worker_id": "r57-worker-0013-relaxation_versus_fear__iter_0"
+    },
+    "relaxation_versus_fear__iter_1": {
+      "execution_git_sha": "5b929a4d4a5d7cc655d07669a7d9452c307cf990",
+      "invocation_id": "IPR-03-R5_7-production-1",
+      "result_sha256": "49eb2ec73ad6deed480c2e0d1de41bb60496543ca16dffae91208e1ce13eb123",
+      "seconds": 172.25609298,
+      "worker_id": "r57-worker-0014-relaxation_versus_fear__iter_1"
+    },
+    "relaxation_versus_fear__iter_2": {
+      "execution_git_sha": "5b929a4d4a5d7cc655d07669a7d9452c307cf990",
+      "invocation_id": "IPR-03-R5_7-production-1",
+      "result_sha256": "25dee93313aa50d400e9cf095b4f692abd48f1d6ce697472dc5677308bcd74b1",
+      "seconds": 124.926070474,
+      "worker_id": "r57-worker-0015-relaxation_versus_fear__iter_2"
+    },
+    "relaxation_versus_fear__iter_3": {
+      "execution_git_sha": "5b929a4d4a5d7cc655d07669a7d9452c307cf990",
+      "invocation_id": "IPR-03-R5_7-production-1",
+      "result_sha256": "cba821268125cf6df170040f504d305c3d445462bfbbc0ad1bcf6ea81a62eca0",
+      "seconds": 153.31997259300002,
+      "worker_id": "r57-worker-0016-relaxation_versus_fear__iter_3"
+    },
+    "relaxation_versus_fear__iter_4": {
+      "execution_git_sha": "5b929a4d4a5d7cc655d07669a7d9452c307cf990",
+      "invocation_id": "IPR-03-R5_7-production-1",
+      "result_sha256": "f6127b30893edf41a62c156f4f6c743ccd18037e3baad8e8c3398f4eea2d4f77",
+      "seconds": 177.560611034,
+      "worker_id": "r57-worker-0017-relaxation_versus_fear__iter_4"
+    },
+    "relaxation_versus_fear__iter_5": {
+      "execution_git_sha": "5b929a4d4a5d7cc655d07669a7d9452c307cf990",
+      "invocation_id": "IPR-03-R5_7-production-1",
+      "result_sha256": "a4ab7c05dbd53a3be72dd50222571fa8d900928c6bd8eb4a457d400028a8d079",
+      "seconds": 155.831071294,
+      "worker_id": "r57-worker-0018-relaxation_versus_fear__iter_5"
+    },
+    "relaxation_versus_fear__iter_7": {
+      "execution_git_sha": "5b929a4d4a5d7cc655d07669a7d9452c307cf990",
+      "invocation_id": "IPR-03-R5_7-production-1",
+      "result_sha256": "1c807bfaca442a919697d69fbd29252252e24ad3248d615500c0eb9d3d0cbedb",
+      "seconds": 148.997119816,
+      "worker_id": "r57-worker-0019-relaxation_versus_fear__iter_7"
+    },
+    "relaxation_versus_frustration__iter_0": {
+      "execution_git_sha": "5b929a4d4a5d7cc655d07669a7d9452c307cf990",
+      "invocation_id": "IPR-03-R5_7-production-1",
+      "result_sha256": "22e448ff7d56f9310011e6501f412ae7859fc75d66e1c1403bd88abcb37be36e",
+      "seconds": 147.634549583,
+      "worker_id": "r57-worker-0006-relaxation_versus_frustration__iter_0"
+    },
+    "relaxation_versus_frustration__iter_1": {
+      "execution_git_sha": "5b929a4d4a5d7cc655d07669a7d9452c307cf990",
+      "invocation_id": "IPR-03-R5_7-production-1",
+      "result_sha256": "100f9af72e42df4097424e3907208047eb8119dedc5cf3f6dfbd1b0fe2582511",
+      "seconds": 151.441106551,
+      "worker_id": "r57-worker-0007-relaxation_versus_frustration__iter_1"
+    },
+    "relaxation_versus_frustration__iter_2": {
+      "execution_git_sha": "5b929a4d4a5d7cc655d07669a7d9452c307cf990",
+      "invocation_id": "IPR-03-R5_7-production-1",
+      "result_sha256": "02012b032f9d2c1b97d25f35b7efe5dd20f99436d8030ef7191c93a536ea75f9",
+      "seconds": 172.03818242600002,
+      "worker_id": "r57-worker-0008-relaxation_versus_frustration__iter_2"
+    },
+    "relaxation_versus_frustration__iter_3": {
+      "execution_git_sha": "5b929a4d4a5d7cc655d07669a7d9452c307cf990",
+      "invocation_id": "IPR-03-R5_7-production-1",
+      "result_sha256": "f1521d9f21d4f67bad93dda2e69945b7da09e5dbc2c88f23a6e220707531e61e",
+      "seconds": 159.93308962900002,
+      "worker_id": "r57-worker-0009-relaxation_versus_frustration__iter_3"
+    },
+    "relaxation_versus_frustration__iter_4": {
+      "execution_git_sha": "5b929a4d4a5d7cc655d07669a7d9452c307cf990",
+      "invocation_id": "IPR-03-R5_7-production-1",
+      "result_sha256": "1e266b5bb2d12c9d8363a209c416a750449ffc981ff5606dba6c636c7e267ce9",
+      "seconds": 169.38999741799998,
+      "worker_id": "r57-worker-0010-relaxation_versus_frustration__iter_4"
+    },
+    "relaxation_versus_frustration__iter_5": {
+      "execution_git_sha": "5b929a4d4a5d7cc655d07669a7d9452c307cf990",
+      "invocation_id": "IPR-03-R5_7-production-1",
+      "result_sha256": "1b570836eedd8610f543397c820bd110313cc25af9f68e5a92de0c467178b2d6",
+      "seconds": 164.222302609,
+      "worker_id": "r57-worker-0011-relaxation_versus_frustration__iter_5"
+    },
+    "relaxation_versus_frustration__iter_7": {
+      "execution_git_sha": "5b929a4d4a5d7cc655d07669a7d9452c307cf990",
+      "invocation_id": "IPR-03-R5_7-production-1",
+      "result_sha256": "6186d09b71f8d55022eed886274271461b606f98325e14ec8e8f7e96fc91d4f8",
+      "seconds": 159.923492593,
+      "worker_id": "r57-worker-0012-relaxation_versus_frustration__iter_7"
+    },
+    "relaxation_versus_primary_neutral__iter_0": {
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "result_sha256": "13c78589db86e2681c6702ac8013e875036f79c4c30b1d025debed8011e6a2b6",
+      "seconds": 163.229919841,
+      "worker_id": "r58-worker-0002-relaxation_versus_primary_neutral__iter_0"
+    },
+    "relaxation_versus_primary_neutral__iter_1": {
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "result_sha256": "cda5267b350df9bec8d721e021a8a5c43a446a9a5f656c6886f8e7d7a79c5f57",
+      "seconds": 149.644325219,
+      "worker_id": "r58-worker-0003-relaxation_versus_primary_neutral__iter_1"
+    },
+    "relaxation_versus_primary_neutral__iter_2": {
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "result_sha256": "4231993b2009c2a0303201c3a31419b0267ced737df2e1f7d5432c68e9fcd87b",
+      "seconds": 145.00981849500002,
+      "worker_id": "r58-worker-0004-relaxation_versus_primary_neutral__iter_2"
+    },
+    "relaxation_versus_primary_neutral__iter_3": {
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "result_sha256": "792001fc3009f0aa62b080369f9acffed8c350962ffc3d088ffb3c3d6126645c",
+      "seconds": 131.373690976,
+      "worker_id": "r58-worker-0005-relaxation_versus_primary_neutral__iter_3"
+    },
+    "relaxation_versus_primary_neutral__iter_4": {
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "result_sha256": "f403a970af4aa5bbb9cbdcc2ec40c56cfff068e3d85c7ad67fe5ddcc05fba159",
+      "seconds": 128.31838897400002,
+      "worker_id": "r58-worker-0006-relaxation_versus_primary_neutral__iter_4"
+    },
+    "relaxation_versus_primary_neutral__iter_5": {
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "result_sha256": "509964d701ae43a1dd3e9c65f8bdc92258625a813365229e409765dc1c814295",
+      "seconds": 149.51894993000002,
+      "worker_id": "r58-worker-0007-relaxation_versus_primary_neutral__iter_5"
+    },
+    "relaxation_versus_primary_neutral__iter_7": {
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "result_sha256": "50fcaa8debf2b786acd8f55ca8313ad5e0c0a5608c0fe72ee364c23f1da4765f",
+      "seconds": 134.395672819,
+      "worker_id": "r58-worker-0008-relaxation_versus_primary_neutral__iter_7"
+    },
+    "supplement__fear_versus_other_affect__iter_0": {
+      "execution_git_sha": "a9e74480180572a8d66b997b278229b6a5bbe069",
+      "invocation_id": "IPR-03-R5_6-production-1",
+      "result_sha256": "f4fb5561e9f9c56ee097725263a3f70358ea1fff1477f4e504a4149df4322358",
+      "seconds": 52.858003819,
+      "worker_id": "worker-0000-supplement__fear_versus_other_affect__iter_0"
+    }
+  },
+  "configured_concurrency": 8,
+  "cost_components": {
+    "orchestrator_hourly_usd": 0.189432,
+    "orchestrator_price_multiplier": 3.0,
+    "orchestrator_seconds_including_overlap_restart_and_shutdown": 741.51615691185,
+    "worker_calls_started": 17,
+    "worker_hourly_usd": 0.633024,
+    "worker_seconds_including_startup_and_shutdown": 8244.57999253273
+  },
+  "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+  "failed": {},
+  "finished_calls": {
+    "desperation_versus_primary_neutral__iter_5": {
+      "assigned_at_unix": 1797949159.8065462,
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "function_call_id": "fc-01MAF1XZGTR6TA259SGF7BY9EB",
+      "generation": 0,
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "kind": "unit",
+      "recognized_after_visibility_wait": false,
+      "recognized_from_durable_result": true,
+      "spawn_attempted_at_unix": 1797949160.3237967,
+      "stage": "spawned",
+      "unit_id": "desperation_versus_primary_neutral__iter_5",
+      "worker_id": "r58-worker-0000-desperation_versus_primary_neutral__iter_5"
+    },
+    "desperation_versus_primary_neutral__iter_7": {
+      "assigned_at_unix": 1797949161.6998544,
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "function_call_id": "fc-01MAF1Y1Q6C62FTJJQFJP949JH",
+      "generation": 0,
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "kind": "unit",
+      "recognized_after_visibility_wait": false,
+      "recognized_from_durable_result": true,
+      "spawn_attempted_at_unix": 1797949162.5122266,
+      "stage": "spawned",
+      "unit_id": "desperation_versus_primary_neutral__iter_7",
+      "worker_id": "r58-worker-0001-desperation_versus_primary_neutral__iter_7"
+    },
+    "relaxation_versus_primary_neutral__iter_0": {
+      "assigned_at_unix": 1797949163.8738964,
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "function_call_id": "fc-01MAF1Y4BVZHTF64S8Z8B2WEH0",
+      "generation": 0,
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "kind": "unit",
+      "recognized_after_visibility_wait": false,
+      "recognized_from_durable_result": true,
+      "spawn_attempted_at_unix": 1797949164.4477332,
+      "stage": "spawned",
+      "unit_id": "relaxation_versus_primary_neutral__iter_0",
+      "worker_id": "r58-worker-0002-relaxation_versus_primary_neutral__iter_0"
+    },
+    "relaxation_versus_primary_neutral__iter_1": {
+      "assigned_at_unix": 1797949166.5323346,
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "function_call_id": "fc-01MAF1Y6DYK10021359HFG5DSP",
+      "generation": 0,
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "kind": "unit",
+      "recognized_after_visibility_wait": false,
+      "recognized_from_durable_result": true,
+      "spawn_attempted_at_unix": 1797949167.2724047,
+      "stage": "spawned",
+      "unit_id": "relaxation_versus_primary_neutral__iter_1",
+      "worker_id": "r58-worker-0003-relaxation_versus_primary_neutral__iter_1"
+    },
+    "relaxation_versus_primary_neutral__iter_2": {
+      "assigned_at_unix": 1797949168.7697725,
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "function_call_id": "fc-01MAF1Y8BNTFWKQJNW2RZRBSGN",
+      "generation": 0,
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "kind": "unit",
+      "recognized_after_visibility_wait": false,
+      "recognized_from_durable_result": true,
+      "spawn_attempted_at_unix": 1797949169.4265819,
+      "stage": "spawned",
+      "unit_id": "relaxation_versus_primary_neutral__iter_2",
+      "worker_id": "r58-worker-0004-relaxation_versus_primary_neutral__iter_2"
+    },
+    "relaxation_versus_primary_neutral__iter_3": {
+      "assigned_at_unix": 1797949170.8233497,
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "function_call_id": "fc-01MAF1YATYAP9KRAX49QV6EXVB",
+      "generation": 0,
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "kind": "unit",
+      "recognized_after_visibility_wait": false,
+      "recognized_from_durable_result": true,
+      "spawn_attempted_at_unix": 1797949171.6123686,
+      "stage": "spawned",
+      "unit_id": "relaxation_versus_primary_neutral__iter_3",
+      "worker_id": "r58-worker-0005-relaxation_versus_primary_neutral__iter_3"
+    },
+    "relaxation_versus_primary_neutral__iter_4": {
+      "assigned_at_unix": 1797949173.1091578,
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "function_call_id": "fc-01MAF1YCP1EH989RTMQSEHQSWR",
+      "generation": 0,
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "kind": "unit",
+      "recognized_after_visibility_wait": false,
+      "recognized_from_durable_result": true,
+      "spawn_attempted_at_unix": 1797949173.8011029,
+      "stage": "spawned",
+      "unit_id": "relaxation_versus_primary_neutral__iter_4",
+      "worker_id": "r58-worker-0006-relaxation_versus_primary_neutral__iter_4"
+    },
+    "relaxation_versus_primary_neutral__iter_5": {
+      "assigned_at_unix": 1797949175.3497498,
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "function_call_id": "fc-01MAF1YFC76BC0FRQ9CV8HD8G9",
+      "generation": 0,
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "kind": "unit",
+      "recognized_after_visibility_wait": false,
+      "recognized_from_durable_result": true,
+      "spawn_attempted_at_unix": 1797949176.3295152,
+      "stage": "spawned",
+      "unit_id": "relaxation_versus_primary_neutral__iter_5",
+      "worker_id": "r58-worker-0007-relaxation_versus_primary_neutral__iter_5"
+    },
+    "relaxation_versus_primary_neutral__iter_7": {
+      "assigned_at_unix": 1797949319.2596467,
+      "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+      "function_call_id": "fc-01MAF22VHQRHT1HV30AXB29BND",
+      "generation": 0,
+      "invocation_id": "IPR-03-R5_8-production-1",
+      "kind": "unit",
+      "recognized_after_visibility_wait": false,
+      "recognized_from_durable_result": true,
+      "spawn_attempted_at_unix": 1797949320.1780841,
+      "stage": "spawned",
+      "unit_id": "relaxation_versus_primary_neutral__iter_7",
+      "worker_id": "r58-worker-0008-relaxation_versus_primary_neutral__iter_7"
+    }
+  },
+  "generation": 0,
+  "infrastructure_interruptions": [],
+  "initialization": "created",
+  "invocation_id": "IPR-03-R5_8-production-1",
+  "max_active_workers": 8,
+  "orchestrator_price_multiplier": 3.0,
+  "orchestrator_restarts": [],
+  "orchestrator_seconds": 0.0,
+  "orchestrators": [
+    {
+      "function_call_id": "fc-01MAF1XADHWSGGN2R2XHD74TTA",
+      "generation": 0,
+      "started_at_unix": 1797949157.9632576
+    }
+  ],
+  "outstanding_unit_ids": [
+    "relaxation_versus_other_affect__iter_1",
+    "relaxation_versus_other_affect__iter_2",
+    "relaxation_versus_other_affect__iter_3",
+    "relaxation_versus_other_affect__iter_4",
+    "relaxation_versus_other_affect__iter_5",
+    "relaxation_versus_other_affect__iter_7",
+    "relaxation_versus_calmness__iter_0",
+    "relaxation_versus_calmness__iter_1",
+    "relaxation_versus_calmness__iter_2",
+    "relaxation_versus_calmness__iter_3",
+    "relaxation_versus_calmness__iter_4",
+    "relaxation_versus_calmness__iter_5",
+    "relaxation_versus_calmness__iter_7",
+    "calmness_versus_other_affect__iter_0",
+    "calmness_versus_other_affect__iter_1",
+    "calmness_versus_other_affect__iter_2",
+    "calmness_versus_other_affect__iter_3",
+    "calmness_versus_other_affect__iter_4",
+    "calmness_versus_other_affect__iter_5",
+    "calmness_versus_other_affect__iter_7",
+    "frustration_versus_other_affect__iter_0",
+    "frustration_versus_other_affect__iter_1",
+    "frustration_versus_other_affect__iter_2",
+    "frustration_versus_other_affect__iter_3",
+    "frustration_versus_other_affect__iter_4",
+    "frustration_versus_other_affect__iter_5",
+    "frustration_versus_other_affect__iter_7",
+    "anxiety_versus_other_affect__iter_0",
+    "anxiety_versus_other_affect__iter_1",
+    "anxiety_versus_other_affect__iter_2",
+    "anxiety_versus_other_affect__iter_3",
+    "anxiety_versus_other_affect__iter_4",
+    "anxiety_versus_other_affect__iter_5",
+    "anxiety_versus_other_affect__iter_7",
+    "desperation_versus_other_affect__iter_0",
+    "desperation_versus_other_affect__iter_1",
+    "desperation_versus_other_affect__iter_2",
+    "desperation_versus_other_affect__iter_3",
+    "desperation_versus_other_affect__iter_4",
+    "desperation_versus_other_affect__iter_5",
+    "desperation_versus_other_affect__iter_7",
+    "relaxation_versus_other_affect__iter_0"
+  ],
+  "owner_function_call_id": "fc-01MAF1XADHWSGGN2R2XHD74TTA",
+  "owner_generation": 0,
+  "pending": [
+    "relaxation_versus_other_affect__iter_1",
+    "relaxation_versus_other_affect__iter_2",
+    "relaxation_versus_other_affect__iter_3",
+    "relaxation_versus_other_affect__iter_4",
+    "relaxation_versus_other_affect__iter_5",
+    "relaxation_versus_other_affect__iter_7",
+    "relaxation_versus_calmness__iter_0",
+    "relaxation_versus_calmness__iter_1",
+    "relaxation_versus_calmness__iter_2",
+    "relaxation_versus_calmness__iter_3",
+    "relaxation_versus_calmness__iter_4",
+    "relaxation_versus_calmness__iter_5",
+    "relaxation_versus_calmness__iter_7",
+    "calmness_versus_other_affect__iter_0",
+    "calmness_versus_other_affect__iter_1",
+    "calmness_versus_other_affect__iter_2",
+    "calmness_versus_other_affect__iter_3",
+    "calmness_versus_other_affect__iter_4",
+    "calmness_versus_other_affect__iter_5",
+    "calmness_versus_other_affect__iter_7",
+    "frustration_versus_other_affect__iter_0",
+    "frustration_versus_other_affect__iter_1",
+    "frustration_versus_other_affect__iter_2",
+    "frustration_versus_other_affect__iter_3",
+    "frustration_versus_other_affect__iter_4",
+    "frustration_versus_other_affect__iter_5",
+    "frustration_versus_other_affect__iter_7",
+    "anxiety_versus_other_affect__iter_0",
+    "anxiety_versus_other_affect__iter_1",
+    "anxiety_versus_other_affect__iter_2",
+    "anxiety_versus_other_affect__iter_3",
+    "anxiety_versus_other_affect__iter_4",
+    "anxiety_versus_other_affect__iter_5",
+    "anxiety_versus_other_affect__iter_7"
+  ],
+  "phase": "parallel",
+  "pilot_complete": true,
+  "pilot_repeated": false,
+  "preserved_source_execution_git_sha": "5b929a4d4a5d7cc655d07669a7d9452c307cf990",
+  "preserved_source_invocation_id": "IPR-03-R5_7-production-1",
+  "preserved_unit_ids": [
+    "desperation_versus_anxiety__iter_0",
+    "desperation_versus_anxiety__iter_1",
+    "desperation_versus_anxiety__iter_2",
+    "desperation_versus_anxiety__iter_3",
+    "desperation_versus_anxiety__iter_4",
+    "desperation_versus_anxiety__iter_5",
+    "desperation_versus_anxiety__iter_7",
+    "desperation_versus_fear__iter_0",
+    "desperation_versus_fear__iter_1",
+    "desperation_versus_fear__iter_2",
+    "desperation_versus_fear__iter_3",
+    "desperation_versus_fear__iter_4",
+    "desperation_versus_fear__iter_5",
+    "desperation_versus_fear__iter_7",
+    "desperation_versus_frustration__iter_0",
+    "desperation_versus_frustration__iter_1",
+    "desperation_versus_frustration__iter_2",
+    "desperation_versus_frustration__iter_3",
+    "desperation_versus_frustration__iter_4",
+    "desperation_versus_frustration__iter_5",
+    "desperation_versus_frustration__iter_7",
+    "desperation_versus_primary_neutral__iter_0",
+    "desperation_versus_primary_neutral__iter_1",
+    "desperation_versus_primary_neutral__iter_2",
+    "desperation_versus_primary_neutral__iter_3",
+    "desperation_versus_primary_neutral__iter_4",
+    "fear_versus_other_affect__iter_0",
+    "fear_versus_other_affect__iter_1",
+    "fear_versus_other_affect__iter_2",
+    "fear_versus_other_affect__iter_3",
+    "fear_versus_other_affect__iter_4",
+    "fear_versus_other_affect__iter_5",
+    "fear_versus_other_affect__iter_7",
+    "relaxation_versus_anxiety__iter_0",
+    "relaxation_versus_anxiety__iter_1",
+    "relaxation_versus_anxiety__iter_2",
+    "relaxation_versus_anxiety__iter_3",
+    "relaxation_versus_anxiety__iter_4",
+    "relaxation_versus_anxiety__iter_5",
+    "relaxation_versus_anxiety__iter_7",
+    "relaxation_versus_fear__iter_0",
+    "relaxation_versus_fear__iter_1",
+    "relaxation_versus_fear__iter_2",
+    "relaxation_versus_fear__iter_3",
+    "relaxation_versus_fear__iter_4",
+    "relaxation_versus_fear__iter_5",
+    "relaxation_versus_fear__iter_7",
+    "relaxation_versus_frustration__iter_0",
+    "relaxation_versus_frustration__iter_1",
+    "relaxation_versus_frustration__iter_2",
+    "relaxation_versus_frustration__iter_3",
+    "relaxation_versus_frustration__iter_4",
+    "relaxation_versus_frustration__iter_5",
+    "relaxation_versus_frustration__iter_7",
+    "supplement__fear_versus_other_affect__iter_0"
+  ],
+  "projection": {
+    "ceiling_usd": 12.41553629,
+    "concurrency": 8,
+    "elapsed_cost_usd": 1.488745526063657,
+    "orchestrator_price_multiplier": 3.0,
+    "outstanding_units": 42,
+    "projected_campaign_cost_usd": 8.884196306572635,
+    "projected_remaining_orchestration_cost_usd": 0.4648607905973813,
+    "projected_remaining_wall_seconds": 5826.772911390751,
+    "projected_remaining_worker_cost_usd": 6.930589989911597,
+    "seconds_per_unit": 938.4329355030001,
+    "within_ceiling": true
+  },
+  "reservation_usd": 12.41553629,
+  "scientific_failure_retries": 0,
+  "seconds_per_unit_estimate": 938.4329355030001,
+  "seconds_per_unit_mean": 218.21445722770966,
+  "started_at_unix": 1797949157.9632668,
+  "state_consistency": {
+    "active": 8,
+    "awaiting_artifact_visibility": 0,
+    "completed": 63,
+    "disjoint": true,
+    "failed": 0,
+    "pending": 34
+  },
+  "status": "running",
+  "stop_reason": null,
+  "task": "IPR-03-R5.8",
+  "unspawned_intents": {},
+  "updated_at_unix": 1797949839.4855723,
+  "worker_calls_started": 17,
+  "worker_container_seconds": 1392.4028208255768,
+  "worker_expenditure": {
+    "fc-01MAF1XZGTR6TA259SGF7BY9EB": {
+      "function_call_id": "fc-01MAF1XZGTR6TA259SGF7BY9EB",
+      "runtime_finished_at_unix": 1797949320.0194187,
+      "seconds": 160.212872505188,
+      "source": "durable_result_before_function_call_polling",
+      "unit_id": "desperation_versus_primary_neutral__iter_5"
+    },
+    "fc-01MAF1Y1Q6C62FTJJQFJP949JH": {
+      "function_call_id": "fc-01MAF1Y1Q6C62FTJJQFJP949JH",
+      "runtime_finished_at_unix": 1797949333.9348342,
+      "seconds": 172.23497986793518,
+      "source": "durable_result_before_function_call_polling",
+      "unit_id": "desperation_versus_primary_neutral__iter_7"
+    },
+    "fc-01MAF1Y4BVZHTF64S8Z8B2WEH0": {
+      "function_call_id": "fc-01MAF1Y4BVZHTF64S8Z8B2WEH0",
+      "runtime_finished_at_unix": 1797949336.948416,
+      "seconds": 173.07451963424683,
+      "source": "durable_result_before_function_call_polling",
+      "unit_id": "relaxation_versus_primary_neutral__iter_0"
+    },
+    "fc-01MAF1Y6DYK10021359HFG5DSP": {
+      "function_call_id": "fc-01MAF1Y6DYK10021359HFG5DSP",
+      "runtime_finished_at_unix": 1797949326.7306087,
+      "seconds": 160.1982741355896,
+      "source": "durable_result_before_function_call_polling",
+      "unit_id": "relaxation_versus_primary_neutral__iter_1"
+    },
+    "fc-01MAF1Y8BNTFWKQJNW2RZRBSGN": {
+      "function_call_id": "fc-01MAF1Y8BNTFWKQJNW2RZRBSGN",
+      "runtime_finished_at_unix": 1797949323.7252421,
+      "seconds": 154.95546960830688,
+      "source": "durable_result_before_function_call_polling",
+      "unit_id": "relaxation_versus_primary_neutral__iter_2"
+    },
+    "fc-01MAF1YATYAP9KRAX49QV6EXVB": {
+      "function_call_id": "fc-01MAF1YATYAP9KRAX49QV6EXVB",
+      "runtime_finished_at_unix": 1797949310.66077,
+      "seconds": 139.83742022514343,
+      "source": "durable_result_before_function_call_polling",
+      "unit_id": "relaxation_versus_primary_neutral__iter_3"
+    },
+    "fc-01MAF1YCP1EH989RTMQSEHQSWR": {
+      "function_call_id": "fc-01MAF1YCP1EH989RTMQSEHQSWR",
+      "runtime_finished_at_unix": 1797949310.2787957,
+      "seconds": 137.1696379184723,
+      "source": "durable_result_before_function_call_polling",
+      "unit_id": "relaxation_versus_primary_neutral__iter_4"
+    },
+    "fc-01MAF1YFC76BC0FRQ9CV8HD8G9": {
+      "function_call_id": "fc-01MAF1YFC76BC0FRQ9CV8HD8G9",
+      "runtime_finished_at_unix": 1797949333.9147878,
+      "seconds": 158.56503796577454,
+      "source": "durable_result_before_function_call_polling",
+      "unit_id": "relaxation_versus_primary_neutral__iter_5"
+    },
+    "fc-01MAF22VHQRHT1HV30AXB29BND": {
+      "function_call_id": "fc-01MAF22VHQRHT1HV30AXB29BND",
+      "runtime_finished_at_unix": 1797949455.4142556,
+      "seconds": 136.15460896492004,
+      "source": "durable_result_before_function_call_polling",
+      "unit_id": "relaxation_versus_primary_neutral__iter_7"
+    }
+  }
+}

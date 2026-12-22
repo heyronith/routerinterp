@@ -1,0 +1,12 @@
+{
+  "assigned_at_unix": 1797927070.0972419,
+  "execution_git_sha": "5b929a4d4a5d7cc655d07669a7d9452c307cf990",
+  "function_call_id": "fc-01MAECVXF68QG9TJSKRP9B02YD",
+  "generation": 0,
+  "invocation_id": "IPR-03-R5_7-production-1",
+  "kind": "unit",
+  "spawn_attempted_at_unix": 1797927071.7235062,
+  "stage": "spawned",
+  "unit_id": "relaxation_versus_frustration__iter_5",
+  "worker_id": "r57-worker-0011-relaxation_versus_frustration__iter_5"
+}

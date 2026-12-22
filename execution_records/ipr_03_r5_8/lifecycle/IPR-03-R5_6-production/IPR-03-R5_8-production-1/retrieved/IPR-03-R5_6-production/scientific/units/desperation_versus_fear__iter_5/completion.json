@@ -1,0 +1,16 @@
+{
+  "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+  "completed_at_unix": 1797921857.4458225,
+  "execution_git_sha": "a9e74480180572a8d66b997b278229b6a5bbe069",
+  "invocation_id": "IPR-03-R5_6-production-1",
+  "kind": "statistical_unit",
+  "n_bootstrap": 2000,
+  "n_permutations": 200,
+  "ok": true,
+  "result_path": "scientific/units/desperation_versus_fear__iter_5/result.json",
+  "result_sha256": "999ac906cb4d88df2a092826729f53e409185a345ba1fd8d7e7f75ab7d99cda6",
+  "seconds": 209.84216149,
+  "status": "completed",
+  "unit_id": "desperation_versus_fear__iter_5",
+  "worker_id": "worker-0019-desperation_versus_fear__iter_5"
+}

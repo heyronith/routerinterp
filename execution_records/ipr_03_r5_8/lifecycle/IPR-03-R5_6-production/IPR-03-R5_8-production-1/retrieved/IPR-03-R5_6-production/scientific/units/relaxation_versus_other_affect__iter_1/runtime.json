@@ -1,0 +1,11 @@
+{
+  "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+  "finished_at_unix": 1797950652.0025396,
+  "function_call_id": "fc-01MAF2Q1V713TAJJXQXE021GR0",
+  "invocation_id": "IPR-03-R5_8-production-1",
+  "modal_task_id": "ta-01MAF2PPCF29H74GQT19SFJJPR",
+  "seconds_including_input_load": 669.068807343,
+  "started_at_unix": 1797949982.8895872,
+  "unit_id": "relaxation_versus_other_affect__iter_1",
+  "worker_id": "r58-worker-0017-relaxation_versus_other_affect__iter_1"
+}

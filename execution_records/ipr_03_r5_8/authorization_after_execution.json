@@ -1,0 +1,10 @@
+{
+  "task": "IPR-03-R5.8",
+  "invocation_id": "IPR-03-R5_8-production-1",
+  "owner_launch_authorization_recorded": true,
+  "owner_authorized_additional_expenditure_usd": 12.41553629,
+  "campaign_terminal_status": "stopped_aggregation_failure",
+  "RECOVERY_AUTHORIZED": false,
+  "RECOVERY_PAID_EXECUTION_AUTHORIZED": false,
+  "further_invocation_requires_new_authorization": true
+}

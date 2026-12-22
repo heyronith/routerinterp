@@ -1,0 +1,10 @@
+{
+  "entries": 1,
+  "function_call_id": "fc-01MAECWSZDRWEYZKXCTDR8R6RK",
+  "generation": null,
+  "invocation_id": "IPR-03-R5_7-production-1",
+  "kind": "unit",
+  "started_at_unix": 1797927102.675603,
+  "unit_id": "relaxation_versus_fear__iter_0",
+  "worker_id": "r57-worker-0013-relaxation_versus_fear__iter_0"
+}

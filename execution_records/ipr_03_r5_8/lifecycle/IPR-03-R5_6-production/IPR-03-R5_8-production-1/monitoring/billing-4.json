@@ -1,0 +1,66 @@
+[
+  {
+    "object_id": "ap-AncB2g4NKZE3momCf8st50",
+    "description": "routerinterp-ipr03-r5-6-parallel-production-recovery",
+    "environment": "main",
+    "interval_start": "2026-12-22T06:00:00",
+    "resource": "Memory",
+    "cost": "0.68702092"
+  },
+  {
+    "object_id": "ap-AncB2g4NKZE3momCf8st50",
+    "description": "routerinterp-ipr03-r5-6-parallel-production-recovery",
+    "environment": "main",
+    "interval_start": "2026-12-22T06:00:00",
+    "resource": "CPU",
+    "cost": "1.02644280"
+  },
+  {
+    "object_id": "ap-2CNB87fzwbYciZRxcIe0mQ",
+    "description": "routerinterp-ipr03-r5-7-preemption-resilient-production-completi",
+    "environment": "main",
+    "interval_start": "2026-12-22T08:00:00",
+    "resource": "Memory",
+    "cost": "0.34595996"
+  },
+  {
+    "object_id": "ap-2CNB87fzwbYciZRxcIe0mQ",
+    "description": "routerinterp-ipr03-r5-7-preemption-resilient-production-completi",
+    "environment": "main",
+    "interval_start": "2026-12-22T08:00:00",
+    "resource": "CPU",
+    "cost": "0.52461821"
+  },
+  {
+    "object_id": "ap-XcLLninhmK36RTwGNH8MaT",
+    "description": "routerinterp-ipr03-r5-8-durable-completion-reconciliation",
+    "environment": "main",
+    "interval_start": "2026-12-22T14:00:00",
+    "resource": "Memory",
+    "cost": "1.39901219"
+  },
+  {
+    "object_id": "ap-XcLLninhmK36RTwGNH8MaT",
+    "description": "routerinterp-ipr03-r5-8-durable-completion-reconciliation",
+    "environment": "main",
+    "interval_start": "2026-12-22T14:00:00",
+    "resource": "CPU",
+    "cost": "2.11639584"
+  },
+  {
+    "object_id": "ap-XcLLninhmK36RTwGNH8MaT",
+    "description": "routerinterp-ipr03-r5-8-durable-completion-reconciliation",
+    "environment": "main",
+    "interval_start": "2026-12-22T15:00:00",
+    "resource": "Memory",
+    "cost": "0.60423434"
+  },
+  {
+    "object_id": "ap-XcLLninhmK36RTwGNH8MaT",
+    "description": "routerinterp-ipr03-r5-8-durable-completion-reconciliation",
+    "environment": "main",
+    "interval_start": "2026-12-22T15:00:00",
+    "resource": "CPU",
+    "cost": "0.91679817"
+  }
+]

@@ -204,8 +204,8 @@ def test_new_invocation_and_proposed_ceiling():
 def test_owner_authorization_is_recorded_for_r58():
     auth = durable_authorization
     assert auth.OWNER_LAUNCH_AUTHORIZATION_RECORDED is True
-    assert auth.RECOVERY_AUTHORIZED is True
-    assert auth.RECOVERY_PAID_EXECUTION_AUTHORIZED is True
+    assert auth.RECOVERY_AUTHORIZED is False
+    assert auth.RECOVERY_PAID_EXECUTION_AUTHORIZED is False
     record = json.loads(
         (
             ROOT / "execution_records/ipr_03_r5_8/prelaunch/owner_authorization.json"

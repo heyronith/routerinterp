@@ -1,0 +1,10 @@
+{
+  "entries": 1,
+  "function_call_id": "fc-01MAF23TJ3KB31XJG4NW1HJJB9",
+  "generation": null,
+  "invocation_id": "IPR-03-R5_8-production-1",
+  "kind": "unit",
+  "started_at_unix": 1797949353.9065661,
+  "unit_id": "desperation_versus_other_affect__iter_1",
+  "worker_id": "r58-worker-0010-desperation_versus_other_affect__iter_1"
+}

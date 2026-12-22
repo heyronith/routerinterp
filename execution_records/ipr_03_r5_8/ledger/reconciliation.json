@@ -1,0 +1,60 @@
+{
+  "accounted_worker_and_aggregation_calls": 52,
+  "app_id": "ap-XcLLninhmK36RTwGNH8MaT",
+  "billing_rechecked_unchanged_since": "2026-12-22T09:36:59-06:00",
+  "billing_retrieved_at": "2026-12-22T09:38:37-06:00",
+  "billing_rows": [
+    {
+      "cost": "1.39901219",
+      "description": "routerinterp-ipr03-r5-8-durable-completion-reconciliation",
+      "environment": "main",
+      "interval_start": "2026-12-22T14:00:00",
+      "object_id": "ap-XcLLninhmK36RTwGNH8MaT",
+      "resource": "Memory"
+    },
+    {
+      "cost": "2.11639584",
+      "description": "routerinterp-ipr03-r5-8-durable-completion-reconciliation",
+      "environment": "main",
+      "interval_start": "2026-12-22T14:00:00",
+      "object_id": "ap-XcLLninhmK36RTwGNH8MaT",
+      "resource": "CPU"
+    },
+    {
+      "cost": "0.69391163",
+      "description": "routerinterp-ipr03-r5-8-durable-completion-reconciliation",
+      "environment": "main",
+      "interval_start": "2026-12-22T15:00:00",
+      "object_id": "ap-XcLLninhmK36RTwGNH8MaT",
+      "resource": "Memory"
+    },
+    {
+      "cost": "1.06153668",
+      "description": "routerinterp-ipr03-r5-8-durable-completion-reconciliation",
+      "environment": "main",
+      "interval_start": "2026-12-22T15:00:00",
+      "object_id": "ap-XcLLninhmK36RTwGNH8MaT",
+      "resource": "CPU"
+    }
+  ],
+  "billing_source": "modal billing report --for today --resolution h --show-resources --json",
+  "campaign_state_estimate_usd": 6.750461227561379,
+  "cumulative_within_original_ceiling": true,
+  "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+  "invocation_id": "IPR-03-R5_8-production-1",
+  "ledgers_agree": true,
+  "original_cumulative_campaign_ceiling_usd": "15.0",
+  "prior_r55_r56_r57_settled_usd": "2.58446371",
+  "project_consumed_usd": 37.5891716,
+  "project_previous_consumed_usd": 32.31831526,
+  "project_reserved": {},
+  "project_reserved_usd": 0.0,
+  "r55_r56_r57_r58_settled_usd": "7.85532005",
+  "reservation_usd": "12.41553629",
+  "settled_usd": "5.27085634",
+  "stage_invocation_status": "settled",
+  "stage_ledger_committed_usd": "7.97430163",
+  "unused_reservation_released_usd": "7.14467995",
+  "within_additional_ceiling": true,
+  "worker_calls_started": 52
+}

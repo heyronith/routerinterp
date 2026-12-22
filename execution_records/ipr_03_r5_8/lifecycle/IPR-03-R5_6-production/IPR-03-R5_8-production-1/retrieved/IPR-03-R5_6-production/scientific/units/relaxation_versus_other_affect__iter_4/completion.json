@@ -1,0 +1,16 @@
+{
+  "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+  "completed_at_unix": 1797950783.3214915,
+  "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+  "invocation_id": "IPR-03-R5_8-production-1",
+  "kind": "statistical_unit",
+  "n_bootstrap": 2000,
+  "n_permutations": 200,
+  "ok": true,
+  "result_path": "scientific/units/relaxation_versus_other_affect__iter_4/result.json",
+  "result_sha256": "d30996b81040acd02869012c6134bb28e1cf77d0faf8367887db807f0d2fde6c",
+  "seconds": 703.691886418,
+  "status": "completed",
+  "unit_id": "relaxation_versus_other_affect__iter_4",
+  "worker_id": "r58-worker-0020-relaxation_versus_other_affect__iter_4"
+}

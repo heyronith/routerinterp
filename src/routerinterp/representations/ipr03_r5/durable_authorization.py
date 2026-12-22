@@ -31,9 +31,11 @@ from routerinterp.representations.ipr03_r5.parallel_campaign import (
 
 # The owner authorized R5.8 execution with a maximum additional expenditure
 # of $12.41553629 on 2026-12-22. Principal-scientist pre-launch review passed.
-# Disable these flags after the campaign ends.
-RECOVERY_AUTHORIZED = True
-RECOVERY_PAID_EXECUTION_AUTHORIZED = True
+# The campaign ended with stopped_aggregation_failure. Execution authorization
+# is disabled. The owner authorization remains recorded as historical evidence.
+# A further invocation requires new authorization.
+RECOVERY_AUTHORIZED = False
+RECOVERY_PAID_EXECUTION_AUTHORIZED = False
 OWNER_LAUNCH_AUTHORIZATION_RECORDED = True
 CAMPAIGN_EXECUTE_ENV = "IPR03_R5_8_CAMPAIGN_EXECUTE"
 CAMPAIGN_INVOCATION_ENV = "IPR03_R5_8_CAMPAIGN_INVOCATION"

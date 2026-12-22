@@ -1,0 +1,11 @@
+{
+  "entries": 2,
+  "function_call_id": "fc-01MAF3CF0AB3BHDDFK030AKH8Y",
+  "generation": null,
+  "invocation_id": "IPR-03-R5_8-production-1",
+  "kind": "unit",
+  "last_entry_at_unix": 1797950748.4335191,
+  "started_at_unix": 1797950684.5755804,
+  "unit_id": "calmness_versus_other_affect__iter_0",
+  "worker_id": "r58-worker-0030-calmness_versus_other_affect__iter_0"
+}

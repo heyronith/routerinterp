@@ -1,0 +1,21 @@
+{
+  "app_id": "ap-XcLLninhmK36RTwGNH8MaT",
+  "campaign_id": "IPR-03-R5_6-production",
+  "configuration": {
+    "automatic_retries": 0,
+    "ceiling_usd": 12.41553629,
+    "concurrent_cpu_containers": 8,
+    "cpu_cores_per_container": 8.0,
+    "memory_mib_per_container": 32768,
+    "orchestrator_nonpreemptible": true,
+    "orchestrator_price_multiplier": 3.0,
+    "orchestrator_timeout_seconds": 7200,
+    "worker_nonpreemptible": false,
+    "worker_timeout_seconds": 7200
+  },
+  "detached": true,
+  "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+  "function_call_id": "fc-01MAF1XADHWSGGN2R2XHD74TTA",
+  "invocation_id": "IPR-03-R5_8-production-1",
+  "persisted_immediately_after_spawn": true
+}

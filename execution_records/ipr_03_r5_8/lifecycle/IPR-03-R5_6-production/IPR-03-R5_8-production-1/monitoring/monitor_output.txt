@@ -1,0 +1,21 @@
+---
+pid: 98408
+cwd: "/tmp/routerinterp-r58-execution"
+command: "/tmp/r58_launch/monitor.sh"
+title: "R5.8 progress every 15 minutes"
+status: succeeded
+started_at: 2026-12-22T14:20:24.424Z
+running_for_ms: 4525658  
+---
+PROGRESS 2026-12-22 08:35:29 | app: ap-XcLLninhmK36RTwGNH8MaT ephemeral (detached) tasks=9 | campaign=running phase=parallel | completed_work_items=70 active_workers=8 failed=0 pending=27 awaiting_artifact_visibility=0 aggregation_awaiting_visibility=False | expenditure_estimate_usd=2.070455083508687 billed_usd=1.30893572 | orchestrator_call=pending orchestrator_failed=False stop_reason=None
+PROGRESS 2026-12-22 08:50:34 | app: ap-XcLLninhmK36RTwGNH8MaT ephemeral (detached) tasks=9 | campaign=running phase=parallel | completed_work_items=84 active_workers=8 failed=0 pending=13 awaiting_artifact_visibility=0 aggregation_awaiting_visibility=False | expenditure_estimate_usd=3.821274751522784 billed_usd=2.6443334600000004 | orchestrator_call=pending orchestrator_failed=False stop_reason=None
+PROGRESS 2026-12-22 09:05:39 | app: ap-XcLLninhmK36RTwGNH8MaT ephemeral (detached) tasks=9 | campaign=running phase=parallel | completed_work_items=92 active_workers=8 failed=0 pending=5 awaiting_artifact_visibility=0 aggregation_awaiting_visibility=False | expenditure_estimate_usd=5.400118664324299 billed_usd=3.94306596 | orchestrator_call=pending orchestrator_failed=False stop_reason=None
+PROGRESS 2026-12-22 09:20:44 | app: ap-XcLLninhmK36RTwGNH8MaT ephemeral (detached) tasks=5 | campaign=running phase=parallel | completed_work_items=101 active_workers=4 failed=0 pending=0 awaiting_artifact_visibility=0 aggregation_awaiting_visibility=False | expenditure_estimate_usd=6.558039461089645 billed_usd=5.03644054 | orchestrator_call=pending orchestrator_failed=False stop_reason=None
+PROGRESS 2026-12-22 09:35:50 | app: ap-XcLLninhmK36RTwGNH8MaT stopped tasks=0 | campaign=stopped_aggregation_failure phase=parallel | completed_work_items=105 active_workers=0 failed=0 pending=0 awaiting_artifact_visibility=0 aggregation_awaiting_visibility=False | expenditure_estimate_usd=6.750461227561379 billed_usd=5.27085634 | orchestrator_call=done orchestrator_failed=False stop_reason=final aggregation failed (scientific): PreflightError: routing integrity preflight failed: expert selection differs from frozen evidence: direction, direction_sha256, selection_sha256
+TERMINAL 2026-12-22 09:35:50 campaign status=stopped_aggregation_failure stop_reason=final aggregation failed (scientific): PreflightError: routing integrity preflight failed: expert selection differs from frozen evidence: direction, direction_sha256, selection_sha256
+
+---
+exit_code: 0
+elapsed_ms: 4525657
+ended_at: 2026-12-22T15:35:50.168Z
+---

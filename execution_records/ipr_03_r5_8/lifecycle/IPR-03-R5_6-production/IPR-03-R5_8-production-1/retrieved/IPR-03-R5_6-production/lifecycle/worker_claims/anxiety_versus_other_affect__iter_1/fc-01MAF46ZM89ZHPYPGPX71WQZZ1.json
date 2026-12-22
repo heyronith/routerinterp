@@ -1,0 +1,10 @@
+{
+  "entries": 1,
+  "function_call_id": "fc-01MAF46ZM89ZHPYPGPX71WQZZ1",
+  "generation": null,
+  "invocation_id": "IPR-03-R5_8-production-1",
+  "kind": "unit",
+  "started_at_unix": 1797951554.9849377,
+  "unit_id": "anxiety_versus_other_affect__iter_1",
+  "worker_id": "r58-worker-0045-anxiety_versus_other_affect__iter_1"
+}

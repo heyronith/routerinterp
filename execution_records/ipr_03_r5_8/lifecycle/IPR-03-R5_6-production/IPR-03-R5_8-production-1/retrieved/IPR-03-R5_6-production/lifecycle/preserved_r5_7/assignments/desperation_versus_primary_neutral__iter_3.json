@@ -1,0 +1,12 @@
+{
+  "assigned_at_unix": 1797927316.6950371,
+  "execution_git_sha": "5b929a4d4a5d7cc655d07669a7d9452c307cf990",
+  "function_call_id": "fc-01MAED3DVJPYV56QWS37N8SNQB",
+  "generation": 0,
+  "invocation_id": "IPR-03-R5_7-production-1",
+  "kind": "unit",
+  "spawn_attempted_at_unix": 1797927318.054872,
+  "stage": "spawned",
+  "unit_id": "desperation_versus_primary_neutral__iter_3",
+  "worker_id": "r57-worker-0023-desperation_versus_primary_neutral__iter_3"
+}

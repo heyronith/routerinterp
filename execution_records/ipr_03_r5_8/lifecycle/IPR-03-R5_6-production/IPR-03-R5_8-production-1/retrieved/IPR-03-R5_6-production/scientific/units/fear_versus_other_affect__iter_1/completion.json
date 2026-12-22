@@ -1,0 +1,16 @@
+{
+  "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+  "completed_at_unix": 1797920955.2530444,
+  "execution_git_sha": "a9e74480180572a8d66b997b278229b6a5bbe069",
+  "invocation_id": "IPR-03-R5_6-production-1",
+  "kind": "statistical_unit",
+  "n_bootstrap": 2000,
+  "n_permutations": 200,
+  "ok": true,
+  "result_path": "scientific/units/fear_versus_other_affect__iter_1/result.json",
+  "result_sha256": "0f0d2187f00bb16d4f777780e2e0ab74f78e17c37d775c3218b001f27e750d5a",
+  "seconds": 709.628897693,
+  "status": "completed",
+  "unit_id": "fear_versus_other_affect__iter_1",
+  "worker_id": "worker-0001-fear_versus_other_affect__iter_1"
+}

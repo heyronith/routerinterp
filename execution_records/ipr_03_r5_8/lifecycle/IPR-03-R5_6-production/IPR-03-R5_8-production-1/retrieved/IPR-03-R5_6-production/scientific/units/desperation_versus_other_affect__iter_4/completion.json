@@ -1,0 +1,16 @@
+{
+  "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+  "completed_at_unix": 1797950080.2374704,
+  "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+  "invocation_id": "IPR-03-R5_8-production-1",
+  "kind": "statistical_unit",
+  "n_bootstrap": 2000,
+  "n_permutations": 200,
+  "ok": true,
+  "result_path": "scientific/units/desperation_versus_other_affect__iter_4/result.json",
+  "result_sha256": "fe8b989c7f370b0348a701f5a8ea4468198f757349ffb8b8da38db17580d56be",
+  "seconds": 720.669227425,
+  "status": "completed",
+  "unit_id": "desperation_versus_other_affect__iter_4",
+  "worker_id": "r58-worker-0013-desperation_versus_other_affect__iter_4"
+}

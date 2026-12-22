@@ -1,0 +1,11 @@
+{
+  "execution_git_sha": "5b929a4d4a5d7cc655d07669a7d9452c307cf990",
+  "finished_at_unix": 1797927409.8632905,
+  "function_call_id": "fc-01MAED0R8MTK9XX4KJTMF4JNJ1",
+  "invocation_id": "IPR-03-R5_7-production-1",
+  "modal_task_id": "ta-01MAED02GQQR61MWXY4H362PAR",
+  "seconds_including_input_load": 177.560611034,
+  "started_at_unix": 1797927232.2552574,
+  "unit_id": "relaxation_versus_fear__iter_4",
+  "worker_id": "r57-worker-0017-relaxation_versus_fear__iter_4"
+}

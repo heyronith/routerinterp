@@ -1,0 +1,26 @@
+Container terminated due to preemption. Your Function will be restarted with the same input. For more details, see https://modal.com/docs/guide/preemption
+Container terminated due to preemption. Your Function will be restarted with the same input. For more details, see https://modal.com/docs/guide/preemption
+Traceback (most recent call last):
+  File "/pkg/modal/_runtime/container_io_manager.py", line 1000, in handle_input_exception
+    yield
+  File "/pkg/modal/_container_entrypoint.py", line 189, in run_input_sync
+    values = io_context.call_function_sync()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/pkg/modal/_runtime/container_io_manager.py", line 275, in call_function_sync
+    expected_value_or_values = self.finalized_function.callable(*args, **kwargs)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ipr03_r5_8_campaign.py", line 132, in campaign_worker
+    return execute_assignment(
+           ^^^^^^^^^^^^^^^^^^^
+  File "/root/src/routerinterp/representations/ipr03_r5/durable_units.py", line 144, in execute_assignment
+    return _aggregate(
+           ^^^^^^^^^^^
+  File "/root/src/routerinterp/representations/ipr03_r5/durable_units.py", line 331, in _aggregate
+    return final_aggregation(output_dir, execution_git_sha=execution_git_sha)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/src/routerinterp/representations/ipr03_r5/parallel_aggregation.py", line 121, in final_aggregation
+    preflight = routing_integrity_preflight(
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/src/routerinterp/representations/ipr03_r5/routing_preflight.py", line 143, in routing_integrity_preflight
+    raise PreflightError(
+routerinterp.execution.budget_types.PreflightError: routing integrity preflight failed: expert selection differs from frozen evidence: direction, direction_sha256, selection_sha256

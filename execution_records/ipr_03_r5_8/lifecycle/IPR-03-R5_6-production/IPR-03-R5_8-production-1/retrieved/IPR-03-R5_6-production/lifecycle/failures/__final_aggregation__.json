@@ -1,0 +1,11 @@
+{
+  "automatic_retry": false,
+  "error": {
+    "message": "routing integrity preflight failed: expert selection differs from frozen evidence: direction, direction_sha256, selection_sha256",
+    "type": "PreflightError"
+  },
+  "failure_class": "scientific",
+  "ok": false,
+  "traceback": "Traceback (most recent call last):\n  File \"/root/src/routerinterp/representations/ipr03_r5/durable_units.py\", line 331, in _aggregate\n    return final_aggregation(output_dir, execution_git_sha=execution_git_sha)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/src/routerinterp/representations/ipr03_r5/parallel_aggregation.py\", line 121, in final_aggregation\n    preflight = routing_integrity_preflight(\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/src/routerinterp/representations/ipr03_r5/routing_preflight.py\", line 143, in routing_integrity_preflight\n    raise PreflightError(\nrouterinterp.execution.budget_types.PreflightError: routing integrity preflight failed: expert selection differs from frozen evidence: direction, direction_sha256, selection_sha256\n",
+  "unit_id": "__final_aggregation__"
+}

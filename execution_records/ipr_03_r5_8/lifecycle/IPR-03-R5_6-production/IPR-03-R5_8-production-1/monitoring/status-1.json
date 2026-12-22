@@ -1,0 +1,90 @@
+{
+  "apps": [
+    {
+      "app_id": "ap-XcLLninhmK36RTwGNH8MaT",
+      "created_at": "2026-12-22 08:18:47-06:00",
+      "description": "routerinterp-ipr03-r5-8-durable-completion-reconciliation",
+      "state": "ephemeral (detached)",
+      "stopped_at": null,
+      "tasks": "9"
+    }
+  ],
+  "campaign_state_present": true,
+  "initial_orchestrator_call": {
+    "function_call_id": "fc-01MAF1XADHWSGGN2R2XHD74TTA",
+    "status": "pending"
+  },
+  "launch_identity": {
+    "app_id": "ap-XcLLninhmK36RTwGNH8MaT",
+    "campaign_id": "IPR-03-R5_6-production",
+    "configuration": {
+      "automatic_retries": 0,
+      "ceiling_usd": 12.41553629,
+      "concurrent_cpu_containers": 8,
+      "cpu_cores_per_container": 8.0,
+      "memory_mib_per_container": 32768,
+      "orchestrator_nonpreemptible": true,
+      "orchestrator_price_multiplier": 3.0,
+      "orchestrator_timeout_seconds": 7200,
+      "worker_nonpreemptible": false,
+      "worker_timeout_seconds": 7200
+    },
+    "detached": true,
+    "execution_git_sha": "3b0f3a92570fa4685facd0cfb211b56dcd23b7e2",
+    "function_call_id": "fc-01MAF1XADHWSGGN2R2XHD74TTA",
+    "invocation_id": "IPR-03-R5_8-production-1",
+    "persisted_immediately_after_spawn": true
+  },
+  "orchestrator_failure": {
+    "failed_before_campaign_state": false,
+    "failures": [],
+    "orchestrator_failed": false
+  },
+  "state": {
+    "accrued_cost_estimate_usd": 2.070455083508687,
+    "aggregation_awaiting_artifact_visibility": false,
+    "allocation_concurrency": 8,
+    "cost_components": {
+      "orchestrator_hourly_usd": 0.189432,
+      "orchestrator_price_multiplier": 3.0,
+      "orchestrator_seconds_including_overlap_restart_and_shutdown": 1024.6273033618927,
+      "worker_calls_started": 23,
+      "worker_hourly_usd": 0.633024,
+      "worker_seconds_including_startup_and_shutdown": 11468.034738779068
+    },
+    "generation": 0,
+    "max_active_workers": 8,
+    "n_active": 8,
+    "n_awaiting_artifact_visibility": 0,
+    "n_completed": 70,
+    "n_failed": 0,
+    "n_pending": 27,
+    "orchestrators": [
+      {
+        "function_call_id": "fc-01MAF1XADHWSGGN2R2XHD74TTA",
+        "generation": 0,
+        "started_at_unix": 1797949157.9632576
+      }
+    ],
+    "phase": "parallel",
+    "pilot_complete": true,
+    "projection": {
+      "ceiling_usd": 12.41553629,
+      "concurrency": 8,
+      "elapsed_cost_usd": 2.0704551171698142,
+      "orchestrator_price_multiplier": 3.0,
+      "outstanding_units": 35,
+      "projected_campaign_cost_usd": 8.267599767593962,
+      "projected_remaining_orchestration_cost_usd": 0.4216529921644844,
+      "projected_remaining_wall_seconds": 5005.644092825625,
+      "projected_remaining_worker_cost_usd": 5.775491658259663,
+      "seconds_per_unit": 938.4329355030001,
+      "within_ceiling": true
+    },
+    "seconds_per_unit_estimate": 938.4329355030001,
+    "status": "running",
+    "stop_reason": null
+  },
+  "state_download_returncode": 0,
+  "successor_orchestrator_calls": []
+}

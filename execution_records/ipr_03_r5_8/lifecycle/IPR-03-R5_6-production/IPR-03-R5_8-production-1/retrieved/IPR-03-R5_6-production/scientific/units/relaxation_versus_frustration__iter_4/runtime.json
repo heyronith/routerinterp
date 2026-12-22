@@ -1,0 +1,11 @@
+{
+  "execution_git_sha": "5b929a4d4a5d7cc655d07669a7d9452c307cf990",
+  "finished_at_unix": 1797927238.7500145,
+  "function_call_id": "fc-01MAECVS57M115G5RGTYTX18GR",
+  "invocation_id": "IPR-03-R5_7-production-1",
+  "modal_task_id": "ta-01MAECV44Q58DQ4YSZAY8HQ4BR",
+  "seconds_including_input_load": 169.38999741799998,
+  "started_at_unix": 1797927069.3078296,
+  "unit_id": "relaxation_versus_frustration__iter_4",
+  "worker_id": "r57-worker-0010-relaxation_versus_frustration__iter_4"
+}

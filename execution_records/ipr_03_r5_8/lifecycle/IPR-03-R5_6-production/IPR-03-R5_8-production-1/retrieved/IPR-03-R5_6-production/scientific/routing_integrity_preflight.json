@@ -1,0 +1,203 @@
+{
+  "category_counts": {
+    "calmness": 30,
+    "desperation": 30,
+    "frustration": 30,
+    "relaxation": 30
+  },
+  "existing_traces_unchanged": true,
+  "frozen_local_audit_sha256": "4c37192a4c2397363e29258fda4b8bb24e4f312b71b3feb2d1eb671741c20316",
+  "frozen_selection_sha256": "1ec48d7d197bde2180c333421f8c1dee60c61e821d7e475e5f52f7428a6f6e7b",
+  "hash_provenance": "computed_during_retrospective_audit",
+  "missing_natural_categories": [
+    "anxiety",
+    "fear"
+  ],
+  "n_manifest_records": 120,
+  "n_routing_files_present": 120,
+  "n_trace_directory_files": 243,
+  "ok": false,
+  "problems": [
+    "expert selection differs from frozen evidence: direction, direction_sha256, selection_sha256"
+  ],
+  "retrospective_hash_comparison": {
+    "all_match": true,
+    "frozen_records": 120,
+    "hash_provenance": "computed_during_retrospective_audit",
+    "matching_records": 120,
+    "mismatches": [],
+    "missing_from_remote": [],
+    "remote_records": 120,
+    "remote_verified_records": 120,
+    "unexpected_in_remote": []
+  },
+  "selection_comparison": {
+    "all_match": false,
+    "compared_fields": [
+      "selected_expert_id",
+      "selected_support",
+      "candidates",
+      "eligibility",
+      "evaluation_record_ids",
+      "evaluation_token_sequence_sha256",
+      "selection_record_ids",
+      "direction",
+      "direction_sha256",
+      "direction_activation_iteration",
+      "selection_sha256",
+      "routing_labels",
+      "trace_hashes",
+      "routing_manifest_sha256",
+      "routing_measurement_iteration",
+      "engineering_intervention_iteration",
+      "layers",
+      "token_policy",
+      "selection_rule",
+      "selection_scope",
+      "n_experts_evaluated",
+      "disjoint_selection_and_evaluation",
+      "evaluation_reserved_before_selection"
+    ],
+    "direction_sha256": "3ac953b14988aecd313cca9327e7bb7419c769e239019534491d552db5ab3776",
+    "expert_4_reproduced": true,
+    "fields": {
+      "candidates": {
+        "frozen_present": true,
+        "match": true,
+        "reproduced_present": true
+      },
+      "direction": {
+        "frozen_present": true,
+        "match": false,
+        "reproduced_present": true
+      },
+      "direction_activation_iteration": {
+        "frozen_present": true,
+        "match": true,
+        "reproduced_present": true
+      },
+      "direction_sha256": {
+        "frozen_present": true,
+        "match": false,
+        "reproduced_present": true
+      },
+      "disjoint_selection_and_evaluation": {
+        "frozen_present": true,
+        "match": true,
+        "reproduced_present": true
+      },
+      "eligibility": {
+        "frozen_present": true,
+        "match": true,
+        "reproduced_present": true
+      },
+      "engineering_intervention_iteration": {
+        "frozen_present": true,
+        "match": true,
+        "reproduced_present": true
+      },
+      "evaluation_record_ids": {
+        "frozen_present": true,
+        "match": true,
+        "reproduced_present": true
+      },
+      "evaluation_reserved_before_selection": {
+        "frozen_present": true,
+        "match": true,
+        "reproduced_present": true
+      },
+      "evaluation_token_sequence_sha256": {
+        "frozen_present": true,
+        "match": true,
+        "reproduced_present": true
+      },
+      "layers": {
+        "frozen_present": true,
+        "match": true,
+        "reproduced_present": true
+      },
+      "n_experts_evaluated": {
+        "frozen_present": true,
+        "match": true,
+        "reproduced_present": true
+      },
+      "routing_labels": {
+        "frozen_present": true,
+        "match": true,
+        "reproduced_present": true
+      },
+      "routing_manifest_sha256": {
+        "frozen_present": true,
+        "match": true,
+        "reproduced_present": true
+      },
+      "routing_measurement_iteration": {
+        "frozen_present": true,
+        "match": true,
+        "reproduced_present": true
+      },
+      "selected_expert_id": {
+        "frozen_present": true,
+        "match": true,
+        "reproduced_present": true
+      },
+      "selected_support": {
+        "frozen_present": true,
+        "match": true,
+        "reproduced_present": true
+      },
+      "selection_record_ids": {
+        "frozen_present": true,
+        "match": true,
+        "reproduced_present": true
+      },
+      "selection_rule": {
+        "frozen_present": true,
+        "match": true,
+        "reproduced_present": true
+      },
+      "selection_scope": {
+        "frozen_present": true,
+        "match": true,
+        "reproduced_present": true
+      },
+      "selection_sha256": {
+        "frozen_present": true,
+        "match": false,
+        "reproduced_present": true
+      },
+      "token_policy": {
+        "frozen_present": true,
+        "match": true,
+        "reproduced_present": true
+      },
+      "trace_hashes": {
+        "frozen_present": true,
+        "match": true,
+        "reproduced_present": true
+      }
+    },
+    "frozen_selected_expert_id": 4,
+    "mismatched_fields": [
+      "direction",
+      "direction_sha256",
+      "selection_sha256"
+    ],
+    "n_evaluation_prompts": 8,
+    "selected_expert_id": 4,
+    "selected_support": {
+      "eligible": true,
+      "expert_id": 4,
+      "minimum_class_support": 60,
+      "n_routed": 60,
+      "n_routed_topics": 15,
+      "n_unrouted": 60,
+      "n_unrouted_topics": 15
+    },
+    "selection_sha256": "c9936d7ec1613817fa932d1c632c163f303b3fe5a4921d8086e490767c892a56",
+    "source": "routing_integrity_preflight"
+  },
+  "standalone_r5_2_modal_audit": "failed; this preflight does not relabel it",
+  "trace_directory": "/models/t012/T012-B-routing-extraction-pilot",
+  "verified_records": 120
+}
