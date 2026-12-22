@@ -1,0 +1,41 @@
+{
+  "authorization_flags": {
+    "GPU_ENGINEERING_AUTHORIZED": false,
+    "HARDWARE_BENCHMARK_AUTHORIZED": false,
+    "OWNER_LAUNCH_AUTHORIZATION_RECORDED": false,
+    "RECOVERY_AUTHORIZED": false,
+    "RECOVERY_PAID_EXECUTION_AUTHORIZED": false
+  },
+  "automatic_retries_of_scientific_failures": 0,
+  "baseline": "24b10fd777599a95e8c803f9bf4dfa6606e14ed4",
+  "campaign_id": "IPR-03-R5_6-production",
+  "concurrent_cpu_containers": 8,
+  "cpu_cores_per_container": 8,
+  "detached": true,
+  "explicit_owner_authorization_required_before_launch": true,
+  "gpu_engineering_validation": "not_authorized",
+  "hardware_benchmarking": "not_authorized",
+  "invocation_id": "IPR-03-R5_7-production-1",
+  "maximum_additional_expenditure_usd": 13.28611446,
+  "maximum_worker_timeout_seconds": 7200,
+  "memory_gib_per_container": 32,
+  "n_bootstrap": 2000,
+  "n_permutations": 200,
+  "orchestrator_nonpreemptible": true,
+  "orchestrator_price_multiplier": 3.0,
+  "original_cumulative_campaign_ceiling_usd": 15.0,
+  "owner_launch_authorization_recorded": false,
+  "preserved_invocations": [
+    "IPR-03-R5_5-production-1",
+    "IPR-03-R5_6-production-1"
+  ],
+  "r55_settled_usd": 0.00042182,
+  "r56_settled_usd": 1.71346372,
+  "repeat_pilot": false,
+  "routing_reextraction": "not_authorized",
+  "sealed_test_access": "not_authorized",
+  "standalone_calibration": "not_authorized",
+  "t013": "not_authorized",
+  "task": "IPR-03-R5.7",
+  "worker_nonpreemptible": false
+}

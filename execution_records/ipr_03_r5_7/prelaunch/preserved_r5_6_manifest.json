@@ -1,0 +1,760 @@
+{
+  "archive_manifest": "execution_records/ipr_03_r5_6/artifact_hashes.json",
+  "archive_manifest_sha256": "30e473972923e128f2930d3df4d65f16cfd26689d9edfd1e6c8e54456b757a43",
+  "binding_sha256": "c1b8d49925077d322a493011fd3ec882942ceae8946135c956278722ecf580f0",
+  "files": [
+    {
+      "bytes": 5323,
+      "relative_path": "scientific/campaign_identity.json",
+      "sha256": "2a6c0a3ecc80f5dfc66ee7d5da7f31c319e5c333ecbb0a0fbe416de458358687",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/campaign_identity.json"
+    },
+    {
+      "bytes": 679,
+      "relative_path": "scientific/units/desperation_versus_anxiety__iter_0/completion.json",
+      "sha256": "0214f15316d8ad2f87435a1d45f801ab4d6e8b332378f07f9229be81cc8da881",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/desperation_versus_anxiety__iter_0/completion.json"
+    },
+    {
+      "bytes": 679234,
+      "relative_path": "scientific/units/desperation_versus_anxiety__iter_0/result.json",
+      "sha256": "ec9dc23b35cb212e776da054dab4507dce9327a49db1e086ad1ea44161a22e2a",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/desperation_versus_anxiety__iter_0/result.json"
+    },
+    {
+      "bytes": 370,
+      "relative_path": "scientific/units/desperation_versus_anxiety__iter_0/runtime.json",
+      "sha256": "7094bd3c4ecab70f463e5124a6502ab48fd4ac957a4894758ae5846debb5dae6",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/desperation_versus_anxiety__iter_0/runtime.json"
+    },
+    {
+      "bytes": 680,
+      "relative_path": "scientific/units/desperation_versus_anxiety__iter_1/completion.json",
+      "sha256": "e3aae56810b3effb78ae436a5e3bc255594256ecc9f5f49df37d79c1c7abfc4c",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/desperation_versus_anxiety__iter_1/completion.json"
+    },
+    {
+      "bytes": 679290,
+      "relative_path": "scientific/units/desperation_versus_anxiety__iter_1/result.json",
+      "sha256": "84bbace7dbcfaf2e5a45853ec3733eabb117ee52ebdf6531b73ba12bbbf2163e",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/desperation_versus_anxiety__iter_1/result.json"
+    },
+    {
+      "bytes": 369,
+      "relative_path": "scientific/units/desperation_versus_anxiety__iter_1/runtime.json",
+      "sha256": "ddbe79533b4d9ec492191a49150641c1f0222ab5a686bcac730e67ff8345896e",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/desperation_versus_anxiety__iter_1/runtime.json"
+    },
+    {
+      "bytes": 679,
+      "relative_path": "scientific/units/desperation_versus_anxiety__iter_2/completion.json",
+      "sha256": "b1ec2b7950c04bbff5fc512c125b7adedaf98b8ea6174ed3e0f99016e6534bbc",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/desperation_versus_anxiety__iter_2/completion.json"
+    },
+    {
+      "bytes": 679268,
+      "relative_path": "scientific/units/desperation_versus_anxiety__iter_2/result.json",
+      "sha256": "727da46235568dfcbcd521a69544079493e36d7cf3c29c984e6b372b3ee87cb6",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/desperation_versus_anxiety__iter_2/result.json"
+    },
+    {
+      "bytes": 369,
+      "relative_path": "scientific/units/desperation_versus_anxiety__iter_2/runtime.json",
+      "sha256": "fc6225fa67902b0ac9dab44145d446e35693188153aec53a86c13df8bfb90b93",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/desperation_versus_anxiety__iter_2/runtime.json"
+    },
+    {
+      "bytes": 685,
+      "relative_path": "scientific/units/desperation_versus_anxiety__iter_3/completion.json",
+      "sha256": "35f0e3d3990d0a86f09da3818e6530fbbf454365ed7a0268a4dc158576d2934b",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/desperation_versus_anxiety__iter_3/completion.json"
+    },
+    {
+      "bytes": 679328,
+      "relative_path": "scientific/units/desperation_versus_anxiety__iter_3/result.json",
+      "sha256": "785f6083c2bebc1cc644a10b0fcdf9b1758c9d7a91d50f4187b7534a916d69e3",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/desperation_versus_anxiety__iter_3/result.json"
+    },
+    {
+      "bytes": 374,
+      "relative_path": "scientific/units/desperation_versus_anxiety__iter_3/runtime.json",
+      "sha256": "0cfa3ec2c6712bf9730329cd51a96e8a6aee8190d2ab17112ec9a4faa86ff5a9",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/desperation_versus_anxiety__iter_3/runtime.json"
+    },
+    {
+      "bytes": 680,
+      "relative_path": "scientific/units/desperation_versus_anxiety__iter_4/completion.json",
+      "sha256": "8734ad1c393a1609e75cc85b9a19cfdb1db52ad13e20b813c87a661e8ca22279",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/desperation_versus_anxiety__iter_4/completion.json"
+    },
+    {
+      "bytes": 679509,
+      "relative_path": "scientific/units/desperation_versus_anxiety__iter_4/result.json",
+      "sha256": "6acbb4b127f2e8f80e93cff2d185b7e9e02520a946d3d5e0629e72b9bc0cff73",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/desperation_versus_anxiety__iter_4/result.json"
+    },
+    {
+      "bytes": 368,
+      "relative_path": "scientific/units/desperation_versus_anxiety__iter_4/runtime.json",
+      "sha256": "2ebc932e293e8eacc58d050ade6dd01c62eece6a3f1061ddd2901b8648eefffc",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/desperation_versus_anxiety__iter_4/runtime.json"
+    },
+    {
+      "bytes": 685,
+      "relative_path": "scientific/units/desperation_versus_anxiety__iter_5/completion.json",
+      "sha256": "f8708007ece59d1ed4052f200d998ba7a53562a61526bb359a3a806dcd6b0b6c",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/desperation_versus_anxiety__iter_5/completion.json"
+    },
+    {
+      "bytes": 679612,
+      "relative_path": "scientific/units/desperation_versus_anxiety__iter_5/result.json",
+      "sha256": "fe8d3407fa372cd1738e7b235df5ed2c45f7e6add551682cff65fb265f7cb9f5",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/desperation_versus_anxiety__iter_5/result.json"
+    },
+    {
+      "bytes": 375,
+      "relative_path": "scientific/units/desperation_versus_anxiety__iter_5/runtime.json",
+      "sha256": "e2847d7c8d7be4003df35b73b43d1a6cd13738f0cf434fd2978f3b35f27b3ec5",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/desperation_versus_anxiety__iter_5/runtime.json"
+    },
+    {
+      "bytes": 680,
+      "relative_path": "scientific/units/desperation_versus_anxiety__iter_7/completion.json",
+      "sha256": "47c37c64debcb1b46fe6eb299fbeadcdb96fb871b992c93b8a4e9efc54f436a6",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/desperation_versus_anxiety__iter_7/completion.json"
+    },
+    {
+      "bytes": 680058,
+      "relative_path": "scientific/units/desperation_versus_anxiety__iter_7/result.json",
+      "sha256": "4fc2cafa91476b3fd22c6966d1d8395f4fa0f5ab05e1e938f2a3c1cefb956319",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/desperation_versus_anxiety__iter_7/result.json"
+    },
+    {
+      "bytes": 369,
+      "relative_path": "scientific/units/desperation_versus_anxiety__iter_7/runtime.json",
+      "sha256": "f42b9de913733e81aaf74f6988ee92ee2a8a89ce248652037968f04f1693d0b1",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/desperation_versus_anxiety__iter_7/runtime.json"
+    },
+    {
+      "bytes": 676,
+      "relative_path": "scientific/units/desperation_versus_fear__iter_0/completion.json",
+      "sha256": "32df774a67de1dc195923c1720d1b02b48c05483d3d34d3aa75859c86a87aae5",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/desperation_versus_fear__iter_0/completion.json"
+    },
+    {
+      "bytes": 679438,
+      "relative_path": "scientific/units/desperation_versus_fear__iter_0/result.json",
+      "sha256": "e6ac5197c3fffcbfe12d0a989d0c0c9f449d5b3ea3c2ec9456c01fade2a576ae",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/desperation_versus_fear__iter_0/result.json"
+    },
+    {
+      "bytes": 369,
+      "relative_path": "scientific/units/desperation_versus_fear__iter_0/runtime.json",
+      "sha256": "f829791d4c548e716384cf6233a77898297d262b3559fd4e9d223b9621e0b018",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/desperation_versus_fear__iter_0/runtime.json"
+    },
+    {
+      "bytes": 676,
+      "relative_path": "scientific/units/desperation_versus_fear__iter_1/completion.json",
+      "sha256": "96cbaffc2ca445e493a9eecfda1e872f6e6fdb0eb731577fcde58fcb85271da1",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/desperation_versus_fear__iter_1/completion.json"
+    },
+    {
+      "bytes": 679627,
+      "relative_path": "scientific/units/desperation_versus_fear__iter_1/result.json",
+      "sha256": "4973f394ad3abf78f38927975bdcc10a92392489043d28aea4ceb69de8aa2771",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/desperation_versus_fear__iter_1/result.json"
+    },
+    {
+      "bytes": 368,
+      "relative_path": "scientific/units/desperation_versus_fear__iter_1/runtime.json",
+      "sha256": "8c0fc3af8885d5c79d87611b79261e1da41c7d6c93fdeba954ef4c6bc059bc35",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/desperation_versus_fear__iter_1/runtime.json"
+    },
+    {
+      "bytes": 671,
+      "relative_path": "scientific/units/desperation_versus_fear__iter_2/completion.json",
+      "sha256": "b02fffe0a2b64c37fa7449abffe035f80a14e47f421b46c347d46618c3fb815b",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/desperation_versus_fear__iter_2/completion.json"
+    },
+    {
+      "bytes": 679343,
+      "relative_path": "scientific/units/desperation_versus_fear__iter_2/result.json",
+      "sha256": "a096e6c9c657d833ee4a40e64a832111a60ef35b05bab427e15d5ee6e1689d8b",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/desperation_versus_fear__iter_2/result.json"
+    },
+    {
+      "bytes": 364,
+      "relative_path": "scientific/units/desperation_versus_fear__iter_2/runtime.json",
+      "sha256": "bbfbcc9bd3a1e31159a1fd05fc7000b6e622e8c2e4ebcd526489ea2d14808fb2",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/desperation_versus_fear__iter_2/runtime.json"
+    },
+    {
+      "bytes": 675,
+      "relative_path": "scientific/units/desperation_versus_fear__iter_3/completion.json",
+      "sha256": "d46ccefe987e11b416d44399be4533c42b0c64a0667241ace964c05fa9ea9be4",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/desperation_versus_fear__iter_3/completion.json"
+    },
+    {
+      "bytes": 679257,
+      "relative_path": "scientific/units/desperation_versus_fear__iter_3/result.json",
+      "sha256": "d2b9ae05f597e4ef029d8257620147ec58617eb699a08e1bcd18fcc13acd8815",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/desperation_versus_fear__iter_3/result.json"
+    },
+    {
+      "bytes": 369,
+      "relative_path": "scientific/units/desperation_versus_fear__iter_3/runtime.json",
+      "sha256": "9889c4fcac10e5b5ba0a2c10bf59593de46fef455f0e513299b9b1def657311a",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/desperation_versus_fear__iter_3/runtime.json"
+    },
+    {
+      "bytes": 671,
+      "relative_path": "scientific/units/desperation_versus_fear__iter_4/completion.json",
+      "sha256": "d5e8a742b98b1271e342130ac13ee1a8370a5e5ebd5da80b7ed03b7c69ab575e",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/desperation_versus_fear__iter_4/completion.json"
+    },
+    {
+      "bytes": 679688,
+      "relative_path": "scientific/units/desperation_versus_fear__iter_4/result.json",
+      "sha256": "c32419792850dbf291004dbbf884f5adb8cfa694b18d06d1e58f7da1467b0dd2",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/desperation_versus_fear__iter_4/result.json"
+    },
+    {
+      "bytes": 363,
+      "relative_path": "scientific/units/desperation_versus_fear__iter_4/runtime.json",
+      "sha256": "f4d16d41578fda5a640bf7ff5933ddd85446c75c24bfd41f0c89e5ea12bdae8b",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/desperation_versus_fear__iter_4/runtime.json"
+    },
+    {
+      "bytes": 670,
+      "relative_path": "scientific/units/desperation_versus_fear__iter_5/completion.json",
+      "sha256": "d13f490111eaab16a609b55c58916c55bc106e3784f14ff4cc3c32950bab9cf6",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/desperation_versus_fear__iter_5/completion.json"
+    },
+    {
+      "bytes": 679708,
+      "relative_path": "scientific/units/desperation_versus_fear__iter_5/result.json",
+      "sha256": "999ac906cb4d88df2a092826729f53e409185a345ba1fd8d7e7f75ab7d99cda6",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/desperation_versus_fear__iter_5/result.json"
+    },
+    {
+      "bytes": 363,
+      "relative_path": "scientific/units/desperation_versus_fear__iter_5/runtime.json",
+      "sha256": "e5c4c176ae2df12058f6cc24e87108369b7607636b882eea898fac4bfa1189dd",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/desperation_versus_fear__iter_5/runtime.json"
+    },
+    {
+      "bytes": 676,
+      "relative_path": "scientific/units/desperation_versus_fear__iter_7/completion.json",
+      "sha256": "6c5ebd3278f6151e5eb402e00dc3e77870137e99b705d878887db86ed928a8b4",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/desperation_versus_fear__iter_7/completion.json"
+    },
+    {
+      "bytes": 679753,
+      "relative_path": "scientific/units/desperation_versus_fear__iter_7/result.json",
+      "sha256": "ef9af63de7089d4540582ed42b9909aa2238c3902a299ea4f6f484e8fc94c59b",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/desperation_versus_fear__iter_7/result.json"
+    },
+    {
+      "bytes": 369,
+      "relative_path": "scientific/units/desperation_versus_fear__iter_7/runtime.json",
+      "sha256": "2e0b6d7f8f9f80ef3528f3b96f2fb5222e4be8d9240a7c9a7ea9c67e308625a7",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/desperation_versus_fear__iter_7/runtime.json"
+    },
+    {
+      "bytes": 691,
+      "relative_path": "scientific/units/desperation_versus_frustration__iter_0/completion.json",
+      "sha256": "30d1d8e9f1260b7521136632d22bfe6a57c20122eca08bdd4c8f2249d2309a99",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/desperation_versus_frustration__iter_0/completion.json"
+    },
+    {
+      "bytes": 679546,
+      "relative_path": "scientific/units/desperation_versus_frustration__iter_0/result.json",
+      "sha256": "66bad08f8f3cd567a06154654b1e99f37dc0de36d4feb0f6a3a907db306680c7",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/desperation_versus_frustration__iter_0/result.json"
+    },
+    {
+      "bytes": 378,
+      "relative_path": "scientific/units/desperation_versus_frustration__iter_0/runtime.json",
+      "sha256": "f1f92bbe2d3a0a5f579b052f9c67a181c52a078c445e74e635f02798d96fdc76",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/desperation_versus_frustration__iter_0/runtime.json"
+    },
+    {
+      "bytes": 692,
+      "relative_path": "scientific/units/desperation_versus_frustration__iter_1/completion.json",
+      "sha256": "333759e9336b136242faa8d9171a329548b3e155a56ee0f45ccdadf78bf09efd",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/desperation_versus_frustration__iter_1/completion.json"
+    },
+    {
+      "bytes": 679758,
+      "relative_path": "scientific/units/desperation_versus_frustration__iter_1/result.json",
+      "sha256": "b4ee7807cedda486421b3a18204889152e7264a3305c7c2c8316cdb653470fca",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/desperation_versus_frustration__iter_1/result.json"
+    },
+    {
+      "bytes": 378,
+      "relative_path": "scientific/units/desperation_versus_frustration__iter_1/runtime.json",
+      "sha256": "f37ddc2c36839bb021100adfd4caf28912f7fb79f66c84ce4e20301ca7014c84",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/desperation_versus_frustration__iter_1/runtime.json"
+    },
+    {
+      "bytes": 697,
+      "relative_path": "scientific/units/desperation_versus_frustration__iter_2/completion.json",
+      "sha256": "370eda4a8bb09b627dafa8aa6394e51a4f3f73ee96236f344f943ce5b423fb40",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/desperation_versus_frustration__iter_2/completion.json"
+    },
+    {
+      "bytes": 679224,
+      "relative_path": "scientific/units/desperation_versus_frustration__iter_2/result.json",
+      "sha256": "8247155be04b6cdf9f98925bb6f678707b7a87605257fa793fde4f23ae2bc69a",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/desperation_versus_frustration__iter_2/result.json"
+    },
+    {
+      "bytes": 383,
+      "relative_path": "scientific/units/desperation_versus_frustration__iter_2/runtime.json",
+      "sha256": "f34f2a54a4053110caec8c5d9bda6551e9beea9fa733c276ba2d5085fa3f30b1",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/desperation_versus_frustration__iter_2/runtime.json"
+    },
+    {
+      "bytes": 697,
+      "relative_path": "scientific/units/desperation_versus_frustration__iter_3/completion.json",
+      "sha256": "cae54db9a577185ee634fc7e384e839c555c3dc3c09b51cf3cdd13fdea92b060",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/desperation_versus_frustration__iter_3/completion.json"
+    },
+    {
+      "bytes": 679206,
+      "relative_path": "scientific/units/desperation_versus_frustration__iter_3/result.json",
+      "sha256": "6e87c3cdb2ab24da1628a4aaff3fb3308ab3473aa8abb602ea8dd295d1fb8369",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/desperation_versus_frustration__iter_3/result.json"
+    },
+    {
+      "bytes": 383,
+      "relative_path": "scientific/units/desperation_versus_frustration__iter_3/runtime.json",
+      "sha256": "77d132cc60bc305f998142c3602c9e7473463c3d8eb3cbf5db32dc62b7f3f59d",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/desperation_versus_frustration__iter_3/runtime.json"
+    },
+    {
+      "bytes": 697,
+      "relative_path": "scientific/units/desperation_versus_frustration__iter_4/completion.json",
+      "sha256": "f659d43031492c20a18eea2044f7fcead9cd6b89f85a544e96fa40536d0ac60c",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/desperation_versus_frustration__iter_4/completion.json"
+    },
+    {
+      "bytes": 679341,
+      "relative_path": "scientific/units/desperation_versus_frustration__iter_4/result.json",
+      "sha256": "ff42d5f3d1247504adeda76ebe385dc3b4a36cec79675ab01462530d9ef3264f",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/desperation_versus_frustration__iter_4/result.json"
+    },
+    {
+      "bytes": 383,
+      "relative_path": "scientific/units/desperation_versus_frustration__iter_4/runtime.json",
+      "sha256": "6fec4eb394e5b1fd1740ab73b6f54b44643e6608b1c3fe2bf0fdbef1a323ad06",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/desperation_versus_frustration__iter_4/runtime.json"
+    },
+    {
+      "bytes": 697,
+      "relative_path": "scientific/units/desperation_versus_frustration__iter_5/completion.json",
+      "sha256": "015d6485c66bff2e52afd524555f9e8e5f61fc2e2a1d85cc5c44aa302cc06546",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/desperation_versus_frustration__iter_5/completion.json"
+    },
+    {
+      "bytes": 679823,
+      "relative_path": "scientific/units/desperation_versus_frustration__iter_5/result.json",
+      "sha256": "eee29f7baef340df0b3a36bbebf4f91c65f332fc23062e90b7c9383a5a4fa834",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/desperation_versus_frustration__iter_5/result.json"
+    },
+    {
+      "bytes": 383,
+      "relative_path": "scientific/units/desperation_versus_frustration__iter_5/runtime.json",
+      "sha256": "1afe43294240648c131f279f92a2d7f4eda3d7f9e1d888113addaac453072316",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/desperation_versus_frustration__iter_5/runtime.json"
+    },
+    {
+      "bytes": 692,
+      "relative_path": "scientific/units/desperation_versus_frustration__iter_7/completion.json",
+      "sha256": "b5b504dbc7fed7863b67d7b66c1e7124ad0373e8b1f9237a0a354e4f1ba8fbca",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/desperation_versus_frustration__iter_7/completion.json"
+    },
+    {
+      "bytes": 680096,
+      "relative_path": "scientific/units/desperation_versus_frustration__iter_7/result.json",
+      "sha256": "6f9d0cabf5d0610f8c71df4be3c742f968f9ee7ff30eea18102f7f46dd040e41",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/desperation_versus_frustration__iter_7/result.json"
+    },
+    {
+      "bytes": 377,
+      "relative_path": "scientific/units/desperation_versus_frustration__iter_7/runtime.json",
+      "sha256": "1305366c3fb13c44622c99fb8c67ad88db27385893d54936b63bd444acedf1d3",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/desperation_versus_frustration__iter_7/runtime.json"
+    },
+    {
+      "bytes": 723,
+      "relative_path": "scientific/units/fear_versus_other_affect__iter_0/completion.json",
+      "sha256": "03d6bd01fc7bb682d15e7e08cda9d97a6f9b01d8b8a0c9d1929acc4bb1e62b23",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/fear_versus_other_affect__iter_0/completion.json"
+    },
+    {
+      "bytes": 697558,
+      "relative_path": "scientific/units/fear_versus_other_affect__iter_0/result.json",
+      "sha256": "a142f1fd6d67258b95cafc836b6c3b5a0da88f1282cc70445ff74e008a9e6a1a",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/fear_versus_other_affect__iter_0/result.json"
+    },
+    {
+      "bytes": 674,
+      "relative_path": "scientific/units/fear_versus_other_affect__iter_1/completion.json",
+      "sha256": "8ce39abb78f68094370c4cd78ae3ed81c20217f3d3cec1487e96b73afed5d4bf",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/fear_versus_other_affect__iter_1/completion.json"
+    },
+    {
+      "bytes": 729964,
+      "relative_path": "scientific/units/fear_versus_other_affect__iter_1/result.json",
+      "sha256": "0f0d2187f00bb16d4f777780e2e0ab74f78e17c37d775c3218b001f27e750d5a",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/fear_versus_other_affect__iter_1/result.json"
+    },
+    {
+      "bytes": 365,
+      "relative_path": "scientific/units/fear_versus_other_affect__iter_1/runtime.json",
+      "sha256": "eda48836d414a1a8a0c46c9b8f4b459a4a4c444774fac18f56af67c07a33d564",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/fear_versus_other_affect__iter_1/runtime.json"
+    },
+    {
+      "bytes": 677,
+      "relative_path": "scientific/units/fear_versus_other_affect__iter_2/completion.json",
+      "sha256": "4b79fc48b08bcadbbe2ca228fd8fef05575809ceb9390104499d27909f93b299",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/fear_versus_other_affect__iter_2/completion.json"
+    },
+    {
+      "bytes": 730239,
+      "relative_path": "scientific/units/fear_versus_other_affect__iter_2/result.json",
+      "sha256": "5c9ae1d4f67181aa9efed809e05e1a9f2ed41765bafc4824a38bf3f0bca4c528",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/fear_versus_other_affect__iter_2/result.json"
+    },
+    {
+      "bytes": 370,
+      "relative_path": "scientific/units/fear_versus_other_affect__iter_2/runtime.json",
+      "sha256": "ae2704c7930b406752fc2480d8f205a3361902e0067e5613e3324f4a2ae99b8d",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/fear_versus_other_affect__iter_2/runtime.json"
+    },
+    {
+      "bytes": 674,
+      "relative_path": "scientific/units/fear_versus_other_affect__iter_3/completion.json",
+      "sha256": "d97b82e30cffd4b51f8512dbd42a1dd83d2ff54726cf15c1b2bde4fa2042e270",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/fear_versus_other_affect__iter_3/completion.json"
+    },
+    {
+      "bytes": 730635,
+      "relative_path": "scientific/units/fear_versus_other_affect__iter_3/result.json",
+      "sha256": "21ab9b862ba169c03c042415fdf43d5ca8fa7efea5b9c1b7419e2fd0de321721",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/fear_versus_other_affect__iter_3/result.json"
+    },
+    {
+      "bytes": 366,
+      "relative_path": "scientific/units/fear_versus_other_affect__iter_3/runtime.json",
+      "sha256": "190ead511db592ec02a273ce8f5c41ccde32f902db19ea535bf2ee271dda411e",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/fear_versus_other_affect__iter_3/runtime.json"
+    },
+    {
+      "bytes": 678,
+      "relative_path": "scientific/units/fear_versus_other_affect__iter_4/completion.json",
+      "sha256": "fad2e99ff8dc03e77530bc8d8fe04a02bcc1c226468f21f6b355b91fa711a2c5",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/fear_versus_other_affect__iter_4/completion.json"
+    },
+    {
+      "bytes": 730300,
+      "relative_path": "scientific/units/fear_versus_other_affect__iter_4/result.json",
+      "sha256": "421fdb2fc2162376869c8b74f0f1778bbac34a5e4f610dee2e3834f066fbca16",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/fear_versus_other_affect__iter_4/result.json"
+    },
+    {
+      "bytes": 370,
+      "relative_path": "scientific/units/fear_versus_other_affect__iter_4/runtime.json",
+      "sha256": "558e49beeb8efdb36e583b623460ef3fece785983787ce185e4c427b7819c4c1",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/fear_versus_other_affect__iter_4/runtime.json"
+    },
+    {
+      "bytes": 674,
+      "relative_path": "scientific/units/fear_versus_other_affect__iter_5/completion.json",
+      "sha256": "0c76ec2c47841691dbc436da166b1a712b0812b7b6e14b8a6dd53fb899177f48",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/fear_versus_other_affect__iter_5/completion.json"
+    },
+    {
+      "bytes": 729589,
+      "relative_path": "scientific/units/fear_versus_other_affect__iter_5/result.json",
+      "sha256": "f0dc7345bc955d58ef0b9dcf24fb3e33958582313a886b396428f2018a1544bf",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/fear_versus_other_affect__iter_5/result.json"
+    },
+    {
+      "bytes": 366,
+      "relative_path": "scientific/units/fear_versus_other_affect__iter_5/runtime.json",
+      "sha256": "15b45cd35ccb8e8325741d5bab1a63861e671cdb695557f2ac31609e7d77e3ee",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/fear_versus_other_affect__iter_5/runtime.json"
+    },
+    {
+      "bytes": 674,
+      "relative_path": "scientific/units/fear_versus_other_affect__iter_7/completion.json",
+      "sha256": "fc04d370b2040746fb2078f6bc0b65c4d05965c76043050246ccf40b874ebb04",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/fear_versus_other_affect__iter_7/completion.json"
+    },
+    {
+      "bytes": 729930,
+      "relative_path": "scientific/units/fear_versus_other_affect__iter_7/result.json",
+      "sha256": "8d58865784e2839362be27ebbb0e945ac2b9c0a2a2ef8e9216ba35ec26c83c55",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/fear_versus_other_affect__iter_7/result.json"
+    },
+    {
+      "bytes": 366,
+      "relative_path": "scientific/units/fear_versus_other_affect__iter_7/runtime.json",
+      "sha256": "6186bf93376f1761befb7f3da381748d20ae2738ed7f761f271c4cf6ed73bca0",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/fear_versus_other_affect__iter_7/runtime.json"
+    },
+    {
+      "bytes": 682,
+      "relative_path": "scientific/units/relaxation_versus_anxiety__iter_0/completion.json",
+      "sha256": "35f58e1a5e116b2612a67ccb318ecbe9141c4286aa3e89a96df5476600cb8ba4",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/relaxation_versus_anxiety__iter_0/completion.json"
+    },
+    {
+      "bytes": 679999,
+      "relative_path": "scientific/units/relaxation_versus_anxiety__iter_0/result.json",
+      "sha256": "55760739a3f6255400696591bcc5ad6f40644906c9476524aff5d2a936c241d1",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/relaxation_versus_anxiety__iter_0/result.json"
+    },
+    {
+      "bytes": 373,
+      "relative_path": "scientific/units/relaxation_versus_anxiety__iter_0/runtime.json",
+      "sha256": "d3642e5c58248dd84f623e4581ddce14b4ddbd6477c6f7f2fb4044498d88b1f4",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/relaxation_versus_anxiety__iter_0/runtime.json"
+    },
+    {
+      "bytes": 707,
+      "relative_path": "scientific/units/supplement__fear_versus_other_affect__iter_0/completion.json",
+      "sha256": "cb19f1f67e0aec4c9f86eec3c22b0886d31abad29ae5a56fe2d8a8c9f36a9632",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/supplement__fear_versus_other_affect__iter_0/completion.json"
+    },
+    {
+      "bytes": 33426,
+      "relative_path": "scientific/units/supplement__fear_versus_other_affect__iter_0/result.json",
+      "sha256": "f4fb5561e9f9c56ee097725263a3f70358ea1fff1477f4e504a4149df4322358",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/supplement__fear_versus_other_affect__iter_0/result.json"
+    },
+    {
+      "bytes": 388,
+      "relative_path": "scientific/units/supplement__fear_versus_other_affect__iter_0/runtime.json",
+      "sha256": "ea0e711caf11aef0dc9da95d4541b68aa5911fcd22d82e40aa4fbd40ddff2d54",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/scientific/units/supplement__fear_versus_other_affect__iter_0/runtime.json"
+    },
+    {
+      "bytes": 302,
+      "relative_path": "lifecycle/preserved_r5_6/assignments/desperation_versus_anxiety__iter_0.json",
+      "sha256": "d4d6f48a6de6f3b7c8c17882a5240743a399ed89470c03bb06033690a1b7cdf6",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/lifecycle/assignments/desperation_versus_anxiety__iter_0.json"
+    },
+    {
+      "bytes": 302,
+      "relative_path": "lifecycle/preserved_r5_6/assignments/desperation_versus_anxiety__iter_1.json",
+      "sha256": "a23ee2b5204ed0ef4cf12d539d4522e4b9a0b536d3d7be966f8921f58d60898f",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/lifecycle/assignments/desperation_versus_anxiety__iter_1.json"
+    },
+    {
+      "bytes": 302,
+      "relative_path": "lifecycle/preserved_r5_6/assignments/desperation_versus_anxiety__iter_2.json",
+      "sha256": "fe079fbb78973f3d92352fdc5f5c6637d5cc602d9bfcfbe87bbeb9fb7f1c225d",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/lifecycle/assignments/desperation_versus_anxiety__iter_2.json"
+    },
+    {
+      "bytes": 302,
+      "relative_path": "lifecycle/preserved_r5_6/assignments/desperation_versus_anxiety__iter_3.json",
+      "sha256": "67b7169dd8b35fbf8b30d965b08db1991704a42b7cc5612425eeecd6d3d87616",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/lifecycle/assignments/desperation_versus_anxiety__iter_3.json"
+    },
+    {
+      "bytes": 302,
+      "relative_path": "lifecycle/preserved_r5_6/assignments/desperation_versus_anxiety__iter_4.json",
+      "sha256": "81160f452c1be11edca58a840b149e3a77d3d132cf457150946a02b806f5697a",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/lifecycle/assignments/desperation_versus_anxiety__iter_4.json"
+    },
+    {
+      "bytes": 301,
+      "relative_path": "lifecycle/preserved_r5_6/assignments/desperation_versus_anxiety__iter_5.json",
+      "sha256": "d62d3ffa404e2e2edac9689420f4d85b2cbdc218d0260ffa97ce26f976e58427",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/lifecycle/assignments/desperation_versus_anxiety__iter_5.json"
+    },
+    {
+      "bytes": 302,
+      "relative_path": "lifecycle/preserved_r5_6/assignments/desperation_versus_anxiety__iter_7.json",
+      "sha256": "3ea72f2908427f0435cf369fa96efb44b6fadb980299ebad837f2d00e1240b3e",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/lifecycle/assignments/desperation_versus_anxiety__iter_7.json"
+    },
+    {
+      "bytes": 296,
+      "relative_path": "lifecycle/preserved_r5_6/assignments/desperation_versus_fear__iter_0.json",
+      "sha256": "18a8c33ee421b41c73d77bdd2f58ab546d4e07afbad0bba4b047de977794685c",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/lifecycle/assignments/desperation_versus_fear__iter_0.json"
+    },
+    {
+      "bytes": 295,
+      "relative_path": "lifecycle/preserved_r5_6/assignments/desperation_versus_fear__iter_1.json",
+      "sha256": "627b14a42a36472ebe5915ff9df1ba2e2c2c124d195872174ae2792ee78c4ba5",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/lifecycle/assignments/desperation_versus_fear__iter_1.json"
+    },
+    {
+      "bytes": 296,
+      "relative_path": "lifecycle/preserved_r5_6/assignments/desperation_versus_fear__iter_2.json",
+      "sha256": "239d38cc3ea820cc005c4e9028664574595a9502ee54cdd6132c4c2ad55dd70d",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/lifecycle/assignments/desperation_versus_fear__iter_2.json"
+    },
+    {
+      "bytes": 296,
+      "relative_path": "lifecycle/preserved_r5_6/assignments/desperation_versus_fear__iter_3.json",
+      "sha256": "809784698479082c3df4e6fa3e827a03c49c67205e9a5df478f06460017e4832",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/lifecycle/assignments/desperation_versus_fear__iter_3.json"
+    },
+    {
+      "bytes": 296,
+      "relative_path": "lifecycle/preserved_r5_6/assignments/desperation_versus_fear__iter_4.json",
+      "sha256": "7a4e69d971a87cc4112faf28d327450c2fbecbad9dc364b55ac14a3eaeface0f",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/lifecycle/assignments/desperation_versus_fear__iter_4.json"
+    },
+    {
+      "bytes": 296,
+      "relative_path": "lifecycle/preserved_r5_6/assignments/desperation_versus_fear__iter_5.json",
+      "sha256": "caea04212b939caa51c9732de20b912e07e87abe2128ad4e96bb04d79c0a3b63",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/lifecycle/assignments/desperation_versus_fear__iter_5.json"
+    },
+    {
+      "bytes": 296,
+      "relative_path": "lifecycle/preserved_r5_6/assignments/desperation_versus_fear__iter_7.json",
+      "sha256": "4b2ae1495ad678733d2d86e0087ff6f27ad842007cdf307d565d36c674dce639",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/lifecycle/assignments/desperation_versus_fear__iter_7.json"
+    },
+    {
+      "bytes": 310,
+      "relative_path": "lifecycle/preserved_r5_6/assignments/desperation_versus_frustration__iter_0.json",
+      "sha256": "dc8596915a464c26fc1a2e8c8a70758a5b64f052a63b37cbb9dd232519540d64",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/lifecycle/assignments/desperation_versus_frustration__iter_0.json"
+    },
+    {
+      "bytes": 310,
+      "relative_path": "lifecycle/preserved_r5_6/assignments/desperation_versus_frustration__iter_1.json",
+      "sha256": "85fa96f35213ba99b3dc6a909bc3c36c29d9057f7ba8c7593d3685ac40d895c6",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/lifecycle/assignments/desperation_versus_frustration__iter_1.json"
+    },
+    {
+      "bytes": 309,
+      "relative_path": "lifecycle/preserved_r5_6/assignments/desperation_versus_frustration__iter_2.json",
+      "sha256": "d56cd13f264063737483eff330d149a4d6bef6031dbe322faea364292304e9dc",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/lifecycle/assignments/desperation_versus_frustration__iter_2.json"
+    },
+    {
+      "bytes": 309,
+      "relative_path": "lifecycle/preserved_r5_6/assignments/desperation_versus_frustration__iter_3.json",
+      "sha256": "13207d39a4abe1a3b3b7bdec4c2291681b53917c54bca1acb2913582eed224d8",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/lifecycle/assignments/desperation_versus_frustration__iter_3.json"
+    },
+    {
+      "bytes": 310,
+      "relative_path": "lifecycle/preserved_r5_6/assignments/desperation_versus_frustration__iter_4.json",
+      "sha256": "250c09e2473d30b8887ab3c30bd6e42376deed974bce90b94177ebaff80f5179",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/lifecycle/assignments/desperation_versus_frustration__iter_4.json"
+    },
+    {
+      "bytes": 310,
+      "relative_path": "lifecycle/preserved_r5_6/assignments/desperation_versus_frustration__iter_5.json",
+      "sha256": "c6e4475a514d3a4a0ab783284a2073c0fe7f422eb48f58dd442cb79813ea197d",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/lifecycle/assignments/desperation_versus_frustration__iter_5.json"
+    },
+    {
+      "bytes": 310,
+      "relative_path": "lifecycle/preserved_r5_6/assignments/desperation_versus_frustration__iter_7.json",
+      "sha256": "cac70cbbc92520541fe5d63cf80951cf8e102f809292601ae6053d8cb9b0e54b",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/lifecycle/assignments/desperation_versus_frustration__iter_7.json"
+    },
+    {
+      "bytes": 298,
+      "relative_path": "lifecycle/preserved_r5_6/assignments/fear_versus_other_affect__iter_1.json",
+      "sha256": "cd520f36f45234bc851b566c6c39ce0530adb1422a923065e225508d8475c53c",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/lifecycle/assignments/fear_versus_other_affect__iter_1.json"
+    },
+    {
+      "bytes": 298,
+      "relative_path": "lifecycle/preserved_r5_6/assignments/fear_versus_other_affect__iter_2.json",
+      "sha256": "820875527be1c2f958dcb688e8101bc22c2c8ee44b9dbc68f420575d64696596",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/lifecycle/assignments/fear_versus_other_affect__iter_2.json"
+    },
+    {
+      "bytes": 298,
+      "relative_path": "lifecycle/preserved_r5_6/assignments/fear_versus_other_affect__iter_3.json",
+      "sha256": "4ea2806bdb44066f7909cb44cc7078edd90086f3e1cb19417ed9bdce3832905c",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/lifecycle/assignments/fear_versus_other_affect__iter_3.json"
+    },
+    {
+      "bytes": 297,
+      "relative_path": "lifecycle/preserved_r5_6/assignments/fear_versus_other_affect__iter_4.json",
+      "sha256": "7470b06d553c72b58c27ae76cd98e6864820447fba0da31820a42db6ab96b9bc",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/lifecycle/assignments/fear_versus_other_affect__iter_4.json"
+    },
+    {
+      "bytes": 298,
+      "relative_path": "lifecycle/preserved_r5_6/assignments/fear_versus_other_affect__iter_5.json",
+      "sha256": "fbbac599eed1c86a507bda52de1f6599b9124af473408f5d7c53982e105e83c4",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/lifecycle/assignments/fear_versus_other_affect__iter_5.json"
+    },
+    {
+      "bytes": 298,
+      "relative_path": "lifecycle/preserved_r5_6/assignments/fear_versus_other_affect__iter_7.json",
+      "sha256": "22ad9cdec78207e2851ba2c431ab7ea4e29fb38581ac5935071d3c7e1eb7cb35",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/lifecycle/assignments/fear_versus_other_affect__iter_7.json"
+    },
+    {
+      "bytes": 300,
+      "relative_path": "lifecycle/preserved_r5_6/assignments/relaxation_versus_anxiety__iter_0.json",
+      "sha256": "c83ba009fd44ad1fd20acde70462ee3f62138c27ad488b98884cdf57da4f11ce",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/lifecycle/assignments/relaxation_versus_anxiety__iter_0.json"
+    },
+    {
+      "bytes": 322,
+      "relative_path": "lifecycle/preserved_r5_6/assignments/supplement__fear_versus_other_affect__iter_0.json",
+      "sha256": "0e0c31796f7e08d0f829653d2cfd7adea80b0b165ebf146bca7cfe5ea2ed1c33",
+      "source_path": "execution_records/ipr_03_r5_6/lifecycle/IPR-03-R5_6-production/IPR-03-R5_6-production-1/retrieved/IPR-03-R5_6-production/lifecycle/assignments/supplement__fear_versus_other_affect__iter_0.json"
+    }
+  ],
+  "n_preserved_unit_directories": 30,
+  "preserved_unit_directories": [
+    "desperation_versus_anxiety__iter_0",
+    "desperation_versus_anxiety__iter_1",
+    "desperation_versus_anxiety__iter_2",
+    "desperation_versus_anxiety__iter_3",
+    "desperation_versus_anxiety__iter_4",
+    "desperation_versus_anxiety__iter_5",
+    "desperation_versus_anxiety__iter_7",
+    "desperation_versus_fear__iter_0",
+    "desperation_versus_fear__iter_1",
+    "desperation_versus_fear__iter_2",
+    "desperation_versus_fear__iter_3",
+    "desperation_versus_fear__iter_4",
+    "desperation_versus_fear__iter_5",
+    "desperation_versus_fear__iter_7",
+    "desperation_versus_frustration__iter_0",
+    "desperation_versus_frustration__iter_1",
+    "desperation_versus_frustration__iter_2",
+    "desperation_versus_frustration__iter_3",
+    "desperation_versus_frustration__iter_4",
+    "desperation_versus_frustration__iter_5",
+    "desperation_versus_frustration__iter_7",
+    "fear_versus_other_affect__iter_0",
+    "fear_versus_other_affect__iter_1",
+    "fear_versus_other_affect__iter_2",
+    "fear_versus_other_affect__iter_3",
+    "fear_versus_other_affect__iter_4",
+    "fear_versus_other_affect__iter_5",
+    "fear_versus_other_affect__iter_7",
+    "relaxation_versus_anxiety__iter_0",
+    "supplement__fear_versus_other_affect__iter_0"
+  ],
+  "source_app_id": "ap-AncB2g4NKZE3momCf8st50",
+  "source_campaign_id": "IPR-03-R5_6-production",
+  "source_evidence_commit": "24b10fd777599a95e8c803f9bf4dfa6606e14ed4",
+  "source_execution_git_sha": "a9e74480180572a8d66b997b278229b6a5bbe069",
+  "source_invocation_id": "IPR-03-R5_6-production-1",
+  "source_task": "IPR-03-R5.6"
+}

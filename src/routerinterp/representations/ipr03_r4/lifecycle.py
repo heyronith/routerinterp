@@ -351,6 +351,23 @@ def _authorize(kind: str) -> None:
         )
 
         require_routing_audit_authorized(require_invocation=False)
+    elif kind == "preemption_recovery":
+        from routerinterp.representations.ipr03_r5.parallel_campaign import (
+            CAMPAIGN_ID as RECOVERY_CAMPAIGN_ID,
+        )
+        from routerinterp.representations.ipr03_r5.preemption_authorization import (
+            require_recovery_authorized,
+        )
+        from routerinterp.representations.ipr03_r5.preemption_recovery import (
+            INVOCATION_ID as RECOVERY_INVOCATION_ID,
+        )
+
+        require_recovery_authorized(
+            {
+                "campaign_id": RECOVERY_CAMPAIGN_ID,
+                "invocation_id": RECOVERY_INVOCATION_ID,
+            }
+        )
     elif kind == "parallel_campaign":
         from routerinterp.representations.ipr03_r5.parallel_authorization import (
             require_parallel_campaign_authorized,
