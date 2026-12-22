@@ -1,0 +1,37 @@
+name: Set up CPU test environment
+description: Install the existing CI dependencies with dependency and pinned-tokenizer caching.
+
+runs:
+  using: composite
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.11"
+        cache: pip
+        cache-dependency-path: |
+          pyproject.toml
+          .github/workflows/ci.yml
+
+    - name: Install CPU runtime deps and package
+      shell: bash
+      run: |
+        python -m pip install --upgrade pip
+        # Align CI CPU torch major.minor to production CUDA pin 2.6.0+cu124 (ITR-01-F9).
+        pip install "torch==2.6.0" --index-url https://download.pytorch.org/whl/cpu
+        pip install -e ".[dev,runtime-cpu]"
+
+    - name: Restore pinned Huginn tokenizer cache
+      uses: actions/cache@v4
+      with:
+        path: |
+          ~/.cache/routerinterp
+          ~/.cache/huggingface
+        key: huginn-tokenizer-f1321d5272a11348d5093ad7ab1d310eb9de2e11-${{ runner.os }}
+        restore-keys: |
+          huginn-tokenizer-f1321d5272a11348d5093ad7ab1d310eb9de2e11-
+
+    - name: Fetch pinned Huginn tokenizer (JSON only; no weights)
+      shell: bash
+      run: |
+        python -c "from routerinterp.fidelity.tokenizer_prompts import ensure_pinned_tokenizer; t=ensure_pinned_tokenizer(); print(t.tokenizer_dir, t.vocab_size)"
