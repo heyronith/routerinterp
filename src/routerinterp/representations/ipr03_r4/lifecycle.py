@@ -351,6 +351,23 @@ def _authorize(kind: str) -> None:
         )
 
         require_routing_audit_authorized(require_invocation=False)
+    elif kind == "durable_completion_reconciliation":
+        from routerinterp.representations.ipr03_r5.durable_authorization import (
+            require_recovery_authorized,
+        )
+        from routerinterp.representations.ipr03_r5.durable_reconciliation import (
+            INVOCATION_ID as RECONCILIATION_INVOCATION_ID,
+        )
+        from routerinterp.representations.ipr03_r5.parallel_campaign import (
+            CAMPAIGN_ID as RECONCILIATION_CAMPAIGN_ID,
+        )
+
+        require_recovery_authorized(
+            {
+                "campaign_id": RECONCILIATION_CAMPAIGN_ID,
+                "invocation_id": RECONCILIATION_INVOCATION_ID,
+            }
+        )
     elif kind == "preemption_recovery":
         from routerinterp.representations.ipr03_r5.parallel_campaign import (
             CAMPAIGN_ID as RECOVERY_CAMPAIGN_ID,
