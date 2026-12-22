@@ -74,7 +74,7 @@
   "n_bootstrap": 2000,
   "n_permutations": 200,
   "maximum_proposed_additional_expenditure_usd": 12.41553629,
-  "owner_authorization_recorded": false,
+  "owner_authorization_recorded": true,
   "paid_launch_performed": false,
   "detached": true,
   "automatic_retries_of_scientific_failures": 0,

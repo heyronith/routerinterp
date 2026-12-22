@@ -14,7 +14,7 @@
   "r57_settled_usd": 0.87057817,
   "maximum_additional_expenditure_usd": 12.41553629,
   "explicit_owner_authorization_required_before_launch": true,
-  "owner_launch_authorization_recorded": false,
+  "owner_launch_authorization_recorded": true,
   "concurrent_cpu_containers": 8,
   "cpu_cores_per_container": 8,
   "memory_gib_per_container": 32,
@@ -28,9 +28,9 @@
   "n_bootstrap": 2000,
   "n_permutations": 200,
   "authorization_flags": {
-    "RECOVERY_AUTHORIZED": false,
-    "RECOVERY_PAID_EXECUTION_AUTHORIZED": false,
-    "OWNER_LAUNCH_AUTHORIZATION_RECORDED": false,
+    "RECOVERY_AUTHORIZED": true,
+    "RECOVERY_PAID_EXECUTION_AUTHORIZED": true,
+    "OWNER_LAUNCH_AUTHORIZATION_RECORDED": true,
     "GPU_ENGINEERING_AUTHORIZED": false,
     "HARDWARE_BENCHMARK_AUTHORIZED": false
   },

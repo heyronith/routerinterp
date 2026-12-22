@@ -201,12 +201,28 @@ def test_new_invocation_and_proposed_ceiling():
     assert durable_reconciliation.ARTIFACT_VISIBILITY_TIMEOUT_SECONDS == 300.0
 
 
+def test_owner_authorization_is_recorded_for_r58():
+    auth = durable_authorization
+    assert auth.OWNER_LAUNCH_AUTHORIZATION_RECORDED is True
+    assert auth.RECOVERY_AUTHORIZED is True
+    assert auth.RECOVERY_PAID_EXECUTION_AUTHORIZED is True
+    record = json.loads(
+        (
+            ROOT / "execution_records/ipr_03_r5_8/prelaunch/owner_authorization.json"
+        ).read_text()
+    )
+    assert record["authorized_by"] == "owner"
+    assert record["authorized_additional_expenditure_usd"] == 12.41553629
+    assert record["principal_scientist_prelaunch_review"] == "passed"
+    assert record["invocation_id"] == durable_reconciliation.INVOCATION_ID
+
+
 def test_r58_launch_requires_owner_authorization(monkeypatch):
     import modal_jobs.ipr03_r5_8_campaign as job
 
-    assert durable_authorization.RECOVERY_AUTHORIZED is False
-    assert durable_authorization.RECOVERY_PAID_EXECUTION_AUTHORIZED is False
-    assert durable_authorization.OWNER_LAUNCH_AUTHORIZATION_RECORDED is False
+    monkeypatch.setattr(
+        durable_authorization, "OWNER_LAUNCH_AUTHORIZATION_RECORDED", False
+    )
     assert preemption_authorization.RECOVERY_AUTHORIZED is False
     monkeypatch.setenv("IPR03_R4_PAID_EXECUTE", "1")
     monkeypatch.setenv(durable_authorization.CAMPAIGN_EXECUTE_ENV, "1")

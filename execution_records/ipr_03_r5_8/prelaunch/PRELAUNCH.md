@@ -1,6 +1,6 @@
 # IPR-03-R5.8 — Durable Completion Reconciliation
 
-Status: implementation and regression tests are prepared for principal-scientist review. Owner authorization for paid execution is not recorded. No Modal campaign has been launched.
+Status: owner authorization for R5.8 execution with a maximum additional expenditure of $12.41553629 is recorded in `owner_authorization.json`. The owner reported that principal-scientist pre-launch review passed. Launch requires successful full validation at the authorized execution SHA.
 
 ## Identity
 
@@ -94,4 +94,4 @@ Projected R5.8 cost for 51 units and final aggregation, including the orchestrat
 
 ## Launch
 
-Paid execution requires explicit owner authorization. `RECOVERY_AUTHORIZED`, `RECOVERY_PAID_EXECUTION_AUTHORIZED` and `OWNER_LAUNCH_AUTHORIZATION_RECORDED` are false. R5.7 paid authorization remains disabled.
+Launch requires successful full validation at the exact authorized execution SHA and the other pre-launch checks. Owner authorization is recorded. R5.7 paid authorization remains disabled.

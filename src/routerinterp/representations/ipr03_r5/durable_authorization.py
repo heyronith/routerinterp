@@ -29,11 +29,12 @@ from routerinterp.representations.ipr03_r5.parallel_campaign import (
     SELECTED_ITERATION,
 )
 
-# IPR-03-R5.8 requires explicit owner authorization before paid execution.
-# The proposed maximum additional expenditure is $12.41553629.
-RECOVERY_AUTHORIZED = False
-RECOVERY_PAID_EXECUTION_AUTHORIZED = False
-OWNER_LAUNCH_AUTHORIZATION_RECORDED = False
+# The owner authorized R5.8 execution with a maximum additional expenditure
+# of $12.41553629 on 2026-12-22. Principal-scientist pre-launch review passed.
+# Disable these flags after the campaign ends.
+RECOVERY_AUTHORIZED = True
+RECOVERY_PAID_EXECUTION_AUTHORIZED = True
+OWNER_LAUNCH_AUTHORIZATION_RECORDED = True
 CAMPAIGN_EXECUTE_ENV = "IPR03_R5_8_CAMPAIGN_EXECUTE"
 CAMPAIGN_INVOCATION_ENV = "IPR03_R5_8_CAMPAIGN_INVOCATION"
 
