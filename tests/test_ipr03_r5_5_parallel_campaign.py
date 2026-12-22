@@ -767,9 +767,19 @@ def test_parallel_authorization_path_and_scope(monkeypatch):
         _authorize("parallel_campaign")
 
 
-def test_parallel_authorization_is_disabled_after_the_failed_invocation():
-    assert auth.PARALLEL_CAMPAIGN_AUTHORIZED is False
-    assert auth.PARALLEL_CAMPAIGN_PAID_EXECUTION_AUTHORIZED is False
+def test_parallel_authorization_is_disabled_after_the_failed_invocation(monkeypatch):
+    monkeypatch.setattr(auth, "PARALLEL_CAMPAIGN_AUTHORIZED", False)
+    monkeypatch.setattr(auth, "PARALLEL_CAMPAIGN_PAID_EXECUTION_AUTHORIZED", False)
+    monkeypatch.setenv("IPR03_R4_PAID_EXECUTE", "1")
+    monkeypatch.setenv(auth.CAMPAIGN_EXECUTE_ENV, "1")
+    monkeypatch.setenv(auth.CAMPAIGN_INVOCATION_ENV, campaign.INVOCATION_ID)
+    with pytest.raises(PreflightError):
+        auth.require_parallel_campaign_authorized(
+            {
+                "campaign_id": campaign.CAMPAIGN_ID,
+                "invocation_id": campaign.INVOCATION_ID,
+            }
+        )
 
 
 def test_remote_module_import_does_not_require_local_image_inputs(
@@ -805,6 +815,7 @@ def test_disabled_parallel_authorization_refuses(monkeypatch):
 
 
 def test_unrelated_execution_stages_remain_prohibited(monkeypatch):
+    monkeypatch.setattr(auth, "OWNER_LAUNCH_AUTHORIZATION_RECORDED", True)
     import modal_jobs.ipr03_r5_stages as stages
 
     from routerinterp.representations.ipr03_r4.lifecycle import _authorize

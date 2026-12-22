@@ -62,10 +62,19 @@ def test_recovery_ceiling_preserves_original_cumulative_ceiling():
     assert float(reconciliation["settled_usd"]) == campaign.FAILED_R55_COST_USD
 
 
+def test_owner_authorization_is_recorded_for_r56():
+    assert auth.OWNER_LAUNCH_AUTHORIZATION_RECORDED is True
+    assert auth.PARALLEL_CAMPAIGN_AUTHORIZED is True
+    assert auth.PARALLEL_CAMPAIGN_PAID_EXECUTION_AUTHORIZED is True
+    record = auth.authorization_record()
+    assert record["proposed_remaining_expenditure_ceiling_usd"] == 14.99957818
+    assert record["owner_launch_authorization_recorded"] is True
+
+
 def test_owner_authorization_is_required_and_not_recorded(monkeypatch):
-    assert auth.OWNER_LAUNCH_AUTHORIZATION_RECORDED is False
-    assert auth.PARALLEL_CAMPAIGN_AUTHORIZED is False
-    assert auth.PARALLEL_CAMPAIGN_PAID_EXECUTION_AUTHORIZED is False
+    monkeypatch.setattr(auth, "OWNER_LAUNCH_AUTHORIZATION_RECORDED", False)
+    monkeypatch.setattr(auth, "PARALLEL_CAMPAIGN_AUTHORIZED", False)
+    monkeypatch.setattr(auth, "PARALLEL_CAMPAIGN_PAID_EXECUTION_AUTHORIZED", False)
     monkeypatch.setattr(auth, "PARALLEL_CAMPAIGN_AUTHORIZED", True)
     monkeypatch.setattr(auth, "PARALLEL_CAMPAIGN_PAID_EXECUTION_AUTHORIZED", True)
     monkeypatch.setenv("IPR03_R4_PAID_EXECUTE", "1")
@@ -189,6 +198,9 @@ def test_orchestrator_to_worker_path_checks_authorization(monkeypatch, tmp_path)
         "worker_id": "worker-test",
         "kind": "unit",
     }
+    monkeypatch.setattr(auth, "PARALLEL_CAMPAIGN_AUTHORIZED", False)
+    monkeypatch.setattr(auth, "PARALLEL_CAMPAIGN_PAID_EXECUTION_AUTHORIZED", False)
+    monkeypatch.setattr(auth, "OWNER_LAUNCH_AUTHORIZATION_RECORDED", False)
     with pytest.raises(PreflightError):
         job.campaign_worker.local(payload)
     with pytest.raises(PreflightError):

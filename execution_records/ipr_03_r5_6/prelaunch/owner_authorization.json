@@ -1,0 +1,13 @@
+{
+  "task": "IPR-03-R5.6",
+  "authorized_by": "owner",
+  "authorization_text": "I authorize the remaining $14.99957818 expenditure for R5.6. Once all pre-launch acceptance criteria and CI pass, proceed automatically with detached Modal execution. Report the application ID immediately after launch and provide progress updates every 15 minutes, including completed units, active workers, expenditure and blockers.",
+  "authorized_remaining_expenditure_usd": 14.99957818,
+  "original_cumulative_campaign_ceiling_usd": 15.0,
+  "failed_r55_invocation": "IPR-03-R5_5-production-1",
+  "failed_r55_cost_usd": 0.00042182,
+  "invocation_id": "IPR-03-R5_6-production-1",
+  "campaign_id": "IPR-03-R5_6-production",
+  "execution_mode": "detached Modal execution",
+  "launch_condition": "all pre-launch acceptance criteria and CI pass"
+}

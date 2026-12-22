@@ -23,11 +23,11 @@ from routerinterp.representations.ipr03_r5.parallel_campaign import (
 
 TASK_ID = "IPR-03-R5.6"
 
-# IPR-03-R5.6 requires explicit owner authorization before launch. These flags
-# stay disabled until that authorization is recorded.
-PARALLEL_CAMPAIGN_AUTHORIZED = False
-PARALLEL_CAMPAIGN_PAID_EXECUTION_AUTHORIZED = False
-OWNER_LAUNCH_AUTHORIZATION_RECORDED = False
+# The owner authorized the remaining $14.99957818 expenditure for IPR-03-R5.6
+# on 2026-12-21. Disable these flags after the campaign ends.
+PARALLEL_CAMPAIGN_AUTHORIZED = True
+PARALLEL_CAMPAIGN_PAID_EXECUTION_AUTHORIZED = True
+OWNER_LAUNCH_AUTHORIZATION_RECORDED = True
 CAMPAIGN_EXECUTE_ENV = "IPR03_R5_6_CAMPAIGN_EXECUTE"
 CAMPAIGN_INVOCATION_ENV = "IPR03_R5_6_CAMPAIGN_INVOCATION"
 
