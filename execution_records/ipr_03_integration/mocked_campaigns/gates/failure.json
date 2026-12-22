@@ -1,0 +1,8 @@
+{
+  "error": "F4 scientific gates failed",
+  "error_type": "PreflightError",
+  "ok": false,
+  "paid_execution_authorized": false,
+  "stage": "campaign",
+  "traceback": "Traceback (most recent call last):\n  File \"/private/tmp/routerinterp-r59/src/routerinterp/representations/ipr03_integration/orchestrator.py\", line 341, in execute_campaign\n    summary = _launch_paid_stage(\n              ^^^^^^^^^^^^^^^^^^^\n  File \"/private/tmp/routerinterp-r59/src/routerinterp/representations/ipr03_integration/orchestrator.py\", line 279, in _launch_paid_stage\n    raise PreflightError(\"F4 scientific gates failed\")\nrouterinterp.execution.budget_types.PreflightError: F4 scientific gates failed\n"
+}

@@ -1,0 +1,19 @@
+{
+  "campaign_id": "IPR-03-integration",
+  "invocation_id": "IPR-03-integration-reextract_0000",
+  "mocked_remote": true,
+  "ok": true,
+  "reservation": {
+    "campaign_id": "IPR-03-integration",
+    "ceiling_usd": "1.36",
+    "committed_usd": "1.352724",
+    "invocation_id": "IPR-03-integration-reextract_0000",
+    "ledger": "/private/tmp/routerinterp-r59/execution_records/ipr_03_integration/mocked_campaigns/interrupted/ledgers/routing_reextraction.json",
+    "output_path": "ipr03_r5_1/routing_reextraction/IPR-03-integration",
+    "reserved_usd": "1.352724",
+    "stage": "routing_reextraction"
+  },
+  "scientific_gates_passed": true,
+  "settled_usd": 0.01,
+  "stage": "routing_reextraction"
+}

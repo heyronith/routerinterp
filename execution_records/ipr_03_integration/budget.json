@@ -1,0 +1,46 @@
+{
+  "cumulative_ceiling_usd": 6.49,
+  "note": "Ceilings cover projected cost and the fail-closed timeout reservation for every chunk. They do not authorize expenditure.",
+  "outstanding_benchmark_usd": 0.0,
+  "paid_execution_authorized": false,
+  "stages": {
+    "f1_f4_evidence_assembly": {
+      "ceiling_usd": 0.0,
+      "projected_usd": 0.0,
+      "resource": {
+        "local": true
+      }
+    },
+    "gpu_engineering_validation": {
+      "ceiling_usd": 5.13,
+      "n_invocations": 2,
+      "projected_usd": 1.9542762855793687,
+      "resource": {
+        "cpu_cores": 4,
+        "gpu": "L40S",
+        "memory_gib": 48
+      },
+      "timeout_cost_usd": 2.563056,
+      "timeout_seconds": 3600.0
+    },
+    "integrated_routing_and_natural_contrasts": {
+      "ceiling_usd": 0.0,
+      "projected_usd": 0.0,
+      "resource": {
+        "local": true
+      }
+    },
+    "routing_reextraction": {
+      "ceiling_usd": 1.36,
+      "n_invocations": 1,
+      "projected_usd": 0.5170104540472055,
+      "resource": {
+        "cpu_cores": 4,
+        "gpu": "L40S",
+        "memory_gib": 48
+      },
+      "timeout_cost_usd": 1.352724,
+      "timeout_seconds": 1900.0
+    }
+  }
+}

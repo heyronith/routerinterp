@@ -1,0 +1,8 @@
+{
+  "error": "remaining campaign refused: paid execution is not authorized",
+  "error_type": "PreflightError",
+  "ok": false,
+  "paid_execution_authorized": false,
+  "stage": "campaign_launch",
+  "traceback": "NoneType: None\n"
+}

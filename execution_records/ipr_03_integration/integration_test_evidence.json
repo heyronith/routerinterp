@@ -1,0 +1,66 @@
+{
+  "baseline": "1661622c2bd444a25e97bbe79ad5492f37f8e27e",
+  "benchmark_justification": "Re-extraction uses the measured T012 extraction rate and the accepted GPU model-load time. Engineering uses the accepted slowest-sequence forward rate. Checkpoint and persistence overhead were not separately timed; each projection includes a 10% allowance. No additional benchmark is required if those allowances and the chunked 50% gate hold.",
+  "campaign_id": "IPR-03-integration",
+  "canonical_manifest_sha256": "421c4aba1748fd46584bf9c6d7ca8d402f7c2e6dbc148f734d448468f4bea60c",
+  "locks": {
+    "amendment_lock_sha256": "f92634a0d42b9b97a4a7c723e16be644021082bfa46e164616302f5b0ce923ac",
+    "historical_lock_sha256": "794a350dc547f587d603973e5df0b3e9b0439042857f4db64e9f27f8baf4b6c4",
+    "historical_requirements_retained": true,
+    "ok": true
+  },
+  "n_statistical_units": 105,
+  "outstanding_benchmark_required": false,
+  "paid_execution_authorized": false,
+  "scenarios": {
+    "budget_exhaustion": {
+      "error": "reservation $1.3527 exceeds routing_reextraction invocation limit $0.0100",
+      "error_type": "PreflightError",
+      "failure_archived": true,
+      "ok": false,
+      "status": "failed"
+    },
+    "interrupted": {
+      "error": "interrupted after reextract_0000",
+      "error_type": "PreflightError",
+      "failure_archived": true,
+      "ok": false,
+      "status": "failed"
+    },
+    "live_launch_refused": {
+      "error": "remaining campaign refused: paid execution is not authorized",
+      "failure_archived": true,
+      "ok": false,
+      "status": "refused"
+    },
+    "missing_artifacts": {
+      "error": "authenticated output missing for routing_reextraction",
+      "error_type": "PreflightError",
+      "failure_archived": true,
+      "ok": false,
+      "status": "failed"
+    },
+    "resume": {
+      "error": null,
+      "ok": true,
+      "status": "complete"
+    },
+    "scientific_gate_failure": {
+      "error": "F4 scientific gates failed",
+      "error_type": "PreflightError",
+      "failure_archived": true,
+      "ok": false,
+      "status": "failed"
+    },
+    "success": {
+      "error": null,
+      "ok": true,
+      "status": "complete"
+    }
+  },
+  "sealed_test_accessed": false,
+  "t013_executed": false,
+  "task_id": "IPR-03-INTEGRATION",
+  "units_recomputed": false,
+  "workload_ok": true
+}

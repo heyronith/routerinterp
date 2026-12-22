@@ -102,9 +102,14 @@ def timeout_cost_usd(stage: str) -> float:
 def invocation_reservation(
     stage: str,
     requested_usd: float | None,
+    *,
+    limits: dict[str, Any] | None = None,
 ) -> float:
-    limits = stage_limits()[stage]
-    maximum = min(float(limits["ceiling_usd"]), timeout_cost_usd(stage))
+    limits = limits or stage_limits()[stage]
+    timeout_cost = (
+        float(limits["timeout_seconds"]) / 3600.0 * float(limits["hourly_usd"])
+    )
+    maximum = min(float(limits["ceiling_usd"]), timeout_cost)
     if stage == "routing_trace_audit":
         maximum = float(limits["ceiling_usd"])
     if requested_usd is None:
@@ -167,15 +172,24 @@ def reserve_invocation(
     invocation_id: str,
     reservation_usd: float,
     ledger_dir: Path | None = None,
+    ceiling_usd: float | None = None,
+    limits: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Reserve one invocation against the cumulative stage ceiling."""
     campaign_id = safe_identity(campaign_id)
     invocation_id = safe_identity(invocation_id)
-    amount = Decimal(str(invocation_reservation(stage, reservation_usd)))
+    amount = Decimal(str(invocation_reservation(stage, reservation_usd, limits=limits)))
     path = _ledger_path(stage, ledger_dir)
     with _locked(path):
         ledger = _load_ledger(path, stage)
-        ceiling = Decimal(str(stage_limits()[stage]["ceiling_usd"]))
+        ceiling = Decimal(
+            str(
+                ceiling_usd
+                if ceiling_usd is not None
+                else stage_limits()[stage]["ceiling_usd"]
+            )
+        )
+        ledger["ceiling_usd"] = format(ceiling, "f")
         committed = Decimal("0")
         for campaign in ledger["campaigns"].values():
             for invocation in campaign["invocations"].values():

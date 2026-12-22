@@ -1,0 +1,10 @@
+{
+  "natural_contrast_sha256": "a93b4da836ea9c67e534605cac6481597de6aebed65a88d88955a3ca12420dfa",
+  "ok": true,
+  "partition": "discovery_only",
+  "sealed_test_accessed": false,
+  "source_sha256": "2d5af0f310f4924a5b71de260634a656e1d4ca30b9010bf4fcee8e1fcbac20ca",
+  "stage": "integrated_routing_and_natural_contrasts",
+  "t013_executed": false,
+  "validation_evaluation_executed": false
+}

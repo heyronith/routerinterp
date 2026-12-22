@@ -1,0 +1,8 @@
+{
+  "error": "authenticated output missing for routing_reextraction",
+  "error_type": "PreflightError",
+  "ok": false,
+  "paid_execution_authorized": false,
+  "stage": "campaign",
+  "traceback": "Traceback (most recent call last):\n  File \"/private/tmp/routerinterp-r59/src/routerinterp/representations/ipr03_integration/orchestrator.py\", line 328, in execute_campaign\n    raise PreflightError(f\"authenticated output missing for {stage}\")\nrouterinterp.execution.budget_types.PreflightError: authenticated output missing for routing_reextraction\n"
+}

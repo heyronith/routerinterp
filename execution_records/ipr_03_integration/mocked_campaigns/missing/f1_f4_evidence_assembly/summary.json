@@ -1,0 +1,14 @@
+{
+  "f4_gates": "passed",
+  "locks": {
+    "amendment_lock_sha256": "f92634a0d42b9b97a4a7c723e16be644021082bfa46e164616302f5b0ce923ac",
+    "historical_lock_sha256": "794a350dc547f587d603973e5df0b3e9b0439042857f4db64e9f27f8baf4b6c4",
+    "historical_requirements_retained": true,
+    "ok": true
+  },
+  "ok": true,
+  "sealed_test_accessed": false,
+  "stage": "f1_f4_evidence_assembly",
+  "t013_analysis_path_enforced": true,
+  "t013_executed": false
+}

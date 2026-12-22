@@ -4,6 +4,20 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### IPR-03 — Production integration and final acceptance (2026-12-22)
+
+- Connected the remaining campaign to the production stage launchers with
+  persistent state, authenticated dependencies, checkpoint resume and
+  fail-closed transitions.
+- Replaced synthetic chunk identifiers with authenticated re-extraction
+  record IDs and worker-compatible dose/prompt engineering units.
+- Corrected T013 magnitude inference: null-based paired topic sign-flip
+  tests, Holm over the registered strength-by-ensemble family, and H1
+  contradiction only after equivalence at every eligible strength.
+- Bound revised stage ceilings to launcher reservations. Paid execution
+  remains unauthorized. T013 was not started.
+- Evidence: `execution_records/ipr_03_integration/`. Gate **NOT CLEARED**.
+
 ### IPR-03 — Final integrated pre-execution preparation (2026-12-22)
 
 - Recorded principal-scientist acceptance of the canonical R5.9 direction artifacts without rewriting the sealed set.

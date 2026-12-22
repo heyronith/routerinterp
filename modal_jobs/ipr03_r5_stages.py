@@ -503,8 +503,19 @@ def launch_stage(
 
     campaign_id = campaign_id or run_id
     invocation_id = run_id
-    reservation = invocation_reservation(stage, reservation_usd)
     limits = stage_limits()[stage]
+    from routerinterp.representations.ipr03_integration import CAMPAIGN_ID
+
+    if campaign_id == CAMPAIGN_ID and stage in {
+        "routing_reextraction",
+        "gpu_engineering_validation",
+    }:
+        from routerinterp.representations.ipr03_integration.budget import (
+            integration_stage_limits,
+        )
+
+        limits = integration_stage_limits()[stage]
+    reservation = invocation_reservation(stage, reservation_usd, limits=limits)
     import modal
 
     from modal_jobs.ipr03_r4_cpu_analysis import CPU_SPEC
@@ -705,6 +716,8 @@ def launch_stage(
         campaign_id=campaign_id,
         invocation_id=invocation_id,
         reservation_usd=reservation,
+        ceiling_usd=float(limits["ceiling_usd"]),
+        limits=limits,
     )
     volume = modal.Volume.from_name(MODAL_VOLUME_NAME, create_if_missing=False)
     app = modal.App(name=f"routerinterp-ipr03-r5-{stage.replace('_', '-')}")
