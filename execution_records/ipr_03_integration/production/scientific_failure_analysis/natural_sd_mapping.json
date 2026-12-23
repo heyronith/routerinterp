@@ -1,0 +1,95 @@
+{
+  "iteration": 0,
+  "mapping": {
+    "desperation_versus_other_affect": {
+      "construct_sd": {
+        "desperation": 14.182455863608066,
+        "relaxation": 5.908587816561347
+      },
+      "direction_sha256": "ae3e06aa059e32cba9bb716d1001fc67eb5b958c1d2ed2cdee6d4b553c2518b4",
+      "discovery_sd": 10.55974477393881,
+      "l2_equivalent_of_registered_grid": {
+        "0.25": 2.6399361934847025,
+        "0.5": 5.279872386969405,
+        "1.0": 10.55974477393881,
+        "1.5": 15.839617160908215,
+        "2.0": 21.11948954787762
+      },
+      "n": 840,
+      "registered_natural_sd_grid": [
+        0.25,
+        0.5,
+        1.0,
+        1.5,
+        2.0
+      ],
+      "reliable_l2_as_natural_sd": {
+        "0.58": 0.054925569927734015,
+        "1.125": 0.10653666580810478,
+        "2.0": 0.18939851699218627
+      }
+    },
+    "relaxation_versus_calmness": {
+      "construct_sd": {
+        "desperation": 4.541522525765667,
+        "relaxation": 5.989182301691658
+      },
+      "direction_sha256": "840b8ce4b359a517dd7ffc8c304ef2ee1e3682cf0f26b550bcf5d0f35dde4cb3",
+      "discovery_sd": 5.309389822652996,
+      "l2_equivalent_of_registered_grid": {
+        "0.25": 1.327347455663249,
+        "0.5": 2.654694911326498,
+        "1.0": 5.309389822652996,
+        "1.5": 7.964084733979494,
+        "2.0": 10.618779645305992
+      },
+      "n": 840,
+      "registered_natural_sd_grid": [
+        0.25,
+        0.5,
+        1.0,
+        1.5,
+        2.0
+      ],
+      "reliable_l2_as_natural_sd": {
+        "0.58": 0.109240424864902,
+        "1.125": 0.2118887551258875,
+        "2.0": 0.3766911202238
+      }
+    },
+    "relaxation_versus_other_affect": {
+      "construct_sd": {
+        "desperation": 3.041270308986173,
+        "relaxation": 4.649874752806548
+      },
+      "direction_sha256": "e5ac19950ac8cc4e1e710642e0e2fe9f768d65b39f8cfb9bb4a5e01102ff7db4",
+      "discovery_sd": 4.569642810259691,
+      "l2_equivalent_of_registered_grid": {
+        "0.25": 1.1424107025649228,
+        "0.5": 2.2848214051298457,
+        "1.0": 4.569642810259691,
+        "1.5": 6.854464215389537,
+        "2.0": 9.139285620519383
+      },
+      "n": 840,
+      "registered_natural_sd_grid": [
+        0.25,
+        0.5,
+        1.0,
+        1.5,
+        2.0
+      ],
+      "reliable_l2_as_natural_sd": {
+        "0.58": 0.12692458121623706,
+        "1.125": 0.2461899204625288,
+        "2.0": 0.4376709697111623
+      }
+    }
+  },
+  "note": "Engineering doses are equal-L2 units. Natural-SD mapping uses discovery projections onto frozen primary-construct directions at the intervention iteration. Dose selection did not use this mapping or any routing effect.",
+  "ok": true,
+  "primary_constructs": [
+    "desperation",
+    "relaxation"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "baseline": "f57cfe869e964438476b5b3a8a34d97caba17a60",
+  "empirical_floor_l2": 0.58,
+  "ok": true,
+  "original_failed_gate_preserved": true,
+  "paid_execution": false,
+  "proposed_grid": [
+    0.6,
+    1.125,
+    2.0
+  ],
+  "retained_doses": [
+    1.125,
+    2.0
+  ],
+  "sealed_test_accessed": false,
+  "t013_started": false
+}

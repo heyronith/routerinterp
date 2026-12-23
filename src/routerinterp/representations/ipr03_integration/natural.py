@@ -20,13 +20,28 @@ from routerinterp.representations.ipr03_r4.natural_contrasts import (
 )
 
 
+def pair_routing_tvd(signed_difference: Any) -> float:
+    """Total variation distance of a signed expert-mass difference.
+
+    Dense expert weights sum to one, so the mean of a signed mass difference
+    cancels by construction and cannot measure routing change. Window profiles
+    are layer-by-expert; the reported scalar is the mean layer TVD.
+    """
+    diff = np.asarray(signed_difference, dtype=np.float64)
+    if diff.ndim == 1:
+        return float(0.5 * np.abs(diff).sum())
+    if diff.ndim != 2:
+        raise PreflightError("signed routing difference must be a vector or layer-by-expert matrix")
+    layer_tvd = 0.5 * np.abs(diff).sum(axis=1)
+    return float(np.mean(layer_tvd))
+
+
 def _pair_routing_scalars(contrast: dict[str, Any]) -> list[float]:
     values = []
     for row in contrast.get("pairs") or []:
         if row.get("routing_status") != "paired":
             continue
-        diff = np.asarray(row["signed_difference"], dtype=np.float64)
-        values.append(float(np.mean(diff)))
+        values.append(pair_routing_tvd(row["signed_difference"]))
     return values
 
 
@@ -80,6 +95,8 @@ def compute_integrated_natural_contrasts(trace_dir: Path) -> dict[str, Any]:
         length_reports[name] = length_sensitivity_for_pairs(
             matching_pairs, records, scalars
         )
+        length_reports[name]["routing_scalar"] = "pair_total_variation_distance"
+        length_reports[name]["signed_expert_mass_mean_cancels"] = True
         empirical[name] = {
             "status": row["status"],
             "signed_routing_difference": row["signed_routing_difference"],

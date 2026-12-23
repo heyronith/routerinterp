@@ -1,0 +1,9 @@
+{
+  "automatic_retry_forbidden": true,
+  "chunks": [
+    "gpu_0000",
+    "gpu_0001"
+  ],
+  "ok": true,
+  "resume_authorized_explicitly": true
+}

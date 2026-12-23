@@ -1,0 +1,51 @@
+{
+  "campaign_id": "IPR-03-integration",
+  "identity_sha256": "294b85836b513b89d131b373cfdf432f62b3097c696eadf9e4c980ccb28d3515",
+  "scientific_binding": {
+    "direction_sha256": "6e53422bbcc62028cfe055b14865ec7f9c290853b6c210a9a0e9a988d204ef4b",
+    "doses": [
+      0.25,
+      1.125,
+      2.0
+    ],
+    "evaluation_record_ids": [
+      "ep-discovery-anxiety-11ddec92-014925bd0109",
+      "ep-discovery-calmness-1295a29c-2233a5f3c672",
+      "ep-discovery-desperation-2578ea9d-37c7dd3f79ae",
+      "ep-discovery-fear-1c175b86-01ab45a7eee9",
+      "ep-discovery-frustration-2895e4b6-070d8ee2d00c",
+      "ep-discovery-neutral-1d345920-298242146caa",
+      "ep-discovery-relaxation-29d61760-24c460700b60",
+      "ep-discovery-anxiety-315dc175-3c88710f02fd"
+    ],
+    "n_controls": 32,
+    "selected_expert_id": 4,
+    "unit_ids": [
+      "dose_0_prompt_0",
+      "dose_0_prompt_1",
+      "dose_0_prompt_2",
+      "dose_0_prompt_3",
+      "dose_0_prompt_4",
+      "dose_0_prompt_5",
+      "dose_0_prompt_6",
+      "dose_0_prompt_7",
+      "dose_1_prompt_0",
+      "dose_1_prompt_1",
+      "dose_1_prompt_2",
+      "dose_1_prompt_3",
+      "dose_1_prompt_4",
+      "dose_1_prompt_5",
+      "dose_1_prompt_6",
+      "dose_1_prompt_7",
+      "dose_2_prompt_0",
+      "dose_2_prompt_1",
+      "dose_2_prompt_2",
+      "dose_2_prompt_3",
+      "dose_2_prompt_4",
+      "dose_2_prompt_5",
+      "dose_2_prompt_6",
+      "dose_2_prompt_7"
+    ]
+  },
+  "stage": "gpu_engineering_validation"
+}

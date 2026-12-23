@@ -4,6 +4,17 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### IPR-03 — Scientific failure analysis (2026-12-23)
+
+- Archived the complete pre-gate engineering result and checkpoints with their
+  original hashes, and preserved the failed P2-F2 gate.
+- Evaluated P2-F1 separately at each engineering dose and diagnosed the dose
+  0.25 failure by BF16 quantization on authenticated carried states.
+- Corrected natural-contrast length sensitivity to use pair TVD rather than
+  the cancelling mean of signed expert-mass differences.
+- Proposed a prospective dose amendment for scientific review. Production
+  locks, paid execution, T013 and the sealed test remain unchanged.
+
 ### IPR-03 — Production contract closure (2026-12-23)
 
 - Settled lifecycle billing into campaign state, the stage ledger and the

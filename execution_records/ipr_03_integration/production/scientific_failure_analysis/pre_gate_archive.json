@@ -1,0 +1,111 @@
+{
+  "archive": "execution_records/ipr_03_integration/production/scientific_failure_analysis/pre_gate_artifacts",
+  "failed_gate_archive_preserved": "execution_records/ipr_03_integration/production/interruptions/gpu_0001_p2f2_gate_failure",
+  "files": {
+    "artifact_seal.json": {
+      "archived_sha256": "ca39687fcfc585e215f89c2813694ee4a03cd690bd92913be6b1ffbcfa92993d",
+      "bytes": 1798,
+      "match": true
+    },
+    "campaign_identity.json": {
+      "archived_sha256": "c431e0570d62f2ab2f89b70fef536c5cd014468ae92d64d4f02f05c61ac019de",
+      "bytes": 1488,
+      "expected_sha256": "c431e0570d62f2ab2f89b70fef536c5cd014468ae92d64d4f02f05c61ac019de",
+      "match": true
+    },
+    "checkpoints/checkpoint_manifest.json": {
+      "archived_sha256": "a355f81b7e6fecf1780023361198dc9c90ae9477c773abf417ce374fa71c190f",
+      "bytes": 144,
+      "expected_sha256": "a355f81b7e6fecf1780023361198dc9c90ae9477c773abf417ce374fa71c190f",
+      "match": true
+    },
+    "checkpoints/checkpoint_manifest.lock": {
+      "archived_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "match": true
+    },
+    "checkpoints/chunk_gpu_0000.json": {
+      "archived_sha256": "c49e152fa2a10cba3bf32d6095a22681c0fc1031bf92e2b62ee0e7225a09fd7c",
+      "bytes": 12110763,
+      "expected_sha256": "c49e152fa2a10cba3bf32d6095a22681c0fc1031bf92e2b62ee0e7225a09fd7c",
+      "match": true
+    },
+    "checkpoints/chunk_gpu_0001.json": {
+      "archived_sha256": "0d257599422f7894d3e33e3c9d909258e01fc790b336c4d2a9069fc2f2a61794",
+      "bytes": 7227616,
+      "expected_sha256": "0d257599422f7894d3e33e3c9d909258e01fc790b336c4d2a9069fc2f2a61794",
+      "match": true
+    },
+    "checkpoints/gpu_0000.json": {
+      "archived_sha256": "c49e152fa2a10cba3bf32d6095a22681c0fc1031bf92e2b62ee0e7225a09fd7c",
+      "bytes": 12110763,
+      "expected_sha256": "c49e152fa2a10cba3bf32d6095a22681c0fc1031bf92e2b62ee0e7225a09fd7c",
+      "match": true
+    },
+    "checkpoints/gpu_0000.sha256": {
+      "archived_sha256": "5e0bbcf162a5139d1c21864bed98983d307719c1c88bb3712b6cd67d9415ff38",
+      "bytes": 65,
+      "expected_sha256": "5e0bbcf162a5139d1c21864bed98983d307719c1c88bb3712b6cd67d9415ff38",
+      "match": true
+    },
+    "checkpoints/gpu_0001.json": {
+      "archived_sha256": "0d257599422f7894d3e33e3c9d909258e01fc790b336c4d2a9069fc2f2a61794",
+      "bytes": 7227616,
+      "expected_sha256": "0d257599422f7894d3e33e3c9d909258e01fc790b336c4d2a9069fc2f2a61794",
+      "match": true
+    },
+    "checkpoints/gpu_0001.sha256": {
+      "archived_sha256": "f80bf22d0a4201210e5cee0c84a118da34eba7e041e7dea84b98a1c0a114d63b",
+      "bytes": 65,
+      "expected_sha256": "f80bf22d0a4201210e5cee0c84a118da34eba7e041e7dea84b98a1c0a114d63b",
+      "match": true
+    },
+    "chunk_progress.json": {
+      "archived_sha256": "dd4c3e6bef179458a71a9f3cb384fbe4867f296c627010f8902231b72c54b3a2",
+      "bytes": 1621,
+      "expected_sha256": "dd4c3e6bef179458a71a9f3cb384fbe4867f296c627010f8902231b72c54b3a2",
+      "match": true
+    },
+    "engineering_expert_selection.json": {
+      "archived_sha256": "1ec48d7d197bde2180c333421f8c1dee60c61e821d7e475e5f52f7428a6f6e7b",
+      "bytes": 76075,
+      "expected_sha256": "1ec48d7d197bde2180c333421f8c1dee60c61e821d7e475e5f52f7428a6f6e7b",
+      "match": true
+    },
+    "engineering_result_before_gate_validation.json": {
+      "archived_sha256": "21d1db9242707f5d1354de3ef7c92250fac9d7b562bb387e9950ad123a97110e",
+      "bytes": 19337947,
+      "expected_sha256": "21d1db9242707f5d1354de3ef7c92250fac9d7b562bb387e9950ad123a97110e",
+      "match": true
+    },
+    "failures/worker_failure.json": {
+      "archived_sha256": "396d038bb20b99212c7fc750870a428810995bc6f4e337e3cdaab1d593f7b931",
+      "bytes": 1405,
+      "expected_sha256": "396d038bb20b99212c7fc750870a428810995bc6f4e337e3cdaab1d593f7b931",
+      "match": true
+    },
+    "invocations/IPR-03-integration-gpu_0000.json": {
+      "archived_sha256": "4070e9f74d92d6500d01768878cd204e177aeb892624f3c640bc0007559c309f",
+      "bytes": 252,
+      "expected_sha256": "4070e9f74d92d6500d01768878cd204e177aeb892624f3c640bc0007559c309f",
+      "match": true
+    },
+    "invocations/IPR-03-integration-gpu_0001.json": {
+      "archived_sha256": "261a6bb3484faa53a388fe0e907507c6b82710d1f4ffe29afb67324b48a93aa8",
+      "bytes": 251,
+      "expected_sha256": "261a6bb3484faa53a388fe0e907507c6b82710d1f4ffe29afb67324b48a93aa8",
+      "match": true
+    },
+    "routing_integrity_preflight.json": {
+      "archived_sha256": "6013d77c21348322c38d85ef5a85140b73c91d71b8d51519fe7e89723caf3218",
+      "bytes": 5499,
+      "expected_sha256": "6013d77c21348322c38d85ef5a85140b73c91d71b8d51519fe7e89723caf3218",
+      "match": true
+    }
+  },
+  "n_sealed_files": 16,
+  "ok": true,
+  "original_hashes_preserved": true,
+  "source": "execution_records/ipr_03_r5_1/lifecycle/gpu_engineering_validation/IPR-03-integration/IPR-03-integration-gpu_0001/retrieved/IPR-03-integration"
+}

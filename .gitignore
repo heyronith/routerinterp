@@ -50,6 +50,9 @@ htmlcov/
 *.pkl
 *.pickle
 checkpoints/
+# Scientific-failure analysis preserves the original GPU checkpoint hashes.
+!execution_records/ipr_03_integration/production/scientific_failure_analysis/pre_gate_artifacts/checkpoints/
+!execution_records/ipr_03_integration/production/scientific_failure_analysis/pre_gate_artifacts/checkpoints/**
 weights/
 pretrained/
 

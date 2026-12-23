@@ -1,0 +1,50 @@
+{
+  "baseline": "f57cfe869e964438476b5b3a8a34d97caba17a60",
+  "empirical_all_prompt_floor_l2": 0.58,
+  "failed_grid": [
+    0.25,
+    1.125,
+    2.0
+  ],
+  "id": "IPR-03-SCIENTIFIC-FAILURE-DOSE-AMENDMENT-v1",
+  "minimum_engineering_dose": 0.6,
+  "natural_sd_mapping": {
+    "desperation_versus_other_affect": {
+      "0.58": 0.054925569927734015,
+      "1.125": 0.10653666580810478,
+      "2.0": 0.18939851699218627
+    },
+    "relaxation_versus_calmness": {
+      "0.58": 0.109240424864902,
+      "1.125": 0.2118887551258875,
+      "2.0": 0.3766911202238
+    },
+    "relaxation_versus_other_affect": {
+      "0.58": 0.12692458121623706,
+      "1.125": 0.2461899204625288,
+      "2.0": 0.4376709697111623
+    }
+  },
+  "natural_sd_mapping_not_used_for_selection": true,
+  "original_failed_gate_preserved": true,
+  "paid_execution_authorized": false,
+  "proposed_grid": [
+    0.6,
+    1.125,
+    2.0
+  ],
+  "retained_higher_doses": [
+    1.125,
+    2.0
+  ],
+  "retrospective_reinterpretation_of_failed_campaign": false,
+  "sealed_test_accessed": false,
+  "selection_rule": "Select doses by BF16 numerical fidelity on authenticated carried states and the frozen engineering direction. A dose is reliable only when every evaluation prompt meets both 0.95 thresholds. The prospective minimum is the smallest 0.05 L2 increment at or above the empirical all-prompt floor. Routing effects were not used.",
+  "status": "proposed_pending_scientific_review",
+  "supersedes_production_lock": false,
+  "t013_started": false,
+  "thresholds_retained": {
+    "directional_cosine_min": 0.95,
+    "realized_over_requested_min": 0.95
+  }
+}

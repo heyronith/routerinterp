@@ -1,0 +1,15 @@
+{
+  "campaign_id": "IPR-03-integration",
+  "complete": false,
+  "error": {
+    "message": "P2-F2 realizations are incomplete or rejected",
+    "type": "PreflightError"
+  },
+  "execution_git_sha": "a28348fdab1363a034ce423b2d582b36ad7b7784",
+  "invocation_id": "IPR-03-integration-gpu_0001",
+  "ok": false,
+  "output_path": "ipr03_r5_1/gpu_engineering_validation/IPR-03-integration",
+  "run_id": "IPR-03-integration",
+  "stage": "gpu_engineering_validation",
+  "traceback": "Traceback (most recent call last):\n  File \"/root/routerinterp/representations/ipr03_r5/failure_artifacts.py\", line 109, in wrapped\n    return function(payload, *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/modal_jobs/ipr03_r5_stages.py\", line 352, in gpu_stage_worker\n    return gpu_engineering_worker(\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/routerinterp/representations/ipr03_r2/gpu_worker.py\", line 731, in gpu_engineering_worker\n    result[\"workload_validation\"] = validate_complete_p2_workload(result)\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/routerinterp/representations/ipr03_r2/gpu_worker.py\", line 99, in validate_complete_p2_workload\n    raise PreflightError(\"P2-F2 realizations are incomplete or rejected\")\nrouterinterp.execution.budget_types.PreflightError: P2-F2 realizations are incomplete or rejected\n"
+}

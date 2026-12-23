@@ -1,0 +1,63 @@
+{
+  "assigned_chunk": "gpu_0000",
+  "campaign_id": "IPR-03-integration",
+  "chunk_plan": {
+    "authorization_flag_used": false,
+    "bounded": true,
+    "chunk_limit_seconds": 1800.0,
+    "chunks": [
+      {
+        "chunk_id": "gpu_0000",
+        "projected_seconds": 1704.470508667751,
+        "unit_ids": [
+          "dose_0_prompt_0",
+          "dose_0_prompt_1",
+          "dose_0_prompt_2",
+          "dose_0_prompt_3",
+          "dose_0_prompt_4",
+          "dose_0_prompt_5",
+          "dose_0_prompt_6",
+          "dose_0_prompt_7",
+          "dose_1_prompt_0",
+          "dose_1_prompt_1",
+          "dose_1_prompt_2",
+          "dose_1_prompt_3",
+          "dose_1_prompt_4",
+          "dose_1_prompt_5",
+          "dose_1_prompt_6"
+        ]
+      },
+      {
+        "chunk_id": "gpu_0001",
+        "projected_seconds": 1040.4537645770506,
+        "unit_ids": [
+          "dose_1_prompt_7",
+          "dose_2_prompt_0",
+          "dose_2_prompt_1",
+          "dose_2_prompt_2",
+          "dose_2_prompt_3",
+          "dose_2_prompt_4",
+          "dose_2_prompt_5",
+          "dose_2_prompt_6",
+          "dose_2_prompt_7"
+        ]
+      }
+    ],
+    "n_chunks": 2,
+    "ok": true,
+    "projected_seconds": 2753.810002933001,
+    "timeout_seconds": 3600.0
+  },
+  "complete": false,
+  "completed_chunks": [
+    "gpu_0000"
+  ],
+  "invocation_id": "IPR-03-integration-gpu_0000",
+  "n_chunks": 2,
+  "n_condition_forwards": 1980,
+  "n_engineering_packs": 495,
+  "ok": true,
+  "output_path": "ipr03_r5_1/gpu_engineering_validation/IPR-03-integration",
+  "run_id": "IPR-03-integration",
+  "selected_expert_id": 4
+}

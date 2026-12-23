@@ -1,0 +1,7 @@
+{
+  "campaign_id": "IPR-03-integration",
+  "checkpoint_identity_sha256": "294b85836b513b89d131b373cfdf432f62b3097c696eadf9e4c980ccb28d3515",
+  "invocation_id": "IPR-03-integration-gpu_0001",
+  "resume": true,
+  "stage": "gpu_engineering_validation"
+}

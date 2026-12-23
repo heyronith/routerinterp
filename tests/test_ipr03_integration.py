@@ -561,3 +561,51 @@ def test_production_campaign_uses_launcher_lifecycle_and_gates(
     (missing / "routing_reextraction" / "summary.json").unlink()
     with pytest.raises(PreflightError, match="authenticated output missing"):
         _run_production_campaign(missing, missing_backend)
+
+
+def test_length_sensitivity_uses_tvd_not_cancelling_signed_mean() -> None:
+    from routerinterp.representations.ipr03_integration.natural import (
+        _pair_routing_scalars,
+        pair_routing_tvd,
+    )
+
+    signed = [0.4, -0.4, 0.1, -0.1]
+    assert abs(float(np.mean(signed))) < 1e-12
+    assert pair_routing_tvd(signed) == 0.5
+    window = [
+        [0.4, -0.4, 0.0],
+        [0.2, -0.2, 0.0],
+    ]
+    assert pair_routing_tvd(window) == pytest.approx(0.3)
+    scalars = _pair_routing_scalars(
+        {
+            "pairs": [
+                {"routing_status": "paired", "signed_difference": signed},
+            ]
+        }
+    )
+    assert scalars == [0.5]
+
+
+def test_proposed_dose_amendment_keeps_thresholds_and_three_doses() -> None:
+    from routerinterp.representations.ipr03_integration.failure_analysis import (
+        propose_dose_amendment,
+    )
+
+    amendment = propose_dose_amendment(
+        {"empirical_all_prompt_floor_l2": 0.58},
+        {
+            "mapping": {
+                "desperation_versus_other_affect": {
+                    "reliable_l2_as_natural_sd": {"0.58": 0.05}
+                }
+            }
+        },
+    )
+    assert amendment["status"] == "proposed_pending_scientific_review"
+    assert amendment["supersedes_production_lock"] is False
+    assert amendment["thresholds_retained"]["directional_cosine_min"] == 0.95
+    assert amendment["thresholds_retained"]["realized_over_requested_min"] == 0.95
+    assert amendment["proposed_grid"] == [0.6, 1.125, 2.0]
+    assert amendment["natural_sd_mapping_not_used_for_selection"] is True
+    assert amendment["paid_execution_authorized"] is False

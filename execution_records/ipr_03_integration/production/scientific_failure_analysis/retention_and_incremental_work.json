@@ -1,0 +1,39 @@
+{
+  "incremental_gpu_work": {
+    "estimated_usd_from_measured_gpu_0000": 0.49213731,
+    "n_condition_forwards": 1056,
+    "n_isotropic_controls": 32,
+    "n_packs": 264,
+    "n_prompts": 8,
+    "new_doses": [
+      0.6
+    ],
+    "paid_execution_authorized": false,
+    "recompute_retained_doses": false,
+    "timeout_reservation_usd_if_later_authorized": 2.563056
+  },
+  "non_retainable_doses": [
+    {
+      "dose": 0.25,
+      "reason": "P2-F2 rejected this dose; it cannot support engineering acceptance.",
+      "retain_p2f1_measurements": false,
+      "retain_p2f2": false
+    }
+  ],
+  "note": "Higher-dose P2-F1 intervals that include zero remain valid measurements; retention concerns realization fidelity and dose identity, not a requirement that engineering effects exclude zero.",
+  "ok": true,
+  "retained_doses": [
+    {
+      "dose": 1.125,
+      "reason": "All treatment and isotropic-control realizations met both 0.95 thresholds, and the proposed grid keeps this dose.",
+      "retain_p2f1_measurements": true,
+      "retain_p2f2": true
+    },
+    {
+      "dose": 2.0,
+      "reason": "All treatment and isotropic-control realizations met both 0.95 thresholds, and the proposed grid keeps this dose.",
+      "retain_p2f1_measurements": true,
+      "retain_p2f2": true
+    }
+  ]
+}
