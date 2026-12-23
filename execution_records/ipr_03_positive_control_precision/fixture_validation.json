@@ -1,0 +1,50 @@
+{
+  "finite_difference_agrees": true,
+  "finite_difference_relative_error": 0.0008668553567870842,
+  "mean_gradient_norm": 0.02426933007598933,
+  "n_construction_prompts": 4,
+  "ok": true,
+  "precision_fixture": {
+    "memory": {
+      "bf16_fits_l40s": true,
+      "fp32_weights_fit_l40s": true,
+      "l40s_memory_gib": 48.0,
+      "pretrained_bf16_weights_gib": 16.36010993272066,
+      "pretrained_fp32_weights_gib": 32.72021986544132
+    },
+    "policies": {
+      "bf16_incumbent": {
+        "mean_baseline_routing_tvd_vs_bf16": 0.0,
+        "mean_baseline_state_cosine_vs_bf16": 1.0,
+        "mean_intervention_cosine": 0.9985989298790234,
+        "mean_runtime_seconds": 0.010950208525173366,
+        "mean_selection_margin": 0.176605224609375,
+        "parameter_gib": 0.0005241632461547852,
+        "top2_identity_match_rate_vs_bf16": 1.0
+      },
+      "full_fp32": {
+        "mean_baseline_routing_tvd_vs_bf16": 0.000832622249921163,
+        "mean_baseline_state_cosine_vs_bf16": 0.9999875795245821,
+        "mean_intervention_cosine": 1.0000000275930299,
+        "mean_runtime_seconds": 0.004395645577460527,
+        "mean_selection_margin": 0.17701879640420276,
+        "parameter_gib": 0.0010483264923095703,
+        "top2_identity_match_rate_vs_bf16": 1.0
+      },
+      "selective_fp32_intervention_pathway": {
+        "mean_baseline_routing_tvd_vs_bf16": 0.0008540923396746318,
+        "mean_baseline_state_cosine_vs_bf16": 1.0,
+        "mean_intervention_cosine": 1.0000000179741582,
+        "mean_runtime_seconds": 0.008132999995723367,
+        "mean_selection_margin": 0.17653512954711914,
+        "parameter_gib": 0.0007401704788208008,
+        "top2_identity_match_rate_vs_bf16": 1.0
+      }
+    },
+    "pretrained_comparison_executed": false,
+    "routing_effects_used_for_policy_selection": false,
+    "scope": "cpu_fixture_only"
+  },
+  "pretrained_jacobian_executed": false,
+  "scope": "cpu_fixture_validation_of_implementation"
+}

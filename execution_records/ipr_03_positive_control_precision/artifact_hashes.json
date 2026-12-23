@@ -1,0 +1,12 @@
+{
+  "REPORT.md": "a6819fa69471a00b3ae96b58db915283116a541ed8751500861616361664e892",
+  "control_fidelity.json": "9e884632d406f6ee9b01f9ff19ddb58dae1939f59b5c53fd9c17cecc905789e1",
+  "experimental_design.json": "fb095381fbe07eba39b2ace6b1b05bdd796166ad45f5c5fdc79b6f085c9cafdd",
+  "fixture_validation.json": "d0cecde94c386014896019cdacdeaf5f5d37f594310060f90089778e6bf5f41c",
+  "magnitudes.json": "7e11d454aec87f0792b7ee391dd2b0797a131c3c68129fc0591c798a708cb695",
+  "natural_sd.json": "83c3686b4c926b9415147a5acc2ee865a31543d34b5da3177647b7f38c322c24",
+  "p2f1_student_t_regeneration.json": "78e33335cf5c8c06b39990be72ef134289625f24565f2d2268bbf3db4b27d0bb",
+  "prompt_dominance.json": "1cc09766fde716a8f78afc3848ca247bb2e66a0f71b9b2e137194541a56d6981",
+  "prompt_partitions.json": "d730d4b0b38e09d1a20b3898a241eb33304d85c63702e324b780fcf6eae72465",
+  "site_fidelity.json": "b4889de85cd37075d5d4c9d9dd8fe6e57f75811f359f02a91c35dd45066cb817"
+}

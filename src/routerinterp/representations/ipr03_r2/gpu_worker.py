@@ -239,7 +239,7 @@ def _merge_dose_chunks(parts: list[dict[str, Any]]) -> dict[str, Any]:
             student_t_critical,
         )
 
-        critical = student_t_critical(len(pe))
+        critical = student_t_critical(len(pe)) if len(pe) > 1 else 0.0
         ci_low, ci_high = mean_e - critical * se, mean_e + critical * se
         ctrl = np.asarray(controls, dtype=np.float64)
         realized = {

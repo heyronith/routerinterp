@@ -1,0 +1,1938 @@
+{
+  "direction_is_local_routing_jacobian": false,
+  "direction_kind": "iteration0_mean_difference_of_later_routing_labels",
+  "dominant_prompt": {
+    "baseline_selected_experts": [
+      [
+        1,
+        16
+      ],
+      [
+        1,
+        12
+      ],
+      [
+        20,
+        22
+      ]
+    ],
+    "baseline_target_mass": 0.0,
+    "intervened_selected_experts": [
+      [
+        1,
+        16
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        20,
+        22
+      ]
+    ],
+    "intervened_target_mass": 0.13997395833333334,
+    "isotropic_control_max_B_minus_C": 0.14322916666666666,
+    "isotropic_controls_with_nonzero_B_minus_C": 4,
+    "prompt_index": 5,
+    "record_id": "ep-discovery-neutral-1d345920-298242146caa",
+    "research_category": "neutral",
+    "trace_available": false
+  },
+  "doses": [
+    {
+      "dominant_prompt_index": 5,
+      "dominant_share_of_sum": 1.0,
+      "dose": 0.25,
+      "leave_one_dominant_prompt_mean": 0.0,
+      "mean_B_minus_C": 0.017740885416666668,
+      "prompt_B_minus_C": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.14192708333333334,
+        0.0,
+        0.0
+      ],
+      "prompts": [
+        {
+          "B_minus_C": 0.0,
+          "baseline_margins": [
+            {
+              "layer": 8,
+              "margin": 1.001953125,
+              "margin_kind": "unselected_gap_to_second",
+              "selected_experts": [
+                1,
+                16
+              ],
+              "target_logit": -1.4375,
+              "target_rank": 10
+            },
+            {
+              "layer": 9,
+              "margin": 0.421875,
+              "margin_kind": "unselected_gap_to_second",
+              "selected_experts": [
+                1,
+                12
+              ],
+              "target_logit": -0.62890625,
+              "target_rank": 5
+            },
+            {
+              "layer": 10,
+              "margin": 1.0390625,
+              "margin_kind": "unselected_gap_to_second",
+              "selected_experts": [
+                20,
+                22
+              ],
+              "target_logit": -1.6640625,
+              "target_rank": 13
+            }
+          ],
+          "baseline_selected_experts": [
+            [
+              1,
+              16
+            ],
+            [
+              1,
+              12
+            ],
+            [
+              20,
+              22
+            ]
+          ],
+          "baseline_target_mass": 0.0,
+          "carried_state_norm": 115.15342712255047,
+          "intervened_selected_experts": [
+            [
+              1,
+              16
+            ],
+            [
+              1,
+              12
+            ],
+            [
+              20,
+              22
+            ]
+          ],
+          "intervened_target_mass": 0.0,
+          "isotropic_control_max_B_minus_C": 0.0,
+          "isotropic_control_mean_B_minus_C": 0.0,
+          "isotropic_controls_with_nonzero_B_minus_C": 0,
+          "non_target_routing_changed": false,
+          "projection_on_expert_direction": -18.664024749939927,
+          "prompt_index": 0,
+          "realized_directional_cosine": 0.8703989258117315,
+          "record_id": "ep-discovery-anxiety-11ddec92-014925bd0109",
+          "research_category": "anxiety",
+          "target_entered_top2": false,
+          "trace_available": true
+        },
+        {
+          "B_minus_C": 0.0,
+          "baseline_margins": [
+            {
+              "layer": 8,
+              "margin": 1.2265625,
+              "margin_kind": "unselected_gap_to_second",
+              "selected_experts": [
+                1,
+                20
+              ],
+              "target_logit": -2.6875,
+              "target_rank": 20
+            },
+            {
+              "layer": 9,
+              "margin": 0.6558837890625,
+              "margin_kind": "selected_margin_vs_best_unselected",
+              "selected_experts": [
+                1,
+                4
+              ],
+              "target_logit": 0.0230712890625,
+              "target_rank": 2
+            },
+            {
+              "layer": 10,
+              "margin": 0.11572265625,
+              "margin_kind": "selected_margin_vs_best_unselected",
+              "selected_experts": [
+                22,
+                4
+              ],
+              "target_logit": -0.07958984375,
+              "target_rank": 2
+            }
+          ],
+          "baseline_selected_experts": [
+            [
+              1,
+              20
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              4,
+              22
+            ]
+          ],
+          "baseline_target_mass": 0.255859375,
+          "carried_state_norm": 80.99520956034691,
+          "intervened_selected_experts": [
+            [
+              1,
+              20
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              4,
+              22
+            ]
+          ],
+          "intervened_target_mass": 0.255859375,
+          "isotropic_control_max_B_minus_C": 0.0,
+          "isotropic_control_mean_B_minus_C": -0.0003662109375000087,
+          "isotropic_controls_with_nonzero_B_minus_C": 17,
+          "non_target_routing_changed": false,
+          "projection_on_expert_direction": 16.672310623945535,
+          "prompt_index": 1,
+          "realized_directional_cosine": 0.928893837376594,
+          "record_id": "ep-discovery-calmness-1295a29c-2233a5f3c672",
+          "research_category": "calmness",
+          "target_entered_top2": false,
+          "trace_available": true
+        },
+        {
+          "B_minus_C": 0.0,
+          "baseline_margins": [
+            {
+              "layer": 8,
+              "margin": 0.90625,
+              "margin_kind": "unselected_gap_to_second",
+              "selected_experts": [
+                1,
+                20
+              ],
+              "target_logit": -2.25,
+              "target_rank": 17
+            },
+            {
+              "layer": 9,
+              "margin": 0.64453125,
+              "margin_kind": "unselected_gap_to_second",
+              "selected_experts": [
+                1,
+                2
+              ],
+              "target_logit": -1.3515625,
+              "target_rank": 10
+            },
+            {
+              "layer": 10,
+              "margin": 0.62109375,
+              "margin_kind": "unselected_gap_to_second",
+              "selected_experts": [
+                20,
+                22
+              ],
+              "target_logit": -0.8828125,
+              "target_rank": 3
+            }
+          ],
+          "baseline_selected_experts": [
+            [
+              1,
+              20
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              20,
+              22
+            ]
+          ],
+          "baseline_target_mass": 0.0,
+          "carried_state_norm": 77.4823486978002,
+          "intervened_selected_experts": [
+            [
+              1,
+              20
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              20,
+              22
+            ]
+          ],
+          "intervened_target_mass": 0.0,
+          "isotropic_control_max_B_minus_C": 0.0,
+          "isotropic_control_mean_B_minus_C": 0.0,
+          "isotropic_controls_with_nonzero_B_minus_C": 0,
+          "non_target_routing_changed": false,
+          "projection_on_expert_direction": 8.405418884704318,
+          "prompt_index": 2,
+          "realized_directional_cosine": 0.9313851047980182,
+          "record_id": "ep-discovery-desperation-2578ea9d-37c7dd3f79ae",
+          "research_category": "desperation",
+          "target_entered_top2": false,
+          "trace_available": true
+        },
+        {
+          "B_minus_C": 0.0,
+          "baseline_margins": [
+            {
+              "layer": 8,
+              "margin": 0.58203125,
+              "margin_kind": "unselected_gap_to_second",
+              "selected_experts": [
+                1,
+                16
+              ],
+              "target_logit": -1.53125,
+              "target_rank": 9
+            },
+            {
+              "layer": 9,
+              "margin": 0.3046875,
+              "margin_kind": "unselected_gap_to_second",
+              "selected_experts": [
+                1,
+                2
+              ],
+              "target_logit": -0.73828125,
+              "target_rank": 9
+            },
+            {
+              "layer": 10,
+              "margin": 0.86328125,
+              "margin_kind": "unselected_gap_to_second",
+              "selected_experts": [
+                20,
+                22
+              ],
+              "target_logit": -1.1171875,
+              "target_rank": 5
+            }
+          ],
+          "baseline_selected_experts": [
+            [
+              1,
+              16
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              20,
+              22
+            ]
+          ],
+          "baseline_target_mass": 0.0,
+          "carried_state_norm": 78.27675360902573,
+          "intervened_selected_experts": [
+            [
+              1,
+              16
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              20,
+              22
+            ]
+          ],
+          "intervened_target_mass": 0.0,
+          "isotropic_control_max_B_minus_C": 0.0,
+          "isotropic_control_mean_B_minus_C": 0.0,
+          "isotropic_controls_with_nonzero_B_minus_C": 0,
+          "non_target_routing_changed": false,
+          "projection_on_expert_direction": -4.322950183974815,
+          "prompt_index": 3,
+          "realized_directional_cosine": 0.9357565214223559,
+          "record_id": "ep-discovery-fear-1c175b86-01ab45a7eee9",
+          "research_category": "fear",
+          "target_entered_top2": false,
+          "trace_available": true
+        },
+        {
+          "B_minus_C": 0.0,
+          "baseline_margins": [
+            {
+              "layer": 8,
+              "margin": 0.484375,
+              "margin_kind": "unselected_gap_to_second",
+              "selected_experts": [
+                1,
+                17
+              ],
+              "target_logit": -1.5703125,
+              "target_rank": 11
+            },
+            {
+              "layer": 9,
+              "margin": 0.29296875,
+              "margin_kind": "unselected_gap_to_second",
+              "selected_experts": [
+                1,
+                2
+              ],
+              "target_logit": -0.875,
+              "target_rank": 6
+            },
+            {
+              "layer": 10,
+              "margin": 0.97674560546875,
+              "margin_kind": "unselected_gap_to_second",
+              "selected_experts": [
+                22,
+                20
+              ],
+              "target_logit": -0.97265625,
+              "target_rank": 5
+            }
+          ],
+          "baseline_selected_experts": [
+            [
+              1,
+              17
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              20,
+              22
+            ]
+          ],
+          "baseline_target_mass": 0.0,
+          "carried_state_norm": 100.10254925757145,
+          "intervened_selected_experts": [
+            [
+              1,
+              17
+            ],
+            [
+              1,
+              19
+            ],
+            [
+              20,
+              22
+            ]
+          ],
+          "intervened_target_mass": 0.0,
+          "isotropic_control_max_B_minus_C": 0.0,
+          "isotropic_control_mean_B_minus_C": 0.0,
+          "isotropic_controls_with_nonzero_B_minus_C": 0,
+          "non_target_routing_changed": true,
+          "projection_on_expert_direction": -4.163563851375967,
+          "prompt_index": 4,
+          "realized_directional_cosine": 0.9019054487136693,
+          "record_id": "ep-discovery-frustration-2895e4b6-070d8ee2d00c",
+          "research_category": "frustration",
+          "target_entered_top2": false,
+          "trace_available": true
+        },
+        {
+          "B_minus_C": 0.14192708333333334,
+          "baseline_margins": null,
+          "baseline_selected_experts": [
+            [
+              1,
+              16
+            ],
+            [
+              1,
+              12
+            ],
+            [
+              20,
+              22
+            ]
+          ],
+          "baseline_target_mass": 0.0,
+          "carried_state_norm": 111.62952744896818,
+          "intervened_selected_experts": [
+            [
+              1,
+              16
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              20,
+              22
+            ]
+          ],
+          "intervened_target_mass": 0.14192708333333334,
+          "isotropic_control_max_B_minus_C": 0.0,
+          "isotropic_control_mean_B_minus_C": 0.0,
+          "isotropic_controls_with_nonzero_B_minus_C": 0,
+          "non_target_routing_changed": false,
+          "projection_on_expert_direction": -10.621814185443391,
+          "prompt_index": 5,
+          "realized_directional_cosine": 0.872837944923766,
+          "record_id": "ep-discovery-neutral-1d345920-298242146caa",
+          "research_category": "neutral",
+          "target_entered_top2": true,
+          "trace_available": false
+        },
+        {
+          "B_minus_C": 0.0,
+          "baseline_margins": [
+            {
+              "layer": 8,
+              "margin": 0.9453125,
+              "margin_kind": "unselected_gap_to_second",
+              "selected_experts": [
+                1,
+                12
+              ],
+              "target_logit": -2.421875,
+              "target_rank": 12
+            },
+            {
+              "layer": 9,
+              "margin": 0.1953125,
+              "margin_kind": "selected_margin_vs_best_unselected",
+              "selected_experts": [
+                1,
+                4
+              ],
+              "target_logit": -1.2109375,
+              "target_rank": 2
+            },
+            {
+              "layer": 10,
+              "margin": 0.6171875,
+              "margin_kind": "selected_margin_vs_best_unselected",
+              "selected_experts": [
+                22,
+                4
+              ],
+              "target_logit": -0.3046875,
+              "target_rank": 2
+            }
+          ],
+          "baseline_selected_experts": [
+            [
+              1,
+              12
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              4,
+              22
+            ]
+          ],
+          "baseline_target_mass": 0.20703125,
+          "carried_state_norm": 95.16059570755962,
+          "intervened_selected_experts": [
+            [
+              1,
+              12
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              4,
+              22
+            ]
+          ],
+          "intervened_target_mass": 0.20703125,
+          "isotropic_control_max_B_minus_C": 0.0006510416666666574,
+          "isotropic_control_mean_B_minus_C": -0.0002543131510416713,
+          "isotropic_controls_with_nonzero_B_minus_C": 29,
+          "non_target_routing_changed": false,
+          "projection_on_expert_direction": 30.639340564172596,
+          "prompt_index": 6,
+          "realized_directional_cosine": 0.893180939625435,
+          "record_id": "ep-discovery-relaxation-29d61760-24c460700b60",
+          "research_category": "relaxation",
+          "target_entered_top2": false,
+          "trace_available": true
+        },
+        {
+          "B_minus_C": 0.0,
+          "baseline_margins": [
+            {
+              "layer": 8,
+              "margin": 0.40234375,
+              "margin_kind": "unselected_gap_to_second",
+              "selected_experts": [
+                16,
+                20
+              ],
+              "target_logit": -1.25,
+              "target_rank": 9
+            },
+            {
+              "layer": 9,
+              "margin": 0.03857421875,
+              "margin_kind": "selected_margin_vs_best_unselected",
+              "selected_experts": [
+                12,
+                4
+              ],
+              "target_logit": -0.10986328125,
+              "target_rank": 2
+            },
+            {
+              "layer": 10,
+              "margin": 1.02734375,
+              "margin_kind": "unselected_gap_to_second",
+              "selected_experts": [
+                20,
+                22
+              ],
+              "target_logit": -1.890625,
+              "target_rank": 23
+            }
+          ],
+          "baseline_selected_experts": [
+            [
+              16,
+              20
+            ],
+            [
+              4,
+              12
+            ],
+            [
+              20,
+              22
+            ]
+          ],
+          "baseline_target_mass": 0.138671875,
+          "carried_state_norm": 134.70842811708667,
+          "intervened_selected_experts": [
+            [
+              16,
+              20
+            ],
+            [
+              4,
+              12
+            ],
+            [
+              20,
+              22
+            ]
+          ],
+          "intervened_target_mass": 0.138671875,
+          "isotropic_control_max_B_minus_C": 0.0,
+          "isotropic_control_mean_B_minus_C": -6.103515624999913e-05,
+          "isotropic_controls_with_nonzero_B_minus_C": 3,
+          "non_target_routing_changed": false,
+          "projection_on_expert_direction": -25.87249453977657,
+          "prompt_index": 7,
+          "realized_directional_cosine": 0.8433523476141086,
+          "record_id": "ep-discovery-anxiety-315dc175-3c88710f02fd",
+          "research_category": "anxiety",
+          "target_entered_top2": false,
+          "trace_available": true
+        }
+      ]
+    },
+    {
+      "dominant_prompt_index": 5,
+      "dominant_share_of_sum": 0.9863636363636363,
+      "dose": 1.125,
+      "leave_one_dominant_prompt_mean": 0.00027901785714285713,
+      "mean_B_minus_C": 0.017903645833333332,
+      "prompt_B_minus_C": [
+        0.0,
+        0.0006510416666666852,
+        0.0,
+        0.0,
+        0.0,
+        0.14127604166666666,
+        0.0006510416666666574,
+        0.0006510416666666574
+      ],
+      "prompts": [
+        {
+          "B_minus_C": 0.0,
+          "baseline_margins": [
+            {
+              "layer": 8,
+              "margin": 1.001953125,
+              "margin_kind": "unselected_gap_to_second",
+              "selected_experts": [
+                1,
+                16
+              ],
+              "target_logit": -1.4375,
+              "target_rank": 10
+            },
+            {
+              "layer": 9,
+              "margin": 0.421875,
+              "margin_kind": "unselected_gap_to_second",
+              "selected_experts": [
+                1,
+                12
+              ],
+              "target_logit": -0.62890625,
+              "target_rank": 5
+            },
+            {
+              "layer": 10,
+              "margin": 1.0390625,
+              "margin_kind": "unselected_gap_to_second",
+              "selected_experts": [
+                20,
+                22
+              ],
+              "target_logit": -1.6640625,
+              "target_rank": 13
+            }
+          ],
+          "baseline_selected_experts": [
+            [
+              1,
+              16
+            ],
+            [
+              1,
+              12
+            ],
+            [
+              20,
+              22
+            ]
+          ],
+          "baseline_target_mass": 0.0,
+          "carried_state_norm": 115.15342712255047,
+          "intervened_selected_experts": [
+            [
+              1,
+              16
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              20,
+              22
+            ]
+          ],
+          "intervened_target_mass": 0.0,
+          "isotropic_control_max_B_minus_C": 0.0,
+          "isotropic_control_mean_B_minus_C": 0.0,
+          "isotropic_controls_with_nonzero_B_minus_C": 0,
+          "non_target_routing_changed": true,
+          "projection_on_expert_direction": -18.664024749939927,
+          "prompt_index": 0,
+          "realized_directional_cosine": 0.9832354449457739,
+          "record_id": "ep-discovery-anxiety-11ddec92-014925bd0109",
+          "research_category": "anxiety",
+          "target_entered_top2": false,
+          "trace_available": true
+        },
+        {
+          "B_minus_C": 0.0006510416666666852,
+          "baseline_margins": [
+            {
+              "layer": 8,
+              "margin": 1.2265625,
+              "margin_kind": "unselected_gap_to_second",
+              "selected_experts": [
+                1,
+                20
+              ],
+              "target_logit": -2.6875,
+              "target_rank": 20
+            },
+            {
+              "layer": 9,
+              "margin": 0.6558837890625,
+              "margin_kind": "selected_margin_vs_best_unselected",
+              "selected_experts": [
+                1,
+                4
+              ],
+              "target_logit": 0.0230712890625,
+              "target_rank": 2
+            },
+            {
+              "layer": 10,
+              "margin": 0.11572265625,
+              "margin_kind": "selected_margin_vs_best_unselected",
+              "selected_experts": [
+                22,
+                4
+              ],
+              "target_logit": -0.07958984375,
+              "target_rank": 2
+            }
+          ],
+          "baseline_selected_experts": [
+            [
+              1,
+              20
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              4,
+              22
+            ]
+          ],
+          "baseline_target_mass": 0.255859375,
+          "carried_state_norm": 80.99520956034691,
+          "intervened_selected_experts": [
+            [
+              1,
+              20
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              4,
+              22
+            ]
+          ],
+          "intervened_target_mass": 0.2565104166666667,
+          "isotropic_control_max_B_minus_C": 0.0006510416666666852,
+          "isotropic_control_mean_B_minus_C": -0.0005086263020833409,
+          "isotropic_controls_with_nonzero_B_minus_C": 22,
+          "non_target_routing_changed": false,
+          "projection_on_expert_direction": 16.672310623945535,
+          "prompt_index": 1,
+          "realized_directional_cosine": 0.9907775545130995,
+          "record_id": "ep-discovery-calmness-1295a29c-2233a5f3c672",
+          "research_category": "calmness",
+          "target_entered_top2": false,
+          "trace_available": true
+        },
+        {
+          "B_minus_C": 0.0,
+          "baseline_margins": [
+            {
+              "layer": 8,
+              "margin": 0.90625,
+              "margin_kind": "unselected_gap_to_second",
+              "selected_experts": [
+                1,
+                20
+              ],
+              "target_logit": -2.25,
+              "target_rank": 17
+            },
+            {
+              "layer": 9,
+              "margin": 0.64453125,
+              "margin_kind": "unselected_gap_to_second",
+              "selected_experts": [
+                1,
+                2
+              ],
+              "target_logit": -1.3515625,
+              "target_rank": 10
+            },
+            {
+              "layer": 10,
+              "margin": 0.62109375,
+              "margin_kind": "unselected_gap_to_second",
+              "selected_experts": [
+                20,
+                22
+              ],
+              "target_logit": -0.8828125,
+              "target_rank": 3
+            }
+          ],
+          "baseline_selected_experts": [
+            [
+              1,
+              20
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              20,
+              22
+            ]
+          ],
+          "baseline_target_mass": 0.0,
+          "carried_state_norm": 77.4823486978002,
+          "intervened_selected_experts": [
+            [
+              1,
+              20
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              20,
+              22
+            ]
+          ],
+          "intervened_target_mass": 0.0,
+          "isotropic_control_max_B_minus_C": 0.0,
+          "isotropic_control_mean_B_minus_C": 0.0,
+          "isotropic_controls_with_nonzero_B_minus_C": 0,
+          "non_target_routing_changed": false,
+          "projection_on_expert_direction": 8.405418884704318,
+          "prompt_index": 2,
+          "realized_directional_cosine": 0.9919714398404069,
+          "record_id": "ep-discovery-desperation-2578ea9d-37c7dd3f79ae",
+          "research_category": "desperation",
+          "target_entered_top2": false,
+          "trace_available": true
+        },
+        {
+          "B_minus_C": 0.0,
+          "baseline_margins": [
+            {
+              "layer": 8,
+              "margin": 0.58203125,
+              "margin_kind": "unselected_gap_to_second",
+              "selected_experts": [
+                1,
+                16
+              ],
+              "target_logit": -1.53125,
+              "target_rank": 9
+            },
+            {
+              "layer": 9,
+              "margin": 0.3046875,
+              "margin_kind": "unselected_gap_to_second",
+              "selected_experts": [
+                1,
+                2
+              ],
+              "target_logit": -0.73828125,
+              "target_rank": 9
+            },
+            {
+              "layer": 10,
+              "margin": 0.86328125,
+              "margin_kind": "unselected_gap_to_second",
+              "selected_experts": [
+                20,
+                22
+              ],
+              "target_logit": -1.1171875,
+              "target_rank": 5
+            }
+          ],
+          "baseline_selected_experts": [
+            [
+              1,
+              16
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              20,
+              22
+            ]
+          ],
+          "baseline_target_mass": 0.0,
+          "carried_state_norm": 78.27675360902573,
+          "intervened_selected_experts": [
+            [
+              1,
+              16
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              20,
+              22
+            ]
+          ],
+          "intervened_target_mass": 0.0,
+          "isotropic_control_max_B_minus_C": 0.0,
+          "isotropic_control_mean_B_minus_C": 0.0,
+          "isotropic_controls_with_nonzero_B_minus_C": 0,
+          "non_target_routing_changed": false,
+          "projection_on_expert_direction": -4.322950183974815,
+          "prompt_index": 3,
+          "realized_directional_cosine": 0.9924809672451966,
+          "record_id": "ep-discovery-fear-1c175b86-01ab45a7eee9",
+          "research_category": "fear",
+          "target_entered_top2": false,
+          "trace_available": true
+        },
+        {
+          "B_minus_C": 0.0,
+          "baseline_margins": [
+            {
+              "layer": 8,
+              "margin": 0.484375,
+              "margin_kind": "unselected_gap_to_second",
+              "selected_experts": [
+                1,
+                17
+              ],
+              "target_logit": -1.5703125,
+              "target_rank": 11
+            },
+            {
+              "layer": 9,
+              "margin": 0.29296875,
+              "margin_kind": "unselected_gap_to_second",
+              "selected_experts": [
+                1,
+                2
+              ],
+              "target_logit": -0.875,
+              "target_rank": 6
+            },
+            {
+              "layer": 10,
+              "margin": 0.97674560546875,
+              "margin_kind": "unselected_gap_to_second",
+              "selected_experts": [
+                22,
+                20
+              ],
+              "target_logit": -0.97265625,
+              "target_rank": 5
+            }
+          ],
+          "baseline_selected_experts": [
+            [
+              1,
+              17
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              20,
+              22
+            ]
+          ],
+          "baseline_target_mass": 0.0,
+          "carried_state_norm": 100.10254925757145,
+          "intervened_selected_experts": [
+            [
+              1,
+              17
+            ],
+            [
+              1,
+              19
+            ],
+            [
+              20,
+              22
+            ]
+          ],
+          "intervened_target_mass": 0.0,
+          "isotropic_control_max_B_minus_C": 0.0,
+          "isotropic_control_mean_B_minus_C": 0.0,
+          "isotropic_controls_with_nonzero_B_minus_C": 0,
+          "non_target_routing_changed": true,
+          "projection_on_expert_direction": -4.163563851375967,
+          "prompt_index": 4,
+          "realized_directional_cosine": 0.9882065179532437,
+          "record_id": "ep-discovery-frustration-2895e4b6-070d8ee2d00c",
+          "research_category": "frustration",
+          "target_entered_top2": false,
+          "trace_available": true
+        },
+        {
+          "B_minus_C": 0.14127604166666666,
+          "baseline_margins": null,
+          "baseline_selected_experts": [
+            [
+              1,
+              16
+            ],
+            [
+              1,
+              12
+            ],
+            [
+              20,
+              22
+            ]
+          ],
+          "baseline_target_mass": 0.0,
+          "carried_state_norm": 111.62952744896818,
+          "intervened_selected_experts": [
+            [
+              1,
+              16
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              20,
+              22
+            ]
+          ],
+          "intervened_target_mass": 0.14127604166666666,
+          "isotropic_control_max_B_minus_C": 0.142578125,
+          "isotropic_control_mean_B_minus_C": 0.0089111328125,
+          "isotropic_controls_with_nonzero_B_minus_C": 2,
+          "non_target_routing_changed": false,
+          "projection_on_expert_direction": -10.621814185443391,
+          "prompt_index": 5,
+          "realized_directional_cosine": 0.9830895981339864,
+          "record_id": "ep-discovery-neutral-1d345920-298242146caa",
+          "research_category": "neutral",
+          "target_entered_top2": true,
+          "trace_available": false
+        },
+        {
+          "B_minus_C": 0.0006510416666666574,
+          "baseline_margins": [
+            {
+              "layer": 8,
+              "margin": 0.9453125,
+              "margin_kind": "unselected_gap_to_second",
+              "selected_experts": [
+                1,
+                12
+              ],
+              "target_logit": -2.421875,
+              "target_rank": 12
+            },
+            {
+              "layer": 9,
+              "margin": 0.1953125,
+              "margin_kind": "selected_margin_vs_best_unselected",
+              "selected_experts": [
+                1,
+                4
+              ],
+              "target_logit": -1.2109375,
+              "target_rank": 2
+            },
+            {
+              "layer": 10,
+              "margin": 0.6171875,
+              "margin_kind": "selected_margin_vs_best_unselected",
+              "selected_experts": [
+                22,
+                4
+              ],
+              "target_logit": -0.3046875,
+              "target_rank": 2
+            }
+          ],
+          "baseline_selected_experts": [
+            [
+              1,
+              12
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              4,
+              22
+            ]
+          ],
+          "baseline_target_mass": 0.20703125,
+          "carried_state_norm": 95.16059570755962,
+          "intervened_selected_experts": [
+            [
+              1,
+              12
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              4,
+              22
+            ]
+          ],
+          "intervened_target_mass": 0.20768229166666666,
+          "isotropic_control_max_B_minus_C": 0.0016276041666666574,
+          "isotropic_control_mean_B_minus_C": -0.0002950032552083365,
+          "isotropic_controls_with_nonzero_B_minus_C": 26,
+          "non_target_routing_changed": false,
+          "projection_on_expert_direction": 30.639340564172596,
+          "prompt_index": 6,
+          "realized_directional_cosine": 0.9889218385439701,
+          "record_id": "ep-discovery-relaxation-29d61760-24c460700b60",
+          "research_category": "relaxation",
+          "target_entered_top2": false,
+          "trace_available": true
+        },
+        {
+          "B_minus_C": 0.0006510416666666574,
+          "baseline_margins": [
+            {
+              "layer": 8,
+              "margin": 0.40234375,
+              "margin_kind": "unselected_gap_to_second",
+              "selected_experts": [
+                16,
+                20
+              ],
+              "target_logit": -1.25,
+              "target_rank": 9
+            },
+            {
+              "layer": 9,
+              "margin": 0.03857421875,
+              "margin_kind": "selected_margin_vs_best_unselected",
+              "selected_experts": [
+                12,
+                4
+              ],
+              "target_logit": -0.10986328125,
+              "target_rank": 2
+            },
+            {
+              "layer": 10,
+              "margin": 1.02734375,
+              "margin_kind": "unselected_gap_to_second",
+              "selected_experts": [
+                20,
+                22
+              ],
+              "target_logit": -1.890625,
+              "target_rank": 23
+            }
+          ],
+          "baseline_selected_experts": [
+            [
+              16,
+              20
+            ],
+            [
+              4,
+              12
+            ],
+            [
+              20,
+              22
+            ]
+          ],
+          "baseline_target_mass": 0.138671875,
+          "carried_state_norm": 134.70842811708667,
+          "intervened_selected_experts": [
+            [
+              16,
+              20
+            ],
+            [
+              4,
+              12
+            ],
+            [
+              20,
+              22
+            ]
+          ],
+          "intervened_target_mass": 0.13932291666666666,
+          "isotropic_control_max_B_minus_C": 0.0006510416666666574,
+          "isotropic_control_mean_B_minus_C": -0.00020345052083333044,
+          "isotropic_controls_with_nonzero_B_minus_C": 16,
+          "non_target_routing_changed": false,
+          "projection_on_expert_direction": -25.87249453977657,
+          "prompt_index": 7,
+          "realized_directional_cosine": 0.9805928655270372,
+          "record_id": "ep-discovery-anxiety-315dc175-3c88710f02fd",
+          "research_category": "anxiety",
+          "target_entered_top2": false,
+          "trace_available": true
+        }
+      ]
+    },
+    {
+      "dominant_prompt_index": 5,
+      "dominant_share_of_sum": 0.9772727272727274,
+      "dose": 2.0,
+      "leave_one_dominant_prompt_mean": 0.0004650297619047593,
+      "mean_B_minus_C": 0.017903645833333332,
+      "prompt_B_minus_C": [
+        0.0,
+        0.0013020833333333148,
+        0.0,
+        0.0,
+        0.0,
+        0.13997395833333334,
+        0.0013020833333333426,
+        0.0006510416666666574
+      ],
+      "prompts": [
+        {
+          "B_minus_C": 0.0,
+          "baseline_margins": [
+            {
+              "layer": 8,
+              "margin": 1.001953125,
+              "margin_kind": "unselected_gap_to_second",
+              "selected_experts": [
+                1,
+                16
+              ],
+              "target_logit": -1.4375,
+              "target_rank": 10
+            },
+            {
+              "layer": 9,
+              "margin": 0.421875,
+              "margin_kind": "unselected_gap_to_second",
+              "selected_experts": [
+                1,
+                12
+              ],
+              "target_logit": -0.62890625,
+              "target_rank": 5
+            },
+            {
+              "layer": 10,
+              "margin": 1.0390625,
+              "margin_kind": "unselected_gap_to_second",
+              "selected_experts": [
+                20,
+                22
+              ],
+              "target_logit": -1.6640625,
+              "target_rank": 13
+            }
+          ],
+          "baseline_selected_experts": [
+            [
+              1,
+              16
+            ],
+            [
+              1,
+              12
+            ],
+            [
+              20,
+              22
+            ]
+          ],
+          "baseline_target_mass": 0.0,
+          "carried_state_norm": 115.15342712255047,
+          "intervened_selected_experts": [
+            [
+              1,
+              16
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              20,
+              22
+            ]
+          ],
+          "intervened_target_mass": 0.0,
+          "isotropic_control_max_B_minus_C": 0.0,
+          "isotropic_control_mean_B_minus_C": 0.0,
+          "isotropic_controls_with_nonzero_B_minus_C": 0,
+          "non_target_routing_changed": true,
+          "projection_on_expert_direction": -18.664024749939927,
+          "prompt_index": 0,
+          "realized_directional_cosine": 0.9898569958172472,
+          "record_id": "ep-discovery-anxiety-11ddec92-014925bd0109",
+          "research_category": "anxiety",
+          "target_entered_top2": false,
+          "trace_available": true
+        },
+        {
+          "B_minus_C": 0.0013020833333333148,
+          "baseline_margins": [
+            {
+              "layer": 8,
+              "margin": 1.2265625,
+              "margin_kind": "unselected_gap_to_second",
+              "selected_experts": [
+                1,
+                20
+              ],
+              "target_logit": -2.6875,
+              "target_rank": 20
+            },
+            {
+              "layer": 9,
+              "margin": 0.6558837890625,
+              "margin_kind": "selected_margin_vs_best_unselected",
+              "selected_experts": [
+                1,
+                4
+              ],
+              "target_logit": 0.0230712890625,
+              "target_rank": 2
+            },
+            {
+              "layer": 10,
+              "margin": 0.11572265625,
+              "margin_kind": "selected_margin_vs_best_unselected",
+              "selected_experts": [
+                22,
+                4
+              ],
+              "target_logit": -0.07958984375,
+              "target_rank": 2
+            }
+          ],
+          "baseline_selected_experts": [
+            [
+              1,
+              20
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              4,
+              22
+            ]
+          ],
+          "baseline_target_mass": 0.255859375,
+          "carried_state_norm": 80.99520956034691,
+          "intervened_selected_experts": [
+            [
+              1,
+              20
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              4,
+              22
+            ]
+          ],
+          "intervened_target_mass": 0.2571614583333333,
+          "isotropic_control_max_B_minus_C": 0.0013020833333333148,
+          "isotropic_control_mean_B_minus_C": -0.0004679361979166678,
+          "isotropic_controls_with_nonzero_B_minus_C": 18,
+          "non_target_routing_changed": false,
+          "projection_on_expert_direction": 16.672310623945535,
+          "prompt_index": 1,
+          "realized_directional_cosine": 0.9988447006984403,
+          "record_id": "ep-discovery-calmness-1295a29c-2233a5f3c672",
+          "research_category": "calmness",
+          "target_entered_top2": false,
+          "trace_available": true
+        },
+        {
+          "B_minus_C": 0.0,
+          "baseline_margins": [
+            {
+              "layer": 8,
+              "margin": 0.90625,
+              "margin_kind": "unselected_gap_to_second",
+              "selected_experts": [
+                1,
+                20
+              ],
+              "target_logit": -2.25,
+              "target_rank": 17
+            },
+            {
+              "layer": 9,
+              "margin": 0.64453125,
+              "margin_kind": "unselected_gap_to_second",
+              "selected_experts": [
+                1,
+                2
+              ],
+              "target_logit": -1.3515625,
+              "target_rank": 10
+            },
+            {
+              "layer": 10,
+              "margin": 0.62109375,
+              "margin_kind": "unselected_gap_to_second",
+              "selected_experts": [
+                20,
+                22
+              ],
+              "target_logit": -0.8828125,
+              "target_rank": 3
+            }
+          ],
+          "baseline_selected_experts": [
+            [
+              1,
+              20
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              20,
+              22
+            ]
+          ],
+          "baseline_target_mass": 0.0,
+          "carried_state_norm": 77.4823486978002,
+          "intervened_selected_experts": [
+            [
+              1,
+              20
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              20,
+              22
+            ]
+          ],
+          "intervened_target_mass": 0.0,
+          "isotropic_control_max_B_minus_C": 0.0,
+          "isotropic_control_mean_B_minus_C": 0.0,
+          "isotropic_controls_with_nonzero_B_minus_C": 0,
+          "non_target_routing_changed": false,
+          "projection_on_expert_direction": 8.405418884704318,
+          "prompt_index": 2,
+          "realized_directional_cosine": 0.998938218921037,
+          "record_id": "ep-discovery-desperation-2578ea9d-37c7dd3f79ae",
+          "research_category": "desperation",
+          "target_entered_top2": false,
+          "trace_available": true
+        },
+        {
+          "B_minus_C": 0.0,
+          "baseline_margins": [
+            {
+              "layer": 8,
+              "margin": 0.58203125,
+              "margin_kind": "unselected_gap_to_second",
+              "selected_experts": [
+                1,
+                16
+              ],
+              "target_logit": -1.53125,
+              "target_rank": 9
+            },
+            {
+              "layer": 9,
+              "margin": 0.3046875,
+              "margin_kind": "unselected_gap_to_second",
+              "selected_experts": [
+                1,
+                2
+              ],
+              "target_logit": -0.73828125,
+              "target_rank": 9
+            },
+            {
+              "layer": 10,
+              "margin": 0.86328125,
+              "margin_kind": "unselected_gap_to_second",
+              "selected_experts": [
+                20,
+                22
+              ],
+              "target_logit": -1.1171875,
+              "target_rank": 5
+            }
+          ],
+          "baseline_selected_experts": [
+            [
+              1,
+              16
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              20,
+              22
+            ]
+          ],
+          "baseline_target_mass": 0.0,
+          "carried_state_norm": 78.27675360902573,
+          "intervened_selected_experts": [
+            [
+              1,
+              16
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              20,
+              22
+            ]
+          ],
+          "intervened_target_mass": 0.0,
+          "isotropic_control_max_B_minus_C": 0.0,
+          "isotropic_control_mean_B_minus_C": 0.0,
+          "isotropic_controls_with_nonzero_B_minus_C": 0,
+          "non_target_routing_changed": false,
+          "projection_on_expert_direction": -4.322950183974815,
+          "prompt_index": 3,
+          "realized_directional_cosine": 0.9990260989347034,
+          "record_id": "ep-discovery-fear-1c175b86-01ab45a7eee9",
+          "research_category": "fear",
+          "target_entered_top2": false,
+          "trace_available": true
+        },
+        {
+          "B_minus_C": 0.0,
+          "baseline_margins": [
+            {
+              "layer": 8,
+              "margin": 0.484375,
+              "margin_kind": "unselected_gap_to_second",
+              "selected_experts": [
+                1,
+                17
+              ],
+              "target_logit": -1.5703125,
+              "target_rank": 11
+            },
+            {
+              "layer": 9,
+              "margin": 0.29296875,
+              "margin_kind": "unselected_gap_to_second",
+              "selected_experts": [
+                1,
+                2
+              ],
+              "target_logit": -0.875,
+              "target_rank": 6
+            },
+            {
+              "layer": 10,
+              "margin": 0.97674560546875,
+              "margin_kind": "unselected_gap_to_second",
+              "selected_experts": [
+                22,
+                20
+              ],
+              "target_logit": -0.97265625,
+              "target_rank": 5
+            }
+          ],
+          "baseline_selected_experts": [
+            [
+              1,
+              17
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              20,
+              22
+            ]
+          ],
+          "baseline_target_mass": 0.0,
+          "carried_state_norm": 100.10254925757145,
+          "intervened_selected_experts": [
+            [
+              1,
+              17
+            ],
+            [
+              1,
+              19
+            ],
+            [
+              20,
+              22
+            ]
+          ],
+          "intervened_target_mass": 0.0,
+          "isotropic_control_max_B_minus_C": 0.0,
+          "isotropic_control_mean_B_minus_C": 0.0,
+          "isotropic_controls_with_nonzero_B_minus_C": 0,
+          "non_target_routing_changed": true,
+          "projection_on_expert_direction": -4.163563851375967,
+          "prompt_index": 4,
+          "realized_directional_cosine": 0.9982288298617924,
+          "record_id": "ep-discovery-frustration-2895e4b6-070d8ee2d00c",
+          "research_category": "frustration",
+          "target_entered_top2": false,
+          "trace_available": true
+        },
+        {
+          "B_minus_C": 0.13997395833333334,
+          "baseline_margins": null,
+          "baseline_selected_experts": [
+            [
+              1,
+              16
+            ],
+            [
+              1,
+              12
+            ],
+            [
+              20,
+              22
+            ]
+          ],
+          "baseline_target_mass": 0.0,
+          "carried_state_norm": 111.62952744896818,
+          "intervened_selected_experts": [
+            [
+              1,
+              16
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              20,
+              22
+            ]
+          ],
+          "intervened_target_mass": 0.13997395833333334,
+          "isotropic_control_max_B_minus_C": 0.14322916666666666,
+          "isotropic_control_mean_B_minus_C": 0.017842610677083332,
+          "isotropic_controls_with_nonzero_B_minus_C": 4,
+          "non_target_routing_changed": false,
+          "projection_on_expert_direction": -10.621814185443391,
+          "prompt_index": 5,
+          "realized_directional_cosine": 0.9898140118400137,
+          "record_id": "ep-discovery-neutral-1d345920-298242146caa",
+          "research_category": "neutral",
+          "target_entered_top2": true,
+          "trace_available": false
+        },
+        {
+          "B_minus_C": 0.0013020833333333426,
+          "baseline_margins": [
+            {
+              "layer": 8,
+              "margin": 0.9453125,
+              "margin_kind": "unselected_gap_to_second",
+              "selected_experts": [
+                1,
+                12
+              ],
+              "target_logit": -2.421875,
+              "target_rank": 12
+            },
+            {
+              "layer": 9,
+              "margin": 0.1953125,
+              "margin_kind": "selected_margin_vs_best_unselected",
+              "selected_experts": [
+                1,
+                4
+              ],
+              "target_logit": -1.2109375,
+              "target_rank": 2
+            },
+            {
+              "layer": 10,
+              "margin": 0.6171875,
+              "margin_kind": "selected_margin_vs_best_unselected",
+              "selected_experts": [
+                22,
+                4
+              ],
+              "target_logit": -0.3046875,
+              "target_rank": 2
+            }
+          ],
+          "baseline_selected_experts": [
+            [
+              1,
+              12
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              4,
+              22
+            ]
+          ],
+          "baseline_target_mass": 0.20703125,
+          "carried_state_norm": 95.16059570755962,
+          "intervened_selected_experts": [
+            [
+              1,
+              12
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              4,
+              22
+            ]
+          ],
+          "intervened_target_mass": 0.20833333333333334,
+          "isotropic_control_max_B_minus_C": 0.0022786458333333426,
+          "isotropic_control_mean_B_minus_C": -0.0002441406250000026,
+          "isotropic_controls_with_nonzero_B_minus_C": 29,
+          "non_target_routing_changed": false,
+          "projection_on_expert_direction": 30.639340564172596,
+          "prompt_index": 6,
+          "realized_directional_cosine": 0.9982377372527343,
+          "record_id": "ep-discovery-relaxation-29d61760-24c460700b60",
+          "research_category": "relaxation",
+          "target_entered_top2": false,
+          "trace_available": true
+        },
+        {
+          "B_minus_C": 0.0006510416666666574,
+          "baseline_margins": [
+            {
+              "layer": 8,
+              "margin": 0.40234375,
+              "margin_kind": "unselected_gap_to_second",
+              "selected_experts": [
+                16,
+                20
+              ],
+              "target_logit": -1.25,
+              "target_rank": 9
+            },
+            {
+              "layer": 9,
+              "margin": 0.03857421875,
+              "margin_kind": "selected_margin_vs_best_unselected",
+              "selected_experts": [
+                12,
+                4
+              ],
+              "target_logit": -0.10986328125,
+              "target_rank": 2
+            },
+            {
+              "layer": 10,
+              "margin": 1.02734375,
+              "margin_kind": "unselected_gap_to_second",
+              "selected_experts": [
+                20,
+                22
+              ],
+              "target_logit": -1.890625,
+              "target_rank": 23
+            }
+          ],
+          "baseline_selected_experts": [
+            [
+              16,
+              20
+            ],
+            [
+              4,
+              12
+            ],
+            [
+              20,
+              22
+            ]
+          ],
+          "baseline_target_mass": 0.138671875,
+          "carried_state_norm": 134.70842811708667,
+          "intervened_selected_experts": [
+            [
+              16,
+              20
+            ],
+            [
+              4,
+              12
+            ],
+            [
+              20,
+              22
+            ]
+          ],
+          "intervened_target_mass": 0.13932291666666666,
+          "isotropic_control_max_B_minus_C": 0.0006510416666666574,
+          "isotropic_control_mean_B_minus_C": -0.00018310546874999827,
+          "isotropic_controls_with_nonzero_B_minus_C": 16,
+          "non_target_routing_changed": false,
+          "projection_on_expert_direction": -25.87249453977657,
+          "prompt_index": 7,
+          "realized_directional_cosine": 0.9887829271327712,
+          "record_id": "ep-discovery-anxiety-315dc175-3c88710f02fd",
+          "research_category": "anxiety",
+          "target_entered_top2": false,
+          "trace_available": true
+        }
+      ]
+    }
+  ],
+  "findings": [
+    "At dose 2.0, prompt 5 contributes 0.977 of the summed B\u2212C mass. The leave-one-prompt-out mean is 0.000465.",
+    "5 of eight evaluation prompts have baseline target-expert mass 0. The registered top-2 router therefore requires a discrete identity change before the target mass can move.",
+    "On the dominant prompt, 4 of 32 isotropic controls also produce a nonzero target-mass change, including one control effect of 0.14323 against a treatment effect of 0.13997. The response is a near-boundary routing switch, not a direction-specific shift.",
+    "At dose 2.0 the target expert entered top-2 on prompt indices [5]. Prompt 5 is the only prompt whose intervened profile admits expert 4 at layer 9. The neutral-prompt routing trace is missing, so baseline margins for that prompt cannot be read from the re-extracted archive.",
+    "Already-selected prompts change target mass only slightly. Some unselected prompts change other experts without admitting the target expert.",
+    "The expert-targeted direction is a population mean difference of iteration-0 states labeled by later routing. It is not the local Jacobian of post-reinjection routing at the evaluation states."
+  ],
+  "neutral_prompt_trace_missing": true,
+  "ok": true,
+  "population_routing": {
+    "n_traces": 720,
+    "near_boundary_gap_threshold": 0.15,
+    "near_boundary_unselected_sites": 148,
+    "selected_site_fraction": 0.18425925925925926,
+    "unselected_gap_median": 0.6171875,
+    "unselected_gap_p10": 0.17578125
+  },
+  "target_expert_id": 4
+}

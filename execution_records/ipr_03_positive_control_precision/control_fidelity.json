@@ -1,0 +1,40 @@
+{
+  "doses": [
+    {
+      "all_accepted": false,
+      "dose": 0.25,
+      "min_directional_cosine": 0.8434908062196961,
+      "min_realized_over_requested": 1.0054137055089056,
+      "n_accepted": 0,
+      "n_realizations": 64
+    },
+    {
+      "all_accepted": true,
+      "dose": 0.6,
+      "min_directional_cosine": 0.9591486378118926,
+      "min_realized_over_requested": 1.0003394764218827,
+      "n_accepted": 64,
+      "n_realizations": 64
+    },
+    {
+      "all_accepted": true,
+      "dose": 1.125,
+      "min_directional_cosine": 0.9869385138847198,
+      "min_realized_over_requested": 0.998967318156913,
+      "n_accepted": 64,
+      "n_realizations": 64
+    },
+    {
+      "all_accepted": true,
+      "dose": 2.0,
+      "min_directional_cosine": 0.9956338759275437,
+      "min_realized_over_requested": 0.9986359840985843,
+      "n_accepted": 64,
+      "n_realizations": 64
+    }
+  ],
+  "n_controls": 8,
+  "not_prospective_calibration": true,
+  "ok": true,
+  "scope": "diagnostic_on_failed_campaign_evaluation_states"
+}

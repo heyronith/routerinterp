@@ -1,0 +1,241 @@
+{
+  "bf16_empirical_floor": {
+    "accepted_row": {
+      "all_accepted": true,
+      "backend": "bf16",
+      "dose": 0.581,
+      "min_directional_cosine": 0.9501955495833662,
+      "min_realized_over_requested": 0.9991203891765682,
+      "n_accepted": 528,
+      "n_realizations": 528
+    },
+    "backend": "bf16",
+    "empirical_floor": 0.581,
+    "ok": true,
+    "previous_rejected_dose": 0.58
+  },
+  "calibration_scope": "iteration-0 last-token discovery features of the reserved calibration prompts; these are the authenticated intervention-site states used by the previous BF16 diagnosis",
+  "diagnostic_doses": [
+    {
+      "bf16_controls": {
+        "all_accepted": false,
+        "backend": "bf16",
+        "dose": 0.25,
+        "min_directional_cosine": 0.8353606689383892,
+        "min_realized_over_requested": 0.9896290056639504,
+        "n_accepted": 0,
+        "n_realizations": 512
+      },
+      "bf16_treatment": {
+        "all_accepted": false,
+        "backend": "bf16",
+        "dose": 0.25,
+        "min_directional_cosine": 0.8466767704125244,
+        "min_realized_over_requested": 1.0157528511240967,
+        "n_accepted": 0,
+        "n_realizations": 16
+      },
+      "dose": 0.25,
+      "fp32_controls": {
+        "all_accepted": true,
+        "backend": "fp32",
+        "dose": 0.25,
+        "min_directional_cosine": 0.9999999998316521,
+        "min_realized_over_requested": 0.9999987509056385,
+        "n_accepted": 512,
+        "n_realizations": 512
+      },
+      "fp32_treatment": {
+        "all_accepted": true,
+        "backend": "fp32",
+        "dose": 0.25,
+        "min_directional_cosine": 0.9999999999394813,
+        "min_realized_over_requested": 0.9999999419240101,
+        "n_accepted": 16,
+        "n_realizations": 16
+      }
+    },
+    {
+      "bf16_controls": {
+        "all_accepted": true,
+        "backend": "bf16",
+        "dose": 0.6,
+        "min_directional_cosine": 0.9568895205915042,
+        "min_realized_over_requested": 0.9994386000146486,
+        "n_accepted": 512,
+        "n_realizations": 512
+      },
+      "bf16_treatment": {
+        "all_accepted": true,
+        "backend": "bf16",
+        "dose": 0.6,
+        "min_directional_cosine": 0.9526996524912328,
+        "min_realized_over_requested": 0.995699217115915,
+        "n_accepted": 16,
+        "n_realizations": 16
+      },
+      "dose": 0.6,
+      "fp32_controls": {
+        "all_accepted": true,
+        "backend": "fp32",
+        "dose": 0.6,
+        "min_directional_cosine": 0.9999999999704093,
+        "min_realized_over_requested": 0.9999996340088084,
+        "n_accepted": 512,
+        "n_realizations": 512
+      },
+      "fp32_treatment": {
+        "all_accepted": true,
+        "backend": "fp32",
+        "dose": 0.6,
+        "min_directional_cosine": 0.9999999999799399,
+        "min_realized_over_requested": 0.9999994164062864,
+        "n_accepted": 16,
+        "n_realizations": 16
+      }
+    },
+    {
+      "bf16_controls": {
+        "all_accepted": true,
+        "backend": "bf16",
+        "dose": 1.125,
+        "min_directional_cosine": 0.985566815771328,
+        "min_realized_over_requested": 0.9944750181472685,
+        "n_accepted": 512,
+        "n_realizations": 512
+      },
+      "bf16_treatment": {
+        "all_accepted": true,
+        "backend": "bf16",
+        "dose": 1.125,
+        "min_directional_cosine": 0.9796238317352612,
+        "min_realized_over_requested": 0.9934911052313451,
+        "n_accepted": 16,
+        "n_realizations": 16
+      },
+      "dose": 1.125,
+      "fp32_controls": {
+        "all_accepted": true,
+        "backend": "fp32",
+        "dose": 1.125,
+        "min_directional_cosine": 0.9999999999915367,
+        "min_realized_over_requested": 0.999999810926822,
+        "n_accepted": 512,
+        "n_realizations": 512
+      },
+      "fp32_treatment": {
+        "all_accepted": true,
+        "backend": "fp32",
+        "dose": 1.125,
+        "min_directional_cosine": 0.999999999992812,
+        "min_realized_over_requested": 0.9999999541602089,
+        "n_accepted": 16,
+        "n_realizations": 16
+      }
+    },
+    {
+      "bf16_controls": {
+        "all_accepted": true,
+        "backend": "bf16",
+        "dose": 2.0,
+        "min_directional_cosine": 0.9945082726919741,
+        "min_realized_over_requested": 0.9968183942631414,
+        "n_accepted": 512,
+        "n_realizations": 512
+      },
+      "bf16_treatment": {
+        "all_accepted": true,
+        "backend": "bf16",
+        "dose": 2.0,
+        "min_directional_cosine": 0.9888347168748021,
+        "min_realized_over_requested": 0.9914434665920072,
+        "n_accepted": 16,
+        "n_realizations": 16
+      },
+      "dose": 2.0,
+      "fp32_controls": {
+        "all_accepted": true,
+        "backend": "fp32",
+        "dose": 2.0,
+        "min_directional_cosine": 0.9999999999972945,
+        "min_realized_over_requested": 0.9999999197396119,
+        "n_accepted": 512,
+        "n_realizations": 512
+      },
+      "fp32_treatment": {
+        "all_accepted": true,
+        "backend": "fp32",
+        "dose": 2.0,
+        "min_directional_cosine": 0.9999999999988576,
+        "min_realized_over_requested": 0.9999998627353998,
+        "n_accepted": 16,
+        "n_realizations": 16
+      }
+    }
+  ],
+  "dose_0_25_bf16_status": "rejected_by_fidelity_thresholds",
+  "failed_evaluation_authentication": "t010_b_r1 last-token hashes and GPU carried-state norms",
+  "failed_evaluation_states_authenticated": true,
+  "fp32_empirical_floor": {
+    "accepted_row": {
+      "all_accepted": true,
+      "backend": "fp32",
+      "dose": 0.25,
+      "min_directional_cosine": 0.9999999998316521,
+      "min_realized_over_requested": 0.9999987509056385,
+      "n_accepted": 528,
+      "n_realizations": 528
+    },
+    "backend": "fp32",
+    "empirical_floor": 0.25,
+    "ok": true,
+    "previous_rejected_dose": null
+  },
+  "jacobian_direction_magnitudes": {
+    "established": false,
+    "reason": "The pretrained routing-Jacobian direction has not been constructed. After construction, calibration must apply the same all-prompt, all-control fidelity rule and the 2.0 discovery-SD cap on reserved calibration states."
+  },
+  "n_calibration_states": 16,
+  "n_isotropic_controls": 32,
+  "natural_range": {
+    "cap_l2": 30.330583226283068,
+    "expert_targeted_discovery_sd": 15.165291613141534,
+    "rule": "A candidate dose is inside the natural representation range when its L2 magnitude does not exceed 2.0 discovery SD of the direction being applied."
+  },
+  "not_a_reinterpretation_of_the_failed_campaign": true,
+  "ok": true,
+  "operational_bf16_floor": 0.6,
+  "production_engineering_dose_grid_unchanged": [
+    0.25,
+    1.125,
+    2.0
+  ],
+  "proposed_bf16_doses": [
+    {
+      "bf16_all_treatment_and_controls_accepted": true,
+      "dose": 0.6,
+      "inside_natural_range": true,
+      "min_directional_cosine": 0.9526996524912328,
+      "min_realized_over_requested": 0.995699217115915
+    },
+    {
+      "bf16_all_treatment_and_controls_accepted": true,
+      "dose": 1.125,
+      "inside_natural_range": true,
+      "min_directional_cosine": 0.9796238317352612,
+      "min_realized_over_requested": 0.9934911052313451
+    },
+    {
+      "bf16_all_treatment_and_controls_accepted": true,
+      "dose": 2.0,
+      "inside_natural_range": true,
+      "min_directional_cosine": 0.9888347168748021,
+      "min_realized_over_requested": 0.9914434665920072
+    }
+  ],
+  "thresholds": {
+    "directional_cosine_min": 0.95,
+    "realized_over_requested_min": 0.95
+  },
+  "treatment_direction": "frozen_expert_targeted_direction"
+}

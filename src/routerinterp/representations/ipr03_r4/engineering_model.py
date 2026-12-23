@@ -749,7 +749,7 @@ STUDENT_T_975 = {
 def student_t_critical(n: int) -> float:
     """Two-sided 95% Student-t critical value for n observations."""
     if n <= 1:
-        return 0.0
+        raise PreflightError("Student-t intervals require at least two observations")
     df = int(n) - 1
     try:
         from scipy import stats
@@ -765,6 +765,114 @@ def student_t_critical(n: int) -> float:
             + (5 * z**5 + 16 * z**3 + 3 * z) / (96 * df**2)
             + (3 * z**7 + 19 * z**5 + 17 * z**3 - 15 * z) / (384 * df**3)
         )
+
+
+def _log_gamma(value: float) -> float:
+    import math
+
+    return math.lgamma(value)
+
+
+def _betacf(a: float, b: float, x: float) -> float:
+    """Continued fraction for the incomplete beta function."""
+    max_iter = 200
+    eps = 3.0e-14
+    tiny = 1.0e-30
+    qab = a + b
+    qap = a + 1.0
+    qam = a - 1.0
+    c = 1.0
+    d = 1.0 - qab * x / qap
+    if abs(d) < tiny:
+        d = tiny
+    d = 1.0 / d
+    h = d
+    for m in range(1, max_iter + 1):
+        m2 = 2 * m
+        aa = m * (b - m) * x / ((qam + m2) * (a + m2))
+        d = 1.0 + aa * d
+        if abs(d) < tiny:
+            d = tiny
+        c = 1.0 + aa / c
+        if abs(c) < tiny:
+            c = tiny
+        d = 1.0 / d
+        h *= d * c
+        aa = -(a + m) * (qab + m) * x / ((a + m2) * (qap + m2))
+        d = 1.0 + aa * d
+        if abs(d) < tiny:
+            d = tiny
+        c = 1.0 + aa / c
+        if abs(c) < tiny:
+            c = tiny
+        d = 1.0 / d
+        delta = d * c
+        h *= delta
+        if abs(delta - 1.0) < eps:
+            return h
+    raise PreflightError("incomplete-beta continued fraction did not converge")
+
+
+def _regularized_incomplete_beta(a: float, b: float, x: float) -> float:
+    import math
+
+    if x <= 0.0:
+        return 0.0
+    if x >= 1.0:
+        return 1.0
+    log_bt = (
+        _log_gamma(a + b)
+        - _log_gamma(a)
+        - _log_gamma(b)
+        + a * math.log(x)
+        + b * math.log(1.0 - x)
+    )
+    bt = math.exp(log_bt)
+    if x < (a + 1.0) / (a + b + 2.0):
+        return bt * _betacf(a, b, x) / a
+    return 1.0 - bt * _betacf(b, a, 1.0 - x) / b
+
+
+def student_t_two_sided_p(t_stat: float, df: int) -> float:
+    """Two-sided Student-t p-value. Does not require SciPy."""
+    if df < 1:
+        raise PreflightError("Student-t p-values require positive degrees of freedom")
+    try:
+        from scipy import stats
+
+        return float(2.0 * stats.t.sf(abs(float(t_stat)), df=int(df)))
+    except ImportError:
+        x = float(df) / (float(df) + float(t_stat) * float(t_stat))
+        tail = _regularized_incomplete_beta(0.5 * float(df), 0.5, x)
+        return float(min(1.0, max(0.0, tail)))
+
+
+def student_t_interval(values: list[float] | np.ndarray) -> dict[str, Any]:
+    """Prompt-clustered two-sided 95% Student-t interval."""
+    arr = np.asarray(values, dtype=np.float64)
+    n = int(arr.size)
+    if n <= 1:
+        raise PreflightError("Student-t intervals require at least two observations")
+    mean = float(arr.mean())
+    se = float(arr.std(ddof=1) / np.sqrt(n))
+    critical = student_t_critical(n)
+    if se == 0.0:
+        p_value = 1.0 if mean == 0.0 else 0.0
+    else:
+        p_value = student_t_two_sided_p(mean / se, n - 1)
+    low, high = mean - critical * se, mean + critical * se
+    return {
+        "n": n,
+        "mean": mean,
+        "standard_error": se,
+        "critical_value": critical,
+        "ci95": [low, high],
+        "ci_method": "prompt_clustered_student_t",
+        "degrees_of_freedom": n - 1,
+        "two_sided_p": p_value,
+        "ci_excludes_0": bool(low > 0 or high < 0),
+        "values": [float(x) for x in arr],
+    }
 
 
 def paired_prompt_comparison(
@@ -793,36 +901,38 @@ def paired_prompt_comparison(
                 "paired_difference": difference,
             }
         )
-    values = np.asarray(differences, dtype=np.float64)
-    mean = float(values.mean())
-    n = int(len(values))
-    se = float(values.std(ddof=1) / np.sqrt(n)) if n > 1 else 0.0
-    critical = student_t_critical(n)
-    p_value = None
-    if n > 1:
-        try:
-            from scipy import stats
-
-            if se > 0:
-                p_value = float(2.0 * stats.t.sf(abs(mean / se), df=n - 1))
-            else:
-                p_value = 0.0 if mean != 0 else 1.0
-        except ImportError:
-            critical = 1.96
-    ci_low = mean - critical * se
-    ci_high = mean + critical * se
+    if len(differences) < 2:
+        mean = float(np.mean(np.asarray(differences, dtype=np.float64)))
+        return {
+            "unit": "prompt",
+            "comparison": (
+                "treatment_B_minus_C_minus_mean_isotropic_control_B_minus_C"
+            ),
+            "prompts": rows,
+            "mean_paired_difference": mean,
+            "standard_error": 0.0,
+            "critical_value": None,
+            "ci95": [None, None],
+            "ci_method": "incomplete_prompt_set",
+            "degrees_of_freedom": 0,
+            "two_sided_p": None,
+            "ci_excludes_0": False,
+            "n_prompts": len(differences),
+        }
+    interval = student_t_interval(differences)
     return {
         "unit": "prompt",
         "comparison": "treatment_B_minus_C_minus_mean_isotropic_control_B_minus_C",
         "prompts": rows,
-        "mean_paired_difference": mean,
-        "standard_error": se,
-        "ci95": [ci_low, ci_high],
-        "ci_method": "paired_prompt_student_t" if n > 1 else "single_prompt",
-        "degrees_of_freedom": max(n - 1, 0),
-        "two_sided_p": p_value,
-        "ci_excludes_0": bool(ci_low > 0 or ci_high < 0),
-        "n_prompts": n,
+        "mean_paired_difference": interval["mean"],
+        "standard_error": interval["standard_error"],
+        "critical_value": interval["critical_value"],
+        "ci95": interval["ci95"],
+        "ci_method": "paired_prompt_student_t",
+        "degrees_of_freedom": interval["degrees_of_freedom"],
+        "two_sided_p": interval["two_sided_p"],
+        "ci_excludes_0": interval["ci_excludes_0"],
+        "n_prompts": interval["n"],
     }
 
 
@@ -1059,7 +1169,8 @@ def run_p2_engineering_campaign(
         pe = np.asarray(prompt_effects, dtype=np.float64)
         mean_e = float(pe.mean())
         se = float(pe.std(ddof=1) / np.sqrt(len(pe))) if len(pe) > 1 else 0.0
-        critical = student_t_critical(len(pe))
+        # Incomplete one-prompt chunks are merged before scientific inference.
+        critical = student_t_critical(len(pe)) if len(pe) > 1 else 0.0
         ci_low, ci_high = mean_e - critical * se, mean_e + critical * se
         ctrl_arr = np.asarray(control_effects, dtype=np.float64)
         exceeds_controls = (

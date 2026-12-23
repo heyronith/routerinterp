@@ -1,0 +1,567 @@
+{
+  "correction": "Intervals and p-values now use the Student-t distribution for n-1 degrees of freedom, including the no-SciPy fallback.",
+  "defect": "paired_prompt_comparison replaced the Student-t critical value with 1.96 whenever SciPy was unavailable, and left two_sided_p unset. CI and the production GPU image do not install SciPy.",
+  "doses": [
+    {
+      "B_minus_C": {
+        "ci95": [
+          -0.02420964248431209,
+          0.05969141331764542
+        ],
+        "ci_excludes_0": false,
+        "ci_method": "prompt_clustered_student_t",
+        "critical_value": 2.3646242515927844,
+        "degrees_of_freedom": 7,
+        "mean": 0.017740885416666668,
+        "n": 8,
+        "standard_error": 0.017740885416666664,
+        "two_sided_p": 0.35061666282020765,
+        "values": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.14192708333333334,
+          0.0,
+          0.0
+        ]
+      },
+      "D_minus_A": {
+        "ci95": [
+          -0.02420964248431209,
+          0.05969141331764542
+        ],
+        "ci_excludes_0": false,
+        "ci_method": "prompt_clustered_student_t",
+        "critical_value": 2.3646242515927844,
+        "degrees_of_freedom": 7,
+        "mean": 0.017740885416666668,
+        "n": 8,
+        "standard_error": 0.017740885416666664,
+        "two_sided_p": 0.35061666282020765,
+        "values": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.14192708333333334,
+          0.0,
+          0.0
+        ]
+      },
+      "archived_paired_prompt_comparison": {
+        "ci95": [
+          -0.016922334914612987,
+          0.05257449555914424
+        ],
+        "mean_paired_difference": 0.017826080322265625,
+        "standard_error": 0.01772878328412174,
+        "two_sided_p": null,
+        "used_normal_1_96_fallback": true
+      },
+      "dose": 0.25,
+      "interaction": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "ci_excludes_0": false,
+        "ci_method": "prompt_clustered_student_t",
+        "critical_value": 2.3646242515927844,
+        "degrees_of_freedom": 7,
+        "mean": 0.0,
+        "n": 8,
+        "standard_error": 0.0,
+        "two_sided_p": 1.0,
+        "values": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "measurements_unchanged": true,
+      "n_prompts": 8,
+      "paired_treatment_minus_isotropic": {
+        "ci95": [
+          -0.024095830582601417,
+          0.05974799122713267
+        ],
+        "ci_excludes_0": false,
+        "ci_method": "paired_prompt_student_t",
+        "comparison": "treatment_B_minus_C_minus_mean_isotropic_control_B_minus_C",
+        "critical_value": 2.3646242515927844,
+        "degrees_of_freedom": 7,
+        "mean_paired_difference": 0.017826080322265625,
+        "n_prompts": 8,
+        "prompts": [
+          {
+            "isotropic_control_mean_B_minus_C": 0.0,
+            "n_controls": 32,
+            "paired_difference": 0.0,
+            "prompt_index": 0,
+            "treatment_B_minus_C": 0.0
+          },
+          {
+            "isotropic_control_mean_B_minus_C": -0.0003662109375000087,
+            "n_controls": 32,
+            "paired_difference": 0.0003662109375000087,
+            "prompt_index": 1,
+            "treatment_B_minus_C": 0.0
+          },
+          {
+            "isotropic_control_mean_B_minus_C": 0.0,
+            "n_controls": 32,
+            "paired_difference": 0.0,
+            "prompt_index": 2,
+            "treatment_B_minus_C": 0.0
+          },
+          {
+            "isotropic_control_mean_B_minus_C": 0.0,
+            "n_controls": 32,
+            "paired_difference": 0.0,
+            "prompt_index": 3,
+            "treatment_B_minus_C": 0.0
+          },
+          {
+            "isotropic_control_mean_B_minus_C": 0.0,
+            "n_controls": 32,
+            "paired_difference": 0.0,
+            "prompt_index": 4,
+            "treatment_B_minus_C": 0.0
+          },
+          {
+            "isotropic_control_mean_B_minus_C": 0.0,
+            "n_controls": 32,
+            "paired_difference": 0.14192708333333334,
+            "prompt_index": 5,
+            "treatment_B_minus_C": 0.14192708333333334
+          },
+          {
+            "isotropic_control_mean_B_minus_C": -0.0002543131510416713,
+            "n_controls": 32,
+            "paired_difference": 0.0002543131510416713,
+            "prompt_index": 6,
+            "treatment_B_minus_C": 0.0
+          },
+          {
+            "isotropic_control_mean_B_minus_C": -6.103515624999913e-05,
+            "n_controls": 32,
+            "paired_difference": 6.103515624999913e-05,
+            "prompt_index": 7,
+            "treatment_B_minus_C": 0.0
+          }
+        ],
+        "standard_error": 0.01772878328412174,
+        "two_sided_p": 0.34814641130699986,
+        "unit": "prompt"
+      },
+      "reinjection_survival": {
+        "ci95": [
+          0.4258800604689369,
+          0.4406127395637188
+        ],
+        "ci_excludes_0": true,
+        "ci_method": "prompt_clustered_student_t",
+        "critical_value": 2.3646242515927844,
+        "degrees_of_freedom": 7,
+        "mean": 0.43324640001632786,
+        "n": 8,
+        "standard_error": 0.003115226253147441,
+        "two_sided_p": 2.6216137731608e-13,
+        "values": [
+          0.43805799709713095,
+          0.43234929490854684,
+          0.44943933881177783,
+          0.44031376477316425,
+          0.4240625743719445,
+          0.42408139955509094,
+          0.4290001599667339,
+          0.4286666706462337
+        ]
+      }
+    },
+    {
+      "B_minus_C": {
+        "ci95": [
+          -0.02377284730750422,
+          0.05958013897417089
+        ],
+        "ci_excludes_0": false,
+        "ci_method": "prompt_clustered_student_t",
+        "critical_value": 2.3646242515927844,
+        "degrees_of_freedom": 7,
+        "mean": 0.017903645833333332,
+        "n": 8,
+        "standard_error": 0.01762499606978349,
+        "two_sided_p": 0.34353719005708616,
+        "values": [
+          0.0,
+          0.0006510416666666852,
+          0.0,
+          0.0,
+          0.0,
+          0.14127604166666666,
+          0.0006510416666666574,
+          0.0006510416666666574
+        ]
+      },
+      "D_minus_A": {
+        "ci95": [
+          -0.02377284730750422,
+          0.05958013897417089
+        ],
+        "ci_excludes_0": false,
+        "ci_method": "prompt_clustered_student_t",
+        "critical_value": 2.3646242515927844,
+        "degrees_of_freedom": 7,
+        "mean": 0.017903645833333332,
+        "n": 8,
+        "standard_error": 0.01762499606978349,
+        "two_sided_p": 0.34353719005708616,
+        "values": [
+          0.0,
+          0.0006510416666666852,
+          0.0,
+          0.0,
+          0.0,
+          0.14127604166666666,
+          0.0006510416666666574,
+          0.0006510416666666574
+        ]
+      },
+      "archived_paired_prompt_comparison": {
+        "ci95": [
+          -0.015411979287176403,
+          0.04924325777024932
+        ],
+        "mean_paired_difference": 0.016915639241536457,
+        "standard_error": 0.016493682922812683,
+        "two_sided_p": null,
+        "used_normal_1_96_fallback": true
+      },
+      "dose": 1.125,
+      "interaction": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "ci_excludes_0": false,
+        "ci_method": "prompt_clustered_student_t",
+        "critical_value": 2.3646242515927844,
+        "degrees_of_freedom": 7,
+        "mean": 0.0,
+        "n": 8,
+        "standard_error": 0.0,
+        "two_sided_p": 1.0,
+        "values": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "measurements_unchanged": true,
+      "n_prompts": 8,
+      "paired_treatment_minus_isotropic": {
+        "ci95": [
+          -0.022085723395828174,
+          0.055917001878901085
+        ],
+        "ci_excludes_0": false,
+        "ci_method": "paired_prompt_student_t",
+        "comparison": "treatment_B_minus_C_minus_mean_isotropic_control_B_minus_C",
+        "critical_value": 2.3646242515927844,
+        "degrees_of_freedom": 7,
+        "mean_paired_difference": 0.016915639241536457,
+        "n_prompts": 8,
+        "prompts": [
+          {
+            "isotropic_control_mean_B_minus_C": 0.0,
+            "n_controls": 32,
+            "paired_difference": 0.0,
+            "prompt_index": 0,
+            "treatment_B_minus_C": 0.0
+          },
+          {
+            "isotropic_control_mean_B_minus_C": -0.0005086263020833409,
+            "n_controls": 32,
+            "paired_difference": 0.001159667968750026,
+            "prompt_index": 1,
+            "treatment_B_minus_C": 0.0006510416666666852
+          },
+          {
+            "isotropic_control_mean_B_minus_C": 0.0,
+            "n_controls": 32,
+            "paired_difference": 0.0,
+            "prompt_index": 2,
+            "treatment_B_minus_C": 0.0
+          },
+          {
+            "isotropic_control_mean_B_minus_C": 0.0,
+            "n_controls": 32,
+            "paired_difference": 0.0,
+            "prompt_index": 3,
+            "treatment_B_minus_C": 0.0
+          },
+          {
+            "isotropic_control_mean_B_minus_C": 0.0,
+            "n_controls": 32,
+            "paired_difference": 0.0,
+            "prompt_index": 4,
+            "treatment_B_minus_C": 0.0
+          },
+          {
+            "isotropic_control_mean_B_minus_C": 0.0089111328125,
+            "n_controls": 32,
+            "paired_difference": 0.13236490885416666,
+            "prompt_index": 5,
+            "treatment_B_minus_C": 0.14127604166666666
+          },
+          {
+            "isotropic_control_mean_B_minus_C": -0.0002950032552083365,
+            "n_controls": 32,
+            "paired_difference": 0.0009460449218749939,
+            "prompt_index": 6,
+            "treatment_B_minus_C": 0.0006510416666666574
+          },
+          {
+            "isotropic_control_mean_B_minus_C": -0.00020345052083333044,
+            "n_controls": 32,
+            "paired_difference": 0.0008544921874999879,
+            "prompt_index": 7,
+            "treatment_B_minus_C": 0.0006510416666666574
+          }
+        ],
+        "standard_error": 0.016493682922812683,
+        "two_sided_p": 0.3392171938916875,
+        "unit": "prompt"
+      },
+      "reinjection_survival": {
+        "ci95": [
+          0.3727540726201643,
+          0.3878936869570551
+        ],
+        "ci_excludes_0": true,
+        "ci_method": "prompt_clustered_student_t",
+        "critical_value": 2.3646242515927844,
+        "degrees_of_freedom": 7,
+        "mean": 0.3803238797886097,
+        "n": 8,
+        "standard_error": 0.0032012727448542657,
+        "two_sided_p": 7.893849573008668e-13,
+        "values": [
+          0.39060052938763534,
+          0.37252779313150397,
+          0.3763176313032051,
+          0.3764529844213387,
+          0.3737615114589807,
+          0.38559726196785393,
+          0.37176598583247783,
+          0.3955673408058823
+        ]
+      }
+    },
+    {
+      "B_minus_C": {
+        "ci95": [
+          -0.023334914254947308,
+          0.05914220592161397
+        ],
+        "ci_excludes_0": false,
+        "ci_method": "prompt_clustered_student_t",
+        "critical_value": 2.3646242515927844,
+        "degrees_of_freedom": 7,
+        "mean": 0.017903645833333332,
+        "n": 8,
+        "standard_error": 0.017439794107035316,
+        "two_sided_p": 0.3387712432384806,
+        "values": [
+          0.0,
+          0.0013020833333333148,
+          0.0,
+          0.0,
+          0.0,
+          0.13997395833333334,
+          0.0013020833333333426,
+          0.0006510416666666574
+        ]
+      },
+      "D_minus_A": {
+        "ci95": [
+          -0.023334914254947308,
+          0.05914220592161397
+        ],
+        "ci_excludes_0": false,
+        "ci_method": "prompt_clustered_student_t",
+        "critical_value": 2.3646242515927844,
+        "degrees_of_freedom": 7,
+        "mean": 0.017903645833333332,
+        "n": 8,
+        "standard_error": 0.017439794107035316,
+        "two_sided_p": 0.3387712432384806,
+        "values": [
+          0.0,
+          0.0013020833333333148,
+          0.0,
+          0.0,
+          0.0,
+          0.13997395833333334,
+          0.0013020833333333426,
+          0.0006510416666666574
+        ]
+      },
+      "archived_paired_prompt_comparison": {
+        "ci95": [
+          -0.01399602861445114,
+          0.045566463184763636
+        ],
+        "mean_paired_difference": 0.01578521728515625,
+        "standard_error": 0.015194513214085404,
+        "two_sided_p": null,
+        "used_normal_1_96_fallback": true
+      },
+      "dose": 2.0,
+      "interaction": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "ci_excludes_0": false,
+        "ci_method": "prompt_clustered_student_t",
+        "critical_value": 2.3646242515927844,
+        "degrees_of_freedom": 7,
+        "mean": 0.0,
+        "n": 8,
+        "standard_error": 0.0,
+        "two_sided_p": 1.0,
+        "values": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "measurements_unchanged": true,
+      "n_prompts": 8,
+      "paired_treatment_minus_isotropic": {
+        "ci95": [
+          -0.02014409715201712,
+          0.05171453172232962
+        ],
+        "ci_excludes_0": false,
+        "ci_method": "paired_prompt_student_t",
+        "comparison": "treatment_B_minus_C_minus_mean_isotropic_control_B_minus_C",
+        "critical_value": 2.3646242515927844,
+        "degrees_of_freedom": 7,
+        "mean_paired_difference": 0.01578521728515625,
+        "n_prompts": 8,
+        "prompts": [
+          {
+            "isotropic_control_mean_B_minus_C": 0.0,
+            "n_controls": 32,
+            "paired_difference": 0.0,
+            "prompt_index": 0,
+            "treatment_B_minus_C": 0.0
+          },
+          {
+            "isotropic_control_mean_B_minus_C": -0.0004679361979166678,
+            "n_controls": 32,
+            "paired_difference": 0.0017700195312499827,
+            "prompt_index": 1,
+            "treatment_B_minus_C": 0.0013020833333333148
+          },
+          {
+            "isotropic_control_mean_B_minus_C": 0.0,
+            "n_controls": 32,
+            "paired_difference": 0.0,
+            "prompt_index": 2,
+            "treatment_B_minus_C": 0.0
+          },
+          {
+            "isotropic_control_mean_B_minus_C": 0.0,
+            "n_controls": 32,
+            "paired_difference": 0.0,
+            "prompt_index": 3,
+            "treatment_B_minus_C": 0.0
+          },
+          {
+            "isotropic_control_mean_B_minus_C": 0.0,
+            "n_controls": 32,
+            "paired_difference": 0.0,
+            "prompt_index": 4,
+            "treatment_B_minus_C": 0.0
+          },
+          {
+            "isotropic_control_mean_B_minus_C": 0.017842610677083332,
+            "n_controls": 32,
+            "paired_difference": 0.12213134765625001,
+            "prompt_index": 5,
+            "treatment_B_minus_C": 0.13997395833333334
+          },
+          {
+            "isotropic_control_mean_B_minus_C": -0.0002441406250000026,
+            "n_controls": 32,
+            "paired_difference": 0.0015462239583333452,
+            "prompt_index": 6,
+            "treatment_B_minus_C": 0.0013020833333333426
+          },
+          {
+            "isotropic_control_mean_B_minus_C": -0.00018310546874999827,
+            "n_controls": 32,
+            "paired_difference": 0.0008341471354166557,
+            "prompt_index": 7,
+            "treatment_B_minus_C": 0.0006510416666666574
+          }
+        ],
+        "standard_error": 0.015194513214085404,
+        "two_sided_p": 0.3334098125037588,
+        "unit": "prompt"
+      },
+      "reinjection_survival": {
+        "ci95": [
+          0.37657346092427774,
+          0.38320801926240194
+        ],
+        "ci_excludes_0": true,
+        "ci_method": "prompt_clustered_student_t",
+        "critical_value": 2.3646242515927844,
+        "degrees_of_freedom": 7,
+        "mean": 0.37989074009333984,
+        "n": 8,
+        "standard_error": 0.001402877927361022,
+        "two_sided_p": 2.472717197920564e-15,
+        "values": [
+          0.3857577142184225,
+          0.37566279260747515,
+          0.37885935757386435,
+          0.3777803030022925,
+          0.37944037883431314,
+          0.3841227624176726,
+          0.37477087612158727,
+          0.3827317359710909
+        ]
+      }
+    }
+  ],
+  "gpu_forwards_repeated": false,
+  "ok": true,
+  "original_negative_results_preserved": true,
+  "recomputed_statistical_units": false,
+  "source": "execution_records/ipr_03_integration/production/scientific_failure_analysis/pre_gate_artifacts/engineering_result_before_gate_validation.json",
+  "source_sha256": "21d1db9242707f5d1354de3ef7c92250fac9d7b562bb387e9950ad123a97110e"
+}

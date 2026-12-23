@@ -4,6 +4,18 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### IPR-03 — Positive-control and numerical-precision remediation (2026-12-23)
+
+- Corrected the Student-t fallback that substituted 1.96 when SciPy was
+  unavailable, and regenerated P2-F1 inference from archived measurements.
+- Diagnosed the one-prompt routing response as a discrete near-boundary
+  switch rather than a direction-specific shift.
+- Designed a routing-Jacobian positive control with disjoint construction,
+  calibration and prospective evaluation prompts, plus a controlled BF16 /
+  selective FP32 / full FP32 comparison. Paid execution remains disabled.
+- Established BF16 and FP32 intervention magnitudes on reserved calibration
+  states and registered a powered prospective evaluation of 48 prompts.
+
 ### IPR-03 — Scientific failure analysis (2026-12-23)
 
 - Archived the complete pre-gate engineering result and checkpoints with their

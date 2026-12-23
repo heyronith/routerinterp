@@ -1,0 +1,52 @@
+{
+  "doses": [
+    {
+      "bf16_all_accepted": false,
+      "bf16_min_cosine": 0.8433523476233786,
+      "bf16_min_ratio": 1.0184816340359701,
+      "dose": 0.25,
+      "fp32_all_accepted": true,
+      "fp32_min_cosine": 0.9999999999422422,
+      "fp32_min_ratio": 0.999999937077416
+    },
+    {
+      "bf16_all_accepted": true,
+      "bf16_min_cosine": 0.9518876108722792,
+      "bf16_min_ratio": 1.0056900007053484,
+      "dose": 0.6,
+      "fp32_all_accepted": true,
+      "fp32_min_cosine": 0.9999999999793499,
+      "fp32_min_ratio": 0.999999551043622
+    },
+    {
+      "bf16_all_accepted": true,
+      "bf16_min_cosine": 0.980592865067348,
+      "bf16_min_ratio": 0.9985094405643515,
+      "dose": 1.125,
+      "fp32_all_accepted": true,
+      "fp32_min_cosine": 0.999999999992887,
+      "fp32_min_ratio": 0.9999999595188123
+    },
+    {
+      "bf16_all_accepted": true,
+      "bf16_min_cosine": 0.9887829271632977,
+      "bf16_min_ratio": 0.9938825723213571,
+      "dose": 2.0,
+      "fp32_all_accepted": true,
+      "fp32_min_cosine": 0.999999999998884,
+      "fp32_min_ratio": 0.999999885207056
+    },
+    {
+      "bf16_all_accepted": true,
+      "bf16_min_cosine": 0.9989053162562282,
+      "bf16_min_ratio": 1.0010033738366415,
+      "dose": 3.79,
+      "fp32_all_accepted": true,
+      "fp32_min_cosine": 0.9999999999997905,
+      "fp32_min_ratio": 0.9999999995143712
+    }
+  ],
+  "n_states": 8,
+  "note": "Site fidelity is necessary and insufficient for a numerical-policy decision. Routing effects are not used.",
+  "ok": true
+}
