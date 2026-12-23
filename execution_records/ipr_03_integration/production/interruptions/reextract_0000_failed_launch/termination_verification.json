@@ -1,0 +1,38 @@
+{
+  "verified_at_utc": "2026-12-23T12:20:23.089150+00:00",
+  "app_id": "ap-3Ye3tdKpnqWiyeyWIchXDo",
+  "function_call_id": null,
+  "independent_cli_state": [
+    {
+      "app_id": "ap-3Ye3tdKpnqWiyeyWIchXDo",
+      "description": "routerinterp-ipr03-r5-routing-reextraction",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-23 04:26:14-07:00",
+      "stopped_at": "2026-12-23 04:27:28-07:00"
+    }
+  ],
+  "sdk_termination": {
+    "ok": true,
+    "verified": true,
+    "app_id": "ap-3Ye3tdKpnqWiyeyWIchXDo",
+    "evidence_app_id": "ap-3Ye3tdKpnqWiyeyWIchXDo",
+    "method": "app.stop+info",
+    "state": "STOPPED",
+    "stopped_at": "2026-12-23 11:27:28.672539+00:00",
+    "stopped_by": "ronithworks",
+    "version": null,
+    "app_id_matched": true
+  },
+  "containers_observed": 0,
+  "billing": {
+    "ok": false,
+    "app_id": "ap-3Ye3tdKpnqWiyeyWIchXDo",
+    "measured_usd": null,
+    "present": false,
+    "source": "modal_billing_unique_object_id_hourly_recent"
+  },
+  "billing_missing_treated_as_zero": false,
+  "unresolved_reservation_hold_usd": 1.352724,
+  "worker_spawned": false
+}

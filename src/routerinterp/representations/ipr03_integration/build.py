@@ -411,6 +411,7 @@ Gate **NOT CLEARED**. Stop for independent final authorization review.
             and workload["ok"]
             and claims["n_statistical_units"] == 105
             and budget["cumulative_ceiling_usd"] == 6.49
+            and budget["recovery_cumulative_ceiling_usd"] <= 10.0
         ),
         "task_id": TASK_ID,
         "baseline": BASELINE,

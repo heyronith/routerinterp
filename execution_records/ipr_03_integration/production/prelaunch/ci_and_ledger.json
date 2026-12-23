@@ -1,0 +1,21 @@
+{
+  "execution_sha": "428a3150ff3694d2514c21f2eac34005414c62bc",
+  "reviewed_implementation_commit": "0a929b35a6a69b1ea4d409d588bf16ba8b2cb6c8",
+  "full_ci": {
+    "run_id": 51317946695,
+    "conclusion": "success",
+    "url": "https://github.com/heyronith/routerinterp/actions/runs/51317946695",
+    "note": "Initial shard-8 failure was a T012 timing-envelope flake; failed jobs were rerun and full validation succeeded."
+  },
+  "fast_validation": {
+    "run_id": 51317946662,
+    "conclusion": "success",
+    "url": "https://github.com/heyronith/routerinterp/actions/runs/51317946662"
+  },
+  "project_ledger_before": {
+    "consumed_usd": 37.69384748,
+    "reserved_usd": 0.0
+  },
+  "authorized_additional_expenditure_usd": 10.0,
+  "recorded_at": "2026-12-23T04:26:08.972754-07:00"
+}

@@ -1,0 +1,8 @@
+{
+  "campaign_id": "IPR-03-integration",
+  "detached": true,
+  "execution_git_sha": "428a3150ff3694d2514c21f2eac34005414c62bc",
+  "invocation_id": "IPR-03-integration-reextract_0000",
+  "stage": "routing_reextraction",
+  "status": "opening_detached_app"
+}

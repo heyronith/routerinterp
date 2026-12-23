@@ -1,0 +1,61 @@
+{
+  "billing_missing_treated_as_zero": false,
+  "billing_present": false,
+  "failed_app_id": "ap-3Ye3tdKpnqWiyeyWIchXDo",
+  "failed_invocation_id": "IPR-03-integration-reextract_0000",
+  "note": "Missing Modal billing for the stopped failed app is not treated as zero. The original timeout reservation remains held. Recovery adds one extra re-extraction timeout hold, still within the owner $10 authorization.",
+  "planned_ceilings_usd": {
+    "cumulative": 6.49,
+    "gpu_engineering_validation": 5.13,
+    "routing_reextraction": 1.36
+  },
+  "project_ledger": {
+    "consumed_usd": 37.69384748,
+    "reserved": {
+      "IPR-03-integration-reextract_0000": 1.352724
+    },
+    "reserved_usd": 1.352724
+  },
+  "recorded_at_utc": "2026-12-23T12:24:34.612881+00:00",
+  "recovery_ceilings_usd": {
+    "cumulative": 7.85,
+    "gpu_engineering_validation": 5.13,
+    "owner_authorization": 10.0,
+    "routing_reextraction": 2.72
+  },
+  "relaunch_invocation_id": "IPR-03-integration-reextract_0000-r2",
+  "stage_ledger": {
+    "campaigns": {
+      "IPR-03-integration": {
+        "invocations": {
+          "IPR-03-integration-reextract_0000": {
+            "reserved_usd": "1.352724",
+            "settled_usd": null,
+            "status": "reserved"
+          }
+        },
+        "output_path": "ipr03_r5_1/routing_reextraction/IPR-03-integration"
+      }
+    },
+    "ceiling_usd": "2.72",
+    "committed_usd": "1.352724",
+    "stage": "routing_reextraction"
+  },
+  "stage_limits_used_for_launch": {
+    "gpu_engineering_validation": {
+      "ceiling_usd": 5.13,
+      "gpu": "L40S",
+      "hourly_usd": 2.563056,
+      "resource": "gpu",
+      "timeout_seconds": 3600
+    },
+    "routing_reextraction": {
+      "ceiling_usd": 2.72,
+      "gpu": "L40S",
+      "hourly_usd": 2.563056,
+      "resource": "gpu",
+      "timeout_seconds": 1900
+    }
+  },
+  "unresolved_hold_usd": 1.352724
+}

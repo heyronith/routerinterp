@@ -120,10 +120,11 @@ def production_payload(
     chunk: dict[str, Any],
     plan: dict[str, Any],
     resume: bool,
+    invocation_id: str | None = None,
 ) -> dict[str, Any]:
     payload: dict[str, Any] = {
         "campaign_id": CAMPAIGN_ID,
-        "invocation_id": f"{CAMPAIGN_ID}-{chunk['chunk_id']}",
+        "invocation_id": invocation_id or f"{CAMPAIGN_ID}-{chunk['chunk_id']}",
         "resume_authorized": resume,
         "assigned_chunk": chunk["chunk_id"],
         "chunk_plan": list(plan["chunks"]),
@@ -307,12 +308,18 @@ def _launch_paid_stage(
     output = Path(state_dir) / stage
     output.mkdir(parents=True, exist_ok=True)
     completed = []
-    ceiling = float(budget["stages"][launch_name]["ceiling_usd"])
+    ceiling = float(
+        budget["stages"][launch_name].get("recovery_ceiling_usd")
+        or budget["stages"][launch_name]["ceiling_usd"]
+    )
     spent = _settled_from_markers(output)
     reserved_open = 0.0
     last_result: dict[str, Any] | None = None
     for chunk in plan["chunks"]:
-        invocation_id = f"{CAMPAIGN_ID}-{chunk['chunk_id']}"
+        invocation_id = str(
+            (launch_kwargs.get("invocation_ids") or {}).get(chunk["chunk_id"])
+            or f"{CAMPAIGN_ID}-{chunk['chunk_id']}"
+        )
         marker = output / f"{chunk['chunk_id']}.json"
         if marker.is_file():
             saved = json.loads(marker.read_text(encoding="utf-8"))
@@ -329,7 +336,8 @@ def _launch_paid_stage(
             float(budget["stages"][launch_name]["timeout_cost_usd"]),
         )
         campaign_spent = _campaign_settled_usd(state_dir)
-        if campaign_spent + reserved_open + reservation > (
+        unresolved_hold = float(launch_kwargs.get("unresolved_hold_usd") or 0.0)
+        if campaign_spent + unresolved_hold + reserved_open + reservation > (
             OWNER_ADDITIONAL_EXPENDITURE_USD + 1e-12
         ):
             raise PreflightError(
@@ -338,9 +346,18 @@ def _launch_paid_stage(
         if spent + reserved_open + reservation > ceiling + 1e-12:
             raise PreflightError(f"{stage} reservation would exceed the stage ceiling")
         payload = production_payload(
-            stage, chunk=chunk, plan=plan, resume=bool(completed)
+            stage,
+            chunk=chunk,
+            plan=plan,
+            resume=bool(completed),
+            invocation_id=invocation_id,
         )
         reserved_open += reservation
+        launcher_kwargs = {
+            key: value
+            for key, value in launch_kwargs.items()
+            if key not in {"invocation_ids", "unresolved_hold_usd"}
+        }
         try:
             result = launcher(
                 launch_name,
@@ -348,7 +365,7 @@ def _launch_paid_stage(
                 campaign_id=CAMPAIGN_ID,
                 payload=payload,
                 reservation_usd=reservation,
-                **launch_kwargs,
+                **launcher_kwargs,
             )
         except Exception:
             reserved_open -= reservation
@@ -467,7 +484,13 @@ def execute_campaign(
                     workload=workload[key],
                     budget=budget,
                     interrupt_after=interrupt_after,
-                    launch_kwargs=launch_kwargs,
+                    launch_kwargs={
+                        **launch_kwargs,
+                        "invocation_ids": dict(state.get("invocation_ids") or {}),
+                        "unresolved_hold_usd": float(
+                            state.get("unresolved_hold_usd") or 0.0
+                        ),
+                    },
                 )
             else:
                 summary = _local_stage(stage, state_dir)

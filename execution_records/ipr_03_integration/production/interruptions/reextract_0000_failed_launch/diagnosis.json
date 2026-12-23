@@ -1,0 +1,17 @@
+{
+  "invocation_id": "IPR-03-integration-reextract_0000",
+  "app_id": "ap-3Ye3tdKpnqWiyeyWIchXDo",
+  "function_call_id": null,
+  "failure": "The local campaign process ended while the detached Modal app was building images. launch_intent.json recorded opening_detached_app, but app_identity.json was written only after app.run(detach=True) returned. The worker was never spawned.",
+  "contributing_causes": [
+    "The launcher was started as a background job of a short-lived local shell and did not ignore SIGHUP or start a new session.",
+    "Launch identities were persisted after detached-app startup completed, so a startup interruption left recovery without an app ID."
+  ],
+  "corrections": [
+    "Persist the Modal app ID as soon as it is observable during detached-app startup.",
+    "Ignore SIGHUP and launch the campaign in a new session that survives local interruption.",
+    "Relaunch with invocation identity IPR-03-integration-reextract_0000-r2 after verifying the original app is stopped and no worker was spawned."
+  ],
+  "billing": "Modal billing rows for the stopped app are still absent and are not treated as zero.",
+  "unresolved_reservation_hold_usd": 1.352724
+}

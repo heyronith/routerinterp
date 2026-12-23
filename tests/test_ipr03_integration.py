@@ -79,12 +79,19 @@ def _project_ledger(path: Path) -> Path:
     path.parent.mkdir(parents=True, exist_ok=True)
     source = ROOT / "results" / "budget_ledger.json"
     if source.is_file():
-        path.write_text(source.read_text(encoding="utf-8"), encoding="utf-8")
+        ledger = json.loads(source.read_text(encoding="utf-8"))
     else:
-        path.write_text(
-            json.dumps({"reserved": {}, "consumed": {}}, indent=2) + "\n",
-            encoding="utf-8",
-        )
+        ledger = {"reserved": {}, "consumed": {}}
+    for bucket in ("reserved", "consumed"):
+        rows = dict(ledger.get(bucket) or {})
+        ledger[bucket] = {
+            key: value
+            for key, value in rows.items()
+            if not str(key).startswith("IPR-03-integration")
+        }
+    ledger["reserved_usd"] = float(sum(ledger["reserved"].values()))
+    ledger["consumed_usd"] = float(sum(ledger["consumed"].values()))
+    path.write_text(json.dumps(ledger, indent=2) + "\n", encoding="utf-8")
     return path
 
 
@@ -208,10 +215,17 @@ def test_integration_ceilings_cover_timeout_reservations() -> None:
         assert block["ceiling_usd"] + 1e-12 >= block["n_invocations"] * timeout_cost
         reserved = invocation_reservation(stage, timeout_cost, limits=limits[stage])
         assert reserved == pytest.approx(timeout_cost)
+        assert limits[stage]["ceiling_usd"] == pytest.approx(
+            block["recovery_ceiling_usd"]
+        )
     assert budget["paid_execution_authorized"] is False
     assert budget["cumulative_ceiling_usd"] == pytest.approx(
         budget["stages"]["routing_reextraction"]["ceiling_usd"]
         + budget["stages"]["gpu_engineering_validation"]["ceiling_usd"]
+    )
+    assert budget["recovery_cumulative_ceiling_usd"] <= 10.0
+    assert budget["stages"]["routing_reextraction"]["recovery_ceiling_usd"] == (
+        pytest.approx(2.72)
     )
 
 
@@ -458,13 +472,23 @@ def test_production_campaign_uses_launcher_lifecycle_and_gates(
     exhausted = tmp_path / "budget"
     exhausted.mkdir()
     limits = integration_stage_limits()["routing_reextraction"]
+    timeout_cost = float(limits["timeout_seconds"]) / 3600.0 * float(
+        limits["hourly_usd"]
+    )
     reserve_invocation(
         "routing_reextraction",
         campaign_id="IPR-03-integration",
         invocation_id="IPR-03-integration-prior",
-        reservation_usd=float(limits["timeout_seconds"])
-        / 3600.0
-        * float(limits["hourly_usd"]),
+        reservation_usd=timeout_cost,
+        ledger_dir=exhausted / "ledgers",
+        ceiling_usd=float(limits["ceiling_usd"]),
+        limits=limits,
+    )
+    reserve_invocation(
+        "routing_reextraction",
+        campaign_id="IPR-03-integration",
+        invocation_id="IPR-03-integration-prior-hold",
+        reservation_usd=timeout_cost,
         ledger_dir=exhausted / "ledgers",
         ceiling_usd=float(limits["ceiling_usd"]),
         limits=limits,

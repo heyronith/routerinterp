@@ -946,6 +946,43 @@ def launch_stage(
                 "status": "opening_detached_app",
             },
         )
+        watcher_stop = {"stop": False}
+
+        def _persist_observed_app_id() -> None:
+            from routerinterp.execution.modal_cancel import is_modal_app_id
+
+            while not watcher_stop["stop"]:
+                observed = str(getattr(app, "app_id", "") or "")
+                if is_modal_app_id(observed):
+                    identity = {
+                        "app_id": observed,
+                        "function_call_id": None,
+                        "invocation_id": invocation_id,
+                        "campaign_id": campaign_id,
+                        "execution_git_sha": execution_git_sha,
+                        "detached": True,
+                        "status": "app_id_observed_during_startup",
+                    }
+                    persist(
+                        "launch_intent.json",
+                        {
+                            "stage": stage,
+                            **identity,
+                        },
+                    )
+                    persist("app_identity.json", identity)
+                    return
+                time.sleep(0.05)
+
+        import threading
+        import time
+
+        watcher = threading.Thread(
+            target=_persist_observed_app_id,
+            name="ipr03-app-id-watcher",
+            daemon=True,
+        )
+        watcher.start()
         try:
             app_id = open_detached_app_context(app)
         except BaseException as exc:
@@ -974,6 +1011,8 @@ def launch_stage(
                 },
             )
             raise
+        finally:
+            watcher_stop["stop"] = True
         live_backend.last_app_id = app_id
         try:
             persist_app_identity = {

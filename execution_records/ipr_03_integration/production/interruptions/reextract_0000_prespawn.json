@@ -1,0 +1,23 @@
+{
+  "campaign_id": "IPR-03-integration",
+  "invocation_id": "IPR-03-integration-reextract_0000",
+  "stage": "routing_reextraction",
+  "execution_sha": "428a3150ff3694d2514c21f2eac34005414c62bc",
+  "interruption": "local campaign process ended during detached app image build, before app identity or function-call identity was persisted",
+  "app_id": "ap-3Ye3tdKpnqWiyeyWIchXDo",
+  "function_call_id": null,
+  "worker_spawned": false,
+  "containers_observed": 0,
+  "remote_reextraction_output_present": false,
+  "remote_integrated_output_present": false,
+  "duplicate_worker_launched": false,
+  "app_stop": {
+    "verified": true,
+    "state": "STOPPED",
+    "stopped_at_utc": "2026-12-23T11:27:28.672539+00:00"
+  },
+  "billing_status": "missing_not_treated_as_zero",
+  "reservation_usd": 1.352724,
+  "scientific_checkpoint": null,
+  "recovery_plan": "Settle measured billing when Modal rows appear, archive the pre-spawn lifecycle, then relaunch the same remaining-campaign invocation from a durable local process."
+}

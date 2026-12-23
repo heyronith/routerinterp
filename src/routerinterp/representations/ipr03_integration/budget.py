@@ -34,12 +34,19 @@ def integration_budget() -> dict[str, Any]:
         # stage ceiling must cover every chunk reservation before settlement.
         reserved = _ceil_cents(n_chunks * timeout_cost(timeout))
         ceiling = max(_ceil_cents(projected * 1.5), reserved)
+        # The failed re-extraction launch retains its timeout reservation until
+        # Modal billing appears. Recovery therefore needs one extra timeout hold
+        # on that stage, still inside the owner $10 authorization.
+        recovery_ceiling = ceiling
+        if stage_name == "routing_reextraction":
+            recovery_ceiling = _ceil_cents(ceiling + timeout_cost(timeout))
         stages[stage_name] = {
             "projected_usd": projected,
             "n_invocations": n_chunks,
             "timeout_seconds": timeout,
             "timeout_cost_usd": timeout_cost(timeout),
             "ceiling_usd": ceiling,
+            "recovery_ceiling_usd": recovery_ceiling,
             "resource": block["resource"],
         }
     stages["integrated_routing_and_natural_contrasts"] = {
@@ -56,10 +63,16 @@ def integration_budget() -> dict[str, Any]:
         stages["routing_reextraction"]["ceiling_usd"]
         + stages["gpu_engineering_validation"]["ceiling_usd"]
     )
+    recovery_cumulative = (
+        stages["routing_reextraction"]["recovery_ceiling_usd"]
+        + stages["gpu_engineering_validation"]["recovery_ceiling_usd"]
+    )
     return {
         "paid_execution_authorized": PAID_EXECUTION_AUTHORIZED,
         "stages": stages,
         "cumulative_ceiling_usd": cumulative,
+        "recovery_cumulative_ceiling_usd": recovery_cumulative,
+        "owner_additional_expenditure_usd": 10.0,
         "outstanding_benchmark_usd": 0.0,
         "note": (
             "Ceilings cover projected cost and the fail-closed timeout reservation "
@@ -76,7 +89,7 @@ def integration_stage_limits() -> dict[str, dict[str, Any]]:
             continue
         limits[stage] = {
             "timeout_seconds": int(block["timeout_seconds"]),
-            "ceiling_usd": float(block["ceiling_usd"]),
+            "ceiling_usd": float(block["recovery_ceiling_usd"]),
             "hourly_usd": GPU_HOURLY_USD,
             "resource": "gpu",
             "gpu": "L40S",

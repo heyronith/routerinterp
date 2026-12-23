@@ -751,6 +751,16 @@ def test_paid_authorization_and_ledger_unchanged():
         completion_run = "IPR-03-R5_7-production-1"
         completion_cost = float(ledger["consumed"].get(completion_run, 0.0))
         assert completion_cost <= 13.28611446
+        remaining_consumed = {
+            key: float(value)
+            for key, value in ledger["consumed"].items()
+            if str(key).startswith("IPR-03-integration")
+        }
+        remaining_reserved = {
+            key: float(value)
+            for key, value in ledger["reserved"].items()
+            if str(key).startswith("IPR-03-integration")
+        }
         assert ledger["consumed_usd"] == pytest.approx(
             29.60358935
             + audit_cost
@@ -760,8 +770,14 @@ def test_paid_authorization_and_ledger_unchanged():
             + completion_cost
             + float(ledger["consumed"].get("IPR-03-R5_8-production-1", 0.0))
             + float(ledger["consumed"].get("IPR-03-R5_9-production-1", 0.0))
+            + sum(remaining_consumed.values())
         )
-        assert ledger["reserved"] == {}
+        unexpected_reserved = {
+            key: value
+            for key, value in ledger["reserved"].items()
+            if key not in remaining_reserved
+        }
+        assert unexpected_reserved == {}
     else:
         # The local ledger is excluded from version control.
         assert not ledger_path.exists()

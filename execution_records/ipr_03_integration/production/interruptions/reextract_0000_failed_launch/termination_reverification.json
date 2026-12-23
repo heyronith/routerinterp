@@ -1,0 +1,71 @@
+{
+  "verified_at_utc": "2026-12-23T12:24:10.492389+00:00",
+  "app_id": "ap-3Ye3tdKpnqWiyeyWIchXDo",
+  "function_call_id": null,
+  "independent_cli_list_match": [
+    {
+      "app_id": "ap-3Ye3tdKpnqWiyeyWIchXDo",
+      "description": "routerinterp-ipr03-r5-routing-reextraction",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-12-23 04:26:14-07:00",
+      "stopped_at": "2026-12-23 04:27:28-07:00"
+    }
+  ],
+  "sdk_stop_and_verify_app": {
+    "ok": true,
+    "verified": true,
+    "app_id": "ap-3Ye3tdKpnqWiyeyWIchXDo",
+    "evidence_app_id": "ap-3Ye3tdKpnqWiyeyWIchXDo",
+    "method": "app.stop+info",
+    "state": "STOPPED",
+    "stopped_at": "2026-12-23 11:27:28.672539+00:00",
+    "stopped_by": "ronithworks",
+    "version": null,
+    "app_id_matched": true
+  },
+  "sdk_stop_and_verify_by_app_id": {
+    "ok": true,
+    "verified": true,
+    "app_id": "ap-3Ye3tdKpnqWiyeyWIchXDo",
+    "evidence_app_id": "ap-3Ye3tdKpnqWiyeyWIchXDo",
+    "method": "app.stop+info",
+    "state": "STOPPED",
+    "stopped_at": "2026-12-23 11:27:28.672539+00:00",
+    "stopped_by": "ronithworks",
+    "version": null,
+    "app_id_matched": true
+  },
+  "cli_stop_and_verify": {
+    "ok": false,
+    "verified": false,
+    "app_id": "ap-3Ye3tdKpnqWiyeyWIchXDo",
+    "method": "cli:modal app stop+info",
+    "error": "modal app stop failed rc=1: App is already stopped. (Stopped at 2026-12-23 04:27:28-07:00 by 'ronithworks').",
+    "stop_command": [
+      "/Users/ronny/.local/bin/modal",
+      "app",
+      "stop",
+      "-y",
+      "ap-3Ye3tdKpnqWiyeyWIchXDo"
+    ]
+  },
+  "containers_raw": "                          Active Containers in environment:                     \n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n\u2503 Container ID                  \u2503 App ID                    \u2503 App Name \u2503 Start T\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n",
+  "containers_observed": 0,
+  "billing": {
+    "ok": false,
+    "app_id": "ap-3Ye3tdKpnqWiyeyWIchXDo",
+    "measured_usd": null,
+    "present": false,
+    "source": "modal_billing_unique_object_id_hourly_recent"
+  },
+  "billing_missing_treated_as_zero": false,
+  "unresolved_reservation_hold_usd": 1.352724,
+  "worker_spawned": false,
+  "volume_outputs_present": false,
+  "volume_paths_checked": [
+    "ipr03_r5_1/routing_reextraction/IPR-03-integration",
+    "ipr03_r5_1/routing_integrated/IPR-03-integration",
+    "ipr03_r5_1/gpu_engineering_validation/IPR-03-integration"
+  ]
+}
