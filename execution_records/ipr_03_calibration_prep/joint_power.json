@@ -1,0 +1,32 @@
+{
+  "alpha": 0.05,
+  "conservative_effective_n": 48,
+  "inference_rule": "Intersection-union over the three selected doses, with topic-clustered prompt inference. Family-wise type I error remains at most alpha.",
+  "joint_power_meets_target_under_independence": false,
+  "joint_power_meets_target_under_perfect_correlation": true,
+  "joint_three_dose_independent": 0.6986369806012994,
+  "joint_three_dose_perfectly_correlated": 0.8873273271055905,
+  "n_prompts": 48,
+  "n_topics": 48,
+  "note": "Topic-clustered power uses n_topics as a conservative effective sample size. Prospective evaluation remains locked.",
+  "ok": true,
+  "planning_mean": 0.02,
+  "planning_sd": 0.04297657332203357,
+  "prompt_level_power": {
+    "approx_mde_80": 0.017699783353943562,
+    "approx_power": 0.8873273271055905,
+    "critical_value": 2.01174018473027,
+    "n_eff": 48.0,
+    "standard_error": 0.006203134044080943
+  },
+  "target_power": 0.8,
+  "topic_clustered_power": {
+    "approx_mde_80": 0.017699783353943562,
+    "approx_power": 0.8873273271055905,
+    "critical_value": 2.01174018473027,
+    "n_eff": 48.0,
+    "standard_error": 0.006203134044080943
+  },
+  "unit_prompt": "prompt",
+  "unit_topic": "topic_cluster"
+}

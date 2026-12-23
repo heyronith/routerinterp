@@ -1,0 +1,11 @@
+{
+  "corrected_natural_contrasts_sha256": "9f3c41f6e3e3ddde33984f42136390dbdbb4720a5ec9e5bf0d57179671f7949a",
+  "engineering_result_sha256": "21d1db9242707f5d1354de3ef7c92250fac9d7b562bb387e9950ad123a97110e",
+  "original_negative_results_preserved": true,
+  "production_engineering_dose_grid": [
+    0.25,
+    1.125,
+    2.0
+  ],
+  "scientific_thresholds_preserved": true
+}

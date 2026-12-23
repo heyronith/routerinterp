@@ -1,0 +1,42 @@
+{
+  "ceiling_covers_timeout_reservation": true,
+  "ok": true,
+  "paid_execution_authorized": false,
+  "projected_usd_total": 0.8936735135999481,
+  "proposed_ceiling_usd": 2.0,
+  "prospective_evaluation_included": false,
+  "scope": "calibration_campaign_only",
+  "seconds_per_forward": 0.7621863453750004,
+  "stages": {
+    "jacobian_construction": {
+      "n_forward_equivalents": 384.0,
+      "n_invocations": 1,
+      "projected_usd": 0.26400831344588527,
+      "projected_wall_seconds": 370.8190255715002,
+      "timeout_reservation_usd": 0.5280166268917705
+    },
+    "magnitude_calibration": {
+      "n_forward_equivalents": 16.0,
+      "n_invocations": 1,
+      "projected_usd": 0.04434513555043586,
+      "projected_wall_seconds": 62.28599296370001,
+      "timeout_reservation_usd": 0.08869027110087171
+    },
+    "numerical_policy_comparison": {
+      "n_forward_equivalents": 288.0,
+      "n_invocations": 1,
+      "projected_usd": 0.2067048757340289,
+      "projected_wall_seconds": 290.33214749990015,
+      "timeout_reservation_usd": 0.4134097514680578
+    },
+    "policy_gradient_verification": {
+      "n_forward_equivalents": 576.0,
+      "n_invocations": 1,
+      "projected_usd": 0.378615188869598,
+      "projected_wall_seconds": 531.7927817147003,
+      "timeout_reservation_usd": 0.757230377739196
+    }
+  },
+  "timeout_reservation_usd_total": 1.7873470271998961,
+  "usd_per_second": 0.00071196
+}

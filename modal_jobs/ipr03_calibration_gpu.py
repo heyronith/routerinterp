@@ -1,0 +1,175 @@
+"""Modal GPU entry for IPR-03 calibration. Paid execution remains refused."""
+
+from __future__ import annotations
+
+from typing import Any
+
+from routerinterp.execution.budget import PreflightError, function_kwargs_from_spec
+from routerinterp.execution.budget_types import ResourceSpec
+from routerinterp.execution.modal_cancel import stop_and_verify_by_app_id
+from routerinterp.fidelity.calibration_runtime import (
+    attach_current_source_to_existing_image,
+)
+from routerinterp.representations.ipr03_calibration.authorization import (
+    CALIBRATION_EXECUTE_ENV,
+    require_calibration_authorized,
+)
+from routerinterp.representations.ipr03_calibration.spec import (
+    GPU_APP_NAME,
+    GPU_TIMEOUT_SECONDS,
+    GPU_TYPE,
+    MODAL_VOLUME_MOUNT,
+    MODAL_VOLUME_NAME,
+    PINNED_PATH_C_IMAGE_ID,
+    TASK_ID,
+)
+from routerinterp.representations.ipr03_calibration.worker import (
+    run_calibration_worker,
+)
+from routerinterp.representations.ipr03_r4.spec import PAID_EXECUTE_ENV
+from routerinterp.representations.t011_r2.t010_reuse import poll_function_call
+
+try:
+    import modal
+except ImportError:  # pragma: no cover
+    modal = None  # type: ignore[assignment]
+
+APP_NAME = GPU_APP_NAME
+
+GPU_SPEC = ResourceSpec(
+    cpu_cores=4.0,
+    memory_gib=48.0,
+    gpu=GPU_TYPE,
+    max_runtime_seconds=GPU_TIMEOUT_SECONDS,
+    startup_overhead_seconds=300.0,
+    scaledown_window_seconds=10.0,
+    startup_timeout_seconds=300.0,
+    max_containers=1,
+    min_containers=0,
+    retries=0,
+    network_egress_gib=2.0,
+    storage_gib_months=2.0,
+    single_use_containers=True,
+)
+
+_gpu_runtime: dict[str, Any] | None = None
+_app_run_cm: Any | None = None
+_app_run_active = False
+
+
+def gpu_calibration_worker(payload: dict[str, Any]) -> dict[str, Any]:
+    require_calibration_authorized()
+    if payload.get("stage") == "prospective_positive_control":
+        raise PreflightError(
+            "48-prompt prospective evaluation remains locked until calibration "
+            "evidence is independently reviewed"
+        )
+    if payload.get("t013") or payload.get("sealed_test"):
+        raise PreflightError("calibration worker refuses T013 and sealed-test access")
+    return run_calibration_worker(payload, require_paid_authorization=True)
+
+
+def close_detached_app_context() -> None:
+    global _app_run_cm, _app_run_active
+    cm = _app_run_cm
+    _app_run_cm = None
+    _app_run_active = False
+    if cm is not None:
+        cm.__exit__(None, None, None)
+
+
+def open_detached_app_context(app: Any) -> str:
+    global _app_run_cm, _app_run_active
+    from routerinterp.execution.modal_cancel import is_modal_app_id
+
+    if _app_run_active:
+        raise PreflightError("detached app.run context is already active")
+    cm = app.run(detach=True)
+    cm.__enter__()
+    _app_run_cm = cm
+    _app_run_active = True
+    app_id = str(getattr(app, "app_id", "") or "")
+    if not is_modal_app_id(app_id):
+        close_detached_app_context()
+        raise RuntimeError(f"missing Modal app_id after detach: {app_id!r}")
+    return app_id
+
+
+def build_image() -> Any:
+    """Reuse the validated Path-C pinned image."""
+    if modal is None:
+        raise RuntimeError("modal is not installed")
+    image = modal.Image.from_id(PINNED_PATH_C_IMAGE_ID)
+    return attach_current_source_to_existing_image(image)
+
+
+def get_gpu_runtime() -> dict[str, Any]:
+    global _gpu_runtime
+    if _gpu_runtime is not None:
+        return _gpu_runtime
+    if modal is None:
+        raise RuntimeError("modal is not installed")
+    require_calibration_authorized()
+    image = build_image()
+    volume = modal.Volume.from_name(MODAL_VOLUME_NAME, create_if_missing=False)
+    app = modal.App(name=APP_NAME)
+    kwargs = function_kwargs_from_spec(GPU_SPEC)
+    registered = app.function(
+        image=image,
+        **kwargs,
+        volumes={MODAL_VOLUME_MOUNT: volume},
+        env={
+            "ROUTERINTERP_ROOT": "/root",
+            PAID_EXECUTE_ENV: "1",
+            CALIBRATION_EXECUTE_ENV: "1",
+        },
+    )(gpu_calibration_worker)
+    _gpu_runtime = {"app": app, "orchestrator": registered, "volume": volume}
+    return _gpu_runtime
+
+
+def launch_detached_gpu_calibration(payload: dict[str, Any]) -> dict[str, Any]:
+    require_calibration_authorized()
+    if modal is None:
+        raise RuntimeError("modal is not installed")
+    global _gpu_runtime
+    close_detached_app_context()
+    _gpu_runtime = None
+    runtime = get_gpu_runtime()
+    volume = runtime["volume"]
+    volume.hydrate()
+    volume.info()
+    app_id = open_detached_app_context(runtime["app"])
+    try:
+        call = runtime["orchestrator"].spawn(payload)
+        function_call_id = str(
+            getattr(call, "object_id", None) or getattr(call, "call_id", "") or call
+        )
+        if not function_call_id:
+            raise RuntimeError("Modal spawn returned no function_call_id")
+    except BaseException:
+        close_detached_app_context()
+        raise
+    return {
+        "ok": True,
+        "app_id": app_id,
+        "function_call_id": function_call_id,
+        "app_name": APP_NAME,
+        "task": TASK_ID,
+        "detached": True,
+        "placeholder": False,
+        "not_t013_science": True,
+        "pinned_image_id": PINNED_PATH_C_IMAGE_ID,
+        "billing": {"status": "pending_capture_after_termination"},
+        "retrieve": {"status": "pending_after_termination"},
+        "stop_and_verify": stop_and_verify_by_app_id.__name__,
+        "monitor": poll_function_call.__name__,
+    }
+
+
+def monitor_gpu_calibration(function_call_id: str, *, timeout_seconds: float) -> Any:
+    return poll_function_call(function_call_id, timeout_seconds=timeout_seconds)
+
+
+def stop_and_verify(app_id: str) -> dict[str, Any]:
+    return stop_and_verify_by_app_id(app_id)

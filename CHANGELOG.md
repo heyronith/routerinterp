@@ -4,6 +4,17 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### IPR-03 — Calibration-campaign production path (2026-12-23)
+
+- Prepared pretrained routing-Jacobian construction, numerical-policy
+  comparison and magnitude calibration on the authenticated Path-C checkpoint.
+- Froze model parameters for Jacobian construction, verified gradients under
+  each numerical policy, and recorded explicit TF32/FP32 settings, baseline
+  equivalence thresholds and peak-memory measurement.
+- Rebalanced discovery partitions for topic-dependent power, locked the
+  48-prompt prospective evaluation, and proposed a bounded calibration-only
+  expenditure ceiling. Paid execution remains disabled.
+
 ### IPR-03 — Positive-control and numerical-precision remediation (2026-12-23)
 
 - Corrected the Student-t fallback that substituted 1.96 when SciPy was

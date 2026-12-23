@@ -1,0 +1,114 @@
+{
+  "all_policy_gradients_agreed": true,
+  "comparison": {
+    "baseline_equivalence": {
+      "eligible_policies": [
+        "bf16_incumbent",
+        "selective_fp32_intervention_pathway",
+        "full_fp32"
+      ],
+      "ok": true,
+      "policies": {
+        "bf16_incumbent": {
+          "baseline_state_cosine_ok": true,
+          "eligible_on_baseline_equivalence": true,
+          "mean_selection_margin": 0.176605224609375,
+          "routing_tvd_ok": true,
+          "top2_identity_ok": true
+        },
+        "full_fp32": {
+          "baseline_state_cosine_ok": true,
+          "eligible_on_baseline_equivalence": true,
+          "mean_selection_margin": 0.17695698638757068,
+          "routing_tvd_ok": true,
+          "top2_identity_ok": true
+        },
+        "selective_fp32_intervention_pathway": {
+          "baseline_state_cosine_ok": true,
+          "eligible_on_baseline_equivalence": true,
+          "mean_selection_margin": 0.17653512954711914,
+          "routing_tvd_ok": true,
+          "top2_identity_ok": true
+        }
+      },
+      "routing_effects_used": false,
+      "thresholds": {
+        "baseline_routing_tvd_max": 0.05,
+        "baseline_state_cosine_min": 0.99,
+        "baseline_top2_match_min": 0.95
+      }
+    },
+    "peak_memory": {
+      "cuda_available": false,
+      "limit_gib": 43.2,
+      "note": "Peak GPU memory is measured only on CUDA execution.",
+      "ok": true,
+      "peak_allocated_gib": null,
+      "peak_reserved_gib": null,
+      "within_limit": null
+    }
+  },
+  "freeze": {
+    "any_parameter_requires_grad": false,
+    "n_parameters_frozen": 76,
+    "ok": true
+  },
+  "ok": true,
+  "pretrained_execution_performed": false,
+  "scope": "cpu_fixture_validation_of_implementation",
+  "settings": {
+    "after": {
+      "cuda_available": false,
+      "float32_matmul_precision": "highest",
+      "tf32_cudnn_allowed": false,
+      "tf32_matmul_allowed": false
+    },
+    "before": {
+      "cuda_available": false,
+      "float32_matmul_precision": "highest",
+      "tf32_cudnn_allowed": true,
+      "tf32_matmul_allowed": false
+    },
+    "ok": true,
+    "requested": {
+      "float32_matmul_precision": "highest",
+      "tf32_cudnn_allowed": false,
+      "tf32_matmul_allowed": false
+    }
+  },
+  "verification": [
+    {
+      "agreed": true,
+      "epsilon": 0.6,
+      "finite_difference": 0.024976978699366253,
+      "gradient_norm": 0.02514506324509783,
+      "ok": true,
+      "parameters_frozen": true,
+      "policy": "bf16_incumbent",
+      "relative_error": 0.006684594271774039,
+      "sign_agreement": true
+    },
+    {
+      "agreed": true,
+      "epsilon": 0.001,
+      "finite_difference": 0.02512335777282715,
+      "gradient_norm": 0.025128911312206133,
+      "ok": true,
+      "parameters_frozen": true,
+      "policy": "selective_fp32_intervention_pathway",
+      "relative_error": 0.00022100198890378353,
+      "sign_agreement": true
+    },
+    {
+      "agreed": true,
+      "epsilon": 0.001,
+      "finite_difference": 0.025153160095214844,
+      "gradient_norm": 0.025151567325207465,
+      "ok": true,
+      "parameters_frozen": true,
+      "policy": "full_fp32",
+      "relative_error": 6.332686892966078e-05,
+      "sign_agreement": true
+    }
+  ]
+}
