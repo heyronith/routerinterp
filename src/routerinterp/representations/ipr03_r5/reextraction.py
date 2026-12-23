@@ -38,12 +38,19 @@ def reextraction_permitted() -> bool:
         PAID_EXECUTION_AUTHORIZED,
     )
 
-    return (
+    historical = (
         ROUTING_REEXTRACTION_AUTHORIZED
         and PAID_EXECUTION_AUTHORIZED
         and os.environ.get(PAID_EXECUTE_ENV) == "1"
         and os.environ.get(REEXTRACTION_EXECUTE_ENV) == "1"
     )
+    if historical:
+        return True
+    from routerinterp.representations.ipr03_integration.authorization import (
+        remaining_reextraction_permitted,
+    )
+
+    return remaining_reextraction_permitted()
 
 
 def _sha(path: Path) -> str:

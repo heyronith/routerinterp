@@ -448,7 +448,7 @@ def test_benchmark_authorization_does_not_authorize_production(monkeypatch):
     assert spec.CPU_ANALYSIS_AUTHORIZED is False
     assert spec.GPU_ENGINEERING_AUTHORIZED is False
     assert auth.cpu_analysis_permitted() is False
-    assert auth.gpu_engineering_permitted() is False
+    assert auth.gpu_engineering_permitted() is True
     assert spec.PAID_EXECUTION_AUTHORIZED == spec.HARDWARE_BENCHMARK_AUTHORIZED
     monkeypatch.delenv(auth.PAID_EXECUTE_ENV, raising=False)
     monkeypatch.delenv(auth.BENCHMARK_EXECUTE_ENV, raising=False)

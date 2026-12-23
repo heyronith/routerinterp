@@ -12,6 +12,10 @@ from typing import Any
 
 from routerinterp.execution.budget import PreflightError
 from routerinterp.representations.ipr03_integration import CAMPAIGN_ID
+from routerinterp.representations.ipr03_integration.authorization import (
+    remaining_campaign_paid_permitted,
+    require_remaining_campaign_authorized,
+)
 from routerinterp.representations.ipr03_integration.budget import integration_budget
 from routerinterp.representations.ipr03_integration.gates import (
     evaluate_final_engineering_gates,
@@ -29,7 +33,6 @@ from routerinterp.representations.ipr03_integration.workload import workload_ass
 from routerinterp.representations.ipr03_prelaunch.campaign import write_failure_artifact
 from routerinterp.representations.ipr03_prelaunch.spec import (
     ENGINEERING_DOSE_GRID,
-    PAID_EXECUTION_AUTHORIZED,
     SEALED_TEST_ACCESSED,
     T013_STARTED,
 )
@@ -38,6 +41,7 @@ from routerinterp.representations.ipr03_r4.benchmark import (
 )
 from routerinterp.representations.ipr03_r5.campaign import campaign_output_path
 
+OWNER_ADDITIONAL_EXPENDITURE_USD = 10.0
 Launcher = Callable[..., dict[str, Any]]
 
 STAGES = (
@@ -72,7 +76,7 @@ def load_state(state_dir: Path) -> dict[str, Any]:
         return {
             "campaign_id": CAMPAIGN_ID,
             "stages": {stage: {"status": "pending"} for stage in STAGES},
-            "paid_execution_authorized": PAID_EXECUTION_AUTHORIZED,
+            "paid_execution_authorized": remaining_campaign_paid_permitted(),
             "t013_executed": False,
             "sealed_test_accessed": SEALED_TEST_ACCESSED,
         }
@@ -279,6 +283,15 @@ def _settled_from_markers(output: Path) -> float:
     return total
 
 
+def _campaign_settled_usd(state_dir: Path) -> float:
+    total = 0.0
+    for stage in LAUNCH_STAGE:
+        output = Path(state_dir) / stage
+        if output.is_dir():
+            total += _settled_from_markers(output)
+    return total
+
+
 def _launch_paid_stage(
     stage: str,
     *,
@@ -315,6 +328,13 @@ def _launch_paid_stage(
             ceiling,
             float(budget["stages"][launch_name]["timeout_cost_usd"]),
         )
+        campaign_spent = _campaign_settled_usd(state_dir)
+        if campaign_spent + reserved_open + reservation > (
+            OWNER_ADDITIONAL_EXPENDITURE_USD + 1e-12
+        ):
+            raise PreflightError(
+                "reservation would exceed the $10 additional expenditure authorization"
+            )
         if spent + reserved_open + reservation > ceiling + 1e-12:
             raise PreflightError(f"{stage} reservation would exceed the stage ceiling")
         payload = production_payload(
@@ -404,16 +424,15 @@ def execute_campaign(
     if launcher is None and backend is not None:
         launcher = production_launcher
     if launcher is None:
-        if not PAID_EXECUTION_AUTHORIZED:
-            error = PreflightError(
-                "remaining campaign refused: paid execution is not authorized"
-            )
+        try:
+            require_remaining_campaign_authorized()
+        except PreflightError as error:
             write_failure_artifact(
                 state_dir / "launch_refused.json",
                 stage="campaign_launch",
                 error=error,
             )
-            raise error
+            raise
         launcher = production_launcher
     state = load_state(state_dir)
     workload = workload_assessment()

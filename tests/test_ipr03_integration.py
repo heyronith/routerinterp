@@ -328,11 +328,14 @@ def test_t013_analysis_path_enforces_locks_without_execution() -> None:
     }
 
 
-def test_live_campaign_entry_fails_closed(tmp_path: Path) -> None:
-    with pytest.raises(PreflightError, match="paid execution is not authorized"):
+def test_live_campaign_entry_fails_closed(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.delenv("IPR03_R4_PAID_EXECUTE", raising=False)
+    monkeypatch.delenv("IPR03_R4_GPU_ENGINEERING_EXECUTE", raising=False)
+    monkeypatch.delenv("ROUTERINTERP_IPR03_R5_1_REEXTRACTION_EXECUTE", raising=False)
+    with pytest.raises(PreflightError):
         execute_campaign(tmp_path / "live")
-    refused = json.loads((tmp_path / "live" / "launch_refused.json").read_text())
-    assert refused["ok"] is False
     from modal_jobs.ipr03_r5_stages import launch_stage
 
     with pytest.raises(PreflightError):
@@ -343,6 +346,29 @@ def test_live_campaign_entry_fails_closed(tmp_path: Path) -> None:
             payload={"record_ids": ["x"]},
             reservation_usd=0.1,
         )
+
+
+def test_owner_authorization_is_recorded_for_remaining_campaign() -> None:
+    from routerinterp.representations.ipr03_integration import authorization as auth
+
+    assert auth.OWNER_LAUNCH_AUTHORIZATION_RECORDED is True
+    assert auth.REMAINING_CAMPAIGN_AUTHORIZED is True
+    assert auth.REMAINING_CAMPAIGN_PAID_EXECUTION_AUTHORIZED is True
+    assert auth.AUTHORIZED_ADDITIONAL_EXPENDITURE_USD == 10.0
+    record = json.loads(
+        (
+            ROOT
+            / "execution_records/ipr_03_integration/production/prelaunch/"
+            / "owner_authorization.json"
+        ).read_text()
+    )
+    assert record["authorized_by"] == "owner"
+    assert record["authorized_additional_expenditure_usd"] == 10.0
+    assert record["principal_scientist_prelaunch_review"] == "passed"
+    assert (
+        record["reviewed_implementation_commit"]
+        == "0a929b35a6a69b1ea4d409d588bf16ba8b2cb6c8"
+    )
 
 
 def test_amendment_pin_is_independent_of_self_reported_hash() -> None:

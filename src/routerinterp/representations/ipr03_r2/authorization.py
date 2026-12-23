@@ -49,12 +49,19 @@ def cpu_analysis_permitted() -> bool:
 
 
 def gpu_engineering_permitted() -> bool:
-    return (
+    r4_permitted = (
         PAID_EXECUTION_AUTHORIZED
         and GPU_ENGINEERING_AUTHORIZED
         and os.environ.get(PAID_EXECUTE_ENV) == "1"
         and os.environ.get(GPU_ENGINEERING_EXECUTE_ENV) == "1"
     )
+    if r4_permitted:
+        return True
+    from routerinterp.representations.ipr03_integration.authorization import (
+        remaining_gpu_engineering_permitted,
+    )
+
+    return remaining_gpu_engineering_permitted()
 
 
 def benchmark_permitted() -> bool:

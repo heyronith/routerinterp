@@ -1,0 +1,35 @@
+{
+  "task": "IPR-03-integration",
+  "authorized_by": "owner",
+  "authorization_text": "I authorize the remaining consolidated IPR-03 campaign with a maximum additional expenditure of $10, including recovery contingencies.\n\nPrincipal-scientist pre-launch review has passed at `0a929b35a6a69b1ea4d409d588bf16ba8b2cb6c8`.\n\nRetain all previously established execution conditions and scientific acceptance criteria.\n\nExecute autonomously. Resolve incidental engineering failures, recover interrupted workloads and resume from verified checkpoints without requesting individual approvals.\n\nThe $6.49 planned ceiling may be exceeded when operationally justified, provided cumulative additional expenditure remains within $10.\n\nDo not unnecessarily recompute completed results, weaken scientific acceptance criteria, access the sealed test partition or execute T013.\n\nReport progress every 15 minutes. Reconcile actual expenditure, verify termination, disable authorization and commit all evidence.\n\nStop for independent IPR-03 scientific clearance or if the $10 authorization would be exceeded.",
+  "authorized_additional_expenditure_usd": 10.0,
+  "planned_ceiling_usd": 6.49,
+  "principal_scientist_prelaunch_review": "passed",
+  "reviewed_implementation_commit": "0a929b35a6a69b1ea4d409d588bf16ba8b2cb6c8",
+  "campaign_id": "IPR-03-integration",
+  "baseline": "0a929b35a6a69b1ea4d409d588bf16ba8b2cb6c8",
+  "remaining_stages": [
+    "routing_reextraction",
+    "integrated_routing_and_natural_contrasts",
+    "pretrained_p2_engineering_validation",
+    "f1_f4_evidence_assembly"
+  ],
+  "authorization_flags": {
+    "REMAINING_CAMPAIGN_AUTHORIZED": true,
+    "REMAINING_CAMPAIGN_PAID_EXECUTION_AUTHORIZED": true,
+    "OWNER_LAUNCH_AUTHORIZATION_RECORDED": true,
+    "PAID_EXECUTION_AUTHORIZED": false,
+    "GPU_ENGINEERING_AUTHORIZED": false,
+    "ROUTING_REEXTRACTION_AUTHORIZED": false,
+    "CPU_ANALYSIS_AUTHORIZED": false,
+    "HARDWARE_BENCHMARK_AUTHORIZED": false,
+    "T013_STARTED": false,
+    "SEALED_TEST_ACCESSED": false
+  },
+  "t013": "not_authorized",
+  "sealed_test_access": "not_authorized",
+  "completed_results": "do_not_recompute",
+  "scientific_acceptance_criteria": "unchanged",
+  "launch_condition": "full CI succeeds at the authorized execution SHA",
+  "recorded_at": "2026-12-23T04:05:00-07:00"
+}
