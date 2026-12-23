@@ -31,7 +31,9 @@ def pair_routing_tvd(signed_difference: Any) -> float:
     if diff.ndim == 1:
         return float(0.5 * np.abs(diff).sum())
     if diff.ndim != 2:
-        raise PreflightError("signed routing difference must be a vector or layer-by-expert matrix")
+        raise PreflightError(
+            "signed routing difference must be a vector or layer-by-expert matrix"
+        )
     layer_tvd = 0.5 * np.abs(diff).sum(axis=1)
     return float(np.mean(layer_tvd))
 

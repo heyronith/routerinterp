@@ -150,7 +150,8 @@ def evaluate_p2f1(result: dict[str, Any]) -> dict[str, Any]:
             float(item.get("realized_norm_relative_error") or 0.0) for item in controls
         ]
         treatment_ok = all(
-            bool(item.get("accepted_dose")) for item in row.get("prompt_realizations") or []
+            bool(item.get("accepted_dose"))
+            for item in row.get("prompt_realizations") or []
         )
         control_ok = all(
             bool((item.get("realized") or {}).get("accepted_dose")) for item in controls
@@ -160,14 +161,24 @@ def evaluate_p2f1(result: dict[str, Any]) -> dict[str, Any]:
                 "dose": float(row["dose"]),
                 "p2f2_treatment_accepted": treatment_ok,
                 "p2f2_control_accepted": control_ok,
-                "p2f1_interpretable_as_accepted_dose": bool(treatment_ok and control_ok),
+                "p2f1_interpretable_as_accepted_dose": bool(
+                    treatment_ok and control_ok
+                ),
                 "n_prompts": len(prompt_masses),
                 "n_controls": len(controls),
                 "control_matching": {
                     "complete": bool(row.get("control_matching_complete")),
-                    "n_matched": int(sum(1 for item in controls if item.get("matched_on_realized_norm"))),
+                    "n_matched": int(
+                        sum(
+                            1
+                            for item in controls
+                            if item.get("matched_on_realized_norm")
+                        )
+                    ),
                     "n_controls": len(controls),
-                    "max_realized_norm_relative_error": max(match_errors) if match_errors else None,
+                    "max_realized_norm_relative_error": (
+                        max(match_errors) if match_errors else None
+                    ),
                     "tolerance": CONTROL_MATCH_ATOL,
                     "within_tolerance": bool(
                         match_errors and max(match_errors) <= CONTROL_MATCH_ATOL
@@ -181,7 +192,9 @@ def evaluate_p2f1(result: dict[str, Any]) -> dict[str, Any]:
                     "paired_prompt_comparison"
                 ),
                 "mean_expert_mass": row.get("abcd", {}).get("expert_mass"),
-                "routing_reproduction_verified": row.get("routing_reproduction_verified"),
+                "routing_reproduction_verified": row.get(
+                    "routing_reproduction_verified"
+                ),
             }
         )
     return {
@@ -219,11 +232,13 @@ def _evaluation_states(root: Path) -> dict[str, Any]:
     record_ids = list(identity["scientific_binding"]["evaluation_record_ids"])
     discovery = load_authenticated_discovery(root)
     index = {str(row["record_id"]): i for i, row in enumerate(discovery["records"])}
-    features = np.asarray(discovery["features_by_iter"][SELECTED_ITERATION], dtype=np.float64)
+    features = np.asarray(
+        discovery["features_by_iter"][SELECTED_ITERATION], dtype=np.float64
+    )
     result = json.loads(
-        (root / PRE_GATE_SOURCE / "engineering_result_before_gate_validation.json").read_text(
-            encoding="utf-8"
-        )
+        (
+            root / PRE_GATE_SOURCE / "engineering_result_before_gate_validation.json"
+        ).read_text(encoding="utf-8")
     )
     expected_norms = [
         float(item["carried_state_norm"])
@@ -232,12 +247,15 @@ def _evaluation_states(root: Path) -> dict[str, Any]:
     states = []
     for rid, expected in zip(record_ids, expected_norms, strict=True):
         if rid not in index:
-            raise PreflightError(f"evaluation record missing from discovery evidence: {rid}")
+            raise PreflightError(
+                f"evaluation record missing from discovery evidence: {rid}"
+            )
         state = features[index[rid]].reshape(-1)
         norm = float(np.linalg.norm(state))
         if abs(norm - expected) > 1e-9:
             raise PreflightError(
-                f"authenticated carried-state norm mismatch for {rid}: {norm} != {expected}"
+                "authenticated carried-state norm mismatch for "
+                f"{rid}: {norm} != {expected}"
             )
         states.append(state)
     return {
@@ -250,7 +268,9 @@ def _evaluation_states(root: Path) -> dict[str, Any]:
     }
 
 
-def _measure_dose(states: list[np.ndarray], direction: np.ndarray, dose: float) -> dict[str, Any]:
+def _measure_dose(
+    states: list[np.ndarray], direction: np.ndarray, dose: float
+) -> dict[str, Any]:
     rows = []
     for index, state in enumerate(states):
         measured = realized_bf16_perturbation(state, direction * float(dose))
@@ -276,7 +296,9 @@ def diagnose_p2f2(root: Path, result: dict[str, Any]) -> dict[str, Any]:
     for row in result["p2f1"]["doses"]:
         offline = _measure_dose(evaluation["states"], direction, float(row["dose"]))
         registered.append(offline)
-        for gpu, local in zip(row["prompt_realizations"], offline["prompts"], strict=True):
+        for gpu, local in zip(
+            row["prompt_realizations"], offline["prompts"], strict=True
+        ):
             reproduction.append(
                 {
                     "dose": float(row["dose"]),
@@ -286,7 +308,8 @@ def diagnose_p2f2(root: Path, result: dict[str, Any]) -> dict[str, Any]:
                     "gpu_realized_over_requested": gpu["realized_over_requested"],
                     "offline_realized_over_requested": local["realized_over_requested"],
                     "cosine_abs_diff": abs(
-                        float(gpu["directional_cosine"]) - float(local["directional_cosine"])
+                        float(gpu["directional_cosine"])
+                        - float(local["directional_cosine"])
                     ),
                     "ratio_abs_diff": abs(
                         float(gpu["realized_over_requested"])
@@ -312,7 +335,9 @@ def diagnose_p2f2(root: Path, result: dict[str, Any]) -> dict[str, Any]:
             floor = float(dose)
         dose = round(dose + FINE_DOSE_STEP, 3)
     if floor is None:
-        raise PreflightError("no numerically reliable dose found on the diagnostic sweep")
+        raise PreflightError(
+            "no numerically reliable dose found on the diagnostic sweep"
+        )
     failing = _measure_dose(evaluation["states"], direction, 0.25)
     return {
         "ok": True,
@@ -334,12 +359,15 @@ def diagnose_p2f2(root: Path, result: dict[str, Any]) -> dict[str, Any]:
             )
         },
         "gpu_offline_reproduction": {
-            "max_cosine_abs_diff": max(item["cosine_abs_diff"] for item in reproduction),
+            "max_cosine_abs_diff": max(
+                item["cosine_abs_diff"] for item in reproduction
+            ),
             "max_ratio_abs_diff": max(item["ratio_abs_diff"] for item in reproduction),
             "rows": reproduction,
         },
         "registered_doses": [
-            {k: v for k, v in item.items() if k != "prompts"} | {"prompts": item["prompts"]}
+            {k: v for k, v in item.items() if k != "prompts"}
+            | {"prompts": item["prompts"]}
             for item in registered
         ],
         "dose_0_25_failure": {
@@ -360,7 +388,9 @@ def diagnose_p2f2(root: Path, result: dict[str, Any]) -> dict[str, Any]:
 
 def map_natural_sd(root: Path, reliable_doses: list[float]) -> dict[str, Any]:
     discovery = load_authenticated_discovery(root)
-    states = np.asarray(discovery["features_by_iter"][SELECTED_ITERATION], dtype=np.float64)
+    states = np.asarray(
+        discovery["features_by_iter"][SELECTED_ITERATION], dtype=np.float64
+    )
     mapping = {}
     for name in PRIMARY_LEXICAL_CONTRASTS:
         path = root / DIRECTION_DIR / f"{name}__iter_{SELECTED_ITERATION}_steering.npy"
@@ -405,7 +435,9 @@ def map_natural_sd(root: Path, reliable_doses: list[float]) -> dict[str, Any]:
     }
 
 
-def propose_dose_amendment(diagnosis: dict[str, Any], natural_map: dict[str, Any]) -> dict[str, Any]:
+def propose_dose_amendment(
+    diagnosis: dict[str, Any], natural_map: dict[str, Any]
+) -> dict[str, Any]:
     floor = float(diagnosis["empirical_all_prompt_floor_l2"])
     prospective_min = round(
         float(np.ceil((floor / PROSPECTIVE_DOSE_STEP) - 1e-12) * PROSPECTIVE_DOSE_STEP),
@@ -456,7 +488,10 @@ def retention_and_incremental_work(
     rejected = []
     for row in p2f1["doses"]:
         dose = float(row["dose"])
-        if dose in amendment["retained_higher_doses"] and row["p2f1_interpretable_as_accepted_dose"]:
+        if (
+            dose in amendment["retained_higher_doses"]
+            and row["p2f1_interpretable_as_accepted_dose"]
+        ):
             retained.append(
                 {
                     "dose": dose,
@@ -474,7 +509,10 @@ def retention_and_incremental_work(
                     "dose": dose,
                     "retain_p2f2": False,
                     "retain_p2f1_measurements": False,
-                    "reason": "P2-F2 rejected this dose; it cannot support engineering acceptance.",
+                    "reason": (
+                        "P2-F2 rejected this dose; it cannot support "
+                        "engineering acceptance."
+                    ),
                 }
             )
     n_prompts = 8
@@ -492,7 +530,9 @@ def retention_and_incremental_work(
             "n_packs": packs,
             "n_condition_forwards": forwards,
             "recompute_retained_doses": False,
-            "estimated_usd_from_measured_gpu_0000": round(0.92275745 * (packs / 495.0), 8),
+            "estimated_usd_from_measured_gpu_0000": round(
+                0.92275745 * (packs / 495.0), 8
+            ),
             "timeout_reservation_usd_if_later_authorized": 2.563056,
             "paid_execution_authorized": False,
         },
@@ -505,12 +545,20 @@ def retention_and_incremental_work(
 
 
 def archive_natural_contrasts(root: Path, dest: Path) -> dict[str, Any]:
-    original = json.loads((root / NATURAL_SOURCE / "natural_contrasts.json").read_text())
+    original = json.loads(
+        (root / NATURAL_SOURCE / "natural_contrasts.json").read_text()
+    )
     summary = json.loads((root / NATURAL_SOURCE / "summary.json").read_text())
     archive = dest / "natural_contrasts"
     archive.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(root / NATURAL_SOURCE / "natural_contrasts.json", archive / "original_natural_contrasts.json")
-    shutil.copy2(root / NATURAL_SOURCE / "summary.json", archive / "original_summary.json")
+    shutil.copy2(
+        root / NATURAL_SOURCE / "natural_contrasts.json",
+        archive / "original_natural_contrasts.json",
+    )
+    shutil.copy2(
+        root / NATURAL_SOURCE / "summary.json",
+        archive / "original_summary.json",
+    )
     corrected = compute_integrated_natural_contrasts(
         root / TRACE_DIR / "IPR-03-integration"
     )
@@ -524,7 +572,9 @@ def archive_natural_contrasts(root: Path, dest: Path) -> dict[str, Any]:
             corrected["contrasts"][name]["signed_routing_difference"], dtype=np.float64
         )
         if not np.allclose(signed, corrected_signed):
-            raise PreflightError(f"{name} signed contrast changed during length correction")
+            raise PreflightError(
+                f"{name} signed contrast changed during length correction"
+            )
         cancellation[name] = {
             "signed_sum": float(signed.sum()),
             "signed_mean": float(signed.mean()),
@@ -606,7 +656,8 @@ def write_report(dest: Path, payload: dict[str, Any]) -> None:
             (
                 "Incremental GPU work is one replacement dose: "
                 f"{payload['retention']['incremental_gpu_work']['n_packs']} packs / "
-                f"{payload['retention']['incremental_gpu_work']['n_condition_forwards']} forwards."
+                f"{payload['retention']['incremental_gpu_work']['n_condition_forwards']}"
+                " forwards."
             ),
             "",
             "## Natural contrasts",
@@ -627,9 +678,9 @@ def run_failure_analysis(root: Path | None = None) -> dict[str, Any]:
     dest.mkdir(parents=True, exist_ok=True)
     archive = archive_pre_gate_artifacts(root, dest)
     result = json.loads(
-        (root / PRE_GATE_SOURCE / "engineering_result_before_gate_validation.json").read_text(
-            encoding="utf-8"
-        )
+        (
+            root / PRE_GATE_SOURCE / "engineering_result_before_gate_validation.json"
+        ).read_text(encoding="utf-8")
     )
     p2f1 = evaluate_p2f1(result)
     p2f2 = diagnose_p2f2(root, result)
