@@ -1,0 +1,9 @@
+{
+  "function_call_id": "fc-mock-integration-1",
+  "ok": true,
+  "result": {
+    "app_id": "ap-mock-integration-1",
+    "function_call_id": "fc-mock-integration-1",
+    "ok": true
+  }
+}

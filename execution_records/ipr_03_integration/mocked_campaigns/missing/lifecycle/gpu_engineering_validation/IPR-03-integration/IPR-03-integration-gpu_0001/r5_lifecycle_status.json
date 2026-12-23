@@ -1,0 +1,6 @@
+{
+  "app_id": "ap-mock-integration-3",
+  "billing_status": "provisional",
+  "lifecycle_path": "R4.2-D launch, monitoring, termination and nested retrieval",
+  "settlement_recheck_required": true
+}

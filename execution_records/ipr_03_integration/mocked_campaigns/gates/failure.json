@@ -1,8 +1,8 @@
 {
-  "error": "F4 scientific gates failed",
+  "error": "dose 0.25 paired prompt comparison lower bound is not above zero",
   "error_type": "PreflightError",
   "ok": false,
   "paid_execution_authorized": false,
   "stage": "campaign",
-  "traceback": "Traceback (most recent call last):\n  File \"/private/tmp/routerinterp-r59/src/routerinterp/representations/ipr03_integration/orchestrator.py\", line 341, in execute_campaign\n    summary = _launch_paid_stage(\n              ^^^^^^^^^^^^^^^^^^^\n  File \"/private/tmp/routerinterp-r59/src/routerinterp/representations/ipr03_integration/orchestrator.py\", line 279, in _launch_paid_stage\n    raise PreflightError(\"F4 scientific gates failed\")\nrouterinterp.execution.budget_types.PreflightError: F4 scientific gates failed\n"
+  "traceback": "Traceback (most recent call last):\n  File \"/private/tmp/routerinterp-r59/src/routerinterp/representations/ipr03_integration/orchestrator.py\", line 444, in execute_campaign\n    summary = _launch_paid_stage(\n              ^^^^^^^^^^^^^^^^^^^\n  File \"/private/tmp/routerinterp-r59/src/routerinterp/representations/ipr03_integration/orchestrator.py\", line 353, in _launch_paid_stage\n    gate_record = evaluate_final_engineering_gates(\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/tmp/routerinterp-r59/src/routerinterp/representations/ipr03_integration/gates.py\", line 50, in evaluate_final_engineering_gates\n    validation = validate_complete_p2_workload(result)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/tmp/routerinterp-r59/src/routerinterp/representations/ipr03_r2/gpu_worker.py\", line 133, in validate_complete_p2_workload\n    raise PreflightError(\nrouterinterp.execution.budget_types.PreflightError: dose 0.25 paired prompt comparison lower bound is not above zero\n"
 }

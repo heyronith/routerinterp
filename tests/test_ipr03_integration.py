@@ -13,16 +13,26 @@ from routerinterp.representations.ipr03_integration.budget import (
     integration_budget,
     integration_stage_limits,
 )
+from routerinterp.representations.ipr03_integration.fixtures import (
+    complete_engineering_result,
+)
 from routerinterp.representations.ipr03_integration.inference import (
     classify_comparison,
     family_magnitude_inference,
     magnitude_inference,
 )
-from routerinterp.representations.ipr03_integration.mock_launcher import (
-    MockRemoteLauncher,
+from routerinterp.representations.ipr03_integration.mock_backend import (
+    CampaignMockBackend,
 )
 from routerinterp.representations.ipr03_integration.orchestrator import (
     execute_campaign,
+    production_launcher,
+)
+from routerinterp.representations.ipr03_integration.pins import (
+    load_methodology_amendment_expected_sha256,
+)
+from routerinterp.representations.ipr03_integration.settlement import (
+    measured_billing_usd,
 )
 from routerinterp.representations.ipr03_integration.t013_analysis import (
     enforce_t013_locks,
@@ -34,8 +44,10 @@ from routerinterp.representations.ipr03_integration.workload import (
     workload_assessment,
 )
 from routerinterp.representations.ipr03_prelaunch.spec import NATURAL_SD_STRENGTH_GRID
+from routerinterp.representations.ipr03_r2.fn2_ops import body_digest
 from routerinterp.representations.ipr03_r5.campaign import (
     invocation_reservation,
+    reserve_invocation,
     stage_limits,
 )
 from routerinterp.representations.ipr03_r5.canonical_directions import (
@@ -43,6 +55,49 @@ from routerinterp.representations.ipr03_r5.canonical_directions import (
 )
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def _authorize_mocked_production(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(
+        "routerinterp.representations.ipr03_r2.authorization.PAID_EXECUTION_AUTHORIZED",
+        True,
+    )
+    monkeypatch.setattr(
+        "routerinterp.representations.ipr03_r2.authorization.GPU_ENGINEERING_AUTHORIZED",
+        True,
+    )
+    monkeypatch.setattr(
+        "routerinterp.representations.ipr03_r5.reextraction.ROUTING_REEXTRACTION_AUTHORIZED",
+        True,
+    )
+    monkeypatch.setenv("IPR03_R4_PAID_EXECUTE", "1")
+    monkeypatch.setenv("IPR03_R4_GPU_ENGINEERING_EXECUTE", "1")
+    monkeypatch.setenv("ROUTERINTERP_IPR03_R5_1_REEXTRACTION_EXECUTE", "1")
+
+
+def _project_ledger(path: Path) -> Path:
+    path.write_text(
+        (ROOT / "results" / "budget_ledger.json").read_text(encoding="utf-8"),
+        encoding="utf-8",
+    )
+    return path
+
+
+def _run_production_campaign(
+    state_dir: Path,
+    backend: CampaignMockBackend,
+    **kwargs: object,
+) -> dict:
+    ledger = _project_ledger(state_dir / "project_ledger.json")
+    return execute_campaign(
+        state_dir,
+        launcher=production_launcher,
+        backend=backend,
+        lifecycle_root=state_dir / "lifecycle",
+        ledger_dir=state_dir / "ledgers",
+        project_ledger=ledger,
+        **kwargs,
+    )
 
 
 def _topics(n: int = 12) -> list[str]:
@@ -285,124 +340,148 @@ def test_live_campaign_entry_fails_closed(tmp_path: Path) -> None:
         )
 
 
-def test_mocked_campaign_success_resume_and_failures(tmp_path: Path) -> None:
+def test_amendment_pin_is_independent_of_self_reported_hash() -> None:
+    amendment = json.loads(
+        (
+            ROOT / "execution_records/ipr_03_prelaunch/methodology_lock_amendment.json"
+        ).read_text(encoding="utf-8")
+    )
+    pin = load_methodology_amendment_expected_sha256()
+    assert pin == body_digest(amendment)
+    locks = enforce_t013_locks(ROOT)
+    assert locks["amendment_lock_sha256"] == pin
+
+
+def test_missing_billing_is_not_zero() -> None:
+    with pytest.raises(PreflightError, match="missing"):
+        measured_billing_usd({"measured_usd": None})
+    with pytest.raises(PreflightError, match="missing"):
+        measured_billing_usd({})
+
+
+def test_production_campaign_uses_launcher_lifecycle_and_gates(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _authorize_mocked_production(monkeypatch)
     success_dir = tmp_path / "success"
-    launcher = MockRemoteLauncher(success_dir / "ledgers")
-    state = execute_campaign(success_dir, launcher=launcher, mock_remote=True)
+    backend = CampaignMockBackend(success_dir / "volume")
+    state = _run_production_campaign(success_dir, backend)
     assert state["status"] == "complete"
     assert all(row["status"] == "complete" for row in state["stages"].values())
+    assert backend.contacted_modal is False
+    assert backend.spawn_count == 3
     gpu_payload = next(
-        item
-        for item in launcher.payloads
-        if item["stage"] == "gpu_engineering_validation"
+        item for item in backend.payloads if "doses" in item
     )
     assert isinstance(gpu_payload["chunk_plan"], list)
     assert gpu_payload["n_controls"] == 32
-    re_payload = next(
-        item for item in launcher.payloads if item["stage"] == "routing_reextraction"
+    re_payload = next(item for item in backend.payloads if "record_ids" in item)
+    assert len(re_payload["record_ids"]) == 600
+    natural = json.loads(
+        (
+            success_dir
+            / "integrated_routing_and_natural_contrasts"
+            / "natural_contrasts.json"
+        ).read_text(encoding="utf-8")
     )
-    assert len(re_payload["record_ids"]) >= 1
-    assert re_payload["record_ids"][0] in workload_assessment()["reextraction"][
-        "record_ids"
+    assert natural["n_contrasts"] == 6
+    assert natural["matching_metadata_substituted"] is False
+    for row in natural["contrasts"].values():
+        assert row["signed_routing_difference"] is not None
+        assert row["length_sensitivity"]["ok"] is True
+        assert "matching_attrition" in row
+        assert "overlap" in row
+    gate = json.loads(
+        (
+            success_dir / "pretrained_p2_engineering_validation" / "gate.json"
+        ).read_text(encoding="utf-8")
+    )
+    assert gate["scientific_gates_passed"] is True
+    assert gate["partial_chunk_accepted_as_final"] is False
+    project = json.loads((success_dir / "project_ledger.json").read_text())
+    assert "IPR-03-integration-reextract_0000" in project["consumed"]
+    assert project["consumed"]["IPR-03-integration-reextract_0000"] == pytest.approx(
+        0.02
+    )
+    stage_ledger = json.loads(
+        (success_dir / "ledgers" / "routing_reextraction.json").read_text()
+    )
+    settled = stage_ledger["campaigns"]["IPR-03-integration"]["invocations"][
+        "IPR-03-integration-reextract_0000"
     ]
+    assert settled["status"] == "settled"
+    assert float(settled["settled_usd"]) == pytest.approx(0.02)
 
     interrupted = tmp_path / "interrupted"
-    first = MockRemoteLauncher(interrupted / "ledgers")
-    assessment = workload_assessment()
-    first_chunk = assessment["reextraction"]["chunk_plan"]["chunks"][0]["chunk_id"]
-    with pytest.raises(PreflightError, match="interrupted after"):
-        execute_campaign(
-            interrupted,
-            launcher=first,
-            mock_remote=True,
-            interrupt_after=first_chunk,
-        )
-    assert (interrupted / "failure.json").is_file()
-    resumed = MockRemoteLauncher(interrupted / "ledgers")
-    finished = execute_campaign(interrupted, launcher=resumed, mock_remote=True)
+    first_backend = CampaignMockBackend(
+        interrupted / "volume", interrupt_before_poll=True
+    )
+    with pytest.raises(PreflightError, match="lifecycle failed during monitoring"):
+        _run_production_campaign(interrupted, first_backend)
+    assert first_backend.spawn_count == 1
+    first_backend.interrupt_before_poll = False
+    finished = _run_production_campaign(interrupted, first_backend)
     assert finished["status"] == "complete"
-    assert first_chunk not in {
-        item["assigned_chunk"]
-        for item in resumed.payloads
-        if item["stage"] == "routing_reextraction"
-    }
+    assert first_backend.spawn_count == 3
 
     exhausted = tmp_path / "budget"
-    poor = MockRemoteLauncher(
-        exhausted / "ledgers",
-        ceiling_override={"routing_reextraction": 0.01},
+    exhausted.mkdir()
+    limits = integration_stage_limits()["routing_reextraction"]
+    reserve_invocation(
+        "routing_reextraction",
+        campaign_id="IPR-03-integration",
+        invocation_id="IPR-03-integration-prior",
+        reservation_usd=float(limits["timeout_seconds"])
+        / 3600.0
+        * float(limits["hourly_usd"]),
+        ledger_dir=exhausted / "ledgers",
+        ceiling_usd=float(limits["ceiling_usd"]),
+        limits=limits,
     )
     with pytest.raises(PreflightError):
-        execute_campaign(exhausted, launcher=poor, mock_remote=True)
+        _run_production_campaign(
+            exhausted, CampaignMockBackend(exhausted / "volume")
+        )
     assert (exhausted / "failure.json").is_file()
     assert not (exhausted / "integrated_routing_and_natural_contrasts").exists()
 
     gated = tmp_path / "gates"
-    bad_gates = MockRemoteLauncher(gated / "ledgers", gates_passed=False)
-    with pytest.raises(PreflightError, match="scientific gates failed"):
-        execute_campaign(gated, launcher=bad_gates, mock_remote=True)
+    failed = complete_engineering_result()
+    failed["p2f1"]["doses"][0]["paired_prompt_comparison"]["ci95"] = [-0.01, 0.02]
+    with pytest.raises(
+        PreflightError, match="scientific gates failed|P2-F1|lower bound"
+    ):
+        _run_production_campaign(
+            gated,
+            CampaignMockBackend(gated / "volume", engineering_result=failed),
+        )
     assert not (gated / "f1_f4_evidence_assembly" / "summary.json").exists()
 
-    missing = tmp_path / "missing"
-    execute_campaign(
-        missing,
-        launcher=MockRemoteLauncher(missing / "ledgers"),
-        mock_remote=True,
+    partial = tmp_path / "partial"
+    with pytest.raises(PreflightError, match="partial engineering chunks"):
+        _run_production_campaign(
+            partial,
+            CampaignMockBackend(
+                partial / "volume", force_incomplete_engineering=True
+            ),
+        )
+
+    missing_billing = tmp_path / "missing-billing"
+    with pytest.raises(PreflightError, match="lifecycle incomplete|billing"):
+        _run_production_campaign(
+            missing_billing,
+            CampaignMockBackend(missing_billing / "volume", measured_usd=None),
+        )
+    assert not (missing_billing / "project_ledger.json").exists() or (
+        "IPR-03-integration-reextract_0000"
+        not in json.loads(
+            (missing_billing / "project_ledger.json").read_text()
+        ).get("consumed", {})
     )
+
+    missing = tmp_path / "missing"
+    missing_backend = CampaignMockBackend(missing / "volume")
+    _run_production_campaign(missing, missing_backend)
     (missing / "routing_reextraction" / "summary.json").unlink()
     with pytest.raises(PreflightError, match="authenticated output missing"):
-        execute_campaign(
-            missing,
-            launcher=MockRemoteLauncher(missing / "ledgers"),
-            mock_remote=True,
-        )
-
-    duplicate = MockRemoteLauncher(tmp_path / "dup-ledgers")
-    payload = {
-        "campaign_id": "IPR-03-integration",
-        "assigned_chunk": assessment["reextraction"]["chunk_plan"]["chunks"][0][
-            "chunk_id"
-        ],
-        "chunk_plan": assessment["reextraction"]["chunk_plan"]["chunks"],
-        "record_ids": assessment["reextraction"]["chunk_plan"]["chunks"][0]["unit_ids"],
-        "resume_authorized": False,
-    }
-    timeout_cost = integration_budget()["stages"]["routing_reextraction"][
-        "timeout_cost_usd"
-    ]
-    duplicate(
-        "routing_reextraction",
-        run_id="IPR-03-integration-dup",
-        campaign_id="IPR-03-integration",
-        payload=payload,
-        reservation_usd=float(timeout_cost),
-    )
-    with pytest.raises(PreflightError, match="duplicate"):
-        duplicate(
-            "routing_reextraction",
-            run_id="IPR-03-integration-dup",
-            campaign_id="IPR-03-integration",
-            payload=payload,
-            reservation_usd=float(timeout_cost),
-        )
-
-    monitored = MockRemoteLauncher(
-        tmp_path / "monitor-ledgers",
-        monitor_error="injected monitor failure",
-    )
-    with pytest.raises(RuntimeError, match="injected monitor failure"):
-        monitored(
-            "routing_reextraction",
-            run_id="IPR-03-integration-monitor",
-            campaign_id="IPR-03-integration",
-            payload=payload,
-            reservation_usd=float(timeout_cost),
-        )
-    assert monitored.terminated == ["IPR-03-integration-monitor"]
-    ledger = json.loads(
-        (tmp_path / "monitor-ledgers" / "routing_reextraction.json").read_text()
-    )
-    settled = ledger["campaigns"]["IPR-03-integration"]["invocations"][
-        "IPR-03-integration-monitor"
-    ]
-    assert settled["status"] == "settled"
+        _run_production_campaign(missing, missing_backend)

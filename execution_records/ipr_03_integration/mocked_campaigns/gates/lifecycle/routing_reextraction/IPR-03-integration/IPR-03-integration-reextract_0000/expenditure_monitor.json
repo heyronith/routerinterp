@@ -1,0 +1,23 @@
+{
+  "ceiling_usd": 1.352724,
+  "hard_runtime_limit_seconds": 2200.0,
+  "hourly_usd": 2.563056,
+  "samples": [
+    {
+      "accrued_usd_from_elapsed_time": 0.0,
+      "ceiling_usd": 1.352724,
+      "elapsed_seconds": 0.0
+    }
+  ],
+  "trips": [],
+  "watchdog_events": [
+    {
+      "accrued_usd": 0.0,
+      "at_unix": 1798021752.156629,
+      "ceiling_usd": 1.352724,
+      "cumulative_usd": 1.352724,
+      "delta_usd": 0.0,
+      "stage": "monitor_start"
+    }
+  ]
+}

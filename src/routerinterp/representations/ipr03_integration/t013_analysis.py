@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import json
 from pathlib import Path
 from typing import Any
 
@@ -13,6 +12,9 @@ from routerinterp.representations.ipr03_integration.inference import (
     family_magnitude_inference,
     pattern_inference,
     router_logit_matched_secondary,
+)
+from routerinterp.representations.ipr03_integration.pins import (
+    load_methodology_amendment_expected_sha256,
 )
 from routerinterp.representations.ipr03_prelaunch.locks import (
     enforce_methodology_amendment,
@@ -36,10 +38,9 @@ def enforce_t013_locks(root: Path | None = None) -> dict[str, Any]:
     base = Path(root or repo_root())
     historical = enforce_fn2_lock(base / HISTORICAL_LOCK)
     amendment_path = base / AMENDMENT
-    amendment = json.loads(amendment_path.read_text(encoding="utf-8"))
     amended = enforce_methodology_amendment(
         amendment_path,
-        expected_sha256=str(amendment["lock_sha256"]),
+        expected_sha256=load_methodology_amendment_expected_sha256(),
     )
     return {
         "ok": True,

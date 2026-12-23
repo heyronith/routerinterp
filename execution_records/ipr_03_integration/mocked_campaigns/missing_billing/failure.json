@@ -1,0 +1,8 @@
+{
+  "error": "lifecycle incomplete: verified_termination=True, billing_ok=False, retrieve_ok=True",
+  "error_type": "PreflightError",
+  "ok": false,
+  "paid_execution_authorized": false,
+  "stage": "campaign",
+  "traceback": "Traceback (most recent call last):\n  File \"/private/tmp/routerinterp-r59/src/routerinterp/representations/ipr03_integration/orchestrator.py\", line 444, in execute_campaign\n    summary = _launch_paid_stage(\n              ^^^^^^^^^^^^^^^^^^^\n  File \"/private/tmp/routerinterp-r59/src/routerinterp/representations/ipr03_integration/orchestrator.py\", line 325, in _launch_paid_stage\n    result = launcher(\n             ^^^^^^^^^\n  File \"/private/tmp/routerinterp-r59/src/routerinterp/representations/ipr03_integration/orchestrator.py\", line 100, in production_launcher\n    return launch_stage(\n           ^^^^^^^^^^^^^\n  File \"/private/tmp/routerinterp-r59/modal_jobs/ipr03_r5_stages.py\", line 1082, in launch_stage\n    result = execute_r5_lifecycle(\n             ^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/tmp/routerinterp-r59/src/routerinterp/representations/ipr03_r5/lifecycle.py\", line 222, in execute_r5_lifecycle\n    summary = execute_lifecycle(**kwargs)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/tmp/routerinterp-r59/src/routerinterp/representations/ipr03_r4/lifecycle.py\", line 781, in execute_lifecycle\n    raise PreflightError(\nrouterinterp.execution.budget_types.PreflightError: lifecycle incomplete: verified_termination=True, billing_ok=False, retrieve_ok=True\n"
+}

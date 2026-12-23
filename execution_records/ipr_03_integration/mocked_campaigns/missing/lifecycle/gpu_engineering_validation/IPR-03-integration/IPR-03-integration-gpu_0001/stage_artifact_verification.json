@@ -1,0 +1,27 @@
+{
+  "final_artifacts": [
+    "artifact_seal.json",
+    "campaign_identity.json",
+    "engineering.json",
+    "invocations/IPR-03-integration-gpu_0000.json",
+    "invocations/IPR-03-integration-gpu_0001.json",
+    "summary.json"
+  ],
+  "layout": "download_root",
+  "n_files": 5,
+  "ok": true,
+  "resolved_directory": "/private/tmp/routerinterp-r59/execution_records/ipr_03_integration/mocked_campaigns/missing/lifecycle/gpu_engineering_validation/IPR-03-integration/IPR-03-integration-gpu_0001/retrieved",
+  "run_identity": {
+    "campaign_id": "IPR-03-integration",
+    "complete": true,
+    "invocation_ids": [
+      "IPR-03-integration-gpu_0000",
+      "IPR-03-integration-gpu_0001"
+    ],
+    "ok": true,
+    "output_path": "ipr03_r5_1/gpu_engineering_validation/IPR-03-integration",
+    "record": "summary.json",
+    "run_id": "IPR-03-integration-gpu_0001"
+  },
+  "seal_verified": true
+}

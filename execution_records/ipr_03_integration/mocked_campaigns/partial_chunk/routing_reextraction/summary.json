@@ -1,0 +1,11 @@
+{
+  "completed_chunks": [
+    "reextract_0000"
+  ],
+  "n_chunks": 1,
+  "ok": true,
+  "partial_chunk_accepted_as_final": false,
+  "scientific_gates_passed": true,
+  "settled_usd": 0.02,
+  "stage": "routing_reextraction"
+}

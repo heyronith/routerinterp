@@ -1,9 +1,116 @@
 {
+  "app_id": "ap-mock-integration-2",
+  "artifact_integrity": {
+    "n_files": 4,
+    "ok": true,
+    "sha256": {
+      "artifact_seal.json": "131bd6cca00573a13a92141a291a40420810f94853302eaf9a31aeda6ce0f354",
+      "campaign_identity.json": "ccd883a9efe8e5607f6353cfa6c7eec50c5cfc149ebf75d58da9ae606debb8d3",
+      "chunk_progress.json": "5f9af0f3bd81fa404e8daddb5f518b0fbdbecb6d1e9a5604ec60d98e2219fdfb",
+      "invocations/IPR-03-integration-gpu_0000.json": "35438de8ee0c744334ec87503ddb1973dcbb6b7e551898aaec04ae900190d619"
+    }
+  },
+  "billing": {
+    "app_id": "ap-mock-integration-2",
+    "measured_usd": 0.02,
+    "ok": true,
+    "present": true,
+    "reconciliation": {
+      "app_id": "ap-mock-integration-2",
+      "measured_usd": 0.02,
+      "reserved_usd": 2.563056,
+      "run_id": "IPR-03-integration-gpu_0000",
+      "source": "modal_billing_unique_object_id",
+      "within_reservation": true
+    },
+    "source": "modal_billing_unique_object_id",
+    "uncertain": false,
+    "unique_entry": {
+      "cost_usd": 0.02,
+      "object_id": "ap-mock-integration-2"
+    }
+  },
+  "billing_status": "provisional",
   "campaign_id": "IPR-03-integration",
+  "failure": null,
+  "function_call_id": "fc-mock-integration-2",
+  "integrated_retrieve_dest": null,
   "invocation_id": "IPR-03-integration-gpu_0000",
-  "mocked_remote": true,
+  "kind": "gpu",
+  "lifecycle_complete": true,
+  "lifecycle_dir": "/private/tmp/routerinterp-r59/execution_records/ipr_03_integration/mocked_campaigns/success/lifecycle/gpu_engineering_validation/IPR-03-integration/IPR-03-integration-gpu_0000",
+  "lifecycle_path": "R4.2-D launch, monitoring, termination and nested retrieval",
+  "monitor_ok": true,
   "ok": true,
   "reservation": {
+    "ledger_path": "/private/tmp/routerinterp-r59/execution_records/ipr_03_integration/mocked_campaigns/success/project_ledger.json",
+    "ok": true,
+    "reserved": true,
+    "reserved_usd": 2.563056,
+    "run_id": "IPR-03-integration-gpu_0000"
+  },
+  "retrieve_dest": "/private/tmp/routerinterp-r59/execution_records/ipr_03_integration/mocked_campaigns/success/lifecycle/gpu_engineering_validation/IPR-03-integration/IPR-03-integration-gpu_0000/retrieved",
+  "settled_usd": 0.02,
+  "settlement": {
+    "billing_settlement": {
+      "app_id": "ap-mock-integration-2",
+      "archive": [
+        "billing_settlement_recheck_1.json",
+        "billing_settlement_recheck_2.json"
+      ],
+      "checked_at_utc": "2026-12-23T10:28:31.917608+00:00",
+      "final_reconciliation_allowed": true,
+      "provisional_measured_usd": 0.02,
+      "settled": true,
+      "settled_measured_usd": "0.02",
+      "settlement_observations_usd": [
+        "0.02",
+        "0.02"
+      ]
+    },
+    "measured_usd": 0.02,
+    "missing_billing_interpreted_as_zero": false,
+    "ok": true,
+    "project_ledger": {
+      "already_present": false,
+      "amount_usd": 0.02,
+      "ledger_path": "/private/tmp/routerinterp-r59/execution_records/ipr_03_integration/mocked_campaigns/success/project_ledger.json",
+      "ok": true,
+      "run_id": "IPR-03-integration-gpu_0000"
+    },
+    "stage_ledger": {
+      "committed_usd": "0.02",
+      "reserved_usd": "2.563056",
+      "settled_usd": "0.02",
+      "status": "settled"
+    }
+  },
+  "settlement_recheck_required": true,
+  "stage_artifact_verification": {
+    "final_artifacts": [
+      "artifact_seal.json",
+      "campaign_identity.json",
+      "chunk_progress.json",
+      "invocations/IPR-03-integration-gpu_0000.json"
+    ],
+    "layout": "download_root",
+    "n_files": 3,
+    "ok": true,
+    "resolved_directory": "/private/tmp/routerinterp-r59/execution_records/ipr_03_integration/mocked_campaigns/success/lifecycle/gpu_engineering_validation/IPR-03-integration/IPR-03-integration-gpu_0000/retrieved",
+    "run_identity": {
+      "campaign_id": "IPR-03-integration",
+      "complete": false,
+      "invocation_ids": [
+        "IPR-03-integration-gpu_0000"
+      ],
+      "ok": true,
+      "output_path": "ipr03_r5_1/gpu_engineering_validation/IPR-03-integration",
+      "record": "chunk_progress.json",
+      "run_id": "IPR-03-integration-gpu_0000"
+    },
+    "seal_verified": true
+  },
+  "stage_budget": {
     "campaign_id": "IPR-03-integration",
     "ceiling_usd": "5.13",
     "committed_usd": "2.563056",
@@ -13,7 +120,8 @@
     "reserved_usd": "2.563056",
     "stage": "gpu_engineering_validation"
   },
-  "scientific_gates_passed": true,
-  "settled_usd": 0.01,
-  "stage": "gpu_engineering_validation"
+  "stop_attempted": true,
+  "task": "IPR-03-R4",
+  "verified_termination": true,
+  "worker_timeout_seconds": 3600
 }

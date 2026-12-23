@@ -1,0 +1,19 @@
+{
+  "artifact_verification": {
+    "ok": true,
+    "resolved_directory": "/private/tmp/routerinterp-r59/execution_records/ipr_03_integration/mocked_campaigns/success/lifecycle/gpu_engineering_validation/IPR-03-integration/IPR-03-integration-gpu_0001/retrieved",
+    "seal_verified": true
+  },
+  "ok": true,
+  "p2_validation": {
+    "inference_unit": "prompt",
+    "n_condition_forwards": 3168,
+    "n_doses": 3,
+    "n_engineering_packs": 792,
+    "n_isotropic_controls": 32,
+    "n_prompts": 8,
+    "ok": true
+  },
+  "partial_chunk_accepted_as_final": false,
+  "scientific_gates_passed": true
+}

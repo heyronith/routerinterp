@@ -4,15 +4,24 @@ from __future__ import annotations
 
 import hashlib
 import json
+import shutil
 import traceback
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
 from routerinterp.execution.budget import PreflightError
-from routerinterp.execution.budget_types import repo_root
 from routerinterp.representations.ipr03_integration import CAMPAIGN_ID
 from routerinterp.representations.ipr03_integration.budget import integration_budget
+from routerinterp.representations.ipr03_integration.gates import (
+    evaluate_final_engineering_gates,
+)
+from routerinterp.representations.ipr03_integration.natural import (
+    compute_integrated_natural_contrasts,
+)
+from routerinterp.representations.ipr03_integration.settlement import (
+    measured_billing_usd,
+)
 from routerinterp.representations.ipr03_integration.t013_analysis import (
     enforce_t013_locks,
 )
@@ -24,6 +33,10 @@ from routerinterp.representations.ipr03_prelaunch.spec import (
     SEALED_TEST_ACCESSED,
     T013_STARTED,
 )
+from routerinterp.representations.ipr03_r4.benchmark import (
+    resolve_retrieved_benchmark_directory,
+)
+from routerinterp.representations.ipr03_r5.campaign import campaign_output_path
 
 Launcher = Callable[..., dict[str, Any]]
 
@@ -77,6 +90,10 @@ def production_launcher(
     campaign_id: str,
     payload: dict[str, Any],
     reservation_usd: float,
+    backend: Any | None = None,
+    lifecycle_root: Path | None = None,
+    ledger_dir: Path | None = None,
+    project_ledger: Path | None = None,
 ) -> dict[str, Any]:
     from modal_jobs.ipr03_r5_stages import launch_stage
 
@@ -86,6 +103,10 @@ def production_launcher(
         campaign_id=campaign_id,
         payload=payload,
         reservation_usd=reservation_usd,
+        backend=backend,
+        lifecycle_root=lifecycle_root,
+        ledger_dir=ledger_dir,
+        project_ledger=project_ledger,
     )
 
 
@@ -140,30 +161,86 @@ def _dependency_ok(state: dict[str, Any], stage: str, state_dir: Path) -> None:
             raise PreflightError(f"authenticated output hash mismatch for {dependency}")
 
 
+def _integrated_trace_dir(state_dir: Path) -> Path:
+    retrieved = Path(state_dir) / "routing_reextraction" / "integrated"
+    if (retrieved / "integrated_routing_manifest.json").is_file():
+        return retrieved
+    nested = retrieved / CAMPAIGN_ID
+    if (nested / "integrated_routing_manifest.json").is_file():
+        return nested
+    raise PreflightError("authenticated integrated routing traces are missing")
+
+
+def _copy_integrated_traces(result: dict[str, Any], output: Path) -> None:
+    source = result.get("integrated_retrieve_dest")
+    if not source:
+        raise PreflightError(
+            "authenticated integrated routing traces were not retrieved"
+        )
+    source_path = Path(str(source))
+    destination = Path(output) / "integrated"
+    if destination.exists():
+        shutil.rmtree(destination)
+    destination.mkdir(parents=True, exist_ok=True)
+    for path in source_path.rglob("*"):
+        if path.is_file():
+            target = destination / path.relative_to(source_path)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(path, target)
+    if not (destination / "integrated_routing_manifest.json").is_file():
+        nested = destination / CAMPAIGN_ID / "integrated_routing_manifest.json"
+        if not nested.is_file() and not any(
+            destination.rglob("integrated_routing_manifest.json")
+        ):
+            raise PreflightError("retrieved integrated routing traces are incomplete")
+
+
+def _final_engineering_dir(result: dict[str, Any]) -> tuple[Path, str]:
+    retrieve_dest = Path(str(result.get("retrieve_dest") or ""))
+    if not retrieve_dest.exists():
+        raise PreflightError("final engineering artifacts were not retrieved")
+    remote = campaign_output_path("gpu_engineering_validation", CAMPAIGN_ID)
+    resolve_retrieved_benchmark_directory(
+        retrieve_dest, remote_volume_path=remote
+    )
+    return retrieve_dest, remote
+
+
 def _local_stage(stage: str, state_dir: Path) -> dict[str, Any]:
     output = Path(state_dir) / stage
     output.mkdir(parents=True, exist_ok=True)
     if stage == "integrated_routing_and_natural_contrasts":
         source = Path(state_dir) / "routing_reextraction" / "summary.json"
-        matching = (
-            repo_root()
-            / "execution_records/ipr_03_prelaunch/natural_contrast_matching.json"
-        )
-        if not matching.is_file():
-            raise PreflightError("discovery natural-contrast matching artifact missing")
-        natural = json.loads(matching.read_text(encoding="utf-8"))
-        if natural.get("partition") != "discovery_only":
-            raise PreflightError("natural contrasts must remain discovery-only")
+        traces = _integrated_trace_dir(state_dir)
+        natural = compute_integrated_natural_contrasts(traces)
+        if natural.get("matching_metadata_substituted"):
+            raise PreflightError(
+                "matching metadata cannot substitute for routing traces"
+            )
+        if int(natural.get("n_contrasts") or 0) != 6:
+            raise PreflightError("natural routing contrasts are incomplete")
         summary = {
             "ok": True,
             "stage": stage,
             "source_sha256": _sha_file(source),
-            "natural_contrast_sha256": _sha_file(matching),
+            "natural_contrast_sha256": natural["natural_contrast_sha256"],
             "partition": "discovery_only",
+            "n_contrasts": natural["n_contrasts"],
+            "contrasts": {
+                name: {
+                    "signed_routing_difference": row["signed_routing_difference"],
+                    "overlap": row.get("overlap"),
+                    "matching_attrition": row.get("matching_attrition"),
+                    "length_sensitivity": row.get("length_sensitivity"),
+                }
+                for name, row in natural["contrasts"].items()
+            },
+            "matching_metadata_substituted": False,
             "validation_evaluation_executed": False,
             "t013_executed": False,
             "sealed_test_accessed": False,
         }
+        _write(output / "natural_contrasts.json", natural)
     else:
         locks = enforce_t013_locks()
         gpu = json.loads(
@@ -175,6 +252,10 @@ def _local_stage(stage: str, state_dir: Path) -> dict[str, Any]:
         )
         if not gpu.get("scientific_gates_passed"):
             raise PreflightError("F4 scientific gates failed")
+        if gpu.get("partial_chunk_accepted_as_final"):
+            raise PreflightError(
+                "partial engineering chunks are not final scientific gate results"
+            )
         summary = {
             "ok": True,
             "stage": stage,
@@ -194,7 +275,7 @@ def _settled_from_markers(output: Path) -> float:
         if marker.name in {"summary.json", "gate.json"}:
             continue
         payload = json.loads(marker.read_text(encoding="utf-8"))
-        total += float(payload.get("settled_usd") or 0.0)
+        total += measured_billing_usd(payload)
     return total
 
 
@@ -206,6 +287,7 @@ def _launch_paid_stage(
     workload: dict[str, Any],
     budget: dict[str, Any],
     interrupt_after: str | None,
+    launch_kwargs: dict[str, Any],
 ) -> dict[str, Any]:
     launch_name = LAUNCH_STAGE[stage]
     plan = workload["chunk_plan"]
@@ -215,6 +297,7 @@ def _launch_paid_stage(
     ceiling = float(budget["stages"][launch_name]["ceiling_usd"])
     spent = _settled_from_markers(output)
     reserved_open = 0.0
+    last_result: dict[str, Any] | None = None
     for chunk in plan["chunks"]:
         invocation_id = f"{CAMPAIGN_ID}-{chunk['chunk_id']}"
         marker = output / f"{chunk['chunk_id']}.json"
@@ -224,7 +307,9 @@ def _launch_paid_stage(
                 raise PreflightError(
                     f"checkpoint is not authenticated: {chunk['chunk_id']}"
                 )
+            measured_billing_usd(saved)
             completed.append(chunk["chunk_id"])
+            last_result = saved
             continue
         reservation = min(
             ceiling,
@@ -243,6 +328,7 @@ def _launch_paid_stage(
                 campaign_id=CAMPAIGN_ID,
                 payload=payload,
                 reservation_usd=reservation,
+                **launch_kwargs,
             )
         except Exception:
             reserved_open -= reservation
@@ -250,22 +336,28 @@ def _launch_paid_stage(
         reserved_open -= reservation
         if not result.get("ok"):
             raise PreflightError(f"{stage} invocation failed: {invocation_id}")
-        spent += float(result.get("settled_usd") or 0.0)
+        spent += measured_billing_usd(result)
         _write(marker, result)
         completed.append(chunk["chunk_id"])
+        last_result = result
+        if stage == "routing_reextraction":
+            _copy_integrated_traces(result, output)
         if interrupt_after == chunk["chunk_id"]:
             raise PreflightError(f"interrupted after {chunk['chunk_id']}")
     gates_passed = True
+    gate_record = None
     if stage == "pretrained_p2_engineering_validation":
-        for chunk_id in completed:
-            saved = json.loads(
-                (output / f"{chunk_id}.json").read_text(encoding="utf-8")
-            )
-            gates_passed = gates_passed and bool(saved.get("scientific_gates_passed"))
-        gate_path = output / "gate.json"
-        if gate_path.is_file():
-            gate = json.loads(gate_path.read_text(encoding="utf-8"))
-            gates_passed = gates_passed and bool(gate.get("passed"))
+        if last_result is None:
+            raise PreflightError("final engineering artifacts are missing")
+        retrieve_dest, remote = _final_engineering_dir(last_result)
+        gate_record = evaluate_final_engineering_gates(
+            retrieve_dest,
+            campaign_id=CAMPAIGN_ID,
+            invocation_id=f"{CAMPAIGN_ID}-{completed[-1]}",
+            remote_volume_path=remote,
+        )
+        gates_passed = bool(gate_record.get("scientific_gates_passed"))
+        _write(output / "gate.json", gate_record)
     summary = {
         "ok": True,
         "stage": stage,
@@ -273,6 +365,7 @@ def _launch_paid_stage(
         "n_chunks": plan["n_chunks"],
         "settled_usd": spent,
         "scientific_gates_passed": gates_passed,
+        "partial_chunk_accepted_as_final": False,
     }
     _write(output / "summary.json", summary)
     if stage == "pretrained_p2_engineering_validation" and not gates_passed:
@@ -287,18 +380,30 @@ def execute_campaign(
     mock_remote: bool = False,
     interrupt_after: str | None = None,
     ledger_dir: Path | None = None,
+    backend: Any | None = None,
+    lifecycle_root: Path | None = None,
+    project_ledger: Path | None = None,
 ) -> dict[str, Any]:
     state_dir = Path(state_dir)
     state_dir.mkdir(parents=True, exist_ok=True)
     if T013_STARTED or SEALED_TEST_ACCESSED:
         raise PreflightError("campaign refuses T013 execution and sealed-test access")
-    if launcher is None and mock_remote:
-        from routerinterp.representations.ipr03_integration.mock_launcher import (
-            MockRemoteLauncher,
+    if mock_remote and launcher is None and backend is None:
+        raise PreflightError(
+            "mocked campaign execution must use the production launcher "
+            "with a mocked Modal transport"
         )
-
-        launcher = MockRemoteLauncher(ledger_dir or (state_dir / "ledgers"))
-    if launcher is None and not mock_remote:
+    launch_kwargs: dict[str, Any] = {}
+    if backend is not None:
+        launch_kwargs = {
+            "backend": backend,
+            "lifecycle_root": lifecycle_root or (state_dir / "lifecycle"),
+            "ledger_dir": ledger_dir or (state_dir / "ledgers"),
+            "project_ledger": project_ledger or (state_dir / "project_ledger.json"),
+        }
+    if launcher is None and backend is not None:
+        launcher = production_launcher
+    if launcher is None:
         if not PAID_EXECUTION_AUTHORIZED:
             error = PreflightError(
                 "remaining campaign refused: paid execution is not authorized"
@@ -310,8 +415,6 @@ def execute_campaign(
             )
             raise error
         launcher = production_launcher
-    if launcher is None:
-        raise PreflightError("campaign launcher is unavailable")
     state = load_state(state_dir)
     workload = workload_assessment()
     budget = integration_budget()
@@ -345,6 +448,7 @@ def execute_campaign(
                     workload=workload[key],
                     budget=budget,
                     interrupt_after=interrupt_after,
+                    launch_kwargs=launch_kwargs,
                 )
             else:
                 summary = _local_stage(stage, state_dir)

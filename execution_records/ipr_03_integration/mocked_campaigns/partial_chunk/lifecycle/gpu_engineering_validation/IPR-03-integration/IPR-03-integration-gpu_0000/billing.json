@@ -1,0 +1,20 @@
+{
+  "app_id": "ap-mock-integration-2",
+  "measured_usd": 0.02,
+  "ok": true,
+  "present": true,
+  "reconciliation": {
+    "app_id": "ap-mock-integration-2",
+    "measured_usd": 0.02,
+    "reserved_usd": 2.563056,
+    "run_id": "IPR-03-integration-gpu_0000",
+    "source": "modal_billing_unique_object_id",
+    "within_reservation": true
+  },
+  "source": "modal_billing_unique_object_id",
+  "uncertain": false,
+  "unique_entry": {
+    "cost_usd": 0.02,
+    "object_id": "ap-mock-integration-2"
+  }
+}

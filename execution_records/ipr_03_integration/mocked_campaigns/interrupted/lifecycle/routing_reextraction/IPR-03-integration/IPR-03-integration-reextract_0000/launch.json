@@ -1,0 +1,17 @@
+{
+  "app_id": "ap-mock-integration-1",
+  "backend_contacted_modal": false,
+  "detached": true,
+  "function_call_id": "fc-mock-integration-1",
+  "kind": "routing_reextraction",
+  "ok": true,
+  "reservation": {
+    "ledger_path": "/private/tmp/routerinterp-r59/execution_records/ipr_03_integration/mocked_campaigns/interrupted/project_ledger.json",
+    "ok": true,
+    "reserved": true,
+    "reserved_usd": 1.352724,
+    "run_id": "IPR-03-integration-reextract_0000"
+  },
+  "task": "IPR-03-R4",
+  "timestamp": 1798021725.932197
+}

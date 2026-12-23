@@ -5,7 +5,8 @@
   ],
   "n_chunks": 2,
   "ok": true,
+  "partial_chunk_accepted_as_final": false,
   "scientific_gates_passed": true,
-  "settled_usd": 0.02,
+  "settled_usd": 0.04,
   "stage": "pretrained_p2_engineering_validation"
 }

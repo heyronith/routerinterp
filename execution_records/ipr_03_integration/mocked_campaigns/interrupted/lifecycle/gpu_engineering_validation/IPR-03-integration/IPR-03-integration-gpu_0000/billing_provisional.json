@@ -1,0 +1,8 @@
+{
+  "app_id": "ap-mock-integration-2",
+  "final_reconciliation_allowed": false,
+  "initial_measured_usd": 0.02,
+  "reason": "The first billing observation can precede settlement of all resource rows.",
+  "recorded_at_utc": "2026-12-23T10:28:53.201784+00:00",
+  "status": "provisional"
+}

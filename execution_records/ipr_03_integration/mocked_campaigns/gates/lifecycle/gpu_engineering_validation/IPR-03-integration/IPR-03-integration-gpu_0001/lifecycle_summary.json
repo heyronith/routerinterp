@@ -1,0 +1,52 @@
+{
+  "app_id": "ap-mock-integration-3",
+  "artifact_integrity": {
+    "n_files": 6,
+    "ok": true,
+    "sha256": {
+      "artifact_seal.json": "e3041a4df7b1ebafb5507b781144525ccffac1d580fdda3fc7e22f3653184a2c",
+      "campaign_identity.json": "ccd883a9efe8e5607f6353cfa6c7eec50c5cfc149ebf75d58da9ae606debb8d3",
+      "engineering.json": "019b904efadd9664d72c00aa20384c265948a864b9ade61c2ef4fdd36cd37fa3",
+      "invocations/IPR-03-integration-gpu_0000.json": "35438de8ee0c744334ec87503ddb1973dcbb6b7e551898aaec04ae900190d619",
+      "invocations/IPR-03-integration-gpu_0001.json": "14b40bd29e426bda79d242354ad44a8631f6723499f6523fdedcc81778033a3e",
+      "summary.json": "33bc3cc984c1acd234a7998a6f931fb51a980ca7b5bcc5f6613977e25ff52906"
+    }
+  },
+  "billing": {
+    "app_id": "ap-mock-integration-3",
+    "measured_usd": 0.02,
+    "ok": true,
+    "present": true,
+    "reconciliation": {
+      "app_id": "ap-mock-integration-3",
+      "measured_usd": 0.02,
+      "reserved_usd": 2.563056,
+      "run_id": "IPR-03-integration-gpu_0001",
+      "source": "modal_billing_unique_object_id",
+      "within_reservation": true
+    },
+    "source": "modal_billing_unique_object_id",
+    "uncertain": false,
+    "unique_entry": {
+      "cost_usd": 0.02,
+      "object_id": "ap-mock-integration-3"
+    }
+  },
+  "failure": null,
+  "function_call_id": "fc-mock-integration-3",
+  "kind": "gpu",
+  "lifecycle_complete": true,
+  "monitor_ok": true,
+  "ok": true,
+  "reservation": {
+    "ledger_path": "/private/tmp/routerinterp-r59/execution_records/ipr_03_integration/mocked_campaigns/gates/project_ledger.json",
+    "ok": true,
+    "reserved": true,
+    "reserved_usd": 2.563056,
+    "run_id": "IPR-03-integration-gpu_0001"
+  },
+  "retrieve_dest": "/private/tmp/routerinterp-r59/execution_records/ipr_03_integration/mocked_campaigns/gates/lifecycle/gpu_engineering_validation/IPR-03-integration/IPR-03-integration-gpu_0001/retrieved",
+  "stop_attempted": true,
+  "task": "IPR-03-R4",
+  "verified_termination": true
+}

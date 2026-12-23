@@ -1,0 +1,16 @@
+{
+  "app_id": "ap-mock-integration-2",
+  "archive": [
+    "billing_settlement_recheck_1.json",
+    "billing_settlement_recheck_2.json"
+  ],
+  "checked_at_utc": "2026-12-23T10:28:53.202706+00:00",
+  "final_reconciliation_allowed": true,
+  "provisional_measured_usd": 0.02,
+  "settled": true,
+  "settled_measured_usd": "0.02",
+  "settlement_observations_usd": [
+    "0.02",
+    "0.02"
+  ]
+}

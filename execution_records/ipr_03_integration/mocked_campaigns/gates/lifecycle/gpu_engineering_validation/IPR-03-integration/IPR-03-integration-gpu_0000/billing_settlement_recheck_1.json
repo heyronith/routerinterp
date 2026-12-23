@@ -1,0 +1,12 @@
+{
+  "app_id": "ap-mock-integration-2",
+  "measured_usd": 0.02,
+  "ok": true,
+  "present": true,
+  "source": "modal_billing_unique_object_id",
+  "uncertain": false,
+  "unique_entry": {
+    "cost_usd": 0.02,
+    "object_id": "ap-mock-integration-2"
+  }
+}

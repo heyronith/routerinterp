@@ -109,6 +109,7 @@ pip install -e ".[huginn-planning]"
 - **IPR-03-R3** — Principal Scientist production contract (`$0`); B1–B9 resolved in executable paths; 15-contrast CPU union; dual F-N2 locks; corrected acceptance suite; stop for production-readiness audit. Evidence `execution_records/ipr_03_r3/`.
 - **IPR-03 pre-launch** — Canonical directions accepted; F3 control and inference pipeline implemented; remaining paid stages prepared and unauthorized. Evidence `execution_records/ipr_03_prelaunch/`. Gate **NOT CLEARED**.
 - **IPR-03 integration** — Remaining campaign connected to production launchers; worker-compatible workloads; corrected T013 inference path wired without execution. Evidence `execution_records/ipr_03_integration/`. Paid execution unauthorized. Gate **NOT CLEARED**.
+- **IPR-03 contract closure** — Production launcher, lifecycle settlement, integrated routing contrasts, final engineering gates and interruption recovery are connected. Evidence `execution_records/ipr_03_integration/`. Paid execution unauthorized. Gate **NOT CLEARED**.
 - **T013** — Not started. Sealed test untouched. IPR-04–IPR-06 pending.
 
 See `ROADMAP.md` for the full task list and `reviews/` for gate procedure.

@@ -4,6 +4,22 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### IPR-03 — Production contract closure (2026-12-23)
+
+- Settled lifecycle billing into campaign state, the stage ledger and the
+  project ledger, and refused missing billing rather than treating it as zero.
+- Computed all six natural routing contrasts from authenticated integrated
+  traces, including length sensitivity, overlap and attrition.
+- Derived F4 acceptance from verified final engineering artifacts and actual
+  P2-F1/P2-F2 validation. Partial chunks are not final gate results.
+- Recovered interrupted production invocations through existing lifecycle
+  recovery without duplicate launches.
+- Pinned the methodology amendment against an independent committed digest.
+- Tested the production launcher, lifecycle, retrieval and gates together,
+  mocking only the external Modal transport. Paid execution remains
+  unauthorized. T013 was not started.
+- Evidence: `execution_records/ipr_03_integration/`. Gate **NOT CLEARED**.
+
 ### IPR-03 — Production integration and final acceptance (2026-12-22)
 
 - Connected the remaining campaign to the production stage launchers with

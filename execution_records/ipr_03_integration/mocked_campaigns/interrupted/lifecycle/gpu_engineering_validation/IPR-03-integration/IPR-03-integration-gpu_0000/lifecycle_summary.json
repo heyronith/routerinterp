@@ -1,0 +1,50 @@
+{
+  "app_id": "ap-mock-integration-2",
+  "artifact_integrity": {
+    "n_files": 4,
+    "ok": true,
+    "sha256": {
+      "artifact_seal.json": "131bd6cca00573a13a92141a291a40420810f94853302eaf9a31aeda6ce0f354",
+      "campaign_identity.json": "ccd883a9efe8e5607f6353cfa6c7eec50c5cfc149ebf75d58da9ae606debb8d3",
+      "chunk_progress.json": "5f9af0f3bd81fa404e8daddb5f518b0fbdbecb6d1e9a5604ec60d98e2219fdfb",
+      "invocations/IPR-03-integration-gpu_0000.json": "35438de8ee0c744334ec87503ddb1973dcbb6b7e551898aaec04ae900190d619"
+    }
+  },
+  "billing": {
+    "app_id": "ap-mock-integration-2",
+    "measured_usd": 0.02,
+    "ok": true,
+    "present": true,
+    "reconciliation": {
+      "app_id": "ap-mock-integration-2",
+      "measured_usd": 0.02,
+      "reserved_usd": 2.563056,
+      "run_id": "IPR-03-integration-gpu_0000",
+      "source": "modal_billing_unique_object_id",
+      "within_reservation": true
+    },
+    "source": "modal_billing_unique_object_id",
+    "uncertain": false,
+    "unique_entry": {
+      "cost_usd": 0.02,
+      "object_id": "ap-mock-integration-2"
+    }
+  },
+  "failure": null,
+  "function_call_id": "fc-mock-integration-2",
+  "kind": "gpu",
+  "lifecycle_complete": true,
+  "monitor_ok": true,
+  "ok": true,
+  "reservation": {
+    "ledger_path": "/private/tmp/routerinterp-r59/execution_records/ipr_03_integration/mocked_campaigns/interrupted/project_ledger.json",
+    "ok": true,
+    "reserved": true,
+    "reserved_usd": 2.563056,
+    "run_id": "IPR-03-integration-gpu_0000"
+  },
+  "retrieve_dest": "/private/tmp/routerinterp-r59/execution_records/ipr_03_integration/mocked_campaigns/interrupted/lifecycle/gpu_engineering_validation/IPR-03-integration/IPR-03-integration-gpu_0000/retrieved",
+  "stop_attempted": true,
+  "task": "IPR-03-R4",
+  "verified_termination": true
+}

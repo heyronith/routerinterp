@@ -1,0 +1,8 @@
+{
+  "app_id": "ap-mock-integration-1",
+  "measured_usd": null,
+  "reserved_usd": 1.352724,
+  "run_id": "IPR-03-integration-reextract_0000",
+  "source": "mocked_missing_billing",
+  "within_reservation": false
+}

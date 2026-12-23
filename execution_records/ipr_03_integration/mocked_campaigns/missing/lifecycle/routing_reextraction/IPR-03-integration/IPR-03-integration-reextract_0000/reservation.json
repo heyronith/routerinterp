@@ -1,0 +1,7 @@
+{
+  "ledger_path": "/private/tmp/routerinterp-r59/execution_records/ipr_03_integration/mocked_campaigns/missing/project_ledger.json",
+  "ok": true,
+  "reserved": true,
+  "reserved_usd": 1.352724,
+  "run_id": "IPR-03-integration-reextract_0000"
+}

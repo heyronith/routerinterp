@@ -1,0 +1,17 @@
+{
+  "artifact_integrity": {
+    "n_files": 6,
+    "ok": true,
+    "sha256": {
+      "artifact_seal.json": "a602ff6d2608a0c99efb205ebf5310720a2b69fee3d4b90d350b8da3888b51dd",
+      "campaign_identity.json": "ccd883a9efe8e5607f6353cfa6c7eec50c5cfc149ebf75d58da9ae606debb8d3",
+      "engineering.json": "594d3bb239d261aa3db53f4aaa8187cc5a2d1a3369fcae866f886bcd2d798089",
+      "invocations/IPR-03-integration-gpu_0000.json": "35438de8ee0c744334ec87503ddb1973dcbb6b7e551898aaec04ae900190d619",
+      "invocations/IPR-03-integration-gpu_0001.json": "14b40bd29e426bda79d242354ad44a8631f6723499f6523fdedcc81778033a3e",
+      "summary.json": "33bc3cc984c1acd234a7998a6f931fb51a980ca7b5bcc5f6613977e25ff52906"
+    }
+  },
+  "dest": "/private/tmp/routerinterp-r59/execution_records/ipr_03_integration/mocked_campaigns/success/lifecycle/gpu_engineering_validation/IPR-03-integration/IPR-03-integration-gpu_0001/retrieved",
+  "remote": "ipr03_r5_1/gpu_engineering_validation/IPR-03-integration",
+  "returncode": 0
+}

@@ -1,5 +1,5 @@
 {
-  "baseline": "1661622c2bd444a25e97bbe79ad5492f37f8e27e",
+  "baseline": "5a5be72ff36e6d05c0f29b80926dd284582164d6",
   "benchmark_justification": "Re-extraction uses the measured T012 extraction rate and the accepted GPU model-load time. Engineering uses the accepted slowest-sequence forward rate. Checkpoint and persistence overhead were not separately timed; each projection includes a 10% allowance. No additional benchmark is required if those allowances and the chunked 50% gate hold.",
   "campaign_id": "IPR-03-integration",
   "canonical_manifest_sha256": "421c4aba1748fd46584bf9c6d7ca8d402f7c2e6dbc148f734d448468f4bea60c",
@@ -9,22 +9,28 @@
     "historical_requirements_retained": true,
     "ok": true
   },
+  "mocked_transport_only": true,
   "n_statistical_units": 105,
   "outstanding_benchmark_required": false,
   "paid_execution_authorized": false,
+  "production_contracts_mocked": false,
   "scenarios": {
     "budget_exhaustion": {
-      "error": "reservation $1.3527 exceeds routing_reextraction invocation limit $0.0100",
+      "contacted_modal": false,
+      "error": "cumulative routing_reextraction commitment $2.705448 exceeds stage ceiling $1.36",
       "error_type": "PreflightError",
       "failure_archived": true,
       "ok": false,
+      "spawn_count": 0,
       "status": "failed"
     },
     "interrupted": {
-      "error": "interrupted after reextract_0000",
+      "contacted_modal": false,
+      "error": "lifecycle failed during monitoring: RuntimeError: injected production interruption",
       "error_type": "PreflightError",
       "failure_archived": true,
       "ok": false,
+      "spawn_count": 1,
       "status": "failed"
     },
     "live_launch_refused": {
@@ -34,33 +40,59 @@
       "status": "refused"
     },
     "missing_artifacts": {
+      "contacted_modal": false,
       "error": "authenticated output missing for routing_reextraction",
       "error_type": "PreflightError",
       "failure_archived": true,
       "ok": false,
+      "spawn_count": 0,
       "status": "failed"
     },
-    "resume": {
-      "error": null,
-      "ok": true,
-      "status": "complete"
-    },
-    "scientific_gate_failure": {
-      "error": "F4 scientific gates failed",
+    "missing_billing": {
+      "contacted_modal": false,
+      "error": "lifecycle incomplete: verified_termination=True, billing_ok=False, retrieve_ok=True",
       "error_type": "PreflightError",
       "failure_archived": true,
       "ok": false,
+      "spawn_count": 1,
+      "status": "failed"
+    },
+    "partial_chunk": {
+      "contacted_modal": false,
+      "error": "partial engineering chunks are not final scientific gate results",
+      "error_type": "PreflightError",
+      "failure_archived": true,
+      "ok": false,
+      "spawn_count": 3,
+      "status": "failed"
+    },
+    "resume": {
+      "contacted_modal": false,
+      "error": null,
+      "ok": true,
+      "spawn_count": 3,
+      "status": "complete"
+    },
+    "scientific_gate_failure": {
+      "contacted_modal": false,
+      "error": "dose 0.25 paired prompt comparison lower bound is not above zero",
+      "error_type": "PreflightError",
+      "failure_archived": true,
+      "ok": false,
+      "spawn_count": 3,
       "status": "failed"
     },
     "success": {
+      "contacted_modal": false,
       "error": null,
       "ok": true,
+      "spawn_count": 3,
       "status": "complete"
     }
   },
   "sealed_test_accessed": false,
   "t013_executed": false,
-  "task_id": "IPR-03-INTEGRATION",
+  "task_id": "IPR-03-CONTRACT-CLOSURE",
   "units_recomputed": false,
   "workload_ok": true
 }

@@ -1,10 +1,10 @@
 {
-  "baseline": "1661622c2bd444a25e97bbe79ad5492f37f8e27e",
+  "baseline": "5a5be72ff36e6d05c0f29b80926dd284582164d6",
   "cumulative_ceiling_usd": 6.49,
   "ipr03_cleared": false,
   "ok": true,
   "paid_execution_authorized": false,
   "sealed_test_accessed": false,
   "t013_executed": false,
-  "task_id": "IPR-03-INTEGRATION"
+  "task_id": "IPR-03-CONTRACT-CLOSURE"
 }

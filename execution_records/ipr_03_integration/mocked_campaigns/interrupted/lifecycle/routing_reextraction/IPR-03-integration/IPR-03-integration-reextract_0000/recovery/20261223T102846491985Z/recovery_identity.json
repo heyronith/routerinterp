@@ -1,0 +1,20 @@
+{
+  "duplicate_worker_launched": false,
+  "earlier_interrupted_recoveries": [],
+  "identity": {
+    "app_id": "ap-mock-integration-1",
+    "campaign_id": "IPR-03-integration",
+    "execution_git_sha": "5a5be72ff36e6d05c0f29b80926dd284582164d6",
+    "function_call_id": "fc-mock-integration-1",
+    "invocation_id": "IPR-03-integration-reextract_0000",
+    "sources": [
+      "launch_intent.json",
+      "launch_identity.json",
+      "launch.json",
+      "lifecycle_summary.json"
+    ]
+  },
+  "spawn_called": false,
+  "started_at": 1798021726.492168,
+  "status": "started"
+}

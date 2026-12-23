@@ -1,0 +1,17 @@
+{
+  "app_id": "ap-mock-integration-2",
+  "backend_contacted_modal": false,
+  "detached": true,
+  "function_call_id": "fc-mock-integration-2",
+  "kind": "gpu",
+  "ok": true,
+  "reservation": {
+    "ledger_path": "/private/tmp/routerinterp-r59/execution_records/ipr_03_integration/mocked_campaigns/gates/project_ledger.json",
+    "ok": true,
+    "reserved": true,
+    "reserved_usd": 2.563056,
+    "run_id": "IPR-03-integration-gpu_0000"
+  },
+  "task": "IPR-03-R4",
+  "timestamp": 1798021758.049438
+}

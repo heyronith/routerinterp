@@ -1,0 +1,8 @@
+{
+  "app_id": "ap-mock-integration-3",
+  "measured_usd": 0.02,
+  "reserved_usd": 2.563056,
+  "run_id": "IPR-03-integration-gpu_0001",
+  "source": "modal_billing_unique_object_id",
+  "within_reservation": true
+}

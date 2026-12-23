@@ -483,6 +483,111 @@ def _build_stage_image(stage: str) -> Any:
     return image
 
 
+def _has_lifecycle_evidence(directory: Path) -> bool:
+    directory = Path(directory)
+    return directory.is_dir() and any(directory.iterdir())
+
+
+def _integrated_remote_path(campaign_id: str) -> str:
+    return f"ipr03_r5_1/routing_integrated/{campaign_id}"
+
+
+def _settle_and_retrieve_integrated(
+    *,
+    stage: str,
+    campaign_id: str,
+    invocation_id: str,
+    lifecycle_dir: Path,
+    backend: Any,
+    app_id: str,
+    ledger_dir: Path | None,
+    project_ledger: Path | None,
+    retrieve_dest: Path,
+) -> dict[str, Any]:
+    from routerinterp.representations.ipr03_integration.settlement import (
+        settle_lifecycle_billing,
+    )
+
+    settlement = settle_lifecycle_billing(
+        stage=stage,
+        campaign_id=campaign_id,
+        invocation_id=invocation_id,
+        lifecycle_dir=lifecycle_dir,
+        backend=backend,
+        app_id=app_id,
+        ledger_dir=ledger_dir,
+        project_ledger=project_ledger,
+    )
+    integrated = None
+    if stage == "routing_reextraction":
+        integrated_dest = Path(lifecycle_dir) / "retrieved_integrated"
+        backend.volume_get(_integrated_remote_path(campaign_id), integrated_dest)
+        integrated = str(integrated_dest)
+    return {
+        "settlement": settlement,
+        "settled_usd": settlement["measured_usd"],
+        "retrieve_dest": str(retrieve_dest),
+        "integrated_retrieve_dest": integrated,
+        "lifecycle_dir": str(lifecycle_dir),
+    }
+
+
+def _recover_production_invocation(
+    *,
+    stage: str,
+    campaign_id: str,
+    invocation_id: str,
+    lifecycle_dir: Path,
+    backend: Any,
+    ledger_dir: Path | None,
+    project_ledger: Path | None,
+    limits: dict[str, Any],
+) -> dict[str, Any]:
+    from routerinterp.representations.ipr03_r5.stage_recovery import recover_stage
+
+    recovered = recover_stage(
+        lifecycle_dir,
+        backend=backend,
+        remote_volume_path=remote_output_path(stage, campaign_id),
+        invocation_id=invocation_id,
+        campaign_id=campaign_id,
+        poll_timeout_seconds=float(limits["timeout_seconds"]) + 300.0,
+    )
+    if recovered.get("spawn_called") or recovered.get("duplicate_worker_launched"):
+        raise PreflightError("recovery launched a duplicate worker")
+    if not recovered.get("identity", {}).get("app_id"):
+        raise PreflightError(
+            "interrupted invocation has no persisted app identity; "
+            "recovery refuses to launch a duplicate worker"
+        )
+    if not recovered.get("artifact_verification", {}).get("ok"):
+        raise PreflightError("recovered artifacts failed verification")
+    recovery_dir = Path(str(recovered["recovery_directory"]))
+    settled = _settle_and_retrieve_integrated(
+        stage=stage,
+        campaign_id=campaign_id,
+        invocation_id=invocation_id,
+        lifecycle_dir=recovery_dir,
+        backend=backend,
+        app_id=str(recovered["identity"]["app_id"]),
+        ledger_dir=ledger_dir,
+        project_ledger=project_ledger,
+        retrieve_dest=recovery_dir / "retrieved",
+    )
+    return {
+        "ok": True,
+        "recovered": True,
+        "duplicate_worker_launched": False,
+        "campaign_id": campaign_id,
+        "invocation_id": invocation_id,
+        "app_id": recovered["identity"]["app_id"],
+        "function_call_id": recovered["identity"].get("function_call_id"),
+        "recovery": recovered,
+        "stage_artifact_verification": recovered.get("artifact_verification"),
+        **settled,
+    }
+
+
 def launch_stage(
     stage: str,
     *,
@@ -490,6 +595,10 @@ def launch_stage(
     payload: dict[str, Any] | None = None,
     reservation_usd: float,
     campaign_id: str | None = None,
+    backend: Any | None = None,
+    lifecycle_root: Path | None = None,
+    ledger_dir: Path | None = None,
+    project_ledger: Path | None = None,
 ) -> dict[str, Any]:
     """Launch one invocation of a campaign through the R4.2-D lifecycle."""
     require_stage_authorized(stage)
@@ -516,7 +625,27 @@ def launch_stage(
 
         limits = integration_stage_limits()[stage]
     reservation = invocation_reservation(stage, reservation_usd, limits=limits)
-    import modal
+    if lifecycle_root is None:
+        lifecycle_root = ROOT / "execution_records/ipr_03_r5_1/lifecycle"
+    else:
+        lifecycle_root = Path(lifecycle_root)
+    previous = Path(lifecycle_root) / stage / campaign_id / invocation_id
+    if _has_lifecycle_evidence(previous):
+        from routerinterp.representations.ipr03_r4.lifecycle import (
+            ProductionModalBackend,
+        )
+
+        recover_backend = backend or ProductionModalBackend()
+        return _recover_production_invocation(
+            stage=stage,
+            campaign_id=campaign_id,
+            invocation_id=invocation_id,
+            lifecycle_dir=previous,
+            backend=recover_backend,
+            ledger_dir=ledger_dir,
+            project_ledger=project_ledger,
+            limits=limits,
+        )
 
     from modal_jobs.ipr03_r4_cpu_analysis import CPU_SPEC
     from modal_jobs.ipr03_r4_gpu_engineering import (
@@ -560,7 +689,8 @@ def launch_stage(
     }.get(stage, CPU_ANALYSIS_EXECUTE_ENV)
     remote = remote_output_path(stage, campaign_id)
     execution_git_sha = ""
-    lifecycle_root = ROOT / "execution_records/ipr_03_r5_1/lifecycle"
+    if lifecycle_root is None:
+        lifecycle_root = ROOT / "execution_records/ipr_03_r5_1/lifecycle"
     if stage == "routing_trace_audit":
         from routerinterp.representations.ipr03_r4.benchmark import (
             local_execution_git_sha,
@@ -605,10 +735,16 @@ def launch_stage(
                     )
         lifecycle_root = ROOT / "execution_records/ipr_03_r5_2/lifecycle"
         previous = lifecycle_root / stage / campaign_id / invocation_id
-        if previous.exists() and any(previous.iterdir()):
-            raise PreflightError(
-                "routing audit invocation already has launch evidence; "
-                "use recovery and do not launch a duplicate worker"
+        if _has_lifecycle_evidence(previous):
+            return _recover_production_invocation(
+                stage=stage,
+                campaign_id=campaign_id,
+                invocation_id=invocation_id,
+                lifecycle_dir=previous,
+                backend=backend or ProductionModalBackend(),
+                ledger_dir=ledger_dir,
+                project_ledger=project_ledger,
+                limits=limits,
             )
     if stage == "cpu_statistical_analysis":
         from routerinterp.representations.ipr03_r4.benchmark import (
@@ -662,10 +798,16 @@ def launch_stage(
                     )
         lifecycle_root = ROOT / "execution_records/ipr_03_r5_4/lifecycle"
         previous = lifecycle_root / stage / campaign_id / invocation_id
-        if previous.exists() and any(previous.iterdir()):
-            raise PreflightError(
-                "production invocation already has launch evidence; "
-                "use recovery and do not launch a duplicate worker"
+        if _has_lifecycle_evidence(previous):
+            return _recover_production_invocation(
+                stage=stage,
+                campaign_id=campaign_id,
+                invocation_id=invocation_id,
+                lifecycle_dir=previous,
+                backend=backend or ProductionModalBackend(),
+                ledger_dir=ledger_dir,
+                project_ledger=project_ledger,
+                limits=limits,
             )
     if stage in {"gpu_engineering_validation", "routing_reextraction"}:
         from routerinterp.representations.ipr03_r4.benchmark import (
@@ -682,13 +824,13 @@ def launch_stage(
             cwd=ROOT,
             text=True,
         ).strip()
-        if dirty:
+        if dirty and backend is None:
             raise PreflightError(
                 f"{stage} requires a clean tracked checkout at the execution SHA"
             )
         from routerinterp.representations.ipr03_r5.campaign import _ledger_path
 
-        stage_ledger = _ledger_path(stage, None)
+        stage_ledger = _ledger_path(stage, ledger_dir)
         if stage_ledger.is_file():
             recorded = json.loads(stage_ledger.read_text(encoding="utf-8"))
             for campaign in recorded.get("campaigns", {}).values():
@@ -698,29 +840,42 @@ def launch_stage(
                         "ledger; recover without launching a duplicate worker"
                     )
         previous = lifecycle_root / stage / campaign_id / invocation_id
-        if previous.exists() and any(previous.iterdir()):
-            raise PreflightError(
-                f"{stage} invocation already has launch evidence; "
-                "use recovery and do not launch a duplicate worker"
+        if _has_lifecycle_evidence(previous):
+            return _recover_production_invocation(
+                stage=stage,
+                campaign_id=campaign_id,
+                invocation_id=invocation_id,
+                lifecycle_dir=previous,
+                backend=backend or ProductionModalBackend(),
+                ledger_dir=ledger_dir,
+                project_ledger=project_ledger,
+                limits=limits,
             )
         from routerinterp.execution.approvals import Ledger, ledger_path
 
-        if not ledger_path().is_file():
+        project_path = (
+            Path(project_ledger) if project_ledger is not None else ledger_path()
+        )
+        if not project_path.is_file():
             raise PreflightError(
                 "project budget ledger is missing; restore the recorded ledger "
                 "before reserving expenditure"
             )
-        Ledger.load(ledger_path())
+        Ledger.load(project_path)
     budget = reserve_invocation(
         stage,
         campaign_id=campaign_id,
         invocation_id=invocation_id,
         reservation_usd=reservation,
+        ledger_dir=ledger_dir,
         ceiling_usd=float(limits["ceiling_usd"]),
         limits=limits,
     )
-    volume = modal.Volume.from_name(MODAL_VOLUME_NAME, create_if_missing=False)
-    app = modal.App(name=f"routerinterp-ipr03-r5-{stage.replace('_', '-')}")
+    if backend is None:
+        import modal
+
+        volume = modal.Volume.from_name(MODAL_VOLUME_NAME, create_if_missing=False)
+        app = modal.App(name=f"routerinterp-ipr03-r5-{stage.replace('_', '-')}")
     kwargs = function_kwargs_from_spec(resource)
     kwargs.pop("max_inputs", None)
     kwargs["single_use_containers"] = True
@@ -754,15 +909,19 @@ def launch_stage(
 
         function_env[PRODUCTION_EXECUTE_ENV] = "1"
         function_env[PRODUCTION_INVOCATION_ENV] = invocation_id
-    registered = app.function(
-        image=_build_stage_image(stage),
-        **kwargs,
-        volumes={MODAL_VOLUME_MOUNT: volume},
-        env=function_env,
-    )(workers[stage])
+    registered = None
+    if backend is None:
+        registered = app.function(
+            image=_build_stage_image(stage),
+            **kwargs,
+            volumes={MODAL_VOLUME_MOUNT: volume},
+            env=function_env,
+        )(workers[stage])
 
     lifecycle_dir = lifecycle_root / stage / campaign_id / invocation_id
-    backend = ProductionModalBackend(spawn_fn=None)
+    live_backend = backend
+    if backend is None:
+        live_backend = ProductionModalBackend(spawn_fn=None)
 
     def persist(name: str, record: dict[str, Any]) -> None:
         lifecycle_dir.mkdir(parents=True, exist_ok=True)
@@ -815,7 +974,7 @@ def launch_stage(
                 },
             )
             raise
-        backend.last_app_id = app_id
+        live_backend.last_app_id = app_id
         try:
             persist_app_identity = {
                 "app_id": app_id,
@@ -879,7 +1038,46 @@ def launch_stage(
             "function_call_id": function_call_id,
         }
 
-    backend.spawn_fn = spawn
+    previous_ledger_env = None
+    if project_ledger is not None:
+        import os
+
+        previous_ledger_env = os.environ.get("ROUTERINTERP_LEDGER")
+        os.environ["ROUTERINTERP_LEDGER"] = str(project_ledger)
+    if backend is None:
+        live_backend.spawn_fn = spawn
+    else:
+        original_spawn = backend.spawn
+
+        def injected_spawn(call_payload: dict[str, Any]) -> dict[str, Any]:
+            persist(
+                "launch_intent.json",
+                {
+                    "stage": stage,
+                    "campaign_id": campaign_id,
+                    "invocation_id": invocation_id,
+                    "execution_git_sha": execution_git_sha,
+                    "detached": True,
+                    "status": "opening_detached_app",
+                },
+            )
+            result = original_spawn(call_payload)
+            live_backend.last_app_id = str(result.get("app_id") or "")
+            persist(
+                "launch_identity.json",
+                {
+                    "app_id": result.get("app_id"),
+                    "function_call_id": result.get("function_call_id"),
+                    "invocation_id": invocation_id,
+                    "campaign_id": campaign_id,
+                    "execution_git_sha": execution_git_sha,
+                    "detached": True,
+                    "persisted_immediately_after_spawn": True,
+                },
+            )
+            return result
+
+        live_backend.spawn = injected_spawn
     try:
         result = execute_r5_lifecycle(
             kind=kind,
@@ -896,7 +1094,7 @@ def launch_stage(
                     else {}
                 ),
             },
-            backend=backend,
+            backend=live_backend,
             output_dir=lifecycle_dir,
             remote_volume_path=remote,
             reservation_usd=reservation,
@@ -904,15 +1102,35 @@ def launch_stage(
             poll_timeout_seconds=float(resource.max_runtime_seconds) + 300.0,
             hourly_usd=float(limits["hourly_usd"]),
         )
+        settled = _settle_and_retrieve_integrated(
+            stage=stage,
+            campaign_id=campaign_id,
+            invocation_id=invocation_id,
+            lifecycle_dir=lifecycle_dir,
+            backend=live_backend,
+            app_id=str(result.get("app_id") or ""),
+            ledger_dir=ledger_dir,
+            project_ledger=project_ledger,
+            retrieve_dest=lifecycle_dir / "retrieved",
+        )
         return {
             **result,
             "campaign_id": campaign_id,
             "invocation_id": invocation_id,
             "stage_budget": budget,
             "worker_timeout_seconds": limits["timeout_seconds"],
+            **settled,
         }
     finally:
-        close_detached_app_context()
+        if project_ledger is not None:
+            import os
+
+            if previous_ledger_env is None:
+                os.environ.pop("ROUTERINTERP_LEDGER", None)
+            else:
+                os.environ["ROUTERINTERP_LEDGER"] = previous_ledger_env
+        if backend is None:
+            close_detached_app_context()
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -1015,11 +1233,25 @@ def main(argv: list[str] | None = None) -> int:
         settlement = json.loads(settlement_path.read_text(encoding="utf-8"))
         if not settlement.get("final_reconciliation_allowed"):
             raise PreflightError("billing settlement is not stable")
+        from routerinterp.representations.ipr03_integration.settlement import (
+            measured_billing_usd,
+        )
+        from routerinterp.representations.t011_r2.closeout import (
+            append_measured_cost_to_ledger,
+        )
+
+        settled_usd = measured_billing_usd(
+            {"measured_usd": settlement.get("settled_measured_usd")}
+        )
         result = settle_invocation(
             args.stage,
             campaign_id=campaign_id,
             invocation_id=invocation_id,
-            settled_usd=float(settlement["settled_measured_usd"]),
+            settled_usd=settled_usd,
+        )
+        result["project_ledger"] = append_measured_cost_to_ledger(
+            run_id=invocation_id,
+            amount_usd=settled_usd,
         )
         print(json.dumps(result, indent=2, sort_keys=True, default=str))
         return 0

@@ -1,0 +1,12 @@
+{
+  "app_id": "ap-mock-integration-1",
+  "error": {
+    "message": "injected production interruption",
+    "type": "RuntimeError"
+  },
+  "function_call_id": "fc-mock-integration-1",
+  "kind": "routing_reextraction",
+  "ok": false,
+  "task": "IPR-03-R4",
+  "traceback": "Traceback (most recent call last):\n  File \"/private/tmp/routerinterp-r59/src/routerinterp/representations/ipr03_r4/lifecycle.py\", line 625, in execute_lifecycle\n    monitor_result = backend.poll_call(fc_id, timeout_seconds=poll_timeout_seconds)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/tmp/routerinterp-r59/src/routerinterp/representations/ipr03_integration/mock_backend.py\", line 88, in poll_call\n    raise RuntimeError(\"injected production interruption\")\nRuntimeError: injected production interruption\n"
+}

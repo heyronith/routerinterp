@@ -1,0 +1,8 @@
+{
+  "error": "partial engineering chunks are not final scientific gate results",
+  "error_type": "PreflightError",
+  "ok": false,
+  "paid_execution_authorized": false,
+  "stage": "campaign",
+  "traceback": "Traceback (most recent call last):\n  File \"/private/tmp/routerinterp-r59/src/routerinterp/representations/ipr03_integration/orchestrator.py\", line 444, in execute_campaign\n    summary = _launch_paid_stage(\n              ^^^^^^^^^^^^^^^^^^^\n  File \"/private/tmp/routerinterp-r59/src/routerinterp/representations/ipr03_integration/orchestrator.py\", line 353, in _launch_paid_stage\n    gate_record = evaluate_final_engineering_gates(\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/tmp/routerinterp-r59/src/routerinterp/representations/ipr03_integration/gates.py\", line 39, in evaluate_final_engineering_gates\n    raise PreflightError(\nrouterinterp.execution.budget_types.PreflightError: partial engineering chunks are not final scientific gate results\n"
+}

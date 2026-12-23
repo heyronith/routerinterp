@@ -4,12 +4,12 @@
       "invocations": {
         "IPR-03-integration-gpu_0000": {
           "reserved_usd": "2.563056",
-          "settled_usd": "0.01",
+          "settled_usd": "0.02",
           "status": "settled"
         },
         "IPR-03-integration-gpu_0001": {
           "reserved_usd": "2.563056",
-          "settled_usd": "0.01",
+          "settled_usd": "0.02",
           "status": "settled"
         }
       },
@@ -17,6 +17,6 @@
     }
   },
   "ceiling_usd": "5.13",
-  "committed_usd": "0.02",
+  "committed_usd": "0.04",
   "stage": "gpu_engineering_validation"
 }
