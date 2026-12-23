@@ -1,0 +1,92 @@
+{
+  "app_id": "ap-GYRgG9QB57mdvzDZt7Lmtj",
+  "artifact_integrity": {
+    "n_files": 17,
+    "ok": true,
+    "sha256": {
+      "IPR-03-integration/artifact_seal.json": "ca39687fcfc585e215f89c2813694ee4a03cd690bd92913be6b1ffbcfa92993d",
+      "IPR-03-integration/campaign_identity.json": "c431e0570d62f2ab2f89b70fef536c5cd014468ae92d64d4f02f05c61ac019de",
+      "IPR-03-integration/checkpoints/checkpoint_manifest.json": "a355f81b7e6fecf1780023361198dc9c90ae9477c773abf417ce374fa71c190f",
+      "IPR-03-integration/checkpoints/checkpoint_manifest.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "IPR-03-integration/checkpoints/chunk_gpu_0000.json": "c49e152fa2a10cba3bf32d6095a22681c0fc1031bf92e2b62ee0e7225a09fd7c",
+      "IPR-03-integration/checkpoints/chunk_gpu_0001.json": "0d257599422f7894d3e33e3c9d909258e01fc790b336c4d2a9069fc2f2a61794",
+      "IPR-03-integration/checkpoints/gpu_0000.json": "c49e152fa2a10cba3bf32d6095a22681c0fc1031bf92e2b62ee0e7225a09fd7c",
+      "IPR-03-integration/checkpoints/gpu_0000.sha256": "5e0bbcf162a5139d1c21864bed98983d307719c1c88bb3712b6cd67d9415ff38",
+      "IPR-03-integration/checkpoints/gpu_0001.json": "0d257599422f7894d3e33e3c9d909258e01fc790b336c4d2a9069fc2f2a61794",
+      "IPR-03-integration/checkpoints/gpu_0001.sha256": "f80bf22d0a4201210e5cee0c84a118da34eba7e041e7dea84b98a1c0a114d63b",
+      "IPR-03-integration/chunk_progress.json": "dd4c3e6bef179458a71a9f3cb384fbe4867f296c627010f8902231b72c54b3a2",
+      "IPR-03-integration/engineering_expert_selection.json": "1ec48d7d197bde2180c333421f8c1dee60c61e821d7e475e5f52f7428a6f6e7b",
+      "IPR-03-integration/engineering_result_before_gate_validation.json": "21d1db9242707f5d1354de3ef7c92250fac9d7b562bb387e9950ad123a97110e",
+      "IPR-03-integration/failures/worker_failure.json": "396d038bb20b99212c7fc750870a428810995bc6f4e337e3cdaab1d593f7b931",
+      "IPR-03-integration/invocations/IPR-03-integration-gpu_0000.json": "4070e9f74d92d6500d01768878cd204e177aeb892624f3c640bc0007559c309f",
+      "IPR-03-integration/invocations/IPR-03-integration-gpu_0001.json": "261a6bb3484faa53a388fe0e907507c6b82710d1f4ffe29afb67324b48a93aa8",
+      "IPR-03-integration/routing_integrity_preflight.json": "6013d77c21348322c38d85ef5a85140b73c91d71b8d51519fe7e89723caf3218"
+    }
+  },
+  "billing": {
+    "app_id": "ap-GYRgG9QB57mdvzDZt7Lmtj",
+    "attempt": 1,
+    "measured_usd": 0.59096744,
+    "measured_usd_decimal": "0.59096744",
+    "n_resource_rows": 3,
+    "ok": true,
+    "present": true,
+    "query": "modal billing report --for today --resolution h --show-resources --json",
+    "reconciliation": {
+      "app_id": "ap-GYRgG9QB57mdvzDZt7Lmtj",
+      "measured_usd": 0.59096744,
+      "reserved_usd": 2.563056,
+      "run_id": "IPR-03-integration-gpu_0001",
+      "source": "modal_billing_report_for_today_hourly_resources",
+      "within_reservation": true
+    },
+    "rows": [
+      {
+        "cost": "0.08853445",
+        "description": "routerinterp-ipr03-r5-gpu-engineering-validation",
+        "environment": "main",
+        "interval_start": "2026-12-23T14:00:00",
+        "object_id": "ap-GYRgG9QB57mdvzDZt7Lmtj",
+        "resource": "Memory"
+      },
+      {
+        "cost": "0.04362166",
+        "description": "routerinterp-ipr03-r5-gpu-engineering-validation",
+        "environment": "main",
+        "interval_start": "2026-12-23T14:00:00",
+        "object_id": "ap-GYRgG9QB57mdvzDZt7Lmtj",
+        "resource": "CPU"
+      },
+      {
+        "cost": "0.45881133",
+        "description": "routerinterp-ipr03-r5-gpu-engineering-validation",
+        "environment": "main",
+        "interval_start": "2026-12-23T14:00:00",
+        "object_id": "ap-GYRgG9QB57mdvzDZt7Lmtj",
+        "resource": "L40S"
+      }
+    ],
+    "source": "modal_billing_report_for_today_hourly_resources",
+    "uncertain": false
+  },
+  "failure": {
+    "message": "P2-F2 realizations are incomplete or rejected",
+    "type": "PreflightError"
+  },
+  "function_call_id": "fc-01MAHN08BC9MHYJ9NNC4NEDW03",
+  "kind": "gpu",
+  "lifecycle_complete": false,
+  "monitor_ok": false,
+  "ok": false,
+  "reservation": {
+    "ledger_path": "/private/tmp/routerinterp-r59/results/budget_ledger.json",
+    "ok": true,
+    "reserved": true,
+    "reserved_usd": 2.563056,
+    "run_id": "IPR-03-integration-gpu_0001"
+  },
+  "retrieve_dest": "/private/tmp/routerinterp-r59/execution_records/ipr_03_r5_1/lifecycle/gpu_engineering_validation/IPR-03-integration/IPR-03-integration-gpu_0001/retrieved",
+  "stop_attempted": true,
+  "task": "IPR-03-R4",
+  "verified_termination": true
+}

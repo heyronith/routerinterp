@@ -20,8 +20,9 @@ PLANNED_CEILING_USD = 6.49
 # The owner authorized the remaining consolidated IPR-03 campaign with a
 # maximum additional expenditure of $10. Principal-scientist pre-launch review
 # passed at 0a929b35a6a69b1ea4d409d588bf16ba8b2cb6c8.
+# Paid execution is disabled after the P2-F2 scientific gate failure.
 REMAINING_CAMPAIGN_AUTHORIZED = True
-REMAINING_CAMPAIGN_PAID_EXECUTION_AUTHORIZED = True
+REMAINING_CAMPAIGN_PAID_EXECUTION_AUTHORIZED = False
 OWNER_LAUNCH_AUTHORIZATION_RECORDED = True
 
 

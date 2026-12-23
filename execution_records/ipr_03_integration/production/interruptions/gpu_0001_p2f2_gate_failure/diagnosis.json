@@ -1,0 +1,15 @@
+{
+  "app_id": "ap-GYRgG9QB57mdvzDZt7Lmtj",
+  "classification": "scientific_gate_failure",
+  "criteria_preserved": true,
+  "execution_git_sha": "a28348fdab1363a034ce423b2d582b36ad7b7784",
+  "f1_f4_started": false,
+  "failure": "The last GPU chunk completed the remaining P2 workload, merged 792 packs and 3168 forwards, then validate_complete_p2_workload rejected P2-F2. Dose 0.25 failed the registered directional-cosine threshold of 0.95 on every treatment prompt.",
+  "function_call_id": "fc-01MAHN08BC9MHYJ9NNC4NEDW03",
+  "invocation_id": "IPR-03-integration-gpu_0001",
+  "not_an_engineering_incompleteness": "Pack count, forward count, dose grid, prompt count, and isotropic-control count all match the production grid. The rejection is realized-dose acceptance, not a missing chunk.",
+  "relaunch_refused": true,
+  "sealed_test_accessed": false,
+  "stop": true,
+  "t013_executed": false
+}

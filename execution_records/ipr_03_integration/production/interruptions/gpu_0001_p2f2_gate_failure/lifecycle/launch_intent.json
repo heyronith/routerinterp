@@ -1,0 +1,10 @@
+{
+  "app_id": "ap-GYRgG9QB57mdvzDZt7Lmtj",
+  "campaign_id": "IPR-03-integration",
+  "detached": true,
+  "execution_git_sha": "a28348fdab1363a034ce423b2d582b36ad7b7784",
+  "function_call_id": null,
+  "invocation_id": "IPR-03-integration-gpu_0001",
+  "stage": "gpu_engineering_validation",
+  "status": "app_id_observed_during_startup"
+}

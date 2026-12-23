@@ -1,0 +1,27 @@
+{
+  "campaigns": {
+    "IPR-03-integration": {
+      "invocations": {
+        "IPR-03-integration-reextract_0000": {
+          "reserved_usd": "1.352724",
+          "settled_usd": null,
+          "status": "reserved"
+        },
+        "IPR-03-integration-reextract_0000-r2": {
+          "reserved_usd": "1.352724",
+          "settled_usd": "0.02423136",
+          "status": "settled"
+        },
+        "IPR-03-integration-reextract_0000-r3": {
+          "reserved_usd": "1.352724",
+          "settled_usd": "0.60948413",
+          "status": "settled"
+        }
+      },
+      "output_path": "ipr03_r5_1/routing_reextraction/IPR-03-integration"
+    }
+  },
+  "ceiling_usd": "4.07",
+  "committed_usd": "1.98643949",
+  "stage": "routing_reextraction"
+}

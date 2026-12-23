@@ -1,0 +1,17 @@
+{
+  "app_id": "ap-GYRgG9QB57mdvzDZt7Lmtj",
+  "backend_contacted_modal": true,
+  "detached": true,
+  "function_call_id": "fc-01MAHN08BC9MHYJ9NNC4NEDW03",
+  "kind": "gpu",
+  "ok": true,
+  "reservation": {
+    "ledger_path": "/private/tmp/routerinterp-r59/results/budget_ledger.json",
+    "ok": true,
+    "reserved": true,
+    "reserved_usd": 2.563056,
+    "run_id": "IPR-03-integration-gpu_0001"
+  },
+  "task": "IPR-03-R4",
+  "timestamp": 1798036267.38815
+}

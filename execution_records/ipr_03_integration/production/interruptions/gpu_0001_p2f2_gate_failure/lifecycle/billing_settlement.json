@@ -1,0 +1,16 @@
+{
+  "app_id": "ap-GYRgG9QB57mdvzDZt7Lmtj",
+  "archive": [
+    "billing_settlement_recheck_1.json",
+    "billing_settlement_recheck_2.json"
+  ],
+  "checked_at_utc": "2026-12-23T14:46:54.061754+00:00",
+  "final_reconciliation_allowed": true,
+  "provisional_measured_usd": "0.59096744",
+  "settled": true,
+  "settled_measured_usd": "0.61517512",
+  "settlement_observations_usd": [
+    "0.61517512",
+    "0.61517512"
+  ]
+}

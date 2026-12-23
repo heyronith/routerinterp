@@ -1,0 +1,257 @@
+{
+  "complete_workload": {
+    "doses": [
+      0.25,
+      1.125,
+      2.0
+    ],
+    "n_condition_forwards": 3168,
+    "n_doses": 3,
+    "n_engineering_packs": 792,
+    "n_isotropic_controls": 32,
+    "n_prompts": 8
+  },
+  "criteria_weakened": false,
+  "dose_summaries": [
+    {
+      "all_prompt_realizations_accepted": false,
+      "dose": 0.25,
+      "min_prompt_directional_cosine": 0.8433523476141086,
+      "min_prompt_realized_over_requested": 1.0184816332446405,
+      "n_prompt_realizations": 8,
+      "n_rejected_isotropic_control": 256,
+      "n_rejected_realizations": 264,
+      "n_rejected_treatment": 8,
+      "prompt_realizations": [
+        {
+          "accepted_dose": false,
+          "directional_cosine": 0.8703989258117315,
+          "realized_norm": 0.2639929336664831,
+          "realized_over_requested": 1.0559717346659325,
+          "requested_norm": 0.24999999999999997
+        },
+        {
+          "accepted_dose": false,
+          "directional_cosine": 0.928893837376594,
+          "realized_norm": 0.26577897596549777,
+          "realized_over_requested": 1.0631159038619913,
+          "requested_norm": 0.24999999999999997
+        },
+        {
+          "accepted_dose": false,
+          "directional_cosine": 0.9313851047980182,
+          "realized_norm": 0.25705818264615327,
+          "realized_over_requested": 1.0282327305846133,
+          "requested_norm": 0.24999999999999997
+        },
+        {
+          "accepted_dose": false,
+          "directional_cosine": 0.9357565214223559,
+          "realized_norm": 0.25737831700244435,
+          "realized_over_requested": 1.0295132680097776,
+          "requested_norm": 0.24999999999999997
+        },
+        {
+          "accepted_dose": false,
+          "directional_cosine": 0.9019054487136693,
+          "realized_norm": 0.2603427422951546,
+          "realized_over_requested": 1.0413709691806186,
+          "requested_norm": 0.24999999999999997
+        },
+        {
+          "accepted_dose": false,
+          "directional_cosine": 0.872837944923766,
+          "realized_norm": 0.26157721208057955,
+          "realized_over_requested": 1.0463088483223184,
+          "requested_norm": 0.24999999999999997
+        },
+        {
+          "accepted_dose": false,
+          "directional_cosine": 0.893180939625435,
+          "realized_norm": 0.27349316176169786,
+          "realized_over_requested": 1.0939726470467916,
+          "requested_norm": 0.24999999999999997
+        },
+        {
+          "accepted_dose": false,
+          "directional_cosine": 0.8433523476141086,
+          "realized_norm": 0.25462040831116006,
+          "realized_over_requested": 1.0184816332446405,
+          "requested_norm": 0.24999999999999997
+        }
+      ]
+    },
+    {
+      "all_prompt_realizations_accepted": true,
+      "dose": 1.125,
+      "min_prompt_directional_cosine": 0.9805928655270372,
+      "min_prompt_realized_over_requested": 0.9985094430008902,
+      "n_prompt_realizations": 8,
+      "n_rejected_isotropic_control": 0,
+      "n_rejected_realizations": 0,
+      "n_rejected_treatment": 0,
+      "prompt_realizations": [
+        {
+          "accepted_dose": true,
+          "directional_cosine": 0.9832354449457739,
+          "realized_norm": 1.1269976195571092,
+          "realized_over_requested": 1.0017756618285416,
+          "requested_norm": 1.125
+        },
+        {
+          "accepted_dose": true,
+          "directional_cosine": 0.9907775545130995,
+          "realized_norm": 1.146943839008762,
+          "realized_over_requested": 1.019505634674455,
+          "requested_norm": 1.125
+        },
+        {
+          "accepted_dose": true,
+          "directional_cosine": 0.9919714398404069,
+          "realized_norm": 1.1495199381601129,
+          "realized_over_requested": 1.021795500586767,
+          "requested_norm": 1.125
+        },
+        {
+          "accepted_dose": true,
+          "directional_cosine": 0.9924809672451966,
+          "realized_norm": 1.1490528224068874,
+          "realized_over_requested": 1.0213802865839,
+          "requested_norm": 1.125
+        },
+        {
+          "accepted_dose": true,
+          "directional_cosine": 0.9882065179532437,
+          "realized_norm": 1.147153439916487,
+          "realized_over_requested": 1.019691946592433,
+          "requested_norm": 1.125
+        },
+        {
+          "accepted_dose": true,
+          "directional_cosine": 0.9830895981339864,
+          "realized_norm": 1.1233231233760015,
+          "realized_over_requested": 0.9985094430008902,
+          "requested_norm": 1.125
+        },
+        {
+          "accepted_dose": true,
+          "directional_cosine": 0.9889218385439701,
+          "realized_norm": 1.1513239237265736,
+          "realized_over_requested": 1.0233990433125097,
+          "requested_norm": 1.125
+        },
+        {
+          "accepted_dose": true,
+          "directional_cosine": 0.9805928655270372,
+          "realized_norm": 1.131511712969779,
+          "realized_over_requested": 1.0057881893064702,
+          "requested_norm": 1.125
+        }
+      ]
+    },
+    {
+      "all_prompt_realizations_accepted": true,
+      "dose": 2.0,
+      "min_prompt_directional_cosine": 0.9887829271327712,
+      "min_prompt_realized_over_requested": 0.9938825715491402,
+      "n_prompt_realizations": 8,
+      "n_rejected_isotropic_control": 0,
+      "n_rejected_realizations": 0,
+      "n_rejected_treatment": 0,
+      "prompt_realizations": [
+        {
+          "accepted_dose": true,
+          "directional_cosine": 0.9898569958172472,
+          "realized_norm": 1.9922099525925474,
+          "realized_over_requested": 0.9961049762962738,
+          "requested_norm": 1.9999999999999998
+        },
+        {
+          "accepted_dose": true,
+          "directional_cosine": 0.9988447006984403,
+          "realized_norm": 2.0017869489598117,
+          "realized_over_requested": 1.000893474479906,
+          "requested_norm": 1.9999999999999998
+        },
+        {
+          "accepted_dose": true,
+          "directional_cosine": 0.998938218921037,
+          "realized_norm": 2.0011575606752112,
+          "realized_over_requested": 1.0005787803376058,
+          "requested_norm": 1.9999999999999998
+        },
+        {
+          "accepted_dose": true,
+          "directional_cosine": 0.9990260989347034,
+          "realized_norm": 1.9989712544810971,
+          "realized_over_requested": 0.9994856272405487,
+          "requested_norm": 1.9999999999999998
+        },
+        {
+          "accepted_dose": true,
+          "directional_cosine": 0.9982288298617924,
+          "realized_norm": 2.0048004299300937,
+          "realized_over_requested": 1.002400214965047,
+          "requested_norm": 1.9999999999999998
+        },
+        {
+          "accepted_dose": true,
+          "directional_cosine": 0.9898140118400137,
+          "realized_norm": 1.9877651430982801,
+          "realized_over_requested": 0.9938825715491402,
+          "requested_norm": 1.9999999999999998
+        },
+        {
+          "accepted_dose": true,
+          "directional_cosine": 0.9982377372527343,
+          "realized_norm": 2.0015291322233772,
+          "realized_over_requested": 1.0007645661116888,
+          "requested_norm": 1.9999999999999998
+        },
+        {
+          "accepted_dose": true,
+          "directional_cosine": 0.9887829271327712,
+          "realized_norm": 1.994102462016681,
+          "realized_over_requested": 0.9970512310083406,
+          "requested_norm": 1.9999999999999998
+        }
+      ]
+    }
+  ],
+  "engineering_result_bytes": 19337947,
+  "engineering_result_sha256": "21d1db9242707f5d1354de3ef7c92250fac9d7b562bb387e9950ad123a97110e",
+  "error": "P2-F2 realizations are incomplete or rejected",
+  "failed_because": "All eight treatment prompts and 256 isotropic controls at dose 0.25 were rejected because directional cosine was below 0.95. Realized/requested ratios remained above 0.95. Doses 1.125 and 2.0 were accepted.",
+  "failed_dose": 0.25,
+  "gate": "P2-F2",
+  "ok": false,
+  "p2f2_realizations": [
+    {
+      "accepted_dose": false,
+      "directional_cosine": 0.8972138837857098,
+      "realized_norm": 0.26178024171614633,
+      "realized_over_requested": 1.0471209668645853,
+      "requested_norm": 0.24999999999999997
+    },
+    {
+      "accepted_dose": true,
+      "directional_cosine": 0.9874095283378392,
+      "realized_norm": 1.1407283023902142,
+      "realized_over_requested": 1.0139807132357457,
+      "requested_norm": 1.125
+    },
+    {
+      "accepted_dose": true,
+      "directional_cosine": 0.9952161900573424,
+      "realized_norm": 1.9977903604971377,
+      "realized_over_requested": 0.9988951802485688,
+      "requested_norm": 1.9999999999999998
+    }
+  ],
+  "relaunch": false,
+  "scientific_gate_failure": true,
+  "thresholds": {
+    "directional_cosine_min": 0.95,
+    "realized_over_requested_min": 0.95
+  }
+}

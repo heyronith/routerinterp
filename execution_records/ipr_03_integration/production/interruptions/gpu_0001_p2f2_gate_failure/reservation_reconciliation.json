@@ -1,0 +1,30 @@
+{
+  "gpu_0000_billing": "original settlement 0.92275745 retained; later hourly billing stably 0.96262908; unique billing absent; delta 0.03987163 held rather than overwriting the settled amount",
+  "gpu_0001_billing": "provisional 0.59096744; two settlement observations agreed at 0.61517512; settled",
+  "missing_billing_interpreted_as_zero": false,
+  "owner_additional_expenditure_usd": 10.0,
+  "pre_campaign_consumed_usd": 37.69384748,
+  "project_consumed_usd": 39.86549554,
+  "project_reserved": {
+    "IPR-03-integration-gpu_0000-later-billing-delta": 0.03987163,
+    "IPR-03-integration-reextract_0000": 1.352724
+  },
+  "project_reserved_usd": 1.39259563,
+  "r1_billing": "absent; full timeout reservation held",
+  "r2_billing": "later unique and hourly billing appeared and two settlement observations agreed at 0.02423136; settled; earlier missing billing was not treated as zero",
+  "r3_billing": "settled 0.60948413; later hourly billing unchanged",
+  "remaining_campaign_exposure_usd": 3.56424369,
+  "remaining_campaign_settled_total_usd": 2.17164806,
+  "remaining_campaign_settled_usd": {
+    "IPR-03-integration-gpu_0000": 0.92275745,
+    "IPR-03-integration-gpu_0001": 0.61517512,
+    "IPR-03-integration-reextract_0000-r2": 0.02423136,
+    "IPR-03-integration-reextract_0000-r3": 0.60948413
+  },
+  "unresolved_hold_total_usd": 1.39259563,
+  "unresolved_holds_usd": {
+    "IPR-03-integration-gpu_0000-later-billing-delta": 0.03987163,
+    "IPR-03-integration-reextract_0000": 1.352724
+  },
+  "within_authorization": true
+}

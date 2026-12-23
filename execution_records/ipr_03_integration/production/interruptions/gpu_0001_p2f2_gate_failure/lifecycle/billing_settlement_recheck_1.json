@@ -1,0 +1,38 @@
+{
+  "app_id": "ap-GYRgG9QB57mdvzDZt7Lmtj",
+  "attempt": 1,
+  "measured_usd": 0.61517512,
+  "measured_usd_decimal": "0.61517512",
+  "n_resource_rows": 3,
+  "ok": true,
+  "present": true,
+  "query": "modal billing report --for today --resolution h --show-resources --json",
+  "rows": [
+    {
+      "cost": "0.09216107",
+      "description": "routerinterp-ipr03-r5-gpu-engineering-validation",
+      "environment": "main",
+      "interval_start": "2026-12-23T14:00:00",
+      "object_id": "ap-GYRgG9QB57mdvzDZt7Lmtj",
+      "resource": "Memory"
+    },
+    {
+      "cost": "0.47760552",
+      "description": "routerinterp-ipr03-r5-gpu-engineering-validation",
+      "environment": "main",
+      "interval_start": "2026-12-23T14:00:00",
+      "object_id": "ap-GYRgG9QB57mdvzDZt7Lmtj",
+      "resource": "L40S"
+    },
+    {
+      "cost": "0.04540853",
+      "description": "routerinterp-ipr03-r5-gpu-engineering-validation",
+      "environment": "main",
+      "interval_start": "2026-12-23T14:00:00",
+      "object_id": "ap-GYRgG9QB57mdvzDZt7Lmtj",
+      "resource": "CPU"
+    }
+  ],
+  "source": "modal_billing_report_for_today_hourly_resources",
+  "uncertain": false
+}

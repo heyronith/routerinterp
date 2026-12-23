@@ -70,6 +70,18 @@ def _authorize_mocked_production(monkeypatch: pytest.MonkeyPatch) -> None:
         "routerinterp.representations.ipr03_r5.reextraction.ROUTING_REEXTRACTION_AUTHORIZED",
         True,
     )
+    monkeypatch.setattr(
+        "routerinterp.representations.ipr03_integration.authorization.REMAINING_CAMPAIGN_AUTHORIZED",
+        True,
+    )
+    monkeypatch.setattr(
+        "routerinterp.representations.ipr03_integration.authorization.REMAINING_CAMPAIGN_PAID_EXECUTION_AUTHORIZED",
+        True,
+    )
+    monkeypatch.setattr(
+        "routerinterp.representations.ipr03_integration.authorization.OWNER_LAUNCH_AUTHORIZATION_RECORDED",
+        True,
+    )
     monkeypatch.setenv("IPR03_R4_PAID_EXECUTE", "1")
     monkeypatch.setenv("IPR03_R4_GPU_ENGINEERING_EXECUTE", "1")
     monkeypatch.setenv("ROUTERINTERP_IPR03_R5_1_REEXTRACTION_EXECUTE", "1")
@@ -367,7 +379,7 @@ def test_owner_authorization_is_recorded_for_remaining_campaign() -> None:
 
     assert auth.OWNER_LAUNCH_AUTHORIZATION_RECORDED is True
     assert auth.REMAINING_CAMPAIGN_AUTHORIZED is True
-    assert auth.REMAINING_CAMPAIGN_PAID_EXECUTION_AUTHORIZED is True
+    assert auth.REMAINING_CAMPAIGN_PAID_EXECUTION_AUTHORIZED is False
     assert auth.AUTHORIZED_ADDITIONAL_EXPENDITURE_USD == 10.0
     record = json.loads(
         (

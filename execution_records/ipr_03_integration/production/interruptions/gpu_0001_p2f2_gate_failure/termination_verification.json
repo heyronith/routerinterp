@@ -1,0 +1,66 @@
+{
+  "all_stopped": true,
+  "apps": {
+    "gpu_0000": {
+      "app_id": "ap-aTeuLCOcIGzv0SCg3oJc4P",
+      "app_id_matched": true,
+      "evidence_app_id": "ap-aTeuLCOcIGzv0SCg3oJc4P",
+      "method": "app.stop+info",
+      "ok": true,
+      "state": "STOPPED",
+      "stopped_at": "2026-12-23 14:30:57.293058+00:00",
+      "stopped_by": "ronithworks",
+      "verified": true,
+      "version": null
+    },
+    "gpu_0001": {
+      "app_id": "ap-GYRgG9QB57mdvzDZt7Lmtj",
+      "app_id_matched": true,
+      "evidence_app_id": "ap-GYRgG9QB57mdvzDZt7Lmtj",
+      "method": "app.stop+info",
+      "ok": true,
+      "state": "STOPPED",
+      "stopped_at": "2026-12-23 14:45:35.247698+00:00",
+      "stopped_by": "ronithworks",
+      "verified": true,
+      "version": null
+    },
+    "r1": {
+      "app_id": "ap-3Ye3tdKpnqWiyeyWIchXDo",
+      "app_id_matched": true,
+      "evidence_app_id": "ap-3Ye3tdKpnqWiyeyWIchXDo",
+      "method": "app.stop+info",
+      "ok": true,
+      "state": "STOPPED",
+      "stopped_at": "2026-12-23 11:27:28.672539+00:00",
+      "stopped_by": "ronithworks",
+      "verified": true,
+      "version": null
+    },
+    "r2": {
+      "app_id": "ap-lqFaiT648Wu56illNafTbv",
+      "app_id_matched": true,
+      "evidence_app_id": "ap-lqFaiT648Wu56illNafTbv",
+      "method": "app.stop+info",
+      "ok": true,
+      "state": "STOPPED",
+      "stopped_at": "2026-12-23 13:21:27.065198+00:00",
+      "stopped_by": "ronithworks",
+      "verified": true,
+      "version": null
+    },
+    "r3": {
+      "app_id": "ap-js7uzCI8SyrHOGBpPWug8i",
+      "app_id_matched": true,
+      "evidence_app_id": "ap-js7uzCI8SyrHOGBpPWug8i",
+      "method": "app.stop+info",
+      "ok": true,
+      "state": "STOPPED",
+      "stopped_at": "2026-12-23 14:01:50.179755+00:00",
+      "stopped_by": "ronithworks",
+      "verified": true,
+      "version": null
+    }
+  },
+  "verified_at_utc": "2026-12-23T14:52:18.793623+00:00"
+}

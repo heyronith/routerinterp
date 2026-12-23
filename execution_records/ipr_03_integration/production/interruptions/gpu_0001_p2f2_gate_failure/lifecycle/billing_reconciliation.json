@@ -1,0 +1,8 @@
+{
+  "app_id": "ap-GYRgG9QB57mdvzDZt7Lmtj",
+  "measured_usd": 0.59096744,
+  "reserved_usd": 2.563056,
+  "run_id": "IPR-03-integration-gpu_0001",
+  "source": "modal_billing_report_for_today_hourly_resources",
+  "within_reservation": true
+}

@@ -1,0 +1,22 @@
+{
+  "generated_by": "benchmark_worker",
+  "n_files": 16,
+  "sha256": {
+    "campaign_identity.json": "c431e0570d62f2ab2f89b70fef536c5cd014468ae92d64d4f02f05c61ac019de",
+    "checkpoints/checkpoint_manifest.json": "a355f81b7e6fecf1780023361198dc9c90ae9477c773abf417ce374fa71c190f",
+    "checkpoints/checkpoint_manifest.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "checkpoints/chunk_gpu_0000.json": "c49e152fa2a10cba3bf32d6095a22681c0fc1031bf92e2b62ee0e7225a09fd7c",
+    "checkpoints/chunk_gpu_0001.json": "0d257599422f7894d3e33e3c9d909258e01fc790b336c4d2a9069fc2f2a61794",
+    "checkpoints/gpu_0000.json": "c49e152fa2a10cba3bf32d6095a22681c0fc1031bf92e2b62ee0e7225a09fd7c",
+    "checkpoints/gpu_0000.sha256": "5e0bbcf162a5139d1c21864bed98983d307719c1c88bb3712b6cd67d9415ff38",
+    "checkpoints/gpu_0001.json": "0d257599422f7894d3e33e3c9d909258e01fc790b336c4d2a9069fc2f2a61794",
+    "checkpoints/gpu_0001.sha256": "f80bf22d0a4201210e5cee0c84a118da34eba7e041e7dea84b98a1c0a114d63b",
+    "chunk_progress.json": "dd4c3e6bef179458a71a9f3cb384fbe4867f296c627010f8902231b72c54b3a2",
+    "engineering_expert_selection.json": "1ec48d7d197bde2180c333421f8c1dee60c61e821d7e475e5f52f7428a6f6e7b",
+    "engineering_result_before_gate_validation.json": "21d1db9242707f5d1354de3ef7c92250fac9d7b562bb387e9950ad123a97110e",
+    "failures/worker_failure.json": "396d038bb20b99212c7fc750870a428810995bc6f4e337e3cdaab1d593f7b931",
+    "invocations/IPR-03-integration-gpu_0000.json": "4070e9f74d92d6500d01768878cd204e177aeb892624f3c640bc0007559c309f",
+    "invocations/IPR-03-integration-gpu_0001.json": "261a6bb3484faa53a388fe0e907507c6b82710d1f4ffe29afb67324b48a93aa8",
+    "routing_integrity_preflight.json": "6013d77c21348322c38d85ef5a85140b73c91d71b8d51519fe7e89723caf3218"
+  }
+}
