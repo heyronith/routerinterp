@@ -160,6 +160,29 @@ def test_at5b_discriminant_family_directions_exported(tmp_path, authorized_cpu):
         ), fam
 
 
+def test_fixture_lexical_seed_is_process_independent(tmp_path):
+    from routerinterp.representations.ipr03_r1.lexical_controls import (
+        stable_lexical_seed,
+    )
+    from routerinterp.representations.ipr03_r2.nine_contrast import (
+        freeze_direction_exports,
+    )
+
+    payload = _payload(tmp_path)
+    frozen = freeze_direction_exports(
+        {"contrasts": {}, "selected_iteration": 0},
+        output_dir=tmp_path / "directions",
+        lexical_features=np.asarray(payload["features_by_iter"]["0"]),
+        lexical_texts=list(payload["texts"]),
+        records=list(payload["records"]),
+        lexical_topics=list(payload["topics"]),
+        production_lexical=False,
+    )
+    for construct, row in frozen["lexical_controls"].items():
+        assert row.get("ok") is not False
+        assert row["seed"] == stable_lexical_seed(construct, 0)
+
+
 def test_at5c_relaxation_versus_calmness_and_secondary_target(tmp_path, authorized_cpu):
     _run(tmp_path, authorized_cpu)
     pipe = json.loads((tmp_path / "out/pipeline.json").read_text())

@@ -14,6 +14,8 @@ All notable repository changes are recorded here. Experimental results are not e
 - Rebalanced discovery partitions for topic-dependent power, locked the
   48-prompt prospective evaluation, and proposed a bounded calibration-only
   expenditure ceiling. Paid execution remains disabled.
+- Replaced process-dependent fixture lexical-control seeds with the stable
+  construct/iteration seed so CPU acceptance tests remain deterministic.
 
 ### IPR-03 — Positive-control and numerical-precision remediation (2026-12-23)
 

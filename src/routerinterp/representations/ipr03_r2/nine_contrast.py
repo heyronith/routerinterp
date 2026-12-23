@@ -522,11 +522,7 @@ def freeze_direction_exports(
                     labels=labels,
                     category_mask=mask,
                     n_directions=32,
-                    seed=(
-                        stable_lexical_seed(construct, lexical_iteration)
-                        if production_lexical
-                        else hash(construct) % (2**31)
-                    ),
+                    seed=stable_lexical_seed(construct, lexical_iteration),
                     construct=construct,
                     iteration=lexical_iteration,
                     topics=lexical_topics,
