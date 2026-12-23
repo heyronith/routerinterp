@@ -13,6 +13,11 @@ from routerinterp.representations.ipr03_integration.orchestrator import execute_
 
 def main() -> None:
     signal.signal(signal.SIGHUP, signal.SIG_IGN)
+    try:
+        os.setsid()
+    except OSError:
+        # Already a session leader, or the launcher already detached us.
+        pass
     parser = argparse.ArgumentParser()
     parser.add_argument("--state-dir", type=Path, required=True)
     parser.add_argument("--pid-file", type=Path)
