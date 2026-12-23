@@ -379,10 +379,11 @@ def test_benchmark_authorization_does_not_authorize_production_analysis(monkeypa
     assert spec.CPU_ANALYSIS_AUTHORIZED is False
     assert spec.GPU_ENGINEERING_AUTHORIZED is False
     assert auth.cpu_analysis_permitted() is False
-    assert auth.gpu_engineering_permitted() is True
+    assert auth.gpu_engineering_permitted() is False
     with pytest.raises(PreflightError, match="not authorized"):
         auth.require_cpu_authorized()
-    auth.require_gpu_authorized()
+    with pytest.raises(PreflightError, match="not authorized"):
+        auth.require_gpu_authorized()
 
 
 def test_memory_consumption_is_recorded():

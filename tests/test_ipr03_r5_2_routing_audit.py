@@ -60,10 +60,10 @@ def test_cpu_production_remains_prohibited(monkeypatch):
     assert spec.GPU_ENGINEERING_AUTHORIZED is False
     assert spec.HARDWARE_BENCHMARK_AUTHORIZED is False
     assert not r2_auth.cpu_analysis_permitted()
-    assert r2_auth.gpu_engineering_permitted()
+    assert not r2_auth.gpu_engineering_permitted()
     assert not r2_auth.benchmark_permitted()
-    r2_auth.require_gpu_authorized()
     for check in (
+        r2_auth.require_gpu_authorized,
         r2_auth.require_cpu_authorized,
         r2_auth.require_benchmark_authorized,
     ):
