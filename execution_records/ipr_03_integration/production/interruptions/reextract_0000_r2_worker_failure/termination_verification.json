@@ -1,0 +1,31 @@
+{
+  "verified_at_utc": "2026-12-23T13:22:55.589494+00:00",
+  "apps": {
+    "ap-lqFaiT648Wu56illNafTbv": {
+      "ok": true,
+      "verified": true,
+      "app_id": "ap-lqFaiT648Wu56illNafTbv",
+      "evidence_app_id": "ap-lqFaiT648Wu56illNafTbv",
+      "method": "app.stop+info",
+      "state": "STOPPED",
+      "stopped_at": "2026-12-23 13:21:27.065198+00:00",
+      "stopped_by": "ronithworks",
+      "version": null,
+      "app_id_matched": true
+    },
+    "ap-3Ye3tdKpnqWiyeyWIchXDo": {
+      "ok": true,
+      "verified": true,
+      "app_id": "ap-3Ye3tdKpnqWiyeyWIchXDo",
+      "evidence_app_id": "ap-3Ye3tdKpnqWiyeyWIchXDo",
+      "method": "app.stop+info",
+      "state": "STOPPED",
+      "stopped_at": "2026-12-23 11:27:28.672539+00:00",
+      "stopped_by": "ronithworks",
+      "version": null,
+      "app_id_matched": true
+    }
+  },
+  "containers_observed": 0,
+  "billing_missing_treated_as_zero": false
+}

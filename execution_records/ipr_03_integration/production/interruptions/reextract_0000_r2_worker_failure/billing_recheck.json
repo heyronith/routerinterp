@@ -1,0 +1,34 @@
+{
+  "recorded_at_utc": "2026-12-23T13:25:14.572102+00:00",
+  "billing_missing_treated_as_zero": false,
+  "apps": {
+    "ap-3Ye3tdKpnqWiyeyWIchXDo": {
+      "unique_object_billing": {
+        "ok": false,
+        "app_id": "ap-3Ye3tdKpnqWiyeyWIchXDo",
+        "measured_usd": null,
+        "present": false,
+        "source": "modal_billing_unique_object_id_hourly_recent"
+      },
+      "hourly_resource_rows": [],
+      "hourly_fetch_ok": true,
+      "treated_as_zero": false,
+      "settled": false,
+      "reservation_usd_held": 1.352724
+    },
+    "ap-lqFaiT648Wu56illNafTbv": {
+      "unique_object_billing": {
+        "ok": false,
+        "app_id": "ap-lqFaiT648Wu56illNafTbv",
+        "measured_usd": null,
+        "present": false,
+        "source": "modal_billing_unique_object_id_hourly_recent"
+      },
+      "hourly_resource_rows": [],
+      "hourly_fetch_ok": true,
+      "treated_as_zero": false,
+      "settled": false,
+      "reservation_usd_held": 1.352724
+    }
+  }
+}

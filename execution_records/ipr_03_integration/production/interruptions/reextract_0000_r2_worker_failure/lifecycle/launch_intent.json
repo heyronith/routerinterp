@@ -1,0 +1,10 @@
+{
+  "app_id": "ap-lqFaiT648Wu56illNafTbv",
+  "campaign_id": "IPR-03-integration",
+  "detached": true,
+  "execution_git_sha": "0820789df808c6041bc3d47c973ecba79c59b883",
+  "function_call_id": null,
+  "invocation_id": "IPR-03-integration-reextract_0000-r2",
+  "stage": "routing_reextraction",
+  "status": "app_id_observed_during_startup"
+}

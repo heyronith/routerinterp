@@ -34,12 +34,12 @@ def integration_budget() -> dict[str, Any]:
         # stage ceiling must cover every chunk reservation before settlement.
         reserved = _ceil_cents(n_chunks * timeout_cost(timeout))
         ceiling = max(_ceil_cents(projected * 1.5), reserved)
-        # The failed re-extraction launch retains its timeout reservation until
-        # Modal billing appears. Recovery therefore needs one extra timeout hold
-        # on that stage, still inside the owner $10 authorization.
+        # Failed re-extraction launches retain timeout reservations until Modal
+        # billing appears. Recovery therefore needs two extra timeout holds on
+        # that stage, still inside the owner $10 authorization.
         recovery_ceiling = ceiling
         if stage_name == "routing_reextraction":
-            recovery_ceiling = _ceil_cents(ceiling + timeout_cost(timeout))
+            recovery_ceiling = _ceil_cents(ceiling + 2.0 * timeout_cost(timeout))
         stages[stage_name] = {
             "projected_usd": projected,
             "n_invocations": n_chunks,

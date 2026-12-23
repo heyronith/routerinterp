@@ -403,6 +403,76 @@ def test_reextraction_targets_and_authorization():
         run_targeted_reextraction({})
 
 
+def test_reextraction_serializes_numpy_routing_arrays(tmp_path):
+    from routerinterp.representations.ipr03_r4.integrity import (
+        load_committed_discovery_evidence,
+    )
+    from routerinterp.representations.ipr03_r5.reextraction import (
+        activation_reference,
+        reextraction_targets,
+        run_targeted_reextraction,
+    )
+    from routerinterp.representations.ipr03_r5.routing import dense_last_token_weights
+
+    evidence = load_committed_discovery_evidence()
+    target = reextraction_targets()["target_record_ids"][0]
+    n_tokens = len(evidence[target].get("token_ids") or []) or 4
+
+    def extractor(record, run_id):
+        del run_id
+        rid = record["record_id"]
+        acts = np.stack(
+            [
+                np.asarray(
+                    evidence[rid]["iterations"][i]["last_token_values"],
+                    dtype=np.float64,
+                )
+                for i in range(8)
+            ]
+        )
+        weights = np.zeros((1, n_tokens, 2), dtype=np.float64)
+        weights[..., 0] = 0.6
+        weights[..., 1] = 0.4
+        indices = np.zeros((1, n_tokens, 2), dtype=np.int64)
+        indices[..., 1] = 1
+        sites = {
+            f"iter{iteration}_layer{layer}": {
+                "iteration": iteration,
+                "layer": layer,
+                "expert_indices": indices.copy(),
+                "routing_weights": weights.copy(),
+            }
+            for iteration in range(8)
+            for layer in (8, 9, 10)
+        }
+        return {
+            "activations": acts,
+            "routing": {"sites": sites},
+            "text_sha256": evidence[rid]["text_sha256"],
+            "n_tokens": n_tokens,
+        }
+
+    output = tmp_path / "reextraction"
+    result = run_targeted_reextraction(
+        {
+            "output_dir": str(output),
+            "existing_trace_dir": str(tmp_path / "existing"),
+            "record_ids": [target],
+            "campaign_id": "rex-numpy",
+        },
+        extract_fn=extractor,
+    )
+    assert result["n_extracted_this_invocation"] == 1
+    trace = json.loads((output / f"{target}.routing.json").read_text(encoding="utf-8"))
+    weights = trace["routing"]["sites"]["iter1_layer8"]["routing_weights"]
+    assert isinstance(weights, list)
+    dense = dense_last_token_weights(
+        trace, iteration=1, token_position=n_tokens - 1
+    )
+    assert dense.shape == (3, 25)
+    assert activation_reference(evidence[target]) == trace["activation_sha256"]
+
+
 @pytest.mark.skipif(not TRACE_DIR.is_dir(), reason="downloaded T012 traces unavailable")
 def test_reextraction_and_manifest_integration_preserve_existing_traces(tmp_path):
     from routerinterp.representations.ipr03_r4.integrity import (

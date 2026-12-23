@@ -1,0 +1,19 @@
+{
+  "invocation_id": "IPR-03-integration-reextract_0000-r2",
+  "app_id": "ap-lqFaiT648Wu56illNafTbv",
+  "function_call_id": "fc-01MAHGZGA7WZQVHKEAPHVBE765",
+  "container_id": "ta-01MAHGZGJSM25D11TXC8BXK33R",
+  "failure": "The detached app started and spawned a GPU worker. Launch identities were persisted during image build. The worker wrote one record and then failed verification because routing JSON used json.dumps(..., default=str), which stringified numpy arrays. dense_last_token_weights then raised ValueError: could not convert string to float.",
+  "root_cause": "src/routerinterp/representations/ipr03_r5/reextraction.py serialized production routing payloads with default=str. Local tests passed because the mocked extractor converted arrays with .tolist() before return.",
+  "corrupt_record_id": "ep-discovery-anxiety-11ddec92-014925bd0109",
+  "corrupt_routing_weights_type": "str",
+  "corrections": [
+    "Serialize numpy routing arrays as numeric JSON lists, matching T012 production traces.",
+    "Add a regression that a numpy routing payload survives write and dense_last_token_weights.",
+    "Archive and quarantine the failed volume outputs so a new invocation cannot resume corrupt checkpoints.",
+    "Relaunch with invocation identity IPR-03-integration-reextract_0000-r3 after tests, commit, and CI."
+  ],
+  "startup_identity_persistence": "launch_intent.json and app_identity.json recorded ap-lqFaiT648Wu56illNafTbv before spawn. The earlier detached-startup identity gap is not the r2 worker failure.",
+  "billing": "Lifecycle billing recorded a provisional hourly observation of $0.00002304 without a GPU row. Later unique-object and hourly unique-object rechecks found the app absent. Missing billing is not treated as zero. The full timeout reservation remains held.",
+  "unresolved_reservation_hold_usd": 1.352724
+}

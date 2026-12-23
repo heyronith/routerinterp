@@ -57,6 +57,25 @@ def _sha(path: Path) -> str:
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+def _jsonable(obj: Any) -> Any:
+    """Convert numpy values to JSON lists/scalars. Never stringify arrays."""
+    if isinstance(obj, dict):
+        return {str(key): _jsonable(value) for key, value in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [_jsonable(value) for value in obj]
+    if isinstance(obj, np.ndarray):
+        return obj.tolist()
+    if isinstance(obj, (np.bool_, bool)):
+        return bool(obj)
+    if isinstance(obj, (np.floating, float)):
+        return float(obj)
+    if isinstance(obj, (np.integer, int)):
+        return int(obj)
+    if obj is None:
+        return None
+    return obj
+
+
 def activation_reference(evidence_row: dict[str, Any]) -> str:
     array = np.stack(
         [
@@ -285,7 +304,7 @@ def run_targeted_reextraction(
         activation_tmp.replace(activation_path)
         trace_tmp = path.with_suffix(path.suffix + ".tmp")
         trace_tmp.write_text(
-            json.dumps(routing_payload, indent=2, sort_keys=True, default=str) + "\n",
+            json.dumps(_jsonable(routing_payload), indent=2, sort_keys=True) + "\n",
             encoding="utf-8",
         )
         trace_tmp.replace(path)

@@ -1,0 +1,12 @@
+{
+  "n_files": 6,
+  "ok": true,
+  "sha256": {
+    "IPR-03-integration/artifact_seal.json": "8236343122e6a36e8a82f9a39b4b236ce60931e7d26ff75eea98dab39e569cc3",
+    "IPR-03-integration/campaign_identity.json": "5911de11cc00e5026937941243ea84be1bb27f0b8ed1d3ea49da24ea2124b523",
+    "IPR-03-integration/ep-discovery-anxiety-11ddec92-014925bd0109.npy": "babfdf1e5d4250108227dcdc93b36bab45130320cd40c6bdcd37c898c171aa05",
+    "IPR-03-integration/ep-discovery-anxiety-11ddec92-014925bd0109.routing.json": "2aeb3db9f2cd8a826c983ca4863686b4422e3434d2716d552b85af23e1ba1b9c",
+    "IPR-03-integration/failures/worker_failure.json": "1aa24d8d6d5d7a4ca7537cf685b78e12a33bf018400f4c167e23342039991681",
+    "IPR-03-integration/invocations/IPR-03-integration-reextract_0000-r2.json": "43cbec39256d0bf5640c5706b90e957874a19513a91dc561838817827fecec63"
+  }
+}

@@ -225,7 +225,7 @@ def test_integration_ceilings_cover_timeout_reservations() -> None:
     )
     assert budget["recovery_cumulative_ceiling_usd"] <= 10.0
     assert budget["stages"]["routing_reextraction"]["recovery_ceiling_usd"] == (
-        pytest.approx(2.72)
+        pytest.approx(4.07)
     )
 
 
@@ -488,6 +488,15 @@ def test_production_campaign_uses_launcher_lifecycle_and_gates(
         "routing_reextraction",
         campaign_id="IPR-03-integration",
         invocation_id="IPR-03-integration-prior-hold",
+        reservation_usd=timeout_cost,
+        ledger_dir=exhausted / "ledgers",
+        ceiling_usd=float(limits["ceiling_usd"]),
+        limits=limits,
+    )
+    reserve_invocation(
+        "routing_reextraction",
+        campaign_id="IPR-03-integration",
+        invocation_id="IPR-03-integration-prior-hold-2",
         reservation_usd=timeout_cost,
         ledger_dir=exhausted / "ledgers",
         ceiling_usd=float(limits["ceiling_usd"]),

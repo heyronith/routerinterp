@@ -1,0 +1,12 @@
+{
+  "app_id": "ap-lqFaiT648Wu56illNafTbv",
+  "app_id_matched": true,
+  "evidence_app_id": "ap-lqFaiT648Wu56illNafTbv",
+  "method": "app.stop+info",
+  "ok": true,
+  "state": "STOPPED",
+  "stopped_at": "2026-12-23 13:21:27.065198+00:00",
+  "stopped_by": "ronithworks",
+  "verified": true,
+  "version": null
+}

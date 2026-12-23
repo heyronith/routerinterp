@@ -1,0 +1,8 @@
+{
+  "app_id": "ap-lqFaiT648Wu56illNafTbv",
+  "measured_usd": 2.304e-05,
+  "reserved_usd": 1.352724,
+  "run_id": "IPR-03-integration-reextract_0000-r2",
+  "source": "modal_billing_report_for_today_hourly_resources",
+  "within_reservation": true
+}

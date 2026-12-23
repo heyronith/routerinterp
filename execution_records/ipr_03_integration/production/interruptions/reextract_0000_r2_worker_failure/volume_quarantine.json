@@ -1,0 +1,11 @@
+{
+  "archived_from": "ipr03_r5_1/routing_reextraction/IPR-03-integration",
+  "volume": "routerinterp-models",
+  "quarantined": true,
+  "reason": "The r2 worker wrote one stringified routing trace and then failed verification. A non-resume relaunch would refuse existing checkpoints, and resume would fail on the corrupt traces. Outputs were downloaded locally and then removed from the live volume path.",
+  "live_path_after_quarantine": "absent",
+  "integrated_path": "absent",
+  "corrupt_record_id": "ep-discovery-anxiety-11ddec92-014925bd0109",
+  "npy_sha256": "babfdf1e5d4250108227dcdc93b36bab45130320cd40c6bdcd37c898c171aa05",
+  "routing_json_sha256": "2aeb3db9f2cd8a826c983ca4863686b4422e3434d2716d552b85af23e1ba1b9c"
+}

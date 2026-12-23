@@ -1,0 +1,17 @@
+{
+  "app_id": "ap-lqFaiT648Wu56illNafTbv",
+  "backend_contacted_modal": true,
+  "detached": true,
+  "function_call_id": "fc-01MAHGZGA7WZQVHKEAPHVBE765",
+  "kind": "routing_reextraction",
+  "ok": true,
+  "reservation": {
+    "ledger_path": "/private/tmp/routerinterp-r59/results/budget_ledger.json",
+    "ok": true,
+    "reserved": true,
+    "reserved_usd": 1.352724,
+    "run_id": "IPR-03-integration-reextract_0000-r2"
+  },
+  "task": "IPR-03-R4",
+  "timestamp": 1798032048.4906938
+}
