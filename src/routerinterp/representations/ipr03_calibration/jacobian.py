@@ -199,6 +199,26 @@ def verify_policy_gradient(
         "agreed": agreed,
         "epsilon": finite["epsilon"],
         "parameters_frozen": True,
+        "thresholds": {
+            "relative_error_max": GRADIENT_FD_RELATIVE_ERROR_MAX,
+            "cosine_min": GRADIENT_FD_COSINE_MIN,
+        },
+    }
+
+
+def require_gradient_verification(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    failed = [row for row in rows if not row.get("agreed")]
+    if failed:
+        policies = sorted({str(row.get("policy")) for row in failed})
+        raise PreflightError(
+            "gradient verification gate failed for " + ", ".join(policies)
+        )
+    return {
+        "ok": True,
+        "n_checks": len(rows),
+        "all_agreed": True,
+        "relative_error_max": GRADIENT_FD_RELATIVE_ERROR_MAX,
+        "cosine_min": GRADIENT_FD_COSINE_MIN,
     }
 
 

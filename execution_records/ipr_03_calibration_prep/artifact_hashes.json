@@ -1,10 +1,10 @@
 {
-  "REPORT.md": "b9758c67675348b5e189306511d309631b08b6665c23c94fa84710085982da74",
+  "REPORT.md": "b2f8673d42027559df8fc00625f392b0331d52f88cefc1e11e0f4f3f58670e5e",
   "dose_diagnostic.json": "30cd67ce25e9771f94f8486ed074d3d6499c43f15ea3e670651ef55f321ff7f1",
-  "expenditure.json": "ba48f670cc3d077e97d4623049fce3507c384b06bcbbd82d2c637db35742d1e4",
-  "fixture_validation.json": "02df547b66bd5843ea17e3517c70999c770720ff3e960468d09d76c82d1d2481",
+  "expenditure.json": "b0c2f8f95361774f4fa907ed668928c32f875ceccd253f2bda14e8e71bda49d2",
+  "fixture_validation.json": "cbae1678fbb753635980e233ffaf9e0f56dd76581d6099b4e85a42a0d03cf9c4",
   "joint_power.json": "5708a64322b13b9c266f6fedb23ecaf53a96a238e9595ed5b9b2276a22ced63b",
   "preserved_hashes.json": "5e8a2a874c92ac180c0c718287293df176117b6ac3792d4ce32d9f6eb031af43",
-  "prompt_partitions.json": "0fe083ed1217a81e148355a9d4050329e73eb5501bd37d567b6a9e4d058a056d",
-  "proposed_authorization.json": "c44874633e4fced93b63df08674cc79238976c964f69e006893566be4341b287"
+  "prompt_partitions.json": "d3d47ae4cbcf14c8d625ebccabf97ca7bf49404c111538335dbed3d6eed33abb",
+  "proposed_authorization.json": "8cf6ba8a568dbbbb4082ce28671b3103ca6fb3e9bea6be9754e1fc82a25d2067"
 }

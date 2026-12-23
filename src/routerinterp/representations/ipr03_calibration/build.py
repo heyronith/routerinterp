@@ -26,11 +26,13 @@ from routerinterp.representations.ipr03_calibration.doses import (
 )
 from routerinterp.representations.ipr03_calibration.jacobian import (
     construct_policy_direction,
+    require_gradient_verification,
     verify_policy_gradient,
 )
 from routerinterp.representations.ipr03_calibration.numerical import (
     apply_execution_settings,
     freeze_model_parameters,
+    snapshot_authenticated_weights,
 )
 from routerinterp.representations.ipr03_calibration.partitions import (
     reserve_topic_aware_partitions,
@@ -94,11 +96,19 @@ def _fixture_validation() -> dict[str, Any]:
     cfg = tiny_fixture_config(loop_times=3)
     model = build_tiny_huginn(seed=0, cfg=cfg, dtype=torch.float32)
     freeze = freeze_model_parameters(model)
+    snapshot = snapshot_authenticated_weights(model)
     rng = np.random.Generator(np.random.PCG64(20261223))
     tokens = [rng.integers(0, cfg.vocab_size, size=12).tolist() for _ in range(2)]
-    constructed = construct_policy_direction(
-        model, tokens, policy="bf16_incumbent", target_expert=0
-    )
+    constructed = {
+        policy: construct_policy_direction(
+            model, tokens, policy=policy, target_expert=0
+        )
+        for policy in (
+            "bf16_incumbent",
+            "selective_fp32_intervention_pathway",
+            "full_fp32",
+        )
+    }
     verification = [
         verify_policy_gradient(
             model, tokens[0], policy=policy, target_expert=0
@@ -109,8 +119,15 @@ def _fixture_validation() -> dict[str, Any]:
             "full_fp32",
         )
     ]
+    gradient_gate = require_gradient_verification(verification)
     comparison = compare_numerical_policies(
-        model, tokens, constructed["direction"], dose=0.60
+        model,
+        tokens,
+        constructed["bf16_incumbent"]["direction"],
+        dose=0.60,
+        directions={
+            policy: row["direction"] for policy, row in constructed.items()
+        },
     )
     return {
         "ok": True,
@@ -118,11 +135,14 @@ def _fixture_validation() -> dict[str, Any]:
         "pretrained_execution_performed": False,
         "settings": settings,
         "freeze": freeze,
+        "authenticated_snapshot": snapshot,
         "verification": verification,
+        "gradient_gate": gradient_gate,
         "comparison": {
             "baseline_equivalence": comparison["baseline_equivalence"],
             "peak_memory": comparison["peak_memory"],
         },
+        "constructed_policies": sorted(constructed),
         "all_policy_gradients_agreed": all(row["agreed"] for row in verification),
     }
 
@@ -143,20 +163,23 @@ def write_report(dest: Path, payload: dict[str, Any]) -> None:
         "## Scope",
         "",
         "This package prepares pretrained routing-Jacobian construction,",
-        "numerical-policy comparison and magnitude calibration. It does not",
-        "authorize or execute the prospective positive-control evaluation.",
-        "Offline dose rows are a fidelity diagnostic on the frozen",
-        "expert-targeted direction. Jacobian-direction doses remain pending",
-        "authorized pretrained construction.",
+        "numerical-policy comparison and magnitude calibration under each",
+        "eligible numerical policy. It does not authorize or execute the",
+        "prospective positive-control evaluation. Offline dose rows are a",
+        "fidelity diagnostic on the frozen expert-targeted direction.",
+        "Jacobian-direction doses remain pending authorized pretrained",
+        "construction.",
         "",
         "## Partitions",
         "",
+        "Topic independence uses canonical research topic groups "
+        f"({partitions['canonical_topic_group']}).",
         f"Construction prompts: {partitions['n_construction']} "
-        f"({partitions['n_construction_topics']} topics).",
+        f"({partitions['n_construction_topics']} canonical topic groups).",
         f"Calibration prompts: {partitions['n_calibration']} "
-        f"({partitions['n_calibration_topics']} topics).",
+        f"({partitions['n_calibration_topics']} canonical topic groups).",
         f"Locked evaluation prompts: {partitions['n_prospective_evaluation']} "
-        f"({partitions['n_evaluation_topics']} topics).",
+        f"({partitions['n_evaluation_topics']} canonical topic groups).",
         "",
         "## Joint three-dose power",
         "",
@@ -170,7 +193,8 @@ def write_report(dest: Path, payload: dict[str, Any]) -> None:
         "## Proposed calibration expenditure",
         "",
         f"Projected GPU cost ${cost['projected_usd_total']:.4f}; "
-        f"timeout reservation ${cost['timeout_reservation_usd_total']:.4f}; "
+        f"timeout reservation ${cost['timeout_reservation_usd_total']:.4f} "
+        f"({cost['timeout_reservation_source']}); "
         f"proposed ceiling ${cost['proposed_ceiling_usd']:.2f}.",
         "",
         "Stop for scientific review and owner authorization.",

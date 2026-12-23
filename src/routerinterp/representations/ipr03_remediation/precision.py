@@ -195,6 +195,21 @@ def run_policy_forward(
         tok = tok.unsqueeze(0)
     layers = measurement_layers(model)
     started = time.perf_counter()
+    snapshot = getattr(model, "_ipr03_authenticated_snapshot", None)
+    if snapshot:
+        current = dict(model.named_parameters())
+        current.update(
+            {
+                name: tensor
+                for name, tensor in model.named_buffers()
+                if name in model.state_dict()
+            }
+        )
+        for name, tensor in snapshot.items():
+            target = current.get(name)
+            if target is None:
+                raise PreflightError(f"authenticated tensor missing from model: {name}")
+            target.data = tensor.to(device=target.device, dtype=tensor.dtype)
     if policy == "full_fp32":
         cast_real_floating_tensors(model, torch.float32)
     else:

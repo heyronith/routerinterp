@@ -17,6 +17,24 @@ from routerinterp.representations.ipr03_calibration.spec import (
 from routerinterp.representations.ipr03_r4.benchmark import load_authenticated_discovery
 
 
+def canonical_topic_group(record: dict[str, Any]) -> str:
+    """Canonical research topic group, independent of topic-text variants."""
+    topic = str(
+        record.get("topic_or_scenario_family") or record.get("topic") or ""
+    ).strip()
+    if not topic:
+        raise PreflightError("canonical research topic group is missing")
+    digest = hashlib.sha256(topic.encode("utf-8")).hexdigest()
+    record_id = str(record.get("record_id") or "")
+    parts = record_id.split("-")
+    if len(parts) >= 5 and parts[3] != digest[:8]:
+        raise PreflightError(
+            f"record {record_id} topic group {parts[3]} does not match "
+            f"canonical family hash {digest[:8]}"
+        )
+    return digest
+
+
 def _sequence_digest(tokens: list[int]) -> str:
     return hashlib.sha256(
         json.dumps([int(x) for x in tokens], separators=(",", ":")).encode()
@@ -57,7 +75,7 @@ def _take_topic_aware(
                     record, tokens = bucket[positions[category]]
                     positions[category] += 1
                     rid = str(record["record_id"])
-                    topic = str(record.get("topic") or "")
+                    topic = canonical_topic_group(record)
                     sequence = _sequence_digest([int(x) for x in tokens])
                     if rid in forbidden_ids or sequence in forbidden_sequences:
                         continue
@@ -95,18 +113,23 @@ def _take_topic_diverse_reuse(
 ) -> list[str]:
     """Fill from leftover records by round-robin over remaining topics."""
     by_topic: dict[str, list[tuple[str, str]]] = {}
+    topic_text_of: dict[str, str] = {}
     rows = sorted(
         zip(records, token_batches, strict=True),
         key=lambda item: str(item[0]["record_id"]),
     )
     for record, tokens in rows:
         rid = str(record["record_id"])
-        topic = str(record.get("topic") or "")
+        topic = canonical_topic_group(record)
         sequence = _sequence_digest([int(x) for x in tokens])
         if rid in forbidden_ids or sequence in forbidden_sequences or not tokens:
             continue
         by_topic.setdefault(topic, []).append((rid, sequence))
-    topics = sorted(by_topic)
+        topic_text_of.setdefault(
+            topic,
+            str(record.get("topic_or_scenario_family") or record.get("topic") or ""),
+        )
+    topics = sorted(by_topic, key=lambda group: topic_text_of[group])
     positions = {topic: 0 for topic in topics}
     chosen: list[str] = []
     progressed = True
@@ -168,7 +191,12 @@ def reserve_topic_aware_partitions(root: Path) -> dict[str, Any]:
         forbidden_ids=forbidden_ids,
         forbidden_sequences=forbidden_sequences,
     )
-    topic_of = {str(record["record_id"]): str(record["topic"]) for record in records}
+    topic_of = {
+        str(record["record_id"]): canonical_topic_group(record) for record in records
+    }
+    topic_text_of = {
+        str(record["record_id"]): str(record["topic"]) for record in records
+    }
 
     def _topics(ids: list[str]) -> list[str]:
         return [topic_of[rid] for rid in ids]
@@ -184,16 +212,29 @@ def reserve_topic_aware_partitions(root: Path) -> dict[str, Any]:
     eval_topics = _topics(evaluation)
     cal_topics = _topics(calibration)
     if len(set(eval_topics)) != len(evaluation):
-        raise PreflightError("prospective evaluation topics are not unique")
+        raise PreflightError(
+            "prospective evaluation canonical topic groups are not unique"
+        )
     if len(set(cal_topics)) < 12:
-        raise PreflightError("calibration partition has too few distinct topics")
+        raise PreflightError(
+            "calibration partition has too few distinct canonical topic groups"
+        )
     if len(set(_topics(construction))) < 24:
-        raise PreflightError("construction partition has too few distinct topics")
+        raise PreflightError(
+            "construction partition has too few distinct canonical topic groups"
+        )
+    eval_texts = [topic_text_of[rid] for rid in evaluation]
+    if len(set(eval_texts)) != len(set(eval_topics)):
+        raise PreflightError(
+            "canonical topic groups and topic-text variants disagree on evaluation"
+        )
     return {
         "ok": True,
         "partition": "discovery_only",
         "sealed_test_accessed": False,
         "topic_aware": True,
+        "topic_independence_unit": "canonical_research_topic_group",
+        "canonical_topic_group": "sha256(topic_or_scenario_family)",
         "reason": (
             "Conditional acceptance requires topic-dependent power. Evaluation "
             "reserves 48 unique topics, calibration then maximizes remaining "

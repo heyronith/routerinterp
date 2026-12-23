@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 import torch
-from modal_jobs.ipr03_calibration_gpu import launch_detached_gpu_calibration
+from modal_jobs.ipr03_calibration_gpu import GPU_SPEC, launch_detached_gpu_calibration
 
 from routerinterp.execution.budget import PreflightError
 from routerinterp.execution.budget_types import repo_root
@@ -29,6 +29,7 @@ from routerinterp.representations.ipr03_calibration.doses import (
 )
 from routerinterp.representations.ipr03_calibration.jacobian import (
     construct_policy_direction,
+    require_gradient_verification,
     verify_policy_gradient,
 )
 from routerinterp.representations.ipr03_calibration.lifecycle import (
@@ -36,9 +37,12 @@ from routerinterp.representations.ipr03_calibration.lifecycle import (
 )
 from routerinterp.representations.ipr03_calibration.numerical import (
     apply_execution_settings,
+    apply_policy_dtype,
     freeze_model_parameters,
+    snapshot_authenticated_weights,
 )
 from routerinterp.representations.ipr03_calibration.partitions import (
+    canonical_topic_group,
     reserve_topic_aware_partitions,
 )
 from routerinterp.representations.ipr03_calibration.power import (
@@ -46,6 +50,10 @@ from routerinterp.representations.ipr03_calibration.power import (
 )
 from routerinterp.representations.ipr03_calibration.spec import (
     ENGINEERING_DOSE_GRID,
+    GPU_SCALEDOWN_WINDOW_SECONDS,
+    GPU_STARTUP_OVERHEAD_SECONDS,
+    GPU_TIMEOUT_SECONDS,
+    NUMERICAL_POLICIES,
     OUTPUT_DIR,
     PAID_EXECUTION_AUTHORIZED,
     PROSPECTIVE_EVALUATION_AUTHORIZED,
@@ -64,25 +72,70 @@ ROOT = repo_root()
 
 
 class _MockBackend:
+    """Mock only the external Modal transport."""
+
     contacted_modal = False
 
-    def __init__(self, *, billing: dict | None = None) -> None:
+    def __init__(
+        self,
+        *,
+        billing: dict | None = None,
+        volume_src: Path | None = None,
+        poll_hook=None,
+        stop_verified: bool = True,
+    ) -> None:
         self.billing = billing if billing is not None else {"measured_usd": 0.12}
+        self.volume_src = volume_src
+        self.poll_hook = poll_hook
+        self.stop_verified = stop_verified
+        self.spawned = False
+        self.polled = False
 
     def spawn(self, payload):
         del payload
+        self.spawned = True
         return {"app_id": "ap-calibration", "function_call_id": "fc-calibration"}
 
     def poll_call(self, function_call_id: str):
         del function_call_id
+        self.polled = True
+        if self.poll_hook is not None:
+            self.poll_hook()
         return {"ok": True, "stages_completed": ["jacobian_construction"]}
 
+    def volume_get(self, remote: str, dest: Path) -> dict:
+        dest = Path(dest)
+        dest.mkdir(parents=True, exist_ok=True)
+        src = self.volume_src
+        if src is None:
+            (dest / "result.json").write_text(
+                json.dumps(
+                    {
+                        "ok": True,
+                        "prospective_evaluation_executed": False,
+                    }
+                )
+                + "\n",
+                encoding="utf-8",
+            )
+        else:
+            for path in Path(src).rglob("*"):
+                if path.is_file():
+                    target = dest / path.relative_to(src)
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    target.write_bytes(path.read_bytes())
+        return {"returncode": 0, "remote": remote, "dest": str(dest)}
+
     def stop_app(self, app_id: str):
-        return {"ok": True, "verified": True, "app_id": app_id}
+        return {
+            "ok": self.stop_verified,
+            "verified": self.stop_verified,
+            "verified_termination": self.stop_verified,
+            "app_id": app_id,
+        }
 
     def capture_billing(self, app_id: str):
-        del app_id
-        return dict(self.billing)
+        return {**self.billing, "app_id": app_id}
 
 
 def test_paid_execution_and_evaluation_remain_locked() -> None:
@@ -110,6 +163,32 @@ def test_topic_aware_partitions_are_disjoint() -> None:
     assert partitions["n_calibration_topics"] >= 12
     assert partitions["n_construction_topics"] >= 24
     assert partitions["prospective_evaluation_locked"] is True
+    assert partitions["topic_independence_unit"] == "canonical_research_topic_group"
+    assert partitions["canonical_topic_group"] == "sha256(topic_or_scenario_family)"
+
+
+def test_canonical_topic_groups_ignore_record_id_text() -> None:
+    record = {
+        "record_id": "ep-discovery-anxiety-11ddec92-014925bd0109",
+        "topic": "A person finds out they were adopted through a DNA test",
+    }
+    group = canonical_topic_group(record)
+    assert (
+        canonical_topic_group(
+            {
+                "record_id": record["record_id"],
+                "topic_or_scenario_family": record["topic"],
+            }
+        )
+        == group
+    )
+    with pytest.raises(PreflightError, match="does not match"):
+        canonical_topic_group(
+            {
+                "record_id": record["record_id"],
+                "topic": "a person finds out they were adopted through a dna test",
+            }
+        )
 
 
 def test_frozen_parameters_and_tf32_settings() -> None:
@@ -118,8 +197,8 @@ def test_frozen_parameters_and_tf32_settings() -> None:
     assert settings["requested"]["float32_matmul_precision"] == "highest"
     cfg = tiny_fixture_config(loop_times=3)
     model = build_tiny_huginn(seed=0, cfg=cfg, dtype=torch.float32)
-    frozen = freeze_model_parameters(model)
-    assert frozen["any_parameter_requires_grad"] is False
+    freeze_model_parameters(model)
+    snapshot_authenticated_weights(model)
     tokens = [3, 1, 4, 1, 5, 9, 2, 6]
     constructed = construct_policy_direction(
         model, [tokens], policy="full_fp32", target_expert=0
@@ -130,6 +209,41 @@ def test_frozen_parameters_and_tf32_settings() -> None:
     )
     assert verified["parameters_frozen"] is True
     assert verified["relative_error"] < 0.05
+    require_gradient_verification([verified])
+
+
+def test_fp32_policy_restores_authenticated_checkpoint_precision() -> None:
+    cfg = tiny_fixture_config(loop_times=3)
+    model = build_tiny_huginn(seed=0, cfg=cfg, dtype=torch.float32)
+    original = {
+        name: tensor.detach().cpu().clone()
+        for name, tensor in list(model.named_parameters()) + list(model.named_buffers())
+        if tensor.is_floating_point() and not tensor.is_complex()
+    }
+    snapshot_authenticated_weights(model)
+    apply_policy_dtype(model, "bf16_incumbent")
+    rounded = False
+    for name, tensor in model.named_parameters():
+        if name in original and tensor.is_floating_point() and not tensor.is_complex():
+            if not torch.equal(tensor.detach().cpu().float(), original[name]):
+                rounded = True
+                break
+    assert rounded is True
+    meta = apply_policy_dtype(model, "full_fp32")
+    assert meta["upcast_from_runtime_bf16_weights"] is False
+    assert meta["fp32_source"] == "authenticated_checkpoint_snapshot"
+    for name, tensor in list(model.named_parameters()) + list(model.named_buffers()):
+        if name in original:
+            torch.testing.assert_close(
+                tensor.detach().cpu().float(), original[name], rtol=0, atol=0
+            )
+
+
+def test_gradient_verification_gate_is_enforced() -> None:
+    with pytest.raises(PreflightError, match="gradient verification gate failed"):
+        require_gradient_verification(
+            [{"policy": "full_fp32", "agreed": False}]
+        )
 
 
 def test_baseline_equivalence_thresholds_are_explicit() -> None:
@@ -232,6 +346,7 @@ def test_pretrained_loader_uses_authenticated_path_c(
     assert loaded is model
     assert meta["authenticated_checkpoint"] is True
     assert meta["pretrained"] is True
+    assert meta["authenticated_snapshot"]["source"] == "authenticated_checkpoint_load"
     assert all(not param.requires_grad for param in loaded.parameters())
 
 
@@ -246,6 +361,21 @@ def test_fixture_worker_and_locked_evaluation(tmp_path: Path) -> None:
     assert result["pretrained"] is False
     assert result["prospective_evaluation_executed"] is False
     assert result["parameters_frozen"] is True
+    assert result["hardcoded_bf16_direction"] is False
+    assert set(result["jacobian"]) == set(NUMERICAL_POLICIES)
+    assert result["gradient_gate"]["all_agreed"] is True
+    for policy in NUMERICAL_POLICIES:
+        evidence = tmp_path / "worker" / "policy_evidence" / policy
+        assert (evidence / "direction.json").is_file()
+        assert (evidence / "gradient_verification.json").is_file()
+        assert (evidence / "runtime_and_memory.json").is_file()
+        dtype_meta = result["jacobian"][policy]["dtype"]
+        assert dtype_meta["upcast_from_runtime_bf16_weights"] is False
+    for policy in result["eligible_policies"]:
+        assert (
+            tmp_path / "worker" / "policy_evidence" / policy / "fidelity.json"
+        ).is_file()
+        assert policy in result["dose_selection"]
     resumed = run_calibration_worker(
         {
             "output_dir": str(tmp_path / "worker"),
@@ -255,7 +385,8 @@ def test_fixture_worker_and_locked_evaluation(tmp_path: Path) -> None:
         fixture_model=model,
         require_paid_authorization=False,
     )
-    assert resumed["jacobian"]["n_resumed_prompts"] == 2
+    assert resumed["jacobian"]["bf16_incumbent"]["n_resumed_prompts"] == 2
+    assert resumed["checkpoint_recovery"]["ok"] is True
     assert (tmp_path / "worker" / "monitor.json").is_file()
     assert (tmp_path / "worker" / "checkpoints" / "checkpoint_manifest.json").is_file()
     with pytest.raises(PreflightError, match="prospective evaluation remains locked"):
@@ -270,20 +401,71 @@ def test_fixture_worker_and_locked_evaluation(tmp_path: Path) -> None:
         )
 
 
-def test_lifecycle_reconciles_billing_and_refuses_missing(tmp_path: Path) -> None:
-    launched = launch_calibration_campaign(
-        payload={"stage": "jacobian_construction"},
-        backend=_MockBackend(),
-        output_dir=tmp_path / "ok",
+def test_checkpoint_recovery_rejects_hash_mismatch(tmp_path: Path) -> None:
+    cfg = tiny_fixture_config(loop_times=3)
+    model = build_tiny_huginn(seed=0, cfg=cfg, dtype=torch.float32)
+    output = tmp_path / "worker"
+    run_calibration_worker(
+        {"output_dir": str(output), "root": str(ROOT)},
+        fixture_model=model,
         require_paid_authorization=False,
     )
+    chunk = next((output / "checkpoints").glob("chunk_jacobian_bf16_incumbent_*.json"))
+    payload = json.loads(chunk.read_text(encoding="utf-8"))
+    payload["sha256"] = "0" * 64
+    chunk.write_text(json.dumps(payload) + "\n", encoding="utf-8")
+    with pytest.raises(PreflightError, match="checkpoint hash mismatch"):
+        run_calibration_worker(
+            {
+                "output_dir": str(output),
+                "root": str(ROOT),
+                "resume_authorized": True,
+            },
+            fixture_model=model,
+            require_paid_authorization=False,
+        )
+
+
+def test_lifecycle_reconciles_billing_and_refuses_missing(tmp_path: Path) -> None:
+    output = tmp_path / "ok"
+    backend = _MockBackend()
+
+    def _identity_before_poll() -> None:
+        identity = json.loads((output / "launch_identity.json").read_text())
+        assert identity["persisted_before_monitoring"] is True
+        assert identity["app_id"] == "ap-calibration"
+
+    backend.poll_hook = _identity_before_poll
+    launched = launch_calibration_campaign(
+        payload={"stage": "jacobian_construction"},
+        backend=backend,
+        output_dir=output,
+        require_paid_authorization=False,
+        stage_ledger=tmp_path / "stage_ledger.json",
+        project_ledger=tmp_path / "project_ledger.json",
+    )
+    cost = calibration_cost_estimate()
     assert launched["measured_usd"] == 0.12
     assert launched["prospective_evaluation_locked"] is True
+    assert launched["identity_persisted_before_monitoring"] is True
+    assert launched["reservation_usd"] == cost["timeout_reservation_usd_total"]
+    assert launched["reservation_usd"] <= cost["proposed_ceiling_usd"]
+    assert (output / "retrieved" / "result.json").is_file()
+    stage = json.loads((tmp_path / "stage_ledger.json").read_text())
+    project = json.loads((tmp_path / "project_ledger.json").read_text())
+    invocation = stage["campaigns"]["IPR-03-calibration"]["invocations"][
+        "IPR-03-calibration-gpu"
+    ]
+    assert invocation["status"] == "settled"
+    assert invocation["settled_usd"] == 0.12
+    assert project["consumed"]["IPR-03-calibration-gpu"] == 0.12
     resumed = launch_calibration_campaign(
         payload={"stage": "jacobian_construction", "resume_authorized": True},
         backend=_MockBackend(),
-        output_dir=tmp_path / "ok",
+        output_dir=output,
         require_paid_authorization=False,
+        stage_ledger=tmp_path / "stage_ledger.json",
+        project_ledger=tmp_path / "project_ledger.json",
     )
     assert resumed["resumed"] is True
     assert resumed["measured_usd"] == 0.12
@@ -293,17 +475,68 @@ def test_lifecycle_reconciles_billing_and_refuses_missing(tmp_path: Path) -> Non
             backend=_MockBackend(billing={"measured_usd": None}),
             output_dir=tmp_path / "missing",
             require_paid_authorization=False,
+            stage_ledger=tmp_path / "missing_stage.json",
+            project_ledger=tmp_path / "missing_project.json",
         )
+
+
+def test_complete_production_contract_with_mocked_modal_transport(
+    tmp_path: Path,
+) -> None:
+    cfg = tiny_fixture_config(loop_times=3)
+    model = build_tiny_huginn(seed=0, cfg=cfg, dtype=torch.float32)
+    worker_dir = tmp_path / "volume"
+    worker_result = run_calibration_worker(
+        {"output_dir": str(worker_dir), "root": str(ROOT)},
+        fixture_model=model,
+        require_paid_authorization=False,
+    )
+    output = tmp_path / "lifecycle"
+    launched = launch_calibration_campaign(
+        payload={
+            "stage": "jacobian_construction",
+            "output_dir": str(worker_dir),
+            "root": str(ROOT),
+        },
+        backend=_MockBackend(volume_src=worker_dir),
+        output_dir=output,
+        require_paid_authorization=False,
+        stage_ledger=tmp_path / "stage_ledger.json",
+        project_ledger=tmp_path / "project_ledger.json",
+    )
+    retrieved = json.loads((output / "retrieved" / "result.json").read_text())
+    assert worker_result["ok"] is True
+    assert retrieved["prospective_evaluation_executed"] is False
+    assert retrieved["hardcoded_bf16_direction"] is False
+    assert set(retrieved["jacobian"]) == set(NUMERICAL_POLICIES)
+    assert launched["retrieve"]["n_files"] >= 1
+    assert launched["stop"]["verified"] is True
+    assert (output / "launch_identity.json").is_file()
+    assert (output / "billing_settlement.json").is_file()
+    assert PAID_EXECUTION_AUTHORIZED is False
 
 
 def test_prep_artifacts_and_ceiling() -> None:
     cost = calibration_cost_estimate()
     assert cost["prospective_evaluation_included"] is False
     assert cost["ceiling_covers_timeout_reservation"] is True
+    assert cost["timeout_reservation_source"] == (
+        "modal_function_timeout_plus_startup_and_scaledown"
+    )
+    assert cost["actual_timeout_seconds"] == (
+        GPU_TIMEOUT_SECONDS
+        + GPU_STARTUP_OVERHEAD_SECONDS
+        + GPU_SCALEDOWN_WINDOW_SECONDS
+    )
+    assert GPU_SPEC.max_runtime_seconds == GPU_TIMEOUT_SECONDS
+    assert GPU_SPEC.startup_overhead_seconds == GPU_STARTUP_OVERHEAD_SECONDS
+    assert GPU_SPEC.scaledown_window_seconds == GPU_SCALEDOWN_WINDOW_SECONDS
     dest = ROOT / OUTPUT_DIR
     authorization = json.loads((dest / "proposed_authorization.json").read_text())
     preserved = json.loads((dest / "preserved_hashes.json").read_text())
+    partitions = json.loads((dest / "prompt_partitions.json").read_text())
     assert authorization["paid_execution_authorized"] is False
-    assert authorization["proposed_ceiling_usd"] == 2.0
+    assert authorization["proposed_ceiling_usd"] == 3.0
     assert preserved["original_negative_results_preserved"] is True
     assert preserved["production_engineering_dose_grid"] == [0.25, 1.125, 2.0]
+    assert partitions["topic_independence_unit"] == "canonical_research_topic_group"

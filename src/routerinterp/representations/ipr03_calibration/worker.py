@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 from pathlib import Path
 from typing import Any
@@ -22,6 +23,7 @@ from routerinterp.representations.ipr03_calibration.doses import (
 )
 from routerinterp.representations.ipr03_calibration.jacobian import (
     construct_policy_direction,
+    require_gradient_verification,
     verify_policy_gradient,
 )
 from routerinterp.representations.ipr03_calibration.numerical import (
@@ -30,6 +32,7 @@ from routerinterp.representations.ipr03_calibration.numerical import (
     freeze_model_parameters,
     measure_peak_memory,
     reset_peak_memory,
+    snapshot_authenticated_weights,
 )
 from routerinterp.representations.ipr03_calibration.partitions import (
     reserve_topic_aware_partitions,
@@ -66,15 +69,22 @@ def load_calibration_model(
         )
     if fixture_model is not None:
         freeze_model_parameters(fixture_model)
-        return fixture_model, {"fixture": True, "pretrained": False}
+        snap = snapshot_authenticated_weights(fixture_model)
+        return fixture_model, {
+            "fixture": True,
+            "pretrained": False,
+            "authenticated_snapshot": snap,
+        }
     model_path = payload.get("model_path")
     if not model_path:
         raise PreflightError("pretrained calibration requires model_path")
     adapter = load_verified_path_c_engineering_model(str(model_path))
     freeze_model_parameters(adapter.model)
+    snap = snapshot_authenticated_weights(adapter.model)
     meta = dict(adapter.load_meta)
     meta["pretrained"] = True
     meta["authenticated_checkpoint"] = True
+    meta["authenticated_snapshot"] = snap
     return adapter.model, meta
 
 
@@ -104,16 +114,66 @@ def _read_json(path: Path) -> dict[str, Any] | None:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def _sha256_file(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _verify_checkpoint_recovery(checkpoint_dir: Path) -> dict[str, Any]:
+    manifest_path = checkpoint_dir / "checkpoint_manifest.json"
+    if not manifest_path.is_file():
+        raise PreflightError("checkpoint recovery requires a verified manifest")
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    verified = []
+    for chunk_id in manifest.get("chunks") or []:
+        path = checkpoint_dir / f"chunk_{chunk_id}.json"
+        if not path.is_file():
+            raise PreflightError(f"checkpoint chunk missing: {chunk_id}")
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        digest = payload.get("sha256")
+        body = {k: v for k, v in payload.items() if k != "sha256"}
+        actual = hashlib.sha256(
+            json.dumps(body, sort_keys=True, default=str).encode()
+        ).hexdigest()
+        if digest != actual:
+            raise PreflightError(f"checkpoint hash mismatch: {chunk_id}")
+        verified.append(chunk_id)
+    return {"ok": True, "n_verified_chunks": len(verified), "chunks": verified}
+
+
+def _write_hashed_checkpoint(
+    checkpoint_dir: Path, *, chunk_id: str, payload: dict[str, Any]
+) -> None:
+    body = dict(payload)
+    digest = hashlib.sha256(
+        json.dumps(body, sort_keys=True, default=str).encode()
+    ).hexdigest()
+    write_chunk_checkpoint(
+        checkpoint_dir, chunk_id=chunk_id, payload={**body, "sha256": digest}
+    )
+
+
 def _resume_construction_gradients(
-    checkpoint_dir: Path, n_prompts: int
+    checkpoint_dir: Path, policy: str, n_prompts: int
 ) -> list[np.ndarray]:
     gradients: list[np.ndarray] = []
     for index in range(n_prompts):
-        payload = _read_json(checkpoint_dir / f"chunk_jacobian_{index:04d}.json")
+        payload = _read_json(
+            checkpoint_dir / f"chunk_jacobian_{policy}_{index:04d}.json"
+        )
         if payload is None or "gradient" not in payload:
             break
         gradients.append(np.asarray(payload["gradient"], dtype=np.float64))
     return gradients
+
+
+def _eligible_policies(comparison: dict[str, Any]) -> list[str]:
+    eligible = list(
+        comparison["baseline_equivalence"].get("eligible_policies") or []
+    )
+    memory = comparison.get("peak_memory") or {}
+    if memory.get("cuda_available") and memory.get("within_limit") is False:
+        return []
+    return eligible
 
 
 def run_calibration_worker(
@@ -132,7 +192,11 @@ def run_calibration_worker(
     output = Path(payload["output_dir"])
     output.mkdir(parents=True, exist_ok=True)
     checkpoint_dir = output / "checkpoints"
+    evidence_dir = output / "policy_evidence"
     resume = bool(payload.get("resume_authorized"))
+    recovery = None
+    if resume:
+        recovery = _verify_checkpoint_recovery(checkpoint_dir)
     settings = apply_execution_settings()
     model, load_meta = load_calibration_model(payload, fixture_model=fixture_model)
     partitions = reserve_topic_aware_partitions(root)
@@ -157,66 +221,97 @@ def run_calibration_worker(
     ]
     if fixture_model is not None:
         construction_tokens = construction_tokens[:2]
-    resume_gradients = (
-        _resume_construction_gradients(checkpoint_dir, len(construction_tokens))
-        if resume
-        else []
-    )
+    probes = [
+        tokens[rid]
+        for rid in partitions["calibration_record_ids"][:N_FINITE_DIFFERENCE_CHECKS]
+    ]
+    target_expert = 0 if fixture_model is not None else target
+    if fixture_model is not None:
+        probes = probes[:1]
 
-    def _on_prompt(index: int, row: dict[str, Any]) -> None:
-        write_chunk_checkpoint(
-            checkpoint_dir,
-            chunk_id=f"jacobian_{index:04d}",
-            payload={
-                "index": index,
-                "gradient": np.asarray(row["gradient"], dtype=np.float64).tolist(),
-                "gradient_norm": row["gradient_norm"],
-                "parameters_frozen": True,
-            },
-        )
-        _write_monitor(
-            output / "monitor.json",
-            {
-                "stage": "jacobian_construction",
-                "status": "running",
-                "completed_prompts": index + 1,
-                "n_prompts": len(construction_tokens),
-            },
+    constructed_by_policy: dict[str, dict[str, Any]] = {}
+    for policy in NUMERICAL_POLICIES:
+        dtype_meta = apply_policy_dtype(model, policy)
+        resume_gradients = (
+            _resume_construction_gradients(
+                checkpoint_dir, policy, len(construction_tokens)
+            )
+            if resume
+            else []
         )
 
-    constructed = construct_policy_direction(
-        model,
-        construction_tokens,
-        policy="bf16_incumbent",
-        target_expert=0 if fixture_model is not None else target,
-        resume_gradients=resume_gradients,
-        on_prompt=_on_prompt,
-    )
-    write_chunk_checkpoint(
+        def _on_prompt(
+            index: int, row: dict[str, Any], *, _policy: str = policy
+        ) -> None:
+            _write_hashed_checkpoint(
+                checkpoint_dir,
+                chunk_id=f"jacobian_{_policy}_{index:04d}",
+                payload={
+                    "index": index,
+                    "policy": _policy,
+                    "gradient": np.asarray(row["gradient"], dtype=np.float64).tolist(),
+                    "gradient_norm": row["gradient_norm"],
+                    "parameters_frozen": True,
+                },
+            )
+            _write_monitor(
+                output / "monitor.json",
+                {
+                    "stage": "jacobian_construction",
+                    "policy": _policy,
+                    "status": "running",
+                    "completed_prompts": index + 1,
+                    "n_prompts": len(construction_tokens),
+                },
+            )
+
+        constructed = construct_policy_direction(
+            model,
+            construction_tokens,
+            policy=policy,
+            target_expert=target_expert,
+            resume_gradients=resume_gradients,
+            on_prompt=_on_prompt,
+        )
+        constructed["dtype"] = dtype_meta
+        constructed_by_policy[policy] = constructed
+        policy_dir = evidence_dir / policy
+        policy_dir.mkdir(parents=True, exist_ok=True)
+        direction = np.asarray(constructed["direction"], dtype=np.float64)
+        direction_path = policy_dir / "direction.json"
+        direction_payload = {
+            "policy": policy,
+            "direction": direction.tolist(),
+            "mean_gradient_norm": constructed["mean_gradient_norm"],
+            "n_construction_prompts": constructed["n_construction_prompts"],
+        }
+        direction_path.write_text(
+            json.dumps(direction_payload, indent=2, sort_keys=True) + "\n",
+            encoding="utf-8",
+        )
+        constructed["direction_sha256"] = _sha256_file(direction_path)
+
+    _write_hashed_checkpoint(
         checkpoint_dir,
         chunk_id="jacobian_construction",
         payload={
-            "n_construction_prompts": constructed["n_construction_prompts"],
-            "mean_gradient_norm": constructed["mean_gradient_norm"],
+            "policies": {
+                policy: {
+                    "n_construction_prompts": row["n_construction_prompts"],
+                    "mean_gradient_norm": row["mean_gradient_norm"],
+                    "direction_sha256": row["direction_sha256"],
+                    "n_resumed_prompts": row["n_resumed_prompts"],
+                }
+                for policy, row in constructed_by_policy.items()
+            },
             "parameters_frozen": True,
-            "n_resumed_prompts": constructed["n_resumed_prompts"],
         },
     )
     _write_monitor(
         output / "monitor.json",
         {"stage": "jacobian_construction", "status": "complete"},
     )
-    probes = [
-        tokens[rid]
-        for rid in partitions["calibration_record_ids"][:N_FINITE_DIFFERENCE_CHECKS]
-    ]
-    if fixture_model is not None:
-        probes = probes[:1]
-        policies = NUMERICAL_POLICIES
-        target_expert = 0
-    else:
-        policies = NUMERICAL_POLICIES
-        target_expert = target
+
     verification_resume = _read_json(
         checkpoint_dir / "chunk_policy_gradient_verification.json"
     )
@@ -228,13 +323,19 @@ def run_calibration_worker(
                 model, probe, policy=policy, target_expert=target_expert
             )
             for probe in probes
-            for policy in policies
+            for policy in NUMERICAL_POLICIES
         ]
-        write_chunk_checkpoint(
+        _write_hashed_checkpoint(
             checkpoint_dir,
             chunk_id="policy_gradient_verification",
             payload={"n_checks": len(verification), "rows": verification},
         )
+    gradient_gate = require_gradient_verification(verification)
+
+    directions = {
+        policy: np.asarray(row["direction"], dtype=np.float64)
+        for policy, row in constructed_by_policy.items()
+    }
     comparison_resume = _read_json(
         checkpoint_dir / "chunk_numerical_policy_comparison.json"
     )
@@ -248,12 +349,13 @@ def run_calibration_worker(
         comparison = compare_numerical_policies(
             model,
             probes,
-            constructed["direction"],
+            directions["bf16_incumbent"],
             dose=0.60,
             pretrained=fixture_model is None,
             doses=None if fixture_model is not None else POLICY_COMPARISON_DOSES,
+            directions=directions,
         )
-        write_chunk_checkpoint(
+        _write_hashed_checkpoint(
             checkpoint_dir,
             chunk_id="numerical_policy_comparison",
             payload={
@@ -262,55 +364,121 @@ def run_calibration_worker(
                 "policies": comparison["policies"],
             },
         )
+    eligible = _eligible_policies(comparison)
+    if not eligible:
+        raise PreflightError(
+            "no numerical policy met the calibration eligibility gates"
+        )
+    for policy in NUMERICAL_POLICIES:
+        policy_dir = evidence_dir / policy
+        policy_dir.mkdir(parents=True, exist_ok=True)
+        (policy_dir / "gradient_verification.json").write_text(
+            json.dumps(
+                [row for row in verification if row["policy"] == policy],
+                indent=2,
+                sort_keys=True,
+            )
+            + "\n",
+            encoding="utf-8",
+        )
+        runtime = (comparison.get("policies") or {}).get(policy) or {}
+        (policy_dir / "runtime_and_memory.json").write_text(
+            json.dumps(
+                {
+                    "policy": policy,
+                    "mean_runtime_seconds": runtime.get("mean_runtime_seconds"),
+                    "peak_memory": comparison["peak_memory"],
+                    "eligible": policy in eligible,
+                    "dtype": constructed_by_policy[policy]["dtype"],
+                },
+                indent=2,
+                sort_keys=True,
+            )
+            + "\n",
+            encoding="utf-8",
+        )
+
     discovery = load_authenticated_discovery(root)
     features = np.asarray(discovery["features_by_iter"][0], dtype=np.float64)
     cal_ids = partitions["calibration_record_ids"]
     if fixture_model is not None:
         cal_ids = cal_ids[:2]
-        rng = np.random.Generator(np.random.PCG64(0))
-        states = [rng.normal(size=int(model.cfg.model_dim)) for _ in cal_ids]
-        sd = 1.0
         n_controls = 4
     else:
-        apply_policy_dtype(model, "bf16_incumbent")
-        states = []
-        device = next(model.parameters()).device
-        for rid in cal_ids:
-            carried_ckpt = _read_json(checkpoint_dir / f"chunk_carried_{rid}.json")
-            if resume and carried_ckpt and carried_ckpt.get("state"):
-                states.append(np.asarray(carried_ckpt["state"], dtype=np.float64))
-                continue
-            tok = _token_batch(tokens[rid], device)
-            carried, _, _ = _run_to_intervention_site(model, tok)
-            pos = int(tok.shape[1] - 1)
-            state = carried[0, pos, :].detach().float().cpu().numpy()
-            states.append(state)
-            write_chunk_checkpoint(
-                checkpoint_dir,
-                chunk_id=f"carried_{rid}",
-                payload={
-                    "record_id": rid,
-                    "norm": float(np.linalg.norm(state)),
-                    "state": np.asarray(state, dtype=np.float64).tolist(),
-                },
-            )
-        require_calibration_states(states, N_CALIBRATION_PROMPTS)
-        direction = np.asarray(constructed["direction"], dtype=np.float64)
-        sd = float((features @ (direction / np.linalg.norm(direction))).std(ddof=1))
         n_controls = 32
-    doses = select_prospective_doses(
-        states,
-        constructed["direction"],
-        policy="bf16_incumbent",
-        discovery_sd=sd,
-        n_controls=n_controls,
-    )
-    write_chunk_checkpoint(
+    doses_by_policy: dict[str, Any] = {}
+    for policy in eligible:
+        apply_policy_dtype(model, policy)
+        if fixture_model is not None:
+            rng = np.random.Generator(np.random.PCG64(0))
+            states = [
+                rng.normal(size=int(model.cfg.model_dim)) for _ in cal_ids
+            ]
+            sd = 1.0
+        else:
+            states = []
+            device = next(model.parameters()).device
+            for rid in cal_ids:
+                carried_ckpt = _read_json(
+                    checkpoint_dir / f"chunk_carried_{policy}_{rid}.json"
+                )
+                if resume and carried_ckpt and carried_ckpt.get("state"):
+                    states.append(np.asarray(carried_ckpt["state"], dtype=np.float64))
+                    continue
+                tok = _token_batch(tokens[rid], device)
+                carried, _, _ = _run_to_intervention_site(model, tok)
+                pos = int(tok.shape[1] - 1)
+                state = carried[0, pos, :].detach().float().cpu().numpy()
+                states.append(state)
+                _write_hashed_checkpoint(
+                    checkpoint_dir,
+                    chunk_id=f"carried_{policy}_{rid}",
+                    payload={
+                        "record_id": rid,
+                        "policy": policy,
+                        "norm": float(np.linalg.norm(state)),
+                        "state": np.asarray(state, dtype=np.float64).tolist(),
+                    },
+                )
+            require_calibration_states(states, N_CALIBRATION_PROMPTS)
+            direction = directions[policy]
+            sd = float(
+                (features @ (direction / np.linalg.norm(direction))).std(ddof=1)
+            )
+        doses_by_policy[policy] = select_prospective_doses(
+            states,
+            directions[policy],
+            policy=policy,
+            discovery_sd=sd,
+            n_controls=n_controls,
+        )
+        policy_dir = evidence_dir / policy
+        policy_dir.mkdir(parents=True, exist_ok=True)
+        (policy_dir / "fidelity.json").write_text(
+            json.dumps(doses_by_policy[policy], indent=2, sort_keys=True) + "\n",
+            encoding="utf-8",
+        )
+    _write_hashed_checkpoint(
         checkpoint_dir,
         chunk_id="magnitude_calibration",
-        payload={"selected_doses": doses["selected_doses"]},
+        payload={
+            "eligible_policies": eligible,
+            "selected_doses": {
+                policy: doses_by_policy[policy]["selected_doses"]
+                for policy in eligible
+            },
+        },
     )
     memory = measure_peak_memory()
+    evidence_hashes = {
+        str(path.relative_to(output)): _sha256_file(path)
+        for path in sorted(evidence_dir.rglob("*"))
+        if path.is_file()
+    }
+    (output / "evidence_hashes.json").write_text(
+        json.dumps(evidence_hashes, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
     result = {
         "ok": True,
         "stages_completed": list(CALIBRATION_STAGES),
@@ -320,21 +488,32 @@ def run_calibration_worker(
         "load_meta": load_meta,
         "execution_settings": settings,
         "parameters_frozen": True,
+        "eligible_policies": eligible,
         "jacobian": {
-            "n_construction_prompts": constructed["n_construction_prompts"],
-            "mean_gradient_norm": constructed["mean_gradient_norm"],
-            "policy": constructed["policy"],
-            "n_resumed_prompts": constructed["n_resumed_prompts"],
+            policy: {
+                "n_construction_prompts": row["n_construction_prompts"],
+                "mean_gradient_norm": row["mean_gradient_norm"],
+                "policy": policy,
+                "n_resumed_prompts": row["n_resumed_prompts"],
+                "direction_sha256": row["direction_sha256"],
+                "dtype": row["dtype"],
+            }
+            for policy, row in constructed_by_policy.items()
         },
         "verification": verification,
+        "gradient_gate": gradient_gate,
         "comparison": {
             "baseline_equivalence": comparison["baseline_equivalence"],
             "peak_memory": memory,
             "comparison_peak_memory": comparison["peak_memory"],
+            "policies": comparison.get("policies") or {},
         },
-        "dose_selection": doses,
+        "dose_selection": doses_by_policy,
         "pretrained": bool(load_meta.get("pretrained")),
         "resume_authorized": resume,
+        "checkpoint_recovery": recovery,
+        "evidence_hashes": evidence_hashes,
+        "hardcoded_bf16_direction": False,
     }
     _write_monitor(output / "result.json", result)
     _write_monitor(

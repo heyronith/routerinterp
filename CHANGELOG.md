@@ -16,6 +16,11 @@ All notable repository changes are recorded here. Experimental results are not e
   expenditure ceiling. Paid execution remains disabled.
 - Replaced process-dependent fixture lexical-control seeds with the stable
   construct/iteration seed so CPU acceptance tests remain deterministic.
+- Constructed and calibrated the routing-Jacobian direction under each
+  eligible numerical policy, archived policy-specific evidence, restored
+  authenticated checkpoint tensors before FP32 execution, and bound the
+  calibration reservation to the Modal function timeout. Paid execution
+  remains disabled.
 
 ### IPR-03 — Positive-control and numerical-precision remediation (2026-12-23)
 

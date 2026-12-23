@@ -1,5 +1,13 @@
 {
   "all_policy_gradients_agreed": true,
+  "authenticated_snapshot": {
+    "authenticated_dtypes": [
+      "torch.float32"
+    ],
+    "n_tensors": 76,
+    "ok": true,
+    "source": "authenticated_checkpoint_load"
+  },
   "comparison": {
     "baseline_equivalence": {
       "eligible_policies": [
@@ -19,7 +27,7 @@
         "full_fp32": {
           "baseline_state_cosine_ok": true,
           "eligible_on_baseline_equivalence": true,
-          "mean_selection_margin": 0.17695698638757068,
+          "mean_selection_margin": 0.17701879640420276,
           "routing_tvd_ok": true,
           "top2_identity_ok": true
         },
@@ -48,10 +56,22 @@
       "within_limit": null
     }
   },
+  "constructed_policies": [
+    "bf16_incumbent",
+    "full_fp32",
+    "selective_fp32_intervention_pathway"
+  ],
   "freeze": {
     "any_parameter_requires_grad": false,
     "n_parameters_frozen": 76,
     "ok": true
+  },
+  "gradient_gate": {
+    "all_agreed": true,
+    "cosine_min": 0.95,
+    "n_checks": 3,
+    "ok": true,
+    "relative_error_max": 0.05
   },
   "ok": true,
   "pretrained_execution_performed": false,
@@ -86,7 +106,11 @@
       "parameters_frozen": true,
       "policy": "bf16_incumbent",
       "relative_error": 0.006684594271774039,
-      "sign_agreement": true
+      "sign_agreement": true,
+      "thresholds": {
+        "cosine_min": 0.95,
+        "relative_error_max": 0.05
+      }
     },
     {
       "agreed": true,
@@ -97,18 +121,26 @@
       "parameters_frozen": true,
       "policy": "selective_fp32_intervention_pathway",
       "relative_error": 0.00022100198890378353,
-      "sign_agreement": true
+      "sign_agreement": true,
+      "thresholds": {
+        "cosine_min": 0.95,
+        "relative_error_max": 0.05
+      }
     },
     {
       "agreed": true,
       "epsilon": 0.001,
-      "finite_difference": 0.025153160095214844,
-      "gradient_norm": 0.025151567325207465,
+      "finite_difference": 0.02518296241760254,
+      "gradient_norm": 0.025204811343332315,
       "ok": true,
       "parameters_frozen": true,
       "policy": "full_fp32",
-      "relative_error": 6.332686892966078e-05,
-      "sign_agreement": true
+      "relative_error": 0.0008668553567870842,
+      "sign_agreement": true,
+      "thresholds": {
+        "cosine_min": 0.95,
+        "relative_error_max": 0.05
+      }
     }
   ]
 }

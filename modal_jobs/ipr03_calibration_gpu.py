@@ -16,6 +16,8 @@ from routerinterp.representations.ipr03_calibration.authorization import (
 )
 from routerinterp.representations.ipr03_calibration.spec import (
     GPU_APP_NAME,
+    GPU_SCALEDOWN_WINDOW_SECONDS,
+    GPU_STARTUP_OVERHEAD_SECONDS,
     GPU_TIMEOUT_SECONDS,
     GPU_TYPE,
     MODAL_VOLUME_MOUNT,
@@ -41,9 +43,9 @@ GPU_SPEC = ResourceSpec(
     memory_gib=48.0,
     gpu=GPU_TYPE,
     max_runtime_seconds=GPU_TIMEOUT_SECONDS,
-    startup_overhead_seconds=300.0,
-    scaledown_window_seconds=10.0,
-    startup_timeout_seconds=300.0,
+    startup_overhead_seconds=GPU_STARTUP_OVERHEAD_SECONDS,
+    scaledown_window_seconds=GPU_SCALEDOWN_WINDOW_SECONDS,
+    startup_timeout_seconds=GPU_STARTUP_OVERHEAD_SECONDS,
     max_containers=1,
     min_containers=0,
     retries=0,

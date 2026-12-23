@@ -17,6 +17,7 @@
     "ep-discovery-desperation-11ddec92-0c6f837bacf8",
     "ep-discovery-fear-11ddec92-1d84e7c1e677"
   ],
+  "canonical_topic_group": "sha256(topic_or_scenario_family)",
   "construction_record_ids": [
     "ep-discovery-anxiety-7dc9ac6b-145e0a31bf96",
     "ep-discovery-anxiety-f92a80d4-1d866039ef2e",
@@ -150,5 +151,6 @@
     "prospective_evaluation": "locked until calibration evidence is independently reviewed"
   },
   "sealed_test_accessed": false,
-  "topic_aware": true
+  "topic_aware": true,
+  "topic_independence_unit": "canonical_research_topic_group"
 }

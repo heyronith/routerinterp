@@ -87,11 +87,80 @@ def freeze_model_parameters(model: torch.nn.Module) -> dict[str, Any]:
     }
 
 
-def apply_policy_dtype(model: torch.nn.Module, policy: str) -> None:
+def _checkpoint_tensors(model: torch.nn.Module) -> dict[str, torch.Tensor]:
+    """Parameters and persistent buffers only; skip runtime caches such as RoPE."""
+    checkpoint_names = set(model.state_dict())
+    tensors: dict[str, torch.Tensor] = {}
+    for name, tensor in model.named_parameters():
+        tensors[name] = tensor
+    for name, tensor in model.named_buffers():
+        if name in checkpoint_names:
+            tensors[name] = tensor
+    return tensors
+
+
+def snapshot_authenticated_weights(model: torch.nn.Module) -> dict[str, Any]:
+    """Keep the loaded checkpoint tensors before any policy cast."""
+    snapshot: dict[str, torch.Tensor] = {}
+    dtypes: dict[str, str] = {}
+    for name, tensor in _checkpoint_tensors(model).items():
+        snapshot[name] = tensor.detach().cpu().clone()
+        dtypes[name] = str(tensor.dtype)
+    model._ipr03_authenticated_snapshot = snapshot  # type: ignore[attr-defined]
+    model._ipr03_authenticated_dtypes = dtypes  # type: ignore[attr-defined]
+    unique = sorted(set(dtypes.values()))
+    return {
+        "ok": True,
+        "n_tensors": len(snapshot),
+        "authenticated_dtypes": unique,
+        "source": "authenticated_checkpoint_load",
+    }
+
+
+def restore_authenticated_weights(model: torch.nn.Module) -> dict[str, Any]:
+    snapshot = getattr(model, "_ipr03_authenticated_snapshot", None)
+    if not snapshot:
+        raise RuntimeError("authenticated checkpoint snapshot is missing")
+    restored = 0
+    current = _checkpoint_tensors(model)
+    for name, tensor in snapshot.items():
+        target = current.get(name)
+        if target is None:
+            raise RuntimeError(f"authenticated tensor missing from model: {name}")
+        target.data = tensor.to(device=target.device, dtype=tensor.dtype)
+        restored += 1
+    return {
+        "ok": True,
+        "n_tensors_restored": restored,
+        "restored_from_authenticated_snapshot": True,
+    }
+
+
+def apply_policy_dtype(model: torch.nn.Module, policy: str) -> dict[str, Any]:
+    """Restore authenticated checkpoint tensors, then apply the policy dtype."""
+    if not getattr(model, "_ipr03_authenticated_snapshot", None):
+        snapshot_authenticated_weights(model)
+    restored = restore_authenticated_weights(model)
     if policy == "full_fp32":
         cast_real_floating_tensors(model, torch.float32)
+        target = "torch.float32"
     else:
         cast_real_floating_tensors(model, torch.bfloat16)
+        target = "torch.bfloat16"
+    return {
+        "ok": True,
+        "policy": policy,
+        "target_dtype": target,
+        "restored_from_authenticated_snapshot": restored[
+            "restored_from_authenticated_snapshot"
+        ],
+        "upcast_from_runtime_bf16_weights": False,
+        "fp32_source": (
+            "authenticated_checkpoint_snapshot"
+            if policy == "full_fp32"
+            else "authenticated_checkpoint_snapshot_then_bf16"
+        ),
+    }
 
 
 def reset_peak_memory() -> None:

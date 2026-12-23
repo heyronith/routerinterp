@@ -102,6 +102,7 @@ def compare_policies_on_loaded_model(
     direction: np.ndarray,
     *,
     doses: tuple[float, ...],
+    directions: dict[str, np.ndarray] | None = None,
 ) -> dict[str, Any]:
     """Compare policies on one loaded model without cloning pretrained weights."""
     if not doses:
@@ -109,7 +110,11 @@ def compare_policies_on_loaded_model(
             "policy comparison requires at least one intervention dose"
         )
     rows = []
-    unit = np.asarray(direction, dtype=np.float64)
+    fallback = np.asarray(direction, dtype=np.float64)
+    policy_directions = {
+        policy: np.asarray((directions or {}).get(policy, fallback), dtype=np.float64)
+        for policy in NUMERICAL_POLICIES
+    }
     for tokens in token_batches:
         baseline = {
             policy: run_policy_forward(model, tokens, policy=policy, delta=None)
@@ -118,7 +123,10 @@ def compare_policies_on_loaded_model(
         intervened = {
             float(dose): {
                 policy: run_policy_forward(
-                    model, tokens, policy=policy, delta=unit * float(dose)
+                    model,
+                    tokens,
+                    policy=policy,
+                    delta=policy_directions[policy] * float(dose),
                 )
                 for policy in NUMERICAL_POLICIES
             }
@@ -170,6 +178,7 @@ def compare_numerical_policies(
     dose: float,
     pretrained: bool = False,
     doses: tuple[float, ...] | None = None,
+    directions: dict[str, np.ndarray] | None = None,
 ) -> dict[str, Any]:
     reset_peak_memory()
     if pretrained:
@@ -178,6 +187,7 @@ def compare_numerical_policies(
             token_batches,
             direction,
             doses=tuple(doses or POLICY_COMPARISON_DOSES),
+            directions=directions,
         )
     else:
         comparison = compare_policies_on_fixture(
