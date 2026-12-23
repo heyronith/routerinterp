@@ -100,7 +100,14 @@ def _restore_authorization(previous: dict[str, Any]) -> None:
 def _project_ledger(state_dir: Path, source: Path) -> Path:
     target = state_dir / "project_ledger.json"
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(source.read_text(encoding="utf-8"), encoding="utf-8")
+    if source.is_file():
+        target.write_text(source.read_text(encoding="utf-8"), encoding="utf-8")
+    else:
+        target.write_text(
+            json.dumps({"reserved": {}, "consumed": {}}, indent=2, sort_keys=True)
+            + "\n",
+            encoding="utf-8",
+        )
     return target
 
 

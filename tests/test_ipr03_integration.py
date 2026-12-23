@@ -76,10 +76,15 @@ def _authorize_mocked_production(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 def _project_ledger(path: Path) -> Path:
-    path.write_text(
-        (ROOT / "results" / "budget_ledger.json").read_text(encoding="utf-8"),
-        encoding="utf-8",
-    )
+    path.parent.mkdir(parents=True, exist_ok=True)
+    source = ROOT / "results" / "budget_ledger.json"
+    if source.is_file():
+        path.write_text(source.read_text(encoding="utf-8"), encoding="utf-8")
+    else:
+        path.write_text(
+            json.dumps({"reserved": {}, "consumed": {}}, indent=2) + "\n",
+            encoding="utf-8",
+        )
     return path
 
 
