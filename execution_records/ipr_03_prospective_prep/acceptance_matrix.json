@@ -1,0 +1,45 @@
+{
+  "baseline": "4682f3505a49cf6d326a5122693c9a33d2f67710",
+  "conditions": {
+    "C1": {
+      "detail": "The half-nonzero rule is removed. The estimand-linked leave-one-prompt-out and six-prompt support rule is preregistered and unit-tested. Evaluation has not run.",
+      "pre_launch_compliance": "implemented",
+      "scientific_gate": "unexecuted",
+      "title": "Dominance gate M1"
+    },
+    "C2": {
+      "detail": "Dose-specific scenario analyses, historical old-direction disclosure, Jacobian assumptions and PASS / INCONCLUSIVE / FAIL classification are preregistered. Evaluation has not run.",
+      "pre_launch_compliance": "implemented",
+      "scientific_gate": "unexecuted",
+      "title": "Statistical power and outcome interpretation M2"
+    },
+    "C3": {
+      "detail": "The condition-A preflight path and 4,752-perturbation BF16 matching archive are implemented and locked. Paid preflight has not run.",
+      "pre_launch_compliance": "implemented",
+      "scientific_gate": "unexecuted",
+      "title": "Numerical preflight M3"
+    },
+    "C4": {
+      "detail": "Documentation and aggregation rules are updated. Per-dose scientific summaries await evaluation.",
+      "pre_launch_compliance": "implemented",
+      "scientific_gate": "unexecuted",
+      "title": "Minor findings"
+    },
+    "C5": {
+      "detail": "Frozen inputs, original negative results, sequential safeguards and the $16 ceiling including preflight are retained. Baseline-forward caching is not introduced.",
+      "pre_launch_compliance": "implemented",
+      "scientific_gate": "unexecuted",
+      "title": "Execution and reproducibility"
+    },
+    "C6": {
+      "detail": "Methodological amendments are hashed. Paid execution, sealed-test access and T013 remain locked.",
+      "pre_launch_compliance": "implemented",
+      "scientific_gate": "unexecuted",
+      "title": "Amendment hashing, locks and independent review"
+    }
+  },
+  "ok": true,
+  "paid_execution_authorized": false,
+  "prospective_evaluation_executed": false,
+  "reviewer_verdict": "APPROVED WITH CONDITIONS"
+}

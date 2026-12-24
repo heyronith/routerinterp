@@ -1,24 +1,28 @@
 # IPR-03 prospective methodology amendment
 
-Status: proposed, pending independent external reviewer approval.
+Status: implemented, pending independent scientific review.
 
 This amendment does not rewrite `RESEARCH_PROTOCOL.md`. It records
-the calibrated prospective evaluation design for reviewer approval.
+the reviewer-conditioned prospective evaluation design.
 
 - Retain `bf16_incumbent` with FlashAttention.
+- Retain BF16 to preserve the original model's computational policy.
 - Freeze direction `4dad340cecfea858075426929631bd87d7b31cea35e6c0d21a5067f44ba8fe1e`.
 - Freeze doses `[0.6, 1.125, 2.0]`.
 - Preserve both 0.95 fidelity thresholds.
 - Preserve 32 realized-norm-matched isotropic controls.
 - Preserve complete A-D causal contrasts.
-- Distinguish prompt-level independence from topic-level independence.
-- Evaluation prompts remain disjoint from construction and calibration.
-- All evaluation topics were represented during direction construction.
-- Disclose below-target joint power and the planning assumptions.
-- Assessed expansion from 48 to 64 evaluation topics.
-- Retain 48 locked evaluation prompts because 64 independent
-  topics are unavailable without breaking prospective separation.
-- Preserve complete raw measurements before scientific gate validation.
-- Authorize sequential invocation reservations under a proposed
-  $16 cumulative campaign ceiling.
+- Remove the half-nonzero dominance rule.
+- Preregister the leave-one-prompt-out and six-prompt support gate.
+- Replace the headline power estimate with dose-specific scenarios.
+- Distinguish historical old-direction measurements from Jacobian
+  direction assumptions.
+- Preregister PASS, INCONCLUSIVE and FAIL outcomes.
+- Require numerical preflight on all 48 evaluation prompts before
+  B-D intervention packs.
+- Describe gradient verification as directional-derivative consistency.
+- Document that B-C equals B-A when C matches A at measured sites.
+- Treat C and D as integrity checks.
+- Disclose that inference is conditional on the fixed isotropic ensemble.
+- Include preflight expenditure in the proposed $16 ceiling.
 - Paid execution, sealed-test access and T013 remain unauthorized.

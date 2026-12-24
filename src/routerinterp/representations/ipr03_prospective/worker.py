@@ -25,16 +25,23 @@ from routerinterp.representations.ipr03_prospective.freeze import (
 from routerinterp.representations.ipr03_prospective.partitions import (
     load_frozen_partitions,
 )
+from routerinterp.representations.ipr03_prospective.preflight import (
+    evaluate_numerical_preflight,
+    state_sha256,
+)
 from routerinterp.representations.ipr03_prospective.spec import (
     ABCD_CONDITIONS,
     ATTENTION_BACKEND,
     CONTROL_SEED,
+    EVALUATION_STAGE,
     FROZEN_DIRECTION_SHA256,
     FROZEN_DOSES,
     N_ISOTROPIC_CONTROLS,
+    N_PREFLIGHT_PERTURBATIONS,
     N_PROMPTS_PER_INVOCATION,
     N_PROSPECTIVE_EVALUATION_PROMPTS,
     NUMERICAL_POLICY,
+    PREFLIGHT_STAGE,
     TARGET_EXPERT_ID,
 )
 from routerinterp.representations.ipr03_r1.infrastructure import (
@@ -193,7 +200,7 @@ def run_prospective_worker(
     fixture_model: Any | None = None,
     require_paid_authorization: bool = True,
 ) -> dict[str, Any]:
-    if payload.get("stage") not in {None, "prospective_positive_control"}:
+    if payload.get("stage") not in {None, EVALUATION_STAGE}:
         raise PreflightError("prospective worker requires the evaluation stage")
     if payload.get("t013") or payload.get("sealed_test"):
         raise PreflightError("prospective worker refuses T013 and sealed-test access")
@@ -330,5 +337,191 @@ def run_prospective_worker(
         )
         raise PreflightError(
             "prospective scientific gate failed after raw measurements were written"
+        )
+    return result
+
+
+def _preflight_inputs(
+    payload: dict[str, Any],
+    *,
+    fixture_model: Any | None,
+) -> tuple[list[str], list[list[int]]]:
+    if fixture_model is not None:
+        tokens = payload.get("token_batches")
+        if not tokens:
+            raise PreflightError("fixture preflight requires token_batches")
+        ids = [f"fixture-{i}" for i in range(len(tokens))]
+        return ids, [list(map(int, batch)) for batch in tokens]
+    prepared = dict(payload)
+    prepared["prompt_start"] = 0
+    prepared["prompt_count"] = N_PROSPECTIVE_EVALUATION_PROMPTS
+    return _evaluation_inputs(prepared, fixture_model=None)
+
+
+def run_preflight_worker(
+    payload: dict[str, Any],
+    *,
+    fixture_model: Any | None = None,
+    require_paid_authorization: bool = True,
+) -> dict[str, Any]:
+    if payload.get("stage") not in {None, PREFLIGHT_STAGE}:
+        raise PreflightError("preflight worker requires the numerical-preflight stage")
+    if payload.get("t013") or payload.get("sealed_test"):
+        raise PreflightError("preflight worker refuses T013 and sealed-test access")
+    if payload.get("run_abcd") or payload.get("intervention_packs"):
+        raise PreflightError("numerical preflight refuses B-D intervention packs")
+    if require_paid_authorization and fixture_model is None:
+        require_prospective_authorized()
+    if payload.get("direction") is not None or payload.get("doses") is not None:
+        raise PreflightError(
+            "preflight worker refuses caller-supplied direction or doses"
+        )
+    output = Path(payload["output_dir"])
+    output.mkdir(parents=True, exist_ok=True)
+    settings = apply_execution_settings()
+    model, load_meta = load_evaluation_model(payload, fixture_model=fixture_model)
+    if not hasattr(model, "capture_condition_a"):
+        raise PreflightError("preflight model cannot capture authentic condition A")
+    if fixture_model is None:
+        frozen = freeze_calibrated_direction(Path(payload.get("root") or "."))
+        direction = frozen["direction"]
+        direction_sha = frozen["sha256"]
+    else:
+        dim = int(getattr(getattr(model, "cfg", None), "model_dim", 0) or model.dim)
+        direction = np.zeros(dim, dtype=np.float64)
+        direction[0] = 1.0
+        direction_sha = None
+        frozen = {"ok": True, "fixture": True, "dimension": dim}
+    require_frozen_doses(FROZEN_DOSES)
+    record_ids, token_batches = _preflight_inputs(
+        payload, fixture_model=fixture_model
+    )
+    if fixture_model is None and len(record_ids) != N_PROSPECTIVE_EVALUATION_PROMPTS:
+        raise PreflightError("numerical preflight requires all 48 evaluation prompts")
+    carried_rows = []
+    carried_states = []
+    try:
+        for record_id, tokens in zip(record_ids, token_batches, strict=True):
+            captured = model.capture_condition_a(tokens=tokens)
+            if captured.get("condition") != "A":
+                raise PreflightError("preflight captured a non-A condition")
+            carried = captured["carried_state"]
+            carried_states.append(carried)
+            carried_rows.append(
+                {
+                    "record_id": record_id,
+                    "condition": "A",
+                    "state_sha256": state_sha256(carried),
+                    "carried_state": carried,
+                    "source": captured.get("source"),
+                }
+            )
+            write_chunk_checkpoint(
+                output / "checkpoints",
+                chunk_id=f"preflight_{len(carried_rows) - 1:04d}",
+                payload={"record_id": record_id, "condition": "A"},
+            )
+    except Exception as exc:
+        failure = {
+            "ok": False,
+            "stage": PREFLIGHT_STAGE,
+            "record_ids": record_ids,
+            "error": {"type": type(exc).__name__, "message": str(exc)},
+            "raw_measurements_preserved": False,
+            "intervention_packs_executed": False,
+            "t013_started": False,
+            "sealed_test_accessed": False,
+        }
+        _write(output / "result.json", failure)
+        _write(output / "worker_failure.json", failure)
+        raise
+    carried_payload = {
+        "ok": True,
+        "stage": PREFLIGHT_STAGE,
+        "n_prompts": len(carried_rows),
+        "states": carried_rows,
+    }
+    _write(output / "carried_states.json", carried_payload)
+    preflight = evaluate_numerical_preflight(
+        carried_states=carried_states,
+        direction=direction,
+        record_ids=record_ids,
+        require_full_grid=fixture_model is None,
+    )
+    archive = {
+        "ok": preflight["ok"],
+        "stage": PREFLIGHT_STAGE,
+        "n_perturbations": preflight["n_perturbations"],
+        "expected_perturbations": (
+            N_PREFLIGHT_PERTURBATIONS
+            if fixture_model is None
+            else preflight["n_perturbations"]
+        ),
+        "matching_algorithm": preflight["matching_algorithm"],
+        "arithmetic": preflight["arithmetic"],
+        "nominal_dose_approximation": False,
+        "rows": preflight["rows"],
+        "failures": preflight["failures"],
+    }
+    _write(output / "preflight_archive.json", archive)
+    result = {
+        "ok": bool(preflight["ok"]),
+        "stage": PREFLIGHT_STAGE,
+        "numerical_policy": NUMERICAL_POLICY,
+        "attention_backend": ATTENTION_BACKEND,
+        "direction_file_sha256": direction_sha,
+        "frozen_direction": {
+            key: frozen[key] for key in frozen if key != "direction"
+        },
+        "doses": list(FROZEN_DOSES),
+        "record_ids": record_ids,
+        "n_prompts": len(record_ids),
+        "n_condition_a_forwards": len(record_ids),
+        "n_perturbations": preflight["n_perturbations"],
+        "intervention_packs_executed": False,
+        "preflight": {
+            key: preflight[key]
+            for key in preflight
+            if key != "rows"
+        },
+        "peak_memory": measure_peak_memory(),
+        "execution_settings": settings,
+        "load_meta": load_meta,
+        "raw_measurements_preserved": True,
+        "stop_before_intervention": not bool(preflight["ok"]),
+        "dose_or_prompt_changes_forbidden": True,
+        "t013_started": False,
+        "sealed_test_accessed": False,
+        "pretrained": fixture_model is None,
+        "fixture": fixture_model is not None,
+    }
+    _write(output / "raw_measurements.json", result)
+    _write(output / "result.json", result)
+    hashes = {
+        "carried_states.json": _sha256(output / "carried_states.json"),
+        "preflight_archive.json": _sha256(output / "preflight_archive.json"),
+        "raw_measurements.json": _sha256(output / "raw_measurements.json"),
+        "result.json": _sha256(output / "result.json"),
+    }
+    _write(output / "evidence_hashes.json", hashes)
+    _write(
+        output / "monitor.json",
+        {
+            "stage": PREFLIGHT_STAGE,
+            "status": "complete" if result["ok"] else "numerical_preflight_failed",
+        },
+    )
+    if not result["ok"]:
+        _write(
+            output / "worker_failure.json",
+            {
+                "ok": False,
+                "failures": preflight["failures"],
+                "raw_measurements_preserved": True,
+                "intervention_packs_executed": False,
+            },
+        )
+        raise PreflightError(
+            "numerical preflight failed before intervention execution"
         )
     return result

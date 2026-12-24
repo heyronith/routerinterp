@@ -1,91 +1,344 @@
 {
-  "amendment_status": "proposed_pending_independent_reviewer_approval",
-  "below_target_joint_power": true,
-  "candidate_64": {
-    "alpha": 0.05,
-    "conservative_effective_n": 64,
-    "inference_rule": "Intersection-union over the three selected doses, with topic-clustered prompt inference. Family-wise type I error remains at most alpha.",
-    "joint_power_meets_target_under_independence": true,
-    "joint_power_meets_target_under_perfect_correlation": true,
-    "joint_three_dose_independent": 0.878397242735339,
-    "joint_three_dose_perfectly_correlated": 0.9577018388398408,
-    "n_prompts": 64,
-    "n_topics": 64,
-    "note": "Topic-clustered power uses n_topics as a conservative effective sample size. Prospective evaluation remains locked.",
-    "ok": true,
-    "planning_mean": 0.02,
-    "planning_sd": 0.04297657332203357,
-    "prompt_level_power": {
-      "approx_mde_80": 0.015256477641673876,
-      "approx_power": 0.9577018388398408,
-      "critical_value": 1.9983404408683687,
-      "n_eff": 64.0,
-      "standard_error": 0.005372071665254196
+  "alpha": 0.05,
+  "amendment_status": "implemented_pending_independent_scientific_review",
+  "cross_dose_dependence": {
+    "independent_joint_all_success_gates": {
+      "12": 0.615,
+      "24": 0.9575,
+      "6": 0.015486812499999999,
+      "8": 0.19743987500000001
     },
-    "target_power": 0.8,
-    "topic_clustered_power": {
-      "approx_mde_80": 0.015256477641673876,
-      "approx_power": 0.9577018388398408,
-      "critical_value": 1.9983404408683687,
-      "n_eff": 64.0,
-      "standard_error": 0.005372071665254196
-    },
-    "unit_prompt": "prompt",
-    "unit_topic": "topic_cluster"
+    "note": "Joint power is reported under independent and perfectly correlated cross-dose dependence for every registered success gate.",
+    "perfectly_correlated_joint_all_success_gates": {
+      "12": 0.615,
+      "24": 0.9575,
+      "6": 0.0925,
+      "8": 0.2725
+    }
   },
-  "candidate_64_joint_power_adequate": true,
-  "candidate_n_topics": 64,
-  "current": {
-    "alpha": 0.05,
-    "conservative_effective_n": 48,
-    "inference_rule": "Intersection-union over the three selected doses, with topic-clustered prompt inference. Family-wise type I error remains at most alpha.",
-    "joint_power_meets_target_under_independence": false,
-    "joint_power_meets_target_under_perfect_correlation": true,
-    "joint_three_dose_independent": 0.6986369806012994,
-    "joint_three_dose_perfectly_correlated": 0.8873273271055905,
-    "n_prompts": 48,
-    "n_topics": 48,
-    "note": "Topic-clustered power uses n_topics as a conservative effective sample size. Prospective evaluation remains locked.",
-    "ok": true,
-    "planning_mean": 0.02,
-    "planning_sd": 0.04297657332203357,
-    "prompt_level_power": {
-      "approx_mde_80": 0.017699783353943562,
-      "approx_power": 0.8873273271055905,
-      "critical_value": 2.01174018473027,
-      "n_eff": 48.0,
-      "standard_error": 0.006203134044080943
+  "dose_scenarios": [
+    {
+      "assumption_status": "jacobian_direction_scenario_not_a_measurement",
+      "dose": 0.6,
+      "flip_effect": 0.04,
+      "flip_frequency": 0.125,
+      "gate_power": {
+        "all_success_gates": 0.0925,
+        "directional": 0.9925,
+        "dominance": 0.0925,
+        "superiority": 0.3025,
+        "support": 0.27
+      },
+      "meets_target_for_all_success_gates": false,
+      "n_flips": 6,
+      "n_monte_carlo": 400
     },
-    "target_power": 0.8,
-    "topic_clustered_power": {
-      "approx_mde_80": 0.017699783353943562,
-      "approx_power": 0.8873273271055905,
-      "critical_value": 2.01174018473027,
-      "n_eff": 48.0,
-      "standard_error": 0.006203134044080943
+    {
+      "assumption_status": "jacobian_direction_scenario_not_a_measurement",
+      "dose": 0.6,
+      "flip_effect": 0.04,
+      "flip_frequency": 0.16666666666666666,
+      "gate_power": {
+        "all_success_gates": 0.2725,
+        "directional": 0.9925,
+        "dominance": 0.2725,
+        "superiority": 0.4775,
+        "support": 0.7875
+      },
+      "meets_target_for_all_success_gates": false,
+      "n_flips": 8,
+      "n_monte_carlo": 400
     },
-    "unit_prompt": "prompt",
-    "unit_topic": "topic_cluster"
-  },
-  "current_joint_power_adequate": false,
-  "current_n_topics": 48,
+    {
+      "assumption_status": "jacobian_direction_scenario_not_a_measurement",
+      "dose": 0.6,
+      "flip_effect": 0.04,
+      "flip_frequency": 0.25,
+      "gate_power": {
+        "all_success_gates": 0.615,
+        "directional": 0.9975,
+        "dominance": 0.615,
+        "superiority": 0.7625,
+        "support": 0.9925
+      },
+      "meets_target_for_all_success_gates": false,
+      "n_flips": 12,
+      "n_monte_carlo": 400
+    },
+    {
+      "assumption_status": "jacobian_direction_scenario_not_a_measurement",
+      "dose": 0.6,
+      "flip_effect": 0.04,
+      "flip_frequency": 0.5,
+      "gate_power": {
+        "all_success_gates": 0.9575,
+        "directional": 1.0,
+        "dominance": 0.9575,
+        "superiority": 0.97,
+        "support": 1.0
+      },
+      "meets_target_for_all_success_gates": true,
+      "n_flips": 24,
+      "n_monte_carlo": 400
+    },
+    {
+      "assumption_status": "jacobian_direction_scenario_not_a_measurement",
+      "dose": 1.125,
+      "flip_effect": 0.08,
+      "flip_frequency": 0.125,
+      "gate_power": {
+        "all_success_gates": 0.4525,
+        "directional": 1.0,
+        "dominance": 0.4525,
+        "superiority": 0.765,
+        "support": 0.8
+      },
+      "meets_target_for_all_success_gates": false,
+      "n_flips": 6,
+      "n_monte_carlo": 400
+    },
+    {
+      "assumption_status": "jacobian_direction_scenario_not_a_measurement",
+      "dose": 1.125,
+      "flip_effect": 0.08,
+      "flip_frequency": 0.16666666666666666,
+      "gate_power": {
+        "all_success_gates": 0.8425,
+        "directional": 1.0,
+        "dominance": 0.8425,
+        "superiority": 0.945,
+        "support": 0.9975
+      },
+      "meets_target_for_all_success_gates": true,
+      "n_flips": 8,
+      "n_monte_carlo": 400
+    },
+    {
+      "assumption_status": "jacobian_direction_scenario_not_a_measurement",
+      "dose": 1.125,
+      "flip_effect": 0.08,
+      "flip_frequency": 0.25,
+      "gate_power": {
+        "all_success_gates": 1.0,
+        "directional": 1.0,
+        "dominance": 1.0,
+        "superiority": 1.0,
+        "support": 1.0
+      },
+      "meets_target_for_all_success_gates": true,
+      "n_flips": 12,
+      "n_monte_carlo": 400
+    },
+    {
+      "assumption_status": "jacobian_direction_scenario_not_a_measurement",
+      "dose": 1.125,
+      "flip_effect": 0.08,
+      "flip_frequency": 0.5,
+      "gate_power": {
+        "all_success_gates": 1.0,
+        "directional": 1.0,
+        "dominance": 1.0,
+        "superiority": 1.0,
+        "support": 1.0
+      },
+      "meets_target_for_all_success_gates": true,
+      "n_flips": 24,
+      "n_monte_carlo": 400
+    },
+    {
+      "assumption_status": "jacobian_direction_scenario_not_a_measurement",
+      "dose": 2.0,
+      "flip_effect": 0.08,
+      "flip_frequency": 0.125,
+      "gate_power": {
+        "all_success_gates": 0.37,
+        "directional": 1.0,
+        "dominance": 0.37,
+        "superiority": 0.7325,
+        "support": 0.79
+      },
+      "meets_target_for_all_success_gates": false,
+      "n_flips": 6,
+      "n_monte_carlo": 400
+    },
+    {
+      "assumption_status": "jacobian_direction_scenario_not_a_measurement",
+      "dose": 2.0,
+      "flip_effect": 0.08,
+      "flip_frequency": 0.16666666666666666,
+      "gate_power": {
+        "all_success_gates": 0.86,
+        "directional": 1.0,
+        "dominance": 0.86,
+        "superiority": 0.9625,
+        "support": 0.9925
+      },
+      "meets_target_for_all_success_gates": true,
+      "n_flips": 8,
+      "n_monte_carlo": 400
+    },
+    {
+      "assumption_status": "jacobian_direction_scenario_not_a_measurement",
+      "dose": 2.0,
+      "flip_effect": 0.08,
+      "flip_frequency": 0.25,
+      "gate_power": {
+        "all_success_gates": 1.0,
+        "directional": 1.0,
+        "dominance": 1.0,
+        "superiority": 1.0,
+        "support": 1.0
+      },
+      "meets_target_for_all_success_gates": true,
+      "n_flips": 12,
+      "n_monte_carlo": 400
+    },
+    {
+      "assumption_status": "jacobian_direction_scenario_not_a_measurement",
+      "dose": 2.0,
+      "flip_effect": 0.08,
+      "flip_frequency": 0.5,
+      "gate_power": {
+        "all_success_gates": 1.0,
+        "directional": 1.0,
+        "dominance": 1.0,
+        "superiority": 1.0,
+        "support": 1.0
+      },
+      "meets_target_for_all_success_gates": true,
+      "n_flips": 24,
+      "n_monte_carlo": 400
+    }
+  ],
   "expansion_feasible_without_breaking_separation": false,
-  "n_discovery_unique_topics": 60,
-  "ok": true,
-  "planning_assumptions": {
-    "alpha": 0.05,
-    "effective_n": "Prompt-level power uses n=48 prompts. Topic-clustered power uses n_topics=48 as a conservative effective sample size, even though those topics were represented during construction.",
-    "inference_rule": "Intersection-union over the three selected doses, with topic-clustered prompt inference. Family-wise type I error remains at most alpha.",
-    "joint_independence_model": "Intersection-union power equals per-dose power cubed when the three dose tests are treated as independent.",
-    "joint_perfect_correlation_model": "Intersection-union power equals per-dose power when the three dose tests are treated as perfectly correlated.",
-    "n_registered_doses": 3,
-    "planning_mean": 0.02,
-    "planning_sd": 0.04297657332203357,
-    "target_power": 0.8
+  "headline": "dose_specific_scenario_analyses",
+  "historical_old_direction": {
+    "direction_is_local_routing_jacobian": false,
+    "direction_kind": "iteration0_mean_difference_of_later_routing_labels",
+    "doses": [
+      {
+        "dominant_share_of_sum": 1.0,
+        "dose": 0.25,
+        "mean_B_minus_C": 0.017740885416666668,
+        "n_nonzero_B_minus_C": 1,
+        "n_positive_B_minus_C": 1,
+        "n_prompts": 8
+      },
+      {
+        "dominant_share_of_sum": 0.9863636363636363,
+        "dose": 1.125,
+        "mean_B_minus_C": 0.017903645833333332,
+        "n_nonzero_B_minus_C": 4,
+        "n_positive_B_minus_C": 4,
+        "n_prompts": 8
+      },
+      {
+        "dominant_share_of_sum": 0.9772727272727274,
+        "dose": 2.0,
+        "mean_B_minus_C": 0.017903645833333332,
+        "n_nonzero_B_minus_C": 4,
+        "n_positive_B_minus_C": 4,
+        "n_prompts": 8
+      }
+    ],
+    "note": "These measurements used the historical expert-targeted direction on eight engineering prompts. They are not measurements of the frozen Jacobian direction and are not evaluation outcomes.",
+    "source": "execution_records/ipr_03_positive_control_precision/prompt_dominance.json"
   },
+  "inference_conditional_on_fixed_isotropic_ensemble": true,
+  "jacobian_direction_assumptions": {
+    "flip_counts": [
+      6,
+      8,
+      12,
+      24
+    ],
+    "higher_dose_flip_effect": 0.08,
+    "low_dose_flip_effect": 0.04,
+    "minimum_supporting_prompts": 6,
+    "note": "Low-dose routing-flip frequencies are scenario assumptions motivated by sparse historical old-direction responses. They are not estimates of the frozen Jacobian direction.",
+    "planning_sd": 0.04297657332203357,
+    "status": "assumptions_not_measurements"
+  },
+  "low_dose_scenarios": [
+    {
+      "assumption_status": "jacobian_direction_scenario_not_a_measurement",
+      "dose": 0.6,
+      "flip_effect": 0.04,
+      "flip_frequency": 0.125,
+      "gate_power": {
+        "all_success_gates": 0.0925,
+        "directional": 0.9925,
+        "dominance": 0.0925,
+        "superiority": 0.3025,
+        "support": 0.27
+      },
+      "meets_target_for_all_success_gates": false,
+      "n_flips": 6,
+      "n_monte_carlo": 400
+    },
+    {
+      "assumption_status": "jacobian_direction_scenario_not_a_measurement",
+      "dose": 0.6,
+      "flip_effect": 0.04,
+      "flip_frequency": 0.16666666666666666,
+      "gate_power": {
+        "all_success_gates": 0.2725,
+        "directional": 0.9925,
+        "dominance": 0.2725,
+        "superiority": 0.4775,
+        "support": 0.7875
+      },
+      "meets_target_for_all_success_gates": false,
+      "n_flips": 8,
+      "n_monte_carlo": 400
+    },
+    {
+      "assumption_status": "jacobian_direction_scenario_not_a_measurement",
+      "dose": 0.6,
+      "flip_effect": 0.04,
+      "flip_frequency": 0.25,
+      "gate_power": {
+        "all_success_gates": 0.615,
+        "directional": 0.9975,
+        "dominance": 0.615,
+        "superiority": 0.7625,
+        "support": 0.9925
+      },
+      "meets_target_for_all_success_gates": false,
+      "n_flips": 12,
+      "n_monte_carlo": 400
+    },
+    {
+      "assumption_status": "jacobian_direction_scenario_not_a_measurement",
+      "dose": 0.6,
+      "flip_effect": 0.04,
+      "flip_frequency": 0.5,
+      "gate_power": {
+        "all_success_gates": 0.9575,
+        "directional": 1.0,
+        "dominance": 0.9575,
+        "superiority": 0.97,
+        "support": 1.0
+      },
+      "meets_target_for_all_success_gates": true,
+      "n_flips": 24,
+      "n_monte_carlo": 400
+    }
+  ],
+  "n_discovery_unique_topics": 60,
+  "n_evaluation_prompts": 48,
+  "ok": true,
   "prompt_level_independence": true,
-  "reason": "Prompt-level independence is preserved: the 48 evaluation prompts are disjoint from construction and calibration. Topic-level independence from construction is not available: every evaluation topic was represented during direction construction. Under the planning mean 0.02, planning SD 0.04297657332203357, alpha 0.05 and target power 0.8, joint three-dose power at 48 evaluation topics is 0.699 if the dose tests are independent and 0.887 if they are perfectly correlated. The independent-dose joint power is below the 0.80 target. Expansion to 64 independent evaluation topics is infeasible because discovery contains only 60 unique canonical topic groups and construction already used records from every discovery topic. The locked evaluation remains 48 prompts.",
+  "reason": "Power is reported as dose-specific scenario analyses rather than a single headline joint estimate. Historical old-direction measurements remain distinct from Jacobian-direction assumptions.",
   "retain_48_evaluation_prompts": true,
+  "success_gates": [
+    "P2-F2 numerical fidelity",
+    "A-D integrity",
+    "P2-F1 paired superiority",
+    "leave-one-prompt-out dominance",
+    "six-prompt supporting-effect requirement"
+  ],
+  "superseded_headline_joint_power": true,
   "target_power": 0.8,
   "topic_level_independence_from_construction": false
 }

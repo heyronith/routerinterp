@@ -7,13 +7,22 @@ from typing import Any
 import numpy as np
 
 from routerinterp.execution.budget import PreflightError
+from routerinterp.representations.ipr03_prospective.dominance import (
+    evaluate_dominance_gate,
+)
 from routerinterp.representations.ipr03_prospective.freeze import require_frozen_doses
+from routerinterp.representations.ipr03_prospective.outcomes import (
+    classify_prospective_outcome,
+)
 from routerinterp.representations.ipr03_prospective.spec import (
     ABCD_CONDITIONS,
     FROZEN_DIRECTION_SHA256,
     FROZEN_DOSES,
     N_ISOTROPIC_CONTROLS,
     N_PROSPECTIVE_EVALUATION_PROMPTS,
+)
+from routerinterp.representations.ipr03_r2.engineering_p2 import (
+    abcd_comparison_metrics,
 )
 from routerinterp.representations.ipr03_r4.engineering_model import (
     paired_prompt_comparison,
@@ -24,25 +33,67 @@ def _dose_key(value: float) -> float:
     return float(value)
 
 
-def _abcd_failures(item: dict[str, Any], *, label: str) -> list[str]:
+def _abcd_failures(
+    item: dict[str, Any],
+    *,
+    label: str,
+    require_routing_reproduction: bool,
+) -> list[str]:
     failures = []
     if list(item.get("conditions") or []) != list(ABCD_CONDITIONS):
         failures.append(f"{label} is missing complete A-D conditions")
     if set(item.get("expert_mass") or {}) != set(ABCD_CONDITIONS):
         failures.append(f"{label} is missing A-D expert masses")
     reproduction = item.get("routing_reproduction")
-    if reproduction is not None and not bool(reproduction.get("ok")):
+    if require_routing_reproduction and (
+        reproduction is None or not bool(reproduction.get("ok"))
+    ):
+        failures.append(f"{label} lacks pretrained routing-reproduction evidence")
+    elif reproduction is not None and not bool(reproduction.get("ok")):
         failures.append(f"{label} failed A-D routing reproduction")
     return failures
 
 
-def _leave_one_prompt_out_positive(differences: list[float]) -> bool:
-    if len(differences) < 2:
-        return False
-    arr = np.asarray(differences, dtype=np.float64)
-    return all(
-        float(np.delete(arr, index).mean()) > 0.0 for index in range(len(arr))
-    )
+def _mean(values: list[float]) -> float:
+    if not values:
+        return 0.0
+    return float(np.mean(np.asarray(values, dtype=np.float64)))
+
+
+def _dose_summary(
+    *,
+    treatment: list[dict[str, Any]],
+    effects: list[float],
+) -> dict[str, Any]:
+    masses = [item["expert_mass"] for item in treatment]
+    mean_mass = {
+        cond: _mean([float(mass[cond]) for mass in masses]) for cond in ABCD_CONDITIONS
+    }
+    abcd = abcd_comparison_metrics(expert_mass=mean_mass)
+    survival = [
+        float((item.get("reinjection") or {}).get("survival_ratio"))
+        for item in treatment
+        if isinstance(item.get("reinjection"), dict)
+        and "survival_ratio" in (item.get("reinjection") or {})
+    ]
+    b_minus_a = [float(mass["B"] - mass["A"]) for mass in masses]
+    c_matches_a = [
+        abs(float(mass["C"]) - float(mass["A"])) <= 1e-12 for mass in masses
+    ]
+    return {
+        "mean_reinjection_survival": _mean(survival) if survival else None,
+        "n_reinjection_survival": len(survival),
+        "mean_B_minus_C": _mean(effects),
+        "mean_B_minus_A": _mean(b_minus_a),
+        "mean_D_minus_A": float(abcd["D_minus_A"]),
+        "interaction": float(abcd["interaction"]),
+        "C_matches_A_at_measured_sites": all(c_matches_a) if c_matches_a else False,
+        "B_minus_C_equals_B_minus_A": bool(
+            all(c_matches_a)
+            and abs(_mean(effects) - _mean(b_minus_a)) <= 1e-12
+        ),
+        "abcd": abcd,
+    }
 
 
 def aggregate_evaluation_chunks(
@@ -51,9 +102,13 @@ def aggregate_evaluation_chunks(
     expected_prompts: int = N_PROSPECTIVE_EVALUATION_PROMPTS,
     require_frozen_direction: bool = True,
     require_success_gates: bool = False,
+    require_routing_reproduction: bool | None = None,
 ) -> dict[str, Any]:
     if not chunks:
         raise PreflightError("prospective aggregation requires chunk results")
+    pretrained = bool(require_frozen_direction)
+    if require_routing_reproduction is None:
+        require_routing_reproduction = pretrained
     record_ids: list[str] = []
     prompt_indices: list[int] = []
     gate_failures: list[str] = []
@@ -65,19 +120,23 @@ def aggregate_evaluation_chunks(
             "prompt_effects_B_minus_C": [],
             "control_effects_by_prompt": [],
             "rejected_realizations": [],
+            "control_matches": [],
         }
         for dose in FROZEN_DOSES
     }
     p2f2_ok = True
+    integrity_ok = True
     for chunk in chunks:
         if chunk.get("ok") is False:
             gate_failures.append("chunk scientific gate failed")
+            integrity_ok = False
         if require_frozen_direction and chunk.get("direction_file_sha256") != (
             FROZEN_DIRECTION_SHA256
         ):
             gate_failures.append(
                 "chunk is not bound to the frozen Jacobian direction"
             )
+            integrity_ok = False
         require_frozen_doses(list(chunk.get("doses") or []))
         ids = [str(item) for item in chunk.get("record_ids") or []]
         if not ids:
@@ -103,20 +162,33 @@ def aggregate_evaluation_chunks(
             if len(controls) != len(ids) * N_ISOTROPIC_CONTROLS:
                 raise PreflightError(f"dose {dose} control archives are incomplete")
             for item in treatment:
-                gate_failures.extend(
-                    _abcd_failures(item, label=f"treatment dose {dose}")
+                failures = _abcd_failures(
+                    item,
+                    label=f"treatment dose {dose}",
+                    require_routing_reproduction=bool(require_routing_reproduction),
                 )
+                gate_failures.extend(failures)
+                if failures:
+                    integrity_ok = False
                 if not bool((item.get("realized") or {}).get("accepted_dose")):
                     p2f2_ok = False
                     gate_failures.append("P2-F2 rejected a treatment realization")
+            matched_flags = []
             for item in controls:
-                gate_failures.extend(
-                    _abcd_failures(item, label=f"control dose {dose}")
+                failures = _abcd_failures(
+                    item,
+                    label=f"control dose {dose}",
+                    require_routing_reproduction=bool(require_routing_reproduction),
                 )
+                gate_failures.extend(failures)
+                if failures:
+                    integrity_ok = False
                 if not bool((item.get("realized") or {}).get("accepted_dose")):
                     p2f2_ok = False
                     gate_failures.append("P2-F2 rejected an isotropic realization")
-                if not bool(item.get("matched_on_realized_norm")):
+                matched = bool(item.get("matched_on_realized_norm"))
+                matched_flags.append(matched)
+                if not matched:
                     p2f2_ok = False
                     gate_failures.append(
                         "isotropic control was not realized-norm matched"
@@ -143,6 +215,7 @@ def aggregate_evaluation_chunks(
             by_dose[dose]["rejected_realizations"].extend(
                 list(row.get("rejected_realizations") or [])
             )
+            by_dose[dose]["control_matches"].extend(matched_flags)
             if row.get("rejected_realizations"):
                 p2f2_ok = False
     if len(record_ids) != int(expected_prompts):
@@ -156,6 +229,8 @@ def aggregate_evaluation_chunks(
     dose_rows = []
     p2f1_ok = True
     dominance_ok = True
+    directional_ok = True
+    mean_paired_positive = True
     for dose in FROZEN_DOSES:
         payload = by_dose[_dose_key(dose)]
         paired = paired_prompt_comparison(
@@ -165,16 +240,23 @@ def aggregate_evaluation_chunks(
         lower = None if not paired.get("ci95") else paired["ci95"][0]
         dose_p2f1 = lower is not None and float(lower) > 0.0
         differences = [float(row["paired_difference"]) for row in paired["prompts"]]
-        nonzero = sum(
-            1
-            for effect in payload["prompt_effects_B_minus_C"]
-            if float(effect) != 0.0
+        dominance = evaluate_dominance_gate(
+            treatment_effects=payload["prompt_effects_B_minus_C"],
+            paired_differences=differences,
         )
-        leave_one_ok = _leave_one_prompt_out_positive(differences)
-        half_nonzero = nonzero >= (int(expected_prompts) / 2.0)
-        dose_dominance = bool(leave_one_ok and half_nonzero)
+        matching_complete = all(payload["control_matches"]) and bool(
+            payload["control_matches"]
+        )
+        summary = _dose_summary(
+            treatment=payload["prompt_archive"],
+            effects=payload["prompt_effects_B_minus_C"],
+        )
+        mean_effect = float(summary["mean_B_minus_C"])
+        mean_paired = _mean(differences)
         p2f1_ok = p2f1_ok and dose_p2f1
-        dominance_ok = dominance_ok and dose_dominance
+        dominance_ok = dominance_ok and bool(dominance["ok"])
+        directional_ok = directional_ok and mean_effect > 0.0 and mean_paired > 0.0
+        mean_paired_positive = mean_paired_positive and mean_paired > 0.0
         dose_rows.append(
             {
                 "dose": float(dose),
@@ -185,20 +267,29 @@ def aggregate_evaluation_chunks(
                 "prompt_realizations": payload["prompt_realizations"],
                 "prompt_effects_B_minus_C": payload["prompt_effects_B_minus_C"],
                 "rejected_realizations": payload["rejected_realizations"],
-                "control_matching_complete": True,
+                "control_matching_complete": matching_complete,
                 "paired_prompt_comparison": paired,
                 "p2f1_lower_bound_exceeds_zero": dose_p2f1,
-                "prompt_dominance": {
-                    "leave_one_prompt_out_mean_positive": leave_one_ok,
-                    "n_nonzero_treatment_effects": nonzero,
-                    "ok": dose_dominance,
-                },
+                "prompt_dominance": dominance,
+                "summary": summary,
+                "inference_conditional_on_fixed_isotropic_ensemble": True,
             }
         )
     unique_failures = list(dict.fromkeys(gate_failures))
-    scientific_ok = bool(p2f1_ok and p2f2_ok and dominance_ok and not unique_failures)
+    classification = classify_prospective_outcome(
+        numerical_ok=bool(p2f2_ok),
+        integrity_ok=bool(integrity_ok and not unique_failures),
+        directional_ok=bool(directional_ok),
+        superiority_ok=bool(p2f1_ok),
+        dominance_ok=bool(dominance_ok),
+        mean_paired_positive=bool(mean_paired_positive),
+    )
+    scientific_ok = bool(classification["ok"])
     result = {
         "ok": scientific_ok,
+        "outcome": classification["outcome"],
+        "failure_class": classification["failure_class"],
+        "outcome_classification": classification,
         "stage": "prospective_positive_control",
         "n_prompts": int(expected_prompts),
         "n_chunks": len(chunks),
@@ -231,6 +322,15 @@ def aggregate_evaluation_chunks(
         "sealed_test_accessed": False,
         "chunks_merged_before_inference": True,
         "negative_aggregate_preserved": not scientific_ok,
+        "integrity_checks": {
+            "C_and_D_are_integrity_checks": True,
+            "independent_representation_routing_evidence": False,
+            "B_minus_C_equals_B_minus_A_when_C_matches_A": True,
+        },
+        "inference_conditional_on_fixed_isotropic_ensemble": True,
+        "routing_reproduction_required_for_pretrained_packs": bool(
+            require_routing_reproduction
+        ),
     }
     if require_success_gates and not scientific_ok:
         result["ok"] = False

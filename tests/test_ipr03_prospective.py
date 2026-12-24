@@ -29,12 +29,18 @@ from routerinterp.representations.ipr03_prospective.build import (
 from routerinterp.representations.ipr03_prospective.costs import (
     prospective_cost_estimate,
 )
+from routerinterp.representations.ipr03_prospective.dominance import (
+    evaluate_dominance_gate,
+)
 from routerinterp.representations.ipr03_prospective.freeze import (
     freeze_calibrated_direction,
     require_frozen_doses,
 )
 from routerinterp.representations.ipr03_prospective.lifecycle import (
     launch_prospective_campaign,
+)
+from routerinterp.representations.ipr03_prospective.outcomes import (
+    classify_prospective_outcome,
 )
 from routerinterp.representations.ipr03_prospective.partitions import (
     load_frozen_partitions,
@@ -56,6 +62,7 @@ from routerinterp.representations.ipr03_prospective.supervise import (
     supervise_prospective_campaign,
 )
 from routerinterp.representations.ipr03_prospective.worker import (
+    run_preflight_worker,
     run_prospective_worker,
 )
 from routerinterp.representations.ipr03_r4.engineering_model import (
@@ -164,16 +171,27 @@ def test_power_assessment_for_48_and_64_topics() -> None:
     power = assess_evaluation_power(
         n_evaluation_topics=48,
         expansion_feasible=False,
+        root=ROOT,
     )
-    assert power["current"]["joint_three_dose_independent"] < 0.80
-    assert power["candidate_64"]["joint_three_dose_independent"] >= 0.80
+    assert power["headline"] == "dose_specific_scenario_analyses"
+    assert power["superseded_headline_joint_power"] is True
     assert power["retain_48_evaluation_prompts"] is True
-    assert power["below_target_joint_power"] is True
     assert power["prompt_level_independence"] is True
     assert power["topic_level_independence_from_construction"] is False
-    assert power["planning_assumptions"]["planning_mean"] == 0.020
-    assert power["planning_assumptions"]["target_power"] == 0.80
     assert power["expansion_feasible_without_breaking_separation"] is False
+    historical = power["historical_old_direction"]
+    assert historical["direction_is_local_routing_jacobian"] is False
+    assert power["jacobian_direction_assumptions"]["status"] == (
+        "assumptions_not_measurements"
+    )
+    assert {row["dose"] for row in power["dose_scenarios"]} == {0.60, 1.125, 2.0}
+    assert any(row["n_flips"] == 6 for row in power["low_dose_scenarios"])
+    assert "P2-F1 paired superiority" in power["success_gates"]
+    assert "leave-one-prompt-out dominance" in power["success_gates"]
+    assert power["inference_conditional_on_fixed_isotropic_ensemble"] is True
+    assert "6" in power["cross_dose_dependence"][
+        "independent_joint_all_success_gates"
+    ]
 
 
 def test_itemized_ceiling_covers_timeout_reservation() -> None:
@@ -191,7 +209,12 @@ def test_itemized_ceiling_covers_timeout_reservation() -> None:
     assert cost["paid_execution_authorized"] is False
     assert all(item["within_50_percent_timeout"] for item in cost["invocations"])
     assert cost["n_prompts_per_invocation"] == 4
-    assert cost["n_invocations"] == 12
+    assert cost["n_evaluation_invocations"] == 12
+    assert cost["n_invocations"] == 13
+    assert cost["preflight_included_in_ceiling"] is True
+    assert cost["preflight"]["n_numerical_perturbations"] == 4752
+    assert cost["preflight"]["within_one_invocation_reservation"] is True
+    assert cost["preflight"]["within_50_percent_timeout"] is True
 
 
 def test_checkpoint_archive_preserves_calibration_contents() -> None:
@@ -357,6 +380,148 @@ def test_negative_aggregate_is_returned_without_raising(tmp_path: Path) -> None:
     assert merged["p2f2"]["ok"] is False
     assert merged["negative_aggregate_preserved"] is True
     assert merged["p2f1"]["doses"][0]["prompt_archive"]
+    assert merged["outcome"] == "FAIL"
+    assert merged["failure_class"] == "numerical_failure"
+    assert merged["p2f1"]["doses"][0]["control_matching_complete"] in {True, False}
+
+
+def test_dominance_gate_sparse_single_prompt_null_and_adverse() -> None:
+    sparse_effects = [0.08] * 6 + [0.0] * 42
+    sparse = evaluate_dominance_gate(
+        treatment_effects=sparse_effects,
+        paired_differences=sparse_effects,
+    )
+    assert sparse["n_supporting_prompts"] == 6
+    assert sparse["supporting_prompt_requirement_met"] is True
+    dominated_effects = [0.40] + [0.0] * 47
+    dominated = evaluate_dominance_gate(
+        treatment_effects=dominated_effects,
+        paired_differences=dominated_effects,
+    )
+    assert dominated["leave_one_prompt_out_lower_bound_positive"] is False
+    assert dominated["ok"] is False
+    null = evaluate_dominance_gate(
+        treatment_effects=[0.0] * 48,
+        paired_differences=[0.0] * 48,
+    )
+    assert null["ok"] is False
+    adverse = evaluate_dominance_gate(
+        treatment_effects=[-0.03] * 48,
+        paired_differences=[-0.03] * 48,
+    )
+    assert adverse["ok"] is False
+    genuine = evaluate_dominance_gate(
+        treatment_effects=[0.04] * 48,
+        paired_differences=[0.03] * 48,
+    )
+    assert genuine["ok"] is True
+    assert sparse["ok"] is True
+
+
+def test_outcome_classification_pass_inconclusive_and_fail() -> None:
+    passed = classify_prospective_outcome(
+        numerical_ok=True,
+        integrity_ok=True,
+        directional_ok=True,
+        superiority_ok=True,
+        dominance_ok=True,
+        mean_paired_positive=True,
+    )
+    assert passed["outcome"] == "PASS"
+    inconclusive = classify_prospective_outcome(
+        numerical_ok=True,
+        integrity_ok=True,
+        directional_ok=True,
+        superiority_ok=False,
+        dominance_ok=True,
+        mean_paired_positive=True,
+    )
+    assert inconclusive["outcome"] == "INCONCLUSIVE"
+    numerical = classify_prospective_outcome(
+        numerical_ok=False,
+        integrity_ok=True,
+        directional_ok=True,
+        superiority_ok=True,
+        dominance_ok=True,
+        mean_paired_positive=True,
+    )
+    assert numerical["outcome"] == "FAIL"
+    assert numerical["failure_class"] == "numerical_failure"
+    scientific = classify_prospective_outcome(
+        numerical_ok=True,
+        integrity_ok=True,
+        directional_ok=False,
+        superiority_ok=False,
+        dominance_ok=False,
+        mean_paired_positive=False,
+    )
+    assert scientific["outcome"] == "FAIL"
+    assert scientific["failure_class"] == "scientific_failure"
+
+
+def test_fixture_numerical_preflight_archives_matched_perturbations(
+    tmp_path: Path,
+) -> None:
+    model = InstrumentedTorchFixture(dim=32, seed=0)
+    tokens = [list(range(8, 16)) for _ in range(4)]
+    result = run_preflight_worker(
+        {
+            "stage": "numerical_preflight",
+            "output_dir": str(tmp_path / "preflight"),
+            "token_batches": tokens,
+        },
+        fixture_model=model,
+        require_paid_authorization=False,
+    )
+    assert result["ok"] is True
+    assert result["n_prompts"] == 4
+    assert result["n_perturbations"] == 4 * 3 * 33
+    assert result["intervention_packs_executed"] is False
+    archive = json.loads(
+        (tmp_path / "preflight" / "preflight_archive.json").read_text()
+    )
+    assert archive["nominal_dose_approximation"] is False
+    assert archive["matching_algorithm"] == "realized_norm_binary_search"
+    assert any(row["kind"] == "treatment" for row in archive["rows"])
+    assert any(row["kind"] == "isotropic_control" for row in archive["rows"])
+    states = json.loads((tmp_path / "preflight" / "carried_states.json").read_text())
+    assert states["n_prompts"] == 4
+    assert all(row["state_sha256"] for row in states["states"])
+
+
+def test_pretrained_aggregation_requires_routing_reproduction(
+    tmp_path: Path,
+) -> None:
+    model = InstrumentedTorchFixture(dim=32, seed=0)
+    tokens = [list(range(8, 16)) for _ in range(8)]
+    chunks = []
+    for start in (0, 4):
+        chunks.append(
+            run_prospective_worker(
+                {
+                    "stage": "prospective_positive_control",
+                    "output_dir": str(tmp_path / f"route_{start}"),
+                    "token_batches": tokens[start : start + 4],
+                    "prompt_start": start,
+                },
+                fixture_model=model,
+                require_paid_authorization=False,
+            )
+        )
+    merged = aggregate_evaluation_chunks(
+        chunks,
+        expected_prompts=8,
+        require_frozen_direction=False,
+        require_success_gates=False,
+        require_routing_reproduction=True,
+    )
+    assert merged["ok"] is False
+    assert any(
+        "routing-reproduction" in item for item in merged["gate_failures"]
+    )
+    assert merged["p2f1"]["doses"][0]["summary"]["mean_B_minus_C"] is not None
+    assert merged["integrity_checks"]["C_and_D_are_integrity_checks"] is True
+    assert merged["inference_conditional_on_fixed_isotropic_ensemble"] is True
 
 
 def test_lifecycle_and_prep_artifacts(tmp_path: Path) -> None:
@@ -381,15 +546,30 @@ def test_lifecycle_and_prep_artifacts(tmp_path: Path) -> None:
         "expenditure.json",
         "joint_power.json",
         "artifact_hashes.json",
+        "acceptance_matrix.json",
+        "amendment_hashes.json",
+        "IPR-03-PROSPECTIVE-CONDITIONS.md",
+        "IPR-03-PROSPECTIVE-ACCEPTANCE.md",
     ):
         assert (dest / name).is_file()
     amendment = json.loads((dest / "methodology_amendment.json").read_text())
-    assert amendment["status"] == "proposed_pending_independent_reviewer_approval"
+    assert amendment["status"] == "implemented_pending_independent_scientific_review"
     assert amendment["paid_execution_authorized"] is False
     assert amendment["proposed_ceiling_usd"] == 16.00
-    assert amendment["below_target_joint_power"] is True
+    assert amendment["half_nonzero_requirement_removed"] is True
     assert amendment["topic_level_independence_from_construction"] is False
+    assert amendment["baseline_forward_caching"] is False
+    matrix = json.loads((dest / "acceptance_matrix.json").read_text())
+    assert set(matrix["conditions"]) == {"C1", "C2", "C3", "C4", "C5", "C6"}
+    assert all(
+        row["scientific_gate"] == "unexecuted" for row in matrix["conditions"].values()
+    )
     report = (dest / "REPORT.md").read_text(encoding="utf-8")
     assert "Prompt-level independence is preserved" in report
-    assert "below the 0.80 target" in report
+    assert "APPROVED WITH CONDITIONS" in report
     assert "Proposed cumulative campaign ceiling: $16.00" in report
+    assert "directional-derivative consistency" in report
+    assert "below" in report
+    assert "0.80 target" in report
+    hashes = json.loads((dest / "amendment_hashes.json").read_text())
+    assert hashes["methodology_amendment.json"]

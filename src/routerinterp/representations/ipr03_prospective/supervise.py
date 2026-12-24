@@ -27,10 +27,14 @@ from routerinterp.representations.ipr03_prospective.partitions import (
 )
 from routerinterp.representations.ipr03_prospective.spec import (
     CAMPAIGN_ID,
+    EVALUATION_STAGE,
     MODAL_OUTPUT_DIR,
     N_PROMPTS_PER_INVOCATION,
+    N_PROSPECTIVE_EVALUATION_PROMPTS,
     OUTPUT_DIR,
     PAID_EXECUTION_AUTHORIZED,
+    PREFLIGHT_INVOCATION_ID,
+    PREFLIGHT_STAGE,
     PROSPECTIVE_EVALUATION_AUTHORIZED,
     SEALED_TEST_ACCESSED,
     T013_STARTED,
@@ -138,7 +142,72 @@ def supervise_prospective_campaign(
             )
     pid_path.write_text(f"{os.getpid()}\n", encoding="utf-8")
     results = []
-    n_invocations = n_evaluation_invocations()
+    n_eval_invocations = n_evaluation_invocations()
+    preflight_id = PREFLIGHT_INVOCATION_ID
+    preflight_state = dest / preflight_id / "campaign_state.json"
+    if preflight_state.is_file():
+        prior = json.loads(preflight_state.read_text(encoding="utf-8"))
+        if prior.get("status") in {"running", "launching", "complete", "failed"}:
+            raise PreflightError(
+                "prospective campaign already has a recorded launch; "
+                "automatic relaunch is refused"
+            )
+    preflight_payload = {
+        "stage": PREFLIGHT_STAGE,
+        "invocation_id": preflight_id,
+        "root": "/root",
+        "output_dir": f"{MODAL_OUTPUT_DIR}/{preflight_id}",
+        "model_path": "/models/moe_huginn/500b",
+        "prompt_start": 0,
+        "prompt_count": N_PROSPECTIVE_EVALUATION_PROMPTS,
+        "resume_authorized": False,
+        "t013": False,
+        "sealed_test": False,
+        "run_abcd": False,
+    }
+    preflight_dir = dest / preflight_id
+    preflight_dir.mkdir(parents=True, exist_ok=True)
+    (preflight_dir / "launch_payload.json").write_text(
+        json.dumps(preflight_payload, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+    try:
+        preflight_result = launch_prospective_campaign(
+            payload=preflight_payload,
+            backend=ProductionProspectiveBackend(),
+            output_dir=preflight_dir,
+            require_paid_authorization=require_paid_authorization,
+            stage_ledger=root / OUTPUT_DIR / "stage_ledger.json",
+            project_ledger=root / "results" / "budget_ledger.json",
+            remote_volume_path=f"ipr03_prospective/outputs/{preflight_id}",
+        )
+    except Exception as exc:
+        failure = {
+            "ok": False,
+            "invocation_id": preflight_id,
+            "error": {"type": type(exc).__name__, "message": str(exc)},
+            "automatic_relaunch": False,
+            "partial_results_preserved": True,
+            "evaluation_started": False,
+        }
+        (preflight_dir / "supervisor_failure.json").write_text(
+            json.dumps(failure, indent=2, sort_keys=True) + "\n",
+            encoding="utf-8",
+        )
+        raise
+    retrieved = preflight_dir / "retrieved"
+    preflight_files = (
+        list(retrieved.rglob("result.json")) if retrieved.is_dir() else []
+    )
+    if not preflight_files:
+        raise PreflightError("numerical preflight retrieval produced no result")
+    preflight_observed = json.loads(preflight_files[0].read_text(encoding="utf-8"))
+    if preflight_observed.get("ok") is not True:
+        raise PreflightError(
+            "numerical preflight failed; intervention execution is refused"
+        )
+    results.append(preflight_result)
+    n_invocations = n_eval_invocations
     for index in range(n_invocations):
         invocation_id = f"{CAMPAIGN_ID}-gpu_{index:04d}"
         state_path = dest / invocation_id / "campaign_state.json"
@@ -150,7 +219,7 @@ def supervise_prospective_campaign(
                     "automatic relaunch is refused"
                 )
         payload = {
-            "stage": "prospective_positive_control",
+            "stage": EVALUATION_STAGE,
             "invocation_id": invocation_id,
             "root": "/root",
             "output_dir": f"{MODAL_OUTPUT_DIR}/{invocation_id}",
@@ -160,6 +229,7 @@ def supervise_prospective_campaign(
             "resume_authorized": False,
             "t013": False,
             "sealed_test": False,
+            "preflight_invocation_id": preflight_id,
         }
         invocation_dir = dest / invocation_id
         invocation_dir.mkdir(parents=True, exist_ok=True)
@@ -201,7 +271,9 @@ def supervise_prospective_campaign(
         )
     summary = {
         "ok": True,
-        "n_invocations": n_invocations,
+        "n_invocations": n_invocations + 1,
+        "n_evaluation_invocations": n_invocations,
+        "preflight_invocation_id": preflight_id,
         "automatic_relaunch": False,
         "results": results,
         "aggregated_ok": aggregated["ok"],

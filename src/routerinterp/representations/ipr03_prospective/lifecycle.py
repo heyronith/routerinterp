@@ -22,9 +22,11 @@ from routerinterp.representations.ipr03_prospective.costs import (
 )
 from routerinterp.representations.ipr03_prospective.spec import (
     CAMPAIGN_ID,
+    EVALUATION_STAGE,
     GPU_SCALEDOWN_WINDOW_SECONDS,
     GPU_STARTUP_OVERHEAD_SECONDS,
     GPU_TIMEOUT_SECONDS,
+    PREFLIGHT_STAGE,
     SETTLEMENT_WAIT_SECONDS,
 )
 from routerinterp.representations.ipr03_r5.lifecycle import (
@@ -263,6 +265,11 @@ def _required_success_artifacts(retrieve_dir: Path) -> list[str]:
         "monitor.json",
         "checkpoints/checkpoint_manifest.json",
     ]
+    result_files = list(retrieve_dir.rglob("result.json"))
+    if result_files:
+        retrieved_result = json.loads(result_files[0].read_text(encoding="utf-8"))
+        if retrieved_result.get("stage") == PREFLIGHT_STAGE:
+            required.extend(["carried_states.json", "preflight_archive.json"])
     missing = []
     files = [
         str(path.relative_to(retrieve_dir))
@@ -286,8 +293,10 @@ def launch_prospective_campaign(
     remote_volume_path: str = "ipr03_prospective/outputs",
     settlement_wait_seconds: float | None = None,
 ) -> dict[str, Any]:
-    if payload.get("stage") != "prospective_positive_control":
-        raise PreflightError("prospective campaign requires the evaluation stage")
+    if payload.get("stage") not in {PREFLIGHT_STAGE, EVALUATION_STAGE}:
+        raise PreflightError(
+            "prospective campaign requires the preflight or evaluation stage"
+        )
     if payload.get("t013") or payload.get("sealed_test"):
         raise PreflightError("prospective campaign refuses T013 and sealed-test access")
     if require_paid_authorization:

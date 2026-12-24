@@ -15,6 +15,7 @@ from routerinterp.representations.ipr03_prospective.authorization import (
     require_prospective_authorized,
 )
 from routerinterp.representations.ipr03_prospective.spec import (
+    EVALUATION_STAGE,
     GPU_APP_NAME,
     GPU_SCALEDOWN_WINDOW_SECONDS,
     GPU_STARTUP_OVERHEAD_SECONDS,
@@ -24,10 +25,13 @@ from routerinterp.representations.ipr03_prospective.spec import (
     MODAL_VOLUME_MOUNT,
     MODAL_VOLUME_NAME,
     N_PROMPTS_PER_INVOCATION,
+    N_PROSPECTIVE_EVALUATION_PROMPTS,
     PINNED_PATH_C_IMAGE_ID,
+    PREFLIGHT_STAGE,
     TASK_ID,
 )
 from routerinterp.representations.ipr03_prospective.worker import (
+    run_preflight_worker,
     run_prospective_worker,
 )
 from routerinterp.representations.ipr03_r4.benchmark import (
@@ -76,8 +80,11 @@ def _commit_prospective_volume() -> dict[str, Any]:
 
 def gpu_prospective_worker(payload: dict[str, Any]) -> dict[str, Any]:
     require_prospective_authorized()
-    if payload.get("stage") != "prospective_positive_control":
-        raise PreflightError("prospective GPU worker requires the evaluation stage")
+    stage = payload.get("stage")
+    if stage not in {PREFLIGHT_STAGE, EVALUATION_STAGE}:
+        raise PreflightError(
+            "prospective GPU worker requires preflight or evaluation stage"
+        )
     if payload.get("t013") or payload.get("sealed_test"):
         raise PreflightError("prospective worker refuses T013 and sealed-test access")
     prepared = dict(payload)
@@ -87,9 +94,20 @@ def gpu_prospective_worker(payload: dict[str, Any]) -> dict[str, Any]:
     prepared.setdefault("output_dir", f"{MODAL_OUTPUT_DIR}/{invocation_id}")
     prepared.setdefault("root", "/root")
     prepared.setdefault("model_path", f"{MODAL_VOLUME_MOUNT}/moe_huginn/500b")
-    prepared.setdefault("prompt_count", N_PROMPTS_PER_INVOCATION)
+    if stage == PREFLIGHT_STAGE:
+        prepared.setdefault("prompt_count", N_PROSPECTIVE_EVALUATION_PROMPTS)
+        prepared["prompt_start"] = 0
+    else:
+        prepared.setdefault("prompt_count", N_PROMPTS_PER_INVOCATION)
     try:
-        result = run_prospective_worker(prepared, require_paid_authorization=True)
+        if stage == PREFLIGHT_STAGE:
+            result = run_preflight_worker(
+                prepared, require_paid_authorization=True
+            )
+        else:
+            result = run_prospective_worker(
+                prepared, require_paid_authorization=True
+            )
         result["volume_commit"] = _commit_prospective_volume()
         return result
     except Exception:

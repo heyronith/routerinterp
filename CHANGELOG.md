@@ -4,6 +4,18 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### IPR-03 — External review conditions closeout (2026-12-23)
+
+- Replaced the half-nonzero dominance rule with a preregistered
+  leave-one-prompt-out Student-t gate and a six-prompt supporting-effect
+  requirement at every dose.
+- Replaced the headline power estimate with dose-specific scenario
+  analyses and preregistered PASS, INCONCLUSIVE and FAIL outcomes.
+- Added a locked numerical preflight of 48 condition-A captures and 4,752
+  production BF16 treatment and control perturbations before B–D packs.
+- Archived the reviewer conditions and a C1–C6 acceptance matrix. Paid
+  execution remains disabled.
+
 ### IPR-03 — Prospective evaluation final review package (2026-12-23)
 
 - Distinguished prompt-level independence from topic-level independence

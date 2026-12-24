@@ -7,10 +7,18 @@
     1.125,
     2.0
   ],
-  "numerical_policy": "Retain bf16_incumbent: BF16 weights with FlashAttention. Do not substitute another numerical policy.",
+  "inference": "Statistical inference is conditional on the fixed shared isotropic control ensemble.",
+  "numerical_policy": "Retain bf16_incumbent: BF16 weights with FlashAttention. BF16 is retained to preserve the original model's computational policy. Do not substitute another numerical policy.",
+  "numerical_preflight": "Before any B-D intervention packs, execute condition A for all 48 locked evaluation prompts and evaluate all 4752 planned treatment and control perturbations on the authentic carried states with production BF16 arithmetic and realized-norm matching.",
+  "outcomes": {
+    "FAIL": "Numerical, integrity or directional-effect requirements are not met. Numerical failure is distinct from scientific failure.",
+    "INCONCLUSIVE": "Technically valid results with positive but insufficiently supported effects.",
+    "PASS": "All numerical, integrity, superiority and dominance gates pass."
+  },
   "p2f1": "On the locked evaluation topics, the paired Student-t 95% lower bound of treatment B-C minus mean isotropic B-C must exceed zero at each frozen dose.",
   "p2f2": "Every treatment and isotropic-control realization must meet realized/requested >= 0.95 and directional cosine >= 0.95.",
-  "prompt_dominance": "The leave-one-prompt-out mean paired difference must remain positive, and at least half of evaluation prompts must show a nonzero treatment B-C.",
+  "post_unblinding": "No reruns, dose changes, prompt substitutions or direction optimization after unblinding.",
+  "prompt_dominance": "At every dose, the paired Student-t 95% lower confidence bound remains positive after excluding any single evaluation prompt, and at least 6 distinct prompts exhibit both positive treatment B-C and positive treatment-minus-mean-control paired differences.",
   "raw_measurements": "Complete raw chunk and aggregate measurements are written before scientific gate validation, including unsuccessful chunks and negative aggregate results.",
   "reinjection": "Report survival; survival is not a success gate.",
   "separation": "Evaluation prompts remain disjoint from construction, calibration and the failed-campaign prompts. Prompt-level independence is preserved. Topic-level independence from construction is not claimed: every evaluation topic was represented during direction construction. Sealed test and T013 stay locked."

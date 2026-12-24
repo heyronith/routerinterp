@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import shutil
 from pathlib import Path
 from typing import Any
 
@@ -35,7 +36,9 @@ from routerinterp.representations.ipr03_prospective.spec import (
     CORRECTED_NATURAL_CONTRASTS_SHA256,
     FROZEN_DIRECTION_SHA256,
     FROZEN_DOSES,
+    MIN_SUPPORTING_PROMPTS,
     N_ISOTROPIC_CONTROLS,
+    N_PREFLIGHT_PERTURBATIONS,
     NUMERICAL_POLICY,
     ORIGINAL_ENGINEERING_RESULT_SHA256,
     OUTPUT_DIR,
@@ -50,6 +53,9 @@ from routerinterp.representations.ipr03_remediation.inference import sha256_file
 from routerinterp.representations.ipr03_remediation.spec import (
     ORIGINAL_ENGINEERING_RESULT,
 )
+
+REVIEW_ARCHIVE = "reviews/IPR-03-PROSPECTIVE-CONDITIONS.md"
+ACCEPTANCE_MATRIX = "reviews/IPR-03-PROSPECTIVE-ACCEPTANCE.md"
 
 
 def _dump(path: Path, payload: Any) -> None:
@@ -87,7 +93,8 @@ def acceptance_criteria() -> dict[str, Any]:
     return {
         "numerical_policy": (
             "Retain bf16_incumbent: BF16 weights with FlashAttention. "
-            "Do not substitute another numerical policy."
+            "BF16 is retained to preserve the original model's computational "
+            "policy. Do not substitute another numerical policy."
         ),
         "frozen_direction_sha256": FROZEN_DIRECTION_SHA256,
         "frozen_doses": list(FROZEN_DOSES),
@@ -110,10 +117,32 @@ def acceptance_criteria() -> dict[str, Any]:
             "at each frozen dose."
         ),
         "prompt_dominance": (
-            "The leave-one-prompt-out mean paired difference must remain "
-            "positive, and at least half of evaluation prompts must show a "
-            "nonzero treatment B-C."
+            "At every dose, the paired Student-t 95% lower confidence bound "
+            "remains positive after excluding any single evaluation prompt, "
+            f"and at least {MIN_SUPPORTING_PROMPTS} distinct prompts exhibit "
+            "both positive treatment B-C and positive treatment-minus-mean-"
+            "control paired differences."
         ),
+        "numerical_preflight": (
+            "Before any B-D intervention packs, execute condition A for all "
+            "48 locked evaluation prompts and evaluate all "
+            f"{N_PREFLIGHT_PERTURBATIONS} planned treatment and control "
+            "perturbations on the authentic carried states with production "
+            "BF16 arithmetic and realized-norm matching."
+        ),
+        "outcomes": {
+            "PASS": (
+                "All numerical, integrity, superiority and dominance gates pass."
+            ),
+            "INCONCLUSIVE": (
+                "Technically valid results with positive but insufficiently "
+                "supported effects."
+            ),
+            "FAIL": (
+                "Numerical, integrity or directional-effect requirements are "
+                "not met. Numerical failure is distinct from scientific failure."
+            ),
+        },
         "reinjection": "Report survival; survival is not a success gate.",
         "separation": (
             "Evaluation prompts remain disjoint from construction, calibration "
@@ -127,6 +156,14 @@ def acceptance_criteria() -> dict[str, Any]:
             "scientific gate validation, including unsuccessful chunks and "
             "negative aggregate results."
         ),
+        "inference": (
+            "Statistical inference is conditional on the fixed shared "
+            "isotropic control ensemble."
+        ),
+        "post_unblinding": (
+            "No reruns, dose changes, prompt substitutions or direction "
+            "optimization after unblinding."
+        ),
     }
 
 
@@ -135,10 +172,17 @@ def methodology_amendment(
 ) -> dict[str, Any]:
     return {
         "ok": True,
-        "status": "proposed_pending_independent_reviewer_approval",
+        "status": "implemented_pending_independent_scientific_review",
         "baseline": BASELINE,
-        "title": "IPR-03 prospective P2-F1/P2-F2 evaluation amendment",
+        "title": "IPR-03 prospective external-review conditions closeout",
+        "reviewer_verdict": "APPROVED WITH CONDITIONS",
         "retain_numerical_policy": NUMERICAL_POLICY,
+        "bf16_retention_reason": (
+            "BF16 is retained to preserve the original model's computational "
+            "policy."
+        ),
+        "gradient_verification": "directional_derivative_consistency",
+        "complete_jacobian_verification": False,
         "frozen_direction_sha256": FROZEN_DIRECTION_SHA256,
         "frozen_doses": list(FROZEN_DOSES),
         "n_isotropic_controls": N_ISOTROPIC_CONTROLS,
@@ -151,49 +195,130 @@ def methodology_amendment(
         "prompt_level_independence": True,
         "topic_level_independence_from_construction": False,
         "all_evaluation_topics_represented_during_construction": True,
-        "expansion_to_64_assessed": True,
-        "expansion_to_64_feasible": power[
-            "expansion_feasible_without_breaking_separation"
-        ],
         "retain_48_evaluation_prompts": True,
-        "below_target_joint_power": power["below_target_joint_power"],
         "power": {
-            "current_joint_independent": power["current"][
-                "joint_three_dose_independent"
+            "headline": power["headline"],
+            "historical_old_direction": power["historical_old_direction"],
+            "jacobian_direction_assumptions": power[
+                "jacobian_direction_assumptions"
             ],
-            "current_joint_perfectly_correlated": power["current"][
-                "joint_three_dose_perfectly_correlated"
-            ],
-            "candidate_64_joint_independent": power["candidate_64"][
-                "joint_three_dose_independent"
-            ],
-            "planning_assumptions": power["planning_assumptions"],
+            "cross_dose_dependence": power["cross_dose_dependence"],
             "reason": power["reason"],
         },
+        "dominance_rule": (
+            "Leave-one-prompt-out paired Student-t lower bound remains "
+            f"positive, and at least {MIN_SUPPORTING_PROMPTS} prompts have "
+            "both positive treatment B-C and positive paired differences."
+        ),
+        "half_nonzero_requirement_removed": True,
+        "numerical_preflight_perturbations": N_PREFLIGHT_PERTURBATIONS,
+        "baseline_forward_caching": False,
         "raw_measurements_preserved_before_gate_validation": True,
         "reservation_model": cost["reservation_model"],
+        "preflight_included_in_ceiling": True,
         "paid_execution_authorized": False,
         "t013_started": False,
         "sealed_test_accessed": False,
         "proposed_ceiling_usd": cost["proposed_ceiling_usd"],
-        "requires_independent_external_review": True,
+        "requires_independent_scientific_review": True,
         "requires_owner_expenditure_approval": True,
+        "inference_conditional_on_fixed_isotropic_ensemble": True,
+        "post_unblinding_changes_forbidden": True,
     }
+
+
+def acceptance_matrix() -> dict[str, Any]:
+    return {
+        "ok": True,
+        "baseline": BASELINE,
+        "reviewer_verdict": "APPROVED WITH CONDITIONS",
+        "conditions": {
+            "C1": {
+                "title": "Dominance gate M1",
+                "pre_launch_compliance": "implemented",
+                "scientific_gate": "unexecuted",
+                "detail": (
+                    "The half-nonzero rule is removed. The estimand-linked "
+                    "leave-one-prompt-out and six-prompt support rule is "
+                    "preregistered and unit-tested. Evaluation has not run."
+                ),
+            },
+            "C2": {
+                "title": "Statistical power and outcome interpretation M2",
+                "pre_launch_compliance": "implemented",
+                "scientific_gate": "unexecuted",
+                "detail": (
+                    "Dose-specific scenario analyses, historical old-direction "
+                    "disclosure, Jacobian assumptions and PASS / INCONCLUSIVE "
+                    "/ FAIL classification are preregistered. Evaluation has "
+                    "not run."
+                ),
+            },
+            "C3": {
+                "title": "Numerical preflight M3",
+                "pre_launch_compliance": "implemented",
+                "scientific_gate": "unexecuted",
+                "detail": (
+                    "The condition-A preflight path and 4,752-perturbation "
+                    "BF16 matching archive are implemented and locked. Paid "
+                    "preflight has not run."
+                ),
+            },
+            "C4": {
+                "title": "Minor findings",
+                "pre_launch_compliance": "implemented",
+                "scientific_gate": "unexecuted",
+                "detail": (
+                    "Documentation and aggregation rules are updated. "
+                    "Per-dose scientific summaries await evaluation."
+                ),
+            },
+            "C5": {
+                "title": "Execution and reproducibility",
+                "pre_launch_compliance": "implemented",
+                "scientific_gate": "unexecuted",
+                "detail": (
+                    "Frozen inputs, original negative results, sequential "
+                    "safeguards and the $16 ceiling including preflight are "
+                    "retained. Baseline-forward caching is not introduced."
+                ),
+            },
+            "C6": {
+                "title": "Amendment hashing, locks and independent review",
+                "pre_launch_compliance": "implemented",
+                "scientific_gate": "unexecuted",
+                "detail": (
+                    "Methodological amendments are hashed. Paid execution, "
+                    "sealed-test access and T013 remain locked."
+                ),
+            },
+        },
+        "paid_execution_authorized": False,
+        "prospective_evaluation_executed": False,
+    }
+
+
+def _low_dose_power(power: dict[str, Any], n_flips: int) -> float:
+    for row in power["low_dose_scenarios"]:
+        if int(row["n_flips"]) == int(n_flips):
+            return float(row["gate_power"]["all_success_gates"])
+    raise PreflightError(f"missing low-dose scenario for {n_flips} flips")
 
 
 def write_report(dest: Path, payload: dict[str, Any]) -> None:
     power = payload["power"]
     cost = payload["cost"]
     partitions = payload["partitions"]
+    historical = power["historical_old_direction"]
     lines = [
-        "# IPR-03 prospective P2-F1/P2-F2 evaluation preparation",
+        "# IPR-03 prospective external-review conditions closeout",
         "",
         f"Baseline: `{BASELINE}`.",
         "",
-        "Calibration is scientifically accepted. The original BF16",
-        "FlashAttention policy is retained. Paid execution remains disabled.",
-        "T013 was not started. The sealed test was not accessed. Original",
-        "negative results are preserved.",
+        "Independent reviewer verdict: APPROVED WITH CONDITIONS.",
+        "The mandatory conditions are implemented in this package.",
+        "Paid execution remains disabled. T013 was not started. The sealed",
+        "test was not accessed. Original negative results are preserved.",
         "",
         "## Frozen inputs",
         "",
@@ -202,6 +327,58 @@ def write_report(dest: Path, payload: dict[str, Any]) -> None:
         f"Isotropic controls: {N_ISOTROPIC_CONTROLS}.",
         "Fidelity thresholds remain 0.95 / 0.95.",
         "Evaluation prompts: 48.",
+        "BF16 is retained to preserve the original model's computational",
+        "policy.",
+        "",
+        "## Dominance gate",
+        "",
+        "The requirement that at least half of prompts exhibit nonzero B-C",
+        "is removed. At every dose the paired Student-t 95% lower confidence",
+        "bound must remain positive after excluding any single evaluation",
+        f"prompt, and at least {MIN_SUPPORTING_PROMPTS} distinct prompts must",
+        "exhibit both positive treatment B-C and positive",
+        "treatment-minus-mean-control paired differences.",
+        "",
+        "## Power and outcome interpretation",
+        "",
+        "Power is reported as dose-specific scenario analyses, including",
+        "plausible low-dose routing-flip frequencies, cross-dose dependence",
+        "and every proposed statistical success gate.",
+        "Historical old-direction measurements:",
+        f"`{historical['source']}`.",
+        "Those measurements used the historical expert-targeted direction.",
+        "They are distinct from assumptions about the frozen Jacobian",
+        "direction.",
+        "PASS requires every numerical, integrity, superiority and dominance",
+        "gate. INCONCLUSIVE is reserved for technically valid results with",
+        "positive but insufficiently supported effects. FAIL covers unmet",
+        "numerical, integrity or directional-effect requirements, with",
+        "numerical failure distinguished from scientific failure.",
+        "No post-unblinding reruns, dose changes, prompt substitutions or",
+        "direction optimization are permitted.",
+        (
+            "Low-dose all-success-gate scenario power at 6 of 48 flips: "
+            f"{_low_dose_power(power, 6):.3f}."
+        ),
+        (
+            "Low-dose all-success-gate scenario power at 24 of 48 flips: "
+            f"{_low_dose_power(power, 24):.3f}."
+        ),
+        "Several sparse low-dose Jacobian-direction scenarios remain below",
+        "the 0.80 target. Those figures are scenario assumptions, not",
+        "measurements of the frozen direction.",
+        "",
+        "## Numerical preflight",
+        "",
+        "Before any B-D intervention packs, condition A is executed for all",
+        "48 locked evaluation prompts. Using the authentic carried states,",
+        f"all {N_PREFLIGHT_PERTURBATIONS} planned treatment and control",
+        "perturbations are evaluated with production BF16 arithmetic and",
+        "realized-norm matching, including actual matched control scales.",
+        "State hashes, requested and realized perturbations, fidelity",
+        "measurements and control-matching errors are archived. If any",
+        "registered numerical requirement fails, the campaign stops before",
+        "intervention execution. Doses and prompts are not changed.",
         "",
         "## Prompt-level and topic-level independence",
         "",
@@ -211,80 +388,80 @@ def write_report(dest: Path, payload: dict[str, Any]) -> None:
         "Topic-level independence from construction is not available. All "
         f"{partitions['n_evaluation_topics_represented_during_construction']} "
         "evaluation topics were represented during direction construction.",
-        "Discovery unique canonical topics: "
-        f"{partitions['n_discovery_unique_topics']}.",
         "",
-        "## Power and planning assumptions",
+        "## Measurement interpretation",
         "",
-        "Planning mean: "
-        f"{power['planning_assumptions']['planning_mean']:.3f}.",
-        "Planning SD: "
-        f"{power['planning_assumptions']['planning_sd']}.",
-        f"Alpha: {power['planning_assumptions']['alpha']}.",
-        f"Target power: {power['planning_assumptions']['target_power']:.2f}.",
-        "Joint three-dose power at 48 evaluation topics, independent doses: "
-        f"{power['current']['joint_three_dose_independent']:.3f}.",
-        "Joint three-dose power at 48 evaluation topics, perfectly correlated",
-        "doses: "
-        f"{power['current']['joint_three_dose_perfectly_correlated']:.3f}.",
-        "The independent-dose joint power is below the 0.80 target.",
-        "Joint three-dose power at 64 topics, independent doses: "
-        f"{power['candidate_64']['joint_three_dose_independent']:.3f}.",
-        power["reason"],
-        "",
-        "## Raw measurements",
-        "",
-        "Complete raw chunk measurements are written before scientific gate",
-        "validation. Unsuccessful chunks and negative aggregate results are",
-        "preserved.",
+        "Gradient verification is directional-derivative consistency rather",
+        "than complete Jacobian verification.",
+        "At the measured routing sites, B-C equals B-A whenever C matches A.",
+        "Conditions C and D are integrity checks. They are not independent",
+        "evidence of representation-routing interaction.",
+        "Statistical inference is conditional on the fixed shared isotropic",
+        "control ensemble.",
         "",
         "## Proposed expenditure",
         "",
         f"Projected GPU cost ${cost['projected_usd_total']:.4f}.",
+        "The numerical preflight is included in this total and remains within",
+        "one invocation reservation.",
         "Invocations run sequentially. Each invocation reserves one Modal",
         "timeout amount of "
         f"${cost['per_invocation_timeout_reservation_usd']:.4f}.",
         "Sequential peak outstanding cost: "
         f"${cost['sequential_peak_usd']:.4f}.",
-        "Simultaneous timeout reservation if all invocations were reserved",
-        f"together: ${cost['timeout_reservation_usd_total']:.4f}.",
         f"Proposed cumulative campaign ceiling: ${cost['proposed_ceiling_usd']:.2f}.",
+        "Baseline-forward caching is not introduced.",
         "",
-        "The methodology amendment is proposed for independent external",
-        "reviewer approval. Stop for that review.",
+        "Stop for independent scientific review.",
         "",
     ]
     (dest / "REPORT.md").write_text("\n".join(lines), encoding="utf-8")
     amendment_lines = [
         "# IPR-03 prospective methodology amendment",
         "",
-        "Status: proposed, pending independent external reviewer approval.",
+        "Status: implemented, pending independent scientific review.",
         "",
         "This amendment does not rewrite `RESEARCH_PROTOCOL.md`. It records",
-        "the calibrated prospective evaluation design for reviewer approval.",
+        "the reviewer-conditioned prospective evaluation design.",
         "",
         f"- Retain `{NUMERICAL_POLICY}` with FlashAttention.",
+        "- Retain BF16 to preserve the original model's computational policy.",
         f"- Freeze direction `{FROZEN_DIRECTION_SHA256}`.",
         f"- Freeze doses `{list(FROZEN_DOSES)}`.",
         "- Preserve both 0.95 fidelity thresholds.",
         f"- Preserve {N_ISOTROPIC_CONTROLS} realized-norm-matched isotropic controls.",
         "- Preserve complete A-D causal contrasts.",
-        "- Distinguish prompt-level independence from topic-level independence.",
-        "- Evaluation prompts remain disjoint from construction and calibration.",
-        "- All evaluation topics were represented during direction construction.",
-        "- Disclose below-target joint power and the planning assumptions.",
-        "- Assessed expansion from 48 to 64 evaluation topics.",
-        "- Retain 48 locked evaluation prompts because 64 independent",
-        "  topics are unavailable without breaking prospective separation.",
-        "- Preserve complete raw measurements before scientific gate validation.",
-        "- Authorize sequential invocation reservations under a proposed",
-        "  $16 cumulative campaign ceiling.",
+        "- Remove the half-nonzero dominance rule.",
+        "- Preregister the leave-one-prompt-out and six-prompt support gate.",
+        "- Replace the headline power estimate with dose-specific scenarios.",
+        "- Distinguish historical old-direction measurements from Jacobian",
+        "  direction assumptions.",
+        "- Preregister PASS, INCONCLUSIVE and FAIL outcomes.",
+        "- Require numerical preflight on all 48 evaluation prompts before",
+        "  B-D intervention packs.",
+        "- Describe gradient verification as directional-derivative consistency.",
+        "- Document that B-C equals B-A when C matches A at measured sites.",
+        "- Treat C and D as integrity checks.",
+        "- Disclose that inference is conditional on the fixed isotropic ensemble.",
+        "- Include preflight expenditure in the proposed $16 ceiling.",
         "- Paid execution, sealed-test access and T013 remain unauthorized.",
         "",
     ]
     (dest / "METHODOLOGY_AMENDMENT.md").write_text(
         "\n".join(amendment_lines), encoding="utf-8"
     )
+
+
+def _copy_review_archive(root: Path, dest: Path) -> dict[str, str]:
+    copied = {}
+    for relative in (REVIEW_ARCHIVE, ACCEPTANCE_MATRIX):
+        source = root / relative
+        if not source.is_file():
+            raise PreflightError(f"review archive is missing: {relative}")
+        target = dest / Path(relative).name
+        shutil.copy2(source, target)
+        copied[relative] = hashlib.sha256(source.read_bytes()).hexdigest()
+    return copied
 
 
 def run_prospective_prep(root: Path | None = None) -> dict[str, Any]:
@@ -309,6 +486,7 @@ def run_prospective_prep(root: Path | None = None) -> dict[str, Any]:
             partitions["expansion_to_64_independent_topics_feasible"]
         ),
         n_discovery_unique_topics=int(partitions["n_discovery_unique_topics"]),
+        root=root,
     )
     archive = archive_calibration_checkpoints(root)
     cost = prospective_cost_estimate()
@@ -316,6 +494,8 @@ def run_prospective_prep(root: Path | None = None) -> dict[str, Any]:
         raise PreflightError("proposed ceiling does not cover sequential peak")
     criteria = acceptance_criteria()
     amendment = methodology_amendment(power, cost)
+    matrix = acceptance_matrix()
+    review_hashes = _copy_review_archive(root, dest)
     authorization = {
         "ok": True,
         "scope": "prospective_evaluation_preparation_only",
@@ -331,6 +511,7 @@ def run_prospective_prep(root: Path | None = None) -> dict[str, Any]:
         "per_invocation_timeout_reservation_usd": cost[
             "per_invocation_timeout_reservation_usd"
         ],
+        "preflight_included_in_ceiling": True,
         "requires_independent_scientific_review": True,
         "requires_owner_expenditure_approval": True,
     }
@@ -353,7 +534,9 @@ def run_prospective_prep(root: Path | None = None) -> dict[str, Any]:
         "cost": cost,
         "acceptance_criteria": criteria,
         "amendment": amendment,
+        "acceptance_matrix": matrix,
         "authorization": authorization,
+        "review_archive_hashes": review_hashes,
     }
     _dump(dest / "preserved_hashes.json", preserved)
     _dump(dest / "frozen_direction.json", frozen_public)
@@ -363,8 +546,20 @@ def run_prospective_prep(root: Path | None = None) -> dict[str, Any]:
     _dump(dest / "expenditure.json", cost)
     _dump(dest / "acceptance_criteria.json", criteria)
     _dump(dest / "methodology_amendment.json", amendment)
+    _dump(dest / "acceptance_matrix.json", matrix)
     _dump(dest / "proposed_authorization.json", authorization)
     write_report(dest, payload)
+    amendment_hashes = {
+        name: hashlib.sha256((dest / name).read_bytes()).hexdigest()
+        for name in (
+            "METHODOLOGY_AMENDMENT.md",
+            "methodology_amendment.json",
+            "acceptance_criteria.json",
+            "acceptance_matrix.json",
+            "REPORT.md",
+        )
+    }
+    _dump(dest / "amendment_hashes.json", amendment_hashes)
     hashes = {
         str(path.relative_to(dest)): hashlib.sha256(path.read_bytes()).hexdigest()
         for path in sorted(dest.rglob("*"))

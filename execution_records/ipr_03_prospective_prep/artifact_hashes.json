@@ -1,13 +1,17 @@
 {
-  "METHODOLOGY_AMENDMENT.md": "f41018232a676641da28323a72a4a80d7ecb460ff82671852e2685a1a10c2954",
-  "REPORT.md": "3825e66e159b18a38725a8d9456fab975d67730a5862dffef7d7d4d4810c52a8",
-  "acceptance_criteria.json": "9daecedd00a9b4a306ca948f81bcaf018f22a15847613973ea81c3a4e9fd6607",
+  "IPR-03-PROSPECTIVE-ACCEPTANCE.md": "bb35e8eacc9875f4dd4a6a2dc259869f48f1c110f590b607150b88268a442e30",
+  "IPR-03-PROSPECTIVE-CONDITIONS.md": "333e1ed293de76eda293b025355ec8029facafb5888590d086376fe6e593bc3c",
+  "METHODOLOGY_AMENDMENT.md": "a7e53fcb0f39bd37069f635883ecc22b2dcde18d911bac41f0262a995e136c56",
+  "REPORT.md": "75cdbadca1336152bc9e996381317a44e59ff1444b9577759da680b9576b50c2",
+  "acceptance_criteria.json": "26c6968ae9033d16fb5c0d008a8c93a29ed66e84cfa5c3a5c0ff6a7ec546f31c",
+  "acceptance_matrix.json": "28161f0aba4f3c3487dae15477ce753ba54c4e31290cb3937b8698c97dd3236e",
+  "amendment_hashes.json": "66b47ef53774764b1ada352f14d773f9ffb28680fc3cc8d750b82f5dc73441a1",
   "checkpoint_archive.json": "c3dcc690845a619524a656a01afec19a12aa25f1671bf3eee545dbbf9f661818",
-  "expenditure.json": "c24d2301a415a09164a06ef00a8859d6e37cb4c313e2e9e9f2ba8e27d60dac12",
+  "expenditure.json": "1bf6290a193125bec421501dcea105958293114a23b3f72ec3a5d1f6bacfa988",
   "frozen_direction.json": "ea87152a3a3eed8ee3b0df61b573f7070c2ebaa2ed990ee87fa88611c052cc33",
-  "joint_power.json": "7c39b1f8a718852739db4a4affe2ca58178ae74f002811fac14f57b1c1f695c7",
-  "methodology_amendment.json": "8f4f8d50be43736bf06c40982d1eda435d260cbee3b5cc7c0fbf0bb5d25a2c17",
+  "joint_power.json": "ab6e71e0ee80ae9619c9b2a18af562480e127cf7662cdddb991e7135cb1f204f",
+  "methodology_amendment.json": "368aafbbe546970cb4621b8165a393d42048246611ea859c8fd7afef3d841b9d",
   "preserved_hashes.json": "5e8a2a874c92ac180c0c718287293df176117b6ac3792d4ce32d9f6eb031af43",
   "prompt_partitions.json": "c15c5c02c2e5aef5324565f3ed3756b1e23acfc914fc4e00e521609d3258138b",
-  "proposed_authorization.json": "500a41e4f891e075c957433a46635174f831fef43ff2ca37f781981e5f9bc337"
+  "proposed_authorization.json": "f53cfe82d3c2f64be952ea2c3356a87e9451085529c64357694cffb322864974"
 }

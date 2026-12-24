@@ -1,4 +1,9 @@
-"""Policy-specific routing-Jacobian construction with frozen parameters."""
+"""Policy-specific routing-Jacobian construction with frozen parameters.
+
+Gradient checks compare a finite-difference directional derivative with the
+constructed gradient norm. They establish directional-derivative consistency.
+They are not a complete verification of the full Jacobian matrix.
+"""
 
 from __future__ import annotations
 
@@ -200,6 +205,8 @@ def verify_policy_gradient(
         "agreed": agreed,
         "epsilon": finite["epsilon"],
         "parameters_frozen": True,
+        "verification_kind": "directional_derivative_consistency",
+        "complete_jacobian_verification": False,
         "thresholds": {
             "relative_error_max": GRADIENT_FD_RELATIVE_ERROR_MAX,
             "cosine_min": GRADIENT_FD_COSINE_MIN,
@@ -218,6 +225,8 @@ def require_gradient_verification(rows: list[dict[str, Any]]) -> dict[str, Any]:
         "ok": True,
         "n_checks": len(rows),
         "all_agreed": True,
+        "verification_kind": "directional_derivative_consistency",
+        "complete_jacobian_verification": False,
         "relative_error_max": GRADIENT_FD_RELATIVE_ERROR_MAX,
         "cosine_min": GRADIENT_FD_COSINE_MIN,
     }
@@ -241,6 +250,8 @@ def isolate_gradient_verification(rows: list[dict[str, Any]]) -> dict[str, Any]:
         "all_agreed": not failed_policies,
         "failed_policies": failed_policies,
         "agreed_policies": agreed_policies,
+        "verification_kind": "directional_derivative_consistency",
+        "complete_jacobian_verification": False,
         "relative_error_max": GRADIENT_FD_RELATIVE_ERROR_MAX,
         "cosine_min": GRADIENT_FD_COSINE_MIN,
         "campaign_aborted": False,

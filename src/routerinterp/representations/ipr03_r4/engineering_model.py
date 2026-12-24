@@ -336,6 +336,21 @@ class InstrumentedTorchFixture:
             "source": "instrumented_torch_fixture_forwards",
         }
 
+    def capture_condition_a(
+        self,
+        *,
+        tokens: Any,
+        prompt_index: int = 0,
+    ) -> dict[str, Any]:
+        del prompt_index
+        state = self(tokens)
+        carried = state.detach().float().cpu().numpy().tolist()
+        return {
+            "condition": "A",
+            "carried_state": carried,
+            "source": "instrumented_torch_fixture_condition_a",
+        }
+
 
 @dataclass
 class PathCEngineeringAdapter:
@@ -567,6 +582,52 @@ class PathCEngineeringAdapter:
             "source": "path_c_run_causal_condition",
             "inference_mode": True,
         }
+
+    def capture_condition_a(
+        self,
+        *,
+        tokens: Any,
+        prompt_index: int = 0,
+        story_token_index: int | None = None,
+    ) -> dict[str, Any]:
+        import torch
+
+        from routerinterp.instrumentation.conditions import run_causal_condition
+
+        del prompt_index
+        with torch.inference_mode():
+            device = next(self.model.parameters()).device
+            tok = torch.as_tensor(tokens, device=device)
+            if tok.ndim == 1:
+                tok = tok.unsqueeze(0)
+            seq_len = int(tok.shape[1])
+            token_pos = (
+                seq_len - 1 if story_token_index is None else int(story_token_index)
+            )
+            pack = run_causal_condition(
+                self.model,
+                tok,
+                condition="A",
+                intervention_iteration=self.intervention_iteration,
+                token_positions=[token_pos],
+                allow_cpu_fixture=self.allow_cpu_fixture,
+                load_meta=self.load_meta,
+            )
+            self.n_condition_forwards += 1
+            pre_states = pack.extras.get("end_of_core_pre_intervention") or {}
+            iteration = int(self.intervention_iteration)
+            if iteration not in pre_states:
+                raise PreflightError(
+                    "condition A did not return the authentic carried state"
+                )
+            carried = _token_vector(pre_states[iteration], token_pos)
+            return {
+                "condition": "A",
+                "carried_state": carried.detach().float().cpu().numpy().tolist(),
+                "token_positions": [token_pos],
+                "intervention_iteration": iteration,
+                "source": "path_c_condition_a",
+            }
 
 
 def bind_path_c_checkpoint_provenance(

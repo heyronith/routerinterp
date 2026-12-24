@@ -1,11 +1,12 @@
 {
   "all_evaluation_topics_represented_during_construction": true,
-  "baseline": "c8c06e499660e5ec62a140157bf0c6b03263569b",
-  "below_target_joint_power": true,
+  "baseline": "4682f3505a49cf6d326a5122693c9a33d2f67710",
+  "baseline_forward_caching": false,
+  "bf16_retention_reason": "BF16 is retained to preserve the original model's computational policy.",
+  "complete_jacobian_verification": false,
+  "dominance_rule": "Leave-one-prompt-out paired Student-t lower bound remains positive, and at least 6 prompts have both positive treatment B-C and positive paired differences.",
   "evaluation_prompts": 48,
   "evaluation_topics": 48,
-  "expansion_to_64_assessed": true,
-  "expansion_to_64_feasible": false,
   "fidelity_thresholds": {
     "directional_cosine_min": 0.95,
     "realized_over_requested_min": 0.95
@@ -16,37 +17,92 @@
     1.125,
     2.0
   ],
+  "gradient_verification": "directional_derivative_consistency",
+  "half_nonzero_requirement_removed": true,
+  "inference_conditional_on_fixed_isotropic_ensemble": true,
   "n_isotropic_controls": 32,
+  "numerical_preflight_perturbations": 4752,
   "ok": true,
   "paid_execution_authorized": false,
+  "post_unblinding_changes_forbidden": true,
   "power": {
-    "candidate_64_joint_independent": 0.878397242735339,
-    "current_joint_independent": 0.6986369806012994,
-    "current_joint_perfectly_correlated": 0.8873273271055905,
-    "planning_assumptions": {
-      "alpha": 0.05,
-      "effective_n": "Prompt-level power uses n=48 prompts. Topic-clustered power uses n_topics=48 as a conservative effective sample size, even though those topics were represented during construction.",
-      "inference_rule": "Intersection-union over the three selected doses, with topic-clustered prompt inference. Family-wise type I error remains at most alpha.",
-      "joint_independence_model": "Intersection-union power equals per-dose power cubed when the three dose tests are treated as independent.",
-      "joint_perfect_correlation_model": "Intersection-union power equals per-dose power when the three dose tests are treated as perfectly correlated.",
-      "n_registered_doses": 3,
-      "planning_mean": 0.02,
-      "planning_sd": 0.04297657332203357,
-      "target_power": 0.8
+    "cross_dose_dependence": {
+      "independent_joint_all_success_gates": {
+        "12": 0.615,
+        "24": 0.9575,
+        "6": 0.015486812499999999,
+        "8": 0.19743987500000001
+      },
+      "note": "Joint power is reported under independent and perfectly correlated cross-dose dependence for every registered success gate.",
+      "perfectly_correlated_joint_all_success_gates": {
+        "12": 0.615,
+        "24": 0.9575,
+        "6": 0.0925,
+        "8": 0.2725
+      }
     },
-    "reason": "Prompt-level independence is preserved: the 48 evaluation prompts are disjoint from construction and calibration. Topic-level independence from construction is not available: every evaluation topic was represented during direction construction. Under the planning mean 0.02, planning SD 0.04297657332203357, alpha 0.05 and target power 0.8, joint three-dose power at 48 evaluation topics is 0.699 if the dose tests are independent and 0.887 if they are perfectly correlated. The independent-dose joint power is below the 0.80 target. Expansion to 64 independent evaluation topics is infeasible because discovery contains only 60 unique canonical topic groups and construction already used records from every discovery topic. The locked evaluation remains 48 prompts."
+    "headline": "dose_specific_scenario_analyses",
+    "historical_old_direction": {
+      "direction_is_local_routing_jacobian": false,
+      "direction_kind": "iteration0_mean_difference_of_later_routing_labels",
+      "doses": [
+        {
+          "dominant_share_of_sum": 1.0,
+          "dose": 0.25,
+          "mean_B_minus_C": 0.017740885416666668,
+          "n_nonzero_B_minus_C": 1,
+          "n_positive_B_minus_C": 1,
+          "n_prompts": 8
+        },
+        {
+          "dominant_share_of_sum": 0.9863636363636363,
+          "dose": 1.125,
+          "mean_B_minus_C": 0.017903645833333332,
+          "n_nonzero_B_minus_C": 4,
+          "n_positive_B_minus_C": 4,
+          "n_prompts": 8
+        },
+        {
+          "dominant_share_of_sum": 0.9772727272727274,
+          "dose": 2.0,
+          "mean_B_minus_C": 0.017903645833333332,
+          "n_nonzero_B_minus_C": 4,
+          "n_positive_B_minus_C": 4,
+          "n_prompts": 8
+        }
+      ],
+      "note": "These measurements used the historical expert-targeted direction on eight engineering prompts. They are not measurements of the frozen Jacobian direction and are not evaluation outcomes.",
+      "source": "execution_records/ipr_03_positive_control_precision/prompt_dominance.json"
+    },
+    "jacobian_direction_assumptions": {
+      "flip_counts": [
+        6,
+        8,
+        12,
+        24
+      ],
+      "higher_dose_flip_effect": 0.08,
+      "low_dose_flip_effect": 0.04,
+      "minimum_supporting_prompts": 6,
+      "note": "Low-dose routing-flip frequencies are scenario assumptions motivated by sparse historical old-direction responses. They are not estimates of the frozen Jacobian direction.",
+      "planning_sd": 0.04297657332203357,
+      "status": "assumptions_not_measurements"
+    },
+    "reason": "Power is reported as dose-specific scenario analyses rather than a single headline joint estimate. Historical old-direction measurements remain distinct from Jacobian-direction assumptions."
   },
+  "preflight_included_in_ceiling": true,
   "prompt_level_independence": true,
   "proposed_ceiling_usd": 16.0,
   "raw_measurements_preserved_before_gate_validation": true,
-  "requires_independent_external_review": true,
+  "requires_independent_scientific_review": true,
   "requires_owner_expenditure_approval": true,
   "reservation_model": "sequential_one_invocation_at_a_time",
   "retain_48_evaluation_prompts": true,
   "retain_numerical_policy": "bf16_incumbent",
+  "reviewer_verdict": "APPROVED WITH CONDITIONS",
   "sealed_test_accessed": false,
-  "status": "proposed_pending_independent_reviewer_approval",
+  "status": "implemented_pending_independent_scientific_review",
   "t013_started": false,
-  "title": "IPR-03 prospective P2-F1/P2-F2 evaluation amendment",
+  "title": "IPR-03 prospective external-review conditions closeout",
   "topic_level_independence_from_construction": false
 }

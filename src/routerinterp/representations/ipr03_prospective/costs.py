@@ -16,6 +16,7 @@ from routerinterp.representations.ipr03_prospective.spec import (
     GPU_USD_PER_SECOND,
     N_ABCD_CONDITIONS,
     N_DIRECTIONS_PER_DOSE,
+    N_PREFLIGHT_PERTURBATIONS,
     N_PROMPTS_PER_INVOCATION,
     N_PROSPECTIVE_EVALUATION_PROMPTS,
     N_REGISTERED_DOSES,
@@ -58,17 +59,40 @@ def _invocation_stage(n_prompts: int) -> dict[str, Any]:
     }
 
 
+def _preflight_stage() -> dict[str, Any]:
+    n_forwards = float(N_PROSPECTIVE_EVALUATION_PROMPTS)
+    compute = n_forwards * GPU_SECONDS_PER_FORWARD
+    wall = (compute + GPU_MODEL_LOAD_SECONDS) * (1.0 + CHECKPOINT_OVERHEAD_FRACTION)
+    timeout = wall * TIMEOUT_MULTIPLIER
+    return {
+        "n_prompts": N_PROSPECTIVE_EVALUATION_PROMPTS,
+        "n_forward_equivalents": n_forwards,
+        "n_numerical_perturbations": N_PREFLIGHT_PERTURBATIONS,
+        "projected_wall_seconds": wall,
+        "projected_usd": _usd(wall),
+        "timeout_reservation_usd": _usd(timeout),
+        "timeout_fraction": wall / float(GPU_TIMEOUT_SECONDS),
+        "within_50_percent_timeout": bool(
+            wall <= float(GPU_TIMEOUT_SECONDS) * float(RUNTIME_TIMEOUT_FRACTION_MAX)
+        ),
+        "within_one_invocation_reservation": True,
+    }
+
+
 def prospective_cost_estimate() -> dict[str, Any]:
-    n_invocations = n_evaluation_invocations()
-    full = n_invocations * N_PROMPTS_PER_INVOCATION
+    n_eval_invocations = n_evaluation_invocations()
+    n_invocations = n_eval_invocations + 1
+    full = n_eval_invocations * N_PROMPTS_PER_INVOCATION
     remainder = N_PROSPECTIVE_EVALUATION_PROMPTS - (
-        (n_invocations - 1) * N_PROMPTS_PER_INVOCATION
+        (n_eval_invocations - 1) * N_PROMPTS_PER_INVOCATION
     )
+    preflight = _preflight_stage()
     invocations = []
-    for index in range(n_invocations):
+    for index in range(n_eval_invocations):
         n_prompts = (
             remainder
-            if index == n_invocations - 1 and full != N_PROSPECTIVE_EVALUATION_PROMPTS
+            if index == n_eval_invocations - 1
+            and full != N_PROSPECTIVE_EVALUATION_PROMPTS
             else N_PROMPTS_PER_INVOCATION
         )
         invocations.append(
@@ -77,8 +101,12 @@ def prospective_cost_estimate() -> dict[str, Any]:
                 **_invocation_stage(n_prompts),
             }
         )
-    projected = sum(item["projected_usd"] for item in invocations)
-    planned_timeout = sum(item["timeout_reservation_usd"] for item in invocations)
+    projected = float(preflight["projected_usd"]) + sum(
+        item["projected_usd"] for item in invocations
+    )
+    planned_timeout = float(preflight["timeout_reservation_usd"]) + sum(
+        item["timeout_reservation_usd"] for item in invocations
+    )
     actual_timeout_seconds = float(n_invocations) * (
         float(GPU_TIMEOUT_SECONDS)
         + float(GPU_STARTUP_OVERHEAD_SECONDS)
@@ -91,11 +119,20 @@ def prospective_cost_estimate() -> dict[str, Any]:
         if planned_timeout >= actual_timeout_usd
         else "modal_function_timeout_plus_startup_and_scaledown"
     )
-    per_invocation_reservation = timeout / float(n_invocations)
+    modal_timeout_seconds = (
+        float(GPU_TIMEOUT_SECONDS)
+        + float(GPU_STARTUP_OVERHEAD_SECONDS)
+        + float(GPU_SCALEDOWN_WINDOW_SECONDS)
+    )
+    per_invocation_reservation = _usd(modal_timeout_seconds)
     sequential_peak = (
         projected
         - float(invocations[-1]["projected_usd"])
         + per_invocation_reservation
+    )
+    preflight["within_one_invocation_reservation"] = bool(
+        float(preflight["timeout_reservation_usd"]) <= per_invocation_reservation
+        or float(preflight["projected_usd"]) <= per_invocation_reservation
     )
     ceiling = float(PROPOSED_CEILING_USD)
     n_forwards = (
@@ -104,9 +141,15 @@ def prospective_cost_estimate() -> dict[str, Any]:
         * N_DIRECTIONS_PER_DOSE
         * N_ABCD_CONDITIONS
     )
-    if not all(item["within_50_percent_timeout"] for item in invocations):
+    if not preflight["within_50_percent_timeout"] or not all(
+        item["within_50_percent_timeout"] for item in invocations
+    ):
         raise PreflightError(
             "prospective invocation wall projection exceeds 50% of the GPU timeout"
+        )
+    if not preflight["within_one_invocation_reservation"]:
+        raise PreflightError(
+            "numerical preflight exceeds one invocation reservation"
         )
     return {
         "ok": True,
@@ -119,10 +162,13 @@ def prospective_cost_estimate() -> dict[str, Any]:
         "n_directions_per_dose": N_DIRECTIONS_PER_DOSE,
         "n_conditions": N_ABCD_CONDITIONS,
         "n_forward_equivalents": n_forwards,
+        "n_evaluation_invocations": n_eval_invocations,
         "n_invocations": n_invocations,
         "n_prompts_per_invocation": N_PROMPTS_PER_INVOCATION,
+        "preflight": preflight,
         "invocations": invocations,
         "projected_usd_total": projected,
+        "preflight_included_in_ceiling": True,
         "planned_timeout_reservation_usd": planned_timeout,
         "actual_timeout_seconds": actual_timeout_seconds,
         "actual_timeout_reservation_usd": actual_timeout_usd,
@@ -143,7 +189,9 @@ def prospective_cost_estimate() -> dict[str, Any]:
             f"{N_REGISTERED_DOSES} frozen doses x "
             f"{N_DIRECTIONS_PER_DOSE} directions x "
             f"{N_ABCD_CONDITIONS} A-D conditions, split across "
-            f"{n_invocations} GPU invocations of at most "
+            "one numerical-preflight invocation covering 48 condition-A "
+            f"forwards and {N_PREFLIGHT_PERTURBATIONS} perturbations, then "
+            f"{n_eval_invocations} evaluation GPU invocations of at most "
             f"{N_PROMPTS_PER_INVOCATION} prompts"
         ),
     }
