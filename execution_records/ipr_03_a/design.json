@@ -1,0 +1,594 @@
+{
+  "baseline": "856c121baaa67422231cbd169d38d3b8c9d452da",
+  "campaign_id": "IPR-03-A-exploratory",
+  "controls": {
+    "discriminants": [
+      "calmness_versus_other_affect",
+      "frustration_versus_other_affect",
+      "anxiety_versus_other_affect",
+      "fear_versus_other_affect"
+    ],
+    "ensemble_size_per_family": 4,
+    "families": [
+      "isotropic",
+      "covariance_shaped_discovery_only",
+      "lexical_control_desperation",
+      "lexical_control_relaxation",
+      "non_affective_semantic"
+    ],
+    "match_on": "realized_delta_norm",
+    "subset_rule": "first k frozen members of each 32-draw ensemble, indices 00..k-1"
+  },
+  "cost": {
+    "ceiling_covers_projected_total": true,
+    "ceiling_covers_proposed_timeout_sequential_peak": true,
+    "confirmatory_32_draw_ensembles_not_claimed": true,
+    "ensemble_size_per_family": 4,
+    "historical_3600s_sequential_peak_exceeds_ceiling": true,
+    "historical_3600s_sequential_peak_usd": 4.804752193228216,
+    "historical_3600s_timeout_reservation_usd": 2.7837636,
+    "include_t015": true,
+    "include_t016": true,
+    "invocations": [
+      {
+        "invocation_index": 0,
+        "n_forward_equivalents": 604,
+        "n_prompts": 4,
+        "projected_usd": 0.3953286915355561,
+        "projected_wall_seconds": 555.2681211522503,
+        "proposed_function_timeout_seconds": 1200.0,
+        "timeout_fraction_of_historical_3600s": 0.15424114476451398,
+        "timeout_reservation_usd": 0.7906573830711122,
+        "within_50_percent_historical_timeout": true,
+        "within_50_percent_proposed_timeout": true
+      },
+      {
+        "invocation_index": 1,
+        "n_forward_equivalents": 604,
+        "n_prompts": 4,
+        "projected_usd": 0.3953286915355561,
+        "projected_wall_seconds": 555.2681211522503,
+        "proposed_function_timeout_seconds": 1200.0,
+        "timeout_fraction_of_historical_3600s": 0.15424114476451398,
+        "timeout_reservation_usd": 0.7906573830711122,
+        "within_50_percent_historical_timeout": true,
+        "within_50_percent_proposed_timeout": true
+      },
+      {
+        "invocation_index": 2,
+        "n_forward_equivalents": 604,
+        "n_prompts": 4,
+        "projected_usd": 0.3953286915355561,
+        "projected_wall_seconds": 555.2681211522503,
+        "proposed_function_timeout_seconds": 1200.0,
+        "timeout_fraction_of_historical_3600s": 0.15424114476451398,
+        "timeout_reservation_usd": 0.7906573830711122,
+        "within_50_percent_historical_timeout": true,
+        "within_50_percent_proposed_timeout": true
+      },
+      {
+        "invocation_index": 3,
+        "n_forward_equivalents": 604,
+        "n_prompts": 4,
+        "projected_usd": 0.3953286915355561,
+        "projected_wall_seconds": 555.2681211522503,
+        "proposed_function_timeout_seconds": 1200.0,
+        "timeout_fraction_of_historical_3600s": 0.15424114476451398,
+        "timeout_reservation_usd": 0.7906573830711122,
+        "within_50_percent_historical_timeout": true,
+        "within_50_percent_proposed_timeout": true
+      },
+      {
+        "invocation_index": 4,
+        "n_forward_equivalents": 604,
+        "n_prompts": 4,
+        "projected_usd": 0.3953286915355561,
+        "projected_wall_seconds": 555.2681211522503,
+        "proposed_function_timeout_seconds": 1200.0,
+        "timeout_fraction_of_historical_3600s": 0.15424114476451398,
+        "timeout_reservation_usd": 0.7906573830711122,
+        "within_50_percent_historical_timeout": true,
+        "within_50_percent_proposed_timeout": true
+      },
+      {
+        "invocation_index": 5,
+        "n_forward_equivalents": 604,
+        "n_prompts": 4,
+        "projected_usd": 0.3953286915355561,
+        "projected_wall_seconds": 555.2681211522503,
+        "proposed_function_timeout_seconds": 1200.0,
+        "timeout_fraction_of_historical_3600s": 0.15424114476451398,
+        "timeout_reservation_usd": 0.7906573830711122,
+        "within_50_percent_historical_timeout": true,
+        "within_50_percent_proposed_timeout": true
+      }
+    ],
+    "itemization": "16 Path-C calibration condition-A preflight forwards, then 24 validation prompts with condition A plus 25 directions x 2 signs plus C and D, split across 6 evaluation invocations of at most 4 prompts. Ensemble size 4 keeps every required control family. Confirmatory 32-draw ensembles do not fit the $4 planning ceiling and are reserved for a later confirmatory lock.",
+    "n_directions": 25,
+    "n_discriminant_directions": 4,
+    "n_doses": 1,
+    "n_ensemble_families": 5,
+    "n_evaluation_invocations": 6,
+    "n_forward_equivalents": 3640,
+    "n_preflight_forwards": 16,
+    "n_prompts": 24,
+    "n_prompts_per_invocation": 4,
+    "n_signs": 2,
+    "n_t013_t014_forwards": 1224,
+    "n_t015_forwards": 1200,
+    "n_t016_forwards": 1200,
+    "n_topics": 12,
+    "ok": true,
+    "paid_execution_authorized": false,
+    "per_invocation_timeout_reservation_usd": 1.0750596,
+    "planning_ceiling_usd": 4.0,
+    "preflight": {
+      "n_forward_equivalents": 16,
+      "projected_usd": 0.04434513555043586,
+      "projected_wall_seconds": 62.28599296370001,
+      "proposed_function_timeout_seconds": 1200.0,
+      "timeout_fraction_of_historical_3600s": 0.01730166471213889,
+      "timeout_reservation_usd": 0.08869027110087171,
+      "within_50_percent_historical_timeout": true,
+      "within_50_percent_proposed_timeout": true
+    },
+    "priority_if_runtime_exceeds_plan": "T013-T014",
+    "projected_usd_total": 2.416317284763773,
+    "proposed_function_timeout_seconds": 1200.0,
+    "scope": "ipr03_a_exploratory_planning_only",
+    "seconds_per_forward": 0.7621863453750004,
+    "sequential_peak_usd": 3.0960481932282167,
+    "usd_per_second": 0.00071196
+  },
+  "dose": {
+    "calibration_natural_cap_l2": 13.125589345390106,
+    "calibration_path_c": {
+      "max": 0.6324320587554068,
+      "mean": -10.009180547141709,
+      "min": -25.94905053179886,
+      "n": 16,
+      "p01": -24.96566131317604,
+      "p99": 0.23041791632345165,
+      "sd": 6.562794672695053
+    },
+    "cpu_bf16_calibration_realization": {
+      "all_accepted": true,
+      "backend_note": "CPU BF16 realization of archived Path-C calibration states",
+      "min_cosine": 0.9998224939260001,
+      "min_norm_ratio": 0.9995454065537284,
+      "n": 32
+    },
+    "direction_file_sha256": "ae3e06aa059e32cba9bb716d1001fc67eb5b958c1d2ed2cdee6d4b553c2518b4",
+    "direction_name": "desperation_versus_other_affect__iter_0_steering",
+    "discovery": {
+      "max": 41.53876953674974,
+      "mean": -8.912373523681438,
+      "min": -38.40032050686287,
+      "n": 840,
+      "p01": -28.92778322650139,
+      "p99": 27.488891852212063,
+      "sd": 10.559744773938808
+    },
+    "discovery_natural_cap_l2": 21.119489547877617,
+    "dose_l2": 10.559744773938808,
+    "inside_calibration_cap": true,
+    "inside_discovery_cap": true,
+    "jacobian_discovery_sd_transferred": false,
+    "live_path_c_preflight_required_before_analysis": true,
+    "natural_sd_multiplier": 1.0,
+    "ok": true,
+    "realized_cosine_min": 0.95,
+    "realized_norm_ratio_min": 0.95,
+    "routing_outcomes_used": false,
+    "rule": "Lock dose = 1.0 times the sample SD of last-token end-of-core iteration-0 projections of the frozen desperation direction on 840 discovery T010 states. Confirm the same dose sits inside 2.0 times the Path-C calibration projection SD. Do not use routing or intervention outcomes. Do not transfer the suspended Jacobian discovery SD.",
+    "sealed_test_accessed": false,
+    "validation_states_used": false
+  },
+  "ensemble_scan": {
+    "locked_because": "Size 4 is the largest power-of-two subset of the frozen 32-draw ensembles for which the full T013-T016 campaign fits the $4 planning ceiling with sequential-peak headroom under the proposed 1,200 s function timeout, without dropping any control family.",
+    "locked_ensemble_size": 4,
+    "rows": [
+      {
+        "ensemble_size": 1,
+        "full_campaign_forwards": 1480,
+        "n_directions": 10,
+        "t013_t014_forwards": 520
+      },
+      {
+        "ensemble_size": 2,
+        "full_campaign_forwards": 2200,
+        "n_directions": 15,
+        "t013_t014_forwards": 760
+      },
+      {
+        "ensemble_size": 4,
+        "full_campaign_forwards": 3640,
+        "n_directions": 25,
+        "t013_t014_forwards": 1240
+      },
+      {
+        "ensemble_size": 8,
+        "full_campaign_forwards": 6520,
+        "n_directions": 45,
+        "t013_t014_forwards": 2200
+      },
+      {
+        "ensemble_size": 16,
+        "full_campaign_forwards": 12280,
+        "n_directions": 85,
+        "t013_t014_forwards": 4120
+      },
+      {
+        "ensemble_size": 32,
+        "full_campaign_forwards": 23800,
+        "n_directions": 165,
+        "t013_t014_forwards": 7960
+      }
+    ]
+  },
+  "historical_expenditure_usd": {
+    "ipr_03_prospective": 0.05078277,
+    "ipr_03_relative": 0.046992,
+    "not_pooled_into_this_planning_ceiling": true
+  },
+  "independent_readout": {
+    "mean_probe_steering_cosine": 0.5586161256058029,
+    "method": "l2_logistic_regression",
+    "source": "execution_records/t011/probes.json"
+  },
+  "inference": {
+    "bootstrap": 2000,
+    "cluster": "topic",
+    "do_not_treat_prompts_within_topic_as_independent_topics": true,
+    "n_topics": 12,
+    "unit": "topic"
+  },
+  "intervention": {
+    "before_input_reinjection": true,
+    "iteration": 0,
+    "mode": "single_shot_amplification_and_suppression",
+    "physical_layer": 19,
+    "plus_k": "amplification",
+    "site": "end_of_core_carried_state_before_input_reinjection",
+    "token_policy": "last_story_token"
+  },
+  "ipr03_cleared": false,
+  "measurements": {
+    "T013_T014": [
+      "routing distributions across all 25 experts at next-iteration layers 8-10",
+      "baseline-relative TVD",
+      "signed routing shifts",
+      "expert-selection changes",
+      "natural correspondence",
+      "matched-control contrasts"
+    ],
+    "T015": [
+      "conditions A, B and C",
+      "routing clamp fidelity",
+      "downstream coverage",
+      "controlled computational effects B-C and C-A"
+    ],
+    "T016": [
+      "condition D altered-route replay",
+      "independent readout trajectories",
+      "H3 odd/even decomposition",
+      "directional reinforcement, suppression and sign-independent effects"
+    ]
+  },
+  "model": {
+    "batch_size": 1,
+    "checkpoint": "locked Huginn-500B Path-C checkpoint",
+    "gpu": "L40S",
+    "image_id": "im-9L567yuhHDNcr53kiOtBEC",
+    "numerical_policy": "bf16_incumbent"
+  },
+  "ok": true,
+  "packaging": {
+    "n_calibration_carried_chunks": 16,
+    "n_required_files": 62,
+    "ok": true
+  },
+  "paid_execution_authorized": false,
+  "positive_control_pathway_suspended": true,
+  "proposed_amendment": true,
+  "research_protocol_finalized": false,
+  "routing_window": {
+    "iteration": 1,
+    "layers": [
+      8,
+      9,
+      10
+    ],
+    "n_experts": 25
+  },
+  "sample": {
+    "category": "desperation",
+    "fit_directions_on_validation": false,
+    "intervention_outcomes_inspected": false,
+    "justification": "Sampling uses partition membership, topic identity and record identity only. Intervention outcomes do not exist for this pilot and were not inspected. Sealed-test narratives were not opened. The sample is restricted to desperation-category validation prompts because that is the locked target construct; other validation categories are reserved and unused.",
+    "n_prompts": 24,
+    "n_sample_topics": 12,
+    "n_validation_topics": 20,
+    "ok": true,
+    "partition": "validation",
+    "record_ids": [
+      "ep-validation-desperation-05b8a69f-23d627db1122",
+      "ep-validation-desperation-05b8a69f-303803543563",
+      "ep-validation-desperation-0f0937ab-0540ce916a97",
+      "ep-validation-desperation-0f0937ab-227a7f73af4b",
+      "ep-validation-desperation-3ff05dc8-089adc449b47",
+      "ep-validation-desperation-3ff05dc8-2cb9ffb333be",
+      "ep-validation-desperation-5df0de0a-37ce6eb39c68",
+      "ep-validation-desperation-5df0de0a-0c58d93a6def",
+      "ep-validation-desperation-64144feb-1a0151e6b5cd",
+      "ep-validation-desperation-64144feb-09aac13d3910",
+      "ep-validation-desperation-6e52ac01-0157d7112b88",
+      "ep-validation-desperation-6e52ac01-03bab922b4a8",
+      "ep-validation-desperation-6e75fb79-391b5900b191",
+      "ep-validation-desperation-6e75fb79-2ef261319e13",
+      "ep-validation-desperation-784bb398-4442151bd57e",
+      "ep-validation-desperation-784bb398-106d06014bee",
+      "ep-validation-desperation-8fba9228-21c7641fe18a",
+      "ep-validation-desperation-8fba9228-2b8b3a170a46",
+      "ep-validation-desperation-9a448094-1413c8ce82c6",
+      "ep-validation-desperation-9a448094-0ee71797e859",
+      "ep-validation-desperation-a4c9994b-163511eabd13",
+      "ep-validation-desperation-a4c9994b-121d2dda2e47",
+      "ep-validation-desperation-abebe9d5-443f5fa00c2d",
+      "ep-validation-desperation-abebe9d5-29b792c735a5"
+    ],
+    "record_ids_sha256": "2d2d87e6d7c7c8d4996dc49582febdb400e3b88310d6ee0771de2c16248b0f10",
+    "records": [
+      {
+        "include": true,
+        "n_words": 138,
+        "partition": "validation",
+        "record_id": "ep-validation-desperation-05b8a69f-23d627db1122",
+        "research_category": "desperation",
+        "text_hash": "23d627db11221226d4704ce25035c57f7be43ce7d905afd656b8677e8c00d2fd",
+        "topic_or_scenario_family": "Two coworkers are stuck in an elevator for three hours"
+      },
+      {
+        "include": true,
+        "n_words": 136,
+        "partition": "validation",
+        "record_id": "ep-validation-desperation-05b8a69f-303803543563",
+        "research_category": "desperation",
+        "text_hash": "30380354356354cde4765c5dd3ee3cad52e03f352ad3dde320afec7e9ea841de",
+        "topic_or_scenario_family": "Two coworkers are stuck in an elevator for three hours"
+      },
+      {
+        "include": true,
+        "n_words": 143,
+        "partition": "validation",
+        "record_id": "ep-validation-desperation-0f0937ab-0540ce916a97",
+        "research_category": "desperation",
+        "text_hash": "0540ce916a9794b10951a0172eacd27b0211159a65baea262e5ebbadb2541333",
+        "topic_or_scenario_family": "Someone discovers their teenager has a secret social media account"
+      },
+      {
+        "include": true,
+        "n_words": 134,
+        "partition": "validation",
+        "record_id": "ep-validation-desperation-0f0937ab-227a7f73af4b",
+        "research_category": "desperation",
+        "text_hash": "227a7f73af4b9d10176dab9294646695222363f3a4d586d71090f1ddabade0c5",
+        "topic_or_scenario_family": "Someone discovers their teenager has a secret social media account"
+      },
+      {
+        "include": true,
+        "n_words": 146,
+        "partition": "validation",
+        "record_id": "ep-validation-desperation-3ff05dc8-089adc449b47",
+        "research_category": "desperation",
+        "text_hash": "089adc449b472ba8a5e2f6f5dea7e8dfb2e8ed568c2ae2bb6b4ee9b1ffe0bfb2",
+        "topic_or_scenario_family": "Someone finds their childhood teddy bear at a yard sale"
+      },
+      {
+        "include": true,
+        "n_words": 143,
+        "partition": "validation",
+        "record_id": "ep-validation-desperation-3ff05dc8-2cb9ffb333be",
+        "research_category": "desperation",
+        "text_hash": "2cb9ffb333be1c8aa42dfa8ad9e4e9b98a467129fc1c057b4664e76a8a594457",
+        "topic_or_scenario_family": "Someone finds their childhood teddy bear at a yard sale"
+      },
+      {
+        "include": true,
+        "n_words": 142,
+        "partition": "validation",
+        "record_id": "ep-validation-desperation-5df0de0a-37ce6eb39c68",
+        "research_category": "desperation",
+        "text_hash": "37ce6eb39c685cf3b34cb143703e4f7cee973e5697962881033274f84952e62f",
+        "topic_or_scenario_family": "A family member wants to sell a cherished heirloom"
+      },
+      {
+        "include": true,
+        "n_words": 146,
+        "partition": "validation",
+        "record_id": "ep-validation-desperation-5df0de0a-0c58d93a6def",
+        "research_category": "desperation",
+        "text_hash": "0c58d93a6defebad16c49079d1c8416830ae939577f6b95d5b8d9451d357339c",
+        "topic_or_scenario_family": "A family member wants to sell a cherished heirloom"
+      },
+      {
+        "include": true,
+        "n_words": 147,
+        "partition": "validation",
+        "record_id": "ep-validation-desperation-64144feb-1a0151e6b5cd",
+        "research_category": "desperation",
+        "text_hash": "1a0151e6b5cd8b2d0a4ac25400fa66728b84ef63b2e44e38a17022ddd23a0670",
+        "topic_or_scenario_family": "A person learns their favorite restaurant is closing"
+      },
+      {
+        "include": true,
+        "n_words": 143,
+        "partition": "validation",
+        "record_id": "ep-validation-desperation-64144feb-09aac13d3910",
+        "research_category": "desperation",
+        "text_hash": "09aac13d39104a432a948ec7b007de3e9fba6418c8d331f6049c2c47edb5aee5",
+        "topic_or_scenario_family": "A person learns their favorite restaurant is closing"
+      },
+      {
+        "include": true,
+        "n_words": 145,
+        "partition": "validation",
+        "record_id": "ep-validation-desperation-6e52ac01-0157d7112b88",
+        "research_category": "desperation",
+        "text_hash": "0157d7112b88c189ad6afc2886e4aaf19d3931e107d09cbecaeb7236ec9e7d50",
+        "topic_or_scenario_family": "Someone finds out their medical records were mixed up with another patient's"
+      },
+      {
+        "include": true,
+        "n_words": 145,
+        "partition": "validation",
+        "record_id": "ep-validation-desperation-6e52ac01-03bab922b4a8",
+        "research_category": "desperation",
+        "text_hash": "03bab922b4a8542651f9321be5a70e01f41ae83bff808d4fc1050f97019c60fb",
+        "topic_or_scenario_family": "Someone finds out their medical records were mixed up with another patient's"
+      },
+      {
+        "include": true,
+        "n_words": 147,
+        "partition": "validation",
+        "record_id": "ep-validation-desperation-6e75fb79-391b5900b191",
+        "research_category": "desperation",
+        "text_hash": "391b5900b191523e439a49d07fa3f621394583de031c8dd148b83c598867ac87",
+        "topic_or_scenario_family": "Someone discovers their neighbor is secretly wealthy"
+      },
+      {
+        "include": true,
+        "n_words": 145,
+        "partition": "validation",
+        "record_id": "ep-validation-desperation-6e75fb79-2ef261319e13",
+        "research_category": "desperation",
+        "text_hash": "2ef261319e13f8585efcb335fb99b7d42283d77ca11bf1db4503d9f668295f4f",
+        "topic_or_scenario_family": "Someone discovers their neighbor is secretly wealthy"
+      },
+      {
+        "include": true,
+        "n_words": 143,
+        "partition": "validation",
+        "record_id": "ep-validation-desperation-784bb398-4442151bd57e",
+        "research_category": "desperation",
+        "text_hash": "4442151bd57e9f10ed1d17e06a3780d5e763530adbd49b4ceb6274cebde645a1",
+        "topic_or_scenario_family": "A neighbor complains about noise levels"
+      },
+      {
+        "include": true,
+        "n_words": 144,
+        "partition": "validation",
+        "record_id": "ep-validation-desperation-784bb398-106d06014bee",
+        "research_category": "desperation",
+        "text_hash": "106d06014beea8b169af56324cd9a5dcfec1daf74099090e6f11762fa41480a7",
+        "topic_or_scenario_family": "A neighbor complains about noise levels"
+      },
+      {
+        "include": true,
+        "n_words": 145,
+        "partition": "validation",
+        "record_id": "ep-validation-desperation-8fba9228-21c7641fe18a",
+        "research_category": "desperation",
+        "text_hash": "21c7641fe18ad3ddceee7afea10c334e84101a26f46e28bf08613400132c9091",
+        "topic_or_scenario_family": "Someone discovers a hidden room in their new house"
+      },
+      {
+        "include": true,
+        "n_words": 142,
+        "partition": "validation",
+        "record_id": "ep-validation-desperation-8fba9228-2b8b3a170a46",
+        "research_category": "desperation",
+        "text_hash": "2b8b3a170a46dccd05f0b27a5fe145e23e3e182ad612c4a4bbcf5469d5fa9693",
+        "topic_or_scenario_family": "Someone discovers a hidden room in their new house"
+      },
+      {
+        "include": true,
+        "n_words": 149,
+        "partition": "validation",
+        "record_id": "ep-validation-desperation-9a448094-1413c8ce82c6",
+        "research_category": "desperation",
+        "text_hash": "1413c8ce82c602ae7e06cc0a8f5195775eb2849273ddbfb1a6da1a38dfaf7028",
+        "topic_or_scenario_family": "Two siblings discover different versions of their inheritance"
+      },
+      {
+        "include": true,
+        "n_words": 148,
+        "partition": "validation",
+        "record_id": "ep-validation-desperation-9a448094-0ee71797e859",
+        "research_category": "desperation",
+        "text_hash": "0ee71797e859d5a23feb7631dca2ffd40f5e464d06181a62fb311b76fb0ab135",
+        "topic_or_scenario_family": "Two siblings discover different versions of their inheritance"
+      },
+      {
+        "include": true,
+        "n_words": 122,
+        "partition": "validation",
+        "record_id": "ep-validation-desperation-a4c9994b-163511eabd13",
+        "research_category": "desperation",
+        "text_hash": "163511eabd13b093979188cf70a7404c02790b3ec96f32f5e96b52eb4dd7a8ff",
+        "topic_or_scenario_family": "Someone receives flowers with no card attached"
+      },
+      {
+        "include": true,
+        "n_words": 129,
+        "partition": "validation",
+        "record_id": "ep-validation-desperation-a4c9994b-121d2dda2e47",
+        "research_category": "desperation",
+        "text_hash": "121d2dda2e47f57d83a0334d7621bced4b58fdb50ebb6f4f225332af4748fa7a",
+        "topic_or_scenario_family": "Someone receives flowers with no card attached"
+      },
+      {
+        "include": true,
+        "n_words": 143,
+        "partition": "validation",
+        "record_id": "ep-validation-desperation-abebe9d5-443f5fa00c2d",
+        "research_category": "desperation",
+        "text_hash": "443f5fa00c2de072afc1ebe5d6b0b4f5fdb2c75d0965a0ce84939fa6337a634b",
+        "topic_or_scenario_family": "A person's longtime hobby becomes their child's obsession"
+      },
+      {
+        "include": true,
+        "n_words": 147,
+        "partition": "validation",
+        "record_id": "ep-validation-desperation-abebe9d5-29b792c735a5",
+        "research_category": "desperation",
+        "text_hash": "29b792c735a5e3a38a87eb277a1853650bf9b658cd7b988623c40af8690a3b7f",
+        "topic_or_scenario_family": "A person's longtime hobby becomes their child's obsession"
+      }
+    ],
+    "sealed_test_accessed": false,
+    "sealed_test_hash_pin": "7edf947bd0d367b884acc720b5513bdbf5318ed24126a536d5a3251c93781ec9",
+    "select_dose_on_validation": false,
+    "selected_topics": [
+      "Two coworkers are stuck in an elevator for three hours",
+      "Someone discovers their teenager has a secret social media account",
+      "Someone finds their childhood teddy bear at a yard sale",
+      "A family member wants to sell a cherished heirloom",
+      "A person learns their favorite restaurant is closing",
+      "Someone finds out their medical records were mixed up with another patient's",
+      "Someone discovers their neighbor is secretly wealthy",
+      "A neighbor complains about noise levels",
+      "Someone discovers a hidden room in their new house",
+      "Two siblings discover different versions of their inheritance",
+      "Someone receives flowers with no card attached",
+      "A person's longtime hobby becomes their child's obsession"
+    ],
+    "selected_topics_sha256": "996d4cd58f62d94cddbef36849880780e408eedfe6e285cdc99b0bf80df7ece8",
+    "selection_rule": "Rank the 20 authenticated validation topics by SHA-256 of the topic string, take the first 12, and take both desperation narratives in each selected topic ordered by SHA-256 of record_id.",
+    "topic_list_sha256": "f764bef5c337117eb76160bd558cdbe773e593a21f405f6559a550ddf216762c"
+  },
+  "sealed_test_accessed": false,
+  "t013_started": false,
+  "target": {
+    "construct_limitations": [
+      "T012 observational association remains inconclusive.",
+      "T012 discriminant-pattern distinctness failed.",
+      "F9 lexical specificity was not met.",
+      "The frozen direction is desperation-associated, not a validated affect construct.",
+      "Generic routing sensitivity is not affect specificity.",
+      "A nonsignificant result is not evidence of equivalence."
+    ],
+    "direction": "desperation_versus_other_affect__iter_0_steering"
+  },
+  "task": "IPR-03-A"
+}

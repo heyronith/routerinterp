@@ -1,0 +1,56 @@
+{
+  "exclusions": [
+    "partition mismatch",
+    "missing routing-window measurements",
+    "failed realized-norm matching for that pack",
+    "truncated prompts",
+    "Do not exclude prompts because the intervention effect is large or small."
+  ],
+  "minimal_acceptance": {
+    "causal_manipulation": [
+      "single-shot intervention at end-of-core carried state, iteration 0",
+      "condition C clamp-to-self identity",
+      "condition D replay-to-self identity",
+      "clamp-window coverage >= 0.80",
+      "tokens_per_expert recomputed after clamp or replay"
+    ],
+    "instrumentation": [
+      "all 25 experts recorded at next-iteration layers 8-10",
+      "independent readout distinct from the intervention direction",
+      "H3 odd and even components reported separately"
+    ],
+    "integrity": [
+      "clean committed execution SHA",
+      "complete remote packaging including 16 calibration carried-state chunks",
+      "sealed-test paths absent",
+      "T013 remains uninitiated until a later authorized task"
+    ],
+    "numerical": [
+      "realized cosine >= 0.95",
+      "realized-norm ratio >= 0.95",
+      "controls matched on realized delta norm",
+      "live Path-C preflight on calibration states before validation analysis"
+    ]
+  },
+  "scientific_go_nogo": {
+    "go_interpret_t013_t014": "Integrity, provenance, P2-F2 fidelity and routing-window coverage pass. Report control-relative effects. Do not claim affect specificity from generic routing change.",
+    "go_t015_t016": "T013-T014 integrity passed and remaining budget covers C and D without dropping a control family. T016 additionally requires replay-fidelity checks.",
+    "nogo_confirmatory": "This exploratory pilot cannot open the sealed test partition, cannot lock confirmatory endpoints, and cannot clear IPR-03.",
+    "nogo_scientific_claim": [
+      "P2-F2 failure",
+      "packaging or provenance failure",
+      "clamp or replay identity failure",
+      "sealed-test access",
+      "treating nonsignificance as equivalence",
+      "treating generic routing sensitivity as affect specificity"
+    ],
+    "stopping_rules": [
+      "Stop analysis if numerical fidelity fails.",
+      "Stop before launch if packaging or provenance is incomplete.",
+      "Stop if remaining projected spend would exceed $4.",
+      "Do not automatically relaunch after failure.",
+      "Do not stop early because an effect is null or nonsignificant.",
+      "Do not inspect sealed-test data."
+    ]
+  }
+}

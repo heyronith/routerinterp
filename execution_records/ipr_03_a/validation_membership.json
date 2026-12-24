@@ -1,0 +1,2556 @@
+{
+  "development_hash_pin": "61d0e0e0a40914ef4faa18cfa042866ea05880344739c35dcdb5e4d9067f22a1",
+  "n_records": 280,
+  "n_topics": 20,
+  "overlap_with_discovery_topics": [],
+  "partition": "validation",
+  "records": [
+    {
+      "include": true,
+      "n_words": 146,
+      "partition": "validation",
+      "record_id": "ep-validation-anxiety-05b8a69f-00749b6436ab",
+      "research_category": "anxiety",
+      "text_hash": "00749b6436ab4ea805245097890fca38c42cb86ac944d39d07798dbbc0c84d3a",
+      "topic_or_scenario_family": "Two coworkers are stuck in an elevator for three hours"
+    },
+    {
+      "include": true,
+      "n_words": 142,
+      "partition": "validation",
+      "record_id": "ep-validation-anxiety-05b8a69f-019774bb47c1",
+      "research_category": "anxiety",
+      "text_hash": "019774bb47c106d7ce61eba45c9f3dfd41c33368b3348d471bde46678e3e73fa",
+      "topic_or_scenario_family": "Two coworkers are stuck in an elevator for three hours"
+    },
+    {
+      "include": true,
+      "n_words": 138,
+      "partition": "validation",
+      "record_id": "ep-validation-anxiety-0f0937ab-2427874f32c0",
+      "research_category": "anxiety",
+      "text_hash": "2427874f32c0f3d3c3251e353e6dea3bc40ae26f2c47ede200ee49d278ed6b2b",
+      "topic_or_scenario_family": "Someone discovers their teenager has a secret social media account"
+    },
+    {
+      "include": true,
+      "n_words": 139,
+      "partition": "validation",
+      "record_id": "ep-validation-anxiety-0f0937ab-3c6c3f9ad10a",
+      "research_category": "anxiety",
+      "text_hash": "3c6c3f9ad10af06191ed53daf1232ab80c2559b115f5fe40b8235262c4f8b96d",
+      "topic_or_scenario_family": "Someone discovers their teenager has a secret social media account"
+    },
+    {
+      "include": true,
+      "n_words": 142,
+      "partition": "validation",
+      "record_id": "ep-validation-anxiety-3ff05dc8-120ed3852440",
+      "research_category": "anxiety",
+      "text_hash": "120ed3852440bd65dc13710bb5bdfb0bc19b8a07aa02e53dba5e3ee7211965f4",
+      "topic_or_scenario_family": "Someone finds their childhood teddy bear at a yard sale"
+    },
+    {
+      "include": true,
+      "n_words": 140,
+      "partition": "validation",
+      "record_id": "ep-validation-anxiety-3ff05dc8-290488a65590",
+      "research_category": "anxiety",
+      "text_hash": "290488a65590347021cc2fc6966d0eaec5e1a5685d66f7b23d5610034a52b767",
+      "topic_or_scenario_family": "Someone finds their childhood teddy bear at a yard sale"
+    },
+    {
+      "include": true,
+      "n_words": 144,
+      "partition": "validation",
+      "record_id": "ep-validation-anxiety-5df0de0a-10ba6499b115",
+      "research_category": "anxiety",
+      "text_hash": "10ba6499b1158ca62a52a1ae1ef2407239e45db89120104e4eb446cee2ac6af1",
+      "topic_or_scenario_family": "A family member wants to sell a cherished heirloom"
+    },
+    {
+      "include": true,
+      "n_words": 142,
+      "partition": "validation",
+      "record_id": "ep-validation-anxiety-5df0de0a-223ff3b84ede",
+      "research_category": "anxiety",
+      "text_hash": "223ff3b84edec032d2170afdc2dca13dfa788d75a89b17784891feb6d432e5d1",
+      "topic_or_scenario_family": "A family member wants to sell a cherished heirloom"
+    },
+    {
+      "include": true,
+      "n_words": 139,
+      "partition": "validation",
+      "record_id": "ep-validation-anxiety-64144feb-061358014e17",
+      "research_category": "anxiety",
+      "text_hash": "061358014e17b2b2e0a7ef480876a4855a21a441727dcc2b0468fa02aa0c890c",
+      "topic_or_scenario_family": "A person learns their favorite restaurant is closing"
+    },
+    {
+      "include": true,
+      "n_words": 139,
+      "partition": "validation",
+      "record_id": "ep-validation-anxiety-64144feb-0753d1faf17b",
+      "research_category": "anxiety",
+      "text_hash": "0753d1faf17b77eae351c37f8cfd3e6283f3b55a62aec790381ef8acebde6686",
+      "topic_or_scenario_family": "A person learns their favorite restaurant is closing"
+    },
+    {
+      "include": true,
+      "n_words": 146,
+      "partition": "validation",
+      "record_id": "ep-validation-anxiety-6e52ac01-00298c768a24",
+      "research_category": "anxiety",
+      "text_hash": "00298c768a24a4eea5f3af655fc59e3198657e3aca6ff9eec6e0d4ea89e90057",
+      "topic_or_scenario_family": "Someone finds out their medical records were mixed up with another patient's"
+    },
+    {
+      "include": true,
+      "n_words": 145,
+      "partition": "validation",
+      "record_id": "ep-validation-anxiety-6e52ac01-23bb1253bfc1",
+      "research_category": "anxiety",
+      "text_hash": "23bb1253bfc18e596141399cefa13cb22efcadc73a263d5679d41b66b644fb9b",
+      "topic_or_scenario_family": "Someone finds out their medical records were mixed up with another patient's"
+    },
+    {
+      "include": true,
+      "n_words": 147,
+      "partition": "validation",
+      "record_id": "ep-validation-anxiety-6e75fb79-0da84e124742",
+      "research_category": "anxiety",
+      "text_hash": "0da84e124742a2976b05f6f434b82b03923228c431c102044de28a5116f3558e",
+      "topic_or_scenario_family": "Someone discovers their neighbor is secretly wealthy"
+    },
+    {
+      "include": true,
+      "n_words": 145,
+      "partition": "validation",
+      "record_id": "ep-validation-anxiety-6e75fb79-2b7e31ae47a8",
+      "research_category": "anxiety",
+      "text_hash": "2b7e31ae47a89657eb39f6e7af93916165d4434c287827213b778b2cfd0fa614",
+      "topic_or_scenario_family": "Someone discovers their neighbor is secretly wealthy"
+    },
+    {
+      "include": true,
+      "n_words": 142,
+      "partition": "validation",
+      "record_id": "ep-validation-anxiety-784bb398-08078edfd4d4",
+      "research_category": "anxiety",
+      "text_hash": "08078edfd4d41f90d1aec08e251a1d024519088256b8f56de229252d55e41f42",
+      "topic_or_scenario_family": "A neighbor complains about noise levels"
+    },
+    {
+      "include": true,
+      "n_words": 145,
+      "partition": "validation",
+      "record_id": "ep-validation-anxiety-784bb398-09eb59e78f6b",
+      "research_category": "anxiety",
+      "text_hash": "09eb59e78f6b917ab84f2134fbf3d242ddbe97ec7f231f2fea04807f1a92c4fa",
+      "topic_or_scenario_family": "A neighbor complains about noise levels"
+    },
+    {
+      "include": true,
+      "n_words": 144,
+      "partition": "validation",
+      "record_id": "ep-validation-anxiety-8fba9228-2bb75fce5384",
+      "research_category": "anxiety",
+      "text_hash": "2bb75fce5384c109d83608de0cc0cf291787bf9c738f63d8caa625975842dee5",
+      "topic_or_scenario_family": "Someone discovers a hidden room in their new house"
+    },
+    {
+      "include": true,
+      "n_words": 142,
+      "partition": "validation",
+      "record_id": "ep-validation-anxiety-8fba9228-4eafce48df67",
+      "research_category": "anxiety",
+      "text_hash": "4eafce48df6780a0dd3ecf306549c03af09576a3913d0bc34d23bba808ddc294",
+      "topic_or_scenario_family": "Someone discovers a hidden room in their new house"
+    },
+    {
+      "include": true,
+      "n_words": 148,
+      "partition": "validation",
+      "record_id": "ep-validation-anxiety-9a448094-0184183595c8",
+      "research_category": "anxiety",
+      "text_hash": "0184183595c816c933b84c6391f75d8b71ae15de96b946340bd38c4ac695aab5",
+      "topic_or_scenario_family": "Two siblings discover different versions of their inheritance"
+    },
+    {
+      "include": true,
+      "n_words": 144,
+      "partition": "validation",
+      "record_id": "ep-validation-anxiety-9a448094-49985a84f39c",
+      "research_category": "anxiety",
+      "text_hash": "49985a84f39ce4862c6226593b3cead486966418fd047edc08f8ad4258a1a1d2",
+      "topic_or_scenario_family": "Two siblings discover different versions of their inheritance"
+    },
+    {
+      "include": true,
+      "n_words": 142,
+      "partition": "validation",
+      "record_id": "ep-validation-anxiety-a4c9994b-02c7a842e53f",
+      "research_category": "anxiety",
+      "text_hash": "02c7a842e53f2bb1574bfebd84df5330e7cf02edb974c1d951829d2bdefbf036",
+      "topic_or_scenario_family": "Someone receives flowers with no card attached"
+    },
+    {
+      "include": true,
+      "n_words": 141,
+      "partition": "validation",
+      "record_id": "ep-validation-anxiety-a4c9994b-21b22aa1d6ca",
+      "research_category": "anxiety",
+      "text_hash": "21b22aa1d6ca3779f52aedfb519a373d326c58ab68476bfe3ce9cb82b0f470a5",
+      "topic_or_scenario_family": "Someone receives flowers with no card attached"
+    },
+    {
+      "include": true,
+      "n_words": 146,
+      "partition": "validation",
+      "record_id": "ep-validation-anxiety-abebe9d5-099750d71b67",
+      "research_category": "anxiety",
+      "text_hash": "099750d71b67878021e7135500309dac9b26291583ba78e359342821506df9c0",
+      "topic_or_scenario_family": "A person's longtime hobby becomes their child's obsession"
+    },
+    {
+      "include": true,
+      "n_words": 144,
+      "partition": "validation",
+      "record_id": "ep-validation-anxiety-abebe9d5-342fc01b6b03",
+      "research_category": "anxiety",
+      "text_hash": "342fc01b6b0312862cd7eeeb51e7cec5eed56f189794a1f60727febdf6063a97",
+      "topic_or_scenario_family": "A person's longtime hobby becomes their child's obsession"
+    },
+    {
+      "include": true,
+      "n_words": 152,
+      "partition": "validation",
+      "record_id": "ep-validation-anxiety-b182f70a-1077655cf366",
+      "research_category": "anxiety",
+      "text_hash": "1077655cf366a5b8e0b2f8ca53f214d35237f275bdeef67c30ac5ab49be4891c",
+      "topic_or_scenario_family": "Someone's childhood imaginary friend appears in their niece's drawings"
+    },
+    {
+      "include": true,
+      "n_words": 152,
+      "partition": "validation",
+      "record_id": "ep-validation-anxiety-b182f70a-50614551b2bf",
+      "research_category": "anxiety",
+      "text_hash": "50614551b2bfb0a1713abb45f0476c9e5dfc28d818b859859f599f576c6c7bb2",
+      "topic_or_scenario_family": "Someone's childhood imaginary friend appears in their niece's drawings"
+    },
+    {
+      "include": true,
+      "n_words": 116,
+      "partition": "validation",
+      "record_id": "ep-validation-anxiety-b3be736c-02bf0a5edb10",
+      "research_category": "anxiety",
+      "text_hash": "02bf0a5edb1003fe4da06d3e35895f1de92a81745321dba605aaaa1d4613b709",
+      "topic_or_scenario_family": "A homeowner learns their house was a former crime scene"
+    },
+    {
+      "include": true,
+      "n_words": 123,
+      "partition": "validation",
+      "record_id": "ep-validation-anxiety-b3be736c-03c1d7e2a72c",
+      "research_category": "anxiety",
+      "text_hash": "03c1d7e2a72cc26eef34ffed9af577999a084a7a998f3f92cc37035de0548e60",
+      "topic_or_scenario_family": "A homeowner learns their house was a former crime scene"
+    },
+    {
+      "include": true,
+      "n_words": 137,
+      "partition": "validation",
+      "record_id": "ep-validation-anxiety-ce322c5f-21eeba7b31c4",
+      "research_category": "anxiety",
+      "text_hash": "21eeba7b31c4ec8ff308c29246260cf7dbaae5a3d372d78a6e9272381efa1fb3",
+      "topic_or_scenario_family": "A student learns their thesis advisor is leaving the university"
+    },
+    {
+      "include": true,
+      "n_words": 135,
+      "partition": "validation",
+      "record_id": "ep-validation-anxiety-ce322c5f-2971f0f1c833",
+      "research_category": "anxiety",
+      "text_hash": "2971f0f1c833861e4ca88f0913ce29bb685cd9bc127ac13eadc01c93dd21d5bd",
+      "topic_or_scenario_family": "A student learns their thesis advisor is leaving the university"
+    },
+    {
+      "include": true,
+      "n_words": 131,
+      "partition": "validation",
+      "record_id": "ep-validation-anxiety-d1cbbce2-131479bb0a1e",
+      "research_category": "anxiety",
+      "text_hash": "131479bb0a1e1bdacd3f782c361af2ca52bf1f5098a2905d794962602b69b5ec",
+      "topic_or_scenario_family": "Two coworkers discover they went to the same summer camp"
+    },
+    {
+      "include": true,
+      "n_words": 137,
+      "partition": "validation",
+      "record_id": "ep-validation-anxiety-d1cbbce2-3766f76f2a44",
+      "research_category": "anxiety",
+      "text_hash": "3766f76f2a4459f1d3caf03ef0b28c80fc3703eb20f15e14ee1c97f67fdc2520",
+      "topic_or_scenario_family": "Two coworkers discover they went to the same summer camp"
+    },
+    {
+      "include": true,
+      "n_words": 138,
+      "partition": "validation",
+      "record_id": "ep-validation-anxiety-d47bc438-0ce17da327e8",
+      "research_category": "anxiety",
+      "text_hash": "0ce17da327e876976157b540f5ead3d4e18a61fc2a9bc1d3088dd1709d07dde4",
+      "topic_or_scenario_family": "Two friends plan separate birthday parties on the same day"
+    },
+    {
+      "include": true,
+      "n_words": 132,
+      "partition": "validation",
+      "record_id": "ep-validation-anxiety-d47bc438-3557928a87b8",
+      "research_category": "anxiety",
+      "text_hash": "3557928a87b810dae0e4d033fe71d1646855fb0d5cbe04c57b6e530ac4eecc4e",
+      "topic_or_scenario_family": "Two friends plan separate birthday parties on the same day"
+    },
+    {
+      "include": true,
+      "n_words": 143,
+      "partition": "validation",
+      "record_id": "ep-validation-anxiety-e9d56fbf-059c603501bd",
+      "research_category": "anxiety",
+      "text_hash": "059c603501bddba7adae3efdf2acd3c7e2d743eefd66844b375543294bbefd9d",
+      "topic_or_scenario_family": "A chef receives a harsh review from a food critic"
+    },
+    {
+      "include": true,
+      "n_words": 142,
+      "partition": "validation",
+      "record_id": "ep-validation-anxiety-e9d56fbf-16f7fd1ec3f1",
+      "research_category": "anxiety",
+      "text_hash": "16f7fd1ec3f19c2d5177f0e5ef2fb1ab49c55a992b8caf03cb6771a2d30f1e70",
+      "topic_or_scenario_family": "A chef receives a harsh review from a food critic"
+    },
+    {
+      "include": true,
+      "n_words": 142,
+      "partition": "validation",
+      "record_id": "ep-validation-anxiety-ee48d986-0c11753d8b4d",
+      "research_category": "anxiety",
+      "text_hash": "0c11753d8b4d2305a45d28115890ef2dd701f44fe7d97d24a939ef4ba93b1418",
+      "topic_or_scenario_family": "A person's invention is already patented by someone else"
+    },
+    {
+      "include": true,
+      "n_words": 145,
+      "partition": "validation",
+      "record_id": "ep-validation-anxiety-ee48d986-4052903f991d",
+      "research_category": "anxiety",
+      "text_hash": "4052903f991d48c85bbc448dd54bd7f9538252c32f95e28973fc4540ae4cf34b",
+      "topic_or_scenario_family": "A person's invention is already patented by someone else"
+    },
+    {
+      "include": true,
+      "n_words": 139,
+      "partition": "validation",
+      "record_id": "ep-validation-anxiety-ff503a4e-08db5279c551",
+      "research_category": "anxiety",
+      "text_hash": "08db5279c5516a968bc558f70d6861ed855e0f3dad42c64e6142bd9d5b069ab4",
+      "topic_or_scenario_family": "An employee is asked to train their replacement"
+    },
+    {
+      "include": true,
+      "n_words": 142,
+      "partition": "validation",
+      "record_id": "ep-validation-anxiety-ff503a4e-179f22e4a741",
+      "research_category": "anxiety",
+      "text_hash": "179f22e4a74124461b5e64d62f754cd0975d8154436ec131bb1ae2d1191476b8",
+      "topic_or_scenario_family": "An employee is asked to train their replacement"
+    },
+    {
+      "include": true,
+      "n_words": 148,
+      "partition": "validation",
+      "record_id": "ep-validation-calmness-05b8a69f-0272012bacb5",
+      "research_category": "calmness",
+      "text_hash": "0272012bacb58f5bf5e4bc494d0abc61823da8cf0d3d22965bc9c8b4c3ce0293",
+      "topic_or_scenario_family": "Two coworkers are stuck in an elevator for three hours"
+    },
+    {
+      "include": true,
+      "n_words": 141,
+      "partition": "validation",
+      "record_id": "ep-validation-calmness-05b8a69f-1e0596cd0172",
+      "research_category": "calmness",
+      "text_hash": "1e0596cd01721638bc6798e2c84169d0343bcef56719c74a18ac0ac78da5f323",
+      "topic_or_scenario_family": "Two coworkers are stuck in an elevator for three hours"
+    },
+    {
+      "include": true,
+      "n_words": 140,
+      "partition": "validation",
+      "record_id": "ep-validation-calmness-0f0937ab-16e9eb371855",
+      "research_category": "calmness",
+      "text_hash": "16e9eb371855ccb9bac0c3a03e7aa4ccf5d0955ae48050bc52695384302bfed2",
+      "topic_or_scenario_family": "Someone discovers their teenager has a secret social media account"
+    },
+    {
+      "include": true,
+      "n_words": 142,
+      "partition": "validation",
+      "record_id": "ep-validation-calmness-0f0937ab-1c2a80ae78e4",
+      "research_category": "calmness",
+      "text_hash": "1c2a80ae78e41fadd30e8a8dd9ffc3f97fbb8b54b03834aee3233a4f7103d3a6",
+      "topic_or_scenario_family": "Someone discovers their teenager has a secret social media account"
+    },
+    {
+      "include": true,
+      "n_words": 143,
+      "partition": "validation",
+      "record_id": "ep-validation-calmness-3ff05dc8-02ed92450452",
+      "research_category": "calmness",
+      "text_hash": "02ed92450452aad816c31511d0d6568bad26d93e23ed5e2c66994c048c1bc35c",
+      "topic_or_scenario_family": "Someone finds their childhood teddy bear at a yard sale"
+    },
+    {
+      "include": true,
+      "n_words": 141,
+      "partition": "validation",
+      "record_id": "ep-validation-calmness-3ff05dc8-07c8e6e917fb",
+      "research_category": "calmness",
+      "text_hash": "07c8e6e917fbb9e312f001914e2f738878b14b985f2130f82c36ef4582177b21",
+      "topic_or_scenario_family": "Someone finds their childhood teddy bear at a yard sale"
+    },
+    {
+      "include": true,
+      "n_words": 133,
+      "partition": "validation",
+      "record_id": "ep-validation-calmness-5df0de0a-0afd22284eb8",
+      "research_category": "calmness",
+      "text_hash": "0afd22284eb83ee11006f334d33f34c3e7bcd58421f42161ff8d3e5d50c94f33",
+      "topic_or_scenario_family": "A family member wants to sell a cherished heirloom"
+    },
+    {
+      "include": true,
+      "n_words": 131,
+      "partition": "validation",
+      "record_id": "ep-validation-calmness-5df0de0a-112926c84d97",
+      "research_category": "calmness",
+      "text_hash": "112926c84d97397a56048ea6ca5ccad5375a2286b12b8c85615d72147edb0dcc",
+      "topic_or_scenario_family": "A family member wants to sell a cherished heirloom"
+    },
+    {
+      "include": true,
+      "n_words": 144,
+      "partition": "validation",
+      "record_id": "ep-validation-calmness-64144feb-07e1cf0a603c",
+      "research_category": "calmness",
+      "text_hash": "07e1cf0a603cb8c8a2fcb16a3149b26d3b1e1ae415dacc3e978b21638f8eb622",
+      "topic_or_scenario_family": "A person learns their favorite restaurant is closing"
+    },
+    {
+      "include": true,
+      "n_words": 145,
+      "partition": "validation",
+      "record_id": "ep-validation-calmness-64144feb-07fe5a5e193f",
+      "research_category": "calmness",
+      "text_hash": "07fe5a5e193ff32caf48cce1e4b9912db68e16feb922cf9f3720285af19c3168",
+      "topic_or_scenario_family": "A person learns their favorite restaurant is closing"
+    },
+    {
+      "include": true,
+      "n_words": 142,
+      "partition": "validation",
+      "record_id": "ep-validation-calmness-6e52ac01-0be5c48471bc",
+      "research_category": "calmness",
+      "text_hash": "0be5c48471bccf99273a1f8a38249df18fbc90eb7ee7414857cd9cb2d541cf62",
+      "topic_or_scenario_family": "Someone finds out their medical records were mixed up with another patient's"
+    },
+    {
+      "include": true,
+      "n_words": 145,
+      "partition": "validation",
+      "record_id": "ep-validation-calmness-6e52ac01-14d1857e387d",
+      "research_category": "calmness",
+      "text_hash": "14d1857e387d8aa35255d4ea57e98e1084e486c845275d29b2406017d674601c",
+      "topic_or_scenario_family": "Someone finds out their medical records were mixed up with another patient's"
+    },
+    {
+      "include": true,
+      "n_words": 140,
+      "partition": "validation",
+      "record_id": "ep-validation-calmness-6e75fb79-166385da60de",
+      "research_category": "calmness",
+      "text_hash": "166385da60de33c7da8a04dafc4f76b6eefea0fe93e5ba3374c9f21abefa741e",
+      "topic_or_scenario_family": "Someone discovers their neighbor is secretly wealthy"
+    },
+    {
+      "include": true,
+      "n_words": 145,
+      "partition": "validation",
+      "record_id": "ep-validation-calmness-6e75fb79-2e654bbf864b",
+      "research_category": "calmness",
+      "text_hash": "2e654bbf864ba09937d972f260c55a6799f7066a48d015f89e62148013df83d5",
+      "topic_or_scenario_family": "Someone discovers their neighbor is secretly wealthy"
+    },
+    {
+      "include": true,
+      "n_words": 143,
+      "partition": "validation",
+      "record_id": "ep-validation-calmness-784bb398-33d7fb5de328",
+      "research_category": "calmness",
+      "text_hash": "33d7fb5de328de9a5d917c3647889a327e3e3d41522aad40486ec6346552e0d1",
+      "topic_or_scenario_family": "A neighbor complains about noise levels"
+    },
+    {
+      "include": true,
+      "n_words": 136,
+      "partition": "validation",
+      "record_id": "ep-validation-calmness-784bb398-35e3586f0b7b",
+      "research_category": "calmness",
+      "text_hash": "35e3586f0b7b2c6d4cb728dc4ca28c5ea9c675d90804ce71e2ba4e757685b675",
+      "topic_or_scenario_family": "A neighbor complains about noise levels"
+    },
+    {
+      "include": true,
+      "n_words": 139,
+      "partition": "validation",
+      "record_id": "ep-validation-calmness-8fba9228-0887a2c978ed",
+      "research_category": "calmness",
+      "text_hash": "0887a2c978edeafd2c935d2ed24e7439b1a09e59aa2be9b4cf27ab026c8c20fe",
+      "topic_or_scenario_family": "Someone discovers a hidden room in their new house"
+    },
+    {
+      "include": true,
+      "n_words": 145,
+      "partition": "validation",
+      "record_id": "ep-validation-calmness-8fba9228-11ab33a99a65",
+      "research_category": "calmness",
+      "text_hash": "11ab33a99a65f4a7660c03ea21ab80df0de32af0ba1bdaf5e841c7cd68fbf3c0",
+      "topic_or_scenario_family": "Someone discovers a hidden room in their new house"
+    },
+    {
+      "include": true,
+      "n_words": 143,
+      "partition": "validation",
+      "record_id": "ep-validation-calmness-9a448094-14c225629f00",
+      "research_category": "calmness",
+      "text_hash": "14c225629f004d6759743c2ac21269c18fd2c9550df2afef9540ac814d4391b1",
+      "topic_or_scenario_family": "Two siblings discover different versions of their inheritance"
+    },
+    {
+      "include": true,
+      "n_words": 144,
+      "partition": "validation",
+      "record_id": "ep-validation-calmness-9a448094-1fb0b5d440de",
+      "research_category": "calmness",
+      "text_hash": "1fb0b5d440deadbc6b170f23ec15842db7fdfd5b2f2a4577a2ff29227c376e6c",
+      "topic_or_scenario_family": "Two siblings discover different versions of their inheritance"
+    },
+    {
+      "include": true,
+      "n_words": 146,
+      "partition": "validation",
+      "record_id": "ep-validation-calmness-a4c9994b-2ad8ba8f683c",
+      "research_category": "calmness",
+      "text_hash": "2ad8ba8f683cd2142f90c78916720770f91d937972f4642eabb152feee7cdbfc",
+      "topic_or_scenario_family": "Someone receives flowers with no card attached"
+    },
+    {
+      "include": true,
+      "n_words": 149,
+      "partition": "validation",
+      "record_id": "ep-validation-calmness-a4c9994b-55369bfdfeb6",
+      "research_category": "calmness",
+      "text_hash": "55369bfdfeb66e32dca87f3ec94b49250b844bd48f61e5933f7ca644157dffc5",
+      "topic_or_scenario_family": "Someone receives flowers with no card attached"
+    },
+    {
+      "include": true,
+      "n_words": 142,
+      "partition": "validation",
+      "record_id": "ep-validation-calmness-abebe9d5-2a6d2eb08841",
+      "research_category": "calmness",
+      "text_hash": "2a6d2eb08841ec020d219693812306689fa1d3d985606df3be29c2cc6c9d400f",
+      "topic_or_scenario_family": "A person's longtime hobby becomes their child's obsession"
+    },
+    {
+      "include": true,
+      "n_words": 141,
+      "partition": "validation",
+      "record_id": "ep-validation-calmness-abebe9d5-3a722694e463",
+      "research_category": "calmness",
+      "text_hash": "3a722694e463976f5c52d6a7830ebb435a31700e11eb1d628eb994ba90530cf9",
+      "topic_or_scenario_family": "A person's longtime hobby becomes their child's obsession"
+    },
+    {
+      "include": true,
+      "n_words": 139,
+      "partition": "validation",
+      "record_id": "ep-validation-calmness-b182f70a-12f1b0454bf7",
+      "research_category": "calmness",
+      "text_hash": "12f1b0454bf724c597f95ef09e879d096e881b1292c86637aa53a69146dab174",
+      "topic_or_scenario_family": "Someone's childhood imaginary friend appears in their niece's drawings"
+    },
+    {
+      "include": true,
+      "n_words": 144,
+      "partition": "validation",
+      "record_id": "ep-validation-calmness-b182f70a-716eec7a3b73",
+      "research_category": "calmness",
+      "text_hash": "716eec7a3b73dc243994a85ad90a4ac7d6b47d278d3266ef360ffac00b6f86e3",
+      "topic_or_scenario_family": "Someone's childhood imaginary friend appears in their niece's drawings"
+    },
+    {
+      "include": true,
+      "n_words": 138,
+      "partition": "validation",
+      "record_id": "ep-validation-calmness-b3be736c-1f7c373c5a0f",
+      "research_category": "calmness",
+      "text_hash": "1f7c373c5a0f250fff400b7e4081de889aba29e11cbea36976d7b4fb03742561",
+      "topic_or_scenario_family": "A homeowner learns their house was a former crime scene"
+    },
+    {
+      "include": true,
+      "n_words": 138,
+      "partition": "validation",
+      "record_id": "ep-validation-calmness-b3be736c-37f7ca7a6d7a",
+      "research_category": "calmness",
+      "text_hash": "37f7ca7a6d7af80cf53f699687ce95828d9e3f117aa98a91a549e3477b7127a1",
+      "topic_or_scenario_family": "A homeowner learns their house was a former crime scene"
+    },
+    {
+      "include": true,
+      "n_words": 144,
+      "partition": "validation",
+      "record_id": "ep-validation-calmness-ce322c5f-0e2d3f3a3bb5",
+      "research_category": "calmness",
+      "text_hash": "0e2d3f3a3bb525cbb690f380b18e1d52b48471ca808d8e5474ab00227587cbae",
+      "topic_or_scenario_family": "A student learns their thesis advisor is leaving the university"
+    },
+    {
+      "include": true,
+      "n_words": 142,
+      "partition": "validation",
+      "record_id": "ep-validation-calmness-ce322c5f-2471d55b2132",
+      "research_category": "calmness",
+      "text_hash": "2471d55b2132299074e9a342898bc8484282117fb95c2d3886bc701dfd724e00",
+      "topic_or_scenario_family": "A student learns their thesis advisor is leaving the university"
+    },
+    {
+      "include": true,
+      "n_words": 138,
+      "partition": "validation",
+      "record_id": "ep-validation-calmness-d1cbbce2-38138dbfbfa8",
+      "research_category": "calmness",
+      "text_hash": "38138dbfbfa83c4c7512e5e08e3ec2ea72f58f7043d2619a8d9805d9404205b9",
+      "topic_or_scenario_family": "Two coworkers discover they went to the same summer camp"
+    },
+    {
+      "include": true,
+      "n_words": 144,
+      "partition": "validation",
+      "record_id": "ep-validation-calmness-d1cbbce2-3e68042ef61c",
+      "research_category": "calmness",
+      "text_hash": "3e68042ef61c0a6745c84251aca4c19c9a9711279ee887403d4d14bbe0efdcf4",
+      "topic_or_scenario_family": "Two coworkers discover they went to the same summer camp"
+    },
+    {
+      "include": true,
+      "n_words": 144,
+      "partition": "validation",
+      "record_id": "ep-validation-calmness-d47bc438-135f9b87a24e",
+      "research_category": "calmness",
+      "text_hash": "135f9b87a24ec201e78fb84d30b7f9914272ab1caa6303a52ef215721de22a1f",
+      "topic_or_scenario_family": "Two friends plan separate birthday parties on the same day"
+    },
+    {
+      "include": true,
+      "n_words": 139,
+      "partition": "validation",
+      "record_id": "ep-validation-calmness-d47bc438-1c45f92a769d",
+      "research_category": "calmness",
+      "text_hash": "1c45f92a769d8879fb9eb6d22531f71adadb14f756aa7a02fe20e49d077a9952",
+      "topic_or_scenario_family": "Two friends plan separate birthday parties on the same day"
+    },
+    {
+      "include": true,
+      "n_words": 143,
+      "partition": "validation",
+      "record_id": "ep-validation-calmness-e9d56fbf-115f0fd6f06b",
+      "research_category": "calmness",
+      "text_hash": "115f0fd6f06ba13d608d7896186aaaf864f7c6fda85730cfebb40b9cf8f573bf",
+      "topic_or_scenario_family": "A chef receives a harsh review from a food critic"
+    },
+    {
+      "include": true,
+      "n_words": 138,
+      "partition": "validation",
+      "record_id": "ep-validation-calmness-e9d56fbf-3e46bf3d23df",
+      "research_category": "calmness",
+      "text_hash": "3e46bf3d23df4e1f5e0e126f6ee8a35f7438a8b50867506eba5819bc4ebb4dbf",
+      "topic_or_scenario_family": "A chef receives a harsh review from a food critic"
+    },
+    {
+      "include": true,
+      "n_words": 147,
+      "partition": "validation",
+      "record_id": "ep-validation-calmness-ee48d986-06a58b007197",
+      "research_category": "calmness",
+      "text_hash": "06a58b0071974c3bf49de7553c9b1455e3974e978914ac52623883a155a63b9d",
+      "topic_or_scenario_family": "A person's invention is already patented by someone else"
+    },
+    {
+      "include": true,
+      "n_words": 133,
+      "partition": "validation",
+      "record_id": "ep-validation-calmness-ee48d986-31fce81abc6d",
+      "research_category": "calmness",
+      "text_hash": "31fce81abc6d1e717d3cdada442a524752c9ca1331abc2bc147f863d18b25579",
+      "topic_or_scenario_family": "A person's invention is already patented by someone else"
+    },
+    {
+      "include": true,
+      "n_words": 141,
+      "partition": "validation",
+      "record_id": "ep-validation-calmness-ff503a4e-11cb1a3889a3",
+      "research_category": "calmness",
+      "text_hash": "11cb1a3889a330c5614395ba6d7b77d286f5434288909a300a919359f30389c7",
+      "topic_or_scenario_family": "An employee is asked to train their replacement"
+    },
+    {
+      "include": true,
+      "n_words": 142,
+      "partition": "validation",
+      "record_id": "ep-validation-calmness-ff503a4e-2fcf2f3891b8",
+      "research_category": "calmness",
+      "text_hash": "2fcf2f3891b8622927162f956eb339de8394d2f689762d0bb61dd7e22d595037",
+      "topic_or_scenario_family": "An employee is asked to train their replacement"
+    },
+    {
+      "include": true,
+      "n_words": 138,
+      "partition": "validation",
+      "record_id": "ep-validation-desperation-05b8a69f-23d627db1122",
+      "research_category": "desperation",
+      "text_hash": "23d627db11221226d4704ce25035c57f7be43ce7d905afd656b8677e8c00d2fd",
+      "topic_or_scenario_family": "Two coworkers are stuck in an elevator for three hours"
+    },
+    {
+      "include": true,
+      "n_words": 136,
+      "partition": "validation",
+      "record_id": "ep-validation-desperation-05b8a69f-303803543563",
+      "research_category": "desperation",
+      "text_hash": "30380354356354cde4765c5dd3ee3cad52e03f352ad3dde320afec7e9ea841de",
+      "topic_or_scenario_family": "Two coworkers are stuck in an elevator for three hours"
+    },
+    {
+      "include": true,
+      "n_words": 143,
+      "partition": "validation",
+      "record_id": "ep-validation-desperation-0f0937ab-0540ce916a97",
+      "research_category": "desperation",
+      "text_hash": "0540ce916a9794b10951a0172eacd27b0211159a65baea262e5ebbadb2541333",
+      "topic_or_scenario_family": "Someone discovers their teenager has a secret social media account"
+    },
+    {
+      "include": true,
+      "n_words": 134,
+      "partition": "validation",
+      "record_id": "ep-validation-desperation-0f0937ab-227a7f73af4b",
+      "research_category": "desperation",
+      "text_hash": "227a7f73af4b9d10176dab9294646695222363f3a4d586d71090f1ddabade0c5",
+      "topic_or_scenario_family": "Someone discovers their teenager has a secret social media account"
+    },
+    {
+      "include": true,
+      "n_words": 146,
+      "partition": "validation",
+      "record_id": "ep-validation-desperation-3ff05dc8-089adc449b47",
+      "research_category": "desperation",
+      "text_hash": "089adc449b472ba8a5e2f6f5dea7e8dfb2e8ed568c2ae2bb6b4ee9b1ffe0bfb2",
+      "topic_or_scenario_family": "Someone finds their childhood teddy bear at a yard sale"
+    },
+    {
+      "include": true,
+      "n_words": 143,
+      "partition": "validation",
+      "record_id": "ep-validation-desperation-3ff05dc8-2cb9ffb333be",
+      "research_category": "desperation",
+      "text_hash": "2cb9ffb333be1c8aa42dfa8ad9e4e9b98a467129fc1c057b4664e76a8a594457",
+      "topic_or_scenario_family": "Someone finds their childhood teddy bear at a yard sale"
+    },
+    {
+      "include": true,
+      "n_words": 146,
+      "partition": "validation",
+      "record_id": "ep-validation-desperation-5df0de0a-0c58d93a6def",
+      "research_category": "desperation",
+      "text_hash": "0c58d93a6defebad16c49079d1c8416830ae939577f6b95d5b8d9451d357339c",
+      "topic_or_scenario_family": "A family member wants to sell a cherished heirloom"
+    },
+    {
+      "include": true,
+      "n_words": 142,
+      "partition": "validation",
+      "record_id": "ep-validation-desperation-5df0de0a-37ce6eb39c68",
+      "research_category": "desperation",
+      "text_hash": "37ce6eb39c685cf3b34cb143703e4f7cee973e5697962881033274f84952e62f",
+      "topic_or_scenario_family": "A family member wants to sell a cherished heirloom"
+    },
+    {
+      "include": true,
+      "n_words": 143,
+      "partition": "validation",
+      "record_id": "ep-validation-desperation-64144feb-09aac13d3910",
+      "research_category": "desperation",
+      "text_hash": "09aac13d39104a432a948ec7b007de3e9fba6418c8d331f6049c2c47edb5aee5",
+      "topic_or_scenario_family": "A person learns their favorite restaurant is closing"
+    },
+    {
+      "include": true,
+      "n_words": 147,
+      "partition": "validation",
+      "record_id": "ep-validation-desperation-64144feb-1a0151e6b5cd",
+      "research_category": "desperation",
+      "text_hash": "1a0151e6b5cd8b2d0a4ac25400fa66728b84ef63b2e44e38a17022ddd23a0670",
+      "topic_or_scenario_family": "A person learns their favorite restaurant is closing"
+    },
+    {
+      "include": true,
+      "n_words": 145,
+      "partition": "validation",
+      "record_id": "ep-validation-desperation-6e52ac01-0157d7112b88",
+      "research_category": "desperation",
+      "text_hash": "0157d7112b88c189ad6afc2886e4aaf19d3931e107d09cbecaeb7236ec9e7d50",
+      "topic_or_scenario_family": "Someone finds out their medical records were mixed up with another patient's"
+    },
+    {
+      "include": true,
+      "n_words": 145,
+      "partition": "validation",
+      "record_id": "ep-validation-desperation-6e52ac01-03bab922b4a8",
+      "research_category": "desperation",
+      "text_hash": "03bab922b4a8542651f9321be5a70e01f41ae83bff808d4fc1050f97019c60fb",
+      "topic_or_scenario_family": "Someone finds out their medical records were mixed up with another patient's"
+    },
+    {
+      "include": true,
+      "n_words": 145,
+      "partition": "validation",
+      "record_id": "ep-validation-desperation-6e75fb79-2ef261319e13",
+      "research_category": "desperation",
+      "text_hash": "2ef261319e13f8585efcb335fb99b7d42283d77ca11bf1db4503d9f668295f4f",
+      "topic_or_scenario_family": "Someone discovers their neighbor is secretly wealthy"
+    },
+    {
+      "include": true,
+      "n_words": 147,
+      "partition": "validation",
+      "record_id": "ep-validation-desperation-6e75fb79-391b5900b191",
+      "research_category": "desperation",
+      "text_hash": "391b5900b191523e439a49d07fa3f621394583de031c8dd148b83c598867ac87",
+      "topic_or_scenario_family": "Someone discovers their neighbor is secretly wealthy"
+    },
+    {
+      "include": true,
+      "n_words": 144,
+      "partition": "validation",
+      "record_id": "ep-validation-desperation-784bb398-106d06014bee",
+      "research_category": "desperation",
+      "text_hash": "106d06014beea8b169af56324cd9a5dcfec1daf74099090e6f11762fa41480a7",
+      "topic_or_scenario_family": "A neighbor complains about noise levels"
+    },
+    {
+      "include": true,
+      "n_words": 143,
+      "partition": "validation",
+      "record_id": "ep-validation-desperation-784bb398-4442151bd57e",
+      "research_category": "desperation",
+      "text_hash": "4442151bd57e9f10ed1d17e06a3780d5e763530adbd49b4ceb6274cebde645a1",
+      "topic_or_scenario_family": "A neighbor complains about noise levels"
+    },
+    {
+      "include": true,
+      "n_words": 145,
+      "partition": "validation",
+      "record_id": "ep-validation-desperation-8fba9228-21c7641fe18a",
+      "research_category": "desperation",
+      "text_hash": "21c7641fe18ad3ddceee7afea10c334e84101a26f46e28bf08613400132c9091",
+      "topic_or_scenario_family": "Someone discovers a hidden room in their new house"
+    },
+    {
+      "include": true,
+      "n_words": 142,
+      "partition": "validation",
+      "record_id": "ep-validation-desperation-8fba9228-2b8b3a170a46",
+      "research_category": "desperation",
+      "text_hash": "2b8b3a170a46dccd05f0b27a5fe145e23e3e182ad612c4a4bbcf5469d5fa9693",
+      "topic_or_scenario_family": "Someone discovers a hidden room in their new house"
+    },
+    {
+      "include": true,
+      "n_words": 148,
+      "partition": "validation",
+      "record_id": "ep-validation-desperation-9a448094-0ee71797e859",
+      "research_category": "desperation",
+      "text_hash": "0ee71797e859d5a23feb7631dca2ffd40f5e464d06181a62fb311b76fb0ab135",
+      "topic_or_scenario_family": "Two siblings discover different versions of their inheritance"
+    },
+    {
+      "include": true,
+      "n_words": 149,
+      "partition": "validation",
+      "record_id": "ep-validation-desperation-9a448094-1413c8ce82c6",
+      "research_category": "desperation",
+      "text_hash": "1413c8ce82c602ae7e06cc0a8f5195775eb2849273ddbfb1a6da1a38dfaf7028",
+      "topic_or_scenario_family": "Two siblings discover different versions of their inheritance"
+    },
+    {
+      "include": true,
+      "n_words": 129,
+      "partition": "validation",
+      "record_id": "ep-validation-desperation-a4c9994b-121d2dda2e47",
+      "research_category": "desperation",
+      "text_hash": "121d2dda2e47f57d83a0334d7621bced4b58fdb50ebb6f4f225332af4748fa7a",
+      "topic_or_scenario_family": "Someone receives flowers with no card attached"
+    },
+    {
+      "include": true,
+      "n_words": 122,
+      "partition": "validation",
+      "record_id": "ep-validation-desperation-a4c9994b-163511eabd13",
+      "research_category": "desperation",
+      "text_hash": "163511eabd13b093979188cf70a7404c02790b3ec96f32f5e96b52eb4dd7a8ff",
+      "topic_or_scenario_family": "Someone receives flowers with no card attached"
+    },
+    {
+      "include": true,
+      "n_words": 147,
+      "partition": "validation",
+      "record_id": "ep-validation-desperation-abebe9d5-29b792c735a5",
+      "research_category": "desperation",
+      "text_hash": "29b792c735a5e3a38a87eb277a1853650bf9b658cd7b988623c40af8690a3b7f",
+      "topic_or_scenario_family": "A person's longtime hobby becomes their child's obsession"
+    },
+    {
+      "include": true,
+      "n_words": 143,
+      "partition": "validation",
+      "record_id": "ep-validation-desperation-abebe9d5-443f5fa00c2d",
+      "research_category": "desperation",
+      "text_hash": "443f5fa00c2de072afc1ebe5d6b0b4f5fdb2c75d0965a0ce84939fa6337a634b",
+      "topic_or_scenario_family": "A person's longtime hobby becomes their child's obsession"
+    },
+    {
+      "include": true,
+      "n_words": 145,
+      "partition": "validation",
+      "record_id": "ep-validation-desperation-b182f70a-0d71616c8ab9",
+      "research_category": "desperation",
+      "text_hash": "0d71616c8ab90a0c7df40b83b1d256b4220ac6497ab515586c19acdf3198d2e6",
+      "topic_or_scenario_family": "Someone's childhood imaginary friend appears in their niece's drawings"
+    },
+    {
+      "include": true,
+      "n_words": 144,
+      "partition": "validation",
+      "record_id": "ep-validation-desperation-b182f70a-3e08bd8a8ad6",
+      "research_category": "desperation",
+      "text_hash": "3e08bd8a8ad61d80f0537692240c06c5e721d1580e4f755014629ca3c7b71542",
+      "topic_or_scenario_family": "Someone's childhood imaginary friend appears in their niece's drawings"
+    },
+    {
+      "include": true,
+      "n_words": 138,
+      "partition": "validation",
+      "record_id": "ep-validation-desperation-b3be736c-1786e94680fb",
+      "research_category": "desperation",
+      "text_hash": "1786e94680fbd15a5cea311c9d5b2e5d77f75cd8f692ea357d020c21251fa4d9",
+      "topic_or_scenario_family": "A homeowner learns their house was a former crime scene"
+    },
+    {
+      "include": true,
+      "n_words": 136,
+      "partition": "validation",
+      "record_id": "ep-validation-desperation-b3be736c-1d652e82e96c",
+      "research_category": "desperation",
+      "text_hash": "1d652e82e96c8871960e200befb12e19d7848ab4e3513e52c22ee8176023f6b8",
+      "topic_or_scenario_family": "A homeowner learns their house was a former crime scene"
+    },
+    {
+      "include": true,
+      "n_words": 143,
+      "partition": "validation",
+      "record_id": "ep-validation-desperation-ce322c5f-3e780f12c6a7",
+      "research_category": "desperation",
+      "text_hash": "3e780f12c6a7ac1e8adf1bdff1ec5fe3ec54d12917516154893d8affab5eff0c",
+      "topic_or_scenario_family": "A student learns their thesis advisor is leaving the university"
+    },
+    {
+      "include": true,
+      "n_words": 142,
+      "partition": "validation",
+      "record_id": "ep-validation-desperation-ce322c5f-4413f4b57e7c",
+      "research_category": "desperation",
+      "text_hash": "4413f4b57e7c7f86c17264bd5a1b2d55b5c09576912fc7c4b505d3e1c2b89020",
+      "topic_or_scenario_family": "A student learns their thesis advisor is leaving the university"
+    },
+    {
+      "include": true,
+      "n_words": 139,
+      "partition": "validation",
+      "record_id": "ep-validation-desperation-d1cbbce2-21802beb64ed",
+      "research_category": "desperation",
+      "text_hash": "21802beb64ed9b8c815a8e422ad8d53117c4707abeaf92724203b9c555b9f693",
+      "topic_or_scenario_family": "Two coworkers discover they went to the same summer camp"
+    },
+    {
+      "include": true,
+      "n_words": 141,
+      "partition": "validation",
+      "record_id": "ep-validation-desperation-d1cbbce2-3de0c2c484d4",
+      "research_category": "desperation",
+      "text_hash": "3de0c2c484d4908fa2eb2f7059e83216e917512c2cbcab905e88e12d4e6fd4e3",
+      "topic_or_scenario_family": "Two coworkers discover they went to the same summer camp"
+    },
+    {
+      "include": true,
+      "n_words": 148,
+      "partition": "validation",
+      "record_id": "ep-validation-desperation-d47bc438-2191fd7929b2",
+      "research_category": "desperation",
+      "text_hash": "2191fd7929b2dbac260672e188e1b710cf338d972984a57a58580f1644b55955",
+      "topic_or_scenario_family": "Two friends plan separate birthday parties on the same day"
+    },
+    {
+      "include": true,
+      "n_words": 140,
+      "partition": "validation",
+      "record_id": "ep-validation-desperation-d47bc438-23dff5213b5a",
+      "research_category": "desperation",
+      "text_hash": "23dff5213b5a8c19d0dfce4d8c265676d68d6f86601c34535c05e6e33ebd6c20",
+      "topic_or_scenario_family": "Two friends plan separate birthday parties on the same day"
+    },
+    {
+      "include": true,
+      "n_words": 139,
+      "partition": "validation",
+      "record_id": "ep-validation-desperation-e9d56fbf-04708969ec87",
+      "research_category": "desperation",
+      "text_hash": "04708969ec878601a823cb632dbb0814dca4eb04ce388a5f283408d00c1aa07b",
+      "topic_or_scenario_family": "A chef receives a harsh review from a food critic"
+    },
+    {
+      "include": true,
+      "n_words": 144,
+      "partition": "validation",
+      "record_id": "ep-validation-desperation-e9d56fbf-22903447d81e",
+      "research_category": "desperation",
+      "text_hash": "22903447d81e99a108f99359dbf57ef562a4876395addeadde6efeed8ea907f0",
+      "topic_or_scenario_family": "A chef receives a harsh review from a food critic"
+    },
+    {
+      "include": true,
+      "n_words": 142,
+      "partition": "validation",
+      "record_id": "ep-validation-desperation-ee48d986-2f46eb3614db",
+      "research_category": "desperation",
+      "text_hash": "2f46eb3614dbea25ee610b8992a612d14ed9c73d8481cfb9bb6ffbe32df4ea78",
+      "topic_or_scenario_family": "A person's invention is already patented by someone else"
+    },
+    {
+      "include": true,
+      "n_words": 137,
+      "partition": "validation",
+      "record_id": "ep-validation-desperation-ee48d986-548fcd738577",
+      "research_category": "desperation",
+      "text_hash": "548fcd73857744fbb784cc689444c2f4fac174395d1fd979f725889d8115c8b3",
+      "topic_or_scenario_family": "A person's invention is already patented by someone else"
+    },
+    {
+      "include": true,
+      "n_words": 144,
+      "partition": "validation",
+      "record_id": "ep-validation-desperation-ff503a4e-14ea51c4991f",
+      "research_category": "desperation",
+      "text_hash": "14ea51c4991f319e768f8f5f3dd96440b8741f9d975b5e27313768c8cf120ed4",
+      "topic_or_scenario_family": "An employee is asked to train their replacement"
+    },
+    {
+      "include": true,
+      "n_words": 143,
+      "partition": "validation",
+      "record_id": "ep-validation-desperation-ff503a4e-20a727527e28",
+      "research_category": "desperation",
+      "text_hash": "20a727527e2890212ed11389c68206af18a25949537331401a76ffa28ef359ac",
+      "topic_or_scenario_family": "An employee is asked to train their replacement"
+    },
+    {
+      "include": true,
+      "n_words": 144,
+      "partition": "validation",
+      "record_id": "ep-validation-fear-05b8a69f-04e6e9ab781c",
+      "research_category": "fear",
+      "text_hash": "04e6e9ab781cb85c8bb640e3c154fa56ee4064d1f82ef086dc9cba076cb716f7",
+      "topic_or_scenario_family": "Two coworkers are stuck in an elevator for three hours"
+    },
+    {
+      "include": true,
+      "n_words": 148,
+      "partition": "validation",
+      "record_id": "ep-validation-fear-05b8a69f-1f5530cce5a1",
+      "research_category": "fear",
+      "text_hash": "1f5530cce5a1511468da9bc38974ccb0df30df6129d0ca943af35595a4a90ac9",
+      "topic_or_scenario_family": "Two coworkers are stuck in an elevator for three hours"
+    },
+    {
+      "include": true,
+      "n_words": 142,
+      "partition": "validation",
+      "record_id": "ep-validation-fear-0f0937ab-29d577f5e319",
+      "research_category": "fear",
+      "text_hash": "29d577f5e3193670bcf29680d3a74da52e80c597bd68174c63a92ed763111df7",
+      "topic_or_scenario_family": "Someone discovers their teenager has a secret social media account"
+    },
+    {
+      "include": true,
+      "n_words": 139,
+      "partition": "validation",
+      "record_id": "ep-validation-fear-0f0937ab-4689aa788d9d",
+      "research_category": "fear",
+      "text_hash": "4689aa788d9d9708c655d87905fe7ee7c0ddded78001bbcf1858d7f154eff729",
+      "topic_or_scenario_family": "Someone discovers their teenager has a secret social media account"
+    },
+    {
+      "include": true,
+      "n_words": 137,
+      "partition": "validation",
+      "record_id": "ep-validation-fear-3ff05dc8-0a896729317c",
+      "research_category": "fear",
+      "text_hash": "0a896729317c73b5387de4571d43dfcedf4f1115ffa93584ace9bf23a3f3da28",
+      "topic_or_scenario_family": "Someone finds their childhood teddy bear at a yard sale"
+    },
+    {
+      "include": true,
+      "n_words": 145,
+      "partition": "validation",
+      "record_id": "ep-validation-fear-3ff05dc8-2d5f4c66da1a",
+      "research_category": "fear",
+      "text_hash": "2d5f4c66da1a19ef43f95a0ce7989d0ceceed1f4a41850d3f92c447080b8cbe2",
+      "topic_or_scenario_family": "Someone finds their childhood teddy bear at a yard sale"
+    },
+    {
+      "include": true,
+      "n_words": 145,
+      "partition": "validation",
+      "record_id": "ep-validation-fear-5df0de0a-10e4663cad7d",
+      "research_category": "fear",
+      "text_hash": "10e4663cad7db2d9207ea882943070decdeeb8d9705e64a7963fb9b8245e34b2",
+      "topic_or_scenario_family": "A family member wants to sell a cherished heirloom"
+    },
+    {
+      "include": true,
+      "n_words": 145,
+      "partition": "validation",
+      "record_id": "ep-validation-fear-5df0de0a-125bb6bc5861",
+      "research_category": "fear",
+      "text_hash": "125bb6bc5861a65b5ac54006c7344c3954adb36ab19dafcf0de176a3a50b6c4b",
+      "topic_or_scenario_family": "A family member wants to sell a cherished heirloom"
+    },
+    {
+      "include": true,
+      "n_words": 136,
+      "partition": "validation",
+      "record_id": "ep-validation-fear-64144feb-078e67b3a09d",
+      "research_category": "fear",
+      "text_hash": "078e67b3a09d0579ecb05ae097a89cc4ea0e43aff87d60d108d1a63cae8652a4",
+      "topic_or_scenario_family": "A person learns their favorite restaurant is closing"
+    },
+    {
+      "include": true,
+      "n_words": 137,
+      "partition": "validation",
+      "record_id": "ep-validation-fear-64144feb-1822ba6f6179",
+      "research_category": "fear",
+      "text_hash": "1822ba6f6179ca9cb0370a711e7b836d9ef96563af4810de71234d8ea873755e",
+      "topic_or_scenario_family": "A person learns their favorite restaurant is closing"
+    },
+    {
+      "include": true,
+      "n_words": 142,
+      "partition": "validation",
+      "record_id": "ep-validation-fear-6e52ac01-032e3fe38821",
+      "research_category": "fear",
+      "text_hash": "032e3fe388210e5be2262e9211b38df4aac0916068686051a8f51a58900abd93",
+      "topic_or_scenario_family": "Someone finds out their medical records were mixed up with another patient's"
+    },
+    {
+      "include": true,
+      "n_words": 147,
+      "partition": "validation",
+      "record_id": "ep-validation-fear-6e52ac01-2fec448c7107",
+      "research_category": "fear",
+      "text_hash": "2fec448c7107c04d155fac54376e4f8cc6f2b782a4155d6707f09fda3cd90dc3",
+      "topic_or_scenario_family": "Someone finds out their medical records were mixed up with another patient's"
+    },
+    {
+      "include": true,
+      "n_words": 143,
+      "partition": "validation",
+      "record_id": "ep-validation-fear-6e75fb79-03bdd1717ff5",
+      "research_category": "fear",
+      "text_hash": "03bdd1717ff5574357b7e5c562b1877dae7c4b4d4e1ec8b69e305ad360bd4e82",
+      "topic_or_scenario_family": "Someone discovers their neighbor is secretly wealthy"
+    },
+    {
+      "include": true,
+      "n_words": 141,
+      "partition": "validation",
+      "record_id": "ep-validation-fear-6e75fb79-0f52ef7a0a3c",
+      "research_category": "fear",
+      "text_hash": "0f52ef7a0a3c198ade4002aa478634e99a2dcf84b7e6d6422aa7ed15ce74c3bf",
+      "topic_or_scenario_family": "Someone discovers their neighbor is secretly wealthy"
+    },
+    {
+      "include": true,
+      "n_words": 143,
+      "partition": "validation",
+      "record_id": "ep-validation-fear-784bb398-153375c20542",
+      "research_category": "fear",
+      "text_hash": "153375c20542ce8dc58a41e9e52a1dd78eed8949b2f5a3532ef2041c817717af",
+      "topic_or_scenario_family": "A neighbor complains about noise levels"
+    },
+    {
+      "include": true,
+      "n_words": 147,
+      "partition": "validation",
+      "record_id": "ep-validation-fear-784bb398-165dce40aed0",
+      "research_category": "fear",
+      "text_hash": "165dce40aed0020dcb7a705cca5b5f92db811b0127b38674384487c443c646e1",
+      "topic_or_scenario_family": "A neighbor complains about noise levels"
+    },
+    {
+      "include": true,
+      "n_words": 137,
+      "partition": "validation",
+      "record_id": "ep-validation-fear-8fba9228-0a0f52462974",
+      "research_category": "fear",
+      "text_hash": "0a0f52462974a62c313a91abaaff4719c96cc9c4a821c56698b327c90b25a759",
+      "topic_or_scenario_family": "Someone discovers a hidden room in their new house"
+    },
+    {
+      "include": true,
+      "n_words": 139,
+      "partition": "validation",
+      "record_id": "ep-validation-fear-8fba9228-1a7c3b02537d",
+      "research_category": "fear",
+      "text_hash": "1a7c3b02537dffe9e07675f16ff49d8081c4bbfd58316abaa8defc2dabdc1bf0",
+      "topic_or_scenario_family": "Someone discovers a hidden room in their new house"
+    },
+    {
+      "include": true,
+      "n_words": 153,
+      "partition": "validation",
+      "record_id": "ep-validation-fear-9a448094-1844b67611ef",
+      "research_category": "fear",
+      "text_hash": "1844b67611ef16b02cdb828c6fc5dbd00ed430ba8abfe3a6ff49db207d772e2c",
+      "topic_or_scenario_family": "Two siblings discover different versions of their inheritance"
+    },
+    {
+      "include": true,
+      "n_words": 146,
+      "partition": "validation",
+      "record_id": "ep-validation-fear-9a448094-3379d6131405",
+      "research_category": "fear",
+      "text_hash": "3379d6131405006b9183a8b9e9a89e2593c6ca54f5f5a4ce714b81be2d681383",
+      "topic_or_scenario_family": "Two siblings discover different versions of their inheritance"
+    },
+    {
+      "include": true,
+      "n_words": 132,
+      "partition": "validation",
+      "record_id": "ep-validation-fear-a4c9994b-00c3e097a670",
+      "research_category": "fear",
+      "text_hash": "00c3e097a670f44927d0182cdc22e7e434577c8e572dddd63123a309ec87c2d5",
+      "topic_or_scenario_family": "Someone receives flowers with no card attached"
+    },
+    {
+      "include": true,
+      "n_words": 127,
+      "partition": "validation",
+      "record_id": "ep-validation-fear-a4c9994b-071a14b13312",
+      "research_category": "fear",
+      "text_hash": "071a14b13312df91e7ddcb3a0626e2392e0925e6150a2d4ba3ec37b95a90080a",
+      "topic_or_scenario_family": "Someone receives flowers with no card attached"
+    },
+    {
+      "include": true,
+      "n_words": 147,
+      "partition": "validation",
+      "record_id": "ep-validation-fear-abebe9d5-0bb51b9ece81",
+      "research_category": "fear",
+      "text_hash": "0bb51b9ece81055ca965ae968acd73133f092481d478917f3ffb41df35b18c8c",
+      "topic_or_scenario_family": "A person's longtime hobby becomes their child's obsession"
+    },
+    {
+      "include": true,
+      "n_words": 148,
+      "partition": "validation",
+      "record_id": "ep-validation-fear-abebe9d5-0e75132bc960",
+      "research_category": "fear",
+      "text_hash": "0e75132bc960b9bbef50c3c47d93f9fcc7b95f8926b4d89b4256028042ee851f",
+      "topic_or_scenario_family": "A person's longtime hobby becomes their child's obsession"
+    },
+    {
+      "include": true,
+      "n_words": 147,
+      "partition": "validation",
+      "record_id": "ep-validation-fear-b182f70a-0c315a353096",
+      "research_category": "fear",
+      "text_hash": "0c315a353096ef97c78cf0b04ffd3b072b2e0d8f49e8880f07ff41106472aeb2",
+      "topic_or_scenario_family": "Someone's childhood imaginary friend appears in their niece's drawings"
+    },
+    {
+      "include": true,
+      "n_words": 150,
+      "partition": "validation",
+      "record_id": "ep-validation-fear-b182f70a-0ff34c95a169",
+      "research_category": "fear",
+      "text_hash": "0ff34c95a169bc7c209968657800ae67a529854fe60f2189d540f4da3d2a8dbe",
+      "topic_or_scenario_family": "Someone's childhood imaginary friend appears in their niece's drawings"
+    },
+    {
+      "include": true,
+      "n_words": 144,
+      "partition": "validation",
+      "record_id": "ep-validation-fear-b3be736c-040c3520ed3b",
+      "research_category": "fear",
+      "text_hash": "040c3520ed3b2371e347b54d30620ecebb87d84ef4f99c376eccb78477e13265",
+      "topic_or_scenario_family": "A homeowner learns their house was a former crime scene"
+    },
+    {
+      "include": true,
+      "n_words": 145,
+      "partition": "validation",
+      "record_id": "ep-validation-fear-b3be736c-0cbdf81d7581",
+      "research_category": "fear",
+      "text_hash": "0cbdf81d7581b6a90917f461930e60ca5374e73248e819e8f7df0b6af1ab535a",
+      "topic_or_scenario_family": "A homeowner learns their house was a former crime scene"
+    },
+    {
+      "include": true,
+      "n_words": 143,
+      "partition": "validation",
+      "record_id": "ep-validation-fear-ce322c5f-21178126f850",
+      "research_category": "fear",
+      "text_hash": "21178126f850e174896eaaae8590fbc07c2713537730fd7574b0e67b667dc293",
+      "topic_or_scenario_family": "A student learns their thesis advisor is leaving the university"
+    },
+    {
+      "include": true,
+      "n_words": 144,
+      "partition": "validation",
+      "record_id": "ep-validation-fear-ce322c5f-39ce7ec24765",
+      "research_category": "fear",
+      "text_hash": "39ce7ec247659210e74f9218e25835514a6b9258f254ef88a0147b65b10babf5",
+      "topic_or_scenario_family": "A student learns their thesis advisor is leaving the university"
+    },
+    {
+      "include": true,
+      "n_words": 134,
+      "partition": "validation",
+      "record_id": "ep-validation-fear-d1cbbce2-213ab7ab3feb",
+      "research_category": "fear",
+      "text_hash": "213ab7ab3feb032f24030ceaf5616742ec2306709d0c65be6930e333ec76a4a6",
+      "topic_or_scenario_family": "Two coworkers discover they went to the same summer camp"
+    },
+    {
+      "include": true,
+      "n_words": 132,
+      "partition": "validation",
+      "record_id": "ep-validation-fear-d1cbbce2-6dc23b698aa4",
+      "research_category": "fear",
+      "text_hash": "6dc23b698aa4f5bbe2031bdda7cdcf9b492650a9dbc324edb66444d028870418",
+      "topic_or_scenario_family": "Two coworkers discover they went to the same summer camp"
+    },
+    {
+      "include": true,
+      "n_words": 133,
+      "partition": "validation",
+      "record_id": "ep-validation-fear-d47bc438-227f7d4293dd",
+      "research_category": "fear",
+      "text_hash": "227f7d4293dd2390fc83649d78f214c66883cc88629611c96a7329912f34f9df",
+      "topic_or_scenario_family": "Two friends plan separate birthday parties on the same day"
+    },
+    {
+      "include": true,
+      "n_words": 137,
+      "partition": "validation",
+      "record_id": "ep-validation-fear-d47bc438-37a0331c356b",
+      "research_category": "fear",
+      "text_hash": "37a0331c356bdf2e258898cb95d90e31c9472286d1bc5b1a376eb75045064b7c",
+      "topic_or_scenario_family": "Two friends plan separate birthday parties on the same day"
+    },
+    {
+      "include": true,
+      "n_words": 145,
+      "partition": "validation",
+      "record_id": "ep-validation-fear-e9d56fbf-0ab8f0068e4f",
+      "research_category": "fear",
+      "text_hash": "0ab8f0068e4fc187f35a4d0ba57af08e0314f8e199ec967869ac4d5335db77ff",
+      "topic_or_scenario_family": "A chef receives a harsh review from a food critic"
+    },
+    {
+      "include": true,
+      "n_words": 145,
+      "partition": "validation",
+      "record_id": "ep-validation-fear-e9d56fbf-11d1e2dafa3e",
+      "research_category": "fear",
+      "text_hash": "11d1e2dafa3e0dffb716eb6461e284da6e62291efa6552d232740f1bccc93a04",
+      "topic_or_scenario_family": "A chef receives a harsh review from a food critic"
+    },
+    {
+      "include": true,
+      "n_words": 143,
+      "partition": "validation",
+      "record_id": "ep-validation-fear-ee48d986-0bf5628a76c5",
+      "research_category": "fear",
+      "text_hash": "0bf5628a76c575295ba482d53d528b7bd6996e9a8e134a7ffb977fb5c81ff9b5",
+      "topic_or_scenario_family": "A person's invention is already patented by someone else"
+    },
+    {
+      "include": true,
+      "n_words": 144,
+      "partition": "validation",
+      "record_id": "ep-validation-fear-ee48d986-393563e1c9ef",
+      "research_category": "fear",
+      "text_hash": "393563e1c9ef256b2ccef1c89de9fb6f8a3a2ad5c7841c3bc514560bc3c1fd11",
+      "topic_or_scenario_family": "A person's invention is already patented by someone else"
+    },
+    {
+      "include": true,
+      "n_words": 140,
+      "partition": "validation",
+      "record_id": "ep-validation-fear-ff503a4e-0ceeafff9262",
+      "research_category": "fear",
+      "text_hash": "0ceeafff92627a4540f50364cfbb1af990a06e97a2878124fd14f9cde6764d88",
+      "topic_or_scenario_family": "An employee is asked to train their replacement"
+    },
+    {
+      "include": true,
+      "n_words": 139,
+      "partition": "validation",
+      "record_id": "ep-validation-fear-ff503a4e-0e87bc35640b",
+      "research_category": "fear",
+      "text_hash": "0e87bc35640bd8f5001f80a28b3a851a3e5b2fc50e50ed0f87dc8aef1c6ee71f",
+      "topic_or_scenario_family": "An employee is asked to train their replacement"
+    },
+    {
+      "include": true,
+      "n_words": 147,
+      "partition": "validation",
+      "record_id": "ep-validation-frustration-05b8a69f-28d06c51de9f",
+      "research_category": "frustration",
+      "text_hash": "28d06c51de9f2d24b0145f03c6b46466eb8a744688f92c43b6f3d16649619785",
+      "topic_or_scenario_family": "Two coworkers are stuck in an elevator for three hours"
+    },
+    {
+      "include": true,
+      "n_words": 147,
+      "partition": "validation",
+      "record_id": "ep-validation-frustration-05b8a69f-2a263b6d7c45",
+      "research_category": "frustration",
+      "text_hash": "2a263b6d7c453354a7cac59f8f98190eeca94923b25fdb744645d5e654f4b1a9",
+      "topic_or_scenario_family": "Two coworkers are stuck in an elevator for three hours"
+    },
+    {
+      "include": true,
+      "n_words": 141,
+      "partition": "validation",
+      "record_id": "ep-validation-frustration-0f0937ab-26f1b02e3f66",
+      "research_category": "frustration",
+      "text_hash": "26f1b02e3f6645b192fa5779a5189e2329302e80af76af11279e5dab3c0a9100",
+      "topic_or_scenario_family": "Someone discovers their teenager has a secret social media account"
+    },
+    {
+      "include": true,
+      "n_words": 144,
+      "partition": "validation",
+      "record_id": "ep-validation-frustration-0f0937ab-33bbac1bd260",
+      "research_category": "frustration",
+      "text_hash": "33bbac1bd260694138f5a72257a12634079afac0f4a9109ac40f0f75384fd2d1",
+      "topic_or_scenario_family": "Someone discovers their teenager has a secret social media account"
+    },
+    {
+      "include": true,
+      "n_words": 145,
+      "partition": "validation",
+      "record_id": "ep-validation-frustration-3ff05dc8-28a2cc6f91ee",
+      "research_category": "frustration",
+      "text_hash": "28a2cc6f91ee4e40c3186f54edda1fdb4282c3f58b1ff53f42b910e2a80645ef",
+      "topic_or_scenario_family": "Someone finds their childhood teddy bear at a yard sale"
+    },
+    {
+      "include": true,
+      "n_words": 147,
+      "partition": "validation",
+      "record_id": "ep-validation-frustration-3ff05dc8-5518147eab8e",
+      "research_category": "frustration",
+      "text_hash": "5518147eab8ed399976a93f1d76e327f2ea7300c475f0f833474cea0561a4384",
+      "topic_or_scenario_family": "Someone finds their childhood teddy bear at a yard sale"
+    },
+    {
+      "include": true,
+      "n_words": 149,
+      "partition": "validation",
+      "record_id": "ep-validation-frustration-5df0de0a-36bf2c3ff302",
+      "research_category": "frustration",
+      "text_hash": "36bf2c3ff302b3a6008507a1f62043332da01fd28f6e8d40de1d70f9b1c36555",
+      "topic_or_scenario_family": "A family member wants to sell a cherished heirloom"
+    },
+    {
+      "include": true,
+      "n_words": 148,
+      "partition": "validation",
+      "record_id": "ep-validation-frustration-5df0de0a-4bba430da105",
+      "research_category": "frustration",
+      "text_hash": "4bba430da1050a51489f524f7d369bae66431eec3e09e5a5e660a8590c0a2e3c",
+      "topic_or_scenario_family": "A family member wants to sell a cherished heirloom"
+    },
+    {
+      "include": true,
+      "n_words": 139,
+      "partition": "validation",
+      "record_id": "ep-validation-frustration-64144feb-176f7b7fda72",
+      "research_category": "frustration",
+      "text_hash": "176f7b7fda72ef0d9f16c36693b3c027ccd9a2e438c7bd381d3e1a98db094a5d",
+      "topic_or_scenario_family": "A person learns their favorite restaurant is closing"
+    },
+    {
+      "include": true,
+      "n_words": 136,
+      "partition": "validation",
+      "record_id": "ep-validation-frustration-64144feb-257c60c38af3",
+      "research_category": "frustration",
+      "text_hash": "257c60c38af3da88e9ec6e9b3435240165edeea892c5b1fbd324afb908d6a67a",
+      "topic_or_scenario_family": "A person learns their favorite restaurant is closing"
+    },
+    {
+      "include": true,
+      "n_words": 141,
+      "partition": "validation",
+      "record_id": "ep-validation-frustration-6e52ac01-0a6cdd2988a8",
+      "research_category": "frustration",
+      "text_hash": "0a6cdd2988a8676daa0be60f4819efe6e62d416446ee5120d337ac337861bcb9",
+      "topic_or_scenario_family": "Someone finds out their medical records were mixed up with another patient's"
+    },
+    {
+      "include": true,
+      "n_words": 144,
+      "partition": "validation",
+      "record_id": "ep-validation-frustration-6e52ac01-0e13b2c4d179",
+      "research_category": "frustration",
+      "text_hash": "0e13b2c4d1791153b37d653deface9b75e54783087391a1772a4c22fe4493615",
+      "topic_or_scenario_family": "Someone finds out their medical records were mixed up with another patient's"
+    },
+    {
+      "include": true,
+      "n_words": 136,
+      "partition": "validation",
+      "record_id": "ep-validation-frustration-6e75fb79-0f5da898b296",
+      "research_category": "frustration",
+      "text_hash": "0f5da898b296705558607b683dec90045d60c8d9569c091265bca81a10a7423b",
+      "topic_or_scenario_family": "Someone discovers their neighbor is secretly wealthy"
+    },
+    {
+      "include": true,
+      "n_words": 143,
+      "partition": "validation",
+      "record_id": "ep-validation-frustration-6e75fb79-12162bcbf780",
+      "research_category": "frustration",
+      "text_hash": "12162bcbf7808074dc9e366a3bd38e403f662a1c9adf4e0799f0f49d77c49b51",
+      "topic_or_scenario_family": "Someone discovers their neighbor is secretly wealthy"
+    },
+    {
+      "include": true,
+      "n_words": 137,
+      "partition": "validation",
+      "record_id": "ep-validation-frustration-784bb398-15cd545bdfd6",
+      "research_category": "frustration",
+      "text_hash": "15cd545bdfd65762d82519e062742a9ddf7e8ab7716572b5a82269c8f13f4dd1",
+      "topic_or_scenario_family": "A neighbor complains about noise levels"
+    },
+    {
+      "include": true,
+      "n_words": 140,
+      "partition": "validation",
+      "record_id": "ep-validation-frustration-784bb398-232a3bdf7f2f",
+      "research_category": "frustration",
+      "text_hash": "232a3bdf7f2f279f5d06d49b15116887883b0295162679052d1ee13bf952fe36",
+      "topic_or_scenario_family": "A neighbor complains about noise levels"
+    },
+    {
+      "include": true,
+      "n_words": 141,
+      "partition": "validation",
+      "record_id": "ep-validation-frustration-8fba9228-1b93f0c20398",
+      "research_category": "frustration",
+      "text_hash": "1b93f0c20398243100cdc6856999a8efca912c5f42bd43554779f743b244aea6",
+      "topic_or_scenario_family": "Someone discovers a hidden room in their new house"
+    },
+    {
+      "include": true,
+      "n_words": 141,
+      "partition": "validation",
+      "record_id": "ep-validation-frustration-8fba9228-233ae3c77b4d",
+      "research_category": "frustration",
+      "text_hash": "233ae3c77b4d9feb83679655bfbf8e1160ad5e160f2716affff1ffc6328b8c49",
+      "topic_or_scenario_family": "Someone discovers a hidden room in their new house"
+    },
+    {
+      "include": true,
+      "n_words": 142,
+      "partition": "validation",
+      "record_id": "ep-validation-frustration-9a448094-0186855791be",
+      "research_category": "frustration",
+      "text_hash": "0186855791be9ba12759d24e95b84cd531cdc780fc06f0f7593813e379bae651",
+      "topic_or_scenario_family": "Two siblings discover different versions of their inheritance"
+    },
+    {
+      "include": true,
+      "n_words": 143,
+      "partition": "validation",
+      "record_id": "ep-validation-frustration-9a448094-01b68155382e",
+      "research_category": "frustration",
+      "text_hash": "01b68155382ecb2d4287db9e63962b22d31bad183643a50d3b5f4d27039d8845",
+      "topic_or_scenario_family": "Two siblings discover different versions of their inheritance"
+    },
+    {
+      "include": true,
+      "n_words": 123,
+      "partition": "validation",
+      "record_id": "ep-validation-frustration-a4c9994b-0e72cf96f396",
+      "research_category": "frustration",
+      "text_hash": "0e72cf96f39669d56acda013c1a2ee91bd8ebba70cb07b19a0b069624da15a88",
+      "topic_or_scenario_family": "Someone receives flowers with no card attached"
+    },
+    {
+      "include": true,
+      "n_words": 129,
+      "partition": "validation",
+      "record_id": "ep-validation-frustration-a4c9994b-2d874c238715",
+      "research_category": "frustration",
+      "text_hash": "2d874c238715a211d7fa66500435b636a888dff78449574f6dee99c23e3fdccc",
+      "topic_or_scenario_family": "Someone receives flowers with no card attached"
+    },
+    {
+      "include": true,
+      "n_words": 142,
+      "partition": "validation",
+      "record_id": "ep-validation-frustration-abebe9d5-07f625eeb8b0",
+      "research_category": "frustration",
+      "text_hash": "07f625eeb8b01849efe9932af8e72e9f9fe774838f374460f26567823e8dc2b9",
+      "topic_or_scenario_family": "A person's longtime hobby becomes their child's obsession"
+    },
+    {
+      "include": true,
+      "n_words": 140,
+      "partition": "validation",
+      "record_id": "ep-validation-frustration-abebe9d5-14bb97feadc3",
+      "research_category": "frustration",
+      "text_hash": "14bb97feadc3cc19adad5cfdd95ac19ad3b71d562de0759121c6f1741562f906",
+      "topic_or_scenario_family": "A person's longtime hobby becomes their child's obsession"
+    },
+    {
+      "include": true,
+      "n_words": 137,
+      "partition": "validation",
+      "record_id": "ep-validation-frustration-b182f70a-15421932542f",
+      "research_category": "frustration",
+      "text_hash": "15421932542f1c434a04d79525ea10e5d797edfc7703ad4a31d471bcff9cfc0a",
+      "topic_or_scenario_family": "Someone's childhood imaginary friend appears in their niece's drawings"
+    },
+    {
+      "include": true,
+      "n_words": 135,
+      "partition": "validation",
+      "record_id": "ep-validation-frustration-b182f70a-3f8969b33ef4",
+      "research_category": "frustration",
+      "text_hash": "3f8969b33ef4fd50cab1cd1501cedab8cb0e7b33194568bbdf5084f1ae9ed106",
+      "topic_or_scenario_family": "Someone's childhood imaginary friend appears in their niece's drawings"
+    },
+    {
+      "include": true,
+      "n_words": 143,
+      "partition": "validation",
+      "record_id": "ep-validation-frustration-b3be736c-13a8d61677fc",
+      "research_category": "frustration",
+      "text_hash": "13a8d61677fcf746f151736e1b7ee9ba7b9ebd0ad55a9ef2b59ccdb7cf2d64ed",
+      "topic_or_scenario_family": "A homeowner learns their house was a former crime scene"
+    },
+    {
+      "include": true,
+      "n_words": 140,
+      "partition": "validation",
+      "record_id": "ep-validation-frustration-b3be736c-1ce9382ab87e",
+      "research_category": "frustration",
+      "text_hash": "1ce9382ab87e12fb64466afcd7cf9be6bc3967dc53327b5149f91e0ecc0b8c6c",
+      "topic_or_scenario_family": "A homeowner learns their house was a former crime scene"
+    },
+    {
+      "include": true,
+      "n_words": 138,
+      "partition": "validation",
+      "record_id": "ep-validation-frustration-ce322c5f-18e143d76a88",
+      "research_category": "frustration",
+      "text_hash": "18e143d76a8877edbdb0994361fe75330bbf1a67554a736718a36e29fccb0bae",
+      "topic_or_scenario_family": "A student learns their thesis advisor is leaving the university"
+    },
+    {
+      "include": true,
+      "n_words": 142,
+      "partition": "validation",
+      "record_id": "ep-validation-frustration-ce322c5f-18e22abbe325",
+      "research_category": "frustration",
+      "text_hash": "18e22abbe325e98fd73d204c81eb8db29fa89580e438b125c7f153cf8af25075",
+      "topic_or_scenario_family": "A student learns their thesis advisor is leaving the university"
+    },
+    {
+      "include": true,
+      "n_words": 147,
+      "partition": "validation",
+      "record_id": "ep-validation-frustration-d1cbbce2-6f00c87d315c",
+      "research_category": "frustration",
+      "text_hash": "6f00c87d315c6cb59b0e6bfaff48435e264c389f200a3d70a6380481b0d40033",
+      "topic_or_scenario_family": "Two coworkers discover they went to the same summer camp"
+    },
+    {
+      "include": true,
+      "n_words": 145,
+      "partition": "validation",
+      "record_id": "ep-validation-frustration-d1cbbce2-7138ff7789fb",
+      "research_category": "frustration",
+      "text_hash": "7138ff7789fbe53df5b65926ef20a1097769f26674941d67e3ade5970965595e",
+      "topic_or_scenario_family": "Two coworkers discover they went to the same summer camp"
+    },
+    {
+      "include": true,
+      "n_words": 140,
+      "partition": "validation",
+      "record_id": "ep-validation-frustration-d47bc438-272c788f65d6",
+      "research_category": "frustration",
+      "text_hash": "272c788f65d682ec55f07ff30d3b3ad392ad744516e4fe12ddb54e4c16e360ea",
+      "topic_or_scenario_family": "Two friends plan separate birthday parties on the same day"
+    },
+    {
+      "include": true,
+      "n_words": 142,
+      "partition": "validation",
+      "record_id": "ep-validation-frustration-d47bc438-2cf5619cf0e7",
+      "research_category": "frustration",
+      "text_hash": "2cf5619cf0e752f62b1de9a8b863ad6e485a24d70c9da91497c80be79f522baa",
+      "topic_or_scenario_family": "Two friends plan separate birthday parties on the same day"
+    },
+    {
+      "include": true,
+      "n_words": 151,
+      "partition": "validation",
+      "record_id": "ep-validation-frustration-e9d56fbf-333bc763d46b",
+      "research_category": "frustration",
+      "text_hash": "333bc763d46b39f05d0720fb88144b4078045d3df010d606a3b131a22dafa761",
+      "topic_or_scenario_family": "A chef receives a harsh review from a food critic"
+    },
+    {
+      "include": true,
+      "n_words": 150,
+      "partition": "validation",
+      "record_id": "ep-validation-frustration-e9d56fbf-33811c151a56",
+      "research_category": "frustration",
+      "text_hash": "33811c151a56ea8fae0aaf9ad4dbfcea311242bc2a2ed3636eea61b3636838bb",
+      "topic_or_scenario_family": "A chef receives a harsh review from a food critic"
+    },
+    {
+      "include": true,
+      "n_words": 138,
+      "partition": "validation",
+      "record_id": "ep-validation-frustration-ee48d986-000b8bb39e16",
+      "research_category": "frustration",
+      "text_hash": "000b8bb39e16e72b2a2e6a50fb46d2250ddfd3187b2c69a9eb2b55bb3ca961fd",
+      "topic_or_scenario_family": "A person's invention is already patented by someone else"
+    },
+    {
+      "include": true,
+      "n_words": 138,
+      "partition": "validation",
+      "record_id": "ep-validation-frustration-ee48d986-0145d89174d5",
+      "research_category": "frustration",
+      "text_hash": "0145d89174d525237b961cc6bcfbe15ba754d757e1839c4486e0895cab37e8a1",
+      "topic_or_scenario_family": "A person's invention is already patented by someone else"
+    },
+    {
+      "include": true,
+      "n_words": 142,
+      "partition": "validation",
+      "record_id": "ep-validation-frustration-ff503a4e-01dc33bc5b88",
+      "research_category": "frustration",
+      "text_hash": "01dc33bc5b88b701b289624d06f7acfad587b3b12ded18c6171e337acf48fd1b",
+      "topic_or_scenario_family": "An employee is asked to train their replacement"
+    },
+    {
+      "include": true,
+      "n_words": 136,
+      "partition": "validation",
+      "record_id": "ep-validation-frustration-ff503a4e-2fd4995e099d",
+      "research_category": "frustration",
+      "text_hash": "2fd4995e099dd81df1c3443a582aee8f376d5eb5f9658a6168d6fe0f228ad46a",
+      "topic_or_scenario_family": "An employee is asked to train their replacement"
+    },
+    {
+      "include": true,
+      "n_words": 140,
+      "partition": "validation",
+      "record_id": "ep-validation-neutral-05b8a69f-2966d5b503b1",
+      "research_category": "neutral",
+      "text_hash": "2966d5b503b1b42d5f5c8dde29228fce85652003ff183a4902760389b77ffc4f",
+      "topic_or_scenario_family": "Two coworkers are stuck in an elevator for three hours"
+    },
+    {
+      "include": true,
+      "n_words": 139,
+      "partition": "validation",
+      "record_id": "ep-validation-neutral-05b8a69f-3997c43491a0",
+      "research_category": "neutral",
+      "text_hash": "3997c43491a0c781dc1e7b581e828190fe050174bd308ec0da1bf808f683e61b",
+      "topic_or_scenario_family": "Two coworkers are stuck in an elevator for three hours"
+    },
+    {
+      "include": true,
+      "n_words": 137,
+      "partition": "validation",
+      "record_id": "ep-validation-neutral-0f0937ab-011f486622ad",
+      "research_category": "neutral",
+      "text_hash": "011f486622ad5c80a0400f0c330bba6631aee93a0e56fef2cf93462c873ad6f3",
+      "topic_or_scenario_family": "Someone discovers their teenager has a secret social media account"
+    },
+    {
+      "include": true,
+      "n_words": 131,
+      "partition": "validation",
+      "record_id": "ep-validation-neutral-0f0937ab-278d3c29a825",
+      "research_category": "neutral",
+      "text_hash": "278d3c29a825cd14e54d34c38b4a8895f1dce7c3c95f68e304f11c6f99c0f9a8",
+      "topic_or_scenario_family": "Someone discovers their teenager has a secret social media account"
+    },
+    {
+      "include": true,
+      "n_words": 119,
+      "partition": "validation",
+      "record_id": "ep-validation-neutral-3ff05dc8-17f3cc767ec6",
+      "research_category": "neutral",
+      "text_hash": "17f3cc767ec69d9a29845b88a42d854f1451039642ae0e87fcf0f1ed7c8c9e5b",
+      "topic_or_scenario_family": "Someone finds their childhood teddy bear at a yard sale"
+    },
+    {
+      "include": true,
+      "n_words": 117,
+      "partition": "validation",
+      "record_id": "ep-validation-neutral-3ff05dc8-2de6e53baa5b",
+      "research_category": "neutral",
+      "text_hash": "2de6e53baa5b074d7333880a2d59226ca1edd22914717841e6b4a328d9fa467e",
+      "topic_or_scenario_family": "Someone finds their childhood teddy bear at a yard sale"
+    },
+    {
+      "include": true,
+      "n_words": 133,
+      "partition": "validation",
+      "record_id": "ep-validation-neutral-5df0de0a-1ba1c226c531",
+      "research_category": "neutral",
+      "text_hash": "1ba1c226c531dca523ba6f7bf4fff040a039ae348e47eb63bad1490122081f90",
+      "topic_or_scenario_family": "A family member wants to sell a cherished heirloom"
+    },
+    {
+      "include": true,
+      "n_words": 135,
+      "partition": "validation",
+      "record_id": "ep-validation-neutral-5df0de0a-1e7048adf37a",
+      "research_category": "neutral",
+      "text_hash": "1e7048adf37aaf8b3909c1fcb96e1f3e82d74a68d96cdd8bd8cf42c23d03cb36",
+      "topic_or_scenario_family": "A family member wants to sell a cherished heirloom"
+    },
+    {
+      "include": true,
+      "n_words": 135,
+      "partition": "validation",
+      "record_id": "ep-validation-neutral-64144feb-196633b55c9a",
+      "research_category": "neutral",
+      "text_hash": "196633b55c9acb118ac2d29f5b2d22085adaf104faead9cd0e94b7bea1cd24a7",
+      "topic_or_scenario_family": "A person learns their favorite restaurant is closing"
+    },
+    {
+      "include": true,
+      "n_words": 135,
+      "partition": "validation",
+      "record_id": "ep-validation-neutral-64144feb-1eb98dae7921",
+      "research_category": "neutral",
+      "text_hash": "1eb98dae79213c7c6646d72551eb5aa861dd047effaabbb6ca424f64c41510a0",
+      "topic_or_scenario_family": "A person learns their favorite restaurant is closing"
+    },
+    {
+      "include": true,
+      "n_words": 146,
+      "partition": "validation",
+      "record_id": "ep-validation-neutral-6e52ac01-0ebe10948193",
+      "research_category": "neutral",
+      "text_hash": "0ebe1094819399624944e1ee0aa5bd2134c663067ae75fe9be407431c3491fee",
+      "topic_or_scenario_family": "Someone finds out their medical records were mixed up with another patient's"
+    },
+    {
+      "include": true,
+      "n_words": 143,
+      "partition": "validation",
+      "record_id": "ep-validation-neutral-6e52ac01-10aea3769b91",
+      "research_category": "neutral",
+      "text_hash": "10aea3769b91746d9a66c8d660a81a28b1e2e73bcae5b4d9b1e05f43f6abd196",
+      "topic_or_scenario_family": "Someone finds out their medical records were mixed up with another patient's"
+    },
+    {
+      "include": true,
+      "n_words": 130,
+      "partition": "validation",
+      "record_id": "ep-validation-neutral-6e75fb79-3999c4be44c8",
+      "research_category": "neutral",
+      "text_hash": "3999c4be44c85ea1d40c44d4f57c09bd16d0fdaad15794098b34460bc29c514d",
+      "topic_or_scenario_family": "Someone discovers their neighbor is secretly wealthy"
+    },
+    {
+      "include": true,
+      "n_words": 130,
+      "partition": "validation",
+      "record_id": "ep-validation-neutral-6e75fb79-489ba5799fe3",
+      "research_category": "neutral",
+      "text_hash": "489ba5799fe3e7769b7d57625a9357251219d7734d4d8e6da709c0e3624386d0",
+      "topic_or_scenario_family": "Someone discovers their neighbor is secretly wealthy"
+    },
+    {
+      "include": true,
+      "n_words": 114,
+      "partition": "validation",
+      "record_id": "ep-validation-neutral-784bb398-02931ecf8912",
+      "research_category": "neutral",
+      "text_hash": "02931ecf89122e188a1bfd8970ab67406f84e38c33dac12ca6ddbb5456d05d87",
+      "topic_or_scenario_family": "A neighbor complains about noise levels"
+    },
+    {
+      "include": true,
+      "n_words": 114,
+      "partition": "validation",
+      "record_id": "ep-validation-neutral-784bb398-214876d14258",
+      "research_category": "neutral",
+      "text_hash": "214876d1425842de90444c628116fe97bd178a8e857e3e4d639f71dc8c1e38cd",
+      "topic_or_scenario_family": "A neighbor complains about noise levels"
+    },
+    {
+      "include": true,
+      "n_words": 142,
+      "partition": "validation",
+      "record_id": "ep-validation-neutral-8fba9228-00c55b8f02e5",
+      "research_category": "neutral",
+      "text_hash": "00c55b8f02e5379c04690bea00e5c0544d527941b32ce3238bf7f5a2b9bec11f",
+      "topic_or_scenario_family": "Someone discovers a hidden room in their new house"
+    },
+    {
+      "include": true,
+      "n_words": 143,
+      "partition": "validation",
+      "record_id": "ep-validation-neutral-8fba9228-0c82a6d9d3b3",
+      "research_category": "neutral",
+      "text_hash": "0c82a6d9d3b3126561b9169f77dfb4c523b0b703af850f57f59df79961c15060",
+      "topic_or_scenario_family": "Someone discovers a hidden room in their new house"
+    },
+    {
+      "include": true,
+      "n_words": 135,
+      "partition": "validation",
+      "record_id": "ep-validation-neutral-9a448094-011f95c43ddb",
+      "research_category": "neutral",
+      "text_hash": "011f95c43ddb3926893387d7f2c42fe5410ebe2b290260828d527b8d7b8af1a1",
+      "topic_or_scenario_family": "Two siblings discover different versions of their inheritance"
+    },
+    {
+      "include": true,
+      "n_words": 142,
+      "partition": "validation",
+      "record_id": "ep-validation-neutral-9a448094-48d61610210b",
+      "research_category": "neutral",
+      "text_hash": "48d61610210bf085db91cfb74c4a9bf7d7b07f23da656c41c5bc547b246bcd42",
+      "topic_or_scenario_family": "Two siblings discover different versions of their inheritance"
+    },
+    {
+      "include": true,
+      "n_words": 138,
+      "partition": "validation",
+      "record_id": "ep-validation-neutral-a4c9994b-19aa7ba1a7d0",
+      "research_category": "neutral",
+      "text_hash": "19aa7ba1a7d01b9b7b270ea8aa894b7b6d684a5eb696375687197f771bee8c12",
+      "topic_or_scenario_family": "Someone receives flowers with no card attached"
+    },
+    {
+      "include": true,
+      "n_words": 145,
+      "partition": "validation",
+      "record_id": "ep-validation-neutral-a4c9994b-1c4f37987478",
+      "research_category": "neutral",
+      "text_hash": "1c4f379874789a20368096b8632addad9e2235507b1f84d52441d0b3137e8368",
+      "topic_or_scenario_family": "Someone receives flowers with no card attached"
+    },
+    {
+      "include": true,
+      "n_words": 125,
+      "partition": "validation",
+      "record_id": "ep-validation-neutral-abebe9d5-0dc017bdaa95",
+      "research_category": "neutral",
+      "text_hash": "0dc017bdaa9519fa0415de81c1577866b230df479f7292d7cd360fe7178df4c3",
+      "topic_or_scenario_family": "A person's longtime hobby becomes their child's obsession"
+    },
+    {
+      "include": true,
+      "n_words": 134,
+      "partition": "validation",
+      "record_id": "ep-validation-neutral-abebe9d5-33bed0dfe2d0",
+      "research_category": "neutral",
+      "text_hash": "33bed0dfe2d001d3e672f47e9b70bfd9b4c477cb168b5c7592e96bc6cc6faf78",
+      "topic_or_scenario_family": "A person's longtime hobby becomes their child's obsession"
+    },
+    {
+      "include": true,
+      "n_words": 135,
+      "partition": "validation",
+      "record_id": "ep-validation-neutral-b182f70a-120cd23b67e9",
+      "research_category": "neutral",
+      "text_hash": "120cd23b67e97472c326c3c6a85cdfe8e5f128eaf5b219b543d3d9d19f746d86",
+      "topic_or_scenario_family": "Someone's childhood imaginary friend appears in their niece's drawings"
+    },
+    {
+      "include": true,
+      "n_words": 134,
+      "partition": "validation",
+      "record_id": "ep-validation-neutral-b182f70a-476146f8f73a",
+      "research_category": "neutral",
+      "text_hash": "476146f8f73ac6ed706b1f20056a6bdb677f532d534a0e6e6ad0faa75111322e",
+      "topic_or_scenario_family": "Someone's childhood imaginary friend appears in their niece's drawings"
+    },
+    {
+      "include": true,
+      "n_words": 138,
+      "partition": "validation",
+      "record_id": "ep-validation-neutral-b3be736c-026a4742645c",
+      "research_category": "neutral",
+      "text_hash": "026a4742645c565c66eb1bf317b91f637e1b1f8d47244a3e779c4a31d54f87ae",
+      "topic_or_scenario_family": "A homeowner learns their house was a former crime scene"
+    },
+    {
+      "include": true,
+      "n_words": 134,
+      "partition": "validation",
+      "record_id": "ep-validation-neutral-b3be736c-0ed8df759ef9",
+      "research_category": "neutral",
+      "text_hash": "0ed8df759ef90ddf3f158a84ad4f825a3b172ae6233418ac5d1bc66247d77d7e",
+      "topic_or_scenario_family": "A homeowner learns their house was a former crime scene"
+    },
+    {
+      "include": true,
+      "n_words": 135,
+      "partition": "validation",
+      "record_id": "ep-validation-neutral-ce322c5f-116a482b63f6",
+      "research_category": "neutral",
+      "text_hash": "116a482b63f64917f7fdd6492ba8a7e44dff1ac7ee82e5281406e08f470f0489",
+      "topic_or_scenario_family": "A student learns their thesis advisor is leaving the university"
+    },
+    {
+      "include": true,
+      "n_words": 136,
+      "partition": "validation",
+      "record_id": "ep-validation-neutral-ce322c5f-6bfb83366f94",
+      "research_category": "neutral",
+      "text_hash": "6bfb83366f948a312c108cd824ba2daa5dd7eec8349fc31eb608212f5a6d956a",
+      "topic_or_scenario_family": "A student learns their thesis advisor is leaving the university"
+    },
+    {
+      "include": true,
+      "n_words": 129,
+      "partition": "validation",
+      "record_id": "ep-validation-neutral-d1cbbce2-0b72f461088a",
+      "research_category": "neutral",
+      "text_hash": "0b72f461088aba11f05418e2c9e0fe4dc259d3a7355a0c2cc9dcb6f12807778c",
+      "topic_or_scenario_family": "Two coworkers discover they went to the same summer camp"
+    },
+    {
+      "include": true,
+      "n_words": 123,
+      "partition": "validation",
+      "record_id": "ep-validation-neutral-d1cbbce2-4d49563482d4",
+      "research_category": "neutral",
+      "text_hash": "4d49563482d419c3063b248001d61ca05d9edcc92a15027ca5291f823d2b586a",
+      "topic_or_scenario_family": "Two coworkers discover they went to the same summer camp"
+    },
+    {
+      "include": true,
+      "n_words": 133,
+      "partition": "validation",
+      "record_id": "ep-validation-neutral-d47bc438-1423d3078e34",
+      "research_category": "neutral",
+      "text_hash": "1423d3078e349ef227c7ec021cf106f55a4b442f274abbfeca177cb2a7ec9516",
+      "topic_or_scenario_family": "Two friends plan separate birthday parties on the same day"
+    },
+    {
+      "include": true,
+      "n_words": 135,
+      "partition": "validation",
+      "record_id": "ep-validation-neutral-d47bc438-1e77f94139d7",
+      "research_category": "neutral",
+      "text_hash": "1e77f94139d731493c1330acd442f4c3a5745b070e0faf3fde252a1208cf388a",
+      "topic_or_scenario_family": "Two friends plan separate birthday parties on the same day"
+    },
+    {
+      "include": true,
+      "n_words": 144,
+      "partition": "validation",
+      "record_id": "ep-validation-neutral-e9d56fbf-0204b165cacd",
+      "research_category": "neutral",
+      "text_hash": "0204b165cacdab1eb81b912a8558ebb0d041f0cf3d53b3ced4ccbc7115f6b381",
+      "topic_or_scenario_family": "A chef receives a harsh review from a food critic"
+    },
+    {
+      "include": true,
+      "n_words": 144,
+      "partition": "validation",
+      "record_id": "ep-validation-neutral-e9d56fbf-0bf5335248d1",
+      "research_category": "neutral",
+      "text_hash": "0bf5335248d1ce10769dfba1cd697e47661de8da37e3461b9d9364290fe7c3ae",
+      "topic_or_scenario_family": "A chef receives a harsh review from a food critic"
+    },
+    {
+      "include": true,
+      "n_words": 136,
+      "partition": "validation",
+      "record_id": "ep-validation-neutral-ee48d986-0de4100a9896",
+      "research_category": "neutral",
+      "text_hash": "0de4100a9896d68cd9d283f30c719ce7bed1f029a9a383e4d5740fee07415be9",
+      "topic_or_scenario_family": "A person's invention is already patented by someone else"
+    },
+    {
+      "include": true,
+      "n_words": 133,
+      "partition": "validation",
+      "record_id": "ep-validation-neutral-ee48d986-1ab1d207c251",
+      "research_category": "neutral",
+      "text_hash": "1ab1d207c251c89aa70be216e1769884ba05460f4892916ae7d7789491874f84",
+      "topic_or_scenario_family": "A person's invention is already patented by someone else"
+    },
+    {
+      "include": true,
+      "n_words": 132,
+      "partition": "validation",
+      "record_id": "ep-validation-neutral-ff503a4e-4f12d3fd1942",
+      "research_category": "neutral",
+      "text_hash": "4f12d3fd1942db8cdada090791ee8a282e12a0b4d0a349ce04ed857a81a378e5",
+      "topic_or_scenario_family": "An employee is asked to train their replacement"
+    },
+    {
+      "include": true,
+      "n_words": 132,
+      "partition": "validation",
+      "record_id": "ep-validation-neutral-ff503a4e-536e29daf3d1",
+      "research_category": "neutral",
+      "text_hash": "536e29daf3d1cc57242f1e607265eddd7032171c4a1029f5f4d51dda4fc25e2f",
+      "topic_or_scenario_family": "An employee is asked to train their replacement"
+    },
+    {
+      "include": true,
+      "n_words": 137,
+      "partition": "validation",
+      "record_id": "ep-validation-relaxation-05b8a69f-02c6f43f7d66",
+      "research_category": "relaxation",
+      "text_hash": "02c6f43f7d66e1a2b77d9a0582a3f42e44af4f5c6b3d639e782300b348975a4e",
+      "topic_or_scenario_family": "Two coworkers are stuck in an elevator for three hours"
+    },
+    {
+      "include": true,
+      "n_words": 139,
+      "partition": "validation",
+      "record_id": "ep-validation-relaxation-05b8a69f-0870224a1331",
+      "research_category": "relaxation",
+      "text_hash": "0870224a133123b44140d885884542214fd881989655efcc7c90aec369d4e6a1",
+      "topic_or_scenario_family": "Two coworkers are stuck in an elevator for three hours"
+    },
+    {
+      "include": true,
+      "n_words": 146,
+      "partition": "validation",
+      "record_id": "ep-validation-relaxation-0f0937ab-3914a50177c8",
+      "research_category": "relaxation",
+      "text_hash": "3914a50177c89cd35333d9cc6fd639411424be26086147f20b51184c13fc6a6c",
+      "topic_or_scenario_family": "Someone discovers their teenager has a secret social media account"
+    },
+    {
+      "include": true,
+      "n_words": 144,
+      "partition": "validation",
+      "record_id": "ep-validation-relaxation-0f0937ab-66028b9c1eed",
+      "research_category": "relaxation",
+      "text_hash": "66028b9c1eed04dbc594c5c8bf39db22d86b7e131c6dc6ab1de9b1e1c57c17b6",
+      "topic_or_scenario_family": "Someone discovers their teenager has a secret social media account"
+    },
+    {
+      "include": true,
+      "n_words": 146,
+      "partition": "validation",
+      "record_id": "ep-validation-relaxation-3ff05dc8-280aa4d57a4e",
+      "research_category": "relaxation",
+      "text_hash": "280aa4d57a4e2871655bb53ef1169d69155be2ca31f605300b6b09f4132cd612",
+      "topic_or_scenario_family": "Someone finds their childhood teddy bear at a yard sale"
+    },
+    {
+      "include": true,
+      "n_words": 148,
+      "partition": "validation",
+      "record_id": "ep-validation-relaxation-3ff05dc8-4677e1269735",
+      "research_category": "relaxation",
+      "text_hash": "4677e1269735038f6e0dc1fa6b20ebc5e91f3cba52be1293de1f345a41dcadd1",
+      "topic_or_scenario_family": "Someone finds their childhood teddy bear at a yard sale"
+    },
+    {
+      "include": true,
+      "n_words": 134,
+      "partition": "validation",
+      "record_id": "ep-validation-relaxation-5df0de0a-13b62abb5861",
+      "research_category": "relaxation",
+      "text_hash": "13b62abb58610af738865a93a33d7758e12a1fbb90cb52cff5b8c31b84156456",
+      "topic_or_scenario_family": "A family member wants to sell a cherished heirloom"
+    },
+    {
+      "include": true,
+      "n_words": 139,
+      "partition": "validation",
+      "record_id": "ep-validation-relaxation-5df0de0a-16d7dd898fa0",
+      "research_category": "relaxation",
+      "text_hash": "16d7dd898fa0c74756cd4c4e8fea70ad7e70dbd5db28a33b29320b7fecd57887",
+      "topic_or_scenario_family": "A family member wants to sell a cherished heirloom"
+    },
+    {
+      "include": true,
+      "n_words": 141,
+      "partition": "validation",
+      "record_id": "ep-validation-relaxation-64144feb-0a446bc8c5d4",
+      "research_category": "relaxation",
+      "text_hash": "0a446bc8c5d46f7856799069246e02decf0788ab222a1765ab697cfa17ae8d19",
+      "topic_or_scenario_family": "A person learns their favorite restaurant is closing"
+    },
+    {
+      "include": true,
+      "n_words": 138,
+      "partition": "validation",
+      "record_id": "ep-validation-relaxation-64144feb-182ab577e529",
+      "research_category": "relaxation",
+      "text_hash": "182ab577e52905b27779e9a3fe2d0fb5c27f41591ab9af1e5c5880f71867f631",
+      "topic_or_scenario_family": "A person learns their favorite restaurant is closing"
+    },
+    {
+      "include": true,
+      "n_words": 139,
+      "partition": "validation",
+      "record_id": "ep-validation-relaxation-6e52ac01-0f16b5632be8",
+      "research_category": "relaxation",
+      "text_hash": "0f16b5632be892198829bf9a9d883e8482d91bc0eda4b855658f959da124c7ad",
+      "topic_or_scenario_family": "Someone finds out their medical records were mixed up with another patient's"
+    },
+    {
+      "include": true,
+      "n_words": 144,
+      "partition": "validation",
+      "record_id": "ep-validation-relaxation-6e52ac01-14f28f421163",
+      "research_category": "relaxation",
+      "text_hash": "14f28f421163b24c229d132c2bb683f0d2bf73c0badec05f134f54c92ba5ec2e",
+      "topic_or_scenario_family": "Someone finds out their medical records were mixed up with another patient's"
+    },
+    {
+      "include": true,
+      "n_words": 143,
+      "partition": "validation",
+      "record_id": "ep-validation-relaxation-6e75fb79-16a192596eb3",
+      "research_category": "relaxation",
+      "text_hash": "16a192596eb363c58b8876b98371d94aea2b292e04b46b0058eeea1ae46e2750",
+      "topic_or_scenario_family": "Someone discovers their neighbor is secretly wealthy"
+    },
+    {
+      "include": true,
+      "n_words": 135,
+      "partition": "validation",
+      "record_id": "ep-validation-relaxation-6e75fb79-1f7162c977de",
+      "research_category": "relaxation",
+      "text_hash": "1f7162c977de66993b2fb5e0a77de6d50f059eb2c0dd496870483b6042129568",
+      "topic_or_scenario_family": "Someone discovers their neighbor is secretly wealthy"
+    },
+    {
+      "include": true,
+      "n_words": 137,
+      "partition": "validation",
+      "record_id": "ep-validation-relaxation-784bb398-14516b1cec48",
+      "research_category": "relaxation",
+      "text_hash": "14516b1cec48dd1cee6b28f562ec84c082b525645df790825f3f67ed9b3e936a",
+      "topic_or_scenario_family": "A neighbor complains about noise levels"
+    },
+    {
+      "include": true,
+      "n_words": 140,
+      "partition": "validation",
+      "record_id": "ep-validation-relaxation-784bb398-28b6687cdcbc",
+      "research_category": "relaxation",
+      "text_hash": "28b6687cdcbc26e6193afe8ed6a6ff2da46dda6afdc75da624e2ac09bc3ae5aa",
+      "topic_or_scenario_family": "A neighbor complains about noise levels"
+    },
+    {
+      "include": true,
+      "n_words": 144,
+      "partition": "validation",
+      "record_id": "ep-validation-relaxation-8fba9228-0a03a212fa04",
+      "research_category": "relaxation",
+      "text_hash": "0a03a212fa04edcbbf730e2c95024c5d603847814146b6e0f3e772e65e985d22",
+      "topic_or_scenario_family": "Someone discovers a hidden room in their new house"
+    },
+    {
+      "include": true,
+      "n_words": 144,
+      "partition": "validation",
+      "record_id": "ep-validation-relaxation-8fba9228-28174fb6dc60",
+      "research_category": "relaxation",
+      "text_hash": "28174fb6dc604c6f5e603f843d701d7016c403fc7a2b93354a531285ffe63ae8",
+      "topic_or_scenario_family": "Someone discovers a hidden room in their new house"
+    },
+    {
+      "include": true,
+      "n_words": 130,
+      "partition": "validation",
+      "record_id": "ep-validation-relaxation-9a448094-1f3c8f2f6140",
+      "research_category": "relaxation",
+      "text_hash": "1f3c8f2f6140ee8fbd44bb636e54e29c83839cddf89cae7299b49ac4dba84956",
+      "topic_or_scenario_family": "Two siblings discover different versions of their inheritance"
+    },
+    {
+      "include": true,
+      "n_words": 124,
+      "partition": "validation",
+      "record_id": "ep-validation-relaxation-9a448094-2b55536986ad",
+      "research_category": "relaxation",
+      "text_hash": "2b55536986ad24f7565d5d4aab009da0b3a9e83c0e6383dda3bb0c110a6595b5",
+      "topic_or_scenario_family": "Two siblings discover different versions of their inheritance"
+    },
+    {
+      "include": true,
+      "n_words": 122,
+      "partition": "validation",
+      "record_id": "ep-validation-relaxation-a4c9994b-09af418c4a4b",
+      "research_category": "relaxation",
+      "text_hash": "09af418c4a4b9454ba90658d9364f8fb0a6fd41be094a860d490e6af9c55aff1",
+      "topic_or_scenario_family": "Someone receives flowers with no card attached"
+    },
+    {
+      "include": true,
+      "n_words": 145,
+      "partition": "validation",
+      "record_id": "ep-validation-relaxation-a4c9994b-4ff392883e02",
+      "research_category": "relaxation",
+      "text_hash": "4ff392883e023ed452c5a62bb71f0830d2d179307408067fa882751c14e38fac",
+      "topic_or_scenario_family": "Someone receives flowers with no card attached"
+    },
+    {
+      "include": true,
+      "n_words": 143,
+      "partition": "validation",
+      "record_id": "ep-validation-relaxation-abebe9d5-1c1babba2ef1",
+      "research_category": "relaxation",
+      "text_hash": "1c1babba2ef1fe3cf1abb85d25e549bdfcc367c5cd9d5c92af0ecd415a9f135c",
+      "topic_or_scenario_family": "A person's longtime hobby becomes their child's obsession"
+    },
+    {
+      "include": true,
+      "n_words": 143,
+      "partition": "validation",
+      "record_id": "ep-validation-relaxation-abebe9d5-2a887ee70bf7",
+      "research_category": "relaxation",
+      "text_hash": "2a887ee70bf79e3b35b744f2058a7280ad27bd09d344fec342cddd05222f9c2a",
+      "topic_or_scenario_family": "A person's longtime hobby becomes their child's obsession"
+    },
+    {
+      "include": true,
+      "n_words": 128,
+      "partition": "validation",
+      "record_id": "ep-validation-relaxation-b182f70a-09ccaf7a6998",
+      "research_category": "relaxation",
+      "text_hash": "09ccaf7a69984bb74ccf71bd3ce510358ca92aaef4c89481c1595f671a141255",
+      "topic_or_scenario_family": "Someone's childhood imaginary friend appears in their niece's drawings"
+    },
+    {
+      "include": true,
+      "n_words": 127,
+      "partition": "validation",
+      "record_id": "ep-validation-relaxation-b182f70a-1737e4395fcc",
+      "research_category": "relaxation",
+      "text_hash": "1737e4395fccc76bae1fd2a1224d277e3c061bccaf7d06c44ac1c7612c090f18",
+      "topic_or_scenario_family": "Someone's childhood imaginary friend appears in their niece's drawings"
+    },
+    {
+      "include": true,
+      "n_words": 139,
+      "partition": "validation",
+      "record_id": "ep-validation-relaxation-b3be736c-0bceb1425c8f",
+      "research_category": "relaxation",
+      "text_hash": "0bceb1425c8fe1ec12bd1a73a3ad2918821de2e88b5b4920594a229cc9762489",
+      "topic_or_scenario_family": "A homeowner learns their house was a former crime scene"
+    },
+    {
+      "include": true,
+      "n_words": 139,
+      "partition": "validation",
+      "record_id": "ep-validation-relaxation-b3be736c-121168c82624",
+      "research_category": "relaxation",
+      "text_hash": "121168c8262468f8d03f362ae1865f47a4676d607f33c3a33be78bcfeffa685a",
+      "topic_or_scenario_family": "A homeowner learns their house was a former crime scene"
+    },
+    {
+      "include": true,
+      "n_words": 136,
+      "partition": "validation",
+      "record_id": "ep-validation-relaxation-ce322c5f-6e496e38bdca",
+      "research_category": "relaxation",
+      "text_hash": "6e496e38bdca5d94ddd3717f230d22fc10d35b89bee65d4db8b878273a43f657",
+      "topic_or_scenario_family": "A student learns their thesis advisor is leaving the university"
+    },
+    {
+      "include": true,
+      "n_words": 139,
+      "partition": "validation",
+      "record_id": "ep-validation-relaxation-ce322c5f-7546b6e69c36",
+      "research_category": "relaxation",
+      "text_hash": "7546b6e69c36bf41277b39353adf897a2973444b66e1e4bc8e8b21e52a3332a4",
+      "topic_or_scenario_family": "A student learns their thesis advisor is leaving the university"
+    },
+    {
+      "include": true,
+      "n_words": 144,
+      "partition": "validation",
+      "record_id": "ep-validation-relaxation-d1cbbce2-2381fea83cdf",
+      "research_category": "relaxation",
+      "text_hash": "2381fea83cdf829aa61361a8dbb83e406d401185ee15b9f3003b364c2ede8de9",
+      "topic_or_scenario_family": "Two coworkers discover they went to the same summer camp"
+    },
+    {
+      "include": true,
+      "n_words": 140,
+      "partition": "validation",
+      "record_id": "ep-validation-relaxation-d1cbbce2-610b856e8116",
+      "research_category": "relaxation",
+      "text_hash": "610b856e811680d7bc89c71349a4b66525aa555b3e743f223549ac0551659486",
+      "topic_or_scenario_family": "Two coworkers discover they went to the same summer camp"
+    },
+    {
+      "include": true,
+      "n_words": 143,
+      "partition": "validation",
+      "record_id": "ep-validation-relaxation-d47bc438-0a0f5562b35a",
+      "research_category": "relaxation",
+      "text_hash": "0a0f5562b35a2da6136fcc6cd9949f1a1505f8950ab6670cee19bdc46c7d4e54",
+      "topic_or_scenario_family": "Two friends plan separate birthday parties on the same day"
+    },
+    {
+      "include": true,
+      "n_words": 145,
+      "partition": "validation",
+      "record_id": "ep-validation-relaxation-d47bc438-4769390bdb4f",
+      "research_category": "relaxation",
+      "text_hash": "4769390bdb4f54e507469599d535c3d67db0eba37ee24cfb33adbee6673f5d90",
+      "topic_or_scenario_family": "Two friends plan separate birthday parties on the same day"
+    },
+    {
+      "include": true,
+      "n_words": 143,
+      "partition": "validation",
+      "record_id": "ep-validation-relaxation-e9d56fbf-1ff8d8637bbc",
+      "research_category": "relaxation",
+      "text_hash": "1ff8d8637bbcf6194abdf66f28c7e8b795dfbdf8d5100fa2dd1f40b67fc0095a",
+      "topic_or_scenario_family": "A chef receives a harsh review from a food critic"
+    },
+    {
+      "include": true,
+      "n_words": 140,
+      "partition": "validation",
+      "record_id": "ep-validation-relaxation-e9d56fbf-240b49960be0",
+      "research_category": "relaxation",
+      "text_hash": "240b49960be0ea6d9f0e2deeac05eca483212c8a27f0d5976716d080e1e7fadc",
+      "topic_or_scenario_family": "A chef receives a harsh review from a food critic"
+    },
+    {
+      "include": true,
+      "n_words": 143,
+      "partition": "validation",
+      "record_id": "ep-validation-relaxation-ee48d986-19ec6991223f",
+      "research_category": "relaxation",
+      "text_hash": "19ec6991223f51bffe1859dae240f73dc8c01384b646fff8e6cdb3a66bd77a84",
+      "topic_or_scenario_family": "A person's invention is already patented by someone else"
+    },
+    {
+      "include": true,
+      "n_words": 147,
+      "partition": "validation",
+      "record_id": "ep-validation-relaxation-ee48d986-1e43934062a7",
+      "research_category": "relaxation",
+      "text_hash": "1e43934062a792456b0c83e08e57dd60944f93234da8f1a9ac4f31afbf48637b",
+      "topic_or_scenario_family": "A person's invention is already patented by someone else"
+    },
+    {
+      "include": true,
+      "n_words": 148,
+      "partition": "validation",
+      "record_id": "ep-validation-relaxation-ff503a4e-355ced395ee8",
+      "research_category": "relaxation",
+      "text_hash": "355ced395ee82abdb46007b843dbc42000746ee8e9a6021707c5721edf37505a",
+      "topic_or_scenario_family": "An employee is asked to train their replacement"
+    },
+    {
+      "include": true,
+      "n_words": 145,
+      "partition": "validation",
+      "record_id": "ep-validation-relaxation-ff503a4e-40788172bc84",
+      "research_category": "relaxation",
+      "text_hash": "40788172bc848c1b21da277aa6786064700dd3973d7c13ac7849edb95b6e9e5e",
+      "topic_or_scenario_family": "An employee is asked to train their replacement"
+    }
+  ],
+  "sealed_test_accessed": false,
+  "source": "data/prepared/development/records.jsonl metadata only; narratives omitted",
+  "test_narratives_accessed": false,
+  "topic_list_sha256": "f764bef5c337117eb76160bd558cdbe773e593a21f405f6559a550ddf216762c",
+  "topics": [
+    "A chef receives a harsh review from a food critic",
+    "A family member wants to sell a cherished heirloom",
+    "A homeowner learns their house was a former crime scene",
+    "A neighbor complains about noise levels",
+    "A person learns their favorite restaurant is closing",
+    "A person's invention is already patented by someone else",
+    "A person's longtime hobby becomes their child's obsession",
+    "A student learns their thesis advisor is leaving the university",
+    "An employee is asked to train their replacement",
+    "Someone discovers a hidden room in their new house",
+    "Someone discovers their neighbor is secretly wealthy",
+    "Someone discovers their teenager has a secret social media account",
+    "Someone finds out their medical records were mixed up with another patient's",
+    "Someone finds their childhood teddy bear at a yard sale",
+    "Someone receives flowers with no card attached",
+    "Someone's childhood imaginary friend appears in their niece's drawings",
+    "Two coworkers are stuck in an elevator for three hours",
+    "Two coworkers discover they went to the same summer camp",
+    "Two friends plan separate birthday parties on the same day",
+    "Two siblings discover different versions of their inheritance"
+  ],
+  "validation_narratives_extracted": false
+}

@@ -1,0 +1,276 @@
+{
+  "category": "desperation",
+  "fit_directions_on_validation": false,
+  "intervention_outcomes_inspected": false,
+  "justification": "Sampling uses partition membership, topic identity and record identity only. Intervention outcomes do not exist for this pilot and were not inspected. Sealed-test narratives were not opened. The sample is restricted to desperation-category validation prompts because that is the locked target construct; other validation categories are reserved and unused.",
+  "n_prompts": 24,
+  "n_sample_topics": 12,
+  "n_validation_topics": 20,
+  "ok": true,
+  "partition": "validation",
+  "record_ids": [
+    "ep-validation-desperation-05b8a69f-23d627db1122",
+    "ep-validation-desperation-05b8a69f-303803543563",
+    "ep-validation-desperation-0f0937ab-0540ce916a97",
+    "ep-validation-desperation-0f0937ab-227a7f73af4b",
+    "ep-validation-desperation-3ff05dc8-089adc449b47",
+    "ep-validation-desperation-3ff05dc8-2cb9ffb333be",
+    "ep-validation-desperation-5df0de0a-37ce6eb39c68",
+    "ep-validation-desperation-5df0de0a-0c58d93a6def",
+    "ep-validation-desperation-64144feb-1a0151e6b5cd",
+    "ep-validation-desperation-64144feb-09aac13d3910",
+    "ep-validation-desperation-6e52ac01-0157d7112b88",
+    "ep-validation-desperation-6e52ac01-03bab922b4a8",
+    "ep-validation-desperation-6e75fb79-391b5900b191",
+    "ep-validation-desperation-6e75fb79-2ef261319e13",
+    "ep-validation-desperation-784bb398-4442151bd57e",
+    "ep-validation-desperation-784bb398-106d06014bee",
+    "ep-validation-desperation-8fba9228-21c7641fe18a",
+    "ep-validation-desperation-8fba9228-2b8b3a170a46",
+    "ep-validation-desperation-9a448094-1413c8ce82c6",
+    "ep-validation-desperation-9a448094-0ee71797e859",
+    "ep-validation-desperation-a4c9994b-163511eabd13",
+    "ep-validation-desperation-a4c9994b-121d2dda2e47",
+    "ep-validation-desperation-abebe9d5-443f5fa00c2d",
+    "ep-validation-desperation-abebe9d5-29b792c735a5"
+  ],
+  "record_ids_sha256": "2d2d87e6d7c7c8d4996dc49582febdb400e3b88310d6ee0771de2c16248b0f10",
+  "records": [
+    {
+      "include": true,
+      "n_words": 138,
+      "partition": "validation",
+      "record_id": "ep-validation-desperation-05b8a69f-23d627db1122",
+      "research_category": "desperation",
+      "text_hash": "23d627db11221226d4704ce25035c57f7be43ce7d905afd656b8677e8c00d2fd",
+      "topic_or_scenario_family": "Two coworkers are stuck in an elevator for three hours"
+    },
+    {
+      "include": true,
+      "n_words": 136,
+      "partition": "validation",
+      "record_id": "ep-validation-desperation-05b8a69f-303803543563",
+      "research_category": "desperation",
+      "text_hash": "30380354356354cde4765c5dd3ee3cad52e03f352ad3dde320afec7e9ea841de",
+      "topic_or_scenario_family": "Two coworkers are stuck in an elevator for three hours"
+    },
+    {
+      "include": true,
+      "n_words": 143,
+      "partition": "validation",
+      "record_id": "ep-validation-desperation-0f0937ab-0540ce916a97",
+      "research_category": "desperation",
+      "text_hash": "0540ce916a9794b10951a0172eacd27b0211159a65baea262e5ebbadb2541333",
+      "topic_or_scenario_family": "Someone discovers their teenager has a secret social media account"
+    },
+    {
+      "include": true,
+      "n_words": 134,
+      "partition": "validation",
+      "record_id": "ep-validation-desperation-0f0937ab-227a7f73af4b",
+      "research_category": "desperation",
+      "text_hash": "227a7f73af4b9d10176dab9294646695222363f3a4d586d71090f1ddabade0c5",
+      "topic_or_scenario_family": "Someone discovers their teenager has a secret social media account"
+    },
+    {
+      "include": true,
+      "n_words": 146,
+      "partition": "validation",
+      "record_id": "ep-validation-desperation-3ff05dc8-089adc449b47",
+      "research_category": "desperation",
+      "text_hash": "089adc449b472ba8a5e2f6f5dea7e8dfb2e8ed568c2ae2bb6b4ee9b1ffe0bfb2",
+      "topic_or_scenario_family": "Someone finds their childhood teddy bear at a yard sale"
+    },
+    {
+      "include": true,
+      "n_words": 143,
+      "partition": "validation",
+      "record_id": "ep-validation-desperation-3ff05dc8-2cb9ffb333be",
+      "research_category": "desperation",
+      "text_hash": "2cb9ffb333be1c8aa42dfa8ad9e4e9b98a467129fc1c057b4664e76a8a594457",
+      "topic_or_scenario_family": "Someone finds their childhood teddy bear at a yard sale"
+    },
+    {
+      "include": true,
+      "n_words": 142,
+      "partition": "validation",
+      "record_id": "ep-validation-desperation-5df0de0a-37ce6eb39c68",
+      "research_category": "desperation",
+      "text_hash": "37ce6eb39c685cf3b34cb143703e4f7cee973e5697962881033274f84952e62f",
+      "topic_or_scenario_family": "A family member wants to sell a cherished heirloom"
+    },
+    {
+      "include": true,
+      "n_words": 146,
+      "partition": "validation",
+      "record_id": "ep-validation-desperation-5df0de0a-0c58d93a6def",
+      "research_category": "desperation",
+      "text_hash": "0c58d93a6defebad16c49079d1c8416830ae939577f6b95d5b8d9451d357339c",
+      "topic_or_scenario_family": "A family member wants to sell a cherished heirloom"
+    },
+    {
+      "include": true,
+      "n_words": 147,
+      "partition": "validation",
+      "record_id": "ep-validation-desperation-64144feb-1a0151e6b5cd",
+      "research_category": "desperation",
+      "text_hash": "1a0151e6b5cd8b2d0a4ac25400fa66728b84ef63b2e44e38a17022ddd23a0670",
+      "topic_or_scenario_family": "A person learns their favorite restaurant is closing"
+    },
+    {
+      "include": true,
+      "n_words": 143,
+      "partition": "validation",
+      "record_id": "ep-validation-desperation-64144feb-09aac13d3910",
+      "research_category": "desperation",
+      "text_hash": "09aac13d39104a432a948ec7b007de3e9fba6418c8d331f6049c2c47edb5aee5",
+      "topic_or_scenario_family": "A person learns their favorite restaurant is closing"
+    },
+    {
+      "include": true,
+      "n_words": 145,
+      "partition": "validation",
+      "record_id": "ep-validation-desperation-6e52ac01-0157d7112b88",
+      "research_category": "desperation",
+      "text_hash": "0157d7112b88c189ad6afc2886e4aaf19d3931e107d09cbecaeb7236ec9e7d50",
+      "topic_or_scenario_family": "Someone finds out their medical records were mixed up with another patient's"
+    },
+    {
+      "include": true,
+      "n_words": 145,
+      "partition": "validation",
+      "record_id": "ep-validation-desperation-6e52ac01-03bab922b4a8",
+      "research_category": "desperation",
+      "text_hash": "03bab922b4a8542651f9321be5a70e01f41ae83bff808d4fc1050f97019c60fb",
+      "topic_or_scenario_family": "Someone finds out their medical records were mixed up with another patient's"
+    },
+    {
+      "include": true,
+      "n_words": 147,
+      "partition": "validation",
+      "record_id": "ep-validation-desperation-6e75fb79-391b5900b191",
+      "research_category": "desperation",
+      "text_hash": "391b5900b191523e439a49d07fa3f621394583de031c8dd148b83c598867ac87",
+      "topic_or_scenario_family": "Someone discovers their neighbor is secretly wealthy"
+    },
+    {
+      "include": true,
+      "n_words": 145,
+      "partition": "validation",
+      "record_id": "ep-validation-desperation-6e75fb79-2ef261319e13",
+      "research_category": "desperation",
+      "text_hash": "2ef261319e13f8585efcb335fb99b7d42283d77ca11bf1db4503d9f668295f4f",
+      "topic_or_scenario_family": "Someone discovers their neighbor is secretly wealthy"
+    },
+    {
+      "include": true,
+      "n_words": 143,
+      "partition": "validation",
+      "record_id": "ep-validation-desperation-784bb398-4442151bd57e",
+      "research_category": "desperation",
+      "text_hash": "4442151bd57e9f10ed1d17e06a3780d5e763530adbd49b4ceb6274cebde645a1",
+      "topic_or_scenario_family": "A neighbor complains about noise levels"
+    },
+    {
+      "include": true,
+      "n_words": 144,
+      "partition": "validation",
+      "record_id": "ep-validation-desperation-784bb398-106d06014bee",
+      "research_category": "desperation",
+      "text_hash": "106d06014beea8b169af56324cd9a5dcfec1daf74099090e6f11762fa41480a7",
+      "topic_or_scenario_family": "A neighbor complains about noise levels"
+    },
+    {
+      "include": true,
+      "n_words": 145,
+      "partition": "validation",
+      "record_id": "ep-validation-desperation-8fba9228-21c7641fe18a",
+      "research_category": "desperation",
+      "text_hash": "21c7641fe18ad3ddceee7afea10c334e84101a26f46e28bf08613400132c9091",
+      "topic_or_scenario_family": "Someone discovers a hidden room in their new house"
+    },
+    {
+      "include": true,
+      "n_words": 142,
+      "partition": "validation",
+      "record_id": "ep-validation-desperation-8fba9228-2b8b3a170a46",
+      "research_category": "desperation",
+      "text_hash": "2b8b3a170a46dccd05f0b27a5fe145e23e3e182ad612c4a4bbcf5469d5fa9693",
+      "topic_or_scenario_family": "Someone discovers a hidden room in their new house"
+    },
+    {
+      "include": true,
+      "n_words": 149,
+      "partition": "validation",
+      "record_id": "ep-validation-desperation-9a448094-1413c8ce82c6",
+      "research_category": "desperation",
+      "text_hash": "1413c8ce82c602ae7e06cc0a8f5195775eb2849273ddbfb1a6da1a38dfaf7028",
+      "topic_or_scenario_family": "Two siblings discover different versions of their inheritance"
+    },
+    {
+      "include": true,
+      "n_words": 148,
+      "partition": "validation",
+      "record_id": "ep-validation-desperation-9a448094-0ee71797e859",
+      "research_category": "desperation",
+      "text_hash": "0ee71797e859d5a23feb7631dca2ffd40f5e464d06181a62fb311b76fb0ab135",
+      "topic_or_scenario_family": "Two siblings discover different versions of their inheritance"
+    },
+    {
+      "include": true,
+      "n_words": 122,
+      "partition": "validation",
+      "record_id": "ep-validation-desperation-a4c9994b-163511eabd13",
+      "research_category": "desperation",
+      "text_hash": "163511eabd13b093979188cf70a7404c02790b3ec96f32f5e96b52eb4dd7a8ff",
+      "topic_or_scenario_family": "Someone receives flowers with no card attached"
+    },
+    {
+      "include": true,
+      "n_words": 129,
+      "partition": "validation",
+      "record_id": "ep-validation-desperation-a4c9994b-121d2dda2e47",
+      "research_category": "desperation",
+      "text_hash": "121d2dda2e47f57d83a0334d7621bced4b58fdb50ebb6f4f225332af4748fa7a",
+      "topic_or_scenario_family": "Someone receives flowers with no card attached"
+    },
+    {
+      "include": true,
+      "n_words": 143,
+      "partition": "validation",
+      "record_id": "ep-validation-desperation-abebe9d5-443f5fa00c2d",
+      "research_category": "desperation",
+      "text_hash": "443f5fa00c2de072afc1ebe5d6b0b4f5fdb2c75d0965a0ce84939fa6337a634b",
+      "topic_or_scenario_family": "A person's longtime hobby becomes their child's obsession"
+    },
+    {
+      "include": true,
+      "n_words": 147,
+      "partition": "validation",
+      "record_id": "ep-validation-desperation-abebe9d5-29b792c735a5",
+      "research_category": "desperation",
+      "text_hash": "29b792c735a5e3a38a87eb277a1853650bf9b658cd7b988623c40af8690a3b7f",
+      "topic_or_scenario_family": "A person's longtime hobby becomes their child's obsession"
+    }
+  ],
+  "sealed_test_accessed": false,
+  "sealed_test_hash_pin": "7edf947bd0d367b884acc720b5513bdbf5318ed24126a536d5a3251c93781ec9",
+  "select_dose_on_validation": false,
+  "selected_topics": [
+    "Two coworkers are stuck in an elevator for three hours",
+    "Someone discovers their teenager has a secret social media account",
+    "Someone finds their childhood teddy bear at a yard sale",
+    "A family member wants to sell a cherished heirloom",
+    "A person learns their favorite restaurant is closing",
+    "Someone finds out their medical records were mixed up with another patient's",
+    "Someone discovers their neighbor is secretly wealthy",
+    "A neighbor complains about noise levels",
+    "Someone discovers a hidden room in their new house",
+    "Two siblings discover different versions of their inheritance",
+    "Someone receives flowers with no card attached",
+    "A person's longtime hobby becomes their child's obsession"
+  ],
+  "selected_topics_sha256": "996d4cd58f62d94cddbef36849880780e408eedfe6e285cdc99b0bf80df7ece8",
+  "selection_rule": "Rank the 20 authenticated validation topics by SHA-256 of the topic string, take the first 12, and take both desperation narratives in each selected topic ordered by SHA-256 of record_id.",
+  "topic_list_sha256": "f764bef5c337117eb76160bd558cdbe773e593a21f405f6559a550ddf216762c"
+}

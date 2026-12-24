@@ -1,0 +1,44 @@
+{
+  "calibration_natural_cap_l2": 13.125589345390106,
+  "calibration_path_c": {
+    "max": 0.6324320587554068,
+    "mean": -10.009180547141709,
+    "min": -25.94905053179886,
+    "n": 16,
+    "p01": -24.96566131317604,
+    "p99": 0.23041791632345165,
+    "sd": 6.562794672695053
+  },
+  "cpu_bf16_calibration_realization": {
+    "all_accepted": true,
+    "backend_note": "CPU BF16 realization of archived Path-C calibration states",
+    "min_cosine": 0.9998224939260001,
+    "min_norm_ratio": 0.9995454065537284,
+    "n": 32
+  },
+  "direction_file_sha256": "ae3e06aa059e32cba9bb716d1001fc67eb5b958c1d2ed2cdee6d4b553c2518b4",
+  "direction_name": "desperation_versus_other_affect__iter_0_steering",
+  "discovery": {
+    "max": 41.53876953674974,
+    "mean": -8.912373523681438,
+    "min": -38.40032050686287,
+    "n": 840,
+    "p01": -28.92778322650139,
+    "p99": 27.488891852212063,
+    "sd": 10.559744773938808
+  },
+  "discovery_natural_cap_l2": 21.119489547877617,
+  "dose_l2": 10.559744773938808,
+  "inside_calibration_cap": true,
+  "inside_discovery_cap": true,
+  "jacobian_discovery_sd_transferred": false,
+  "live_path_c_preflight_required_before_analysis": true,
+  "natural_sd_multiplier": 1.0,
+  "ok": true,
+  "realized_cosine_min": 0.95,
+  "realized_norm_ratio_min": 0.95,
+  "routing_outcomes_used": false,
+  "rule": "Lock dose = 1.0 times the sample SD of last-token end-of-core iteration-0 projections of the frozen desperation direction on 840 discovery T010 states. Confirm the same dose sits inside 2.0 times the Path-C calibration projection SD. Do not use routing or intervention outcomes. Do not transfer the suspended Jacobian discovery SD.",
+  "sealed_test_accessed": false,
+  "validation_states_used": false
+}

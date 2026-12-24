@@ -4,6 +4,16 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### IPR-03-A — Hypothesis-first research amendment (2026-12-24)
+
+- Proposed separating exploratory causal research from confirmatory
+  hypothesis testing without clearing IPR-03 or starting T013.
+- Suspended the standalone expert-targeted positive-control pathway and
+  preserved the prospective numerical FAIL and relative-dose integrity FAIL.
+- Preregistered a 24-prompt validation pilot, outcome-independent dose,
+  control families, T013–T016 measurements, `$4` planning ceiling and
+  go/no-go rules. Paid execution remains unauthorized.
+
 ### IPR-03 — External review conditions closeout (2026-12-23)
 
 - Replaced the half-nonzero dominance rule with a preregistered
