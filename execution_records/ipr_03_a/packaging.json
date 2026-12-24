@@ -14,14 +14,15 @@
   ],
   "missing": [],
   "n_calibration_carried_chunks": 16,
-  "n_required_files": 62,
+  "n_required_files": 72,
   "ok": true,
   "paid_execution_authorized": false,
   "payload_supplied": [
     "git_commit_sha",
     "run_id",
     "attempt_id",
-    "validation prompt texts supplied in the launch payload, not from test_sealed"
+    "validation prompt texts from the launch payload, not test_sealed",
+    "record-id and text-hash authentication of the 24 locked prompts"
   ],
   "required_files": [
     "pyproject.toml",
@@ -31,6 +32,7 @@
     "execution_records/ipr_03_r1/fn2_lock.json",
     "execution_records/ipr_03_a/validation_membership.json",
     "execution_records/t011/probes.json",
+    "execution_records/ipr_03_integration/production/scientific_failure_analysis/natural_contrasts/corrected_natural_contrasts.json",
     "execution_records/t011/artifact_hashes.json",
     "execution_records/ipr_03_canonical_directions/canonical_manifest.json",
     "execution_records/ipr_03_prelaunch/controls/control_manifest.json",
@@ -85,7 +87,16 @@
     "src/routerinterp/instrumentation/conditions.py",
     "src/routerinterp/representations/ipr03_r4/engineering_model.py",
     "src/routerinterp/representations/ipr03_r2/bf16_realization.py",
-    "src/routerinterp/fidelity/numerical_policy.py"
+    "src/routerinterp/fidelity/numerical_policy.py",
+    "src/routerinterp/representations/ipr03_a/spec.py",
+    "src/routerinterp/representations/ipr03_a/execution.py",
+    "src/routerinterp/representations/ipr03_a/fidelity.py",
+    "src/routerinterp/representations/ipr03_a/directions.py",
+    "src/routerinterp/representations/ipr03_a/readout.py",
+    "src/routerinterp/representations/ipr03_a/packaging.py",
+    "src/routerinterp/representations/ipr03_a/worker.py",
+    "src/routerinterp/representations/ipr03_a/lifecycle.py",
+    "modal_jobs/ipr03_a_gpu.py"
   ],
   "sample_record_ids_sha256": "2d2d87e6d7c7c8d4996dc49582febdb400e3b88310d6ee0771de2c16248b0f10",
   "sealed_test_data_forbidden": true

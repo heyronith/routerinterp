@@ -1,7 +1,10 @@
-"""Remote dependency checklist for a later IPR-03-A exploratory launch."""
+"""Remote dependency checklist and isolated replica verification."""
 
 from __future__ import annotations
 
+import os
+import shutil
+import tempfile
 from pathlib import Path
 from typing import Any
 
@@ -17,10 +20,28 @@ from routerinterp.representations.ipr03_a.spec import (
     EXPLORATORY_ENSEMBLE_SIZE,
     FN2_LOCK_PATH,
     MEMBERSHIP_PATH,
+    NATURAL_CONTRAST_PATH,
+    SAMPLE_RECORD_IDS_SHA256,
     T011_PROBES_PATH,
     TARGET_DIRECTION_NAME,
 )
 from routerinterp.representations.remote_fs import FORBIDDEN_REMOTE_PATHS
+
+RUNTIME_SOURCE_FILES = (
+    "src/routerinterp/instrumentation/conditions.py",
+    "src/routerinterp/representations/ipr03_r4/engineering_model.py",
+    "src/routerinterp/representations/ipr03_r2/bf16_realization.py",
+    "src/routerinterp/fidelity/numerical_policy.py",
+    "src/routerinterp/representations/ipr03_a/spec.py",
+    "src/routerinterp/representations/ipr03_a/execution.py",
+    "src/routerinterp/representations/ipr03_a/fidelity.py",
+    "src/routerinterp/representations/ipr03_a/directions.py",
+    "src/routerinterp/representations/ipr03_a/readout.py",
+    "src/routerinterp/representations/ipr03_a/packaging.py",
+    "src/routerinterp/representations/ipr03_a/worker.py",
+    "src/routerinterp/representations/ipr03_a/lifecycle.py",
+    "modal_jobs/ipr03_a_gpu.py",
+)
 
 
 def required_runtime_files(root: Path | None = None) -> list[str]:
@@ -33,6 +54,7 @@ def required_runtime_files(root: Path | None = None) -> list[str]:
         FN2_LOCK_PATH,
         MEMBERSHIP_PATH,
         T011_PROBES_PATH,
+        NATURAL_CONTRAST_PATH,
         "execution_records/t011/artifact_hashes.json",
         "execution_records/ipr_03_canonical_directions/canonical_manifest.json",
         "execution_records/ipr_03_prelaunch/controls/control_manifest.json",
@@ -50,15 +72,12 @@ def required_runtime_files(root: Path | None = None) -> list[str]:
         (base / CALIBRATION_CARRIED_ROOT).glob("chunk_carried_bf16_incumbent_*.json")
     )
     files.extend(str(path.relative_to(base)) for path in carried)
-    files.extend(
-        [
-            "src/routerinterp/instrumentation/conditions.py",
-            "src/routerinterp/representations/ipr03_r4/engineering_model.py",
-            "src/routerinterp/representations/ipr03_r2/bf16_realization.py",
-            "src/routerinterp/fidelity/numerical_policy.py",
-        ]
-    )
+    files.extend(RUNTIME_SOURCE_FILES)
     return files
+
+
+def _forbidden(rel: str) -> bool:
+    return rel in FORBIDDEN_REMOTE_PATHS or "test_sealed" in rel or "/test/" in rel
 
 
 def verify_remote_packaging(root: Path | None = None) -> dict[str, Any]:
@@ -66,15 +85,8 @@ def verify_remote_packaging(root: Path | None = None) -> dict[str, Any]:
     base = Path(root or repo_root())
     required = required_runtime_files(base)
     missing = [rel for rel in required if not (base / rel).is_file()]
-    forbidden_listed = [
-        rel
-        for rel in required
-        if rel in FORBIDDEN_REMOTE_PATHS or "test_sealed" in rel or "/test/" in rel
-    ]
+    forbidden_listed = [rel for rel in required if _forbidden(rel)]
     sample = select_exploratory_sample(base)
-    payload_texts_required = [
-        "validation prompt texts supplied in the launch payload, not from test_sealed"
-    ]
     n_carried = sum(1 for rel in required if "chunk_carried_bf16_incumbent_" in rel)
     if n_carried != 16:
         missing.append(
@@ -98,7 +110,8 @@ def verify_remote_packaging(root: Path | None = None) -> dict[str, Any]:
             "git_commit_sha",
             "run_id",
             "attempt_id",
-            *payload_texts_required,
+            "validation prompt texts from the launch payload, not test_sealed",
+            "record-id and text-hash authentication of the 24 locked prompts",
         ],
         "local_only_not_in_image": [
             "data/prepared/development/records.jsonl",
@@ -111,5 +124,51 @@ def verify_remote_packaging(root: Path | None = None) -> dict[str, Any]:
             "chunks. This checklist enumerates those chunks and every other "
             "runtime file required before a later authorized launch."
         ),
+        "paid_execution_authorized": False,
+    }
+
+
+def verify_isolated_replica(root: Path | None = None) -> dict[str, Any]:
+    """Copy required files into an isolated replica and re-verify completeness."""
+    base = Path(root or repo_root())
+    packaging = verify_remote_packaging(base)
+    required = list(packaging["required_files"])
+    with tempfile.TemporaryDirectory(prefix="ipr03-a-replica-") as tmp:
+        replica = Path(tmp) / "replica"
+        replica.mkdir()
+        for rel in required:
+            source = base / rel
+            dest = replica / rel
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(source, dest)
+        missing = [rel for rel in required if not (replica / rel).is_file()]
+        sealed = [
+            str(path.relative_to(replica))
+            for path in replica.rglob("*")
+            if path.is_file() and _forbidden(str(path.relative_to(replica)))
+        ]
+        if missing or sealed:
+            raise PreflightError(
+                "isolated replica packaging incomplete: "
+                + "; ".join((missing + sealed)[:20])
+            )
+        previous = os.environ.get("ROUTERINTERP_ROOT")
+        os.environ["ROUTERINTERP_ROOT"] = str(replica)
+        try:
+            replica_check = verify_remote_packaging(replica)
+        finally:
+            if previous is None:
+                os.environ.pop("ROUTERINTERP_ROOT", None)
+            else:
+                os.environ["ROUTERINTERP_ROOT"] = previous
+    if replica_check["sample_record_ids_sha256"] != SAMPLE_RECORD_IDS_SHA256:
+        raise PreflightError("replica sample hash differs from the pin")
+    return {
+        "ok": True,
+        "n_required_files": packaging["n_required_files"],
+        "replica_n_required_files": replica_check["n_required_files"],
+        "n_calibration_carried_chunks": packaging["n_calibration_carried_chunks"],
+        "sealed_test_absent": True,
+        "sample_record_ids_sha256": SAMPLE_RECORD_IDS_SHA256,
         "paid_execution_authorized": False,
     }

@@ -1,4 +1,4 @@
-"""IPR-03-A amendment preparation tests. No paid execution or T013."""
+"""IPR-03-A amendment preparation tests. No paid execution."""
 
 from __future__ import annotations
 
@@ -24,6 +24,7 @@ from routerinterp.representations.ipr03_a.costs import (
 from routerinterp.representations.ipr03_a.dose import lock_exploratory_dose
 from routerinterp.representations.ipr03_a.packaging import verify_remote_packaging
 from routerinterp.representations.ipr03_a.readout import (
+    historical_raw_coef_cosine,
     mean_probe_steering_cosine,
     score_independent_readout,
 )
@@ -52,7 +53,7 @@ from routerinterp.representations.ipr03_r5.canonical_directions import sha256_fi
 
 
 def test_locks_remain_closed() -> None:
-    assert BASELINE == "856c121baaa67422231cbd169d38d3b8c9d452da"
+    assert BASELINE == "a6b5c24212da6516659a26250fc69f1e4e6ed537"
     assert PAID_EXECUTION_AUTHORIZED is False
     assert T013_STARTED is False
     assert SEALED_TEST_ACCESSED is False
@@ -97,10 +98,13 @@ def test_dose_is_discovery_locked_and_cpu_bf16_realizes() -> None:
 
 
 def test_independent_readout_is_distinct_from_intervention() -> None:
+    raw = historical_raw_coef_cosine()
+    assert raw == pytest.approx(0.5586161256058029)
     cosine = mean_probe_steering_cosine()
     assert abs(cosine) < 0.95
+    assert cosine == pytest.approx(0.4191631217876781)
     state = np.zeros(1536, dtype=np.float64)
-    scored = score_independent_readout(state, iteration=1)
+    scored = score_independent_readout(state, iteration=2)
     assert scored["n_folds"] == 5
     assert scored["orientation"] == "positive_toward_desperation"
 
@@ -113,8 +117,8 @@ def test_cost_fits_planning_ceiling_without_dropping_families() -> None:
     assert cost["include_t015"] is True
     assert cost["include_t016"] is True
     assert cost["paid_execution_authorized"] is False
-    t013_only = exploratory_cost_estimate(include_t015=False, include_t016=False)
-    assert t013_only["projected_usd_total"] < cost["projected_usd_total"]
+    assert cost["n_forward_equivalents"] == 24 * 154
+    assert cost["proposed_function_timeout_seconds"] == 1800.0
 
 
 def test_packaging_includes_calibration_chunks_and_excludes_sealed_test() -> None:

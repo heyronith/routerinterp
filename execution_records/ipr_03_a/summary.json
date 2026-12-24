@@ -1,18 +1,20 @@
 {
-  "baseline": "856c121baaa67422231cbd169d38d3b8c9d452da",
+  "baseline": "a6b5c24212da6516659a26250fc69f1e4e6ed537",
   "dose_l2": 10.559744773938808,
   "ensemble_size_per_family": 4,
+  "implementation_complete_pending_audit": true,
   "ipr03_cleared": false,
+  "n_forward_equivalents": 3696,
   "n_prompts": 24,
   "ok": true,
   "paid_execution_authorized": false,
   "positive_control_pathway_suspended": true,
-  "projected_usd": 2.416317284763773,
-  "proposed_amendment": true,
-  "research_protocol_finalized": false,
+  "projected_usd": 2.414949727497229,
+  "proposed_function_timeout_seconds": 1800.0,
+  "scientific_execution": "unexecuted",
   "sealed_test_accessed": false,
-  "sequential_peak_usd": 3.0960481932282167,
-  "stop": "IPR-03-A preparation complete. Stop for one consolidated independent scientific review. Do not implement or execute the paid pilot. Do not initiate T013.",
+  "sequential_peak_usd": 3.514693706247691,
+  "stop": "T013-T016 implementation complete. Stop for research-lead implementation audit and explicit owner expenditure authorization. Do not launch paid execution.",
   "t013_started": false,
-  "task": "IPR-03-A"
+  "task": "T013-T016"
 }

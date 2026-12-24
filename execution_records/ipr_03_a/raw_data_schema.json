@@ -1,0 +1,61 @@
+{
+  "analysis_outputs": {
+    "bootstrap": "sensitivity only",
+    "confirmatory_significance_claimed": false,
+    "draw_level_contrasts": true,
+    "isotropic_sensitivity_tvd": 0.02,
+    "primary_uncertainty": "topic-level Student-t 95% intervals",
+    "tail_rank_claimed": false
+  },
+  "forbidden": [
+    "sealed-test rows",
+    "fabricated outcomes",
+    "confirmatory H1/F-N2 PASS language"
+  ],
+  "pack_record": {
+    "clamp_layers": "all recurrent-core MoE layers",
+    "direction": "str",
+    "family": "str",
+    "measurement_layers": [
+      8,
+      9,
+      10
+    ],
+    "mechanical_replay": "C==A and D==B routing integrity",
+    "override_sites_C": "post-intervention recurrent-core sites",
+    "override_sites_D": "post-intervention recurrent-core sites",
+    "profiles": "A/B/C/D layer-by-expert weights on the H1 window",
+    "readout": "iteration-2 last-token scores for A/B/C/D",
+    "scientific_replay": "D-A versus B-A correspondence",
+    "sign": "+1 or -1",
+    "tvd_vs_A": "B/C/D window TVD versus cached A"
+  },
+  "prompt_record": {
+    "cached_A": {
+      "clamp_to_self": "bool",
+      "equivalent_recapture": "bool",
+      "replay_to_self": "bool",
+      "state_sha256": "str"
+    },
+    "fidelity": {
+      "n_signed_perturbations": 50,
+      "records": "list of 50 signed perturbation rows"
+    },
+    "record_id": "str",
+    "text_sha256": "str",
+    "topic": "str"
+  },
+  "required_provenance": [
+    "git_commit_sha",
+    "model_revision",
+    "dataset_hash",
+    "configuration",
+    "random_seeds",
+    "run_id",
+    "logs",
+    "artifact_paths_and_hashes",
+    "measured_costs"
+  ],
+  "schema_id": "ipr03_a_exploratory_pilot_raw_v1",
+  "unit": "prompt_direction_sign_pack"
+}

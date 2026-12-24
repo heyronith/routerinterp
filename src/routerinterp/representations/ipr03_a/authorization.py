@@ -1,6 +1,8 @@
-"""Authorization locks for the IPR-03-A exploratory amendment."""
+"""Authorization locks for the IPR-03-A exploratory pilot."""
 
 from __future__ import annotations
+
+import os
 
 from routerinterp.execution.budget import PreflightError
 from routerinterp.representations.ipr03_a.spec import (
@@ -11,12 +13,29 @@ from routerinterp.representations.ipr03_a.spec import (
     SEALED_TEST_ACCESSED,
     T013_STARTED,
 )
+from routerinterp.representations.ipr03_r4.spec import PAID_EXECUTE_ENV
+
+PILOT_EXECUTE_ENV = "IPR03_A_PAID_EXECUTE"
 
 
 def refuse_paid_execution() -> None:
     if PAID_EXECUTION_AUTHORIZED or EXPLORATORY_PILOT_AUTHORIZED:
         raise PreflightError("IPR-03-A paid lock is not in the required closed state")
     raise PreflightError("IPR-03-A paid execution is not authorized")
+
+
+def paid_execution_permitted() -> bool:
+    return (
+        PAID_EXECUTION_AUTHORIZED
+        and EXPLORATORY_PILOT_AUTHORIZED
+        and os.environ.get(PAID_EXECUTE_ENV) == "1"
+        and os.environ.get(PILOT_EXECUTE_ENV) == "1"
+    )
+
+
+def require_paid_authorized() -> None:
+    if not paid_execution_permitted():
+        raise PreflightError("IPR-03-A paid execution is not authorized")
 
 
 def refuse_t013() -> None:

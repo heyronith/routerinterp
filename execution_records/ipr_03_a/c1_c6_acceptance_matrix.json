@@ -1,0 +1,79 @@
+{
+  "ok": true,
+  "paid_execution_authorized": false,
+  "rows": [
+    {
+      "condition": "Preserve 24 validation prompts, 12 topics, 25 directions, both signs and the locked L2 dose. Separate historical P2-F1 from confirmatory H1/F-N2 and exploratory control reporting.",
+      "evidence": {
+        "dose_l2": 10.559744773938808,
+        "fn2_lock_unmodified": true,
+        "n_directions": 25,
+        "n_prompts": 24,
+        "n_topics": 12
+      },
+      "id": "C1",
+      "implementation": "prelaunch_compliant",
+      "scientific_gate": "unexecuted"
+    },
+    {
+      "condition": "Clamp and replay all recurrent-core MoE layers on post-intervention iterations. Measure primary H1 routing on layers 8\u201310.",
+      "evidence": {
+        "clamp_all_recurrent_core_layers": true,
+        "h1_measurement_layers": [
+          8,
+          9,
+          10
+        ]
+      },
+      "id": "C2",
+      "implementation": "prelaunch_compliant",
+      "scientific_gate": "unexecuted"
+    },
+    {
+      "condition": "Primary H2/H3 readout at end-of-core iteration 2, last story token, discovery-fitted T011 probe. H2 uses B\u2212C and D\u2212A versus matched controls; C\u2212A is secondary. Replay fidelity separates mechanical integrity from scientific correspondence. H3 odd/even and control-relative feedback are preserved.",
+      "evidence": {
+        "activation_space_cosine_iter2": 0.4191631217876781,
+        "readout_iteration": 2
+      },
+      "id": "C3",
+      "implementation": "prelaunch_compliant",
+      "scientific_gate": "unexecuted"
+    },
+    {
+      "condition": "Compute and authenticate condition A once per prompt; reuse baseline state and routing; verify cached-A equivalence, clamp-to-self and replay-to-self; check all 50 signed perturbations from cached A; verify packaging through an isolated replica; require committed provenance and durable supervision; bind forwards and timeout reservations to $4.",
+      "evidence": {
+        "n_forward_equivalents": 3696,
+        "n_signed_perturbations": 50,
+        "projected_usd_total": 2.414949727497229,
+        "replica_ok": true,
+        "sequential_peak_usd": 3.514693706247691
+      },
+      "id": "C4",
+      "implementation": "prelaunch_compliant",
+      "scientific_gate": "unexecuted"
+    },
+    {
+      "condition": "Primary uncertainty is topic-level Student-t. Bootstrap is sensitivity only. Report draw-level contrasts, family ranges and draw-level uncertainty. No confirmatory significance or tail-rank claims. Isotropic sensitivity threshold 0.02 TVD.",
+      "evidence": {
+        "confirmatory_significance_claimed": false,
+        "isotropic_sensitivity_tvd": 0.02
+      },
+      "id": "C5",
+      "implementation": "prelaunch_compliant",
+      "scientific_gate": "unexecuted"
+    },
+    {
+      "condition": "Record historical FAIL outcomes, corrected activation-space probe cosine, conditional recovery history, natural-contrast reference hashes, dose heterogeneity and desperation-context limitations. Archive the external review.",
+      "evidence": {
+        "activation_space_cosine_iter0": 0.554106993148834,
+        "dose_over_desperation_only_sd": 0.7445639087821828,
+        "natural_contrast_file_sha256": "9f3c41f6e3e3ddde33984f42136390dbdbb4720a5ec9e5bf0d57179671f7949a"
+      },
+      "id": "C6",
+      "implementation": "prelaunch_compliant",
+      "scientific_gate": "unexecuted"
+    }
+  ],
+  "scientific_execution": "unexecuted",
+  "stop": "Implementation complete. Stop for research-lead audit and explicit owner expenditure authorization."
+}

@@ -1,0 +1,82 @@
+{
+  "activation_space_probe_cosine": {
+    "activation_space_cosine_iter0": 0.554106993148834,
+    "activation_space_cosine_iter2": 0.4191631217876781,
+    "coordinate_system": "activation_space",
+    "distinct_from_intervention_direction": true,
+    "historical_raw_coef_cosine_iter0": 0.5586161256058029,
+    "historical_raw_coef_superseded": true,
+    "map": "coef / standardize_scale",
+    "per_iteration_activation_space_cosine": {
+      "0": 0.554106993148834,
+      "1": 0.4283387531908598,
+      "2": 0.4191631217876781,
+      "3": 0.3334515642151237,
+      "4": 0.29827903077319845,
+      "5": 0.23381981450881548,
+      "6": 0.22119900832058897,
+      "7": 0.2174426948577498
+    },
+    "primary_readout_iteration": 2,
+    "scoring_remains_standardized_logistic": true
+  },
+  "conditional_recovery_history": {
+    "deployment_only_recovery_launch_rejected": true,
+    "not_rewritten_as_success": true,
+    "one_attempt_rule": true,
+    "relative_dose_evaluation_started": false
+  },
+  "confirmatory_claims": false,
+  "desperation_context_limitations": {
+    "generalization": "The pilot estimates intervention effects on already desperation-labelled validation prompts. It does not estimate category-general effects or a within-sample desperation-versus-other natural contrast.",
+    "h2_h3_readout_iteration": 2,
+    "intervention_iteration": 0,
+    "iteration_0_limitation": "Intervention remains locked at end-of-core iteration 0. A null at this site is not evidence about later, stronger end-of-core representations.",
+    "n_prompts": 24,
+    "n_topics": 12,
+    "sample_category": "desperation"
+  },
+  "dose_heterogeneity": {
+    "all_category_discovery_sd": 10.559744773938808,
+    "calibration_path_c_sd": 6.562794672695053,
+    "desperation_only_discovery_sd": 14.182455863608064,
+    "dose_over_calibration_sd": 1.609031715996439,
+    "dose_over_desperation_only_sd": 0.7445639087821828,
+    "locked_dose_l2": 10.559744773938808
+  },
+  "historical_failures": {
+    "prospective": {
+      "closeout": "execution_records/ipr_03_prospective/production/closeout.json",
+      "failure_class": "numerical_failure",
+      "measured_usd": 0.05078277,
+      "outcome": "FAIL",
+      "preserved": true
+    },
+    "relative_dose": {
+      "cause": "missing 16 calibration carried-state chunks",
+      "closeout": "execution_records/ipr_03_relative/production/closeout.json",
+      "failure_class": "integrity_failure",
+      "measured_usd": 0.046992,
+      "outcome": "FAIL",
+      "preserved": true
+    }
+  },
+  "ipr03_cleared": false,
+  "natural_contrast_reference": {
+    "content_sha256": "b321ae4132406f0b055eef93907fc8a63e87ce89dd7042bbefc24ebe0a8d67ba",
+    "file_sha256": "9f3c41f6e3e3ddde33984f42136390dbdbb4720a5ec9e5bf0d57179671f7949a",
+    "matching_attrition_disclosed": true,
+    "partition": "discovery_only",
+    "path": "execution_records/ipr_03_integration/production/scientific_failure_analysis/natural_contrasts/corrected_natural_contrasts.json",
+    "source_manifest_sha256": "3150d53a474e7e7d46cc8c023924394558cdfe1c553c1cccdd22642a86c72521",
+    "used_as": "discovery-only reference pattern"
+  },
+  "ok": true,
+  "p2f1_versus_h1": {
+    "confirmatory_h1_fn2": "Confirmatory H1/F-N2 is affect-direction TVD versus isotropic, covariance-shaped, semantic and lexical ensembles, plus discriminant-pattern specificity, with n_min = 32.",
+    "exploratory_control_reporting": "This pilot records 4-draw control comparisons. It does not treat those comparisons as F-N2 PASS or as a P2-F1 result.",
+    "fn2_lock_unmodified": true,
+    "historical_p2f1": "IPR-02 P2-F1 is an expert-targeted representation positive control: a direction built to move expert e, at least 8 prompts, at least 3 doses, and at least 32 realized-norm-matched isotropic controls."
+  },
+  "paid_execution_authorized": false
+}

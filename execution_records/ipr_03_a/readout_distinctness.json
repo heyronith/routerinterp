@@ -1,0 +1,21 @@
+{
+  "activation_space_cosine_iter0": 0.554106993148834,
+  "activation_space_cosine_iter2": 0.4191631217876781,
+  "coordinate_system": "activation_space",
+  "distinct_from_intervention_direction": true,
+  "historical_raw_coef_cosine_iter0": 0.5586161256058029,
+  "historical_raw_coef_superseded": true,
+  "map": "coef / standardize_scale",
+  "per_iteration_activation_space_cosine": {
+    "0": 0.554106993148834,
+    "1": 0.4283387531908598,
+    "2": 0.4191631217876781,
+    "3": 0.3334515642151237,
+    "4": 0.29827903077319845,
+    "5": 0.23381981450881548,
+    "6": 0.22119900832058897,
+    "7": 0.2174426948577498
+  },
+  "primary_readout_iteration": 2,
+  "scoring_remains_standardized_logistic": true
+}

@@ -1,14 +1,16 @@
 # IPR-03-A — Exact exploratory experimental design
 
-**Status:** Preregistered proposal. Paid execution unauthorized. T013 not started.  
+**Status:** Implementation locked. Paid execution unauthorized. Scientific execution unexecuted.  
 **Evidence:** `execution_records/ipr_03_a/`  
-**Baseline:** `856c121baaa67422231cbd169d38d3b8c9d452da`
+**Baseline:** `a6b5c24212da6516659a26250fc69f1e4e6ed537`
 
 ## Model and intervention
 
 - Locked Huginn-500B checkpoint and Path-C numerical policy (`bf16_incumbent`, FlashAttention, B=1, L40S).
 - Single-shot amplification and suppression at the end-of-core carried state, physical layer 19, recurrent iteration 0, last story token, before input reinjection.
+- Clamp and replay: all recurrent-core MoE layers on post-intervention iterations.
 - Routing measurements: all 25 experts at next-iteration layers 8–10.
+- Primary H2/H3 readout: end-of-core iteration 2, last story token, T011 probe.
 - Reuse T007 `run_causal_condition`, Path-C adapter, BF16 realization, F-N2 lock and T011 probes.
 
 ## Sample
@@ -60,7 +62,11 @@ Confirmatory F-N2 still requires ≥32 draws. This exploratory ensemble size mus
 ## Estimators, uncertainty, exclusions, stopping
 
 - Primary aggregation: within topic, then across 12 topics.
-- Uncertainty: topic-clustered bootstrap, 2,000 resamples, seed `20261225`.
+- Primary uncertainty: topic-level Student-t intervals.
+- Bootstrap intervals: sensitivity only, 2,000 resamples, seed `20261225`.
+- Report individual control-draw contrasts, family ranges and draw-level uncertainty.
+- If isotropic-family mean TVD is below `0.02`, classify routing nulls as instrument-insensitive.
+- No confirmatory significance or tail-rank claims.
 - Prompts within a topic are not independent topics.
 - Exclude partition mismatch, missing window measurements, failed realized-norm matching, and truncated prompts. Do not exclude by effect size.
 - Stop analysis on fidelity, packaging, provenance, clamp or replay identity failure.
@@ -80,13 +86,13 @@ Full T013–T016 campaign, 24 prompts, ensemble size 4, one dose:
 | Quantity | Value |
 | --- | --- |
 | Directions | 25 |
-| Forward equivalents | 3,640 |
-| Projected USD | `$2.4163` |
-| Proposed function timeout | 1,200 s |
-| Sequential peak under proposed timeout | `$3.0960` |
+| Forward equivalents | 3,696 |
+| Projected USD | see `execution_records/ipr_03_a/cost_estimate.json` |
+| Proposed function timeout | 1,800 s |
+| Sequential peak under proposed timeout | see cost estimate |
 | Planning ceiling | `$4.00` |
 
-Historical 3,600 s timeout reservation would put sequential peak at `$4.8048`, above `$4`. A later authorized launch must use the proposed 1,200 s timeout, or a higher reservation ceiling, before paid execution. If verified runtime exceeds the plan, prioritize T013–T014 rather than drop a control family.
+The recost includes cached-A recapture, clamp-to-self and replay-to-self. The 50 signed perturbation checks run on CPU from cached A. A later authorized launch must use the proposed 1,800 s timeout. Historical 3,600 s reservation remains above `$4` and is not the launch timeout.
 
 Paid execution is not authorized.
 

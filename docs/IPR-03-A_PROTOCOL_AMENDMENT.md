@@ -49,7 +49,9 @@ Disclosed limitations:
 - F9 lexical specificity was not met
 - no affect-specific or causal claim is established
 
-The independent H3 readout is the T011 L2 logistic desperation probe, fitted on discovery data by a method distinct from the intervention direction. Mean fold-coefficient cosine with the steering vector is `0.5586`. The probe is oriented positive toward desperation. `+k` means amplification.
+The independent H3 readout is the T011 L2 logistic desperation probe, fitted on discovery data by a method distinct from the intervention direction. Distinctness is evaluated in activation space as `coef / standardize_scale`. The historical raw-coefficient cosine `0.5586` is superseded. The activation-space iteration-0 cosine is `0.5541`; the locked primary readout is iteration 2, activation-space cosine `0.4192`. The probe is oriented positive toward desperation. `+k` means amplification.
+
+P2-F1, as defined in `reviews/IPR-02.md`, is an expert-targeted representation positive control. Confirmatory H1/F-N2 is a separate superiority rule. Exploratory control reporting uses four draws and is not an F-N2 PASS.
 
 ## 5. What this amendment does not do
 

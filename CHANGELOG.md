@@ -4,6 +4,17 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T013–T016 — Exploratory causal pilot implementation (2026-12-24)
+
+- Implemented the independently reviewed IPR-03-A pilot under C1–C6,
+  including cached condition-A reuse, 50 signed perturbation checks,
+  recurrent-core clamp/replay, iteration-2 readout, Student-t statistics
+  and an isolated packaging replica.
+- Recosted the campaign at 3,696 forwards with an 1,800 s timeout under
+  the `$4` planning ceiling. Paid execution remains unauthorized.
+- Archived the independent review and historical record corrections.
+  Scientific execution remains unexecuted.
+
 ### IPR-03-A — Hypothesis-first research amendment (2026-12-24)
 
 - Proposed separating exploratory causal research from confirmatory

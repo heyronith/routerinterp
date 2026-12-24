@@ -1,0 +1,9 @@
+{
+  "n_calibration_carried_chunks": 16,
+  "n_required_files": 72,
+  "ok": true,
+  "paid_execution_authorized": false,
+  "replica_n_required_files": 72,
+  "sample_record_ids_sha256": "2d2d87e6d7c7c8d4996dc49582febdb400e3b88310d6ee0771de2c16248b0f10",
+  "sealed_test_absent": true
+}

@@ -12,12 +12,24 @@ from routerinterp.execution.budget import PreflightError
 from routerinterp.execution.budget_types import repo_root
 from routerinterp.representations.ipr03_a.dose import load_target_direction
 from routerinterp.representations.ipr03_a.spec import (
-    PROBE_STEERING_MEAN_COSINE,
+    H2_H3_READOUT_ITERATION,
+    HISTORICAL_RAW_COEF_PROBE_STEERING_COSINE,
+    PROBE_STEERING_ACTIVATION_COSINE_ITER0,
+    PROBE_STEERING_ACTIVATION_COSINE_ITER2,
     T011_PROBES_PATH,
     T011_PROBES_SHA256,
 )
 from routerinterp.representations.ipr03_r5.canonical_directions import sha256_file
-from routerinterp.representations.t011.linear import logistic_scores, standardize_apply
+from routerinterp.representations.t011.linear import (
+    STANDARDIZE_EPS,
+    logistic_scores,
+    standardize_apply,
+)
+
+LOCKED_ACTIVATION_COSINES = {
+    0: PROBE_STEERING_ACTIVATION_COSINE_ITER0,
+    2: PROBE_STEERING_ACTIVATION_COSINE_ITER2,
+}
 
 
 def load_desperation_probe_folds(
@@ -39,22 +51,79 @@ def load_desperation_probe_folds(
     return folds
 
 
-def mean_probe_steering_cosine(root: Path | None = None) -> float:
-    direction = load_target_direction(root)
-    folds = load_desperation_probe_folds(root, iteration=0)
-    weights = [np.asarray(fold["coef"], dtype=np.float64) for fold in folds]
+def activation_space_direction(fold: dict[str, Any]) -> np.ndarray:
+    """Map standardized logistic coefficients into activation space."""
+    coef = np.asarray(fold["coef"], dtype=np.float64).reshape(-1)
+    scale = np.asarray(fold["standardize_scale"], dtype=np.float64).reshape(-1)
+    if coef.shape != scale.shape:
+        raise PreflightError("probe coefficient and scale dimensions differ")
+    scale = np.where(scale < STANDARDIZE_EPS, 1.0, scale)
+    return coef / scale
+
+
+def _mean_cosine(weights: list[np.ndarray], direction: np.ndarray) -> float:
     mean_weight = np.mean(np.stack(weights, axis=0), axis=0)
     cosine = float(
         np.dot(mean_weight, direction)
         / (float(np.linalg.norm(mean_weight)) * float(np.linalg.norm(direction)))
     )
-    if abs(cosine - PROBE_STEERING_MEAN_COSINE) > 1e-9:
-        raise PreflightError("probe-steering cosine differs from the locked value")
+    return cosine
+
+
+def historical_raw_coef_cosine(root: Path | None = None) -> float:
+    """Historical standardized-coefficient cosine, retained as a superseded lock."""
+    direction = load_target_direction(root)
+    folds = load_desperation_probe_folds(root, iteration=0)
+    weights = [np.asarray(fold["coef"], dtype=np.float64) for fold in folds]
+    cosine = _mean_cosine(weights, direction)
+    if abs(cosine - HISTORICAL_RAW_COEF_PROBE_STEERING_COSINE) > 1e-9:
+        raise PreflightError(
+            "historical raw-coefficient cosine differs from the archived value"
+        )
+    return cosine
+
+
+def mean_probe_steering_cosine(
+    root: Path | None = None,
+    *,
+    iteration: int = H2_H3_READOUT_ITERATION,
+) -> float:
+    """Activation-space distinctness cosine at the requested readout iteration."""
+    direction = load_target_direction(root)
+    folds = load_desperation_probe_folds(root, iteration=iteration)
+    weights = [activation_space_direction(fold) for fold in folds]
+    cosine = _mean_cosine(weights, direction)
+    locked = LOCKED_ACTIVATION_COSINES.get(int(iteration))
+    if locked is not None and abs(cosine - locked) > 1e-9:
+        raise PreflightError(
+            "activation-space probe-steering cosine differs from the locked value"
+        )
     if abs(cosine) >= 0.95:
         raise PreflightError(
             "independent readout is not distinct from the intervention"
         )
     return cosine
+
+
+def readout_distinctness_report(root: Path | None = None) -> dict[str, Any]:
+    historical_raw_coef_cosine(root)
+    iter0 = mean_probe_steering_cosine(root, iteration=0)
+    iter2 = mean_probe_steering_cosine(root, iteration=H2_H3_READOUT_ITERATION)
+    extra = {}
+    for iteration in range(0, 8):
+        extra[str(iteration)] = mean_probe_steering_cosine(root, iteration=iteration)
+    return {
+        "coordinate_system": "activation_space",
+        "map": "coef / standardize_scale",
+        "historical_raw_coef_cosine_iter0": HISTORICAL_RAW_COEF_PROBE_STEERING_COSINE,
+        "historical_raw_coef_superseded": True,
+        "activation_space_cosine_iter0": iter0,
+        "activation_space_cosine_iter2": iter2,
+        "primary_readout_iteration": H2_H3_READOUT_ITERATION,
+        "per_iteration_activation_space_cosine": extra,
+        "distinct_from_intervention_direction": True,
+        "scoring_remains_standardized_logistic": True,
+    }
 
 
 def score_independent_readout(
@@ -82,4 +151,5 @@ def score_independent_readout(
         "orientation": "positive_toward_desperation",
         "method": "t011_l2_logistic_regression",
         "distinct_from_intervention_direction": True,
+        "coordinate_system": "activation_space_distinctness",
     }

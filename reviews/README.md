@@ -10,7 +10,7 @@ Do not create fictional completed reviews. Reports `reviews/IPR-01.md` through `
 | --- | --- | --- | --- | --- |
 | IPR-01 | T004 | 1 Foundation | Novelty, methodology, dataset design, and feasibility | **CLEARED** (final PASS in `IPR-01-FINAL.md`; original FAIL preserved in `IPR-01.md` Section A) |
 | IPR-02 | T008 | 2 Instrumentation | Architecture mapping, instrumentation, and measurement correctness | **CLEARED** (verbatim review `IPR-02.md`; response `IPR-02-RESPONSE.md`) |
-| IPR-03 | T012 | 3 Representations | Representation validity and confounding variables | APPROVE WITH CONDITIONS at `afc8170…`; NOT CLEARED; prospective FAIL numerical and relative-dose FAIL integrity preserved; IPR-03-A proposed amendment pending independent scientific review |
+| IPR-03 | T012 | 3 Representations | Representation validity and confounding variables | APPROVE WITH CONDITIONS at `afc8170…`; NOT CLEARED; prospective FAIL numerical and relative-dose FAIL integrity preserved; IPR-03-A independent review archived at `reviews/IPR-03-A.md` (**FAIL — REMEDIATION REQUIRED**); T013–T016 implementation pending audit |
 | IPR-04 | T017 | 4 Causal experiments | Causal evidence, statistical validity, and scaling justification | Pending |
 | IPR-05 | T022 | 5 Replication | Replication, robustness, and alternative explanations | Pending |
 | IPR-06 | T026 | 6 Publication | Manuscript claims and reproducibility | Pending |
