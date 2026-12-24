@@ -56,6 +56,9 @@ checkpoints/
 # Calibration campaign checkpoints archived for independent verification.
 !execution_records/ipr_03_calibration/production/archived_checkpoints/
 !execution_records/ipr_03_calibration/production/archived_checkpoints/**
+# Recovery scientific checkpoint metadata archived for independent analysis.
+!execution_records/ipr_03_a/recovery/**/checkpoints/
+!execution_records/ipr_03_a/recovery/**/checkpoints/**
 weights/
 pretrained/
 

@@ -7,8 +7,11 @@ All notable repository changes are recorded here. Experimental results are not e
 ### T013–T016 — Authorized deployment recovery execution (2026-12-24)
 
 - Authorized the six recovery invocations under the existing `$5` ceiling.
-- Copied the original FAIL ledger into an untracked runtime ledger and
-  bound monitor resumption to the persisted execution SHA.
+- Executed recovery invocation 0000 at `2214704` after green CI. The
+  invocation completed 4 prompts and 616 forwards. Billing settlement was
+  unstable at supervisor close and later reconciled at `$0.71398413`.
+- Invocations 0001–0005 were not started. Automatic relaunch refused.
+  Cumulative spend `$0.76552313`. Paid execution disabled.
 
 ### T013–T016 — Deployment recovery (2026-12-24)
 

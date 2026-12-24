@@ -15,4 +15,8 @@ PYTHONPATH=src:. python -m routerinterp.representations.ipr03_a.supervise
 
 Recovery identities: `IPR-03-A-exploratory-pilot-recovery-gpu_0000` through `0005`.
 
-Confirmatory T013, sealed-test access and IPR-03 clearance remain locked. No automatic relaunch after failure.
+## Execution outcome
+
+Execution at `2214704aeedb1d6cf30323e938657baf1cd14c37` completed recovery invocation `IPR-03-A-exploratory-pilot-recovery-gpu_0000` (4 prompts, 616 forwards). The supervisor then refused final billing reconciliation because the first three observations were still rising. GPU termination was verified. Later rechecks settled recovery spend at `$0.71398413`. Cumulative spend `$0.76552313`. Invocations 0001–0005 were not started. No automatic relaunch. Paid execution disabled. Closeout: `execution_records/ipr_03_a/recovery/CLOSEOUT.md`.
+
+Confirmatory T013, sealed-test access and IPR-03 clearance remain locked.

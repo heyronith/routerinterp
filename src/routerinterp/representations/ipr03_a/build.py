@@ -69,13 +69,13 @@ def run_ipr03_a_implementation(*, root: Path | None = None) -> dict[str, Any]:
         "ok": True,
         "task": TASK_ID,
         "baseline": design["baseline"],
-        "paid_execution_authorized": True,
+        "paid_execution_authorized": False,
         "t013_started": False,
         "sealed_test_accessed": False,
         "ipr03_cleared": False,
         "positive_control_pathway_suspended": True,
         "implementation_complete_pending_audit": True,
-        "scientific_execution": "authorized_recovery_pending_launch",
+        "scientific_execution": "recovery_failed_incomplete_campaign",
         "deployment_recovery": True,
         "projected_usd": cost["projected_usd_total"],
         "sequential_peak_usd": cost["sequential_peak_usd"],
@@ -88,8 +88,8 @@ def run_ipr03_a_implementation(*, root: Path | None = None) -> dict[str, Any]:
         "n_prompts": design["sample"]["n_prompts"],
         "dose_l2": design["dose"]["dose_l2"],
         "stop": (
-            "T013-T016 authorized deployment recovery execution is prepared. "
-            "Launch only after green CI at the execution SHA."
+            "T013-T016 deployment recovery failed after invocation 0000. "
+            "Paid execution is disabled. Stop for independent analysis."
         ),
     }
     _write(evidence / "design.json", design)
@@ -126,7 +126,7 @@ def run_ipr03_a_implementation(*, root: Path | None = None) -> dict[str, Any]:
             "n_required_files": replica["n_required_files"],
             "n_canonical_manifest_files": replica["n_canonical_manifest_files"],
             "replica_log": replica.get("replica_log"),
-            "paid_execution_authorized": True,
+            "paid_execution_authorized": False,
         },
     )
     _write(
@@ -148,7 +148,7 @@ def run_ipr03_a_implementation(*, root: Path | None = None) -> dict[str, Any]:
             "original_stage_ledger_sha256": sha256_file(original / "stage_ledger.json"),
             "campaign_ledger_reset": False,
             "automatic_relaunch": False,
-            "paid_execution_authorized": True,
+            "paid_execution_authorized": False,
         },
     )
     _write(evidence / "acceptance.json", acceptance_and_go_nogo())

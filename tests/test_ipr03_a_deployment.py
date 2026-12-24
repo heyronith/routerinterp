@@ -109,7 +109,7 @@ def test_original_fail_integrity_and_spend_are_preserved() -> None:
     ]
     assert invocation["status"] == "settled"
     assert invocation["settled_usd"] == pytest.approx(0.051539)
-    assert PAID_EXECUTION_AUTHORIZED is True
+    assert PAID_EXECUTION_AUTHORIZED is False
     assert SEALED_TEST_ACCESSED is False
 
 
@@ -428,15 +428,22 @@ def test_runtime_ledger_preserves_original_spend_without_mutating_tracked_tree(
     tmp_path: Path,
 ) -> None:
     original = ORIGINAL_STAGE_LEDGER.read_bytes()
-    runtime = prepare_runtime_stage_ledger()
+    production = tmp_path / "execution_records" / "ipr_03_a" / "production"
+    production.mkdir(parents=True)
+    (production / "stage_ledger.json").write_bytes(original)
+    runtime = prepare_runtime_stage_ledger(tmp_path)
     assert runtime != ORIGINAL_STAGE_LEDGER
+    expected = (
+        tmp_path / "execution_records" / "ipr_03_a" / "recovery" / "stage_ledger.json"
+    )
+    assert runtime == expected
     copied = json.loads(runtime.read_text(encoding="utf-8"))
     row = copied["campaigns"]["IPR-03-A-exploratory-pilot"]["invocations"][
         "IPR-03-A-exploratory-pilot-gpu_0000"
     ]
     assert row["settled_usd"] == pytest.approx(0.051539)
     assert ORIGINAL_STAGE_LEDGER.read_bytes() == original
-    runtime.unlink()
+    assert (production / "stage_ledger.json").read_bytes() == original
 
 
 def test_supervisor_defaults_to_distinct_recovery_identities(tmp_path: Path) -> None:

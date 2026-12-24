@@ -1,0 +1,46 @@
+{
+  "app_id": "ap-h9iqB7zl8exVBXZeFeBZqC",
+  "checked_at_utc": "2026-12-24T22:54:14.291957+00:00",
+  "gpu_state": "STOPPED",
+  "matched_rows": [
+    {
+      "cost": "0.05269201",
+      "description": "routerinterp-ipr03-a-exploratory-gpu",
+      "environment": "main",
+      "interval_start": "2026-12-24T22:00:00",
+      "object_id": "ap-h9iqB7zl8exVBXZeFeBZqC",
+      "resource": "CPU"
+    },
+    {
+      "cost": "0.55410937",
+      "description": "routerinterp-ipr03-a-exploratory-gpu",
+      "environment": "main",
+      "interval_start": "2026-12-24T22:00:00",
+      "object_id": "ap-h9iqB7zl8exVBXZeFeBZqC",
+      "resource": "L40S"
+    },
+    {
+      "cost": "0.10692528",
+      "description": "routerinterp-ipr03-a-exploratory-gpu",
+      "environment": "main",
+      "interval_start": "2026-12-24T22:00:00",
+      "object_id": "ap-h9iqB7zl8exVBXZeFeBZqC",
+      "resource": "Memory"
+    },
+    {
+      "cost": "0.00025747",
+      "description": "routerinterp-ipr03-a-exploratory-gpu",
+      "environment": "main",
+      "interval_start": "2026-12-24T22:00:00",
+      "object_id": "ap-h9iqB7zl8exVBXZeFeBZqC",
+      "resource": "Network Egress"
+    }
+  ],
+  "measured_usd": 0.71398413,
+  "measured_usd_decimal": "0.71398413",
+  "n_resource_rows": 4,
+  "ok": true,
+  "query": "modal billing report --for today --resolution h --show-resources --json",
+  "relaunch": false,
+  "source": "modal_billing_report_for_today_hourly_resources"
+}
