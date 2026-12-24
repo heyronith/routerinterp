@@ -1,0 +1,78 @@
+{
+  "attention_backend_compatibility": {
+    "attention_backends": [
+      "eager"
+    ],
+    "compatible": true,
+    "flash_attention": false,
+    "ok": true,
+    "policy": "bf16_fp32_compatible_attention",
+    "policy_dtype": "torch.bfloat16",
+    "reason": "non_flash_backend_supports_policy_dtype"
+  },
+  "baseline_equivalence": {
+    "baseline_state_cosine_ok": true,
+    "eligible_on_baseline_equivalence": false,
+    "mean_selection_margin": 0.2530364990234375,
+    "reference_policy": "bf16_incumbent",
+    "routing_tvd_ok": true,
+    "top2_identity_ok": false
+  },
+  "dtype": {
+    "attention": {
+      "applied_backend": "eager",
+      "cuda_available": true,
+      "flash_deferred_without_cuda": false,
+      "n_attention_modules": 28,
+      "ok": true,
+      "policy": "bf16_fp32_compatible_attention",
+      "requested_backend": "eager"
+    },
+    "fp32_source": "authenticated_checkpoint_snapshot_then_bf16",
+    "ok": true,
+    "policy": "bf16_fp32_compatible_attention",
+    "restored_from_authenticated_snapshot": true,
+    "target_dtype": "torch.bfloat16",
+    "upcast_from_runtime_bf16_weights": false
+  },
+  "eligible_on_baseline_equivalence": false,
+  "failure": null,
+  "mean_runtime_seconds": 1.8882694083750025,
+  "peak_memory": {
+    "cuda_available": true,
+    "limit_gib": 43.2,
+    "measured_throughout_construction_verification_and_calibration": false,
+    "ok": true,
+    "peak_allocated_gib": 17.135716438293457,
+    "peak_reserved_gib": 37.541015625,
+    "stages": {
+      "comparison": {
+        "cuda_available": true,
+        "limit_gib": 43.2,
+        "ok": true,
+        "peak_allocated_gib": 17.13254404067993,
+        "peak_reserved_gib": 37.541015625,
+        "within_limit": true
+      },
+      "construction": {
+        "cuda_available": true,
+        "limit_gib": 43.2,
+        "ok": true,
+        "peak_allocated_gib": 17.135716438293457,
+        "peak_reserved_gib": 18.05859375,
+        "within_limit": true
+      },
+      "verification": {
+        "cuda_available": true,
+        "limit_gib": 43.2,
+        "ok": true,
+        "peak_allocated_gib": 17.132420539855957,
+        "peak_reserved_gib": 37.541015625,
+        "within_limit": true
+      }
+    },
+    "within_limit": true
+  },
+  "policy": "bf16_fp32_compatible_attention",
+  "synchronized_runtime_seconds": 125.96793009800004
+}

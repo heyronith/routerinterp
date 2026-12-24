@@ -1,0 +1,78 @@
+{
+  "attention_backend_compatibility": {
+    "attention_backends": [
+      "eager"
+    ],
+    "compatible": true,
+    "flash_attention": false,
+    "ok": true,
+    "policy": "selective_fp32_intervention_pathway",
+    "policy_dtype": "torch.float32",
+    "reason": "non_flash_backend_supports_policy_dtype"
+  },
+  "baseline_equivalence": {
+    "baseline_state_cosine_ok": true,
+    "eligible_on_baseline_equivalence": false,
+    "mean_selection_margin": 0.2524890018006166,
+    "reference_policy": "bf16_incumbent",
+    "routing_tvd_ok": true,
+    "top2_identity_ok": false
+  },
+  "dtype": {
+    "attention": {
+      "applied_backend": "eager",
+      "cuda_available": true,
+      "flash_deferred_without_cuda": false,
+      "n_attention_modules": 28,
+      "ok": true,
+      "policy": "selective_fp32_intervention_pathway",
+      "requested_backend": "eager"
+    },
+    "fp32_source": "authenticated_checkpoint_snapshot_then_bf16",
+    "ok": true,
+    "policy": "selective_fp32_intervention_pathway",
+    "restored_from_authenticated_snapshot": true,
+    "target_dtype": "torch.bfloat16",
+    "upcast_from_runtime_bf16_weights": false
+  },
+  "eligible_on_baseline_equivalence": false,
+  "failure": null,
+  "mean_runtime_seconds": 1.9290253023124606,
+  "peak_memory": {
+    "cuda_available": true,
+    "limit_gib": 43.2,
+    "measured_throughout_construction_verification_and_calibration": false,
+    "ok": true,
+    "peak_allocated_gib": 26.943608283996582,
+    "peak_reserved_gib": 37.541015625,
+    "stages": {
+      "comparison": {
+        "cuda_available": true,
+        "limit_gib": 43.2,
+        "ok": true,
+        "peak_allocated_gib": 22.97626829147339,
+        "peak_reserved_gib": 37.541015625,
+        "within_limit": true
+      },
+      "construction": {
+        "cuda_available": true,
+        "limit_gib": 43.2,
+        "ok": true,
+        "peak_allocated_gib": 26.943608283996582,
+        "peak_reserved_gib": 30.6796875,
+        "within_limit": true
+      },
+      "verification": {
+        "cuda_available": true,
+        "limit_gib": 43.2,
+        "ok": true,
+        "peak_allocated_gib": 26.91410541534424,
+        "peak_reserved_gib": 37.541015625,
+        "within_limit": true
+      }
+    },
+    "within_limit": true
+  },
+  "policy": "selective_fp32_intervention_pathway",
+  "synchronized_runtime_seconds": 127.23180909999996
+}

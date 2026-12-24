@@ -1,0 +1,85 @@
+{
+  "app_id": "ap-umA4rgCq96RNWoJ6uRkh5l",
+  "campaign_id": "IPR-03-calibration",
+  "cleanup": {
+    "billing_ok": true,
+    "initial_closeout_billing_miss": "default hourly fetch omitted current UTC day because --end was unset",
+    "retrieve_ok": true,
+    "verified_termination": true
+  },
+  "cost": {
+    "actual_timeout_reservation_usd": 2.7837636,
+    "actual_timeout_seconds": 3910.0,
+    "ceiling_covers_timeout_reservation": true,
+    "ok": true,
+    "paid_execution_authorized": false,
+    "planned_timeout_reservation_usd": 3.563753596267443,
+    "projected_usd_total": 1.7818767981337216,
+    "proposed_ceiling_usd": 4.0,
+    "prospective_evaluation_included": false,
+    "scope": "calibration_campaign_only",
+    "seconds_per_forward": 0.7621863453750004,
+    "stages": {
+      "jacobian_construction": {
+        "n_forward_equivalents": 1536.0,
+        "n_invocations": 1,
+        "projected_usd": 0.9516495659881616,
+        "projected_wall_seconds": 1336.6615624307008,
+        "timeout_reservation_usd": 1.9032991319763233
+      },
+      "magnitude_calibration": {
+        "n_forward_equivalents": 64.0,
+        "n_invocations": 1,
+        "projected_usd": 0.07299685440636405,
+        "projected_wall_seconds": 102.52943199950005,
+        "timeout_reservation_usd": 0.1459937088127281
+      },
+      "numerical_policy_comparison": {
+        "n_forward_equivalents": 384.0,
+        "n_invocations": 1,
+        "projected_usd": 0.26400831344588527,
+        "projected_wall_seconds": 370.8190255715002,
+        "timeout_reservation_usd": 0.5280166268917705
+      },
+      "policy_gradient_verification": {
+        "n_forward_equivalents": 768.0,
+        "n_invocations": 1,
+        "projected_usd": 0.49322206429331067,
+        "projected_wall_seconds": 692.7665378579003,
+        "timeout_reservation_usd": 0.9864441285866213
+      }
+    },
+    "timeout_reservation_source": "planned_timeout_multiplier",
+    "timeout_reservation_usd_total": 3.563753596267443,
+    "usd_per_second": 0.00071196
+  },
+  "function_call_id": "fc-01MAJT04YH01HW967GV857J5JS",
+  "measured_usd": 0.94553599,
+  "monitor": {
+    "heartbeat": "complete"
+  },
+  "paid_execution_authorized": false,
+  "project_ledger": {
+    "already_present": false,
+    "amount_usd": 0.94553599,
+    "ledger_path": "/private/tmp/routerinterp-r59/results/budget_ledger.json",
+    "ok": true,
+    "run_id": "IPR-03-calibration-gpu"
+  },
+  "prospective_evaluation_locked": true,
+  "reservation": {
+    "already_reserved": false,
+    "ceiling_usd": 4.0,
+    "committed_usd": 3.563753596267443,
+    "ok": true,
+    "outstanding_reserved_usd": 3.563753596267443,
+    "reserved_usd": 3.563753596267443
+  },
+  "stage_ledger": {
+    "committed_usd": 0.94553599,
+    "reserved_usd": 3.563753596267443,
+    "settled_usd": 0.94553599,
+    "status": "settled"
+  },
+  "status": "complete"
+}

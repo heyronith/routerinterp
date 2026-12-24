@@ -1,0 +1,28 @@
+{
+  "recorded_at": "2026-12-24T01:35:00Z",
+  "campaign_id": "IPR-03-calibration",
+  "invocation_id": "IPR-03-calibration-gpu",
+  "execution_sha": "9f7d05f791b9e7ac17fead191bc3cc01c5776c4c",
+  "app_id": "ap-umA4rgCq96RNWoJ6uRkh5l",
+  "function_call_id": "fc-01MAJT04YH01HW967GV857J5JS",
+  "local_supervisor_pid": 50200,
+  "campaign_status": "running",
+  "automatic_relaunch": false,
+  "remote_monitor": {
+    "stage": "jacobian_construction",
+    "status": "complete"
+  },
+  "jacobian_chunks_per_policy": {
+    "bf16_incumbent": 64,
+    "bf16_fp32_compatible_attention": 64,
+    "selective_fp32_intervention_pathway": 64,
+    "full_fp32": 64
+  },
+  "policy_gradient_verification": {
+    "n_checks": 64,
+    "n_ok": 64,
+    "checkpoint": "chunk_policy_gradient_verification.json"
+  },
+  "ledger_reserved_usd": 3.563753596267443,
+  "ceiling_usd": 4.0
+}

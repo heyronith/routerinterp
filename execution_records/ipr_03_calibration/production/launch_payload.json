@@ -1,0 +1,10 @@
+{
+  "invocation_id": "IPR-03-calibration-gpu",
+  "model_path": "/models/moe_huginn/500b",
+  "output_dir": "/models/ipr03_calibration/outputs",
+  "resume_authorized": false,
+  "root": "/root",
+  "sealed_test": false,
+  "stage": "jacobian_construction",
+  "t013": false
+}

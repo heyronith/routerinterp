@@ -1,0 +1,15 @@
+{
+  "policy_evidence/bf16_fp32_compatible_attention/direction.json": "e20556d02dc9e29c9543a14b76fe5761a07a64f8a82e93d675a27d81f35c8871",
+  "policy_evidence/bf16_fp32_compatible_attention/gradient_verification.json": "7349319df96694ac849cc8d677de50f42e98362d52b7bc9b072c41d0b93c13af",
+  "policy_evidence/bf16_fp32_compatible_attention/runtime_and_memory.json": "947c58c8885566cfae8c8baecb6f46f24513756c1206798d3a20b8b7f48dc7a3",
+  "policy_evidence/bf16_incumbent/direction.json": "4dad340cecfea858075426929631bd87d7b31cea35e6c0d21a5067f44ba8fe1e",
+  "policy_evidence/bf16_incumbent/fidelity.json": "a6003036485ccfea6094d92e0069251e48e9baa8953da7769c281a63ac0c972e",
+  "policy_evidence/bf16_incumbent/gradient_verification.json": "905aad43b37f1d059fd58f4eae69001fee0b98112f2388a6d3bac8d14df1e9d3",
+  "policy_evidence/bf16_incumbent/runtime_and_memory.json": "4757f37a80989bd16a17544556915c325208e5d88a395787bc762c7afed00f41",
+  "policy_evidence/full_fp32/direction.json": "c8809e471594d46a6907a43103af1ab18e7dc67e012727306cb4fc023a2a19ce",
+  "policy_evidence/full_fp32/gradient_verification.json": "906f9331cafa087fb2894786f678c4f3f795a2efcb3d753895848fbc766f2b1f",
+  "policy_evidence/full_fp32/runtime_and_memory.json": "1283d029c0775ed07e56b030505109c175cfafc526fd02c665b550ec6f3289ca",
+  "policy_evidence/selective_fp32_intervention_pathway/direction.json": "5fd463a7f895251599cb2311845d795eb892e9ae0ba5a91d2bf94afac5ae14cc",
+  "policy_evidence/selective_fp32_intervention_pathway/gradient_verification.json": "8df1de041b147ba3a7d72747e004a78f40d9ff1f203b6de46ca39ac4b5ebd621",
+  "policy_evidence/selective_fp32_intervention_pathway/runtime_and_memory.json": "6b6e335fc06e92f19b1dcb70f6e6df687c1197d65516f1d0812e10b344c5d738"
+}

@@ -1,0 +1,33 @@
+{
+  "app_id": "ap-umA4rgCq96RNWoJ6uRkh5l",
+  "automatic_relaunch": false,
+  "campaign_id": "IPR-03-calibration",
+  "ceiling_usd": 4.0,
+  "eligible_policies": [
+    "bf16_incumbent"
+  ],
+  "execution_sha": "9f7d05f791b9e7ac17fead191bc3cc01c5776c4c",
+  "function_call_id": "fc-01MAJT04YH01HW967GV857J5JS",
+  "invocation_id": "IPR-03-calibration-gpu",
+  "measured_usd": 0.94553599,
+  "ok": true,
+  "paid_execution_authorized": false,
+  "prospective_evaluation_locked": true,
+  "reference_policy": "bf16_incumbent",
+  "reservation_usd": 3.563753596267443,
+  "scientific_result_ok": true,
+  "sealed_test_accessed": false,
+  "selected_doses": [
+    0.6,
+    1.125,
+    2.0
+  ],
+  "stages_completed": [
+    "jacobian_construction",
+    "numerical_policy_comparison",
+    "magnitude_calibration"
+  ],
+  "stop_for_scientific_review": true,
+  "t013_started": false,
+  "verified_termination": true
+}

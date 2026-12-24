@@ -1,0 +1,67 @@
+{
+  "candidate_rows": [
+    {
+      "all_treatment_and_controls_accepted": false,
+      "dose": 0.25,
+      "eligible": false,
+      "inside_natural_range": true,
+      "min_directional_cosine": 0.823984037892899,
+      "min_realized_over_requested": 0.972832175146628,
+      "n_accepted": 0,
+      "n_realizations": 528
+    },
+    {
+      "all_treatment_and_controls_accepted": true,
+      "dose": 0.6,
+      "eligible": true,
+      "inside_natural_range": true,
+      "min_directional_cosine": 0.9528593774861356,
+      "min_realized_over_requested": 0.9981851126190047,
+      "n_accepted": 528,
+      "n_realizations": 528
+    },
+    {
+      "all_treatment_and_controls_accepted": true,
+      "dose": 1.125,
+      "eligible": true,
+      "inside_natural_range": true,
+      "min_directional_cosine": 0.9847381656648495,
+      "min_realized_over_requested": 0.9981755987923894,
+      "n_accepted": 528,
+      "n_realizations": 528
+    },
+    {
+      "all_treatment_and_controls_accepted": true,
+      "dose": 2.0,
+      "eligible": true,
+      "inside_natural_range": true,
+      "min_directional_cosine": 0.9937170807301681,
+      "min_realized_over_requested": 0.9972310682978907,
+      "n_accepted": 528,
+      "n_realizations": 528
+    }
+  ],
+  "discovery_sd": 1.4094807006519057,
+  "eligible_doses": [
+    0.6,
+    1.125,
+    2.0
+  ],
+  "eligible_for_campaign": true,
+  "natural_cap_l2": 2.8189614013038113,
+  "ok": true,
+  "policy": "bf16_incumbent",
+  "production_engineering_dose_grid_unchanged": true,
+  "routing_effects_used": false,
+  "selected_doses": [
+    0.6,
+    1.125,
+    2.0
+  ],
+  "three_dose_selection_complete": true,
+  "thresholds": {
+    "directional_cosine_min": 0.95,
+    "realized_over_requested_min": 0.95
+  },
+  "treatment_and_controls_checked_against_registered_thresholds": true
+}

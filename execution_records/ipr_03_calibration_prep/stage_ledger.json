@@ -1,0 +1,16 @@
+{
+  "campaigns": {
+    "IPR-03-calibration": {
+      "invocations": {
+        "IPR-03-calibration-gpu": {
+          "reserved_usd": 3.563753596267443,
+          "settled_usd": 0.94553599,
+          "status": "settled"
+        }
+      }
+    }
+  },
+  "ceiling_usd": 4.0,
+  "committed_usd": 0.94553599,
+  "outstanding_reserved_usd": 0.0
+}

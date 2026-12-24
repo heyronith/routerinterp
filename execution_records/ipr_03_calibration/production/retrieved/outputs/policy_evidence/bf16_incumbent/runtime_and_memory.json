@@ -1,0 +1,86 @@
+{
+  "attention_backend_compatibility": {
+    "attention_backends": [
+      "sdpa_flash"
+    ],
+    "compatible": true,
+    "flash_attention": true,
+    "ok": true,
+    "policy": "bf16_incumbent",
+    "policy_dtype": "torch.bfloat16",
+    "reason": "flash_attention_supports_bfloat16"
+  },
+  "baseline_equivalence": {
+    "baseline_state_cosine_ok": true,
+    "eligible_on_baseline_equivalence": true,
+    "mean_selection_margin": 0.2332127888997396,
+    "reference_policy": "bf16_incumbent",
+    "routing_tvd_ok": true,
+    "top2_identity_ok": true
+  },
+  "dtype": {
+    "attention": {
+      "applied_backend": "sdpa_flash",
+      "cuda_available": true,
+      "flash_deferred_without_cuda": false,
+      "n_attention_modules": 28,
+      "ok": true,
+      "policy": "bf16_incumbent",
+      "requested_backend": "sdpa_flash"
+    },
+    "fp32_source": "authenticated_checkpoint_snapshot_then_bf16",
+    "ok": true,
+    "policy": "bf16_incumbent",
+    "restored_from_authenticated_snapshot": true,
+    "target_dtype": "torch.bfloat16",
+    "upcast_from_runtime_bf16_weights": false
+  },
+  "eligible_on_baseline_equivalence": true,
+  "failure": null,
+  "mean_runtime_seconds": 1.885352474749979,
+  "peak_memory": {
+    "cuda_available": true,
+    "limit_gib": 43.2,
+    "measured_throughout_construction_verification_and_calibration": true,
+    "ok": true,
+    "peak_allocated_gib": 33.457468032836914,
+    "peak_reserved_gib": 37.541015625,
+    "stages": {
+      "calibration": {
+        "cuda_available": true,
+        "limit_gib": 43.2,
+        "ok": true,
+        "peak_allocated_gib": 33.457468032836914,
+        "peak_reserved_gib": 37.541015625,
+        "within_limit": true
+      },
+      "comparison": {
+        "cuda_available": true,
+        "limit_gib": 43.2,
+        "ok": true,
+        "peak_allocated_gib": 33.45734739303589,
+        "peak_reserved_gib": 37.541015625,
+        "within_limit": true
+      },
+      "construction": {
+        "cuda_available": true,
+        "limit_gib": 43.2,
+        "ok": true,
+        "peak_allocated_gib": 17.135716438293457,
+        "peak_reserved_gib": 18.05859375,
+        "within_limit": true
+      },
+      "verification": {
+        "cuda_available": true,
+        "limit_gib": 43.2,
+        "ok": true,
+        "peak_allocated_gib": 33.457468032836914,
+        "peak_reserved_gib": 37.541015625,
+        "within_limit": true
+      }
+    },
+    "within_limit": true
+  },
+  "policy": "bf16_incumbent",
+  "synchronized_runtime_seconds": 131.072092792
+}

@@ -1,0 +1,242 @@
+[
+  {
+    "agreed": true,
+    "epsilon": 0.6,
+    "finite_difference": 0.0283790131409963,
+    "gradient_norm": 0.02872471368791963,
+    "ok": true,
+    "parameters_frozen": true,
+    "policy": "bf16_incumbent",
+    "relative_error": 0.012034951877299898,
+    "sign_agreement": true,
+    "thresholds": {
+      "cosine_min": 0.95,
+      "relative_error_max": 0.05
+    }
+  },
+  {
+    "agreed": true,
+    "epsilon": 0.6,
+    "finite_difference": 0.02471973498662313,
+    "gradient_norm": 0.03240645682386293,
+    "ok": true,
+    "parameters_frozen": true,
+    "policy": "bf16_incumbent",
+    "relative_error": 0.2371972313733348,
+    "sign_agreement": true,
+    "thresholds": {
+      "cosine_min": 0.95,
+      "relative_error_max": 0.05
+    }
+  },
+  {
+    "agreed": true,
+    "epsilon": 0.6,
+    "finite_difference": 0.02484933783610662,
+    "gradient_norm": 0.02417999645542333,
+    "ok": true,
+    "parameters_frozen": true,
+    "policy": "bf16_incumbent",
+    "relative_error": 0.027681616162237455,
+    "sign_agreement": true,
+    "thresholds": {
+      "cosine_min": 0.95,
+      "relative_error_max": 0.05
+    }
+  },
+  {
+    "agreed": true,
+    "epsilon": 0.6,
+    "finite_difference": 0.032146175702412925,
+    "gradient_norm": 0.032396427503337856,
+    "ok": true,
+    "parameters_frozen": true,
+    "policy": "bf16_incumbent",
+    "relative_error": 0.007724672755943434,
+    "sign_agreement": true,
+    "thresholds": {
+      "cosine_min": 0.95,
+      "relative_error_max": 0.05
+    }
+  },
+  {
+    "agreed": true,
+    "epsilon": 0.6,
+    "finite_difference": 0.024916330973307293,
+    "gradient_norm": 0.02511435677269065,
+    "ok": true,
+    "parameters_frozen": true,
+    "policy": "bf16_incumbent",
+    "relative_error": 0.007884964013838048,
+    "sign_agreement": true,
+    "thresholds": {
+      "cosine_min": 0.95,
+      "relative_error_max": 0.05
+    }
+  },
+  {
+    "agreed": true,
+    "epsilon": 0.6,
+    "finite_difference": 0.019212675591309868,
+    "gradient_norm": 0.019661839054305297,
+    "ok": true,
+    "parameters_frozen": true,
+    "policy": "bf16_incumbent",
+    "relative_error": 0.02284442781546811,
+    "sign_agreement": true,
+    "thresholds": {
+      "cosine_min": 0.95,
+      "relative_error_max": 0.05
+    }
+  },
+  {
+    "agreed": true,
+    "epsilon": 0.6,
+    "finite_difference": 0.030000805854797363,
+    "gradient_norm": 0.030763420894810992,
+    "ok": true,
+    "parameters_frozen": true,
+    "policy": "bf16_incumbent",
+    "relative_error": 0.024789669608631295,
+    "sign_agreement": true,
+    "thresholds": {
+      "cosine_min": 0.95,
+      "relative_error_max": 0.05
+    }
+  },
+  {
+    "agreed": true,
+    "epsilon": 0.6,
+    "finite_difference": 0.031854634483655296,
+    "gradient_norm": 0.0323271378842767,
+    "ok": true,
+    "parameters_frozen": true,
+    "policy": "bf16_incumbent",
+    "relative_error": 0.014616307893165507,
+    "sign_agreement": true,
+    "thresholds": {
+      "cosine_min": 0.95,
+      "relative_error_max": 0.05
+    }
+  },
+  {
+    "agreed": true,
+    "epsilon": 0.6,
+    "finite_difference": 0.028662035862604778,
+    "gradient_norm": 0.03222793957399602,
+    "ok": true,
+    "parameters_frozen": true,
+    "policy": "bf16_incumbent",
+    "relative_error": 0.11064634470980851,
+    "sign_agreement": true,
+    "thresholds": {
+      "cosine_min": 0.95,
+      "relative_error_max": 0.05
+    }
+  },
+  {
+    "agreed": true,
+    "epsilon": 0.6,
+    "finite_difference": 0.031250889102617904,
+    "gradient_norm": 0.031960342622841725,
+    "ok": true,
+    "parameters_frozen": true,
+    "policy": "bf16_incumbent",
+    "relative_error": 0.022197932249849603,
+    "sign_agreement": true,
+    "thresholds": {
+      "cosine_min": 0.95,
+      "relative_error_max": 0.05
+    }
+  },
+  {
+    "agreed": true,
+    "epsilon": 0.6,
+    "finite_difference": 0.028906986117362976,
+    "gradient_norm": 0.029483851994036806,
+    "ok": true,
+    "parameters_frozen": true,
+    "policy": "bf16_incumbent",
+    "relative_error": 0.019565485432178363,
+    "sign_agreement": true,
+    "thresholds": {
+      "cosine_min": 0.95,
+      "relative_error_max": 0.05
+    }
+  },
+  {
+    "agreed": true,
+    "epsilon": 0.6,
+    "finite_difference": 0.022493476668993633,
+    "gradient_norm": 0.022266024256699234,
+    "ok": true,
+    "parameters_frozen": true,
+    "policy": "bf16_incumbent",
+    "relative_error": 0.010215223412682906,
+    "sign_agreement": true,
+    "thresholds": {
+      "cosine_min": 0.95,
+      "relative_error_max": 0.05
+    }
+  },
+  {
+    "agreed": true,
+    "epsilon": 0.6,
+    "finite_difference": 0.019560977816581726,
+    "gradient_norm": 0.019054443693849638,
+    "ok": true,
+    "parameters_frozen": true,
+    "policy": "bf16_incumbent",
+    "relative_error": 0.026583516730828833,
+    "sign_agreement": true,
+    "thresholds": {
+      "cosine_min": 0.95,
+      "relative_error_max": 0.05
+    }
+  },
+  {
+    "agreed": true,
+    "epsilon": 0.6,
+    "finite_difference": 0.030696888764699302,
+    "gradient_norm": 0.031112363577988217,
+    "ok": true,
+    "parameters_frozen": true,
+    "policy": "bf16_incumbent",
+    "relative_error": 0.013354009966084993,
+    "sign_agreement": true,
+    "thresholds": {
+      "cosine_min": 0.95,
+      "relative_error_max": 0.05
+    }
+  },
+  {
+    "agreed": true,
+    "epsilon": 0.6,
+    "finite_difference": 0.03060399244228999,
+    "gradient_norm": 0.031484177566796,
+    "ok": true,
+    "parameters_frozen": true,
+    "policy": "bf16_incumbent",
+    "relative_error": 0.027956427403531003,
+    "sign_agreement": true,
+    "thresholds": {
+      "cosine_min": 0.95,
+      "relative_error_max": 0.05
+    }
+  },
+  {
+    "agreed": true,
+    "epsilon": 0.6,
+    "finite_difference": 0.03185895582040151,
+    "gradient_norm": 0.03127085732770527,
+    "ok": true,
+    "parameters_frozen": true,
+    "policy": "bf16_incumbent",
+    "relative_error": 0.018806599593136138,
+    "sign_agreement": true,
+    "thresholds": {
+      "cosine_min": 0.95,
+      "relative_error_max": 0.05
+    }
+  }
+]

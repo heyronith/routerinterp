@@ -1,0 +1,13 @@
+{
+  "ok": true,
+  "authorized_by": "user",
+  "task": "IPR-03 calibration-only campaign",
+  "baseline": "bb8bc6c860a64023ae79a5cb801da036a16d177e",
+  "execution_sha": "9f7d05f791b9e7ac17fead191bc3cc01c5776c4c",
+  "hard_cumulative_ceiling_usd": 4.0,
+  "paid_execution_enabled_for_this_campaign_only": true,
+  "automatic_relaunch": false,
+  "prospective_evaluation_locked": true,
+  "sealed_test_accessed": false,
+  "t013_started": false
+}

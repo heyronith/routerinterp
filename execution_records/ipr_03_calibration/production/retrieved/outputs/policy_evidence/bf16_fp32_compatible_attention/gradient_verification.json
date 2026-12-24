@@ -1,0 +1,242 @@
+[
+  {
+    "agreed": true,
+    "epsilon": 0.6,
+    "finite_difference": 0.028100398679574333,
+    "gradient_norm": 0.029038535228451134,
+    "ok": true,
+    "parameters_frozen": true,
+    "policy": "bf16_fp32_compatible_attention",
+    "relative_error": 0.0323066071169334,
+    "sign_agreement": true,
+    "thresholds": {
+      "cosine_min": 0.95,
+      "relative_error_max": 0.05
+    }
+  },
+  {
+    "agreed": true,
+    "epsilon": 0.6,
+    "finite_difference": 0.03267293175061544,
+    "gradient_norm": 0.03230872546677537,
+    "ok": true,
+    "parameters_frozen": true,
+    "policy": "bf16_fp32_compatible_attention",
+    "relative_error": 0.011272691156282204,
+    "sign_agreement": true,
+    "thresholds": {
+      "cosine_min": 0.95,
+      "relative_error_max": 0.05
+    }
+  },
+  {
+    "agreed": true,
+    "epsilon": 0.6,
+    "finite_difference": 0.024736026922861736,
+    "gradient_norm": 0.024130200560857438,
+    "ok": true,
+    "parameters_frozen": true,
+    "policy": "bf16_fp32_compatible_attention",
+    "relative_error": 0.025106561401194216,
+    "sign_agreement": true,
+    "thresholds": {
+      "cosine_min": 0.95,
+      "relative_error_max": 0.05
+    }
+  },
+  {
+    "agreed": true,
+    "epsilon": 0.6,
+    "finite_difference": 0.034354279438654586,
+    "gradient_norm": 0.032031326808221065,
+    "ok": true,
+    "parameters_frozen": true,
+    "policy": "bf16_fp32_compatible_attention",
+    "relative_error": 0.07252127407464491,
+    "sign_agreement": true,
+    "thresholds": {
+      "cosine_min": 0.95,
+      "relative_error_max": 0.05
+    }
+  },
+  {
+    "agreed": true,
+    "epsilon": 0.6,
+    "finite_difference": 0.02507612109184265,
+    "gradient_norm": 0.025244805063984365,
+    "ok": true,
+    "parameters_frozen": true,
+    "policy": "bf16_fp32_compatible_attention",
+    "relative_error": 0.006681928092301555,
+    "sign_agreement": true,
+    "thresholds": {
+      "cosine_min": 0.95,
+      "relative_error_max": 0.05
+    }
+  },
+  {
+    "agreed": true,
+    "epsilon": 0.6,
+    "finite_difference": 0.018937289714813232,
+    "gradient_norm": 0.019748620933277297,
+    "ok": true,
+    "parameters_frozen": true,
+    "policy": "bf16_fp32_compatible_attention",
+    "relative_error": 0.04108293035778189,
+    "sign_agreement": true,
+    "thresholds": {
+      "cosine_min": 0.95,
+      "relative_error_max": 0.05
+    }
+  },
+  {
+    "agreed": true,
+    "epsilon": 0.6,
+    "finite_difference": 0.030342837174733482,
+    "gradient_norm": 0.030589979190609323,
+    "ok": true,
+    "parameters_frozen": true,
+    "policy": "bf16_fp32_compatible_attention",
+    "relative_error": 0.008079182216368101,
+    "sign_agreement": true,
+    "thresholds": {
+      "cosine_min": 0.95,
+      "relative_error_max": 0.05
+    }
+  },
+  {
+    "agreed": true,
+    "epsilon": 0.6,
+    "finite_difference": 0.030409470200538635,
+    "gradient_norm": 0.03190978738706481,
+    "ok": true,
+    "parameters_frozen": true,
+    "policy": "bf16_fp32_compatible_attention",
+    "relative_error": 0.04701746107949178,
+    "sign_agreement": true,
+    "thresholds": {
+      "cosine_min": 0.95,
+      "relative_error_max": 0.05
+    }
+  },
+  {
+    "agreed": true,
+    "epsilon": 0.6,
+    "finite_difference": 0.02886182318131129,
+    "gradient_norm": 0.03209594998757496,
+    "ok": true,
+    "parameters_frozen": true,
+    "policy": "bf16_fp32_compatible_attention",
+    "relative_error": 0.10076432719753328,
+    "sign_agreement": true,
+    "thresholds": {
+      "cosine_min": 0.95,
+      "relative_error_max": 0.05
+    }
+  },
+  {
+    "agreed": true,
+    "epsilon": 0.6,
+    "finite_difference": 0.03320731222629547,
+    "gradient_norm": 0.032618120521003144,
+    "ok": true,
+    "parameters_frozen": true,
+    "policy": "bf16_fp32_compatible_attention",
+    "relative_error": 0.018063324798648063,
+    "sign_agreement": true,
+    "thresholds": {
+      "cosine_min": 0.95,
+      "relative_error_max": 0.05
+    }
+  },
+  {
+    "agreed": true,
+    "epsilon": 0.6,
+    "finite_difference": 0.028383756677309673,
+    "gradient_norm": 0.028981277875272587,
+    "ok": true,
+    "parameters_frozen": true,
+    "policy": "bf16_fp32_compatible_attention",
+    "relative_error": 0.020617489695743566,
+    "sign_agreement": true,
+    "thresholds": {
+      "cosine_min": 0.95,
+      "relative_error_max": 0.05
+    }
+  },
+  {
+    "agreed": true,
+    "epsilon": 0.6,
+    "finite_difference": 0.021576757232348125,
+    "gradient_norm": 0.022167088124313648,
+    "ok": true,
+    "parameters_frozen": true,
+    "policy": "bf16_fp32_compatible_attention",
+    "relative_error": 0.02663096247260489,
+    "sign_agreement": true,
+    "thresholds": {
+      "cosine_min": 0.95,
+      "relative_error_max": 0.05
+    }
+  },
+  {
+    "agreed": true,
+    "epsilon": 0.6,
+    "finite_difference": 0.018191039562225342,
+    "gradient_norm": 0.018953023589695077,
+    "ok": true,
+    "parameters_frozen": true,
+    "policy": "bf16_fp32_compatible_attention",
+    "relative_error": 0.040203824147827916,
+    "sign_agreement": true,
+    "thresholds": {
+      "cosine_min": 0.95,
+      "relative_error_max": 0.05
+    }
+  },
+  {
+    "agreed": true,
+    "epsilon": 0.6,
+    "finite_difference": 0.030588656663894653,
+    "gradient_norm": 0.03126030461994012,
+    "ok": true,
+    "parameters_frozen": true,
+    "policy": "bf16_fp32_compatible_attention",
+    "relative_error": 0.02148564974690115,
+    "sign_agreement": true,
+    "thresholds": {
+      "cosine_min": 0.95,
+      "relative_error_max": 0.05
+    }
+  },
+  {
+    "agreed": true,
+    "epsilon": 0.6,
+    "finite_difference": 0.030804984271526337,
+    "gradient_norm": 0.031459384801138024,
+    "ok": true,
+    "parameters_frozen": true,
+    "policy": "bf16_fp32_compatible_attention",
+    "relative_error": 0.02080144077032348,
+    "sign_agreement": true,
+    "thresholds": {
+      "cosine_min": 0.95,
+      "relative_error_max": 0.05
+    }
+  },
+  {
+    "agreed": true,
+    "epsilon": 0.6,
+    "finite_difference": 0.028556610147158306,
+    "gradient_norm": 0.029496267005660947,
+    "ok": true,
+    "parameters_frozen": true,
+    "policy": "bf16_fp32_compatible_attention",
+    "relative_error": 0.03185680609421868,
+    "sign_agreement": true,
+    "thresholds": {
+      "cosine_min": 0.95,
+      "relative_error_max": 0.05
+    }
+  }
+]
