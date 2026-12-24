@@ -19,6 +19,7 @@ from routerinterp.representations.ipr03_prospective.spec import (
     N_PROMPTS_PER_INVOCATION,
     N_PROSPECTIVE_EVALUATION_PROMPTS,
     N_REGISTERED_DOSES,
+    PROPOSED_CEILING_USD,
     TIMEOUT_MULTIPLIER,
 )
 from routerinterp.representations.ipr03_r1.spec import RUNTIME_TIMEOUT_FRACTION_MAX
@@ -90,7 +91,13 @@ def prospective_cost_estimate() -> dict[str, Any]:
         if planned_timeout >= actual_timeout_usd
         else "modal_function_timeout_plus_startup_and_scaledown"
     )
-    ceiling = math.ceil(timeout * 100.0) / 100.0
+    per_invocation_reservation = timeout / float(n_invocations)
+    sequential_peak = (
+        projected
+        - float(invocations[-1]["projected_usd"])
+        + per_invocation_reservation
+    )
+    ceiling = float(PROPOSED_CEILING_USD)
     n_forwards = (
         N_PROSPECTIVE_EVALUATION_PROMPTS
         * N_REGISTERED_DOSES
@@ -121,9 +128,14 @@ def prospective_cost_estimate() -> dict[str, Any]:
         "actual_timeout_reservation_usd": actual_timeout_usd,
         "timeout_reservation_usd_total": timeout,
         "timeout_reservation_source": timeout_source,
-        "per_invocation_timeout_reservation_usd": timeout / float(n_invocations),
+        "per_invocation_timeout_reservation_usd": per_invocation_reservation,
+        "reservation_model": "sequential_one_invocation_at_a_time",
+        "sequential_peak_usd": sequential_peak,
+        "simultaneous_timeout_reservation_usd": timeout,
         "proposed_ceiling_usd": ceiling,
-        "ceiling_covers_timeout_reservation": bool(ceiling >= timeout),
+        "ceiling_covers_timeout_reservation": bool(ceiling >= sequential_peak),
+        "ceiling_covers_projected_total": bool(ceiling >= projected),
+        "ceiling_covers_sequential_peak": bool(ceiling >= sequential_peak),
         "paid_execution_authorized": False,
         "runtime_timeout_fraction_max": RUNTIME_TIMEOUT_FRACTION_MAX,
         "itemization": (

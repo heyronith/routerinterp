@@ -295,8 +295,10 @@ def launch_prospective_campaign(
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
     cost = prospective_cost_estimate()
-    if not cost["ceiling_covers_timeout_reservation"]:
-        raise PreflightError("proposed ceiling does not cover the timeout reservation")
+    if not cost["ceiling_covers_sequential_peak"]:
+        raise PreflightError(
+            "proposed ceiling does not cover the sequential invocation peak"
+        )
     reservation_usd = float(cost["per_invocation_timeout_reservation_usd"])
     ceiling_usd = float(cost["proposed_ceiling_usd"])
     invocation_id = str(payload.get("invocation_id") or f"{CAMPAIGN_ID}-gpu")

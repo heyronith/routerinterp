@@ -117,7 +117,15 @@ def acceptance_criteria() -> dict[str, Any]:
         "reinjection": "Report survival; survival is not a success gate.",
         "separation": (
             "Evaluation prompts remain disjoint from construction, calibration "
-            "and the failed-campaign prompts. Sealed test and T013 stay locked."
+            "and the failed-campaign prompts. Prompt-level independence is "
+            "preserved. Topic-level independence from construction is not "
+            "claimed: every evaluation topic was represented during direction "
+            "construction. Sealed test and T013 stay locked."
+        ),
+        "raw_measurements": (
+            "Complete raw chunk and aggregate measurements are written before "
+            "scientific gate validation, including unsuccessful chunks and "
+            "negative aggregate results."
         ),
     }
 
@@ -138,21 +146,32 @@ def methodology_amendment(
             "realized_over_requested_min": REALIZED_NORM_RATIO_MIN,
             "directional_cosine_min": REALIZED_COSINE_MIN,
         },
+        "evaluation_prompts": 48,
         "evaluation_topics": 48,
+        "prompt_level_independence": True,
+        "topic_level_independence_from_construction": False,
+        "all_evaluation_topics_represented_during_construction": True,
         "expansion_to_64_assessed": True,
         "expansion_to_64_feasible": power[
             "expansion_feasible_without_breaking_separation"
         ],
-        "retain_48_independent_topics": True,
+        "retain_48_evaluation_prompts": True,
+        "below_target_joint_power": power["below_target_joint_power"],
         "power": {
             "current_joint_independent": power["current"][
                 "joint_three_dose_independent"
             ],
+            "current_joint_perfectly_correlated": power["current"][
+                "joint_three_dose_perfectly_correlated"
+            ],
             "candidate_64_joint_independent": power["candidate_64"][
                 "joint_three_dose_independent"
             ],
+            "planning_assumptions": power["planning_assumptions"],
             "reason": power["reason"],
         },
+        "raw_measurements_preserved_before_gate_validation": True,
+        "reservation_model": cost["reservation_model"],
         "paid_execution_authorized": False,
         "t013_started": False,
         "sealed_test_accessed": False,
@@ -182,25 +201,54 @@ def write_report(dest: Path, payload: dict[str, Any]) -> None:
         f"Doses: `{list(FROZEN_DOSES)}`.",
         f"Isotropic controls: {N_ISOTROPIC_CONTROLS}.",
         "Fidelity thresholds remain 0.95 / 0.95.",
+        "Evaluation prompts: 48.",
         "",
-        "## Power and topic feasibility",
+        "## Prompt-level and topic-level independence",
         "",
-        "Joint three-dose power at 48 independent topics, independence: "
-        f"{power['current']['joint_three_dose_independent']:.3f}.",
-        "Joint three-dose power at 64 independent topics, independence: "
-        f"{power['candidate_64']['joint_three_dose_independent']:.3f}.",
+        "Prompt-level independence is preserved. The 48 evaluation prompts",
+        "are disjoint from construction, calibration and the failed-campaign",
+        "prompts.",
+        "Topic-level independence from construction is not available. All "
+        f"{partitions['n_evaluation_topics_represented_during_construction']} "
+        "evaluation topics were represented during direction construction.",
         "Discovery unique canonical topics: "
         f"{partitions['n_discovery_unique_topics']}.",
-        "Unused unique topics after construction/calibration separation: "
-        f"{partitions['n_unused_unique_topics_after_separation']}.",
+        "",
+        "## Power and planning assumptions",
+        "",
+        "Planning mean: "
+        f"{power['planning_assumptions']['planning_mean']:.3f}.",
+        "Planning SD: "
+        f"{power['planning_assumptions']['planning_sd']}.",
+        f"Alpha: {power['planning_assumptions']['alpha']}.",
+        f"Target power: {power['planning_assumptions']['target_power']:.2f}.",
+        "Joint three-dose power at 48 evaluation topics, independent doses: "
+        f"{power['current']['joint_three_dose_independent']:.3f}.",
+        "Joint three-dose power at 48 evaluation topics, perfectly correlated",
+        "doses: "
+        f"{power['current']['joint_three_dose_perfectly_correlated']:.3f}.",
+        "The independent-dose joint power is below the 0.80 target.",
+        "Joint three-dose power at 64 topics, independent doses: "
+        f"{power['candidate_64']['joint_three_dose_independent']:.3f}.",
         power["reason"],
+        "",
+        "## Raw measurements",
+        "",
+        "Complete raw chunk measurements are written before scientific gate",
+        "validation. Unsuccessful chunks and negative aggregate results are",
+        "preserved.",
         "",
         "## Proposed expenditure",
         "",
-        f"Projected GPU cost ${cost['projected_usd_total']:.4f}; "
-        f"timeout reservation ${cost['timeout_reservation_usd_total']:.4f} "
-        f"({cost['timeout_reservation_source']}); "
-        f"proposed ceiling ${cost['proposed_ceiling_usd']:.2f}.",
+        f"Projected GPU cost ${cost['projected_usd_total']:.4f}.",
+        "Invocations run sequentially. Each invocation reserves one Modal",
+        "timeout amount of "
+        f"${cost['per_invocation_timeout_reservation_usd']:.4f}.",
+        "Sequential peak outstanding cost: "
+        f"${cost['sequential_peak_usd']:.4f}.",
+        "Simultaneous timeout reservation if all invocations were reserved",
+        f"together: ${cost['timeout_reservation_usd_total']:.4f}.",
+        f"Proposed cumulative campaign ceiling: ${cost['proposed_ceiling_usd']:.2f}.",
         "",
         "The methodology amendment is proposed for independent external",
         "reviewer approval. Stop for that review.",
@@ -221,9 +269,16 @@ def write_report(dest: Path, payload: dict[str, Any]) -> None:
         "- Preserve both 0.95 fidelity thresholds.",
         f"- Preserve {N_ISOTROPIC_CONTROLS} realized-norm-matched isotropic controls.",
         "- Preserve complete A-D causal contrasts.",
-        "- Assessed expansion from 48 to 64 independent evaluation topics.",
-        "- Retain 48 unique locked evaluation topics because 64 independent",
+        "- Distinguish prompt-level independence from topic-level independence.",
+        "- Evaluation prompts remain disjoint from construction and calibration.",
+        "- All evaluation topics were represented during direction construction.",
+        "- Disclose below-target joint power and the planning assumptions.",
+        "- Assessed expansion from 48 to 64 evaluation topics.",
+        "- Retain 48 locked evaluation prompts because 64 independent",
         "  topics are unavailable without breaking prospective separation.",
+        "- Preserve complete raw measurements before scientific gate validation.",
+        "- Authorize sequential invocation reservations under a proposed",
+        "  $16 cumulative campaign ceiling.",
         "- Paid execution, sealed-test access and T013 remain unauthorized.",
         "",
     ]
@@ -257,8 +312,8 @@ def run_prospective_prep(root: Path | None = None) -> dict[str, Any]:
     )
     archive = archive_calibration_checkpoints(root)
     cost = prospective_cost_estimate()
-    if not cost["ceiling_covers_timeout_reservation"]:
-        raise PreflightError("proposed ceiling does not cover timeout reservation")
+    if not cost["ceiling_covers_sequential_peak"]:
+        raise PreflightError("proposed ceiling does not cover sequential peak")
     criteria = acceptance_criteria()
     amendment = methodology_amendment(power, cost)
     authorization = {
@@ -271,6 +326,11 @@ def run_prospective_prep(root: Path | None = None) -> dict[str, Any]:
         "proposed_ceiling_usd": cost["proposed_ceiling_usd"],
         "projected_usd": cost["projected_usd_total"],
         "timeout_reservation_usd": cost["timeout_reservation_usd_total"],
+        "reservation_model": cost["reservation_model"],
+        "sequential_peak_usd": cost["sequential_peak_usd"],
+        "per_invocation_timeout_reservation_usd": cost[
+            "per_invocation_timeout_reservation_usd"
+        ],
         "requires_independent_scientific_review": True,
         "requires_owner_expenditure_approval": True,
     }

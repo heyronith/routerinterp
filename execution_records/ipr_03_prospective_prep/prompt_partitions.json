@@ -1,4 +1,5 @@
 {
+  "all_evaluation_topics_represented_during_construction": true,
   "calibration_record_ids": [
     "ep-discovery-anxiety-cd810983-0558487a932e",
     "ep-discovery-calmness-ce0dbce2-137abd012fe9",
@@ -85,6 +86,8 @@
     "ep-discovery-calmness-315dc175-32f1e7e77871",
     "ep-discovery-anxiety-9ea00dc5-5057ac4ea0db"
   ],
+  "evaluation_prompts_disjoint_from_calibration": true,
+  "evaluation_prompts_disjoint_from_construction": true,
   "evaluation_record_ids": [
     "ep-discovery-anxiety-11ddec92-0b074fd9b37c",
     "ep-discovery-calmness-1295a29c-45eca81b8297",
@@ -187,16 +190,20 @@
   ],
   "expansion_to_64_independent_topics_feasible": false,
   "failed_campaign_evaluation_prompts_excluded": true,
+  "independence_note": "Evaluation prompts are disjoint from construction and calibration prompts. Evaluation topics are not independent of direction construction: every locked evaluation topic was represented during construction.",
   "n_calibration": 16,
   "n_calibration_topics": 14,
   "n_construction": 64,
   "n_construction_topics": 60,
   "n_discovery_unique_topics": 60,
   "n_evaluation_topics": 48,
+  "n_evaluation_topics_represented_during_calibration": 2,
+  "n_evaluation_topics_represented_during_construction": 48,
   "n_prospective_evaluation": 48,
   "n_unused_unique_topics_after_separation": 0,
   "ok": true,
   "partition": "discovery_only",
+  "prompt_level_independence": true,
   "prospective_evaluation_locked": true,
   "prospective_evaluation_record_ids": [
     "ep-discovery-anxiety-11ddec92-0b074fd9b37c",
@@ -257,5 +264,6 @@
   },
   "sealed_test_accessed": false,
   "topic_aware": true,
-  "topic_independence_unit": "canonical_research_topic_group"
+  "topic_independence_unit": "canonical_research_topic_group",
+  "topic_level_independence_from_construction": false
 }

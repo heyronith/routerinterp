@@ -1,5 +1,8 @@
 {
-  "baseline": "f61ef9c736e9c3844a4a1eec5bf2e35f0f3f86f5",
+  "all_evaluation_topics_represented_during_construction": true,
+  "baseline": "c8c06e499660e5ec62a140157bf0c6b03263569b",
+  "below_target_joint_power": true,
+  "evaluation_prompts": 48,
   "evaluation_topics": 48,
   "expansion_to_64_assessed": true,
   "expansion_to_64_feasible": false,
@@ -19,15 +22,31 @@
   "power": {
     "candidate_64_joint_independent": 0.878397242735339,
     "current_joint_independent": 0.6986369806012994,
-    "reason": "Sixty-four independent evaluation topics would meet the joint independence power target, but the discovery partition contains only 60 unique canonical topic groups. Construction already used records from every discovery topic, and calibration prompts cannot be reused. Expanding to 64 independent evaluation topics is therefore infeasible without breaking prospective separation. The locked evaluation remains 48 unique topics."
+    "current_joint_perfectly_correlated": 0.8873273271055905,
+    "planning_assumptions": {
+      "alpha": 0.05,
+      "effective_n": "Prompt-level power uses n=48 prompts. Topic-clustered power uses n_topics=48 as a conservative effective sample size, even though those topics were represented during construction.",
+      "inference_rule": "Intersection-union over the three selected doses, with topic-clustered prompt inference. Family-wise type I error remains at most alpha.",
+      "joint_independence_model": "Intersection-union power equals per-dose power cubed when the three dose tests are treated as independent.",
+      "joint_perfect_correlation_model": "Intersection-union power equals per-dose power when the three dose tests are treated as perfectly correlated.",
+      "n_registered_doses": 3,
+      "planning_mean": 0.02,
+      "planning_sd": 0.04297657332203357,
+      "target_power": 0.8
+    },
+    "reason": "Prompt-level independence is preserved: the 48 evaluation prompts are disjoint from construction and calibration. Topic-level independence from construction is not available: every evaluation topic was represented during direction construction. Under the planning mean 0.02, planning SD 0.04297657332203357, alpha 0.05 and target power 0.8, joint three-dose power at 48 evaluation topics is 0.699 if the dose tests are independent and 0.887 if they are perfectly correlated. The independent-dose joint power is below the 0.80 target. Expansion to 64 independent evaluation topics is infeasible because discovery contains only 60 unique canonical topic groups and construction already used records from every discovery topic. The locked evaluation remains 48 prompts."
   },
-  "proposed_ceiling_usd": 33.41,
+  "prompt_level_independence": true,
+  "proposed_ceiling_usd": 16.0,
+  "raw_measurements_preserved_before_gate_validation": true,
   "requires_independent_external_review": true,
   "requires_owner_expenditure_approval": true,
-  "retain_48_independent_topics": true,
+  "reservation_model": "sequential_one_invocation_at_a_time",
+  "retain_48_evaluation_prompts": true,
   "retain_numerical_policy": "bf16_incumbent",
   "sealed_test_accessed": false,
   "status": "proposed_pending_independent_reviewer_approval",
   "t013_started": false,
-  "title": "IPR-03 prospective P2-F1/P2-F2 evaluation amendment"
+  "title": "IPR-03 prospective P2-F1/P2-F2 evaluation amendment",
+  "topic_level_independence_from_construction": false
 }

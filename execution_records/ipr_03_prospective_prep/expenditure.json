@@ -2,6 +2,8 @@
   "actual_timeout_reservation_usd": 33.4051632,
   "actual_timeout_seconds": 46920.0,
   "calibration_already_settled": true,
+  "ceiling_covers_projected_total": true,
+  "ceiling_covers_sequential_peak": true,
   "ceiling_covers_timeout_reservation": true,
   "invocations": [
     {
@@ -138,10 +140,13 @@
   "per_invocation_timeout_reservation_usd": 2.7837636,
   "planned_timeout_reservation_usd": 23.527230836258155,
   "projected_usd_total": 11.763615418129078,
-  "proposed_ceiling_usd": 33.41,
+  "proposed_ceiling_usd": 16.0,
+  "reservation_model": "sequential_one_invocation_at_a_time",
   "runtime_timeout_fraction_max": 0.5,
   "scope": "prospective_positive_control_only",
   "seconds_per_forward": 0.7621863453750004,
+  "sequential_peak_usd": 13.567077733284988,
+  "simultaneous_timeout_reservation_usd": 33.4051632,
   "timeout_reservation_source": "modal_function_timeout_plus_startup_and_scaledown",
   "timeout_reservation_usd_total": 33.4051632,
   "usd_per_second": 0.00071196

@@ -43,6 +43,75 @@ def production_dir(root: Path | None = None) -> Path:
     return (root or repo_root()) / PRODUCTION_DIR
 
 
+def _preserve_available_aggregate(
+    dest: Path,
+    root: Path,
+    n_invocations: int,
+) -> dict[str, Any] | None:
+    chunk_results = []
+    missing = []
+    for index in range(n_invocations):
+        invocation_id = f"{CAMPAIGN_ID}-gpu_{index:04d}"
+        retrieved = dest / invocation_id / "retrieved"
+        matches = list(retrieved.rglob("result.json")) if retrieved.is_dir() else []
+        raw_matches = (
+            list(retrieved.rglob("raw_measurements.json"))
+            if retrieved.is_dir()
+            else []
+        )
+        source = raw_matches[0] if raw_matches else (matches[0] if matches else None)
+        if source is None:
+            missing.append(invocation_id)
+            continue
+        chunk_results.append(json.loads(source.read_text(encoding="utf-8")))
+    payload: dict[str, Any]
+    if missing or len(chunk_results) != n_invocations:
+        payload = {
+            "ok": False,
+            "n_chunks_available": len(chunk_results),
+            "missing_invocations": missing,
+            "raw_chunk_results": chunk_results,
+            "raw_measurements_preserved": bool(chunk_results),
+            "scientific_gate_validated": False,
+            "negative_aggregate_preserved": True,
+        }
+        (dest / "aggregated_result.json").write_text(
+            json.dumps(payload, indent=2, sort_keys=True, default=str) + "\n",
+            encoding="utf-8",
+        )
+        return payload
+    partitions = load_frozen_partitions(root)
+    try:
+        aggregated = aggregate_evaluation_chunks(
+            chunk_results,
+            expected_prompts=len(partitions["evaluation_record_ids"]),
+            require_frozen_direction=True,
+            require_success_gates=False,
+        )
+        if list(aggregated["record_ids"]) != list(
+            partitions["evaluation_record_ids"]
+        ):
+            aggregated["ok"] = False
+            aggregated.setdefault("gate_failures", []).append(
+                "aggregated evaluation record identifiers drifted "
+                "from the locked partition"
+            )
+    except Exception as exc:  # noqa: BLE001
+        aggregated = {
+            "ok": False,
+            "error": {"type": type(exc).__name__, "message": str(exc)},
+            "raw_chunk_results": chunk_results,
+            "raw_measurements_preserved": True,
+            "scientific_gate_validated": False,
+            "negative_aggregate_preserved": True,
+        }
+    (dest / "aggregated_result.json").write_text(
+        json.dumps(aggregated, indent=2, sort_keys=True, default=str) + "\n",
+        encoding="utf-8",
+    )
+    return aggregated
+
+
 def supervise_prospective_campaign(
     *,
     root: Path | None = None,
@@ -120,33 +189,16 @@ def supervise_prospective_campaign(
                 json.dumps(failure, indent=2, sort_keys=True) + "\n",
                 encoding="utf-8",
             )
+            _preserve_available_aggregate(dest, root, n_invocations)
             raise
         results.append(result)
-    chunk_results = []
-    for index in range(n_invocations):
-        invocation_id = f"{CAMPAIGN_ID}-gpu_{index:04d}"
-        retrieved = dest / invocation_id / "retrieved"
-        matches = list(retrieved.rglob("result.json"))
-        if not matches:
-            raise PreflightError(
-                f"prospective invocation {invocation_id} lacks a retrieved result"
-            )
-        chunk_results.append(json.loads(matches[0].read_text(encoding="utf-8")))
-    partitions = load_frozen_partitions(root)
-    aggregated = aggregate_evaluation_chunks(
-        chunk_results,
-        expected_prompts=len(partitions["evaluation_record_ids"]),
-        require_frozen_direction=True,
-        require_success_gates=True,
-    )
-    if list(aggregated["record_ids"]) != list(partitions["evaluation_record_ids"]):
+    aggregated = _preserve_available_aggregate(dest, root, n_invocations)
+    if aggregated is None:
+        raise PreflightError("prospective aggregation produced no result")
+    if not aggregated.get("ok"):
         raise PreflightError(
-            "aggregated evaluation record identifiers drifted from the locked partition"
+            "prospective scientific gates failed after aggregate results were written"
         )
-    (dest / "aggregated_result.json").write_text(
-        json.dumps(aggregated, indent=2, sort_keys=True, default=str) + "\n",
-        encoding="utf-8",
-    )
     summary = {
         "ok": True,
         "n_invocations": n_invocations,

@@ -1,5 +1,6 @@
 {
   "amendment_status": "proposed_pending_independent_reviewer_approval",
+  "below_target_joint_power": true,
   "candidate_64": {
     "alpha": 0.05,
     "conservative_effective_n": 64,
@@ -71,7 +72,20 @@
   "expansion_feasible_without_breaking_separation": false,
   "n_discovery_unique_topics": 60,
   "ok": true,
-  "reason": "Sixty-four independent evaluation topics would meet the joint independence power target, but the discovery partition contains only 60 unique canonical topic groups. Construction already used records from every discovery topic, and calibration prompts cannot be reused. Expanding to 64 independent evaluation topics is therefore infeasible without breaking prospective separation. The locked evaluation remains 48 unique topics.",
-  "retain_48_independent_topics": true,
-  "target_power": 0.8
+  "planning_assumptions": {
+    "alpha": 0.05,
+    "effective_n": "Prompt-level power uses n=48 prompts. Topic-clustered power uses n_topics=48 as a conservative effective sample size, even though those topics were represented during construction.",
+    "inference_rule": "Intersection-union over the three selected doses, with topic-clustered prompt inference. Family-wise type I error remains at most alpha.",
+    "joint_independence_model": "Intersection-union power equals per-dose power cubed when the three dose tests are treated as independent.",
+    "joint_perfect_correlation_model": "Intersection-union power equals per-dose power when the three dose tests are treated as perfectly correlated.",
+    "n_registered_doses": 3,
+    "planning_mean": 0.02,
+    "planning_sd": 0.04297657332203357,
+    "target_power": 0.8
+  },
+  "prompt_level_independence": true,
+  "reason": "Prompt-level independence is preserved: the 48 evaluation prompts are disjoint from construction and calibration. Topic-level independence from construction is not available: every evaluation topic was represented during direction construction. Under the planning mean 0.02, planning SD 0.04297657332203357, alpha 0.05 and target power 0.8, joint three-dose power at 48 evaluation topics is 0.699 if the dose tests are independent and 0.887 if they are perfectly correlated. The independent-dose joint power is below the 0.80 target. Expansion to 64 independent evaluation topics is infeasible because discovery contains only 60 unique canonical topic groups and construction already used records from every discovery topic. The locked evaluation remains 48 prompts.",
+  "retain_48_evaluation_prompts": true,
+  "target_power": 0.8,
+  "topic_level_independence_from_construction": false
 }

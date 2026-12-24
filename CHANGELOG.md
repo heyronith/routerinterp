@@ -4,6 +4,18 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### IPR-03 — Prospective evaluation final review package (2026-12-23)
+
+- Distinguished prompt-level independence from topic-level independence
+  and disclosed that every evaluation topic was represented during
+  direction construction.
+- Disclosed below-target joint power and the planning assumptions.
+- Preserved complete raw measurements before scientific gate validation,
+  including unsuccessful chunks and negative aggregate results.
+- Recalculated authorization with sequential invocation reservations and
+  a proposed $16 cumulative campaign ceiling. Paid execution remains
+  disabled.
+
 ### IPR-03 — Prospective P2-F1/P2-F2 evaluation preparation (2026-12-23)
 
 - Froze the calibrated BF16 FlashAttention Jacobian direction and doses

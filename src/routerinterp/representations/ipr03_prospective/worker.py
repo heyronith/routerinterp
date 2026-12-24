@@ -129,59 +129,61 @@ def validate_evaluation_result(
     n_prompts: int,
     fixture: bool,
 ) -> dict[str, Any]:
+    failures: list[str] = []
     p2f1 = result.get("p2f1") or {}
     rows = list(p2f1.get("doses") or [])
     if [float(row["dose"]) for row in rows] != [float(x) for x in FROZEN_DOSES]:
-        raise PreflightError("prospective dose grid differs from the frozen doses")
+        failures.append("prospective dose grid differs from the frozen doses")
     if int(p2f1.get("n_prompts") or 0) != int(n_prompts):
-        raise PreflightError("prospective prompt count is incomplete")
+        failures.append("prospective prompt count is incomplete")
     if int(p2f1.get("n_isotropic_controls") or 0) != N_ISOTROPIC_CONTROLS:
-        raise PreflightError("prospective isotropic control count differs from 32")
+        failures.append("prospective isotropic control count differs from 32")
     for row in rows:
         treatment = list(row.get("prompt_archive") or [])
         controls = list(row.get("control_archive") or [])
         if len(treatment) != n_prompts:
-            raise PreflightError(f"dose {row['dose']} lacks treatment archives")
+            failures.append(f"dose {row['dose']} lacks treatment archives")
         if len(controls) != n_prompts * N_ISOTROPIC_CONTROLS:
-            raise PreflightError(f"dose {row['dose']} lacks isotropic control archives")
+            failures.append(f"dose {row['dose']} lacks isotropic control archives")
         for item in treatment + controls:
             if list(item.get("conditions") or []) != list(ABCD_CONDITIONS):
-                raise PreflightError("A-D conditions are incomplete in an archive")
+                failures.append("A-D conditions are incomplete in an archive")
             if set(item.get("expert_mass") or {}) != set(ABCD_CONDITIONS):
-                raise PreflightError("A-D expert masses are incomplete in an archive")
+                failures.append("A-D expert masses are incomplete in an archive")
             reproduction = item.get("routing_reproduction")
             if not fixture and (
                 reproduction is None or not bool(reproduction.get("ok"))
             ):
-                raise PreflightError("A-D routing reproduction failed")
+                failures.append("A-D routing reproduction failed")
         if not all(
             bool(item.get("accepted_dose"))
             for item in row.get("prompt_realizations") or []
         ):
-            raise PreflightError("P2-F2 rejected a prospective treatment realization")
+            failures.append("P2-F2 rejected a prospective treatment realization")
         if row.get("rejected_realizations"):
-            raise PreflightError("P2-F2 rejected a prospective realization")
+            failures.append("P2-F2 rejected a prospective realization")
         if not all(
             bool((item.get("realized") or {}).get("accepted_dose"))
             for item in controls
         ):
-            raise PreflightError("P2-F2 rejected a prospective isotropic realization")
+            failures.append("P2-F2 rejected a prospective isotropic realization")
         if not row.get("control_matching_complete"):
-            raise PreflightError("isotropic controls were not realized-norm matched")
+            failures.append("isotropic controls were not realized-norm matched")
         paired = row.get("paired_prompt_comparison") or {}
         if int(paired.get("n_prompts") or 0) != n_prompts:
-            raise PreflightError("paired prompt inference is incomplete")
+            failures.append("paired prompt inference is incomplete")
     if not fixture and result.get("direction_file_sha256") != FROZEN_DIRECTION_SHA256:
-        raise PreflightError("prospective result is not bound to the frozen direction")
+        failures.append("prospective result is not bound to the frozen direction")
     if not fixture and int(n_prompts) != N_PROMPTS_PER_INVOCATION:
-        raise PreflightError(
-            "prospective GPU invocation must use the frozen chunk size"
-        )
+        failures.append("prospective GPU invocation must use the frozen chunk size")
+    unique_failures = list(dict.fromkeys(failures))
     return {
-        "ok": True,
+        "ok": not unique_failures,
         "n_prompts": n_prompts,
         "n_doses": len(rows),
         "chunk_only": int(n_prompts) != N_PROSPECTIVE_EVALUATION_PROMPTS,
+        "failures": unique_failures,
+        "validated_after_raw_write": True,
     }
 
 
@@ -227,19 +229,40 @@ def run_prospective_worker(
         )
     dummy_acts = np.zeros((n_prompts, int(direction.shape[0])), dtype=np.float64)
     dummy_routed = np.zeros(n_prompts, dtype=np.int64)
-    campaign = run_p2_engineering_campaign(
-        model,
-        activations=dummy_acts,
-        routed_to_expert=dummy_routed,
-        token_batches=token_batches,
-        doses=doses,
-        n_controls=N_ISOTROPIC_CONTROLS,
-        seed=CONTROL_SEED,
-        enforce_full_grid=n_prompts >= P2F1_MIN_PROMPTS
-        and n_prompts == N_PROSPECTIVE_EVALUATION_PROMPTS,
-        frozen_direction=direction,
-        prompt_indices=[prompt_start + index for index in range(n_prompts)],
-    )
+    try:
+        campaign = run_p2_engineering_campaign(
+            model,
+            activations=dummy_acts,
+            routed_to_expert=dummy_routed,
+            token_batches=token_batches,
+            doses=doses,
+            n_controls=N_ISOTROPIC_CONTROLS,
+            seed=CONTROL_SEED,
+            enforce_full_grid=n_prompts >= P2F1_MIN_PROMPTS
+            and n_prompts == N_PROSPECTIVE_EVALUATION_PROMPTS,
+            frozen_direction=direction,
+            prompt_indices=[prompt_start + index for index in range(n_prompts)],
+        )
+    except Exception as exc:
+        failure = {
+            "ok": False,
+            "stage": "prospective_positive_control",
+            "record_ids": record_ids,
+            "prompt_start": prompt_start,
+            "prompt_count": n_prompts,
+            "error": {"type": type(exc).__name__, "message": str(exc)},
+            "raw_measurements_preserved": False,
+            "scientific_gate_validated": False,
+            "t013_started": False,
+            "sealed_test_accessed": False,
+        }
+        _write(output / "result.json", failure)
+        _write(output / "worker_failure.json", failure)
+        _write(
+            output / "monitor.json",
+            {"stage": "prospective_positive_control", "status": "failed"},
+        )
+        raise
     for index, record_id in enumerate(record_ids):
         write_chunk_checkpoint(
             output / "checkpoints",
@@ -268,22 +291,44 @@ def run_prospective_worker(
         "execution_settings": settings,
         "load_meta": load_meta,
         "prospective_evaluation_executed": True,
+        "raw_measurements_preserved": True,
+        "scientific_gate_validated": False,
         "t013_started": False,
         "sealed_test_accessed": False,
         "pretrained": fixture_model is None,
         "fixture": fixture_model is not None,
     }
+    _write(output / "raw_measurements.json", result)
+    _write(output / "result.json", result)
     validation = validate_evaluation_result(
         result, n_prompts=n_prompts, fixture=fixture_model is not None
     )
     result["validation"] = validation
+    result["scientific_gate_validated"] = True
+    result["ok"] = bool(validation["ok"])
     _write(output / "result.json", result)
     hashes = {
+        "raw_measurements.json": _sha256(output / "raw_measurements.json"),
         "result.json": _sha256(output / "result.json"),
     }
     _write(output / "evidence_hashes.json", hashes)
     _write(
         output / "monitor.json",
-        {"stage": "prospective_positive_control", "status": "complete"},
+        {
+            "stage": "prospective_positive_control",
+            "status": "complete" if result["ok"] else "scientific_gate_failed",
+        },
     )
+    if not result["ok"]:
+        _write(
+            output / "worker_failure.json",
+            {
+                "ok": False,
+                "failures": validation["failures"],
+                "raw_measurements_preserved": True,
+            },
+        )
+        raise PreflightError(
+            "prospective scientific gate failed after raw measurements were written"
+        )
     return result

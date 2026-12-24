@@ -154,6 +154,10 @@ def test_partitions_preserve_separation_and_block_64_topic_expansion() -> None:
     assert partitions["expansion_to_64_independent_topics_feasible"] is False
     assert evaluation.isdisjoint(partitions["construction_record_ids"])
     assert evaluation.isdisjoint(partitions["calibration_record_ids"])
+    assert partitions["prompt_level_independence"] is True
+    assert partitions["topic_level_independence_from_construction"] is False
+    assert partitions["all_evaluation_topics_represented_during_construction"] is True
+    assert partitions["n_evaluation_topics_represented_during_construction"] == 48
 
 
 def test_power_assessment_for_48_and_64_topics() -> None:
@@ -163,7 +167,12 @@ def test_power_assessment_for_48_and_64_topics() -> None:
     )
     assert power["current"]["joint_three_dose_independent"] < 0.80
     assert power["candidate_64"]["joint_three_dose_independent"] >= 0.80
-    assert power["retain_48_independent_topics"] is True
+    assert power["retain_48_evaluation_prompts"] is True
+    assert power["below_target_joint_power"] is True
+    assert power["prompt_level_independence"] is True
+    assert power["topic_level_independence_from_construction"] is False
+    assert power["planning_assumptions"]["planning_mean"] == 0.020
+    assert power["planning_assumptions"]["target_power"] == 0.80
     assert power["expansion_feasible_without_breaking_separation"] is False
 
 
@@ -173,8 +182,12 @@ def test_itemized_ceiling_covers_timeout_reservation() -> None:
     assert cost["n_doses"] == 3
     assert cost["n_directions_per_dose"] == 1 + N_ISOTROPIC_CONTROLS
     assert cost["n_forward_equivalents"] == 48 * 3 * 33 * 4
-    assert cost["ceiling_covers_timeout_reservation"] is True
-    assert cost["proposed_ceiling_usd"] >= cost["timeout_reservation_usd_total"]
+    assert cost["reservation_model"] == "sequential_one_invocation_at_a_time"
+    assert cost["proposed_ceiling_usd"] == 16.00
+    assert cost["ceiling_covers_sequential_peak"] is True
+    assert cost["sequential_peak_usd"] < 16.00
+    assert cost["projected_usd_total"] < 16.00
+    assert cost["timeout_reservation_usd_total"] > 16.00
     assert cost["paid_execution_authorized"] is False
     assert all(item["within_50_percent_timeout"] for item in cost["invocations"])
     assert cost["n_prompts_per_invocation"] == 4
@@ -234,6 +247,7 @@ def test_fixture_worker_runs_frozen_dose_p2_grid(tmp_path: Path) -> None:
     assert result["p2f1"]["n_prompts"] == 8
     assert result["t013_started"] is False
     assert result["sealed_test_accessed"] is False
+    assert (tmp_path / "worker" / "raw_measurements.json").is_file()
     with pytest.raises(PreflightError, match="caller-supplied direction or doses"):
         run_prospective_worker(
             {
@@ -276,6 +290,75 @@ def test_chunked_fixture_results_merge_before_inference(tmp_path: Path) -> None:
     assert [row["dose"] for row in merged["p2f1"]["doses"]] == [0.60, 1.125, 2.0]
 
 
+def test_raw_measurements_are_written_before_failed_gate(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    model = InstrumentedTorchFixture(dim=32, seed=0)
+    tokens = [list(range(8, 16)) for _ in range(8)]
+
+    def _fail_validation(result, *, n_prompts, fixture):
+        del result, n_prompts, fixture
+        return {
+            "ok": False,
+            "failures": ["forced scientific gate failure"],
+            "validated_after_raw_write": True,
+        }
+
+    monkeypatch.setattr(
+        "routerinterp.representations.ipr03_prospective.worker.validate_evaluation_result",
+        _fail_validation,
+    )
+    with pytest.raises(PreflightError, match="raw measurements were written"):
+        run_prospective_worker(
+            {
+                "stage": "prospective_positive_control",
+                "output_dir": str(tmp_path / "failed"),
+                "token_batches": tokens,
+            },
+            fixture_model=model,
+            require_paid_authorization=False,
+        )
+    raw = json.loads((tmp_path / "failed" / "raw_measurements.json").read_text())
+    written = json.loads((tmp_path / "failed" / "result.json").read_text())
+    assert raw["p2f1"]["n_prompts"] == 8
+    assert written["ok"] is False
+    assert written["raw_measurements_preserved"] is True
+    assert (tmp_path / "failed" / "worker_failure.json").is_file()
+
+
+def test_negative_aggregate_is_returned_without_raising(tmp_path: Path) -> None:
+    model = InstrumentedTorchFixture(dim=32, seed=0)
+    tokens = [list(range(8, 16)) for _ in range(8)]
+    chunks = []
+    for start in (0, 4):
+        chunks.append(
+            run_prospective_worker(
+                {
+                    "stage": "prospective_positive_control",
+                    "output_dir": str(tmp_path / f"neg_{start}"),
+                    "token_batches": tokens[start : start + 4],
+                    "prompt_start": start,
+                },
+                fixture_model=model,
+                require_paid_authorization=False,
+            )
+        )
+    chunks[0]["p2f1"]["doses"][0]["prompt_archive"][0]["realized"][
+        "accepted_dose"
+    ] = False
+    chunks[0]["ok"] = False
+    merged = aggregate_evaluation_chunks(
+        chunks,
+        expected_prompts=8,
+        require_frozen_direction=False,
+        require_success_gates=True,
+    )
+    assert merged["ok"] is False
+    assert merged["p2f2"]["ok"] is False
+    assert merged["negative_aggregate_preserved"] is True
+    assert merged["p2f1"]["doses"][0]["prompt_archive"]
+
+
 def test_lifecycle_and_prep_artifacts(tmp_path: Path) -> None:
     launched = launch_prospective_campaign(
         payload={"stage": "prospective_positive_control"},
@@ -303,3 +386,10 @@ def test_lifecycle_and_prep_artifacts(tmp_path: Path) -> None:
     amendment = json.loads((dest / "methodology_amendment.json").read_text())
     assert amendment["status"] == "proposed_pending_independent_reviewer_approval"
     assert amendment["paid_execution_authorized"] is False
+    assert amendment["proposed_ceiling_usd"] == 16.00
+    assert amendment["below_target_joint_power"] is True
+    assert amendment["topic_level_independence_from_construction"] is False
+    report = (dest / "REPORT.md").read_text(encoding="utf-8")
+    assert "Prompt-level independence is preserved" in report
+    assert "below the 0.80 target" in report
+    assert "Proposed cumulative campaign ceiling: $16.00" in report

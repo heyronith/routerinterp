@@ -24,14 +24,16 @@ def _dose_key(value: float) -> float:
     return float(value)
 
 
-def _require_abcd(item: dict[str, Any], *, label: str) -> None:
+def _abcd_failures(item: dict[str, Any], *, label: str) -> list[str]:
+    failures = []
     if list(item.get("conditions") or []) != list(ABCD_CONDITIONS):
-        raise PreflightError(f"{label} is missing complete A-D conditions")
+        failures.append(f"{label} is missing complete A-D conditions")
     if set(item.get("expert_mass") or {}) != set(ABCD_CONDITIONS):
-        raise PreflightError(f"{label} is missing A-D expert masses")
+        failures.append(f"{label} is missing A-D expert masses")
     reproduction = item.get("routing_reproduction")
     if reproduction is not None and not bool(reproduction.get("ok")):
-        raise PreflightError(f"{label} failed A-D routing reproduction")
+        failures.append(f"{label} failed A-D routing reproduction")
+    return failures
 
 
 def _leave_one_prompt_out_positive(differences: list[float]) -> bool:
@@ -54,6 +56,7 @@ def aggregate_evaluation_chunks(
         raise PreflightError("prospective aggregation requires chunk results")
     record_ids: list[str] = []
     prompt_indices: list[int] = []
+    gate_failures: list[str] = []
     by_dose: dict[float, dict[str, list[Any]]] = {
         _dose_key(dose): {
             "prompt_archive": [],
@@ -65,13 +68,16 @@ def aggregate_evaluation_chunks(
         }
         for dose in FROZEN_DOSES
     }
+    p2f2_ok = True
     for chunk in chunks:
         if chunk.get("ok") is False:
-            raise PreflightError("prospective aggregation refuses a failed chunk")
+            gate_failures.append("chunk scientific gate failed")
         if require_frozen_direction and chunk.get("direction_file_sha256") != (
             FROZEN_DIRECTION_SHA256
         ):
-            raise PreflightError("chunk is not bound to the frozen Jacobian direction")
+            gate_failures.append(
+                "chunk is not bound to the frozen Jacobian direction"
+            )
         require_frozen_doses(list(chunk.get("doses") or []))
         ids = [str(item) for item in chunk.get("record_ids") or []]
         if not ids:
@@ -97,15 +103,22 @@ def aggregate_evaluation_chunks(
             if len(controls) != len(ids) * N_ISOTROPIC_CONTROLS:
                 raise PreflightError(f"dose {dose} control archives are incomplete")
             for item in treatment:
-                _require_abcd(item, label=f"treatment dose {dose}")
+                gate_failures.extend(
+                    _abcd_failures(item, label=f"treatment dose {dose}")
+                )
                 if not bool((item.get("realized") or {}).get("accepted_dose")):
-                    raise PreflightError("P2-F2 rejected a treatment realization")
+                    p2f2_ok = False
+                    gate_failures.append("P2-F2 rejected a treatment realization")
             for item in controls:
-                _require_abcd(item, label=f"control dose {dose}")
+                gate_failures.extend(
+                    _abcd_failures(item, label=f"control dose {dose}")
+                )
                 if not bool((item.get("realized") or {}).get("accepted_dose")):
-                    raise PreflightError("P2-F2 rejected an isotropic realization")
+                    p2f2_ok = False
+                    gate_failures.append("P2-F2 rejected an isotropic realization")
                 if not bool(item.get("matched_on_realized_norm")):
-                    raise PreflightError(
+                    p2f2_ok = False
+                    gate_failures.append(
                         "isotropic control was not realized-norm matched"
                     )
             matches = list(row.get("controls_matched_by_prompt") or [])
@@ -130,6 +143,8 @@ def aggregate_evaluation_chunks(
             by_dose[dose]["rejected_realizations"].extend(
                 list(row.get("rejected_realizations") or [])
             )
+            if row.get("rejected_realizations"):
+                p2f2_ok = False
     if len(record_ids) != int(expected_prompts):
         raise PreflightError(
             f"aggregated prompt count {len(record_ids)} != {expected_prompts}"
@@ -180,8 +195,10 @@ def aggregate_evaluation_chunks(
                 },
             }
         )
+    unique_failures = list(dict.fromkeys(gate_failures))
+    scientific_ok = bool(p2f1_ok and p2f2_ok and dominance_ok and not unique_failures)
     result = {
-        "ok": True,
+        "ok": scientific_ok,
         "stage": "prospective_positive_control",
         "n_prompts": int(expected_prompts),
         "n_chunks": len(chunks),
@@ -201,17 +218,20 @@ def aggregate_evaluation_chunks(
         },
         "p2f2": {
             "gate": "P2-F2",
-            "ok": True,
+            "ok": p2f2_ok,
             "n_realizations": int(expected_prompts)
             * len(FROZEN_DOSES)
             * (1 + N_ISOTROPIC_CONTROLS),
         },
         "prompt_dominance_ok": dominance_ok,
+        "gate_failures": unique_failures,
+        "raw_measurements_preserved": True,
+        "scientific_gate_validated": True,
         "t013_started": False,
         "sealed_test_accessed": False,
         "chunks_merged_before_inference": True,
+        "negative_aggregate_preserved": not scientific_ok,
     }
-    if require_success_gates and (not p2f1_ok or not dominance_ok):
+    if require_success_gates and not scientific_ok:
         result["ok"] = False
-        raise PreflightError("aggregated prospective scientific gates failed")
     return result

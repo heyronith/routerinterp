@@ -11,6 +11,7 @@
   "p2f1": "On the locked evaluation topics, the paired Student-t 95% lower bound of treatment B-C minus mean isotropic B-C must exceed zero at each frozen dose.",
   "p2f2": "Every treatment and isotropic-control realization must meet realized/requested >= 0.95 and directional cosine >= 0.95.",
   "prompt_dominance": "The leave-one-prompt-out mean paired difference must remain positive, and at least half of evaluation prompts must show a nonzero treatment B-C.",
+  "raw_measurements": "Complete raw chunk and aggregate measurements are written before scientific gate validation, including unsuccessful chunks and negative aggregate results.",
   "reinjection": "Report survival; survival is not a success gate.",
-  "separation": "Evaluation prompts remain disjoint from construction, calibration and the failed-campaign prompts. Sealed test and T013 stay locked."
+  "separation": "Evaluation prompts remain disjoint from construction, calibration and the failed-campaign prompts. Prompt-level independence is preserved. Topic-level independence from construction is not claimed: every evaluation topic was represented during direction construction. Sealed test and T013 stay locked."
 }

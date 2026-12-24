@@ -53,6 +53,10 @@ def load_frozen_partitions(root: Path | None = None) -> dict[str, Any]:
     eval_topics = [topic_of[rid] for rid in evaluation]
     if len(set(eval_topics)) != len(evaluation):
         raise PreflightError("evaluation topics are not unique")
+    construction_topics = {topic_of[rid] for rid in construction}
+    calibration_topics = {topic_of[rid] for rid in calibration}
+    eval_topics_in_construction = set(eval_topics) & construction_topics
+    eval_topics_in_calibration = set(eval_topics) & calibration_topics
     used_ids = construction | calibration | set(evaluation) | failed
     unused_unique_topics = set()
     blocked_topics = set(eval_topics) | {
@@ -84,8 +88,27 @@ def load_frozen_partitions(root: Path | None = None) -> dict[str, Any]:
         "n_unused_unique_topics_after_separation": len(unused_unique_topics),
         "expansion_to_64_independent_topics_feasible": expansion_feasible,
         "prospective_separation_preserved": True,
+        "prompt_level_independence": True,
+        "evaluation_prompts_disjoint_from_construction": True,
+        "evaluation_prompts_disjoint_from_calibration": True,
+        "topic_level_independence_from_construction": False,
+        "n_evaluation_topics_represented_during_construction": len(
+            eval_topics_in_construction
+        ),
+        "n_evaluation_topics_represented_during_calibration": len(
+            eval_topics_in_calibration
+        ),
+        "all_evaluation_topics_represented_during_construction": bool(
+            len(eval_topics_in_construction) == len(set(eval_topics))
+        ),
         "construction_and_calibration_frozen": True,
         "prospective_evaluation_locked": True,
         "evaluation_record_ids": evaluation,
         "evaluation_topics": eval_topics,
+        "independence_note": (
+            "Evaluation prompts are disjoint from construction and "
+            "calibration prompts. Evaluation topics are not independent of "
+            "direction construction: every locked evaluation topic was "
+            "represented during construction."
+        ),
     }
