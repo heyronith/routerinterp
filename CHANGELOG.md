@@ -9,8 +9,10 @@ All notable repository changes are recorded here. Experimental results are not e
 - Recorded owner authorization and a `$5` cumulative ceiling.
 - Completed the supervisor CLI, authenticated validation-prompt supply,
   production Modal backend, and per-invocation artifact retrieval.
-- Scientific parameters remain locked. Paid execution is authorized only
-  for this campaign after green CI at the execution SHA.
+- Executed at `79910f6` after green CI. Invocation 0000 failed before
+  scientific forwards because the remote image omitted
+  `artifact_seal.json`. Measured `$0.051539`. GPU termination verified.
+  No automatic relaunch. Paid execution disabled. IPR-03 uncleared.
 
 ### T013–T016 — Final launch preparation (2026-12-24)
 

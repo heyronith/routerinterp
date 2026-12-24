@@ -1,0 +1,7 @@
+{
+  "ok": true,
+  "reason": "local supervisor process exited after spawn; GPU invocation remained live",
+  "action": "resume monitoring of existing function call; do not relaunch invocation 0000",
+  "automatic_relaunch": false,
+  "recorded_at_utc": "2026-12-24T20:30:51.252940+00:00"
+}

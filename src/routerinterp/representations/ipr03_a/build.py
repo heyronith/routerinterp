@@ -58,13 +58,13 @@ def run_ipr03_a_implementation(*, root: Path | None = None) -> dict[str, Any]:
         "ok": True,
         "task": TASK_ID,
         "baseline": design["baseline"],
-        "paid_execution_authorized": True,
+        "paid_execution_authorized": False,
         "t013_started": False,
         "sealed_test_accessed": False,
         "ipr03_cleared": False,
         "positive_control_pathway_suspended": True,
         "implementation_complete_pending_audit": True,
-        "scientific_execution": "unexecuted",
+        "scientific_execution": "failed_remote_packaging",
         "projected_usd": cost["projected_usd_total"],
         "sequential_peak_usd": cost["sequential_peak_usd"],
         "n_forward_equivalents": cost["n_forward_equivalents"],
@@ -76,8 +76,8 @@ def run_ipr03_a_implementation(*, root: Path | None = None) -> dict[str, Any]:
         "n_prompts": design["sample"]["n_prompts"],
         "dose_l2": design["dose"]["dose_l2"],
         "stop": (
-            "T013-T016 exploratory scientific execution is authorized. "
-            "Launch only after green CI at the execution SHA."
+            "T013-T016 exploratory execution failed before scientific "
+            "forwards. Paid execution is disabled. Stop for independent analysis."
         ),
     }
     _write(evidence / "design.json", design)

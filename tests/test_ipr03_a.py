@@ -54,9 +54,9 @@ from routerinterp.representations.ipr03_r5.canonical_directions import sha256_fi
 
 
 def test_locks_remain_closed() -> None:
-    assert BASELINE == "f06493a86af0b6dd4cc1340383177dc3fd40f6b6"
-    assert PAID_EXECUTION_AUTHORIZED is True
-    assert EXPLORATORY_PILOT_AUTHORIZED is True
+    assert BASELINE == "79910f6c04d3a8325ec1c3788d51e3ff485f5101"
+    assert PAID_EXECUTION_AUTHORIZED is False
+    assert EXPLORATORY_PILOT_AUTHORIZED is False
     assert T013_STARTED is False
     assert SEALED_TEST_ACCESSED is False
     assert IPR03_CLEARED is False
@@ -142,4 +142,4 @@ def test_prep_writes_evidence_and_does_not_start_t013() -> None:
     assert summary["ipr03_cleared"] is False
     evidence = repo_root() / "execution_records" / "ipr_03_a" / "summary.json"
     written = json.loads(evidence.read_text(encoding="utf-8"))
-    assert written["paid_execution_authorized"] is True
+    assert written["paid_execution_authorized"] is False

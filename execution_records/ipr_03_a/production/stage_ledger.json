@@ -1,0 +1,16 @@
+{
+  "campaigns": {
+    "IPR-03-A-exploratory-pilot": {
+      "invocations": {
+        "IPR-03-A-exploratory-pilot-gpu_0000": {
+          "reserved_usd": 1.5022356,
+          "settled_usd": 0.051539,
+          "status": "settled"
+        }
+      }
+    }
+  },
+  "ceiling_usd": 5.0,
+  "committed_usd": 0.051539,
+  "outstanding_reserved_usd": 1.5022356
+}

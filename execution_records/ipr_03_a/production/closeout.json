@@ -1,0 +1,111 @@
+{
+  "app_id": "ap-SCiYpyG1lUQcL2VGmXtnhB",
+  "authorized_ceiling_usd": 5.0,
+  "automatic_relaunch": false,
+  "billing": {
+    "app_id": "ap-SCiYpyG1lUQcL2VGmXtnhB",
+    "billing_resolution": "h",
+    "billing_window_end": "2026-12-25",
+    "billing_window_start": "2026-12-22",
+    "measured_usd": 0.051539,
+    "ok": true,
+    "present": true,
+    "reconciliation": {
+      "app_id": "ap-SCiYpyG1lUQcL2VGmXtnhB",
+      "archive": [
+        "billing_settlement_recheck_1.json",
+        "billing_settlement_recheck_2.json",
+        "billing_settlement_recheck_3.json"
+      ],
+      "checked_at_utc": "2026-12-24T20:33:46.573613+00:00",
+      "final_reconciliation_allowed": true,
+      "provisional_measured_usd": 0.025644,
+      "settled": true,
+      "settled_measured_usd": "0.051539",
+      "settlement_observations_usd": [
+        "0.025644",
+        "0.051539",
+        "0.051539"
+      ]
+    },
+    "source": "modal_billing_unique_object_id",
+    "uncertain": false,
+    "unique_entry": {
+      "cost_usd": 0.025644,
+      "descriptions": [
+        "routerinterp-ipr03-a-exploratory-gpu"
+      ],
+      "object_id": "ap-SCiYpyG1lUQcL2VGmXtnhB",
+      "profiles": [
+        "ronithworks"
+      ],
+      "resources": [
+        "CPU",
+        "L40S",
+        "Memory"
+      ]
+    }
+  },
+  "campaign_id": "IPR-03-A-exploratory-pilot",
+  "campaign_state_status": "failed",
+  "ci_url": "https://github.com/heyronith/routerinterp/actions/runs/51660027087",
+  "closed_at_utc": "2026-12-24T20:34:23.033660+00:00",
+  "confirmatory_significance_claimed": false,
+  "error": {
+    "message": "/root/execution_records/ipr_03_canonical_directions/artifact_seal.json",
+    "type": "FileNotFoundError"
+  },
+  "execution_sha": "79910f6c04d3a8325ec1c3788d51e3ff485f5101",
+  "failure_class": "remote_packaging_integrity_failure",
+  "function_call_id": "fc-01MAMVYNATFA2HVWJGY98XVMFV",
+  "gpu_state": "STOPPED",
+  "gpu_termination_verified": true,
+  "h1_evaluated": false,
+  "h2_evaluated": false,
+  "h3_evaluated": false,
+  "invocation_id": "IPR-03-A-exploratory-pilot-gpu_0000",
+  "ipr03_cleared": false,
+  "measured_usd": 0.051539,
+  "monitor_resumed_after_local_interrupt": true,
+  "n_forwards_completed": 0,
+  "n_invocations_completed": 0,
+  "n_invocations_not_started": 5,
+  "n_invocations_started": 1,
+  "n_prompts_completed": 0,
+  "ok": false,
+  "outcome": "FAIL",
+  "packaging_failure": {
+    "failure": "remote image omitted canonical direction seal files required by verify_canonical_directions",
+    "isolated_replica_copied_whole_artifact_trees": true,
+    "local_files_present": true,
+    "missing_remote_files": [
+      "execution_records/ipr_03_canonical_directions/artifact_seal.json",
+      "execution_records/ipr_03_canonical_directions/artifact_lock.json"
+    ],
+    "modal_image_packages_required_runtime_files_only": true,
+    "n_forwards_completed": 0,
+    "n_prompts_completed": 0,
+    "ok": false,
+    "required_runtime_files_included_artifact_lock": false,
+    "required_runtime_files_included_artifact_seal": false,
+    "scientific_forwards_started": false
+  },
+  "paid_execution_authorized_after_closeout": false,
+  "scientific_measurements_available": false,
+  "sealed_test_accessed": false,
+  "stage_ledger_committed_usd": 0.051539,
+  "stop": "Stop for independent scientific analysis. No automatic relaunch.",
+  "stop_and_verify": {
+    "app_id": "ap-SCiYpyG1lUQcL2VGmXtnhB",
+    "app_id_matched": true,
+    "evidence_app_id": "ap-SCiYpyG1lUQcL2VGmXtnhB",
+    "method": "app.stop+info",
+    "ok": true,
+    "state": "STOPPED",
+    "stopped_at": "2026-12-24 20:31:38.299055+00:00",
+    "stopped_by": "ronithworks",
+    "verified": true,
+    "version": null
+  },
+  "t013_confirmatory_started": false
+}

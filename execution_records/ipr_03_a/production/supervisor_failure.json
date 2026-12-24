@@ -1,0 +1,11 @@
+{
+  "ok": false,
+  "error": {
+    "type": "PreflightError",
+    "message": "exploratory lifecycle failed during monitoring: FileNotFoundError: [Errno 2] No such file or directory: '/root/execution_records/ipr_03_canonical_directions/artifact_seal.json'"
+  },
+  "completed_invocations": 0,
+  "measured_usd": 0.0,
+  "automatic_relaunch": false,
+  "partial_results_preserved": true
+}

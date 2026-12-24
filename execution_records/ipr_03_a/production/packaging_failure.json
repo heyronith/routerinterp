@@ -1,0 +1,16 @@
+{
+  "failure": "remote image omitted canonical direction seal files required by verify_canonical_directions",
+  "isolated_replica_copied_whole_artifact_trees": true,
+  "local_files_present": true,
+  "missing_remote_files": [
+    "execution_records/ipr_03_canonical_directions/artifact_seal.json",
+    "execution_records/ipr_03_canonical_directions/artifact_lock.json"
+  ],
+  "modal_image_packages_required_runtime_files_only": true,
+  "n_forwards_completed": 0,
+  "n_prompts_completed": 0,
+  "ok": false,
+  "required_runtime_files_included_artifact_lock": false,
+  "required_runtime_files_included_artifact_seal": false,
+  "scientific_forwards_started": false
+}

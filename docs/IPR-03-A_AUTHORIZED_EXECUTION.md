@@ -12,3 +12,7 @@ PYTHONPATH=src:. python -m routerinterp.representations.ipr03_a.supervise
 ```
 
 Confirmatory T013, sealed-test access and IPR-03 clearance remain locked.
+
+## Execution outcome
+
+Execution at `79910f6c04d3a8325ec1c3788d51e3ff485f5101` failed in invocation `IPR-03-A-exploratory-pilot-gpu_0000` before scientific forwards. The remote worker could not read `artifact_seal.json`. Measured spend `$0.051539`. GPU termination verified. No automatic relaunch. Closeout: `execution_records/ipr_03_a/production/CLOSEOUT.md`.
