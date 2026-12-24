@@ -21,6 +21,11 @@ All notable repository changes are recorded here. Experimental results are not e
   authenticated checkpoint tensors before FP32 execution, and bound the
   calibration reservation to the Modal function timeout. Paid execution
   remains disabled.
+- Verified native checkpoint tensor precision before any BF16 conversion,
+  verified FP32 attention-backend compatibility, and guaranteed termination,
+  artifact preservation and expenditure reconciliation after monitoring
+  exceptions, timeouts and scientific gate failures. Paid execution remains
+  disabled.
 
 ### IPR-03 — Positive-control and numerical-precision remediation (2026-12-23)
 

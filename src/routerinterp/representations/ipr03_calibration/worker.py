@@ -33,6 +33,9 @@ from routerinterp.representations.ipr03_calibration.numerical import (
     measure_peak_memory,
     reset_peak_memory,
     snapshot_authenticated_weights,
+    verify_attention_backend_compatibility,
+    verify_loaded_native_precision,
+    verify_native_checkpoint_precision,
 )
 from routerinterp.representations.ipr03_calibration.partitions import (
     reserve_topic_aware_partitions,
@@ -56,6 +59,7 @@ from routerinterp.representations.ipr03_remediation.jacobian import (
     _run_to_intervention_site,
     _token_batch,
 )
+from routerinterp.representations.t011_r2.t010_reuse import resolve_model_artifact_dir
 
 
 def load_calibration_model(
@@ -69,22 +73,53 @@ def load_calibration_model(
         )
     if fixture_model is not None:
         freeze_model_parameters(fixture_model)
+        native = {
+            "ok": True,
+            "verified_before_bf16_conversion": True,
+            "conversion_applied": False,
+            "source": "in_memory_fixture",
+            "native_floating_dtypes": sorted(
+                {
+                    str(param.dtype)
+                    for param in fixture_model.parameters()
+                    if param.is_floating_point() and not param.is_complex()
+                }
+            ),
+        }
         snap = snapshot_authenticated_weights(fixture_model)
+        attention = {
+            policy: verify_attention_backend_compatibility(
+                fixture_model, policy=policy
+            )
+            for policy in NUMERICAL_POLICIES
+        }
         return fixture_model, {
             "fixture": True,
             "pretrained": False,
+            "native_checkpoint_precision": native,
             "authenticated_snapshot": snap,
+            "attention_backend_compatibility": attention,
         }
     model_path = payload.get("model_path")
     if not model_path:
         raise PreflightError("pretrained calibration requires model_path")
-    adapter = load_verified_path_c_engineering_model(str(model_path))
+    artifact = resolve_model_artifact_dir(str(model_path))
+    native = verify_native_checkpoint_precision(artifact)
+    adapter = load_verified_path_c_engineering_model(str(artifact))
     freeze_model_parameters(adapter.model)
+    loaded = verify_loaded_native_precision(adapter.model, native)
     snap = snapshot_authenticated_weights(adapter.model)
+    attention = {
+        policy: verify_attention_backend_compatibility(adapter.model, policy=policy)
+        for policy in NUMERICAL_POLICIES
+    }
     meta = dict(adapter.load_meta)
     meta["pretrained"] = True
     meta["authenticated_checkpoint"] = True
+    meta["native_checkpoint_precision"] = native
+    meta["loaded_native_precision"] = loaded
     meta["authenticated_snapshot"] = snap
+    meta["attention_backend_compatibility"] = attention
     return adapter.model, meta
 
 
@@ -182,6 +217,36 @@ def run_calibration_worker(
     fixture_model: Any | None = None,
     require_paid_authorization: bool = True,
 ) -> dict[str, Any]:
+    output = Path(payload.get("output_dir") or ".")
+    try:
+        return _run_calibration_worker(
+            payload,
+            fixture_model=fixture_model,
+            require_paid_authorization=require_paid_authorization,
+        )
+    except Exception as exc:
+        output.mkdir(parents=True, exist_ok=True)
+        failure = {
+            "ok": False,
+            "error": {"type": type(exc).__name__, "message": str(exc)},
+            "prospective_evaluation_executed": False,
+            "t013_started": False,
+            "sealed_test_accessed": False,
+        }
+        _write_monitor(output / "failures" / "worker_failure.json", failure)
+        _write_monitor(
+            output / "monitor.json",
+            {"status": "failed", "error": failure["error"]},
+        )
+        raise
+
+
+def _run_calibration_worker(
+    payload: dict[str, Any],
+    *,
+    fixture_model: Any | None = None,
+    require_paid_authorization: bool = True,
+) -> dict[str, Any]:
     if payload.get("stage") == "prospective_positive_control":
         refuse_prospective_evaluation()
     if require_paid_authorization and fixture_model is None:
@@ -230,7 +295,11 @@ def run_calibration_worker(
         probes = probes[:1]
 
     constructed_by_policy: dict[str, dict[str, Any]] = {}
+    attention_reports: dict[str, Any] = {}
     for policy in NUMERICAL_POLICIES:
+        attention_reports[policy] = verify_attention_backend_compatibility(
+            model, policy=policy
+        )
         dtype_meta = apply_policy_dtype(model, policy)
         resume_gradients = (
             _resume_construction_gradients(
@@ -514,6 +583,8 @@ def run_calibration_worker(
         "checkpoint_recovery": recovery,
         "evidence_hashes": evidence_hashes,
         "hardcoded_bf16_direction": False,
+        "attention_backend_compatibility": attention_reports,
+        "native_checkpoint_precision": load_meta.get("native_checkpoint_precision"),
     }
     _write_monitor(output / "result.json", result)
     _write_monitor(

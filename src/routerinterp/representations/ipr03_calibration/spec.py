@@ -21,7 +21,7 @@ from routerinterp.representations.ipr03_remediation.spec import (
     TARGET_EXPERT_ID,
 )
 
-BASELINE = "699e3135b85b96a6a20253a0d9a99b0819e1da65"
+BASELINE = "eb17be40276503db0ebc8027cd763346deb29008"
 TASK_ID = "IPR-03-CALIBRATION"
 CAMPAIGN_ID = "IPR-03-calibration"
 PAID_EXECUTION_AUTHORIZED = False

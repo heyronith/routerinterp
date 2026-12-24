@@ -1,6 +1,6 @@
 # IPR-03 calibration-campaign production path
 
-Baseline: `699e3135b85b96a6a20253a0d9a99b0819e1da65`.
+Baseline: `eb17be40276503db0ebc8027cd763346deb29008`.
 
 Paid execution remains disabled. The 48-prompt prospective evaluation
 is locked. T013 was not started. Original negative results and

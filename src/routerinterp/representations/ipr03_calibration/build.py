@@ -33,6 +33,7 @@ from routerinterp.representations.ipr03_calibration.numerical import (
     apply_execution_settings,
     freeze_model_parameters,
     snapshot_authenticated_weights,
+    verify_attention_backend_compatibility,
 )
 from routerinterp.representations.ipr03_calibration.partitions import (
     reserve_topic_aware_partitions,
@@ -97,6 +98,14 @@ def _fixture_validation() -> dict[str, Any]:
     model = build_tiny_huginn(seed=0, cfg=cfg, dtype=torch.float32)
     freeze = freeze_model_parameters(model)
     snapshot = snapshot_authenticated_weights(model)
+    attention = {
+        policy: verify_attention_backend_compatibility(model, policy=policy)
+        for policy in (
+            "bf16_incumbent",
+            "selective_fp32_intervention_pathway",
+            "full_fp32",
+        )
+    }
     rng = np.random.Generator(np.random.PCG64(20261223))
     tokens = [rng.integers(0, cfg.vocab_size, size=12).tolist() for _ in range(2)]
     constructed = {
@@ -136,6 +145,7 @@ def _fixture_validation() -> dict[str, Any]:
         "settings": settings,
         "freeze": freeze,
         "authenticated_snapshot": snapshot,
+        "attention_backend_compatibility": attention,
         "verification": verification,
         "gradient_gate": gradient_gate,
         "comparison": {

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import traceback
 from pathlib import Path
 from typing import Any, Protocol
 
@@ -14,7 +15,12 @@ from routerinterp.representations.ipr03_calibration.authorization import (
 from routerinterp.representations.ipr03_calibration.costs import (
     calibration_cost_estimate,
 )
-from routerinterp.representations.ipr03_calibration.spec import CAMPAIGN_ID
+from routerinterp.representations.ipr03_calibration.spec import (
+    CAMPAIGN_ID,
+    GPU_SCALEDOWN_WINDOW_SECONDS,
+    GPU_STARTUP_OVERHEAD_SECONDS,
+    GPU_TIMEOUT_SECONDS,
+)
 from routerinterp.representations.ipr03_integration.settlement import (
     measured_billing_usd,
 )
@@ -35,7 +41,9 @@ class CalibrationBackend(Protocol):
 
     def spawn(self, payload: dict[str, Any]) -> dict[str, Any]: ...
 
-    def poll_call(self, function_call_id: str) -> Any: ...
+    def poll_call(
+        self, function_call_id: str, *, timeout_seconds: float | None = None
+    ) -> Any: ...
 
     def volume_get(self, remote: str, dest: Path) -> dict[str, Any]: ...
 
@@ -59,8 +67,10 @@ class ProductionCalibrationBackend:
             self.spawn_fn = launch_detached_gpu_calibration
         return self.spawn_fn(payload)
 
-    def poll_call(self, function_call_id: str) -> Any:
-        return poll_function_call(function_call_id)
+    def poll_call(
+        self, function_call_id: str, *, timeout_seconds: float | None = None
+    ) -> Any:
+        return poll_function_call(function_call_id, timeout_seconds=timeout_seconds)
 
     def volume_get(self, remote: str, dest: Path) -> dict[str, Any]:
         result = modal_volume_get_directory(remote, dest)
@@ -267,17 +277,107 @@ def launch_calibration_campaign(
         state["monitor"] = {"heartbeat": "running"}
         _write(state_path, state)
         spawned = True
-    result = backend.poll_call(call_id)
-    state["monitor"] = {"heartbeat": "polled"}
-    _write(state_path, state)
-    stop = backend.stop_app(app_id)
+    timeout_seconds = (
+        float(GPU_TIMEOUT_SECONDS)
+        + float(GPU_STARTUP_OVERHEAD_SECONDS)
+        + float(GPU_SCALEDOWN_WINDOW_SECONDS)
+    )
+    monitor_error: BaseException | None = None
+    result: Any = None
+    try:
+        result = backend.poll_call(call_id, timeout_seconds=timeout_seconds)
+        state["monitor"] = {"heartbeat": "polled"}
+        _write(state_path, state)
+        if isinstance(result, dict) and (
+            result.get("ok") is False
+            or result.get("gradient_gate", {}).get("ok") is False
+        ):
+            raise PreflightError("calibration scientific gate failed")
+    except BaseException as exc:  # noqa: BLE001
+        monitor_error = exc
+        _write(
+            output_dir / "failures" / "monitor_failure.json",
+            {
+                "ok": False,
+                "app_id": app_id,
+                "function_call_id": call_id,
+                "error": {"type": type(exc).__name__, "message": str(exc)},
+                "traceback": traceback.format_exc(),
+            },
+        )
+        state["monitor"] = {"heartbeat": "failed"}
+        state["status"] = "failed"
+        _write(state_path, state)
+    cleanup = _finalize_calibration_lifecycle(
+        backend=backend,
+        app_id=app_id,
+        output_dir=output_dir,
+        remote_volume_path=remote_volume_path,
+        reservation_usd=reservation_usd,
+        invocation_id=invocation_id,
+        stage_ledger=stage_ledger,
+        project_ledger=project_ledger,
+        state=state,
+        state_path=state_path,
+        result=result,
+        monitor_error=monitor_error,
+    )
+    if monitor_error is not None:
+        raise PreflightError(
+            "calibration lifecycle failed during monitoring: "
+            f"{type(monitor_error).__name__}: {monitor_error}"
+        ) from monitor_error
+    if cleanup.get("scientific_gate_failed"):
+        raise PreflightError("calibration scientific gate failed")
+    return {
+        "ok": True,
+        "app_id": app_id,
+        "measured_usd": cleanup["measured_usd"],
+        "prospective_evaluation_locked": True,
+        "result": result,
+        "stop": cleanup["stop"],
+        "retrieve": cleanup["retrieve"],
+        "spawned": spawned,
+        "resumed": not spawned,
+        "reservation_usd": reservation_usd,
+        "stage_ledger": cleanup["stage_ledger"],
+        "project_ledger": cleanup["project_ledger"],
+        "identity_persisted_before_monitoring": True,
+    }
+
+
+def _finalize_calibration_lifecycle(
+    *,
+    backend: CalibrationBackend,
+    app_id: str,
+    output_dir: Path,
+    remote_volume_path: str,
+    reservation_usd: float,
+    invocation_id: str,
+    stage_ledger: Path,
+    project_ledger: Path,
+    state: dict[str, Any],
+    state_path: Path,
+    result: Any,
+    monitor_error: BaseException | None,
+) -> dict[str, Any]:
+    stop: dict[str, Any]
+    try:
+        stop = backend.stop_app(app_id)
+    except Exception as exc:  # noqa: BLE001
+        stop = {
+            "ok": False,
+            "verified": False,
+            "app_id": app_id,
+            "error": f"{type(exc).__name__}: {exc}",
+        }
     verified = bool(stop.get("verified") or stop.get("verified_termination"))
     _write(output_dir / "stop_and_verify.json", stop)
-    if not verified:
-        raise PreflightError("calibration app termination was not verified")
     retrieve_dir = output_dir / "retrieved"
-    retrieve = backend.volume_get(remote_volume_path, retrieve_dir)
-    retrieve_ok = int(retrieve.get("returncode") or 0) == 0
+    try:
+        retrieve = backend.volume_get(remote_volume_path, retrieve_dir)
+    except Exception as exc:  # noqa: BLE001
+        retrieve = {"returncode": 1, "error": f"{type(exc).__name__}: {exc}"}
     retrieved_files = [
         str(path.relative_to(retrieve_dir))
         for path in sorted(retrieve_dir.rglob("*"))
@@ -285,17 +385,48 @@ def launch_calibration_campaign(
     ]
     retrieve = {**retrieve, "n_files": len(retrieved_files), "files": retrieved_files}
     _write(output_dir / "retrieve.json", retrieve)
-    if not retrieve_ok:
-        raise PreflightError("calibration artifact retrieval failed")
-    if not retrieved_files:
-        raise PreflightError("calibration artifact retrieval returned no files")
+    retrieve_ok = int(retrieve.get("returncode") or 0) == 0
+    scientific_gate_failed = False
+    failure_candidates = list(retrieve_dir.rglob("worker_failure.json"))
     result_candidates = list(retrieve_dir.rglob("result.json"))
     if result_candidates:
         retrieved_result = json.loads(result_candidates[0].read_text(encoding="utf-8"))
         if retrieved_result.get("prospective_evaluation_executed"):
-            raise PreflightError("retrieved artifacts show prospective evaluation")
-    billing = backend.capture_billing(app_id)
-    measured_billing_usd(billing)
+            scientific_gate_failed = True
+        if retrieved_result.get("ok") is False:
+            scientific_gate_failed = True
+        gate = retrieved_result.get("gradient_gate") or {}
+        if gate and gate.get("ok") is False:
+            scientific_gate_failed = True
+    if failure_candidates:
+        scientific_gate_failed = True
+    billing: dict[str, Any]
+    try:
+        billing = backend.capture_billing(app_id)
+        measured_billing_usd(billing)
+    except Exception as exc:  # noqa: BLE001
+        billing = {
+            "ok": False,
+            "app_id": app_id,
+            "measured_usd": None,
+            "error": f"{type(exc).__name__}: {exc}",
+        }
+        _write(output_dir / "billing.json", billing)
+        state["status"] = "failed"
+        state["cleanup"] = {
+            "verified_termination": verified,
+            "retrieve_ok": retrieve_ok,
+            "billing_ok": False,
+        }
+        _write(state_path, state)
+        if monitor_error is None:
+            raise
+        return {
+            "measured_usd": None,
+            "stop": stop,
+            "retrieve": retrieve,
+            "scientific_gate_failed": scientific_gate_failed,
+        }
     _write(output_dir / "billing.json", billing)
     mark_initial_billing_provisional(output_dir)
     observations = [backend.capture_billing(app_id), backend.capture_billing(app_id)]
@@ -325,25 +456,50 @@ def launch_calibration_campaign(
         output_dir / "billing.json",
         {**billing, "measured_usd": settled, "reconciliation": settlement},
     )
-    state["status"] = "complete"
-    state["measured_usd"] = settled
-    state["monitor"] = {"heartbeat": "complete"}
-    state["result"] = result
-    state["stage_ledger"] = stage_settlement
-    state["project_ledger"] = project_settlement
-    _write(state_path, state)
+    if monitor_error is None and not verified:
+        raise PreflightError("calibration app termination was not verified")
+    if monitor_error is None and not retrieve_ok:
+        raise PreflightError("calibration artifact retrieval failed")
+    if monitor_error is None and not retrieved_files:
+        raise PreflightError("calibration artifact retrieval returned no files")
+    if monitor_error is None and scientific_gate_failed:
+        state["status"] = "failed"
+        state["measured_usd"] = settled
+        state["stage_ledger"] = stage_settlement
+        state["project_ledger"] = project_settlement
+        _write(state_path, state)
+        return {
+            "measured_usd": settled,
+            "stop": stop,
+            "retrieve": retrieve,
+            "stage_ledger": stage_settlement,
+            "project_ledger": project_settlement,
+            "scientific_gate_failed": True,
+        }
+    if monitor_error is None:
+        state["status"] = "complete"
+        state["measured_usd"] = settled
+        state["monitor"] = {"heartbeat": "complete"}
+        state["result"] = result
+        state["stage_ledger"] = stage_settlement
+        state["project_ledger"] = project_settlement
+        _write(state_path, state)
+    else:
+        state["status"] = "failed"
+        state["measured_usd"] = settled
+        state["stage_ledger"] = stage_settlement
+        state["project_ledger"] = project_settlement
+        state["cleanup"] = {
+            "verified_termination": verified,
+            "retrieve_ok": retrieve_ok,
+            "billing_ok": True,
+        }
+        _write(state_path, state)
     return {
-        "ok": True,
-        "app_id": app_id,
         "measured_usd": settled,
-        "prospective_evaluation_locked": True,
-        "result": result,
         "stop": stop,
         "retrieve": retrieve,
-        "spawned": spawned,
-        "resumed": not spawned,
-        "reservation_usd": reservation_usd,
         "stage_ledger": stage_settlement,
         "project_ledger": project_settlement,
-        "identity_persisted_before_monitoring": True,
+        "scientific_gate_failed": scientific_gate_failed,
     }

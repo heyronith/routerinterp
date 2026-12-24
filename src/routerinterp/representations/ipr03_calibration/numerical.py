@@ -2,10 +2,13 @@
 
 from __future__ import annotations
 
+from pathlib import Path
 from typing import Any
 
 import torch
 
+from routerinterp.execution.budget import PreflightError
+from routerinterp.models.manifest import ARTIFACT_FORMAT
 from routerinterp.representations.ipr03_calibration.spec import (
     FP32_MATMUL_PRECISION,
     L40S_MEMORY_GIB,
@@ -16,6 +19,10 @@ from routerinterp.representations.ipr03_calibration.spec import (
 from routerinterp.representations.ipr03_remediation.precision import (
     cast_real_floating_tensors,
 )
+
+_FLOATING_SAFETENSORS_DTYPES = frozenset({"F16", "BF16", "F32", "F64"})
+_NATIVE_AUTHENTICATED_FLOATING_DTYPE = "BF16"
+_FLASH_SUPPORTED_DTYPES = frozenset({"torch.float16", "torch.bfloat16"})
 
 
 def _tf32_matmul() -> bool | None:
@@ -134,6 +141,162 @@ def restore_authenticated_weights(model: torch.nn.Module) -> dict[str, Any]:
         "n_tensors_restored": restored,
         "restored_from_authenticated_snapshot": True,
     }
+
+
+def _shard_paths(artifact_dir: Path) -> list[Path]:
+    index_path = artifact_dir / "model.safetensors.index.json"
+    if index_path.is_file():
+        import json
+
+        payload = json.loads(index_path.read_text(encoding="utf-8"))
+        weight_map = payload.get("weight_map") or {}
+        shards = sorted({artifact_dir / str(name) for name in weight_map.values()})
+        if not shards:
+            raise PreflightError("checkpoint index lists no native shards")
+        return shards
+    single = artifact_dir / "model.safetensors"
+    if single.is_file():
+        return [single]
+    raise PreflightError(f"native checkpoint tensors missing under {artifact_dir}")
+
+
+def verify_native_checkpoint_precision(artifact_dir: str | Path) -> dict[str, Any]:
+    """Read native on-disk tensor dtypes before any BF16 conversion."""
+    from safetensors import safe_open
+
+    root = Path(artifact_dir)
+    dtype_counts: dict[str, int] = {}
+    floating_dtypes: set[str] = set()
+    n_tensors = 0
+    for shard in _shard_paths(root):
+        if not shard.is_file():
+            raise PreflightError(f"native checkpoint shard missing: {shard.name}")
+        with safe_open(str(shard), framework="pt", device="cpu") as handle:
+            for key in handle.keys():
+                native = str(handle.get_slice(key).get_dtype())
+                dtype_counts[native] = dtype_counts.get(native, 0) + 1
+                n_tensors += 1
+                if native in _FLOATING_SAFETENSORS_DTYPES:
+                    floating_dtypes.add(native)
+    if n_tensors < 1:
+        raise PreflightError("native checkpoint contains no tensors")
+    if floating_dtypes != {_NATIVE_AUTHENTICATED_FLOATING_DTYPE}:
+        raise PreflightError(
+            "native checkpoint floating precision is "
+            f"{sorted(floating_dtypes)}; expected "
+            f"{_NATIVE_AUTHENTICATED_FLOATING_DTYPE} before any BF16 conversion"
+        )
+    return {
+        "ok": True,
+        "verified_before_bf16_conversion": True,
+        "conversion_applied": False,
+        "artifact_format": ARTIFACT_FORMAT,
+        "n_tensors": n_tensors,
+        "native_dtype_counts": dtype_counts,
+        "native_floating_dtypes": sorted(floating_dtypes),
+        "authenticated_native_floating_dtype": _NATIVE_AUTHENTICATED_FLOATING_DTYPE,
+    }
+
+
+def verify_loaded_native_precision(
+    model: torch.nn.Module, native: dict[str, Any]
+) -> dict[str, Any]:
+    """Confirm loaded floating tensors still match verified native precision."""
+    loaded = sorted(
+        {
+            str(tensor.dtype)
+            for tensor in _checkpoint_tensors(model).values()
+            if tensor.is_floating_point() and not tensor.is_complex()
+        }
+    )
+    expected = {"torch.bfloat16"}
+    if native.get("authenticated_native_floating_dtype") != "BF16":
+        raise PreflightError("native checkpoint precision was not verified as BF16")
+    if set(loaded) != expected:
+        raise PreflightError(
+            "loaded checkpoint precision "
+            f"{loaded} does not match verified native BF16"
+        )
+    return {
+        "ok": True,
+        "loaded_floating_dtypes": loaded,
+        "matched_verified_native_precision": True,
+    }
+
+
+def _attention_backends(model: torch.nn.Module) -> list[str]:
+    found: set[str] = set()
+    for module in model.modules():
+        backend = getattr(module, "attention_backend", None)
+        if backend:
+            found.add(str(backend))
+    cfg_backend = getattr(getattr(model, "cfg", None), "attention_backend", None)
+    if cfg_backend:
+        found.add(str(cfg_backend))
+    return sorted(found)
+
+
+def probe_flash_fp32_support() -> dict[str, Any]:
+    """FLASH_ATTENTION supports fp16/bf16 only; FP32 is incompatible."""
+    cuda = bool(torch.cuda.is_available())
+    probe: dict[str, Any] = {
+        "cuda_available": cuda,
+        "flash_supported_dtypes": sorted(_FLASH_SUPPORTED_DTYPES),
+        "fp32_supported": False,
+        "probed": False,
+    }
+    if not cuda:
+        probe["reason"] = "cuda_unavailable"
+        return probe
+    query = torch.zeros(1, 1, 8, 16, device="cuda", dtype=torch.float32)
+    try:
+        from torch.nn.attention import SDPBackend, sdpa_kernel
+
+        with sdpa_kernel([SDPBackend.FLASH_ATTENTION]):
+            torch.nn.functional.scaled_dot_product_attention(
+                query, query, query, is_causal=True
+            )
+        probe["fp32_supported"] = True
+        probe["probed"] = True
+    except Exception as exc:  # noqa: BLE001
+        probe["fp32_supported"] = False
+        probe["probed"] = True
+        probe["error"] = f"{type(exc).__name__}: {exc}"
+    return probe
+
+
+def verify_attention_backend_compatibility(
+    model: torch.nn.Module, *, policy: str
+) -> dict[str, Any]:
+    """Verify the active attention backend can execute the policy dtype."""
+    backends = _attention_backends(model)
+    policy_dtype = "torch.float32" if policy != "bf16_incumbent" else "torch.bfloat16"
+    flash = "sdpa_flash" in backends
+    report: dict[str, Any] = {
+        "ok": True,
+        "policy": policy,
+        "policy_dtype": policy_dtype,
+        "attention_backends": backends,
+        "flash_attention": flash,
+    }
+    if not flash:
+        report["compatible"] = True
+        report["reason"] = "non_flash_backend_supports_policy_dtype"
+        return report
+    if policy_dtype == "torch.bfloat16":
+        report["compatible"] = True
+        report["reason"] = "flash_attention_supports_bfloat16"
+        return report
+    probe = probe_flash_fp32_support()
+    report["flash_fp32_probe"] = probe
+    compatible = bool(probe.get("fp32_supported"))
+    report["compatible"] = compatible
+    if not compatible:
+        raise PreflightError(
+            "FP32 attention-backend incompatible: Path-C FLASH_ATTENTION "
+            "does not support float32"
+        )
+    return report
 
 
 def apply_policy_dtype(model: torch.nn.Module, policy: str) -> dict[str, Any]:

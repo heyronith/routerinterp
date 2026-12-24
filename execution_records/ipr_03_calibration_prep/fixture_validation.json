@@ -1,5 +1,40 @@
 {
   "all_policy_gradients_agreed": true,
+  "attention_backend_compatibility": {
+    "bf16_incumbent": {
+      "attention_backends": [
+        "eager"
+      ],
+      "compatible": true,
+      "flash_attention": false,
+      "ok": true,
+      "policy": "bf16_incumbent",
+      "policy_dtype": "torch.bfloat16",
+      "reason": "non_flash_backend_supports_policy_dtype"
+    },
+    "full_fp32": {
+      "attention_backends": [
+        "eager"
+      ],
+      "compatible": true,
+      "flash_attention": false,
+      "ok": true,
+      "policy": "full_fp32",
+      "policy_dtype": "torch.float32",
+      "reason": "non_flash_backend_supports_policy_dtype"
+    },
+    "selective_fp32_intervention_pathway": {
+      "attention_backends": [
+        "eager"
+      ],
+      "compatible": true,
+      "flash_attention": false,
+      "ok": true,
+      "policy": "selective_fp32_intervention_pathway",
+      "policy_dtype": "torch.float32",
+      "reason": "non_flash_backend_supports_policy_dtype"
+    }
+  },
   "authenticated_snapshot": {
     "authenticated_dtypes": [
       "torch.float32"

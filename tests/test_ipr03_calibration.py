@@ -40,6 +40,8 @@ from routerinterp.representations.ipr03_calibration.numerical import (
     apply_policy_dtype,
     freeze_model_parameters,
     snapshot_authenticated_weights,
+    verify_attention_backend_compatibility,
+    verify_native_checkpoint_precision,
 )
 from routerinterp.representations.ipr03_calibration.partitions import (
     canonical_topic_group,
@@ -82,25 +84,31 @@ class _MockBackend:
         billing: dict | None = None,
         volume_src: Path | None = None,
         poll_hook=None,
+        poll_error: Exception | None = None,
         stop_verified: bool = True,
     ) -> None:
         self.billing = billing if billing is not None else {"measured_usd": 0.12}
         self.volume_src = volume_src
         self.poll_hook = poll_hook
+        self.poll_error = poll_error
         self.stop_verified = stop_verified
         self.spawned = False
         self.polled = False
+        self.stopped = False
+        self.retrieved = False
 
     def spawn(self, payload):
         del payload
         self.spawned = True
         return {"app_id": "ap-calibration", "function_call_id": "fc-calibration"}
 
-    def poll_call(self, function_call_id: str):
-        del function_call_id
+    def poll_call(self, function_call_id: str, *, timeout_seconds=None):
+        del function_call_id, timeout_seconds
         self.polled = True
         if self.poll_hook is not None:
             self.poll_hook()
+        if self.poll_error is not None:
+            raise self.poll_error
         return {"ok": True, "stages_completed": ["jacobian_construction"]}
 
     def volume_get(self, remote: str, dest: Path) -> dict:
@@ -124,9 +132,11 @@ class _MockBackend:
                     target = dest / path.relative_to(src)
                     target.parent.mkdir(parents=True, exist_ok=True)
                     target.write_bytes(path.read_bytes())
+        self.retrieved = True
         return {"returncode": 0, "remote": remote, "dest": str(dest)}
 
     def stop_app(self, app_id: str):
+        self.stopped = True
         return {
             "ok": self.stop_verified,
             "verified": self.stop_verified,
@@ -319,11 +329,57 @@ def test_production_loader_refuses_payload_fixture_privileges() -> None:
         launch_detached_gpu_calibration({"model_path": "/unused"})
 
 
-def test_pretrained_loader_uses_authenticated_path_c(
-    monkeypatch: pytest.MonkeyPatch,
+def test_native_checkpoint_precision_is_verified_before_conversion(
+    tmp_path: Path,
 ) -> None:
+    from safetensors.torch import save_file
+
+    artifact = tmp_path / "native"
+    artifact.mkdir()
+    save_file(
+        {"weight": torch.ones(2, 2, dtype=torch.bfloat16)},
+        artifact / "model.safetensors",
+    )
+    verified = verify_native_checkpoint_precision(artifact)
+    assert verified["verified_before_bf16_conversion"] is True
+    assert verified["conversion_applied"] is False
+    assert verified["native_floating_dtypes"] == ["BF16"]
+    save_file(
+        {"weight": torch.ones(2, 2, dtype=torch.float32)},
+        artifact / "model.safetensors",
+    )
+    with pytest.raises(PreflightError, match="before any BF16 conversion"):
+        verify_native_checkpoint_precision(artifact)
+
+
+def test_fp32_attention_backend_compatibility() -> None:
     cfg = tiny_fixture_config(loop_times=3)
     model = build_tiny_huginn(seed=0, cfg=cfg, dtype=torch.float32)
+    eager = verify_attention_backend_compatibility(model, policy="full_fp32")
+    assert eager["compatible"] is True
+    for module in model.modules():
+        if hasattr(module, "attention_backend"):
+            module.attention_backend = "sdpa_flash"
+    with pytest.raises(PreflightError, match="FLASH_ATTENTION"):
+        verify_attention_backend_compatibility(model, policy="full_fp32")
+    bf16 = verify_attention_backend_compatibility(model, policy="bf16_incumbent")
+    assert bf16["compatible"] is True
+
+
+def test_pretrained_loader_uses_authenticated_path_c(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    from safetensors.torch import save_file
+
+    artifact = tmp_path / "authenticated-checkpoint"
+    artifact.mkdir()
+    save_file(
+        {"weight": torch.ones(2, 2, dtype=torch.bfloat16)},
+        artifact / "model.safetensors",
+    )
+    cfg = tiny_fixture_config(loop_times=3)
+    model = build_tiny_huginn(seed=0, cfg=cfg, dtype=torch.bfloat16)
 
     class _Adapter:
         def __init__(self) -> None:
@@ -341,11 +397,13 @@ def test_pretrained_loader_uses_authenticated_path_c(
         "load_verified_path_c_engineering_model",
         _load,
     )
-    loaded, meta = load_calibration_model({"model_path": "/authenticated-checkpoint"})
-    assert called["path"] == "/authenticated-checkpoint"
+    loaded, meta = load_calibration_model({"model_path": str(artifact)})
+    assert called["path"] == str(artifact)
     assert loaded is model
     assert meta["authenticated_checkpoint"] is True
     assert meta["pretrained"] is True
+    native = meta["native_checkpoint_precision"]
+    assert native["verified_before_bf16_conversion"] is True
     assert meta["authenticated_snapshot"]["source"] == "authenticated_checkpoint_load"
     assert all(not param.requires_grad for param in loaded.parameters())
 
@@ -514,6 +572,137 @@ def test_complete_production_contract_with_mocked_modal_transport(
     assert (output / "launch_identity.json").is_file()
     assert (output / "billing_settlement.json").is_file()
     assert PAID_EXECUTION_AUTHORIZED is False
+
+
+def _assert_failure_cleanup(
+    output: Path, backend: _MockBackend, tmp_path: Path
+) -> None:
+    assert backend.stopped is True
+    assert backend.retrieved is True
+    assert (output / "stop_and_verify.json").is_file()
+    assert (output / "retrieve.json").is_file()
+    assert (output / "billing.json").is_file()
+    stage = json.loads((tmp_path / "stage_ledger.json").read_text())
+    project = json.loads((tmp_path / "project_ledger.json").read_text())
+    invocation = stage["campaigns"]["IPR-03-calibration"]["invocations"][
+        "IPR-03-calibration-gpu"
+    ]
+    assert invocation["status"] == "settled"
+    assert invocation["settled_usd"] == 0.12
+    assert project["consumed"]["IPR-03-calibration-gpu"] == 0.12
+
+
+def test_monitoring_exception_still_terminates_and_reconciles(tmp_path: Path) -> None:
+    volume = tmp_path / "volume"
+    volume.mkdir()
+    (volume / "partial.json").write_text('{"ok": false}\n', encoding="utf-8")
+    backend = _MockBackend(
+        volume_src=volume,
+        poll_error=RuntimeError("monitor exploded"),
+    )
+    output = tmp_path / "monitor"
+    with pytest.raises(PreflightError, match="failed during monitoring"):
+        launch_calibration_campaign(
+            payload={"stage": "jacobian_construction"},
+            backend=backend,
+            output_dir=output,
+            require_paid_authorization=False,
+            stage_ledger=tmp_path / "stage_ledger.json",
+            project_ledger=tmp_path / "project_ledger.json",
+        )
+    _assert_failure_cleanup(output, backend, tmp_path)
+    assert (output / "failures" / "monitor_failure.json").is_file()
+    assert (output / "retrieved" / "partial.json").is_file()
+
+
+def test_monitoring_timeout_still_terminates_and_reconciles(tmp_path: Path) -> None:
+    volume = tmp_path / "volume"
+    volume.mkdir()
+    (volume / "timeout.json").write_text('{"status": "timeout"}\n', encoding="utf-8")
+    backend = _MockBackend(
+        volume_src=volume,
+        poll_error=TimeoutError("poll exceeded timeout"),
+    )
+    output = tmp_path / "timeout"
+    with pytest.raises(PreflightError, match="failed during monitoring"):
+        launch_calibration_campaign(
+            payload={"stage": "jacobian_construction"},
+            backend=backend,
+            output_dir=output,
+            require_paid_authorization=False,
+            stage_ledger=tmp_path / "stage_ledger.json",
+            project_ledger=tmp_path / "project_ledger.json",
+        )
+    _assert_failure_cleanup(output, backend, tmp_path)
+    failure = json.loads((output / "failures" / "monitor_failure.json").read_text())
+    assert failure["error"]["type"] == "TimeoutError"
+    assert (output / "retrieved" / "timeout.json").is_file()
+
+
+def test_scientific_gate_failure_still_terminates_and_reconciles(
+    tmp_path: Path,
+) -> None:
+    volume = tmp_path / "volume"
+    fail_dir = volume / "failures"
+    fail_dir.mkdir(parents=True)
+    (fail_dir / "worker_failure.json").write_text(
+        json.dumps(
+            {
+                "ok": False,
+                "error": {
+                    "type": "PreflightError",
+                    "message": "gradient verification gate failed",
+                },
+            }
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    backend = _MockBackend(
+        volume_src=volume,
+        poll_error=PreflightError("gradient verification gate failed"),
+    )
+    output = tmp_path / "gate"
+    with pytest.raises(PreflightError, match="failed during monitoring"):
+        launch_calibration_campaign(
+            payload={"stage": "jacobian_construction"},
+            backend=backend,
+            output_dir=output,
+            require_paid_authorization=False,
+            stage_ledger=tmp_path / "stage_ledger.json",
+            project_ledger=tmp_path / "project_ledger.json",
+        )
+    _assert_failure_cleanup(output, backend, tmp_path)
+    retrieved = json.loads(
+        (output / "retrieved" / "failures" / "worker_failure.json").read_text()
+    )
+    assert retrieved["ok"] is False
+
+
+def test_worker_persists_scientific_gate_failure(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    cfg = tiny_fixture_config(loop_times=3)
+    model = build_tiny_huginn(seed=0, cfg=cfg, dtype=torch.float32)
+
+    def _fail(_rows):
+        raise PreflightError("gradient verification gate failed")
+
+    monkeypatch.setattr(
+        "routerinterp.representations.ipr03_calibration.worker."
+        "require_gradient_verification",
+        _fail,
+    )
+    output = tmp_path / "worker"
+    with pytest.raises(PreflightError, match="gradient verification gate failed"):
+        run_calibration_worker(
+            {"output_dir": str(output), "root": str(ROOT)},
+            fixture_model=model,
+            require_paid_authorization=False,
+        )
+    failure = json.loads((output / "failures" / "worker_failure.json").read_text())
+    assert failure["ok"] is False
+    assert "gradient verification gate failed" in failure["error"]["message"]
 
 
 def test_prep_artifacts_and_ceiling() -> None:
