@@ -35,6 +35,7 @@ from routerinterp.representations.ipr03_a.spec import (
 from routerinterp.representations.ipr03_a.supervise import (
     daemonize_supervisor,
     invocation_payloads,
+    prepare_runtime_stage_ledger,
     supervise_exploratory_campaign,
 )
 from routerinterp.representations.ipr03_a.worker import run_path_c_worker
@@ -108,7 +109,7 @@ def test_original_fail_integrity_and_spend_are_preserved() -> None:
     ]
     assert invocation["status"] == "settled"
     assert invocation["settled_usd"] == pytest.approx(0.051539)
-    assert PAID_EXECUTION_AUTHORIZED is False
+    assert PAID_EXECUTION_AUTHORIZED is True
     assert SEALED_TEST_ACCESSED is False
 
 
@@ -340,6 +341,9 @@ def test_recovery_identities_are_distinct_and_ledger_is_preserved(
 
 
 def test_monitor_resume_does_not_spawn_replacement(tmp_path: Path) -> None:
+    import subprocess
+
+    sha = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     backend = _CountingBackend()
     (tmp_path / "launch_identity.json").write_text(
         json.dumps(
@@ -347,6 +351,7 @@ def test_monitor_resume_does_not_spawn_replacement(tmp_path: Path) -> None:
                 "app_id": "ap-pilot",
                 "function_call_id": "fc-pilot",
                 "invocation_id": "IPR-03-A-exploratory-pilot-recovery-gpu_0001",
+                "git_commit_sha": sha,
             }
         )
         + "\n",
@@ -361,6 +366,7 @@ def test_monitor_resume_does_not_spawn_replacement(tmp_path: Path) -> None:
             "invocation_id": "IPR-03-A-exploratory-pilot-recovery-gpu_0001",
             "prompt_start": 4,
             "prompt_count": 4,
+            "git_commit_sha": sha,
         },
         backend=backend,
         output_dir=tmp_path,
@@ -374,6 +380,10 @@ def test_monitor_resume_does_not_spawn_replacement(tmp_path: Path) -> None:
     assert resumed["relaunch"] is False
     assert resumed["spawned"] is False
     assert backend.spawn_calls == 0
+    identity = json.loads(
+        (tmp_path / "launch_identity.json").read_text(encoding="utf-8")
+    )
+    assert identity["git_commit_sha"] == sha
     assert resumed["retrieve"]["returncode"] == 0
     assert resumed["stop"]["verified_termination"] is True
     assert resumed["measured_usd"] == pytest.approx(0.12)
@@ -412,6 +422,21 @@ def test_supervisor_detach_starts_a_new_session(
     )
     assert identity["detached"] is True
     assert identity["start_new_session"] is True
+
+
+def test_runtime_ledger_preserves_original_spend_without_mutating_tracked_tree(
+    tmp_path: Path,
+) -> None:
+    original = ORIGINAL_STAGE_LEDGER.read_bytes()
+    runtime = prepare_runtime_stage_ledger()
+    assert runtime != ORIGINAL_STAGE_LEDGER
+    copied = json.loads(runtime.read_text(encoding="utf-8"))
+    row = copied["campaigns"]["IPR-03-A-exploratory-pilot"]["invocations"][
+        "IPR-03-A-exploratory-pilot-gpu_0000"
+    ]
+    assert row["settled_usd"] == pytest.approx(0.051539)
+    assert ORIGINAL_STAGE_LEDGER.read_bytes() == original
+    runtime.unlink()
 
 
 def test_supervisor_defaults_to_distinct_recovery_identities(tmp_path: Path) -> None:

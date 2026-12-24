@@ -1,0 +1,23 @@
+{
+  "authorized_by": "user",
+  "automatic_relaunch": false,
+  "authorized_ceiling_usd": 5.0,
+  "baseline": "224e83a36ce59167b1bdeeac04591a8acad0ff78",
+  "campaign_id": "IPR-03-A-exploratory-pilot",
+  "dose_l2": 10.559744773938808,
+  "ipr03_cleared": false,
+  "n_directions": 25,
+  "n_forwards": 3696,
+  "n_invocations": 6,
+  "n_prompts": 24,
+  "n_topics": 12,
+  "ok": true,
+  "original_fail_measured_usd": 0.051539,
+  "positive_control_relaunch": false,
+  "recovery": true,
+  "scientific_redesign": false,
+  "sealed_test_accessed": false,
+  "t013_confirmatory_started": false,
+  "task": "T013-T016 authorized deployment recovery execution",
+  "timeout_seconds": 1800
+}

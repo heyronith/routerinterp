@@ -156,10 +156,11 @@ def supervise_exploratory_campaign(
         recovery=recovery,
     )
     original_ledger = root / ORIGINAL_PRODUCTION_DIR / "stage_ledger.json"
+    original_committed = _original_committed_usd(original_ledger)
     if stage_ledger is not None:
         shared_stage = Path(stage_ledger)
     elif output_dir is None:
-        shared_stage = original_ledger
+        shared_stage = prepare_runtime_stage_ledger(root)
     else:
         shared_stage = dest / "stage_ledger.json"
     shared_project = Path(project_ledger or ledger_path())
@@ -194,6 +195,9 @@ def supervise_exploratory_campaign(
         "recovery": recovery,
         "shared_original_ledger": str(shared_stage),
         "original_fail_preserved": True,
+        "original_committed_usd": original_committed,
+        "tracked_production_ledger": str(original_ledger),
+        "runtime_stage_ledger": str(shared_stage),
     }
     _write(dest / "launch_intent.json", intent)
     for item in plans:
@@ -223,7 +227,7 @@ def supervise_exploratory_campaign(
         raise PreflightError("exploratory campaign execution requires an explicit flag")
     worker = backend or ProductionPilotBackend()
     results = []
-    measured = 0.0
+    measured = original_committed
     try:
         for item in plans:
             invocation_dir = dest / item["invocation_id"]
@@ -298,6 +302,58 @@ def supervise_exploratory_campaign(
     return summary
 
 
+ORIGINAL_FAIL_USD = 0.051539
+ORIGINAL_FAIL_INVOCATION = "IPR-03-A-exploratory-pilot-gpu_0000"
+
+
+def _original_committed_usd(ledger_path: Path) -> float:
+    ledger = json.loads(Path(ledger_path).read_text(encoding="utf-8"))
+    row = ledger["campaigns"][CAMPAIGN_ID]["invocations"][ORIGINAL_FAIL_INVOCATION]
+    settled = float(row["settled_usd"])
+    if row.get("status") != "settled" or abs(settled - ORIGINAL_FAIL_USD) > 1e-12:
+        raise PreflightError(
+            "original FAIL expenditure is not preserved in the campaign ledger"
+        )
+    return settled
+
+
+def prepare_runtime_stage_ledger(root: Path | None = None) -> Path:
+    """Copy the tracked FAIL ledger into an untracked runtime ledger."""
+    base = Path(root or repo_root())
+    original = base / ORIGINAL_PRODUCTION_DIR / "stage_ledger.json"
+    runtime = base / RECOVERY_OUTPUT_DIR / "stage_ledger.json"
+    original_committed = _original_committed_usd(original)
+    runtime.parent.mkdir(parents=True, exist_ok=True)
+    if not runtime.is_file():
+        runtime.write_text(original.read_text(encoding="utf-8"), encoding="utf-8")
+    runtime_ledger = json.loads(runtime.read_text(encoding="utf-8"))
+    runtime_row = runtime_ledger["campaigns"][CAMPAIGN_ID]["invocations"][
+        ORIGINAL_FAIL_INVOCATION
+    ]
+    if (
+        runtime_row.get("status") != "settled"
+        or abs(float(runtime_row["settled_usd"]) - original_committed) > 1e-12
+    ):
+        raise PreflightError(
+            "runtime ledger does not preserve the original FAIL expenditure"
+        )
+    if original.read_bytes() != (
+        base / ORIGINAL_PRODUCTION_DIR / "stage_ledger.json"
+    ).read_bytes():
+        raise PreflightError("tracked production ledger was modified")
+    return runtime
+
+
+def _persisted_execution_sha(dest: Path) -> str:
+    intent_path = Path(dest) / "launch_intent.json"
+    if intent_path.is_file():
+        intent = json.loads(intent_path.read_text(encoding="utf-8"))
+        sha = str(intent.get("git_commit_sha") or "")
+        if len(sha) == 40:
+            return sha
+    raise PreflightError("monitor resume requires the persisted execution SHA")
+
+
 def daemonize_supervisor(output_dir: Path) -> dict[str, Any] | None:
     """Detach supervision from the local terminal. Parent returns the child pid."""
     if os.environ.get(FOREGROUND_ENV) == "1" or os.environ.get(DETACHED_ENV) == "1":
@@ -346,10 +402,9 @@ def resume_running_recovery_monitors(
     root = repo_root()
     dest = Path(output_dir or (root / RECOVERY_OUTPUT_DIR))
     worker = backend or ProductionPilotBackend()
-    shared_stage = Path(
-        stage_ledger or (root / ORIGINAL_PRODUCTION_DIR / "stage_ledger.json")
-    )
+    shared_stage = Path(stage_ledger or prepare_runtime_stage_ledger(root))
     shared_project = Path(project_ledger or ledger_path())
+    persisted_sha = _persisted_execution_sha(dest)
     results = []
     for row in recovery_invocations():
         invocation_dir = dest / row["invocation_id"]
@@ -359,12 +414,18 @@ def resume_running_recovery_monitors(
         state = json.loads(state_path.read_text(encoding="utf-8"))
         if state.get("status") not in {"running", "launching"}:
             continue
+        identity = {}
+        identity_path = invocation_dir / "launch_identity.json"
+        if identity_path.is_file():
+            identity = json.loads(identity_path.read_text(encoding="utf-8"))
+        invocation_sha = str(identity.get("git_commit_sha") or persisted_sha)
         results.append(
             resume_monitor_without_relaunch(
                 payload={
                     "invocation_id": row["invocation_id"],
                     "prompt_start": row["prompt_start"],
                     "prompt_count": row["prompt_count"],
+                    "git_commit_sha": invocation_sha,
                 },
                 backend=worker,
                 output_dir=invocation_dir,

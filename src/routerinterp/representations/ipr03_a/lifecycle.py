@@ -494,6 +494,7 @@ def launch_pilot_campaign(
             "function_call_id": call_id,
             "invocation_id": invocation_id,
             "campaign_id": CAMPAIGN_ID,
+            "git_commit_sha": payload.get("git_commit_sha"),
             "persisted_before_monitoring": True,
         }
         try:
@@ -512,6 +513,7 @@ def launch_pilot_campaign(
         state["status"] = "running"
         state["app_id"] = app_id
         state["function_call_id"] = call_id
+        state["git_commit_sha"] = payload.get("git_commit_sha")
         state["monitor"] = {"heartbeat": "running"}
         _write(state_path, state)
         spawned = True
@@ -860,8 +862,19 @@ def resume_monitor_without_relaunch(
         raise PreflightError("monitor resume requires a persisted launch identity")
     if not state or state.get("status") not in {"running", "launching"}:
         raise PreflightError("monitor resume requires a running durable campaign state")
+    persisted_sha = str(
+        identity.get("git_commit_sha") or state.get("git_commit_sha") or ""
+    )
+    if len(persisted_sha) != 40:
+        raise PreflightError("monitor resume requires the persisted execution SHA")
+    supplied_sha = str(payload.get("git_commit_sha") or "")
+    if supplied_sha and supplied_sha != persisted_sha:
+        raise PreflightError(
+            "monitor resume SHA does not match the persisted execution SHA"
+        )
     resumed = dict(payload)
     resumed["resume_authorized"] = True
+    resumed["git_commit_sha"] = persisted_sha
     result = launch_pilot_campaign(
         payload=resumed,
         backend=backend,

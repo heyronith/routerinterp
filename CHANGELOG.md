@@ -4,6 +4,12 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T013–T016 — Authorized deployment recovery execution (2026-12-24)
+
+- Authorized the six recovery invocations under the existing `$5` ceiling.
+- Copied the original FAIL ledger into an untracked runtime ledger and
+  bound monitor resumption to the persisted execution SHA.
+
 ### T013–T016 — Deployment recovery (2026-12-24)
 
 - Replaced the incomplete runtime checklist with one hashed production

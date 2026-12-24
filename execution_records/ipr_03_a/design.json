@@ -1,5 +1,5 @@
 {
-  "baseline": "2da9b16e4bdb939b5fd15449bfaeb19af5afad41",
+  "baseline": "224e83a36ce59167b1bdeeac04591a8acad0ff78",
   "campaign_id": "IPR-03-A-exploratory-pilot",
   "controls": {
     "discriminants": [
@@ -316,7 +316,7 @@
     "n_required_files": 855,
     "ok": true
   },
-  "paid_execution_authorized": false,
+  "paid_execution_authorized": true,
   "positive_control_pathway_suspended": true,
   "proposed_amendment": true,
   "research_protocol_finalized": false,

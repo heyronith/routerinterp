@@ -4,18 +4,19 @@ cachedir: .pytest_cache
 rootdir: /private/tmp/routerinterp-r59
 configfile: pyproject.toml
 plugins: anyio-4.16.0
-collecting ... collected 11 items
+collecting ... collected 12 items
 
-tests/test_ipr03_a_deployment.py::test_original_fail_integrity_and_spend_are_preserved PASSED [  9%]
-tests/test_ipr03_a_deployment.py::test_production_manifest_packages_all_canonical_artifacts PASSED [ 18%]
-tests/test_ipr03_a_deployment.py::test_missing_or_corrupt_artifact_is_rejected PASSED [ 27%]
-tests/test_ipr03_a_deployment.py::test_replica_is_built_only_from_manifest_and_authenticates PASSED [ 36%]
-tests/test_ipr03_a_deployment.py::test_replica_loads_when_editable_original_is_on_sys_path PASSED [ 45%]
-tests/test_ipr03_a_deployment.py::test_replica_refuses_original_repository_fallback PASSED [ 54%]
-tests/test_ipr03_a_deployment.py::test_production_worker_authenticates_before_model_load PASSED [ 63%]
-tests/test_ipr03_a_deployment.py::test_recovery_identities_are_distinct_and_ledger_is_preserved PASSED [ 72%]
-tests/test_ipr03_a_deployment.py::test_monitor_resume_does_not_spawn_replacement PASSED [ 81%]
-tests/test_ipr03_a_deployment.py::test_supervisor_detach_starts_a_new_session PASSED [ 90%]
+tests/test_ipr03_a_deployment.py::test_original_fail_integrity_and_spend_are_preserved PASSED [  8%]
+tests/test_ipr03_a_deployment.py::test_production_manifest_packages_all_canonical_artifacts PASSED [ 16%]
+tests/test_ipr03_a_deployment.py::test_missing_or_corrupt_artifact_is_rejected PASSED [ 25%]
+tests/test_ipr03_a_deployment.py::test_replica_is_built_only_from_manifest_and_authenticates PASSED [ 33%]
+tests/test_ipr03_a_deployment.py::test_replica_loads_when_editable_original_is_on_sys_path PASSED [ 41%]
+tests/test_ipr03_a_deployment.py::test_replica_refuses_original_repository_fallback PASSED [ 50%]
+tests/test_ipr03_a_deployment.py::test_production_worker_authenticates_before_model_load PASSED [ 58%]
+tests/test_ipr03_a_deployment.py::test_recovery_identities_are_distinct_and_ledger_is_preserved PASSED [ 66%]
+tests/test_ipr03_a_deployment.py::test_monitor_resume_does_not_spawn_replacement PASSED [ 75%]
+tests/test_ipr03_a_deployment.py::test_supervisor_detach_starts_a_new_session PASSED [ 83%]
+tests/test_ipr03_a_deployment.py::test_runtime_ledger_preserves_original_spend_without_mutating_tracked_tree PASSED [ 91%]
 tests/test_ipr03_a_deployment.py::test_supervisor_defaults_to_distinct_recovery_identities PASSED [100%]
 
-============================== 11 passed in 7.91s ==============================
+============================== 12 passed in 8.00s ==============================
