@@ -9,6 +9,7 @@ from typing import Any
 
 from routerinterp.execution.budget import PreflightError
 from routerinterp.execution.budget_types import repo_root
+from routerinterp.representations.ipr03_prospective.preflight import state_sha256
 from routerinterp.representations.ipr03_relative.aggregate import (
     aggregate_evaluation_chunks,
 )
@@ -73,13 +74,34 @@ def _load_authenticated_preflight(dest: Path, preflight_id: str) -> dict[str, An
     if observed.get("intervention_packs_executed"):
         raise PreflightError("numerical preflight executed intervention packs")
     carried = json.loads(state_files[0].read_text(encoding="utf-8"))
-    hashes = {
-        str(row["record_id"]): str(row["state_sha256"])
-        for row in carried.get("states") or []
-    }
-    if len(hashes) != int(observed.get("n_prompts") or 0):
+    hashes: dict[str, str] = {}
+    for row in carried.get("states") or []:
+        record_id = str(row["record_id"])
+        recorded = str(row["state_sha256"])
+        if "carried_state" not in row:
+            raise PreflightError(
+                "authenticated preflight carried state is missing for "
+                f"{record_id}"
+            )
+        recomputed = state_sha256(row["carried_state"])
+        if recomputed != recorded:
+            raise PreflightError(
+                "authenticated preflight carried-state hash does not match "
+                f"the archived state for {record_id}"
+            )
+        hashes[record_id] = recorded
+    n_prompts = int(observed.get("n_prompts") or 0)
+    if len(hashes) != n_prompts or n_prompts != N_PROSPECTIVE_EVALUATION_PROMPTS:
         raise PreflightError(
             "authenticated preflight carried-state hashes are incomplete"
+        )
+    result_hashes = {
+        str(key): str(value)
+        for key, value in (observed.get("carried_state_hashes") or {}).items()
+    }
+    if result_hashes and result_hashes != hashes:
+        raise PreflightError(
+            "preflight result hashes differ from recomputed carried-state hashes"
         )
     return {
         "ok": True,
@@ -88,6 +110,61 @@ def _load_authenticated_preflight(dest: Path, preflight_id: str) -> dict[str, An
         "carried_states_path": str(state_files[0]),
         "result_path": str(result_files[0]),
     }
+
+
+def recover_relative_invocation(
+    invocation_id: str,
+    *,
+    root: Path | None = None,
+) -> dict[str, Any]:
+    """Stop, retrieve and settle one invocation. Never relaunch."""
+    from routerinterp.representations.ipr03_relative.lifecycle import (
+        ProductionRelativeBackend,
+    )
+
+    root = Path(root) if root is not None else repo_root()
+    dest = production_dir(root) / invocation_id
+    identity_path = dest / "launch_identity.json"
+    if not identity_path.is_file():
+        raise PreflightError(
+            "relative-dose recovery requires a persisted launch identity"
+        )
+    identity = json.loads(identity_path.read_text(encoding="utf-8"))
+    app_id = str(identity.get("app_id") or "")
+    if not app_id:
+        raise PreflightError("relative-dose recovery identity lacks app_id")
+    backend = ProductionRelativeBackend()
+    stop = backend.stop_app(app_id)
+    remote = f"ipr03_relative/outputs/{invocation_id}"
+    retrieve_dir = dest / "retrieved"
+    try:
+        retrieve = backend.volume_get(remote, retrieve_dir)
+    except Exception as exc:  # noqa: BLE001
+        retrieve = {"returncode": 1, "error": f"{type(exc).__name__}: {exc}"}
+    try:
+        billing = backend.capture_billing(app_id)
+    except Exception as exc:  # noqa: BLE001
+        billing = {
+            "ok": False,
+            "app_id": app_id,
+            "error": f"{type(exc).__name__}: {exc}",
+        }
+    payload = {
+        "ok": bool(stop.get("verified") or stop.get("verified_termination")),
+        "invocation_id": invocation_id,
+        "app_id": app_id,
+        "automatic_relaunch": False,
+        "scientific_rerun": False,
+        "stop": stop,
+        "retrieve": retrieve,
+        "billing": billing,
+        "recovery_without_relaunch": True,
+    }
+    (dest / "supervisor_recovery.json").write_text(
+        json.dumps(payload, indent=2, sort_keys=True, default=str) + "\n",
+        encoding="utf-8",
+    )
+    return payload
 
 
 def _preserve_available_aggregate(

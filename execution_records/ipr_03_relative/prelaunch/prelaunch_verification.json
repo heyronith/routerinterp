@@ -1,0 +1,40 @@
+{
+  "calibration_median_norm": 88.1645599993365,
+  "ceiling_covers_sequential_peak": true,
+  "frozen_direction_sha256": "4dad340cecfea858075426929631bd87d7b31cea35e6c0d21a5067f44ba8fe1e",
+  "methodology_hash_execution_working_tree": "16f2345d3464c3b74942853a46d48b10b4d401f0554fd0fee89614853da670cd",
+  "methodology_hash_scientific_baseline": "88ae440b7102125181f475a8bd52b783d71868724d0648cd7390dc22f0a76db7",
+  "n_evaluation_prompts": 48,
+  "ok": true,
+  "original_prospective_measured_usd": 0.05078277,
+  "original_prospective_spend_not_pooled": true,
+  "prep_hash_mismatches": [],
+  "projected_usd_total": 11.827061699583465,
+  "proposed_ceiling_usd": 16.0,
+  "range_relationship": {
+    "natural_cap_l2": 2.8189614013038113,
+    "revised_constraint": "median_absolute_dose_binds_historical_cap",
+    "clipping_applied": false,
+    "calibration_highest_dose_median_absolute": 2.0,
+    "n_calibration_exceedances_highest_dose": 1,
+    "n_retired_evaluation_exceedances_highest_dose": 5,
+    "retired_evaluation_highest_dose_median_absolute": 2.0644604189343676
+  },
+  "recorded_at_utc": "2026-12-24T16:15:35.753841+00:00",
+  "relative_campaign_consumed": {},
+  "relative_campaign_reserved": {},
+  "relative_doses": [
+    0.0068054556162307775,
+    0.012760229280432708,
+    0.022684852054102592
+  ],
+  "scientific_baseline": "ff5d166fa625a998c2ef22060fac556997e99410",
+  "sequential_peak_usd": 13.630524014739375,
+  "tracked_tree_dirty_before_prelaunch_commit": [
+    " M src/routerinterp/representations/ipr03_relative/campaign.py",
+    " M src/routerinterp/representations/ipr03_relative/lifecycle.py",
+    " M src/routerinterp/representations/ipr03_relative/supervise.py",
+    " M src/routerinterp/representations/ipr03_relative/worker.py",
+    " M tests/test_ipr03_relative.py"
+  ]
+}

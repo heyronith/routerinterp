@@ -1,0 +1,16 @@
+{
+  "automatic_relaunch": false,
+  "campaign_state_prior_launch_refused": true,
+  "durable_launch_identity_persisted_before_monitoring": true,
+  "ok": true,
+  "payload_resume_authorized": false,
+  "recovery_function": "recover_relative_invocation",
+  "recovery_without_relaunch": true,
+  "scientific_rerun": false,
+  "supervisor_pid_relaunch_refused": true,
+  "verified_code": {
+    "lifecycle_identity_write": "src/routerinterp/representations/ipr03_relative/lifecycle.py",
+    "recover_relative_invocation": "src/routerinterp/representations/ipr03_relative/supervise.py",
+    "supervise_relative_campaign": "src/routerinterp/representations/ipr03_relative/supervise.py"
+  }
+}

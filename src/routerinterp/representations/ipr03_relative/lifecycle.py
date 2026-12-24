@@ -100,11 +100,31 @@ class ProductionRelativeBackend:
         return stop_and_verify_app(app_id)
 
     def capture_billing(self, app_id: str) -> dict[str, Any]:
+        from datetime import timedelta
+
         from routerinterp.representations.t011_r2.expenditure import (
+            fetch_all_workspace_billing,
+            flatten_billing_rows,
             measure_app_billing,
+            unique_billing_by_object,
         )
 
-        return measure_app_billing(app_id)
+        end = (datetime.now(UTC) + timedelta(days=1)).strftime("%Y-%m-%d")
+        payload = fetch_all_workspace_billing(
+            start="2026-12-22",
+            end=end,
+            resolution="h",
+        )
+        unique = unique_billing_by_object(flatten_billing_rows(payload))
+        measured = measure_app_billing(
+            app_id,
+            fetch_payload=payload,
+            billing_unique=unique,
+        )
+        measured["billing_window_start"] = "2026-12-22"
+        measured["billing_window_end"] = end
+        measured["billing_resolution"] = "h"
+        return measured
 
 
 def _write(path: Path, payload: dict[str, Any]) -> None:

@@ -51,6 +51,7 @@ from routerinterp.representations.ipr03_relative.spec import (
     CALIBRATION_MEDIAN_NORM,
     CAMPAIGN_ID,
     FROZEN_DIRECTION_SHA256,
+    INDEPENDENT_PRELAUNCH_REVIEW_CLEARED,
     N_ISOTROPIC_CONTROLS,
     OUTPUT_DIR,
     PAID_EXECUTION_AUTHORIZED,
@@ -129,6 +130,7 @@ def test_paid_execution_and_range_locks_remain_closed() -> None:
     assert PAID_EXECUTION_AUTHORIZED is False
     assert RELATIVE_EVALUATION_AUTHORIZED is False
     assert RANGE_CONSTRAINT_REVISION_APPROVED is False
+    assert INDEPENDENT_PRELAUNCH_REVIEW_CLEARED is False
     assert T013_STARTED is False
     assert SEALED_TEST_ACCESSED is False
     assert relative_paid_permitted() is False
@@ -235,6 +237,8 @@ def test_fixture_relative_preflight_and_evaluation_pathway(tmp_path: Path) -> No
         )
         assert result["ok"] is True
         assert result["carried_state_consistent"] is True
+        kinds = {row["kind"] for row in result["carried_state_consistency"]}
+        assert kinds == {"treatment", "isotropic_control"}
         assert result["doses"] == list(RELATIVE_DOSES)
         assert result["n_isotropic_controls"] == N_ISOTROPIC_CONTROLS
         chunks.append(result)
@@ -271,6 +275,45 @@ def test_fixture_relative_preflight_and_evaluation_pathway(tmp_path: Path) -> No
                 "preflight_carried_hashes": bad_hashes,
             },
             fixture_model=model,
+            require_paid_authorization=False,
+        )
+
+    class _ControlDriftModel:
+        def __init__(self, inner: InstrumentedTorchFixture) -> None:
+            self.inner = inner
+            self.dim = inner.dim
+            self.cfg = inner.cfg
+            self.n_condition_forwards = 0
+
+        def parameters(self):
+            return self.inner.parameters()
+
+        def __call__(self, tokens=None, **kwargs):
+            return self.inner(tokens, **kwargs)
+
+        def capture_condition_a(self, **kwargs):
+            return self.inner.capture_condition_a(**kwargs)
+
+        def run_abcd_pack(self, **kwargs):
+            pack = self.inner.run_abcd_pack(**kwargs)
+            self.n_condition_forwards = self.inner.n_condition_forwards
+            if kwargs.get("relative_dose") is None:
+                drifted = list(pack["carried_state"])
+                drifted[0] = float(drifted[0]) + 1.0
+                pack = dict(pack)
+                pack["carried_state"] = drifted
+            return pack
+
+    with pytest.raises(PreflightError, match="isotropic_control carried state"):
+        run_relative_worker(
+            {
+                "stage": "relative_dose_positive_control",
+                "output_dir": str(tmp_path / "control_mismatch"),
+                "token_batches": tokens[:4],
+                "preflight_authenticated": True,
+                "preflight_carried_hashes": hashes,
+            },
+            fixture_model=_ControlDriftModel(model),
             require_paid_authorization=False,
         )
     with pytest.raises(PreflightError, match="caller-supplied direction or doses"):

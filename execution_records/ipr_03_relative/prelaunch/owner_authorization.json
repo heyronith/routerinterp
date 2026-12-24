@@ -1,0 +1,18 @@
+{
+  "authorized_by": "user",
+  "automatic_relaunch": false,
+  "direction_optimization_forbidden": true,
+  "dose_changes_forbidden": true,
+  "hard_cumulative_ceiling_usd": 16.0,
+  "includes_numerical_preflight": true,
+  "independent_external_approval": true,
+  "ipr03_cleared": false,
+  "ok": true,
+  "prompt_substitutions_forbidden": true,
+  "range_constraint_scope": "engineering_positive_control_only",
+  "revised_median_based_range_constraint_accepted": true,
+  "scientific_baseline": "ff5d166fa625a998c2ef22060fac556997e99410",
+  "sealed_test_accessed": false,
+  "t013_started": false,
+  "task": "IPR-03 relative-dose successor launch authorization"
+}

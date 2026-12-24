@@ -318,9 +318,12 @@ def run_relative_worker(
         )
     consistent = True
     if expected_hashes is not None:
-        consistent = all(
-            bool(row.get("consistent"))
-            for row in campaign["carried_state_consistency"]
+        rows = campaign["carried_state_consistency"]
+        kinds = {row.get("kind") for row in rows}
+        consistent = (
+            bool(rows)
+            and all(bool(row.get("consistent")) for row in rows)
+            and kinds == {"treatment", "isotropic_control"}
         )
     result = {
         "ok": True,

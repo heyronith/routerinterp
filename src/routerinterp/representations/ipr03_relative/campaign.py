@@ -9,6 +9,7 @@ from typing import Any
 import numpy as np
 
 from routerinterp.execution.budget import PreflightError
+from routerinterp.representations.ipr03_prospective.preflight import state_sha256
 from routerinterp.representations.ipr03_r1.spec import (
     P2F1_MIN_DOSES,
     P2F1_MIN_PROMPTS,
@@ -31,6 +32,59 @@ from routerinterp.representations.ipr03_relative.spec import (
     N_ISOTROPIC_CONTROLS,
     RELATIVE_DOSES,
 )
+
+
+def _authenticate_pack_carried_state(
+    pack: dict[str, Any],
+    *,
+    dim: int,
+    expected_carried_hashes: dict[str, str] | None,
+    record_ids: list[str] | None,
+    local_pi: int,
+    prompt_index: int,
+    relative_dose: float,
+    kind: str,
+    carried_consistency: list[dict[str, Any]],
+    control_index: int | None = None,
+) -> np.ndarray:
+    carried = pack.get("carried_state")
+    if carried is None:
+        raise PreflightError(
+            f"prompt {prompt_index} {kind} pack did not return its genuine "
+            "carried state"
+        )
+    carried_arr = np.asarray(carried, dtype=np.float64).reshape(-1)
+    if carried_arr.shape[0] != dim:
+        raise PreflightError(
+            f"carried state dim {carried_arr.shape[0]} != direction dim {dim}"
+        )
+    if expected_carried_hashes is None:
+        return carried_arr
+    if record_ids is None:
+        raise PreflightError(
+            "carried-state consistency requires record identifiers"
+        )
+    record_id = str(record_ids[local_pi])
+    digest = state_sha256(carried_arr)
+    expected = expected_carried_hashes.get(record_id)
+    matched = expected == digest
+    row = {
+        "record_id": record_id,
+        "relative_dose": float(relative_dose),
+        "kind": kind,
+        "observed_sha256": digest,
+        "expected_sha256": expected,
+        "consistent": matched,
+    }
+    if control_index is not None:
+        row["control_index"] = int(control_index)
+    carried_consistency.append(row)
+    if not matched:
+        raise PreflightError(
+            f"{kind} carried state differs from authenticated "
+            f"preflight state for {record_id}"
+        )
+    return carried_arr
 
 
 def run_relative_p2_campaign(
@@ -103,16 +157,17 @@ def run_relative_p2_campaign(
                         "directional_cosine": realized_treat.get("directional_cosine"),
                     }
                 )
-            carried = treat.get("carried_state")
-            if carried is None:
-                raise PreflightError(
-                    f"prompt {pi} did not return its genuine carried state"
-                )
-            carried_arr = np.asarray(carried, dtype=np.float64).reshape(-1)
-            if carried_arr.shape[0] != dim:
-                raise PreflightError(
-                    f"carried state dim {carried_arr.shape[0]} != direction dim {dim}"
-                )
+            carried_arr = _authenticate_pack_carried_state(
+                treat,
+                dim=dim,
+                expected_carried_hashes=expected_carried_hashes,
+                record_ids=record_ids,
+                local_pi=local_pi,
+                prompt_index=pi,
+                relative_dose=float(rho),
+                kind="treatment",
+                carried_consistency=carried_consistency,
+            )
             carried_norm = float(np.linalg.norm(carried_arr))
             applied = float(realized_treat.get("applied_absolute_dose") or 0.0)
             expected_applied = float(rho) * carried_norm
@@ -121,31 +176,6 @@ def run_relative_p2_campaign(
                     "applied absolute dose does not match relative dose times "
                     "the carried-state norm"
                 )
-            if expected_carried_hashes is not None:
-                if record_ids is None:
-                    raise PreflightError(
-                        "carried-state consistency requires record identifiers"
-                    )
-                record_id = str(record_ids[local_pi])
-                digest = hashlib.sha256(
-                    np.ascontiguousarray(carried_arr).tobytes()
-                ).hexdigest()
-                expected = expected_carried_hashes.get(record_id)
-                matched = expected == digest
-                carried_consistency.append(
-                    {
-                        "record_id": record_id,
-                        "relative_dose": float(rho),
-                        "observed_sha256": digest,
-                        "expected_sha256": expected,
-                        "consistent": matched,
-                    }
-                )
-                if not matched:
-                    raise PreflightError(
-                        "evaluation carried state differs from authenticated "
-                        f"preflight state for {record_id}"
-                    )
             matched = match_controls_on_realized_norm(
                 float(realized_treat["realized_norm"]),
                 controls,
@@ -194,6 +224,18 @@ def run_relative_p2_campaign(
                     prompt_index=pi,
                 )
                 n_packs += 1
+                _authenticate_pack_carried_state(
+                    cpack,
+                    dim=dim,
+                    expected_carried_hashes=expected_carried_hashes,
+                    record_ids=record_ids,
+                    local_pi=local_pi,
+                    prompt_index=pi,
+                    relative_dose=float(rho),
+                    kind="isotropic_control",
+                    carried_consistency=carried_consistency,
+                    control_index=ci,
+                )
                 actual = float(cpack["realized"]["realized_norm"])
                 target = float(realized_treat["realized_norm"])
                 rel = abs(actual - target) / max(target, 1e-12)
@@ -357,6 +399,17 @@ def run_relative_p2_campaign(
             f"relative-dose campaign executed {n_packs} packs, "
             f"below the {MIN_ENGINEERING_PACKS} minimum"
         )
+    if expected_carried_hashes is not None:
+        expected_n = len(token_batches) * len(dose_list) * (1 + n_controls)
+        kinds = {row.get("kind") for row in carried_consistency}
+        if (
+            len(carried_consistency) != expected_n
+            or kinds != {"treatment", "isotropic_control"}
+        ):
+            raise PreflightError(
+                "authenticated carried-state consistency is incomplete for "
+                "treatment and control packs"
+            )
     return {
         "ok": True,
         "relative_doses": dose_list,
