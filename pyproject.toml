@@ -56,7 +56,11 @@ line-length = 88
 target-version = "py311"
 src = ["src", "tests"]
 # Preserve historical execution evidence byte-for-byte (artifact hashes).
-extend-exclude = ["execution_records"]
+# Independent-review verification scripts are archived verbatim.
+extend-exclude = [
+    "execution_records",
+    "reviews/ipr_03_prospective_final_verification",
+]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP"]
