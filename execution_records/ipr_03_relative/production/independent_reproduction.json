@@ -1,0 +1,68 @@
+{
+  "app_in_unique": true,
+  "archive_packaged": false,
+  "billing": {
+    "app_id": "ap-HsxYHWjQ0PyXe8BukAjZw2",
+    "measured_usd": 0.031328,
+    "ok": true,
+    "present": true,
+    "source": "modal_billing_unique_object_id",
+    "uncertain": false,
+    "unique_entry": {
+      "cost_usd": 0.031328,
+      "descriptions": [
+        "routerinterp-ipr03-relative-gpu"
+      ],
+      "object_id": "ap-HsxYHWjQ0PyXe8BukAjZw2",
+      "profiles": [
+        "ronithworks"
+      ],
+      "resources": [
+        "CPU",
+        "L40S",
+        "Memory"
+      ]
+    }
+  },
+  "billing_window": {
+    "end": "2026-12-25",
+    "resolution": "h",
+    "start": "2026-12-22"
+  },
+  "fidelity_packaged": false,
+  "local_median": 88.1645599993365,
+  "local_n_calibration_chunks": 16,
+  "missing_required_for_relative_freeze": [
+    "execution_records/ipr_03_calibration/production/archived_checkpoints",
+    "execution_records/ipr_03_calibration/production/retrieved/outputs/policy_evidence/bf16_incumbent/fidelity.json"
+  ],
+  "packaged_inputs": [
+    "src",
+    "modal_jobs",
+    "configs",
+    "pyproject.toml",
+    "execution_records/t010_b_r1/artifacts/extraction/primary",
+    "execution_records/ipr_03_r4_2/inputs/discovery_texts.json",
+    "execution_records/ipr_03_r4_2/inputs/committed_evidence_manifest.json",
+    "execution_records/ipr_03_calibration/production/retrieved/outputs/policy_evidence/bf16_incumbent/direction.json",
+    "execution_records/ipr_03_calibration_prep/prompt_partitions.json"
+  ],
+  "paid_permitted_after_disable": false,
+  "queried_at_utc": "2026-12-24T16:28:58.212469+00:00",
+  "reproduced_remote_error": "calibration carried-state archive has 0 chunks, expected 16",
+  "unique_cost": {
+    "cost_usd": 0.031328,
+    "descriptions": [
+      "routerinterp-ipr03-relative-gpu"
+    ],
+    "object_id": "ap-HsxYHWjQ0PyXe8BukAjZw2",
+    "profiles": [
+      "ronithworks"
+    ],
+    "resources": [
+      "CPU",
+      "L40S",
+      "Memory"
+    ]
+  }
+}

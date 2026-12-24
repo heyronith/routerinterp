@@ -1,0 +1,16 @@
+{
+  "campaigns": {
+    "IPR-03-relative": {
+      "invocations": {
+        "IPR-03-relative-preflight": {
+          "reserved_usd": 2.7837636,
+          "settled_usd": 0.046992,
+          "status": "settled"
+        }
+      }
+    }
+  },
+  "ceiling_usd": 16.0,
+  "committed_usd": 0.046992,
+  "outstanding_reserved_usd": 2.7837636
+}

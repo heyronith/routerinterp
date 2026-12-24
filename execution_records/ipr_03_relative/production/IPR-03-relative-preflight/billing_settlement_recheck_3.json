@@ -1,0 +1,27 @@
+{
+  "app_id": "ap-HsxYHWjQ0PyXe8BukAjZw2",
+  "billing_resolution": "h",
+  "billing_window_end": "2026-12-25",
+  "billing_window_start": "2026-12-22",
+  "measured_usd": 0.046992,
+  "ok": true,
+  "present": true,
+  "queried_at_utc": "2026-12-24T16:31:11.004467+00:00",
+  "source": "modal_billing_unique_object_id",
+  "uncertain": false,
+  "unique_entry": {
+    "cost_usd": 0.046992,
+    "descriptions": [
+      "routerinterp-ipr03-relative-gpu"
+    ],
+    "object_id": "ap-HsxYHWjQ0PyXe8BukAjZw2",
+    "profiles": [
+      "ronithworks"
+    ],
+    "resources": [
+      "CPU",
+      "L40S",
+      "Memory"
+    ]
+  }
+}

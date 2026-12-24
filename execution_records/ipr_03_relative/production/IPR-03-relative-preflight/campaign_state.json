@@ -1,0 +1,201 @@
+{
+  "app_id": "ap-HsxYHWjQ0PyXe8BukAjZw2",
+  "campaign_id": "IPR-03-relative",
+  "cleanup": {
+    "billing_ok": true,
+    "retrieve_ok": true,
+    "settled_after_recheck": true,
+    "verified_termination": true
+  },
+  "cost": {
+    "actual_timeout_reservation_usd": 36.1889268,
+    "actual_timeout_seconds": 50830.0,
+    "baseline_forward_caching": false,
+    "calibration_already_settled": true,
+    "campaign_id": "IPR-03-relative",
+    "ceiling_covers_projected_total": true,
+    "ceiling_covers_sequential_peak": true,
+    "ceiling_covers_timeout_reservation": true,
+    "ceiling_preserved_from_original_proposal": true,
+    "condition_a_reused_from_preflight_without_dropping_pack_forwards": false,
+    "invocations": [
+      {
+        "invocation_index": 0,
+        "n_forward_equivalents": 1584.0,
+        "n_prompts": 4,
+        "projected_usd": 0.9803012848440897,
+        "projected_wall_seconds": 1376.9050014665006,
+        "timeout_fraction": 0.38247361151847237,
+        "timeout_reservation_usd": 1.9606025696881795,
+        "within_50_percent_timeout": true
+      },
+      {
+        "invocation_index": 1,
+        "n_forward_equivalents": 1584.0,
+        "n_prompts": 4,
+        "projected_usd": 0.9803012848440897,
+        "projected_wall_seconds": 1376.9050014665006,
+        "timeout_fraction": 0.38247361151847237,
+        "timeout_reservation_usd": 1.9606025696881795,
+        "within_50_percent_timeout": true
+      },
+      {
+        "invocation_index": 2,
+        "n_forward_equivalents": 1584.0,
+        "n_prompts": 4,
+        "projected_usd": 0.9803012848440897,
+        "projected_wall_seconds": 1376.9050014665006,
+        "timeout_fraction": 0.38247361151847237,
+        "timeout_reservation_usd": 1.9606025696881795,
+        "within_50_percent_timeout": true
+      },
+      {
+        "invocation_index": 3,
+        "n_forward_equivalents": 1584.0,
+        "n_prompts": 4,
+        "projected_usd": 0.9803012848440897,
+        "projected_wall_seconds": 1376.9050014665006,
+        "timeout_fraction": 0.38247361151847237,
+        "timeout_reservation_usd": 1.9606025696881795,
+        "within_50_percent_timeout": true
+      },
+      {
+        "invocation_index": 4,
+        "n_forward_equivalents": 1584.0,
+        "n_prompts": 4,
+        "projected_usd": 0.9803012848440897,
+        "projected_wall_seconds": 1376.9050014665006,
+        "timeout_fraction": 0.38247361151847237,
+        "timeout_reservation_usd": 1.9606025696881795,
+        "within_50_percent_timeout": true
+      },
+      {
+        "invocation_index": 5,
+        "n_forward_equivalents": 1584.0,
+        "n_prompts": 4,
+        "projected_usd": 0.9803012848440897,
+        "projected_wall_seconds": 1376.9050014665006,
+        "timeout_fraction": 0.38247361151847237,
+        "timeout_reservation_usd": 1.9606025696881795,
+        "within_50_percent_timeout": true
+      },
+      {
+        "invocation_index": 6,
+        "n_forward_equivalents": 1584.0,
+        "n_prompts": 4,
+        "projected_usd": 0.9803012848440897,
+        "projected_wall_seconds": 1376.9050014665006,
+        "timeout_fraction": 0.38247361151847237,
+        "timeout_reservation_usd": 1.9606025696881795,
+        "within_50_percent_timeout": true
+      },
+      {
+        "invocation_index": 7,
+        "n_forward_equivalents": 1584.0,
+        "n_prompts": 4,
+        "projected_usd": 0.9803012848440897,
+        "projected_wall_seconds": 1376.9050014665006,
+        "timeout_fraction": 0.38247361151847237,
+        "timeout_reservation_usd": 1.9606025696881795,
+        "within_50_percent_timeout": true
+      },
+      {
+        "invocation_index": 8,
+        "n_forward_equivalents": 1584.0,
+        "n_prompts": 4,
+        "projected_usd": 0.9803012848440897,
+        "projected_wall_seconds": 1376.9050014665006,
+        "timeout_fraction": 0.38247361151847237,
+        "timeout_reservation_usd": 1.9606025696881795,
+        "within_50_percent_timeout": true
+      },
+      {
+        "invocation_index": 9,
+        "n_forward_equivalents": 1584.0,
+        "n_prompts": 4,
+        "projected_usd": 0.9803012848440897,
+        "projected_wall_seconds": 1376.9050014665006,
+        "timeout_fraction": 0.38247361151847237,
+        "timeout_reservation_usd": 1.9606025696881795,
+        "within_50_percent_timeout": true
+      },
+      {
+        "invocation_index": 10,
+        "n_forward_equivalents": 1584.0,
+        "n_prompts": 4,
+        "projected_usd": 0.9803012848440897,
+        "projected_wall_seconds": 1376.9050014665006,
+        "timeout_fraction": 0.38247361151847237,
+        "timeout_reservation_usd": 1.9606025696881795,
+        "within_50_percent_timeout": true
+      },
+      {
+        "invocation_index": 11,
+        "n_forward_equivalents": 1584.0,
+        "n_prompts": 4,
+        "projected_usd": 0.9803012848440897,
+        "projected_wall_seconds": 1376.9050014665006,
+        "timeout_fraction": 0.38247361151847237,
+        "timeout_reservation_usd": 1.9606025696881795,
+        "within_50_percent_timeout": true
+      }
+    ],
+    "itemization": "Same sequential 13-invocation structure as the original prospective campaign: one numerical-preflight invocation covering 48 condition-A forwards and 4,752 perturbations, then 12 evaluation GPU invocations of at most 4 prompts. Relative dosing does not change the registered forward counts. The $16 proposed ceiling is preserved pending revised expenditure verification.",
+    "n_conditions": 4,
+    "n_directions_per_dose": 33,
+    "n_doses": 3,
+    "n_evaluation_invocations": 12,
+    "n_forward_equivalents": 19008,
+    "n_invocations": 13,
+    "n_prompts": 48,
+    "n_prompts_per_invocation": 4,
+    "ok": true,
+    "original_prospective_closeout": "execution_records/ipr_03_prospective/production/closeout.json",
+    "original_prospective_measured_usd_historical": 0.05078277,
+    "original_prospective_spend_not_pooled": true,
+    "paid_execution_authorized": false,
+    "per_invocation_timeout_reservation_usd": 2.7837636,
+    "planned_timeout_reservation_usd": 23.65412339916693,
+    "preflight": {
+      "n_forward_equivalents": 48.0,
+      "n_numerical_perturbations": 4752,
+      "n_prompts": 48,
+      "projected_usd": 0.06344628145438798,
+      "projected_wall_seconds": 89.11495232090002,
+      "timeout_fraction": 0.02475415342247223,
+      "timeout_reservation_usd": 0.12689256290877596,
+      "within_50_percent_timeout": true,
+      "within_one_invocation_reservation": true
+    },
+    "preflight_included_in_ceiling": true,
+    "projected_usd_total": 11.827061699583465,
+    "proposed_ceiling_usd": 16.0,
+    "relative_dose_does_not_change_forward_counts": true,
+    "reservation_model": "sequential_one_invocation_at_a_time",
+    "revised_expenditure_verification_required": true,
+    "runtime_timeout_fraction_max": 0.5,
+    "scope": "relative_dose_successor_only",
+    "seconds_per_forward": 0.7621863453750004,
+    "sequential_peak_usd": 13.630524014739375,
+    "simultaneous_timeout_reservation_usd": 36.1889268,
+    "timeout_reservation_source": "modal_function_timeout_plus_startup_and_scaledown",
+    "timeout_reservation_usd_total": 36.1889268,
+    "usd_per_second": 0.00071196
+  },
+  "function_call_id": "fc-01MAME1JK5AQEWMCVAE5EEW0FW",
+  "measured_usd": 0.046992,
+  "monitor": {
+    "heartbeat": "failed"
+  },
+  "paid_execution_authorized": false,
+  "relative_evaluation_locked": true,
+  "reservation": {
+    "already_reserved": false,
+    "ceiling_usd": 16.0,
+    "committed_usd": 2.7837636,
+    "ok": true,
+    "outstanding_reserved_usd": 2.7837636,
+    "reserved_usd": 2.7837636
+  },
+  "status": "failed"
+}

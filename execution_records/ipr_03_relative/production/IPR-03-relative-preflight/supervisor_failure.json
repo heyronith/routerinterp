@@ -1,0 +1,11 @@
+{
+  "automatic_relaunch": false,
+  "error": {
+    "message": "relative-dose lifecycle failed during monitoring: PreflightError: calibration carried-state archive has 0 chunks, expected 16",
+    "type": "PreflightError"
+  },
+  "evaluation_started": false,
+  "invocation_id": "IPR-03-relative-preflight",
+  "ok": false,
+  "partial_results_preserved": true
+}

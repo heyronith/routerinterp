@@ -1,0 +1,13 @@
+{
+  "invocation_id": "IPR-03-relative-preflight",
+  "model_path": "/models/moe_huginn/500b",
+  "output_dir": "/models/ipr03_relative/outputs/IPR-03-relative-preflight",
+  "prompt_count": 48,
+  "prompt_start": 0,
+  "resume_authorized": false,
+  "root": "/root",
+  "run_abcd": false,
+  "sealed_test": false,
+  "stage": "numerical_preflight",
+  "t013": false
+}
