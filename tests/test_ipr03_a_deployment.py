@@ -163,6 +163,31 @@ def test_replica_is_built_only_from_manifest_and_authenticates() -> None:
     assert replica["sealed_test_absent"] is True
 
 
+def test_replica_loads_when_editable_original_is_on_sys_path(tmp_path: Path) -> None:
+    replica = tmp_path / "replica"
+    construct_isolated_replica(replica)
+    env = isolated_replica_env(replica, original_root=repo_root())
+    import subprocess
+    import sys
+
+    wrapper = (
+        "import runpy, sys\n"
+        f"sys.path.append({str(repo_root() / 'src')!r})\n"
+        "runpy.run_module("
+        "'routerinterp.representations.ipr03_a.replica_load', run_name='__main__')\n"
+    )
+    completed = subprocess.run(
+        [sys.executable, "-c", wrapper],
+        cwd=str(replica),
+        env=env,
+        check=False,
+        capture_output=True,
+        text=True,
+    )
+    assert completed.returncode == 0, completed.stderr + completed.stdout
+    assert '"ok": true' in completed.stdout
+
+
 def test_replica_refuses_original_repository_fallback(tmp_path: Path) -> None:
     replica = tmp_path / "replica"
     construct_isolated_replica(replica)
