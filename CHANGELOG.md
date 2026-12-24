@@ -4,6 +4,21 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### IPR-03 — Prospective P2-F1/P2-F2 evaluation preparation (2026-12-23)
+
+- Froze the calibrated BF16 FlashAttention Jacobian direction and doses
+  `[0.60, 1.125, 2.0]`, preserved the 0.95 fidelity thresholds, 32
+  realized-norm-matched isotropic controls and complete A–D contrasts.
+- Assessed expansion from 48 to 64 independent evaluation topics. Joint
+  independence power would be adequate at 64, but discovery contains only
+  60 unique topics and expansion would break prospective separation, so
+  the locked evaluation remains 48 unique topics.
+- Archived calibration checkpoint contents for independent verification
+  without recomputation, reused the validated production execution path,
+  chunked the 48-prompt evaluation under the 50% timeout gate, and
+  proposed the methodology amendment for independent external review.
+  Paid execution remains disabled.
+
 ### IPR-03 — Calibration-campaign production path (2026-12-23)
 
 - Prepared pretrained routing-Jacobian construction, numerical-policy

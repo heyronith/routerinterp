@@ -1,0 +1,289 @@
+"""Prospective P2-F1/P2-F2 worker. Paid execution remains locked."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+
+from routerinterp.execution.budget import PreflightError
+from routerinterp.representations.ipr03_calibration.numerical import (
+    apply_execution_settings,
+    freeze_model_parameters,
+    measure_peak_memory,
+)
+from routerinterp.representations.ipr03_prospective.authorization import (
+    require_prospective_authorized,
+)
+from routerinterp.representations.ipr03_prospective.freeze import (
+    freeze_calibrated_direction,
+    require_frozen_doses,
+)
+from routerinterp.representations.ipr03_prospective.partitions import (
+    load_frozen_partitions,
+)
+from routerinterp.representations.ipr03_prospective.spec import (
+    ABCD_CONDITIONS,
+    ATTENTION_BACKEND,
+    CONTROL_SEED,
+    FROZEN_DIRECTION_SHA256,
+    FROZEN_DOSES,
+    N_ISOTROPIC_CONTROLS,
+    N_PROMPTS_PER_INVOCATION,
+    N_PROSPECTIVE_EVALUATION_PROMPTS,
+    NUMERICAL_POLICY,
+    TARGET_EXPERT_ID,
+)
+from routerinterp.representations.ipr03_r1.infrastructure import (
+    write_chunk_checkpoint,
+)
+from routerinterp.representations.ipr03_r1.spec import P2F1_MIN_PROMPTS
+from routerinterp.representations.ipr03_r4.benchmark import load_authenticated_discovery
+from routerinterp.representations.ipr03_r4.engineering_model import (
+    load_verified_path_c_engineering_model,
+    run_p2_engineering_campaign,
+)
+
+
+def _write(path: Path, payload: dict[str, Any]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        json.dumps(payload, indent=2, sort_keys=True, default=str) + "\n",
+        encoding="utf-8",
+    )
+
+
+def _sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def load_evaluation_model(
+    payload: dict[str, Any],
+    *,
+    fixture_model: Any | None = None,
+) -> tuple[Any, dict[str, Any]]:
+    if payload.get("allow_test_fixture_loader") or "model_factory" in payload:
+        raise PreflightError(
+            "production prospective worker refuses fixture privileges in the payload"
+        )
+    if fixture_model is not None:
+        freeze_model_parameters(fixture_model)
+        return fixture_model, {"ok": True, "fixture": True}
+    model_path = payload.get("model_path")
+    if not model_path:
+        raise PreflightError("pretrained path requires model_path")
+    adapter = load_verified_path_c_engineering_model(str(model_path))
+    freeze_model_parameters(adapter.model)
+    adapter.target_expert = TARGET_EXPERT_ID
+    meta = dict(adapter.load_meta)
+    path_c = dict(meta.get("path_c") or {})
+    flash = dict(path_c.get("flash_backend") or {})
+    backend = str(
+        flash.get("backend")
+        or path_c.get("attention_backend")
+        or ATTENTION_BACKEND
+    )
+    if backend not in {ATTENTION_BACKEND, "flash", "sdpa_flash"}:
+        raise PreflightError("prospective evaluation requires BF16 FlashAttention")
+    return adapter, meta
+
+
+def _evaluation_inputs(
+    payload: dict[str, Any],
+    *,
+    fixture_model: Any | None,
+) -> tuple[list[str], list[list[int]]]:
+    if fixture_model is not None:
+        tokens = payload.get("token_batches")
+        if not tokens:
+            raise PreflightError("fixture evaluation requires token_batches")
+        start = int(payload.get("prompt_start") or 0)
+        ids = [f"fixture-{start + i}" for i in range(len(tokens))]
+        return ids, [list(map(int, batch)) for batch in tokens]
+    root = Path(payload.get("root") or ".")
+    partitions = load_frozen_partitions(root)
+    record_ids = list(partitions["evaluation_record_ids"])
+    start = int(payload.get("prompt_start") or 0)
+    count = int(payload.get("prompt_count") or N_PROMPTS_PER_INVOCATION)
+    selected = record_ids[start : start + count]
+    if not selected:
+        raise PreflightError("prospective invocation selected no evaluation prompts")
+    discovery = load_authenticated_discovery(root)
+    by_id = {
+        str(record["record_id"]): i
+        for i, record in enumerate(discovery["records"])
+    }
+    tokens = [
+        list(map(int, discovery["token_batches"][by_id[rid]]))
+        for rid in selected
+    ]
+    return selected, tokens
+
+
+def validate_evaluation_result(
+    result: dict[str, Any],
+    *,
+    n_prompts: int,
+    fixture: bool,
+) -> dict[str, Any]:
+    p2f1 = result.get("p2f1") or {}
+    rows = list(p2f1.get("doses") or [])
+    if [float(row["dose"]) for row in rows] != [float(x) for x in FROZEN_DOSES]:
+        raise PreflightError("prospective dose grid differs from the frozen doses")
+    if int(p2f1.get("n_prompts") or 0) != int(n_prompts):
+        raise PreflightError("prospective prompt count is incomplete")
+    if int(p2f1.get("n_isotropic_controls") or 0) != N_ISOTROPIC_CONTROLS:
+        raise PreflightError("prospective isotropic control count differs from 32")
+    for row in rows:
+        treatment = list(row.get("prompt_archive") or [])
+        controls = list(row.get("control_archive") or [])
+        if len(treatment) != n_prompts:
+            raise PreflightError(f"dose {row['dose']} lacks treatment archives")
+        if len(controls) != n_prompts * N_ISOTROPIC_CONTROLS:
+            raise PreflightError(f"dose {row['dose']} lacks isotropic control archives")
+        for item in treatment + controls:
+            if list(item.get("conditions") or []) != list(ABCD_CONDITIONS):
+                raise PreflightError("A-D conditions are incomplete in an archive")
+            if set(item.get("expert_mass") or {}) != set(ABCD_CONDITIONS):
+                raise PreflightError("A-D expert masses are incomplete in an archive")
+            reproduction = item.get("routing_reproduction")
+            if not fixture and (
+                reproduction is None or not bool(reproduction.get("ok"))
+            ):
+                raise PreflightError("A-D routing reproduction failed")
+        if not all(
+            bool(item.get("accepted_dose"))
+            for item in row.get("prompt_realizations") or []
+        ):
+            raise PreflightError("P2-F2 rejected a prospective treatment realization")
+        if row.get("rejected_realizations"):
+            raise PreflightError("P2-F2 rejected a prospective realization")
+        if not all(
+            bool((item.get("realized") or {}).get("accepted_dose"))
+            for item in controls
+        ):
+            raise PreflightError("P2-F2 rejected a prospective isotropic realization")
+        if not row.get("control_matching_complete"):
+            raise PreflightError("isotropic controls were not realized-norm matched")
+        paired = row.get("paired_prompt_comparison") or {}
+        if int(paired.get("n_prompts") or 0) != n_prompts:
+            raise PreflightError("paired prompt inference is incomplete")
+    if not fixture and result.get("direction_file_sha256") != FROZEN_DIRECTION_SHA256:
+        raise PreflightError("prospective result is not bound to the frozen direction")
+    if not fixture and int(n_prompts) != N_PROMPTS_PER_INVOCATION:
+        raise PreflightError(
+            "prospective GPU invocation must use the frozen chunk size"
+        )
+    return {
+        "ok": True,
+        "n_prompts": n_prompts,
+        "n_doses": len(rows),
+        "chunk_only": int(n_prompts) != N_PROSPECTIVE_EVALUATION_PROMPTS,
+    }
+
+
+def run_prospective_worker(
+    payload: dict[str, Any],
+    *,
+    fixture_model: Any | None = None,
+    require_paid_authorization: bool = True,
+) -> dict[str, Any]:
+    if payload.get("stage") not in {None, "prospective_positive_control"}:
+        raise PreflightError("prospective worker requires the evaluation stage")
+    if payload.get("t013") or payload.get("sealed_test"):
+        raise PreflightError("prospective worker refuses T013 and sealed-test access")
+    if require_paid_authorization and fixture_model is None:
+        require_prospective_authorized()
+    if payload.get("direction") is not None or payload.get("doses") is not None:
+        raise PreflightError(
+            "prospective worker refuses caller-supplied direction or doses"
+        )
+    output = Path(payload["output_dir"])
+    output.mkdir(parents=True, exist_ok=True)
+    settings = apply_execution_settings()
+    model, load_meta = load_evaluation_model(payload, fixture_model=fixture_model)
+    if fixture_model is None:
+        frozen = freeze_calibrated_direction(Path(payload.get("root") or "."))
+        direction = frozen["direction"]
+        direction_sha = frozen["sha256"]
+    else:
+        dim = int(getattr(getattr(model, "cfg", None), "model_dim", 0) or model.dim)
+        direction = np.zeros(dim, dtype=np.float64)
+        direction[0] = 1.0
+        direction_sha = None
+        frozen = {"ok": True, "fixture": True, "dimension": dim}
+    doses = require_frozen_doses(FROZEN_DOSES)
+    record_ids, token_batches = _evaluation_inputs(
+        payload, fixture_model=fixture_model
+    )
+    n_prompts = len(token_batches)
+    prompt_start = int(payload.get("prompt_start") or 0)
+    if fixture_model is None and n_prompts != N_PROMPTS_PER_INVOCATION:
+        raise PreflightError(
+            "prospective GPU invocation must use the frozen prompt chunk size"
+        )
+    dummy_acts = np.zeros((n_prompts, int(direction.shape[0])), dtype=np.float64)
+    dummy_routed = np.zeros(n_prompts, dtype=np.int64)
+    campaign = run_p2_engineering_campaign(
+        model,
+        activations=dummy_acts,
+        routed_to_expert=dummy_routed,
+        token_batches=token_batches,
+        doses=doses,
+        n_controls=N_ISOTROPIC_CONTROLS,
+        seed=CONTROL_SEED,
+        enforce_full_grid=n_prompts >= P2F1_MIN_PROMPTS
+        and n_prompts == N_PROSPECTIVE_EVALUATION_PROMPTS,
+        frozen_direction=direction,
+        prompt_indices=[prompt_start + index for index in range(n_prompts)],
+    )
+    for index, record_id in enumerate(record_ids):
+        write_chunk_checkpoint(
+            output / "checkpoints",
+            chunk_id=f"eval_{index:04d}",
+            payload={"record_id": record_id, "prompt_index": index},
+        )
+    result = {
+        "ok": True,
+        "stage": "prospective_positive_control",
+        "numerical_policy": NUMERICAL_POLICY,
+        "attention_backend": ATTENTION_BACKEND,
+        "direction_file_sha256": direction_sha,
+        "frozen_direction": {
+            key: frozen[key] for key in frozen if key != "direction"
+        },
+        "doses": doses,
+        "n_isotropic_controls": N_ISOTROPIC_CONTROLS,
+        "record_ids": record_ids,
+        "prompt_start": prompt_start,
+        "prompt_count": n_prompts,
+        "p2f1": campaign["p2f1"],
+        "p2f2": campaign["p2f2"],
+        "n_engineering_packs": campaign["n_engineering_packs"],
+        "n_condition_forwards": campaign["n_condition_forwards"],
+        "peak_memory": measure_peak_memory(),
+        "execution_settings": settings,
+        "load_meta": load_meta,
+        "prospective_evaluation_executed": True,
+        "t013_started": False,
+        "sealed_test_accessed": False,
+        "pretrained": fixture_model is None,
+        "fixture": fixture_model is not None,
+    }
+    validation = validate_evaluation_result(
+        result, n_prompts=n_prompts, fixture=fixture_model is not None
+    )
+    result["validation"] = validation
+    _write(output / "result.json", result)
+    hashes = {
+        "result.json": _sha256(output / "result.json"),
+    }
+    _write(output / "evidence_hashes.json", hashes)
+    _write(
+        output / "monitor.json",
+        {"stage": "prospective_positive_control", "status": "complete"},
+    )
+    return result

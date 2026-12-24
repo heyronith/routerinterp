@@ -1,0 +1,30 @@
+{
+  "parameters_frozen": true,
+  "policies": {
+    "bf16_fp32_compatible_attention": {
+      "direction_sha256": "e20556d02dc9e29c9543a14b76fe5761a07a64f8a82e93d675a27d81f35c8871",
+      "mean_gradient_norm": 0.0236208727790435,
+      "n_construction_prompts": 64,
+      "n_resumed_prompts": 0
+    },
+    "bf16_incumbent": {
+      "direction_sha256": "4dad340cecfea858075426929631bd87d7b31cea35e6c0d21a5067f44ba8fe1e",
+      "mean_gradient_norm": 0.023459784545743805,
+      "n_construction_prompts": 64,
+      "n_resumed_prompts": 0
+    },
+    "full_fp32": {
+      "direction_sha256": "c8809e471594d46a6907a43103af1ab18e7dc67e012727306cb4fc023a2a19ce",
+      "mean_gradient_norm": 0.023561713977279197,
+      "n_construction_prompts": 64,
+      "n_resumed_prompts": 0
+    },
+    "selective_fp32_intervention_pathway": {
+      "direction_sha256": "5fd463a7f895251599cb2311845d795eb892e9ae0ba5a91d2bf94afac5ae14cc",
+      "mean_gradient_norm": 0.023604930695157983,
+      "n_construction_prompts": 64,
+      "n_resumed_prompts": 0
+    }
+  },
+  "sha256": "7868e57709ccb444b3e4a36ef5e575014dd668b63bca8e19d5136c21f736a7d9"
+}

@@ -1,0 +1,11 @@
+{
+  "archive": "execution_records/ipr_03_calibration/production/archived_checkpoints",
+  "archive_hashes": "execution_records/ipr_03_calibration/production/archived_checkpoints/archive_hashes.json",
+  "n_carried_chunks": 16,
+  "n_files": 277,
+  "n_jacobian_chunks": 257,
+  "ok": true,
+  "recomputation_required": false,
+  "source": "execution_records/ipr_03_calibration/production/retrieved/outputs/checkpoints",
+  "verified_against": "execution_records/ipr_03_calibration/production/retrieved_file_hashes.json"
+}

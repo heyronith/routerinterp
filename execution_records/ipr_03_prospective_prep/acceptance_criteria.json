@@ -1,0 +1,16 @@
+{
+  "abcd": "Complete A-D causal contrasts on identical tokens: baseline, intervention, route freeze, and routing replay. Condition C must match A and D must match B.",
+  "controls": "32 isotropic controls matched on realized norm.",
+  "frozen_direction_sha256": "4dad340cecfea858075426929631bd87d7b31cea35e6c0d21a5067f44ba8fe1e",
+  "frozen_doses": [
+    0.6,
+    1.125,
+    2.0
+  ],
+  "numerical_policy": "Retain bf16_incumbent: BF16 weights with FlashAttention. Do not substitute another numerical policy.",
+  "p2f1": "On the locked evaluation topics, the paired Student-t 95% lower bound of treatment B-C minus mean isotropic B-C must exceed zero at each frozen dose.",
+  "p2f2": "Every treatment and isotropic-control realization must meet realized/requested >= 0.95 and directional cosine >= 0.95.",
+  "prompt_dominance": "The leave-one-prompt-out mean paired difference must remain positive, and at least half of evaluation prompts must show a nonzero treatment B-C.",
+  "reinjection": "Report survival; survival is not a success gate.",
+  "separation": "Evaluation prompts remain disjoint from construction, calibration and the failed-campaign prompts. Sealed test and T013 stay locked."
+}

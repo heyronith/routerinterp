@@ -1,0 +1,33 @@
+{
+  "baseline": "f61ef9c736e9c3844a4a1eec5bf2e35f0f3f86f5",
+  "evaluation_topics": 48,
+  "expansion_to_64_assessed": true,
+  "expansion_to_64_feasible": false,
+  "fidelity_thresholds": {
+    "directional_cosine_min": 0.95,
+    "realized_over_requested_min": 0.95
+  },
+  "frozen_direction_sha256": "4dad340cecfea858075426929631bd87d7b31cea35e6c0d21a5067f44ba8fe1e",
+  "frozen_doses": [
+    0.6,
+    1.125,
+    2.0
+  ],
+  "n_isotropic_controls": 32,
+  "ok": true,
+  "paid_execution_authorized": false,
+  "power": {
+    "candidate_64_joint_independent": 0.878397242735339,
+    "current_joint_independent": 0.6986369806012994,
+    "reason": "Sixty-four independent evaluation topics would meet the joint independence power target, but the discovery partition contains only 60 unique canonical topic groups. Construction already used records from every discovery topic, and calibration prompts cannot be reused. Expanding to 64 independent evaluation topics is therefore infeasible without breaking prospective separation. The locked evaluation remains 48 unique topics."
+  },
+  "proposed_ceiling_usd": 33.41,
+  "requires_independent_external_review": true,
+  "requires_owner_expenditure_approval": true,
+  "retain_48_independent_topics": true,
+  "retain_numerical_policy": "bf16_incumbent",
+  "sealed_test_accessed": false,
+  "status": "proposed_pending_independent_reviewer_approval",
+  "t013_started": false,
+  "title": "IPR-03 prospective P2-F1/P2-F2 evaluation amendment"
+}

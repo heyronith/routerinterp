@@ -1,0 +1,77 @@
+{
+  "amendment_status": "proposed_pending_independent_reviewer_approval",
+  "candidate_64": {
+    "alpha": 0.05,
+    "conservative_effective_n": 64,
+    "inference_rule": "Intersection-union over the three selected doses, with topic-clustered prompt inference. Family-wise type I error remains at most alpha.",
+    "joint_power_meets_target_under_independence": true,
+    "joint_power_meets_target_under_perfect_correlation": true,
+    "joint_three_dose_independent": 0.878397242735339,
+    "joint_three_dose_perfectly_correlated": 0.9577018388398408,
+    "n_prompts": 64,
+    "n_topics": 64,
+    "note": "Topic-clustered power uses n_topics as a conservative effective sample size. Prospective evaluation remains locked.",
+    "ok": true,
+    "planning_mean": 0.02,
+    "planning_sd": 0.04297657332203357,
+    "prompt_level_power": {
+      "approx_mde_80": 0.015256477641673876,
+      "approx_power": 0.9577018388398408,
+      "critical_value": 1.9983404408683687,
+      "n_eff": 64.0,
+      "standard_error": 0.005372071665254196
+    },
+    "target_power": 0.8,
+    "topic_clustered_power": {
+      "approx_mde_80": 0.015256477641673876,
+      "approx_power": 0.9577018388398408,
+      "critical_value": 1.9983404408683687,
+      "n_eff": 64.0,
+      "standard_error": 0.005372071665254196
+    },
+    "unit_prompt": "prompt",
+    "unit_topic": "topic_cluster"
+  },
+  "candidate_64_joint_power_adequate": true,
+  "candidate_n_topics": 64,
+  "current": {
+    "alpha": 0.05,
+    "conservative_effective_n": 48,
+    "inference_rule": "Intersection-union over the three selected doses, with topic-clustered prompt inference. Family-wise type I error remains at most alpha.",
+    "joint_power_meets_target_under_independence": false,
+    "joint_power_meets_target_under_perfect_correlation": true,
+    "joint_three_dose_independent": 0.6986369806012994,
+    "joint_three_dose_perfectly_correlated": 0.8873273271055905,
+    "n_prompts": 48,
+    "n_topics": 48,
+    "note": "Topic-clustered power uses n_topics as a conservative effective sample size. Prospective evaluation remains locked.",
+    "ok": true,
+    "planning_mean": 0.02,
+    "planning_sd": 0.04297657332203357,
+    "prompt_level_power": {
+      "approx_mde_80": 0.017699783353943562,
+      "approx_power": 0.8873273271055905,
+      "critical_value": 2.01174018473027,
+      "n_eff": 48.0,
+      "standard_error": 0.006203134044080943
+    },
+    "target_power": 0.8,
+    "topic_clustered_power": {
+      "approx_mde_80": 0.017699783353943562,
+      "approx_power": 0.8873273271055905,
+      "critical_value": 2.01174018473027,
+      "n_eff": 48.0,
+      "standard_error": 0.006203134044080943
+    },
+    "unit_prompt": "prompt",
+    "unit_topic": "topic_cluster"
+  },
+  "current_joint_power_adequate": false,
+  "current_n_topics": 48,
+  "expansion_feasible_without_breaking_separation": false,
+  "n_discovery_unique_topics": 60,
+  "ok": true,
+  "reason": "Sixty-four independent evaluation topics would meet the joint independence power target, but the discovery partition contains only 60 unique canonical topic groups. Construction already used records from every discovery topic, and calibration prompts cannot be reused. Expanding to 64 independent evaluation topics is therefore infeasible without breaking prospective separation. The locked evaluation remains 48 unique topics.",
+  "retain_48_independent_topics": true,
+  "target_power": 0.8
+}

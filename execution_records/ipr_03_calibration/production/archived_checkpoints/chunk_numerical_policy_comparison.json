@@ -1,0 +1,127 @@
+{
+  "baseline_equivalence": {
+    "eligible_policies": [
+      "bf16_incumbent"
+    ],
+    "ok": true,
+    "policies": {
+      "bf16_fp32_compatible_attention": {
+        "baseline_state_cosine_ok": true,
+        "eligible_on_baseline_equivalence": false,
+        "mean_selection_margin": 0.2530364990234375,
+        "reference_policy": "bf16_incumbent",
+        "routing_tvd_ok": true,
+        "top2_identity_ok": false
+      },
+      "bf16_incumbent": {
+        "baseline_state_cosine_ok": true,
+        "eligible_on_baseline_equivalence": true,
+        "mean_selection_margin": 0.2332127888997396,
+        "reference_policy": "bf16_incumbent",
+        "routing_tvd_ok": true,
+        "top2_identity_ok": true
+      },
+      "full_fp32": {
+        "baseline_state_cosine_ok": true,
+        "eligible_on_baseline_equivalence": false,
+        "mean_selection_margin": 0.24033894560610256,
+        "reference_policy": "bf16_incumbent",
+        "routing_tvd_ok": true,
+        "top2_identity_ok": false
+      },
+      "selective_fp32_intervention_pathway": {
+        "baseline_state_cosine_ok": true,
+        "eligible_on_baseline_equivalence": false,
+        "mean_selection_margin": 0.2524890018006166,
+        "reference_policy": "bf16_incumbent",
+        "routing_tvd_ok": true,
+        "top2_identity_ok": false
+      }
+    },
+    "reference_policy": "bf16_incumbent",
+    "routing_effects_used": false,
+    "thresholds": {
+      "baseline_routing_tvd_max": 0.05,
+      "baseline_state_cosine_min": 0.99,
+      "baseline_top2_match_min": 0.95
+    }
+  },
+  "peak_memory": {
+    "cuda_available": true,
+    "limit_gib": 43.2,
+    "ok": true,
+    "peak_allocated_gib": 33.45942258834839,
+    "peak_reserved_gib": 37.541015625,
+    "within_limit": true
+  },
+  "policies": {
+    "bf16_fp32_compatible_attention": {
+      "mean_baseline_routing_tvd_vs_bf16": 0.02440388997395833,
+      "mean_baseline_state_cosine_vs_bf16": 0.9914778834715553,
+      "mean_intervention_cosine": 0.9913966410788154,
+      "mean_runtime_seconds": 1.8882694083750025,
+      "mean_selection_margin": 0.2530364990234375,
+      "top2_identity_match_rate_vs_bf16": 0.8125
+    },
+    "bf16_incumbent": {
+      "mean_baseline_routing_tvd_vs_bf16": 0.0,
+      "mean_baseline_state_cosine_vs_bf16": 1.0,
+      "mean_intervention_cosine": 0.9914337035958765,
+      "mean_runtime_seconds": 1.885352474749979,
+      "mean_selection_margin": 0.2332127888997396,
+      "top2_identity_match_rate_vs_bf16": 1.0
+    },
+    "full_fp32": {
+      "mean_baseline_routing_tvd_vs_bf16": 0.03431569769357642,
+      "mean_baseline_state_cosine_vs_bf16": 0.9934699288347562,
+      "mean_intervention_cosine": 0.9999999977302936,
+      "mean_runtime_seconds": 1.957723849812524,
+      "mean_selection_margin": 0.24033894560610256,
+      "top2_identity_match_rate_vs_bf16": 0.8125
+    },
+    "selective_fp32_intervention_pathway": {
+      "mean_baseline_routing_tvd_vs_bf16": 0.024430023195842903,
+      "mean_baseline_state_cosine_vs_bf16": 0.9914778834715553,
+      "mean_intervention_cosine": 0.9999999969451407,
+      "mean_runtime_seconds": 1.9290253023124606,
+      "mean_selection_margin": 0.2524890018006166,
+      "top2_identity_match_rate_vs_bf16": 0.8125
+    }
+  },
+  "policy_peak_memory": {
+    "bf16_fp32_compatible_attention": {
+      "cuda_available": true,
+      "limit_gib": 43.2,
+      "ok": true,
+      "peak_allocated_gib": 17.13254404067993,
+      "peak_reserved_gib": 37.541015625,
+      "within_limit": true
+    },
+    "bf16_incumbent": {
+      "cuda_available": true,
+      "limit_gib": 43.2,
+      "ok": true,
+      "peak_allocated_gib": 33.45734739303589,
+      "peak_reserved_gib": 37.541015625,
+      "within_limit": true
+    },
+    "full_fp32": {
+      "cuda_available": true,
+      "limit_gib": 43.2,
+      "ok": true,
+      "peak_allocated_gib": 33.45746946334839,
+      "peak_reserved_gib": 37.541015625,
+      "within_limit": true
+    },
+    "selective_fp32_intervention_pathway": {
+      "cuda_available": true,
+      "limit_gib": 43.2,
+      "ok": true,
+      "peak_allocated_gib": 22.97626829147339,
+      "peak_reserved_gib": 37.541015625,
+      "within_limit": true
+    }
+  },
+  "reference_policy": "bf16_incumbent",
+  "sha256": "552a2d075714e4b846aa98d0e5b836a5ef3f627681e72dfb142068433aeb51d3"
+}

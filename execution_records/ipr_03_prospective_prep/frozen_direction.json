@@ -1,0 +1,16 @@
+{
+  "attention_backend": "sdpa_flash",
+  "dimension": 1536,
+  "doses": [
+    0.6,
+    1.125,
+    2.0
+  ],
+  "dtype": "torch.bfloat16",
+  "n_construction_prompts": 64,
+  "ok": true,
+  "path": "execution_records/ipr_03_calibration/production/retrieved/outputs/policy_evidence/bf16_incumbent/direction.json",
+  "policy": "bf16_incumbent",
+  "sha256": "4dad340cecfea858075426929631bd87d7b31cea35e6c0d21a5067f44ba8fe1e",
+  "unit_norm": 1.0
+}

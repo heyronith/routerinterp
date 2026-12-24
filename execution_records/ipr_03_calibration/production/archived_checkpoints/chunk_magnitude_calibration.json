@@ -1,0 +1,13 @@
+{
+  "eligible_policies": [
+    "bf16_incumbent"
+  ],
+  "selected_doses": {
+    "bf16_incumbent": [
+      0.6,
+      1.125,
+      2.0
+    ]
+  },
+  "sha256": "caedc6481dc99d42e9fb7e532a068865cc62fc932ceb6b45d7bc82dcc168af81"
+}
