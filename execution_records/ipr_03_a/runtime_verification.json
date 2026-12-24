@@ -1,0 +1,15 @@
+{
+  "checkpoint_overhead_fraction": 0.1,
+  "concurrent_all_invocation_reservation_usd": 9.0134136,
+  "forwards_per_prompt": 154,
+  "loop_times": 8,
+  "n_forward_equivalents": 3696,
+  "ok": true,
+  "paid_execution_authorized": false,
+  "per_invocation_timeout_reservation_usd": 1.5022356,
+  "planning_ceiling_usd": 4.0,
+  "projected_usd_total": 2.414949727497229,
+  "proposed_function_timeout_seconds": 1800.0,
+  "sequential_peak_usd": 3.514693706247691,
+  "timeout_1800s_supported": true
+}

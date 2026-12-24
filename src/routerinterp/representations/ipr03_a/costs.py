@@ -23,6 +23,8 @@ from routerinterp.representations.ipr03_a.spec import (
     N_PROMPTS_PER_INVOCATION,
     N_SIGNED_PERTURBATIONS,
     PLANNING_CEILING_USD,
+    PRODUCTION_LOOP_TIMES,
+    PRODUCTION_RECURRENT_LAYERS,
     PROPOSED_FUNCTION_TIMEOUT_SECONDS,
     TIMEOUT_MULTIPLIER,
 )
@@ -121,6 +123,7 @@ def exploratory_cost_estimate(
     historical_sequential_peak = (
         projected - float(invocations[-1]["projected_usd"]) + historical_reservation
     )
+    concurrent_reservation_usd = n_eval * per_invocation_reservation
     n_forwards = N_PROMPTS * per_prompt
     if not all(item["within_50_percent_historical_timeout"] for item in invocations):
         raise PreflightError(
@@ -174,6 +177,23 @@ def exploratory_cost_estimate(
         "sequential_peak_usd": sequential_peak,
         "historical_3600s_timeout_reservation_usd": historical_reservation,
         "historical_3600s_sequential_peak_usd": historical_sequential_peak,
+        "concurrent_all_invocation_reservation_usd": concurrent_reservation_usd,
+        "concurrent_reservations_exceed_ceiling": bool(
+            concurrent_reservation_usd > PLANNING_CEILING_USD
+        ),
+        "sequential_execution_required": True,
+        "runtime_assumptions": {
+            "loop_times": PRODUCTION_LOOP_TIMES,
+            "recurrent_core_layers": list(PRODUCTION_RECURRENT_LAYERS),
+            "seconds_per_forward_source": (
+                "Path-C calibration GPU_SECONDS_PER_FORWARD at locked "
+                "recurrent depth 8"
+            ),
+            "checkpoint_overhead_fraction": CHECKPOINT_OVERHEAD_FRACTION,
+            "model_load_seconds": GPU_MODEL_LOAD_SECONDS,
+            "proposed_function_timeout_seconds": timeout_seconds,
+            "forwards_per_prompt": per_prompt,
+        },
         "ceiling_covers_projected_total": True,
         "ceiling_covers_proposed_timeout_sequential_peak": True,
         "ceiling_covers_historical_3600s_sequential_peak": bool(
@@ -193,6 +213,71 @@ def exploratory_cost_estimate(
             f"{N_PROMPTS_PER_INVOCATION} prompts with a {timeout_seconds:.0f}s "
             "function timeout. $4 remains a planning ceiling, not authorized spend."
         ),
+    }
+
+
+def verify_actual_forward_counts(
+    *,
+    n_forwards: int,
+    n_prompts: int,
+    loop_times: int,
+) -> dict[str, Any]:
+    expected = int(n_prompts) * forwards_per_prompt()
+    if int(n_forwards) != expected:
+        raise PreflightError(
+            f"actual forwards {n_forwards} differ from locked {expected}"
+        )
+    if int(loop_times) != PRODUCTION_LOOP_TIMES and int(n_prompts) == N_PROMPTS:
+        raise PreflightError("production recurrent depth is not the locked 8")
+    return {
+        "ok": True,
+        "n_forwards": int(n_forwards),
+        "expected_forwards": expected,
+        "n_prompts": int(n_prompts),
+        "loop_times": int(loop_times),
+        "forwards_per_prompt": forwards_per_prompt(),
+    }
+
+
+def verify_runtime_and_reservations() -> dict[str, Any]:
+    cost = exploratory_cost_estimate()
+    if cost["runtime_assumptions"]["loop_times"] != 8:
+        raise PreflightError("cost model recurrent depth is not 8")
+    if cost["forwards_per_prompt"] != 154:
+        raise PreflightError("cost model forwards per prompt drifted from 154")
+    if not all(
+        item["within_50_percent_proposed_timeout"] for item in cost["invocations"]
+    ):
+        raise PreflightError("an invocation exceeds 50% of the 1800s timeout")
+    if cost["sequential_peak_usd"] > PLANNING_CEILING_USD:
+        raise PreflightError("sequential peak exceeds the $4 ceiling")
+    if not cost["sequential_execution_required"]:
+        raise PreflightError("campaign reservations must remain sequential")
+    if not cost["concurrent_reservations_exceed_ceiling"]:
+        raise PreflightError(
+            "concurrent reservation accounting no longer demonstrates "
+            "why sequential execution is required"
+        )
+    return {
+        "ok": True,
+        "forwards_per_prompt": cost["forwards_per_prompt"],
+        "n_forward_equivalents": cost["n_forward_equivalents"],
+        "loop_times": PRODUCTION_LOOP_TIMES,
+        "checkpoint_overhead_fraction": CHECKPOINT_OVERHEAD_FRACTION,
+        "proposed_function_timeout_seconds": cost[
+            "proposed_function_timeout_seconds"
+        ],
+        "projected_usd_total": cost["projected_usd_total"],
+        "sequential_peak_usd": cost["sequential_peak_usd"],
+        "per_invocation_timeout_reservation_usd": cost[
+            "per_invocation_timeout_reservation_usd"
+        ],
+        "concurrent_all_invocation_reservation_usd": cost[
+            "concurrent_all_invocation_reservation_usd"
+        ],
+        "planning_ceiling_usd": PLANNING_CEILING_USD,
+        "timeout_1800s_supported": True,
+        "paid_execution_authorized": False,
     }
 
 

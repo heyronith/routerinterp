@@ -1,0 +1,73 @@
+{
+  "ok": true,
+  "paid_execution_authorized": false,
+  "rows": [
+    {
+      "entrypoints": [
+        "modal_jobs.ipr03_a_gpu.launch_detached_gpu_pilot",
+        "routerinterp.representations.ipr03_a.lifecycle.launch_pilot_campaign",
+        "routerinterp.representations.ipr03_a.worker.run_path_c_worker"
+      ],
+      "finding": "Replace the refusing GPU launcher, fixture-only worker and incomplete lifecycle with proven Modal production machinery.",
+      "id": "F1",
+      "implementation": "complete_pending_audit",
+      "paid_execution_authorized": false
+    },
+    {
+      "finding": "Load the authenticated pretrained Path-C Huginn model and use the iteration-2 T011 readout.",
+      "id": "F2",
+      "implementation": "complete_pending_audit",
+      "loader": "load_verified_path_c_engineering_model",
+      "readout_iteration": 2
+    },
+    {
+      "finding": "H2 uses downstream readout B-C and D-A. Complete H1 natural correspondence and family-specific H2/H3 contrasts with draw-level uncertainty.",
+      "h2_outcome": "iteration_2_independent_readout",
+      "id": "F3",
+      "implementation": "complete_pending_audit"
+    },
+    {
+      "finding": "Match and verify positive and negative perturbations separately and archive actual GPU-realized perturbations.",
+      "id": "F4",
+      "implementation": "complete_pending_audit"
+    },
+    {
+      "finding": "Enforce full declared-window clamp/replay integrity and preregister scientific replay correspondence criteria.",
+      "id": "F5",
+      "implementation": "complete_pending_audit",
+      "scientific_replay_criteria": {
+        "confirmatory_replay_pass_claimed": false,
+        "control_relative": "treatment correspondence is compared with matched-control correspondence",
+        "mechanical_integrity_required": true,
+        "mechanical_is_not_scientific_correspondence": true,
+        "readout_correspondence": "sign agreement of readout D-A with readout B-A",
+        "state_correspondence": "cosine of D-A onto B-A at the iteration-2 readout state"
+      }
+    },
+    {
+      "executed_dependency_loading": true,
+      "finding": "Execute the dependency-loading pathway inside the isolated filesystem replica.",
+      "id": "F6",
+      "implementation": "complete_pending_audit"
+    },
+    {
+      "finding": "Correct the historical recovery record and preserve the integration-era P2-F1/P2-F2 failures.",
+      "id": "F7",
+      "implementation": "complete_pending_audit",
+      "p2f2_min_cosine": 0.8433523476233786,
+      "recovery": "A deployment-only recovery launch was rejected under the one-attempt rule after FAIL integrity at measured $0.046992. Evaluation never started. The original integrity failure remains permanent."
+    },
+    {
+      "finding": "Verify actual forward counts, recurrent depth, runtime assumptions, checkpointing and cumulative reservations against the $4 ceiling.",
+      "forwards_per_prompt": 154,
+      "id": "F8",
+      "implementation": "complete_pending_audit",
+      "sequential_peak_usd": 3.514693706247691,
+      "timeout_seconds": 1800.0
+    }
+  ],
+  "scientific_execution": "unexecuted",
+  "sealed_test_accessed": false,
+  "stop": "Production completion is ready for implementation verification. Stop before paid execution for owner authorization.",
+  "task": "T013-T016-production-completion"
+}

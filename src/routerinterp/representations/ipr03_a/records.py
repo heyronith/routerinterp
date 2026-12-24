@@ -1,4 +1,4 @@
-"""Historical record corrections required by C5–C6."""
+"""Historical record corrections required by C5–C6 and production completion."""
 
 from __future__ import annotations
 
@@ -17,6 +17,9 @@ from routerinterp.representations.ipr03_a.spec import (
     FN2_LOCK_FILE_SHA256,
     FN2_LOCK_PATH,
     FN2_LOCK_SHA256,
+    INTEGRATION_P2F1_PATH,
+    INTEGRATION_P2F2_FAILURE_PATH,
+    INTEGRATION_P2F2_PATH,
     NATURAL_CONTRAST_CONTENT_SHA256,
     NATURAL_CONTRAST_FILE_SHA256,
     NATURAL_CONTRAST_PATH,
@@ -27,6 +30,11 @@ from routerinterp.representations.ipr03_a.spec import (
     RELATIVE_DOSE_SPEND_USD,
 )
 from routerinterp.representations.ipr03_r5.canonical_directions import sha256_file
+
+RELATIVE_CLOSEOUT_NOTE = "execution_records/ipr_03_relative/production/CLOSEOUT.md"
+RELATIVE_CLASSIFICATION = (
+    "execution_records/ipr_03_relative/production/classification.json"
+)
 
 
 def _load_json(path: Path) -> dict[str, Any]:
@@ -40,6 +48,8 @@ def historical_record_corrections(root: Path | None = None) -> dict[str, Any]:
     base = Path(root or repo_root())
     prospective = _load_json(base / ORIGINAL_PROSPECTIVE_CLOSEOUT)
     relative = _load_json(base / RELATIVE_DOSE_CLOSEOUT)
+    classification = _load_json(base / RELATIVE_CLASSIFICATION)
+    closeout_note = (base / RELATIVE_CLOSEOUT_NOTE).read_text(encoding="utf-8")
     natural_path = base / NATURAL_CONTRAST_PATH
     if sha256_file(natural_path) != NATURAL_CONTRAST_FILE_SHA256:
         raise PreflightError("natural-contrast file hash differs from the pin")
@@ -55,9 +65,22 @@ def historical_record_corrections(root: Path | None = None) -> dict[str, Any]:
         raise PreflightError("F-N2 lock hash differs from the pin")
     if sha256_file(base / FN2_LOCK_PATH) != FN2_LOCK_FILE_SHA256:
         raise PreflightError("F-N2 lock file hash differs from the pin")
+    p2f1 = _load_json(base / INTEGRATION_P2F1_PATH)
+    p2f2 = _load_json(base / INTEGRATION_P2F2_PATH)
+    p2f2_gate = _load_json(base / INTEGRATION_P2F2_FAILURE_PATH)
+    dose_025 = next(
+        row for row in p2f1["doses"] if float(row["dose"]) == 0.25
+    )
+    diagnosis = p2f2["dose_0_25_failure"]
     readout = readout_distinctness_report(base)
     dose_ratio = EXPECTED_DISCOVERY_SD / DESPERATION_ONLY_DISCOVERY_SD
     load_target_direction(base)
+    if relative.get("evaluation_started") is not False:
+        raise PreflightError(
+            "relative-dose closeout evaluation_started is not the archived false"
+        )
+    if "Automatic relaunch is refused" not in closeout_note:
+        raise PreflightError("relative-dose closeout note lost the relaunch refusal")
     return {
         "ok": True,
         "historical_failures": {
@@ -71,19 +94,74 @@ def historical_record_corrections(root: Path | None = None) -> dict[str, Any]:
             "relative_dose": {
                 "outcome": relative.get("outcome") or "FAIL",
                 "failure_class": relative.get("failure_class") or "integrity_failure",
+                "taxonomy": relative.get("taxonomy"),
                 "measured_usd": RELATIVE_DOSE_SPEND_USD,
                 "closeout": RELATIVE_DOSE_CLOSEOUT,
+                "closeout_note": RELATIVE_CLOSEOUT_NOTE,
+                "classification": RELATIVE_CLASSIFICATION,
+                "evaluation_started": False,
+                "n_evaluation_invocations_started": relative.get(
+                    "n_evaluation_invocations_started"
+                ),
+                "retrieved_file_count": relative.get("retrieved_file_count"),
+                "app_id": relative.get("app_id"),
+                "function_call_id": relative.get("function_call_id"),
                 "cause": "missing 16 calibration carried-state chunks",
+                "stop_reason": relative.get("stop_reason"),
+                "classification_outcome": classification.get("outcome")
+                or classification.get("taxonomy"),
+                "preserved": True,
+            },
+            "integration_p2f2": {
+                "path": INTEGRATION_P2F2_PATH,
+                "failure_path": INTEGRATION_P2F2_FAILURE_PATH,
+                "file_sha256": sha256_file(base / INTEGRATION_P2F2_PATH),
+                "failure_file_sha256": sha256_file(
+                    base / INTEGRATION_P2F2_FAILURE_PATH
+                ),
+                "dose": 0.25,
+                "min_directional_cosine": diagnosis["min_directional_cosine"],
+                "min_realized_over_requested": diagnosis[
+                    "min_realized_over_requested"
+                ],
+                "n_rejected_prompts": diagnosis["n_rejected_prompts"],
+                "cause": diagnosis["cause"],
+                "gate_criteria_weakened": p2f2_gate.get("criteria_weakened"),
+                "preserved": True,
+            },
+            "integration_p2f1": {
+                "path": INTEGRATION_P2F1_PATH,
+                "file_sha256": sha256_file(base / INTEGRATION_P2F1_PATH),
+                "dose": 0.25,
+                "p2f1_interpretable_as_accepted_dose": dose_025[
+                    "p2f1_interpretable_as_accepted_dose"
+                ],
+                "p2f2_treatment_accepted": dose_025["p2f2_treatment_accepted"],
+                "p2f2_control_accepted": dose_025["p2f2_control_accepted"],
+                "descriptive_only_because_realizations_failed_p2f2": True,
                 "preserved": True,
             },
         },
         "conditional_recovery_history": {
+            "source_closeout": RELATIVE_DOSE_CLOSEOUT,
+            "source_closeout_note": RELATIVE_CLOSEOUT_NOTE,
+            "original_outcome": relative.get("outcome"),
+            "original_failure_class": relative.get("failure_class"),
+            "measured_usd": RELATIVE_DOSE_SPEND_USD,
+            "evaluation_started": False,
             "deployment_only_recovery_launch_rejected": True,
             "one_attempt_rule": True,
-            "relative_dose_evaluation_started": bool(
-                relative.get("evaluation_started")
-            ),
+            "automatic_relaunch": relative.get("automatic_relaunch"),
+            "scientific_rerun": relative.get("scientific_rerun"),
+            "relative_dose_evaluation_started": False,
+            "terminal_decision": relative.get("terminal_decision"),
             "not_rewritten_as_success": True,
+            "adjudication": (
+                "A deployment-only recovery launch was rejected under the "
+                "one-attempt rule after FAIL integrity at measured $0.046992. "
+                "Evaluation never started. The original integrity failure "
+                "remains permanent."
+            ),
         },
         "p2f1_versus_h1": {
             "historical_p2f1": (

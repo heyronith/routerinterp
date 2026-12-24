@@ -8,11 +8,15 @@ from typing import Any
 
 from routerinterp.execution.budget_types import repo_root
 from routerinterp.representations.ipr03_a.acceptance import acceptance_matrix
-from routerinterp.representations.ipr03_a.costs import exploratory_cost_estimate
+from routerinterp.representations.ipr03_a.costs import (
+    exploratory_cost_estimate,
+    verify_runtime_and_reservations,
+)
 from routerinterp.representations.ipr03_a.design import (
     acceptance_and_go_nogo,
     exploratory_design,
 )
+from routerinterp.representations.ipr03_a.findings import production_findings_matrix
 from routerinterp.representations.ipr03_a.packaging import (
     verify_isolated_replica,
     verify_remote_packaging,
@@ -45,6 +49,8 @@ def run_ipr03_a_implementation(*, root: Path | None = None) -> dict[str, Any]:
     records = historical_record_corrections(base)
     schema = raw_data_schema()
     cost = exploratory_cost_estimate()
+    runtime = verify_runtime_and_reservations()
+    findings = production_findings_matrix()
     readout = readout_distinctness_report(base)
     summary = {
         "ok": True,
@@ -61,19 +67,22 @@ def run_ipr03_a_implementation(*, root: Path | None = None) -> dict[str, Any]:
         "sequential_peak_usd": cost["sequential_peak_usd"],
         "n_forward_equivalents": cost["n_forward_equivalents"],
         "proposed_function_timeout_seconds": cost["proposed_function_timeout_seconds"],
+        "production_completion": True,
+        "timeout_1800s_supported": runtime["timeout_1800s_supported"],
         "ensemble_size_per_family": design["controls"]["ensemble_size_per_family"],
         "n_prompts": design["sample"]["n_prompts"],
         "dose_l2": design["dose"]["dose_l2"],
         "stop": (
-            "T013-T016 implementation complete. Stop for research-lead "
-            "implementation audit and explicit owner expenditure authorization. "
-            "Do not launch paid execution."
+            "T013-T016 production completion is ready for implementation "
+            "verification. Stop before paid execution for owner authorization."
         ),
     }
     _write(evidence / "design.json", design)
     _write(evidence / "sample.json", design["sample"])
     _write(evidence / "dose.json", design["dose"])
     _write(evidence / "cost_estimate.json", cost)
+    _write(evidence / "runtime_verification.json", runtime)
+    _write(evidence / "production_findings_matrix.json", findings)
     _write(evidence / "packaging.json", packaging)
     _write(evidence / "replica.json", replica)
     _write(evidence / "acceptance.json", acceptance_and_go_nogo())

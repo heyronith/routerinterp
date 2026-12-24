@@ -1,7 +1,8 @@
 # T013–T016 — Exploratory causal pilot implementation
 
-**Status:** Implementation complete. Scientific execution unexecuted.  
-**Baseline:** `a6b5c24212da6516659a26250fc69f1e4e6ed537`  
+**Status:** Production completion pending audit. Scientific execution unexecuted.  
+**Baseline:** `3a590db9e12c4608f1ae5e1e54e2d17246699ac6`  
+**Production completion:** `docs/IPR-03-A_PRODUCTION_COMPLETION.md`
 **Paid execution:** unauthorized. `$4` is a planning ceiling only.
 
 This package implements the independently reviewed IPR-03-A pilot under conditions C1–C6. It does not launch GPU work, open the sealed test partition, relaunch the suspended positive-control pathway, or make confirmatory claims.

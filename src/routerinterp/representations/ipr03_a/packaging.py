@@ -1,9 +1,11 @@
-"""Remote dependency checklist and isolated replica verification."""
+"""Remote dependency checklist and isolated replica loading."""
 
 from __future__ import annotations
 
 import os
 import shutil
+import subprocess
+import sys
 import tempfile
 from pathlib import Path
 from typing import Any
@@ -19,29 +21,31 @@ from routerinterp.representations.ipr03_a.spec import (
     ENSEMBLE_FAMILIES,
     EXPLORATORY_ENSEMBLE_SIZE,
     FN2_LOCK_PATH,
+    INTEGRATION_P2F1_PATH,
+    INTEGRATION_P2F2_FAILURE_PATH,
+    INTEGRATION_P2F2_PATH,
     MEMBERSHIP_PATH,
     NATURAL_CONTRAST_PATH,
+    ORIGINAL_PROSPECTIVE_CLOSEOUT,
+    RELATIVE_DOSE_CLOSEOUT,
     SAMPLE_RECORD_IDS_SHA256,
     T011_PROBES_PATH,
     TARGET_DIRECTION_NAME,
 )
 from routerinterp.representations.remote_fs import FORBIDDEN_REMOTE_PATHS
 
-RUNTIME_SOURCE_FILES = (
-    "src/routerinterp/instrumentation/conditions.py",
-    "src/routerinterp/representations/ipr03_r4/engineering_model.py",
-    "src/routerinterp/representations/ipr03_r2/bf16_realization.py",
-    "src/routerinterp/fidelity/numerical_policy.py",
-    "src/routerinterp/representations/ipr03_a/spec.py",
-    "src/routerinterp/representations/ipr03_a/execution.py",
-    "src/routerinterp/representations/ipr03_a/fidelity.py",
-    "src/routerinterp/representations/ipr03_a/directions.py",
-    "src/routerinterp/representations/ipr03_a/readout.py",
-    "src/routerinterp/representations/ipr03_a/packaging.py",
-    "src/routerinterp/representations/ipr03_a/worker.py",
-    "src/routerinterp/representations/ipr03_a/lifecycle.py",
-    "modal_jobs/ipr03_a_gpu.py",
+RUNTIME_SOURCE_TREES = (
+    "src/routerinterp",
+    "modal_jobs",
+    "configs",
 )
+RUNTIME_ARTIFACT_TREES = (
+    "execution_records/ipr_03_canonical_directions",
+    "execution_records/ipr_03_prelaunch/controls",
+    "execution_records/ipr_03_calibration/production/archived_checkpoints",
+    "execution_records/t011",
+)
+RUNTIME_ROOT_FILES = ("pyproject.toml",)
 
 
 def required_runtime_files(root: Path | None = None) -> list[str]:
@@ -55,15 +59,28 @@ def required_runtime_files(root: Path | None = None) -> list[str]:
         MEMBERSHIP_PATH,
         T011_PROBES_PATH,
         NATURAL_CONTRAST_PATH,
+        INTEGRATION_P2F1_PATH,
+        INTEGRATION_P2F2_PATH,
+        INTEGRATION_P2F2_FAILURE_PATH,
+        ORIGINAL_PROSPECTIVE_CLOSEOUT,
+        RELATIVE_DOSE_CLOSEOUT,
+        "execution_records/ipr_03_relative/production/CLOSEOUT.md",
+        "execution_records/ipr_03_relative/production/classification.json",
         "execution_records/t011/artifact_hashes.json",
         "execution_records/ipr_03_canonical_directions/canonical_manifest.json",
         "execution_records/ipr_03_prelaunch/controls/control_manifest.json",
         "execution_records/ipr_03_prelaunch/validation_evaluation_plan.json",
         f"{CANONICAL_DIRECTION_DIR}/{TARGET_DIRECTION_NAME}.npy",
         f"{CANONICAL_DIRECTION_DIR}/desperation_versus_other_affect__iter_0_meta.json",
+        "src/routerinterp/representations/ipr03_a/worker.py",
+        "src/routerinterp/representations/ipr03_a/execution.py",
+        "src/routerinterp/representations/ipr03_a/replica_load.py",
+        "modal_jobs/ipr03_a_gpu.py",
     ]
     for name in DISCRIMINANT_DIRECTIONS:
         files.append(f"{CANONICAL_DIRECTION_DIR}/{name}.npy")
+        meta_name = name.replace("_steering", "_meta.json")
+        files.append(f"{CANONICAL_DIRECTION_DIR}/{meta_name}")
     for family in ENSEMBLE_FAMILIES:
         files.append(f"{CONTROL_DIR}/{family}.json")
         for index in range(EXPLORATORY_ENSEMBLE_SIZE):
@@ -72,7 +89,6 @@ def required_runtime_files(root: Path | None = None) -> list[str]:
         (base / CALIBRATION_CARRIED_ROOT).glob("chunk_carried_bf16_incumbent_*.json")
     )
     files.extend(str(path.relative_to(base)) for path in carried)
-    files.extend(RUNTIME_SOURCE_FILES)
     return files
 
 
@@ -86,6 +102,9 @@ def verify_remote_packaging(root: Path | None = None) -> dict[str, Any]:
     required = required_runtime_files(base)
     missing = [rel for rel in required if not (base / rel).is_file()]
     forbidden_listed = [rel for rel in required if _forbidden(rel)]
+    for tree in (*RUNTIME_SOURCE_TREES, *RUNTIME_ARTIFACT_TREES):
+        if not (base / tree).is_dir():
+            missing.append(tree)
     sample = select_exploratory_sample(base)
     n_carried = sum(1 for rel in required if "chunk_carried_bf16_incumbent_" in rel)
     if n_carried != 16:
@@ -128,19 +147,41 @@ def verify_remote_packaging(root: Path | None = None) -> dict[str, Any]:
     }
 
 
+def _copy_tree(source: Path, dest: Path) -> None:
+    if dest.exists():
+        shutil.rmtree(dest)
+    shutil.copytree(
+        source,
+        dest,
+        ignore=shutil.ignore_patterns(
+            "__pycache__",
+            "*.pyc",
+            ".pytest_cache",
+            "authorizations.toml",
+        ),
+    )
+
+
 def verify_isolated_replica(root: Path | None = None) -> dict[str, Any]:
-    """Copy required files into an isolated replica and re-verify completeness."""
+    """Copy the runtime filesystem and execute dependency loading inside it."""
     base = Path(root or repo_root())
     packaging = verify_remote_packaging(base)
     required = list(packaging["required_files"])
     with tempfile.TemporaryDirectory(prefix="ipr03-a-replica-") as tmp:
         replica = Path(tmp) / "replica"
         replica.mkdir()
+        for tree in (*RUNTIME_SOURCE_TREES, *RUNTIME_ARTIFACT_TREES):
+            _copy_tree(base / tree, replica / tree)
+        for rel in RUNTIME_ROOT_FILES:
+            dest = replica / rel
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(base / rel, dest)
         for rel in required:
             source = base / rel
             dest = replica / rel
             dest.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(source, dest)
+            if source.is_file():
+                shutil.copy2(source, dest)
         missing = [rel for rel in required if not (replica / rel).is_file()]
         sealed = [
             str(path.relative_to(replica))
@@ -151,6 +192,26 @@ def verify_isolated_replica(root: Path | None = None) -> dict[str, Any]:
             raise PreflightError(
                 "isolated replica packaging incomplete: "
                 + "; ".join((missing + sealed)[:20])
+            )
+        env = os.environ.copy()
+        env["ROUTERINTERP_ROOT"] = str(replica)
+        env["PYTHONPATH"] = str(replica / "src")
+        completed = subprocess.run(
+            [
+                sys.executable,
+                "-m",
+                "routerinterp.representations.ipr03_a.replica_load",
+            ],
+            cwd=str(replica),
+            env=env,
+            check=False,
+            capture_output=True,
+            text=True,
+        )
+        if completed.returncode != 0:
+            raise PreflightError(
+                "isolated replica dependency loading failed: "
+                + (completed.stderr or completed.stdout)[-2000:]
             )
         previous = os.environ.get("ROUTERINTERP_ROOT")
         os.environ["ROUTERINTERP_ROOT"] = str(replica)
@@ -170,5 +231,6 @@ def verify_isolated_replica(root: Path | None = None) -> dict[str, Any]:
         "n_calibration_carried_chunks": packaging["n_calibration_carried_chunks"],
         "sealed_test_absent": True,
         "sample_record_ids_sha256": SAMPLE_RECORD_IDS_SHA256,
+        "executed_dependency_loading": True,
         "paid_execution_authorized": False,
     }

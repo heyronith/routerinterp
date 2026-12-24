@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 from typing import Any
 
 import numpy as np
@@ -14,6 +15,8 @@ from routerinterp.representations.ipr03_a.fidelity import (
 )
 from routerinterp.representations.ipr03_a.readout import score_independent_readout
 from routerinterp.representations.ipr03_a.replay import (
+    declared_window_keys,
+    full_window_mechanical_integrity,
     mechanical_replay_integrity,
     scientific_replay_correspondence,
 )
@@ -32,7 +35,19 @@ from routerinterp.representations.ipr03_a.spec import (
     INTERVENTION_ITERATION,
     MEASUREMENT_ITERATION,
     N_SIGNED_PERTURBATIONS,
+    PRODUCTION_LOOP_TIMES,
+    REALIZED_COSINE_MIN,
+    REALIZED_NORM_RATIO_MIN,
 )
+from routerinterp.representations.ipr03_r4.engineering_model import (
+    realized_from_intervention_tensors,
+)
+
+
+def _unwrap(model: Any) -> tuple[Any, dict[str, Any] | None]:
+    if hasattr(model, "model") and hasattr(model, "load_meta"):
+        return model.model, dict(model.load_meta)
+    return model, getattr(model, "load_meta", None)
 
 
 def _token_vector(state: Any, token_position: int) -> Any:
@@ -79,6 +94,61 @@ def _score_or_fixture(state: np.ndarray, *, fixture: bool, root: Any) -> dict[st
     )
 
 
+def _archive_gpu_realization(
+    record: Any,
+    *,
+    token_position: int,
+    requested: np.ndarray,
+    require_accepted: bool,
+) -> dict[str, Any]:
+    meta = record.extras.get("intervention_meta") or {}
+    pre = meta.get("pre_intervention_state")
+    post = meta.get("post_intervention_state")
+    if pre is None or post is None:
+        raise PreflightError("intervention metadata lacks pre/post tensors")
+    realized = realized_from_intervention_tensors(
+        _token_vector(pre, token_position),
+        _token_vector(post, token_position),
+        requested,
+    )
+    vector = np.asarray(realized["realized_vector"], dtype=np.float64)
+    realized["realized_sha256"] = hashlib.sha256(
+        np.ascontiguousarray(vector).tobytes()
+    ).hexdigest()
+    if require_accepted and not bool(realized.get("accepted_dose")):
+        raise PreflightError("GPU-realized perturbation failed P2-F2 thresholds")
+    if require_accepted and (
+        float(realized["directional_cosine"]) < REALIZED_COSINE_MIN
+        or float(realized["realized_over_requested"]) < REALIZED_NORM_RATIO_MIN
+    ):
+        raise PreflightError("GPU-realized perturbation is below locked thresholds")
+    return realized
+
+
+def _require_tokens_per_expert(
+    routing: dict[Any, Any],
+    *,
+    keys: list[tuple[str, int, int]],
+    n_experts: int,
+) -> None:
+    import torch
+
+    from routerinterp.instrumentation.routing_override import (
+        recompute_tokens_per_expert,
+    )
+
+    for key in keys:
+        if key not in routing:
+            raise PreflightError("declared clamp/replay site is missing from routing")
+        trace = routing[key]
+        recomputed = recompute_tokens_per_expert(trace.indices, n_experts)
+        observed = trace.tokens_per_expert.to(dtype=recomputed.dtype)
+        if not torch.equal(observed.cpu(), recomputed.cpu()):
+            raise PreflightError(
+                "tokens_per_expert was not recomputed after clamp or replay"
+            )
+
+
 def run_prompt_pack(
     model: Any,
     tokens: Any,
@@ -94,8 +164,17 @@ def run_prompt_pack(
     import torch
 
     from routerinterp.instrumentation.conditions import run_causal_condition
+    from routerinterp.instrumentation.geometry import is_cpu_fixture_model
     from routerinterp.instrumentation.hooks import snapshot_routing
 
+    huginn, load_meta = _unwrap(model)
+    if not fixture:
+        if is_cpu_fixture_model(huginn):
+            raise PreflightError(
+                "production pathway refuses a CPU fixture as the Path-C model"
+            )
+        if int(huginn.cfg.loop_times) != PRODUCTION_LOOP_TIMES:
+            raise PreflightError("production recurrent depth is not the locked 8")
     tok = torch.as_tensor(tokens)
     if tok.ndim == 1:
         tok = tok.unsqueeze(0)
@@ -105,21 +184,28 @@ def run_prompt_pack(
         tok.shape[1] - 1 if story_token_index is None else story_token_index
     )
     token_positions = [token_pos]
-    clamp_layers = clamp_layers_for(model)
-    measure_layers = measurement_layers_for(model)
-    n_experts = int(model.cfg.num_experts)
+    clamp_layers = clamp_layers_for(huginn)
+    measure_layers = measurement_layers_for(huginn)
+    n_experts = int(huginn.cfg.num_experts)
     n_forwards = 0
+    loop_times = int(huginn.cfg.loop_times)
+    window_keys = declared_window_keys(
+        intervention_iteration=INTERVENTION_ITERATION,
+        loop_times=loop_times,
+        clamp_layers=clamp_layers,
+    )
 
     def _run(condition: str, **kwargs: Any) -> Any:
         nonlocal n_forwards
         pack = run_causal_condition(
-            model,
+            huginn,
             tok,
             condition=condition,  # type: ignore[arg-type]
             intervention_iteration=INTERVENTION_ITERATION,
             token_positions=token_positions,
             clamp_layer_ids=clamp_layers,
-            allow_cpu_fixture=True,
+            allow_cpu_fixture=bool(fixture),
+            load_meta=load_meta,
             **kwargs,
         )
         n_forwards += 1
@@ -150,9 +236,9 @@ def run_prompt_pack(
     if not cached_equivalent:
         raise PreflightError("cached condition-A recapture is not equivalent")
 
-    param = next(model.parameters())
+    param = next(huginn.parameters())
     zero = torch.zeros(
-        int(model.cfg.model_dim), device=param.device, dtype=param.dtype
+        int(huginn.cfg.model_dim), device=param.device, dtype=param.dtype
     )
     baseline_routing = snapshot_routing(baseline.routing)
     clamp_self = _run(
@@ -182,6 +268,12 @@ def run_prompt_pack(
     )
     if not clamp_self_ok or not replay_self_ok:
         raise PreflightError("clamp-to-self or replay-to-self identity failed")
+    _require_tokens_per_expert(
+        clamp_self.routing, keys=window_keys, n_experts=n_experts
+    )
+    _require_tokens_per_expert(
+        replay_self.routing, keys=window_keys, n_experts=n_experts
+    )
 
     carried_np = _numpy_state(carried)
     fidelity = require_signed_perturbations(
@@ -285,7 +377,22 @@ def run_prompt_pack(
             cond: _score_or_fixture(states[cond], fixture=fixture, root=root)
             for cond in ("A", "B", "C", "D")
         }
-        mechanical = mechanical_replay_integrity(
+        window_integrity = full_window_mechanical_integrity(
+            observed_c=pack_c.routing,
+            source_a=baseline.routing,
+            observed_d=pack_d.routing,
+            source_b=pack_b.routing,
+            intervention_iteration=INTERVENTION_ITERATION,
+            loop_times=loop_times,
+            clamp_layers=clamp_layers,
+        )
+        _require_tokens_per_expert(
+            pack_c.routing, keys=window_keys, n_experts=n_experts
+        )
+        _require_tokens_per_expert(
+            pack_d.routing, keys=window_keys, n_experts=n_experts
+        )
+        measurement_integrity = mechanical_replay_integrity(
             profile_a=profiles["A"],
             profile_b=profiles["B"],
             profile_c=profiles["C"],
@@ -302,13 +409,23 @@ def run_prompt_pack(
             state_b=states["B"],
             state_d=states["D"],
         )
+        gpu_b = _archive_gpu_realization(
+            pack_b,
+            token_position=token_pos,
+            requested=requested_np,
+            require_accepted=not fixture,
+        )
+        gpu_c = _archive_gpu_realization(
+            pack_c,
+            token_position=token_pos,
+            requested=requested_np,
+            require_accepted=not fixture,
+        )
         override_c = list(pack_c.extras.get("overrides_applied_sites") or [])
         override_d = list(pack_d.extras.get("overrides_applied_sites") or [])
         expected_sites = {
             (iteration, layer)
-            for iteration in range(
-                INTERVENTION_ITERATION + 1, int(model.cfg.loop_times)
-            )
+            for iteration in range(INTERVENTION_ITERATION + 1, loop_times)
             for layer in clamp_layers
         }
         if set(map(tuple, override_c)) != expected_sites:
@@ -339,9 +456,15 @@ def run_prompt_pack(
                     cond: float(readouts[cond]["mean_score"])
                     for cond in ("A", "B", "C", "D")
                 },
+                "readout_method": readouts["A"]["method"],
                 "readout_iteration": H2_H3_READOUT_ITERATION,
-                "mechanical_replay": mechanical,
+                "mechanical_replay": {
+                    **window_integrity,
+                    "measurement_window": measurement_integrity,
+                },
                 "scientific_replay": scientific,
+                "gpu_realized_B": gpu_b,
+                "gpu_realized_C": gpu_c,
                 "override_sites_C": [list(site) for site in override_c],
                 "override_sites_D": [list(site) for site in override_d],
                 "clamp_layers": clamp_layers,
@@ -350,9 +473,15 @@ def run_prompt_pack(
             }
         )
 
+    expected_forwards = 4 + 3 * len(planned)
+    if n_forwards != expected_forwards:
+        raise PreflightError(
+            f"prompt pack executed {n_forwards} forwards, expected {expected_forwards}"
+        )
     return {
         "ok": True,
         "n_forwards": n_forwards,
+        "loop_times": loop_times,
         "cached_A": {
             "state_sha256": state_sha256(carried_np),
             "equivalent_recapture": True,
@@ -363,11 +492,14 @@ def run_prompt_pack(
             "ok": True,
             "n_signed_perturbations": fidelity["n_signed_perturbations"],
             "state_sha256": fidelity["state_sha256"],
+            "positive_and_negative_matched_separately": True,
+            "records": fidelity["records"],
         },
         "clamp_layers": clamp_layers,
         "measurement_layers": list(measure_layers),
         "readout_iteration": H2_H3_READOUT_ITERATION,
         "token_position": token_pos,
+        "pretrained": not fixture,
         "packs": packs,
         "paid_execution_authorized": False,
     }

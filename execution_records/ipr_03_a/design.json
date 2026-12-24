@@ -1,5 +1,5 @@
 {
-  "baseline": "a6b5c24212da6516659a26250fc69f1e4e6ed537",
+  "baseline": "3a590db9e12c4608f1ae5e1e54e2d17246699ac6",
   "campaign_id": "IPR-03-A-exploratory-pilot",
   "controls": {
     "discriminants": [
@@ -23,6 +23,8 @@
     "ceiling_covers_historical_3600s_sequential_peak": false,
     "ceiling_covers_projected_total": true,
     "ceiling_covers_proposed_timeout_sequential_peak": true,
+    "concurrent_all_invocation_reservation_usd": 9.0134136,
+    "concurrent_reservations_exceed_ceiling": true,
     "confirmatory_32_draw_ensembles_not_claimed": true,
     "ensemble_size_per_family": 4,
     "forwards_per_prompt": 154,
@@ -136,8 +138,31 @@
     "planning_ceiling_usd": 4.0,
     "projected_usd_total": 2.414949727497229,
     "proposed_function_timeout_seconds": 1800.0,
+    "runtime_assumptions": {
+      "checkpoint_overhead_fraction": 0.1,
+      "forwards_per_prompt": 154,
+      "loop_times": 8,
+      "model_load_seconds": 44.428648441,
+      "proposed_function_timeout_seconds": 1800.0,
+      "recurrent_core_layers": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "seconds_per_forward_source": "Path-C calibration GPU_SECONDS_PER_FORWARD at locked recurrent depth 8"
+    },
     "scope": "ipr03_a_exploratory_pilot_implementation",
     "seconds_per_forward": 0.7621863453750004,
+    "sequential_execution_required": true,
     "sequential_peak_usd": 3.514693706247691,
     "signed_perturbation_checks_are_cpu_from_cached_A": true,
     "usd_per_second": 0.00071196
@@ -288,7 +313,7 @@
   "ok": true,
   "packaging": {
     "n_calibration_carried_chunks": 16,
-    "n_required_files": 72,
+    "n_required_files": 74,
     "ok": true
   },
   "paid_execution_authorized": false,

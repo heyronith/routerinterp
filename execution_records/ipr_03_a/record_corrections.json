@@ -21,10 +21,20 @@
     "scoring_remains_standardized_logistic": true
   },
   "conditional_recovery_history": {
+    "adjudication": "A deployment-only recovery launch was rejected under the one-attempt rule after FAIL integrity at measured $0.046992. Evaluation never started. The original integrity failure remains permanent.",
+    "automatic_relaunch": false,
     "deployment_only_recovery_launch_rejected": true,
+    "evaluation_started": false,
+    "measured_usd": 0.046992,
     "not_rewritten_as_success": true,
     "one_attempt_rule": true,
-    "relative_dose_evaluation_started": false
+    "original_failure_class": "integrity_failure",
+    "original_outcome": "FAIL",
+    "relative_dose_evaluation_started": false,
+    "scientific_rerun": false,
+    "source_closeout": "execution_records/ipr_03_relative/production/closeout.json",
+    "source_closeout_note": "execution_records/ipr_03_relative/production/CLOSEOUT.md",
+    "terminal_decision": "adjudicate_architecture_replacement_versus_termination"
   },
   "confirmatory_claims": false,
   "desperation_context_limitations": {
@@ -45,6 +55,29 @@
     "locked_dose_l2": 10.559744773938808
   },
   "historical_failures": {
+    "integration_p2f1": {
+      "descriptive_only_because_realizations_failed_p2f2": true,
+      "dose": 0.25,
+      "file_sha256": "8ae51617092fd26167f4f2a7aa35f13eb4fe86cc9cf7328ba311a6fa1fceb144",
+      "p2f1_interpretable_as_accepted_dose": false,
+      "p2f2_control_accepted": false,
+      "p2f2_treatment_accepted": false,
+      "path": "execution_records/ipr_03_integration/production/scientific_failure_analysis/p2f1_by_dose.json",
+      "preserved": true
+    },
+    "integration_p2f2": {
+      "cause": "BF16 quantization of a 0.25 L2 request on authenticated carried states rotates the realized perturbation below cosine 0.95. Realized/requested ratios remain above 0.95.",
+      "dose": 0.25,
+      "failure_file_sha256": "09fc7bc0af91799cfbb148754f0866606106c1e60c869150d75c25d3f09de164",
+      "failure_path": "execution_records/ipr_03_integration/production/interruptions/gpu_0001_p2f2_gate_failure/scientific_gate.json",
+      "file_sha256": "7d6d29b7b1572207b535641a3cbe543302c74e183c97d9d97fd74cd1c66daeca",
+      "gate_criteria_weakened": false,
+      "min_directional_cosine": 0.8433523476233786,
+      "min_realized_over_requested": 1.0184816340359701,
+      "n_rejected_prompts": 8,
+      "path": "execution_records/ipr_03_integration/production/scientific_failure_analysis/p2f2_bf16_diagnosis.json",
+      "preserved": true
+    },
     "prospective": {
       "closeout": "execution_records/ipr_03_prospective/production/closeout.json",
       "failure_class": "numerical_failure",
@@ -53,12 +86,22 @@
       "preserved": true
     },
     "relative_dose": {
+      "app_id": "ap-HsxYHWjQ0PyXe8BukAjZw2",
       "cause": "missing 16 calibration carried-state chunks",
+      "classification": "execution_records/ipr_03_relative/production/classification.json",
+      "classification_outcome": "FAIL",
       "closeout": "execution_records/ipr_03_relative/production/closeout.json",
+      "closeout_note": "execution_records/ipr_03_relative/production/CLOSEOUT.md",
+      "evaluation_started": false,
       "failure_class": "integrity_failure",
+      "function_call_id": "fc-01MAME1JK5AQEWMCVAE5EEW0FW",
       "measured_usd": 0.046992,
+      "n_evaluation_invocations_started": 0,
       "outcome": "FAIL",
-      "preserved": true
+      "preserved": true,
+      "retrieved_file_count": 0,
+      "stop_reason": "numerical preflight aborted before measurements because calibration carried-state archives were not packaged on the remote worker",
+      "taxonomy": "FAIL integrity"
     }
   },
   "ipr03_cleared": false,

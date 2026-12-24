@@ -1,5 +1,5 @@
 {
-  "baseline": "a6b5c24212da6516659a26250fc69f1e4e6ed537",
+  "baseline": "3a590db9e12c4608f1ae5e1e54e2d17246699ac6",
   "dose_l2": 10.559744773938808,
   "ensemble_size_per_family": 4,
   "implementation_complete_pending_audit": true,
@@ -9,12 +9,14 @@
   "ok": true,
   "paid_execution_authorized": false,
   "positive_control_pathway_suspended": true,
+  "production_completion": true,
   "projected_usd": 2.414949727497229,
   "proposed_function_timeout_seconds": 1800.0,
   "scientific_execution": "unexecuted",
   "sealed_test_accessed": false,
   "sequential_peak_usd": 3.514693706247691,
-  "stop": "T013-T016 implementation complete. Stop for research-lead implementation audit and explicit owner expenditure authorization. Do not launch paid execution.",
+  "stop": "T013-T016 production completion is ready for implementation verification. Stop before paid execution for owner authorization.",
   "t013_started": false,
-  "task": "T013-T016"
+  "task": "T013-T016",
+  "timeout_1800s_supported": true
 }

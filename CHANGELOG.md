@@ -4,6 +4,20 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T013–T016 — Production completion (2026-12-24)
+
+- Replaced the refusing launcher, fixture-only worker and incomplete
+  lifecycle with the pinned Path-C Modal machinery, while paid execution
+  remains unauthorized.
+- Bound production scoring to the iteration-2 T011 readout and corrected
+  H2 to downstream B−C and D−A, with H1 natural correspondence and
+  family-specific draw-level contrasts.
+- Matched signed perturbations separately, archived GPU-realized deltas,
+  enforced full-window clamp/replay integrity, and executed isolated
+  replica dependency loading.
+- Corrected the recovery record, preserved integration P2-F1/P2-F2
+  failures, and rechecked 1,800 s sequential reservations against `$4`.
+
 ### T013–T016 — Exploratory causal pilot implementation (2026-12-24)
 
 - Implemented the independently reviewed IPR-03-A pilot under C1–C6,

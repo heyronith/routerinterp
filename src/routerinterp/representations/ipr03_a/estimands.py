@@ -1,4 +1,4 @@
-"""H2 and H3 exploratory estimands."""
+"""H1, H2 and H3 exploratory estimands."""
 
 from __future__ import annotations
 
@@ -7,16 +7,17 @@ from typing import Any
 
 def h2_contrasts(
     *,
-    tvd_b: float,
-    tvd_c: float,
-    tvd_d: float,
-    tvd_a: float,
+    readout_a: float,
+    readout_b: float,
+    readout_c: float,
+    readout_d: float,
     control_bc: list[float],
     control_da: list[float],
 ) -> dict[str, Any]:
-    bc = float(tvd_b) - float(tvd_c)
-    da = float(tvd_d) - float(tvd_a)
-    ca = float(tvd_c) - float(tvd_a)
+    """H2 uses the downstream iteration-2 readout, not routing TVD."""
+    bc = float(readout_b) - float(readout_c)
+    da = float(readout_d) - float(readout_a)
+    ca = float(readout_c) - float(readout_a)
     mean_bc = float(sum(control_bc) / len(control_bc)) if control_bc else 0.0
     mean_da = float(sum(control_da) / len(control_da)) if control_da else 0.0
     return {
@@ -28,6 +29,7 @@ def h2_contrasts(
         "control_relative_B_minus_C": bc - mean_bc,
         "control_relative_D_minus_A": da - mean_da,
         "primary": ["B_minus_C", "D_minus_A"],
+        "outcome": "iteration_2_independent_readout",
     }
 
 

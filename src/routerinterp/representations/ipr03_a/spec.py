@@ -25,7 +25,8 @@ from routerinterp.representations.ipr03_r1.spec import (
     TOKEN_POLICY,
 )
 
-BASELINE = "a6b5c24212da6516659a26250fc69f1e4e6ed537"
+BASELINE = "3a590db9e12c4608f1ae5e1e54e2d17246699ac6"
+AMENDMENT_REVIEW_BASELINE = "a6b5c24212da6516659a26250fc69f1e4e6ed537"
 AMENDMENT_PREP_BASELINE = "856c121baaa67422231cbd169d38d3b8c9d452da"
 TASK_ID = "T013-T016"
 CAMPAIGN_ID = "IPR-03-A-exploratory-pilot"
@@ -45,7 +46,11 @@ PINNED_PATH_C_IMAGE_ID = PINNED_IMAGE_ID
 GPU_APP_NAME = "routerinterp-ipr03-a-exploratory-gpu"
 MODAL_VOLUME_NAME = DEFAULT_MODELS_VOLUME
 MODAL_VOLUME_MOUNT = "/models"
-MODAL_OUTPUT_DIR = "ipr03_a/outputs"
+MODAL_OUTPUT_DIR = f"{MODAL_VOLUME_MOUNT}/ipr03_a/outputs"
+EVALUATION_STAGE = "exploratory_causal_pilot"
+PRODUCTION_LOOP_TIMES = 8
+PRODUCTION_RECURRENT_LAYERS = tuple(range(8, 20))
+SETTLEMENT_WAIT_SECONDS = 60.0
 
 INTERVENTION_ITERATION = SELECTED_ITERATION
 INTERVENTION_SITE = "end_of_core_carried_state_before_input_reinjection"
@@ -174,6 +179,18 @@ FN2_LOCK_PATH = "execution_records/ipr_03_r1/fn2_lock.json"
 NATURAL_CONTRAST_PATH = (
     "execution_records/ipr_03_integration/production/"
     "scientific_failure_analysis/natural_contrasts/corrected_natural_contrasts.json"
+)
+INTEGRATION_P2F1_PATH = (
+    "execution_records/ipr_03_integration/production/"
+    "scientific_failure_analysis/p2f1_by_dose.json"
+)
+INTEGRATION_P2F2_PATH = (
+    "execution_records/ipr_03_integration/production/"
+    "scientific_failure_analysis/p2f2_bf16_diagnosis.json"
+)
+INTEGRATION_P2F2_FAILURE_PATH = (
+    "execution_records/ipr_03_integration/production/interruptions/"
+    "gpu_0001_p2f2_gate_failure/scientific_gate.json"
 )
 
 IDENTITY_FORWARDS_PER_PROMPT = 3  # cached-A recapture, clamp-to-self, replay-to-self
