@@ -1,0 +1,19 @@
+{
+  "authorized_by": "user",
+  "automatic_relaunch": false,
+  "direction_optimization_forbidden": true,
+  "dose_changes_forbidden": true,
+  "execution_commit": "9e8b4d8d12b7888e78c93e3fe4b26e4e1bbf9ae1",
+  "hard_cumulative_ceiling_usd": 16.0,
+  "includes_numerical_preflight": true,
+  "independent_external_approval": true,
+  "ipr03_cleared": false,
+  "ok": true,
+  "prompt_substitutions_forbidden": true,
+  "review_verdict": "Conditions C1-C5 are met for launch. No blockers remain.",
+  "scientific_baseline": "9e8b4d8d12b7888e78c93e3fe4b26e4e1bbf9ae1",
+  "scientific_reruns_forbidden": true,
+  "sealed_test_accessed": false,
+  "t013_started": false,
+  "task": "IPR-03 authorized prospective evaluation"
+}

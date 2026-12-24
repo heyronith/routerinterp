@@ -1,0 +1,15 @@
+{
+  "app_id": "ap-iFSG9tmdWJsKVw7r9qf6cU",
+  "app_id_matched": true,
+  "app_list_state": "stopped",
+  "evidence_app_id": "ap-iFSG9tmdWJsKVw7r9qf6cU",
+  "method": "app.stop+info",
+  "ok": true,
+  "reverified_at_utc": "2026-12-24T08:58:45.371935+00:00",
+  "state": "STOPPED",
+  "stopped_at": "2026-12-24T08:51:11.430083+00:00",
+  "stopped_by": "ronithworks",
+  "tasks": 0,
+  "verified": true,
+  "version": null
+}

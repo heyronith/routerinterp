@@ -1,0 +1,25 @@
+{
+  "automatic_relaunch": false,
+  "cause": "The supervisor was started detached and the launching shell exited; process 70811 died while the Modal app continued.",
+  "evaluation_started": false,
+  "forbidden_actions_not_taken": [
+    "preflight relaunch",
+    "evaluation launch",
+    "dose change",
+    "prompt substitution",
+    "direction optimization"
+  ],
+  "ok": true,
+  "recorded_at_utc": "2026-12-24T08:58:45.371935+00:00",
+  "recovery_actions": [
+    "verified GPU stop",
+    "retrieved volume artifacts",
+    "settled unique Modal billing after explicit --end window",
+    "classified numerical preflight failure"
+  ],
+  "remote_worker_completed": true,
+  "remote_worker_result_ok": false,
+  "scientific_rerun": false,
+  "supervisor_alive_after_launch": false,
+  "supervisor_pid_recorded": 70811
+}

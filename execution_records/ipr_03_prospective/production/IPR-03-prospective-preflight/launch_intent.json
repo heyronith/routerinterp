@@ -1,0 +1,19 @@
+{
+  "campaign_id": "IPR-03-prospective",
+  "ceiling_usd": 16.0,
+  "complete_workload_reserved": true,
+  "invocation_id": "IPR-03-prospective-preflight",
+  "project_ledger": "/private/tmp/routerinterp-r59/results/budget_ledger.json",
+  "project_reservation": {
+    "authoritative": true,
+    "campaign_consumed_usd": 0,
+    "ceiling_usd": 16.0,
+    "ledger_path": "/private/tmp/routerinterp-r59/results/budget_ledger.json",
+    "ok": true,
+    "outstanding_reserved_usd": 0,
+    "projected_usd": 2.7837636,
+    "reserved_usd": 2.7837636
+  },
+  "reservation_usd": 2.7837636,
+  "timeout_reservation_source": "modal_function_timeout_plus_startup_and_scaledown"
+}

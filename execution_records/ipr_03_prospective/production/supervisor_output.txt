@@ -1,0 +1,2 @@
+/private/tmp/routerinterp-r59/modal_jobs/ipr03_prospective_gpu.py:203: DeprecationError: 2025-12-16: The `max_inputs` parameter is deprecated. Please set `single_use_containers=True` instead.
+  registered = app.function(

@@ -1,0 +1,58 @@
+{
+  "classification_from_outcomes_py": {
+    "directional_ok": false,
+    "dominance_ok": false,
+    "failure_class": "numerical_failure",
+    "forbidden_after_unblinding": [
+      "reruns",
+      "dose_changes",
+      "prompt_substitutions",
+      "direction_optimization"
+    ],
+    "integrity_ok": true,
+    "mean_paired_positive": false,
+    "numerical_ok": false,
+    "ok": false,
+    "outcome": "FAIL",
+    "rules": {
+      "FAIL": "Numerical, integrity or directional-effect requirements are not met. Numerical failure is distinct from scientific failure.",
+      "INCONCLUSIVE": "Technically valid results with positive but insufficiently supported effects.",
+      "PASS": "All numerical, integrity, superiority and dominance gates pass."
+    },
+    "superiority_ok": false
+  },
+  "evaluation_aggregate_attempted": true,
+  "evaluation_aggregate_refused": {
+    "message": "prospective aggregation requires chunk results",
+    "type": "PreflightError"
+  },
+  "evaluation_chunks_present": false,
+  "evaluation_invocations_started": 0,
+  "implementation_files": [
+    "src/routerinterp/representations/ipr03_prospective/preflight.py",
+    "src/routerinterp/representations/ipr03_prospective/aggregate.py",
+    "src/routerinterp/representations/ipr03_prospective/dominance.py",
+    "src/routerinterp/representations/ipr03_prospective/outcomes.py"
+  ],
+  "ok": true,
+  "preflight_recompute": {
+    "archived_ok": false,
+    "direction_file_sha256": "4dad340cecfea858075426929631bd87d7b31cea35e6c0d21a5067f44ba8fe1e",
+    "direction_sha_matches_frozen": true,
+    "failures_match_archive": true,
+    "failures_match_result": true,
+    "intervention_packs_executed": false,
+    "max_directional_cosine_delta": 4.440892098500626e-16,
+    "n_failures": 30,
+    "n_perturbations": 4752,
+    "n_prompts": 48,
+    "recomputed_ok": false,
+    "result_ok": false,
+    "row_identity_mismatches": 0,
+    "state_hashes_ok": true
+  },
+  "reason_evaluation_aggregate_not_applicable": "Numerical preflight failed closed. The 12 evaluation invocations were not launched, so there are no evaluation chunks to merge with aggregate.py.",
+  "recorded_at_utc": "2026-12-24T08:56:17.565070+00:00",
+  "requirement": "R1",
+  "scientific_implementation_commit": "9e8b4d8d12b7888e78c93e3fe4b26e4e1bbf9ae1"
+}

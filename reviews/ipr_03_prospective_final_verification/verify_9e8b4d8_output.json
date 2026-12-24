@@ -1,0 +1,78 @@
+{
+ "preflight_on_calibration_states": {
+  "n_states": 16,
+  "dim": 1536,
+  "ok": true,
+  "n_failures": 0,
+  "n_perturbations": 1584,
+  "cpu_seconds": 2.634368419647217,
+  "cpu_seconds_extrapolated_to_48": 7.90310525894165,
+  "by_dose": {
+   "0.6": {
+    "min_cosine": 0.9515593194881351,
+    "min_ratio": 0.9973830922827744,
+    "max_match_rel_error": 0.004178289798005321,
+    "treatment_min_cosine": 0.9558052218533443
+   },
+   "1.125": {
+    "min_cosine": 0.9849763614310062,
+    "min_ratio": 0.9967729620876784,
+    "max_match_rel_error": 0.004336974894166521,
+    "treatment_min_cosine": 0.9856197351476124
+   },
+   "2.0": {
+    "min_cosine": 0.9936090238759837,
+    "min_ratio": 0.9969420013856639,
+    "max_match_rel_error": 0.001806367355375605,
+    "treatment_min_cosine": 0.9954916234540623
+   }
+  }
+ },
+ "breaching_state": {
+  "ok": false,
+  "n_failures": 33,
+  "first_failure": [
+   "treatment P2-F2 failed for scaled at dose 0.6"
+  ]
+ },
+ "worker_preflight_failure": {
+  "raised": "numerical preflight failed before intervention execution",
+  "monitor_status": "numerical_preflight_failed",
+  "intervention_packs_executed": false,
+  "archive_preserved": true,
+  "states_preserved": true
+ },
+ "supervisor_preflight_not_ok": {
+  "launched_stages": [
+   "numerical_preflight"
+  ],
+  "error": "PreflightError: numerical preflight failed; intervention execution is refused"
+ },
+ "supervisor_preflight_raises": {
+  "launched_stages": [
+   "numerical_preflight"
+  ],
+  "error": "PreflightError: numerical preflight failed (simulated)"
+ },
+ "dominance_six_flips_with_control_noise": true,
+ "dominance_five_large_flips": {
+  "ok": false,
+  "loo_ok": true,
+  "n_support": 5
+ },
+ "cost": {
+  "projected_usd_total": 11.827061699583465,
+  "per_invocation_timeout_reservation_usd": 2.7837636,
+  "sequential_peak_outstanding_usd": null,
+  "proposed_ceiling_usd": 16.0,
+  "ceiling_covers_sequential_peak": true,
+  "n_invocations": 13,
+  "preflight_included_in_ceiling": true,
+  "preflight": {
+   "projected_wall_seconds": 89.11495232090002,
+   "projected_usd": 0.06344628145438798,
+   "n_forward_equivalents": 48.0,
+   "n_numerical_perturbations": 4752
+  }
+ }
+}

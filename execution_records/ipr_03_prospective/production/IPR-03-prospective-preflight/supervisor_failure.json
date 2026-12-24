@@ -1,0 +1,13 @@
+{
+  "automatic_relaunch": false,
+  "error": {
+    "message": "numerical preflight failed; intervention execution is refused",
+    "type": "PreflightError"
+  },
+  "evaluation_started": false,
+  "invocation_id": "IPR-03-prospective-preflight",
+  "ok": false,
+  "partial_results_preserved": true,
+  "recorded_during_recovery": true,
+  "supervisor_process_lost_before_local_failure_record": true
+}

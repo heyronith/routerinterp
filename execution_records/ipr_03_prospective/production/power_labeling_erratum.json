@@ -1,0 +1,26 @@
+{
+  "erratum": "joint_power.json lists P2-F2 numerical fidelity and A-D integrity among success_gates, but all_success_gates power models only superiority, dominance, support and direction. Reported all_success_gates power is therefore conditional on numerical and integrity success. This labeling correction changes no gate, spend, or decision rule.",
+  "gates_listed_but_not_modeled_in_all_success_gates_power": [
+    "P2-F2 numerical fidelity",
+    "A-D integrity"
+  ],
+  "gates_modeled_by_all_success_gates_power": [
+    "P2-F1 paired superiority",
+    "leave-one-prompt-out dominance",
+    "six-prompt supporting-effect requirement",
+    "directional mean effect"
+  ],
+  "hashed_methodology_artifacts_modified": false,
+  "joint_power_hash_unchanged": true,
+  "joint_power_sha256": "ab6e71e0ee80ae9619c9b2a18af562480e127cf7662cdddb991e7135cb1f204f",
+  "listed_success_gates": [
+    "P2-F2 numerical fidelity",
+    "A-D integrity",
+    "P2-F1 paired superiority",
+    "leave-one-prompt-out dominance",
+    "six-prompt supporting-effect requirement"
+  ],
+  "observed_campaign_relevance": "The authorized campaign stopped at numerical preflight, before evaluation. The power figures were not used to classify this FAIL numerical outcome.",
+  "recorded_at_utc": "2026-12-24T08:58:45.371935+00:00",
+  "requirement": "R2"
+}

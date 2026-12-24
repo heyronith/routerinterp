@@ -1,0 +1,44 @@
+{
+ "pass_12_flips_each_dose": {
+  "outcome": "PASS",
+  "failure_class": null,
+  "summary_keys_ok": true
+ },
+ "inconclusive_two_flips_at_low_dose": {
+  "outcome": "INCONCLUSIVE",
+  "failure_class": null,
+  "summary_keys_ok": true
+ },
+ "scientific_fail_null_low_dose": {
+  "outcome": "FAIL",
+  "failure_class": "scientific_failure",
+  "summary_keys_ok": true
+ },
+ "scientific_fail_adverse": {
+  "outcome": "FAIL",
+  "failure_class": "scientific_failure",
+  "summary_keys_ok": true
+ },
+ "numerical_fail": {
+  "outcome": "FAIL",
+  "failure_class": "numerical_failure"
+ },
+ "integrity_fail_missing_routing_reproduction": {
+  "outcome": "FAIL",
+  "failure_class": "integrity_failure"
+ },
+ "literal_flags_on_failed_run": {
+  "scientific_gate_validated": true,
+  "raw_measurements_preserved": true
+ }
+}
+{
+ "mean_reinjection_survival": 0.7999999999999999,
+ "n_reinjection_survival": 48,
+ "mean_B_minus_C": 0.025000000000000005,
+ "mean_B_minus_A": 0.025000000000000005,
+ "mean_D_minus_A": 0.02500000000000001,
+ "interaction": 0.0,
+ "C_matches_A_at_measured_sites": true,
+ "B_minus_C_equals_B_minus_A": true
+}

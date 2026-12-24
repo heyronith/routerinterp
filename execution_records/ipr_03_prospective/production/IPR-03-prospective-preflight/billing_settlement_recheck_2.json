@@ -1,0 +1,60 @@
+{
+  "app_id": "ap-iFSG9tmdWJsKVw7r9qf6cU",
+  "measured_usd": 0.05078277,
+  "measured_usd_decimal": "0.05078277",
+  "n_resource_rows": 3,
+  "ok": true,
+  "present": true,
+  "queried_at_utc": "2026-12-24T08:57:19.494189+00:00",
+  "query_window": {
+    "end": "2026-12-25",
+    "resolution": "h",
+    "start": "2026-12-22"
+  },
+  "resource_rows": [
+    {
+      "_profile": "ronithworks",
+      "cost": "0.00760784",
+      "description": "routerinterp-ipr03-prospective-gpu",
+      "environment": "main",
+      "interval_start": "2026-12-24T08:00:00",
+      "object_id": "ap-iFSG9tmdWJsKVw7r9qf6cU",
+      "resource": "Memory"
+    },
+    {
+      "_profile": "ronithworks",
+      "cost": "0.00375889",
+      "description": "routerinterp-ipr03-prospective-gpu",
+      "environment": "main",
+      "interval_start": "2026-12-24T08:00:00",
+      "object_id": "ap-iFSG9tmdWJsKVw7r9qf6cU",
+      "resource": "CPU"
+    },
+    {
+      "_profile": "ronithworks",
+      "cost": "0.03941604",
+      "description": "routerinterp-ipr03-prospective-gpu",
+      "environment": "main",
+      "interval_start": "2026-12-24T08:00:00",
+      "object_id": "ap-iFSG9tmdWJsKVw7r9qf6cU",
+      "resource": "L40S"
+    }
+  ],
+  "source": "modal_billing_unique_object_id_hourly_explicit_end",
+  "uncertain": false,
+  "unique_entry": {
+    "cost_usd": 0.050783,
+    "descriptions": [
+      "routerinterp-ipr03-prospective-gpu"
+    ],
+    "object_id": "ap-iFSG9tmdWJsKVw7r9qf6cU",
+    "profiles": [
+      "ronithworks"
+    ],
+    "resources": [
+      "CPU",
+      "L40S",
+      "Memory"
+    ]
+  }
+}
