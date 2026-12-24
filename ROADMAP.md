@@ -173,15 +173,15 @@ IPR-02 cleared. T009 construct-selection amendment and T010 readiness are execut
 | IPR-03 prospective | Authorized prospective positive-control evaluation | **FAIL numerical** at `9e8b4d8…`; measured `$0.05078277`; closeout `cc0a880…`; IPR-03 **NOT CLEARED** |
 | IPR-03 relative-dose | Relative-dose successor experiment | **FAIL integrity** at `856c121…`; missing 16 calibration carried-state chunks; measured `$0.046992`; independent reviewer approved a conditional recovery; research leadership subsequently suspended it; IPR-03 **NOT CLEARED** |
 | IPR-03-A | Hypothesis-first research amendment (`$0` prep) | Independently reviewed at `a6b5c24…`; **FAIL — REMEDIATION REQUIRED**; review archived; IPR-03 **NOT CLEARED** |
-| T013–T016 | Exploratory causal pilot final launch preparation (`$0`) | **Launch preparation complete** pending verification; Path-C BOS/device/inference handling, GPU-realized matching, H1 family comparisons, incremental archives, six sequential identities and shared ledger; scientific execution unexecuted; paid execution off; stop for owner authorization |
+| T013–T016 | Exploratory causal pilot authorized scientific execution (`$5` ceiling) | Owner authorization recorded; supervisor CLI, validation prompts, scoped retrieval and `$5` reservation checks prepared; scientific execution pending green CI at the launch SHA |
 
 ## Phase 4 — Causal experiments
 
-Exploratory T013–T016 **launch preparation** is complete and awaits research-lead audit plus explicit owner expenditure authorization. Scientific execution has not started. Confirmatory T017–T020, IPR-04 and sealed-test access still require IPR-03 clearance and the existing confirmatory sequence.
+Exploratory T013–T016 owner expenditure authorization is recorded. Scientific execution proceeds only after green CI at the launch SHA. Confirmatory T017–T020, IPR-04 and sealed-test access still require IPR-03 clearance and the existing confirmatory sequence.
 
 | ID | Task | Status |
 | --- | --- | --- |
-| T013 | Activation interventions (F-N2 due before start) | Launch preparation complete; scientific execution unexecuted |
+| T013 | Activation interventions (F-N2 due before start) | Owner authorization recorded; exploratory execution pending green CI |
 | T014 | Cross-loop routing effects | Launch preparation complete; scientific execution unexecuted |
 | T015 | Route freezing | Launch preparation complete; scientific execution unexecuted |
 | T016 | Route replay (F-N3 due before start) | Launch preparation complete; scientific execution unexecuted |

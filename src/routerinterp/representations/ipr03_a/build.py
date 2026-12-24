@@ -58,7 +58,7 @@ def run_ipr03_a_implementation(*, root: Path | None = None) -> dict[str, Any]:
         "ok": True,
         "task": TASK_ID,
         "baseline": design["baseline"],
-        "paid_execution_authorized": False,
+        "paid_execution_authorized": True,
         "t013_started": False,
         "sealed_test_accessed": False,
         "ipr03_cleared": False,
@@ -76,8 +76,8 @@ def run_ipr03_a_implementation(*, root: Path | None = None) -> dict[str, Any]:
         "n_prompts": design["sample"]["n_prompts"],
         "dose_l2": design["dose"]["dose_l2"],
         "stop": (
-            "T013-T016 final launch preparation is ready for implementation "
-            "verification. Stop before paid execution for owner authorization."
+            "T013-T016 exploratory scientific execution is authorized. "
+            "Launch only after green CI at the execution SHA."
         ),
     }
     _write(evidence / "design.json", design)

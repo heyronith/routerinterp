@@ -265,6 +265,39 @@ def analyze_prompt_packs(
             "mechanical_integrity_required": True,
             "confirmatory_replay_pass_claimed": False,
         },
+        "competing_explanations": {
+            "mechanical_replay_integrity_required": True,
+            "scientific_replay_is_not_mechanical_integrity": True,
+            "isotropic_instrument_insensitivity_threshold_tvd": 0.02,
+            "control_families": [
+                "isotropic",
+                "covariance_shaped_discovery_only",
+                "lexical_control_desperation",
+                "lexical_control_relaxation",
+                "non_affective_semantic",
+                "discriminant",
+            ],
+            "notes": [
+                (
+                    "H1 routing effects are interpreted against matched "
+                    "control families and the locked natural-correspondence "
+                    "pattern."
+                ),
+                (
+                    "H2 B-minus-C and D-minus-A are distinguished from the "
+                    "secondary C-minus-A contrast."
+                ),
+                (
+                    "H3 odd effects are directional representation feedback; "
+                    "even effects capture sign-symmetric change."
+                ),
+                (
+                    "Negative or nonsignificant exploratory results remain "
+                    "archived and do not authorize redesign."
+                ),
+            ],
+            "confirmatory_claims": False,
+        },
         "confirmatory_significance_claimed": False,
         "tail_rank_claimed": False,
         "exploratory_only": True,

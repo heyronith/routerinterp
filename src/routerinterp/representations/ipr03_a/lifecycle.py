@@ -23,6 +23,7 @@ from routerinterp.representations.ipr03_a.identity import (
 )
 from routerinterp.representations.ipr03_a.packaging import verify_isolated_replica
 from routerinterp.representations.ipr03_a.spec import (
+    AUTHORIZED_CEILING_USD,
     CAMPAIGN_ID,
     GPU_SCALEDOWN_WINDOW_SECONDS,
     GPU_STARTUP_OVERHEAD_SECONDS,
@@ -100,7 +101,7 @@ class RefusingPilotBackend:
 
 
 class ProductionPilotBackend:
-    """Live Modal backend. Paid execution remains disabled until authorization."""
+    """Live Modal backend for the authorized exploratory campaign."""
 
     contacted_modal = True
 
@@ -225,10 +226,12 @@ def _reserve_stage_ledger(
             if row.get("settled_usd") is None:
                 outstanding += float(row["reserved_usd"])
     if committed > float(ceiling_usd) + 1e-12:
-        raise PreflightError("exploratory reservation exceeds the $4 planning ceiling")
+        raise PreflightError(
+            "exploratory reservation exceeds the $5 authorized ceiling"
+        )
     if outstanding > float(ceiling_usd) + 1e-12:
         raise PreflightError(
-            "outstanding exploratory reservations exceed the $4 planning ceiling"
+            "outstanding exploratory reservations exceed the $5 authorized ceiling"
         )
     ledger["committed_usd"] = committed
     ledger["outstanding_reserved_usd"] = outstanding
@@ -299,7 +302,7 @@ def _reserve_project_ledger(
         if projected > float(ceiling_usd) + 1e-12:
             raise PreflightError(
                 "complete exploratory workload plus outstanding reservations "
-                "exceeds the $4 planning ceiling"
+                "exceeds the $5 authorized ceiling"
             )
         if invocation_id not in ledger.consumed:
             ledger.reserved[invocation_id] = float(reserved_usd)
@@ -345,7 +348,7 @@ def launch_pilot_campaign(
     require_clean_provenance: bool = True,
     stage_ledger: Path | None = None,
     project_ledger: Path | None = None,
-    remote_volume_path: str = "ipr03_a/outputs",
+    remote_volume_path: str | None = None,
     settlement_wait_seconds: float | None = None,
 ) -> dict[str, Any]:
     if payload.get("sealed_test") or SEALED_TEST_ACCESSED:
@@ -370,8 +373,18 @@ def launch_pilot_campaign(
     if not cost["sequential_execution_required"]:
         raise PreflightError("exploratory campaign must remain sequentially reserved")
     reservation_usd = float(cost["per_invocation_timeout_reservation_usd"])
-    ceiling_usd = float(cost["planning_ceiling_usd"])
+    ceiling_usd = float(AUTHORIZED_CEILING_USD)
     invocation_id = str(invocation["invocation_id"])
+    if remote_volume_path is None:
+        remote_volume_path = f"ipr03_a/outputs/{invocation_id}"
+    if remote_volume_path.rstrip("/") == "ipr03_a/outputs":
+        raise PreflightError(
+            "artifact retrieval must be scoped to the individual invocation"
+        )
+    if not str(remote_volume_path).endswith(invocation_id):
+        raise PreflightError(
+            "artifact retrieval path does not match the invocation identity"
+        )
     stage_ledger = Path(stage_ledger or (output_dir / "stage_ledger.json"))
     project_ledger = Path(project_ledger or ledger_path())
     if settlement_wait_seconds is None:
@@ -422,6 +435,7 @@ def launch_pilot_campaign(
             "invocation_id": invocation_id,
             "reservation_usd": reservation_usd,
             "ceiling_usd": ceiling_usd,
+            "remote_volume_path": remote_volume_path,
             "timeout_seconds": PROPOSED_FUNCTION_TIMEOUT_SECONDS,
             "project_ledger": str(project_ledger),
             "project_reservation": project_reservation,
@@ -769,8 +783,14 @@ def supervise_pilot_launch(
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
     invocation = require_canonical_invocation(payload)
+    paid_ok = True
+    if require_paid_authorization:
+        try:
+            require_paid_authorized()
+        except PreflightError:
+            paid_ok = False
     provenance = None
-    if payload.get("git_commit_sha"):
+    if paid_ok and payload.get("git_commit_sha"):
         provenance = bind_committed_provenance(
             payload, require_clean=True, require_fully_clean=False
         )
@@ -795,7 +815,7 @@ def supervise_pilot_launch(
         "automatic_relaunch": False,
     }
     _write(output_dir / "launch_intent.json", intent)
-    if require_paid_authorization or not PAID_EXECUTION_AUTHORIZED:
+    if not paid_ok:
         failure = {
             "ok": False,
             "refused": True,
@@ -804,7 +824,7 @@ def supervise_pilot_launch(
             "automatic_relaunch": False,
         }
         _write(output_dir / "launch_refused.json", failure)
-        refuse_paid_execution()
+        require_paid_authorized()
     return launch_pilot_campaign(
         payload=payload,
         backend=backend,

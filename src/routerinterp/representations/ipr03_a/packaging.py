@@ -78,6 +78,9 @@ def required_runtime_files(root: Path | None = None) -> list[str]:
         "src/routerinterp/representations/ipr03_a/supervise.py",
         "src/routerinterp/representations/ipr03_a/identity.py",
         "src/routerinterp/representations/ipr03_a/tokenize.py",
+        "src/routerinterp/representations/ipr03_a/prompts.py",
+        "src/routerinterp/representations/ipr03_a/ci.py",
+        "src/routerinterp/representations/ipr03_a/closeout.py",
         "modal_jobs/ipr03_a_gpu.py",
     ]
     for name in DISCRIMINANT_DIRECTIONS:

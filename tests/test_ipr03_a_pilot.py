@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 import numpy as np
@@ -34,10 +35,15 @@ from routerinterp.representations.ipr03_a.lifecycle import (
     supervise_pilot_launch,
 )
 from routerinterp.representations.ipr03_a.packaging import verify_isolated_replica
+from routerinterp.representations.ipr03_a.prompts import (
+    authenticate_validation_prompts,
+    load_authenticated_validation_prompts,
+)
 from routerinterp.representations.ipr03_a.records import historical_record_corrections
 from routerinterp.representations.ipr03_a.replay import SCIENTIFIC_REPLAY_CRITERIA
 from routerinterp.representations.ipr03_a.routing import classify_isotropic_sensitivity
 from routerinterp.representations.ipr03_a.spec import (
+    AUTHORIZED_CEILING_USD,
     EXECUTION_COMMAND,
     EXPECTED_DISCOVERY_SD,
     N_SIGNED_PERTURBATIONS,
@@ -295,7 +301,11 @@ class _MockBackend:
         del function_call_id, timeout_seconds
         return {"ok": True, "stage": "exploratory_causal_pilot"}
 
+    def __init__(self) -> None:
+        self.remote_paths: list[str] = []
+
     def volume_get(self, remote: str, dest: Path) -> dict:
+        self.remote_paths.append(remote)
         dest = Path(dest)
         dest.mkdir(parents=True, exist_ok=True)
         (dest / "result.json").write_text(
@@ -355,13 +365,14 @@ def test_production_worker_and_launcher_refuse_paid_and_fixture_privileges(
 
 
 def test_mock_lifecycle_persists_identity_and_settles(tmp_path: Path) -> None:
+    backend = _MockBackend()
     result = launch_pilot_campaign(
         payload={
             "invocation_id": "IPR-03-A-exploratory-pilot-gpu_0000",
             "prompt_start": 0,
             "prompt_count": 4,
         },
-        backend=_MockBackend(),
+        backend=backend,
         output_dir=tmp_path,
         require_paid_authorization=False,
         require_clean_provenance=False,
@@ -375,6 +386,9 @@ def test_mock_lifecycle_persists_identity_and_settles(tmp_path: Path) -> None:
     assert (tmp_path / "launch_identity.json").is_file()
     recovered = recover_without_relaunch(tmp_path)
     assert recovered["relaunch"] is False
+    assert backend.remote_paths == [
+        "ipr03_a/outputs/IPR-03-A-exploratory-pilot-gpu_0000"
+    ]
     runtime = verify_runtime_and_reservations()
     assert runtime["timeout_1800s_supported"] is True
     assert runtime["forwards_per_prompt"] == 154
@@ -502,6 +516,8 @@ def test_campaign_supervisor_refuses_paid_and_binds_command(tmp_path: Path) -> N
             payload={"git_commit_sha": sha},
             output_dir=tmp_path,
             require_clean=False,
+            require_ci=False,
+            require_validation_prompts=False,
         )
     intent = json.loads((tmp_path / "launch_intent.json").read_text(encoding="utf-8"))
     assert intent["execution_command"] == EXECUTION_COMMAND
@@ -527,3 +543,71 @@ def test_campaign_supervisor_refuses_paid_and_binds_command(tmp_path: Path) -> N
         "L6",
         "L7",
     ]
+
+
+def test_authorized_ceiling_and_scoped_retrieval_defaults(tmp_path: Path) -> None:
+    assert AUTHORIZED_CEILING_USD == 5.0
+    runtime = verify_runtime_and_reservations()
+    assert runtime["sequential_peak_usd"] <= AUTHORIZED_CEILING_USD
+    with pytest.raises(PreflightError, match="individual invocation"):
+        launch_pilot_campaign(
+            payload={
+                "invocation_id": "IPR-03-A-exploratory-pilot-gpu_0000",
+                "prompt_start": 0,
+                "prompt_count": 4,
+            },
+            backend=_MockBackend(),
+            output_dir=tmp_path,
+            require_paid_authorization=False,
+            require_clean_provenance=False,
+            remote_volume_path="ipr03_a/outputs",
+        )
+
+
+def test_validation_prompt_loader_authenticates_sample_hashes() -> None:
+    records = Path(
+        os.environ.get("ROUTERINTERP_DEVELOPMENT_RECORDS")
+        or (repo_root() / "data" / "prepared" / "development" / "records.jsonl")
+    )
+    if not records.is_file():
+        pytest.skip("development records are local-only")
+    prompts = load_authenticated_validation_prompts(records_path=records)
+    assert len(prompts) == 24
+    authenticate_validation_prompts({"validation_prompts": prompts})
+    with pytest.raises(PreflightError, match="sealed-test"):
+        authenticate_validation_prompts(
+            {
+                "validation_prompts": prompts,
+                "sealed_test": True,
+            }
+        )
+
+
+def test_authorized_mock_campaign_uses_production_backend_shape(
+    tmp_path: Path,
+) -> None:
+    import subprocess
+
+    sha = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+    backend = _MockBackend()
+    result = supervise_exploratory_campaign(
+        payload={"git_commit_sha": sha},
+        backend=backend,
+        output_dir=tmp_path,
+        require_paid_authorization=False,
+        require_clean=False,
+        require_ci=False,
+        require_validation_prompts=False,
+        execute_invocations=True,
+        stage_ledger=tmp_path / "stage_ledger.json",
+        project_ledger=tmp_path / "project_ledger.json",
+    )
+    assert result["ok"] is True
+    assert result["n_invocations"] == 6
+    assert backend.remote_paths == [
+        f"ipr03_a/outputs/IPR-03-A-exploratory-pilot-gpu_{index:04d}"
+        for index in range(6)
+    ]
+    ledger = json.loads((tmp_path / "stage_ledger.json").read_text(encoding="utf-8"))
+    assert ledger["committed_usd"] == pytest.approx(0.72)
+    assert ledger["committed_usd"] <= AUTHORIZED_CEILING_USD

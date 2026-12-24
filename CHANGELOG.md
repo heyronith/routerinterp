@@ -4,6 +4,14 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T013–T016 — Authorized exploratory scientific execution (2026-12-24)
+
+- Recorded owner authorization and a `$5` cumulative ceiling.
+- Completed the supervisor CLI, authenticated validation-prompt supply,
+  production Modal backend, and per-invocation artifact retrieval.
+- Scientific parameters remain locked. Paid execution is authorized only
+  for this campaign after green CI at the execution SHA.
+
 ### T013–T016 — Final launch preparation (2026-12-24)
 
 - Placed Path-C tokens on the model device, enforced BOS/no-EOS

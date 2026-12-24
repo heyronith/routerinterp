@@ -1,0 +1,21 @@
+{
+  "authorized_by": "user",
+  "automatic_relaunch": false,
+  "authorized_ceiling_usd": 5.0,
+  "baseline": "f06493a86af0b6dd4cc1340383177dc3fd40f6b6",
+  "campaign_id": "IPR-03-A-exploratory-pilot",
+  "dose_l2": 10.559744773938808,
+  "ipr03_cleared": false,
+  "n_directions": 25,
+  "n_forwards": 3696,
+  "n_invocations": 6,
+  "n_prompts": 24,
+  "n_topics": 12,
+  "ok": true,
+  "positive_control_relaunch": false,
+  "scientific_redesign": false,
+  "sealed_test_accessed": false,
+  "t013_confirmatory_started": false,
+  "task": "T013-T016 authorized exploratory scientific execution",
+  "timeout_seconds": 1800
+}

@@ -11,7 +11,7 @@
       "finding": "Replace the refusing GPU launcher, fixture-only worker and incomplete lifecycle with proven Modal production machinery.",
       "id": "F1",
       "implementation": "complete_pending_audit",
-      "paid_execution_authorized": false
+      "paid_execution_authorized": true
     },
     {
       "finding": "Load the authenticated pretrained Path-C Huginn model and use the iteration-2 T011 readout.",

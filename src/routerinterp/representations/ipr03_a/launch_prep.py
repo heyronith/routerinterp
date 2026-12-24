@@ -92,7 +92,7 @@ def launch_prep_findings_matrix() -> dict[str, Any]:
         "sealed_test_accessed": False,
         "rows": rows,
         "stop": (
-            "Final launch preparation is ready for verification. Stop before "
-            "paid execution for owner expenditure approval."
+            "Launch preparation remains archived. Authorized exploratory "
+            "execution proceeds only after green CI at the launch SHA."
         ),
     }

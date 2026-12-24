@@ -1,4 +1,4 @@
-"""CPU and Path-C workers for the exploratory pilot. Paid execution refused."""
+"""CPU and Path-C workers for the exploratory pilot."""
 
 from __future__ import annotations
 
@@ -200,7 +200,7 @@ def run_path_c_worker(
     require_paid_authorization: bool = True,
     fixture_model: Any | None = None,
 ) -> dict[str, Any]:
-    """Production Path-C worker. Refuses paid execution while locks are closed."""
+    """Production Path-C worker. Requires paid authorization and env locks."""
     if payload.get("sealed_test") or SEALED_TEST_ACCESSED:
         refuse_sealed_test()
     if payload.get("t013") and fixture_model is None:
@@ -361,7 +361,7 @@ def run_path_c_worker(
         "scientific_gate_validated": False,
         "sealed_test_accessed": False,
         "t013_started": False,
-        "paid_execution_authorized": False,
+        "paid_execution_authorized": PAID_EXECUTION_AUTHORIZED,
         "contacted_modal": False,
     }
     persist_prompt_measurements(output, archived, complete=True, extra=result)

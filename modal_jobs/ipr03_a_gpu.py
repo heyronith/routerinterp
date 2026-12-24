@@ -1,4 +1,4 @@
-"""Modal GPU entry for the IPR-03-A exploratory pilot. Paid execution refused."""
+"""Modal GPU entry for the IPR-03-A exploratory pilot."""
 
 from __future__ import annotations
 
