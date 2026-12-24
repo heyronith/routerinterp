@@ -17,6 +17,10 @@ from routerinterp.representations.ipr03_a.authorization import (
     require_paid_authorized,
 )
 from routerinterp.representations.ipr03_a.costs import exploratory_cost_estimate
+from routerinterp.representations.ipr03_a.identity import (
+    bind_committed_provenance,
+    require_canonical_invocation,
+)
 from routerinterp.representations.ipr03_a.packaging import verify_isolated_replica
 from routerinterp.representations.ipr03_a.spec import (
     CAMPAIGN_ID,
@@ -338,6 +342,7 @@ def launch_pilot_campaign(
     backend: PilotBackend,
     output_dir: Path,
     require_paid_authorization: bool = True,
+    require_clean_provenance: bool = True,
     stage_ledger: Path | None = None,
     project_ledger: Path | None = None,
     remote_volume_path: str = "ipr03_a/outputs",
@@ -347,6 +352,14 @@ def launch_pilot_campaign(
         refuse_sealed_test()
     if require_paid_authorization:
         require_paid_authorized()
+    invocation = require_canonical_invocation(payload)
+    provenance = None
+    if require_clean_provenance or payload.get("git_commit_sha"):
+        provenance = bind_committed_provenance(
+            payload,
+            require_clean=require_clean_provenance,
+            require_fully_clean=False,
+        )
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
     cost = exploratory_cost_estimate()
@@ -358,7 +371,7 @@ def launch_pilot_campaign(
         raise PreflightError("exploratory campaign must remain sequentially reserved")
     reservation_usd = float(cost["per_invocation_timeout_reservation_usd"])
     ceiling_usd = float(cost["planning_ceiling_usd"])
-    invocation_id = str(payload.get("invocation_id") or f"{CAMPAIGN_ID}-gpu")
+    invocation_id = str(invocation["invocation_id"])
     stage_ledger = Path(stage_ledger or (output_dir / "stage_ledger.json"))
     project_ledger = Path(project_ledger or ledger_path())
     if settlement_wait_seconds is None:
@@ -413,6 +426,9 @@ def launch_pilot_campaign(
             "project_ledger": str(project_ledger),
             "project_reservation": project_reservation,
             "complete_workload_reserved": True,
+            "prompt_start": invocation["prompt_start"],
+            "prompt_count": invocation["prompt_count"],
+            "provenance": provenance,
             "automatic_relaunch": False,
         },
     )
@@ -752,12 +768,21 @@ def supervise_pilot_launch(
         refuse_sealed_test()
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
+    invocation = require_canonical_invocation(payload)
+    provenance = None
+    if payload.get("git_commit_sha"):
+        provenance = bind_committed_provenance(
+            payload, require_clean=True, require_fully_clean=False
+        )
     cost = exploratory_cost_estimate()
     replica = verify_isolated_replica()
     intent = {
         "campaign_id": CAMPAIGN_ID,
-        "invocation_id": payload.get("invocation_id"),
+        "invocation_id": invocation["invocation_id"],
+        "prompt_start": invocation["prompt_start"],
+        "prompt_count": invocation["prompt_count"],
         "git_commit_sha": payload.get("git_commit_sha"),
+        "provenance": provenance,
         "paid_execution_authorized": PAID_EXECUTION_AUTHORIZED,
         "cost": {
             "projected_usd_total": cost["projected_usd_total"],
@@ -785,6 +810,7 @@ def supervise_pilot_launch(
         backend=backend,
         output_dir=output_dir,
         require_paid_authorization=require_paid_authorization,
+        require_clean_provenance=bool(payload.get("git_commit_sha")),
         stage_ledger=stage_ledger,
         project_ledger=project_ledger,
     )

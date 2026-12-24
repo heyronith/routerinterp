@@ -14,7 +14,7 @@
   ],
   "missing": [],
   "n_calibration_carried_chunks": 16,
-  "n_required_files": 74,
+  "n_required_files": 77,
   "ok": true,
   "paid_execution_authorized": false,
   "payload_supplied": [
@@ -49,6 +49,9 @@
     "src/routerinterp/representations/ipr03_a/worker.py",
     "src/routerinterp/representations/ipr03_a/execution.py",
     "src/routerinterp/representations/ipr03_a/replica_load.py",
+    "src/routerinterp/representations/ipr03_a/supervise.py",
+    "src/routerinterp/representations/ipr03_a/identity.py",
+    "src/routerinterp/representations/ipr03_a/tokenize.py",
     "modal_jobs/ipr03_a_gpu.py",
     "execution_records/ipr_03_canonical_directions/directions/calmness_versus_other_affect__iter_0_steering.npy",
     "execution_records/ipr_03_canonical_directions/directions/calmness_versus_other_affect__iter_0_meta.json",

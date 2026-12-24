@@ -15,7 +15,7 @@ The following outcomes remain permanent and are not pooled into a new campaign l
 | `IPR-03-prospective` at `9e8b4d8` | FAIL numerical | `$0.05078277` |
 | `IPR-03-relative` at `bcb0d39`, closeout `856c121` | FAIL integrity | `$0.046992` |
 
-The relative-dose integrity failure is the missing remote packaging of 16 calibration carried-state chunks. A deployment-only recovery launch was rejected under the one-attempt rule. Artifacts, logs and expenditure records stay in place.
+The relative-dose integrity failure is the missing remote packaging of 16 calibration carried-state chunks. The independent reviewer approved a conditional recovery; research leadership subsequently suspended it. Artifacts, logs and expenditure records stay in place.
 
 ## 2. Suspended pathway
 

@@ -23,7 +23,7 @@ This package completes the existing exploratory pilot. It reuses the locked samp
 
 ## Integrity and records
 
-The isolated replica copies the runtime filesystem and executes direction, probe, sample and calibration loading. Historical recovery cites the relative-dose closeout: FAIL integrity, `$0.046992`, evaluation never started, recovery launch rejected. Integration-era P2-F2 dose-0.25 cosine failure and descriptive-only P2-F1 remain preserved.
+The isolated replica copies the runtime filesystem and executes direction, probe, sample and calibration loading. Historical recovery cites the relative-dose closeout: FAIL integrity, `$0.046992`, evaluation never started. The independent reviewer approved a conditional recovery; research leadership subsequently suspended it. Integration-era P2-F2 dose-0.25 cosine failure and descriptive-only P2-F1 remain preserved.
 
 ## Cost
 

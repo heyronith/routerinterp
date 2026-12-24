@@ -15,6 +15,7 @@ from routerinterp.representations.ipr03_a.authorization import (
     refuse_paid_execution,
     require_paid_authorized,
 )
+from routerinterp.representations.ipr03_a.identity import require_canonical_invocation
 from routerinterp.representations.ipr03_a.packaging import required_runtime_files
 from routerinterp.representations.ipr03_a.spec import (
     GPU_APP_NAME,
@@ -24,7 +25,6 @@ from routerinterp.representations.ipr03_a.spec import (
     MODAL_OUTPUT_DIR,
     MODAL_VOLUME_MOUNT,
     MODAL_VOLUME_NAME,
-    N_PROMPTS_PER_INVOCATION,
     PAID_EXECUTION_AUTHORIZED,
     PINNED_PATH_C_IMAGE_ID,
     PROPOSED_FUNCTION_TIMEOUT_SECONDS,
@@ -75,13 +75,15 @@ def gpu_pilot_worker(payload: dict[str, Any]) -> dict[str, Any]:
         raise PreflightError("exploratory pilot refuses sealed-test access")
     require_paid_authorized()
     prepared = dict(payload)
-    invocation_id = str(prepared.get("invocation_id") or "")
-    if not invocation_id:
-        raise PreflightError("exploratory GPU worker requires invocation_id")
+    invocation = require_canonical_invocation(prepared)
+    invocation_id = str(invocation["invocation_id"])
+    prepared["prompt_start"] = int(invocation["prompt_start"])
+    prepared["prompt_count"] = int(invocation["prompt_count"])
     prepared.setdefault("output_dir", f"{MODAL_OUTPUT_DIR}/{invocation_id}")
     prepared.setdefault("root", "/root")
     prepared.setdefault("model_path", f"{MODAL_VOLUME_MOUNT}/moe_huginn/500b")
-    prepared.setdefault("prompt_count", N_PROMPTS_PER_INVOCATION)
+    if prepared.get("directions") is not None:
+        raise PreflightError("production GPU worker refuses caller-supplied directions")
     try:
         result = run_path_c_worker(prepared, require_paid_authorization=True)
         result["volume_commit"] = _commit_pilot_volume()

@@ -149,7 +149,9 @@ def historical_record_corrections(root: Path | None = None) -> dict[str, Any]:
             "original_failure_class": relative.get("failure_class"),
             "measured_usd": RELATIVE_DOSE_SPEND_USD,
             "evaluation_started": False,
-            "deployment_only_recovery_launch_rejected": True,
+            "independent_reviewer_approved_conditional_recovery": True,
+            "research_leadership_suspended_recovery": True,
+            "deployment_only_recovery_executed": False,
             "one_attempt_rule": True,
             "automatic_relaunch": relative.get("automatic_relaunch"),
             "scientific_rerun": relative.get("scientific_rerun"),
@@ -157,10 +159,10 @@ def historical_record_corrections(root: Path | None = None) -> dict[str, Any]:
             "terminal_decision": relative.get("terminal_decision"),
             "not_rewritten_as_success": True,
             "adjudication": (
-                "A deployment-only recovery launch was rejected under the "
-                "one-attempt rule after FAIL integrity at measured $0.046992. "
-                "Evaluation never started. The original integrity failure "
-                "remains permanent."
+                "The independent reviewer approved a conditional recovery after "
+                "FAIL integrity at measured $0.046992. Research leadership "
+                "subsequently suspended that recovery. Evaluation never started. "
+                "The original integrity failure remains permanent."
             ),
         },
         "p2f1_versus_h1": {

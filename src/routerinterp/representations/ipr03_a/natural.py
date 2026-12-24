@@ -112,3 +112,27 @@ def h1_natural_correspondence(
         },
         "confirmatory_significance_claimed": False,
     }
+
+
+def h1_family_natural_correspondence(
+    treatment_shifts: list[Any],
+    family_shifts: dict[str, list[Any]],
+    *,
+    root: Path | None = None,
+) -> dict[str, Any]:
+    treatment = h1_natural_correspondence(treatment_shifts, root=root)
+    families: dict[str, Any] = {}
+    for family, shifts in family_shifts.items():
+        report = h1_natural_correspondence(shifts, root=root)
+        families[family] = {
+            **report,
+            "treatment_minus_family_mean_cosine": float(
+                treatment["mean_cosine"] - report["mean_cosine"]
+            ),
+        }
+    return {
+        "ok": True,
+        "treatment": treatment,
+        "families": families,
+        "confirmatory_significance_claimed": False,
+    }

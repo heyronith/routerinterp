@@ -55,7 +55,7 @@
       "id": "F7",
       "implementation": "complete_pending_audit",
       "p2f2_min_cosine": 0.8433523476233786,
-      "recovery": "A deployment-only recovery launch was rejected under the one-attempt rule after FAIL integrity at measured $0.046992. Evaluation never started. The original integrity failure remains permanent."
+      "recovery": "The independent reviewer approved a conditional recovery after FAIL integrity at measured $0.046992. Research leadership subsequently suspended that recovery. Evaluation never started. The original integrity failure remains permanent."
     },
     {
       "finding": "Verify actual forward counts, recurrent depth, runtime assumptions, checkpointing and cumulative reservations against the $4 ceiling.",

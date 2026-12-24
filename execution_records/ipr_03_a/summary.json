@@ -1,7 +1,8 @@
 {
-  "baseline": "3a590db9e12c4608f1ae5e1e54e2d17246699ac6",
+  "baseline": "76e3d62cb28d58294d55d2823162ca24b171c97e",
   "dose_l2": 10.559744773938808,
   "ensemble_size_per_family": 4,
+  "final_launch_preparation": true,
   "implementation_complete_pending_audit": true,
   "ipr03_cleared": false,
   "n_forward_equivalents": 3696,
@@ -15,7 +16,7 @@
   "scientific_execution": "unexecuted",
   "sealed_test_accessed": false,
   "sequential_peak_usd": 3.514693706247691,
-  "stop": "T013-T016 production completion is ready for implementation verification. Stop before paid execution for owner authorization.",
+  "stop": "T013-T016 final launch preparation is ready for implementation verification. Stop before paid execution for owner authorization.",
   "t013_started": false,
   "task": "T013-T016",
   "timeout_1800s_supported": true

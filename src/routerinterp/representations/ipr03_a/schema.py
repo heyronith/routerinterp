@@ -47,6 +47,10 @@ RAW_DATA_SCHEMA: dict[str, Any] = {
         "scientific_replay": "D-A versus B-A correspondence",
         "gpu_realized_B": "actual BF16 pre/post intervention tensors",
         "gpu_realized_C": "actual BF16 pre/post intervention tensors",
+        "identical_B_C_perturbation": "B and C apply the same treatment delta",
+        "gpu_realized_norm_matching": (
+            "control GPU-realized norms matched to treatment GPU-realized norms"
+        ),
         "readout_method": "t011_l2_logistic_regression",
         "override_sites_C": "post-intervention recurrent-core sites",
         "override_sites_D": "post-intervention recurrent-core sites",
@@ -58,6 +62,8 @@ RAW_DATA_SCHEMA: dict[str, Any] = {
         "bootstrap": "sensitivity only",
         "draw_level_contrasts": True,
         "h1_natural_correspondence": True,
+        "h1_family_control_relative_tvd": True,
+        "h1_family_natural_correspondence": True,
         "h2_family_specific": True,
         "h3_family_specific": True,
         "h2_outcome": "iteration_2_independent_readout",

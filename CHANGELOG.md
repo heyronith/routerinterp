@@ -4,6 +4,19 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T013–T016 — Final launch preparation (2026-12-24)
+
+- Placed Path-C tokens on the model device, enforced BOS/no-EOS
+  tokenization, and executed packs under inference mode.
+- Verified GPU-realized control-norm matching and identical B/C treatment
+  perturbations, and completed H1 family TVD and natural correspondence.
+- Archived prompt measurements incrementally, bound committed provenance,
+  authenticated directions, and required six sequential invocation
+  identities on a shared ledger.
+- Corrected the recovery record: the independent reviewer approved a
+  conditional recovery; research leadership subsequently suspended it.
+- CPU-tested the production call path. Paid execution remains unauthorized.
+
 ### T013–T016 — Production completion (2026-12-24)
 
 - Replaced the refusing launcher, fixture-only worker and incomplete

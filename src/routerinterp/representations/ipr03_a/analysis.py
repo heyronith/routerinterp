@@ -12,7 +12,11 @@ from routerinterp.representations.ipr03_a.estimands import (
     h2_contrasts,
     h3_odd_even,
 )
-from routerinterp.representations.ipr03_a.natural import h1_natural_correspondence
+from routerinterp.representations.ipr03_a.natural import (
+    h1_natural_correspondence,
+    load_natural_reference_pattern,
+    pattern_cosine,
+)
 from routerinterp.representations.ipr03_a.routing import classify_isotropic_sensitivity
 from routerinterp.representations.ipr03_a.stats import (
     aggregate_topic_contrast,
@@ -46,7 +50,11 @@ def analyze_prompt_packs(
     odd_values = []
     even_values = []
     isotropic_tvd = []
+    treatment_tvd = []
     signed_shifts = []
+    family_prompt_cosines: dict[str, list[float]] = {}
+    reference = load_natural_reference_pattern(root)
+    pattern = reference["pattern"]
     replay_cosines = []
     replay_sign = []
     draw_reports: dict[str, Any] = {}
@@ -54,6 +62,8 @@ def analyze_prompt_packs(
     family_h2_da: dict[str, list[float]] = {}
     family_h3_odd: dict[str, list[float]] = {}
     family_h3_even: dict[str, list[float]] = {}
+    family_h1_tvd: dict[str, list[float]] = {}
+    family_h1_draws: dict[str, list[dict[str, Any]]] = {}
     for row in prompt_rows:
         packs = list(row["packs"])
         treat_plus = next(
@@ -83,6 +93,7 @@ def analyze_prompt_packs(
         treatment_da.append(h2["control_relative_D_minus_A"])
         treatment_ca.append(h2["C_minus_A_secondary"])
         signed_shifts.append(treat_plus["signed_shift_B_minus_A"])
+        treatment_tvd.append(float(treat_plus["tvd_vs_A"]["B"]))
         replay_cosines.append(
             float(treat_plus["scientific_replay"]["state_cosine_DA_onto_BA"])
         )
@@ -143,6 +154,24 @@ def analyze_prompt_packs(
             family_h3_even.setdefault(family, []).append(
                 family_feedback["control_relative_even"]
             )
+            family_tvds = [float(pack["tvd_vs_A"]["B"]) for pack in family_packs]
+            family_mean_tvd = float(sum(family_tvds) / len(family_tvds))
+            family_h1_tvd.setdefault(family, []).append(
+                float(treat_plus["tvd_vs_A"]["B"]) - family_mean_tvd
+            )
+            family_h1_draws.setdefault(family, []).append(
+                draw_level_contrasts(float(treat_plus["tvd_vs_A"]["B"]), family_tvds)
+            )
+            family_cosines = []
+            for pack in family_packs:
+                shift = np.asarray(pack["signed_shift_B_minus_A"], dtype=np.float64)
+                if shift.shape == pattern.shape:
+                    family_cosines.append(pattern_cosine(shift, pattern))
+                else:
+                    family_cosines.append(0.0)
+            family_prompt_cosines.setdefault(family, []).append(
+                float(np.mean(family_cosines)) if family_cosines else 0.0
+            )
         iso = [
             pack
             for pack in packs
@@ -161,6 +190,14 @@ def analyze_prompt_packs(
             family: {
                 "B_minus_C": draw_level_contrasts(_readout_bc(treat_plus), draws["bc"]),
                 "D_minus_A": draw_level_contrasts(_readout_da(treat_plus), draws["da"]),
+                "H1_TVD": draw_level_contrasts(
+                    float(treat_plus["tvd_vs_A"]["B"]),
+                    [
+                        float(pack["tvd_vs_A"]["B"])
+                        for pack in controls_plus
+                        if str(pack["family"]) == family
+                    ],
+                ),
             }
             for family, draws in family_draws.items()
         }
@@ -170,11 +207,33 @@ def analyze_prompt_packs(
     natural = h1_natural_correspondence(signed_shifts, root=root)
     return {
         "ok": True,
+        "h1_treatment_tvd": aggregate_topic_contrast(treatment_tvd, topics),
+        "h1_family_control_relative_tvd": {
+            family: aggregate_topic_contrast(values, topics)
+            for family, values in family_h1_tvd.items()
+        },
+        "h1_family_tvd_draws": family_h1_draws,
         "h1_natural_correspondence": {
             **natural,
             "topic_uncertainty": aggregate_topic_contrast(
                 natural["prompt_cosines"], topics
             ),
+            "family_correspondence": {
+                family: {
+                    "mean_cosine": float(np.mean(values)),
+                    "topic_uncertainty": aggregate_topic_contrast(values, topics),
+                    "treatment_minus_family": aggregate_topic_contrast(
+                        [
+                            float(treat) - float(family_value)
+                            for treat, family_value in zip(
+                                natural["prompt_cosines"], values, strict=True
+                            )
+                        ],
+                        topics,
+                    ),
+                }
+                for family, values in family_prompt_cosines.items()
+            },
         },
         "h2_outcome": "iteration_2_independent_readout",
         "h2_B_minus_C": aggregate_topic_contrast(treatment_bc, topics),

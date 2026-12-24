@@ -3,6 +3,8 @@
     "bootstrap": "sensitivity only",
     "confirmatory_significance_claimed": false,
     "draw_level_contrasts": true,
+    "h1_family_control_relative_tvd": true,
+    "h1_family_natural_correspondence": true,
     "h1_natural_correspondence": true,
     "h2_family_specific": true,
     "h2_outcome": "iteration_2_independent_readout",
@@ -22,6 +24,8 @@
     "family": "str",
     "gpu_realized_B": "actual BF16 pre/post intervention tensors",
     "gpu_realized_C": "actual BF16 pre/post intervention tensors",
+    "gpu_realized_norm_matching": "control GPU-realized norms matched to treatment GPU-realized norms",
+    "identical_B_C_perturbation": "B and C apply the same treatment delta",
     "measurement_layers": [
       8,
       9,

@@ -13,8 +13,11 @@ from routerinterp.representations.ipr03_a.authorization import (
     refuse_sealed_test,
     require_paid_authorized,
 )
-from routerinterp.representations.ipr03_a.directions import load_exploratory_directions
+from routerinterp.representations.ipr03_a.directions import (
+    require_production_directions,
+)
 from routerinterp.representations.ipr03_a.execution import run_prompt_pack
+from routerinterp.representations.ipr03_a.identity import require_canonical_invocation
 from routerinterp.representations.ipr03_a.packaging import verify_isolated_replica
 from routerinterp.representations.ipr03_a.prompts import authenticate_validation_prompts
 from routerinterp.representations.ipr03_a.spec import (
@@ -27,6 +30,7 @@ from routerinterp.representations.ipr03_a.spec import (
     PRODUCTION_LOOP_TIMES,
     SEALED_TEST_ACCESSED,
 )
+from routerinterp.representations.ipr03_a.tokenize import tokenize_pilot_prompt
 from routerinterp.representations.ipr03_calibration.numerical import (
     apply_execution_settings,
     freeze_model_parameters,
@@ -50,6 +54,39 @@ def _write(path: Path, payload: dict[str, Any]) -> None:
 
 def _sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _model_cfg(model: Any) -> Any:
+    huginn = model.model if hasattr(model, "model") else model
+    return huginn.cfg
+
+
+def persist_prompt_measurements(
+    output: Path,
+    archived: list[dict[str, Any]],
+    *,
+    complete: bool,
+    extra: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    payload = {
+        "ok": complete,
+        "stage": EVALUATION_STAGE,
+        "n_prompts": len(archived),
+        "prompts": archived,
+        "partial": not complete,
+        "raw_measurements_preserved": bool(archived),
+        "scientific_gate_validated": False,
+        "sealed_test_accessed": False,
+        "t013_started": False,
+        "paid_execution_authorized": False,
+    }
+    if extra:
+        payload.update(extra)
+    prompts_dir = output / "prompts"
+    for record in archived:
+        _write(prompts_dir / f"{record['record_id']}.json", record)
+    _write(output / "raw_measurements.json", payload)
+    return payload
 
 
 def run_cpu_fixture_worker(payload: dict[str, Any]) -> dict[str, Any]:
@@ -133,7 +170,8 @@ def _tokenize_authenticated_prompts(
     prompts: list[dict[str, Any]],
     *,
     model_path: str,
-) -> list[list[int]]:
+    model: Any,
+) -> tuple[list[list[int]], list[dict[str, Any]]]:
     from routerinterp.representations.job import load_pinned_checkpoint_tokenizer
     from routerinterp.representations.t011_r2.t010_reuse import (
         resolve_model_artifact_dir,
@@ -141,13 +179,19 @@ def _tokenize_authenticated_prompts(
 
     artifact = resolve_model_artifact_dir(model_path)
     tokenizer = load_pinned_checkpoint_tokenizer(artifact)
+    max_positions = int(_model_cfg(model).max_positions)
     batches = []
+    records = []
     for row in prompts:
-        ids = tokenizer.encode(row["text"], add_special_tokens=False)
-        if not ids:
-            raise PreflightError("pinned tokenizer produced an empty prompt")
-        batches.append(list(map(int, ids)))
-    return batches
+        tokenized = tokenize_pilot_prompt(
+            row["text"],
+            tokenizer,
+            max_positions=max_positions,
+            pretrained=True,
+        )
+        batches.append(list(tokenized["token_ids"]))
+        records.append(tokenized)
+    return batches, records
 
 
 def run_path_c_worker(
@@ -173,10 +217,28 @@ def run_path_c_worker(
     settings = None
     model, load_meta = load_path_c_model(payload, fixture_model=fixture_model)
     fixture = fixture_model is not None
+    invocation = None
     if not fixture:
         settings = apply_execution_settings()
-    directions = payload.get("directions") or load_exploratory_directions(root)
-    if fixture:
+        invocation = require_canonical_invocation(payload)
+        directions = require_production_directions(payload, root=root)
+        prompts = authenticate_validation_prompts(payload, root=root)
+        start = int(invocation["prompt_start"])
+        count = int(invocation["prompt_count"])
+        selected = prompts[start : start + count]
+        if len(selected) != count:
+            raise PreflightError(
+                "production invocation selected the wrong prompt count"
+            )
+        token_batches, token_records = _tokenize_authenticated_prompts(
+            selected, model_path=str(payload["model_path"]), model=model
+        )
+        prompt_rows = selected
+        dose = EXPECTED_DISCOVERY_SD
+    else:
+        directions = payload.get("directions")
+        if directions is None:
+            raise PreflightError("fixture Path-C worker requires directions")
         tokens = payload.get("token_batches") or payload.get("tokens")
         if tokens is None:
             raise PreflightError("fixture Path-C worker requires token_batches")
@@ -184,6 +246,15 @@ def run_path_c_worker(
             token_batches = [list(map(int, tokens))]
         else:
             token_batches = [list(map(int, batch)) for batch in tokens]
+        token_records = [
+            {
+                "token_ids": batch,
+                "n_tokens": len(batch),
+                "last_token_index": len(batch) - 1,
+                "token_policy": "last_story_token",
+            }
+            for batch in token_batches
+        ]
         prompt_rows = [
             {
                 "record_id": f"fixture-{index}",
@@ -193,25 +264,11 @@ def run_path_c_worker(
             for index in range(len(token_batches))
         ]
         dose = float(payload.get("dose") or 0.25)
-    else:
-        prompts = authenticate_validation_prompts(payload, root=root)
-        start = int(payload.get("prompt_start") or 0)
-        count = int(payload.get("prompt_count") or N_PROMPTS_PER_INVOCATION)
-        selected = prompts[start : start + count]
-        if len(selected) != count:
-            raise PreflightError(
-                "production invocation selected the wrong prompt count"
-            )
-        token_batches = _tokenize_authenticated_prompts(
-            selected, model_path=str(payload["model_path"])
-        )
-        prompt_rows = selected
-        dose = EXPECTED_DISCOVERY_SD
-    archived = []
+    archived: list[dict[str, Any]] = []
     n_forwards = 0
     try:
-        for index, (row, tokens) in enumerate(
-            zip(prompt_rows, token_batches, strict=True)
+        for index, (row, tokens, token_meta) in enumerate(
+            zip(prompt_rows, token_batches, token_records, strict=True)
         ):
             packed = run_prompt_pack(
                 model,
@@ -227,9 +284,20 @@ def run_path_c_worker(
                 "record_id": row["record_id"],
                 "topic": row["topic"],
                 "text_sha256": row.get("text_sha256"),
+                "tokenization": token_meta,
                 **packed,
             }
             archived.append(record)
+            persist_prompt_measurements(
+                output,
+                archived,
+                complete=False,
+                extra={
+                    "n_forwards": n_forwards,
+                    "invocation_id": payload.get("invocation_id"),
+                    "git_commit_sha": payload.get("git_commit_sha"),
+                },
+            )
             write_chunk_checkpoint(
                 output / "checkpoints",
                 chunk_id=f"prompt_{index:04d}",
@@ -237,20 +305,35 @@ def run_path_c_worker(
                     "record_id": row["record_id"],
                     "n_forwards": packed["n_forwards"],
                     "cached_A": packed["cached_A"],
+                    "prompt_path": f"prompts/{row['record_id']}.json",
+                    "n_packs": len(packed["packs"]),
+                    "raw_measurements_preserved": True,
                 },
             )
     except Exception as exc:
+        partial = persist_prompt_measurements(
+            output,
+            archived,
+            complete=False,
+            extra={
+                "n_forwards": n_forwards,
+                "error": {"type": type(exc).__name__, "message": str(exc)},
+            },
+        )
         failure = {
             "ok": False,
             "stage": EVALUATION_STAGE,
             "error": {"type": type(exc).__name__, "message": str(exc)},
-            "raw_measurements_preserved": False,
+            "n_prompts_preserved": len(archived),
+            "raw_measurements_preserved": bool(archived),
+            "partial": True,
             "scientific_gate_validated": False,
             "sealed_test_accessed": False,
             "t013_started": False,
         }
         _write(output / "result.json", failure)
         _write(output / "worker_failure.json", failure)
+        _write(output / "raw_measurements.json", {**partial, **failure})
         _write(output / "monitor.json", {"stage": EVALUATION_STAGE, "status": "failed"})
         raise
     result = {
@@ -271,14 +354,17 @@ def run_path_c_worker(
         "load_meta": load_meta,
         "execution_settings": settings,
         "peak_memory": measure_peak_memory() if not fixture else None,
+        "invocation": invocation,
+        "git_commit_sha": payload.get("git_commit_sha"),
         "raw_measurements_preserved": True,
+        "partial": False,
         "scientific_gate_validated": False,
         "sealed_test_accessed": False,
         "t013_started": False,
         "paid_execution_authorized": False,
         "contacted_modal": False,
     }
-    _write(output / "raw_measurements.json", result)
+    persist_prompt_measurements(output, archived, complete=True, extra=result)
     _write(output / "result.json", result)
     if not fixture and len(archived) not in {N_PROMPTS_PER_INVOCATION, N_PROMPTS}:
         raise PreflightError("production worker archived an unexpected prompt count")
@@ -288,6 +374,10 @@ def run_path_c_worker(
         "raw_measurements.json": _sha256(output / "raw_measurements.json"),
         "result.json": _sha256(output / "result.json"),
     }
+    for record in archived:
+        hashes[f"prompts/{record['record_id']}.json"] = _sha256(
+            output / "prompts" / f"{record['record_id']}.json"
+        )
     _write(output / "evidence_hashes.json", hashes)
     _write(
         output / "monitor.json",

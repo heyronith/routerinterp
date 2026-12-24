@@ -17,6 +17,7 @@ from routerinterp.representations.ipr03_a.design import (
     exploratory_design,
 )
 from routerinterp.representations.ipr03_a.findings import production_findings_matrix
+from routerinterp.representations.ipr03_a.launch_prep import launch_prep_findings_matrix
 from routerinterp.representations.ipr03_a.packaging import (
     verify_isolated_replica,
     verify_remote_packaging,
@@ -51,6 +52,7 @@ def run_ipr03_a_implementation(*, root: Path | None = None) -> dict[str, Any]:
     cost = exploratory_cost_estimate()
     runtime = verify_runtime_and_reservations()
     findings = production_findings_matrix()
+    launch_prep = launch_prep_findings_matrix()
     readout = readout_distinctness_report(base)
     summary = {
         "ok": True,
@@ -68,12 +70,13 @@ def run_ipr03_a_implementation(*, root: Path | None = None) -> dict[str, Any]:
         "n_forward_equivalents": cost["n_forward_equivalents"],
         "proposed_function_timeout_seconds": cost["proposed_function_timeout_seconds"],
         "production_completion": True,
+        "final_launch_preparation": True,
         "timeout_1800s_supported": runtime["timeout_1800s_supported"],
         "ensemble_size_per_family": design["controls"]["ensemble_size_per_family"],
         "n_prompts": design["sample"]["n_prompts"],
         "dose_l2": design["dose"]["dose_l2"],
         "stop": (
-            "T013-T016 production completion is ready for implementation "
+            "T013-T016 final launch preparation is ready for implementation "
             "verification. Stop before paid execution for owner authorization."
         ),
     }
@@ -83,6 +86,7 @@ def run_ipr03_a_implementation(*, root: Path | None = None) -> dict[str, Any]:
     _write(evidence / "cost_estimate.json", cost)
     _write(evidence / "runtime_verification.json", runtime)
     _write(evidence / "production_findings_matrix.json", findings)
+    _write(evidence / "launch_prep_findings_matrix.json", launch_prep)
     _write(evidence / "packaging.json", packaging)
     _write(evidence / "replica.json", replica)
     _write(evidence / "acceptance.json", acceptance_and_go_nogo())

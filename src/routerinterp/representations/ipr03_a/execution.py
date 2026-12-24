@@ -37,6 +37,7 @@ from routerinterp.representations.ipr03_a.spec import (
     N_SIGNED_PERTURBATIONS,
     PRODUCTION_LOOP_TIMES,
     REALIZED_COSINE_MIN,
+    REALIZED_NORM_MATCH_ATOL_FRAC,
     REALIZED_NORM_RATIO_MIN,
 )
 from routerinterp.representations.ipr03_r4.engineering_model import (
@@ -115,6 +116,9 @@ def _archive_gpu_realization(
     realized["realized_sha256"] = hashlib.sha256(
         np.ascontiguousarray(vector).tobytes()
     ).hexdigest()
+    realized["requested_sha256"] = hashlib.sha256(
+        np.ascontiguousarray(np.asarray(requested, dtype=np.float64)).tobytes()
+    ).hexdigest()
     if require_accepted and not bool(realized.get("accepted_dose")):
         raise PreflightError("GPU-realized perturbation failed P2-F2 thresholds")
     if require_accepted and (
@@ -149,6 +153,129 @@ def _require_tokens_per_expert(
             )
 
 
+def _place_tokens(huginn: Any, tokens: Any) -> Any:
+    import torch
+
+    device = next(huginn.parameters()).device
+    tok = torch.as_tensor(tokens, dtype=torch.long, device=device)
+    if tok.ndim == 1:
+        tok = tok.unsqueeze(0)
+    if tok.ndim != 2 or int(tok.shape[0]) != 1:
+        raise PreflightError("pilot packs require batch size 1")
+    if tok.device != device:
+        raise PreflightError(
+            f"token device {tok.device} != model device {device}"
+        )
+    return tok
+
+
+def _require_identical_bc_perturbations(
+    gpu_b: dict[str, Any],
+    gpu_c: dict[str, Any],
+    requested: np.ndarray,
+) -> dict[str, Any]:
+    requested_sha = hashlib.sha256(
+        np.ascontiguousarray(np.asarray(requested, dtype=np.float64)).tobytes()
+    ).hexdigest()
+    left = np.asarray(gpu_b["realized_vector"], dtype=np.float64)
+    right = np.asarray(gpu_c["realized_vector"], dtype=np.float64)
+    if gpu_b.get("requested_sha256") != requested_sha:
+        raise PreflightError("condition B requested perturbation hash mismatch")
+    if gpu_c.get("requested_sha256") != requested_sha:
+        raise PreflightError("condition C requested perturbation hash mismatch")
+    if not np.array_equal(left, right):
+        raise PreflightError("B and C treatment perturbations are not identical")
+    if gpu_b.get("realized_sha256") != gpu_c.get("realized_sha256"):
+        raise PreflightError("B and C realized perturbation hashes differ")
+    return {
+        "ok": True,
+        "identical_B_C": True,
+        "requested_sha256": requested_sha,
+        "realized_sha256": gpu_b["realized_sha256"],
+        "realized_norm_B": float(gpu_b["realized_norm"]),
+        "realized_norm_C": float(gpu_c["realized_norm"]),
+    }
+
+
+def verify_gpu_realized_norm_matching(
+    packs: list[dict[str, Any]],
+    *,
+    require: bool,
+    atol_frac: float = REALIZED_NORM_MATCH_ATOL_FRAC,
+) -> dict[str, Any]:
+    by_sign: dict[str, Any] = {}
+    for sign in (1.0, -1.0):
+        treatments = [
+            pack
+            for pack in packs
+            if pack.get("is_treatment") and float(pack["sign"]) == sign
+        ]
+        controls = [
+            pack
+            for pack in packs
+            if (not pack.get("is_treatment")) and float(pack["sign"]) == sign
+        ]
+        if not treatments or not controls:
+            by_sign[str(int(sign))] = {
+                "ok": False,
+                "skipped": True,
+                "reason": "incomplete signed packs",
+            }
+            continue
+        treatment = treatments[0]
+        matched_controls = []
+        sign_ok = True
+        for condition in ("B", "C"):
+            treatment_norm = float(
+                treatment[f"gpu_realized_{condition}"]["realized_norm"]
+            )
+            rows = []
+            condition_ok = True
+            for control in controls:
+                control_norm = float(
+                    control[f"gpu_realized_{condition}"]["realized_norm"]
+                )
+                rel = abs(control_norm - treatment_norm) / max(treatment_norm, 1e-12)
+                matched = rel <= float(atol_frac)
+                condition_ok = condition_ok and matched
+                rows.append(
+                    {
+                        "direction": control["direction"],
+                        "family": control["family"],
+                        "condition": condition,
+                        "treatment_realized_norm": treatment_norm,
+                        "control_realized_norm": control_norm,
+                        "rel_norm_error": rel,
+                        "matched": matched,
+                    }
+                )
+            sign_ok = sign_ok and condition_ok
+            matched_controls.extend(rows)
+        by_sign[str(int(sign))] = {
+            "ok": sign_ok,
+            "skipped": False,
+            "n_controls": len(controls),
+            "n_matched_rows": sum(1 for row in matched_controls if row["matched"]),
+            "n_rows": len(matched_controls),
+            "controls": matched_controls,
+        }
+    complete = all(not item.get("skipped") for item in by_sign.values())
+    ok = complete and all(item.get("ok") for item in by_sign.values())
+    if require and not ok:
+        raise PreflightError(
+            "GPU-realized control norms are not matched to GPU-realized "
+            "treatment norms"
+        )
+    return {
+        "ok": ok,
+        "complete": complete,
+        "atol_frac": float(atol_frac),
+        "matching_source": "gpu_realized_pre_post_tensors",
+        "by_sign": by_sign,
+        "positive_and_negative_matched_separately": True,
+    }
+
+
 def run_prompt_pack(
     model: Any,
     tokens: Any,
@@ -163,6 +290,34 @@ def run_prompt_pack(
     """Compute A once, verify identities and 50 perturbations, then run B–D."""
     import torch
 
+    with torch.inference_mode():
+        if not torch.is_inference_mode_enabled():
+            raise PreflightError("pilot pack execution requires torch.inference_mode")
+        return _run_prompt_pack_inference(
+            model,
+            tokens,
+            directions,
+            dose=dose,
+            fixture=fixture,
+            root=root,
+            story_token_index=story_token_index,
+            max_signed_packs=max_signed_packs,
+        )
+
+
+def _run_prompt_pack_inference(
+    model: Any,
+    tokens: Any,
+    directions: list[dict[str, Any]],
+    *,
+    dose: float,
+    fixture: bool = False,
+    root: Any = None,
+    story_token_index: int | None = None,
+    max_signed_packs: int | None = None,
+) -> dict[str, Any]:
+    import torch
+
     from routerinterp.instrumentation.conditions import run_causal_condition
     from routerinterp.instrumentation.geometry import is_cpu_fixture_model
     from routerinterp.instrumentation.hooks import snapshot_routing
@@ -175,11 +330,7 @@ def run_prompt_pack(
             )
         if int(huginn.cfg.loop_times) != PRODUCTION_LOOP_TIMES:
             raise PreflightError("production recurrent depth is not the locked 8")
-    tok = torch.as_tensor(tokens)
-    if tok.ndim == 1:
-        tok = tok.unsqueeze(0)
-    if tok.ndim != 2 or int(tok.shape[0]) != 1:
-        raise PreflightError("pilot packs require batch size 1")
+    tok = _place_tokens(huginn, tokens)
     token_pos = int(
         tok.shape[1] - 1 if story_token_index is None else story_token_index
     )
@@ -421,6 +572,9 @@ def run_prompt_pack(
             requested=requested_np,
             require_accepted=not fixture,
         )
+        identical_bc = _require_identical_bc_perturbations(
+            gpu_b, gpu_c, requested_np
+        )
         override_c = list(pack_c.extras.get("overrides_applied_sites") or [])
         override_d = list(pack_d.extras.get("overrides_applied_sites") or [])
         expected_sites = {
@@ -465,6 +619,7 @@ def run_prompt_pack(
                 "scientific_replay": scientific,
                 "gpu_realized_B": gpu_b,
                 "gpu_realized_C": gpu_c,
+                "identical_B_C_perturbation": identical_bc,
                 "override_sites_C": [list(site) for site in override_c],
                 "override_sites_D": [list(site) for site in override_d],
                 "clamp_layers": clamp_layers,
@@ -478,10 +633,19 @@ def run_prompt_pack(
         raise PreflightError(
             f"prompt pack executed {n_forwards} forwards, expected {expected_forwards}"
         )
+    gpu_matching = verify_gpu_realized_norm_matching(
+        packs,
+        require=max_signed_packs is None,
+    )
     return {
         "ok": True,
         "n_forwards": n_forwards,
         "loop_times": loop_times,
+        "inference_mode": True,
+        "tokens_placed_on_model_device": True,
+        "token_device": str(tok.device),
+        "model_device": str(next(huginn.parameters()).device),
+        "gpu_realized_norm_matching": gpu_matching,
         "cached_A": {
             "state_sha256": state_sha256(carried_np),
             "equivalent_recapture": True,

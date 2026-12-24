@@ -1,8 +1,8 @@
 # T013–T016 — Exploratory causal pilot implementation
 
-**Status:** Production completion pending audit. Scientific execution unexecuted.  
-**Baseline:** `3a590db9e12c4608f1ae5e1e54e2d17246699ac6`  
-**Production completion:** `docs/IPR-03-A_PRODUCTION_COMPLETION.md`
+**Status:** Final launch preparation pending audit. Scientific execution unexecuted.  
+**Baseline:** `76e3d62cb28d58294d55d2823162ca24b171c97e`  
+**Launch preparation:** `docs/IPR-03-A_LAUNCH_PREPARATION.md`
 **Paid execution:** unauthorized. `$4` is a planning ceiling only.
 
 This package implements the independently reviewed IPR-03-A pilot under conditions C1–C6. It does not launch GPU work, open the sealed test partition, relaunch the suspended positive-control pathway, or make confirmatory claims.
@@ -46,7 +46,7 @@ Itemized forwards: 24 prompts × (A + cached-A recapture + clamp-to-self + repla
 
 ## Record corrections
 
-Historical prospective FAIL numerical and relative-dose FAIL integrity remain permanent. The rejected deployment-only recovery launch stays rejected. Distinctness uses activation-space `coef / scale`. Natural-contrast file SHA-256 `9f3c41f6…` and content SHA-256 `b321ae41…` are discovery-only references with matching attrition disclosed. Dose `10.5597` is 1.0× all-category discovery SD and about 0.74× desperation-only discovery SD. Claims are restricted to the sampled desperation prompts.
+Historical prospective FAIL numerical and relative-dose FAIL integrity remain permanent. The independent reviewer approved a conditional recovery; research leadership subsequently suspended it. Distinctness uses activation-space `coef / scale`. Natural-contrast file SHA-256 `9f3c41f6…` and content SHA-256 `b321ae41…` are discovery-only references with matching attrition disclosed. Dose `10.5597` is 1.0× all-category discovery SD and about 0.74× desperation-only discovery SD. Claims are restricted to the sampled desperation prompts.
 
 ## Stop
 

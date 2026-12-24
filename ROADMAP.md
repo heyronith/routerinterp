@@ -171,20 +171,20 @@ IPR-02 cleared. T009 construct-selection amendment and T010 readiness are execut
 | IPR-03-R4 | Authorized production implementation (`$0`) | **Implementation complete (prep)** — T008/T010/T011 reuse; Path-C GPU + parallel CPU; dual locks; lifecycle; acceptance `tests/test_ipr03_r4_acceptance.py`; benchmark entrypoints not executed; evidence `execution_records/ipr_03_r4/`; stop for principal-scientist audit; paid auth off; IPR-03 **NOT CLEARED** |
 | IPR-03-R4.1 | Production integration corrections (`$0`) | T007-aligned Path-C adapter tested on miniature Huginn; authorized benchmark lifecycle paths; bounded chunks; T011-R2 reservation, watchdogs, billing and retrieval; authenticated production manifests; methodology lock without precomputed ensemble hash; evidence `execution_records/ipr_03_r4_1/`; IPR-03 **NOT CLEARED** |
 | IPR-03 prospective | Authorized prospective positive-control evaluation | **FAIL numerical** at `9e8b4d8…`; measured `$0.05078277`; closeout `cc0a880…`; IPR-03 **NOT CLEARED** |
-| IPR-03 relative-dose | Relative-dose successor experiment | **FAIL integrity** at `856c121…`; missing 16 calibration carried-state chunks; measured `$0.046992`; recovery launch rejected; IPR-03 **NOT CLEARED** |
+| IPR-03 relative-dose | Relative-dose successor experiment | **FAIL integrity** at `856c121…`; missing 16 calibration carried-state chunks; measured `$0.046992`; independent reviewer approved a conditional recovery; research leadership subsequently suspended it; IPR-03 **NOT CLEARED** |
 | IPR-03-A | Hypothesis-first research amendment (`$0` prep) | Independently reviewed at `a6b5c24…`; **FAIL — REMEDIATION REQUIRED**; review archived; IPR-03 **NOT CLEARED** |
-| T013–T016 | Exploratory causal pilot production completion (`$0`) | **Implementation complete** pending verification; Path-C worker, Modal lifecycle, readout H2, signed matching, full-window replay, replica loading and `$4` reservation checks; scientific execution unexecuted; paid execution off; stop for owner authorization |
+| T013–T016 | Exploratory causal pilot final launch preparation (`$0`) | **Launch preparation complete** pending verification; Path-C BOS/device/inference handling, GPU-realized matching, H1 family comparisons, incremental archives, six sequential identities and shared ledger; scientific execution unexecuted; paid execution off; stop for owner authorization |
 
 ## Phase 4 — Causal experiments
 
-Exploratory T013–T016 **implementation** is complete and awaits research-lead audit plus explicit owner expenditure authorization. Scientific execution has not started. Confirmatory T017–T020, IPR-04 and sealed-test access still require IPR-03 clearance and the existing confirmatory sequence.
+Exploratory T013–T016 **launch preparation** is complete and awaits research-lead audit plus explicit owner expenditure authorization. Scientific execution has not started. Confirmatory T017–T020, IPR-04 and sealed-test access still require IPR-03 clearance and the existing confirmatory sequence.
 
 | ID | Task | Status |
 | --- | --- | --- |
-| T013 | Activation interventions (F-N2 due before start) | Implementation complete; scientific execution unexecuted |
-| T014 | Cross-loop routing effects | Implementation complete; scientific execution unexecuted |
-| T015 | Route freezing | Implementation complete; scientific execution unexecuted |
-| T016 | Route replay (F-N3 due before start) | Implementation complete; scientific execution unexecuted |
+| T013 | Activation interventions (F-N2 due before start) | Launch preparation complete; scientific execution unexecuted |
+| T014 | Cross-loop routing effects | Launch preparation complete; scientific execution unexecuted |
+| T015 | Route freezing | Launch preparation complete; scientific execution unexecuted |
+| T016 | Route replay (F-N3 due before start) | Launch preparation complete; scientific execution unexecuted |
 | T017 | Scientific pilot conclusions, go/no-go, and **tagged confirmatory protocol lock** (test partition remains sealed) | Not started |
 | IPR-04 | Phase 4 external review of pilot evidence **and the confirmatory lock** | Pending (after T017) |
 

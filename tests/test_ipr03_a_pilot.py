@@ -16,13 +16,17 @@ from routerinterp.representations.ipr03_a.analysis import analyze_prompt_packs
 from routerinterp.representations.ipr03_a.authorization import refuse_paid_execution
 from routerinterp.representations.ipr03_a.build import run_ipr03_a_implementation
 from routerinterp.representations.ipr03_a.costs import verify_runtime_and_reservations
-from routerinterp.representations.ipr03_a.directions import load_exploratory_directions
+from routerinterp.representations.ipr03_a.directions import (
+    load_exploratory_directions,
+    require_production_directions,
+)
 from routerinterp.representations.ipr03_a.dose import load_calibration_states
 from routerinterp.representations.ipr03_a.estimands import h3_odd_even
 from routerinterp.representations.ipr03_a.execution import run_prompt_pack
 from routerinterp.representations.ipr03_a.fidelity import (
     check_signed_perturbations_from_cached_a,
 )
+from routerinterp.representations.ipr03_a.identity import canonical_invocations
 from routerinterp.representations.ipr03_a.lifecycle import (
     RefusingPilotBackend,
     launch_pilot_campaign,
@@ -34,6 +38,7 @@ from routerinterp.representations.ipr03_a.records import historical_record_corre
 from routerinterp.representations.ipr03_a.replay import SCIENTIFIC_REPLAY_CRITERIA
 from routerinterp.representations.ipr03_a.routing import classify_isotropic_sensitivity
 from routerinterp.representations.ipr03_a.spec import (
+    EXECUTION_COMMAND,
     EXPECTED_DISCOVERY_SD,
     N_SIGNED_PERTURBATIONS,
 )
@@ -41,10 +46,15 @@ from routerinterp.representations.ipr03_a.stats import (
     aggregate_topic_contrast,
     draw_level_contrasts,
 )
+from routerinterp.representations.ipr03_a.supervise import (
+    supervise_exploratory_campaign,
+)
+from routerinterp.representations.ipr03_a.tokenize import tokenize_pilot_prompt
 from routerinterp.representations.ipr03_a.worker import (
     run_cpu_fixture_worker,
     run_path_c_worker,
 )
+from routerinterp.representations.tokenize import tokenize_narrative
 from routerinterp.runtime.config import tiny_fixture_config
 from routerinterp.runtime.fixtures import build_tiny_huginn
 
@@ -133,7 +143,10 @@ def test_cpu_fixture_pathway_identities_and_clamp_window() -> None:
     assert result["measurement_layers"] == [2, 3, 4]
     assert result["readout_iteration"] == 2
     assert result["contacted_modal"] is False
+    assert result["inference_mode"] is True
+    assert result["tokens_placed_on_model_device"] is True
     pack = result["packs"][0]
+    assert pack["identical_B_C_perturbation"]["identical_B_C"] is True
     assert pack["mechanical_replay"]["ok"] is True
     assert pack["mechanical_replay"]["n_declared_sites"] == 9
     assert pack["scientific_replay"]["kind"] == "scientific_replay_correspondence"
@@ -173,6 +186,9 @@ def test_full_fixture_pack_supports_exploratory_analysis() -> None:
     assert analysis["h2_outcome"] == "iteration_2_independent_readout"
     assert analysis["h2_B_minus_C"]["primary"]["n_topics"] == 12
     assert analysis["h1_natural_correspondence"]["n_prompts"] == 12
+    assert analysis["h1_treatment_tvd"]["primary"]["n_topics"] == 12
+    assert "isotropic" in analysis["h1_family_control_relative_tvd"]
+    assert "isotropic" in analysis["h1_natural_correspondence"]["family_correspondence"]
     assert "isotropic" in analysis["h2_family_B_minus_C"]
     assert "isotropic" in analysis["h3_family_odd"]
     first_draws = next(iter(analysis["draw_level"].values()))
@@ -180,14 +196,24 @@ def test_full_fixture_pack_supports_exploratory_analysis() -> None:
     assert analysis["confirmatory_significance_claimed"] is False
     assert packed["readout_iteration"] == 2
     assert packed["packs"][0]["readout_method"] == "cpu_fixture_state_mean"
+    assert packed["inference_mode"] is True
+    assert packed["tokens_placed_on_model_device"] is True
+    assert packed["gpu_realized_norm_matching"]["complete"] is True
+    assert packed["packs"][0]["identical_B_C_perturbation"]["identical_B_C"] is True
 
 
 def test_supervision_refuses_paid_launch_and_recovers_without_relaunch(
     tmp_path: Path,
 ) -> None:
+    import subprocess
+
+    sha = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     with pytest.raises(PreflightError, match="paid execution"):
         supervise_pilot_launch(
-            payload={"invocation_id": "pilot-0", "git_commit_sha": "abc"},
+            payload={
+                "invocation_id": "IPR-03-A-exploratory-pilot-gpu_0000",
+                "git_commit_sha": sha,
+            },
             backend=RefusingPilotBackend(),
             output_dir=tmp_path,
         )
@@ -208,8 +234,14 @@ def test_record_corrections_preserve_failures_and_hashes() -> None:
         "p2f1_interpretable_as_accepted_dose"
     ] is False
     assert records["conditional_recovery_history"][
-        "deployment_only_recovery_launch_rejected"
+        "independent_reviewer_approved_conditional_recovery"
     ]
+    assert records["conditional_recovery_history"][
+        "research_leadership_suspended_recovery"
+    ]
+    assert records["conditional_recovery_history"][
+        "deployment_only_recovery_executed"
+    ] is False
     assert records["conditional_recovery_history"]["measured_usd"] == pytest.approx(
         0.046992
     )
@@ -306,7 +338,9 @@ def test_production_worker_and_launcher_refuse_paid_and_fixture_privileges(
     tmp_path: Path,
 ) -> None:
     with pytest.raises(PreflightError, match="paid execution"):
-        launch_detached_gpu_pilot({"invocation_id": "pilot-0"})
+        launch_detached_gpu_pilot(
+            {"invocation_id": "IPR-03-A-exploratory-pilot-gpu_0000"}
+        )
     with pytest.raises(PreflightError, match="paid execution"):
         run_path_c_worker({"output_dir": str(tmp_path), "root": str(repo_root())})
     with pytest.raises(PreflightError, match="fixture privileges"):
@@ -322,10 +356,15 @@ def test_production_worker_and_launcher_refuse_paid_and_fixture_privileges(
 
 def test_mock_lifecycle_persists_identity_and_settles(tmp_path: Path) -> None:
     result = launch_pilot_campaign(
-        payload={"invocation_id": "IPR-03-A-exploratory-pilot-0"},
+        payload={
+            "invocation_id": "IPR-03-A-exploratory-pilot-gpu_0000",
+            "prompt_start": 0,
+            "prompt_count": 4,
+        },
         backend=_MockBackend(),
         output_dir=tmp_path,
         require_paid_authorization=False,
+        require_clean_provenance=False,
         stage_ledger=tmp_path / "stage_ledger.json",
         project_ledger=tmp_path / "project_ledger.json",
         settlement_wait_seconds=0.0,
@@ -340,3 +379,151 @@ def test_mock_lifecycle_persists_identity_and_settles(tmp_path: Path) -> None:
     assert runtime["timeout_1800s_supported"] is True
     assert runtime["forwards_per_prompt"] == 154
     assert runtime["sequential_peak_usd"] <= 4.0
+
+
+class _BosTokenizer:
+    def encode(self, text: str, **kwargs: object) -> list[int]:
+        ids = [10 + (ord(ch) % 10) for ch in text]
+        if kwargs.get("add_bos"):
+            ids = [1] + ids
+        if kwargs.get("add_eos"):
+            ids = ids + [2]
+        return ids
+
+
+def test_bos_no_eos_tokenization_and_production_direction_refusal() -> None:
+    tokenized = tokenize_narrative(
+        "ab",
+        _BosTokenizer(),
+        max_positions=32,
+        tokenizer_id="stub",
+        special_token_policy="bos_no_eos",
+        add_bos=True,
+        add_eos=False,
+    )
+    assert tokenized.token_ids[0] == 1
+    assert tokenized.token_ids[-1] != 2
+    fixture = tokenize_pilot_prompt(
+        "ab",
+        _BosTokenizer(),
+        max_positions=32,
+        pretrained=False,
+    )
+    assert fixture["last_token_index"] == fixture["n_tokens"] - 1
+    with pytest.raises(PreflightError, match="caller-supplied directions"):
+        require_production_directions({"directions": [{"name": "x"}]})
+    directions = load_exploratory_directions()
+    assert len(directions) == 25
+    ids = [row["invocation_id"] for row in canonical_invocations()]
+    assert ids == [
+        f"IPR-03-A-exploratory-pilot-gpu_{index:04d}" for index in range(6)
+    ]
+    assert EXECUTION_COMMAND.endswith("ipr03_a.supervise")
+
+
+def test_fixture_worker_preserves_partial_scientific_measurements(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    cfg = tiny_fixture_config(loop_times=4)
+    model = build_tiny_huginn(seed=2, cfg=cfg)
+    tokens = [
+        torch.randint(0, model.cfg.vocab_size, (5,)).tolist(),
+        torch.randint(0, model.cfg.vocab_size, (5,)).tolist(),
+    ]
+    directions = _unit_rows(int(model.cfg.model_dim), 25, seed=4)
+    calls = {"n": 0}
+    original = run_prompt_pack
+
+    def _flaky(*args, **kwargs):
+        calls["n"] += 1
+        if calls["n"] == 2:
+            raise RuntimeError("interrupted invocation")
+        return original(*args, **kwargs)
+
+    monkeypatch.setattr(
+        "routerinterp.representations.ipr03_a.worker.run_prompt_pack", _flaky
+    )
+    with pytest.raises(RuntimeError, match="interrupted"):
+        run_path_c_worker(
+            {
+                "output_dir": str(tmp_path),
+                "token_batches": tokens,
+                "directions": directions,
+                "dose": 1.0,
+                "max_signed_packs": 2,
+            },
+            require_paid_authorization=False,
+            fixture_model=model,
+        )
+    raw = json.loads((tmp_path / "raw_measurements.json").read_text(encoding="utf-8"))
+    assert raw["raw_measurements_preserved"] is True
+    assert raw["n_prompts"] == 1
+    assert raw["prompts"][0]["packs"]
+    assert (tmp_path / "prompts" / "fixture-0.json").is_file()
+    failure = json.loads((tmp_path / "worker_failure.json").read_text(encoding="utf-8"))
+    assert failure["raw_measurements_preserved"] is True
+    assert failure["n_prompts_preserved"] == 1
+
+
+def test_sequential_mock_invocations_share_cumulative_ledger(tmp_path: Path) -> None:
+    stage = tmp_path / "stage_ledger.json"
+    project = tmp_path / "project_ledger.json"
+    for index in range(2):
+        result = launch_pilot_campaign(
+            payload={
+                "invocation_id": f"IPR-03-A-exploratory-pilot-gpu_{index:04d}",
+                "prompt_start": index * 4,
+                "prompt_count": 4,
+            },
+            backend=_MockBackend(),
+            output_dir=tmp_path / f"inv{index}",
+            require_paid_authorization=False,
+            require_clean_provenance=False,
+            stage_ledger=stage,
+            project_ledger=project,
+            settlement_wait_seconds=0.0,
+        )
+        assert result["ok"] is True
+    ledger = json.loads(stage.read_text(encoding="utf-8"))
+    invocations = ledger["campaigns"]["IPR-03-A-exploratory-pilot"]["invocations"]
+    assert set(invocations) == {
+        "IPR-03-A-exploratory-pilot-gpu_0000",
+        "IPR-03-A-exploratory-pilot-gpu_0001",
+    }
+    assert ledger["committed_usd"] == pytest.approx(0.24)
+
+
+def test_campaign_supervisor_refuses_paid_and_binds_command(tmp_path: Path) -> None:
+    import subprocess
+
+    sha = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+    with pytest.raises(PreflightError, match="paid execution"):
+        supervise_exploratory_campaign(
+            payload={"git_commit_sha": sha},
+            output_dir=tmp_path,
+            require_clean=False,
+        )
+    intent = json.loads((tmp_path / "launch_intent.json").read_text(encoding="utf-8"))
+    assert intent["execution_command"] == EXECUTION_COMMAND
+    assert intent["n_invocations"] == 6
+    assert intent["sequential"] is True
+    refused = json.loads((tmp_path / "launch_refused.json").read_text(encoding="utf-8"))
+    assert refused["refused"] is True
+    run_ipr03_a_implementation()
+    matrix = json.loads(
+        (
+            repo_root()
+            / "execution_records"
+            / "ipr_03_a"
+            / "launch_prep_findings_matrix.json"
+        ).read_text(encoding="utf-8")
+    )
+    assert [row["id"] for row in matrix["rows"]] == [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5",
+        "L6",
+        "L7",
+    ]
