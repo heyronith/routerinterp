@@ -1,0 +1,40 @@
+{
+  "attention_backend": "sdpa_flash",
+  "calibration_median": {
+    "calibration_median_norm": 88.1645599993365,
+    "calibration_norm_max": 136.04923661752795,
+    "calibration_norm_min": 81.09213980829722,
+    "full_numerical_precision_retained": true,
+    "n_calibration_states": 16,
+    "original_absolute_doses": [
+      0.6,
+      1.125,
+      2.0
+    ],
+    "relative_dose_derivation": "rho_k = original_absolute_dose_k / authenticated_calibration_median_norm",
+    "relative_doses": [
+      0.0068054556162307775,
+      0.012760229280432708,
+      0.022684852054102592
+    ],
+    "rounded_percentages_registered": false
+  },
+  "dimension": 1536,
+  "doses": [
+    0.0068054556162307775,
+    0.012760229280432708,
+    0.022684852054102592
+  ],
+  "dtype": "torch.bfloat16",
+  "n_construction_prompts": 64,
+  "ok": true,
+  "path": "execution_records/ipr_03_calibration/production/retrieved/outputs/policy_evidence/bf16_incumbent/direction.json",
+  "policy": "bf16_incumbent",
+  "relative_doses": [
+    0.0068054556162307775,
+    0.012760229280432708,
+    0.022684852054102592
+  ],
+  "sha256": "4dad340cecfea858075426929631bd87d7b31cea35e6c0d21a5067f44ba8fe1e",
+  "unit_norm": 1.0
+}

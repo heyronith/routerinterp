@@ -226,6 +226,7 @@ class EngineeringModel(Protocol):
         direction: np.ndarray,
         dose: float,
         prompt_index: int,
+        relative_dose: float | None = None,
     ) -> dict[str, Any]:
         """Execute conditions A–D; return masses and reinjection from ops."""
         ...
@@ -284,6 +285,7 @@ class InstrumentedTorchFixture:
         direction: np.ndarray,
         dose: float,
         prompt_index: int,
+        relative_dose: float | None = None,
     ) -> dict[str, Any]:
         import torch
 
@@ -293,8 +295,16 @@ class InstrumentedTorchFixture:
         # Carried state from a real forward
         state = self(tokens)
         original = state.detach().float()
-        requested = torch.as_tensor(d * float(dose), dtype=torch.float32)
+        applied_dose = float(dose)
+        if relative_dose is not None:
+            applied_dose = float(relative_dose) * float(
+                np.linalg.norm(original.numpy())
+            )
+        requested = torch.as_tensor(d * applied_dose, dtype=torch.float32)
         realized = realized_bf16_perturbation(original, requested)
+        realized["applied_absolute_dose"] = float(applied_dose)
+        if relative_dose is not None:
+            realized["relative_dose"] = float(relative_dose)
         realized_vec = np.asarray(realized["realized_vector"], dtype=np.float64)
 
         masses: dict[str, float] = {}
@@ -399,6 +409,7 @@ class PathCEngineeringAdapter:
         dose: float,
         prompt_index: int,
         story_token_index: int | None = None,
+        relative_dose: float | None = None,
     ) -> dict[str, Any]:
         import torch
 
@@ -416,6 +427,7 @@ class PathCEngineeringAdapter:
                 story_token_index=story_token_index,
                 run_causal_condition=run_causal_condition,
                 snapshot_routing=snapshot_routing,
+                relative_dose=relative_dose,
             )
 
     def _run_abcd_pack_inference(
@@ -427,6 +439,7 @@ class PathCEngineeringAdapter:
         story_token_index: int | None,
         run_causal_condition: Any,
         snapshot_routing: Any,
+        relative_dose: float | None = None,
     ) -> dict[str, Any]:
         import torch
 
@@ -447,14 +460,15 @@ class PathCEngineeringAdapter:
         dim = int(self.model.cfg.model_dim)
         if d.shape[0] != dim:
             raise PreflightError(f"direction dim {d.shape[0]} != model dim {dim}")
-        requested = d * float(dose)
-        delta = torch.as_tensor(requested, device=device, dtype=dtype)
         layers = self.measurement_layers()
 
-        packs: dict[str, Any] = {}
-        baseline_routing = None
-        replay_routing = None
-        for cond in ("A", "B", "C", "D"):
+        def _run_condition(
+            cond: str,
+            *,
+            delta: Any = None,
+            baseline_routing: Any = None,
+            replay_routing: Any = None,
+        ) -> Any:
             kwargs: dict[str, Any] = {
                 "condition": cond,
                 "intervention_iteration": self.intervention_iteration,
@@ -472,12 +486,11 @@ class PathCEngineeringAdapter:
                 kwargs["clamp_mode"] = "indices_and_weights"
             pack = run_causal_condition(self.model, tok, **kwargs)
             self.n_condition_forwards += 1
-            if cond == "A":
-                baseline_routing = snapshot_routing(pack.routing)
-            if cond == "B":
-                replay_routing = snapshot_routing(pack.routing)
-            packs[cond] = pack
+            return pack
 
+        packs: dict[str, Any] = {}
+        packs["A"] = _run_condition("A")
+        baseline_routing = snapshot_routing(packs["A"].routing)
         it = int(self.intervention_iteration)
         pre_states = packs["A"].extras.get("end_of_core_pre_intervention") or {}
         if it not in pre_states:
@@ -485,6 +498,19 @@ class PathCEngineeringAdapter:
                 f"carried state missing at selected intervention iteration {it}"
             )
         carried = _token_vector(pre_states[it], token_pos)
+        applied_dose = float(dose)
+        if relative_dose is not None:
+            applied_dose = float(relative_dose) * float(
+                torch.linalg.vector_norm(carried.float()).item()
+            )
+        requested = d * applied_dose
+        delta = torch.as_tensor(requested, device=device, dtype=dtype)
+        packs["B"] = _run_condition("B", delta=delta)
+        replay_routing = snapshot_routing(packs["B"].routing)
+        packs["C"] = _run_condition(
+            "C", delta=delta, baseline_routing=baseline_routing
+        )
+        packs["D"] = _run_condition("D", replay_routing=replay_routing)
 
         meta = packs["B"].extras.get("intervention_meta") or {}
         if not meta:
@@ -509,6 +535,9 @@ class PathCEngineeringAdapter:
                 "at selected iteration"
             )
         realized = realized_from_intervention_tensors(pre_token, post_token, requested)
+        realized["applied_absolute_dose"] = float(applied_dose)
+        if relative_dose is not None:
+            realized["relative_dose"] = float(relative_dose)
         meta_c = packs["C"].extras.get("intervention_meta") or {}
         condition_c_realization = None
         if (

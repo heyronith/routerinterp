@@ -1,0 +1,22 @@
+{
+  "IPR-03-NUMERICAL-FAILURE-REVIEW.md": "7b64e0307d5e07bd2281eca6ce10fe7f89314b3f77653e13e7db1932afdfb89a",
+  "METHODOLOGY_AMENDMENT.md": "c700cb720f328e529ac244960cfe4707a063725a1fb1497101a515a8ad7ac092",
+  "REPORT.md": "e130ded4aa86cdaf58f7d4e07665989f82fa16772e9c1d178a749fbe405d83a2",
+  "acceptance_criteria.json": "916cbc99e80d6a2990af30aab14bb54d8a1bcb3749a084722dd97ee850432184",
+  "amendment_hashes.json": "6dac73bae3edf8e01816f325d6ffdcb5c21c8453ea797145728b36dcc1bf3b85",
+  "checkpoint_archive.json": "25fe76b0da70743c6e263e6b7e8e371ea06bb5c2128c5ba9b2af7220e62ff66f",
+  "expenditure.json": "3af74dbef6134c3bffd860a8d9d7953e504dd73c90a077e163922f4267c7b4d2",
+  "frozen_direction.json": "e6442b7516a18642d814f819348db2e07a09e7e146b06e3be4f003a06a550ea8",
+  "joint_power.json": "9255b759b4b8b36756b6e4c591e3198bdc9f298f466c5db887ea73f507c2d2a2",
+  "methodology_amendment.json": "797bd73d7e65465a5b76d80af6b5fa315407ee6ed96ef7bd88dd5ae2d8bd6590",
+  "methodology_hash.json": "274e9a0b9b6b82e1b218d50bed67ebd82d4fd36190c8893175be4aebb5816aab",
+  "preserved_hashes.json": "1fd1887cf78907cbbf5880cd7ae0d9eb715c3b13a6256bd9d77ff6b5b25aeba8",
+  "prompt_partitions.json": "97d4efcbf5ccaccfc1e9daff8036b59420a7429eefd81471c340697719c9c3d1",
+  "proposed_authorization.json": "9a4d86262588994673ab13fd311631ed8685689d0a5ab511742c07b169517d8a",
+  "range_relationship.json": "c3a334704de18a63d73b0ee631dcc1372ad154ac6c1e1c6d574ae3cd2f8b5da5",
+  "relative_doses.json": "f6cc832956576015c794232f63b8d055bb73af3b5b03eaf0a468bbe5d11062c6",
+  "review_evidence/diagnose_output.json": "3fc99a2ebdf13364b6f8bee4ee6a31dfd1c4f3225b0adb240ca94d0cce150ab7",
+  "review_evidence/diagnose_preflight_failure.py": "753bfe2eebaf71ca0152c899eccbaae5239096d9624f7e50d7844a6052c5a708",
+  "review_evidence/relative_dose_feasibility.py": "11419a0b7fa159db29a8cbaea100c242a904c43ad288090ca426c63655494a1e",
+  "review_evidence/relative_dose_output.json": "aa44c3c50ce26ec1e2d839789de45d8645bbc4dd36a8afbdced3543566a3e760"
+}

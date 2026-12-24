@@ -1,0 +1,32 @@
+{
+  "abcd": "Complete A-D causal contrasts on identical tokens.",
+  "calibration_median_norm": 88.1645599993365,
+  "controls": "32 isotropic controls matched on realized norm.",
+  "frozen_direction_sha256": "4dad340cecfea858075426929631bd87d7b31cea35e6c0d21a5067f44ba8fe1e",
+  "never_pool_with_original_prospective": true,
+  "numerical_policy": "Retain bf16_incumbent: BF16 weights with FlashAttention.",
+  "numerical_preflight": "Authenticated numerical preflight on all 48 evaluation prompts and 4752 perturbations must complete before intervention execution. Evaluation carried states must match the authenticated preflight hashes.",
+  "one_prospective_attempt_only": true,
+  "original_absolute_doses": [
+    0.6,
+    1.125,
+    2.0
+  ],
+  "p2f1": "Paired Student-t 95% lower bound of treatment B-C minus mean isotropic B-C must exceed zero at each relative dose.",
+  "p2f2": "Every treatment and isotropic-control realization must meet realized/requested >= 0.95 and directional cosine >= 0.95.",
+  "prompt_dominance": "Leave-one-prompt-out lower bound remains positive and at least 6 prompts support the effect.",
+  "prompt_reuse": "Retain all 48 evaluation prompts. Disclose prior numerical-state exposure and distinguish it from routing-outcome exposure.",
+  "range_constraint": "Quantify relative absolute doses against the historical natural-range cap. Do not clip or silently relax. Any revised range constraint requires explicit external approval.",
+  "relative_doses": [
+    0.0068054556162307775,
+    0.012760229280432708,
+    0.022684852054102592
+  ],
+  "rounded_percentages_registered": false,
+  "terminal_rule": {
+    "INCONCLUSIVE": "Report without rerunning.",
+    "PASS": "Independently audit against IPR-03 clearance requirements.",
+    "numerical_FAIL": "Terminate the Huginn representation-intervention pathway.",
+    "scientific_FAIL": "Adjudicate architecture replacement versus termination."
+  }
+}

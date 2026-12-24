@@ -1,0 +1,58 @@
+{
+ "median_calibration_norm": 88.1645599993365,
+ "rho": [
+  0.0068054556162307775,
+  0.012760229280432708,
+  0.022684852054102592
+ ],
+ "absolute_dose_range_eval_states_at_rho1": [
+  0.5153329047771597,
+  1.023911792811136
+ ],
+ "design_basis_calibration_states": {
+  "0.00681": {
+   "min_treatment_cos": 0.9788481075727936,
+   "min_control_cos": 0.9786980498204289,
+   "min_ratio": 1.0003474480017198,
+   "n_failed_realizations": 0,
+   "n_realizations": 528
+  },
+  "0.01276": {
+   "min_treatment_cos": 0.9941344832693222,
+   "min_control_cos": 0.9918101764303932,
+   "min_ratio": 0.993873565399758,
+   "n_failed_realizations": 0,
+   "n_realizations": 528
+  },
+  "0.02268": {
+   "min_treatment_cos": 0.9975633088524124,
+   "min_control_cos": 0.9966299949070621,
+   "min_ratio": 0.9970848909036539,
+   "n_failed_realizations": 0,
+   "n_realizations": 528
+  }
+ },
+ "diagnostic_retired_evaluation_states": {
+  "0.00681": {
+   "min_treatment_cos": 0.9801428524707777,
+   "min_control_cos": 0.9770743482717933,
+   "min_ratio": 0.9992914407570357,
+   "n_failed_realizations": 0,
+   "n_realizations": 1584
+  },
+  "0.01276": {
+   "min_treatment_cos": 0.9934101049355109,
+   "min_control_cos": 0.9919998352523982,
+   "min_ratio": 0.9957258102438125,
+   "n_failed_realizations": 0,
+   "n_realizations": 1584
+  },
+  "0.02268": {
+   "min_treatment_cos": 0.9974495149923123,
+   "min_control_cos": 0.9965025595674621,
+   "min_ratio": 0.9965903504833712,
+   "n_failed_realizations": 0,
+   "n_realizations": 1584
+  }
+ }
+}

@@ -1,0 +1,385 @@
+{
+  "alpha": 0.05,
+  "amendment_status": "implemented_pending_independent_scientific_review",
+  "cross_dose_dependence": {
+    "independent_joint_all_success_gates": {
+      "12": 0.615,
+      "24": 0.9575,
+      "6": 0.015486812499999999,
+      "8": 0.19743987500000001
+    },
+    "note": "Joint power is reported under independent and perfectly correlated cross-dose dependence for every registered success gate.",
+    "perfectly_correlated_joint_all_success_gates": {
+      "12": 0.615,
+      "24": 0.9575,
+      "6": 0.0925,
+      "8": 0.2725
+    }
+  },
+  "dose_scenarios": [
+    {
+      "absolute_dose_label": 0.6,
+      "assumption_status": "jacobian_direction_scenario_not_a_measurement",
+      "dose": 0.6,
+      "flip_effect": 0.04,
+      "flip_frequency": 0.125,
+      "gate_power": {
+        "all_success_gates": 0.0925,
+        "directional": 0.9925,
+        "dominance": 0.0925,
+        "superiority": 0.3025,
+        "support": 0.27
+      },
+      "meets_target_for_all_success_gates": false,
+      "n_flips": 6,
+      "n_monte_carlo": 400,
+      "relative_dose": 0.0068054556162307775
+    },
+    {
+      "absolute_dose_label": 0.6,
+      "assumption_status": "jacobian_direction_scenario_not_a_measurement",
+      "dose": 0.6,
+      "flip_effect": 0.04,
+      "flip_frequency": 0.16666666666666666,
+      "gate_power": {
+        "all_success_gates": 0.2725,
+        "directional": 0.9925,
+        "dominance": 0.2725,
+        "superiority": 0.4775,
+        "support": 0.7875
+      },
+      "meets_target_for_all_success_gates": false,
+      "n_flips": 8,
+      "n_monte_carlo": 400,
+      "relative_dose": 0.0068054556162307775
+    },
+    {
+      "absolute_dose_label": 0.6,
+      "assumption_status": "jacobian_direction_scenario_not_a_measurement",
+      "dose": 0.6,
+      "flip_effect": 0.04,
+      "flip_frequency": 0.25,
+      "gate_power": {
+        "all_success_gates": 0.615,
+        "directional": 0.9975,
+        "dominance": 0.615,
+        "superiority": 0.7625,
+        "support": 0.9925
+      },
+      "meets_target_for_all_success_gates": false,
+      "n_flips": 12,
+      "n_monte_carlo": 400,
+      "relative_dose": 0.0068054556162307775
+    },
+    {
+      "absolute_dose_label": 0.6,
+      "assumption_status": "jacobian_direction_scenario_not_a_measurement",
+      "dose": 0.6,
+      "flip_effect": 0.04,
+      "flip_frequency": 0.5,
+      "gate_power": {
+        "all_success_gates": 0.9575,
+        "directional": 1.0,
+        "dominance": 0.9575,
+        "superiority": 0.97,
+        "support": 1.0
+      },
+      "meets_target_for_all_success_gates": true,
+      "n_flips": 24,
+      "n_monte_carlo": 400,
+      "relative_dose": 0.0068054556162307775
+    },
+    {
+      "absolute_dose_label": 1.125,
+      "assumption_status": "jacobian_direction_scenario_not_a_measurement",
+      "dose": 1.125,
+      "flip_effect": 0.08,
+      "flip_frequency": 0.125,
+      "gate_power": {
+        "all_success_gates": 0.4525,
+        "directional": 1.0,
+        "dominance": 0.4525,
+        "superiority": 0.765,
+        "support": 0.8
+      },
+      "meets_target_for_all_success_gates": false,
+      "n_flips": 6,
+      "n_monte_carlo": 400,
+      "relative_dose": 0.012760229280432708
+    },
+    {
+      "absolute_dose_label": 1.125,
+      "assumption_status": "jacobian_direction_scenario_not_a_measurement",
+      "dose": 1.125,
+      "flip_effect": 0.08,
+      "flip_frequency": 0.16666666666666666,
+      "gate_power": {
+        "all_success_gates": 0.8425,
+        "directional": 1.0,
+        "dominance": 0.8425,
+        "superiority": 0.945,
+        "support": 0.9975
+      },
+      "meets_target_for_all_success_gates": true,
+      "n_flips": 8,
+      "n_monte_carlo": 400,
+      "relative_dose": 0.012760229280432708
+    },
+    {
+      "absolute_dose_label": 1.125,
+      "assumption_status": "jacobian_direction_scenario_not_a_measurement",
+      "dose": 1.125,
+      "flip_effect": 0.08,
+      "flip_frequency": 0.25,
+      "gate_power": {
+        "all_success_gates": 1.0,
+        "directional": 1.0,
+        "dominance": 1.0,
+        "superiority": 1.0,
+        "support": 1.0
+      },
+      "meets_target_for_all_success_gates": true,
+      "n_flips": 12,
+      "n_monte_carlo": 400,
+      "relative_dose": 0.012760229280432708
+    },
+    {
+      "absolute_dose_label": 1.125,
+      "assumption_status": "jacobian_direction_scenario_not_a_measurement",
+      "dose": 1.125,
+      "flip_effect": 0.08,
+      "flip_frequency": 0.5,
+      "gate_power": {
+        "all_success_gates": 1.0,
+        "directional": 1.0,
+        "dominance": 1.0,
+        "superiority": 1.0,
+        "support": 1.0
+      },
+      "meets_target_for_all_success_gates": true,
+      "n_flips": 24,
+      "n_monte_carlo": 400,
+      "relative_dose": 0.012760229280432708
+    },
+    {
+      "absolute_dose_label": 2.0,
+      "assumption_status": "jacobian_direction_scenario_not_a_measurement",
+      "dose": 2.0,
+      "flip_effect": 0.08,
+      "flip_frequency": 0.125,
+      "gate_power": {
+        "all_success_gates": 0.37,
+        "directional": 1.0,
+        "dominance": 0.37,
+        "superiority": 0.7325,
+        "support": 0.79
+      },
+      "meets_target_for_all_success_gates": false,
+      "n_flips": 6,
+      "n_monte_carlo": 400,
+      "relative_dose": 0.022684852054102592
+    },
+    {
+      "absolute_dose_label": 2.0,
+      "assumption_status": "jacobian_direction_scenario_not_a_measurement",
+      "dose": 2.0,
+      "flip_effect": 0.08,
+      "flip_frequency": 0.16666666666666666,
+      "gate_power": {
+        "all_success_gates": 0.86,
+        "directional": 1.0,
+        "dominance": 0.86,
+        "superiority": 0.9625,
+        "support": 0.9925
+      },
+      "meets_target_for_all_success_gates": true,
+      "n_flips": 8,
+      "n_monte_carlo": 400,
+      "relative_dose": 0.022684852054102592
+    },
+    {
+      "absolute_dose_label": 2.0,
+      "assumption_status": "jacobian_direction_scenario_not_a_measurement",
+      "dose": 2.0,
+      "flip_effect": 0.08,
+      "flip_frequency": 0.25,
+      "gate_power": {
+        "all_success_gates": 1.0,
+        "directional": 1.0,
+        "dominance": 1.0,
+        "superiority": 1.0,
+        "support": 1.0
+      },
+      "meets_target_for_all_success_gates": true,
+      "n_flips": 12,
+      "n_monte_carlo": 400,
+      "relative_dose": 0.022684852054102592
+    },
+    {
+      "absolute_dose_label": 2.0,
+      "assumption_status": "jacobian_direction_scenario_not_a_measurement",
+      "dose": 2.0,
+      "flip_effect": 0.08,
+      "flip_frequency": 0.5,
+      "gate_power": {
+        "all_success_gates": 1.0,
+        "directional": 1.0,
+        "dominance": 1.0,
+        "superiority": 1.0,
+        "support": 1.0
+      },
+      "meets_target_for_all_success_gates": true,
+      "n_flips": 24,
+      "n_monte_carlo": 400,
+      "relative_dose": 0.022684852054102592
+    }
+  ],
+  "expansion_feasible_without_breaking_separation": false,
+  "headline": "dose_specific_scenario_analyses",
+  "historical_old_direction": {
+    "direction_is_local_routing_jacobian": false,
+    "direction_kind": "iteration0_mean_difference_of_later_routing_labels",
+    "doses": [
+      {
+        "dominant_share_of_sum": 1.0,
+        "dose": 0.25,
+        "mean_B_minus_C": 0.017740885416666668,
+        "n_nonzero_B_minus_C": 1,
+        "n_positive_B_minus_C": 1,
+        "n_prompts": 8
+      },
+      {
+        "dominant_share_of_sum": 0.9863636363636363,
+        "dose": 1.125,
+        "mean_B_minus_C": 0.017903645833333332,
+        "n_nonzero_B_minus_C": 4,
+        "n_positive_B_minus_C": 4,
+        "n_prompts": 8
+      },
+      {
+        "dominant_share_of_sum": 0.9772727272727274,
+        "dose": 2.0,
+        "mean_B_minus_C": 0.017903645833333332,
+        "n_nonzero_B_minus_C": 4,
+        "n_positive_B_minus_C": 4,
+        "n_prompts": 8
+      }
+    ],
+    "note": "These measurements used the historical expert-targeted direction on eight engineering prompts. They are not measurements of the frozen Jacobian direction and are not evaluation outcomes.",
+    "source": "execution_records/ipr_03_positive_control_precision/prompt_dominance.json"
+  },
+  "inference_conditional_on_fixed_isotropic_ensemble": true,
+  "jacobian_direction_assumptions": {
+    "flip_counts": [
+      6,
+      8,
+      12,
+      24
+    ],
+    "higher_dose_flip_effect": 0.08,
+    "low_dose_flip_effect": 0.04,
+    "minimum_supporting_prompts": 6,
+    "note": "Low-dose routing-flip frequencies are scenario assumptions motivated by sparse historical old-direction responses. They are not estimates of the frozen Jacobian direction.",
+    "planning_sd": 0.04297657332203357,
+    "status": "assumptions_not_measurements"
+  },
+  "low_dose_scenarios": [
+    {
+      "assumption_status": "jacobian_direction_scenario_not_a_measurement",
+      "dose": 0.6,
+      "flip_effect": 0.04,
+      "flip_frequency": 0.125,
+      "gate_power": {
+        "all_success_gates": 0.0925,
+        "directional": 0.9925,
+        "dominance": 0.0925,
+        "superiority": 0.3025,
+        "support": 0.27
+      },
+      "meets_target_for_all_success_gates": false,
+      "n_flips": 6,
+      "n_monte_carlo": 400
+    },
+    {
+      "assumption_status": "jacobian_direction_scenario_not_a_measurement",
+      "dose": 0.6,
+      "flip_effect": 0.04,
+      "flip_frequency": 0.16666666666666666,
+      "gate_power": {
+        "all_success_gates": 0.2725,
+        "directional": 0.9925,
+        "dominance": 0.2725,
+        "superiority": 0.4775,
+        "support": 0.7875
+      },
+      "meets_target_for_all_success_gates": false,
+      "n_flips": 8,
+      "n_monte_carlo": 400
+    },
+    {
+      "assumption_status": "jacobian_direction_scenario_not_a_measurement",
+      "dose": 0.6,
+      "flip_effect": 0.04,
+      "flip_frequency": 0.25,
+      "gate_power": {
+        "all_success_gates": 0.615,
+        "directional": 0.9975,
+        "dominance": 0.615,
+        "superiority": 0.7625,
+        "support": 0.9925
+      },
+      "meets_target_for_all_success_gates": false,
+      "n_flips": 12,
+      "n_monte_carlo": 400
+    },
+    {
+      "assumption_status": "jacobian_direction_scenario_not_a_measurement",
+      "dose": 0.6,
+      "flip_effect": 0.04,
+      "flip_frequency": 0.5,
+      "gate_power": {
+        "all_success_gates": 0.9575,
+        "directional": 1.0,
+        "dominance": 0.9575,
+        "superiority": 0.97,
+        "support": 1.0
+      },
+      "meets_target_for_all_success_gates": true,
+      "n_flips": 24,
+      "n_monte_carlo": 400
+    }
+  ],
+  "n_discovery_unique_topics": 60,
+  "n_evaluation_prompts": 48,
+  "ok": true,
+  "original_and_successor_power_not_pooled": true,
+  "power_scenarios_are_assumptions_not_measurements": true,
+  "prompt_level_independence": true,
+  "reason": "Statistical gates are unchanged. Scenario power is labeled by the relative doses that correspond to the original median absolute doses. These figures remain assumptions, not measurements of the frozen Jacobian direction.",
+  "relative_to_absolute_correspondence": [
+    {
+      "original_absolute_dose": 0.6,
+      "relative_dose": 0.0068054556162307775
+    },
+    {
+      "original_absolute_dose": 1.125,
+      "relative_dose": 0.012760229280432708
+    },
+    {
+      "original_absolute_dose": 2.0,
+      "relative_dose": 0.022684852054102592
+    }
+  ],
+  "retain_48_evaluation_prompts": true,
+  "success_gate_power_is_conditional_on_numerical_and_integrity_success": true,
+  "success_gates": [
+    "P2-F2 numerical fidelity",
+    "A-D integrity",
+    "P2-F1 paired superiority",
+    "leave-one-prompt-out dominance",
+    "six-prompt supporting-effect requirement"
+  ],
+  "superseded_headline_joint_power": true,
+  "target_power": 0.8,
+  "topic_level_independence_from_construction": false
+}

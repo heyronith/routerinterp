@@ -60,6 +60,7 @@ src = ["src", "tests"]
 extend-exclude = [
     "execution_records",
     "reviews/ipr_03_prospective_final_verification",
+    "reviews/ipr_03_numerical_failure_evidence",
 ]
 
 [tool.ruff.lint]

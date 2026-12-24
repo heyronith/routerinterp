@@ -1,0 +1,113 @@
+{
+  "calibration_design_basis": [
+    {
+      "absolute_dose_max": 0.9258770414226656,
+      "absolute_dose_median": 0.5999999999999999,
+      "absolute_dose_min": 0.5518689582905477,
+      "max_over_natural_cap": 0.32844615786311715,
+      "n_above_natural_cap": 0,
+      "n_above_original_absolute_2_0": 0,
+      "n_above_original_absolute_dose": 8,
+      "n_states": 16,
+      "norm_that_reaches_natural_cap": 414.220819335106,
+      "norm_that_reaches_original_absolute_2_0": 293.881866664455,
+      "original_absolute_dose": 0.6,
+      "relative_dose": 0.0068054556162307775
+    },
+    {
+      "absolute_dose_max": 1.736019452667498,
+      "absolute_dose_median": 1.125,
+      "absolute_dose_min": 1.034754296794777,
+      "max_over_natural_cap": 0.6158365459933447,
+      "n_above_natural_cap": 0,
+      "n_above_original_absolute_2_0": 0,
+      "n_above_original_absolute_dose": 8,
+      "n_states": 16,
+      "norm_that_reaches_natural_cap": 220.91777031205652,
+      "norm_that_reaches_original_absolute_2_0": 156.73699555437602,
+      "original_absolute_dose": 1.125,
+      "relative_dose": 0.012760229280432708
+    },
+    {
+      "absolute_dose_max": 3.0862568047422188,
+      "absolute_dose_median": 2.0,
+      "absolute_dose_min": 1.8395631943018258,
+      "max_over_natural_cap": 1.0948205262103905,
+      "n_above_natural_cap": 1,
+      "n_above_original_absolute_2_0": 8,
+      "n_above_original_absolute_dose": 8,
+      "n_states": 16,
+      "norm_that_reaches_natural_cap": 124.26624580053179,
+      "norm_that_reaches_original_absolute_2_0": 88.1645599993365,
+      "original_absolute_dose": 2.0,
+      "relative_dose": 0.022684852054102592
+    }
+  ],
+  "calibration_states_exceed_natural_cap": true,
+  "clipping_applied": false,
+  "discovery_sd": 1.4094807006519057,
+  "explicit_external_approval_required_for_revised_range_constraint": true,
+  "historical_rule": "Calibration eligibility required each absolute strength level to lie inside 2.0 x discovery SD. The rule was applied to whole strength levels, not to individual prompts.",
+  "launch_blocked_pending_range_constraint_approval": true,
+  "natural_cap_l2": 2.8189614013038113,
+  "natural_range_sd_cap": 2.0,
+  "no_clipping_or_relaxation_without_approval": true,
+  "ok": true,
+  "original_absolute_doses_inside_cap": [
+    true,
+    true,
+    true
+  ],
+  "range_constraint_revision_approved": false,
+  "range_constraint_silently_relaxed": false,
+  "relative_doses": [
+    0.0068054556162307775,
+    0.012760229280432708,
+    0.022684852054102592
+  ],
+  "retired_evaluation_diagnostic_is_not_a_gate": true,
+  "retired_evaluation_states_diagnostic_only": [
+    {
+      "absolute_dose_max": 1.023911792811136,
+      "absolute_dose_median": 0.6193381256803103,
+      "absolute_dose_min": 0.5153329047771597,
+      "max_over_natural_cap": 0.3632230623440114,
+      "n_above_natural_cap": 0,
+      "n_above_original_absolute_2_0": 0,
+      "n_above_original_absolute_dose": 31,
+      "n_states": 48,
+      "norm_that_reaches_natural_cap": 414.220819335106,
+      "norm_that_reaches_original_absolute_2_0": 293.881866664455,
+      "original_absolute_dose": 0.6,
+      "relative_dose": 0.0068054556162307775
+    },
+    {
+      "absolute_dose_max": 1.9198346115208802,
+      "absolute_dose_median": 1.1612589856505817,
+      "absolute_dose_min": 0.9662491964571744,
+      "max_over_natural_cap": 0.6810432418950214,
+      "n_above_natural_cap": 0,
+      "n_above_original_absolute_2_0": 0,
+      "n_above_original_absolute_dose": 31,
+      "n_states": 48,
+      "norm_that_reaches_natural_cap": 220.91777031205652,
+      "norm_that_reaches_original_absolute_2_0": 156.73699555437602,
+      "original_absolute_dose": 1.125,
+      "relative_dose": 0.012760229280432708
+    },
+    {
+      "absolute_dose_max": 3.4130393093704536,
+      "absolute_dose_median": 2.0644604189343676,
+      "absolute_dose_min": 1.717776349257199,
+      "max_over_natural_cap": 1.2107435411467047,
+      "n_above_natural_cap": 5,
+      "n_above_original_absolute_2_0": 31,
+      "n_above_original_absolute_dose": 31,
+      "n_states": 48,
+      "norm_that_reaches_natural_cap": 124.26624580053179,
+      "norm_that_reaches_original_absolute_2_0": 88.1645599993365,
+      "original_absolute_dose": 2.0,
+      "relative_dose": 0.022684852054102592
+    }
+  ]
+}

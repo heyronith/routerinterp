@@ -1,0 +1,20 @@
+{
+  "artifact_namespace": "execution_records/ipr_03_relative_prep",
+  "campaign_id": "IPR-03-relative",
+  "independent_prelaunch_review_cleared": false,
+  "launch_blocked": true,
+  "methodology_hash": "88ae440b7102125181f475a8bd52b783d71868724d0648cd7390dc22f0a76db7",
+  "ok": true,
+  "paid_execution_authorized": false,
+  "projected_usd": 11.827061699583465,
+  "proposed_ceiling_usd": 16.0,
+  "range_constraint_revision_approved": false,
+  "relative_evaluation_authorized": false,
+  "requires_independent_prelaunch_review": true,
+  "requires_owner_expenditure_approval": true,
+  "requires_range_constraint_approval": true,
+  "scope": "relative_dose_successor_preparation_only",
+  "sealed_test_authorized": false,
+  "sequential_peak_usd": 13.630524014739375,
+  "t013_authorized": false
+}

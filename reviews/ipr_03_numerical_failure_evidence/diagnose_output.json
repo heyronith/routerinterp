@@ -1,0 +1,88 @@
+{
+ "reproduction": {
+  "n_failures": 30,
+  "archived_failures": 30,
+  "max_abs_cosine_diff": 3.3306690738754696e-16
+ },
+ "mechanism_failing_state": {
+  "state_norm": 150.4545544855427,
+  "state_rms_coord": 3.838925916326559,
+  "state_kurtosis": 147.01977524238777,
+  "state_energy_top1pct_coords": 0.37774376146970834,
+  "bf16_rounding_noise_floor_norm": 0.25323165768322725,
+  "dose_0p6_over_noise_floor": 2.369372003047709,
+  "relative_dose_0p6": 0.003987915168481354,
+  "treatment_participation_ratio": 446.5539273416081,
+  "isotropic_participation_ratio_mean": 513.055678955556,
+  "treatment_energy_share_top_decile_abs_x": 0.10090031440205033,
+  "isotropic_energy_share_top_decile_abs_x": 0.1,
+  "treatment_quant_profile_0p6": {
+   "frac_coords_below_half_ulp": 0.33984375,
+   "median_abs_delta_over_ulp": 0.8545570488035843,
+   "energy_frac_in_coords_below_half_ulp": 0.053433591921796565
+  },
+  "control_quant_profile_0p6_mean": {
+   "frac_coords_below_half_ulp": 0.3391520182291667,
+   "median_abs_delta_over_ulp": 0.8626571580170295,
+   "energy_frac_in_coords_below_half_ulp": 0.06330635655680317
+  }
+ },
+ "relative_dose_law_64_states": {
+  "r_relative_dose_vs_min_control_cos": 0.950074940001935,
+  "r_dose_over_noise_floor_vs_min_control_cos": 0.8726772918020939,
+  "min_control_cos_range": [
+   0.9434261402352196,
+   0.9872925869156453
+  ],
+  "min_treatment_cos_range": [
+   0.9520471089454888,
+   0.9898152143246622
+  ],
+  "treatment_minus_control_cos_min_gap": -0.0001344034984198661,
+  "dose_over_noise_floor_range": [
+   2.369372003047709,
+   5.119668235193393
+  ]
+ },
+ "treatment_control_quantization_asymmetry_48_eval_states": {
+  "0.6": {
+   "mean_treatment_minus_mean_control_cos": 0.0001836529682057858,
+   "frac_prompts_treatment_higher": 0.625
+  },
+  "1.125": {
+   "mean_treatment_minus_mean_control_cos": 4.9803768293691285e-05,
+   "frac_prompts_treatment_higher": 0.6666666666666666
+  },
+  "2.0": {
+   "mean_treatment_minus_mean_control_cos": -0.0003057991313810913,
+   "frac_prompts_treatment_higher": 0.0
+  }
+ },
+ "QA1_lattice_exact_controls_anisotropy": {
+  "failing_state_0p6": {
+   "realized_control_energy_share_top_decile": 0.10803696798447929,
+   "realized_treatment_energy_share_top_decile": 0.12093830771523512,
+   "requested_isotropic_share": 0.1,
+   "corr_realized_control_energy_vs_ulp": 0.011310487038314537
+  },
+  "failing_state_2p0": {
+   "realized_control_energy_share_top_decile": 0.10152185645264591,
+   "realized_treatment_energy_share_top_decile": 0.10350003498005765,
+   "requested_isotropic_share": 0.1,
+   "corr_realized_control_energy_vs_ulp": -0.0051798192916672385
+  },
+  "calibration_states_0p6_mean_share": 0.10874778279306496
+ },
+ "QA2_signflip_controls": {
+  "calibration_states_0p6": {
+   "min_control_cos": 0.9554354990343652,
+   "n_states_any_below_0p95": 0,
+   "mean_abs_projection_on_treatment": 0.03964121524418508
+  },
+  "diagnostic_only_failing_state_0p6": {
+   "min_control_cos": 0.951240923536075,
+   "n_states_any_below_0p95": 0,
+   "mean_abs_projection_on_treatment": 0.03964121524418508
+  }
+ }
+}

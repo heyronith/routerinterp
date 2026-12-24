@@ -1,0 +1,18 @@
+{
+  "calibration_ineligibility_of_dose_0_25_preserved": true,
+  "corrected_natural_contrasts_sha256": "9f3c41f6e3e3ddde33984f42136390dbdbb4720a5ec9e5bf0d57179671f7949a",
+  "engineering_result_sha256": "21d1db9242707f5d1354de3ef7c92250fac9d7b562bb387e9950ad123a97110e",
+  "never_pool_original_and_successor": true,
+  "original_negative_results_preserved": true,
+  "original_prospective_classification_sha256": "edbd2a719cd99ef1ad6982108c8a800109e8f868ca47807e9999893fc23d153e",
+  "original_prospective_failure_class": "numerical_failure",
+  "original_prospective_outcome": "FAIL",
+  "original_prospective_prep_amendment_sha256": "a7e53fcb0f39bd37069f635883ecc22b2dcde18d911bac41f0262a995e136c56",
+  "original_prospective_prep_report_sha256": "75cdbadca1336152bc9e996381317a44e59ff1444b9577759da680b9576b50c2",
+  "production_engineering_dose_grid": [
+    0.25,
+    1.125,
+    2.0
+  ],
+  "scientific_thresholds_preserved": true
+}
