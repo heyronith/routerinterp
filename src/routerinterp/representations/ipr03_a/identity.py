@@ -17,22 +17,38 @@ from routerinterp.representations.ipr03_a.spec import (
 )
 
 
-def canonical_invocations() -> list[dict[str, Any]]:
+def _invocation_rows(*, recovery: bool) -> list[dict[str, Any]]:
     if N_PROMPTS != N_INVOCATIONS * N_PROMPTS_PER_INVOCATION:
         raise PreflightError("exploratory invocation plan does not cover 24 prompts")
     rows = []
+    prefix = f"{CAMPAIGN_ID}-recovery-gpu_" if recovery else f"{CAMPAIGN_ID}-gpu_"
     for index in range(N_INVOCATIONS):
         rows.append(
             {
                 "index": index,
-                "invocation_id": f"{CAMPAIGN_ID}-gpu_{index:04d}",
+                "invocation_id": f"{prefix}{index:04d}",
                 "prompt_start": index * N_PROMPTS_PER_INVOCATION,
                 "prompt_count": N_PROMPTS_PER_INVOCATION,
+                "recovery": recovery,
             }
         )
     ids = [row["invocation_id"] for row in rows]
     if len(set(ids)) != N_INVOCATIONS:
         raise PreflightError("exploratory invocation identities are not unique")
+    return rows
+
+
+def canonical_invocations() -> list[dict[str, Any]]:
+    return _invocation_rows(recovery=False)
+
+
+def recovery_invocations() -> list[dict[str, Any]]:
+    rows = _invocation_rows(recovery=True)
+    original = {row["invocation_id"] for row in canonical_invocations()}
+    if any(row["invocation_id"] in original for row in rows):
+        raise PreflightError(
+            "recovery invocation identities collide with the original campaign"
+        )
     return rows
 
 
@@ -43,7 +59,7 @@ def require_canonical_invocation(payload: dict[str, Any]) -> dict[str, Any]:
     match = next(
         (
             row
-            for row in canonical_invocations()
+            for row in (*canonical_invocations(), *recovery_invocations())
             if row["invocation_id"] == invocation_id
         ),
         None,

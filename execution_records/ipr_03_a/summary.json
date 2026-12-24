@@ -1,5 +1,6 @@
 {
-  "baseline": "79910f6c04d3a8325ec1c3788d51e3ff485f5101",
+  "baseline": "2da9b16e4bdb939b5fd15449bfaeb19af5afad41",
+  "deployment_recovery": true,
   "dose_l2": 10.559744773938808,
   "ensemble_size_per_family": 4,
   "final_launch_preparation": true,
@@ -16,7 +17,7 @@
   "scientific_execution": "failed_remote_packaging",
   "sealed_test_accessed": false,
   "sequential_peak_usd": 3.514693706247691,
-  "stop": "T013-T016 exploratory execution failed before scientific forwards. Paid execution is disabled. Stop for independent analysis.",
+  "stop": "T013-T016 deployment recovery is ready for production-package verification. Stop before paid execution.",
   "t013_started": false,
   "task": "T013-T016",
   "timeout_1800s_supported": true

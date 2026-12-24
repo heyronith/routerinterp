@@ -836,6 +836,53 @@ def supervise_pilot_launch(
     )
 
 
+def resume_monitor_without_relaunch(
+    *,
+    payload: dict[str, Any],
+    backend: PilotBackend,
+    output_dir: Path,
+    require_paid_authorization: bool = True,
+    require_clean_provenance: bool = True,
+    stage_ledger: Path | None = None,
+    project_ledger: Path | None = None,
+    remote_volume_path: str | None = None,
+    settlement_wait_seconds: float | None = None,
+) -> dict[str, Any]:
+    """Resume monitoring of a persisted invocation. Never spawn a replacement."""
+    output_dir = Path(output_dir)
+    identity = _load_state(output_dir / "launch_identity.json")
+    state = _load_state(output_dir / "campaign_state.json")
+    if (
+        not identity
+        or not identity.get("app_id")
+        or not identity.get("function_call_id")
+    ):
+        raise PreflightError("monitor resume requires a persisted launch identity")
+    if not state or state.get("status") not in {"running", "launching"}:
+        raise PreflightError("monitor resume requires a running durable campaign state")
+    resumed = dict(payload)
+    resumed["resume_authorized"] = True
+    result = launch_pilot_campaign(
+        payload=resumed,
+        backend=backend,
+        output_dir=output_dir,
+        require_paid_authorization=require_paid_authorization,
+        require_clean_provenance=require_clean_provenance,
+        stage_ledger=stage_ledger,
+        project_ledger=project_ledger,
+        remote_volume_path=remote_volume_path,
+        settlement_wait_seconds=settlement_wait_seconds,
+    )
+    if result.get("spawned"):
+        raise PreflightError("monitor resume spawned a replacement invocation")
+    return {
+        **result,
+        "monitor_resumed": True,
+        "automatic_relaunch": False,
+        "relaunch": False,
+    }
+
+
 def recover_without_relaunch(output_dir: Path) -> dict[str, Any]:
     output_dir = Path(output_dir)
     intent_path = output_dir / "launch_intent.json"

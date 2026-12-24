@@ -1,10 +1,19 @@
 {
+  "constructed_from_production_manifest": true,
   "executed_dependency_loading": true,
   "n_calibration_carried_chunks": 16,
-  "n_required_files": 80,
+  "n_canonical_manifest_files": 216,
+  "n_required_files": 855,
   "ok": true,
+  "original_repository_fallback_prohibited": true,
   "paid_execution_authorized": false,
-  "replica_n_required_files": 80,
+  "replica_log": {
+    "ok": true,
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "{\"authentication_ok\": true, \"executed_dependency_loading\": true, \"gpu_model_loaded\": false, \"n_calibration_states\": 16, \"n_canonical_manifest_files\": 216, \"n_directions\": 25, \"n_probe_folds\": 5, \"n_required_files\": 855, \"natural_contrast_file_sha256\": \"9f3c41f6e3e3ddde33984f42136390dbdbb4720a5ec9e5bf0d57179671f7949a\", \"ok\": true, \"original_repository_fallback_prohibited\": true, \"paid_execution_authorized\": false, \"readout_iteration\": 2, \"readout_method\": \"t011_l2_logistic_regression\", \"root\": \"/var/folders/8g/l5nm356n3kz0qlghrlwq_9yh0000gn/T/ipr03-a-replica-1_6l44ct/replica\", \"sample_record_ids_sha256\": \"2d2d87e6d7c7c8d4996dc49582febdb400e3b88310d6ee0771de2c16248b0f10\", \"sealed_test_accessed\": false}\n"
+  },
+  "replica_n_required_files": 855,
   "sample_record_ids_sha256": "2d2d87e6d7c7c8d4996dc49582febdb400e3b88310d6ee0771de2c16248b0f10",
   "sealed_test_absent": true
 }

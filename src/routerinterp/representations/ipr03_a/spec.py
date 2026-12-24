@@ -25,7 +25,7 @@ from routerinterp.representations.ipr03_r1.spec import (
     TOKEN_POLICY,
 )
 
-BASELINE = "79910f6c04d3a8325ec1c3788d51e3ff485f5101"
+BASELINE = "2da9b16e4bdb939b5fd15449bfaeb19af5afad41"
 AMENDMENT_REVIEW_BASELINE = "a6b5c24212da6516659a26250fc69f1e4e6ed537"
 AMENDMENT_PREP_BASELINE = "856c121baaa67422231cbd169d38d3b8c9d452da"
 TASK_ID = "T013-T016"
@@ -48,6 +48,9 @@ GPU_APP_NAME = "routerinterp-ipr03-a-exploratory-gpu"
 MODAL_VOLUME_NAME = DEFAULT_MODELS_VOLUME
 MODAL_VOLUME_MOUNT = "/models"
 MODAL_OUTPUT_DIR = f"{MODAL_VOLUME_MOUNT}/ipr03_a/outputs"
+ORIGINAL_PRODUCTION_DIR = "execution_records/ipr_03_a/production"
+RECOVERY_OUTPUT_DIR = "execution_records/ipr_03_a/recovery"
+DEPLOYMENT_RECOVERY_EVIDENCE_DIR = "execution_records/ipr_03_a/deployment_recovery"
 EVALUATION_STAGE = "exploratory_causal_pilot"
 PRODUCTION_LOOP_TIMES = 8
 PRODUCTION_RECURRENT_LAYERS = tuple(range(8, 20))

@@ -4,6 +4,9 @@ from __future__ import annotations
 
 import json
 import os
+import signal
+import subprocess
+import sys
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -24,11 +27,13 @@ from routerinterp.representations.ipr03_a.directions import (
 from routerinterp.representations.ipr03_a.identity import (
     bind_committed_provenance,
     canonical_invocations,
+    recovery_invocations,
 )
 from routerinterp.representations.ipr03_a.lifecycle import (
     PilotBackend,
     ProductionPilotBackend,
     launch_pilot_campaign,
+    resume_monitor_without_relaunch,
 )
 from routerinterp.representations.ipr03_a.packaging import verify_isolated_replica
 from routerinterp.representations.ipr03_a.prompts import (
@@ -40,7 +45,9 @@ from routerinterp.representations.ipr03_a.spec import (
     CAMPAIGN_ID,
     EXECUTION_COMMAND,
     MODAL_OUTPUT_DIR,
+    ORIGINAL_PRODUCTION_DIR,
     PAID_EXECUTION_AUTHORIZED,
+    RECOVERY_OUTPUT_DIR,
     SEALED_TEST_ACCESSED,
 )
 from routerinterp.representations.ipr03_r4.spec import PAID_EXECUTE_ENV
@@ -54,14 +61,21 @@ def _write(path: Path, payload: dict[str, Any]) -> None:
     )
 
 
+DETACHED_ENV = "IPR03_A_SUPERVISOR_DETACHED"
+FOREGROUND_ENV = "IPR03_A_SUPERVISOR_FOREGROUND"
+RESUME_ENV = "IPR03_A_MONITOR_RESUME"
+
+
 def invocation_payloads(
     *,
     git_commit_sha: str,
     validation_prompts: list[dict[str, Any]] | None = None,
     model_path: str = "/models/moe_huginn/500b",
+    recovery: bool = False,
 ) -> list[dict[str, Any]]:
     payloads = []
-    for row in canonical_invocations():
+    rows = recovery_invocations() if recovery else canonical_invocations()
+    for row in rows:
         payload = {
             "stage": "exploratory_causal_pilot",
             "campaign_id": CAMPAIGN_ID,
@@ -73,6 +87,7 @@ def invocation_payloads(
             "output_dir": f"{MODAL_OUTPUT_DIR}/{row['invocation_id']}",
             "model_path": model_path,
             "resume_authorized": False,
+            "recovery": recovery,
             "t013": False,
             "sealed_test": False,
         }
@@ -109,9 +124,7 @@ def supervise_exploratory_campaign(
     if SEALED_TEST_ACCESSED or (payload or {}).get("sealed_test"):
         raise PreflightError("sealed-test access remains unauthorized")
     root = repo_root()
-    dest = Path(
-        output_dir or (root / "execution_records" / "ipr_03_a" / "production")
-    )
+    dest = Path(output_dir or (root / RECOVERY_OUTPUT_DIR))
     dest.mkdir(parents=True, exist_ok=True)
     launch_payload = dict(payload or {})
     provenance = bind_committed_provenance(
@@ -135,12 +148,20 @@ def supervise_exploratory_campaign(
         )
     if require_validation_prompts and not prompts:
         raise PreflightError("authorized launch requires validation prompt texts")
+    recovery = bool(launch_payload.get("recovery", True))
     plans = invocation_payloads(
         git_commit_sha=provenance["git_commit_sha"],
         validation_prompts=prompts,
         model_path=str(launch_payload.get("model_path") or "/models/moe_huginn/500b"),
+        recovery=recovery,
     )
-    shared_stage = Path(stage_ledger or (dest / "stage_ledger.json"))
+    original_ledger = root / ORIGINAL_PRODUCTION_DIR / "stage_ledger.json"
+    if stage_ledger is not None:
+        shared_stage = Path(stage_ledger)
+    elif output_dir is None:
+        shared_stage = original_ledger
+    else:
+        shared_stage = dest / "stage_ledger.json"
     shared_project = Path(project_ledger or ledger_path())
     intent = {
         "campaign_id": CAMPAIGN_ID,
@@ -170,6 +191,9 @@ def supervise_exploratory_campaign(
         },
         "paid_execution_authorized": PAID_EXECUTION_AUTHORIZED,
         "automatic_relaunch": False,
+        "recovery": recovery,
+        "shared_original_ledger": str(shared_stage),
+        "original_fail_preserved": True,
     }
     _write(dest / "launch_intent.json", intent)
     for item in plans:
@@ -274,14 +298,118 @@ def supervise_exploratory_campaign(
     return summary
 
 
-def main() -> None:
-    import subprocess
+def daemonize_supervisor(output_dir: Path) -> dict[str, Any] | None:
+    """Detach supervision from the local terminal. Parent returns the child pid."""
+    if os.environ.get(FOREGROUND_ENV) == "1" or os.environ.get(DETACHED_ENV) == "1":
+        signal.signal(signal.SIGHUP, signal.SIG_IGN)
+        return None
+    output_dir = Path(output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+    log_path = output_dir / "supervisor.log"
+    pid_path = output_dir / "campaign.pid"
+    log_handle = log_path.open("a", encoding="utf-8")
+    env = dict(os.environ)
+    env[DETACHED_ENV] = "1"
+    proc = subprocess.Popen(
+        [sys.executable, "-m", "routerinterp.representations.ipr03_a.supervise"],
+        cwd=str(repo_root()),
+        env=env,
+        stdout=log_handle,
+        stderr=subprocess.STDOUT,
+        start_new_session=True,
+    )
+    pid_path.write_text(f"{proc.pid}\n", encoding="utf-8")
+    identity = {
+        "ok": True,
+        "detached": True,
+        "pid": proc.pid,
+        "log_path": str(log_path),
+        "start_new_session": True,
+        "sighup_ignored_in_child": True,
+        "automatic_relaunch": False,
+        "recovery": True,
+    }
+    _write(output_dir / "supervisor_identity.json", identity)
+    return identity
 
+
+def resume_running_recovery_monitors(
+    *,
+    backend: PilotBackend | None = None,
+    output_dir: Path | None = None,
+    require_paid_authorization: bool = True,
+    require_clean: bool = True,
+    stage_ledger: Path | None = None,
+    project_ledger: Path | None = None,
+) -> dict[str, Any]:
+    """Resume persisted recovery invocations. Never spawn a replacement."""
+    root = repo_root()
+    dest = Path(output_dir or (root / RECOVERY_OUTPUT_DIR))
+    worker = backend or ProductionPilotBackend()
+    shared_stage = Path(
+        stage_ledger or (root / ORIGINAL_PRODUCTION_DIR / "stage_ledger.json")
+    )
+    shared_project = Path(project_ledger or ledger_path())
+    results = []
+    for row in recovery_invocations():
+        invocation_dir = dest / row["invocation_id"]
+        state_path = invocation_dir / "campaign_state.json"
+        if not state_path.is_file():
+            continue
+        state = json.loads(state_path.read_text(encoding="utf-8"))
+        if state.get("status") not in {"running", "launching"}:
+            continue
+        results.append(
+            resume_monitor_without_relaunch(
+                payload={
+                    "invocation_id": row["invocation_id"],
+                    "prompt_start": row["prompt_start"],
+                    "prompt_count": row["prompt_count"],
+                },
+                backend=worker,
+                output_dir=invocation_dir,
+                require_paid_authorization=require_paid_authorization,
+                require_clean_provenance=require_clean,
+                stage_ledger=shared_stage,
+                project_ledger=shared_project,
+                remote_volume_path=f"ipr03_a/outputs/{row['invocation_id']}",
+            )
+        )
+    if not results:
+        raise PreflightError(
+            "monitor resume requires a running durable recovery invocation"
+        )
+    summary = {
+        "ok": True,
+        "monitor_resumed": True,
+        "relaunch": False,
+        "automatic_relaunch": False,
+        "n_resumed": len(results),
+        "results": results,
+    }
+    _write(dest / "monitor_resume.json", summary)
+    return summary
+
+
+def main() -> None:
     os.environ.setdefault(PAID_EXECUTE_ENV, "1")
     os.environ.setdefault(PILOT_EXECUTE_ENV, "1")
+    dest = repo_root() / RECOVERY_OUTPUT_DIR
+    detached = daemonize_supervisor(dest)
+    if detached is not None:
+        print(json.dumps(detached))
+        return
+    if os.environ.get(RESUME_ENV) == "1":
+        result = resume_running_recovery_monitors()
+        print(
+            json.dumps(
+                {"ok": result.get("ok"), "n_resumed": result.get("n_resumed")}
+            )
+        )
+        return
     sha = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     result = supervise_exploratory_campaign(
-        payload={"git_commit_sha": sha},
+        payload={"git_commit_sha": sha, "recovery": True},
         backend=ProductionPilotBackend(),
         execute_invocations=True,
         require_paid_authorization=True,

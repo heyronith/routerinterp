@@ -4,6 +4,16 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T013–T016 — Deployment recovery (2026-12-24)
+
+- Replaced the incomplete runtime checklist with one hashed production
+  packaging manifest used by both the Modal image and isolated replica.
+- Packaged all 216 canonical artifacts plus the manifest, verified hashes,
+  and authenticated dependencies before GPU model loading.
+- Detached supervision from the local terminal and added distinct recovery
+  identities that preserve the original FAIL ledger.
+- Paid execution remains off pending research-lead verification.
+
 ### T013–T016 — Authorized exploratory scientific execution (2026-12-24)
 
 - Recorded owner authorization and a `$5` cumulative ceiling.

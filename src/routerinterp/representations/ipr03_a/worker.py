@@ -18,7 +18,10 @@ from routerinterp.representations.ipr03_a.directions import (
 )
 from routerinterp.representations.ipr03_a.execution import run_prompt_pack
 from routerinterp.representations.ipr03_a.identity import require_canonical_invocation
-from routerinterp.representations.ipr03_a.packaging import verify_isolated_replica
+from routerinterp.representations.ipr03_a.packaging import (
+    verify_isolated_replica,
+    verify_production_package,
+)
 from routerinterp.representations.ipr03_a.prompts import authenticate_validation_prompts
 from routerinterp.representations.ipr03_a.spec import (
     ATTENTION_BACKEND,
@@ -215,11 +218,10 @@ def run_path_c_worker(
     output.mkdir(parents=True, exist_ok=True)
     root = Path(payload.get("root") or ".")
     settings = None
-    model, load_meta = load_path_c_model(payload, fixture_model=fixture_model)
     fixture = fixture_model is not None
     invocation = None
     if not fixture:
-        settings = apply_execution_settings()
+        verify_production_package(root)
         invocation = require_canonical_invocation(payload)
         directions = require_production_directions(payload, root=root)
         prompts = authenticate_validation_prompts(payload, root=root)
@@ -230,12 +232,15 @@ def run_path_c_worker(
             raise PreflightError(
                 "production invocation selected the wrong prompt count"
             )
+        prompt_rows = selected
+        dose = EXPECTED_DISCOVERY_SD
+        model, load_meta = load_path_c_model(payload, fixture_model=None)
+        settings = apply_execution_settings()
         token_batches, token_records = _tokenize_authenticated_prompts(
             selected, model_path=str(payload["model_path"]), model=model
         )
-        prompt_rows = selected
-        dose = EXPECTED_DISCOVERY_SD
     else:
+        model, load_meta = load_path_c_model(payload, fixture_model=fixture_model)
         directions = payload.get("directions")
         if directions is None:
             raise PreflightError("fixture Path-C worker requires directions")

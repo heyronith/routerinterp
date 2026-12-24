@@ -9,7 +9,10 @@ from typing import Any
 from routerinterp.execution.budget import PreflightError
 from routerinterp.representations.ipr03_a.analysis import analyze_prompt_packs
 from routerinterp.representations.ipr03_a.costs import verify_actual_forward_counts
-from routerinterp.representations.ipr03_a.identity import canonical_invocations
+from routerinterp.representations.ipr03_a.identity import (
+    canonical_invocations,
+    recovery_invocations,
+)
 from routerinterp.representations.ipr03_a.spec import (
     AUTHORIZED_CEILING_USD,
     CAMPAIGN_ID,
@@ -33,9 +36,17 @@ def _load_json(path: Path) -> dict[str, Any]:
     return payload
 
 
+def campaign_invocations(campaign_dir: Path) -> list[dict[str, Any]]:
+    dest = Path(campaign_dir)
+    recovery = recovery_invocations()
+    if any((dest / row["invocation_id"]).is_dir() for row in recovery):
+        return recovery
+    return canonical_invocations()
+
+
 def collect_retrieved_prompts(campaign_dir: Path) -> list[dict[str, Any]]:
     prompts: list[dict[str, Any]] = []
-    for row in canonical_invocations():
+    for row in campaign_invocations(campaign_dir):
         retrieved = Path(campaign_dir) / row["invocation_id"] / "retrieved"
         matches = list(retrieved.rglob("raw_measurements.json"))
         if not matches:
@@ -72,7 +83,7 @@ def closeout_exploratory_campaign(
     )
     analysis = analyze_prompt_packs(prompts, root=root)
     gpu_rows = []
-    for row in canonical_invocations():
+    for row in campaign_invocations(dest):
         invocation_dir = dest / row["invocation_id"]
         stop = invocation_dir / "stop_and_verify.json"
         billing = invocation_dir / "billing.json"

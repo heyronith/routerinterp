@@ -605,7 +605,7 @@ def test_authorized_mock_campaign_uses_production_backend_shape(
     assert result["ok"] is True
     assert result["n_invocations"] == 6
     assert backend.remote_paths == [
-        f"ipr03_a/outputs/IPR-03-A-exploratory-pilot-gpu_{index:04d}"
+        f"ipr03_a/outputs/IPR-03-A-exploratory-pilot-recovery-gpu_{index:04d}"
         for index in range(6)
     ]
     ledger = json.loads((tmp_path / "stage_ledger.json").read_text(encoding="utf-8"))

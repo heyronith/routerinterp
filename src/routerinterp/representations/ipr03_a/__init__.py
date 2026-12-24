@@ -1,4 +1,4 @@
 """IPR-03-A exploratory causal pilot implementation."""
 
 TASK_ID = "T013-T016"
-BASELINE = "79910f6c04d3a8325ec1c3788d51e3ff485f5101"
+BASELINE = "2da9b16e4bdb939b5fd15449bfaeb19af5afad41"

@@ -1,5 +1,5 @@
 {
-  "baseline": "79910f6c04d3a8325ec1c3788d51e3ff485f5101",
+  "baseline": "2da9b16e4bdb939b5fd15449bfaeb19af5afad41",
   "campaign_id": "IPR-03-A-exploratory-pilot",
   "controls": {
     "discriminants": [
@@ -313,7 +313,7 @@
   "ok": true,
   "packaging": {
     "n_calibration_carried_chunks": 16,
-    "n_required_files": 80,
+    "n_required_files": 855,
     "ok": true
   },
   "paid_execution_authorized": false,

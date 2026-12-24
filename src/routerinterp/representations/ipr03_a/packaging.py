@@ -1,7 +1,8 @@
-"""Remote dependency checklist and isolated replica loading."""
+"""Authoritative production packaging for the exploratory pilot."""
 
 from __future__ import annotations
 
+import json
 import os
 import shutil
 import subprocess
@@ -12,12 +13,11 @@ from typing import Any
 
 from routerinterp.execution.budget import PreflightError
 from routerinterp.execution.budget_types import repo_root
+from routerinterp.models.remote_config import REQUIRED_REMOTE_CONFIGS
 from routerinterp.representations.ipr03_a.sampling import select_exploratory_sample
 from routerinterp.representations.ipr03_a.spec import (
     CALIBRATION_CARRIED_ROOT,
-    CANONICAL_DIRECTION_DIR,
     CONTROL_DIR,
-    DISCRIMINANT_DIRECTIONS,
     ENSEMBLE_FAMILIES,
     EXPLORATORY_ENSEMBLE_SIZE,
     FN2_LOCK_PATH,
@@ -30,34 +30,126 @@ from routerinterp.representations.ipr03_a.spec import (
     RELATIVE_DOSE_CLOSEOUT,
     SAMPLE_RECORD_IDS_SHA256,
     T011_PROBES_PATH,
-    TARGET_DIRECTION_NAME,
+)
+from routerinterp.representations.ipr03_r5.canonical_directions import (
+    load_canonical_manifest,
+    sha256_file,
+    verify_canonical_directions,
 )
 from routerinterp.representations.remote_fs import FORBIDDEN_REMOTE_PATHS
 
 RUNTIME_SOURCE_TREES = (
     "src/routerinterp",
     "modal_jobs",
-    "configs",
 )
-RUNTIME_ARTIFACT_TREES = (
-    "execution_records/ipr_03_canonical_directions",
-    "execution_records/ipr_03_prelaunch/controls",
-    "execution_records/ipr_03_calibration/production/archived_checkpoints",
-    "execution_records/t011",
+RUNTIME_CONFIG_FILES = (
+    "pyproject.toml",
+    "configs/dataset.toml",
+    "configs/dataset_qc.toml",
+    "configs/model.toml",
+    *REQUIRED_REMOTE_CONFIGS,
 )
-RUNTIME_ROOT_FILES = ("pyproject.toml",)
+CANONICAL_MANIFEST_REL = (
+    "execution_records/ipr_03_canonical_directions/canonical_manifest.json"
+)
+N_CANONICAL_MANIFEST_FILES = 216
+EXCLUDED_SECRET_PATHS = (
+    "configs/authorizations.toml",
+    ".env",
+    "credentials.json",
+)
 
 
-def required_runtime_files(root: Path | None = None) -> list[str]:
+def _forbidden(rel: str) -> bool:
+    lowered = rel.replace("\\", "/")
+    return (
+        lowered in FORBIDDEN_REMOTE_PATHS
+        or lowered in EXCLUDED_SECRET_PATHS
+        or "test_sealed" in lowered
+        or "/test/" in f"/{lowered}/"
+        or lowered.endswith(".env")
+        or "authorizations.toml" in lowered
+    )
+
+
+def _file_record(base: Path, rel: str) -> dict[str, Any]:
+    path = base / rel
+    if not path.is_file():
+        raise PreflightError(f"production package file is missing: {rel}")
+    if _forbidden(rel):
+        raise PreflightError(f"production package refuses forbidden path: {rel}")
+    return {
+        "path": rel,
+        "bytes": int(path.stat().st_size),
+        "sha256": sha256_file(path),
+    }
+
+
+def _iter_source_files(base: Path) -> list[str]:
+    rows: list[str] = []
+    for tree in RUNTIME_SOURCE_TREES:
+        root = base / tree
+        if not root.is_dir():
+            raise PreflightError(f"production source tree is missing: {tree}")
+        for path in sorted(root.rglob("*")):
+            if not path.is_file():
+                continue
+            if "__pycache__" in path.parts or path.suffix in {".pyc", ".pyo"}:
+                continue
+            rel = str(path.relative_to(base))
+            if _forbidden(rel):
+                continue
+            rows.append(rel)
+    return rows
+
+
+def canonical_package_files(root: Path | None = None) -> list[str]:
     base = Path(root or repo_root())
+    manifest = load_canonical_manifest(base)
+    files = [CANONICAL_MANIFEST_REL]
+    for item in manifest["files"]:
+        files.append(f"execution_records/ipr_03_canonical_directions/{item['path']}")
+    if len(manifest["files"]) != N_CANONICAL_MANIFEST_FILES:
+        raise PreflightError(
+            "canonical manifest does not list the locked 216 artifacts"
+        )
+    return files
+
+
+def control_package_files(root: Path | None = None) -> list[str]:
+    base = Path(root or repo_root())
+    files = [f"{CONTROL_DIR}/control_manifest.json"]
+    for family in ENSEMBLE_FAMILIES:
+        files.append(f"{CONTROL_DIR}/{family}.json")
+        for index in range(EXPLORATORY_ENSEMBLE_SIZE):
+            files.append(f"{CONTROL_DIR}/{family}__{index:02d}.npy")
+    missing = [rel for rel in files if not (base / rel).is_file()]
+    if missing:
+        raise PreflightError(
+            "control package is incomplete: " + ", ".join(missing[:8])
+        )
+    return files
+
+
+def calibration_package_files(root: Path | None = None) -> list[str]:
+    base = Path(root or repo_root())
+    carried = sorted(
+        (base / CALIBRATION_CARRIED_ROOT).glob("chunk_carried_bf16_incumbent_*.json")
+    )
+    files = [str(path.relative_to(base)) for path in carried]
+    if len(files) != 16:
+        raise PreflightError(
+            f"calibration carried-state archive has {len(files)} chunks, expected 16"
+        )
+    return files
+
+
+def artifact_package_files(root: Path | None = None) -> list[str]:
     files = [
-        "pyproject.toml",
-        "configs/dataset.toml",
-        "configs/dataset_qc.toml",
-        "configs/model.toml",
         FN2_LOCK_PATH,
         MEMBERSHIP_PATH,
         T011_PROBES_PATH,
+        "execution_records/t011/artifact_hashes.json",
         NATURAL_CONTRAST_PATH,
         INTEGRATION_P2F1_PATH,
         INTEGRATION_P2F2_PATH,
@@ -66,75 +158,100 @@ def required_runtime_files(root: Path | None = None) -> list[str]:
         RELATIVE_DOSE_CLOSEOUT,
         "execution_records/ipr_03_relative/production/CLOSEOUT.md",
         "execution_records/ipr_03_relative/production/classification.json",
-        "execution_records/t011/artifact_hashes.json",
-        "execution_records/ipr_03_canonical_directions/canonical_manifest.json",
-        "execution_records/ipr_03_prelaunch/controls/control_manifest.json",
         "execution_records/ipr_03_prelaunch/validation_evaluation_plan.json",
-        f"{CANONICAL_DIRECTION_DIR}/{TARGET_DIRECTION_NAME}.npy",
-        f"{CANONICAL_DIRECTION_DIR}/desperation_versus_other_affect__iter_0_meta.json",
-        "src/routerinterp/representations/ipr03_a/worker.py",
-        "src/routerinterp/representations/ipr03_a/execution.py",
-        "src/routerinterp/representations/ipr03_a/replica_load.py",
-        "src/routerinterp/representations/ipr03_a/supervise.py",
-        "src/routerinterp/representations/ipr03_a/identity.py",
-        "src/routerinterp/representations/ipr03_a/tokenize.py",
-        "src/routerinterp/representations/ipr03_a/prompts.py",
-        "src/routerinterp/representations/ipr03_a/ci.py",
-        "src/routerinterp/representations/ipr03_a/closeout.py",
-        "modal_jobs/ipr03_a_gpu.py",
+        *canonical_package_files(root),
+        *control_package_files(root),
+        *calibration_package_files(root),
     ]
-    for name in DISCRIMINANT_DIRECTIONS:
-        files.append(f"{CANONICAL_DIRECTION_DIR}/{name}.npy")
-        meta_name = name.replace("_steering", "_meta.json")
-        files.append(f"{CANONICAL_DIRECTION_DIR}/{meta_name}")
-    for family in ENSEMBLE_FAMILIES:
-        files.append(f"{CONTROL_DIR}/{family}.json")
-        for index in range(EXPLORATORY_ENSEMBLE_SIZE):
-            files.append(f"{CONTROL_DIR}/{family}__{index:02d}.npy")
-    carried = sorted(
-        (base / CALIBRATION_CARRIED_ROOT).glob("chunk_carried_bf16_incumbent_*.json")
-    )
-    files.extend(str(path.relative_to(base)) for path in carried)
     return files
 
 
-def _forbidden(rel: str) -> bool:
-    return rel in FORBIDDEN_REMOTE_PATHS or "test_sealed" in rel or "/test/" in rel
+def production_packaging_manifest(root: Path | None = None) -> dict[str, Any]:
+    """Single authoritative file inventory for Modal and the isolated replica."""
+    base = Path(root or repo_root())
+    paths: list[str] = []
+    seen: set[str] = set()
+    for rel in (
+        *RUNTIME_CONFIG_FILES,
+        *_iter_source_files(base),
+        *artifact_package_files(base),
+    ):
+        if rel in seen:
+            continue
+        seen.add(rel)
+        paths.append(rel)
+    records = [_file_record(base, rel) for rel in paths]
+    canonical = canonical_package_files(base)
+    return {
+        "ok": True,
+        "schema": "ipr03_a_production_packaging_manifest_v1",
+        "n_files": len(records),
+        "n_canonical_manifest_files": N_CANONICAL_MANIFEST_FILES,
+        "n_canonical_package_files": len(canonical),
+        "canonical_manifest": CANONICAL_MANIFEST_REL,
+        "files": records,
+        "excluded": list(EXCLUDED_SECRET_PATHS) + list(FORBIDDEN_REMOTE_PATHS),
+        "sealed_test_data_forbidden": True,
+        "authorization_secrets_forbidden": True,
+    }
+
+
+def required_runtime_files(root: Path | None = None) -> list[str]:
+    return [item["path"] for item in production_packaging_manifest(root)["files"]]
+
+
+def verify_production_package(root: Path | None = None) -> dict[str, Any]:
+    """Verify every packaged path, size and SHA-256. Fail closed."""
+    base = Path(root or repo_root())
+    manifest = production_packaging_manifest(base)
+    problems: list[str] = []
+    for item in manifest["files"]:
+        path = base / item["path"]
+        if not path.is_file():
+            problems.append(f"missing {item['path']}")
+            continue
+        if int(path.stat().st_size) != int(item["bytes"]):
+            problems.append(f"size differs: {item['path']}")
+        if sha256_file(path) != item["sha256"]:
+            problems.append(f"hash differs: {item['path']}")
+        if _forbidden(item["path"]):
+            problems.append(f"forbidden {item['path']}")
+    canonical = verify_canonical_directions(base)
+    if canonical["n_files"] != N_CANONICAL_MANIFEST_FILES:
+        problems.append("canonical verification did not cover 216 artifacts")
+    sample = select_exploratory_sample(base)
+    if sample["record_ids_sha256"] != SAMPLE_RECORD_IDS_SHA256:
+        problems.append("sample record-id hash differs from the pin")
+    if problems:
+        raise PreflightError(
+            "production package verification failed: " + "; ".join(problems[:20])
+        )
+    return {
+        **manifest,
+        "canonical_verification": canonical,
+        "n_calibration_carried_chunks": 16,
+        "sample_record_ids_sha256": sample["record_ids_sha256"],
+        "paid_execution_authorized": False,
+    }
 
 
 def verify_remote_packaging(root: Path | None = None) -> dict[str, Any]:
-    """Fail closed if a required runtime file is missing or sealed-test listed."""
-    base = Path(root or repo_root())
-    required = required_runtime_files(base)
-    missing = [rel for rel in required if not (base / rel).is_file()]
-    forbidden_listed = [rel for rel in required if _forbidden(rel)]
-    for tree in (*RUNTIME_SOURCE_TREES, *RUNTIME_ARTIFACT_TREES):
-        if not (base / tree).is_dir():
-            missing.append(tree)
-    sample = select_exploratory_sample(base)
-    n_carried = sum(1 for rel in required if "chunk_carried_bf16_incumbent_" in rel)
-    if n_carried != 16:
-        missing.append(
-            f"calibration carried-state archive has {n_carried} chunks, expected 16"
-        )
-    ok = not missing and not forbidden_listed
-    if not ok:
-        raise PreflightError(
-            "exploratory packaging incomplete: "
-            + "; ".join((missing + forbidden_listed)[:20])
-        )
+    """Compatibility wrapper around the authoritative production package."""
+    verified = verify_production_package(root)
+    required = [item["path"] for item in verified["files"]]
     return {
         "ok": True,
-        "n_required_files": len(required),
+        "n_required_files": verified["n_files"],
         "required_files": required,
-        "missing": missing,
-        "forbidden_listed": forbidden_listed,
-        "n_calibration_carried_chunks": n_carried,
-        "sample_record_ids_sha256": sample["record_ids_sha256"],
+        "n_canonical_manifest_files": verified["n_canonical_manifest_files"],
+        "n_canonical_package_files": verified["n_canonical_package_files"],
+        "missing": [],
+        "forbidden_listed": [],
+        "n_calibration_carried_chunks": verified["n_calibration_carried_chunks"],
+        "sample_record_ids_sha256": verified["sample_record_ids_sha256"],
+        "files": verified["files"],
         "payload_supplied": [
             "git_commit_sha",
-            "run_id",
-            "attempt_id",
             "validation prompt texts from the launch payload, not test_sealed",
             "record-id and text-hash authentication of the 24 locked prompts",
         ],
@@ -144,64 +261,89 @@ def verify_remote_packaging(root: Path | None = None) -> dict[str, Any]:
         ],
         "forbidden_in_image": list(FORBIDDEN_REMOTE_PATHS),
         "sealed_test_data_forbidden": True,
-        "lesson_from_relative_dose_integrity_failure": (
-            "The relative-dose worker omitted 16 calibration carried-state "
-            "chunks. This checklist enumerates those chunks and every other "
-            "runtime file required before a later authorized launch."
-        ),
         "paid_execution_authorized": False,
     }
 
 
-def _copy_tree(source: Path, dest: Path) -> None:
-    if dest.exists():
-        shutil.rmtree(dest)
-    shutil.copytree(
-        source,
-        dest,
-        ignore=shutil.ignore_patterns(
-            "__pycache__",
-            "*.pyc",
-            ".pytest_cache",
-            "authorizations.toml",
-        ),
-    )
+def construct_isolated_replica(
+    dest: Path,
+    *,
+    root: Path | None = None,
+) -> dict[str, Any]:
+    """Copy the isolated replica exclusively from the production manifest."""
+    base = Path(root or repo_root())
+    replica = Path(dest)
+    replica.mkdir(parents=True, exist_ok=True)
+    manifest = production_packaging_manifest(base)
+    for item in manifest["files"]:
+        source = base / item["path"]
+        target = replica / item["path"]
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source, target)
+    replica_manifest = production_packaging_manifest(replica)
+    if [item["path"] for item in replica_manifest["files"]] != [
+        item["path"] for item in manifest["files"]
+    ]:
+        raise PreflightError("replica inventory differs from the production manifest")
+    for source_item, replica_item in zip(
+        manifest["files"], replica_manifest["files"], strict=True
+    ):
+        if (
+            source_item["sha256"] != replica_item["sha256"]
+            or source_item["bytes"] != replica_item["bytes"]
+        ):
+            raise PreflightError(
+                f"replica artifact differs from the production package: "
+                f"{source_item['path']}"
+            )
+    extras = [
+        str(path.relative_to(replica))
+        for path in replica.rglob("*")
+        if path.is_file()
+        and str(path.relative_to(replica))
+        not in {item["path"] for item in manifest["files"]}
+    ]
+    if extras:
+        raise PreflightError(
+            "replica contains files outside the production manifest: "
+            + ", ".join(extras[:8])
+        )
+    sealed = [
+        str(path.relative_to(replica))
+        for path in replica.rglob("*")
+        if path.is_file() and _forbidden(str(path.relative_to(replica)))
+    ]
+    if sealed:
+        raise PreflightError("replica contains sealed-test or secret files")
+    return {
+        "ok": True,
+        "replica": str(replica),
+        "n_files": manifest["n_files"],
+        "constructed_from_production_manifest": True,
+    }
+
+
+def isolated_replica_env(replica: Path, *, original_root: Path) -> dict[str, str]:
+    env = {
+        key: value
+        for key, value in os.environ.items()
+        if key not in {"PYTHONPATH", "ROUTERINTERP_ROOT"}
+    }
+    env["ROUTERINTERP_ROOT"] = str(replica)
+    env["PYTHONPATH"] = str(replica / "src")
+    env["PYTHONNOUSERSITE"] = "1"
+    env["IPR03_A_REPLICA_ORIGINAL_ROOT"] = str(original_root)
+    return env
 
 
 def verify_isolated_replica(root: Path | None = None) -> dict[str, Any]:
-    """Copy the runtime filesystem and execute dependency loading inside it."""
+    """Build a replica from the production manifest and run production loaders."""
     base = Path(root or repo_root())
-    packaging = verify_remote_packaging(base)
-    required = list(packaging["required_files"])
+    packaging = verify_production_package(base)
     with tempfile.TemporaryDirectory(prefix="ipr03-a-replica-") as tmp:
         replica = Path(tmp) / "replica"
-        replica.mkdir()
-        for tree in (*RUNTIME_SOURCE_TREES, *RUNTIME_ARTIFACT_TREES):
-            _copy_tree(base / tree, replica / tree)
-        for rel in RUNTIME_ROOT_FILES:
-            dest = replica / rel
-            dest.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(base / rel, dest)
-        for rel in required:
-            source = base / rel
-            dest = replica / rel
-            dest.parent.mkdir(parents=True, exist_ok=True)
-            if source.is_file():
-                shutil.copy2(source, dest)
-        missing = [rel for rel in required if not (replica / rel).is_file()]
-        sealed = [
-            str(path.relative_to(replica))
-            for path in replica.rglob("*")
-            if path.is_file() and _forbidden(str(path.relative_to(replica)))
-        ]
-        if missing or sealed:
-            raise PreflightError(
-                "isolated replica packaging incomplete: "
-                + "; ".join((missing + sealed)[:20])
-            )
-        env = os.environ.copy()
-        env["ROUTERINTERP_ROOT"] = str(replica)
-        env["PYTHONPATH"] = str(replica / "src")
+        constructed = construct_isolated_replica(replica, root=base)
+        env = isolated_replica_env(replica, original_root=base)
         completed = subprocess.run(
             [
                 sys.executable,
@@ -219,24 +361,112 @@ def verify_isolated_replica(root: Path | None = None) -> dict[str, Any]:
                 "isolated replica dependency loading failed: "
                 + (completed.stderr or completed.stdout)[-2000:]
             )
-        previous = os.environ.get("ROUTERINTERP_ROOT")
-        os.environ["ROUTERINTERP_ROOT"] = str(replica)
-        try:
-            replica_check = verify_remote_packaging(replica)
-        finally:
-            if previous is None:
-                os.environ.pop("ROUTERINTERP_ROOT", None)
-            else:
-                os.environ["ROUTERINTERP_ROOT"] = previous
+        replica_check = verify_production_package(replica)
+        log = {
+            "ok": True,
+            "stdout": completed.stdout,
+            "stderr": completed.stderr,
+            "returncode": completed.returncode,
+        }
     if replica_check["sample_record_ids_sha256"] != SAMPLE_RECORD_IDS_SHA256:
         raise PreflightError("replica sample hash differs from the pin")
     return {
         "ok": True,
-        "n_required_files": packaging["n_required_files"],
-        "replica_n_required_files": replica_check["n_required_files"],
+        "n_required_files": packaging["n_files"],
+        "replica_n_required_files": replica_check["n_files"],
+        "n_canonical_manifest_files": packaging["n_canonical_manifest_files"],
         "n_calibration_carried_chunks": packaging["n_calibration_carried_chunks"],
         "sealed_test_absent": True,
         "sample_record_ids_sha256": SAMPLE_RECORD_IDS_SHA256,
         "executed_dependency_loading": True,
+        "constructed_from_production_manifest": constructed[
+            "constructed_from_production_manifest"
+        ],
+        "original_repository_fallback_prohibited": True,
+        "replica_log": log,
+        "paid_execution_authorized": False,
+    }
+
+
+def write_packaging_inventory(
+    dest: Path,
+    *,
+    root: Path | None = None,
+) -> dict[str, Any]:
+    verified = verify_production_package(root)
+    dest = Path(dest)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text(
+        json.dumps(verified, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+    return verified
+
+
+def verify_packaging_hashes(
+    inventory: dict[str, Any] | None = None,
+    *,
+    root: Path | None = None,
+) -> dict[str, Any]:
+    """Recompute path, size and SHA-256 for every packaged artifact."""
+    base = Path(root or repo_root())
+    manifest = inventory or production_packaging_manifest(base)
+    mismatches: list[dict[str, Any]] = []
+    for item in manifest["files"]:
+        path = base / item["path"]
+        observed = {
+            "path": item["path"],
+            "exists": path.is_file(),
+            "bytes": int(path.stat().st_size) if path.is_file() else None,
+            "sha256": sha256_file(path) if path.is_file() else None,
+        }
+        if (
+            not observed["exists"]
+            or observed["bytes"] != int(item["bytes"])
+            or observed["sha256"] != item["sha256"]
+        ):
+            mismatches.append(
+                {
+                    "path": item["path"],
+                    "expected_bytes": item["bytes"],
+                    "expected_sha256": item["sha256"],
+                    **observed,
+                }
+            )
+    if mismatches:
+        raise PreflightError(
+            "production package hash verification failed: "
+            + ", ".join(row["path"] for row in mismatches[:8])
+        )
+    canonical_paths = [
+        item["path"]
+        for item in manifest["files"]
+        if str(item["path"]).startswith(
+            "execution_records/ipr_03_canonical_directions/"
+        )
+    ]
+    return {
+        "ok": True,
+        "n_files": len(manifest["files"]),
+        "n_canonical_package_files": len(canonical_paths),
+        "n_canonical_manifest_files": N_CANONICAL_MANIFEST_FILES,
+        "all_paths_present": True,
+        "all_sizes_match": True,
+        "all_sha256_match": True,
+        "sealed_test_excluded": all(
+            "test_sealed" not in str(item["path"]) for item in manifest["files"]
+        ),
+        "authorization_secrets_excluded": all(
+            str(item["path"]) not in EXCLUDED_SECRET_PATHS
+            for item in manifest["files"]
+        ),
+        "files": [
+            {
+                "path": item["path"],
+                "bytes": item["bytes"],
+                "sha256": item["sha256"],
+            }
+            for item in manifest["files"]
+        ],
         "paid_execution_authorized": False,
     }

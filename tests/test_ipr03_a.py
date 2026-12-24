@@ -54,7 +54,7 @@ from routerinterp.representations.ipr03_r5.canonical_directions import sha256_fi
 
 
 def test_locks_remain_closed() -> None:
-    assert BASELINE == "79910f6c04d3a8325ec1c3788d51e3ff485f5101"
+    assert BASELINE == "2da9b16e4bdb939b5fd15449bfaeb19af5afad41"
     assert PAID_EXECUTION_AUTHORIZED is False
     assert EXPLORATORY_PILOT_AUTHORIZED is False
     assert T013_STARTED is False

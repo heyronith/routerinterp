@@ -1,0 +1,29 @@
+{
+  "automatic_relaunch": false,
+  "campaign_ledger_reset": false,
+  "detached_supervision": true,
+  "ok": true,
+  "original_closeout_sha256": "d1eecac453711a5f87a922361fc733b5f5b4cdb654ffba2b6a9c239181390bb7",
+  "original_fail_outcome": "FAIL",
+  "original_gpu_0000_settled_usd": 0.051539,
+  "original_identities": [
+    "IPR-03-A-exploratory-pilot-gpu_0000",
+    "IPR-03-A-exploratory-pilot-gpu_0001",
+    "IPR-03-A-exploratory-pilot-gpu_0002",
+    "IPR-03-A-exploratory-pilot-gpu_0003",
+    "IPR-03-A-exploratory-pilot-gpu_0004",
+    "IPR-03-A-exploratory-pilot-gpu_0005"
+  ],
+  "original_measured_usd": 0.051539,
+  "original_stage_ledger_sha256": "f8c817c001725f50604a2e1066eb3447f2cd012e1ab6d7dbf29bdf5935c9b013",
+  "paid_execution_authorized": false,
+  "recovery_identities": [
+    "IPR-03-A-exploratory-pilot-recovery-gpu_0000",
+    "IPR-03-A-exploratory-pilot-recovery-gpu_0001",
+    "IPR-03-A-exploratory-pilot-recovery-gpu_0002",
+    "IPR-03-A-exploratory-pilot-recovery-gpu_0003",
+    "IPR-03-A-exploratory-pilot-recovery-gpu_0004",
+    "IPR-03-A-exploratory-pilot-recovery-gpu_0005"
+  ],
+  "start_new_session": true
+}

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from pathlib import Path
 from typing import Any
 
 from routerinterp.execution.budget import PreflightError, function_kwargs_from_spec
@@ -16,7 +17,10 @@ from routerinterp.representations.ipr03_a.authorization import (
     require_paid_authorized,
 )
 from routerinterp.representations.ipr03_a.identity import require_canonical_invocation
-from routerinterp.representations.ipr03_a.packaging import required_runtime_files
+from routerinterp.representations.ipr03_a.packaging import (
+    production_packaging_manifest,
+    verify_production_package,
+)
 from routerinterp.representations.ipr03_a.spec import (
     GPU_APP_NAME,
     GPU_SCALEDOWN_WINDOW_SECONDS,
@@ -74,6 +78,7 @@ def gpu_pilot_worker(payload: dict[str, Any]) -> dict[str, Any]:
     if payload.get("sealed_test"):
         raise PreflightError("exploratory pilot refuses sealed-test access")
     require_paid_authorized()
+    verify_production_package(Path(payload.get("root") or "/root"))
     prepared = dict(payload)
     invocation = require_canonical_invocation(prepared)
     invocation_id = str(invocation["invocation_id"])
@@ -123,17 +128,11 @@ def open_detached_app_context(app: Any) -> str:
 
 
 def packaged_pilot_inputs() -> tuple[tuple[str, str, str], ...]:
-    """Authenticated runtime artifacts required by the remote worker."""
-    rows: list[tuple[str, str, str]] = [
-        ("src", "/root/src", "directory"),
-        ("modal_jobs", "/root/modal_jobs", "directory"),
-        ("configs", "/root/configs", "directory"),
-        ("pyproject.toml", "/root/pyproject.toml", "file"),
-    ]
-    for relative in required_runtime_files():
-        kind = "file"
-        remote = f"/root/{relative}"
-        rows.append((relative, remote, kind))
+    """Package exactly the authoritative production manifest."""
+    rows: list[tuple[str, str, str]] = []
+    for item in production_packaging_manifest()["files"]:
+        relative = str(item["path"])
+        rows.append((relative, f"/root/{relative}", "file"))
     return tuple(rows)
 
 
@@ -142,18 +141,14 @@ def build_image() -> Any:
     if modal is None:
         raise RuntimeError("modal is not installed")
     root = repo_root()
+    verify_production_package(root)
     image = modal.Image.from_id(PINNED_PATH_C_IMAGE_ID)
     image = attach_current_source_to_existing_image(image)
     for relative, remote, kind in packaged_pilot_inputs():
         local = root / relative
-        if kind == "directory":
-            if not local.is_dir():
-                raise PreflightError(f"packaged pilot directory missing: {local}")
-            image = image.add_local_dir(str(local), remote_path=remote)
-        else:
-            if not local.is_file():
-                raise PreflightError(f"packaged pilot file missing: {local}")
-            image = image.add_local_file(str(local), remote_path=remote)
+        if kind != "file" or not local.is_file():
+            raise PreflightError(f"packaged pilot file missing: {local}")
+        image = image.add_local_file(str(local), remote_path=remote)
     return image
 
 
