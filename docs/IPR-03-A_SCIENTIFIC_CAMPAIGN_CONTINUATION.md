@@ -1,0 +1,16 @@
+# T013–T016 — Scientific campaign continuation
+
+**Baseline:** `59fb117c68730a500182c54d0e7920b6d444d738`  
+**Ceiling:** `$5.50` cumulative, including `$0.051539` and `$0.71398413`.  
+**Timeout:** 1,800 s. Remaining recovery invocations 0001–0005.
+
+Owner authorization continues the registered exploratory campaign. Invocation 0000 and its 616 forwards are retained. Scientific parameters, controls, estimands and acceptance thresholds remain unchanged. Sealed-test data stay locked.
+
+Unstable billing observations are a settlement hold. Outstanding reservations remain until repeated observations agree. Settlement rechecks are bounded and do not restart the GPU. The next invocation starts only after verified termination, artifact retrieval and budget reconciliation.
+
+```
+IPR03_R4_PAID_EXECUTE=1 IPR03_A_PAID_EXECUTE=1 \
+PYTHONPATH=src:. python -m routerinterp.representations.ipr03_a.supervise
+```
+
+Descriptive interim analysis of the four completed prompts occurred before continuation and did not modify the design.

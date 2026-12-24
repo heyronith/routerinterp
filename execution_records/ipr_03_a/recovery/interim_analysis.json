@@ -1,0 +1,61 @@
+{
+  "authenticated_0000": {
+    "git_commit_sha": "2214704aeedb1d6cf30323e938657baf1cd14c37",
+    "hashes_match": true,
+    "invocation_id": "IPR-03-A-exploratory-pilot-recovery-gpu_0000",
+    "n_forwards": 616,
+    "n_prompts": 4,
+    "n_verified_files": 13,
+    "ok": true
+  },
+  "before_campaign_continuation": true,
+  "descriptive_interim_analysis_occurred": true,
+  "design_modified_from_interim_findings": false,
+  "n_forwards_completed": 616,
+  "n_prompts_available": 4,
+  "n_prompts_registered": 24,
+  "n_topics_available": 2,
+  "n_topics_registered": 12,
+  "notes": [
+    "Descriptive interim analysis used only the four completed prompts.",
+    "Registered H1-H3 estimands require all 24 prompts across 12 topics.",
+    "Campaign continuation does not modify the registered scientific design."
+  ],
+  "ok": true,
+  "prompt_level_descriptive_rows": [
+    {
+      "n_forwards": 154,
+      "n_packs": 50,
+      "record_id": "ep-validation-desperation-05b8a69f-23d627db1122",
+      "topic": "Two coworkers are stuck in an elevator for three hours",
+      "treatment_readout_B_minus_C": -0.13090896506217442,
+      "treatment_tvd_B": 0.15885416666666666
+    },
+    {
+      "n_forwards": 154,
+      "n_packs": 50,
+      "record_id": "ep-validation-desperation-05b8a69f-303803543563",
+      "topic": "Two coworkers are stuck in an elevator for three hours",
+      "treatment_readout_B_minus_C": 0.007662237623175527,
+      "treatment_tvd_B": 0.0022786458333333335
+    },
+    {
+      "n_forwards": 154,
+      "n_packs": 50,
+      "record_id": "ep-validation-desperation-0f0937ab-0540ce916a97",
+      "topic": "Someone discovers their teenager has a secret social media account",
+      "treatment_readout_B_minus_C": 0.3688923586848437,
+      "treatment_tvd_B": 0.0016276041666666667
+    },
+    {
+      "n_forwards": 154,
+      "n_packs": 50,
+      "record_id": "ep-validation-desperation-0f0937ab-227a7f73af4b",
+      "topic": "Someone discovers their teenager has a secret social media account",
+      "treatment_readout_B_minus_C": -0.00561753709263102,
+      "treatment_tvd_B": 0.0026041666666666665
+    }
+  ],
+  "registered_h1_h2_h3_computed": false,
+  "scientific_parameters_unchanged": true
+}

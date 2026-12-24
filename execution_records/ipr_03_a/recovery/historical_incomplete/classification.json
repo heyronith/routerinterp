@@ -1,0 +1,9 @@
+{
+  "automatic_relaunch": false,
+  "failure_class": "billing_settlement_unstable_then_reconciled_without_relaunch",
+  "ipr03_cleared": false,
+  "ok": false,
+  "outcome": "FAIL",
+  "partial_scientific_results_preserved": true,
+  "scientific_execution_completed": false
+}

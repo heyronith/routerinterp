@@ -6,6 +6,7 @@ import json
 import time
 import traceback
 from datetime import UTC, datetime
+from decimal import Decimal
 from pathlib import Path
 from typing import Any, Protocol
 
@@ -30,6 +31,8 @@ from routerinterp.representations.ipr03_a.spec import (
     PAID_EXECUTION_AUTHORIZED,
     PROPOSED_FUNCTION_TIMEOUT_SECONDS,
     SEALED_TEST_ACCESSED,
+    SETTLEMENT_MAX_RECHECKS,
+    SETTLEMENT_MIN_RECHECKS,
     SETTLEMENT_WAIT_SECONDS,
 )
 from routerinterp.representations.ipr03_integration.settlement import (
@@ -37,7 +40,6 @@ from routerinterp.representations.ipr03_integration.settlement import (
 )
 from routerinterp.representations.ipr03_r5.lifecycle import (
     mark_initial_billing_provisional,
-    settlement_recheck,
 )
 from routerinterp.representations.t011_r2.closeout import append_measured_cost_to_ledger
 from routerinterp.representations.t011_r2.t010_reuse import (
@@ -227,11 +229,11 @@ def _reserve_stage_ledger(
                 outstanding += float(row["reserved_usd"])
     if committed > float(ceiling_usd) + 1e-12:
         raise PreflightError(
-            "exploratory reservation exceeds the $5 authorized ceiling"
+            "exploratory reservation exceeds the authorized ceiling"
         )
     if outstanding > float(ceiling_usd) + 1e-12:
         raise PreflightError(
-            "outstanding exploratory reservations exceed the $5 authorized ceiling"
+            "outstanding exploratory reservations exceed the authorized ceiling"
         )
     ledger["committed_usd"] = committed
     ledger["outstanding_reserved_usd"] = outstanding
@@ -265,7 +267,13 @@ def _settle_stage_ledger(
                 if row.get("settled_usd") is not None
                 else row["reserved_usd"]
             )
+    outstanding = 0.0
+    for camp in ledger["campaigns"].values():
+        for row in camp["invocations"].values():
+            if row.get("settled_usd") is None:
+                outstanding += float(row["reserved_usd"])
     ledger["committed_usd"] = committed
+    ledger["outstanding_reserved_usd"] = outstanding
     _write(ledger_file, ledger)
     return {**invocation, "committed_usd": committed}
 
@@ -317,6 +325,84 @@ def _reserve_project_ledger(
             "ceiling_usd": float(ceiling_usd),
             "authoritative": True,
         }
+
+
+def _observation_amount(observation: dict[str, Any]) -> Decimal:
+    if observation.get("measured_usd") is None:
+        raise PreflightError("settlement observation lacks measured expenditure")
+    return Decimal(
+        str(observation.get("measured_usd_decimal", observation["measured_usd"]))
+    )
+
+
+def _billing_observations_stable(amounts: list[Decimal]) -> bool:
+    if len(amounts) < int(SETTLEMENT_MIN_RECHECKS):
+        return False
+    return amounts[-1] == amounts[-2] and amounts[-1] >= amounts[0]
+
+
+def bounded_settlement_recheck(
+    *,
+    backend: PilotBackend,
+    app_id: str,
+    output_dir: Path,
+    wait_seconds: float,
+    max_rechecks: int = SETTLEMENT_MAX_RECHECKS,
+) -> dict[str, Any]:
+    """Recheck billing without restarting the GPU. Unstable results stay on hold."""
+    output_dir = Path(output_dir)
+    observations: list[dict[str, Any]] = []
+    amounts: list[Decimal] = []
+    archived: list[str] = []
+    limit = max(int(max_rechecks), int(SETTLEMENT_MIN_RECHECKS))
+    for index in range(limit):
+        if index:
+            time.sleep(float(wait_seconds))
+        observation = {
+            **backend.capture_billing(app_id),
+            "queried_at_utc": datetime.now(UTC).isoformat(),
+        }
+        if str(observation.get("app_id") or app_id) != str(app_id):
+            raise PreflightError("settlement observation belongs to another app")
+        observations.append(observation)
+        amounts.append(_observation_amount(observation))
+        name = f"billing_settlement_recheck_{index + 1}.json"
+        _write(output_dir / name, observation)
+        archived.append(name)
+        if _billing_observations_stable(amounts):
+            break
+    stable = _billing_observations_stable(amounts)
+    result = {
+        "app_id": app_id,
+        "settlement_observations_usd": [format(amount, "f") for amount in amounts],
+        "settled": stable,
+        "settled_measured_usd": format(amounts[-1], "f") if stable else None,
+        "archive": archived,
+        "final_reconciliation_allowed": stable,
+        "settlement_hold": not stable,
+        "gpu_restarted": False,
+        "n_rechecks": len(observations),
+        "max_rechecks": limit,
+        "checked_at_utc": datetime.now(UTC).isoformat(),
+    }
+    _write(output_dir / "billing_settlement.json", result)
+    if not stable:
+        hold = {
+            **result,
+            "ok": False,
+            "reservation_retained": True,
+            "scientific_failure": False,
+            "automatic_relaunch": False,
+            "reason": (
+                "billing observations remain unstable; settlement is on hold "
+                "until repeated observations agree"
+            ),
+        }
+        _write(output_dir / "settlement_hold.json", hold)
+        raise PreflightError(
+            "billing settlement is on hold; outstanding reservation is retained"
+        )
+    return result
 
 
 def _required_success_artifacts(retrieve_dir: Path) -> list[str]:
@@ -674,22 +760,35 @@ def _finalize_pilot_lifecycle(
         }
     _write(output_dir / "billing.json", billing)
     mark_initial_billing_provisional(output_dir)
-    observations = []
-    for index in range(3):
-        if index:
-            time.sleep(float(settlement_wait_seconds))
-        observations.append(
-            {
-                **backend.capture_billing(app_id),
-                "queried_at_utc": datetime.now(UTC).isoformat(),
-            }
+    if monitor_error is None and not verified:
+        raise PreflightError("exploratory app termination was not verified")
+    if monitor_error is None and not retrieve_ok:
+        raise PreflightError("exploratory artifact retrieval failed")
+    if monitor_error is None and not retrieved_files:
+        raise PreflightError("exploratory artifact retrieval returned no files")
+    try:
+        settlement = bounded_settlement_recheck(
+            backend=backend,
+            app_id=app_id,
+            output_dir=output_dir,
+            wait_seconds=float(settlement_wait_seconds),
         )
-    settlement = settlement_recheck(
-        app_id,
-        output_dir,
-        observations=observations,
-        wait_seconds=float(settlement_wait_seconds),
-    )
+    except PreflightError as exc:
+        if "settlement is on hold" not in str(exc):
+            raise
+        state["status"] = "settlement_hold"
+        state["scientific_ok"] = not scientific_gate_failed
+        state["settlement_hold"] = True
+        state["reservation_retained"] = True
+        state["automatic_relaunch"] = False
+        state["cleanup"] = {
+            "verified_termination": verified,
+            "retrieve_ok": retrieve_ok,
+            "billing_ok": False,
+            "settlement_hold": True,
+        }
+        _write(state_path, state)
+        raise
     settled = measured_billing_usd(
         {"measured_usd": settlement.get("settled_measured_usd")}
     )
@@ -710,12 +809,6 @@ def _finalize_pilot_lifecycle(
         output_dir / "billing.json",
         {**billing, "measured_usd": settled, "reconciliation": settlement},
     )
-    if monitor_error is None and not verified:
-        raise PreflightError("exploratory app termination was not verified")
-    if monitor_error is None and not retrieve_ok:
-        raise PreflightError("exploratory artifact retrieval failed")
-    if monitor_error is None and not retrieved_files:
-        raise PreflightError("exploratory artifact retrieval returned no files")
     if monitor_error is None and not bool(volume_commit.get("committed")):
         raise PreflightError("exploratory volume commit was not durable")
     missing_artifacts = []

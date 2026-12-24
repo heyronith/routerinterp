@@ -109,7 +109,7 @@ def closeout_exploratory_campaign(
             }
         )
     if measured_usd > AUTHORIZED_CEILING_USD + 1e-12:
-        raise PreflightError("measured campaign spend exceeds the $5 ceiling")
+        raise PreflightError("measured campaign spend exceeds the authorized ceiling")
     summary = {
         "ok": True,
         "campaign_id": CAMPAIGN_ID,

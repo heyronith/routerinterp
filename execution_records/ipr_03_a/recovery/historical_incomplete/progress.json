@@ -1,0 +1,13 @@
+{
+  "automatic_relaunch": false,
+  "completed_invocations": 0,
+  "error": {
+    "message": "billing settlement recheck is unstable; final expenditure reconciliation is refused",
+    "type": "PreflightError"
+  },
+  "measured_usd": 0.051539,
+  "ok": false,
+  "partial_results_preserved": true,
+  "status": "failed",
+  "updated_at_utc": "2026-12-24T22:46:24.325677+00:00"
+}

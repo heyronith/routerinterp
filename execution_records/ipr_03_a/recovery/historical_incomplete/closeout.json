@@ -1,0 +1,43 @@
+{
+  "app_id": "ap-h9iqB7zl8exVBXZeFeBZqC",
+  "authorized_ceiling_usd": 5.0,
+  "automatic_relaunch": false,
+  "billing_settled": true,
+  "campaign_id": "IPR-03-A-exploratory-pilot",
+  "ci_url": "https://github.com/heyronith/routerinterp/actions/runs/51676931909",
+  "closed_at_utc": "2026-12-24T22:50:30.108506+00:00",
+  "cumulative_measured_usd": 0.76552313,
+  "failure_class": "billing_settlement_unstable_then_reconciled_without_relaunch",
+  "function_call_id": "fc-01MAN2N3XHZHDM2XW1SK8K2V7T",
+  "git_commit_sha": "2214704aeedb1d6cf30323e938657baf1cd14c37",
+  "gpu_state": "STOPPED",
+  "gpu_termination_verified": true,
+  "h1_h2_h3_evaluated": false,
+  "invocation_id": "IPR-03-A-exploratory-pilot-recovery-gpu_0000",
+  "invocations_not_started": [
+    "IPR-03-A-exploratory-pilot-recovery-gpu_0001",
+    "IPR-03-A-exploratory-pilot-recovery-gpu_0002",
+    "IPR-03-A-exploratory-pilot-recovery-gpu_0003",
+    "IPR-03-A-exploratory-pilot-recovery-gpu_0004",
+    "IPR-03-A-exploratory-pilot-recovery-gpu_0005"
+  ],
+  "invocations_started": [
+    "IPR-03-A-exploratory-pilot-recovery-gpu_0000"
+  ],
+  "ipr03_cleared": false,
+  "n_forwards_completed": 616,
+  "n_forwards_planned": 3696,
+  "n_prompts_completed": 4,
+  "n_prompts_planned": 24,
+  "ok": false,
+  "original_fail_measured_usd": 0.051539,
+  "original_production_ledger_preserved": true,
+  "outcome": "FAIL",
+  "paid_execution_disabled_after_closeout": true,
+  "recovery": true,
+  "recovery_measured_usd": 0.71398413,
+  "scientific_invocation_ok": true,
+  "sealed_test_accessed": false,
+  "stop": "Stop for independent scientific analysis.",
+  "t013_started": false
+}

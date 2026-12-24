@@ -546,7 +546,7 @@ def test_campaign_supervisor_refuses_paid_and_binds_command(tmp_path: Path) -> N
 
 
 def test_authorized_ceiling_and_scoped_retrieval_defaults(tmp_path: Path) -> None:
-    assert AUTHORIZED_CEILING_USD == 5.0
+    assert AUTHORIZED_CEILING_USD == 5.50
     runtime = verify_runtime_and_reservations()
     assert runtime["sequential_peak_usd"] <= AUTHORIZED_CEILING_USD
     with pytest.raises(PreflightError, match="individual invocation"):

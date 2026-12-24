@@ -12,6 +12,12 @@ from modal_jobs.ipr03_a_gpu import packaged_pilot_inputs
 
 from routerinterp.execution.budget import PreflightError
 from routerinterp.execution.budget_types import repo_root
+from routerinterp.representations.ipr03_a.continuation import (
+    authenticate_recovery_0000,
+    prepare_continuation_stage_ledger,
+    preserve_historical_failures,
+    record_descriptive_interim_analysis,
+)
 from routerinterp.representations.ipr03_a.identity import (
     canonical_invocations,
     recovery_invocations,
@@ -109,7 +115,7 @@ def test_original_fail_integrity_and_spend_are_preserved() -> None:
     ]
     assert invocation["status"] == "settled"
     assert invocation["settled_usd"] == pytest.approx(0.051539)
-    assert PAID_EXECUTION_AUTHORIZED is False
+    assert PAID_EXECUTION_AUTHORIZED is True
     assert SEALED_TEST_ACCESSED is False
 
 
@@ -469,3 +475,149 @@ def test_supervisor_defaults_to_distinct_recovery_identities(tmp_path: Path) -> 
     original_closeout = json.loads(ORIGINAL_FAIL_CLOSEOUT.read_text(encoding="utf-8"))
     assert original_closeout["outcome"] == "FAIL"
     assert original_closeout["measured_usd"] == pytest.approx(0.051539)
+
+
+class _BillingSequenceBackend:
+    contacted_modal = False
+
+    def __init__(self, amounts: list[float]) -> None:
+        self.amounts = list(amounts)
+        self.spawn_calls = 0
+
+    def spawn(self, payload):
+        del payload
+        self.spawn_calls += 1
+        return {"app_id": "ap-hold", "function_call_id": "fc-hold"}
+
+    def poll_call(self, function_call_id: str, *, timeout_seconds=None):
+        del function_call_id, timeout_seconds
+        return {"ok": True, "stage": "exploratory_causal_pilot"}
+
+    def volume_get(self, remote: str, dest: Path) -> dict:
+        dest = Path(dest)
+        dest.mkdir(parents=True, exist_ok=True)
+        (dest / "result.json").write_text(
+            json.dumps(
+                {"ok": True, "t013_started": False, "sealed_test_accessed": False}
+            )
+            + "\n",
+            encoding="utf-8",
+        )
+        (dest / "raw_measurements.json").write_text("{}\n", encoding="utf-8")
+        (dest / "evidence_hashes.json").write_text("{}\n", encoding="utf-8")
+        (dest / "monitor.json").write_text('{"status": "complete"}\n', encoding="utf-8")
+        ckpt = dest / "checkpoints"
+        ckpt.mkdir(parents=True, exist_ok=True)
+        (ckpt / "checkpoint_manifest.json").write_text(
+            '{"chunks": []}\n', encoding="utf-8"
+        )
+        return {"returncode": 0, "remote": remote, "dest": str(dest)}
+
+    def volume_commit(self):
+        return {"ok": True, "committed": True}
+
+    def stop_app(self, app_id: str):
+        return {
+            "ok": True,
+            "verified": True,
+            "verified_termination": True,
+            "app_id": app_id,
+        }
+
+    def capture_billing(self, app_id: str):
+        amount = self.amounts.pop(0) if self.amounts else 0.99
+        return {
+            "measured_usd": amount,
+            "measured_usd_decimal": f"{amount:.8f}",
+            "app_id": app_id,
+        }
+
+
+def test_unstable_billing_is_a_settlement_hold_and_keeps_reservation(
+    tmp_path: Path,
+) -> None:
+    backend = _BillingSequenceBackend([0.10 + 0.01 * index for index in range(20)])
+    ledger = tmp_path / "stage_ledger.json"
+    with pytest.raises(PreflightError, match="settlement is on hold"):
+        launch_pilot_campaign(
+            payload={
+                "invocation_id": "IPR-03-A-exploratory-pilot-recovery-gpu_0001",
+                "prompt_start": 4,
+                "prompt_count": 4,
+            },
+            backend=backend,
+            output_dir=tmp_path / "invocation",
+            require_paid_authorization=False,
+            require_clean_provenance=False,
+            stage_ledger=ledger,
+            project_ledger=tmp_path / "project_ledger.json",
+            settlement_wait_seconds=0.0,
+        )
+    state = json.loads(
+        (tmp_path / "invocation" / "campaign_state.json").read_text(encoding="utf-8")
+    )
+    held = json.loads(ledger.read_text(encoding="utf-8"))
+    row = held["campaigns"]["IPR-03-A-exploratory-pilot"]["invocations"][
+        "IPR-03-A-exploratory-pilot-recovery-gpu_0001"
+    ]
+    assert state["status"] == "settlement_hold"
+    assert state["reservation_retained"] is True
+    assert row["status"] == "reserved"
+    assert row["settled_usd"] is None
+    assert backend.spawn_calls == 1
+    hold = json.loads(
+        (tmp_path / "invocation" / "settlement_hold.json").read_text(encoding="utf-8")
+    )
+    assert hold["gpu_restarted"] is False
+    assert hold["scientific_failure"] is False
+
+
+def test_billing_rechecks_settle_after_observations_agree(tmp_path: Path) -> None:
+    backend = _BillingSequenceBackend([0.10, 0.20, 0.30, 0.30, 0.30])
+    result = launch_pilot_campaign(
+        payload={
+            "invocation_id": "IPR-03-A-exploratory-pilot-recovery-gpu_0001",
+            "prompt_start": 4,
+            "prompt_count": 4,
+        },
+        backend=backend,
+        output_dir=tmp_path / "invocation",
+        require_paid_authorization=False,
+        require_clean_provenance=False,
+        stage_ledger=tmp_path / "stage_ledger.json",
+        project_ledger=tmp_path / "project_ledger.json",
+        settlement_wait_seconds=0.0,
+    )
+    assert result["ok"] is True
+    ledger = json.loads((tmp_path / "stage_ledger.json").read_text(encoding="utf-8"))
+    row = ledger["campaigns"]["IPR-03-A-exploratory-pilot"]["invocations"][
+        "IPR-03-A-exploratory-pilot-recovery-gpu_0001"
+    ]
+    assert row["status"] == "settled"
+    assert row["settled_usd"] == pytest.approx(0.30)
+    settlement = json.loads(
+        (tmp_path / "invocation" / "billing_settlement.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    assert settlement["settled"] is True
+    assert settlement["n_rechecks"] >= 3
+
+
+def test_completed_recovery_0000_artifacts_match_archived_hashes() -> None:
+    preserved = preserve_historical_failures()
+    authenticated = authenticate_recovery_0000()
+    interim = record_descriptive_interim_analysis()
+    ledger = prepare_continuation_stage_ledger()
+    assert preserved["original_fail_preserved"] is True
+    assert preserved["incomplete_recovery_preserved"] is True
+    assert authenticated["n_prompts"] == 4
+    assert authenticated["n_forwards"] == 616
+    assert authenticated["hashes_match"] is True
+    assert interim["descriptive_interim_analysis_occurred"] is True
+    assert interim["registered_h1_h2_h3_computed"] is False
+    assert interim["design_modified_from_interim_findings"] is False
+    runtime = json.loads(ledger.read_text(encoding="utf-8"))
+    assert runtime["committed_usd"] == pytest.approx(0.76552313)
+    original = json.loads(ORIGINAL_STAGE_LEDGER.read_text(encoding="utf-8"))
+    assert original["committed_usd"] == pytest.approx(0.051539)

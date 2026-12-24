@@ -16,7 +16,7 @@
   ],
   "original_measured_usd": 0.051539,
   "original_stage_ledger_sha256": "f8c817c001725f50604a2e1066eb3447f2cd012e1ab6d7dbf29bdf5935c9b013",
-  "paid_execution_authorized": false,
+  "paid_execution_authorized": true,
   "recovery_identities": [
     "IPR-03-A-exploratory-pilot-recovery-gpu_0000",
     "IPR-03-A-exploratory-pilot-recovery-gpu_0001",

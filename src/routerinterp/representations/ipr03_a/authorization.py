@@ -33,7 +33,7 @@ def paid_execution_permitted() -> bool:
         PAID_EXECUTION_AUTHORIZED
         and EXPLORATORY_PILOT_AUTHORIZED
         and OWNER_LAUNCH_AUTHORIZATION_RECORDED
-        and AUTHORIZED_CEILING_USD == 5.00
+        and AUTHORIZED_CEILING_USD == 5.50
         and os.environ.get(PAID_EXECUTE_ENV) == "1"
         and os.environ.get(PILOT_EXECUTE_ENV) == "1"
     )

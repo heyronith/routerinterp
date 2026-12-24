@@ -4,6 +4,15 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T013–T016 — Scientific campaign continuation (2026-12-24)
+
+- Authorized continuation of recovery invocations 0001–0005 under a `$5.50`
+  cumulative ceiling. Invocation 0000 and its 616 forwards are retained.
+- Unstable billing is a settlement hold. Reservations remain until bounded
+  rechecks agree, without restarting the GPU.
+- Descriptive interim analysis of the four completed prompts occurred before
+  continuation. The registered scientific design is unchanged.
+
 ### T013–T016 — Authorized deployment recovery execution (2026-12-24)
 
 - Authorized the six recovery invocations under the existing `$5` ceiling.

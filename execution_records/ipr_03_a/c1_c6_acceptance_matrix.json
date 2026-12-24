@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "paid_execution_authorized": false,
+  "paid_execution_authorized": true,
   "rows": [
     {
       "condition": "Preserve 24 validation prompts, 12 topics, 25 directions, both signs and the locked L2 dose. Separate historical P2-F1 from confirmatory H1/F-N2 and exploratory control reporting.",

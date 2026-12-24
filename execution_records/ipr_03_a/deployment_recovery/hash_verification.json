@@ -962,7 +962,7 @@
     {
       "bytes": 133,
       "path": "src/routerinterp/representations/ipr03_a/__init__.py",
-      "sha256": "093aa89d22bae647bb08f35c186c6c3983203fd744dd6bbf91ed795dca0437c7"
+      "sha256": "c57a39bec377390020b865f2885f09ffe8bd58edf21b5f6dd2e49ab08065d40d"
     },
     {
       "bytes": 274,
@@ -982,12 +982,12 @@
     {
       "bytes": 2204,
       "path": "src/routerinterp/representations/ipr03_a/authorization.py",
-      "sha256": "f2ac1efbc8f7dd70a0a5a3a1f60a6764714d5267368ea3296b96efb8275e0996"
+      "sha256": "4d6c1ef596f31ca1d745847a193abbd224ec3f2a0843140670b869299427d0ce"
     },
     {
-      "bytes": 6870,
+      "bytes": 6863,
       "path": "src/routerinterp/representations/ipr03_a/build.py",
-      "sha256": "c172c47c070ca01049d6a3cfca831c9c9b41cf0d0b9321d8e4797e57fd8800c6"
+      "sha256": "2065d379e297e4d73648efffe8677894749cf839729376c6dc89316921e6220e"
     },
     {
       "bytes": 1657,
@@ -995,9 +995,14 @@
       "sha256": "c317e1d0ca6762e9d8e1788c129e7f49014b32a26d16a4c901fa2dd210ddc0c3"
     },
     {
-      "bytes": 5468,
+      "bytes": 5476,
       "path": "src/routerinterp/representations/ipr03_a/closeout.py",
-      "sha256": "203b2e2de8c27be50075403abd0da19cf574de9fbc9d95f58c84ce39b1f1cc58"
+      "sha256": "9b43e9ee326345190bff1521c49a846a7726cb1f9fe8235df7509ad215b25751"
+    },
+    {
+      "bytes": 11509,
+      "path": "src/routerinterp/representations/ipr03_a/continuation.py",
+      "sha256": "17578fc78d282c2c93911e07e784155716db80d57126a8c5b4e554ab3644e2b8"
     },
     {
       "bytes": 12187,
@@ -1050,9 +1055,9 @@
       "sha256": "0d177a6b08fc84acf413380ce1e9e20aaa08223ac4b8a8b8d0832226d5926d0d"
     },
     {
-      "bytes": 33156,
+      "bytes": 36713,
       "path": "src/routerinterp/representations/ipr03_a/lifecycle.py",
-      "sha256": "9d1a200b7cd0d44aa88b7b788dd9b921ab049e9565bc0028824d22e758c5984d"
+      "sha256": "1e8cc11b1703b1c4aee6d00d3b713c5464d8773708bbcc909cd44917e5d0970f"
     },
     {
       "bytes": 5040,
@@ -1105,9 +1110,9 @@
       "sha256": "7abdd164ad70c4cff2dc20a2fac97a24e70a2d54d4efa006772d9b34181a997a"
     },
     {
-      "bytes": 9914,
+      "bytes": 10142,
       "path": "src/routerinterp/representations/ipr03_a/spec.py",
-      "sha256": "c8a6861b9a52e1f8ae27357c1b652855ab083e3fa3c8b45ebede0b8bb17446f4"
+      "sha256": "10410be73f00e0cf62eb5840fb5b4a197c9d34f1427ac92bf58ea73e8c6198a5"
     },
     {
       "bytes": 3680,
@@ -1115,9 +1120,9 @@
       "sha256": "559db0d866a8b6bd90277eae6e45f1b95d95584924c19fe2e4098cd3627eabc8"
     },
     {
-      "bytes": 18777,
+      "bytes": 22109,
       "path": "src/routerinterp/representations/ipr03_a/supervise.py",
-      "sha256": "ed43352aff9dab452c5153c46ef2e883581e9c14f98e15642f51621a8988aeea"
+      "sha256": "409d595abf91d770e996eb3a3c3c5992c6370308e4aed2aa8b3e6504a3e7360f"
     },
     {
       "bytes": 1721,
@@ -4282,7 +4287,7 @@
   ],
   "n_canonical_manifest_files": 216,
   "n_canonical_package_files": 217,
-  "n_files": 855,
+  "n_files": 856,
   "ok": true,
   "paid_execution_authorized": false,
   "sealed_test_excluded": true

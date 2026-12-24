@@ -20,6 +20,13 @@ from routerinterp.representations.ipr03_a.authorization import (
 )
 from routerinterp.representations.ipr03_a.ci import require_green_ci_at_sha
 from routerinterp.representations.ipr03_a.closeout import closeout_exploratory_campaign
+from routerinterp.representations.ipr03_a.continuation import (
+    authenticate_recovery_0000,
+    completed_recovery_invocation,
+    prepare_continuation_stage_ledger,
+    preserve_historical_failures,
+    record_descriptive_interim_analysis,
+)
 from routerinterp.representations.ipr03_a.costs import exploratory_cost_estimate
 from routerinterp.representations.ipr03_a.directions import (
     authenticate_exploratory_directions,
@@ -140,7 +147,7 @@ def supervise_exploratory_campaign(
     replica = verify_isolated_replica(root)
     cost = exploratory_cost_estimate()
     if cost["sequential_peak_usd"] > AUTHORIZED_CEILING_USD:
-        raise PreflightError("sequential peak exceeds the $5 authorized ceiling")
+        raise PreflightError("sequential peak exceeds the authorized ceiling")
     prompts = launch_payload.get("validation_prompts")
     if prompts is None and require_validation_prompts:
         prompts = load_authenticated_validation_prompts(
@@ -157,13 +164,27 @@ def supervise_exploratory_campaign(
     )
     original_ledger = root / ORIGINAL_PRODUCTION_DIR / "stage_ledger.json"
     original_committed = _original_committed_usd(original_ledger)
+    continuation = bool(recovery and output_dir is None)
+    preservation = None
+    authentication = None
+    interim = None
+    if continuation and require_validation_prompts:
+        preservation = preserve_historical_failures(root)
+        authentication = authenticate_recovery_0000(root)
+        interim = record_descriptive_interim_analysis(root)
     if stage_ledger is not None:
         shared_stage = Path(stage_ledger)
+    elif continuation:
+        shared_stage = prepare_continuation_stage_ledger(root)
     elif output_dir is None:
         shared_stage = prepare_runtime_stage_ledger(root)
     else:
         shared_stage = dest / "stage_ledger.json"
     shared_project = Path(project_ledger or ledger_path())
+    if shared_stage.is_file():
+        continuation_ledger = json.loads(shared_stage.read_text(encoding="utf-8"))
+    else:
+        continuation_ledger = {"committed_usd": original_committed}
     intent = {
         "campaign_id": CAMPAIGN_ID,
         "execution_command": EXECUTION_COMMAND,
@@ -198,11 +219,30 @@ def supervise_exploratory_campaign(
         "original_committed_usd": original_committed,
         "tracked_production_ledger": str(original_ledger),
         "runtime_stage_ledger": str(shared_stage),
+        "continuation": continuation,
+        "preserved_historical_failures": preservation,
+        "authenticated_recovery_0000": authentication,
+        "descriptive_interim_analysis": (
+            None
+            if interim is None
+            else {
+                "occurred": True,
+                "registered_h1_h2_h3_computed": False,
+                "design_modified_from_interim_findings": False,
+            }
+        ),
+        "skip_completed_invocation_0000": continuation,
+        "continuation_committed_usd": continuation_ledger.get("committed_usd"),
     }
-    _write(dest / "launch_intent.json", intent)
+    intent_name = (
+        "continuation_launch_intent.json" if continuation else "launch_intent.json"
+    )
+    _write(dest / intent_name, intent)
     for item in plans:
         invocation_dir = dest / item["invocation_id"]
         invocation_dir.mkdir(parents=True, exist_ok=True)
+        if continuation and completed_recovery_invocation(dest, item["invocation_id"]):
+            continue
         archived = dict(item)
         if archived.get("validation_prompts"):
             archived["validation_prompts"] = redacted_validation_prompts(
@@ -227,11 +267,26 @@ def supervise_exploratory_campaign(
         raise PreflightError("exploratory campaign execution requires an explicit flag")
     worker = backend or ProductionPilotBackend()
     results = []
-    measured = original_committed
+    measured = float(continuation_ledger.get("committed_usd") or original_committed)
+    progress_name = "continuation_progress.json" if continuation else "progress.json"
     try:
         for item in plans:
             invocation_dir = dest / item["invocation_id"]
             state_path = invocation_dir / "campaign_state.json"
+            prior_complete = completed_recovery_invocation(dest, item["invocation_id"])
+            if continuation and prior_complete is not None:
+                if item["invocation_id"].endswith("gpu_0000"):
+                    authenticate_recovery_0000(root)
+                results.append(
+                    {
+                        "ok": True,
+                        "skipped_completed": True,
+                        "invocation_id": item["invocation_id"],
+                        "measured_usd": 0.0,
+                        "automatic_relaunch": False,
+                    }
+                )
+                continue
             if state_path.is_file():
                 prior = json.loads(state_path.read_text(encoding="utf-8"))
                 if prior.get("status") in {
@@ -239,18 +294,22 @@ def supervise_exploratory_campaign(
                     "launching",
                     "complete",
                     "failed",
+                    "settlement_hold",
                 }:
                     raise PreflightError(
                         "exploratory campaign already has a recorded launch; "
                         "automatic relaunch is refused"
                     )
-            _progress(
-                dest,
+            _write(
+                dest / progress_name,
                 {
                     "status": "running",
                     "invocation_id": item["invocation_id"],
-                    "completed_invocations": len(results),
+                    "completed_invocations": len(
+                        [row for row in results if not row.get("skipped_completed")]
+                    ),
                     "measured_usd": measured,
+                    "updated_at_utc": datetime.now(UTC).isoformat(),
                 },
             )
             result = launch_pilot_campaign(
@@ -265,7 +324,9 @@ def supervise_exploratory_campaign(
             )
             measured += float(result.get("measured_usd") or 0.0)
             if measured > AUTHORIZED_CEILING_USD + 1e-12:
-                raise PreflightError("measured campaign spend exceeds the $5 ceiling")
+                raise PreflightError(
+                    "measured campaign spend exceeds the authorized ceiling"
+                )
             results.append(result)
     except Exception as exc:
         failure = {
@@ -276,8 +337,20 @@ def supervise_exploratory_campaign(
             "automatic_relaunch": False,
             "partial_results_preserved": True,
         }
-        _write(dest / "supervisor_failure.json", failure)
-        _progress(dest, {"status": "failed", **failure})
+        failure_name = (
+            "continuation_supervisor_failure.json"
+            if continuation
+            else "supervisor_failure.json"
+        )
+        _write(dest / failure_name, failure)
+        _write(
+            dest / progress_name,
+            {
+                "status": "failed",
+                **failure,
+                "updated_at_utc": datetime.now(UTC).isoformat(),
+            },
+        )
         raise
     closeout = None
     if require_validation_prompts:
@@ -297,8 +370,20 @@ def supervise_exploratory_campaign(
         "closeout": closeout,
         "automatic_relaunch": False,
     }
-    _write(dest / "supervisor_result.json", summary)
-    _progress(dest, {"status": "complete", "measured_usd": measured})
+    result_name = (
+        "continuation_supervisor_result.json"
+        if continuation
+        else "supervisor_result.json"
+    )
+    _write(dest / result_name, summary)
+    _write(
+        dest / progress_name,
+        {
+            "status": "complete",
+            "measured_usd": measured,
+            "updated_at_utc": datetime.now(UTC).isoformat(),
+        },
+    )
     return summary
 
 
@@ -345,12 +430,13 @@ def prepare_runtime_stage_ledger(root: Path | None = None) -> Path:
 
 
 def _persisted_execution_sha(dest: Path) -> str:
-    intent_path = Path(dest) / "launch_intent.json"
-    if intent_path.is_file():
-        intent = json.loads(intent_path.read_text(encoding="utf-8"))
-        sha = str(intent.get("git_commit_sha") or "")
-        if len(sha) == 40:
-            return sha
+    for name in ("continuation_launch_intent.json", "launch_intent.json"):
+        intent_path = Path(dest) / name
+        if intent_path.is_file():
+            intent = json.loads(intent_path.read_text(encoding="utf-8"))
+            sha = str(intent.get("git_commit_sha") or "")
+            if len(sha) == 40:
+                return sha
     raise PreflightError("monitor resume requires the persisted execution SHA")
 
 
