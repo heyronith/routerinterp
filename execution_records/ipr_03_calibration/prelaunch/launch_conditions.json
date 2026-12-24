@@ -1,0 +1,29 @@
+{
+  "ok": true,
+  "baseline": "bb8bc6c860a64023ae79a5cb801da036a16d177e",
+  "paid_execution_authorized": false,
+  "prospective_evaluation_locked": true,
+  "t013_started": false,
+  "sealed_test_accessed": false,
+  "proposed_ceiling_usd": 4.0,
+  "timeout_reservation_usd": 3.563753596267443,
+  "discovery_records": 840,
+  "authenticated_discovery_verified_locally": true,
+  "discovery_inputs_packaged_for_remote_image": true,
+  "bf16_flashattention_equivalence_reference": "bf16_incumbent",
+  "policy_peak_memory_stages": [
+    "construction",
+    "verification",
+    "comparison",
+    "calibration"
+  ],
+  "prep_artifact_hashes_verified": true,
+  "checkpoint_volume_path": "/models/moe_huginn/500b",
+  "checkpoint_present_on_volume": true,
+  "authoritative_ledger": "results/budget_ledger.json",
+  "outstanding_unrelated_reservations_usd": {
+    "IPR-03-integration-gpu_0000-later-billing-delta": 0.03987163,
+    "IPR-03-integration-reextract_0000": 1.352724
+  },
+  "automatic_relaunch": false
+}

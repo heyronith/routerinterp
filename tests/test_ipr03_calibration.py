@@ -363,6 +363,24 @@ def test_joint_power_accounts_for_topics() -> None:
     ]["approx_power"]
 
 
+def test_discovery_inputs_are_packaged_for_remote_execution() -> None:
+    from modal_jobs.ipr03_calibration_gpu import packaged_discovery_inputs
+
+    packaged = packaged_discovery_inputs()
+    remotes = {item[1] for item in packaged}
+    assert "/root/execution_records/t010_b_r1/artifacts/extraction/primary" in remotes
+    assert (
+        "/root/execution_records/ipr_03_r4_2/inputs/discovery_texts.json" in remotes
+    )
+    assert (
+        "/root/execution_records/ipr_03_r4_2/inputs/committed_evidence_manifest.json"
+        in remotes
+    )
+    for relative, _remote, kind in packaged:
+        path = ROOT / relative
+        assert path.is_dir() if kind == "directory" else path.is_file()
+
+
 def test_production_loader_refuses_payload_fixture_privileges() -> None:
     with pytest.raises(PreflightError, match="fixture privileges"):
         load_calibration_model({"allow_test_fixture_loader": True})
@@ -889,6 +907,11 @@ def test_eligibility_requires_three_valid_doses(tmp_path: Path) -> None:
         assert "synchronized_runtime_seconds" in runtime
         assert "peak_memory" in runtime
         assert runtime["baseline_equivalence"] is not None
+        stages = (runtime["peak_memory"] or {}).get("stages") or {}
+        assert {"construction", "verification", "comparison", "calibration"} <= set(
+            stages
+        )
+    assert result["comparison"]["reference_policy"] == "bf16_incumbent"
 
 
 def test_budget_refuses_duplicate_launch_and_invocation_reuse(

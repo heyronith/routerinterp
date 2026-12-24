@@ -221,6 +221,33 @@ def _policy_failure(policy: str, kind: str, exc: BaseException) -> dict[str, Any
     }
 
 
+def _aggregate_policy_memory(stages: dict[str, Any]) -> dict[str, Any]:
+    allocated = [
+        float(row["peak_allocated_gib"])
+        for row in stages.values()
+        if row.get("peak_allocated_gib") is not None
+    ]
+    reserved = [
+        float(row["peak_reserved_gib"])
+        for row in stages.values()
+        if row.get("peak_reserved_gib") is not None
+    ]
+    cuda = any(bool(row.get("cuda_available")) for row in stages.values())
+    within = all(row.get("within_limit") is not False for row in stages.values())
+    sample = next(iter(stages.values()), {})
+    return {
+        "ok": True,
+        "cuda_available": cuda,
+        "peak_allocated_gib": max(allocated) if allocated else None,
+        "peak_reserved_gib": max(reserved) if reserved else None,
+        "limit_gib": sample.get("limit_gib"),
+        "within_limit": within if cuda else None,
+        "stages": stages,
+        "measured_throughout_construction_verification_and_calibration": set(stages)
+        >= {"construction", "verification", "comparison", "calibration"},
+    }
+
+
 def _eligible_policies(
     comparison: dict[str, Any],
     *,
@@ -237,6 +264,12 @@ def _eligible_policies(
             continue
         row = memory.get(policy) or {}
         if row.get("cuda_available") and row.get("within_limit") is False:
+            continue
+        stages = row.get("stages") or {}
+        if any(
+            stage.get("cuda_available") and stage.get("within_limit") is False
+            for stage in stages.values()
+        ):
             continue
         if doses_by_policy is not None:
             selected = doses_by_policy.get(policy) or {}
@@ -333,6 +366,7 @@ def _run_calibration_worker(
     attention_reports: dict[str, Any] = {}
     policy_failures: dict[str, Any] = {}
     policy_runtime: dict[str, Any] = {}
+    policy_stage_memory: dict[str, dict[str, Any]] = {}
     successful_policies: list[str] = []
     for policy in NUMERICAL_POLICIES:
         reset_peak_memory()
@@ -422,10 +456,12 @@ def _run_calibration_worker(
             if torch.cuda.is_available():
                 torch.cuda.empty_cache()
         synchronize_device()
+        construction_memory = measure_peak_memory()
+        policy_stage_memory.setdefault(policy, {})["construction"] = construction_memory
         policy_runtime[policy] = {
             "policy": policy,
             "synchronized_runtime_seconds": float(time.perf_counter() - started),
-            "peak_memory": measure_peak_memory(),
+            "peak_memory": construction_memory,
         }
     if not successful_policies:
         raise PreflightError("no numerical policy completed Jacobian construction")
@@ -456,28 +492,46 @@ def _run_calibration_worker(
     )
     if resume and verification_resume and verification_resume.get("rows"):
         verification = list(verification_resume["rows"])
+        stored_memory = verification_resume.get("policy_stage_memory") or {}
+        for policy, row in stored_memory.items():
+            if row:
+                policy_stage_memory.setdefault(policy, {})["verification"] = row
     else:
         verification = []
-        for probe in probes:
-            for policy in list(successful_policies):
-                try:
+        for policy in list(successful_policies):
+            reset_peak_memory()
+            try:
+                for probe in probes:
                     verification.append(
                         verify_policy_gradient(
                             model, probe, policy=policy, target_expert=target_expert
                         )
                     )
-                except Exception as exc:  # noqa: BLE001
-                    kind = "oom" if _is_oom(exc) else "gradient_verification"
-                    policy_failures[policy] = _policy_failure(policy, kind, exc)
-                    successful_policies = [
-                        item for item in successful_policies if item != policy
-                    ]
-                    if torch.cuda.is_available():
-                        torch.cuda.empty_cache()
+                policy_stage_memory.setdefault(policy, {})["verification"] = (
+                    measure_peak_memory()
+                )
+            except Exception as exc:  # noqa: BLE001
+                kind = "oom" if _is_oom(exc) else "gradient_verification"
+                policy_failures[policy] = _policy_failure(policy, kind, exc)
+                successful_policies = [
+                    item for item in successful_policies if item != policy
+                ]
+                policy_stage_memory.setdefault(policy, {})["verification"] = (
+                    measure_peak_memory()
+                )
+                if torch.cuda.is_available():
+                    torch.cuda.empty_cache()
         _write_hashed_checkpoint(
             checkpoint_dir,
             chunk_id="policy_gradient_verification",
-            payload={"n_checks": len(verification), "rows": verification},
+            payload={
+                "n_checks": len(verification),
+                "rows": verification,
+                "policy_stage_memory": {
+                    policy: (policy_stage_memory.get(policy) or {}).get("verification")
+                    for policy in NUMERICAL_POLICIES
+                },
+            },
         )
     gradient_gate = isolate_gradient_verification(verification)
     for policy in list(gradient_gate.get("failed_policies") or []):
@@ -503,19 +557,23 @@ def _run_calibration_worker(
         checkpoint_dir / "chunk_numerical_policy_comparison.json"
     )
     if resume and comparison_resume and comparison_resume.get("baseline_equivalence"):
+        if comparison_resume.get("reference_policy") not in (None, "bf16_incumbent"):
+            raise PreflightError(
+                "BF16 FlashAttention incumbent is the original equivalence reference"
+            )
         comparison = {
             "baseline_equivalence": comparison_resume["baseline_equivalence"],
             "peak_memory": comparison_resume["peak_memory"],
             "policy_peak_memory": comparison_resume.get("policy_peak_memory") or {},
             "policies": comparison_resume.get("policies") or {},
-            "reference_policy": comparison_resume.get("reference_policy"),
+            "reference_policy": "bf16_incumbent",
         }
     else:
-        reference = (
-            "bf16_incumbent"
-            if "bf16_incumbent" in successful_policies
-            else successful_policies[0]
-        )
+        if "bf16_incumbent" not in successful_policies:
+            raise PreflightError(
+                "BF16 FlashAttention incumbent is required as the equivalence reference"
+            )
+        reference = "bf16_incumbent"
         comparison = compare_numerical_policies(
             model,
             probes,
@@ -550,6 +608,17 @@ def _run_calibration_worker(
         successful_policies = [
             item for item in successful_policies if item != policy
         ]
+    for policy, row in (comparison.get("policy_peak_memory") or {}).items():
+        if isinstance(row, dict) and "stages" not in row:
+            policy_stage_memory.setdefault(policy, {})["comparison"] = row
+        elif isinstance(row, dict):
+            for stage, measured in (row.get("stages") or {}).items():
+                policy_stage_memory.setdefault(policy, {})[stage] = measured
+    aggregated_memory = {
+        policy: _aggregate_policy_memory(stages)
+        for policy, stages in policy_stage_memory.items()
+    }
+    comparison["policy_peak_memory"] = aggregated_memory
     baseline_eligible = _eligible_policies(
         comparison,
         successful=successful_policies,
@@ -568,7 +637,7 @@ def _run_calibration_worker(
             encoding="utf-8",
         )
         runtime = (comparison.get("policies") or {}).get(policy) or {}
-        memory = (comparison.get("policy_peak_memory") or {}).get(policy) or (
+        memory = aggregated_memory.get(policy) or (
             policy_runtime.get(policy) or {}
         ).get("peak_memory")
         (policy_dir / "runtime_and_memory.json").write_text(
@@ -605,6 +674,7 @@ def _run_calibration_worker(
         n_controls = 32
     doses_by_policy: dict[str, Any] = {}
     for policy in list(baseline_eligible):
+        reset_peak_memory()
         try:
             apply_policy_dtype(model, policy)
         except Exception as exc:  # noqa: BLE001
@@ -660,13 +730,37 @@ def _run_calibration_worker(
             policy_failures[policy] = _policy_failure(
                 policy, "oom" if _is_oom(exc) else "compatibility", exc
             )
+            policy_stage_memory.setdefault(policy, {})["calibration"] = (
+                measure_peak_memory()
+            )
             continue
+        policy_stage_memory.setdefault(policy, {})["calibration"] = (
+            measure_peak_memory()
+        )
+        aggregated_memory[policy] = _aggregate_policy_memory(
+            policy_stage_memory.get(policy) or {}
+        )
+        comparison["policy_peak_memory"] = aggregated_memory
         policy_dir = evidence_dir / policy
         policy_dir.mkdir(parents=True, exist_ok=True)
         (policy_dir / "fidelity.json").write_text(
             json.dumps(doses_by_policy[policy], indent=2, sort_keys=True) + "\n",
             encoding="utf-8",
         )
+    aggregated_memory = {
+        policy: _aggregate_policy_memory(stages)
+        for policy, stages in policy_stage_memory.items()
+    }
+    comparison["policy_peak_memory"] = aggregated_memory
+    for policy in NUMERICAL_POLICIES:
+        runtime_path = evidence_dir / policy / "runtime_and_memory.json"
+        if runtime_path.is_file():
+            payload = json.loads(runtime_path.read_text(encoding="utf-8"))
+            payload["peak_memory"] = aggregated_memory.get(policy)
+            runtime_path.write_text(
+                json.dumps(payload, indent=2, sort_keys=True) + "\n",
+                encoding="utf-8",
+            )
     eligible = _eligible_policies(
         comparison,
         successful=successful_policies,
@@ -727,7 +821,7 @@ def _run_calibration_worker(
             "baseline_equivalence": comparison["baseline_equivalence"],
             "peak_memory": memory,
             "comparison_peak_memory": comparison["peak_memory"],
-            "policy_peak_memory": comparison.get("policy_peak_memory") or {},
+            "policy_peak_memory": aggregated_memory,
             "policies": comparison.get("policies") or {},
             "reference_policy": comparison.get("reference_policy"),
         },

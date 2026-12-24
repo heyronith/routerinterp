@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from routerinterp.execution.budget import PreflightError, function_kwargs_from_spec
-from routerinterp.execution.budget_types import ResourceSpec
+from routerinterp.execution.budget_types import ResourceSpec, repo_root
 from routerinterp.execution.modal_cancel import stop_and_verify_by_app_id
 from routerinterp.fidelity.calibration_runtime import (
     attach_current_source_to_existing_image,
@@ -28,6 +28,11 @@ from routerinterp.representations.ipr03_calibration.spec import (
 )
 from routerinterp.representations.ipr03_calibration.worker import (
     run_calibration_worker,
+)
+from routerinterp.representations.ipr03_r4.benchmark import (
+    DISCOVERY_EVIDENCE,
+    DISCOVERY_TEXT_FILE,
+    EVIDENCE_MANIFEST,
 )
 from routerinterp.representations.ipr03_r4.spec import PAID_EXECUTE_ENV
 from routerinterp.representations.t011_r2.t010_reuse import poll_function_call
@@ -80,6 +85,7 @@ def gpu_calibration_worker(payload: dict[str, Any]) -> dict[str, Any]:
     prepared = dict(payload)
     prepared.setdefault("output_dir", MODAL_OUTPUT_DIR)
     prepared.setdefault("root", "/root")
+    prepared.setdefault("model_path", f"{MODAL_VOLUME_MOUNT}/moe_huginn/500b")
     try:
         result = run_calibration_worker(prepared, require_paid_authorization=True)
         result["volume_commit"] = _commit_calibration_volume()
@@ -118,12 +124,37 @@ def open_detached_app_context(app: Any) -> str:
     return app_id
 
 
+def packaged_discovery_inputs() -> tuple[tuple[str, str, str], ...]:
+    """Authenticated discovery artifacts required by the remote worker."""
+    return (
+        ("src", "/root/src", "directory"),
+        ("modal_jobs", "/root/modal_jobs", "directory"),
+        ("configs", "/root/configs", "directory"),
+        ("pyproject.toml", "/root/pyproject.toml", "file"),
+        (str(DISCOVERY_EVIDENCE), f"/root/{DISCOVERY_EVIDENCE}", "directory"),
+        (str(DISCOVERY_TEXT_FILE), f"/root/{DISCOVERY_TEXT_FILE}", "file"),
+        (str(EVIDENCE_MANIFEST), f"/root/{EVIDENCE_MANIFEST}", "file"),
+    )
+
+
 def build_image() -> Any:
-    """Reuse the validated Path-C pinned image."""
+    """Reuse the validated Path-C pinned image and package discovery inputs."""
     if modal is None:
         raise RuntimeError("modal is not installed")
+    root = repo_root()
     image = modal.Image.from_id(PINNED_PATH_C_IMAGE_ID)
-    return attach_current_source_to_existing_image(image)
+    image = attach_current_source_to_existing_image(image)
+    for relative, remote, kind in packaged_discovery_inputs():
+        local = root / relative
+        if kind == "directory":
+            if not local.is_dir():
+                raise PreflightError(f"packaged discovery directory missing: {local}")
+            image = image.add_local_dir(str(local), remote_path=remote)
+        else:
+            if not local.is_file():
+                raise PreflightError(f"packaged discovery file missing: {local}")
+            image = image.add_local_file(str(local), remote_path=remote)
+    return image
 
 
 def get_gpu_runtime() -> dict[str, Any]:

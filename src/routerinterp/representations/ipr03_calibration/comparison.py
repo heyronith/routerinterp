@@ -220,8 +220,14 @@ def compare_numerical_policies(
     reference_policy: str = "bf16_incumbent",
 ) -> dict[str, Any]:
     active = tuple(policies or NUMERICAL_POLICIES)
-    if reference_policy not in active and active:
-        reference_policy = active[0]
+    if reference_policy != "bf16_incumbent":
+        raise PreflightError(
+            "BF16 FlashAttention incumbent is the original equivalence reference"
+        )
+    if reference_policy not in active:
+        raise PreflightError(
+            "BF16 FlashAttention incumbent is required as the equivalence reference"
+        )
     policy_memory: dict[str, Any] = {}
     surviving = []
     memory_failures: dict[str, Any] = {}
@@ -242,7 +248,9 @@ def compare_numerical_policies(
         raise PreflightError("no numerical policy completed memory measurement")
     active = tuple(surviving)
     if reference_policy not in active:
-        reference_policy = active[0]
+        raise PreflightError(
+            "BF16 FlashAttention incumbent is required as the equivalence reference"
+        )
     comparison = compare_policies_on_loaded_model(
         model,
         token_batches,
