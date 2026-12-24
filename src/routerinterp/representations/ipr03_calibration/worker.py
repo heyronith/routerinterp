@@ -4,10 +4,12 @@ from __future__ import annotations
 
 import hashlib
 import json
+import time
 from pathlib import Path
 from typing import Any
 
 import numpy as np
+import torch
 
 from routerinterp.execution.budget import PreflightError
 from routerinterp.representations.ipr03_calibration.authorization import (
@@ -23,7 +25,7 @@ from routerinterp.representations.ipr03_calibration.doses import (
 )
 from routerinterp.representations.ipr03_calibration.jacobian import (
     construct_policy_direction,
-    require_gradient_verification,
+    isolate_gradient_verification,
     verify_policy_gradient,
 )
 from routerinterp.representations.ipr03_calibration.numerical import (
@@ -33,6 +35,7 @@ from routerinterp.representations.ipr03_calibration.numerical import (
     measure_peak_memory,
     reset_peak_memory,
     snapshot_authenticated_weights,
+    synchronize_device,
     verify_attention_backend_compatibility,
     verify_loaded_native_precision,
     verify_native_checkpoint_precision,
@@ -45,7 +48,6 @@ from routerinterp.representations.ipr03_calibration.spec import (
     N_CALIBRATION_PROMPTS,
     N_FINITE_DIFFERENCE_CHECKS,
     NUMERICAL_POLICIES,
-    POLICY_COMPARISON_DOSES,
     TARGET_EXPERT_ID,
 )
 from routerinterp.representations.ipr03_r1.infrastructure import (
@@ -88,10 +90,8 @@ def load_calibration_model(
         }
         snap = snapshot_authenticated_weights(fixture_model)
         attention = {
-            policy: verify_attention_backend_compatibility(
-                fixture_model, policy=policy
-            )
-            for policy in NUMERICAL_POLICIES
+            "loaded_backends_recorded": True,
+            "per_policy_verification_deferred_until_runtime": True,
         }
         return fixture_model, {
             "fixture": True,
@@ -110,8 +110,8 @@ def load_calibration_model(
     loaded = verify_loaded_native_precision(adapter.model, native)
     snap = snapshot_authenticated_weights(adapter.model)
     attention = {
-        policy: verify_attention_backend_compatibility(adapter.model, policy=policy)
-        for policy in NUMERICAL_POLICIES
+        "loaded_backends_recorded": True,
+        "per_policy_verification_deferred_until_runtime": True,
     }
     meta = dict(adapter.load_meta)
     meta["pretrained"] = True
@@ -201,13 +201,48 @@ def _resume_construction_gradients(
     return gradients
 
 
-def _eligible_policies(comparison: dict[str, Any]) -> list[str]:
-    eligible = list(
-        comparison["baseline_equivalence"].get("eligible_policies") or []
+def _is_oom(exc: BaseException) -> bool:
+    name = type(exc).__name__
+    text = str(exc).lower()
+    return (
+        isinstance(exc, MemoryError)
+        or "outofmemory" in name.lower()
+        or "out of memory" in text
     )
-    memory = comparison.get("peak_memory") or {}
-    if memory.get("cuda_available") and memory.get("within_limit") is False:
-        return []
+
+
+def _policy_failure(policy: str, kind: str, exc: BaseException) -> dict[str, Any]:
+    return {
+        "ok": False,
+        "policy": policy,
+        "kind": kind,
+        "error": {"type": type(exc).__name__, "message": str(exc)},
+        "campaign_aborted": False,
+    }
+
+
+def _eligible_policies(
+    comparison: dict[str, Any],
+    *,
+    successful: list[str],
+    gradient_gate: dict[str, Any],
+    doses_by_policy: dict[str, Any] | None = None,
+) -> list[str]:
+    baseline = set(comparison["baseline_equivalence"].get("eligible_policies") or [])
+    memory = comparison.get("policy_peak_memory") or {}
+    failed_gradient = set(gradient_gate.get("failed_policies") or [])
+    eligible = []
+    for policy in successful:
+        if policy not in baseline or policy in failed_gradient:
+            continue
+        row = memory.get(policy) or {}
+        if row.get("cuda_available") and row.get("within_limit") is False:
+            continue
+        if doses_by_policy is not None:
+            selected = doses_by_policy.get(policy) or {}
+            if not selected.get("three_dose_selection_complete"):
+                continue
+        eligible.append(policy)
     return eligible
 
 
@@ -296,69 +331,104 @@ def _run_calibration_worker(
 
     constructed_by_policy: dict[str, dict[str, Any]] = {}
     attention_reports: dict[str, Any] = {}
+    policy_failures: dict[str, Any] = {}
+    policy_runtime: dict[str, Any] = {}
+    successful_policies: list[str] = []
     for policy in NUMERICAL_POLICIES:
-        attention_reports[policy] = verify_attention_backend_compatibility(
-            model, policy=policy
-        )
-        dtype_meta = apply_policy_dtype(model, policy)
-        resume_gradients = (
-            _resume_construction_gradients(
-                checkpoint_dir, policy, len(construction_tokens)
+        reset_peak_memory()
+        synchronize_device()
+        started = time.perf_counter()
+        try:
+            dtype_meta = apply_policy_dtype(model, policy)
+            attention_reports[policy] = verify_attention_backend_compatibility(
+                model, policy=policy
             )
-            if resume
-            else []
-        )
-
-        def _on_prompt(
-            index: int, row: dict[str, Any], *, _policy: str = policy
-        ) -> None:
-            _write_hashed_checkpoint(
-                checkpoint_dir,
-                chunk_id=f"jacobian_{_policy}_{index:04d}",
-                payload={
-                    "index": index,
-                    "policy": _policy,
-                    "gradient": np.asarray(row["gradient"], dtype=np.float64).tolist(),
-                    "gradient_norm": row["gradient_norm"],
-                    "parameters_frozen": True,
-                },
-            )
-            _write_monitor(
-                output / "monitor.json",
-                {
-                    "stage": "jacobian_construction",
-                    "policy": _policy,
-                    "status": "running",
-                    "completed_prompts": index + 1,
-                    "n_prompts": len(construction_tokens),
-                },
+            if attention_reports[policy].get("compatible") is False:
+                raise PreflightError(
+                    f"attention backend incompatible for policy {policy}"
+                )
+            resume_gradients = (
+                _resume_construction_gradients(
+                    checkpoint_dir, policy, len(construction_tokens)
+                )
+                if resume
+                else []
             )
 
-        constructed = construct_policy_direction(
-            model,
-            construction_tokens,
-            policy=policy,
-            target_expert=target_expert,
-            resume_gradients=resume_gradients,
-            on_prompt=_on_prompt,
-        )
-        constructed["dtype"] = dtype_meta
-        constructed_by_policy[policy] = constructed
-        policy_dir = evidence_dir / policy
-        policy_dir.mkdir(parents=True, exist_ok=True)
-        direction = np.asarray(constructed["direction"], dtype=np.float64)
-        direction_path = policy_dir / "direction.json"
-        direction_payload = {
+            def _on_prompt(
+                index: int, row: dict[str, Any], *, _policy: str = policy
+            ) -> None:
+                _write_hashed_checkpoint(
+                    checkpoint_dir,
+                    chunk_id=f"jacobian_{_policy}_{index:04d}",
+                    payload={
+                        "index": index,
+                        "policy": _policy,
+                        "gradient": np.asarray(
+                            row["gradient"], dtype=np.float64
+                        ).tolist(),
+                        "gradient_norm": row["gradient_norm"],
+                        "parameters_frozen": True,
+                    },
+                )
+                _write_monitor(
+                    output / "monitor.json",
+                    {
+                        "stage": "jacobian_construction",
+                        "policy": _policy,
+                        "status": "running",
+                        "completed_prompts": index + 1,
+                        "n_prompts": len(construction_tokens),
+                    },
+                )
+
+            constructed = construct_policy_direction(
+                model,
+                construction_tokens,
+                policy=policy,
+                target_expert=target_expert,
+                resume_gradients=resume_gradients,
+                on_prompt=_on_prompt,
+            )
+            constructed["dtype"] = dtype_meta
+            constructed_by_policy[policy] = constructed
+            policy_dir = evidence_dir / policy
+            policy_dir.mkdir(parents=True, exist_ok=True)
+            direction = np.asarray(constructed["direction"], dtype=np.float64)
+            direction_path = policy_dir / "direction.json"
+            direction_payload = {
+                "policy": policy,
+                "direction": direction.tolist(),
+                "mean_gradient_norm": constructed["mean_gradient_norm"],
+                "n_construction_prompts": constructed["n_construction_prompts"],
+            }
+            direction_path.write_text(
+                json.dumps(direction_payload, indent=2, sort_keys=True) + "\n",
+                encoding="utf-8",
+            )
+            constructed["direction_sha256"] = _sha256_file(direction_path)
+            successful_policies.append(policy)
+        except Exception as exc:  # noqa: BLE001
+            kind = "oom" if _is_oom(exc) else "compatibility"
+            if "gradient" in str(exc).lower():
+                kind = "gradient_verification"
+            policy_failures[policy] = _policy_failure(policy, kind, exc)
+            policy_dir = evidence_dir / policy
+            policy_dir.mkdir(parents=True, exist_ok=True)
+            (policy_dir / "failure.json").write_text(
+                json.dumps(policy_failures[policy], indent=2, sort_keys=True) + "\n",
+                encoding="utf-8",
+            )
+            if torch.cuda.is_available():
+                torch.cuda.empty_cache()
+        synchronize_device()
+        policy_runtime[policy] = {
             "policy": policy,
-            "direction": direction.tolist(),
-            "mean_gradient_norm": constructed["mean_gradient_norm"],
-            "n_construction_prompts": constructed["n_construction_prompts"],
+            "synchronized_runtime_seconds": float(time.perf_counter() - started),
+            "peak_memory": measure_peak_memory(),
         }
-        direction_path.write_text(
-            json.dumps(direction_payload, indent=2, sort_keys=True) + "\n",
-            encoding="utf-8",
-        )
-        constructed["direction_sha256"] = _sha256_file(direction_path)
+    if not successful_policies:
+        raise PreflightError("no numerical policy completed Jacobian construction")
 
     _write_hashed_checkpoint(
         checkpoint_dir,
@@ -387,19 +457,43 @@ def _run_calibration_worker(
     if resume and verification_resume and verification_resume.get("rows"):
         verification = list(verification_resume["rows"])
     else:
-        verification = [
-            verify_policy_gradient(
-                model, probe, policy=policy, target_expert=target_expert
-            )
-            for probe in probes
-            for policy in NUMERICAL_POLICIES
-        ]
+        verification = []
+        for probe in probes:
+            for policy in list(successful_policies):
+                try:
+                    verification.append(
+                        verify_policy_gradient(
+                            model, probe, policy=policy, target_expert=target_expert
+                        )
+                    )
+                except Exception as exc:  # noqa: BLE001
+                    kind = "oom" if _is_oom(exc) else "gradient_verification"
+                    policy_failures[policy] = _policy_failure(policy, kind, exc)
+                    successful_policies = [
+                        item for item in successful_policies if item != policy
+                    ]
+                    if torch.cuda.is_available():
+                        torch.cuda.empty_cache()
         _write_hashed_checkpoint(
             checkpoint_dir,
             chunk_id="policy_gradient_verification",
             payload={"n_checks": len(verification), "rows": verification},
         )
-    gradient_gate = require_gradient_verification(verification)
+    gradient_gate = isolate_gradient_verification(verification)
+    for policy in list(gradient_gate.get("failed_policies") or []):
+        policy_failures[policy] = {
+            "ok": False,
+            "policy": policy,
+            "kind": "gradient_verification",
+            "error": {
+                "type": "PreflightError",
+                "message": "gradient verification gate failed",
+            },
+            "campaign_aborted": False,
+        }
+        successful_policies = [item for item in successful_policies if item != policy]
+    if not successful_policies:
+        raise PreflightError("no numerical policy passed gradient verification")
 
     directions = {
         policy: np.asarray(row["direction"], dtype=np.float64)
@@ -412,17 +506,26 @@ def _run_calibration_worker(
         comparison = {
             "baseline_equivalence": comparison_resume["baseline_equivalence"],
             "peak_memory": comparison_resume["peak_memory"],
+            "policy_peak_memory": comparison_resume.get("policy_peak_memory") or {},
             "policies": comparison_resume.get("policies") or {},
+            "reference_policy": comparison_resume.get("reference_policy"),
         }
     else:
+        reference = (
+            "bf16_incumbent"
+            if "bf16_incumbent" in successful_policies
+            else successful_policies[0]
+        )
         comparison = compare_numerical_policies(
             model,
             probes,
-            directions["bf16_incumbent"],
+            directions[reference],
             dose=0.60,
             pretrained=fixture_model is None,
-            doses=None if fixture_model is not None else POLICY_COMPARISON_DOSES,
+            doses=None if fixture_model is None else (0.60,),
             directions=directions,
+            policies=tuple(successful_policies),
+            reference_policy=reference,
         )
         _write_hashed_checkpoint(
             checkpoint_dir,
@@ -430,14 +533,28 @@ def _run_calibration_worker(
             payload={
                 "baseline_equivalence": comparison["baseline_equivalence"],
                 "peak_memory": comparison["peak_memory"],
+                "policy_peak_memory": comparison.get("policy_peak_memory") or {},
                 "policies": comparison["policies"],
+                "reference_policy": comparison.get("reference_policy"),
             },
         )
-    eligible = _eligible_policies(comparison)
-    if not eligible:
-        raise PreflightError(
-            "no numerical policy met the calibration eligibility gates"
-        )
+    for policy, failure in (comparison.get("failed_policies") or {}).items():
+        policy_failures[policy] = {
+            **failure,
+            "kind": (
+                "oom"
+                if "memory" in str(failure.get("error", {})).lower()
+                else "compatibility"
+            ),
+        }
+        successful_policies = [
+            item for item in successful_policies if item != policy
+        ]
+    baseline_eligible = _eligible_policies(
+        comparison,
+        successful=successful_policies,
+        gradient_gate=gradient_gate,
+    )
     for policy in NUMERICAL_POLICIES:
         policy_dir = evidence_dir / policy
         policy_dir.mkdir(parents=True, exist_ok=True)
@@ -451,14 +568,25 @@ def _run_calibration_worker(
             encoding="utf-8",
         )
         runtime = (comparison.get("policies") or {}).get(policy) or {}
+        memory = (comparison.get("policy_peak_memory") or {}).get(policy) or (
+            policy_runtime.get(policy) or {}
+        ).get("peak_memory")
         (policy_dir / "runtime_and_memory.json").write_text(
             json.dumps(
                 {
                     "policy": policy,
                     "mean_runtime_seconds": runtime.get("mean_runtime_seconds"),
-                    "peak_memory": comparison["peak_memory"],
-                    "eligible": policy in eligible,
-                    "dtype": constructed_by_policy[policy]["dtype"],
+                    "synchronized_runtime_seconds": (
+                        policy_runtime.get(policy) or {}
+                    ).get("synchronized_runtime_seconds"),
+                    "peak_memory": memory,
+                    "eligible_on_baseline_equivalence": policy in baseline_eligible,
+                    "dtype": (constructed_by_policy.get(policy) or {}).get("dtype"),
+                    "failure": policy_failures.get(policy),
+                    "attention_backend_compatibility": attention_reports.get(policy),
+                    "baseline_equivalence": (
+                        comparison["baseline_equivalence"].get("policies") or {}
+                    ).get(policy),
                 },
                 indent=2,
                 sort_keys=True,
@@ -476,14 +604,20 @@ def _run_calibration_worker(
     else:
         n_controls = 32
     doses_by_policy: dict[str, Any] = {}
-    for policy in eligible:
-        apply_policy_dtype(model, policy)
+    for policy in list(baseline_eligible):
+        try:
+            apply_policy_dtype(model, policy)
+        except Exception as exc:  # noqa: BLE001
+            policy_failures[policy] = _policy_failure(
+                policy, "oom" if _is_oom(exc) else "compatibility", exc
+            )
+            continue
         if fixture_model is not None:
             rng = np.random.Generator(np.random.PCG64(0))
             states = [
-                rng.normal(size=int(model.cfg.model_dim)) for _ in cal_ids
+                rng.normal(size=int(model.cfg.model_dim)) * 10.0 for _ in cal_ids
             ]
-            sd = 1.0
+            sd = 10.0
         else:
             states = []
             device = next(model.parameters()).device
@@ -514,18 +648,34 @@ def _run_calibration_worker(
             sd = float(
                 (features @ (direction / np.linalg.norm(direction))).std(ddof=1)
             )
-        doses_by_policy[policy] = select_prospective_doses(
-            states,
-            directions[policy],
-            policy=policy,
-            discovery_sd=sd,
-            n_controls=n_controls,
-        )
+        try:
+            doses_by_policy[policy] = select_prospective_doses(
+                states,
+                directions[policy],
+                policy=policy,
+                discovery_sd=sd,
+                n_controls=n_controls,
+            )
+        except Exception as exc:  # noqa: BLE001
+            policy_failures[policy] = _policy_failure(
+                policy, "oom" if _is_oom(exc) else "compatibility", exc
+            )
+            continue
         policy_dir = evidence_dir / policy
         policy_dir.mkdir(parents=True, exist_ok=True)
         (policy_dir / "fidelity.json").write_text(
             json.dumps(doses_by_policy[policy], indent=2, sort_keys=True) + "\n",
             encoding="utf-8",
+        )
+    eligible = _eligible_policies(
+        comparison,
+        successful=successful_policies,
+        gradient_gate=gradient_gate,
+        doses_by_policy=doses_by_policy,
+    )
+    if not eligible:
+        raise PreflightError(
+            "no numerical policy met the calibration eligibility gates"
         )
     _write_hashed_checkpoint(
         checkpoint_dir,
@@ -571,11 +721,15 @@ def _run_calibration_worker(
         },
         "verification": verification,
         "gradient_gate": gradient_gate,
+        "policy_failures": policy_failures,
+        "policy_runtime": policy_runtime,
         "comparison": {
             "baseline_equivalence": comparison["baseline_equivalence"],
             "peak_memory": memory,
             "comparison_peak_memory": comparison["peak_memory"],
+            "policy_peak_memory": comparison.get("policy_peak_memory") or {},
             "policies": comparison.get("policies") or {},
+            "reference_policy": comparison.get("reference_policy"),
         },
         "dose_selection": doses_by_policy,
         "pretrained": bool(load_meta.get("pretrained")),

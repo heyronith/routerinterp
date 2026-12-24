@@ -21,16 +21,22 @@ from routerinterp.representations.ipr03_calibration.spec import (
 from routerinterp.representations.ipr03_remediation.precision import (
     _cosine,
     _tvd,
-    compare_policies_on_fixture,
     run_policy_forward,
 )
 from routerinterp.runtime.huginn import HuginnMinimal
 
 
-def evaluate_baseline_equivalence(summary: dict[str, Any]) -> dict[str, Any]:
-    policies = {}
+def evaluate_baseline_equivalence(
+    summary: dict[str, Any],
+    *,
+    policies: tuple[str, ...] | None = None,
+    reference_policy: str = "bf16_incumbent",
+) -> dict[str, Any]:
+    evaluated = {}
     eligible = []
-    for policy in NUMERICAL_POLICIES:
+    for policy in policies or NUMERICAL_POLICIES:
+        if policy not in summary:
+            continue
         row = summary[policy]
         cosine_ok = (
             float(row["mean_baseline_state_cosine_vs_bf16"])
@@ -43,12 +49,13 @@ def evaluate_baseline_equivalence(summary: dict[str, Any]) -> dict[str, Any]:
             BASELINE_ROUTING_TVD_MAX
         )
         policy_ok = bool(cosine_ok and top2_ok and tvd_ok)
-        policies[policy] = {
+        evaluated[policy] = {
             "baseline_state_cosine_ok": cosine_ok,
             "top2_identity_ok": top2_ok,
             "routing_tvd_ok": tvd_ok,
             "eligible_on_baseline_equivalence": policy_ok,
             "mean_selection_margin": row["mean_selection_margin"],
+            "reference_policy": reference_policy,
         }
         if policy_ok:
             eligible.append(policy)
@@ -59,15 +66,18 @@ def evaluate_baseline_equivalence(summary: dict[str, Any]) -> dict[str, Any]:
             "baseline_top2_match_min": BASELINE_TOP2_MATCH_MIN,
             "baseline_routing_tvd_max": BASELINE_ROUTING_TVD_MAX,
         },
-        "policies": policies,
+        "policies": evaluated,
         "eligible_policies": eligible,
+        "reference_policy": reference_policy,
         "routing_effects_used": False,
     }
 
 
-def _summarize_policy_rows(rows: list[dict[str, Any]]) -> dict[str, Any]:
+def _summarize_policy_rows(
+    rows: list[dict[str, Any]], policies: tuple[str, ...]
+) -> dict[str, Any]:
     summary = {}
-    for policy in NUMERICAL_POLICIES:
+    for policy in policies:
         summary[policy] = {
             "mean_baseline_state_cosine_vs_bf16": float(
                 np.mean([row[policy]["baseline_state_cosine_vs_bf16"] for row in rows])
@@ -103,38 +113,59 @@ def compare_policies_on_loaded_model(
     *,
     doses: tuple[float, ...],
     directions: dict[str, np.ndarray] | None = None,
+    policies: tuple[str, ...] | None = None,
+    reference_policy: str = "bf16_incumbent",
 ) -> dict[str, Any]:
     """Compare policies on one loaded model without cloning pretrained weights."""
     if not doses:
         raise PreflightError(
             "policy comparison requires at least one intervention dose"
         )
+    active = tuple(policies or NUMERICAL_POLICIES)
+    if reference_policy not in active:
+        raise PreflightError(
+            f"baseline reference policy {reference_policy} is unavailable"
+        )
     rows = []
     fallback = np.asarray(direction, dtype=np.float64)
     policy_directions = {
         policy: np.asarray((directions or {}).get(policy, fallback), dtype=np.float64)
-        for policy in NUMERICAL_POLICIES
+        for policy in active
     }
+    failed_policies: dict[str, Any] = {}
+    live = list(active)
     for tokens in token_batches:
-        baseline = {
-            policy: run_policy_forward(model, tokens, policy=policy, delta=None)
-            for policy in NUMERICAL_POLICIES
-        }
-        intervened = {
-            float(dose): {
-                policy: run_policy_forward(
-                    model,
-                    tokens,
-                    policy=policy,
-                    delta=policy_directions[policy] * float(dose),
+        baseline = {}
+        intervened: dict[float, dict[str, Any]] = {float(dose): {} for dose in doses}
+        for policy in list(live):
+            try:
+                baseline[policy] = run_policy_forward(
+                    model, tokens, policy=policy, delta=None
                 )
-                for policy in NUMERICAL_POLICIES
-            }
-            for dose in doses
-        }
-        bf16 = baseline["bf16_incumbent"]
+                for dose in doses:
+                    intervened[float(dose)][policy] = run_policy_forward(
+                        model,
+                        tokens,
+                        policy=policy,
+                        delta=policy_directions[policy] * float(dose),
+                    )
+            except Exception as exc:  # noqa: BLE001
+                failed_policies[policy] = {
+                    "ok": False,
+                    "policy": policy,
+                    "error": {"type": type(exc).__name__, "message": str(exc)},
+                    "campaign_aborted": False,
+                }
+                live = [item for item in live if item != policy]
+        if reference_policy not in baseline:
+            raise PreflightError(
+                f"baseline reference policy {reference_policy} failed comparison"
+            )
+        reference = baseline[reference_policy]
         policy_rows = {}
-        for policy in NUMERICAL_POLICIES:
+        for policy in live:
+            if policy not in baseline:
+                continue
             current = baseline[policy]
             cosines = [
                 intervened[float(dose)][policy]["directional_cosine"]
@@ -142,14 +173,15 @@ def compare_policies_on_loaded_model(
             ]
             policy_rows[policy] = {
                 "baseline_state_cosine_vs_bf16": _cosine(
-                    current["carried_state"], bf16["carried_state"]
+                    current["carried_state"], reference["carried_state"]
                 ),
                 "baseline_routing_tvd_vs_bf16": _tvd(
-                    current["routing_profile"], bf16["routing_profile"]
+                    current["routing_profile"], reference["routing_profile"]
                 ),
                 "baseline_top2_identity_match_vs_bf16": bool(
                     np.array_equal(
-                        current["routing_profile"] > 0, bf16["routing_profile"] > 0
+                        current["routing_profile"] > 0,
+                        reference["routing_profile"] > 0,
                     )
                 ),
                 "mean_selection_margin": float(np.mean(current["selection_margins"])),
@@ -159,14 +191,19 @@ def compare_policies_on_loaded_model(
                 ),
             }
         rows.append(policy_rows)
+    surviving = tuple(policy for policy in active if policy not in failed_policies)
+    if not surviving or not rows:
+        raise PreflightError("no numerical policy completed baseline comparison")
     return {
         "ok": True,
         "scope": "loaded_model",
         "pretrained_comparison_executed": True,
-        "policies": _summarize_policy_rows(rows),
+        "policies": _summarize_policy_rows(rows, surviving),
         "n_prompts": len(token_batches),
         "doses": [float(dose) for dose in doses],
         "n_intervention_doses": len(doses),
+        "reference_policy": reference_policy,
+        "failed_policies": failed_policies,
     }
 
 
@@ -179,27 +216,51 @@ def compare_numerical_policies(
     pretrained: bool = False,
     doses: tuple[float, ...] | None = None,
     directions: dict[str, np.ndarray] | None = None,
+    policies: tuple[str, ...] | None = None,
+    reference_policy: str = "bf16_incumbent",
 ) -> dict[str, Any]:
-    reset_peak_memory()
-    if pretrained:
-        comparison = compare_policies_on_loaded_model(
-            model,
-            token_batches,
-            direction,
-            doses=tuple(doses or POLICY_COMPARISON_DOSES),
-            directions=directions,
-        )
-    else:
-        comparison = compare_policies_on_fixture(
-            model, token_batches, direction, dose=dose
-        )
-        comparison = {
-            **comparison,
-            "policies": comparison["policies"],
-        }
+    active = tuple(policies or NUMERICAL_POLICIES)
+    if reference_policy not in active and active:
+        reference_policy = active[0]
+    policy_memory: dict[str, Any] = {}
+    surviving = []
+    memory_failures: dict[str, Any] = {}
+    for policy in active:
+        reset_peak_memory()
+        try:
+            run_policy_forward(model, token_batches[0], policy=policy, delta=None)
+            policy_memory[policy] = measure_peak_memory()
+            surviving.append(policy)
+        except Exception as exc:  # noqa: BLE001
+            memory_failures[policy] = {
+                "ok": False,
+                "policy": policy,
+                "error": {"type": type(exc).__name__, "message": str(exc)},
+                "campaign_aborted": False,
+            }
+    if not surviving:
+        raise PreflightError("no numerical policy completed memory measurement")
+    active = tuple(surviving)
+    if reference_policy not in active:
+        reference_policy = active[0]
+    comparison = compare_policies_on_loaded_model(
+        model,
+        token_batches,
+        direction,
+        doses=tuple(doses or ((dose,) if not pretrained else POLICY_COMPARISON_DOSES)),
+        directions=directions,
+        policies=active,
+        reference_policy=reference_policy,
+    )
     memory = measure_peak_memory()
-    equivalence = evaluate_baseline_equivalence(comparison["policies"])
-    memory_ok = memory["within_limit"]
+    equivalence = evaluate_baseline_equivalence(
+        comparison["policies"],
+        policies=active,
+        reference_policy=reference_policy,
+    )
+    memory_ok = all(
+        row.get("within_limit") is not False for row in policy_memory.values()
+    )
     return {
         "ok": True,
         "scope": comparison["scope"],
@@ -207,7 +268,13 @@ def compare_numerical_policies(
         "policies": comparison["policies"],
         "baseline_equivalence": equivalence,
         "peak_memory": memory,
+        "policy_peak_memory": policy_memory,
         "memory_eligible": memory_ok,
         "routing_effects_used_for_policy_selection": False,
         "higher_precision_assumed_to_resolve_p2f1": False,
+        "reference_policy": reference_policy,
+        "failed_policies": {
+            **memory_failures,
+            **(comparison.get("failed_policies") or {}),
+        },
     }

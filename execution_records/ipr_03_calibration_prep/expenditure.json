@@ -4,43 +4,43 @@
   "ceiling_covers_timeout_reservation": true,
   "ok": true,
   "paid_execution_authorized": false,
-  "planned_timeout_reservation_usd": 2.742404322397502,
-  "projected_usd_total": 1.371202161198751,
-  "proposed_ceiling_usd": 3.0,
+  "planned_timeout_reservation_usd": 3.563753596267443,
+  "projected_usd_total": 1.7818767981337216,
+  "proposed_ceiling_usd": 4.0,
   "prospective_evaluation_included": false,
   "scope": "calibration_campaign_only",
   "seconds_per_forward": 0.7621863453750004,
   "stages": {
     "jacobian_construction": {
-      "n_forward_equivalents": 1152.0,
+      "n_forward_equivalents": 1536.0,
       "n_invocations": 1,
-      "projected_usd": 0.7224358151407362,
-      "projected_wall_seconds": 1014.7140501443006,
-      "timeout_reservation_usd": 1.4448716302814724
+      "projected_usd": 0.9516495659881616,
+      "projected_wall_seconds": 1336.6615624307008,
+      "timeout_reservation_usd": 1.9032991319763233
     },
     "magnitude_calibration": {
-      "n_forward_equivalents": 48.0,
+      "n_forward_equivalents": 64.0,
       "n_invocations": 1,
-      "projected_usd": 0.06344628145438798,
-      "projected_wall_seconds": 89.11495232090002,
-      "timeout_reservation_usd": 0.12689256290877596
+      "projected_usd": 0.07299685440636405,
+      "projected_wall_seconds": 102.52943199950005,
+      "timeout_reservation_usd": 0.1459937088127281
     },
     "numerical_policy_comparison": {
-      "n_forward_equivalents": 288.0,
+      "n_forward_equivalents": 384.0,
       "n_invocations": 1,
-      "projected_usd": 0.2067048757340289,
-      "projected_wall_seconds": 290.33214749990015,
-      "timeout_reservation_usd": 0.4134097514680578
+      "projected_usd": 0.26400831344588527,
+      "projected_wall_seconds": 370.8190255715002,
+      "timeout_reservation_usd": 0.5280166268917705
     },
     "policy_gradient_verification": {
-      "n_forward_equivalents": 576.0,
+      "n_forward_equivalents": 768.0,
       "n_invocations": 1,
-      "projected_usd": 0.378615188869598,
-      "projected_wall_seconds": 531.7927817147003,
-      "timeout_reservation_usd": 0.757230377739196
+      "projected_usd": 0.49322206429331067,
+      "projected_wall_seconds": 692.7665378579003,
+      "timeout_reservation_usd": 0.9864441285866213
     }
   },
-  "timeout_reservation_source": "modal_function_timeout_plus_startup_and_scaledown",
-  "timeout_reservation_usd_total": 2.7837636,
+  "timeout_reservation_source": "planned_timeout_multiplier",
+  "timeout_reservation_usd_total": 3.563753596267443,
   "usd_per_second": 0.00071196
 }

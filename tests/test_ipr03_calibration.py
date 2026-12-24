@@ -86,19 +86,26 @@ class _MockBackend:
         poll_hook=None,
         poll_error: Exception | None = None,
         stop_verified: bool = True,
+        commit_ok: bool = True,
+        spawn_error: Exception | None = None,
     ) -> None:
         self.billing = billing if billing is not None else {"measured_usd": 0.12}
         self.volume_src = volume_src
         self.poll_hook = poll_hook
         self.poll_error = poll_error
         self.stop_verified = stop_verified
+        self.commit_ok = commit_ok
+        self.spawn_error = spawn_error
         self.spawned = False
         self.polled = False
         self.stopped = False
         self.retrieved = False
+        self.committed = False
 
     def spawn(self, payload):
         del payload
+        if self.spawn_error is not None:
+            raise self.spawn_error
         self.spawned = True
         return {"app_id": "ap-calibration", "function_call_id": "fc-calibration"}
 
@@ -126,6 +133,18 @@ class _MockBackend:
                 + "\n",
                 encoding="utf-8",
             )
+            (dest / "evidence_hashes.json").write_text("{}\n", encoding="utf-8")
+            (dest / "monitor.json").write_text(
+                '{"status": "complete"}\n', encoding="utf-8"
+            )
+            ckpt = dest / "checkpoints"
+            ckpt.mkdir(parents=True, exist_ok=True)
+            (ckpt / "checkpoint_manifest.json").write_text(
+                '{"chunks": []}\n', encoding="utf-8"
+            )
+            evidence = dest / "policy_evidence" / "bf16_incumbent"
+            evidence.mkdir(parents=True, exist_ok=True)
+            (evidence / "direction.json").write_text("{}\n", encoding="utf-8")
         else:
             for path in Path(src).rglob("*"):
                 if path.is_file():
@@ -134,6 +153,10 @@ class _MockBackend:
                     target.write_bytes(path.read_bytes())
         self.retrieved = True
         return {"returncode": 0, "remote": remote, "dest": str(dest)}
+
+    def volume_commit(self):
+        self.committed = True
+        return {"ok": self.commit_ok, "committed": self.commit_ok}
 
     def stop_app(self, app_id: str):
         self.stopped = True
@@ -270,6 +293,12 @@ def test_baseline_equivalence_thresholds_are_explicit() -> None:
             "mean_baseline_routing_tvd_vs_bf16": 0.01,
             "mean_selection_margin": 0.2,
         },
+        "bf16_fp32_compatible_attention": {
+            "mean_baseline_state_cosine_vs_bf16": 0.999,
+            "top2_identity_match_rate_vs_bf16": 1.0,
+            "mean_baseline_routing_tvd_vs_bf16": 0.0,
+            "mean_selection_margin": 0.2,
+        },
         "full_fp32": {
             "mean_baseline_state_cosine_vs_bf16": 0.5,
             "top2_identity_match_rate_vs_bf16": 0.5,
@@ -279,6 +308,9 @@ def test_baseline_equivalence_thresholds_are_explicit() -> None:
     }
     result = evaluate_baseline_equivalence(summary)
     assert result["policies"]["bf16_incumbent"]["eligible_on_baseline_equivalence"]
+    assert result["policies"]["bf16_fp32_compatible_attention"][
+        "eligible_on_baseline_equivalence"
+    ]
     assert result["policies"]["full_fp32"]["eligible_on_baseline_equivalence"] is False
     assert result["routing_effects_used"] is False
     assert result["thresholds"]["baseline_state_cosine_min"] == 0.99
@@ -306,6 +338,17 @@ def test_dose_selection_uses_fidelity_and_natural_range() -> None:
     )
     assert bf16["production_engineering_dose_grid_unchanged"] is True
     assert bf16["routing_effects_used"] is False
+    assert bf16["treatment_and_controls_checked_against_registered_thresholds"] is True
+    assert bf16["thresholds"]["realized_over_requested_min"] == 0.95
+    assert bf16["thresholds"]["directional_cosine_min"] == 0.95
+    eager_bf16 = select_prospective_doses(
+        states,
+        direction,
+        policy="bf16_fp32_compatible_attention",
+        discovery_sd=10.0,
+        n_controls=4,
+    )
+    assert eager_bf16["policy"] == "bf16_fp32_compatible_attention"
 
 
 def test_joint_power_accounts_for_topics() -> None:
@@ -364,6 +407,12 @@ def test_fp32_attention_backend_compatibility() -> None:
         verify_attention_backend_compatibility(model, policy="full_fp32")
     bf16 = verify_attention_backend_compatibility(model, policy="bf16_incumbent")
     assert bf16["compatible"] is True
+    apply_policy_dtype(model, "full_fp32")
+    restored = verify_attention_backend_compatibility(model, policy="full_fp32")
+    assert restored["compatible"] is True
+    apply_policy_dtype(model, "bf16_incumbent")
+    incumbent = apply_policy_dtype(model, "bf16_incumbent")
+    assert incumbent["attention"]["requested_backend"] == "sdpa_flash"
 
 
 def test_pretrained_loader_uses_authenticated_path_c(
@@ -685,16 +734,23 @@ def test_worker_persists_scientific_gate_failure(
     cfg = tiny_fixture_config(loop_times=3)
     model = build_tiny_huginn(seed=0, cfg=cfg, dtype=torch.float32)
 
-    def _fail(_rows):
-        raise PreflightError("gradient verification gate failed")
+    def _fail(*_args, **_kwargs):
+        return {
+            "ok": True,
+            "policy": _kwargs.get("policy") or "full_fp32",
+            "agreed": False,
+            "relative_error": 1.0,
+        }
 
     monkeypatch.setattr(
         "routerinterp.representations.ipr03_calibration.worker."
-        "require_gradient_verification",
+        "verify_policy_gradient",
         _fail,
     )
     output = tmp_path / "worker"
-    with pytest.raises(PreflightError, match="gradient verification gate failed"):
+    with pytest.raises(
+        PreflightError, match="no numerical policy passed gradient verification"
+    ):
         run_calibration_worker(
             {"output_dir": str(output), "root": str(ROOT)},
             fixture_model=model,
@@ -702,16 +758,14 @@ def test_worker_persists_scientific_gate_failure(
         )
     failure = json.loads((output / "failures" / "worker_failure.json").read_text())
     assert failure["ok"] is False
-    assert "gradient verification gate failed" in failure["error"]["message"]
+    assert "gradient verification" in failure["error"]["message"]
 
 
 def test_prep_artifacts_and_ceiling() -> None:
     cost = calibration_cost_estimate()
     assert cost["prospective_evaluation_included"] is False
     assert cost["ceiling_covers_timeout_reservation"] is True
-    assert cost["timeout_reservation_source"] == (
-        "modal_function_timeout_plus_startup_and_scaledown"
-    )
+    assert cost["timeout_reservation_source"] == "planned_timeout_multiplier"
     assert cost["actual_timeout_seconds"] == (
         GPU_TIMEOUT_SECONDS
         + GPU_STARTUP_OVERHEAD_SECONDS
@@ -725,7 +779,265 @@ def test_prep_artifacts_and_ceiling() -> None:
     preserved = json.loads((dest / "preserved_hashes.json").read_text())
     partitions = json.loads((dest / "prompt_partitions.json").read_text())
     assert authorization["paid_execution_authorized"] is False
-    assert authorization["proposed_ceiling_usd"] == 3.0
+    assert authorization["proposed_ceiling_usd"] == 4.0
     assert preserved["original_negative_results_preserved"] is True
     assert preserved["production_engineering_dose_grid"] == [0.25, 1.125, 2.0]
     assert partitions["topic_independence_unit"] == "canonical_research_topic_group"
+
+
+def test_four_policy_configurations_and_backends() -> None:
+    assert NUMERICAL_POLICIES == (
+        "bf16_incumbent",
+        "bf16_fp32_compatible_attention",
+        "selective_fp32_intervention_pathway",
+        "full_fp32",
+    )
+    cfg = tiny_fixture_config(loop_times=3)
+    model = build_tiny_huginn(seed=0, cfg=cfg, dtype=torch.float32)
+    snapshot_authenticated_weights(model)
+    incumbent = apply_policy_dtype(model, "bf16_incumbent")
+    eager_bf16 = apply_policy_dtype(model, "bf16_fp32_compatible_attention")
+    selective = apply_policy_dtype(model, "selective_fp32_intervention_pathway")
+    full = apply_policy_dtype(model, "full_fp32")
+    assert incumbent["attention"]["requested_backend"] == "sdpa_flash"
+    assert eager_bf16["attention"]["requested_backend"] == "eager"
+    assert selective["attention"]["applied_backend"] == "eager"
+    assert full["target_dtype"] == "torch.float32"
+    assert full["attention"]["applied_backend"] == "eager"
+
+
+def test_policy_failures_are_isolated(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    cfg = tiny_fixture_config(loop_times=3)
+    model = build_tiny_huginn(seed=0, cfg=cfg, dtype=torch.float32)
+    original = construct_policy_direction
+
+    def _construct(model, tokens, *, policy, target_expert, **kwargs):
+        if policy == "full_fp32":
+            raise RuntimeError("CUDA out of memory")
+        return original(
+            model, tokens, policy=policy, target_expert=target_expert, **kwargs
+        )
+
+    monkeypatch.setattr(
+        "routerinterp.representations.ipr03_calibration.worker."
+        "construct_policy_direction",
+        _construct,
+    )
+    result = run_calibration_worker(
+        {"output_dir": str(tmp_path / "oom"), "root": str(ROOT)},
+        fixture_model=model,
+        require_paid_authorization=False,
+    )
+    assert result["ok"] is True
+    assert "full_fp32" in result["policy_failures"]
+    assert result["policy_failures"]["full_fp32"]["kind"] == "oom"
+    assert "full_fp32" not in result["eligible_policies"]
+    assert result["eligible_policies"]
+    assert "bf16_incumbent" in result["jacobian"]
+
+    def _incompatible(model, *, policy):
+        if policy == "selective_fp32_intervention_pathway":
+            raise PreflightError("attention backend incompatible")
+        from routerinterp.representations.ipr03_calibration.numerical import (
+            verify_attention_backend_compatibility as _verify,
+        )
+
+        return _verify(model, policy=policy)
+
+    monkeypatch.setattr(
+        "routerinterp.representations.ipr03_calibration.worker."
+        "verify_attention_backend_compatibility",
+        _incompatible,
+    )
+    isolated = run_calibration_worker(
+        {"output_dir": str(tmp_path / "compat"), "root": str(ROOT)},
+        fixture_model=build_tiny_huginn(seed=0, cfg=cfg, dtype=torch.float32),
+        require_paid_authorization=False,
+    )
+    assert isolated["ok"] is True
+    assert isolated["policy_failures"]["selective_fp32_intervention_pathway"][
+        "kind"
+    ] == "compatibility"
+    assert isolated["eligible_policies"]
+
+
+def test_eligibility_requires_three_valid_doses(tmp_path: Path) -> None:
+    cfg = tiny_fixture_config(loop_times=3)
+    model = build_tiny_huginn(seed=0, cfg=cfg, dtype=torch.float32)
+    result = run_calibration_worker(
+        {"output_dir": str(tmp_path / "worker"), "root": str(ROOT)},
+        fixture_model=model,
+        require_paid_authorization=False,
+    )
+    for policy in result["eligible_policies"]:
+        selected = result["dose_selection"][policy]
+        assert selected["three_dose_selection_complete"] is True
+        assert len(selected["selected_doses"]) == 3
+        assert selected["thresholds"]["directional_cosine_min"] == 0.95
+        assert selected["thresholds"]["realized_over_requested_min"] == 0.95
+        runtime = json.loads(
+            (
+                tmp_path
+                / "worker"
+                / "policy_evidence"
+                / policy
+                / "runtime_and_memory.json"
+            ).read_text()
+        )
+        assert "synchronized_runtime_seconds" in runtime
+        assert "peak_memory" in runtime
+        assert runtime["baseline_equivalence"] is not None
+
+
+def test_budget_refuses_duplicate_launch_and_invocation_reuse(
+    tmp_path: Path,
+) -> None:
+    output = tmp_path / "dup"
+    launch_calibration_campaign(
+        payload={"stage": "jacobian_construction"},
+        backend=_MockBackend(),
+        output_dir=output,
+        require_paid_authorization=False,
+        stage_ledger=tmp_path / "stage_ledger.json",
+        project_ledger=tmp_path / "project_ledger.json",
+    )
+    with pytest.raises(PreflightError, match="already complete"):
+        launch_calibration_campaign(
+            payload={"stage": "jacobian_construction"},
+            backend=_MockBackend(),
+            output_dir=output,
+            require_paid_authorization=False,
+            stage_ledger=tmp_path / "stage_ledger.json",
+            project_ledger=tmp_path / "project_ledger.json",
+        )
+    with pytest.raises(PreflightError, match="already settled|already consumed"):
+        launch_calibration_campaign(
+            payload={
+                "stage": "jacobian_construction",
+                "invocation_id": "IPR-03-calibration-gpu",
+            },
+            backend=_MockBackend(),
+            output_dir=tmp_path / "reuse",
+            require_paid_authorization=False,
+            stage_ledger=tmp_path / "stage_ledger.json",
+            project_ledger=tmp_path / "project_ledger.json",
+        )
+
+
+def test_outstanding_reservation_cannot_bypass_ceiling(tmp_path: Path) -> None:
+    cost = calibration_cost_estimate()
+    stage = tmp_path / "stage_ledger.json"
+    stage.write_text(
+        json.dumps(
+            {
+                "campaigns": {
+                    "IPR-03-calibration": {
+                        "invocations": {
+                            "IPR-03-calibration-other": {
+                                "reserved_usd": cost["proposed_ceiling_usd"],
+                                "settled_usd": None,
+                                "status": "reserved",
+                            }
+                        }
+                    }
+                },
+                "committed_usd": cost["proposed_ceiling_usd"],
+                "ceiling_usd": cost["proposed_ceiling_usd"],
+            }
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(PreflightError, match="ceiling"):
+        launch_calibration_campaign(
+            payload={
+                "stage": "jacobian_construction",
+                "invocation_id": "IPR-03-calibration-gpu",
+            },
+            backend=_MockBackend(),
+            output_dir=tmp_path / "ceil",
+            require_paid_authorization=False,
+            stage_ledger=stage,
+            project_ledger=tmp_path / "project_ledger.json",
+        )
+
+
+def test_end_to_end_production_contract_failure_paths(tmp_path: Path) -> None:
+    with pytest.raises(PreflightError, match="failed during monitoring"):
+        launch_calibration_campaign(
+            payload={"stage": "jacobian_construction"},
+            backend=_MockBackend(poll_error=TimeoutError("poll exceeded timeout")),
+            output_dir=tmp_path / "timeout",
+            require_paid_authorization=False,
+            stage_ledger=tmp_path / "timeout_stage.json",
+            project_ledger=tmp_path / "timeout_project.json",
+        )
+    interrupted = _MockBackend(spawn_error=RuntimeError("spawn interrupted"))
+    with pytest.raises(RuntimeError, match="spawn interrupted"):
+        launch_calibration_campaign(
+            payload={"stage": "jacobian_construction"},
+            backend=interrupted,
+            output_dir=tmp_path / "interrupted",
+            require_paid_authorization=False,
+            stage_ledger=tmp_path / "interrupted_stage.json",
+            project_ledger=tmp_path / "interrupted_project.json",
+        )
+    with pytest.raises(PreflightError, match="already reserved|duplicate"):
+        launch_calibration_campaign(
+            payload={"stage": "jacobian_construction"},
+            backend=_MockBackend(),
+            output_dir=tmp_path / "interrupted-retry",
+            require_paid_authorization=False,
+            stage_ledger=tmp_path / "interrupted_stage.json",
+            project_ledger=tmp_path / "interrupted_project.json",
+        )
+    incomplete = tmp_path / "incomplete_volume"
+    incomplete.mkdir()
+    (incomplete / "result.json").write_text(
+        json.dumps({"ok": True, "prospective_evaluation_executed": False}) + "\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(PreflightError, match="incomplete"):
+        launch_calibration_campaign(
+            payload={"stage": "jacobian_construction"},
+            backend=_MockBackend(volume_src=incomplete),
+            output_dir=tmp_path / "incomplete",
+            require_paid_authorization=False,
+            stage_ledger=tmp_path / "incomplete_stage.json",
+            project_ledger=tmp_path / "incomplete_project.json",
+        )
+    with pytest.raises(PreflightError, match="billing is missing"):
+        launch_calibration_campaign(
+            payload={"stage": "jacobian_construction"},
+            backend=_MockBackend(billing={"measured_usd": None}),
+            output_dir=tmp_path / "nobill",
+            require_paid_authorization=False,
+            stage_ledger=tmp_path / "nobill_stage.json",
+            project_ledger=tmp_path / "nobill_project.json",
+        )
+    cfg = tiny_fixture_config(loop_times=3)
+    model = build_tiny_huginn(seed=0, cfg=cfg, dtype=torch.float32)
+    worker_dir = tmp_path / "corrupt"
+    run_calibration_worker(
+        {"output_dir": str(worker_dir), "root": str(ROOT)},
+        fixture_model=model,
+        require_paid_authorization=False,
+    )
+    chunk = next(
+        (worker_dir / "checkpoints").glob("chunk_jacobian_bf16_incumbent_*.json")
+    )
+    payload = json.loads(chunk.read_text(encoding="utf-8"))
+    payload["sha256"] = "0" * 64
+    chunk.write_text(json.dumps(payload) + "\n", encoding="utf-8")
+    with pytest.raises(PreflightError, match="checkpoint hash mismatch"):
+        run_calibration_worker(
+            {
+                "output_dir": str(worker_dir),
+                "root": str(ROOT),
+                "resume_authorized": True,
+            },
+            fixture_model=model,
+            require_paid_authorization=False,
+        )

@@ -46,6 +46,7 @@
     1.125,
     2.0
   ],
+  "eligible_for_campaign": false,
   "natural_cap_l2": 30.330583226283068,
   "ok": true,
   "policy": "bf16_incumbent",
@@ -59,5 +60,6 @@
   "thresholds": {
     "directional_cosine_min": 0.95,
     "realized_over_requested_min": 0.95
-  }
+  },
+  "treatment_and_controls_checked_against_registered_thresholds": true
 }

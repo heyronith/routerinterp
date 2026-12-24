@@ -1,6 +1,17 @@
 {
   "all_policy_gradients_agreed": true,
   "attention_backend_compatibility": {
+    "bf16_fp32_compatible_attention": {
+      "attention_backends": [
+        "eager"
+      ],
+      "compatible": true,
+      "flash_attention": false,
+      "ok": true,
+      "policy": "bf16_fp32_compatible_attention",
+      "policy_dtype": "torch.bfloat16",
+      "reason": "non_flash_backend_supports_policy_dtype"
+    },
     "bf16_incumbent": {
       "attention_backends": [
         "eager"
@@ -47,15 +58,25 @@
     "baseline_equivalence": {
       "eligible_policies": [
         "bf16_incumbent",
+        "bf16_fp32_compatible_attention",
         "selective_fp32_intervention_pathway",
         "full_fp32"
       ],
       "ok": true,
       "policies": {
+        "bf16_fp32_compatible_attention": {
+          "baseline_state_cosine_ok": true,
+          "eligible_on_baseline_equivalence": true,
+          "mean_selection_margin": 0.176605224609375,
+          "reference_policy": "bf16_incumbent",
+          "routing_tvd_ok": true,
+          "top2_identity_ok": true
+        },
         "bf16_incumbent": {
           "baseline_state_cosine_ok": true,
           "eligible_on_baseline_equivalence": true,
           "mean_selection_margin": 0.176605224609375,
+          "reference_policy": "bf16_incumbent",
           "routing_tvd_ok": true,
           "top2_identity_ok": true
         },
@@ -63,6 +84,7 @@
           "baseline_state_cosine_ok": true,
           "eligible_on_baseline_equivalence": true,
           "mean_selection_margin": 0.17701879640420276,
+          "reference_policy": "bf16_incumbent",
           "routing_tvd_ok": true,
           "top2_identity_ok": true
         },
@@ -70,10 +92,12 @@
           "baseline_state_cosine_ok": true,
           "eligible_on_baseline_equivalence": true,
           "mean_selection_margin": 0.17653512954711914,
+          "reference_policy": "bf16_incumbent",
           "routing_tvd_ok": true,
           "top2_identity_ok": true
         }
       },
+      "reference_policy": "bf16_incumbent",
       "routing_effects_used": false,
       "thresholds": {
         "baseline_routing_tvd_max": 0.05,
@@ -92,6 +116,7 @@
     }
   },
   "constructed_policies": [
+    "bf16_fp32_compatible_attention",
     "bf16_incumbent",
     "full_fp32",
     "selective_fp32_intervention_pathway"
@@ -102,9 +127,17 @@
     "ok": true
   },
   "gradient_gate": {
+    "agreed_policies": [
+      "bf16_fp32_compatible_attention",
+      "bf16_incumbent",
+      "full_fp32",
+      "selective_fp32_intervention_pathway"
+    ],
     "all_agreed": true,
+    "campaign_aborted": false,
     "cosine_min": 0.95,
-    "n_checks": 3,
+    "failed_policies": [],
+    "n_checks": 4,
     "ok": true,
     "relative_error_max": 0.05
   },
@@ -140,6 +173,21 @@
       "ok": true,
       "parameters_frozen": true,
       "policy": "bf16_incumbent",
+      "relative_error": 0.006684594271774039,
+      "sign_agreement": true,
+      "thresholds": {
+        "cosine_min": 0.95,
+        "relative_error_max": 0.05
+      }
+    },
+    {
+      "agreed": true,
+      "epsilon": 0.6,
+      "finite_difference": 0.024976978699366253,
+      "gradient_norm": 0.02514506324509783,
+      "ok": true,
+      "parameters_frozen": true,
+      "policy": "bf16_fp32_compatible_attention",
       "relative_error": 0.006684594271774039,
       "sign_agreement": true,
       "thresholds": {

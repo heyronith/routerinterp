@@ -10,15 +10,20 @@ import torch
 from routerinterp.execution.budget import PreflightError
 from routerinterp.models.manifest import ARTIFACT_FORMAT
 from routerinterp.representations.ipr03_calibration.spec import (
+    BF16_POLICIES,
+    FP32_COMPATIBLE_ATTENTION_BACKEND,
     FP32_MATMUL_PRECISION,
     L40S_MEMORY_GIB,
+    NUMERICAL_POLICIES,
     PEAK_MEMORY_FRACTION_MAX,
+    POLICY_ATTENTION_BACKENDS,
     TF32_CUDNN_ALLOWED,
     TF32_MATMUL_ALLOWED,
 )
 from routerinterp.representations.ipr03_remediation.precision import (
     cast_real_floating_tensors,
 )
+from routerinterp.runtime.attention import CausalAttention
 
 _FLOATING_SAFETENSORS_DTYPES = frozenset({"F16", "BF16", "F32", "F64"})
 _NATIVE_AUTHENTICATED_FLOATING_DTYPE = "BF16"
@@ -265,12 +270,46 @@ def probe_flash_fp32_support() -> dict[str, Any]:
     return probe
 
 
+def apply_policy_attention(model: torch.nn.Module, policy: str) -> dict[str, Any]:
+    """Switch Path-C FLASH vs the FP32-compatible eager backend in place."""
+    if policy not in POLICY_ATTENTION_BACKENDS:
+        raise PreflightError(f"unknown numerical policy {policy}")
+    requested = POLICY_ATTENTION_BACKENDS[policy]
+    applied = requested
+    cuda = bool(torch.cuda.is_available())
+    if requested == "sdpa_flash" and not cuda:
+        applied = FP32_COMPATIBLE_ATTENTION_BACKEND
+    n_attn = 0
+    for module in model.modules():
+        if isinstance(module, CausalAttention):
+            module.attention_backend = applied  # type: ignore[assignment]
+            n_attn += 1
+    cfg = getattr(model, "cfg", None)
+    if cfg is not None and hasattr(cfg, "attention_backend"):
+        from dataclasses import replace
+
+        model.cfg = replace(cfg, attention_backend=applied)
+    return {
+        "ok": True,
+        "policy": policy,
+        "requested_backend": requested,
+        "applied_backend": applied,
+        "n_attention_modules": n_attn,
+        "cuda_available": cuda,
+        "flash_deferred_without_cuda": bool(
+            requested == "sdpa_flash" and applied != requested
+        ),
+    }
+
+
 def verify_attention_backend_compatibility(
     model: torch.nn.Module, *, policy: str
 ) -> dict[str, Any]:
     """Verify the active attention backend can execute the policy dtype."""
+    if policy not in NUMERICAL_POLICIES:
+        raise PreflightError(f"unknown numerical policy {policy}")
     backends = _attention_backends(model)
-    policy_dtype = "torch.float32" if policy != "bf16_incumbent" else "torch.bfloat16"
+    policy_dtype = "torch.bfloat16" if policy in BF16_POLICIES else "torch.float32"
     flash = "sdpa_flash" in backends
     report: dict[str, Any] = {
         "ok": True,
@@ -301,6 +340,8 @@ def verify_attention_backend_compatibility(
 
 def apply_policy_dtype(model: torch.nn.Module, policy: str) -> dict[str, Any]:
     """Restore authenticated checkpoint tensors, then apply the policy dtype."""
+    if policy not in NUMERICAL_POLICIES:
+        raise PreflightError(f"unknown numerical policy {policy}")
     if not getattr(model, "_ipr03_authenticated_snapshot", None):
         snapshot_authenticated_weights(model)
     restored = restore_authenticated_weights(model)
@@ -310,6 +351,7 @@ def apply_policy_dtype(model: torch.nn.Module, policy: str) -> dict[str, Any]:
     else:
         cast_real_floating_tensors(model, torch.bfloat16)
         target = "torch.bfloat16"
+    attention = apply_policy_attention(model, policy)
     return {
         "ok": True,
         "policy": policy,
@@ -323,7 +365,25 @@ def apply_policy_dtype(model: torch.nn.Module, policy: str) -> dict[str, Any]:
             if policy == "full_fp32"
             else "authenticated_checkpoint_snapshot_then_bf16"
         ),
+        "attention": attention,
     }
+
+
+def apply_policy_runtime(model: torch.nn.Module, policy: str) -> dict[str, Any]:
+    """Apply policy dtype and the matching attention backend."""
+    return apply_policy_dtype(model, policy)
+
+
+def synchronize_device() -> None:
+    if torch.cuda.is_available():
+        torch.cuda.synchronize()
+
+
+def measure_synchronized_runtime(started: float) -> float:
+    synchronize_device()
+    import time
+
+    return float(time.perf_counter() - float(started))
 
 
 def reset_peak_memory() -> None:
@@ -343,7 +403,7 @@ def measure_peak_memory() -> dict[str, Any]:
             "within_limit": None,
             "note": "Peak GPU memory is measured only on CUDA execution.",
         }
-    torch.cuda.synchronize()
+    synchronize_device()
     allocated = float(torch.cuda.max_memory_allocated()) / float(1024**3)
     reserved = float(torch.cuda.max_memory_reserved()) / float(1024**3)
     limit = L40S_MEMORY_GIB * PEAK_MEMORY_FRACTION_MAX

@@ -26,11 +26,12 @@ from routerinterp.representations.ipr03_calibration.doses import (
 )
 from routerinterp.representations.ipr03_calibration.jacobian import (
     construct_policy_direction,
-    require_gradient_verification,
+    isolate_gradient_verification,
     verify_policy_gradient,
 )
 from routerinterp.representations.ipr03_calibration.numerical import (
     apply_execution_settings,
+    apply_policy_dtype,
     freeze_model_parameters,
     snapshot_authenticated_weights,
     verify_attention_backend_compatibility,
@@ -45,6 +46,7 @@ from routerinterp.representations.ipr03_calibration.spec import (
     BASELINE,
     CORRECTED_NATURAL_CONTRASTS_SHA256,
     ENGINEERING_DOSE_GRID,
+    NUMERICAL_POLICIES,
     ORIGINAL_ENGINEERING_RESULT_SHA256,
     OUTPUT_DIR,
     PAID_EXECUTION_AUTHORIZED,
@@ -98,37 +100,27 @@ def _fixture_validation() -> dict[str, Any]:
     model = build_tiny_huginn(seed=0, cfg=cfg, dtype=torch.float32)
     freeze = freeze_model_parameters(model)
     snapshot = snapshot_authenticated_weights(model)
-    attention = {
-        policy: verify_attention_backend_compatibility(model, policy=policy)
-        for policy in (
-            "bf16_incumbent",
-            "selective_fp32_intervention_pathway",
-            "full_fp32",
+    attention = {}
+    for policy in NUMERICAL_POLICIES:
+        apply_policy_dtype(model, policy)
+        attention[policy] = verify_attention_backend_compatibility(
+            model, policy=policy
         )
-    }
     rng = np.random.Generator(np.random.PCG64(20261223))
     tokens = [rng.integers(0, cfg.vocab_size, size=12).tolist() for _ in range(2)]
     constructed = {
         policy: construct_policy_direction(
             model, tokens, policy=policy, target_expert=0
         )
-        for policy in (
-            "bf16_incumbent",
-            "selective_fp32_intervention_pathway",
-            "full_fp32",
-        )
+        for policy in NUMERICAL_POLICIES
     }
     verification = [
         verify_policy_gradient(
             model, tokens[0], policy=policy, target_expert=0
         )
-        for policy in (
-            "bf16_incumbent",
-            "selective_fp32_intervention_pathway",
-            "full_fp32",
-        )
+        for policy in NUMERICAL_POLICIES
     ]
-    gradient_gate = require_gradient_verification(verification)
+    gradient_gate = isolate_gradient_verification(verification)
     comparison = compare_numerical_policies(
         model,
         tokens,
@@ -137,6 +129,7 @@ def _fixture_validation() -> dict[str, Any]:
         directions={
             policy: row["direction"] for policy, row in constructed.items()
         },
+        policies=NUMERICAL_POLICIES,
     )
     return {
         "ok": True,
@@ -199,6 +192,13 @@ def write_report(dest: Path, payload: dict[str, Any]) -> None:
         f"{power['joint_three_dose_independent']:.3f}.",
         "Joint power if doses are perfectly correlated: "
         f"{power['joint_three_dose_perfectly_correlated']:.3f}.",
+        "",
+        "## Numerical policies",
+        "",
+        "Four configurations are compared: BF16 with FlashAttention;",
+        "BF16 with the FP32-compatible eager backend; selective FP32 with",
+        "that backend; and full FP32 with that backend. Policy-specific",
+        "compatibility, OOM and gradient failures are isolated.",
         "",
         "## Proposed calibration expenditure",
         "",

@@ -3,10 +3,13 @@
 from __future__ import annotations
 
 import json
+import time
 import traceback
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Protocol
 
+from routerinterp.execution.approvals import Ledger, exclusive_ledger, ledger_path
 from routerinterp.execution.budget import PreflightError
 from routerinterp.representations.ipr03_calibration.authorization import (
     refuse_prospective_evaluation,
@@ -20,6 +23,7 @@ from routerinterp.representations.ipr03_calibration.spec import (
     GPU_SCALEDOWN_WINDOW_SECONDS,
     GPU_STARTUP_OVERHEAD_SECONDS,
     GPU_TIMEOUT_SECONDS,
+    SETTLEMENT_WAIT_SECONDS,
 )
 from routerinterp.representations.ipr03_integration.settlement import (
     measured_billing_usd,
@@ -46,6 +50,8 @@ class CalibrationBackend(Protocol):
     ) -> Any: ...
 
     def volume_get(self, remote: str, dest: Path) -> dict[str, Any]: ...
+
+    def volume_commit(self) -> dict[str, Any]: ...
 
     def stop_app(self, app_id: str) -> dict[str, Any]: ...
 
@@ -77,6 +83,17 @@ class ProductionCalibrationBackend:
         if int(result.get("returncode") or 0) != 0:
             raise PreflightError(f"volume get failed: {result}")
         return result
+
+    def volume_commit(self) -> dict[str, Any]:
+        import modal
+
+        from routerinterp.representations.ipr03_calibration.spec import (
+            MODAL_VOLUME_NAME,
+        )
+
+        volume = modal.Volume.from_name(MODAL_VOLUME_NAME, create_if_missing=False)
+        volume.commit()
+        return {"ok": True, "committed": True, "volume": MODAL_VOLUME_NAME}
 
     def stop_app(self, app_id: str) -> dict[str, Any]:
         return stop_and_verify_app(app_id)
@@ -112,6 +129,7 @@ def _reserve_stage_ledger(
     invocation_id: str,
     reserved_usd: float,
     ceiling_usd: float,
+    resume: bool = False,
 ) -> dict[str, Any]:
     ledger_path.parent.mkdir(parents=True, exist_ok=True)
     if ledger_path.is_file():
@@ -119,31 +137,50 @@ def _reserve_stage_ledger(
     else:
         ledger = {"campaigns": {}, "committed_usd": 0.0, "ceiling_usd": ceiling_usd}
     campaign = ledger["campaigns"].setdefault(campaign_id, {"invocations": {}})
-    if invocation_id in campaign["invocations"]:
-        existing = campaign["invocations"][invocation_id]
-        return {**existing, "already_reserved": True}
-    campaign["invocations"][invocation_id] = {
-        "reserved_usd": float(reserved_usd),
-        "settled_usd": None,
-        "status": "reserved",
-    }
+    existing = campaign["invocations"].get(invocation_id)
+    if existing and existing.get("status") == "settled":
+        raise PreflightError(
+            "calibration invocation identifier was already settled; reuse is refused"
+        )
+    if existing and existing.get("status") == "reserved" and not resume:
+        raise PreflightError(
+            "calibration invocation identifier is already reserved; "
+            "duplicate launch is refused"
+        )
+    if not existing:
+        campaign["invocations"][invocation_id] = {
+            "reserved_usd": float(reserved_usd),
+            "settled_usd": None,
+            "status": "reserved",
+        }
     committed = 0.0
+    outstanding = 0.0
     for camp in ledger["campaigns"].values():
         for row in camp["invocations"].values():
-            committed += float(
+            amount = float(
                 row["settled_usd"]
                 if row.get("settled_usd") is not None
                 else row["reserved_usd"]
             )
+            committed += amount
+            if row.get("settled_usd") is None:
+                outstanding += float(row["reserved_usd"])
     if committed > float(ceiling_usd) + 1e-12:
         raise PreflightError("calibration reservation exceeds the proposed ceiling")
+    if outstanding > float(ceiling_usd) + 1e-12:
+        raise PreflightError(
+            "outstanding calibration reservations exceed the proposed ceiling"
+        )
     ledger["committed_usd"] = committed
+    ledger["outstanding_reserved_usd"] = outstanding
     _write(ledger_path, ledger)
     return {
         "ok": True,
         "reserved_usd": float(reserved_usd),
         "committed_usd": committed,
+        "outstanding_reserved_usd": outstanding,
         "ceiling_usd": float(ceiling_usd),
+        "already_reserved": bool(existing),
     }
 
 
@@ -171,6 +208,76 @@ def _settle_stage_ledger(
     return {**invocation, "committed_usd": committed}
 
 
+def _reserve_project_ledger(
+    path: Path,
+    *,
+    invocation_id: str,
+    reserved_usd: float,
+    ceiling_usd: float,
+    resume: bool = False,
+) -> dict[str, Any]:
+    with exclusive_ledger(path):
+        ledger = Ledger.load(path)
+        if invocation_id in ledger.consumed and not resume:
+            raise PreflightError(
+                "project ledger already consumed this invocation identifier"
+            )
+        if invocation_id in ledger.reserved and not resume:
+            raise PreflightError(
+                "project ledger already reserved this invocation identifier"
+            )
+        outstanding = sum(
+            float(amount)
+            for run_id, amount in ledger.reserved.items()
+            if str(run_id).startswith(CAMPAIGN_ID) and run_id != invocation_id
+        )
+        campaign_consumed = sum(
+            float(amount)
+            for run_id, amount in ledger.consumed.items()
+            if str(run_id).startswith(CAMPAIGN_ID) and run_id != invocation_id
+        )
+        projected = outstanding + campaign_consumed + float(reserved_usd)
+        if projected > float(ceiling_usd) + 1e-12:
+            raise PreflightError(
+                "complete calibration workload plus outstanding reservations "
+                "exceeds the proposed ceiling"
+            )
+        if invocation_id not in ledger.consumed:
+            ledger.reserved[invocation_id] = float(reserved_usd)
+            ledger.save(path)
+        return {
+            "ok": True,
+            "ledger_path": str(path),
+            "reserved_usd": float(reserved_usd),
+            "outstanding_reserved_usd": outstanding,
+            "campaign_consumed_usd": campaign_consumed,
+            "projected_usd": projected,
+            "ceiling_usd": float(ceiling_usd),
+            "authoritative": True,
+        }
+
+
+def _required_success_artifacts(retrieve_dir: Path) -> list[str]:
+    required = [
+        "result.json",
+        "evidence_hashes.json",
+        "monitor.json",
+        "checkpoints/checkpoint_manifest.json",
+    ]
+    missing = []
+    files = [
+        str(path.relative_to(retrieve_dir))
+        for path in retrieve_dir.rglob("*")
+        if path.is_file()
+    ]
+    for name in required:
+        if not any(item.endswith(name) or item == name for item in files):
+            missing.append(name)
+    if not any("policy_evidence/" in item for item in files):
+        missing.append("policy_evidence/")
+    return missing
+
+
 def launch_calibration_campaign(
     *,
     payload: dict[str, Any],
@@ -180,6 +287,7 @@ def launch_calibration_campaign(
     stage_ledger: Path | None = None,
     project_ledger: Path | None = None,
     remote_volume_path: str = "ipr03_calibration/outputs",
+    settlement_wait_seconds: float | None = None,
 ) -> dict[str, Any]:
     if payload.get("stage") == "prospective_positive_control":
         refuse_prospective_evaluation()
@@ -196,7 +304,15 @@ def launch_calibration_campaign(
     ceiling_usd = float(cost["proposed_ceiling_usd"])
     invocation_id = str(payload.get("invocation_id") or f"{CAMPAIGN_ID}-gpu")
     stage_ledger = Path(stage_ledger or (output_dir / "stage_ledger.json"))
-    project_ledger = Path(project_ledger or (output_dir / "project_ledger.json"))
+    project_ledger = Path(project_ledger or ledger_path())
+    if settlement_wait_seconds is None:
+        wait_seconds = (
+            float(SETTLEMENT_WAIT_SECONDS)
+            if backend.contacted_modal
+            else 0.0
+        )
+    else:
+        wait_seconds = float(settlement_wait_seconds)
     state_path = output_dir / "campaign_state.json"
     prior = _load_state(state_path)
     resume = bool(payload.get("resume_authorized"))
@@ -223,6 +339,14 @@ def launch_calibration_campaign(
         invocation_id=invocation_id,
         reserved_usd=reservation_usd,
         ceiling_usd=ceiling_usd,
+        resume=resume,
+    )
+    project_reservation = _reserve_project_ledger(
+        project_ledger,
+        invocation_id=invocation_id,
+        reserved_usd=reservation_usd,
+        ceiling_usd=ceiling_usd,
+        resume=resume,
     )
     _write(
         output_dir / "launch_intent.json",
@@ -232,6 +356,9 @@ def launch_calibration_campaign(
             "reservation_usd": reservation_usd,
             "ceiling_usd": ceiling_usd,
             "timeout_reservation_source": cost["timeout_reservation_source"],
+            "project_ledger": str(project_ledger),
+            "project_reservation": project_reservation,
+            "complete_workload_reserved": True,
         },
     )
     if prior and prior.get("status") in {"running", "launching"} and resume:
@@ -255,7 +382,23 @@ def launch_calibration_campaign(
             "monitor": {"heartbeat": "launch"},
         }
         _write(state_path, state)
-        launch = backend.spawn(payload)
+        try:
+            launch = backend.spawn(payload)
+        except Exception as exc:
+            state["status"] = "failed"
+            state["monitor"] = {"heartbeat": "spawn_failed"}
+            state["error"] = {"type": type(exc).__name__, "message": str(exc)}
+            _write(state_path, state)
+            _write(
+                output_dir / "failures" / "launch_failure.json",
+                {
+                    "ok": False,
+                    "error": {"type": type(exc).__name__, "message": str(exc)},
+                    "invocation_id": invocation_id,
+                    "reservation_retained": True,
+                },
+            )
+            raise
         app_id = str(launch.get("app_id") or "")
         call_id = str(launch.get("function_call_id") or "")
         identity = {
@@ -265,8 +408,13 @@ def launch_calibration_campaign(
             "campaign_id": CAMPAIGN_ID,
             "persisted_before_monitoring": True,
         }
-        _write(output_dir / "launch_identity.json", identity)
-        _write(output_dir / "app_identity.json", identity)
+        try:
+            _write(output_dir / "launch_identity.json", identity)
+            _write(output_dir / "app_identity.json", identity)
+        except Exception:
+            if app_id:
+                backend.stop_app(app_id)
+            raise
         if not app_id or not call_id:
             if app_id:
                 backend.stop_app(app_id)
@@ -321,6 +469,7 @@ def launch_calibration_campaign(
         state_path=state_path,
         result=result,
         monitor_error=monitor_error,
+        settlement_wait_seconds=wait_seconds,
     )
     if monitor_error is not None:
         raise PreflightError(
@@ -360,7 +509,17 @@ def _finalize_calibration_lifecycle(
     state_path: Path,
     result: Any,
     monitor_error: BaseException | None,
+    settlement_wait_seconds: float,
 ) -> dict[str, Any]:
+    try:
+        volume_commit = backend.volume_commit()
+    except Exception as exc:  # noqa: BLE001
+        volume_commit = {
+            "ok": False,
+            "committed": False,
+            "error": f"{type(exc).__name__}: {exc}",
+        }
+    _write(output_dir / "volume_commit.json", volume_commit)
     stop: dict[str, Any]
     try:
         stop = backend.stop_app(app_id)
@@ -429,12 +588,21 @@ def _finalize_calibration_lifecycle(
         }
     _write(output_dir / "billing.json", billing)
     mark_initial_billing_provisional(output_dir)
-    observations = [backend.capture_billing(app_id), backend.capture_billing(app_id)]
+    observations = []
+    for index in range(3):
+        if index:
+            time.sleep(float(settlement_wait_seconds))
+        observations.append(
+            {
+                **backend.capture_billing(app_id),
+                "queried_at_utc": datetime.now(UTC).isoformat(),
+            }
+        )
     settlement = settlement_recheck(
         app_id,
         output_dir,
         observations=observations,
-        wait_seconds=0.0,
+        wait_seconds=float(settlement_wait_seconds),
     )
     settled = measured_billing_usd(
         {"measured_usd": settlement.get("settled_measured_usd")}
@@ -462,6 +630,16 @@ def _finalize_calibration_lifecycle(
         raise PreflightError("calibration artifact retrieval failed")
     if monitor_error is None and not retrieved_files:
         raise PreflightError("calibration artifact retrieval returned no files")
+    if monitor_error is None and not bool(volume_commit.get("committed")):
+        raise PreflightError("calibration volume commit was not durable")
+    missing_artifacts = []
+    if monitor_error is None and not scientific_gate_failed:
+        missing_artifacts = _required_success_artifacts(retrieve_dir)
+        if missing_artifacts:
+            raise PreflightError(
+                "calibration artifact retrieval is incomplete: "
+                + ", ".join(missing_artifacts)
+            )
     if monitor_error is None and scientific_gate_failed:
         state["status"] = "failed"
         state["measured_usd"] = settled
@@ -502,4 +680,6 @@ def _finalize_calibration_lifecycle(
         "stage_ledger": stage_settlement,
         "project_ledger": project_settlement,
         "scientific_gate_failed": scientific_gate_failed,
+        "volume_commit": volume_commit,
+        "missing_artifacts": missing_artifacts,
     }

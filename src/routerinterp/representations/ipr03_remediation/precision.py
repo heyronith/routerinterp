@@ -187,13 +187,21 @@ def run_policy_forward(
     policy: str,
     delta: np.ndarray | None = None,
 ) -> dict[str, Any]:
-    if policy not in NUMERICAL_POLICIES:
+    from routerinterp.representations.ipr03_calibration.spec import BF16_POLICIES
+    from routerinterp.representations.ipr03_calibration.spec import (
+        NUMERICAL_POLICIES as CALIBRATION_POLICIES,
+    )
+
+    allowed = set(NUMERICAL_POLICIES) | set(CALIBRATION_POLICIES)
+    if policy not in allowed:
         raise PreflightError(f"unknown numerical policy {policy}")
     device = next(model.parameters()).device
     tok = torch.as_tensor(tokens, device=device)
     if tok.ndim == 1:
         tok = tok.unsqueeze(0)
     layers = measurement_layers(model)
+    if torch.cuda.is_available():
+        torch.cuda.synchronize()
     started = time.perf_counter()
     snapshot = getattr(model, "_ipr03_authenticated_snapshot", None)
     if snapshot:
@@ -214,6 +222,12 @@ def run_policy_forward(
         cast_real_floating_tensors(model, torch.float32)
     else:
         cast_real_floating_tensors(model, torch.bfloat16)
+    if policy in CALIBRATION_POLICIES:
+        from routerinterp.representations.ipr03_calibration.numerical import (
+            apply_policy_attention,
+        )
+
+        apply_policy_attention(model, policy)
     hidden = model.embed(tok.long())
     freqs = model.rope.get_freqs_cis(0, int(tok.shape[1]), hidden.device)
     hidden = model._run_layers(
@@ -243,7 +257,7 @@ def run_policy_forward(
     previous: list[torch.dtype] = []
     if delta is not None:
         requested = torch.as_tensor(delta, device=device)
-        if policy == "bf16_incumbent":
+        if policy in BF16_POLICIES or policy == "bf16_incumbent":
             state = state.clone()
             state[0, pos, :] = state[0, pos, :] + requested.to(dtype=state.dtype)
         else:
@@ -272,6 +286,8 @@ def run_policy_forward(
     )
     if previous:
         _upcast_modules(_pathway_modules(model), torch.bfloat16)
+    if torch.cuda.is_available():
+        torch.cuda.synchronize()
     elapsed = time.perf_counter() - started
     profile = _dense_profile(
         routing,

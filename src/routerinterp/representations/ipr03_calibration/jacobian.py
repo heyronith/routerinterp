@@ -13,6 +13,7 @@ from routerinterp.representations.ipr03_calibration.numerical import (
     freeze_model_parameters,
 )
 from routerinterp.representations.ipr03_calibration.spec import (
+    BF16_POLICIES,
     GRADIENT_FD_COSINE_MIN,
     GRADIENT_FD_RELATIVE_ERROR_MAX,
     NUMERICAL_POLICIES,
@@ -35,7 +36,7 @@ from routerinterp.runtime.huginn import HuginnMinimal
 
 
 def _policy_epsilon(policy: str) -> float:
-    if policy == "bf16_incumbent":
+    if policy in BF16_POLICIES:
         return 0.60
     return 1.0e-3
 
@@ -120,7 +121,7 @@ def finite_difference_policy_derivative(
             carried, input_embeds, freqs = _run_to_intervention_site(model, tok)
             previous: list[torch.dtype] = []
             state = carried.clone()
-            if policy != "bf16_incumbent":
+            if policy not in BF16_POLICIES:
                 state = state.to(dtype=torch.float32)
             if policy == "selective_fp32_intervention_pathway":
                 previous = _upcast_modules(_pathway_modules(model), torch.float32)
@@ -184,7 +185,7 @@ def verify_policy_gradient(
     agreed = bool(
         relative <= GRADIENT_FD_RELATIVE_ERROR_MAX
         or (
-            policy == "bf16_incumbent"
+            policy in BF16_POLICIES
             and cosine >= GRADIENT_FD_COSINE_MIN
             and observed > 0.0
         )
@@ -219,6 +220,30 @@ def require_gradient_verification(rows: list[dict[str, Any]]) -> dict[str, Any]:
         "all_agreed": True,
         "relative_error_max": GRADIENT_FD_RELATIVE_ERROR_MAX,
         "cosine_min": GRADIENT_FD_COSINE_MIN,
+    }
+
+
+def isolate_gradient_verification(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    """Record per-policy gradient failures without aborting successful policies."""
+    failed_policies = sorted(
+        {str(row.get("policy")) for row in rows if not row.get("agreed")}
+    )
+    agreed_policies = sorted(
+        {
+            str(row.get("policy"))
+            for row in rows
+            if row.get("agreed") and str(row.get("policy")) not in failed_policies
+        }
+    )
+    return {
+        "ok": True,
+        "n_checks": len(rows),
+        "all_agreed": not failed_policies,
+        "failed_policies": failed_policies,
+        "agreed_policies": agreed_policies,
+        "relative_error_max": GRADIENT_FD_RELATIVE_ERROR_MAX,
+        "cosine_min": GRADIENT_FD_COSINE_MIN,
+        "campaign_aborted": False,
     }
 
 

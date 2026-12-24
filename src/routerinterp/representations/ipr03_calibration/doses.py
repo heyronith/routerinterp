@@ -8,6 +8,7 @@ import numpy as np
 
 from routerinterp.execution.budget import PreflightError
 from routerinterp.representations.ipr03_calibration.spec import (
+    BF16_POLICIES,
     CANDIDATE_DOSE_LADDER,
     N_ISOTROPIC_CONTROLS,
     N_REGISTERED_DOSES,
@@ -25,7 +26,7 @@ from routerinterp.representations.ipr03_remediation.precision import (
 
 
 def _measure(state: np.ndarray, delta: np.ndarray, policy: str) -> dict[str, Any]:
-    if policy == "bf16_incumbent":
+    if policy in BF16_POLICIES or policy == "bf16_incumbent":
         return realized_bf16_perturbation(state, delta)
     return realized_fp32_perturbation(state, delta)
 
@@ -54,13 +55,17 @@ def select_prospective_doses(
             for vector in [unit, *controls]:
                 measured = _measure(state, np.asarray(vector) * float(dose), policy)
                 n_total += 1
-                ok = bool(measured["accepted_dose"])
+                cosine = float(measured["directional_cosine"])
+                ratio = float(measured["realized_over_requested"])
+                ok = bool(
+                    measured["accepted_dose"]
+                    and cosine >= REALIZED_COSINE_MIN
+                    and ratio >= REALIZED_NORM_RATIO_MIN
+                )
                 n_accepted += int(ok)
                 accepted &= ok
-                min_cosine = min(min_cosine, float(measured["directional_cosine"]))
-                min_ratio = min(
-                    min_ratio, float(measured["realized_over_requested"])
-                )
+                min_cosine = min(min_cosine, cosine)
+                min_ratio = min(min_ratio, ratio)
         inside = bool(float(dose) <= natural_cap)
         row = {
             "dose": float(dose),
@@ -94,8 +99,10 @@ def select_prospective_doses(
         "eligible_doses": eligible,
         "selected_doses": selected,
         "three_dose_selection_complete": complete,
+        "eligible_for_campaign": complete,
         "production_engineering_dose_grid_unchanged": True,
         "routing_effects_used": False,
+        "treatment_and_controls_checked_against_registered_thresholds": True,
     }
 
 

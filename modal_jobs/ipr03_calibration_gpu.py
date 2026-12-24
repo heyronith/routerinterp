@@ -20,6 +20,7 @@ from routerinterp.representations.ipr03_calibration.spec import (
     GPU_STARTUP_OVERHEAD_SECONDS,
     GPU_TIMEOUT_SECONDS,
     GPU_TYPE,
+    MODAL_OUTPUT_DIR,
     MODAL_VOLUME_MOUNT,
     MODAL_VOLUME_NAME,
     PINNED_PATH_C_IMAGE_ID,
@@ -59,6 +60,14 @@ _app_run_cm: Any | None = None
 _app_run_active = False
 
 
+def _commit_calibration_volume() -> dict[str, Any]:
+    if modal is None:
+        raise RuntimeError("modal is not installed")
+    volume = modal.Volume.from_name(MODAL_VOLUME_NAME, create_if_missing=False)
+    volume.commit()
+    return {"ok": True, "committed": True, "volume": MODAL_VOLUME_NAME}
+
+
 def gpu_calibration_worker(payload: dict[str, Any]) -> dict[str, Any]:
     require_calibration_authorized()
     if payload.get("stage") == "prospective_positive_control":
@@ -68,7 +77,19 @@ def gpu_calibration_worker(payload: dict[str, Any]) -> dict[str, Any]:
         )
     if payload.get("t013") or payload.get("sealed_test"):
         raise PreflightError("calibration worker refuses T013 and sealed-test access")
-    return run_calibration_worker(payload, require_paid_authorization=True)
+    prepared = dict(payload)
+    prepared.setdefault("output_dir", MODAL_OUTPUT_DIR)
+    prepared.setdefault("root", "/root")
+    try:
+        result = run_calibration_worker(prepared, require_paid_authorization=True)
+        result["volume_commit"] = _commit_calibration_volume()
+        return result
+    except Exception:
+        try:
+            _commit_calibration_volume()
+        except Exception:
+            pass
+        raise
 
 
 def close_detached_app_context() -> None:

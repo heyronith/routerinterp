@@ -1,12 +1,12 @@
 {
   "ok": true,
   "paid_execution_authorized": false,
-  "projected_usd": 1.371202161198751,
-  "proposed_ceiling_usd": 3.0,
+  "projected_usd": 1.7818767981337216,
+  "proposed_ceiling_usd": 4.0,
   "prospective_evaluation_authorized": false,
   "requires_independent_scientific_review": true,
   "requires_owner_expenditure_approval": true,
   "scope": "initial_calibration_campaign_only",
   "t013_authorized": false,
-  "timeout_reservation_usd": 2.7837636
+  "timeout_reservation_usd": 3.563753596267443
 }

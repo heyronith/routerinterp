@@ -1,6 +1,6 @@
 # IPR-03 calibration-campaign production path
 
-Baseline: `eb17be40276503db0ebc8027cd763346deb29008`.
+Baseline: `23e027595913d5e42ff3667e13e5971bf0b51dc3`.
 
 Paid execution remains disabled. The 48-prompt prospective evaluation
 is locked. T013 was not started. Original negative results and
@@ -29,8 +29,15 @@ Topic-clustered per-dose power: 0.887.
 Joint power if doses are independent: 0.699.
 Joint power if doses are perfectly correlated: 0.887.
 
+## Numerical policies
+
+Four configurations are compared: BF16 with FlashAttention;
+BF16 with the FP32-compatible eager backend; selective FP32 with
+that backend; and full FP32 with that backend. Policy-specific
+compatibility, OOM and gradient failures are isolated.
+
 ## Proposed calibration expenditure
 
-Projected GPU cost $1.3712; timeout reservation $2.7838 (modal_function_timeout_plus_startup_and_scaledown); proposed ceiling $3.00.
+Projected GPU cost $1.7819; timeout reservation $3.5638 (planned_timeout_multiplier); proposed ceiling $4.00.
 
 Stop for scientific review and owner authorization.

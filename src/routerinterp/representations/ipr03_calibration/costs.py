@@ -48,12 +48,15 @@ def calibration_cost_estimate() -> dict[str, Any]:
     )
     verification = _stage(
         N_FINITE_DIFFERENCE_CHECKS
-        * 3
+        * N_NUMERICAL_POLICIES
         * (JACOBIAN_FORWARD_EQUIVALENTS + 2.0)
         * FP32_RUNTIME_MULTIPLIER
     )
     comparison = _stage(
-        N_CALIBRATION_PROMPTS * 3 * (1 + N_PRECISION_DOSES) * FP32_RUNTIME_MULTIPLIER
+        N_CALIBRATION_PROMPTS
+        * N_NUMERICAL_POLICIES
+        * (1 + N_PRECISION_DOSES)
+        * FP32_RUNTIME_MULTIPLIER
     )
     magnitude = _stage(N_CALIBRATION_PROMPTS * N_NUMERICAL_POLICIES)
     stages = {
@@ -71,6 +74,11 @@ def calibration_cost_estimate() -> dict[str, Any]:
     )
     actual_timeout_usd = _usd(actual_timeout_seconds)
     timeout = max(planned_timeout, actual_timeout_usd)
+    timeout_source = (
+        "planned_timeout_multiplier"
+        if planned_timeout >= actual_timeout_usd
+        else "modal_function_timeout_plus_startup_and_scaledown"
+    )
     return {
         "ok": True,
         "scope": "calibration_campaign_only",
@@ -83,9 +91,7 @@ def calibration_cost_estimate() -> dict[str, Any]:
         "actual_timeout_seconds": actual_timeout_seconds,
         "actual_timeout_reservation_usd": actual_timeout_usd,
         "timeout_reservation_usd_total": timeout,
-        "timeout_reservation_source": (
-            "modal_function_timeout_plus_startup_and_scaledown"
-        ),
+        "timeout_reservation_source": timeout_source,
         "proposed_ceiling_usd": PROPOSED_CEILING_USD,
         "ceiling_covers_timeout_reservation": bool(PROPOSED_CEILING_USD >= timeout),
         "paid_execution_authorized": False,
