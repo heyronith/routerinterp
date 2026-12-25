@@ -653,33 +653,27 @@ def test_completed_recovery_0000_artifacts_match_archived_hashes() -> None:
     assert original["committed_usd"] == pytest.approx(0.051539)
 
 
-def test_local_volume_commit_reloads_when_commit_requires_a_container(
+def test_local_volume_commit_does_not_call_container_only_modal_apis(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     class _Volume:
-        def __init__(self) -> None:
-            self.reloaded = False
-
         def commit(self) -> None:
-            raise RuntimeError(
-                "commit() can only be called on a mounted volume inside a container"
-            )
+            raise AssertionError("local supervisor must not call Volume.commit")
 
         def reload(self) -> None:
-            self.reloaded = True
-
-    volume = _Volume()
+            raise AssertionError("local supervisor must not call Volume.reload")
 
     class _Modal:
         class Volume:
             @staticmethod
             def from_name(name: str, create_if_missing: bool = False) -> _Volume:
                 del name, create_if_missing
-                return volume
+                return _Volume()
 
     monkeypatch.setitem(__import__("sys").modules, "modal", _Modal)
     result = ProductionPilotBackend().volume_commit()
     assert result["ok"] is True
     assert result["committed"] is True
     assert result["local_commit_called"] is False
-    assert volume.reloaded is True
+    assert result["local_reload_called"] is False
+    assert result["durability_verified_by"] == "artifact_retrieval"

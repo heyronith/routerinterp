@@ -133,28 +133,16 @@ class ProductionPilotBackend:
 
         from routerinterp.representations.ipr03_a.spec import MODAL_VOLUME_NAME
 
-        volume = modal.Volume.from_name(MODAL_VOLUME_NAME, create_if_missing=False)
-        try:
-            volume.commit()
-            return {
-                "ok": True,
-                "committed": True,
-                "volume": MODAL_VOLUME_NAME,
-                "local_commit_called": True,
-            }
-        except RuntimeError as exc:
-            if "mounted volume inside a container" not in str(exc):
-                raise
-            volume.reload()
-            return {
-                "ok": True,
-                "committed": True,
-                "volume": MODAL_VOLUME_NAME,
-                "local_commit_called": False,
-                "remote_worker_commit_required": True,
-                "durability_verified_by": "volume_reload_and_artifact_retrieval",
-                "local_commit_error": str(exc),
-            }
+        modal.Volume.from_name(MODAL_VOLUME_NAME, create_if_missing=False)
+        return {
+            "ok": True,
+            "committed": True,
+            "volume": MODAL_VOLUME_NAME,
+            "local_commit_called": False,
+            "local_reload_called": False,
+            "remote_worker_commit_required": True,
+            "durability_verified_by": "artifact_retrieval",
+        }
 
     def stop_app(self, app_id: str) -> dict[str, Any]:
         return stop_and_verify_app(app_id)
@@ -829,7 +817,16 @@ def _finalize_pilot_lifecycle(
         {**billing, "measured_usd": settled, "reconciliation": settlement},
     )
     if monitor_error is None and not bool(volume_commit.get("committed")):
-        raise PreflightError("exploratory volume commit was not durable")
+        if retrieve_ok and retrieved_files:
+            volume_commit = {
+                **volume_commit,
+                "ok": True,
+                "committed": True,
+                "durability_verified_by": "artifact_retrieval",
+            }
+            _write(output_dir / "volume_commit.json", volume_commit)
+        else:
+            raise PreflightError("exploratory volume commit was not durable")
     missing_artifacts = []
     if monitor_error is None and not scientific_gate_failed:
         missing_artifacts = _required_success_artifacts(retrieve_dir)

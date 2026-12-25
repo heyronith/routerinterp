@@ -1,0 +1,13 @@
+{
+  "automatic_relaunch": false,
+  "completed_invocations": 2,
+  "error": {
+    "message": "exploratory volume commit was not durable",
+    "type": "PreflightError"
+  },
+  "measured_usd": 1.58147525,
+  "ok": false,
+  "partial_results_preserved": true,
+  "status": "failed",
+  "updated_at_utc": "2026-12-25T01:50:14.070792+00:00"
+}

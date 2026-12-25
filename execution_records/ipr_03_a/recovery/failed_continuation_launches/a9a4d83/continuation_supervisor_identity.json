@@ -1,0 +1,10 @@
+{
+  "automatic_relaunch": false,
+  "detached": true,
+  "log_path": "/private/tmp/routerinterp-r59/execution_records/ipr_03_a/recovery/supervisor.log",
+  "ok": true,
+  "pid": 50335,
+  "recovery": true,
+  "sighup_ignored_in_child": true,
+  "start_new_session": true
+}

@@ -1055,9 +1055,9 @@
       "sha256": "0d177a6b08fc84acf413380ce1e9e20aaa08223ac4b8a8b8d0832226d5926d0d"
     },
     {
-      "bytes": 37370,
+      "bytes": 37257,
       "path": "src/routerinterp/representations/ipr03_a/lifecycle.py",
-      "sha256": "89a7b733db7cd16277d628c4240b0601490202b040fd45d512e08cf1e486bb0a"
+      "sha256": "38f7b9c5dedacb03e856ee097a09b70ac83bdcacbdf2b1e0d302fdcc699c62a8"
     },
     {
       "bytes": 5040,

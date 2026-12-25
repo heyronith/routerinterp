@@ -1,0 +1,20 @@
+{
+  "app_id": "ap-JYTlZd4hGLbBQdq1XGbcUi",
+  "artifacts_retrieved": true,
+  "automatic_relaunch": false,
+  "function_call_id": "fc-01MAND4JRZCH5GH6M11QNV4S8S",
+  "git_commit_sha": "a9a4d830c81390fe2b2f64aca7f67064d0a5d794",
+  "gpu_restarted": false,
+  "invocation_id": "IPR-03-A-exploratory-pilot-recovery-gpu_0002",
+  "n_forwards": 616,
+  "n_hashed_files": 13,
+  "n_prompts": 4,
+  "ok": true,
+  "reconciled_at_utc": "2026-12-25T01:54:03.442412+00:00",
+  "scientific_failure": false,
+  "settled_measured_usd": 0.73906,
+  "supervisor_failure": "exploratory volume commit was not durable",
+  "verified_termination": true,
+  "volume_commit_error": "RuntimeError: reload() can only be called from within a running function",
+  "worker_evidence_hashes_match": true
+}
