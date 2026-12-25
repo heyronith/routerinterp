@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import os
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -177,7 +179,20 @@ def get_gpu_runtime() -> dict[str, Any]:
     return _gpu_runtime
 
 
+def _pytest_isolation_active() -> bool:
+    return (
+        os.environ.get("PYTEST_CURRENT_TEST") is not None
+        or os.environ.get("ROUTERINTERP_TEST_ISOLATION") == "1"
+        or "pytest" in sys.modules
+    )
+
+
 def launch_detached_gpu_pilot(payload: dict[str, Any]) -> dict[str, Any]:
+    if _pytest_isolation_active():
+        raise PreflightError(
+            "IPR-03-A paid execution is refused under pytest; "
+            "GPU launch is fail-closed"
+        )
     if not PAID_EXECUTION_AUTHORIZED:
         refuse_paid_execution()
     require_paid_authorized()

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 from collections.abc import Iterator
 from pathlib import Path
 
@@ -9,6 +10,10 @@ import pytest
 
 from routerinterp.execution.approvals import write_approvals
 from tests.helpers import write_default_approvals
+
+os.environ["ROUTERINTERP_TEST_ISOLATION"] = "1"
+os.environ.pop("IPR03_R4_PAID_EXECUTE", None)
+os.environ.pop("IPR03_A_PAID_EXECUTE", None)
 
 
 @pytest.fixture

@@ -1,0 +1,62 @@
+{
+  "IPR04_EVIDENCE_PACKAGE.md": {
+    "bytes": 3053,
+    "sha256": "327daea03ddaa1b3b45eadfed49513ca6f3b550cbd01211df127f53206789caf"
+  },
+  "TEST_ISOLATION.md": {
+    "bytes": 996,
+    "sha256": "c8c45312e3df3de235747d0e1bdc527ad951ea59c58bcaef8674b78d535b629e"
+  },
+  "authentication.json": {
+    "bytes": 2327,
+    "sha256": "c1b7f763dd0102d8051b120ba016d1e41987c1ad396db04761afaa98d4dc46c5"
+  },
+  "figures/h1_family_absolute_tvd.svg": {
+    "bytes": 2321,
+    "sha256": "27de04e72a9b806dcf9617feb7201767b83d7457cd3469db264083b06342156b"
+  },
+  "figures/h1_natural_pattern_specificity.svg": {
+    "bytes": 4266,
+    "sha256": "780c6f6a630709cf9ecf84a49aa4f361072ffe3b03ede19093126b692c61e37c"
+  },
+  "figures/h1_routing_magnitude_and_controls.svg": {
+    "bytes": 4149,
+    "sha256": "0385f60d30f21af768ff25f85bd342ccad931e84a9fd1587213a4963e3d33627"
+  },
+  "figures/h1_topic_heterogeneity.svg": {
+    "bytes": 3573,
+    "sha256": "8c51b8ea61b0cd2ccc308378e6a8f0db3c5cb01ee9856d06ef2cc46b7d841664"
+  },
+  "figures/h2_readout_contrasts.svg": {
+    "bytes": 1594,
+    "sha256": "e9af663695caba2090d4148733f162ba8df24a26af2e2f08bd160fc2fe26ce6a"
+  },
+  "figures/h3_odd_even_feedback.svg": {
+    "bytes": 1350,
+    "sha256": "2268f463e25f12fccc7fa39bd01ce2c34d5b58c340a99fd0c764101d865e3b76"
+  },
+  "integrity.json": {
+    "bytes": 797,
+    "sha256": "bb6aba00468c1f722424e6e382d7be7932d7ac891f1054558adb880622ac8439"
+  },
+  "prompt_level_table.json": {
+    "bytes": 11139,
+    "sha256": "6a09e2f163ff16ec9f842d59dc6d7f07c8751f825fa08a23b55b0ddc345075d0"
+  },
+  "registered_estimands.json": {
+    "bytes": 97892,
+    "sha256": "be5406501d69087690217d9f9d5b6b1b622d539eb565985d3fe7e756d0857fa9"
+  },
+  "retrospective_sensitivity.json": {
+    "bytes": 154378,
+    "sha256": "0ee96928f141cb084ed1ba4211b190b7d44f541dd0a0d38ae01ca5d305cac138"
+  },
+  "sample_membership.json": {
+    "bytes": 988,
+    "sha256": "982cb505bae9bab768c006cb18d14a9bd8e4d88d8ab69ec2de1902bd4661ddf3"
+  },
+  "summary.json": {
+    "bytes": 15406,
+    "sha256": "6fef00e3fd2d9bb13c3639cc8d9210157209bed5ecf57da8350bded621f569c3"
+  }
+}

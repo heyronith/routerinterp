@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="204" viewBox="0 0 1080 204">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="24" y="32" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700">H2 routing-mediated versus fixed-routing readout</text>
+<line x1="583.28" y1="48" x2="583.28" y2="164" stroke="#888888" stroke-dasharray="4 3"/>
+<text x="690.0" y="176" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="13">Topic-level mean readout contrast</text>
+<text x="360.0" y="192" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="11">-0.073</text>
+<text x="1020.0" y="192" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="11">0.142</text>
+<text x="583.3" y="192" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="11">0</text>
+<text x="24" y="60" font-family="Helvetica,Arial,sans-serif" font-size="12">B − C control-relative</text>
+<line x1="405.52" y1="56" x2="872.80" y2="56" stroke="#1f4e79" stroke-width="2"/>
+<circle cx="639.16" cy="56" r="4.5" fill="#1f4e79"/>
+<text x="24" y="96" font-family="Helvetica,Arial,sans-serif" font-size="12">D − A control-relative</text>
+<line x1="448.33" y1="92" x2="916.90" y2="92" stroke="#1f4e79" stroke-width="2"/>
+<circle cx="682.62" cy="92" r="4.5" fill="#1f4e79"/>
+<text x="24" y="132" font-family="Helvetica,Arial,sans-serif" font-size="12">C − A secondary</text>
+<line x1="780.19" y1="128" x2="974.48" y2="128" stroke="#1f4e79" stroke-width="2"/>
+<circle cx="877.34" cy="128" r="4.5" fill="#1f4e79"/>
+</svg>

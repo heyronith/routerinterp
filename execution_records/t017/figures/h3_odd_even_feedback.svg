@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="168" viewBox="0 0 1080 168">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="24" y="32" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700">H3 directional and sign-symmetric feedback</text>
+<line x1="629.29" y1="48" x2="629.29" y2="128" stroke="#888888" stroke-dasharray="4 3"/>
+<text x="690.0" y="140" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="13">Topic-level mean control-relative feedback</text>
+<text x="360.0" y="156" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="11">-0.045</text>
+<text x="1020.0" y="156" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="11">0.066</text>
+<text x="629.3" y="156" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="11">0</text>
+<text x="24" y="60" font-family="Helvetica,Arial,sans-serif" font-size="12">odd control-relative</text>
+<line x1="442.36" y1="56" x2="974.48" y2="56" stroke="#1f4e79" stroke-width="2"/>
+<circle cx="708.42" cy="56" r="4.5" fill="#1f4e79"/>
+<text x="24" y="96" font-family="Helvetica,Arial,sans-serif" font-size="12">even control-relative</text>
+<line x1="405.52" y1="92" x2="909.99" y2="92" stroke="#1f4e79" stroke-width="2"/>
+<circle cx="657.75" cy="92" r="4.5" fill="#1f4e79"/>
+</svg>

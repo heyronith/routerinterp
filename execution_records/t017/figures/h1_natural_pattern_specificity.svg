@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="564" viewBox="0 0 1080 564">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="24" y="32" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700">H1 natural-pattern correspondence</text>
+<line x1="687.74" y1="48" x2="687.74" y2="524" stroke="#888888" stroke-dasharray="4 3"/>
+<text x="690.0" y="536" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="13">Topic-level mean cosine with discovery-only natural pattern</text>
+<text x="360.0" y="552" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="11">-0.443</text>
+<text x="1020.0" y="552" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="11">0.449</text>
+<text x="687.7" y="552" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="11">0</text>
+<text x="24" y="60" font-family="Helvetica,Arial,sans-serif" font-size="12">treatment natural cosine</text>
+<line x1="651.51" y1="56" x2="767.92" y2="56" stroke="#1f4e79" stroke-width="2"/>
+<circle cx="709.72" cy="56" r="4.5" fill="#1f4e79"/>
+<text x="24" y="96" font-family="Helvetica,Arial,sans-serif" font-size="12">isotropic natural cosine</text>
+<line x1="742.62" y1="92" x2="880.40" y2="92" stroke="#1f4e79" stroke-width="2"/>
+<circle cx="811.51" cy="92" r="4.5" fill="#1f4e79"/>
+<text x="24" y="132" font-family="Helvetica,Arial,sans-serif" font-size="12">treatment − isotropic cosine</text>
+<line x1="487.61" y1="128" x2="684.29" y2="128" stroke="#1f4e79" stroke-width="2"/>
+<circle cx="585.95" cy="128" r="4.5" fill="#1f4e79"/>
+<text x="24" y="168" font-family="Helvetica,Arial,sans-serif" font-size="12">covariance_shaped_discovery_only natural cosine</text>
+<line x1="630.51" y1="164" x2="694.72" y2="164" stroke="#1f4e79" stroke-width="2"/>
+<circle cx="662.61" cy="164" r="4.5" fill="#1f4e79"/>
+<text x="24" y="204" font-family="Helvetica,Arial,sans-serif" font-size="12">treatment − covariance_shaped_discovery_only cosine</text>
+<line x1="673.57" y1="200" x2="796.13" y2="200" stroke="#1f4e79" stroke-width="2"/>
+<circle cx="734.85" cy="200" r="4.5" fill="#1f4e79"/>
+<text x="24" y="240" font-family="Helvetica,Arial,sans-serif" font-size="12">lexical_control_desperation natural cosine</text>
+<line x1="776.72" y1="236" x2="974.48" y2="236" stroke="#1f4e79" stroke-width="2"/>
+<circle cx="875.60" cy="236" r="4.5" fill="#1f4e79"/>
+<text x="24" y="276" font-family="Helvetica,Arial,sans-serif" font-size="12">treatment − lexical_control_desperation cosine</text>
+<line x1="405.52" y1="272" x2="638.20" y2="272" stroke="#1f4e79" stroke-width="2"/>
+<circle cx="521.86" cy="272" r="4.5" fill="#1f4e79"/>
+<text x="24" y="312" font-family="Helvetica,Arial,sans-serif" font-size="12">lexical_control_relaxation natural cosine</text>
+<line x1="751.83" y1="308" x2="867.16" y2="308" stroke="#1f4e79" stroke-width="2"/>
+<circle cx="809.50" cy="308" r="4.5" fill="#1f4e79"/>
+<text x="24" y="348" font-family="Helvetica,Arial,sans-serif" font-size="12">treatment − lexical_control_relaxation cosine</text>
+<line x1="501.35" y1="344" x2="674.57" y2="344" stroke="#1f4e79" stroke-width="2"/>
+<circle cx="587.96" cy="344" r="4.5" fill="#1f4e79"/>
+<text x="24" y="384" font-family="Helvetica,Arial,sans-serif" font-size="12">non_affective_semantic natural cosine</text>
+<line x1="619.64" y1="380" x2="707.56" y2="380" stroke="#1f4e79" stroke-width="2"/>
+<circle cx="663.60" cy="380" r="4.5" fill="#1f4e79"/>
+<text x="24" y="420" font-family="Helvetica,Arial,sans-serif" font-size="12">treatment − non_affective_semantic cosine</text>
+<line x1="671.68" y1="416" x2="796.03" y2="416" stroke="#1f4e79" stroke-width="2"/>
+<circle cx="733.86" cy="416" r="4.5" fill="#1f4e79"/>
+<text x="24" y="456" font-family="Helvetica,Arial,sans-serif" font-size="12">discriminant natural cosine</text>
+<line x1="696.37" y1="452" x2="766.39" y2="452" stroke="#1f4e79" stroke-width="2"/>
+<circle cx="731.38" cy="452" r="4.5" fill="#1f4e79"/>
+<text x="24" y="492" font-family="Helvetica,Arial,sans-serif" font-size="12">treatment − discriminant cosine</text>
+<line x1="607.55" y1="488" x2="724.60" y2="488" stroke="#1f4e79" stroke-width="2"/>
+<circle cx="666.08" cy="488" r="4.5" fill="#1f4e79"/>
+</svg>

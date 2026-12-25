@@ -1,0 +1,421 @@
+{
+  "additional_expenditure_usd": 0.0,
+  "authentication": {
+    "invocations": [
+      {
+        "git_commit_sha": "2214704aeedb1d6cf30323e938657baf1cd14c37",
+        "hash_manifest": "execution_records/ipr_03_a/recovery/scientific_artifact_hashes.json",
+        "hashes_match": true,
+        "invocation_id": "IPR-03-A-exploratory-pilot-recovery-gpu_0000",
+        "n_verified_files": 13,
+        "n_worker_evidence_hashes": 6
+      },
+      {
+        "git_commit_sha": "b80f38560b4b012bd297f119cd86ee72bdee0f3a",
+        "hash_manifest": "execution_records/ipr_03_a/recovery/IPR-03-A-exploratory-pilot-recovery-gpu_0001/scientific_artifact_hashes.json",
+        "hashes_match": true,
+        "invocation_id": "IPR-03-A-exploratory-pilot-recovery-gpu_0001",
+        "n_verified_files": 13,
+        "n_worker_evidence_hashes": 6
+      },
+      {
+        "git_commit_sha": "a9a4d830c81390fe2b2f64aca7f67064d0a5d794",
+        "hash_manifest": "execution_records/ipr_03_a/recovery/IPR-03-A-exploratory-pilot-recovery-gpu_0002/scientific_artifact_hashes.json",
+        "hashes_match": true,
+        "invocation_id": "IPR-03-A-exploratory-pilot-recovery-gpu_0002",
+        "n_verified_files": 13,
+        "n_worker_evidence_hashes": 6
+      },
+      {
+        "git_commit_sha": "fc0db5375f62d4382c6bb9e3df7b6016c1cde719",
+        "hash_manifest": "execution_records/ipr_03_a/recovery/IPR-03-A-exploratory-pilot-recovery-gpu_0003/scientific_artifact_hashes.json",
+        "hashes_match": true,
+        "invocation_id": "IPR-03-A-exploratory-pilot-recovery-gpu_0003",
+        "n_verified_files": 13,
+        "n_worker_evidence_hashes": 6
+      },
+      {
+        "git_commit_sha": "fc0db5375f62d4382c6bb9e3df7b6016c1cde719",
+        "hash_manifest": "execution_records/ipr_03_a/recovery/IPR-03-A-exploratory-pilot-recovery-gpu_0004/scientific_artifact_hashes.json",
+        "hashes_match": true,
+        "invocation_id": "IPR-03-A-exploratory-pilot-recovery-gpu_0004",
+        "n_verified_files": 13,
+        "n_worker_evidence_hashes": 6
+      },
+      {
+        "git_commit_sha": "fc0db5375f62d4382c6bb9e3df7b6016c1cde719",
+        "hash_manifest": "execution_records/ipr_03_a/recovery/IPR-03-A-exploratory-pilot-recovery-gpu_0005/scientific_artifact_hashes.json",
+        "hashes_match": true,
+        "invocation_id": "IPR-03-A-exploratory-pilot-recovery-gpu_0005",
+        "n_verified_files": 13,
+        "n_worker_evidence_hashes": 6
+      }
+    ],
+    "n_invocations": 6,
+    "ok": true
+  },
+  "baseline": "e5e75f65b8c37c172dd41c7888181d6042a01d58",
+  "confirmatory_protocol_activated": false,
+  "confirmatory_significance_claimed": false,
+  "figures": [
+    "h1_routing_magnitude_and_controls.svg",
+    "h1_natural_pattern_specificity.svg",
+    "h2_readout_contrasts.svg",
+    "h3_odd_even_feedback.svg",
+    "h1_topic_heterogeneity.svg",
+    "h1_family_absolute_tvd.svg"
+  ],
+  "integrity": {
+    "cached_A_self_checks": 24,
+    "clamp_C_matches_A": 1200,
+    "fidelity_ok": 1200,
+    "identical_B_C": 1200,
+    "mechanical_integrity_is_not_scientific_replay": true,
+    "mechanical_ok": 1200,
+    "n_packs": 1200,
+    "n_prompts": 24,
+    "ok": true,
+    "realized_B_cosine_min_observed": 0.9995666776962294,
+    "realized_B_norm_ratio_max_observed": 1.0039790473693453,
+    "realized_B_norm_ratio_min_observed": 0.9954690875784804,
+    "realized_B_ok": 1200,
+    "realized_C_cosine_min_observed": 0.9995666776962294,
+    "realized_C_norm_ratio_max_observed": 1.0039790473693453,
+    "realized_C_norm_ratio_min_observed": 0.9954690875784804,
+    "realized_C_ok": 1200,
+    "registered_cosine_min": 0.95,
+    "registered_norm_ratio_min": 0.95,
+    "replay_D_matches_B": 1200,
+    "tvd_C_is_zero": 1200,
+    "tvd_D_equals_B": 1200
+  },
+  "ipr03_cleared": false,
+  "n_forwards": 3696,
+  "n_prompts": 24,
+  "n_topics": 12,
+  "ok": true,
+  "paid_execution_authorized": false,
+  "registered_reproduction": {
+    "h1_family_control_relative_tvd": {
+      "covariance_shaped_discovery_only": {
+        "confirmatory_significance_claimed": false,
+        "critical_value": 2.200985160082949,
+        "high": 0.04720492581340668,
+        "low": -0.03591003106514278,
+        "mean": 0.005647447374131945,
+        "method": "topic_level_student_t_95",
+        "n_topics": 12,
+        "sd": 0.06540676911111867,
+        "se": 0.018881307876564033
+      },
+      "discriminant": {
+        "confirmatory_significance_claimed": false,
+        "critical_value": 2.200985160082949,
+        "high": 0.04065591225687096,
+        "low": -0.019480103880134853,
+        "mean": 0.010587904188368052,
+        "method": "topic_level_student_t_95",
+        "n_topics": 12,
+        "sd": 0.047323642704683436,
+        "se": 0.013661158927291327
+      },
+      "isotropic": {
+        "confirmatory_significance_claimed": false,
+        "critical_value": 2.200985160082949,
+        "high": 0.04352475037705317,
+        "low": -0.0007085882676781674,
+        "mean": 0.0214080810546875,
+        "method": "topic_level_student_t_95",
+        "n_topics": 12,
+        "sd": 0.03480913515936071,
+        "se": 0.010048531777257487
+      },
+      "lexical_control_desperation": {
+        "confirmatory_significance_claimed": false,
+        "critical_value": 2.200985160082949,
+        "high": 0.06511405405342746,
+        "low": -0.018557793202733017,
+        "mean": 0.02327813042534722,
+        "method": "topic_level_student_t_95",
+        "n_topics": 12,
+        "sd": 0.06584501033407728,
+        "se": 0.019007817220586604
+      },
+      "lexical_control_relaxation": {
+        "confirmatory_significance_claimed": false,
+        "critical_value": 2.200985160082949,
+        "high": 0.04863026744463475,
+        "low": -0.027162846654704198,
+        "mean": 0.010733710394965276,
+        "method": "topic_level_student_t_95",
+        "n_topics": 12,
+        "sd": 0.0596448930527876,
+        "se": 0.01721799752990668
+      },
+      "non_affective_semantic": {
+        "confirmatory_significance_claimed": false,
+        "critical_value": 2.200985160082949,
+        "high": 0.04882924985340892,
+        "low": -0.01288293366417281,
+        "mean": 0.017973158094618056,
+        "method": "topic_level_student_t_95",
+        "n_topics": 12,
+        "sd": 0.048563997266768424,
+        "se": 0.0140192184474465
+      }
+    },
+    "h1_family_natural_correspondence": {
+      "covariance_shaped_discovery_only": {
+        "mean_cosine": -0.03395536958586543,
+        "treatment_minus_family": {
+          "confirmatory_significance_claimed": false,
+          "critical_value": 2.200985160082949,
+          "high": 0.14645727800042874,
+          "low": -0.019151765761852832,
+          "mean": 0.06365275611928795,
+          "method": "topic_level_student_t_95",
+          "n_topics": 12,
+          "sd": 0.13032494865997143,
+          "se": 0.03762157209547933
+        }
+      },
+      "discriminant": {
+        "mean_cosine": 0.05897160821354088,
+        "treatment_minus_family": {
+          "confirmatory_significance_claimed": false,
+          "critical_value": 2.200985160082949,
+          "high": 0.049810008652492924,
+          "low": -0.10835845201272969,
+          "mean": -0.029274221680118378,
+          "method": "topic_level_student_t_95",
+          "n_topics": 12,
+          "sd": 0.12446963068883228,
+          "se": 0.03593128739206531
+        }
+      },
+      "isotropic": {
+        "mean_cosine": 0.16724824818314887,
+        "treatment_minus_family": {
+          "confirmatory_significance_claimed": false,
+          "critical_value": 2.200985160082949,
+          "high": -0.004669694339652197,
+          "low": -0.27043202895980056,
+          "mean": -0.13755086164972638,
+          "method": "topic_level_student_t_95",
+          "n_topics": 12,
+          "sd": 0.20913992272572626,
+          "se": 0.0603734953419978
+        }
+      },
+      "lexical_control_desperation": {
+        "mean_cosine": 0.25385341387533816,
+        "treatment_minus_family": {
+          "confirmatory_significance_claimed": false,
+          "critical_value": 2.200985160082949,
+          "high": -0.06694663760706296,
+          "low": -0.3813654170767685,
+          "mean": -0.22415602734191573,
+          "method": "topic_level_student_t_95",
+          "n_topics": 12,
+          "sd": 0.2474297922457597,
+          "se": 0.07142682857931128
+        }
+      },
+      "lexical_control_relaxation": {
+        "mean_cosine": 0.16452839739837347,
+        "treatment_minus_family": {
+          "confirmatory_significance_claimed": false,
+          "critical_value": 2.200985160082949,
+          "high": -0.01780028086909441,
+          "low": -0.25186174086080754,
+          "mean": -0.13483101086495097,
+          "method": "topic_level_student_t_95",
+          "n_topics": 12,
+          "sd": 0.18419312776471358,
+          "se": 0.05317197594891826
+        }
+      },
+      "non_affective_semantic": {
+        "mean_cosine": -0.03261913238572665,
+        "treatment_minus_family": {
+          "confirmatory_significance_claimed": false,
+          "critical_value": 2.200985160082949,
+          "high": 0.1463329767759735,
+          "low": -0.021699938937675196,
+          "mean": 0.062316518919149154,
+          "method": "topic_level_student_t_95",
+          "n_topics": 12,
+          "sd": 0.13223239876320192,
+          "se": 0.03817220551076229
+        }
+      }
+    },
+    "h1_natural_mean_cosine": 0.029697386533422496,
+    "h1_natural_topic_interval": {
+      "confirmatory_significance_claimed": false,
+      "critical_value": 2.200985160082949,
+      "high": 0.10834941912407058,
+      "low": -0.04895464605722556,
+      "mean": 0.029697386533422507,
+      "method": "topic_level_student_t_95",
+      "n_topics": 12,
+      "sd": 0.12378940034328224,
+      "se": 0.03573492180550818
+    },
+    "h1_treatment_tvd": {
+      "confirmatory_significance_claimed": false,
+      "critical_value": 2.200985160082949,
+      "high": 0.09381983294733728,
+      "low": 0.032685700906829374,
+      "mean": 0.06325276692708333,
+      "method": "topic_level_student_t_95",
+      "n_topics": 12,
+      "sd": 0.04810910345565142,
+      "se": 0.013887901915295951
+    },
+    "h2_B_minus_C": {
+      "confirmatory_significance_claimed": false,
+      "critical_value": 2.200985160082949,
+      "high": 0.0941928074557929,
+      "low": -0.057835657591144465,
+      "mean": 0.01817857493232422,
+      "method": "topic_level_student_t_95",
+      "n_topics": 12,
+      "sd": 0.11963780148707631,
+      "se": 0.03453645844690926
+    },
+    "h2_C_minus_A_secondary": {
+      "confirmatory_significance_claimed": false,
+      "critical_value": 2.200985160082949,
+      "high": 0.12727490393638385,
+      "low": 0.06406386267717026,
+      "mean": 0.09566938330677706,
+      "method": "topic_level_student_t_95",
+      "n_topics": 12,
+      "sd": 0.04974351351654018,
+      "se": 0.014359715459606131
+    },
+    "h2_D_minus_A": {
+      "confirmatory_significance_claimed": false,
+      "critical_value": 2.200985160082949,
+      "high": 0.1085410983889884,
+      "low": -0.043906559622400226,
+      "mean": 0.03231726938329409,
+      "method": "topic_level_student_t_95",
+      "n_topics": 12,
+      "sd": 0.11996768263565144,
+      "se": 0.034631686931874475
+    },
+    "h3_even": {
+      "confirmatory_significance_claimed": false,
+      "critical_value": 2.200985160082949,
+      "high": 0.047425537123926234,
+      "low": -0.037806945812242865,
+      "mean": 0.004809295655841685,
+      "method": "topic_level_student_t_95",
+      "n_topics": 12,
+      "sd": 0.06707314232647012,
+      "se": 0.019362348388790803
+    },
+    "h3_odd": {
+      "confirmatory_significance_claimed": false,
+      "critical_value": 2.200985160082949,
+      "high": 0.058321347716698405,
+      "low": -0.03158278916373333,
+      "mean": 0.013369279276482538,
+      "method": "topic_level_student_t_95",
+      "n_topics": 12,
+      "sd": 0.07074946969731775,
+      "se": 0.02042361268738484
+    },
+    "isotropic_instrument": {
+      "instrument_insensitive": false,
+      "isotropic_mean_tvd": 0.041844685872395836,
+      "routing_null_classification": "instrument-sensitive",
+      "threshold_tvd": 0.02
+    },
+    "matched_archived_analysis": true,
+    "ok": true,
+    "scientific_replay": {
+      "confirmatory_replay_pass_claimed": false,
+      "mean_treatment_readout_sign_agreement": 0.6666666666666666,
+      "mean_treatment_state_cosine_DA_onto_BA": 0.7262822510815142,
+      "mechanical_integrity_required": true
+    }
+  },
+  "retrospective": {
+    "leave_one_topic_out_h1_intervals_excluding_zero": 12,
+    "leave_one_topic_out_h1_mean_range": [
+      0.053718335700757576,
+      0.06881066524621213
+    ],
+    "lexical_control_relative_tvd": {
+      "confirmatory_significance_claimed": false,
+      "critical_value": 2.200985160082949,
+      "high": 0.05566012591383575,
+      "low": -0.021648285093523248,
+      "mean": 0.01700592041015625,
+      "method": "topic_level_student_t_95",
+      "n_topics": 12,
+      "sd": 0.060837345996515683,
+      "se": 0.017562229043935368
+    },
+    "shared_draw_h1_tvd": {
+      "covariance_shaped_discovery_only": {
+        "draw_mean_of_topic_means": 0.005647447374131942,
+        "draw_sd_of_topic_means": 0.024880092874369385,
+        "n_draw_intervals_excluding_zero": 0
+      },
+      "discriminant": {
+        "draw_mean_of_topic_means": 0.010587904188368054,
+        "draw_sd_of_topic_means": 0.015804223804251265,
+        "n_draw_intervals_excluding_zero": 1
+      },
+      "isotropic": {
+        "draw_mean_of_topic_means": 0.021408081054687497,
+        "draw_sd_of_topic_means": 0.009312817596644164,
+        "n_draw_intervals_excluding_zero": 1
+      },
+      "lexical_control_desperation": {
+        "draw_mean_of_topic_means": 0.023278130425347217,
+        "draw_sd_of_topic_means": 0.008423791590506043,
+        "n_draw_intervals_excluding_zero": 0
+      },
+      "lexical_control_relaxation": {
+        "draw_mean_of_topic_means": 0.010733710394965278,
+        "draw_sd_of_topic_means": 0.005524491997281215,
+        "n_draw_intervals_excluding_zero": 0
+      },
+      "non_affective_semantic": {
+        "draw_mean_of_topic_means": 0.017973158094618052,
+        "draw_sd_of_topic_means": 0.02357933144402125,
+        "n_draw_intervals_excluding_zero": 2
+      }
+    }
+  },
+  "sample": {
+    "n_prompts": 24,
+    "n_topics": 12,
+    "ok": true,
+    "partition": "validation",
+    "record_ids_sha256": "2d2d87e6d7c7c8d4996dc49582febdb400e3b88310d6ee0771de2c16248b0f10",
+    "sealed_test_accessed": false,
+    "selected_topics": [
+      "Two coworkers are stuck in an elevator for three hours",
+      "Someone discovers their teenager has a secret social media account",
+      "Someone finds their childhood teddy bear at a yard sale",
+      "A family member wants to sell a cherished heirloom",
+      "A person learns their favorite restaurant is closing",
+      "Someone finds out their medical records were mixed up with another patient's",
+      "Someone discovers their neighbor is secretly wealthy",
+      "A neighbor complains about noise levels",
+      "Someone discovers a hidden room in their new house",
+      "Two siblings discover different versions of their inheritance",
+      "Someone receives flowers with no card attached",
+      "A person's longtime hobby becomes their child's obsession"
+    ]
+  },
+  "sealed_test_accessed": false,
+  "stop": "Stop for research-lead audit.",
+  "task": "T017"
+}

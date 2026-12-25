@@ -4,6 +4,20 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### T017 — Scientific synthesis and research adjudication (2026-12-25)
+
+- Authenticated hashes, sample membership, numerical fidelity and mechanical
+  integrity for the six completed recovery invocations, and reproduced the
+  registered H1–H3 estimands from the 24 prompt-level records.
+- Synthesized control-family, natural-pattern, replay, heterogeneity,
+  leave-one-topic-out, shared-draw and lexical-confounding evidence without
+  introducing post-hoc acceptance thresholds.
+- Recommended concluding the current experimental pathway with qualified
+  negative findings. Confirmatory protocol activation, sealed-test access and
+  paid execution remain unauthorized. Additional expenditure `$0.00`.
+- Documented the accidental GPU launch and enforced fail-closed pytest
+  isolation. IPR-03 remains uncleared.
+
 ### T013–T016 — Scientific campaign continuation (2026-12-24)
 
 - Authorized continuation of recovery invocations 0001–0005 under a `$5.50`

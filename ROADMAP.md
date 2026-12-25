@@ -1,6 +1,6 @@
 # Roadmap
 
-**Status:** Phase 1 **complete**. IPR-01 **CLEARED**. **T005–T008 complete**. **IPR-02 CLEARED**. **T009–T012** executed; T012 scientific closeout **QUALIFIED_COMPLETE** (labels corrected under IPR-03-F6: association **not evaluated**; discriminant metric **not evaluated**). **IPR-03** external review archived at `afc8170…` — **APPROVE WITH CONDITIONS**; gate **NOT CLEARED**. **IPR-03-R1** prep complete. **IPR-03-R2** / **IPR-03-R3** historical implementations retained but **superseded** for production-readiness claims (see `execution_records/ipr_03_r4/SUPERSESSION_NOTICE.md`). **IPR-03-R4** authorized production implementation (`$0`) — B1–B9 addressed via T008/T010/T011 reuse; Path-C GPU adapter; parallel CPU; dual locks; genuine lifecycle; original-strength acceptance suite; benchmark entrypoints (not executed); evidence `execution_records/ipr_03_r4/`; stop for principal-scientist audit (paid auth off). **IPR-03 pre-launch** records canonical direction acceptance and implements the remaining F3/F4 preparation (`execution_records/ipr_03_prelaunch/`). **IPR-03 integration** connects the remaining campaign to production launchers (`execution_records/ipr_03_integration/`). **IPR-03 contract closure** binds lifecycle settlement, integrated routing contrasts, final engineering gates and interruption recovery to those production paths. **IPR-03 prospective** FAIL numerical at `9e8b4d8…` and **IPR-03 relative-dose** FAIL integrity at `856c121…` remain permanent. **IPR-03-A** hypothesis-first amendment independently reviewed at `a6b5c24…` (**FAIL — REMEDIATION REQUIRED**, archived `reviews/IPR-03-A.md`). **T013–T016** exploratory execution failed at `79910f6…`; recovery invocation 0000 completed at `2214704…`; continuation completed recovery invocations 0001–0005 at `fc0db53…` under a `$5.50` ceiling; paid execution disabled; stop for independent scientific analysis; IPR-03 gate **NOT CLEARED**.  
+**Status:** Phase 1 **complete**. IPR-01 **CLEARED**. **T005–T008 complete**. **IPR-02 CLEARED**. **T009–T012** executed; T012 scientific closeout **QUALIFIED_COMPLETE** (labels corrected under IPR-03-F6: association **not evaluated**; discriminant metric **not evaluated**). **IPR-03** external review archived at `afc8170…` — **APPROVE WITH CONDITIONS**; gate **NOT CLEARED**. **IPR-03-R1** prep complete. **IPR-03-R2** / **IPR-03-R3** historical implementations retained but **superseded** for production-readiness claims (see `execution_records/ipr_03_r4/SUPERSESSION_NOTICE.md`). **IPR-03-R4** authorized production implementation (`$0`) — B1–B9 addressed via T008/T010/T011 reuse; Path-C GPU adapter; parallel CPU; dual locks; genuine lifecycle; original-strength acceptance suite; benchmark entrypoints (not executed); evidence `execution_records/ipr_03_r4/`; stop for principal-scientist audit (paid auth off). **IPR-03 pre-launch** records canonical direction acceptance and implements the remaining F3/F4 preparation (`execution_records/ipr_03_prelaunch/`). **IPR-03 integration** connects the remaining campaign to production launchers (`execution_records/ipr_03_integration/`). **IPR-03 contract closure** binds lifecycle settlement, integrated routing contrasts, final engineering gates and interruption recovery to those production paths. **IPR-03 prospective** FAIL numerical at `9e8b4d8…` and **IPR-03 relative-dose** FAIL integrity at `856c121…` remain permanent. **IPR-03-A** hypothesis-first amendment independently reviewed at `a6b5c24…` (**FAIL — REMEDIATION REQUIRED**, archived `reviews/IPR-03-A.md`). **T013–T016** exploratory execution failed at `79910f6…`; recovery invocation 0000 completed at `2214704…`; continuation completed recovery invocations 0001–0005 at `fc0db53…` under a `$5.50` ceiling; paid execution disabled. **T017** synthesized the archived 24-prompt campaign at baseline `e5e75f6…` with `$0` additional expenditure; confirmatory protocol not activated; sealed test locked; stop for research-lead audit; IPR-03 gate **NOT CLEARED**.
 
 
 **Budget (T005-P-R1 / T005-M):** project target **$100** (≤$30 credits; overrun needs explicit user approval, not auto-abandon); personal max **$70**; conservative planning **$55** (historical platform ≈**$5.06** + phase ceilings). Ledger auth ≈**$13.05** ≠ platform billed. Fail-closed authorizations preserved. Huginn-500B only; replication deferred. H1 confirmatory (power-gated); H2 confirmatory gated on H1; H3 pre-registered exploratory.
@@ -16,7 +16,7 @@ Paid compute is not authorized until a later task and explicit user approval. No
 | IPR-01 | T004 | Novelty, methodology, dataset design, and feasibility | **CLEARED** (final re-review `reviews/IPR-01-FINAL.md`; original FAIL preserved in `reviews/IPR-01.md` Section A) |
 | IPR-02 | T008 | Architecture mapping, instrumentation, and measurement correctness | **CLEARED** (verbatim review `reviews/IPR-02.md`; response `reviews/IPR-02-RESPONSE.md`) |
 | IPR-03 | T012 | Representation validity and confounding variables | **APPROVE WITH CONDITIONS** (review at `afc8170…`); gate **NOT CLEARED** pending C1–C4 verification after IPR-03-R1 |
-| IPR-04 | T017 | Causal evidence, statistical validity, confirmatory protocol lock, and scaling justification | Pending |
+| IPR-04 | T017 | Causal evidence, statistical validity, and scaling justification | Pending (after T017 research-lead audit; confirmatory protocol not activated) |
 | IPR-05 | T022 | Replication, robustness, and alternative explanations | Pending |
 | IPR-06 | T026 | Manuscript claims and reproducibility | Pending |
 
@@ -173,20 +173,21 @@ IPR-02 cleared. T009 construct-selection amendment and T010 readiness are execut
 | IPR-03 prospective | Authorized prospective positive-control evaluation | **FAIL numerical** at `9e8b4d8…`; measured `$0.05078277`; closeout `cc0a880…`; IPR-03 **NOT CLEARED** |
 | IPR-03 relative-dose | Relative-dose successor experiment | **FAIL integrity** at `856c121…`; missing 16 calibration carried-state chunks; measured `$0.046992`; independent reviewer approved a conditional recovery; research leadership subsequently suspended it; IPR-03 **NOT CLEARED** |
 | IPR-03-A | Hypothesis-first research amendment (`$0` prep) | Independently reviewed at `a6b5c24…`; **FAIL — REMEDIATION REQUIRED**; review archived; IPR-03 **NOT CLEARED** |
-| T013–T016 | Scientific campaign continuation (`$5.50` ceiling) | Invocation 0000 retained (4 prompts, 616 forwards); remaining 0001–0005 authorized; billing settlement hold without GPU restart; IPR-03 **NOT CLEARED** |
+| T013–T016 | Scientific campaign continuation (`$5.50` ceiling) | **Complete** — 24 prompts, 12 topics, 3696 forwards; cumulative spend `$4.71774525`; paid execution disabled; closeout `e5e75f6…`; IPR-03 **NOT CLEARED** |
+| T017 | Scientific synthesis and research adjudication (`$0`) | **Executed pending audit** — evidence authenticated; H1–H3 synthesized; recommendation: conclude current pathway with qualified negative findings; confirmatory protocol not activated; sealed test locked; evidence `execution_records/t017/`; IPR-03 **NOT CLEARED** |
 
 ## Phase 4 — Causal experiments
 
-Exploratory T013–T016 continuation retains invocation 0000 and executes remaining recovery invocations 0001–0005 after green CI. Confirmatory T017–T020, IPR-04 and sealed-test access still require IPR-03 clearance and the existing confirmatory sequence.
+Exploratory T013–T016 completed all six recovery invocations. T017 synthesized that archived evidence and did not activate a confirmatory protocol. IPR-04, T018–T020 and sealed-test access remain unauthorized. IPR-03 remains uncleared.
 
 | ID | Task | Status |
 | --- | --- | --- |
-| T013 | Activation interventions (F-N2 due before start) | Continuation authorized; invocation 0000 retained; remaining invocations pending launch |
-| T014 | Cross-loop routing effects | Launch preparation complete; scientific execution unexecuted |
-| T015 | Route freezing | Launch preparation complete; scientific execution unexecuted |
-| T016 | Route replay (F-N3 due before start) | Launch preparation complete; scientific execution unexecuted |
-| T017 | Scientific pilot conclusions, go/no-go, and **tagged confirmatory protocol lock** (test partition remains sealed) | Not started |
-| IPR-04 | Phase 4 external review of pilot evidence **and the confirmatory lock** | Pending (after T017) |
+| T013 | Activation interventions (F-N2 due before start) | **Complete** — exploratory campaign executed; F-N2 confirmatory PASS not claimed |
+| T014 | Cross-loop routing effects | **Complete** — exploratory H1 routing measurements archived |
+| T015 | Route freezing | **Complete** — exploratory B/C clamp measurements archived |
+| T016 | Route replay (F-N3 due before start) | **Complete** — exploratory D replay measurements archived; mechanical integrity distinguished from scientific replay |
+| T017 | Scientific synthesis, go/no-go adjudication (test partition remains sealed; confirmatory protocol not activated) | **Executed pending research-lead audit** — recommendation: conclude current pathway with qualified negative findings |
+| IPR-04 | Phase 4 external review of pilot evidence | Pending (after T017 research-lead audit) |
 
 ## Phase 5 — Replication / confirmatory execution
 

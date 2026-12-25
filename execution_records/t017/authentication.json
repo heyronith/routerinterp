@@ -1,0 +1,54 @@
+{
+  "invocations": [
+    {
+      "git_commit_sha": "2214704aeedb1d6cf30323e938657baf1cd14c37",
+      "hash_manifest": "execution_records/ipr_03_a/recovery/scientific_artifact_hashes.json",
+      "hashes_match": true,
+      "invocation_id": "IPR-03-A-exploratory-pilot-recovery-gpu_0000",
+      "n_verified_files": 13,
+      "n_worker_evidence_hashes": 6
+    },
+    {
+      "git_commit_sha": "b80f38560b4b012bd297f119cd86ee72bdee0f3a",
+      "hash_manifest": "execution_records/ipr_03_a/recovery/IPR-03-A-exploratory-pilot-recovery-gpu_0001/scientific_artifact_hashes.json",
+      "hashes_match": true,
+      "invocation_id": "IPR-03-A-exploratory-pilot-recovery-gpu_0001",
+      "n_verified_files": 13,
+      "n_worker_evidence_hashes": 6
+    },
+    {
+      "git_commit_sha": "a9a4d830c81390fe2b2f64aca7f67064d0a5d794",
+      "hash_manifest": "execution_records/ipr_03_a/recovery/IPR-03-A-exploratory-pilot-recovery-gpu_0002/scientific_artifact_hashes.json",
+      "hashes_match": true,
+      "invocation_id": "IPR-03-A-exploratory-pilot-recovery-gpu_0002",
+      "n_verified_files": 13,
+      "n_worker_evidence_hashes": 6
+    },
+    {
+      "git_commit_sha": "fc0db5375f62d4382c6bb9e3df7b6016c1cde719",
+      "hash_manifest": "execution_records/ipr_03_a/recovery/IPR-03-A-exploratory-pilot-recovery-gpu_0003/scientific_artifact_hashes.json",
+      "hashes_match": true,
+      "invocation_id": "IPR-03-A-exploratory-pilot-recovery-gpu_0003",
+      "n_verified_files": 13,
+      "n_worker_evidence_hashes": 6
+    },
+    {
+      "git_commit_sha": "fc0db5375f62d4382c6bb9e3df7b6016c1cde719",
+      "hash_manifest": "execution_records/ipr_03_a/recovery/IPR-03-A-exploratory-pilot-recovery-gpu_0004/scientific_artifact_hashes.json",
+      "hashes_match": true,
+      "invocation_id": "IPR-03-A-exploratory-pilot-recovery-gpu_0004",
+      "n_verified_files": 13,
+      "n_worker_evidence_hashes": 6
+    },
+    {
+      "git_commit_sha": "fc0db5375f62d4382c6bb9e3df7b6016c1cde719",
+      "hash_manifest": "execution_records/ipr_03_a/recovery/IPR-03-A-exploratory-pilot-recovery-gpu_0005/scientific_artifact_hashes.json",
+      "hashes_match": true,
+      "invocation_id": "IPR-03-A-exploratory-pilot-recovery-gpu_0005",
+      "n_verified_files": 13,
+      "n_worker_evidence_hashes": 6
+    }
+  ],
+  "n_invocations": 6,
+  "ok": true
+}

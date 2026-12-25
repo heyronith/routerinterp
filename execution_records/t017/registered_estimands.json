@@ -1,0 +1,2003 @@
+{
+  "h1_family_control_relative_tvd": {
+    "covariance_shaped_discovery_only": {
+      "bootstrap_sensitivity": {
+        "high": 0.0435516357421874,
+        "low": -0.027850680881076385,
+        "mean": 0.005647447374131945,
+        "method": "topic_bootstrap_sensitivity_only",
+        "n_bootstrap": 2000,
+        "n_topics": 12,
+        "primary_uncertainty": false,
+        "seed": 20261225
+      },
+      "confirmatory_significance_claimed": false,
+      "primary": {
+        "confirmatory_significance_claimed": false,
+        "critical_value": 2.200985160082949,
+        "high": 0.04720492581340668,
+        "low": -0.03591003106514278,
+        "mean": 0.005647447374131945,
+        "method": "topic_level_student_t_95",
+        "n_topics": 12,
+        "sd": 0.06540676911111867,
+        "se": 0.018881307876564033
+      },
+      "tail_rank_claimed": false,
+      "topic_means": {
+        "A family member wants to sell a cherished heirloom": -0.02042643229166666,
+        "A neighbor complains about noise levels": 0.12489827473958334,
+        "A person learns their favorite restaurant is closing": 0.03930664062500001,
+        "A person's longtime hobby becomes their child's obsession": -0.0264892578125,
+        "Someone discovers a hidden room in their new house": -0.037089029947916664,
+        "Someone discovers their neighbor is secretly wealthy": -0.060831705729166664,
+        "Someone discovers their teenager has a secret social media account": -0.011678059895833332,
+        "Someone finds out their medical records were mixed up with another patient's": -0.09566243489583333,
+        "Someone finds their childhood teddy bear at a yard sale": 0.02581787109375,
+        "Someone receives flowers with no card attached": 0.04243977864583333,
+        "Two coworkers are stuck in an elevator for three hours": -0.021525065104166675,
+        "Two siblings discover different versions of their inheritance": 0.1090087890625
+      }
+    },
+    "discriminant": {
+      "bootstrap_sensitivity": {
+        "high": 0.03774405585394962,
+        "low": -0.014120313856336808,
+        "mean": 0.010587904188368052,
+        "method": "topic_bootstrap_sensitivity_only",
+        "n_bootstrap": 2000,
+        "n_topics": 12,
+        "primary_uncertainty": false,
+        "seed": 20261225
+      },
+      "confirmatory_significance_claimed": false,
+      "primary": {
+        "confirmatory_significance_claimed": false,
+        "critical_value": 2.200985160082949,
+        "high": 0.04065591225687096,
+        "low": -0.019480103880134853,
+        "mean": 0.010587904188368052,
+        "method": "topic_level_student_t_95",
+        "n_topics": 12,
+        "sd": 0.047323642704683436,
+        "se": 0.013661158927291327
+      },
+      "tail_rank_claimed": false,
+      "topic_means": {
+        "A family member wants to sell a cherished heirloom": 0.006022135416666664,
+        "A neighbor complains about noise levels": 0.10445149739583333,
+        "A person learns their favorite restaurant is closing": 0.030354817708333336,
+        "A person's longtime hobby becomes their child's obsession": -0.023824055989583336,
+        "Someone discovers a hidden room in their new house": -0.06532796223958334,
+        "Someone discovers their neighbor is secretly wealthy": -0.025146484374999993,
+        "Someone discovers their teenager has a secret social media account": -0.0059814453125,
+        "Someone finds out their medical records were mixed up with another patient's": -0.0386962890625,
+        "Someone finds their childhood teddy bear at a yard sale": 0.021158854166666664,
+        "Someone receives flowers with no card attached": 0.04781087239583333,
+        "Two coworkers are stuck in an elevator for three hours": 0.010986328124999997,
+        "Two siblings discover different versions of their inheritance": 0.06524658203125
+      }
+    },
+    "isotropic": {
+      "bootstrap_sensitivity": {
+        "high": 0.040862019856770786,
+        "low": 0.0026955922444661462,
+        "mean": 0.0214080810546875,
+        "method": "topic_bootstrap_sensitivity_only",
+        "n_bootstrap": 2000,
+        "n_topics": 12,
+        "primary_uncertainty": false,
+        "seed": 20261225
+      },
+      "confirmatory_significance_claimed": false,
+      "primary": {
+        "confirmatory_significance_claimed": false,
+        "critical_value": 2.200985160082949,
+        "high": 0.04352475037705317,
+        "low": -0.0007085882676781674,
+        "mean": 0.0214080810546875,
+        "method": "topic_level_student_t_95",
+        "n_topics": 12,
+        "sd": 0.03480913515936071,
+        "se": 0.010048531777257487
+      },
+      "tail_rank_claimed": false,
+      "topic_means": {
+        "A family member wants to sell a cherished heirloom": 0.02327473958333333,
+        "A neighbor complains about noise levels": 0.06941731770833333,
+        "A person learns their favorite restaurant is closing": 0.03151448567708334,
+        "A person's longtime hobby becomes their child's obsession": -4.069010416666782e-05,
+        "Someone discovers a hidden room in their new house": -0.023478190104166668,
+        "Someone discovers their neighbor is secretly wealthy": 0.007812500000000002,
+        "Someone discovers their teenager has a secret social media account": -0.0014648437499999998,
+        "Someone finds out their medical records were mixed up with another patient's": -0.0374755859375,
+        "Someone finds their childhood teddy bear at a yard sale": 0.023315429687499993,
+        "Someone receives flowers with no card attached": 0.03304036458333333,
+        "Two coworkers are stuck in an elevator for three hours": 0.054484049479166664,
+        "Two siblings discover different versions of their inheritance": 0.07649739583333334
+      }
+    },
+    "lexical_control_desperation": {
+      "bootstrap_sensitivity": {
+        "high": 0.058870400322808145,
+        "low": -0.013755883110894101,
+        "mean": 0.02327813042534722,
+        "method": "topic_bootstrap_sensitivity_only",
+        "n_bootstrap": 2000,
+        "n_topics": 12,
+        "primary_uncertainty": false,
+        "seed": 20261225
+      },
+      "confirmatory_significance_claimed": false,
+      "primary": {
+        "confirmatory_significance_claimed": false,
+        "critical_value": 2.200985160082949,
+        "high": 0.06511405405342746,
+        "low": -0.018557793202733017,
+        "mean": 0.02327813042534722,
+        "method": "topic_level_student_t_95",
+        "n_topics": 12,
+        "sd": 0.06584501033407728,
+        "se": 0.019007817220586604
+      },
+      "tail_rank_claimed": false,
+      "topic_means": {
+        "A family member wants to sell a cherished heirloom": 0.044921875,
+        "A neighbor complains about noise levels": 0.14017740885416666,
+        "A person learns their favorite restaurant is closing": 0.04286702473958333,
+        "A person's longtime hobby becomes their child's obsession": 0.02244059244791666,
+        "Someone discovers a hidden room in their new house": -0.0019327799479166667,
+        "Someone discovers their neighbor is secretly wealthy": -0.007812499999999998,
+        "Someone discovers their teenager has a secret social media account": -0.004964192708333334,
+        "Someone finds out their medical records were mixed up with another patient's": -0.11869303385416667,
+        "Someone finds their childhood teddy bear at a yard sale": -0.022786458333333343,
+        "Someone receives flowers with no card attached": 0.03991699218749999,
+        "Two coworkers are stuck in an elevator for three hours": 0.031656901041666664,
+        "Two siblings discover different versions of their inheritance": 0.11354573567708334
+      }
+    },
+    "lexical_control_relaxation": {
+      "bootstrap_sensitivity": {
+        "high": 0.04162220425075952,
+        "low": -0.024029541015625,
+        "mean": 0.010733710394965276,
+        "method": "topic_bootstrap_sensitivity_only",
+        "n_bootstrap": 2000,
+        "n_topics": 12,
+        "primary_uncertainty": false,
+        "seed": 20261225
+      },
+      "confirmatory_significance_claimed": false,
+      "primary": {
+        "confirmatory_significance_claimed": false,
+        "critical_value": 2.200985160082949,
+        "high": 0.04863026744463475,
+        "low": -0.027162846654704198,
+        "mean": 0.010733710394965276,
+        "method": "topic_level_student_t_95",
+        "n_topics": 12,
+        "sd": 0.0596448930527876,
+        "se": 0.01721799752990668
+      },
+      "tail_rank_claimed": false,
+      "topic_means": {
+        "A family member wants to sell a cherished heirloom": 0.023111979166666664,
+        "A neighbor complains about noise levels": 0.09594726562499999,
+        "A person learns their favorite restaurant is closing": 0.04833984375000001,
+        "A person's longtime hobby becomes their child's obsession": 0.02591959635416667,
+        "Someone discovers a hidden room in their new house": -0.05558268229166667,
+        "Someone discovers their neighbor is secretly wealthy": -0.04150390625,
+        "Someone discovers their teenager has a secret social media account": -0.007080078125,
+        "Someone finds out their medical records were mixed up with another patient's": -0.12202962239583333,
+        "Someone finds their childhood teddy bear at a yard sale": 0.03883870442708333,
+        "Someone receives flowers with no card attached": 0.017130533854166657,
+        "Two coworkers are stuck in an elevator for three hours": 0.03519694010416667,
+        "Two siblings discover different versions of their inheritance": 0.07051595052083333
+      }
+    },
+    "non_affective_semantic": {
+      "bootstrap_sensitivity": {
+        "high": 0.04550187852647568,
+        "low": -0.006307390001085071,
+        "mean": 0.017973158094618056,
+        "method": "topic_bootstrap_sensitivity_only",
+        "n_bootstrap": 2000,
+        "n_topics": 12,
+        "primary_uncertainty": false,
+        "seed": 20261225
+      },
+      "confirmatory_significance_claimed": false,
+      "primary": {
+        "confirmatory_significance_claimed": false,
+        "critical_value": 2.200985160082949,
+        "high": 0.04882924985340892,
+        "low": -0.01288293366417281,
+        "mean": 0.017973158094618056,
+        "method": "topic_level_student_t_95",
+        "n_topics": 12,
+        "sd": 0.048563997266768424,
+        "se": 0.0140192184474465
+      },
+      "tail_rank_claimed": false,
+      "topic_means": {
+        "A family member wants to sell a cherished heirloom": 0.006713867187500003,
+        "A neighbor complains about noise levels": 0.12630208333333334,
+        "A person learns their favorite restaurant is closing": 0.0498046875,
+        "A person's longtime hobby becomes their child's obsession": -0.020161946614583336,
+        "Someone discovers a hidden room in their new house": -0.04136149088541667,
+        "Someone discovers their neighbor is secretly wealthy": -0.02640787760416666,
+        "Someone discovers their teenager has a secret social media account": -0.0045166015625,
+        "Someone finds out their medical records were mixed up with another patient's": -0.03837076822916667,
+        "Someone finds their childhood teddy bear at a yard sale": 0.045206705729166664,
+        "Someone receives flowers with no card attached": 0.04634602864583333,
+        "Two coworkers are stuck in an elevator for three hours": 0.02506510416666666,
+        "Two siblings discover different versions of their inheritance": 0.04705810546874999
+      }
+    }
+  },
+  "h1_natural_correspondence": {
+    "confirmatory_significance_claimed": false,
+    "family_correspondence": {
+      "covariance_shaped_discovery_only": {
+        "mean_cosine": -0.03395536958586543,
+        "topic_uncertainty": {
+          "bootstrap_sensitivity": {
+            "high": 0.004346967996047128,
+            "low": -0.07097281362212698,
+            "mean": -0.03395536958586543,
+            "method": "topic_bootstrap_sensitivity_only",
+            "n_bootstrap": 2000,
+            "n_topics": 12,
+            "primary_uncertainty": false,
+            "seed": 20261225
+          },
+          "confirmatory_significance_claimed": false,
+          "primary": {
+            "confirmatory_significance_claimed": false,
+            "critical_value": 2.200985160082949,
+            "high": 0.009427092761520393,
+            "low": -0.07733783193325125,
+            "mean": -0.03395536958586543,
+            "method": "topic_level_student_t_95",
+            "n_topics": 12,
+            "sd": 0.06827908729769372,
+            "se": 0.019710474715672714
+          },
+          "tail_rank_claimed": false,
+          "topic_means": {
+            "A family member wants to sell a cherished heirloom": 0.0054438086898819064,
+            "A neighbor complains about noise levels": -0.10464987945204804,
+            "A person learns their favorite restaurant is closing": 0.051331644935137616,
+            "A person's longtime hobby becomes their child's obsession": -0.07571083971420045,
+            "Someone discovers a hidden room in their new house": -0.11382100377002946,
+            "Someone discovers their neighbor is secretly wealthy": 0.08662078795636374,
+            "Someone discovers their teenager has a secret social media account": -0.041741320079234534,
+            "Someone finds out their medical records were mixed up with another patient's": 0.03660865330268192,
+            "Someone finds their childhood teddy bear at a yard sale": -0.04879733366323397,
+            "Someone receives flowers with no card attached": -0.12179184984749829,
+            "Two coworkers are stuck in an elevator for three hours": -0.06995143468890425,
+            "Two siblings discover different versions of their inheritance": -0.011005668699301398
+          }
+        },
+        "treatment_minus_family": {
+          "bootstrap_sensitivity": {
+            "high": 0.13560657796922876,
+            "low": -0.007687906238533478,
+            "mean": 0.06365275611928795,
+            "method": "topic_bootstrap_sensitivity_only",
+            "n_bootstrap": 2000,
+            "n_topics": 12,
+            "primary_uncertainty": false,
+            "seed": 20261225
+          },
+          "confirmatory_significance_claimed": false,
+          "primary": {
+            "confirmatory_significance_claimed": false,
+            "critical_value": 2.200985160082949,
+            "high": 0.14645727800042874,
+            "low": -0.019151765761852832,
+            "mean": 0.06365275611928795,
+            "method": "topic_level_student_t_95",
+            "n_topics": 12,
+            "sd": 0.13032494865997143,
+            "se": 0.03762157209547933
+          },
+          "tail_rank_claimed": false,
+          "topic_means": {
+            "A family member wants to sell a cherished heirloom": -0.10104120573700126,
+            "A neighbor complains about noise levels": 0.15847846151645584,
+            "A person learns their favorite restaurant is closing": 0.15432517551869676,
+            "A person's longtime hobby becomes their child's obsession": 0.21164553070497097,
+            "Someone discovers a hidden room in their new house": 0.0422496880752074,
+            "Someone discovers their neighbor is secretly wealthy": -0.0034228839337428173,
+            "Someone discovers their teenager has a secret social media account": -0.0859504489549074,
+            "Someone finds out their medical records were mixed up with another patient's": -0.0155902169123944,
+            "Someone finds their childhood teddy bear at a yard sale": 0.27748022696294977,
+            "Someone receives flowers with no card attached": 0.20165025434022668,
+            "Two coworkers are stuck in an elevator for three hours": -0.0657717655295261,
+            "Two siblings discover different versions of their inheritance": -0.010219742619480165
+          }
+        }
+      },
+      "discriminant": {
+        "mean_cosine": 0.05897160821354088,
+        "topic_uncertainty": {
+          "bootstrap_sensitivity": {
+            "high": 0.09993542564945929,
+            "low": 0.019263666973276486,
+            "mean": 0.05897160821354088,
+            "method": "topic_bootstrap_sensitivity_only",
+            "n_bootstrap": 2000,
+            "n_topics": 12,
+            "primary_uncertainty": false,
+            "seed": 20261225
+          },
+          "confirmatory_significance_claimed": false,
+          "primary": {
+            "confirmatory_significance_claimed": false,
+            "critical_value": 2.200985160082949,
+            "high": 0.10627919022100896,
+            "low": 0.011664026206072799,
+            "mean": 0.05897160821354088,
+            "method": "topic_level_student_t_95",
+            "n_topics": 12,
+            "sd": 0.07445678154147839,
+            "se": 0.021493821432982854
+          },
+          "tail_rank_claimed": false,
+          "topic_means": {
+            "A family member wants to sell a cherished heirloom": 0.07617271919925436,
+            "A neighbor complains about noise levels": -0.04047971571422932,
+            "A person learns their favorite restaurant is closing": 0.103995729562633,
+            "A person's longtime hobby becomes their child's obsession": 0.04529743768778917,
+            "Someone discovers a hidden room in their new house": -0.034577269933944645,
+            "Someone discovers their neighbor is secretly wealthy": 0.14621062223968692,
+            "Someone discovers their teenager has a secret social media account": 0.026753672456856725,
+            "Someone finds out their medical records were mixed up with another patient's": -0.020769373648209605,
+            "Someone finds their childhood teddy bear at a yard sale": 0.10959454580890216,
+            "Someone receives flowers with no card attached": 0.06153203429713085,
+            "Two coworkers are stuck in an elevator for three hours": 0.02885343122757249,
+            "Two siblings discover different versions of their inheritance": 0.20507546537904847
+          }
+        },
+        "treatment_minus_family": {
+          "bootstrap_sensitivity": {
+            "high": 0.03451515625726788,
+            "low": -0.09762000313881886,
+            "mean": -0.029274221680118378,
+            "method": "topic_bootstrap_sensitivity_only",
+            "n_bootstrap": 2000,
+            "n_topics": 12,
+            "primary_uncertainty": false,
+            "seed": 20261225
+          },
+          "confirmatory_significance_claimed": false,
+          "primary": {
+            "confirmatory_significance_claimed": false,
+            "critical_value": 2.200985160082949,
+            "high": 0.049810008652492924,
+            "low": -0.10835845201272969,
+            "mean": -0.029274221680118378,
+            "method": "topic_level_student_t_95",
+            "n_topics": 12,
+            "sd": 0.12446963068883228,
+            "se": 0.03593128739206531
+          },
+          "tail_rank_claimed": false,
+          "topic_means": {
+            "A family member wants to sell a cherished heirloom": -0.1717701162463737,
+            "A neighbor complains about noise levels": 0.09430829777863711,
+            "A person learns their favorite restaurant is closing": 0.10166109089120137,
+            "A person's longtime hobby becomes their child's obsession": 0.09063725330298136,
+            "Someone discovers a hidden room in their new house": -0.036994045760877406,
+            "Someone discovers their neighbor is secretly wealthy": -0.063012718217066,
+            "Someone discovers their teenager has a secret social media account": -0.15444544149099868,
+            "Someone finds out their medical records were mixed up with another patient's": 0.04178781003849713,
+            "Someone finds their childhood teddy bear at a yard sale": 0.11908834749081366,
+            "Someone receives flowers with no card attached": 0.01832637019559756,
+            "Two coworkers are stuck in an elevator for three hours": -0.16457663144600285,
+            "Two siblings discover different versions of their inheritance": -0.22630087669783006
+          }
+        }
+      },
+      "isotropic": {
+        "mean_cosine": 0.16724824818314887,
+        "topic_uncertainty": {
+          "bootstrap_sensitivity": {
+            "high": 0.24635195059016177,
+            "low": 0.09004524030590846,
+            "mean": 0.16724824818314887,
+            "method": "topic_bootstrap_sensitivity_only",
+            "n_bootstrap": 2000,
+            "n_topics": 12,
+            "primary_uncertainty": false,
+            "seed": 20261225
+          },
+          "confirmatory_significance_claimed": false,
+          "primary": {
+            "confirmatory_significance_claimed": false,
+            "critical_value": 2.200985160082949,
+            "high": 0.26034038288054673,
+            "low": 0.07415611348575099,
+            "mean": 0.16724824818314887,
+            "method": "topic_level_student_t_95",
+            "n_topics": 12,
+            "sd": 0.1465164872577896,
+            "se": 0.0422956666795016
+          },
+          "tail_rank_claimed": false,
+          "topic_means": {
+            "A family member wants to sell a cherished heirloom": 0.10824008900548314,
+            "A neighbor complains about noise levels": 0.20765801866016262,
+            "A person learns their favorite restaurant is closing": 0.1328609416446956,
+            "A person's longtime hobby becomes their child's obsession": -0.009415314192942864,
+            "Someone discovers a hidden room in their new house": -0.08567358892856103,
+            "Someone discovers their neighbor is secretly wealthy": 0.17610869445946242,
+            "Someone discovers their teenager has a secret social media account": 0.44374578606591547,
+            "Someone finds out their medical records were mixed up with another patient's": 0.2628694352243415,
+            "Someone finds their childhood teddy bear at a yard sale": 0.07804470142075548,
+            "Someone receives flowers with no card attached": 0.32202107110276473,
+            "Two coworkers are stuck in an elevator for three hours": 0.0946298311470637,
+            "Two siblings discover different versions of their inheritance": 0.2758893125886458
+          }
+        },
+        "treatment_minus_family": {
+          "bootstrap_sensitivity": {
+            "high": -0.028611457779818487,
+            "low": -0.25126306360347234,
+            "mean": -0.13755086164972638,
+            "method": "topic_bootstrap_sensitivity_only",
+            "n_bootstrap": 2000,
+            "n_topics": 12,
+            "primary_uncertainty": false,
+            "seed": 20261225
+          },
+          "confirmatory_significance_claimed": false,
+          "primary": {
+            "confirmatory_significance_claimed": false,
+            "critical_value": 2.200985160082949,
+            "high": -0.004669694339652197,
+            "low": -0.27043202895980056,
+            "mean": -0.13755086164972638,
+            "method": "topic_level_student_t_95",
+            "n_topics": 12,
+            "sd": 0.20913992272572626,
+            "se": 0.0603734953419978
+          },
+          "tail_rank_claimed": false,
+          "topic_means": {
+            "A family member wants to sell a cherished heirloom": -0.2038374860526025,
+            "A neighbor complains about noise levels": -0.15382943659575485,
+            "A person learns their favorite restaurant is closing": 0.07279587880913876,
+            "A person's longtime hobby becomes their child's obsession": 0.14535000518371338,
+            "Someone discovers a hidden room in their new house": 0.014102273233738971,
+            "Someone discovers their neighbor is secretly wealthy": -0.09291079043684151,
+            "Someone discovers their teenager has a secret social media account": -0.5714375551000574,
+            "Someone finds out their medical records were mixed up with another patient's": -0.24185099883405398,
+            "Someone finds their childhood teddy bear at a yard sale": 0.15063819187896033,
+            "Someone receives flowers with no card attached": -0.24216266661003635,
+            "Two coworkers are stuck in an elevator for three hours": -0.23035303136549407,
+            "Two siblings discover different versions of their inheritance": -0.2971147239074274
+          }
+        }
+      },
+      "lexical_control_desperation": {
+        "mean_cosine": 0.25385341387533816,
+        "topic_uncertainty": {
+          "bootstrap_sensitivity": {
+            "high": 0.3666378267132106,
+            "low": 0.14863014519980175,
+            "mean": 0.25385341387533816,
+            "method": "topic_bootstrap_sensitivity_only",
+            "n_bootstrap": 2000,
+            "n_topics": 12,
+            "primary_uncertainty": false,
+            "seed": 20261225
+          },
+          "confirmatory_significance_claimed": false,
+          "primary": {
+            "confirmatory_significance_claimed": false,
+            "critical_value": 2.200985160082949,
+            "high": 0.38746922912661047,
+            "low": 0.12023759862406586,
+            "mean": 0.25385341387533816,
+            "method": "topic_level_student_t_95",
+            "n_topics": 12,
+            "sd": 0.21029617546464346,
+            "se": 0.06070727675703034
+          },
+          "tail_rank_claimed": false,
+          "topic_means": {
+            "A family member wants to sell a cherished heirloom": 0.2564644381810085,
+            "A neighbor complains about noise levels": 0.30698419577167496,
+            "A person learns their favorite restaurant is closing": 0.3127041928226267,
+            "A person's longtime hobby becomes their child's obsession": -0.08323343215862168,
+            "Someone discovers a hidden room in their new house": 0.0037659287706976532,
+            "Someone discovers their neighbor is secretly wealthy": 0.35887478038407405,
+            "Someone discovers their teenager has a secret social media account": 0.5724830596151349,
+            "Someone finds out their medical records were mixed up with another patient's": 0.18136835325315867,
+            "Someone finds their childhood teddy bear at a yard sale": 0.16997935056969365,
+            "Someone receives flowers with no card attached": 0.6101482811976517,
+            "Two coworkers are stuck in an elevator for three hours": 0.03549727425385513,
+            "Two siblings discover different versions of their inheritance": 0.3212045438431043
+          }
+        },
+        "treatment_minus_family": {
+          "bootstrap_sensitivity": {
+            "high": -0.09680389403325688,
+            "low": -0.3560303776618195,
+            "mean": -0.22415602734191573,
+            "method": "topic_bootstrap_sensitivity_only",
+            "n_bootstrap": 2000,
+            "n_topics": 12,
+            "primary_uncertainty": false,
+            "seed": 20261225
+          },
+          "confirmatory_significance_claimed": false,
+          "primary": {
+            "confirmatory_significance_claimed": false,
+            "critical_value": 2.200985160082949,
+            "high": -0.06694663760706296,
+            "low": -0.3813654170767685,
+            "mean": -0.22415602734191573,
+            "method": "topic_level_student_t_95",
+            "n_topics": 12,
+            "sd": 0.2474297922457597,
+            "se": 0.07142682857931128
+          },
+          "tail_rank_claimed": false,
+          "topic_means": {
+            "A family member wants to sell a cherished heirloom": -0.35206183522812784,
+            "A neighbor complains about noise levels": -0.2531556137072672,
+            "A person learns their favorite restaurant is closing": -0.1070473723687923,
+            "A person's longtime hobby becomes their child's obsession": 0.2191681231493922,
+            "Someone discovers a hidden room in their new house": -0.0753372444655197,
+            "Someone discovers their neighbor is secretly wealthy": -0.2756768763614531,
+            "Someone discovers their teenager has a secret social media account": -0.7001748286492768,
+            "Someone finds out their medical records were mixed up with another patient's": -0.16034991686287114,
+            "Someone finds their childhood teddy bear at a yard sale": 0.058703542730022165,
+            "Someone receives flowers with no card attached": -0.5302898767049233,
+            "Two coworkers are stuck in an elevator for three hours": -0.17122047447228547,
+            "Two siblings discover different versions of their inheritance": -0.3424299551618859
+          }
+        }
+      },
+      "lexical_control_relaxation": {
+        "mean_cosine": 0.16452839739837347,
+        "topic_uncertainty": {
+          "bootstrap_sensitivity": {
+            "high": 0.23157699955358296,
+            "low": 0.0980641772069757,
+            "mean": 0.16452839739837347,
+            "method": "topic_bootstrap_sensitivity_only",
+            "n_bootstrap": 2000,
+            "n_topics": 12,
+            "primary_uncertainty": false,
+            "seed": 20261225
+          },
+          "confirmatory_significance_claimed": false,
+          "primary": {
+            "confirmatory_significance_claimed": false,
+            "critical_value": 2.200985160082949,
+            "high": 0.2424512471142751,
+            "low": 0.08660554768247183,
+            "mean": 0.16452839739837347,
+            "method": "topic_level_student_t_95",
+            "n_topics": 12,
+            "sd": 0.12264174900062405,
+            "se": 0.03540362339969841
+          },
+          "tail_rank_claimed": false,
+          "topic_means": {
+            "A family member wants to sell a cherished heirloom": 0.23666296888138377,
+            "A neighbor complains about noise levels": 0.11920853861072053,
+            "A person learns their favorite restaurant is closing": 0.13065113694612351,
+            "A person's longtime hobby becomes their child's obsession": 0.08211236647400998,
+            "Someone discovers a hidden room in their new house": -0.02675459060508153,
+            "Someone discovers their neighbor is secretly wealthy": 0.2286338305824677,
+            "Someone discovers their teenager has a secret social media account": 0.3797989110665208,
+            "Someone finds out their medical records were mixed up with another patient's": 0.3040831335799631,
+            "Someone finds their childhood teddy bear at a yard sale": 0.13716946426401735,
+            "Someone receives flowers with no card attached": 0.13324861122649714,
+            "Two coworkers are stuck in an elevator for three hours": -0.014607786022345148,
+            "Two siblings discover different versions of their inheritance": 0.2641341837762043
+          }
+        },
+        "treatment_minus_family": {
+          "bootstrap_sensitivity": {
+            "high": -0.041036884766255534,
+            "low": -0.23929396916655007,
+            "mean": -0.13483101086495097,
+            "method": "topic_bootstrap_sensitivity_only",
+            "n_bootstrap": 2000,
+            "n_topics": 12,
+            "primary_uncertainty": false,
+            "seed": 20261225
+          },
+          "confirmatory_significance_claimed": false,
+          "primary": {
+            "confirmatory_significance_claimed": false,
+            "critical_value": 2.200985160082949,
+            "high": -0.01780028086909441,
+            "low": -0.25186174086080754,
+            "mean": -0.13483101086495097,
+            "method": "topic_level_student_t_95",
+            "n_topics": 12,
+            "sd": 0.18419312776471358,
+            "se": 0.05317197594891826
+          },
+          "tail_rank_claimed": false,
+          "topic_means": {
+            "A family member wants to sell a cherished heirloom": -0.33226036592850317,
+            "A neighbor complains about noise levels": -0.06537995654631276,
+            "A person learns their favorite restaurant is closing": 0.07500568350771088,
+            "A person's longtime hobby becomes their child's obsession": 0.05382232451676054,
+            "Someone discovers a hidden room in their new house": -0.044816725089740515,
+            "Someone discovers their neighbor is secretly wealthy": -0.14543592655984677,
+            "Someone discovers their teenager has a secret social media account": -0.5074906801006628,
+            "Someone finds out their medical records were mixed up with another patient's": -0.2830646971896756,
+            "Someone finds their childhood teddy bear at a yard sale": 0.09151342903569848,
+            "Someone receives flowers with no card attached": -0.053390206733768764,
+            "Two coworkers are stuck in an elevator for three hours": -0.12111541419608521,
+            "Two siblings discover different versions of their inheritance": -0.2853595950949859
+          }
+        }
+      },
+      "non_affective_semantic": {
+        "mean_cosine": -0.03261913238572665,
+        "topic_uncertainty": {
+          "bootstrap_sensitivity": {
+            "high": 0.01925173252080317,
+            "low": -0.08538571361129695,
+            "mean": -0.03261913238572665,
+            "method": "topic_bootstrap_sensitivity_only",
+            "n_bootstrap": 2000,
+            "n_topics": 12,
+            "primary_uncertainty": false,
+            "seed": 20261225
+          },
+          "confirmatory_significance_claimed": false,
+          "primary": {
+            "confirmatory_significance_claimed": false,
+            "critical_value": 2.200985160082949,
+            "high": 0.026781603636604562,
+            "low": -0.09201986840805786,
+            "mean": -0.03261913238572665,
+            "method": "topic_level_student_t_95",
+            "n_topics": 12,
+            "sd": 0.0934900377009239,
+            "se": 0.02698824921658834
+          },
+          "tail_rank_claimed": false,
+          "topic_means": {
+            "A family member wants to sell a cherished heirloom": -0.06246495841189463,
+            "A neighbor complains about noise levels": -0.2022799026382618,
+            "A person learns their favorite restaurant is closing": 0.05720263574743034,
+            "A person's longtime hobby becomes their child's obsession": -0.03644948979302353,
+            "Someone discovers a hidden room in their new house": -0.03972691354850834,
+            "Someone discovers their neighbor is secretly wealthy": 0.14290247541469753,
+            "Someone discovers their teenager has a secret social media account": -0.004621799135752502,
+            "Someone finds out their medical records were mixed up with another patient's": 0.052716142090588315,
+            "Someone finds their childhood teddy bear at a yard sale": -0.011458820667989606,
+            "Someone receives flowers with no card attached": -0.12522391855668336,
+            "Two coworkers are stuck in an elevator for three hours": -0.1346526469144208,
+            "Two siblings discover different versions of their inheritance": -0.027372392214901356
+          }
+        },
+        "treatment_minus_family": {
+          "bootstrap_sensitivity": {
+            "high": 0.13558878571358976,
+            "low": -0.009336276392238921,
+            "mean": 0.062316518919149154,
+            "method": "topic_bootstrap_sensitivity_only",
+            "n_bootstrap": 2000,
+            "n_topics": 12,
+            "primary_uncertainty": false,
+            "seed": 20261225
+          },
+          "confirmatory_significance_claimed": false,
+          "primary": {
+            "confirmatory_significance_claimed": false,
+            "critical_value": 2.200985160082949,
+            "high": 0.1463329767759735,
+            "low": -0.021699938937675196,
+            "mean": 0.062316518919149154,
+            "method": "topic_level_student_t_95",
+            "n_topics": 12,
+            "sd": 0.13223239876320192,
+            "se": 0.03817220551076229
+          },
+          "tail_rank_claimed": false,
+          "topic_means": {
+            "A family member wants to sell a cherished heirloom": -0.03313243863522472,
+            "A neighbor complains about noise levels": 0.25610848470266956,
+            "A person learns their favorite restaurant is closing": 0.14845418470640404,
+            "A person's longtime hobby becomes their child's obsession": 0.17238418078379403,
+            "Someone discovers a hidden room in their new house": -0.03184440214631371,
+            "Someone discovers their neighbor is secretly wealthy": -0.059704571392076605,
+            "Someone discovers their teenager has a secret social media account": -0.12306996989838943,
+            "Someone finds out their medical records were mixed up with another patient's": -0.03169770570030078,
+            "Someone finds their childhood teddy bear at a yard sale": 0.24014171396770545,
+            "Someone receives flowers with no card attached": 0.20508232304941176,
+            "Two coworkers are stuck in an elevator for three hours": -0.0010705533040095416,
+            "Two siblings discover different versions of their inheritance": 0.006146980896119786
+          }
+        }
+      }
+    },
+    "mean_cosine": 0.029697386533422496,
+    "n_prompts": 24,
+    "ok": true,
+    "production_measurement_window": true,
+    "prompt_cosines": [
+      -0.35120903326458525,
+      0.07976263282772454,
+      -0.2653759145395824,
+      0.009992376471298548,
+      0.2028485823366377,
+      0.25451720426279395,
+      0.07329643198216049,
+      -0.2644912260763992,
+      0.24674315552844014,
+      0.1645704853792286,
+      0.3325589423586869,
+      -0.29052206957811183,
+      0.16639580804524184,
+      0.0,
+      0.03199818055576865,
+      0.07565898357304691,
+      -0.023398817693512975,
+      -0.11974381369613113,
+      -0.22166783568767234,
+      0.1792170130501092,
+      -0.21876217909715123,
+      0.37847898808260805,
+      0.08381354975319713,
+      0.1880558322283439
+    ],
+    "reference": {
+      "content_sha256": "b321ae4132406f0b055eef93907fc8a63e87ce89dd7042bbefc24ebe0a8d67ba",
+      "contrasts": [
+        "desperation_versus_anxiety",
+        "desperation_versus_fear",
+        "desperation_versus_frustration"
+      ],
+      "file_sha256": "9f3c41f6e3e3ddde33984f42136390dbdbb4720a5ec9e5bf0d57179671f7949a",
+      "matching_attrition_disclosed": true,
+      "partition": "discovery_only",
+      "path": "execution_records/ipr_03_integration/production/scientific_failure_analysis/natural_contrasts/corrected_natural_contrasts.json",
+      "source_manifest_sha256": "3150d53a474e7e7d46cc8c023924394558cdfe1c553c1cccdd22642a86c72521",
+      "used_as": "discovery-only reference pattern"
+    },
+    "skipped_for_nonproduction_window": false,
+    "topic_uncertainty": {
+      "bootstrap_sensitivity": {
+        "high": 0.0977767820535517,
+        "low": -0.03682582312854082,
+        "mean": 0.029697386533422507,
+        "method": "topic_bootstrap_sensitivity_only",
+        "n_bootstrap": 2000,
+        "n_topics": 12,
+        "primary_uncertainty": false,
+        "seed": 20261225
+      },
+      "confirmatory_significance_claimed": false,
+      "primary": {
+        "confirmatory_significance_claimed": false,
+        "critical_value": 2.200985160082949,
+        "high": 0.10834941912407058,
+        "low": -0.04895464605722556,
+        "mean": 0.029697386533422507,
+        "method": "topic_level_student_t_95",
+        "n_topics": 12,
+        "sd": 0.12378940034328224,
+        "se": 0.03573492180550818
+      },
+      "tail_rank_claimed": false,
+      "topic_means": {
+        "A family member wants to sell a cherished heirloom": -0.09559739704711935,
+        "A neighbor complains about noise levels": 0.053828582064407784,
+        "A person learns their favorite restaurant is closing": 0.20565682045383438,
+        "A person's longtime hobby becomes their child's obsession": 0.13593469099077052,
+        "Someone discovers a hidden room in their new house": -0.07157131569482206,
+        "Someone discovers their neighbor is secretly wealthy": 0.08319790402262092,
+        "Someone discovers their teenager has a secret social media account": -0.12769176903414195,
+        "Someone finds out their medical records were mixed up with another patient's": 0.021018436390287526,
+        "Someone finds their childhood teddy bear at a yard sale": 0.2286828932997158,
+        "Someone receives flowers with no card attached": 0.07985840449272841,
+        "Two coworkers are stuck in an elevator for three hours": -0.13572320021843035,
+        "Two siblings discover different versions of their inheritance": -0.02122541131878157
+      }
+    }
+  },
+  "h1_treatment_tvd": {
+    "bootstrap_sensitivity": {
+      "high": 0.09143100314670138,
+      "low": 0.039093017578125,
+      "mean": 0.06325276692708333,
+      "method": "topic_bootstrap_sensitivity_only",
+      "n_bootstrap": 2000,
+      "n_topics": 12,
+      "primary_uncertainty": false,
+      "seed": 20261225
+    },
+    "confirmatory_significance_claimed": false,
+    "primary": {
+      "confirmatory_significance_claimed": false,
+      "critical_value": 2.200985160082949,
+      "high": 0.09381983294733728,
+      "low": 0.032685700906829374,
+      "mean": 0.06325276692708333,
+      "method": "topic_level_student_t_95",
+      "n_topics": 12,
+      "sd": 0.04810910345565142,
+      "se": 0.013887901915295951
+    },
+    "tail_rank_claimed": false,
+    "topic_means": {
+      "A family member wants to sell a cherished heirloom": 0.05126953125,
+      "A neighbor complains about noise levels": 0.16813151041666666,
+      "A person learns their favorite restaurant is closing": 0.07438151041666667,
+      "A person's longtime hobby becomes their child's obsession": 0.056722005208333336,
+      "Someone discovers a hidden room in their new house": 0.005289713541666667,
+      "Someone discovers their neighbor is secretly wealthy": 0.053059895833333336,
+      "Someone discovers their teenager has a secret social media account": 0.0021158854166666665,
+      "Someone finds out their medical records were mixed up with another patient's": 0.007486979166666666,
+      "Someone finds their childhood teddy bear at a yard sale": 0.072998046875,
+      "Someone receives flowers with no card attached": 0.06510416666666666,
+      "Two coworkers are stuck in an elevator for three hours": 0.08056640625,
+      "Two siblings discover different versions of their inheritance": 0.12190755208333333
+    }
+  },
+  "h2_B_minus_C": {
+    "bootstrap_sensitivity": {
+      "high": 0.08613763393349261,
+      "low": -0.040703191678844286,
+      "mean": 0.01817857493232422,
+      "method": "topic_bootstrap_sensitivity_only",
+      "n_bootstrap": 2000,
+      "n_topics": 12,
+      "primary_uncertainty": false,
+      "seed": 20261225
+    },
+    "confirmatory_significance_claimed": false,
+    "primary": {
+      "confirmatory_significance_claimed": false,
+      "critical_value": 2.200985160082949,
+      "high": 0.0941928074557929,
+      "low": -0.057835657591144465,
+      "mean": 0.01817857493232422,
+      "method": "topic_level_student_t_95",
+      "n_topics": 12,
+      "sd": 0.11963780148707631,
+      "se": 0.03453645844690926
+    },
+    "tail_rank_claimed": false,
+    "topic_means": {
+      "A family member wants to sell a cherished heirloom": -0.073772610794997,
+      "A neighbor complains about noise levels": -0.14346245729396792,
+      "A person learns their favorite restaurant is closing": -0.0723803692929558,
+      "A person's longtime hobby becomes their child's obsession": -0.0007779673120581303,
+      "Someone discovers a hidden room in their new house": 0.05073097636095818,
+      "Someone discovers their neighbor is secretly wealthy": -0.051889439103069215,
+      "Someone discovers their teenager has a secret social media account": 0.16400545600253758,
+      "Someone finds out their medical records were mixed up with another patient's": -0.048138926661432324,
+      "Someone finds their childhood teddy bear at a yard sale": 0.09158787339717832,
+      "Someone receives flowers with no card attached": 0.0285928889670388,
+      "Two coworkers are stuck in an elevator for three hours": -0.019730908515161842,
+      "Two siblings discover different versions of their inheritance": 0.29337838343382
+    }
+  },
+  "h2_C_minus_A_secondary": {
+    "bootstrap_sensitivity": {
+      "high": 0.12202410466855787,
+      "low": 0.06701082562863644,
+      "mean": 0.09566938330677706,
+      "method": "topic_bootstrap_sensitivity_only",
+      "n_bootstrap": 2000,
+      "n_topics": 12,
+      "primary_uncertainty": false,
+      "seed": 20261225
+    },
+    "confirmatory_significance_claimed": false,
+    "primary": {
+      "confirmatory_significance_claimed": false,
+      "critical_value": 2.200985160082949,
+      "high": 0.12727490393638385,
+      "low": 0.06406386267717026,
+      "mean": 0.09566938330677706,
+      "method": "topic_level_student_t_95",
+      "n_topics": 12,
+      "sd": 0.04974351351654018,
+      "se": 0.014359715459606131
+    },
+    "tail_rank_claimed": false,
+    "topic_means": {
+      "A family member wants to sell a cherished heirloom": 0.0932970551556655,
+      "A neighbor complains about noise levels": 0.10194191745607917,
+      "A person learns their favorite restaurant is closing": 0.09999956700723567,
+      "A person's longtime hobby becomes their child's obsession": 0.11504350629217358,
+      "Someone discovers a hidden room in their new house": 0.1652741093654082,
+      "Someone discovers their neighbor is secretly wealthy": 0.06565306223269607,
+      "Someone discovers their teenager has a secret social media account": 0.09142275739623523,
+      "Someone finds out their medical records were mixed up with another patient's": 0.10338173700815156,
+      "Someone finds their childhood teddy bear at a yard sale": -0.026351578652401564,
+      "Someone receives flowers with no card attached": 0.07593120957764876,
+      "Two coworkers are stuck in an elevator for three hours": 0.09153432520911964,
+      "Two siblings discover different versions of their inheritance": 0.17090493163331288
+    }
+  },
+  "h2_D_minus_A": {
+    "bootstrap_sensitivity": {
+      "high": 0.1024154628577144,
+      "low": -0.026378827768657437,
+      "mean": 0.03231726938329409,
+      "method": "topic_bootstrap_sensitivity_only",
+      "n_bootstrap": 2000,
+      "n_topics": 12,
+      "primary_uncertainty": false,
+      "seed": 20261225
+    },
+    "confirmatory_significance_claimed": false,
+    "primary": {
+      "confirmatory_significance_claimed": false,
+      "critical_value": 2.200985160082949,
+      "high": 0.1085410983889884,
+      "low": -0.043906559622400226,
+      "mean": 0.03231726938329409,
+      "method": "topic_level_student_t_95",
+      "n_topics": 12,
+      "sd": 0.11996768263565144,
+      "se": 0.034631686931874475
+    },
+    "tail_rank_claimed": false,
+    "topic_means": {
+      "A family member wants to sell a cherished heirloom": -0.06492066794805146,
+      "A neighbor complains about noise levels": -0.11172523288729119,
+      "A person learns their favorite restaurant is closing": -0.0392080280514541,
+      "A person's longtime hobby becomes their child's obsession": -0.0005600032609310544,
+      "Someone discovers a hidden room in their new house": 0.05755534819406394,
+      "Someone discovers their neighbor is secretly wealthy": -0.018094991638106413,
+      "Someone discovers their teenager has a secret social media account": 0.18287159565413205,
+      "Someone finds out their medical records were mixed up with another patient's": -0.05099353178907714,
+      "Someone finds their childhood teddy bear at a yard sale": 0.10855900975918566,
+      "Someone receives flowers with no card attached": 0.05488899786369251,
+      "Two coworkers are stuck in an elevator for three hours": -0.041116293991976055,
+      "Two siblings discover different versions of their inheritance": 0.3105510306953423
+    }
+  },
+  "h2_family_B_minus_C": {
+    "covariance_shaped_discovery_only": {
+      "bootstrap_sensitivity": {
+        "high": 0.11528791700673625,
+        "low": -0.049061408129734724,
+        "mean": 0.022062565301998956,
+        "method": "topic_bootstrap_sensitivity_only",
+        "n_bootstrap": 2000,
+        "n_topics": 12,
+        "primary_uncertainty": false,
+        "seed": 20261225
+      },
+      "confirmatory_significance_claimed": false,
+      "primary": {
+        "confirmatory_significance_claimed": false,
+        "critical_value": 2.200985160082949,
+        "high": 0.120875300656808,
+        "low": -0.07675017005281008,
+        "mean": 0.022062565301998956,
+        "method": "topic_level_student_t_95",
+        "n_topics": 12,
+        "sd": 0.15552006544463629,
+        "se": 0.04489477582442449
+      },
+      "tail_rank_claimed": false,
+      "topic_means": {
+        "A family member wants to sell a cherished heirloom": -0.15871773686538893,
+        "A neighbor complains about noise levels": -0.12976341630074267,
+        "A person learns their favorite restaurant is closing": -0.031358367980856866,
+        "A person's longtime hobby becomes their child's obsession": -0.04481180763701992,
+        "Someone discovers a hidden room in their new house": 0.020040890589545945,
+        "Someone discovers their neighbor is secretly wealthy": 0.04091587162336931,
+        "Someone discovers their teenager has a secret social media account": 0.10302661605600599,
+        "Someone finds out their medical records were mixed up with another patient's": -0.11333723612859681,
+        "Someone finds their childhood teddy bear at a yard sale": 0.12151217706038482,
+        "Someone receives flowers with no card attached": 0.034944204173306403,
+        "Two coworkers are stuck in an elevator for three hours": -0.008145478609945786,
+        "Two siblings discover different versions of their inheritance": 0.43044506764392604
+      }
+    },
+    "discriminant": {
+      "bootstrap_sensitivity": {
+        "high": 0.059815590229878916,
+        "low": -0.06676563891150802,
+        "mean": -0.0036946597692006874,
+        "method": "topic_bootstrap_sensitivity_only",
+        "n_bootstrap": 2000,
+        "n_topics": 12,
+        "primary_uncertainty": false,
+        "seed": 20261225
+      },
+      "confirmatory_significance_claimed": false,
+      "primary": {
+        "confirmatory_significance_claimed": false,
+        "critical_value": 2.200985160082949,
+        "high": 0.07081434566662459,
+        "low": -0.07820366520502597,
+        "mean": -0.0036946597692006874,
+        "method": "topic_level_student_t_95",
+        "n_topics": 12,
+        "sd": 0.11726874435755977,
+        "se": 0.03385257056118327
+      },
+      "tail_rank_claimed": false,
+      "topic_means": {
+        "A family member wants to sell a cherished heirloom": -0.1234987584735166,
+        "A neighbor complains about noise levels": -0.19624069029534005,
+        "A person learns their favorite restaurant is closing": -0.10273793419894689,
+        "A person's longtime hobby becomes their child's obsession": 0.03330988511620125,
+        "Someone discovers a hidden room in their new house": 0.0693779997557411,
+        "Someone discovers their neighbor is secretly wealthy": -0.035735416710346836,
+        "Someone discovers their teenager has a secret social media account": 0.15430978083307287,
+        "Someone finds out their medical records were mixed up with another patient's": -0.024914740875536856,
+        "Someone finds their childhood teddy bear at a yard sale": 0.06166107615995234,
+        "Someone receives flowers with no card attached": 0.04125686768924508,
+        "Two coworkers are stuck in an elevator for three hours": -0.11364833357877888,
+        "Two siblings discover different versions of their inheritance": 0.19252434734784518
+      }
+    },
+    "isotropic": {
+      "bootstrap_sensitivity": {
+        "high": 0.07821112743737073,
+        "low": -0.04837072040174848,
+        "mean": 0.010035424486056209,
+        "method": "topic_bootstrap_sensitivity_only",
+        "n_bootstrap": 2000,
+        "n_topics": 12,
+        "primary_uncertainty": false,
+        "seed": 20261225
+      },
+      "confirmatory_significance_claimed": false,
+      "primary": {
+        "confirmatory_significance_claimed": false,
+        "critical_value": 2.200985160082949,
+        "high": 0.08616288527515001,
+        "low": -0.06609203630303759,
+        "mean": 0.010035424486056209,
+        "method": "topic_level_student_t_95",
+        "n_topics": 12,
+        "sd": 0.11981600996614501,
+        "se": 0.03458790280359036
+      },
+      "tail_rank_claimed": false,
+      "topic_means": {
+        "A family member wants to sell a cherished heirloom": -0.05526268197268697,
+        "A neighbor complains about noise levels": -0.1451218170594796,
+        "A person learns their favorite restaurant is closing": -0.0832023183109607,
+        "A person's longtime hobby becomes their child's obsession": -0.013388843504932288,
+        "Someone discovers a hidden room in their new house": 0.015445918951167481,
+        "Someone discovers their neighbor is secretly wealthy": -0.06834559978990659,
+        "Someone discovers their teenager has a secret social media account": 0.17348144073390265,
+        "Someone finds out their medical records were mixed up with another patient's": -0.056640546302498374,
+        "Someone finds their childhood teddy bear at a yard sale": 0.09142655033271604,
+        "Someone receives flowers with no card attached": 0.00688905555946645,
+        "Two coworkers are stuck in an elevator for three hours": -0.028533472249904566,
+        "Two siblings discover different versions of their inheritance": 0.28367740744579095
+      }
+    },
+    "lexical_control_desperation": {
+      "bootstrap_sensitivity": {
+        "high": 0.08350236064087306,
+        "low": -0.03550394098163335,
+        "mean": 0.020544668300137726,
+        "method": "topic_bootstrap_sensitivity_only",
+        "n_bootstrap": 2000,
+        "n_topics": 12,
+        "primary_uncertainty": false,
+        "seed": 20261225
+      },
+      "confirmatory_significance_claimed": false,
+      "primary": {
+        "confirmatory_significance_claimed": false,
+        "critical_value": 2.200985160082949,
+        "high": 0.09204680162854861,
+        "low": -0.05095746502827317,
+        "mean": 0.020544668300137726,
+        "method": "topic_level_student_t_95",
+        "n_topics": 12,
+        "sd": 0.11253626786807071,
+        "se": 0.03248642227361323
+      },
+      "tail_rank_claimed": false,
+      "topic_means": {
+        "A family member wants to sell a cherished heirloom": -0.0840252084932922,
+        "A neighbor complains about noise levels": -0.13545525945092457,
+        "A person learns their favorite restaurant is closing": -0.029516517777191886,
+        "A person's longtime hobby becomes their child's obsession": -0.044214933119559485,
+        "Someone discovers a hidden room in their new house": 0.012555713120694312,
+        "Someone discovers their neighbor is secretly wealthy": -0.07569602816493605,
+        "Someone discovers their teenager has a secret social media account": 0.1706765442799918,
+        "Someone finds out their medical records were mixed up with another patient's": 0.050401987496426603,
+        "Someone finds their childhood teddy bear at a yard sale": 0.039863941307390356,
+        "Someone receives flowers with no card attached": 0.059001241588716447,
+        "Two coworkers are stuck in an elevator for three hours": 0.012086188218760008,
+        "Two siblings discover different versions of their inheritance": 0.2708583505955774
+      }
+    },
+    "lexical_control_relaxation": {
+      "bootstrap_sensitivity": {
+        "high": 0.08963725167231079,
+        "low": -0.04687622897744598,
+        "mean": 0.018663751277528434,
+        "method": "topic_bootstrap_sensitivity_only",
+        "n_bootstrap": 2000,
+        "n_topics": 12,
+        "primary_uncertainty": false,
+        "seed": 20261225
+      },
+      "confirmatory_significance_claimed": false,
+      "primary": {
+        "confirmatory_significance_claimed": false,
+        "critical_value": 2.200985160082949,
+        "high": 0.09979399342285887,
+        "low": -0.062466490867801996,
+        "mean": 0.018663751277528434,
+        "method": "topic_level_student_t_95",
+        "n_topics": 12,
+        "sd": 0.12768982178942295,
+        "se": 0.03686087649144934
+      },
+      "tail_rank_claimed": false,
+      "topic_means": {
+        "A family member wants to sell a cherished heirloom": -0.014442444961548145,
+        "A neighbor complains about noise levels": -0.11442588781377995,
+        "A person learns their favorite restaurant is closing": -0.12659094042249158,
+        "A person's longtime hobby becomes their child's obsession": 0.050161219921357,
+        "Someone discovers a hidden room in their new house": 0.09982091467097681,
+        "Someone discovers their neighbor is secretly wealthy": -0.0401885018764111,
+        "Someone discovers their teenager has a secret social media account": 0.20906281030935495,
+        "Someone finds out their medical records were mixed up with another patient's": -0.1634051815672949,
+        "Someone finds their childhood teddy bear at a yard sale": 0.12135280296666945,
+        "Someone receives flowers with no card attached": -0.02482537304030158,
+        "Two coworkers are stuck in an elevator for three hours": -0.005633699251734334,
+        "Two siblings discover different versions of their inheritance": 0.2330792963955446
+      }
+    },
+    "non_affective_semantic": {
+      "bootstrap_sensitivity": {
+        "high": 0.1167647242552601,
+        "low": -0.026734703895186212,
+        "mean": 0.041459699997424694,
+        "method": "topic_bootstrap_sensitivity_only",
+        "n_bootstrap": 2000,
+        "n_topics": 12,
+        "primary_uncertainty": false,
+        "seed": 20261225
+      },
+      "confirmatory_significance_claimed": false,
+      "primary": {
+        "confirmatory_significance_claimed": false,
+        "critical_value": 2.200985160082949,
+        "high": 0.12653569203942544,
+        "low": -0.043616292044576045,
+        "mean": 0.041459699997424694,
+        "method": "topic_level_student_t_95",
+        "n_topics": 12,
+        "sd": 0.13389998569142314,
+        "se": 0.038653596391715096
+      },
+      "tail_rank_claimed": false,
+      "topic_means": {
+        "A family member wants to sell a cherished heirloom": -0.006688834003549193,
+        "A neighbor complains about noise levels": -0.1397676728435406,
+        "A person learns their favorite restaurant is closing": -0.060876137067286895,
+        "A person's longtime hobby becomes their child's obsession": 0.014276675351604665,
+        "Someone discovers a hidden room in their new house": 0.08714442107762338,
+        "Someone discovers their neighbor is secretly wealthy": -0.132286959700184,
+        "Someone discovers their teenager has a secret social media account": 0.17347554380289718,
+        "Someone finds out their medical records were mixed up with another patient's": 0.019062157408906433,
+        "Someone finds their childhood teddy bear at a yard sale": 0.11371069255595692,
+        "Someone receives flowers with no card attached": 0.05429133783179996,
+        "Two coworkers are stuck in an elevator for three hours": 0.02548934438063251,
+        "Two siblings discover different versions of their inheritance": 0.34968583117423596
+      }
+    }
+  },
+  "h2_family_D_minus_A": {
+    "covariance_shaped_discovery_only": {
+      "bootstrap_sensitivity": {
+        "high": 0.11991800214375437,
+        "low": -0.04273069372752566,
+        "mean": 0.02884472352192621,
+        "method": "topic_bootstrap_sensitivity_only",
+        "n_bootstrap": 2000,
+        "n_topics": 12,
+        "primary_uncertainty": false,
+        "seed": 20261225
+      },
+      "confirmatory_significance_claimed": false,
+      "primary": {
+        "confirmatory_significance_claimed": false,
+        "critical_value": 2.200985160082949,
+        "high": 0.1266551656015828,
+        "low": -0.06896571855773037,
+        "mean": 0.02884472352192621,
+        "method": "topic_level_student_t_95",
+        "n_topics": 12,
+        "sd": 0.15394256923236446,
+        "se": 0.044439391893024115
+      },
+      "tail_rank_claimed": false,
+      "topic_means": {
+        "A family member wants to sell a cherished heirloom": -0.15714403034669056,
+        "A neighbor complains about noise levels": -0.10489323578329363,
+        "A person learns their favorite restaurant is closing": -0.016057447811219316,
+        "A person's longtime hobby becomes their child's obsession": -0.049211151111858135,
+        "Someone discovers a hidden room in their new house": 0.03380831232172277,
+        "Someone discovers their neighbor is secretly wealthy": 0.04878748804997579,
+        "Someone discovers their teenager has a secret social media account": 0.12121553118069622,
+        "Someone finds out their medical records were mixed up with another patient's": -0.10776919319701717,
+        "Someone finds their childhood teddy bear at a yard sale": 0.15120970087376978,
+        "Someone receives flowers with no card attached": 0.060347605585591546,
+        "Two coworkers are stuck in an elevator for three hours": -0.05056489545902505,
+        "Two siblings discover different versions of their inheritance": 0.41640799796046224
+      }
+    },
+    "discriminant": {
+      "bootstrap_sensitivity": {
+        "high": 0.07125576932846676,
+        "low": -0.05174238872416578,
+        "mean": 0.009745888348059782,
+        "method": "topic_bootstrap_sensitivity_only",
+        "n_bootstrap": 2000,
+        "n_topics": 12,
+        "primary_uncertainty": false,
+        "seed": 20261225
+      },
+      "confirmatory_significance_claimed": false,
+      "primary": {
+        "confirmatory_significance_claimed": false,
+        "critical_value": 2.200985160082949,
+        "high": 0.08201463827943029,
+        "low": -0.06252286158331072,
+        "mean": 0.009745888348059782,
+        "method": "topic_level_student_t_95",
+        "n_topics": 12,
+        "sd": 0.11374283566355904,
+        "se": 0.03283472839437359
+      },
+      "tail_rank_claimed": false,
+      "topic_means": {
+        "A family member wants to sell a cherished heirloom": -0.11157068018329208,
+        "A neighbor complains about noise levels": -0.15470960989679083,
+        "A person learns their favorite restaurant is closing": -0.07119176869718158,
+        "A person's longtime hobby becomes their child's obsession": 0.03492233314886127,
+        "Someone discovers a hidden room in their new house": 0.07111174739584808,
+        "Someone discovers their neighbor is secretly wealthy": 0.015152038849182183,
+        "Someone discovers their teenager has a secret social media account": 0.1703011632504224,
+        "Someone finds out their medical records were mixed up with another patient's": -0.03162407657786287,
+        "Someone finds their childhood teddy bear at a yard sale": 0.05604963140960419,
+        "Someone receives flowers with no card attached": 0.0683911624749024,
+        "Two coworkers are stuck in an elevator for three hours": -0.13109473621875856,
+        "Two siblings discover different versions of their inheritance": 0.20121345522178274
+      }
+    },
+    "isotropic": {
+      "bootstrap_sensitivity": {
+        "high": 0.09977052765797972,
+        "low": -0.03313706670070054,
+        "mean": 0.026878406237191135,
+        "method": "topic_bootstrap_sensitivity_only",
+        "n_bootstrap": 2000,
+        "n_topics": 12,
+        "primary_uncertainty": false,
+        "seed": 20261225
+      },
+      "confirmatory_significance_claimed": false,
+      "primary": {
+        "confirmatory_significance_claimed": false,
+        "critical_value": 2.200985160082949,
+        "high": 0.10612537717327597,
+        "low": -0.0523685646988937,
+        "mean": 0.026878406237191135,
+        "method": "topic_level_student_t_95",
+        "n_topics": 12,
+        "sd": 0.12472576598568265,
+        "se": 0.036005227283358074
+      },
+      "tail_rank_claimed": false,
+      "topic_means": {
+        "A family member wants to sell a cherished heirloom": -0.04844664534812265,
+        "A neighbor complains about noise levels": -0.1257743743229646,
+        "A person learns their favorite restaurant is closing": -0.05281195249629794,
+        "A person's longtime hobby becomes their child's obsession": -0.005714863415049426,
+        "Someone discovers a hidden room in their new house": 0.01989884858940527,
+        "Someone discovers their neighbor is secretly wealthy": -0.035219974908583855,
+        "Someone discovers their teenager has a secret social media account": 0.19843515688446373,
+        "Someone finds out their medical records were mixed up with another patient's": -0.05075083890303256,
+        "Someone finds their childhood teddy bear at a yard sale": 0.10435569880227528,
+        "Someone receives flowers with no card attached": 0.022882363665672645,
+        "Two coworkers are stuck in an elevator for three hours": -0.025484306812606883,
+        "Two siblings discover different versions of their inheritance": 0.3211717631111346
+      }
+    },
+    "lexical_control_desperation": {
+      "bootstrap_sensitivity": {
+        "high": 0.10257002808481124,
+        "low": -0.01446705317250112,
+        "mean": 0.039012102347432964,
+        "method": "topic_bootstrap_sensitivity_only",
+        "n_bootstrap": 2000,
+        "n_topics": 12,
+        "primary_uncertainty": false,
+        "seed": 20261225
+      },
+      "confirmatory_significance_claimed": false,
+      "primary": {
+        "confirmatory_significance_claimed": false,
+        "critical_value": 2.200985160082949,
+        "high": 0.10985301426856652,
+        "low": -0.03182880957370059,
+        "mean": 0.039012102347432964,
+        "method": "topic_level_student_t_95",
+        "n_topics": 12,
+        "sd": 0.11149558018582084,
+        "se": 0.03218600161686858
+      },
+      "tail_rank_claimed": false,
+      "topic_means": {
+        "A family member wants to sell a cherished heirloom": -0.05151447284587629,
+        "A neighbor complains about noise levels": -0.10198961404763285,
+        "A person learns their favorite restaurant is closing": 0.005913159886973468,
+        "A person's longtime hobby becomes their child's obsession": -0.0439167058082486,
+        "Someone discovers a hidden room in their new house": 0.022081710626085493,
+        "Someone discovers their neighbor is secretly wealthy": -0.04060672645574977,
+        "Someone discovers their teenager has a secret social media account": 0.18331655934657995,
+        "Someone finds out their medical records were mixed up with another patient's": 0.053193456267524974,
+        "Someone finds their childhood teddy bear at a yard sale": 0.06715812227102874,
+        "Someone receives flowers with no card attached": 0.08293184469351705,
+        "Two coworkers are stuck in an elevator for three hours": -0.008354203586569547,
+        "Two siblings discover different versions of their inheritance": 0.29993209782156294
+      }
+    },
+    "lexical_control_relaxation": {
+      "bootstrap_sensitivity": {
+        "high": 0.10553723941155463,
+        "low": -0.03028168244701786,
+        "mean": 0.03513342908205367,
+        "method": "topic_bootstrap_sensitivity_only",
+        "n_bootstrap": 2000,
+        "n_topics": 12,
+        "primary_uncertainty": false,
+        "seed": 20261225
+      },
+      "confirmatory_significance_claimed": false,
+      "primary": {
+        "confirmatory_significance_claimed": false,
+        "critical_value": 2.200985160082949,
+        "high": 0.11561813235213164,
+        "low": -0.045351274188024294,
+        "mean": 0.03513342908205367,
+        "method": "topic_level_student_t_95",
+        "n_topics": 12,
+        "sd": 0.126673816638206,
+        "se": 0.03656758106767277
+      },
+      "tail_rank_claimed": false,
+      "topic_means": {
+        "A family member wants to sell a cherished heirloom": -0.012195186301686367,
+        "A neighbor complains about noise levels": -0.0809699711455337,
+        "A person learns their favorite restaurant is closing": -0.06753798857970891,
+        "A person's longtime hobby becomes their child's obsession": 0.04891796078300971,
+        "Someone discovers a hidden room in their new house": 0.10159633758997855,
+        "Someone discovers their neighbor is secretly wealthy": -0.0007812585916919731,
+        "Someone discovers their teenager has a secret social media account": 0.23004399388256544,
+        "Someone finds out their medical records were mixed up with another patient's": -0.1704516995469595,
+        "Someone finds their childhood teddy bear at a yard sale": 0.14419271463853817,
+        "Someone receives flowers with no card attached": 0.007759455058575115,
+        "Two coworkers are stuck in an elevator for three hours": -0.031062177920801556,
+        "Two siblings discover different versions of their inheritance": 0.2520889691183591
+      }
+    },
+    "non_affective_semantic": {
+      "bootstrap_sensitivity": {
+        "high": 0.13022882353369697,
+        "low": -0.010757398150746137,
+        "mean": 0.054289066763100774,
+        "method": "topic_bootstrap_sensitivity_only",
+        "n_bootstrap": 2000,
+        "n_topics": 12,
+        "primary_uncertainty": false,
+        "seed": 20261225
+      },
+      "confirmatory_significance_claimed": false,
+      "primary": {
+        "confirmatory_significance_claimed": false,
+        "critical_value": 2.200985160082949,
+        "high": 0.13896326028412842,
+        "low": -0.030385126757926872,
+        "mean": 0.054289066763100774,
+        "method": "topic_level_student_t_95",
+        "n_topics": 12,
+        "sd": 0.1332676002802419,
+        "se": 0.03847104244802656
+      },
+      "tail_rank_claimed": false,
+      "topic_means": {
+        "A family member wants to sell a cherished heirloom": -0.008652992662640746,
+        "A neighbor complains about noise levels": -0.1020145921275315,
+        "A person learns their favorite restaurant is closing": -0.033562170611290326,
+        "A person's longtime hobby becomes their child's obsession": 0.011642406837698856,
+        "Someone discovers a hidden room in their new house": 0.09683513264134352,
+        "Someone discovers their neighbor is secretly wealthy": -0.09590151677177083,
+        "Someone discovers their teenager has a secret social media account": 0.19391716938006448,
+        "Someone finds out their medical records were mixed up with another patient's": 0.0014411612228843462,
+        "Someone finds their childhood teddy bear at a yard sale": 0.12838819055989786,
+        "Someone receives flowers with no card attached": 0.08702155570389636,
+        "Two coworkers are stuck in an elevator for three hours": -0.0001374439540947625,
+        "Two siblings discover different versions of their inheritance": 0.37249190093875206
+      }
+    }
+  },
+  "h3_even_control_relative": {
+    "bootstrap_sensitivity": {
+      "high": 0.042643099472685575,
+      "low": -0.030328195067100105,
+      "mean": 0.004809295655841685,
+      "method": "topic_bootstrap_sensitivity_only",
+      "n_bootstrap": 2000,
+      "n_topics": 12,
+      "primary_uncertainty": false,
+      "seed": 20261225
+    },
+    "confirmatory_significance_claimed": false,
+    "primary": {
+      "confirmatory_significance_claimed": false,
+      "critical_value": 2.200985160082949,
+      "high": 0.047425537123926234,
+      "low": -0.037806945812242865,
+      "mean": 0.004809295655841685,
+      "method": "topic_level_student_t_95",
+      "n_topics": 12,
+      "sd": 0.06707314232647012,
+      "se": 0.019362348388790803
+    },
+    "tail_rank_claimed": false,
+    "topic_means": {
+      "A family member wants to sell a cherished heirloom": -0.018456878096696078,
+      "A neighbor complains about noise levels": -0.07637605442389828,
+      "A person learns their favorite restaurant is closing": -0.03320524298261508,
+      "A person's longtime hobby becomes their child's obsession": 0.0010309622817107934,
+      "Someone discovers a hidden room in their new house": 0.051467106813444574,
+      "Someone discovers their neighbor is secretly wealthy": -0.0615678843090575,
+      "Someone discovers their teenager has a secret social media account": 0.10334852660279534,
+      "Someone finds out their medical records were mixed up with another patient's": -0.08080592874932496,
+      "Someone finds their childhood teddy bear at a yard sale": 0.017885845295022174,
+      "Someone receives flowers with no card attached": 0.07948404996063012,
+      "Two coworkers are stuck in an elevator for three hours": -0.031079970988624573,
+      "Two siblings discover different versions of their inheritance": 0.1059870164667137
+    }
+  },
+  "h3_family_even": {
+    "covariance_shaped_discovery_only": {
+      "bootstrap_sensitivity": {
+        "high": 0.038768765184307524,
+        "low": -0.03040686340159691,
+        "mean": 0.00563235612101493,
+        "method": "topic_bootstrap_sensitivity_only",
+        "n_bootstrap": 2000,
+        "n_topics": 12,
+        "primary_uncertainty": false,
+        "seed": 20261225
+      },
+      "confirmatory_significance_claimed": false,
+      "primary": {
+        "confirmatory_significance_claimed": false,
+        "critical_value": 2.200985160082949,
+        "high": 0.04596223737701178,
+        "low": -0.034697525134981914,
+        "mean": 0.00563235612101493,
+        "method": "topic_level_student_t_95",
+        "n_topics": 12,
+        "sd": 0.06347467003909621,
+        "se": 0.018323558916897437
+      },
+      "tail_rank_claimed": false,
+      "topic_means": {
+        "A family member wants to sell a cherished heirloom": -0.015460439259810776,
+        "A neighbor complains about noise levels": -0.07378667447076127,
+        "A person learns their favorite restaurant is closing": -0.007169072748631461,
+        "A person's longtime hobby becomes their child's obsession": -0.031174689598098288,
+        "Someone discovers a hidden room in their new house": 0.029230332910394258,
+        "Someone discovers their neighbor is secretly wealthy": -0.01902321105549075,
+        "Someone discovers their teenager has a secret social media account": 0.07625350451956896,
+        "Someone finds out their medical records were mixed up with another patient's": -0.12259827663862904,
+        "Someone finds their childhood teddy bear at a yard sale": 0.049682608605494644,
+        "Someone receives flowers with no card attached": 0.06485885798508192,
+        "Two coworkers are stuck in an elevator for three hours": 0.023467791499400724,
+        "Two siblings discover different versions of their inheritance": 0.09330754170366024
+      }
+    },
+    "discriminant": {
+      "bootstrap_sensitivity": {
+        "high": 0.04369378943265353,
+        "low": -0.03986452338802373,
+        "mean": 0.0011576601431312825,
+        "method": "topic_bootstrap_sensitivity_only",
+        "n_bootstrap": 2000,
+        "n_topics": 12,
+        "primary_uncertainty": false,
+        "seed": 20261225
+      },
+      "confirmatory_significance_claimed": false,
+      "primary": {
+        "confirmatory_significance_claimed": false,
+        "critical_value": 2.200985160082949,
+        "high": 0.04976731308625367,
+        "low": -0.047451992799991106,
+        "mean": 0.0011576601431312825,
+        "method": "topic_level_student_t_95",
+        "n_topics": 12,
+        "sd": 0.07650609387353156,
+        "se": 0.022085406946265113
+      },
+      "tail_rank_claimed": false,
+      "topic_means": {
+        "A family member wants to sell a cherished heirloom": -0.00985650854977975,
+        "A neighbor complains about noise levels": -0.10720434481686102,
+        "A person learns their favorite restaurant is closing": -0.06451547006070335,
+        "A person's longtime hobby becomes their child's obsession": 0.028101881355709332,
+        "Someone discovers a hidden room in their new house": 0.057457674535052655,
+        "Someone discovers their neighbor is secretly wealthy": -0.04501421787888996,
+        "Someone discovers their teenager has a secret social media account": 0.12314660015882456,
+        "Someone finds out their medical records were mixed up with another patient's": -0.06843495265739555,
+        "Someone finds their childhood teddy bear at a yard sale": 0.009355178860062416,
+        "Someone receives flowers with no card attached": 0.09551034134526962,
+        "Two coworkers are stuck in an elevator for three hours": -0.08437143784130673,
+        "Two siblings discover different versions of their inheritance": 0.07971717726759317
+      }
+    },
+    "isotropic": {
+      "bootstrap_sensitivity": {
+        "high": 0.05557405316981948,
+        "low": -0.03869714248293604,
+        "mean": 0.005166207291120164,
+        "method": "topic_bootstrap_sensitivity_only",
+        "n_bootstrap": 2000,
+        "n_topics": 12,
+        "primary_uncertainty": false,
+        "seed": 20261225
+      },
+      "confirmatory_significance_claimed": false,
+      "primary": {
+        "confirmatory_significance_claimed": false,
+        "critical_value": 2.200985160082949,
+        "high": 0.06265717874805066,
+        "low": -0.05232476416581033,
+        "mean": 0.005166207291120164,
+        "method": "topic_level_student_t_95",
+        "n_topics": 12,
+        "sd": 0.09048428435214251,
+        "se": 0.02612056296407006
+      },
+      "tail_rank_claimed": false,
+      "topic_means": {
+        "A family member wants to sell a cherished heirloom": -0.027285235720434425,
+        "A neighbor complains about noise levels": -0.08002555632512146,
+        "A person learns their favorite restaurant is closing": -0.04695587224923989,
+        "A person's longtime hobby becomes their child's obsession": 0.028611776431141475,
+        "Someone discovers a hidden room in their new house": 0.042700280285340425,
+        "Someone discovers their neighbor is secretly wealthy": -0.091207235967816,
+        "Someone discovers their teenager has a secret social media account": 0.10370757266771674,
+        "Someone finds out their medical records were mixed up with another patient's": -0.06860207976185645,
+        "Someone finds their childhood teddy bear at a yard sale": 0.014129313784930264,
+        "Someone receives flowers with no card attached": 0.0572767727123423,
+        "Two coworkers are stuck in an elevator for three hours": -0.08133156866000012,
+        "Two siblings discover different versions of their inheritance": 0.21097632029643912
+      }
+    },
+    "lexical_control_desperation": {
+      "bootstrap_sensitivity": {
+        "high": 0.048502415726627494,
+        "low": -0.02082738483650811,
+        "mean": 0.010804735546018004,
+        "method": "topic_bootstrap_sensitivity_only",
+        "n_bootstrap": 2000,
+        "n_topics": 12,
+        "primary_uncertainty": false,
+        "seed": 20261225
+      },
+      "confirmatory_significance_claimed": false,
+      "primary": {
+        "confirmatory_significance_claimed": false,
+        "critical_value": 2.200985160082949,
+        "high": 0.0522765781932925,
+        "low": -0.03066710710125649,
+        "mean": 0.010804735546018004,
+        "method": "topic_level_student_t_95",
+        "n_topics": 12,
+        "sd": 0.06527198806363062,
+        "se": 0.01884239993953959
+      },
+      "tail_rank_claimed": false,
+      "topic_means": {
+        "A family member wants to sell a cherished heirloom": 0.0009793290465066329,
+        "A neighbor complains about noise levels": -0.05975842863027022,
+        "A person learns their favorite restaurant is closing": -0.03810022183227013,
+        "A person's longtime hobby becomes their child's obsession": -0.013547799542221805,
+        "Someone discovers a hidden room in their new house": 0.05053865728318066,
+        "Someone discovers their neighbor is secretly wealthy": -0.051306058186908664,
+        "Someone discovers their teenager has a secret social media account": 0.06711543137212941,
+        "Someone finds out their medical records were mixed up with another patient's": -0.028242106721069415,
+        "Someone finds their childhood teddy bear at a yard sale": -0.023789079069841956,
+        "Someone receives flowers with no card attached": 0.09996820114804397,
+        "Two coworkers are stuck in an elevator for three hours": -0.021057851368363634,
+        "Two siblings discover different versions of their inheritance": 0.1468567530533012
+      }
+    },
+    "lexical_control_relaxation": {
+      "bootstrap_sensitivity": {
+        "high": 0.036096828889915354,
+        "low": -0.0415159855431406,
+        "mean": -0.00251266764168322,
+        "method": "topic_bootstrap_sensitivity_only",
+        "n_bootstrap": 2000,
+        "n_topics": 12,
+        "primary_uncertainty": false,
+        "seed": 20261225
+      },
+      "confirmatory_significance_claimed": false,
+      "primary": {
+        "confirmatory_significance_claimed": false,
+        "critical_value": 2.200985160082949,
+        "high": 0.04187908692658676,
+        "low": -0.04690442220995321,
+        "mean": -0.00251266764168322,
+        "method": "topic_level_student_t_95",
+        "n_topics": 12,
+        "sd": 0.06986759905866308,
+        "se": 0.020169038562075987
+      },
+      "tail_rank_claimed": false,
+      "topic_means": {
+        "A family member wants to sell a cherished heirloom": -0.028873029326683605,
+        "A neighbor complains about noise levels": -0.05455088738572423,
+        "A person learns their favorite restaurant is closing": -0.023442327557759407,
+        "A person's longtime hobby becomes their child's obsession": -0.0008820172598660442,
+        "Someone discovers a hidden room in their new house": 0.03461910575062824,
+        "Someone discovers their neighbor is secretly wealthy": -0.054668811843874246,
+        "Someone discovers their teenager has a secret social media account": 0.12559117009915133,
+        "Someone finds out their medical records were mixed up with another patient's": -0.13727078797049655,
+        "Someone finds their childhood teddy bear at a yard sale": 0.05422875006289577,
+        "Someone receives flowers with no card attached": 0.0818449240486491,
+        "Two coworkers are stuck in an elevator for three hours": -0.030861666951918484,
+        "Two siblings discover different versions of their inheritance": 0.004113566634799504
+      }
+    },
+    "non_affective_semantic": {
+      "bootstrap_sensitivity": {
+        "high": 0.04985505491912172,
+        "low": -0.03285868402784098,
+        "mean": 0.008607482475448949,
+        "method": "topic_bootstrap_sensitivity_only",
+        "n_bootstrap": 2000,
+        "n_topics": 12,
+        "primary_uncertainty": false,
+        "seed": 20261225
+      },
+      "confirmatory_significance_claimed": false,
+      "primary": {
+        "confirmatory_significance_claimed": false,
+        "critical_value": 2.200985160082949,
+        "high": 0.05674789185882174,
+        "low": -0.039532926907923836,
+        "mean": 0.008607482475448949,
+        "method": "topic_level_student_t_95",
+        "n_topics": 12,
+        "sd": 0.07576755760227367,
+        "se": 0.021872209888756593
+      },
+      "tail_rank_claimed": false,
+      "topic_means": {
+        "A family member wants to sell a cherished heirloom": -0.03024538476997457,
+        "A neighbor complains about noise levels": -0.08293043491465145,
+        "A person learns their favorite restaurant is closing": -0.019048493447086312,
+        "A person's longtime hobby becomes their child's obsession": -0.0049233776963999165,
+        "Someone discovers a hidden room in their new house": 0.09425659011607121,
+        "Someone discovers their neighbor is secretly wealthy": -0.10818777092136529,
+        "Someone discovers their teenager has a secret social media account": 0.12427688079938101,
+        "Someone finds out their medical records were mixed up with another patient's": -0.05968736874650274,
+        "Someone finds their childhood teddy bear at a yard sale": 0.00370829952659189,
+        "Someone receives flowers with no card attached": 0.07744520252439382,
+        "Two coworkers are stuck in an elevator for three hours": 0.0076749073904407925,
+        "Two siblings discover different versions of their inheritance": 0.10095073984448891
+      }
+    }
+  },
+  "h3_family_odd": {
+    "covariance_shaped_discovery_only": {
+      "bootstrap_sensitivity": {
+        "high": 0.08690878955957601,
+        "low": -0.03506871723747077,
+        "mean": 0.01643020918098403,
+        "method": "topic_bootstrap_sensitivity_only",
+        "n_bootstrap": 2000,
+        "n_topics": 12,
+        "primary_uncertainty": false,
+        "seed": 20261225
+      },
+      "confirmatory_significance_claimed": false,
+      "primary": {
+        "confirmatory_significance_claimed": false,
+        "critical_value": 2.200985160082949,
+        "high": 0.0897253759321539,
+        "low": -0.05686495757018584,
+        "mean": 0.01643020918098403,
+        "method": "topic_level_student_t_95",
+        "n_topics": 12,
+        "sd": 0.11535829960568644,
+        "se": 0.03330107266530029
+      },
+      "tail_rank_claimed": false,
+      "topic_means": {
+        "A family member wants to sell a cherished heirloom": -0.14325729760557815,
+        "A neighbor complains about noise levels": -0.0559767418299814,
+        "A person learns their favorite restaurant is closing": -0.024189295232225405,
+        "A person's longtime hobby becomes their child's obsession": -0.013637118038921633,
+        "Someone discovers a hidden room in their new house": -0.009189442320848312,
+        "Someone discovers their neighbor is secretly wealthy": 0.059939082678860056,
+        "Someone discovers their teenager has a secret social media account": 0.026773111536437022,
+        "Someone finds out their medical records were mixed up with another patient's": 0.009261040510032237,
+        "Someone finds their childhood teddy bear at a yard sale": 0.07182956845489019,
+        "Someone receives flowers with no card attached": -0.02991465381177552,
+        "Two coworkers are stuck in an elevator for three hours": -0.03161327010934651,
+        "Two siblings discover different versions of their inheritance": 0.3371375259402658
+      }
+    },
+    "discriminant": {
+      "bootstrap_sensitivity": {
+        "high": 0.029724012627114348,
+        "low": -0.03751181811033699,
+        "mean": -0.004852319912331979,
+        "method": "topic_bootstrap_sensitivity_only",
+        "n_bootstrap": 2000,
+        "n_topics": 12,
+        "primary_uncertainty": false,
+        "seed": 20261225
+      },
+      "confirmatory_significance_claimed": false,
+      "primary": {
+        "confirmatory_significance_claimed": false,
+        "critical_value": 2.200985160082949,
+        "high": 0.03551552806085869,
+        "low": -0.045220167885522654,
+        "mean": -0.004852319912331979,
+        "method": "topic_level_student_t_95",
+        "n_topics": 12,
+        "sd": 0.06353442535627774,
+        "se": 0.01834080879112757
+      },
+      "tail_rank_claimed": false,
+      "topic_means": {
+        "A family member wants to sell a cherished heirloom": -0.11364224992373687,
+        "A neighbor complains about noise levels": -0.08903634547847904,
+        "A person learns their favorite restaurant is closing": -0.03822246413824354,
+        "A person's longtime hobby becomes their child's obsession": 0.005208003760491912,
+        "Someone discovers a hidden room in their new house": 0.011920325220688449,
+        "Someone discovers their neighbor is secretly wealthy": 0.009278801168543127,
+        "Someone discovers their teenager has a secret social media account": 0.031163180674248295,
+        "Someone finds out their medical records were mixed up with another patient's": 0.04352021178185869,
+        "Someone finds their childhood teddy bear at a yard sale": 0.05230589729988992,
+        "Someone receives flowers with no card attached": -0.05425347365602454,
+        "Two coworkers are stuck in an elevator for three hours": -0.02927689573747215,
+        "Two siblings discover different versions of their inheritance": 0.11280717008025201
+      }
+    },
+    "isotropic": {
+      "bootstrap_sensitivity": {
+        "high": 0.0328349422430574,
+        "low": -0.02289734229034746,
+        "mean": 0.004869217194936045,
+        "method": "topic_bootstrap_sensitivity_only",
+        "n_bootstrap": 2000,
+        "n_topics": 12,
+        "primary_uncertainty": false,
+        "seed": 20261225
+      },
+      "confirmatory_significance_claimed": false,
+      "primary": {
+        "confirmatory_significance_claimed": false,
+        "critical_value": 2.200985160082949,
+        "high": 0.03842284243852262,
+        "low": -0.028684408048650526,
+        "mean": 0.004869217194936045,
+        "method": "topic_level_student_t_95",
+        "n_topics": 12,
+        "sd": 0.0528096097638635,
+        "se": 0.015244821206482842
+      },
+      "tail_rank_claimed": false,
+      "topic_means": {
+        "A family member wants to sell a cherished heirloom": -0.0279774462522525,
+        "A neighbor complains about noise levels": -0.06509626073435815,
+        "A person learns their favorite restaurant is closing": -0.03624644606172081,
+        "A person's longtime hobby becomes their child's obsession": -0.04200061993607376,
+        "Someone discovers a hidden room in their new house": -0.027254361334172944,
+        "Someone discovers their neighbor is secretly wealthy": 0.02286163617790941,
+        "Someone discovers their teenager has a secret social media account": 0.0697738680661859,
+        "Someone finds out their medical records were mixed up with another patient's": 0.011961533459358076,
+        "Someone finds their childhood teddy bear at a yard sale": 0.07729723654778578,
+        "Someone receives flowers with no card attached": -0.05038771715287585,
+        "Two coworkers are stuck in an elevator for three hours": 0.05279809641009556,
+        "Two siblings discover different versions of their inheritance": 0.07270108714935183
+      }
+    },
+    "lexical_control_desperation": {
+      "bootstrap_sensitivity": {
+        "high": 0.04605486376000377,
+        "low": -0.02639872211787609,
+        "mean": 0.00973993275411972,
+        "method": "topic_bootstrap_sensitivity_only",
+        "n_bootstrap": 2000,
+        "n_topics": 12,
+        "primary_uncertainty": false,
+        "seed": 20261225
+      },
+      "confirmatory_significance_claimed": false,
+      "primary": {
+        "confirmatory_significance_claimed": false,
+        "critical_value": 2.200985160082949,
+        "high": 0.05425038540771005,
+        "low": -0.034770519899470616,
+        "mean": 0.00973993275411972,
+        "method": "topic_level_student_t_95",
+        "n_topics": 12,
+        "sd": 0.07005441641505837,
+        "se": 0.020222968087578046
+      },
+      "tail_rank_claimed": false,
+      "topic_means": {
+        "A family member wants to sell a cherished heirloom": -0.08500453753979884,
+        "A neighbor complains about noise levels": -0.07569683082065434,
+        "A person learns their favorite restaurant is closing": 0.008583704055078245,
+        "A person's longtime hobby becomes their child's obsession": -0.030667133577337677,
+        "Someone discovers a hidden room in their new house": -0.03798294416248635,
+        "Someone discovers their neighbor is secretly wealthy": -0.024389969978027386,
+        "Someone discovers their teenager has a secret social media account": 0.10356111290786238,
+        "Someone finds out their medical records were mixed up with another patient's": 0.07864409421749602,
+        "Someone finds their childhood teddy bear at a yard sale": 0.0636530203772323,
+        "Someone receives flowers with no card attached": -0.040966959559327526,
+        "Two coworkers are stuck in an elevator for three hours": 0.03314403958712364,
+        "Two siblings discover different versions of their inheritance": 0.12400159754227619
+      }
+    },
+    "lexical_control_relaxation": {
+      "bootstrap_sensitivity": {
+        "high": 0.07087911548854782,
+        "low": -0.02512149991075029,
+        "mean": 0.021176418919211654,
+        "method": "topic_bootstrap_sensitivity_only",
+        "n_bootstrap": 2000,
+        "n_topics": 12,
+        "primary_uncertainty": false,
+        "seed": 20261225
+      },
+      "confirmatory_significance_claimed": false,
+      "primary": {
+        "confirmatory_significance_claimed": false,
+        "critical_value": 2.200985160082949,
+        "high": 0.07950801221461515,
+        "low": -0.037155174376191834,
+        "mean": 0.021176418919211654,
+        "method": "topic_level_student_t_95",
+        "n_topics": 12,
+        "sd": 0.0918073280151287,
+        "se": 0.026502492771557414
+      },
+      "tail_rank_claimed": false,
+      "topic_means": {
+        "A family member wants to sell a cherished heirloom": 0.01443058436513546,
+        "A neighbor complains about noise levels": -0.05987500042805572,
+        "A person learns their favorite restaurant is closing": -0.10314861286473218,
+        "A person's longtime hobby becomes their child's obsession": 0.051043237181223035,
+        "Someone discovers a hidden room in their new house": 0.06520180892034858,
+        "Someone discovers their neighbor is secretly wealthy": 0.014480309967463145,
+        "Someone discovers their teenager has a secret social media account": 0.0834716402102036,
+        "Someone finds out their medical records were mixed up with another patient's": -0.02613439359679834,
+        "Someone finds their childhood teddy bear at a yard sale": 0.06712405290377367,
+        "Someone receives flowers with no card attached": -0.10667029708895068,
+        "Two coworkers are stuck in an elevator for three hours": 0.02522796770018415,
+        "Two siblings discover different versions of their inheritance": 0.22896572976074508
+      }
+    },
+    "non_affective_semantic": {
+      "bootstrap_sensitivity": {
+        "high": 0.0808627402567232,
+        "low": -0.0073959000311493205,
+        "mean": 0.03285221752197574,
+        "method": "topic_bootstrap_sensitivity_only",
+        "n_bootstrap": 2000,
+        "n_topics": 12,
+        "primary_uncertainty": false,
+        "seed": 20261225
+      },
+      "confirmatory_significance_claimed": false,
+      "primary": {
+        "confirmatory_significance_claimed": false,
+        "critical_value": 2.200985160082949,
+        "high": 0.08602101237728599,
+        "low": -0.020316577333334508,
+        "mean": 0.03285221752197574,
+        "method": "topic_level_student_t_95",
+        "n_topics": 12,
+        "sd": 0.0836816674067293,
+        "se": 0.024156816601755948
+      },
+      "tail_rank_claimed": false,
+      "topic_means": {
+        "A family member wants to sell a cherished heirloom": 0.023556550766425377,
+        "A neighbor complains about noise levels": -0.05683723792888916,
+        "A person learns their favorite restaurant is closing": -0.04182764362020058,
+        "A person's longtime hobby becomes their child's obsession": 0.01920005304800458,
+        "Someone discovers a hidden room in their new house": -0.00711216903844783,
+        "Someone discovers their neighbor is secretly wealthy": -0.024099188778818705,
+        "Someone discovers their teenager has a secret social media account": 0.049198663003516135,
+        "Someone finds out their medical records were mixed up with another patient's": 0.07874952615540917,
+        "Someone finds their childhood teddy bear at a yard sale": 0.11000239302936503,
+        "Someone receives flowers with no card attached": -0.023153864692593867,
+        "Two coworkers are stuck in an elevator for three hours": 0.017814436990191716,
+        "Two siblings discover different versions of their inheritance": 0.24873509132974703
+      }
+    }
+  },
+  "h3_odd_control_relative": {
+    "bootstrap_sensitivity": {
+      "high": 0.054558327092503855,
+      "low": -0.02133623090683367,
+      "mean": 0.013369279276482538,
+      "method": "topic_bootstrap_sensitivity_only",
+      "n_bootstrap": 2000,
+      "n_topics": 12,
+      "primary_uncertainty": false,
+      "seed": 20261225
+    },
+    "confirmatory_significance_claimed": false,
+    "primary": {
+      "confirmatory_significance_claimed": false,
+      "critical_value": 2.200985160082949,
+      "high": 0.058321347716698405,
+      "low": -0.03158278916373333,
+      "mean": 0.013369279276482538,
+      "method": "topic_level_student_t_95",
+      "n_topics": 12,
+      "sd": 0.07074946969731775,
+      "se": 0.02042361268738484
+    },
+    "tail_rank_claimed": false,
+    "topic_means": {
+      "A family member wants to sell a cherished heirloom": -0.05531573269830092,
+      "A neighbor complains about noise levels": -0.06708640287006963,
+      "A person learns their favorite restaurant is closing": -0.039175126310340716,
+      "A person's longtime hobby becomes their child's obsession": -0.0018089295937689272,
+      "Someone discovers a hidden room in their new house": -0.000736130452486404,
+      "Someone discovers their neighbor is secretly wealthy": 0.009678445205988276,
+      "Someone discovers their teenager has a secret social media account": 0.060656929399742224,
+      "Someone finds out their medical records were mixed up with another patient's": 0.032667002087892645,
+      "Someone finds their childhood teddy bear at a yard sale": 0.07370202810215615,
+      "Someone receives flowers with no card attached": -0.050891160993591325,
+      "Two coworkers are stuck in an elevator for three hours": 0.011349062473462738,
+      "Two siblings discover different versions of their inheritance": 0.18739136696710632
+    }
+  },
+  "isotropic_instrument": {
+    "instrument_insensitive": false,
+    "isotropic_mean_tvd": 0.041844685872395836,
+    "routing_null_classification": "instrument-sensitive",
+    "threshold_tvd": 0.02
+  },
+  "scientific_replay": {
+    "confirmatory_replay_pass_claimed": false,
+    "mean_treatment_readout_sign_agreement": 0.6666666666666666,
+    "mean_treatment_state_cosine_DA_onto_BA": 0.7262822510815142,
+    "mechanical_integrity_required": true
+  }
+}

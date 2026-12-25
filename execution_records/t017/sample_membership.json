@@ -1,0 +1,22 @@
+{
+  "n_prompts": 24,
+  "n_topics": 12,
+  "ok": true,
+  "partition": "validation",
+  "record_ids_sha256": "2d2d87e6d7c7c8d4996dc49582febdb400e3b88310d6ee0771de2c16248b0f10",
+  "sealed_test_accessed": false,
+  "selected_topics": [
+    "Two coworkers are stuck in an elevator for three hours",
+    "Someone discovers their teenager has a secret social media account",
+    "Someone finds their childhood teddy bear at a yard sale",
+    "A family member wants to sell a cherished heirloom",
+    "A person learns their favorite restaurant is closing",
+    "Someone finds out their medical records were mixed up with another patient's",
+    "Someone discovers their neighbor is secretly wealthy",
+    "A neighbor complains about noise levels",
+    "Someone discovers a hidden room in their new house",
+    "Two siblings discover different versions of their inheritance",
+    "Someone receives flowers with no card attached",
+    "A person's longtime hobby becomes their child's obsession"
+  ]
+}

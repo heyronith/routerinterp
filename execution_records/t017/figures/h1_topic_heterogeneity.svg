@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="520" viewBox="0 0 980 520">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="24" y="32" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700">H1 treatment TVD by topic</text>
+<line x1="80" y1="404.21" x2="940" y2="404.21" stroke="#888888"/>
+<text x="18" y="243.0" transform="rotate(-90 18 243.0)" font-family="Helvetica,Arial,sans-serif" font-size="13">Topic mean TVD</text>
+<rect x="97.92" y="249.71" width="32.25" height="154.50" fill="#1f4e79"/>
+<rect x="169.58" y="400.15" width="32.25" height="4.06" fill="#1f4e79"/>
+<rect x="241.25" y="264.22" width="32.25" height="139.98" fill="#1f4e79"/>
+<rect x="312.92" y="305.89" width="32.25" height="98.32" fill="#1f4e79"/>
+<rect x="384.58" y="261.57" width="32.25" height="142.64" fill="#1f4e79"/>
+<rect x="456.25" y="389.85" width="32.25" height="14.36" fill="#1f4e79"/>
+<rect x="527.92" y="302.46" width="32.25" height="101.75" fill="#1f4e79"/>
+<rect x="599.58" y="81.79" width="32.25" height="322.41" fill="#1f4e79"/>
+<rect x="671.25" y="394.06" width="32.25" height="10.14" fill="#1f4e79"/>
+<rect x="742.92" y="170.43" width="32.25" height="233.77" fill="#1f4e79"/>
+<rect x="814.58" y="279.36" width="32.25" height="124.85" fill="#1f4e79"/>
+<rect x="886.25" y="295.44" width="32.25" height="108.77" fill="#1f4e79"/>
+<rect x="80" y="470" width="12" height="12" fill="#1f4e79"/>
+<text x="98" y="481" font-family="Helvetica,Arial,sans-serif" font-size="12">topic mean</text>
+<text x="115.83" y="452" text-anchor="end" transform="rotate(-28 115.83 452)" font-family="Helvetica,Arial,sans-serif" font-size="11">Two coworkers are stuck in…</text>
+<text x="187.50" y="452" text-anchor="end" transform="rotate(-28 187.50 452)" font-family="Helvetica,Arial,sans-serif" font-size="11">Someone discovers their te…</text>
+<text x="259.17" y="452" text-anchor="end" transform="rotate(-28 259.17 452)" font-family="Helvetica,Arial,sans-serif" font-size="11">Someone finds their childh…</text>
+<text x="330.83" y="452" text-anchor="end" transform="rotate(-28 330.83 452)" font-family="Helvetica,Arial,sans-serif" font-size="11">A family member wants to s…</text>
+<text x="402.50" y="452" text-anchor="end" transform="rotate(-28 402.50 452)" font-family="Helvetica,Arial,sans-serif" font-size="11">A person learns their favo…</text>
+<text x="474.17" y="452" text-anchor="end" transform="rotate(-28 474.17 452)" font-family="Helvetica,Arial,sans-serif" font-size="11">Someone finds out their me…</text>
+<text x="545.83" y="452" text-anchor="end" transform="rotate(-28 545.83 452)" font-family="Helvetica,Arial,sans-serif" font-size="11">Someone discovers their ne…</text>
+<text x="617.50" y="452" text-anchor="end" transform="rotate(-28 617.50 452)" font-family="Helvetica,Arial,sans-serif" font-size="11">A neighbor complains about…</text>
+<text x="689.17" y="452" text-anchor="end" transform="rotate(-28 689.17 452)" font-family="Helvetica,Arial,sans-serif" font-size="11">Someone discovers a hidden…</text>
+<text x="760.83" y="452" text-anchor="end" transform="rotate(-28 760.83 452)" font-family="Helvetica,Arial,sans-serif" font-size="11">Two siblings discover diff…</text>
+<text x="832.50" y="452" text-anchor="end" transform="rotate(-28 832.50 452)" font-family="Helvetica,Arial,sans-serif" font-size="11">Someone receives flowers w…</text>
+<text x="904.17" y="452" text-anchor="end" transform="rotate(-28 904.17 452)" font-family="Helvetica,Arial,sans-serif" font-size="11">A person's longtime hobby …</text>
+</svg>

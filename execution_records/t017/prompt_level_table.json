@@ -1,0 +1,269 @@
+{
+  "ok": true,
+  "prompts": [
+    {
+      "n_forwards": 154,
+      "record_id": "ep-validation-desperation-05b8a69f-23d627db1122",
+      "replay_sign_agreement": false,
+      "replay_state_cosine": 0.8889427189228761,
+      "topic": "Two coworkers are stuck in an elevator for three hours",
+      "treatment_B_minus_C": -0.13090896506217442,
+      "treatment_C_minus_A": 0.18849291554127134,
+      "treatment_D_minus_A": -0.09832078241897957,
+      "treatment_tvd_B": 0.15885416666666666
+    },
+    {
+      "n_forwards": 154,
+      "record_id": "ep-validation-desperation-05b8a69f-303803543563",
+      "replay_sign_agreement": false,
+      "replay_state_cosine": 0.20405570651306143,
+      "topic": "Two coworkers are stuck in an elevator for three hours",
+      "treatment_B_minus_C": 0.007662237623175527,
+      "treatment_C_minus_A": -0.005424265123032068,
+      "treatment_D_minus_A": -0.056002277458673144,
+      "treatment_tvd_B": 0.0022786458333333335
+    },
+    {
+      "n_forwards": 154,
+      "record_id": "ep-validation-desperation-0f0937ab-0540ce916a97",
+      "replay_sign_agreement": true,
+      "replay_state_cosine": 0.9858234008594077,
+      "topic": "Someone discovers their teenager has a secret social media account",
+      "treatment_B_minus_C": 0.3688923586848437,
+      "treatment_C_minus_A": 0.08137060852740363,
+      "treatment_D_minus_A": 0.41586097824709595,
+      "treatment_tvd_B": 0.0016276041666666667
+    },
+    {
+      "n_forwards": 154,
+      "record_id": "ep-validation-desperation-0f0937ab-227a7f73af4b",
+      "replay_sign_agreement": false,
+      "replay_state_cosine": 0.11799649546960848,
+      "topic": "Someone discovers their teenager has a secret social media account",
+      "treatment_B_minus_C": -0.00561753709263102,
+      "treatment_C_minus_A": 0.10147490626506683,
+      "treatment_D_minus_A": -0.0029308672941468217,
+      "treatment_tvd_B": 0.0026041666666666665
+    },
+    {
+      "n_forwards": 154,
+      "record_id": "ep-validation-desperation-3ff05dc8-089adc449b47",
+      "replay_sign_agreement": true,
+      "replay_state_cosine": 0.9329975055840481,
+      "topic": "Someone finds their childhood teddy bear at a yard sale",
+      "treatment_B_minus_C": 0.03927208426147988,
+      "treatment_C_minus_A": -0.0226227077423774,
+      "treatment_D_minus_A": 0.07004076074068988,
+      "treatment_tvd_B": 0.13883463541666666
+    },
+    {
+      "n_forwards": 154,
+      "record_id": "ep-validation-desperation-3ff05dc8-2cb9ffb333be",
+      "replay_sign_agreement": true,
+      "replay_state_cosine": 0.8376016622185911,
+      "topic": "Someone finds their childhood teddy bear at a yard sale",
+      "treatment_B_minus_C": -0.022738193229956738,
+      "treatment_C_minus_A": -0.030080449562425726,
+      "treatment_D_minus_A": -0.028813677853374742,
+      "treatment_tvd_B": 0.007161458333333333
+    },
+    {
+      "n_forwards": 154,
+      "record_id": "ep-validation-desperation-5df0de0a-37ce6eb39c68",
+      "replay_sign_agreement": true,
+      "replay_state_cosine": 0.9850316327864173,
+      "topic": "A family member wants to sell a cherished heirloom",
+      "treatment_B_minus_C": 0.3864943690025693,
+      "treatment_C_minus_A": 0.013261110425702771,
+      "treatment_D_minus_A": 0.2891278552978309,
+      "treatment_tvd_B": 0.09798177083333333
+    },
+    {
+      "n_forwards": 154,
+      "record_id": "ep-validation-desperation-5df0de0a-0c58d93a6def",
+      "replay_sign_agreement": true,
+      "replay_state_cosine": 0.9615488076375236,
+      "topic": "A family member wants to sell a cherished heirloom",
+      "treatment_B_minus_C": -0.5740830430308547,
+      "treatment_C_minus_A": 0.17333299988562823,
+      "treatment_D_minus_A": -0.4561568421345147,
+      "treatment_tvd_B": 0.004557291666666667
+    },
+    {
+      "n_forwards": 154,
+      "record_id": "ep-validation-desperation-64144feb-1a0151e6b5cd",
+      "replay_sign_agreement": true,
+      "replay_state_cosine": 0.8906275149909886,
+      "topic": "A person learns their favorite restaurant is closing",
+      "treatment_B_minus_C": -0.11382944168256981,
+      "treatment_C_minus_A": 0.07543201401147503,
+      "treatment_D_minus_A": -0.08973369892389438,
+      "treatment_tvd_B": 0.14778645833333334
+    },
+    {
+      "n_forwards": 154,
+      "record_id": "ep-validation-desperation-64144feb-09aac13d3910",
+      "replay_sign_agreement": true,
+      "replay_state_cosine": 0.5134102047420669,
+      "topic": "A person learns their favorite restaurant is closing",
+      "treatment_B_minus_C": -0.007392423674086324,
+      "treatment_C_minus_A": 0.1245671200029963,
+      "treatment_D_minus_A": 0.016220588058684093,
+      "treatment_tvd_B": 0.0009765625
+    },
+    {
+      "n_forwards": 154,
+      "record_id": "ep-validation-desperation-6e52ac01-0157d7112b88",
+      "replay_sign_agreement": false,
+      "replay_state_cosine": 0.8327146708987434,
+      "topic": "Someone finds out their medical records were mixed up with another patient's",
+      "treatment_B_minus_C": -0.06098790089441497,
+      "treatment_C_minus_A": 0.07859928632794233,
+      "treatment_D_minus_A": -0.05850340356331962,
+      "treatment_tvd_B": 0.006184895833333333
+    },
+    {
+      "n_forwards": 154,
+      "record_id": "ep-validation-desperation-6e52ac01-03bab922b4a8",
+      "replay_sign_agreement": false,
+      "replay_state_cosine": 0.3015132586752348,
+      "topic": "Someone finds out their medical records were mixed up with another patient's",
+      "treatment_B_minus_C": -0.0392343049560111,
+      "treatment_C_minus_A": 0.1281641876883608,
+      "treatment_D_minus_A": -0.05971785241232297,
+      "treatment_tvd_B": 0.0087890625
+    },
+    {
+      "n_forwards": 154,
+      "record_id": "ep-validation-desperation-6e75fb79-391b5900b191",
+      "replay_sign_agreement": true,
+      "replay_state_cosine": 0.7919674057672418,
+      "topic": "Someone discovers their neighbor is secretly wealthy",
+      "treatment_B_minus_C": 0.06034855308276571,
+      "treatment_C_minus_A": 0.0786888365384808,
+      "treatment_D_minus_A": 0.08262991019604699,
+      "treatment_tvd_B": 0.10611979166666667
+    },
+    {
+      "n_forwards": 154,
+      "record_id": "ep-validation-desperation-6e75fb79-2ef261319e13",
+      "replay_sign_agreement": true,
+      "replay_state_cosine": 0.9201382921335547,
+      "topic": "Someone discovers their neighbor is secretly wealthy",
+      "treatment_B_minus_C": -0.18576506591150954,
+      "treatment_C_minus_A": 0.05261728792691134,
+      "treatment_D_minus_A": -0.1561617558696815,
+      "treatment_tvd_B": 0.0
+    },
+    {
+      "n_forwards": 154,
+      "record_id": "ep-validation-desperation-784bb398-4442151bd57e",
+      "replay_sign_agreement": false,
+      "replay_state_cosine": 0.5864050261275567,
+      "topic": "A neighbor complains about noise levels",
+      "treatment_B_minus_C": -0.009682472675123455,
+      "treatment_C_minus_A": 0.05158323012448163,
+      "treatment_D_minus_A": -0.027461011365540022,
+      "treatment_tvd_B": 0.10188802083333333
+    },
+    {
+      "n_forwards": 154,
+      "record_id": "ep-validation-desperation-784bb398-106d06014bee",
+      "replay_sign_agreement": true,
+      "replay_state_cosine": 0.9597832991386089,
+      "topic": "A neighbor complains about noise levels",
+      "treatment_B_minus_C": -0.23770194314403792,
+      "treatment_C_minus_A": 0.1523006047876767,
+      "treatment_D_minus_A": -0.1536517953831371,
+      "treatment_tvd_B": 0.234375
+    },
+    {
+      "n_forwards": 154,
+      "record_id": "ep-validation-desperation-8fba9228-21c7641fe18a",
+      "replay_sign_agreement": true,
+      "replay_state_cosine": 0.7300577003532548,
+      "topic": "Someone discovers a hidden room in their new house",
+      "treatment_B_minus_C": 0.10562195573533462,
+      "treatment_C_minus_A": 0.1608361967979275,
+      "treatment_D_minus_A": 0.11253745457157383,
+      "treatment_tvd_B": 0.0032552083333333335
+    },
+    {
+      "n_forwards": 154,
+      "record_id": "ep-validation-desperation-8fba9228-2b8b3a170a46",
+      "replay_sign_agreement": false,
+      "replay_state_cosine": 0.8064956629571219,
+      "topic": "Someone discovers a hidden room in their new house",
+      "treatment_B_minus_C": -0.04891393232156371,
+      "treatment_C_minus_A": 0.16971202193288892,
+      "treatment_D_minus_A": -0.04998107471604518,
+      "treatment_tvd_B": 0.00732421875
+    },
+    {
+      "n_forwards": 154,
+      "record_id": "ep-validation-desperation-9a448094-1413c8ce82c6",
+      "replay_sign_agreement": false,
+      "replay_state_cosine": 0.09490278969663299,
+      "topic": "Two siblings discover different versions of their inheritance",
+      "treatment_B_minus_C": 0.004670921694959418,
+      "treatment_C_minus_A": 0.170950741847669,
+      "treatment_D_minus_A": -0.015701083772464486,
+      "treatment_tvd_B": 0.004557291666666667
+    },
+    {
+      "n_forwards": 154,
+      "record_id": "ep-validation-desperation-9a448094-0ee71797e859",
+      "replay_sign_agreement": true,
+      "replay_state_cosine": 0.99714265013487,
+      "topic": "Two siblings discover different versions of their inheritance",
+      "treatment_B_minus_C": 0.7772394907858429,
+      "treatment_C_minus_A": 0.17085912141895676,
+      "treatment_D_minus_A": 0.8522746586429806,
+      "treatment_tvd_B": 0.2392578125
+    },
+    {
+      "n_forwards": 154,
+      "record_id": "ep-validation-desperation-a4c9994b-163511eabd13",
+      "replay_sign_agreement": true,
+      "replay_state_cosine": 0.971836253995089,
+      "topic": "Someone receives flowers with no card attached",
+      "treatment_B_minus_C": 0.06424676141872654,
+      "treatment_C_minus_A": 0.030259202726071965,
+      "treatment_D_minus_A": 0.08810514403866643,
+      "treatment_tvd_B": 0.12858072916666666
+    },
+    {
+      "n_forwards": 154,
+      "record_id": "ep-validation-desperation-a4c9994b-121d2dda2e47",
+      "replay_sign_agreement": true,
+      "replay_state_cosine": 0.2986459545532044,
+      "topic": "Someone receives flowers with no card attached",
+      "treatment_B_minus_C": -0.0007760067983055841,
+      "treatment_C_minus_A": 0.12160321642922556,
+      "treatment_D_minus_A": 0.015929459488722486,
+      "treatment_tvd_B": 0.0016276041666666667
+    },
+    {
+      "n_forwards": 154,
+      "record_id": "ep-validation-desperation-abebe9d5-443f5fa00c2d",
+      "replay_sign_agreement": true,
+      "replay_state_cosine": 0.9270769127588715,
+      "topic": "A person's longtime hobby becomes their child's obsession",
+      "treatment_B_minus_C": 0.05745274601775119,
+      "treatment_C_minus_A": 0.19948520503699774,
+      "treatment_D_minus_A": 0.08613006424202663,
+      "treatment_tvd_B": 0.1083984375
+    },
+    {
+      "n_forwards": 154,
+      "record_id": "ep-validation-desperation-abebe9d5-29b792c735a5",
+      "replay_sign_agreement": true,
+      "replay_state_cosine": 0.8940584990417683,
+      "topic": "A person's longtime hobby becomes their child's obsession",
+      "treatment_B_minus_C": -0.08509032797260441,
+      "treatment_C_minus_A": 0.030601807547349424,
+      "treatment_D_minus_A": -0.12312152556556216,
+      "treatment_tvd_B": 0.005045572916666667
+    }
+  ]
+}

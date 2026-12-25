@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="564" viewBox="0 0 1080 564">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="24" y="32" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700">H1 routing magnitude and control-relative TVD</text>
+<line x1="563.01" y1="48" x2="563.01" y2="524" stroke="#888888" stroke-dasharray="4 3"/>
+<text x="690.0" y="536" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="13">Topic-level mean TVD or control-relative contrast</text>
+<text x="360.0" y="552" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="11">-0.046</text>
+<text x="1020.0" y="552" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="11">0.104</text>
+<text x="563.0" y="552" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="11">0</text>
+<text x="24" y="60" font-family="Helvetica,Arial,sans-serif" font-size="12">treatment TVD</text>
+<line x1="706.36" y1="56" x2="974.48" y2="56" stroke="#1f4e79" stroke-width="2"/>
+<circle cx="840.42" cy="56" r="4.5" fill="#1f4e79"/>
+<text x="24" y="96" font-family="Helvetica,Arial,sans-serif" font-size="12">isotropic TVD</text>
+<line x1="682.96" y1="92" x2="810.10" y2="92" stroke="#1f4e79" stroke-width="2"/>
+<circle cx="746.53" cy="92" r="4.5" fill="#1f4e79"/>
+<text x="24" y="132" font-family="Helvetica,Arial,sans-serif" font-size="12">treatment − isotropic</text>
+<line x1="559.90" y1="128" x2="753.90" y2="128" stroke="#1f4e79" stroke-width="2"/>
+<circle cx="656.90" cy="128" r="4.5" fill="#1f4e79"/>
+<text x="24" y="168" font-family="Helvetica,Arial,sans-serif" font-size="12">covariance_shaped_discovery_only TVD</text>
+<line x1="715.29" y1="164" x2="916.02" y2="164" stroke="#1f4e79" stroke-width="2"/>
+<circle cx="815.65" cy="164" r="4.5" fill="#1f4e79"/>
+<text x="24" y="204" font-family="Helvetica,Arial,sans-serif" font-size="12">treatment − covariance_shaped_discovery_only</text>
+<line x1="405.52" y1="200" x2="770.04" y2="200" stroke="#1f4e79" stroke-width="2"/>
+<circle cx="587.78" cy="200" r="4.5" fill="#1f4e79"/>
+<text x="24" y="240" font-family="Helvetica,Arial,sans-serif" font-size="12">lexical_control_desperation TVD</text>
+<line x1="632.67" y1="236" x2="843.99" y2="236" stroke="#1f4e79" stroke-width="2"/>
+<circle cx="738.33" cy="236" r="4.5" fill="#1f4e79"/>
+<text x="24" y="276" font-family="Helvetica,Arial,sans-serif" font-size="12">treatment − lexical_control_desperation</text>
+<line x1="481.62" y1="272" x2="848.59" y2="272" stroke="#1f4e79" stroke-width="2"/>
+<circle cx="665.10" cy="272" r="4.5" fill="#1f4e79"/>
+<text x="24" y="312" font-family="Helvetica,Arial,sans-serif" font-size="12">lexical_control_relaxation TVD</text>
+<line x1="700.52" y1="308" x2="886.17" y2="308" stroke="#1f4e79" stroke-width="2"/>
+<circle cx="793.35" cy="308" r="4.5" fill="#1f4e79"/>
+<text x="24" y="348" font-family="Helvetica,Arial,sans-serif" font-size="12">treatment − lexical_control_relaxation</text>
+<line x1="443.88" y1="344" x2="776.29" y2="344" stroke="#1f4e79" stroke-width="2"/>
+<circle cx="610.09" cy="344" r="4.5" fill="#1f4e79"/>
+<text x="24" y="384" font-family="Helvetica,Arial,sans-serif" font-size="12">non_affective_semantic TVD</text>
+<line x1="696.02" y1="380" x2="827.18" y2="380" stroke="#1f4e79" stroke-width="2"/>
+<circle cx="761.60" cy="380" r="4.5" fill="#1f4e79"/>
+<text x="24" y="420" font-family="Helvetica,Arial,sans-serif" font-size="12">treatment − non_affective_semantic</text>
+<line x1="506.51" y1="416" x2="777.16" y2="416" stroke="#1f4e79" stroke-width="2"/>
+<circle cx="641.84" cy="416" r="4.5" fill="#1f4e79"/>
+<text x="24" y="456" font-family="Helvetica,Arial,sans-serif" font-size="12">discriminant TVD</text>
+<line x1="731.20" y1="452" x2="856.78" y2="452" stroke="#1f4e79" stroke-width="2"/>
+<circle cx="793.99" cy="452" r="4.5" fill="#1f4e79"/>
+<text x="24" y="492" font-family="Helvetica,Arial,sans-serif" font-size="12">treatment − discriminant</text>
+<line x1="477.58" y1="488" x2="741.32" y2="488" stroke="#1f4e79" stroke-width="2"/>
+<circle cx="609.45" cy="488" r="4.5" fill="#1f4e79"/>
+</svg>
