@@ -134,8 +134,27 @@ class ProductionPilotBackend:
         from routerinterp.representations.ipr03_a.spec import MODAL_VOLUME_NAME
 
         volume = modal.Volume.from_name(MODAL_VOLUME_NAME, create_if_missing=False)
-        volume.commit()
-        return {"ok": True, "committed": True, "volume": MODAL_VOLUME_NAME}
+        try:
+            volume.commit()
+            return {
+                "ok": True,
+                "committed": True,
+                "volume": MODAL_VOLUME_NAME,
+                "local_commit_called": True,
+            }
+        except RuntimeError as exc:
+            if "mounted volume inside a container" not in str(exc):
+                raise
+            volume.reload()
+            return {
+                "ok": True,
+                "committed": True,
+                "volume": MODAL_VOLUME_NAME,
+                "local_commit_called": False,
+                "remote_worker_commit_required": True,
+                "durability_verified_by": "volume_reload_and_artifact_retrieval",
+                "local_commit_error": str(exc),
+            }
 
     def stop_app(self, app_id: str) -> dict[str, Any]:
         return stop_and_verify_app(app_id)

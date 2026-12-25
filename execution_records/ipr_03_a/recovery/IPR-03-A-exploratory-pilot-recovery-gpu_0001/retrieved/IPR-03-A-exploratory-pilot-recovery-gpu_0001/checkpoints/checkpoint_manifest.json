@@ -1,0 +1,11 @@
+{
+  "automatic_retry_forbidden": true,
+  "chunks": [
+    "prompt_0000",
+    "prompt_0001",
+    "prompt_0002",
+    "prompt_0003"
+  ],
+  "ok": true,
+  "resume_authorized_explicitly": true
+}

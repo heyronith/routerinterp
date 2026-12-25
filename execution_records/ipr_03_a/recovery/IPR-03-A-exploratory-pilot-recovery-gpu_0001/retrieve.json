@@ -1,0 +1,31 @@
+{
+  "cmd": [
+    "/Users/ronny/Desktop/Research/AI Alignment Projects_Claude/routerinterp/.venv/bin/modal",
+    "volume",
+    "get",
+    "--force",
+    "routerinterp-models",
+    "ipr03_a/outputs/IPR-03-A-exploratory-pilot-recovery-gpu_0001",
+    "/private/tmp/routerinterp-r59/execution_records/ipr_03_a/recovery/IPR-03-A-exploratory-pilot-recovery-gpu_0001/retrieved"
+  ],
+  "files": [
+    "IPR-03-A-exploratory-pilot-recovery-gpu_0001/checkpoints/checkpoint_manifest.json",
+    "IPR-03-A-exploratory-pilot-recovery-gpu_0001/checkpoints/checkpoint_manifest.lock",
+    "IPR-03-A-exploratory-pilot-recovery-gpu_0001/checkpoints/chunk_prompt_0000.json",
+    "IPR-03-A-exploratory-pilot-recovery-gpu_0001/checkpoints/chunk_prompt_0001.json",
+    "IPR-03-A-exploratory-pilot-recovery-gpu_0001/checkpoints/chunk_prompt_0002.json",
+    "IPR-03-A-exploratory-pilot-recovery-gpu_0001/checkpoints/chunk_prompt_0003.json",
+    "IPR-03-A-exploratory-pilot-recovery-gpu_0001/evidence_hashes.json",
+    "IPR-03-A-exploratory-pilot-recovery-gpu_0001/monitor.json",
+    "IPR-03-A-exploratory-pilot-recovery-gpu_0001/prompts/ep-validation-desperation-3ff05dc8-089adc449b47.json",
+    "IPR-03-A-exploratory-pilot-recovery-gpu_0001/prompts/ep-validation-desperation-3ff05dc8-2cb9ffb333be.json",
+    "IPR-03-A-exploratory-pilot-recovery-gpu_0001/prompts/ep-validation-desperation-5df0de0a-0c58d93a6def.json",
+    "IPR-03-A-exploratory-pilot-recovery-gpu_0001/prompts/ep-validation-desperation-5df0de0a-37ce6eb39c68.json",
+    "IPR-03-A-exploratory-pilot-recovery-gpu_0001/raw_measurements.json",
+    "IPR-03-A-exploratory-pilot-recovery-gpu_0001/result.json"
+  ],
+  "n_files": 14,
+  "returncode": 0,
+  "stderr": "",
+  "stdout": "\u2713 Finished downloading files to local!\n"
+}

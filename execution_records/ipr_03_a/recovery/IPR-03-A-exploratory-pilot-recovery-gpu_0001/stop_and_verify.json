@@ -1,0 +1,12 @@
+{
+  "app_id": "ap-NhmJBDeUEzFTL6sq76btiq",
+  "app_id_matched": true,
+  "evidence_app_id": "ap-NhmJBDeUEzFTL6sq76btiq",
+  "method": "app.stop+info",
+  "ok": true,
+  "state": "STOPPED",
+  "stopped_at": "2026-12-25 01:05:28.413742+00:00",
+  "stopped_by": "ronithworks",
+  "verified": true,
+  "version": null
+}

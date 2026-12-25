@@ -1,0 +1,47 @@
+{
+  "app_id": "ap-NhmJBDeUEzFTL6sq76btiq",
+  "billing_resolution": "h",
+  "billing_window_end": "2026-12-26",
+  "billing_window_start": "2026-12-22",
+  "measured_usd": 0.814528,
+  "ok": true,
+  "present": true,
+  "reconciliation": {
+    "app_id": "ap-NhmJBDeUEzFTL6sq76btiq",
+    "archive": [
+      "billing_settlement_recheck_1.json",
+      "billing_settlement_recheck_2.json",
+      "billing_settlement_recheck_3.json"
+    ],
+    "checked_at_utc": "2026-12-25T01:07:40.869651+00:00",
+    "final_reconciliation_allowed": true,
+    "gpu_restarted": false,
+    "max_rechecks": 12,
+    "n_rechecks": 3,
+    "settled": true,
+    "settled_measured_usd": "0.814528",
+    "settlement_hold": false,
+    "settlement_observations_usd": [
+      "0.79744",
+      "0.814528",
+      "0.814528"
+    ]
+  },
+  "source": "modal_billing_unique_object_id",
+  "uncertain": false,
+  "unique_entry": {
+    "cost_usd": 0.79744,
+    "descriptions": [
+      "routerinterp-ipr03-a-exploratory-gpu"
+    ],
+    "object_id": "ap-NhmJBDeUEzFTL6sq76btiq",
+    "profiles": [
+      "ronithworks"
+    ],
+    "resources": [
+      "CPU",
+      "L40S",
+      "Memory"
+    ]
+  }
+}

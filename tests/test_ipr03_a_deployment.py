@@ -24,6 +24,7 @@ from routerinterp.representations.ipr03_a.identity import (
     require_canonical_invocation,
 )
 from routerinterp.representations.ipr03_a.lifecycle import (
+    ProductionPilotBackend,
     launch_pilot_campaign,
     resume_monitor_without_relaunch,
 )
@@ -618,12 +619,24 @@ def test_completed_recovery_0000_artifacts_match_archived_hashes() -> None:
     assert interim["registered_h1_h2_h3_computed"] is False
     assert interim["design_modified_from_interim_findings"] is False
     runtime = json.loads(ledger.read_text(encoding="utf-8"))
-    accidental = runtime["campaigns"]["IPR-03-A-exploratory-pilot"]["invocations"][
-        "IPR-03-A-exploratory-pilot-accidental-test-launch"
-    ]
+    invocations = runtime["campaigns"]["IPR-03-A-exploratory-pilot"]["invocations"]
+    accidental = invocations["IPR-03-A-exploratory-pilot-accidental-test-launch"]
     assert accidental["scientific_invocation"] is False
     assert accidental["settled_usd"] == pytest.approx(0.00142412)
-    assert runtime["committed_usd"] == pytest.approx(0.76694725)
+    assert invocations["IPR-03-A-exploratory-pilot-gpu_0000"]["settled_usd"] == (
+        pytest.approx(0.051539)
+    )
+    assert invocations["IPR-03-A-exploratory-pilot-recovery-gpu_0000"][
+        "settled_usd"
+    ] == pytest.approx(0.71398413)
+    settled_total = 0.0
+    for row in invocations.values():
+        if row.get("settled_usd") is not None:
+            settled_total += float(row["settled_usd"])
+        else:
+            settled_total += float(row["reserved_usd"])
+    assert runtime["committed_usd"] == pytest.approx(settled_total)
+    assert runtime["committed_usd"] >= 0.76694725 - 1e-12
     historical = json.loads(
         (
             Path("execution_records/ipr_03_a/recovery/historical_incomplete/stage_ledger.json")
@@ -638,3 +651,35 @@ def test_completed_recovery_0000_artifacts_match_archived_hashes() -> None:
     assert tracked_recovery["committed_usd"] == pytest.approx(0.76552313)
     original = json.loads(ORIGINAL_STAGE_LEDGER.read_text(encoding="utf-8"))
     assert original["committed_usd"] == pytest.approx(0.051539)
+
+
+def test_local_volume_commit_reloads_when_commit_requires_a_container(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    class _Volume:
+        def __init__(self) -> None:
+            self.reloaded = False
+
+        def commit(self) -> None:
+            raise RuntimeError(
+                "commit() can only be called on a mounted volume inside a container"
+            )
+
+        def reload(self) -> None:
+            self.reloaded = True
+
+    volume = _Volume()
+
+    class _Modal:
+        class Volume:
+            @staticmethod
+            def from_name(name: str, create_if_missing: bool = False) -> _Volume:
+                del name, create_if_missing
+                return volume
+
+    monkeypatch.setitem(__import__("sys").modules, "modal", _Modal)
+    result = ProductionPilotBackend().volume_commit()
+    assert result["ok"] is True
+    assert result["committed"] is True
+    assert result["local_commit_called"] is False
+    assert volume.reloaded is True

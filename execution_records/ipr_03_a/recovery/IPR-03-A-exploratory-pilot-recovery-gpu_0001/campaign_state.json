@@ -1,0 +1,34 @@
+{
+  "app_id": "ap-NhmJBDeUEzFTL6sq76btiq",
+  "automatic_relaunch": false,
+  "campaign_id": "IPR-03-A-exploratory-pilot",
+  "cleanup": {
+    "billing_ok": true,
+    "durability_verified_by_artifact_retrieval": true,
+    "retrieve_ok": true,
+    "verified_termination": true,
+    "volume_commit_local_refusal": true
+  },
+  "cost": {
+    "projected_usd_total": 2.414949727497229,
+    "sequential_peak_usd": 3.514693706247691
+  },
+  "function_call_id": "fc-01MANAKD3AGZSH4Y4FFQR53VYR",
+  "git_commit_sha": "b80f38560b4b012bd297f119cd86ee72bdee0f3a",
+  "measured_usd": 0.814528,
+  "monitor": {
+    "heartbeat": "complete"
+  },
+  "paid_execution_authorized": true,
+  "reservation": {
+    "already_reserved": false,
+    "ceiling_usd": 5.5,
+    "committed_usd": 2.26918285,
+    "ok": true,
+    "outstanding_reserved_usd": 1.5022356,
+    "reserved_usd": 1.5022356
+  },
+  "scientific_ok": true,
+  "settlement_reconciled_after_supervisor_failure": true,
+  "status": "complete"
+}

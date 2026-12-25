@@ -1,0 +1,21 @@
+{
+  "app_id": "ap-NhmJBDeUEzFTL6sq76btiq",
+  "archive": [
+    "billing_settlement_recheck_1.json",
+    "billing_settlement_recheck_2.json",
+    "billing_settlement_recheck_3.json"
+  ],
+  "checked_at_utc": "2026-12-25T01:07:40.869651+00:00",
+  "final_reconciliation_allowed": true,
+  "gpu_restarted": false,
+  "max_rechecks": 12,
+  "n_rechecks": 3,
+  "settled": true,
+  "settled_measured_usd": "0.814528",
+  "settlement_hold": false,
+  "settlement_observations_usd": [
+    "0.79744",
+    "0.814528",
+    "0.814528"
+  ]
+}
