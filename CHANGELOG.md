@@ -4,6 +4,26 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### R003 — Final construct identification and pilot protocol lock (2026-12-25)
+
+- Restricted computational identification to binary goal-conditioned
+  constraint evaluation, which exactly reproduces the current appraisal
+  labels. Separation from a graded risk score is not treated as affect
+  identification.
+- Locked capture-time predictions to prefix-available information and
+  audited 133 unique computational capture prefixes rather than 210
+  decision records. Policy variants remain for behavioral testing.
+- Removed affect-category identifiers from model-visible stimuli and
+  froze matched affective/control contexts plus a cross-domain
+  correspondence test.
+- Verified pinned tokenizer alignment, prefix-only causal capture input
+  and complete multi-token response scoring. Locked intervention
+  predictions, acceptance criteria, the cross-loop positive control and
+  first-transition plus persistence measurements.
+- Prepared the exact R004 capability and representation-discovery
+  workload under a `$2` allocation. Additional expenditure `$0.00`. No
+  model forwards or GPU execution.
+
 ### R002-R1 — Scientific dataset correction (2026-12-25)
 
 - Preserved the rejected R002 dataset and recorded the four verified

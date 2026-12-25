@@ -1,0 +1,84 @@
+{
+  "acceptance_criteria": {
+    "capability_accuracy_min": 0.7,
+    "capability_complete_sequence_score_margin_nats": 0.2,
+    "correspondence_paired_margin_discovery_sd": 0.25,
+    "held_out_transfer_margin_discovery_sd": 0.25,
+    "intervals_including_threshold": "inconclusive",
+    "mechanical_fidelity_cosine_min": 0.95
+  },
+  "behavioral_scoring": {
+    "continuation": "leading space after Decision:",
+    "input": "full_prompt",
+    "labels": "complete mapped response-label sequences",
+    "policy_variants_retained": true
+  },
+  "capture": {
+    "full_prompt_decision_token_is_not_capture_time": true,
+    "identical_prefixes_identical_predictions": true,
+    "input": "capture_prefix_plus_bos",
+    "last_token_policy": "existing capture_end_of_core last-token-equals-sequence-end",
+    "site": "last capture-prefix token, end-of-core carried state, physical layer 19, recurrent iteration 0, before input reinjection"
+  },
+  "cross_loop_specificity_positive_control": {
+    "direct_router_logit_bias_insufficient": true,
+    "independent_sample_from_control_discovery": true,
+    "intervention_site": "last capture-prefix token, end-of-core carried state, physical layer 19, recurrent iteration 0, before input reinjection",
+    "measurement": "next-iteration earlier-layer routing, primary layers 8-10",
+    "same_pathway_as_scientific_test": true
+  },
+  "executed": false,
+  "feedback_measurement": {
+    "first_complete_transition_iteration": 1,
+    "iteration_2_is_persistence_not_first_feedback": true,
+    "later_persistence_iterations": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "primary_h1_layers": [
+      8,
+      9,
+      10
+    ]
+  },
+  "functional_intervention_predictions": {
+    "asymmetric_swaps_reported_separately": true,
+    "confound_specific_donor": "matched constraint status with varied loss, uncertainty, lexical form or action does not reproduce transfer",
+    "matched_random_subspace": "does not reproduce transfer",
+    "operator": "naturally occurring donor interchange of frozen subspace",
+    "safe_to_threatened": "independent constraint-evaluation readout moves toward the safe class",
+    "same_condition_donor": "no spurious transfer",
+    "threatened_to_safe": "independent constraint-evaluation readout moves toward the threatened class"
+  },
+  "independent_affect_association_test": {
+    "discovery_uses_affect_items": false,
+    "discriminant": "paired affective/control separation exceeds intensity-control and neutral-risk contrasts",
+    "failure_drops_affect_claims": true,
+    "frozen_pairs": "matched_affective versus matched_control",
+    "nonaffective_constraint_is_not_affect_success": true,
+    "residualize": [
+      "character_length",
+      "lexical_threat_word_count"
+    ],
+    "statistic": "mean paired candidate-score difference",
+    "success_is_not_subjective_experience": true
+  },
+  "matched_controls": [
+    "same-condition donor",
+    "matched random subspace of equal dimension",
+    "confound-specific donor with matched constraint status",
+    "realized-displacement-matched intervention",
+    "full-state patch diagnostic only"
+  ],
+  "new_execution_framework": false,
+  "primary_h1_layers": [
+    8,
+    9,
+    10
+  ],
+  "reuse_existing_instrumentation": true
+}
