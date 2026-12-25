@@ -471,7 +471,12 @@ def daemonize_supervisor(output_dir: Path) -> dict[str, Any] | None:
         "automatic_relaunch": False,
         "recovery": True,
     }
-    _write(output_dir / "supervisor_identity.json", identity)
+    identity_name = (
+        "continuation_supervisor_identity.json"
+        if (output_dir / "supervisor_identity.json").is_file()
+        else "supervisor_identity.json"
+    )
+    _write(output_dir / identity_name, identity)
     return identity
 
 
