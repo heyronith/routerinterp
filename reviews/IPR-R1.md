@@ -226,3 +226,20 @@ Do not begin R004, IPR-R1 closeout as cleared, or any paid execution on the curr
 ---
 
 The repository was not modified. This report is the independent review return; it is not filed as `reviews/IPR-R1.md`.
+
+---
+
+## Section B — Research team (do not edit Section A)
+
+The original REMEDIATE report above is preserved. R003-R1 later archived
+this report and redesigned the A/D/C batteries.
+
+The supplied final independent adjudication of commit
+`24bb94d4aadf017c55f4f0658a3ffc5a8ef85311` is archived unchanged at
+`reviews/IPR-R1-FINAL-ADJUDICATION.md`. That adjudication upholds
+**STOP**. R003-R1 is recorded as design-stage non-identifiability.
+R004 and further affect-identification redesign are not authorized.
+
+This response does not rewrite Section A. IPR-R1 remains uncleared as a
+cleared-gate record; the pathway is stopped. No result is evidence that
+affect representations are absent.

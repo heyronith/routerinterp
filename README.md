@@ -115,5 +115,8 @@ pip install -e ".[huginn-planning]"
 - **R001** — Scientific foundation for the reformulated Functional State–Routing Feedback campaign. `$0.00`. New records under `docs/reformulation/`. Previous evidence preserved. Paid execution unauthorized. Stop for research-lead audit. IPR-04–IPR-06 pending.
 - **R002** — Counterfactual dataset and construct identifiability. `$0.00`. Dataset, audit, revised gates and T017-R1 documentary corrections recorded. Original T017 results and IPR-04 FAIL preserved. No model forwards. Paid execution unauthorized. Stop for research-lead audit. IPR-04 **NOT CLEARED**. The R002 dataset was later rejected.
 - **R002-R1** — Scientific dataset correction. `$0.00`. Rejected R002 artifacts preserved. Corrected 240-item dataset, computed identifiability and held-out appraisal-by-action crosses recorded. No model forwards. Stop for research-lead audit.
+- **R003** — Final construct identification and pilot protocol lock. `$0.00`. Constraint labels treated as constraint evaluation. Dataset later rejected and preserved. IPR-R1 **REMEDIATE**. No model forwards.
+- **R003-R1** — Independent A/D/C redesign after IPR-R1. `$0.00`. Dataset preserved. Later recorded as **design-stage non-identifiability**. No model forwards.
+- **FINAL** — Research campaign closure. `$0.00`. Terminal **STOP**. Subsequent research tasks disabled. Qualified negative-results report: `docs/TERMINAL_QUALIFIED_NEGATIVE_RESULTS.md`. Affect representations and routing feedback are not claimed absent. Publication not authorized. Stop for final audit.
 
 See `ROADMAP.md` for the full task list and `reviews/` for gate procedure.

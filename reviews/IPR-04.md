@@ -266,23 +266,28 @@ R002 task text.
 
 | Finding ID | Remediation commit / evidence | Independently verified? | Status |
 | --- | --- | --- | --- |
-| IPR-04-F1 | `docs/T017_R1_SYNTHESIS_CORRECTIONS.md`; `execution_records/t017_r1/corrections.json` | No | Documentary correction recorded; independent verification pending |
-| IPR-04-F2 | same | No | Documentary correction recorded; independent verification pending |
-| IPR-04-F3 | same | No | Documentary correction recorded; independent verification pending |
-| IPR-04-F4 | same | No | Documentary correction recorded; independent verification pending |
-| IPR-04-F5 | same | No | Documentary correction recorded; independent verification pending |
-| IPR-04-F6 | same | No | Documentary correction recorded; independent verification pending |
-| IPR-04-F7 | same | No | Documentary correction recorded; independent verification pending |
-| IPR-04-F8 | same | No | Documentary correction recorded; independent verification pending |
-| IPR-04-F9 | same | No | Documentary correction recorded; independent verification pending |
+| IPR-04-F1 | `docs/T017_R1_SYNTHESIS_CORRECTIONS.md`; `docs/T017_R1_FINAL_REPORTING_SCOPE.md`; `reviews/IPR-04-F1-F4-CLOSURE-VERIFICATION.md` | Closure recomputation recorded; not a new external review | Absolute H3 bound and attenuation caveat completed; research-lead evaluation pending |
+| IPR-04-F2 | same T017-R1 corrections; closure verification | Closure recomputation recorded; not a new external review | Odd/even correction verified against archived re-analysis; research-lead evaluation pending |
+| IPR-04-F3 | same | Closure recomputation recorded; not a new external review | Crossed-interval claims verified; research-lead evaluation pending |
+| IPR-04-F4 | same | Closure recomputation recorded; not a new external review | Positive-control limitation retained; absence claims forbidden; research-lead evaluation pending |
+| IPR-04-F5 | `docs/T017_R1_SYNTHESIS_CORRECTIONS.md`; `execution_records/t017_r1/corrections.json` | No | Documentary correction recorded |
+| IPR-04-F6 | same | No | Documentary correction recorded |
+| IPR-04-F7 | same | No | Documentary correction recorded |
+| IPR-04-F8 | same | No | Documentary correction recorded |
+| IPR-04-F9 | same | No | Documentary correction recorded |
+
+FINAL recomputed F1–F4 from archived measurements and matched the
+IPR-04 re-analysis within `1e-6`. That record is
+`reviews/IPR-04-F1-F4-CLOSURE-VERIFICATION.md`. It does not replace an
+external review and does not clear the gate.
 
 ### B.3 Final gate decision
 
 | Field | Value |
 | --- | --- |
-| Decision | NOT CLEARED — FAIL retained pending research-lead evaluation and independent verification of F1–F4 |
+| Decision | NOT CLEARED — FAIL retained pending research-lead evaluation of FINAL closure verification |
 | Decision date | |
 | Decided by | Research lead recommendation; user retains final authority |
-| Next authorized work | Research-lead audit of R002. IPR-04 remains uncleared. |
+| Next authorized work | Final research-lead audit of campaign closure. IPR-04 remains uncleared. Subsequent research tasks are disabled. |
 
 

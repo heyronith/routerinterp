@@ -6,6 +6,7 @@
 **Paid execution:** unauthorized  
 **Sealed partitions:** locked  
 **Previous campaign:** preserved; not reinterpreted as success  
+**FINAL status:** terminal STOP; subsequent reformulation tasks disabled  
 
 This roadmap covers only the reformulated campaign. It does not replace `ROADMAP.md` historical task records.
 
@@ -15,19 +16,25 @@ This roadmap covers only the reformulated campaign. It does not replace `ROADMAP
 | --- | --- | --- |
 | R001 | Literature, construct, task, identification, gates, budget | `$0` documents written; stop for audit |
 
-## 2. Proposed later tasks, unauthorized
+## 2. Later tasks after R001, now closed
 
-| ID | Work | Gate |
+R002, R002-R1, R003 and R003-R1 were later executed at `$0` and are
+preserved. R003-R1 is recorded as design-stage non-identifiability.
+The FINAL adjudication upholds STOP.
+
+| ID | Work | Status |
 | --- | --- | --- |
-| R002 | Research-lead audit of R001; lock or reject candidate gates | no spend |
-| R003 | Capability screen on discovery families | requires spend approval; counts against `$10` |
-| R004 | Functional identification on discovery and held-out families | only if R003 passes |
-| R005 | Independent affect-association assessment | only if R004 identification is assessed |
-| R006 | Cross-loop specificity positive control | only if identification is adequate |
-| R007 | H1–H3 routing-feedback pilot | only if R004–R006 pass and spend remains under `$10` |
-| R008 | Campaign synthesis and stop/continue recommendation | `$0` |
+| R002 | Counterfactual dataset and construct identifiability | Executed at `$0`; dataset later rejected and preserved |
+| R002-R1 | Scientific dataset correction | Executed at `$0`; preserved |
+| R003 | Final construct identification and pilot protocol lock | Executed at `$0`; IPR-R1 REMEDIATE; dataset rejected and preserved |
+| R003-R1 | Independent affect identification and protocol lock | Executed at `$0`; later recorded as design-stage non-identifiability |
+| R004 | Functional identification / capability and discovery projection | **Disabled** |
+| R005 | Independent affect-association assessment | **Disabled** |
+| R006 | Cross-loop specificity positive control | **Disabled** |
+| R007 | H1–H3 routing-feedback pilot | **Disabled** |
+| R008 | Campaign synthesis and stop/continue recommendation | **Disabled**; terminal report is `docs/TERMINAL_QUALIFIED_NEGATIVE_RESULTS.md` |
 
-IPR-04 remains pending on the previous phase and is not started by R001. The previous T018–T020 confirmatory sequence remains unauthorized. The reformulated campaign does not open sealed partitions.
+IPR-04 remains FAIL and NOT CLEARED pending final audit. The previous T018–T020 confirmatory sequence remains unauthorized. The reformulated campaign does not open sealed partitions. After FINAL, R004–R008 remain disabled.
 
 ## 3. Stop conditions
 

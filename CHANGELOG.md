@@ -4,6 +4,18 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### FINAL — Research campaign closure (2026-12-25)
+
+- Archived the supplied IPR-R1 final STOP adjudication unchanged and
+  recorded R003-R1 as design-stage non-identifiability.
+- Disabled R004 and all subsequent research tasks. Preserved datasets,
+  experimental artifacts, negative findings and independent reviews.
+- Completed T017-R1 reporting on the absolute scope of the H3 bound and
+  the reviewer-estimate status of readout attenuation. Prepared the
+  terminal qualified negative-results report. Recomputed IPR-04 F1–F4
+  corrections from archived measurements. Additional expenditure
+  `$0.00`. No model forwards, GPU execution or publication.
+
 ### R003-R1 — Independent affect identification and final protocol lock (2026-12-25)
 
 - Archived the original IPR-R1 REMEDIATE report and preserved the

@@ -1,9 +1,13 @@
 # R003-R1 — Exact R004 A/D/C workload
 
+**Status after FINAL closure:** disabled. R004 is not authorized.  
 **R003-R1 expenditure:** `$0.00`  
-**R004 ceiling:** `$2.00`  
-**Pilot ceiling:** `$10.00`  
+**R004 ceiling:** `$2.00` unused  
+**Pilot ceiling:** `$10.00` unused  
 **This document authorizes no spend.**
+
+The historical workload below is preserved as the R003-R1 projection. It
+must not be executed.
 
 This workload replaces the rejected R003 R004 projection.
 

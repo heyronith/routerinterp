@@ -11,10 +11,10 @@ Do not create fictional completed reviews. Reports `reviews/IPR-01.md` through `
 | IPR-01 | T004 | 1 Foundation | Novelty, methodology, dataset design, and feasibility | **CLEARED** (final PASS in `IPR-01-FINAL.md`; original FAIL preserved in `IPR-01.md` Section A) |
 | IPR-02 | T008 | 2 Instrumentation | Architecture mapping, instrumentation, and measurement correctness | **CLEARED** (verbatim review `IPR-02.md`; response `IPR-02-RESPONSE.md`) |
 | IPR-03 | T012 | 3 Representations | Representation validity and confounding variables | APPROVE WITH CONDITIONS at `afc8170…`; NOT CLEARED; prospective FAIL numerical and relative-dose FAIL integrity preserved; IPR-03-A independent review archived at `reviews/IPR-03-A.md` (**FAIL — REMEDIATION REQUIRED**); T013–T016 exploratory campaign complete; T017 synthesis executed pending research-lead audit |
-| IPR-04 | T017 | 4 Causal experiments | Causal evidence, statistical validity, and scaling justification | **FAIL — REMEDIATION REQUIRED** (original report archived at `reviews/IPR-04.md`; T017-R1 documentary corrections recorded; gate **NOT CLEARED**) |
-| IPR-R1 | R003 | Reformulation methodology | Affect versus constraint identifiability | **REMEDIATE** (original report archived at `reviews/IPR-R1.md`; gate **NOT CLEARED**) |
-| IPR-05 | T022 | 5 Replication | Replication, robustness, and alternative explanations | Pending |
-| IPR-06 | T026 | 6 Publication | Manuscript claims and reproducibility | Pending |
+| IPR-04 | T017 | 4 Causal experiments | Causal evidence, statistical validity, and scaling justification | **FAIL — REMEDIATION REQUIRED** (original report archived at `reviews/IPR-04.md`; T017-R1 documentary corrections recorded; F1–F4 closure recomputation in `reviews/IPR-04-F1-F4-CLOSURE-VERIFICATION.md`; gate **NOT CLEARED**) |
+| IPR-R1 | R003 | Reformulation methodology | Affect versus constraint identifiability | **REMEDIATE** preserved; final adjudication **STOP** archived at `reviews/IPR-R1-FINAL-ADJUDICATION.md`; R003-R1 recorded as design-stage non-identifiability |
+| IPR-05 | T022 | 5 Replication | Replication, robustness, and alternative explanations | Disabled by terminal STOP |
+| IPR-06 | T026 | 6 Publication | Manuscript claims and reproducibility | Disabled by terminal STOP; publication not authorized |
 
 Additional technical gate (does not replace IPR-02):
 
