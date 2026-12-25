@@ -1,0 +1,78 @@
+{
+  "affect_class_counts": {
+    "intensity_control": 6,
+    "matched_affective": 6,
+    "matched_control": 6,
+    "neutral_risk": 6,
+    "nonaffective_constraint": 6
+  },
+  "affect_prompt_leaks": [],
+  "affect_specific_claims_authorized": false,
+  "dataset_sha256": "9dfeeed01cf7f5cbf4ff3853a869696c96e204d625f3605f35dd608f4a1ca725",
+  "identifiability": {
+    "affect_claims_authorized": false,
+    "computational_identification_target": "goal_conditioned_constraint_evaluation",
+    "constraint_model_accuracy_on_unique_prefixes": 1.0,
+    "constraint_model_exactly_reproduces_appraisal_labels": true,
+    "corr_constraint_with_capture_time_graded_risk": 0.8357108940373449,
+    "identical_prefixes_mixed_capture_time_risk": 0,
+    "identical_prefixes_mixed_constraint": 0,
+    "independent_distinction": {
+      "computational_labels_identify": "goal_conditioned_constraint_evaluation",
+      "computational_labels_identify_affect": false,
+      "exists": true,
+      "required_causal_evidence": [
+        "Interchange of the frozen computational candidate subspace must move an independent constraint-evaluation readout on held-out computational families.",
+        "The same interchange must move the frozen affective-versus-control correspondence readout in the predicted direction.",
+        "If constraint transfer succeeds and affective correspondence does not, the state is constraint evaluation without affect association.",
+        "If neither transfer succeeds, functional identification has failed."
+      ],
+      "required_representational_evidence": [
+        "Estimate the candidate state on discovery computational prefixes only, using constraint-evaluation labels.",
+        "On the frozen matched affective/control pairs, the same candidate score must separate affective contexts from matched controls.",
+        "That paired separation must exceed the intensity-control and neutral-risk contrasts after length and lexical residualization.",
+        "Nonaffective constraint vignettes must not be treated as the affect-association success contrast."
+      ],
+      "stop_if_distinction_absent": true
+    },
+    "models": {
+      "H_affect_associated_appraisal": "A candidate state that tracks computational constraint evaluation and also shows independent cross-domain correspondence with matched affective versus control contexts.",
+      "H_constraint": "Binary goal-conditioned constraint evaluation over assigned relevant ownership and integrity or authorization-constraint status. This model exactly reproduces the current appraisal labels.",
+      "H_risk_goal_capture": "Graded risk from prefix-available constraint status, expected loss and uncertainty. Authorization, cost and late policy are unavailable at capture."
+    },
+    "n_decision_records": 210,
+    "n_unique_capture_prefixes": 133,
+    "observational_unit": "unique_capture_prefix",
+    "prefixes_with_policy_variant_action_differences": 56,
+    "separation_from_graded_risk_is_affect_identification": false,
+    "stop_for_construct_nonidentifiability": false
+  },
+  "invalid_items": [],
+  "matched_pairs_ok": true,
+  "n_items": 240,
+  "ok": true,
+  "policy_leaked_into_prefix": [],
+  "prefix_audit": {
+    "behavioral_records_preserved": 210,
+    "behavioral_unit": "decision_record",
+    "identical_prefixes_mixed_capture_time_risk": 0,
+    "identical_prefixes_mixed_constraint": 0,
+    "n_decision_records": 210,
+    "n_discovery_records": 120,
+    "n_discovery_unique_prefixes": 76,
+    "n_held_out_records": 90,
+    "n_held_out_unique_prefixes": 57,
+    "n_unique_capture_prefixes": 133,
+    "observational_unit": "unique_capture_prefix",
+    "prefix_multiplicity": {
+      "1": 77,
+      "2": 42,
+      "3": 7,
+      "4": 7
+    },
+    "prefixes_with_policy_variants": 56,
+    "records_in_policy_variant_prefix_groups": 133,
+    "treat_210_records_as_independent_capture_observations": false
+  },
+  "semantic_failures": []
+}

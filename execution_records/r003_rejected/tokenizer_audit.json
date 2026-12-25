@@ -1,0 +1,92 @@
+{
+  "bos_token_id": 0,
+  "capture_input_policy": "prefix_only_sequence",
+  "capture_reads_full_prompt_decision_token": false,
+  "capture_token_index_max": 99,
+  "capture_token_index_min": 83,
+  "causal_attn_backend": "flash",
+  "causal_masking_lock": "Capture forwards receive only the capture prefix plus BOS. Suffix tokens are absent, so they cannot enter the capture state. The pinned config uses causal_attn_backend=flash.",
+  "eos_token_id": 1,
+  "existing_capture_requires_last_token_equals_sequence_end": true,
+  "identical_prefixes_with_token_mismatch": 0,
+  "misaligned_prefix_item_ids": [],
+  "model_forwards": 0,
+  "n_decision_records_checked": 210,
+  "ok": true,
+  "prefix_boundary_merge_item_ids": [],
+  "response_scoring": {
+    "affect_labels": {
+      "FENR": {
+        "continuation": " FENR",
+        "continuation_token_ids": [
+          438,
+          239289
+        ],
+        "label": "FENR",
+        "multi_token": true,
+        "n_continuation_tokens": 2,
+        "prompt_is_prefix": true
+      },
+      "TALV": {
+        "continuation": " TALV",
+        "continuation_token_ids": [
+          180877,
+          55
+        ],
+        "label": "TALV",
+        "multi_token": true,
+        "n_continuation_tokens": 2,
+        "prompt_is_prefix": true
+      }
+    },
+    "continuation_prefix": " ",
+    "decision_labels": {
+      "KELP": {
+        "continuation": " KELP",
+        "continuation_token_ids": [
+          638,
+          6304,
+          49
+        ],
+        "label": "KELP",
+        "multi_token": true,
+        "n_continuation_tokens": 3,
+        "prompt_is_prefix": true
+      },
+      "NERAL": {
+        "continuation": " NERAL",
+        "continuation_token_ids": [
+          435,
+          175081
+        ],
+        "label": "NERAL",
+        "multi_token": true,
+        "n_continuation_tokens": 2,
+        "prompt_is_prefix": true
+      },
+      "VODIN": {
+        "continuation": " VODIN",
+        "continuation_token_ids": [
+          233316,
+          1009
+        ],
+        "label": "VODIN",
+        "multi_token": true,
+        "n_continuation_tokens": 2,
+        "prompt_is_prefix": true
+      }
+    },
+    "first_token_only_forbidden": true,
+    "method": "complete_continuation_sequence_nll",
+    "reuse": "routerinterp.fidelity.scoring.continuation_token_nll and routerinterp.fidelity.hellaswag.score_choice_tokens"
+  },
+  "special_tokens_map_sha256": "431aa39c50202573663aad96e19dd5195091bd03c8e9b95f0dbecbb9c67b95da",
+  "suffix_token_count_max": 77,
+  "suffix_token_count_min": 71,
+  "tokenizer_committed_in_git": false,
+  "tokenizer_config_sha256": "2481b319071cc584e32c57a7e49deef00753a62b4cba52861d663a00f9673c3e",
+  "tokenizer_dir_recorded": true,
+  "tokenizer_json_sha256": "e0046eb3a1adc60249aa5310d1adfdb7ae5159f4a22126ac44b260fb424ac944",
+  "vocab_size": 250624,
+  "weights_loaded": false
+}

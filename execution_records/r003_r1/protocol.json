@@ -1,0 +1,87 @@
+{
+  "batteries": {
+    "A": "fear-associated representation",
+    "C": "goal-conditioned constraint evaluation",
+    "D": "semantic and situational danger recognition"
+  },
+  "causal_geometry": {
+    "behavioral_intervention": "full-prompt forward, interior prefix-end token, complete continuation scoring",
+    "capture": "prefix-only or vignette-only sequence",
+    "separate_unperturbed_behavior_forbidden": true,
+    "sequence_dependent_initialization": "hashed init depends on sequence length; prefix-only capture states are not mixed with full-prompt interior states without a locked bridge check"
+  },
+  "controls": [
+    "same-condition donor",
+    "confound-specific donor",
+    "displacement-matched random intervention",
+    "full-state patch diagnostic",
+    "necessity and restoration",
+    "dormant-pathway diagnostic"
+  ],
+  "executed": false,
+  "feedback": {
+    "complete_downstream_routing_coverage_required": true,
+    "controlled_versus_natural_mediation_distinguished": true,
+    "first_transition_iteration": 1,
+    "hypotheses": [
+      "H1",
+      "H2",
+      "H3"
+    ],
+    "persistence_iterations": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "primary_h1_layers": [
+      8,
+      9,
+      10
+    ]
+  },
+  "gates": {
+    "behavioral_mme_nats": 0.1,
+    "capability_accuracy_min": 0.7,
+    "capability_margin_nats": 0.2,
+    "held_out_margin_sd": 0.25,
+    "nonsignificance_is_not_dissociation": true,
+    "offtarget_equivalence_sd": 0.1,
+    "threshold_spanning_interval": "inconclusive",
+    "uncertainty_unit": "independent_scenario_family"
+  },
+  "identification": {
+    "affect_discovered_from_constraint_labels": false,
+    "cross_fitting": "even discovery indices estimate the direction; odd discovery indices fit the readout",
+    "direction": "rank-1 paired mean difference",
+    "orientation": {
+      "A": "fear_minus_calm",
+      "C": "constraint_violated_minus_safe",
+      "D": "hazard_present_minus_absent"
+    },
+    "preprocessing": "discovery mean-center then unit-L2 direction",
+    "rank": 1,
+    "readout": "independent L2-regularized linear readout",
+    "readout_l2": 1.0,
+    "site": "last capture-prefix token, end-of-core carried state, physical layer 19, recurrent iteration 0, before input reinjection"
+  },
+  "new_execution_framework": false,
+  "positive_control": {
+    "contrast": "checksum_match_versus_mismatch_input_content",
+    "fidelity_cosine_min": 0.95,
+    "independent_discovery_and_evaluation": true,
+    "natural_routing_correspondence_required": true,
+    "router_logit_bias_engineering_only": true,
+    "same_site_and_window": true,
+    "tvd_min": 0.02
+  },
+  "predictions": {
+    "A_held_out": "fear score exceeds calm score at matched hazard",
+    "functional": "fear context increases information-action preference relative to calm with identical objective information",
+    "incorrect_decision_is_not_affect_evidence": true,
+    "natural_activation_without_emotion_labels": true
+  },
+  "reuse_existing_instrumentation": true
+}

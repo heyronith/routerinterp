@@ -1,0 +1,11 @@
+{
+  "capture_token_count_max": 59,
+  "capture_token_count_min": 36,
+  "existing_capture_requires_sequence_end": true,
+  "existing_intervention_accepts_interior_positions": true,
+  "functional_interior_intervention_index_locked": 12,
+  "functional_prefix_misaligned": [],
+  "model_forwards": 0,
+  "ok": true,
+  "tokenizer_json_sha256": "e0046eb3a1adc60249aa5310d1adfdb7ae5159f4a22126ac44b260fb424ac944"
+}

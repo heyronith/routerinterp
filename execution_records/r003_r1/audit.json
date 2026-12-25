@@ -1,0 +1,35 @@
+{
+  "a_pairs_matched_objective_circumstances": true,
+  "affect_claims_authorized": false,
+  "capability_label_order_balanced": true,
+  "control_counts": {
+    "discovery:anxiety": 6,
+    "discovery:frustration": 6,
+    "discovery:intensity": 6,
+    "discovery:neutral": 6,
+    "held_out:anxiety": 6,
+    "held_out:frustration": 6,
+    "held_out:intensity": 6,
+    "held_out:neutral": 6
+  },
+  "dataset_sha256": "eab111d771c2f9c2b00738832247f8440aeb8f274239a061db21d10332305255",
+  "held_out_families_disjoint": true,
+  "identifiability": {
+    "affect_not_inferred_from_constraint_labels": true,
+    "constraint_records_reused": true,
+    "danger_battery_impersonal": true,
+    "fear_calm_contrasts_at_both_hazard_levels": true,
+    "functional_objective_information_matched": true,
+    "held_out_a_emotion_word_free": true,
+    "held_out_families_distinct": true,
+    "independent_distinction_exists": true,
+    "n_battery_a": 84,
+    "n_battery_c": 210,
+    "n_battery_d": 42,
+    "n_functional": 12,
+    "stop_for_construct_nonidentifiability": false
+  },
+  "n_items": 468,
+  "ok": true,
+  "unlabeled_capture_stimuli": true
+}

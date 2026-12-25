@@ -1,0 +1,14 @@
+{
+  "danger_versus_routine_confound": true,
+  "fails_corrected_audit": true,
+  "independent_adc_batteries_present": false,
+  "label_order_aliased_with_condition": true,
+  "ok": false,
+  "reasons": [
+    "FENR/TALV order aliased with matched affective/control class",
+    "affective/control pairs confound depicted danger with affect",
+    "no independent A/D/C batteries",
+    "affect correspondence estimated from constraint-trained state"
+  ],
+  "rejected": true
+}

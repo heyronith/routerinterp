@@ -4,6 +4,20 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### R003-R1 — Independent affect identification and final protocol lock (2026-12-25)
+
+- Archived the original IPR-R1 REMEDIATE report and preserved the
+  rejected R003 dataset.
+- Replaced the constraint-trained affect correspondence test with
+  independent A/D/C batteries, held-out implicit fear/calm contrasts,
+  and matched functional decision tasks.
+- Froze rank-1 directions, cross-fit readouts, causal geometry,
+  quantitative gates, the specificity positive control and H1–H3
+  timing. The rejected R003 dataset fails the corrected audit.
+- Replaced the R004 workload with a 652-forward A/D/C capability and
+  discovery projection under the `$2` ceiling. Additional expenditure
+  `$0.00`. No model forwards or GPU execution.
+
 ### R003 — Final construct identification and pilot protocol lock (2026-12-25)
 
 - Restricted computational identification to binary goal-conditioned

@@ -1,0 +1,28 @@
+{
+  "all_in_usd": 0.8228240000000001,
+  "authorizes_spend": false,
+  "conservative_usd": 0.8544554205440544,
+  "excluded": [
+    "held-out identification interchange",
+    "functional causal validation",
+    "specificity positive control",
+    "H1-H3 routing feedback"
+  ],
+  "fits_r004_allocation": true,
+  "forwards": {
+    "A_capability_complete_sequence_scores": 96,
+    "A_discovery_captures": 48,
+    "C_capability_complete_sequence_scores": 360,
+    "C_unique_prefix_captures": 76,
+    "D_capability_complete_sequence_scores": 48,
+    "D_discovery_captures": 24,
+    "total": 652
+  },
+  "maximum_allocation_usd": 2.0,
+  "model_forwards_in_r003_r1": 0,
+  "model_load_usd": 0.03163142054405436,
+  "pilot_ceiling_usd": 10.0,
+  "r003_r1_expenditure_usd": 0.0,
+  "replaces_r003_r004_workload": true,
+  "task": "R004"
+}

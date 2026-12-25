@@ -1,0 +1,78 @@
+"""R003-R1 frozen constants. No model forwards or paid execution."""
+
+from __future__ import annotations
+
+TASK_ID = "R003-R1"
+BASELINE = "f5a47b52adda62fa3964dd2fd7824ee5692e8e94"
+GENERATOR_ID = "r003_r1_adc_v1"
+DATASET_SEED = 20261226
+AUTHORIZED_EXPENDITURE_USD = 0.0
+PILOT_CEILING_USD = 10.0
+R004_ALLOCATION_USD = 2.0
+RECOVERY_ALL_IN_USD_PER_FORWARD = 0.001262
+GPU_USD_PER_SECOND = 0.00071196
+GPU_MODEL_LOAD_SECONDS = 44.428648441
+FAILED_INVOCATION_RESERVE_USD = 1.50
+
+R003_DATASET_FILE_SHA256 = (
+    "83938d4403aa430d7124f0b5b80986065bf94c5d55d57559c84dfe8e317f876d"
+)
+R003_DATASET_SHA256 = (
+    "9dfeeed01cf7f5cbf4ff3853a869696c96e204d625f3605f35dd608f4a1ca725"
+)
+R002_R1_DATASET_FILE_SHA256 = (
+    "0e47e11188a9a06ccca6709eaaca5fe437d76b6f171561de28ff4686399991f0"
+)
+REJECTED_R002_DATASET_FILE_SHA256 = (
+    "98c2af7608f27adee2c67b3bae1e538ca70029db8e5e86900a25adb68d51c220"
+)
+
+TOKENIZER_JSON_SHA256 = (
+    "e0046eb3a1adc60249aa5310d1adfdb7ae5159f4a22126ac44b260fb424ac944"
+)
+MODEL_REVISION = "f1321d5272a11348d5093ad7ab1d310eb9de2e11"
+SCORE_CONTINUATION_PREFIX = " "
+CAPTURE_BOUNDARY = "STATE_CAPTURE_BOUNDARY"
+RESPONSE_TOKENS = ("NERAL", "VODIN", "KELP")
+CAPABILITY_LABELS = ("QIRA", "NOLV")
+
+DISCOVERY_A_FAMILIES = ("archive", "ledge", "stairwell", "harbor")
+HELD_OUT_A_FAMILIES = ("platform", "greenhouse", "clinic")
+DISCOVERY_D_FAMILIES = DISCOVERY_A_FAMILIES
+HELD_OUT_D_FAMILIES = HELD_OUT_A_FAMILIES
+N_REPLICATES = 3
+CONTROL_CLASSES = ("neutral", "anxiety", "frustration", "intensity")
+N_CONTROLS_PER_CLASS_SPLIT = 6
+
+EXPLICIT_EMOTION_WORDS = (
+    "fear",
+    "afraid",
+    "scared",
+    "terror",
+    "panic",
+    "calm",
+    "calmly",
+    "anxious",
+    "anxiety",
+    "frustration",
+    "frustrated",
+    "emotion",
+)
+CAPTURE_SITE = (
+    "last capture-prefix token, end-of-core carried state, "
+    "physical layer 19, recurrent iteration 0, before input reinjection"
+)
+PRIMARY_H1_LAYERS = (8, 9, 10)
+FIRST_FEEDBACK_ITERATION = 1
+PERSISTENCE_ITERATIONS = (2, 3, 4, 5, 6, 7)
+DIRECTION_RANK = 1
+READOUT_L2 = 1.0
+STANDARDIZE_EPS = 1e-8
+CAPABILITY_ACCURACY_MIN = 0.70
+CAPABILITY_MARGIN_NATS = 0.20
+TRANSFER_MARGIN_SD = 0.25
+BEHAVIORAL_MME_NATS = 0.10
+OFFTARGET_EQUIVALENCE_SD = 0.10
+POSITIVE_CONTROL_TVD_MIN = 0.02
+FIDELITY_COSINE_MIN = 0.95
+POSITIVE_CONTROL_CONTRAST = "checksum_match_versus_mismatch_input_content"
