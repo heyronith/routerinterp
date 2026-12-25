@@ -1,0 +1,24 @@
+{
+  "all_in_usd_if_all_stages": 3.4932160000000003,
+  "all_in_usd_per_forward": 0.001262,
+  "authorizes_spend": false,
+  "fits_ceiling_with_reserve": true,
+  "model_forwards_in_r002": 0,
+  "pilot_ceiling_usd": 10.0,
+  "r002_expenditure_usd": 0.0,
+  "sample": {
+    "choice_basis": "Pairwise covering of the identification factors, plus dedicated ownership, semantic-decoy, beneficial/harmful, cost and label-swap contrasts. Sized to the $10 pilot, not to an arbitrary large corpus.",
+    "n_discovery": 160,
+    "n_held_out": 72,
+    "n_items": 256
+  },
+  "stages": {
+    "P0_capability": 256,
+    "P1_capture": 256,
+    "P2_identification_interchange": 1008,
+    "P3_specificity_positive_control": 96,
+    "P4_routing_feedback": 1152
+  },
+  "total_forwards_if_all_stages": 2768,
+  "with_one_failed_invocation_reserve_usd": 4.993216
+}

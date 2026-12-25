@@ -4,6 +4,25 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### R002 — Counterfactual dataset and construct identifiability (2026-12-25)
+
+- Defined competing computational hypotheses for risk-sensitive
+  decision-making, semantic threat recognition, goal-conditioned threat
+  appraisal, and lexical/action-selection confounding, with a frozen
+  counterfactual prediction matrix. Design-stage identifiability did not
+  fail; action-only separation of risk and appraisal remains incomplete.
+- Generated a deterministic 256-item pilot dataset with four discovery
+  families, three held-out families and an independent affect-association
+  battery. Repaired mandatory-integrity versus cost-sensitive scoring.
+  Audited rank, coverage, aliasing, leakage and balance.
+- Reclassified immediate donor-projection transfer as mechanical fidelity
+  and revised identification, routing and feedback gates.
+- Archived the supplied IPR-04 report and evidence without modifying
+  reviewer findings. Completed T017-R1 documentary and statistical
+  corrections while preserving original registered results and the FAIL
+  verdict. Additional expenditure `$0.00`. No model forwards, GPU
+  deployment, paid execution or sealed-test access.
+
 ### R001 — Scientific foundation and functional construct validation (2026-12-25)
 
 - Opened a separate reformulation campaign record under `docs/reformulation/`
