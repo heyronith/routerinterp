@@ -4,6 +4,24 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### R001 — Scientific foundation and functional construct validation (2026-12-25)
+
+- Opened a separate reformulation campaign record under `docs/reformulation/`
+  without reinterpreting the previous exploratory campaign as a successful
+  demonstration.
+- Reviewed primary literature on functional emotion and appraisal
+  representations, activation interchange, MoE routing, cross-loop expert
+  specialization, recurrent-state persistence, intervention fidelity and
+  representation–routing mediation. The complete proposed mechanism was not
+  found in the inspected sources.
+- Specified a candidate threat-appraisal construct, counterfactual task
+  families, identification procedure, scientific gates and a `$10` pilot
+  budget projection. No model forwards, dataset generation, paid execution
+  or sealed-test access occurred. Additional expenditure `$0.00`.
+- Corrected the stale README status that still described T013 as unstarted.
+  T017-R1 instruction text was not present in the repository; no fictional
+  IPR-04 review was created.
+
 ### T017 — Scientific synthesis and research adjudication (2026-12-25)
 
 - Authenticated hashes, sample membership, numerical fidelity and mechanical

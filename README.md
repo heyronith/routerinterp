@@ -110,6 +110,8 @@ pip install -e ".[huginn-planning]"
 - **IPR-03 pre-launch** — Canonical directions accepted; F3 control and inference pipeline implemented; remaining paid stages prepared and unauthorized. Evidence `execution_records/ipr_03_prelaunch/`. Gate **NOT CLEARED**.
 - **IPR-03 integration** — Remaining campaign connected to production launchers; worker-compatible workloads; corrected T013 inference path wired without execution. Evidence `execution_records/ipr_03_integration/`. Paid execution unauthorized. Gate **NOT CLEARED**.
 - **IPR-03 contract closure** — Production launcher, lifecycle settlement, integrated routing contrasts, final engineering gates and interruption recovery are connected. Evidence `execution_records/ipr_03_integration/`. Paid execution unauthorized. Gate **NOT CLEARED**.
-- **T013** — Not started. Sealed test untouched. IPR-04–IPR-06 pending.
+- **T013–T016** — Exploratory recovery campaign complete. 24 prompts, 12 topics, 3696 forwards. Cumulative settled spend `$4.71774525`. Paid execution disabled. Sealed test locked.
+- **T017** — Scientific synthesis executed pending research-lead audit. Recommendation: conclude the previous pathway with qualified negative findings. Confirmatory protocol not activated. IPR-04 not started.
+- **R001** — Scientific foundation for the reformulated Functional State–Routing Feedback campaign. `$0.00`. New records under `docs/reformulation/`. Previous evidence preserved. Paid execution unauthorized. Stop for research-lead audit. IPR-04–IPR-06 pending.
 
 See `ROADMAP.md` for the full task list and `reviews/` for gate procedure.
