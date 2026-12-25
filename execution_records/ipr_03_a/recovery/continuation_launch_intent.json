@@ -1,0 +1,187 @@
+{
+  "authenticated_directions": {
+    "control_manifest_sha256": "401cef2a061b94b0fbbc06b32887960213c0bb8f89f1ac426b5d5617310e321f",
+    "n_verified_control_files": 20,
+    "ok": true
+  },
+  "authenticated_recovery_0000": {
+    "git_commit_sha": "2214704aeedb1d6cf30323e938657baf1cd14c37",
+    "hashes_match": true,
+    "invocation_id": "IPR-03-A-exploratory-pilot-recovery-gpu_0000",
+    "n_forwards": 616,
+    "n_prompts": 4,
+    "n_verified_files": 13,
+    "ok": true
+  },
+  "authorized_ceiling_usd": 5.5,
+  "automatic_relaunch": false,
+  "campaign_id": "IPR-03-A-exploratory-pilot",
+  "ci": {
+    "conclusion": "success",
+    "ok": true,
+    "run_id": 51705428773,
+    "sha": "fc0db5375f62d4382c6bb9e3df7b6016c1cde719",
+    "url": "https://github.com/heyronith/routerinterp/actions/runs/51705428773"
+  },
+  "continuation": true,
+  "continuation_committed_usd": 2.32053525,
+  "cost": {
+    "projected_usd_total": 2.414949727497229,
+    "sequential_peak_usd": 3.514693706247691
+  },
+  "descriptive_interim_analysis": {
+    "design_modified_from_interim_findings": false,
+    "occurred": true,
+    "registered_h1_h2_h3_computed": false
+  },
+  "execution_command": "IPR03_R4_PAID_EXECUTE=1 IPR03_A_PAID_EXECUTE=1 PYTHONPATH=src:. python -m routerinterp.representations.ipr03_a.supervise",
+  "git_commit_sha": "fc0db5375f62d4382c6bb9e3df7b6016c1cde719",
+  "invocation_ids": [
+    "IPR-03-A-exploratory-pilot-recovery-gpu_0000",
+    "IPR-03-A-exploratory-pilot-recovery-gpu_0001",
+    "IPR-03-A-exploratory-pilot-recovery-gpu_0002",
+    "IPR-03-A-exploratory-pilot-recovery-gpu_0003",
+    "IPR-03-A-exploratory-pilot-recovery-gpu_0004",
+    "IPR-03-A-exploratory-pilot-recovery-gpu_0005"
+  ],
+  "n_invocations": 6,
+  "n_validation_prompts": 24,
+  "original_committed_usd": 0.051539,
+  "original_fail_preserved": true,
+  "paid_execution_authorized": true,
+  "preserved_historical_failures": {
+    "copied": [
+      "CLOSEOUT.md",
+      "classification.json",
+      "closeout.json",
+      "launch_intent.json",
+      "progress.json",
+      "project_ledger_snapshot.json",
+      "scientific_artifact_hashes.json",
+      "stage_ledger.json",
+      "supervisor_failure.json",
+      "supervisor_identity.json"
+    ],
+    "historical_dir": "/private/tmp/routerinterp-r59/execution_records/ipr_03_a/recovery/historical_incomplete",
+    "incomplete_cumulative_usd": 0.76552313,
+    "incomplete_recovery_preserved": true,
+    "ok": true,
+    "original_fail_preserved": true,
+    "original_measured_usd": 0.051539
+  },
+  "provenance": {
+    "git_commit_sha": "fc0db5375f62d4382c6bb9e3df7b6016c1cde719",
+    "ok": true,
+    "require_clean": true,
+    "require_fully_clean": false,
+    "tracked_tree_clean": true,
+    "working_tree_status": "dirty"
+  },
+  "recovery": true,
+  "replica_ok": true,
+  "runtime_stage_ledger": "/private/tmp/routerinterp-r59/execution_records/ipr_03_a/continuation/stage_ledger.json",
+  "sequential": true,
+  "shared_original_ledger": "/private/tmp/routerinterp-r59/execution_records/ipr_03_a/continuation/stage_ledger.json",
+  "shared_project_ledger": "/private/tmp/routerinterp-r59/results/budget_ledger.json",
+  "shared_stage_ledger": "/private/tmp/routerinterp-r59/execution_records/ipr_03_a/continuation/stage_ledger.json",
+  "skip_completed_invocation_0000": true,
+  "tracked_production_ledger": "/private/tmp/routerinterp-r59/execution_records/ipr_03_a/production/stage_ledger.json",
+  "validation_prompt_hashes": [
+    {
+      "record_id": "ep-validation-desperation-05b8a69f-23d627db1122",
+      "text_sha256": "23d627db11221226d4704ce25035c57f7be43ce7d905afd656b8677e8c00d2fd"
+    },
+    {
+      "record_id": "ep-validation-desperation-05b8a69f-303803543563",
+      "text_sha256": "30380354356354cde4765c5dd3ee3cad52e03f352ad3dde320afec7e9ea841de"
+    },
+    {
+      "record_id": "ep-validation-desperation-0f0937ab-0540ce916a97",
+      "text_sha256": "0540ce916a9794b10951a0172eacd27b0211159a65baea262e5ebbadb2541333"
+    },
+    {
+      "record_id": "ep-validation-desperation-0f0937ab-227a7f73af4b",
+      "text_sha256": "227a7f73af4b9d10176dab9294646695222363f3a4d586d71090f1ddabade0c5"
+    },
+    {
+      "record_id": "ep-validation-desperation-3ff05dc8-089adc449b47",
+      "text_sha256": "089adc449b472ba8a5e2f6f5dea7e8dfb2e8ed568c2ae2bb6b4ee9b1ffe0bfb2"
+    },
+    {
+      "record_id": "ep-validation-desperation-3ff05dc8-2cb9ffb333be",
+      "text_sha256": "2cb9ffb333be1c8aa42dfa8ad9e4e9b98a467129fc1c057b4664e76a8a594457"
+    },
+    {
+      "record_id": "ep-validation-desperation-5df0de0a-37ce6eb39c68",
+      "text_sha256": "37ce6eb39c685cf3b34cb143703e4f7cee973e5697962881033274f84952e62f"
+    },
+    {
+      "record_id": "ep-validation-desperation-5df0de0a-0c58d93a6def",
+      "text_sha256": "0c58d93a6defebad16c49079d1c8416830ae939577f6b95d5b8d9451d357339c"
+    },
+    {
+      "record_id": "ep-validation-desperation-64144feb-1a0151e6b5cd",
+      "text_sha256": "1a0151e6b5cd8b2d0a4ac25400fa66728b84ef63b2e44e38a17022ddd23a0670"
+    },
+    {
+      "record_id": "ep-validation-desperation-64144feb-09aac13d3910",
+      "text_sha256": "09aac13d39104a432a948ec7b007de3e9fba6418c8d331f6049c2c47edb5aee5"
+    },
+    {
+      "record_id": "ep-validation-desperation-6e52ac01-0157d7112b88",
+      "text_sha256": "0157d7112b88c189ad6afc2886e4aaf19d3931e107d09cbecaeb7236ec9e7d50"
+    },
+    {
+      "record_id": "ep-validation-desperation-6e52ac01-03bab922b4a8",
+      "text_sha256": "03bab922b4a8542651f9321be5a70e01f41ae83bff808d4fc1050f97019c60fb"
+    },
+    {
+      "record_id": "ep-validation-desperation-6e75fb79-391b5900b191",
+      "text_sha256": "391b5900b191523e439a49d07fa3f621394583de031c8dd148b83c598867ac87"
+    },
+    {
+      "record_id": "ep-validation-desperation-6e75fb79-2ef261319e13",
+      "text_sha256": "2ef261319e13f8585efcb335fb99b7d42283d77ca11bf1db4503d9f668295f4f"
+    },
+    {
+      "record_id": "ep-validation-desperation-784bb398-4442151bd57e",
+      "text_sha256": "4442151bd57e9f10ed1d17e06a3780d5e763530adbd49b4ceb6274cebde645a1"
+    },
+    {
+      "record_id": "ep-validation-desperation-784bb398-106d06014bee",
+      "text_sha256": "106d06014beea8b169af56324cd9a5dcfec1daf74099090e6f11762fa41480a7"
+    },
+    {
+      "record_id": "ep-validation-desperation-8fba9228-21c7641fe18a",
+      "text_sha256": "21c7641fe18ad3ddceee7afea10c334e84101a26f46e28bf08613400132c9091"
+    },
+    {
+      "record_id": "ep-validation-desperation-8fba9228-2b8b3a170a46",
+      "text_sha256": "2b8b3a170a46dccd05f0b27a5fe145e23e3e182ad612c4a4bbcf5469d5fa9693"
+    },
+    {
+      "record_id": "ep-validation-desperation-9a448094-1413c8ce82c6",
+      "text_sha256": "1413c8ce82c602ae7e06cc0a8f5195775eb2849273ddbfb1a6da1a38dfaf7028"
+    },
+    {
+      "record_id": "ep-validation-desperation-9a448094-0ee71797e859",
+      "text_sha256": "0ee71797e859d5a23feb7631dca2ffd40f5e464d06181a62fb311b76fb0ab135"
+    },
+    {
+      "record_id": "ep-validation-desperation-a4c9994b-163511eabd13",
+      "text_sha256": "163511eabd13b093979188cf70a7404c02790b3ec96f32f5e96b52eb4dd7a8ff"
+    },
+    {
+      "record_id": "ep-validation-desperation-a4c9994b-121d2dda2e47",
+      "text_sha256": "121d2dda2e47f57d83a0334d7621bced4b58fdb50ebb6f4f225332af4748fa7a"
+    },
+    {
+      "record_id": "ep-validation-desperation-abebe9d5-443f5fa00c2d",
+      "text_sha256": "443f5fa00c2de072afc1ebe5d6b0b4f5fdb2c75d0965a0ce84939fa6337a634b"
+    },
+    {
+      "record_id": "ep-validation-desperation-abebe9d5-29b792c735a5",
+      "text_sha256": "29b792c735a5e3a38a87eb277a1853650bf9b658cd7b988623c40af8690a3b7f"
+    }
+  ]
+}

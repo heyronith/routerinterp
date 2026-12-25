@@ -1,0 +1,13 @@
+{
+  "cached_A": {
+    "clamp_to_self": true,
+    "equivalent_recapture": true,
+    "replay_to_self": true,
+    "state_sha256": "57a7da8d2733b9f7d78f8bcb6adb85fccacc3f85c63e32ba28d6900b4a76373e"
+  },
+  "n_forwards": 154,
+  "n_packs": 50,
+  "prompt_path": "prompts/ep-validation-desperation-6e75fb79-391b5900b191.json",
+  "raw_measurements_preserved": true,
+  "record_id": "ep-validation-desperation-6e75fb79-391b5900b191"
+}

@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "paid_execution_authorized": true,
+  "paid_execution_authorized": false,
   "rows": [
     {
       "finding": "Fix GPU token placement and enforce the original BOS/no-EOS tokenization policy. Reuse validated Path-C input handling and inference-mode execution.",

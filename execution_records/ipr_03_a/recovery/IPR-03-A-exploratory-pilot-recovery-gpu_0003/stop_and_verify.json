@@ -1,0 +1,12 @@
+{
+  "app_id": "ap-GesywcDUpsNVyYK2dTDgF9",
+  "app_id_matched": true,
+  "evidence_app_id": "ap-GesywcDUpsNVyYK2dTDgF9",
+  "method": "app.stop+info",
+  "ok": true,
+  "state": "STOPPED",
+  "stopped_at": "2026-12-25 02:24:56.010202+00:00",
+  "stopped_by": "ronithworks",
+  "verified": true,
+  "version": null
+}

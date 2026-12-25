@@ -20,3 +20,5 @@ Continuation writes remaining launch payloads to `continuation_launch_payload.js
 An accidental pytest GPU launch during continuation work settled at `$0.00142412` and is archived under `accidental_test_launch/`. It is not a scientific invocation.
 
 The GPU worker commits the Modal volume inside the container. Local `Volume.commit()` and `Volume.reload()` are refused outside a running function, so the supervisor confirms the volume exists and verifies durability by artifact retrieval. Recovery invocations 0001 and 0002 completed, terminated, retrieved and settled, then supervision stopped on those local volume calls. Both invocations are retained and are not relaunched.
+
+Recovery invocations 0003–0005 then completed. The campaign aggregated 24 prompts across 12 topics and 3696 forwards, recorded the registered H1–H3 exploratory estimands, verified GPU termination, settled cumulative spend at `$4.71774525`, and disabled paid execution. Stop for independent scientific analysis.

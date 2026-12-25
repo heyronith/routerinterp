@@ -1,0 +1,9 @@
+{
+  "committed": true,
+  "durability_verified_by": "artifact_retrieval",
+  "local_commit_called": false,
+  "local_reload_called": false,
+  "ok": true,
+  "remote_worker_commit_required": true,
+  "volume": "routerinterp-models"
+}

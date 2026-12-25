@@ -1,0 +1,8 @@
+{
+  "app_id": "ap-fs06S25ZiZYUT9reOWen3l",
+  "final_reconciliation_allowed": false,
+  "initial_measured_usd": 0.841584,
+  "reason": "The first billing observation can precede settlement of all resource rows.",
+  "recorded_at_utc": "2026-12-25T02:47:36.460211+00:00",
+  "status": "provisional"
+}

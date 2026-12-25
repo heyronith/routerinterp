@@ -12,6 +12,10 @@ All notable repository changes are recorded here. Experimental results are not e
   rechecks agree, without restarting the GPU.
 - Descriptive interim analysis of the four completed prompts occurred before
   continuation. The registered scientific design is unchanged.
+- Completed recovery invocations 0001–0005. Aggregated 24 prompts and 3696
+  forwards, recorded registered H1–H3 exploratory estimands, verified GPU
+  termination, settled cumulative spend at `$4.71774525`, and disabled paid
+  execution. Stop for independent scientific analysis.
 
 ### T013–T016 — Authorized deployment recovery execution (2026-12-24)
 

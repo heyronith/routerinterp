@@ -1,0 +1,31 @@
+{
+  "automatic_relaunch": false,
+  "campaign_id": "IPR-03-A-exploratory-pilot",
+  "ceiling_usd": 5.5,
+  "complete_workload_reserved": true,
+  "invocation_id": "IPR-03-A-exploratory-pilot-recovery-gpu_0004",
+  "project_ledger": "/private/tmp/routerinterp-r59/results/budget_ledger.json",
+  "project_reservation": {
+    "authoritative": true,
+    "campaign_consumed_usd": 3.04964025,
+    "ceiling_usd": 5.5,
+    "ledger_path": "/private/tmp/routerinterp-r59/results/budget_ledger.json",
+    "ok": true,
+    "outstanding_reserved_usd": 0,
+    "projected_usd": 4.55187585,
+    "reserved_usd": 1.5022356
+  },
+  "prompt_count": 4,
+  "prompt_start": 16,
+  "provenance": {
+    "git_commit_sha": "fc0db5375f62d4382c6bb9e3df7b6016c1cde719",
+    "ok": true,
+    "require_clean": true,
+    "require_fully_clean": false,
+    "tracked_tree_clean": true,
+    "working_tree_status": "dirty"
+  },
+  "remote_volume_path": "ipr03_a/outputs/IPR-03-A-exploratory-pilot-recovery-gpu_0004",
+  "reservation_usd": 1.5022356,
+  "timeout_seconds": 1800.0
+}

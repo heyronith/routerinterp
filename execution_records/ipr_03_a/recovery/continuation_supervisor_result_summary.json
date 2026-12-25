@@ -1,0 +1,68 @@
+{
+  "automatic_relaunch": false,
+  "closeout": {
+    "measured_usd": 4.71774525,
+    "n_forwards": 3696,
+    "n_prompts": 24,
+    "ok": true,
+    "sealed_test_accessed": false,
+    "stop": "Stop for independent scientific analysis."
+  },
+  "execution_command": "IPR03_R4_PAID_EXECUTE=1 IPR03_A_PAID_EXECUTE=1 PYTHONPATH=src:. python -m routerinterp.representations.ipr03_a.supervise",
+  "full_result_omitted_from_git_because_duplicate_of_closeout": true,
+  "full_result_retained_locally": true,
+  "git_commit_sha": "fc0db5375f62d4382c6bb9e3df7b6016c1cde719",
+  "measured_usd": 4.71774525,
+  "n_invocations": 6,
+  "ok": true,
+  "results": [
+    {
+      "app_id": null,
+      "automatic_relaunch": false,
+      "invocation_id": "IPR-03-A-exploratory-pilot-recovery-gpu_0000",
+      "measured_usd": 0.0,
+      "ok": true,
+      "skipped_completed": true
+    },
+    {
+      "app_id": null,
+      "automatic_relaunch": false,
+      "invocation_id": "IPR-03-A-exploratory-pilot-recovery-gpu_0001",
+      "measured_usd": 0.0,
+      "ok": true,
+      "skipped_completed": true
+    },
+    {
+      "app_id": null,
+      "automatic_relaunch": false,
+      "invocation_id": "IPR-03-A-exploratory-pilot-recovery-gpu_0002",
+      "measured_usd": 0.0,
+      "ok": true,
+      "skipped_completed": true
+    },
+    {
+      "app_id": "ap-GesywcDUpsNVyYK2dTDgF9",
+      "automatic_relaunch": false,
+      "invocation_id": "IPR-03-A-exploratory-pilot-recovery-gpu_0003",
+      "measured_usd": 0.729105,
+      "ok": true,
+      "skipped_completed": false
+    },
+    {
+      "app_id": "ap-fs06S25ZiZYUT9reOWen3l",
+      "automatic_relaunch": false,
+      "invocation_id": "IPR-03-A-exploratory-pilot-recovery-gpu_0004",
+      "measured_usd": 0.860096,
+      "ok": true,
+      "skipped_completed": false
+    },
+    {
+      "app_id": "ap-QtQfAQR28vrsMgfgXSuRyw",
+      "automatic_relaunch": false,
+      "invocation_id": "IPR-03-A-exploratory-pilot-recovery-gpu_0005",
+      "measured_usd": 0.808009,
+      "ok": true,
+      "skipped_completed": false
+    }
+  ]
+}

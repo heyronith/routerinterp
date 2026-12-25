@@ -1,0 +1,52 @@
+{
+  "campaigns": {
+    "IPR-03-A-exploratory-pilot": {
+      "invocations": {
+        "IPR-03-A-exploratory-pilot-accidental-test-launch": {
+          "reserved_usd": 0.00142412,
+          "scientific_invocation": false,
+          "settled_usd": 0.00142412,
+          "status": "settled"
+        },
+        "IPR-03-A-exploratory-pilot-gpu_0000": {
+          "reserved_usd": 1.5022356,
+          "settled_usd": 0.051539,
+          "status": "settled"
+        },
+        "IPR-03-A-exploratory-pilot-recovery-gpu_0000": {
+          "reserved_usd": 1.5022356,
+          "settled_usd": 0.71398413,
+          "status": "settled"
+        },
+        "IPR-03-A-exploratory-pilot-recovery-gpu_0001": {
+          "reserved_usd": 1.5022356,
+          "settled_usd": 0.814528,
+          "status": "settled"
+        },
+        "IPR-03-A-exploratory-pilot-recovery-gpu_0002": {
+          "reserved_usd": 1.5022356,
+          "settled_usd": 0.73906,
+          "status": "settled"
+        },
+        "IPR-03-A-exploratory-pilot-recovery-gpu_0003": {
+          "reserved_usd": 1.5022356,
+          "settled_usd": 0.729105,
+          "status": "settled"
+        },
+        "IPR-03-A-exploratory-pilot-recovery-gpu_0004": {
+          "reserved_usd": 1.5022356,
+          "settled_usd": 0.860096,
+          "status": "settled"
+        },
+        "IPR-03-A-exploratory-pilot-recovery-gpu_0005": {
+          "reserved_usd": 1.5022356,
+          "settled_usd": 0.808009,
+          "status": "settled"
+        }
+      }
+    }
+  },
+  "ceiling_usd": 5.5,
+  "committed_usd": 4.71774525,
+  "outstanding_reserved_usd": 0.0
+}

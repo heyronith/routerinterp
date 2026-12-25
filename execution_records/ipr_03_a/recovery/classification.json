@@ -1,9 +1,13 @@
 {
   "automatic_relaunch": false,
-  "failure_class": "billing_settlement_unstable_then_reconciled_without_relaunch",
+  "confirmatory_significance_claimed": false,
   "ipr03_cleared": false,
-  "ok": false,
-  "outcome": "FAIL",
-  "partial_scientific_results_preserved": true,
-  "scientific_execution_completed": false
+  "n_forwards": 3696,
+  "n_prompts": 24,
+  "n_topics": 12,
+  "ok": true,
+  "outcome": "EXPLORATORY_COMPLETE",
+  "scientific_execution_completed": true,
+  "sealed_test_accessed": false,
+  "stop": "Stop for independent scientific analysis."
 }

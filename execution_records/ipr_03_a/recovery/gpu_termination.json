@@ -1,0 +1,50 @@
+{
+  "all_stopped": true,
+  "apps": [
+    {
+      "app_id": "ap-h9iqB7zl8exVBXZeFeBZqC",
+      "invocation_id": "IPR-03-A-exploratory-pilot-recovery-gpu_0000",
+      "settled_measured_usd": "0.71398413",
+      "state": "STOPPED",
+      "verified": true
+    },
+    {
+      "app_id": "ap-NhmJBDeUEzFTL6sq76btiq",
+      "invocation_id": "IPR-03-A-exploratory-pilot-recovery-gpu_0001",
+      "settled_measured_usd": "0.814528",
+      "state": "STOPPED",
+      "verified": true
+    },
+    {
+      "app_id": "ap-JYTlZd4hGLbBQdq1XGbcUi",
+      "invocation_id": "IPR-03-A-exploratory-pilot-recovery-gpu_0002",
+      "settled_measured_usd": "0.73906",
+      "state": "STOPPED",
+      "verified": true
+    },
+    {
+      "app_id": "ap-GesywcDUpsNVyYK2dTDgF9",
+      "invocation_id": "IPR-03-A-exploratory-pilot-recovery-gpu_0003",
+      "settled_measured_usd": "0.729105",
+      "state": "STOPPED",
+      "verified": true
+    },
+    {
+      "app_id": "ap-fs06S25ZiZYUT9reOWen3l",
+      "invocation_id": "IPR-03-A-exploratory-pilot-recovery-gpu_0004",
+      "settled_measured_usd": "0.860096",
+      "state": "STOPPED",
+      "verified": true
+    },
+    {
+      "app_id": "ap-QtQfAQR28vrsMgfgXSuRyw",
+      "invocation_id": "IPR-03-A-exploratory-pilot-recovery-gpu_0005",
+      "settled_measured_usd": "0.808009",
+      "state": "STOPPED",
+      "verified": true
+    }
+  ],
+  "checked_at_utc": "2026-12-25T03:12:02.675963+00:00",
+  "n_invocations": 6,
+  "ok": true
+}

@@ -1,23 +1,32 @@
-# IPR-03-A deployment recovery closeout
+# IPR-03-A exploratory pilot closeout
 
-Outcome: **FAIL**. The campaign did not complete all six recovery invocations.
+Execution commit: `fc0db5375f62d4382c6bb9e3df7b6016c1cde719`.
+Measured spend: `$4.71774525` of the `$5.50` cumulative ceiling.
+Prompts: 24. Topics: 12. Forwards: 3696.
 
-Execution commit: `2214704aeedb1d6cf30323e938657baf1cd14c37`.
-CI: https://github.com/heyronith/routerinterp/actions/runs/51676931909.
+Historical original FAIL spend `$0.051539` and incomplete recovery spend `$0.71398413` remain preserved. Accidental test-launch spend `$0.00142412` is included in the cumulative total. Outstanding campaign reservations are `$0`.
 
-Invocation `IPR-03-A-exploratory-pilot-recovery-gpu_0000` completed 4 / 24 prompts and 616 / 3696 forwards.
-Retrieved scientific artifacts are archived under `retrieved/`.
-H1, H2 and H3 were not evaluated on the full registered sample.
+All six recovery GPU apps are STOPPED. Sealed-test access did not occur. Confirmatory significance is not claimed. IPR-03 remains uncleared.
 
-The supervisor refused final reconciliation after three billing observations that were still rising.
-GPU termination was already verified. Additional billing rechecks later agreed at `$0.71398413`.
-Invocations 0001–0005 were not started. Automatic relaunch is refused.
+## Registered exploratory estimands
 
-Original FAIL spend `$0.051539` remains in the tracked production ledger.
-Cumulative campaign spend: `$0.76552313` of the `$5` ceiling.
-GPU `ap-h9iqB7zl8exVBXZeFeBZqC` STOPPED.
+H1 treatment TVD topic mean `0.06325277` with topic-level Student-t 95% interval `[0.03268570, 0.09381983]`.
+H1 natural-correspondence mean cosine `0.02969739`.
+H2 B-minus-C topic mean `0.01817857` with interval `[-0.05783566, 0.09419281]`.
+H2 D-minus-A topic mean `0.03231727` with interval `[-0.04390656, 0.10854110]`.
+H3 odd control-relative topic mean `0.01336928` with interval `[-0.03158279, 0.05832135]`.
+H3 even control-relative topic mean `0.00480930` with interval `[-0.03780695, 0.04742554]`.
 
-Sealed-test access did not occur. Confirmatory T013 was not started. IPR-03 remains uncleared.
-Paid execution is disabled after closeout.
+Isotropic instrument classification: `instrument-sensitive` at mean TVD `0.04184469`.
+Scientific replay mean state cosine `0.72628225` and readout sign agreement `0.66666667`. Mechanical integrity remains required; confirmatory replay pass is not claimed.
+
+## Competing explanations
+
+H1 routing effects are interpreted against matched control families and the locked natural-correspondence pattern.
+H2 B-minus-C and D-minus-A are distinguished from the secondary C-minus-A contrast.
+H3 odd effects are directional representation feedback; even effects capture sign-symmetric change.
+Negative or nonsignificant exploratory results remain archived and do not authorize redesign.
+
+Per-invocation raw measurements are archived under each recovery invocation. The concatenated 24-prompt dump is retained locally and exceeds the GitHub file-size limit.
 
 Stop for independent scientific analysis.

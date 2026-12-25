@@ -116,7 +116,7 @@ def test_original_fail_integrity_and_spend_are_preserved() -> None:
     ]
     assert invocation["status"] == "settled"
     assert invocation["settled_usd"] == pytest.approx(0.051539)
-    assert PAID_EXECUTION_AUTHORIZED is True
+    assert PAID_EXECUTION_AUTHORIZED is False
     assert SEALED_TEST_ACCESSED is False
 
 
