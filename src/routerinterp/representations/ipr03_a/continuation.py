@@ -23,8 +23,10 @@ from routerinterp.representations.ipr03_a.spec import (
 ORIGINAL_FAIL_USD = 0.051539
 RECOVERY_0000_USD = 0.71398413
 INCOMPLETE_COMMITTED_USD = 0.76552313
+ACCIDENTAL_TEST_LAUNCH_USD = 0.00142412
 ORIGINAL_FAIL_INVOCATION = "IPR-03-A-exploratory-pilot-gpu_0000"
 RECOVERY_0000_INVOCATION = "IPR-03-A-exploratory-pilot-recovery-gpu_0000"
+ACCIDENTAL_TEST_LAUNCH_ID = "IPR-03-A-exploratory-pilot-accidental-test-launch"
 HISTORICAL_CAMPAIGN_FILES = (
     "CLOSEOUT.md",
     "classification.json",
@@ -253,6 +255,7 @@ def prepare_continuation_stage_ledger(root: Path | None = None) -> Path:
         raise PreflightError(
             "continuation ledger does not preserve recovery 0000 spend"
         )
+    _record_accidental_test_launch_spend(ledger, base / RECOVERY_OUTPUT_DIR)
     ledger["ceiling_usd"] = float(AUTHORIZED_CEILING_USD)
     runtime.write_text(
         json.dumps(ledger, indent=2, sort_keys=True) + "\n", encoding="utf-8"
@@ -281,3 +284,43 @@ def completed_recovery_invocation(
 
 def remaining_recovery_invocations() -> list[dict[str, Any]]:
     return [row for row in recovery_invocations() if row["index"] > 0]
+
+
+def _record_accidental_test_launch_spend(
+    ledger: dict[str, Any], recovery_dir: Path
+) -> None:
+    """Count the settled accidental test-launch spend against the campaign ceiling."""
+    evidence = Path(recovery_dir) / "accidental_test_launch" / "billing_settlement.json"
+    if not evidence.is_file():
+        return
+    settled = json.loads(evidence.read_text(encoding="utf-8"))
+    amount = float(settled["settled_measured_usd"])
+    settled_ok = settled.get("settled") is True
+    if abs(amount - ACCIDENTAL_TEST_LAUNCH_USD) > 1e-12 or not settled_ok:
+        raise PreflightError(
+            "accidental test-launch expenditure is not the settled amount"
+        )
+    if settled.get("scientific_invocation") is not False:
+        raise PreflightError(
+            "accidental test launch must remain a non-scientific spend"
+        )
+    campaign = ledger["campaigns"].setdefault(CAMPAIGN_ID, {"invocations": {}})
+    campaign["invocations"][ACCIDENTAL_TEST_LAUNCH_ID] = {
+        "reserved_usd": amount,
+        "settled_usd": amount,
+        "status": "settled",
+        "scientific_invocation": False,
+    }
+    committed = 0.0
+    outstanding = 0.0
+    for camp in ledger["campaigns"].values():
+        for row in camp["invocations"].values():
+            committed += float(
+                row["settled_usd"]
+                if row.get("settled_usd") is not None
+                else row["reserved_usd"]
+            )
+            if row.get("settled_usd") is None:
+                outstanding += float(row["reserved_usd"])
+    ledger["committed_usd"] = committed
+    ledger["outstanding_reserved_usd"] = outstanding

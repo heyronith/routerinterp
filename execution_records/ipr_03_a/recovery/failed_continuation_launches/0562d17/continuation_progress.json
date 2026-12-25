@@ -1,0 +1,13 @@
+{
+  "automatic_relaunch": false,
+  "completed_invocations": 1,
+  "error": {
+    "message": "tracked working tree is not clean; refusing provenance binding",
+    "type": "PreflightError"
+  },
+  "measured_usd": 0.76552313,
+  "ok": false,
+  "partial_results_preserved": true,
+  "status": "failed",
+  "updated_at_utc": "2026-12-25T00:21:02.999815+00:00"
+}

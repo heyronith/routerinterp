@@ -1,0 +1,9 @@
+{
+  "app_id": "ap-dfAFldos3ghQvPp8hVgdli",
+  "automatic_relaunch": false,
+  "cause": "pytest launched the exploratory GPU app while paid environment flags remained set",
+  "ok": true,
+  "scientific_invocation": false,
+  "state": "STOPPED",
+  "verified": true
+}

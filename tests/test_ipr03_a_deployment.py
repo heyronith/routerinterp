@@ -618,6 +618,23 @@ def test_completed_recovery_0000_artifacts_match_archived_hashes() -> None:
     assert interim["registered_h1_h2_h3_computed"] is False
     assert interim["design_modified_from_interim_findings"] is False
     runtime = json.loads(ledger.read_text(encoding="utf-8"))
-    assert runtime["committed_usd"] == pytest.approx(0.76552313)
+    accidental = runtime["campaigns"]["IPR-03-A-exploratory-pilot"]["invocations"][
+        "IPR-03-A-exploratory-pilot-accidental-test-launch"
+    ]
+    assert accidental["scientific_invocation"] is False
+    assert accidental["settled_usd"] == pytest.approx(0.00142412)
+    assert runtime["committed_usd"] == pytest.approx(0.76694725)
+    historical = json.loads(
+        (
+            Path("execution_records/ipr_03_a/recovery/historical_incomplete/stage_ledger.json")
+        ).read_text(encoding="utf-8")
+    )
+    assert historical["committed_usd"] == pytest.approx(0.76552313)
+    tracked_recovery = json.loads(
+        Path("execution_records/ipr_03_a/recovery/stage_ledger.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    assert tracked_recovery["committed_usd"] == pytest.approx(0.76552313)
     original = json.loads(ORIGINAL_STAGE_LEDGER.read_text(encoding="utf-8"))
     assert original["committed_usd"] == pytest.approx(0.051539)

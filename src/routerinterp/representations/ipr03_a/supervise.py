@@ -249,7 +249,12 @@ def supervise_exploratory_campaign(
                 list(archived["validation_prompts"])
             )
             archived["validation_texts_redacted"] = True
-        _write(invocation_dir / "launch_payload.json", archived)
+        payload_name = (
+            "continuation_launch_payload.json"
+            if continuation
+            else "launch_payload.json"
+        )
+        _write(invocation_dir / payload_name, archived)
     if require_paid_authorization:
         try:
             require_paid_authorized()

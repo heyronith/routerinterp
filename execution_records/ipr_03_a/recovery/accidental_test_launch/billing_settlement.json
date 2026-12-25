@@ -1,0 +1,12 @@
+{
+  "app_id": "ap-dfAFldos3ghQvPp8hVgdli",
+  "checked_at_utc": "2026-12-25T00:26:58.571938+00:00",
+  "scientific_invocation": false,
+  "settled": true,
+  "settled_measured_usd": "0.00142412",
+  "settlement_observations_usd": [
+    "0.00142412",
+    "0.00142412",
+    "0.00142412"
+  ]
+}
