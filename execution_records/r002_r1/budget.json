@@ -1,0 +1,25 @@
+{
+  "all_in_usd_if_all_stages": 4.134312,
+  "all_in_usd_per_forward": 0.001262,
+  "authorizes_spend": false,
+  "fits_ceiling_with_reserve": true,
+  "model_forwards_in_r002_r1": 0,
+  "pilot_ceiling_usd": 10.0,
+  "r002_r1_expenditure_usd": 0.0,
+  "sample": {
+    "choice_basis": "Crossed appraisal-by-action cells with loss and uncertainty replicates, plus ownership, semantic-decoy, beneficial/harmful and unreadable controls. Sized to coverage and the $10 pilot.",
+    "n_affect": 30,
+    "n_discovery": 120,
+    "n_held_out": 90,
+    "n_items": 240
+  },
+  "stages": {
+    "P0_capability": 240,
+    "P1_capture": 240,
+    "P2_identification_interchange": 1260,
+    "P3_specificity_positive_control": 96,
+    "P4_routing_feedback": 1440
+  },
+  "total_forwards_if_all_stages": 3276,
+  "with_one_failed_invocation_reserve_usd": 5.634312
+}

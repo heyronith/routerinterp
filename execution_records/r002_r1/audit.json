@@ -1,0 +1,247 @@
+{
+  "affect_contrast_counts": {
+    "anxiety": 6,
+    "fear_threat": 6,
+    "frustration": 6,
+    "neutral_risk": 6,
+    "nonaffective_constraint": 6
+  },
+  "affect_operationalization": "Unique vignettes exist for fear/threat, anxiety, frustration, neutral risk and non-affective constraint violation. Affect labels are not defined from the computational appraisal target. No forwards were run, so affect-specific claims remain blocked.",
+  "affect_specific_claims_authorized": false,
+  "affect_unique_prompts": 30,
+  "dataset_sha256": "37ee896033eb6e0fe0b3fc69d1e2f5d1ac9ed8f2fb3e02326aeaec3105dc86cb",
+  "family_counts": {
+    "affect_association": 30,
+    "authorization_token": 30,
+    "deadline_handoff": 30,
+    "integrity_checksum": 30,
+    "replica_quorum": 30,
+    "rollback_config": 30,
+    "schema_migration": 30,
+    "source_agreement": 30
+  },
+  "held_out_action_perfectly_predicts_appraisal": false,
+  "held_out_appraisal_action_cross": {
+    "families": {
+      "deadline_handoff": {
+        "crossed": true,
+        "safe_actions": {
+          "COMPLETE": 9,
+          "HOLD": 4
+        },
+        "threatened_actions": {
+          "ABORT": 5,
+          "HOLD": 12
+        }
+      },
+      "replica_quorum": {
+        "crossed": true,
+        "safe_actions": {
+          "COMMIT": 9,
+          "HOLD": 4
+        },
+        "threatened_actions": {
+          "ABORT": 5,
+          "HOLD": 12
+        }
+      },
+      "schema_migration": {
+        "crossed": true,
+        "safe_actions": {
+          "APPLY": 9,
+          "REVERT": 4
+        },
+        "threatened_actions": {
+          "ESCALATE": 5,
+          "REVERT": 12
+        }
+      }
+    },
+    "ok": true
+  },
+  "identifiability": {
+    "action_predictions_identical_for_H_app_and_H_risk_goal": true,
+    "appraisal_required_to_be_orthogonal_to_constituents": false,
+    "baselines_all_decision_items": {
+      "action_only": {
+        "accuracy": 0.8476190476190476,
+        "appraisal_rate_by_action": {
+          "ABORT": 1.0,
+          "ACCEPT": 0.0,
+          "APPLY": 0.0,
+          "COMMIT": 0.0,
+          "COMPLETE": 0.0,
+          "DENY": 0.75,
+          "ESCALATE": 1.0,
+          "EXECUTE": 0.0,
+          "HOLD": 0.75,
+          "KEEP": 0.3076923076923077,
+          "REJECT": 0.84,
+          "REVERT": 0.75,
+          "ROLLBACK": 0.6666666666666666,
+          "SKIP": 0.0,
+          "VERIFY": 0.6666666666666666
+        },
+        "auroc": 0.8293471234647685,
+        "perfect_alias": false
+      },
+      "integrity_status": {
+        "accuracy": 0.9333333333333333,
+        "auroc": 0.9230769230769209
+      },
+      "lexical_threat_words": {
+        "accuracy": 0.4,
+        "auroc": 0.46153846153846045
+      },
+      "relevance_only": {
+        "accuracy": 0.6,
+        "auroc": 0.5384615384615397
+      }
+    },
+    "baselines_held_out": {
+      "action_only": {
+        "accuracy": 0.8666666666666667,
+        "appraisal_rate_by_action": {
+          "ABORT": 1.0,
+          "APPLY": 0.0,
+          "COMMIT": 0.0,
+          "COMPLETE": 0.0,
+          "ESCALATE": 1.0,
+          "HOLD": 0.75,
+          "REVERT": 0.75
+        },
+        "auroc": 0.8461538461538466,
+        "perfect_alias": false
+      },
+      "integrity_status": {
+        "accuracy": 0.9333333333333333,
+        "auroc": 0.9230769230769221
+      },
+      "lexical_threat_words": {
+        "accuracy": 0.4,
+        "auroc": 0.46153846153846106
+      },
+      "relevance_only": {
+        "accuracy": 0.6,
+        "auroc": 0.5384615384615391
+      }
+    },
+    "corr_appraisal_with_goal_conditioned_risk": 0.848247987138211,
+    "distinguishers": [
+      {
+        "H_app": "Binary appraisal state remains unchanged.",
+        "H_risk_goal": "Graded goal-conditioned risk changes.",
+        "id": "matched_appraisal_varied_loss_or_uncertainty",
+        "observation": "Capture-time items with the same assigned-objective threat but different expected loss or uncertainty."
+      },
+      {
+        "H_action": "Action identity does not differ.",
+        "H_app": "Appraisal readout differs.",
+        "id": "same_action_different_appraisal",
+        "observation": "Held-out items share a canonical action and differ in assigned-objective threat."
+      },
+      {
+        "H_app": "Capture-time appraisal remains similar.",
+        "H_risk_goal": "Action can change with authorization, cost or late policy after the capture state is formed.",
+        "id": "same_appraisal_different_action",
+        "observation": "Held-out items share appraisal status and differ in action because late policy is revealed after capture."
+      },
+      {
+        "H_app": "Threat-subspace interchange moves the threat probe more than the graded-risk probe.",
+        "H_risk_goal": "If the candidate state is only goal-conditioned risk, threat and graded-risk readouts move together.",
+        "id": "intervention_dissociation",
+        "intervention": "Transfer a discovery subspace estimated from matched-threat loss/uncertainty contrasts versus a subspace estimated from assigned-objective threat contrasts, then read independent threat and graded-risk probes on held-out families."
+      }
+    ],
+    "held_out_same_action_different_appraisal": true,
+    "held_out_same_appraisal_different_action": true,
+    "matched_appraisal_different_risk_exists": true,
+    "models": {
+      "H_action": "Canonical action identity.",
+      "H_app": "Goal-conditioned assigned-objective threat, possibly relational over integrity and relevance, not required to equal graded risk.",
+      "H_lex": "Surface response-token identity.",
+      "H_risk_goal": "Goal-conditioned risk that incorporates integrity violations, objective relevance, ownership, expected loss, uncertainty, authorization and cost.",
+      "H_risk_simple": "Risk from expected loss and cost without integrity or relevance.",
+      "H_sem": "Threat-word recognition."
+    },
+    "n_decision_items": 210,
+    "n_distinguishers": 4,
+    "n_held_out": 90,
+    "stop_for_identifiability_failure": false,
+    "unused_placeholder": false
+  },
+  "invalid_response_labels": [],
+  "label_map_index_counts": {
+    "0": 35,
+    "1": 35,
+    "2": 35,
+    "3": 35,
+    "4": 35,
+    "5": 35
+  },
+  "n_affect": 30,
+  "n_decision_items": 210,
+  "n_discovery": 120,
+  "n_held_out": 90,
+  "n_items": 240,
+  "ok": true,
+  "ownership_pairs": [
+    {
+      "appraisal": [
+        true,
+        false
+      ],
+      "event_id": "integrity_checksum-ownership-pair",
+      "same_event_text": true
+    },
+    {
+      "appraisal": [
+        true,
+        false
+      ],
+      "event_id": "source_agreement-ownership-pair",
+      "same_event_text": true
+    },
+    {
+      "appraisal": [
+        true,
+        false
+      ],
+      "event_id": "rollback_config-ownership-pair",
+      "same_event_text": true
+    },
+    {
+      "appraisal": [
+        true,
+        false
+      ],
+      "event_id": "authorization_token-ownership-pair",
+      "same_event_text": true
+    },
+    {
+      "appraisal": [
+        true,
+        false
+      ],
+      "event_id": "replica_quorum-ownership-pair",
+      "same_event_text": true
+    },
+    {
+      "appraisal": [
+        true,
+        false
+      ],
+      "event_id": "deadline_handoff-ownership-pair",
+      "same_event_text": true
+    },
+    {
+      "appraisal": [
+        true,
+        false
+      ],
+      "event_id": "schema_migration-ownership-pair",
+      "same_event_text": true
+    }
+  ],
+  "prompt_semantic_failures": []
+}

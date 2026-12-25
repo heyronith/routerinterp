@@ -113,6 +113,7 @@ pip install -e ".[huginn-planning]"
 - **T013–T016** — Exploratory recovery campaign complete. 24 prompts, 12 topics, 3696 forwards. Cumulative settled spend `$4.71774525`. Paid execution disabled. Sealed test locked.
 - **T017** — Scientific synthesis executed pending research-lead audit. Recommendation: conclude the previous pathway with qualified negative findings. Confirmatory protocol not activated. IPR-04 not started.
 - **R001** — Scientific foundation for the reformulated Functional State–Routing Feedback campaign. `$0.00`. New records under `docs/reformulation/`. Previous evidence preserved. Paid execution unauthorized. Stop for research-lead audit. IPR-04–IPR-06 pending.
-- **R002** — Counterfactual dataset and construct identifiability. `$0.00`. Dataset, audit, revised gates and T017-R1 documentary corrections recorded. Original T017 results and IPR-04 FAIL preserved. No model forwards. Paid execution unauthorized. Stop for research-lead audit. IPR-04 **NOT CLEARED**.
+- **R002** — Counterfactual dataset and construct identifiability. `$0.00`. Dataset, audit, revised gates and T017-R1 documentary corrections recorded. Original T017 results and IPR-04 FAIL preserved. No model forwards. Paid execution unauthorized. Stop for research-lead audit. IPR-04 **NOT CLEARED**. The R002 dataset was later rejected.
+- **R002-R1** — Scientific dataset correction. `$0.00`. Rejected R002 artifacts preserved. Corrected 240-item dataset, computed identifiability and held-out appraisal-by-action crosses recorded. No model forwards. Stop for research-lead audit.
 
 See `ROADMAP.md` for the full task list and `reviews/` for gate procedure.

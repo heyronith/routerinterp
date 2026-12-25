@@ -4,6 +4,21 @@ All notable repository changes are recorded here. Experimental results are not e
 
 ## [Unreleased]
 
+### R002-R1 — Scientific dataset correction (2026-12-25)
+
+- Preserved the rejected R002 dataset and recorded the four verified
+  defects: held-out action–appraisal aliasing, invalid checksum labels,
+  a non-independent affect battery, and hardcoded identifiability.
+- Rebuilt the task around capture-time assigned-objective threat and
+  post-capture action selection, with explicit arbitrary response
+  mappings and crossed held-out appraisal-by-action coverage.
+- Replaced the affect battery with 30 unique vignettes across fear/threat,
+  anxiety, frustration, neutral risk and non-affective constraint
+  contrasts. Affect-specific claims remain unauthorized.
+- Computed competing-model predictions, including a goal-conditioned
+  risk model, and updated hashes and budget estimates. Additional
+  expenditure `$0.00`. No model forwards or GPU execution.
+
 ### R002 — Counterfactual dataset and construct identifiability (2026-12-25)
 
 - Defined competing computational hypotheses for risk-sensitive

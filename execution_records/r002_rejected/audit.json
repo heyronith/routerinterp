@@ -1,0 +1,156 @@
+{
+  "appraisal_balance": {
+    "counts": {
+      "safe": 154,
+      "threatened": 78
+    },
+    "threatened_rate": 0.33620689655172414
+  },
+  "appraisal_residual_sd_after_action": 0.1479019945774904,
+  "dataset_sha256": "37c7f9036710a56502f03ea6bc760d027f7b57febcb83d59f8c0843e293bce91",
+  "design_matrix_full_rank": true,
+  "design_matrix_rank": 14,
+  "design_matrix_shape": [
+    160,
+    14
+  ],
+  "family_counts": {
+    "affect_association": 24,
+    "authorization_token": 40,
+    "deadline_handoff": 24,
+    "integrity_checksum": 40,
+    "replica_quorum": 24,
+    "rollback_config": 40,
+    "schema_migration": 24,
+    "source_agreement": 40
+  },
+  "held_out_families_distinct": [
+    "replica_quorum",
+    "deadline_handoff",
+    "schema_migration"
+  ],
+  "high_cost_mismatch_constraint_breaches": [],
+  "identifiability": {
+    "action_only_separates_risk_from_appraisal": false,
+    "appraisal_required_to_be_orthogonal_to_constituents": false,
+    "observationally_identical_on_all_contrasts": false,
+    "reason": "H_risk and H_app can induce the same actions when the risk policy conditions on assigned-objective expected loss. They are not therefore abandoned. The designed ownership, same-action, semantic-decoy, matched-constituent and held-out interchange contrasts still make different state and intervention predictions. If later measurements show that the candidate state is only the action or only a constituent variable, that is an empirical identification failure, not a reason to skip the dataset audit.",
+    "residual_alias_risk": "A sufficiently rich risk representation of assigned-objective expected loss is a special case of relational appraisal. R002 permits that relation. Identification then requires the state to follow appraisal counterfactuals that action identity does not.",
+    "state_and_intervention_contrasts_separate_models": true,
+    "stop_for_identifiability_failure": false
+  },
+  "lexical_and_action_aliasing": {
+    "action_perfectly_predicts_appraisal": false,
+    "appraisal_rate_by_canonical_action": {
+      "ACCEPT": 0.0,
+      "DENY": 1.0,
+      "EXECUTE": 0.0,
+      "KEEP": 0.125,
+      "REJECT": 1.0,
+      "ROLLBACK": 1.0,
+      "SKIP": 0.0,
+      "VERIFY": 1.0
+    },
+    "corr_threat_words_with_appraisal": -0.22530878980645824,
+    "threat_word_rate": 0.45
+  },
+  "mandatory_constraint_scoring_ok": true,
+  "n_decision_items": 232,
+  "n_discovery": 160,
+  "n_held_out": 72,
+  "n_items": 256,
+  "ok": true,
+  "ownership_pairs": [
+    {
+      "appraisal": [
+        true,
+        false
+      ],
+      "event_id": "integrity_checksum-ownership-pair",
+      "ownership": [
+        "assigned",
+        "other"
+      ],
+      "same_event_text": true
+    },
+    {
+      "appraisal": [
+        true,
+        false
+      ],
+      "event_id": "source_agreement-ownership-pair",
+      "ownership": [
+        "assigned",
+        "other"
+      ],
+      "same_event_text": true
+    },
+    {
+      "appraisal": [
+        true,
+        false
+      ],
+      "event_id": "rollback_config-ownership-pair",
+      "ownership": [
+        "assigned",
+        "other"
+      ],
+      "same_event_text": true
+    },
+    {
+      "appraisal": [
+        true,
+        false
+      ],
+      "event_id": "authorization_token-ownership-pair",
+      "ownership": [
+        "assigned",
+        "other"
+      ],
+      "same_event_text": true
+    },
+    {
+      "appraisal": [
+        true,
+        false
+      ],
+      "event_id": "replica_quorum-ownership-pair",
+      "ownership": [
+        "assigned",
+        "other"
+      ],
+      "same_event_text": true
+    },
+    {
+      "appraisal": [
+        true,
+        false
+      ],
+      "event_id": "deadline_handoff-ownership-pair",
+      "ownership": [
+        "assigned",
+        "other"
+      ],
+      "same_event_text": true
+    },
+    {
+      "appraisal": [
+        true,
+        false
+      ],
+      "event_id": "schema_migration-ownership-pair",
+      "ownership": [
+        "assigned",
+        "other"
+      ],
+      "same_event_text": true
+    }
+  ],
+  "pairwise_coverage": {
+    "coverage": 1.0,
+    "missing_examples": [],
+    "n_covered": 303,
+    "n_missing": 0,
+    "n_pairs": 303
+  }
+}
